@@ -40,9 +40,9 @@ async function picture() {
 addEventListener('resize', () => view?.fit()); if (globalThis.ResizeObserver) new ResizeObserver(() => view?.fit()).observe($('stage'));
 
 /* ---- the front page ---- */
-const show = (...on) => { for (const k of ['home', 'warn', 'card', 'hud', 'pad']) $(k).hidden = !on.includes(k); };
+const show = (...on) => { for (const k of ['home', 'warn', 'card', 'hud', 'pad']) $(k).hidden = !on.includes(k);if(!on.includes('hud')){$('story-strip').hidden=true;$('presence-line').hidden=true;} };
 function home() {
-  run = null; mode = 'home'; sound.quiet(); V.speak(); globalThis.speechSynthesis?.resume(); show('home'); $('line').textContent = '';
+  run = null; mode = 'home'; resetCaptions();sound.quiet(); V.speak(); globalThis.speechSynthesis?.resume(); show('home'); $('line').textContent = '';
   clearHands(); $('game').classList.remove('danger');
   const list = $('houses'), t = taleOf(house());
   list.replaceChildren(...Array.from({length:13}, (_, i) => {
@@ -98,23 +98,46 @@ function card({ top = '', head = '', body = [], line = '', hint = '', row = [], 
 }
 
 /* ---- a house ---- */
-let run = null, mode = 'home', left = 0, last = 0, steps = 0, lineT = 0, tape = null; const held = {};
+let run = null, mode = 'home', left = 0, last = 0, steps = 0, lineT = 0, tape = null; const held = {};let storyQueue=[],storyClock=0,presenceClock=0,activeStory=null;
 function clearHands() { for (const k of Object.keys(held)) held[k]=false; for (const b of $('pad').querySelectorAll('button')) b.classList.remove('on'); }
 const say = (t, s = 4) => { $('line').textContent = t; lineT = s; };
-function start() { const n = house(); run = new Run(n, { tools: S.tools, stock: S.stock, kept: S.kept.length, fled: S.fled }); clearHands(); tape=null; steps=0; lineT=0; $('line').textContent=''; return run; }
+function resetCaptions(){storyQueue=[];storyClock=0;presenceClock=0;activeStory=null;$('story-strip').hidden=true;$('presence-line').hidden=true;$('game').dataset.presence='AWAY';}
+function tellStory(t){storyQueue.push(t);if(!activeStory)tickCaptions(0);}
+function tickCaptions(dt){
+  if(activeStory){storyClock-=dt;if(storyClock<=0)activeStory=null;}
+  if(!activeStory&&storyQueue.length){activeStory=storyQueue.shift();storyClock=Math.max(3.8,Math.min(12,activeStory.split(/\s+/).length/2.8+1));}
+  $('story-strip').hidden=!activeStory; if(activeStory){$('story-line').textContent=activeStory;$('story-progress').textContent='Tale · '+run.storyIndex+' / '+run.beats.length+' witnessed';}
+  presenceClock-=dt;$('presence-line').hidden=presenceClock<=0;
+}
+function whisper(t){$('presence-line').textContent=t;$('presence-line').hidden=false;presenceClock=6.4;V.call(t);}
+function roomTone(r){
+  if(!sound.ac||!sound.beds||!sound.on)return;
+  const t=sound.ac.currentTime,hush=r.presence.quiet,quiet=hush?0:1;
+  // Existing diegetic hum, no added music. The silence is part of the encounter.
+  sound.beds.drone.v.gain.setTargetAtTime(.017*quiet*(1+r.attention/120),t,.35);
+  sound.beds.mains.v.gain.setTargetAtTime(.012*quiet*(.3+r.battery/100),t,.3);
+  sound.beds.low.v.gain.setTargetAtTime(.012*quiet*(1-r.nerve/140),t,.35);
+  sound.duck(V.talking());
+}
+function witnessed(r,back){
+  mode='journal';const lines=r.beats.filter(b=>b.said).map(b=>b.line);
+  card({top:'Case '+r.n+' · '+taleOf(r.n).title,head:'Witnessed story',body:lines.length?lines:['Nothing documented yet. The house is waiting.'],hint:lines.length+' of '+r.beats.length+' original lines witnessed',row:[['Return',back,'main'],['Listen to the witnessed story',()=>{globalThis.speechSynthesis?.resume();V.speak(lines);}] ]});
+}
+function start() { const n = house(); run = new Run(n, { tools: S.tools, stock: S.stock, kept: S.kept.length, fled: S.fled, keptItems:TALES.filter(t=>S.kept.includes(t.item)).map(t=>t.n) }); clearHands(); resetCaptions(); tape=null; steps=0; lineT=0; $('line').textContent=''; return run; }
 async function brief() {
   mode = 'brief'; globalThis.speechSynthesis?.resume(); const n = house(), t = taleOf(n), r = start();
   card({ top: `Tale ${n} of 13 \u00b7 ${t.city}`, head: t.title, body: [t.place, n === 13 ? `In your bag, brought home across two cities: ${S.kept.length ? S.kept.join(' \u00b7 ') : 'nothing at all'}.` : `The job pays $${fee(n)} for a clean house.`], hint: V.GOAL, row: [['Go in', () => begin(r), 'main'], ['Shop first', () => shop(brief)], ['Back to the list', home]] });
   V.speak([`Tale ${n}.`, t.title, t.place, V.GOAL]);
   const v = await picture(); if (v && run === r) try { v.open(r); } catch(e) { console.warn('3D scene could not open',e); fallback(); }
 }
-function begin(r, resume=false) { if (run !== r) return; mode = 'run'; clearHands(); left = 0; last = performance.now(); show('hud', 'pad'); hud(r); if(resume){globalThis.speechSynthesis?.resume();}else{globalThis.speechSynthesis?.resume();V.speak();} document.activeElement?.blur?.(); items(); }
-function pause() { if (mode !== 'run') return; mode = 'paused'; clearHands(); sound.quiet(); globalThis.speechSynthesis?.pause(); $('game').classList.remove('danger'); const r = run; card({ head: 'Case notes · Paused', body: [V.GOAL, ...r.truths.filter(q=>q.got).map(q=>'Documented: '+q.label)], hint: V.CONTROLS.join(' '), row: [['Keep working', () => { begin(r,true); }, 'main'], ['Start this house again', brief], ['Back to the list', home]] }); }
+function begin(r, resume=false) { if (run !== r) return; mode = 'run'; clearHands(); left = 0; last = performance.now(); show('hud', 'pad'); hud(r); if(resume){globalThis.speechSynthesis?.resume();tickCaptions(0);}else{globalThis.speechSynthesis?.resume();V.speak();} document.activeElement?.blur?.(); items(); }
+function pause() { if (mode !== 'run') return; const r=run;clearHands();sound.quiet();globalThis.speechSynthesis?.pause();pauseCard(r); }
+function pauseCard(r) { mode='paused'; $('game').classList.remove('danger'); card({ head: 'Case notes · Paused', body: [V.GOAL, ...r.truths.filter(q=>q.got).map(q=>'Documented: '+q.label)], hint: V.CONTROLS.join(' '), row: [['Keep working', () => { begin(r,true); }, 'main'], ['Witnessed story',()=>witnessed(r,()=>pauseCard(r))],['Start this house again', brief], ['Back to the list', home]] }); }
 $('pause').addEventListener('click', pause); document.addEventListener('visibilitychange', () => { if (document.hidden) { clearHands(); pause(); } }); addEventListener('blur',()=>{clearHands();pause();});
 const counts = {};
 function heard(name, data) {
-  view?.event(name, run); sound.play({ struck: 'hit', swarm: 'hit', drop: 'hit', fell: 'fell', dodged: 'block', truth: 'receipt', scrubbed: 'bench', tell: 'tell', stalk: 'patrol', thing: 'slam', jump: 'jump', land: 'land', crack: 'crack', sight: 'seen' }[name] || name);
-  if (name === 'beat') { V.tell(data); say(data, 9); return; }
+  view?.event(name, run); if(name.startsWith('presence-')){whisper(data);return;} if(!run.presence.quiet)sound.play({ struck: 'hit', swarm: 'hit', drop: 'hit', fell: 'fell', dodged: 'block', truth: 'receipt', scrubbed: 'bench', tell: 'tell', stalk: 'patrol', thing: 'slam', jump: 'jump', land: 'land', crack: 'crack', sight: 'seen' }[name] || name);
+  if (name === 'beat') { V.tell(data); tellStory(data); return; }
   if (name === 'truth') { say('Truth documented: ' + data, 5); V.call('Truth. ' + data); return; }
   if (name === 'sight') { say(data, 5); V.call(data, true); return; }
   if (name === 'scrub') { say(data, 3); return; }
@@ -125,8 +148,10 @@ function over() {
   const res = r.results(); const grades=['S','A','B','C','D','Fled'], prior=grades.indexOf(S.best[r.n]); S.best[r.n]=prior>=0&&prior<=grades.indexOf(res.grade)?S.best[r.n]:res.grade; if(res.how!=='decided'||r.n===13)S.decisions[r.n]=res.how;
   if (res.how !== 'decided') { if (res.how === 'fled') S.fled++; S.money += res.pay; S.score += res.score; if (r.n === 13) return finale(res); S.idx++; save(); setTimeout(() => {if(run===r&&mode==='over')results(res, res.how === 'fled' ? V.FLED : V.LEFT);}, calm ? 0 : 900); return; }
   if (r.n === 13) { S.money += res.pay; S.score += res.score; return finale(res); }
-  const t = taleOf(r.n); V.speak([t.thing, t.item, t.line, V.CHOICE[0]]);
-  card({ solid: true, top: `Tale ${r.n} \u00b7 ${t.title}`, head: t.item, body: [t.thing], line: t.line, hint: V.CHOICE[0], row: [[V.CHOICE[1], () => decide(r, res, 'keep'), 'main'], [V.CHOICE[2], () => decide(r, res, 'leave')], [V.CHOICE[3], () => decide(r, res, 'destroy')]] });
+  choiceCard(r,res,true);
+}
+function choiceCard(r,res,announce=false){mode='over';const t=taleOf(r.n);if(announce)V.append([t.thing,t.item,t.line,V.CHOICE[0]]);
+  card({ solid: true, top: `Tale ${r.n} \u00b7 ${t.title}`, head: t.item, body: [t.thing], line: t.line, hint: V.CHOICE[0], row: [[V.CHOICE[1], () => decide(r, res, 'keep'), 'main'], [V.CHOICE[2], () => decide(r, res, 'leave')], [V.CHOICE[3], () => decide(r, res, 'destroy')],['Witnessed story',()=>witnessed(r,()=>choiceCard(r,res))]] });
 }
 function decide(r, res, c) {
   const t = taleOf(r.n); S.decisions[r.n]=c; if (c === 'keep') { S.kept.push(t.item); S.haunt = Math.min(100, S.haunt + 8); } if (c === 'destroy') S.haunt = Math.min(100, S.haunt + 2);
@@ -138,8 +163,8 @@ function results(res, note) {
   card({ top: `Tale ${res.how && run ? run.n : ''} \u2014 ${V.RESULTS[res.how]}`, head: `Grade ${res.grade}`, body: [note, `Clean ${res.clean}%. Truths ${res.truths} of 3. Nerve ${res.nerve}. Strikes ${res.struck}, dodged ${res.dodged}. ${res.time} seconds.`, `Paid $${res.pay}. Score +${res.score}. Money $${S.money}.`], row: [['Next house', () => (S.idx >= 13 ? home() : brief()), 'main'], ['Shop', () => shop(brief)], ['Back to the list', home]] });
 }
 function finale(res) {
-  const id = ending(S.kept.length, { fled: S.fled, score: S.score }), e = ENDINGS[id]; S.done = true; save(); V.speak([V.FINALE_THING, V.FINALE_LINE, e.title, e.body]);
-  card({ solid: true, top: `Tale 13 \u00b7 ${FINALE.title}`, head: e.title, body: [V.FINALE_THING, e.body, `Kept ${S.kept.length} of 12 \u00b7 Fled ${S.fled} \u00b7 Score ${S.score} \u00b7 Haunting ${S.haunt}%`], line: V.FINALE_LINE, row: [['Back to the list', home, 'main']] });
+  const id = ending(S.kept.length, { fled: S.fled, score: S.score }), e = ENDINGS[id]; S.done = true; save(); V.append([V.FINALE_THING, V.FINALE_LINE, e.title, e.body]);
+  card({ solid: true, top: `Tale 13 \u00b7 ${FINALE.title}`, head: e.title, body: [V.FINALE_THING, ...(S.kept.length?['On the shelf: '+S.kept.join(' · ')]:['The shelf is empty.']), e.body, `Kept ${S.kept.length} of 12 \u00b7 Fled ${S.fled} \u00b7 Score ${S.score} \u00b7 Haunting ${S.haunt}%`], line: V.FINALE_LINE, row: [['Back to the list', home, 'main']] });
 }
 function shop(back) {
   mode = 'shop'; const done = S.idx, row = SHOP.filter((it) => it.unlock <= done).map((it) => { const own = it.kind === 'tool' && S.tools[it.id], can = !own && S.money >= it.price; return [`${it.label} \u00b7 $${it.price}${own ? ' \u00b7 owned' : it.kind === 'consumable' ? ` \u00b7 have ${S.stock[it.id] || 0}` : ''}`, () => { if (!can) return; S.money -= it.price; if (it.kind === 'tool') S.tools[it.id] = true; else S.stock[it.id] = (S.stock[it.id] || 0) + 1; save(); shop(back); }, false, it.blurb]; });
@@ -161,7 +186,7 @@ function hud(r) {
   $('room').textContent=f.room.name;
   $('count').textContent=r.got+'/'+r.L.need+' truths · '+f.remaining+' tasks left';
   $('threat').textContent=({WAIT:'Presence: quiet',WATCH:'Presence: watching',STALK:'Presence: approaching',TELL:'HOLD STEADY',LUNGE:'HOLD STEADY',BACK:'Presence: retreating'})[f.threat]||'Presence';
-  $('threat').dataset.danger=String(danger);
+  $('threat').dataset.danger=String(danger);$('story-count').textContent=r.storyIndex+'/'+r.beats.length+' story lines witnessed';$('game').dataset.presence=r.presence.state;
   $('objective').textContent=danger?'HOLD STEADY — now':S.guide?f.hint:'Field guide hidden';
   $('guide-toggle').textContent=S.guide?'Guide on':'Guide off';
   $('guide-toggle').setAttribute('aria-pressed',String(S.guide));
@@ -175,8 +200,8 @@ function hud(r) {
 
 }
 function frame(now) {
-  requestAnimationFrame(frame); if (!run || mode === 'home' || mode === 'paused' || mode === 'warn') return; const gone = Math.min(0.25, (now - last) / 1000); last = now;
-  if (mode === 'run') { left += Math.min(gone, 0.09); while (left >= DT && mode === 'run') { left -= DT; const i = tape ? tape.shift() || {} : held; run.step(i); steps++; if (run.p.ground && Math.abs(run.p.vx) > 60 && steps % 19 === 0) sound.play('step'); for (const [n, d] of run.ev.splice(0)) heard(n, d); if (run.done || run.lost) over(); } hud(run); lineT -= gone; if (lineT <= 0) $('line').textContent = ''; }
+  requestAnimationFrame(frame); if (!run || mode === 'home' || mode === 'paused' || mode === 'journal' || mode === 'warn') return; const gone = Math.min(0.25, (now - last) / 1000); last = now;
+  if (mode === 'run') { left += Math.min(gone, 0.09); while (left >= DT && mode === 'run') { left -= DT; const i = tape ? tape.shift() || {} : held; run.step(i); steps++; if (run.p.ground && Math.abs(run.p.vx) > 60 && steps % 19 === 0 && !run.presence.quiet) sound.play('step'); for (const [n, d] of run.ev.splice(0)) heard(n, d); if (run.done || run.lost) over(); } if(mode==='run'){hud(run);tickCaptions(gone);roomTone(run);lineT-=gone;if(lineT<=0)$('line').textContent='';} }
   if (view) try { view.draw(run, gone); } catch (e) { console.warn('Visual renderer failed:',e); if(!(view instanceof FieldView))fallback(); else view=null; }
 }
 requestAnimationFrame(frame); home();

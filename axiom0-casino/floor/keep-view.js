@@ -121,6 +121,9 @@ export class View {
     this.people = L.people.map((p, i) => ({ ...p, i, root: this.person(p.look), seed: hash(i + L.n * 7) }));
     for (const p of this.people) if (p.who === 'ghost') this.ghost(p.root, 0x9ab0c8, 0.32);
     this.beast = this.creature(r.thing.kind);
+    // Silent witnesses stand only on the player's sampled trail. These are not
+    // new enemies, hitboxes, or jump scares. Reuse the existing human rig.
+    this.witnesses=Array.from({length:3},()=>{const root=this.person('neighbor',{phoneBody:true});this.ghost(root,0x202d2d,0.88);root.visible=false;return root;});
     this.parts = []; this.dust = this.motes(end);
     this.cx = M(r.p.x); this.time = 0;
   }
@@ -220,7 +223,14 @@ export class View {
       case 'glass-eye': add(ball, std(0xf0f0f0, 0.1), at(0.5), 1.0, -1.5, 0.04, 0.04, 0.04); break;
       case 'rings': for (let i = 0; i < 6; i++) add(new THREE.TorusGeometry(0.04, 0.008, 6, 16), std(0xd8b040, 0.2, 0.9), at(0.3) + i * 0.1, 1.0, -1.5, 1, 1, 1); break;
       case 'phone': add(box, std(0x1a1a1a, 0.4), at(0.4), 1.0, -1.6, 0.08, 0.15, 0.01); break;
-      case 'kept-shelf': { add(box, wood, at(0.5), 1.5, BACK + 0.3, 2.4, 0.08, 0.4); const n = this.run?.kept ?? 0; for (let i = 0; i < 12; i++) { const s = glow(i < (this.keptCount || 0) ? 0xff6a3a : 0x3a3a3a, 0.3, 0.4); s.position.set(at(0.5) - 1.1 + 0.2 * i, 1.65, BACK + 0.35); this.set.add(s); } break; }
+      case 'kept-shelf': {
+        // The final house displays the actual artifacts the player chose, in case order.
+        // Empty slots remain empty; a legacy save still has its original item names.
+        add(box,wood,at(.5),1.5,BACK+.3,5.1,.09,.48);
+        for(let i=0;i<12;i++){const x=at(.5)-2.3+i*.42;const carried=this.run.keptItems.includes(i+1);
+          const s=glow(carried?0xd9a477:0x343c39,.26,carried?.35:.08);s.position.set(x,1.65,BACK+.35);this.set.add(s);
+          if(carried){const holder=new THREE.Group();holder.position.set(x,1.15,BACK+.38);holder.scale.setScalar(.4);this.set.add(holder);this.item(i+1,holder);}
+        }break; }
       case 'pan': add(rod, std(0x2a2a2a, 0.4, 0.6), at(0.3), 0.97, -1.8, 0.22, 0.04, 0.22); this.steam(at(0.3), 1.1, -1.8); break;
       default: break;
     }
@@ -248,7 +258,7 @@ export class View {
     // the light: the battery runs it down, the dark is hungry
     const bat = r.battery / 100, flick = r.dark ? 0 : bat < 0.15 && !this.calm ? (Math.sin(t * 12) > 0.2 ? 1 : 0.5) : 1;
     this.torch.position.set(px + 0.2 * p.face, py + 1.45, 0.6); this.torchAim.position.set(px + 4 * p.face, py + 0.7, -0.6); this.torch.intensity = (10 + 38 * bat) * flick; this.halo.position.set(px, py + 1.6, 1.2); this.halo.intensity = r.dark ? 0.6 : 2.2;
-    this.hemi.intensity = 0.12 + 0.18 * bat; for (const q of this.lamps) q.l.intensity = q.base * (0.35 + 0.65 * bat) * (this.calm ? 1 : 0.88 + 0.12 * Math.sin(t * 2 + q.ph));
+    this.hemi.intensity = (0.12 + 0.18 * bat) * (r.presence?.quiet ? 0.74 : 1); for (const q of this.lamps) q.l.intensity = q.base * (0.35 + 0.65 * bat) * (this.calm ? 1 : 0.88 + 0.12 * Math.sin(t * 2 + q.ph));
     // Moving furniture follows the same coordinates as the physics, including vertical motion.
     L.plats.forEach((q,i)=>{const at=r.plat(q);this.plats[i].position.set(M(at.x),M(at.y-q.y),0);});
     // jobs
@@ -262,6 +272,8 @@ export class View {
     if (this.water) { const pos = this.water.geometry.attributes.position, wl = M(Math.max(-30, r.water)); for (let i = 0; i < pos.count; i++) pos.setY(i, 0.04 * Math.sin(pos.getX(i) * 1.7 + t * 2)); pos.needsUpdate = true; this.water.position.y = wl; this.water.visible = r.water > -20; }
     // the people of the tale
     for (const q of this.people) this.walk(q, r, dt, t);
+    // Company: when ignored, their next position is chosen from places Chestnut has walked.
+    for(let i=0;i<this.witnesses.length;i++){const g=this.witnesses[i],q=r.presence?.at[i];g.visible=!!q;if(q){this.pose(g,M(q.x),M(q.y),p.x>q.x?1:-1,0,dt,-1.4,0);}}
     // the thing
     this.beastDraw(r, dt, t);
     // set pieces

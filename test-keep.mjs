@@ -33,7 +33,7 @@ test('every house has three truths, a thing, and its tale read as beats', () => 
 });
 test('the page ships every file it loads', () => {
   const build = readFileSync(new URL('./deploy/build-casino.mjs', import.meta.url), 'utf8');
-  for (const f of ['keep-book.js', 'keep-core.js', 'keep-levels.js', 'keep-view.js', 'keep-field.js', 'keep-say.js', 'keep-game.js', 'keeper-sound.js', 'truth-ave-humans.js', 'narrator.js']) assert.ok(build.includes(`'${f}'`), f);
+  for (const f of ['keep-book.js', 'keep-core.js', 'keep-story.js', 'keep-presence.js', 'keep-levels.js', 'keep-view.js', 'keep-field.js', 'keep-say.js', 'keep-game.js', 'keeper-sound.js', 'truth-ave-humans.js', 'narrator.js']) assert.ok(build.includes(`'${f}'`), f);
 });
 
 test('field guidance is read-only, returns unfinished work, and prioritizes danger and finale', async () => {
@@ -57,4 +57,44 @@ test('simplified renderer visits all 13 houses without WebGL or mutating Run', a
   const v=new F.FieldView(cv);
   for(let n=1;n<=13;n++){ const r=new C.Run(n);const before=JSON.stringify(r);v.open(r);v.draw(r,1/60);assert.equal(JSON.stringify(r),before); }
   assert.ok(painted>50);
+});
+
+test('story follows real discoveries, preserves every word, and all 26 winning tapes witness it in order', () => {
+  for(let n=1;n<=13;n++){
+    const original=(n===13?[B.FINALE.body]:B.TALES[n-1].body).join(' ');
+    assert.equal(L.sentences(n).join(' '),original,'word fidelity '+n);
+    const fresh=new C.Run(n);fresh.step({});assert.ok(fresh.storyIndex>0 && fresh.storyIndex<fresh.beats.length);
+    for(let i=0;i<300;i++)fresh.step({});assert.ok(fresh.storyIndex<fresh.beats.length,'standing still tells no ending');
+    for(let k=0;k<STARTS.length;k++){
+      const r=new C.Run(n,STARTS[k]),lines=[];
+      for(const input of unzip(tapes[n][k])){
+        r.step(input);for(const [event,data] of r.ev.splice(0))if(event==='beat')lines.push(data);
+        if(r.done||r.lost)break;
+      }
+      assert.equal(r.done,'decided');
+      assert.equal(r.storyIndex,r.beats.length);
+      assert.equal(lines.join(' '),original,'house '+n+' start '+k);
+    }
+  }
+});
+test('Wicked Cricket-inspired Company follows only walked ground, creeps closer, and reacts to turning to face it',async()=>{
+  const {Presence,PRESENCE_LINES}=await load('keep-presence.js');
+  const r=new C.Run(1);r.foes=[];r.thing.state='WAIT';r.p.ground=true;r.p.hurt=0;r.p.y=0;r.p.face=1;
+  const p=new Presence(1,{kept:0});r.presence=p;
+  for(let x=70;x<=670;x+=10){r.p.x=x;r.p.vx=170;p.step(r,1/60,{r:true});}
+  p.wait=0;p.step(r,1/60,{});
+  assert.equal(p.state,'HUSH');assert.equal(p.quiet,true);
+  for(let i=0;i<150;i++)p.step(r,1/60,{});
+  assert.equal(p.state,'HERE');assert.ok(p.at.length>0);
+  assert.ok(p.at.every(q=>p.trail.some(t=>t.x===q.x&&t.y===q.y)&&q.x<r.p.x));
+  const before=p.at[0].x;for(let i=0;i<250;i++)p.step(r,1/60,{});
+  assert.ok(p.at[0].x>=before,'ignored witnesses approach from behind');
+  r.p.face=-1;for(let i=0;i<95;i++)p.step(r,1/60,{});
+  assert.equal(p.state,'AWAY');const msg=r.ev.find(([e])=>e==='presence-line');assert.ok(msg);assert.ok(PRESENCE_LINES.includes(msg[1]));
+  assert.ok(new Presence(13,{kept:12,fled:3}).wait<new Presence(1).wait);
+  assert.ok(PRESENCE_LINES.every(t=>SAY.ALL.includes(t)));
+});
+test('the final house receives the exact kept artifact identities without changing the count or endings',()=>{
+  const r=new C.Run(13,{kept:3,keptItems:[1,7,12,7,99,-1]});
+  assert.deepEqual(r.keptItems,[1,7,12]);assert.equal(r.kept,3);
 });

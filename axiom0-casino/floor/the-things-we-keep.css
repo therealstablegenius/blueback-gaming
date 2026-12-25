@@ -153,3 +153,16 @@ body{background:#0b0e0e}
 #game:has(#home:not([hidden])) #stage,#game:has(#warn:not([hidden])) #stage{visibility:hidden}
 #game:has(#home:not([hidden])) #nogl,#game:has(#warn:not([hidden])) #nogl{display:none}
 @media(max-width:700px){#mission-title,#mission #room{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}#mission #count{font-size:11px}#mission #threat{font-size:10px}}
+
+/* Wicked Cricket-inspired hush: silent witnesses and the story's own words. No strobe. */
+#game[data-presence="HUSH"] #stage::after,#game[data-presence="HERE"] #stage::after{box-shadow:inset 0 0 120px 40px #000d;transition:box-shadow 1.8s ease}
+#story-strip{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:calc(120px + env(safe-area-inset-bottom));width:min(88vw,650px);padding:9px 15px;border-left:2px solid #c6ad82;background:#090e0ded;pointer-events:none}
+#story-progress{font:600 10px/1.3 var(--ui);letter-spacing:.1em;color:#cbb689;text-transform:uppercase;margin:0 0 5px}
+#story-line{font:clamp(15px,2vw,19px)/1.35 Georgia,serif;color:#ebe5d7;margin:0}
+#presence-line{position:absolute;z-index:3;left:50%;top:31%;transform:translateX(-50%);max-width:min(85vw,620px);font:italic clamp(16px,3vw,24px)/1.35 Georgia,serif;color:#c8c0b4;text-align:center;text-shadow:0 2px 12px #000;margin:0;padding:9px 12px;background:#080c0bc9;pointer-events:none}
+#mission #story-count{color:#c9ae83;font-size:11px}
+@media(min-width:701px){#field-log{top:calc(143px + env(safe-area-inset-top))}}
+@media(pointer:coarse),(max-width:799px){#story-strip{bottom:calc(190px + env(safe-area-inset-bottom));max-height:120px;overflow:auto}#story-line{font-size:14px}}
+@media(max-width:700px){#field-log{top:calc(163px + env(safe-area-inset-top))}#items{top:calc(222px + env(safe-area-inset-top))}#presence-line{top:39%;font-size:16px}}
+@media(max-height:500px) and (orientation:landscape){#story-strip{bottom:calc(154px + env(safe-area-inset-bottom));width:min(44vw,500px);padding:6px 8px}#story-line{font-size:12px}#story-progress{font-size:9px}#presence-line{top:28%;font-size:14px}#field-log{top:calc(116px + env(safe-area-inset-top))}}
+@media(prefers-reduced-motion: reduce){#game[data-presence] #stage::after{transition:none}}

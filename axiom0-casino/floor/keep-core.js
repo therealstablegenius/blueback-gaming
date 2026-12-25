@@ -8,15 +8,17 @@
  * the thing's room: then KEEP IT / LEAVE IT / DESTROY IT. In-game money only. No real money, no gambling, ever.
  */
 import { level } from './keep-levels.js';
+import { advanceStory } from './keep-story.js';
+import { Presence } from './keep-presence.js';
 export const DT = 1 / 60, W = 11, TALL = 54, PX = 40;
 const RUN = 200, JUMP = 545, G = 1500, clamp = (v) => Math.max(0, Math.min(100, v));
 export const fee = (n) => 150 + 25 * (n - 1);
 
 export class Run {
   /** n: house 1 to 13. tools: { gloves, blacklight }. stock: { battery, coffee, sedative }. kept: things in the Bag. fled: houses run from. */
-  constructor(n, { tools = {}, stock = {}, kept = 0, fled = 0 } = {}) {
+  constructor(n, { tools = {}, stock = {}, kept = 0, fled = 0, keptItems = [] } = {}) {
     const L = level(n, { kept });
-    Object.assign(this, { n, L, kept, tools: { ...tools }, stock: { battery: 0, coffee: 0, sedative: 0, ...stock }, used: { battery: 0, coffee: 0, sedative: 0 }, t: 0, done: '', lost: '', ev: [] });
+    Object.assign(this, { n, L, kept, keptItems:[...new Set(keptItems.filter(i=>Number.isInteger(i)&&i>=1&&i<=12))].slice(0,12), tools: { ...tools }, stock: { battery: 0, coffee: 0, sedative: 0, ...stock }, used: { battery: 0, coffee: 0, sedative: 0 }, t: 0, done: '', lost: '', ev: [] });
     this.nerve = 100; this.attention = Math.min(60, L.base + 3 * kept + 6 * fled); this.peak = this.attention; this.battery = 100; this.noise = 0; this.struck = 0; this.dodged = 0;
     this.p = { x: 70, y: 0, vx: 0, vy: 0, ground: true, on: -1, face: 1, hurt: 0, act: 0, held: false, safe: [70, 0], still: false, steady: 0 };
     this.stains = L.stains.map((s) => ({ ...s, done: 0, started: false }));
@@ -24,7 +26,7 @@ export class Run {
     this.sights = L.sights.map((s) => ({ ...s, seen: false }));
     this.foes = L.foes.map((f) => ({ ...f, x: f.x0 + (f.x1 - f.x0) * (f.ph || 0), dir: 1 }));
     this.drops = L.drops.map((d) => ({ ...d, y: 330, t: -1 }));
-    this.beats = L.beats.map((b) => ({ ...b, said: false }));
+    this.beats = L.beats.map((b) => ({ ...b, said: false })); this.visitedRooms=L.rooms.map(()=>false);this.storyIndex=0;this.presence=new Presence(n,{kept,fled});
     this.thing = L.thing ? { ...L.thing, x: L.thing.home, state: 'WAIT', t: 0, dir: -1 } : null;
   }
   say(name, data) { this.ev.push([name, data]); }
@@ -83,12 +85,13 @@ export class Run {
     if (drown) this.nerveHit(7 * dt);
     for (const h of L.hot) if (p.x > h.x0 && p.x < h.x1 && p.y < 5) this.nerveHit(h.rate * dt);
     for (const s of this.sights) if (!s.seen && Math.abs(s.x - p.x) < 150) { s.seen = true; this.nerveHit(p.still ? s.nerve / 2 : s.nerve, 'sight'); this.heat(4); this.say('sight', s.label); }
-    for (const b of this.beats) if (!b.said && p.x >= b.x) { b.said = true; this.say('beat', b.line); }
+    advanceStory(this);
     for (const f of this.foes) { f.x += f.dir * f.v * dt; if (f.x > f.x1) { f.x = f.x1; f.dir = -1; } if (f.x < f.x0) { f.x = f.x0; f.dir = 1; } if (Math.abs(f.x - p.x) < f.w + W && p.y < (f.h || 16) && p.hurt <= 0) this.hit(f.nerve, 6, Math.sign(p.x - f.x), 'swarm'); }
     for (const d of this.drops) { if (d.t < 0) { if (Math.abs(d.x - p.x) < 95) { d.t = 0; this.say('crack'); } continue; } d.t += dt; if (d.t > 0.55 && d.y > -40) { d.y -= (d.t - 0.55) * 1100 * dt; if (Math.abs(d.x - p.x) < 24 && d.y < p.y + TALL && d.y > p.y && p.hurt <= 0) { this.hit(10, 8, 0, 'drop'); d.y = -50; } } }
     // attention: noise and speed raise it; stillness and steady hands lower it
     const fast = p.ground && Math.abs(p.vx) > 150; this.heat(((fast ? L.loud * 0.7 : 0) - (p.still ? 9 : 1.2)) * dt);
     if (this.thing) this.hunt(this.thing);
+    this.presence.step(this,dt,i);
     if (this.nerve <= 0) { this.lost = 'fled'; this.say('fled'); }
   }
   handle(n, dt) {

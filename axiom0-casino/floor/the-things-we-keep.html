@@ -13,6 +13,8 @@
   <div id="stage"><canvas id="view" aria-label="Chestnut working through the house"></canvas><canvas id="field-view" hidden aria-label="Simplified playable house view"></canvas></div>
   <p id="nogl" hidden>Simplified view · 3D is unavailable on this device.</p>
   <p id="line" aria-live="polite"></p>
+  <div id="story-strip" hidden data-noread><p id="story-progress"></p><p id="story-line" aria-live="polite"></p></div>
+  <p id="presence-line" hidden aria-live="polite" data-noread></p>
 
   <section id="home" class="panel" aria-labelledby="t-title">
     <div class="title-lockup">
@@ -22,7 +24,7 @@
       <p class="byline">A psychological horror anthology by Howard Rice</p>
     </div>
     <p class="lede">Some things should never have been brought home.</p>
-    <p>Chestnut Morris cleans what the world leaves behind. Find three truths, clean each house, and decide what to keep, leave or destroy. Everything you carry changes what awaits at home.</p>
+    <p>Chestnut Morris cleans what the world leaves behind. Find three truths, clean each house, and decide what to keep, leave or destroy. Everything you carry changes what awaits at home. The houses remember how you move.</p>
     <section class="casefile" aria-label="Current case">
       <div class="case-meta"><span id="case-num"></span><span id="case-city"></span></div>
       <h2 id="case-title"></h2>
@@ -45,7 +47,7 @@
     <h2 id="w-title">This game is seriously disturbing.</h2>
     <p><strong>People. Animals. Gore.</strong> The dead in these houses are shown as the thing in the house left them — <strong>mauled and eaten</strong>, faces half eaten, bodies fed on completely, in some houses digested. The damage is specific to each creature and it is <strong>not looked away from</strong>.</p>
     <p>In some houses the killing <strong>replays in real time</strong> inside Chestnut's head — striking, feeding, bone-crunching sound, blood as it was. The things in the rooms are aware. They watch back.</p>
-    <p>Sound is part of it: crunches, impacts, a room that breathes. There is no comedy in here and nothing jumps out for fun. Death in these rooms has weight.</p>
+    <p>Sound is part of it: crunches, impacts, a room that breathes — and the sudden silence when something is standing behind you. There is no comedy in here and nothing jumps out for fun. Death in these rooms has weight.</p>
     <p class="fine">Fiction. The people are invented; the streets are real Kansas City and St. Louis. If you go in, you go in knowing.</p>
     <div class="row"><button id="enter" class="btn main" type="button">I understand — let me in</button><button id="notnow" class="btn" type="button">Not tonight</button></div>
   </section>
@@ -60,7 +62,7 @@
   </section>
 
   <section id="hud" hidden aria-label="Status" data-noread>
-    <div id="mission"><p id="mission-title"></p><p id="room"></p><p id="count"></p><p id="threat"></p></div>
+    <div id="mission"><p id="mission-title"></p><p id="room"></p><p id="count"></p><p id="threat"></p><p id="story-count"></p></div>
     <div class="meters">
       <label>Nerve<b><i id="m-nerve"></i></b><span id="n-nerve"></span></label>
       <label class="att">Attention<b><i id="m-attention"></i></b><span id="n-attention"></span></label>

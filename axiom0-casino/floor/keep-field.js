@@ -1,11 +1,19 @@
 /** Read-only field guide and canvas fallback. Never changes the deterministic Run. */
+import { storyTarget } from './keep-story.js';
 export function objective(r) {
   if (r.ready) return { kind: 'thing', x: r.L.climax + 20, y: 0, label: 'Face the thing' };
+  const directed=storyTarget(r),room=r.L.rooms.find(q=>r.p.x>=q.x0&&r.p.x<q.x1);
   const work = [
     ...r.truths.filter(q => !q.got).map(q => ({...q, kind:'truth', label:'Document the truth'})),
-    ...r.stains.filter(s => s.done < s.work).map(s => ({...s, kind:'stain', label:'Finish the cleaning'}))
-  ];
-  return work.sort((a,b) => Math.abs(a.x-r.p.x)+Math.abs(a.y-r.p.y)-Math.abs(b.x-r.p.x)-Math.abs(b.y-r.p.y))[0] || null;
+    ...r.stains.filter(s => s.done < s.work).map(s => ({...s, kind:'stain', label:s.label}))
+  ].sort((a,b) => Math.abs(a.x-r.p.x)+Math.abs(a.y-r.p.y)-Math.abs(b.x-r.p.x)-Math.abs(b.y-r.p.y));
+  // Finish the present room before directing the player forward; don't skip the
+  // actual cleanup work merely because the next story beat is several rooms away.
+  if(directed&&!(directed.kind==='scene'&&Math.abs(directed.x-r.p.x)<50)){
+    if(room&&directed.x>=room.x1){const local=work.find(q=>q.x>=room.x0&&q.x<room.x1);if(local)return local;}
+    return directed;
+  }
+  return work[0]||null;
 }
 export function fieldState(r) {
   const target = objective(r), room = r.L.rooms.find(q => r.p.x < q.x1) || r.L.rooms.at(-1);
@@ -14,7 +22,7 @@ export function fieldState(r) {
   let hint = 'Explore the house.';
   if (target) {
     const dx = target.x-r.p.x;
-    hint = Math.abs(dx)<36 ? (target.y-r.p.y>35 ? 'Jump up to the objective' : 'Hold WORK at the objective') :
+    hint = Math.abs(dx)<36 ? (target.kind==='scene'?'Look around the room':target.y-r.p.y>35 ? 'Jump up to the objective' : 'Hold WORK at the objective') :
       (dx>0?'→ ':'← ')+target.label+' · '+Math.max(1,Math.round(Math.abs(dx)/40))+' m';
   }
   if (['TELL','LUNGE'].includes(threat)) hint = 'HOLD STEADY — now';
@@ -50,6 +58,7 @@ export class FieldView {
     for(const f of r.foes) {g.fillStyle='#a34d49';g.beginPath();g.arc(X(f.x),Y(0)-7,6,0,Math.PI*2);g.fill();}
     for(const d of r.drops) if(d.t>=0&&d.y>-45) rect(X(d.x)-5,Y(d.y)-5,10,10,'#d28e54');
     if(r.thing) { const b=r.thing;rect(X(b.x)-12,Y(39),24,39*scale,['TELL','LUNGE'].includes(b.state)?'#ea6b57':'#792d30');}
+    for(const q of r.presence?.at||[]) { const x=X(q.x), y=Y(q.y);g.fillStyle='#161b1b';g.beginPath();g.arc(x,y-49*scale,8*scale,0,Math.PI*2);g.fill();rect(x-9*scale,y-39*scale,18*scale,39*scale,'#121918');g.fillStyle='#b6b5a5';g.fillRect(x-4*scale,y-50*scale,2,1);g.fillRect(x+3*scale,y-50*scale,2,1);}
     rect(X(L.climax+40)-8,Y(22),16,22*scale,r.ready?'#ecc175':'#584f45');
     const px=X(p.x),py=Y(p.y);
     g.fillStyle='#dfd3b8';g.beginPath();g.arc(px,py-48*scale,7*scale,0,Math.PI*2);g.fill();

@@ -5,9 +5,15 @@
  * Rooms run left to right. Pixels: 540-high view, 40 px to the metre.
  */
 import { TALES, FINALE } from './keep-book.js';
+import { anchoredBeats } from './keep-story.js';
 
 /** His sentences, in order, for the narrator to read as Chestnut walks the house. */
-export const sentences = (n) => (n === 13 ? [FINALE.body] : TALES[n - 1].body).join(' ').match(/[^.!?]+[.!?]+['"’”]?\s*/g).map((s) => s.trim()).filter(Boolean);
+export const sentences = (n) => {
+  const original = (n === 13 ? [FINALE.body] : TALES[n - 1].body).join(' ');
+  // Keep the author's abbreviations intact rather than narrating “St.” or “a.” as a scene.
+  const protectedText = original.replace(/\b(?:St|Mr|Mrs|Dr|C)\.(?=\s)/g, t => t.replace(/\./g, '\uE000')).replace(/\b[ap]\.m\./gi,t=>t.replace(/\./g,'\uE000'));
+  return (protectedText.match(/[^.!?]+[.!?]+['"’”]?\s*|[^.!?]+$/g) || []).map(s=>s.replace(/\uE000/g,'.').trim()).filter(Boolean);
+};
 
 /* A room: name, width, wall and floor looks, and what is in it.
    stains: [label, seconds of work, in the thing's reach?, nerve it costs to start]. truth: what he documents here.
@@ -123,8 +129,8 @@ export function level(n, { kept = 0 } = {}) {
   // the thing lives in its rooms and comes out of them when it has his attention
   const T = H.thing, r0 = L.rooms[T.rooms[0]], r1 = L.rooms[Math.min(T.rooms[1], L.rooms.length - 1)];
   L.thing = { kind: T.kind, home: Math.round((r0.x0 + r1.x1) / 2), den: [r0.x0 + 30, r1.x1 - 150], v: T.v, dash: T.dash, bite: T.bite + (n === 13 ? Math.min(6, Math.round(kept / 2)) : 0), sense: T.sense, reach: 46 };
-  // the tale, sentence by sentence, as he walks
-  const lines = sentences(n), span = L.climax - 260; lines.forEach((line, i) => L.beats.push({ x: Math.round(40 + (span * i) / Math.max(1, lines.length)), line }));
+  // Canonical narrative advances only as its associated room, evidence or work is witnessed.
+  L.beats=anchoredBeats(n,sentences(n));
   return L;
 }
 export const HOUSE_COUNT = 13;
