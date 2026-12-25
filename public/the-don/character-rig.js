@@ -57,6 +57,59 @@ function sculptHead(parent,skin,don,civilian){
   }
   return mesh(parent,geo,skin,0,.02,0);
 }
+// Don-only eyelid surfaces: the outer edge is buried in the original
+// sculpt, while the inner edge tracks the existing expressive eye aperture.
+// No detached socket disc or floating capsule over the upper eyelid.
+const LID_SAMPLES=17;
+function donFaceFront(x,y){
+  const v=(y-.02)/.34,cheek=1+.095*Math.exp(-((v+.28)**2)/.15),jaw=1-.13*Math.max(0,-v-.25);
+  return .247*(1+.045*Math.max(0,-v))*Math.sqrt(Math.max(0,1-v*v-(x/(.275*cheek*jaw))**2));
+}
+function buildDonLids(eye,skin){
+  const lids=[];
+  for(const sign of [1,-1]){
+    const geo=new T.BufferGeometry(),positions=new T.Float32BufferAttribute(new Float32Array(LID_SAMPLES*3*3),3);
+    positions.setUsage(T.DynamicDrawUsage);geo.setAttribute('position',positions);
+    const indices=[];
+    for(let row=0;row<2;row++)for(let i=0;i<LID_SAMPLES-1;i++){
+      const a=row*LID_SAMPLES+i,b=a+1,c=a+LID_SAMPLES,d=c+1;
+      if(sign>0)indices.push(a,b,c,b,d,c);else indices.push(a,c,b,b,c,d);
+    }
+    geo.setIndex(indices);
+    const lid=mesh(eye,geo,skin);lid.name=sign>0?'don-upper-lid':'don-lower-lid';lid.frustumCulled=false;
+    // Convert the outer rim from head space to eye space, including the
+    // eye's outward-facing orientation. The overlap accommodates skin morphs.
+    const outer=[],rot=eye.rotation.y,cos=Math.cos(rot),sin=Math.sin(rot);
+    for(let i=0;i<LID_SAMPLES;i++){
+      const t=2*i/(LID_SAMPLES-1)-1,arc=Math.sqrt(Math.max(0,1-t*t));
+      const x=eye.position.x+.079*t,y=eye.position.y+sign*(sign>0?.048:.044)*arc;
+      const z=donFaceFront(x,y)-.013;
+      const dx=x-eye.position.x,dz=z-eye.position.z;
+      outer.push([cos*dx-sin*dz,y-eye.position.y,sin*dx+cos*dz]);
+    }
+    lids.push({lid,sign,outer});
+  }
+  updateDonLids(lids,1);return lids;
+}
+function updateDonLids(lids,aperture){
+  if(lids.aperture===aperture)return;
+  lids.aperture=aperture;
+  for(const {lid,sign,outer} of lids){
+    const p=lid.geometry.attributes.position;
+    for(let i=0;i<LID_SAMPLES;i++){
+      const t=2*i/(LID_SAMPLES-1)-1,arc=Math.sqrt(Math.max(0,1-t*t));
+      const x=.058*t,y=sign*.020*arc*aperture,z=.020+.004*arc;
+      const [ox,oy,oz]=outer[i];
+      p.setXYZ(i,x,y,z);
+      p.setXYZ(i+LID_SAMPLES,(x+ox)*.5,(y+oy)*.5,(z+oz)*.5+.004*arc);
+      p.setXYZ(i+2*LID_SAMPLES,ox,oy,oz);
+    }
+    p.needsUpdate=true;lid.geometry.computeVertexNormals();
+    // The lid covers a small, known local volume. Bounds may be reused by
+    // inspection and ray queries; recompute after the expressive aperture.
+    lid.geometry.computeBoundingBox();lid.geometry.computeBoundingSphere();
+  }
+}
 // A single indexed, weighted garment spans each joint. The existing gameplay
 // joint pivots are the bones, not a second animation system. Extra joint rings
 // distribute the bend over fabric instead of exposing a rigid ball and seam.
@@ -254,8 +307,9 @@ export function buildCharacterRig(don=false,civilian=false){
   for(const side of [-1,1])ell(head,skinShadow,side*.036,-.056,.273,.018,.009,.012);
   const eyes=[],brows=[];
   for(const side of [-1,1]){
-    const eye=group(head,side*.107,.104,.213);
-    ell(eye,skinShadow,0,0,.002,.074,.035,.019);
+    const eye=group(head,side*.107,.104,don ? .205 : .213);
+    if(don)eye.rotation.y=side*.24;
+    else ell(eye,skinShadow,0,0,.002,.074,.035,.019);
     const opening=group(eye,0,0,.019);
     ell(opening,white,0,0,0,.059,.021,.013);
     // Keep iris and pupil on the same gaze carrier, separate from the eyelids.
@@ -263,10 +317,11 @@ export function buildCharacterRig(don=false,civilian=false){
     const gaze=group(opening);
     ell(gaze,mat(don?0x64818d:0x584637,.43),0,0,.011,.018,.018,.006);
     ell(gaze,dark,0,0,.016,.009,.012,.003);
-    // Lid is an independent flesh-toned cover; the eye closes by compressing its aperture.
-    const lid=ell(eye,skin,0,.023,.018,.064,.012,.015);
+    // The Don has attached deforming lids; the other rigs keep their original cover.
+    const lids=don?buildDonLids(eye,skin):null;
+    const lid=lids?null:ell(eye,skin,0,.023,.018,.064,.012,.015);
     const brow=ell(head,don?hair:hairLight,side*.107,.16,.218,.074,.015,.022);
-    brow.rotation.z=side*.085;eyes.push({opening,lid,gaze});brows.push(brow);
+    brow.rotation.z=side*.085;eyes.push({opening,lid,lids,gaze});brows.push(brow);
     if(don){const fold=ell(head,skinShadow,side*.129,-.088,.224,.005,.038,.006);fold.rotation.z=side*.26;}
   }
   const jaw=group(head,0,-.145,.209);
@@ -471,8 +526,9 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
     gaze.position.x=u.gazeX;
     // Follow the shallow ellipsoid's surface instead of floating the iris above it.
     gaze.position.z=.013*(Math.sqrt(1-(u.gazeX/.059)**2)-1);
-    u.eyes[i].opening.scale.y=Math.max(.045,(1+face.eye-u.hurt*.22)*(1-blink*.96));
-    u.eyes[i].lid.position.y=.023-blink*.017;
+    u.eyes[i].opening.scale.y=Math.max(u.eyes[i].lids ? .006 : .045,(1+face.eye-u.hurt*.22)*(1-blink*(u.eyes[i].lids ? .999 : .96)));
+    if(u.eyes[i].lids)updateDonLids(u.eyes[i].lids,u.eyes[i].opening.scale.y);
+    else u.eyes[i].lid.position.y=.023-blink*.017;
     u.brows[i].position.y=.16+face.brow;
     u.brows[i].rotation.z=(i?1:-1)*(.085+.18*u.hurt+face.tilt);
     u.corners[i].position.y=-.132+face.corner;

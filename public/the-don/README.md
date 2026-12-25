@@ -518,5 +518,37 @@ Actual Chromium 158.0.8127.0 / Playwright software-WebGL sessions ran the full e
 
 Fresh before/after character-inspection screenshots were visually reviewed at desktop and touch sizes: the detached-looking high shoulder crowns now read as a joined jacket shoulder with a lower, sloping silhouette. Angular cloth joins remain and the face is still stylized. Reproduce with `node --test the-don-tests/*.test.mjs` and the documented loopback-only `browser_smoke.py` gate. Physical iPhone/Android, controller, GPU performance and full campaign playthrough are unexecuted. The narration manifest still contains zero installed recordings for 230 authored cues; audible narration and recording-driven lip-sync remain unverified. Next priority: facial surface/eyelid and brow continuity in close-up, plus approved original narration installation and playback testing. The arsenal worker's separate branch and all production systems are untouched; no merge or deployment.
 
+## Anatomically attached expressive eyelids — 2026-12-24
+
+At pinned development parent `a63021a4e7258fb3de70d25168c21c7aa1be60f3`, a fresh character-inspection render showed the eyes as separate protruding capsules. The original blink compressed the white/iris aperture but left the tinted ellipsoidal backing socket exposed at full closure. This was objectively reproduced with actual Three.js r170 mesh ray intersections, not inferred from the screenshot alone.
+
+The fictional Don now has two original indexed PBR skin ribbons per eye, each with 17 cross-section samples and three rows. The previously floating lid and exposed socket disc are replaced rather than layered over; each outer rim is buried into the existing head surface, and the upper/lower inner rims follow the existing expressive aperture through blinks and mood changes. The eyes are subtly oriented outward and seated deeper while retaining the existing iris/pupil carrier, bounded gaze, independent blink timing, face morphs and material palette. The Don closes to a 0.006 aperture at peak blink instead of 0.045. Equal-aperture frames avoid rebuilding geometry. The partner and civilian eye presentation is unchanged. The full Don rig remains at 59 meshes and now has 11,681 base mesh vertices (previously 12,361) and 19,364 indexed triangles (previously 20,516); this replaces 680 vertices and 1,152 triangles, not a measured FPS gain. No scan, texture, voice, historical quotation, simulation state, mission, narrative, camera or input change was introduced. The face remains a stylized original likeness.
+
+Objective native Three.js evidence from the committed test's frontal 0.005-head-local-unit sampling grid (640 samples per eye/pose; eye group and head surface included; not screen pixels):
+
+| Measurement across both eyes | Parent | Revised |
+|---|---:|---:|
+| Exposed tinted socket hits, neutral | 111 / 1,280 | 0 / 1,280 |
+| Exposed tinted socket hits, peak blink | 303 / 1,280 | 0 / 1,280 |
+| Visible sclera + iris + pupil hits, neutral | 279 / 1,280 | 284 / 1,280 |
+| Holes in sampled facial profile | 0 | 0 |
+| Attached outer-rim vertices tested, both Don roles and five poses | Not applicable | 680 / 680 |
+| Revised rim depth below the actual morphed skin | Not applicable | 0.008120–0.026205 head-local units |
+
+Native Node v24.24.0: **84/84** test groups passed (82 existing and two new; both added groups fail against the pinned parent). Tests measure actual ray hits, visible eye components when open, nearly closed eye surface, finite normals, stable mesh budget, and the outer rim's intersection with the real morphed head, through neutral, warm, concern, resolve and attention poses in both playable roles. Existing nine-episode continuity, recovery, character movement, dialogue, companion gaze and camera regression groups passed. All THE DON JavaScript syntax checks and Python harness compilation passed. All 47 existing isolated source/test files were blob-SHA verified against the pinned development parent before editing, along with the shared input source. Three.js came from the repository-pinned 0.170.0 package.
+
+Actual Chromium 158.0.8127.0 / Playwright software-WebGL browser smoke: **4/4** viewport/role sessions passed with zero page errors at desktop 1366×768 and emulated touch-mobile 390×844. Both roles exercised opening/briefing, keyboard or touch movement, manual dialogue/nod, pause/resume, wide view, character inspection, fictional humor/reflection, and chapter-two memory restored from seeded local storage. Character inspection screenshots were visually reviewed on desktop and mobile; the rim surfaces are more continuous, while the face as a whole is still stylized. The parent focused desktop inspection also passed before the change. Pose-specific peak blink evidence above is CPU geometry, not a captured recording or a hardware render benchmark.
+
+| Viewport | Role | Manual check-in heading error (rad) | Close/wide actor heights (px, player; companion) | Page errors |
+|---|---|---:|---|---:|
+| 1366×768 | alongside | 0.01605 | 190;214 / 42;43 | 0 |
+| 1366×768 | Don | 0.01605 | 190;215 / 42;44 | 0 |
+| 390×844 touch | alongside | 0.00304 | 159;176 / 43;46 | 0 |
+| 390×844 touch | Don | 0.00491 | 159;177 / 43;46 | 0 |
+
+Reproduce: `node --test the-don-tests/*.test.mjs`, then the loopback-only static-build `browser_smoke.py` gate detailed above. The browser-used shared resources were reconstructed in the local test fixture only.
+
+Main was inspected separately at `e5a13c023fbf4f873c850ac4c8468e40545ba8cf`; it contains older character assets and distinct arsenal/vehicle/garden systems. The development patch changes only the rig, its regression and this evidence. The existing audio draft PR #105 is a separate candidate, not integrated or independently playback-verified here. The isolated narration manifest still has zero installed recordings for 230 authored cues; no audible narration, generated voice or recording-driven lip-sync is claimed. Physical phones/controllers, hardware GPU performance, full nine-episode human playthrough and the production-level release gate remain unexecuted. Next priority: approved recording reconciliation with the audio candidate, real playback and audio-driven facial timing; then the remaining stylized brow/nose/cheek continuity. No merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
