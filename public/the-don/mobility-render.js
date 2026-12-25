@@ -1,7 +1,7 @@
 // Original low-poly fleet and fictional scenery; no maps or real aircraft systems.
 import * as T from '../casino-floor/three.module.js';
 import {supportStatus} from './mobility-core.js';
-import {createBluehavenTier} from './arsenal-models.js';
+import {createBluehavenTier,createRoadrunnerTier} from './arsenal-models.js';
 import {watchMobilityGraphics} from './mobility-graphics.js';
 import {createMobilityStation,updateMobilityStation} from './mobility-station.js';
 const mat=(color,roughness=.7,metalness=.2,emissive=0)=>new T.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:emissive?0.7:0});
@@ -16,6 +16,7 @@ const wing=(g,m,x,y,z,w,d,sign=1)=>{const pts=new T.Shape();pts.moveTo(0,0);pts.
 export function aircraft(c,detail='standard'){
  // The former locker concept is now used directly by all three display paths.
  if(c.id==='bluehaven')return createBluehavenTier(detail);
+ if(c.id==='roadrunner')return createRoadrunnerTier(detail);
  const detailed=detail==='detailed',reduced=detail==='reduced';
  const ellipsoid=(...args)=>{const [g,m,x,y,z,w,h,d]=args;
   const a=part(g,new T.SphereGeometry(1,detailed?24:reduced?8:12,detailed?14:reduced?5:8),m,x,y,z);a.scale.set(w,h,d);return a};

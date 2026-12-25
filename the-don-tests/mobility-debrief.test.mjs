@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {FLEET,createMobility,begin,stepMobility,useAux,toggleMobilityPause,mobilitySnapshot,mobilityDebrief} from '../public/the-don/mobility-core.js';
 import {recordMobility,readGarden} from '../public/the-don/garden-profile.js';
 
-test('each checkpoint is recorded once and matches actual scoring across all 540 craft/role/episode combinations',()=>{
+test('each checkpoint is recorded once and matches actual scoring across all 558 craft/role/episode combinations',()=>{
  for(const craft of FLEET)for(const role of ['ally','don'])for(let episode=1;episode<=9;episode++){
   const s=begin(createMobility(craft.id,role,episode)),relief=Boolean(s.support);
   for(let i=0;i<5;i++){

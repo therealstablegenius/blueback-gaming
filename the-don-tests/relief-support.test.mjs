@@ -4,8 +4,8 @@ import {FLEET,reliefInfo,supportStatus,createMobility,begin,useAux,stepMobility,
 import {readGarden,recordMobility,recordCourse,normalizeGarden} from '../public/the-don/garden-profile.js';
 const fleet=FLEET.filter(c=>reliefInfo(c.id));
 const steer=(n)=>Math.min(1,Math.max(-1,n/5));
-test('all 162 relief craft/episode/role combinations can clear five support checkpoints',()=>{
- assert.equal(fleet.length*9*2,162);
+test('all 180 relief craft/episode/role combinations can clear five support checkpoints',()=>{
+ assert.equal(fleet.length*9*2,180);
  for(const c of fleet)for(let episode=1;episode<=9;episode++)for(const role of ['don','ally']){
   const s=begin(createMobility(c.id,role,episode));
   for(let i=0;i<5000&&s.status==='playing';i++){

@@ -129,7 +129,7 @@ test('catalog is a one-to-one projection of all playable fleet IDs and preserves
  for(const ep of [0,10,null,NaN,2.5,'bad']){
   assert.equal(vehicleOperationHref('deepwatch','invalid',ep),'./mobility.html?vehicle=deepwatch&role=ally&episode=1');
  }
- assert.equal(ARSENAL.filter(item=>item.ready==='concept').length,13);
+ assert.equal(ARSENAL.filter(item=>item.ready==='concept').length,12);
 });
 
 test('shared utility readiness is read-only, agrees with blocked activation, and changes with mission context',()=>{

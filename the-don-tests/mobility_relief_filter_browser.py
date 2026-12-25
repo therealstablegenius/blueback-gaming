@@ -9,7 +9,7 @@ URL = BASE + '/mobility.html'
 EXPECTED = {
     'cairn':'Escort check-ins','bastion':'Supply deliveries','apricot':'Aid rendezvous',
     'stoneback':'Inspection relays','mosaic':'Survey reports','silt':'Rescue check-ins',
-    'puffer':'Water surveys','albatross':'Supply deliveries','bluehaven':'Offshore check-ins'
+    'puffer':'Water surveys','albatross':'Supply deliveries','bluehaven':'Offshore check-ins','roadrunner':'Environment reports'
 }
 INIT = """window.virtualPad={buttons:[]}; Object.defineProperty(navigator,'getGamepads',{value:()=>[{
 index:0,id:'Support course test pad',mapping:'standard',connected:true,axes:[0,0],
@@ -26,7 +26,7 @@ with sync_playwright() as p:
         page.wait_for_function("document.body.dataset.ready==='true' && document.getElementById('controller-status').textContent==='Controller ready'")
         initial=page.evaluate('JSON.stringify(localStorage)')
         panel=page.locator('#vehicle-inspection');trigger=page.locator('#inspect-vehicle');group=page.locator('[data-group=relief]')
-        assert page.locator('#fleet button').count()==30
+        assert page.locator('#fleet button').count()==31
         trigger.click();page.wait_for_function("document.getElementById('vehicle-inspection').dataset.modelId==='cairn'")
         page.evaluate("window.firstSupportCanvas=document.querySelector('#vehicle-preview-canvas canvas')")
         if viewport=='desktop':
@@ -35,7 +35,7 @@ with sync_playwright() as p:
             page.evaluate('virtualPad.buttons=[]')
         else: group.tap()
         assert group.get_attribute('aria-pressed')=='true'
-        assert page.locator('#fleet-count').inner_text()=='9 craft'
+        assert page.locator('#fleet-count').inner_text()=='10 craft'
         assert page.evaluate("window.firstSupportCanvas===document.querySelector('#vehicle-preview-canvas canvas')")
         actual=page.locator('#fleet button').evaluate_all("nodes=>Object.fromEntries(nodes.map(n=>[n.dataset.craft,n.querySelector('.fleet-support').textContent]))")
         assert actual==EXPECTED,(actual,EXPECTED)
@@ -52,7 +52,7 @@ with sync_playwright() as p:
         snap=page.evaluate('TheDonMobility.snapshot()')
         assert (snap['id'],snap['episode'],snap['role'])==('silt',9,role)
         assert page.locator('#vehicle-preview-canvas canvas').count()==0
-        page.locator('#reset').click();assert page.locator('#fleet button').count()==9
+        page.locator('#reset').click();assert page.locator('#fleet button').count()==10
         assert page.locator('#scene canvas').count()==0 and group.get_attribute('aria-pressed')=='true'
         assert page.evaluate('JSON.stringify(localStorage)')==initial
         # An embedded cave session is a separate document and never exposes support or other fleet categories.

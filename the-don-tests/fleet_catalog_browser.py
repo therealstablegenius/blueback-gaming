@@ -3,12 +3,13 @@ import json, os
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 URL=os.getenv('THE_DON_BASE_URL','http://127.0.0.1:8784/the-don/index.html')+'?quality=low'
-FLEET=set('zephyr aster solstice wren orchid cloudline kite petal spark veil humming arc mistral lark comet lumen drift tideglide dustkart shieldkart deepwatch cairn bastion apricot stoneback mosaic silt puffer albatross bluehaven'.split())
+FLEET=set('zephyr aster solstice wren orchid cloudline kite petal spark veil humming arc mistral lark comet lumen drift tideglide dustkart shieldkart deepwatch cairn bastion apricot stoneback mosaic silt puffer albatross bluehaven roadrunner'.split())
 CASES=[
  ('desktop','don',9,'shieldkart'),('mobile','ally',7,'deepwatch'),
  ('desktop','don',5,'aster'),('mobile','ally',4,'spark'),
  ('desktop','ally',3,'cairn'),('mobile','don',2,'tideglide'),
- ('desktop','don',1,'bluehaven'),('mobile','ally',9,'bluehaven')
+ ('desktop','don',1,'bluehaven'),('mobile','ally',9,'bluehaven'),
+ ('desktop','don',1,'roadrunner'),('mobile','ally',9,'roadrunner')
 ]
 def open_browser(p):
  return p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_EXECUTABLE']} if 'CHROMIUM_EXECUTABLE' in os.environ else {}),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
@@ -19,7 +20,7 @@ def choose(page,role,episode):
  page.locator('#episode-grid button').nth(episode-1).click()
  page.locator('#equipment-toggle').click()
  page.locator('#equipment-filter').select_option('vehicle')
- assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==30
+ assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==31
 with sync_playwright() as p:
  for label,role in [('desktop','don'),('mobile','ally')]:
   if os.getenv('THE_DON_CATALOG_CASE') not in (None,label):continue
@@ -29,9 +30,9 @@ with sync_playwright() as p:
   for ep in range(1,10):
    choose(page,role,ep)
    links=page.locator('#equipment-catalog [data-vehicle]').evaluate_all("(nodes)=>nodes.map(n=>({id:n.dataset.vehicle,url:n.getAttribute('href')}))")
-   assert {l['id'] for l in links}==FLEET and len(links)==30
+   assert {l['id'] for l in links}==FLEET and len(links)==31
    assert all(l['url']==f"./mobility.html?vehicle={l['id']}&role={role}&episode={ep}" for l in links)
-   for value,count in [('utility',13),('baseline',2),('concept',13),('all',58)]:
+   for value,count in [('utility',13),('baseline',2),('concept',12),('all',58)]:
     page.locator('#equipment-filter').select_option(value)
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==count
    assert page.locator('#equipment-catalog [data-preview]').count()==58
@@ -48,7 +49,7 @@ with sync_playwright() as p:
    page.locator('#brief-back').click()
    print(f'{label} chapter {ep}: links and filters verified',flush=True)
   assert not errors,errors
-  print(json.dumps({'viewport':label,'role':role,'chapters':9,'links':270,'filters':True,'errors':errors}),flush=True)
+  print(json.dumps({'viewport':label,'role':role,'chapters':9,'links':279,'filters':True,'errors':errors}),flush=True)
   browser.close()
  for label,role,ep,craft in CASES:
   if os.getenv('THE_DON_CATALOG_CASE') not in (None,craft):continue

@@ -327,3 +327,7 @@ The 58 original entries now comprise 29 playable vehicle operations, **13 select
 ### 2026-12-25 — Bluehaven promoted to vehicle operation
 
 Bluehaven Offshore Support is no longer inspection-only. The original naval relief design is reused in the playable fleet with PBR/LOD art, bridge/chase views and fictional support checkpoint interactions. Catalog total remains **58** (30 playable vehicle operations, 13 selectable utilities, two standard issue, 13 inspection-only prototypes across 12 domains); all 58 remain inspectable. No additional utility or campaign content changes. See the Bluehaven section of `MOBILITY.md` for exact source, test, geometry, browser-blocker and branch-integration evidence.
+
+### 2026-12-25 — Roadrunner promoted to environmental observation operation
+
+The existing Roadrunner catalog entry is now the playable Roadrunner Survey Rover, not an additional catalog item. It retains the original art identity in the shared fleet/locker geometry with two animation-ready tiers. The existing abstract support-course mechanics provide optional Environment reports, with no real surveillance tools or locations. Catalog total stays **58**: **31 playable vehicle operations, 13 selectable utilities, two standard issue, 12 inspection-only prototypes**; each remains inspectable across 12 domains. Both roles/all nine episodes are preserved. See the Roadrunner checkpoint in `MOBILITY.md` for verified model budgets, 131 passing scoped native tests, browser executable blocker and integration risk. No release/deployment authorization inferred.

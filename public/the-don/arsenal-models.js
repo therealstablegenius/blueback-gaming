@@ -426,19 +426,29 @@ function vehicle(id,high,m){
    b(g,glass,.48,.22,.82,0,.84,.6);for(const x of [-.38,.38])b(g,shell,.13,.64,.7,x,1.02,-1.2,0,0,x*.3);
    b(g,light,.45,.075,.1,0,.5,-1.95);if(high){b(g,dark,.16,.05,1.5,0,.26,.43);for(const x of [-1.5,1.5])b(g,light,.14,.06,.1,x,.71,-.65)}
  }else if(id==='roadrunner'){
-   // Fictional open observation rover with a deliberately stylized frame.
-   b(g,dark,1.55,.25,2.5,0,.52);
-   shape(g,shell,[[-.68,-1.18],[.68,-1.18],[.58,.82],[.35,1.28],[-.35,1.28],[-.58,.82]],.36,0,.73);
-   b(g,glass,.91,.32,.1,0,1.22,.35,Math.PI*.12);
-   b(g,dark,.76,.45,.56,0,1.0,-.2);
-   for(const x of [-.62,.62])b(g,edge,.09,.78,.09,x,1.25,-.44,0,0,-x*.2);
-   b(g,edge,1.36,.09,.1,0,1.66,-.44);
+   // Preserve the original sand/green open observation rover identity.
+   // -Z is the game-facing direction. All details are decorative game art;
+   // neither the chassis nor the marker models real reconnaissance equipment.
+   b(g,dark,1.55,.25,2.5,0,.52).name='roadrunner-chassis';
+   shape(g,shell,[[-.68,1.18],[.68,1.18],[.58,-.82],[.35,-1.28],[-.35,-1.28],[-.58,-.82]],.36,0,.73).name='roadrunner-hull';
+   b(g,glass,.91,.32,.1,0,1.22,-.35,-Math.PI*.12).name='roadrunner-forward-glass';
+   b(g,dark,.76,.45,.56,0,1.0,.2).name='roadrunner-seat';
+   for(const x of [-.62,.62])b(g,edge,.09,.78,.09,x,1.25,.44,0,0,x*.2).name='roadrunner-rollbar-support';
+   b(g,edge,1.36,.09,.1,0,1.66,.44).name='roadrunner-rollbar';
+   g.userData.wheels=[];g.userData.spin=[];g.userData.survey=[];
    for(const x of [-.82,.82])for(const z of [-.77,.77]){
-     c(g,dark,.39,.39,.28,n,x,.39,z,0,0,Math.PI/2);
-     if(high)c(g,edge,.19,.19,.30,n,x,.39,z,0,0,Math.PI/2);
+     const wheel=new T.Group();wheel.name='roadrunner-wheel';wheel.position.set(x,.39,z);g.add(wheel);
+     c(wheel,dark,.39,.39,.28,high?18:5,0,0,0,0,0,Math.PI/2);
+     if(high)c(wheel,edge,.19,.19,.30,18,0,0,0,0,0,Math.PI/2);
+     if(high)b(wheel,light,.035,.27,.068,Math.sign(x)*.16,.12,0).name='roadrunner-wheel-accent';
+     else mesh(wheel,new T.PlaneGeometry(.068,.27),light,Math.sign(x)*.15,.12,0,0,Math.sign(x)*Math.PI/2).name='roadrunner-wheel-accent';
+     g.userData.wheels.push(wheel);
    }
-   b(g,light,.66,.07,.075,0,.91,1.18);
-   if(high){b(g,edge,1.12,.08,.1,0,.61,-1.27);b(g,shell,.61,.12,.44,0,1.42,-.81);}
+   b(g,light,.66,.07,.075,0,.91,-1.18).name='roadrunner-front-marker';
+   if(high){b(g,edge,1.12,.08,.1,0,.61,1.27);b(g,shell,.61,.12,.44,0,1.42,.81);}
+   const marker=new T.Group();marker.name='roadrunner-survey-emblem';marker.position.set(0,1.74,.47);g.add(marker);
+   mesh(marker,new T.OctahedronGeometry(.18,0),light,0,.07,0,0,0,Math.PI/12);
+   g.userData.survey.push(marker);
  }else if(id==='tideway'){
    // Fictional amphibious transport concept, inspect-only (not a simulator).
    shape(g,dark,[[0,-1.9],[.95,-1.48],[1.04,.9],[.68,1.72],[-.68,1.72],[-1.04,.9],[-.95,-1.48]],.5,0,.46);
@@ -511,6 +521,7 @@ function assetMaterials(id){
 }
 // Build one actual tier; the mobility renderer owns its resources and clock.
 // No duplicate geometry registry or extra LOD/context is allocated.
+export function createRoadrunnerTier(detail){return vehicle('roadrunner',detail!=='reduced',assetMaterials('roadrunner'));}
 export function createBluehavenTier(detail){
  const g=vehicle('bluehaven',detail!=='reduced',assetMaterials('bluehaven'));
  g.userData.spin=[];g.userData.wheels=[];g.userData.survey=[g.userData.havenFlag];
@@ -530,6 +541,8 @@ export function animateAsset(model,time){
    if(level.userData.aegisOrbit)level.userData.aegisOrbit.rotation.y=time*.85;
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
    if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
+   if(level.userData.wheels)for(const wheel of level.userData.wheels)wheel.rotation.x=-time*2.2;
+   if(level.userData.survey&&model.userData.id==='roadrunner')for(const marker of level.userData.survey)marker.rotation.y=Math.sin(time*1.4)*.55;
    if(level.userData.havenFlag)level.userData.havenFlag.rotation.y=time*1.1;
    if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
    if(level.userData.echoOrbit)level.userData.echoOrbit.rotation.y=time*1.25;

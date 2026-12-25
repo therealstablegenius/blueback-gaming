@@ -46,7 +46,7 @@ with sync_playwright() as p:
         press('#vehicle-preview-close');assert page.locator('#vehicle-preview-canvas canvas').count()==0
         press('#categories button[data-group=relief]')
         assert page.locator('#categories button[data-group=relief]').get_attribute('aria-pressed')=='true'
-        assert page.locator('#fleet-count').inner_text()=='9 craft'
+        assert page.locator('#fleet-count').inner_text()=='10 craft'
         strip=page.locator('#categories').evaluate("e=>({client:e.clientWidth,scroll:e.scrollWidth,left:e.scrollLeft})")
         if width<=390: assert strip['scroll']>strip['client'] and strip['left']>0,strip
         press('#fleet button[data-craft=silt]')

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {FLEET,createMobility,begin,stepMobility,useAux,auxiliaryName,reliefInfo} from '../public/the-don/mobility-core.js';
 import {ARSENAL,UTILITY} from '../public/the-don/arsenal.js';
 import {createVehicleLOD,animateVehicleLOD,setVehicleLOD} from '../public/the-don/mobility-render.js';
-const ids=['cairn','bastion','apricot','stoneback','mosaic','silt','puffer','albatross','bluehaven'];
+const ids=['cairn','bastion','apricot','stoneback','mosaic','silt','puffer','albatross','bluehaven','roadrunner'];
 test('relief fleet work roles and catalog readiness agree; all 9 campaign cave sectors remain unchanged',()=>{
  assert.equal(ARSENAL.filter(a=>a.ready==='vehicle').length,FLEET.length);
  assert.equal(UTILITY.length,13);

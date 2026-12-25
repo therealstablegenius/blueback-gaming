@@ -39,7 +39,7 @@ test('all selectable utility previews retain the prior asset model and all conce
   preview.pose(.5,false);assert.equal(preview.root.levels[0].object.visible,true);
   preview.dispose();preview.dispose();
  }
- const support=['veil-vest','dune-mask','medsling','float','storybox','shelter','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater'];
+ const support=['veil-vest','dune-mask','medsling','float','storybox','shelter','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','tideway','breakwater'];
  for(const a of ARSENAL.filter(x=>x.ready==='concept'||x.ready==='baseline')){
   const preview=createDisplayModel(a.id);
   if(support.includes(a.id)||['lumen-pulse','aegis-field'].includes(a.id)){
