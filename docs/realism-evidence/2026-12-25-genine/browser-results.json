@@ -1,0 +1,654 @@
+{
+  "desktop": {
+    "before": {
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "viewport": [
+        960,
+        640
+      ],
+      "camera": {
+        "position": [
+          0.002766462184461957,
+          3.94,
+          13.799999403543945
+        ],
+        "quaternion": [
+          1.4224969681330198e-05,
+          0.9978210692932121,
+          0.06597777800246414,
+          -0.0002151326535664524
+        ]
+      },
+      "route": "Prospect Ave",
+      "distance": 24,
+      "props": 6,
+      "drawFinishMs": [
+        285,
+        269.8999999910593,
+        349.40000000596046
+      ],
+      "materials": [
+        {
+          "roughness": 0.92,
+          "metalness": 0.05,
+          "ao": false,
+          "rough": false,
+          "metal": false,
+          "shared": false,
+          "colorSpace": null,
+          "channel": null,
+          "repeat": null,
+          "image": null
+        },
+        {
+          "roughness": 0.85,
+          "metalness": 0.05,
+          "ao": false,
+          "rough": false,
+          "metal": false,
+          "shared": false,
+          "colorSpace": null,
+          "channel": null,
+          "repeat": null,
+          "image": null
+        },
+        {
+          "roughness": 0.92,
+          "metalness": 0.05,
+          "ao": false,
+          "rough": false,
+          "metal": false,
+          "shared": false,
+          "colorSpace": null,
+          "channel": null,
+          "repeat": null,
+          "image": null
+        }
+      ],
+      "geometry": [
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            -5.75,
+            0.009999999776482582,
+            -22,
+            5.75,
+            0.009999999776482582,
+            -22
+          ],
+          "last": [
+            -5.672011375427246,
+            0.009999999776482582,
+            482.0045166015625,
+            5.827984809875488,
+            0.009999999776482582,
+            481.9951171875
+          ],
+          "uv": 254,
+          "normalY": 1
+        },
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            -7.25,
+            0.09000000357627869,
+            -22,
+            -5.75,
+            0.09000000357627869,
+            -22
+          ],
+          "last": [
+            -7.172010898590088,
+            0.09000000357627869,
+            482.0057373046875,
+            -5.672011375427246,
+            0.09000000357627869,
+            482.0045166015625
+          ],
+          "uv": 254,
+          "normalY": 1
+        },
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            5.75,
+            0.09000000357627869,
+            -22,
+            7.25,
+            0.09000000357627869,
+            -22
+          ],
+          "last": [
+            5.827984809875488,
+            0.09000000357627869,
+            481.9951171875,
+            7.32798433303833,
+            0.09000000357627869,
+            481.993896484375
+          ],
+          "uv": 254,
+          "normalY": 1
+        }
+      ],
+      "render": {
+        "calls": 632,
+        "triangles": 76660,
+        "textures": 11
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "errors": []
+    },
+    "after": {
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "viewport": [
+        960,
+        640
+      ],
+      "camera": {
+        "position": [
+          0.002766462184461957,
+          3.94,
+          13.799999403543945
+        ],
+        "quaternion": [
+          1.4224969681330198e-05,
+          0.9978210692932121,
+          0.06597777800246414,
+          -0.0002151326535664524
+        ]
+      },
+      "route": "Prospect Ave",
+      "distance": 24,
+      "props": 6,
+      "drawFinishMs": [
+        289.30000001192093,
+        162.29999999701977,
+        134.20000000298023
+      ],
+      "materials": [
+        {
+          "roughness": 1,
+          "metalness": 1,
+          "ao": true,
+          "rough": true,
+          "metal": true,
+          "shared": true,
+          "colorSpace": "",
+          "channel": 0,
+          "repeat": [
+            3,
+            1
+          ],
+          "image": [
+            512,
+            512
+          ]
+        },
+        {
+          "roughness": 1,
+          "metalness": 1,
+          "ao": true,
+          "rough": true,
+          "metal": true,
+          "shared": true,
+          "colorSpace": "",
+          "channel": 0,
+          "repeat": [
+            2,
+            2
+          ],
+          "image": [
+            512,
+            512
+          ]
+        },
+        {
+          "roughness": 1,
+          "metalness": 1,
+          "ao": true,
+          "rough": true,
+          "metal": true,
+          "shared": true,
+          "colorSpace": "",
+          "channel": 0,
+          "repeat": [
+            1,
+            1
+          ],
+          "image": [
+            512,
+            512
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            -5.75,
+            0.009999999776482582,
+            -22,
+            5.75,
+            0.009999999776482582,
+            -22
+          ],
+          "last": [
+            -5.672011375427246,
+            0.009999999776482582,
+            482.0045166015625,
+            5.827984809875488,
+            0.009999999776482582,
+            481.9951171875
+          ],
+          "uv": 254,
+          "normalY": 1
+        },
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            -7.25,
+            0.09000000357627869,
+            -22,
+            -5.75,
+            0.09000000357627869,
+            -22
+          ],
+          "last": [
+            -7.172010898590088,
+            0.09000000357627869,
+            482.0057373046875,
+            -5.672011375427246,
+            0.09000000357627869,
+            482.0045166015625
+          ],
+          "uv": 254,
+          "normalY": 1
+        },
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            5.75,
+            0.09000000357627869,
+            -22,
+            7.25,
+            0.09000000357627869,
+            -22
+          ],
+          "last": [
+            5.827984809875488,
+            0.09000000357627869,
+            481.9951171875,
+            7.32798433303833,
+            0.09000000357627869,
+            481.993896484375
+          ],
+          "uv": 254,
+          "normalY": 1
+        }
+      ],
+      "render": {
+        "calls": 632,
+        "triangles": 76660,
+        "textures": 14
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "errors": []
+    },
+    "smoke": {
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "warning": true,
+      "sceneToDrive": true,
+      "steeringGpsChanged": true,
+      "brakePressedReleased": true,
+      "pauseResume": true,
+      "showroom": true,
+      "archive": true,
+      "soundRemainedOff": true,
+      "errors": []
+    }
+  },
+  "touch": {
+    "before": {
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "viewport": [
+        565,
+        1223
+      ],
+      "camera": {
+        "position": [
+          0.0008691608329050027,
+          5.15,
+          9.399999812606739
+        ],
+        "quaternion": [
+          8.890228471104263e-06,
+          0.9991494788434485,
+          0.041234359973894394,
+          -0.00021541906190193467
+        ]
+      },
+      "route": "Prospect Ave",
+      "distance": 24,
+      "props": 6,
+      "drawFinishMs": [
+        129.3999999910593,
+        119.09999999403954,
+        121.30000001192093
+      ],
+      "materials": [
+        {
+          "roughness": 0.92,
+          "metalness": 0.05,
+          "ao": false,
+          "rough": false,
+          "metal": false,
+          "shared": false,
+          "colorSpace": null,
+          "channel": null,
+          "repeat": null,
+          "image": null
+        },
+        {
+          "roughness": 0.85,
+          "metalness": 0.05,
+          "ao": false,
+          "rough": false,
+          "metal": false,
+          "shared": false,
+          "colorSpace": null,
+          "channel": null,
+          "repeat": null,
+          "image": null
+        },
+        {
+          "roughness": 0.92,
+          "metalness": 0.05,
+          "ao": false,
+          "rough": false,
+          "metal": false,
+          "shared": false,
+          "colorSpace": null,
+          "channel": null,
+          "repeat": null,
+          "image": null
+        }
+      ],
+      "geometry": [
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            -5.75,
+            0.009999999776482582,
+            -22,
+            5.75,
+            0.009999999776482582,
+            -22
+          ],
+          "last": [
+            -5.672011375427246,
+            0.009999999776482582,
+            482.0045166015625,
+            5.827984809875488,
+            0.009999999776482582,
+            481.9951171875
+          ],
+          "uv": 254,
+          "normalY": 1
+        },
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            -7.25,
+            0.09000000357627869,
+            -22,
+            -5.75,
+            0.09000000357627869,
+            -22
+          ],
+          "last": [
+            -7.172010898590088,
+            0.09000000357627869,
+            482.0057373046875,
+            -5.672011375427246,
+            0.09000000357627869,
+            482.0045166015625
+          ],
+          "uv": 254,
+          "normalY": 1
+        },
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            5.75,
+            0.09000000357627869,
+            -22,
+            7.25,
+            0.09000000357627869,
+            -22
+          ],
+          "last": [
+            5.827984809875488,
+            0.09000000357627869,
+            481.9951171875,
+            7.32798433303833,
+            0.09000000357627869,
+            481.993896484375
+          ],
+          "uv": 254,
+          "normalY": 1
+        }
+      ],
+      "render": {
+        "calls": 580,
+        "triangles": 75888,
+        "textures": 11
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "errors": []
+    },
+    "after": {
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "viewport": [
+        565,
+        1223
+      ],
+      "camera": {
+        "position": [
+          0.0008691608329050027,
+          5.15,
+          9.399999812606739
+        ],
+        "quaternion": [
+          8.890228471104263e-06,
+          0.9991494788434485,
+          0.041234359973894394,
+          -0.00021541906190193467
+        ]
+      },
+      "route": "Prospect Ave",
+      "distance": 24,
+      "props": 6,
+      "drawFinishMs": [
+        250.5,
+        135.1000000089407,
+        134.5
+      ],
+      "materials": [
+        {
+          "roughness": 1,
+          "metalness": 0,
+          "ao": false,
+          "rough": true,
+          "metal": false,
+          "shared": false,
+          "colorSpace": "",
+          "channel": 0,
+          "repeat": [
+            3,
+            1
+          ],
+          "image": [
+            512,
+            512
+          ]
+        },
+        {
+          "roughness": 1,
+          "metalness": 0,
+          "ao": false,
+          "rough": true,
+          "metal": false,
+          "shared": false,
+          "colorSpace": "",
+          "channel": 0,
+          "repeat": [
+            2,
+            2
+          ],
+          "image": [
+            512,
+            512
+          ]
+        },
+        {
+          "roughness": 1,
+          "metalness": 0,
+          "ao": false,
+          "rough": true,
+          "metal": false,
+          "shared": false,
+          "colorSpace": "",
+          "channel": 0,
+          "repeat": [
+            1,
+            1
+          ],
+          "image": [
+            512,
+            512
+          ]
+        }
+      ],
+      "geometry": [
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            -5.75,
+            0.009999999776482582,
+            -22,
+            5.75,
+            0.009999999776482582,
+            -22
+          ],
+          "last": [
+            -5.672011375427246,
+            0.009999999776482582,
+            482.0045166015625,
+            5.827984809875488,
+            0.009999999776482582,
+            481.9951171875
+          ],
+          "uv": 254,
+          "normalY": 1
+        },
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            -7.25,
+            0.09000000357627869,
+            -22,
+            -5.75,
+            0.09000000357627869,
+            -22
+          ],
+          "last": [
+            -7.172010898590088,
+            0.09000000357627869,
+            482.0057373046875,
+            -5.672011375427246,
+            0.09000000357627869,
+            482.0045166015625
+          ],
+          "uv": 254,
+          "normalY": 1
+        },
+        {
+          "count": 254,
+          "index": 756,
+          "first": [
+            5.75,
+            0.09000000357627869,
+            -22,
+            7.25,
+            0.09000000357627869,
+            -22
+          ],
+          "last": [
+            5.827984809875488,
+            0.09000000357627869,
+            481.9951171875,
+            7.32798433303833,
+            0.09000000357627869,
+            481.993896484375
+          ],
+          "uv": 254,
+          "normalY": 1
+        }
+      ],
+      "render": {
+        "calls": 580,
+        "triangles": 75888,
+        "textures": 14
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "errors": []
+    },
+    "smoke": {
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "warning": true,
+      "sceneToDrive": true,
+      "steeringGpsChanged": true,
+      "brakePressedReleased": true,
+      "pauseResume": true,
+      "showroom": true,
+      "archive": true,
+      "soundRemainedOff": true,
+      "errors": []
+    }
+  },
+  "missingORM": {
+    "status": "3D \u00b7 Blueback PBR 0/3",
+    "warning": true,
+    "sceneToDrive": true,
+    "steeringGpsChanged": true,
+    "brakePressedReleased": true,
+    "pauseResume": true,
+    "showroom": true,
+    "archive": true,
+    "soundRemainedOff": true,
+    "errors": []
+  },
+  "canvasFallback": {
+    "status": "Accessible road view",
+    "warning": true,
+    "sceneToDrive": true,
+    "steeringGpsChanged": true,
+    "brakePressedReleased": true,
+    "pauseResume": true,
+    "showroom": false,
+    "archive": true,
+    "soundRemainedOff": true,
+    "errors": []
+  }
+}

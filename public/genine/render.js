@@ -2,6 +2,7 @@ import { createStage } from './stage.js';
 import { drawFlatStage } from './stage-flat.js';
 import { buildImpala } from './impala.js';
 import { LANES, clamp } from './core.js';
+import { loadRoadMaterials } from './road-materials.js';
 const PAL={city:['#080e19','#293646',0x6a85b7],industrial:['#1b141a','#483139',0xff985d],rural:['#111d24','#233827',0xc0d6b1],void:['#161123','#342140',0xb982ff],storm:['#101d25','#1f353d',0x8fc8d1],dawn:['#553c45','#a78979',0xffc48c]};
 const assetRoot='/casino-floor/kc3d/';
 
@@ -104,7 +105,7 @@ export async function createView(canvas,onStatus){
  const asphalt=mat(0x30343b,.92),brick=mat(0x3d3238,.85),sidewalk=mat(0x55565a,.92);
  const dirt=mat(0x232b24,.99),mark=mat(0xd2bc83,.86),windowMat=basic(0x4d535a),warmWindow=basic(0x9e7b44),chrome=mat(0xd3d4d6,.23,.92),red=basic(0xff452e),amber=basic(0xffb852);
  const beam=new T.SpotLight(0xffe6c2,130,75,.43,.43,1.9);scene.add(beam,beam.target);
- let pbrCount=0, motor=null, run=null,clueMeshes=new Map(),props=[],loadGeneration=0,lost=false;
+ let pbrRevision=0, motor=null, run=null,clueMeshes=new Map(),props=[],loadGeneration=0,lost=false;
  function mesh(g,m,x,y,z,w=1,h=1,d=1,parent=root){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(w,h,d);parent.add(o);return o;}
  const box=(m,x,y,z,w,h,d,p=root)=>mesh(boxGeo,m,x,y,z,w,h,d,p);
  const impala=buildImpala(T),car=impala.car;scene.add(car);
@@ -132,10 +133,9 @@ export async function createView(canvas,onStatus){
  const trunk=mat(0x201a19),leaf=mat(0x18272a,.95),crown=new T.IcosahedronGeometry(1,1);
  let echo=null;
  const loader=new T.TextureLoader();
- for(const [m,name,repeat] of [[asphalt,'wet_asphalt',[3,1]],[brick,'dark_brick',[2,2]],[sidewalk,'sidewalk',[1,1]]]){
-  loader.load(assetRoot+name+'_basecolor.webp',t=>{t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...repeat);m.map=t;m.color.set(0xd3d3d3);m.needsUpdate=true;pbrCount++;onStatus('3D · Blueback PBR '+pbrCount+'/3');},undefined,()=>{});
-  loader.load(assetRoot+name+'_normal.webp',t=>{t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(...repeat);m.normalMap=t;m.normalScale.set(.45,.45);m.needsUpdate=true;},undefined,()=>{});
- }
+ loadRoadMaterials(T,loader,assetRoot,[[asphalt,'wet_asphalt',[3,1]],[brick,'dark_brick',[2,2]],[sidewalk,'sidewalk',[1,1]]],({complete,revision})=>{
+  pbrRevision=revision;onStatus('3D · Blueback PBR '+complete+'/3');
+ },{lowCost:matchMedia('(pointer: coarse)').matches});
  // All vehicle code stays in the shared game build. Optional assets never block progress.
  import('/casino-floor/motor-pool.js').then(m=>{motor=m;m.dusk(1);if(run)parkCars();}).catch(()=>{});
  function parkCars(){if(!motor||!run)return;const generation=loadGeneration;if(props.some(x=>x.userData.genineTraffic))return;
@@ -198,7 +198,7 @@ export async function createView(canvas,onStatus){
   if(run!==r)reset(r);
   if(canvas.clientWidth!==prevWidth||canvas.clientHeight!==prevHeight){prevWidth=canvas.clientWidth;prevHeight=canvas.clientHeight;size();}
   if(beat){previousStill=null;stage.draw(r,beat);return;}
-  const still=r.phase==='drive'?null:[r.chapter.id,r.route.key,r.phase,r.reduced,r.inspectAngle,prevWidth,prevHeight,pbrCount,props.length,r.z].join('|');
+  const still=r.phase==='drive'?null:[r.chapter.id,r.route.key,r.phase,r.reduced,r.inspectAngle,prevWidth,prevHeight,pbrRevision,props.length,r.z].join('|');
   if(still&&previousStill===still)return;
   previousStill=still;
   impala.update(r);
