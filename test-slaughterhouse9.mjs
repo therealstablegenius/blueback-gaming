@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync} from 'node:fs';
+import {registerHooks} from 'node:module';
+import * as T from 'three';
 import {sh9Release,actWindow} from './src/sh9-release.ts';
 import {siteRedirect} from './src/site-assets.ts';
 import {episodes} from './public/slaughterhouse9/radio.js';
@@ -87,4 +89,88 @@ test('Two character packs are distinct. Wildlife uses the single current edition
  assert.equal(wild.rows.length,3000);
  assert.equal(new Set(wild.types.map(t=>t.archetype_id)).size,12);
  for(const row of wild.rows)assert.ok(wild.types[row[0]]&&row.every(Number.isFinite));
+});
+
+// The browser serves the pinned Three module at this absolute URL. Node
+// resolves the same r170 development dependency for real mesh/pose tests.
+async function caveModules(){
+ const hook=registerHooks({resolve(specifier,context,next){return next(specifier==='/casino-floor/three.module.js'?'three':specifier,context)}});
+ try{return {kit:await import('./public/slaughterhouse9/cave-kit.js'),act:(await import('./public/slaughterhouse9/act-2.js')).default}}finally{hook.deregister()}
+}
+const point=new T.Vector3();
+function soleBottom(host){
+ let min=Infinity;
+ host.traverse(mesh=>{
+  if(!mesh.isMesh)return;
+  const vertices=mesh.geometry.getAttribute('position');
+  for(let i=0;i<vertices.count;i++){
+   point.fromBufferAttribute(vertices,i).applyMatrix4(mesh.matrixWorld);min=Math.min(min,point.y);
+  }
+ });
+ return min;
+}
+test('Ram Gate: 4 articulated legs support the scaled ram, and planted soles stay in world space',async()=>{
+ const {kit}=await caveModules(),k=kit.cavern(2),ram=kit.animal(k);
+ const scale=1.3,duty=.56,period=.94;
+ ram.root.scale.setScalar(scale);
+ try{
+  const legs=ram.root.children.filter(o=>o.name.startsWith('ram-leg-'));
+  assert.equal(legs.length,4);
+  const feet=legs.map(leg=>leg.getObjectByName('ram-hoof'));
+  assert.ok(feet.every(f=>f&&f.parent!==ram.root));
+  let drawMeshes=0;legs.forEach(leg=>leg.traverse(o=>{if(o.isMesh)drawMeshes++}));
+  assert.equal(drawMeshes,12); // 3 batched meshes per leg; no per-toe draws.
+  let samples=0,contacts=0,compared=0,maxDrift=0,maxLift=0;
+  for(let turn=0;turn<10;turn++){
+   const prior=Array(4).fill(null);
+   for(let i=0;i<=120;i++){
+    const d=7.43*i/120;
+    ram.root.position.set((turn%3-1)*3,0,-7.5+d);ram.poseCharge(d);k.scene.updateMatrixWorld(true);
+    let grounded=0;
+    for(let n=0;n<feet.length;n++){
+     const foot=feet[n],leg=legs[n],sole=soleBottom(foot);
+     const phase=(d/scale/period+(leg.position.x*leg.position.z>0?0:.5))%1;
+     const contact=phase<=duty;
+     assert.ok(sole>=-1e-6,'hoof above floor');maxLift=Math.max(maxLift,sole);
+     if(contact){
+      assert.ok(Math.abs(sole)<1e-6,'planted sole meets floor');grounded++;contacts++;
+      const now=foot.getWorldPosition(new T.Vector3());
+      if(prior[n]&&phase>=prior[n].phase){
+       const drift=now.distanceTo(prior[n].now);maxDrift=Math.max(maxDrift,drift);compared++;
+       assert.ok(drift<1e-6,'no foot sliding during continuous stance');
+      }
+      prior[n]={phase,now};
+     }else prior[n]=null;
+     assert.ok(soleBottom(leg)>=-1e-6,'no shin or leg penetrates the floor');
+    }
+    assert.ok(grounded>=2,'diagonal support throughout charge');samples++;
+   }
+  }
+  assert.equal(samples,1210);assert.ok(contacts>2400&&compared>1900);
+  assert.ok(maxLift>.20&&maxLift<.24,'visible swing clearance');
+  console.log(`Ram metric: ${samples} poses, ${contacts} planted hooves, ${compared} stance intervals, max slip ${maxDrift.toExponential(2)} m`);
+ }finally{k.dispose()}
+});
+test('Ram Gate: actual scene completes eight braces or loses after three breaches; tiger pose path remains available',async()=>{
+ const {kit,act}=await caveModules();
+ const k=kit.cavern(3),tiger=kit.animal(k,true);
+ try{
+  const legs=tiger.root.children.filter(g=>g.isGroup&&Math.abs(g.position.x)>.2);
+  assert.equal(legs.length,4);tiger.pose(.8);
+  legs.forEach((leg,i)=>assert.equal(leg.rotation.x,Math.sin(.8+(i===0||i===3?0:Math.PI))*.59));
+ }finally{k.dispose()}
+ for(const succeed of [true,false]){
+  let draws=0;
+  const renderer={render(scene,camera){draws++;const leg=scene.getObjectByName('ram-leg--1--1');assert.ok(leg&&camera.isPerspectiveCamera);}};
+  const game=act.create(renderer),targets=[1,0,2,2,1,2,0,1];
+  try{
+   for(let i=0;i<5000&&!game.status().result;i++){
+    const state=game.status(),target=targets[Math.min(7,Math.round(state.progress*8))];
+    game.step(1/120,succeed?{pressLeft:target<state.lane,pressRight:target>state.lane,action:true}:{});
+    if(i%24===0)game.draw(i%48===0?16/9:9/16,0);
+   }
+   assert.equal(game.status().result,succeed?'won':'lost');
+   assert.equal(game.status().metric,succeed?'8 / 8':'0 / 8');assert.ok(draws>20);
+  }finally{game.dispose()}
+ }
 });

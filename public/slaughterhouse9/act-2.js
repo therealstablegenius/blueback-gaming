@@ -66,8 +66,9 @@ export default {
         g.bar.visible=held;
       });
       goat.root.visible=elapsed>=0;
-      goat.root.position.set((gate()-1)*3,0,-7.5+7.43*charge());
-      goat.pose(time*14);
+      const travelled=7.43*charge();
+      goat.root.position.set((gate()-1)*3,0,-7.5+travelled);
+      goat.poseCharge(travelled);
       k.render(renderer,aspect,bass,time);
     }
     return {step,draw,dispose:k.dispose,cover(){elapsed=Math.max(-.42,elapsed-.55);if(miss)miss--;return 'Gate reinforced'},status(){

@@ -187,7 +187,8 @@ export function cavern(index,accent=gold,opts={}) {
   return {scene,group,box,cylinder,rod,ring,ball,stone,material,label,glow,shadow,pack,ground,render,dispose,cue,feedback};
 }
 
-// Four independent hip pivots, forelegs, hocks and head respond to stride.
+// Keep the tiger's legacy movement. Ram Gate's goat uses articulated legs
+// with a distance-driven contact cycle; all dimensions are model metres.
 export function animal(k,tiger=false) {
   const {group,box,stone,ball,rod,glow,shadow,pack}=k;
   const root=group(),body=group(root),head=group(body,0,tiger?.96:1.28,.81),legs=[];
@@ -212,11 +213,27 @@ export function animal(k,tiger=false) {
       for(let j=0;j<2;j++)box(head,dark,side*.28,.13+j*.11,.16,.16,.065,.14);
     }
     for(const end of [-1,1]){
-      const leg=group(root,side*.25,.81,end*.54);
-      stone(leg,coat,0,-.13,0,.32,.63,.35);
-      rod(leg,dark,[0,-.23,0],[0,-.69,end*.1],.135);
-      stone(leg,dark,0,-.74,.056+end*.1,.25,.15,.32);
-      legs.push(pack(leg));
+      if(tiger){
+        const leg=group(root,side*.25,.81,end*.54);
+        stone(leg,coat,0,-.13,0,.32,.63,.35);
+        rod(leg,dark,[0,-.23,0],[0,-.69,end*.1],.135);
+        stone(leg,dark,0,-.74,.056+end*.1,.25,.15,.32);
+        legs.push(pack(leg));
+        continue;
+      }
+      // Separate shoulder/hip, knee/hock and hoof. The two flat-bottomed
+      // toes sit 10.5 cm below the ankle, with a visible cloven seam.
+      const leg=group(root,side*.25,.742,end*.54);
+      leg.name=`ram-leg-${side}-${end}`;
+      const shin=group(leg,0,-.354,0),hoof=group(shin,0,-.36,0);
+      hoof.name='ram-hoof';
+      stone(leg,coat,0,-.123,0,end<0?.29:.23,.34,end<0?.33:.25);
+      rod(leg,coat,[0,-.13,0],[0,-.354,0],.142);
+      ball(shin,dark,0,0,0,.142,.142,.142);
+      rod(shin,dark,[0,-.025,0],[0,-.36,0],.105);
+      for(const toe of [-1,1])box(hoof,dark,toe*.048,-.0525,.035,.081,.105,.168);
+      pack(leg);pack(shin);pack(hoof);
+      legs.push({leg,shin,hoof,side,end});
     }
   }
   if(tiger) {
@@ -224,10 +241,36 @@ export function animal(k,tiger=false) {
     rod(body,dark,[0,.48,-1.5],[.22,.78,-1.85],.088);
   }
   pack(body);pack(head);
+  const strideLength=.94,stance=.56,upper=.354,lower=.36,hoofHeight=.105;
+  function poseCharge(worldDistance){
+    // Animate from the same distance that positions the charging goat.
+    // In stance the hoof moves backwards in the root at exactly the
+    // root's forward speed. Swing's endpoint slopes match stance, so
+    // contact neither snaps nor drifts, even at a different charge speed.
+    const distance=Math.max(0,worldDistance)/root.scale.x;
+    const cycles=distance/strideLength,half=stance*strideLength/2;
+    const bob=.012*Math.sin(cycles*Math.PI*4);
+    body.position.y=bob;
+    head.rotation.x=.16+.065*Math.sin(cycles*Math.PI*4+.65);
+    for(const {leg,shin,hoof,side,end} of legs){
+      const p=(cycles+(side*end>0?0:.5))%1;
+      const q=clamp((p-stance)/(1-stance),0,1);
+      const lift=.18*Math.sin(Math.PI*q)**2;
+      const reach=p<=stance?half-p*strideLength:
+        -half-(p-stance)*strideLength+strideLength*q*q*(3-2*q);
+      const vertical=.742+bob-hoofHeight-lift;
+      const len2=vertical*vertical+reach*reach;
+      const knee=(end>0?1:-1)*Math.acos(clamp((len2-upper*upper-lower*lower)/(2*upper*lower),-1,1));
+      const hip=-Math.atan2(reach,vertical)-Math.atan2(lower*Math.sin(knee),upper+lower*Math.cos(knee));
+      leg.position.y=.742+bob;
+      leg.rotation.x=hip;shin.rotation.x=knee;hoof.rotation.x=-hip-knee;
+    }
+  }
   function pose(stride){
+    if(!tiger){poseCharge(stride/(Math.PI*2)*strideLength*root.scale.x);return;}
     legs.forEach((leg,i)=>leg.rotation.x=Math.sin(stride+(i===0||i===3?0:Math.PI))*.59);
     body.position.y=.055*Math.abs(Math.sin(stride));
     head.rotation.x=.11*Math.sin(stride+.65);
   }
-  return {root,pose};
+  return tiger?{root,pose}:{root,pose,poseCharge};
 }
