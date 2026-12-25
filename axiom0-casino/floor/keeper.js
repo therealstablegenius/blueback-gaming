@@ -5,7 +5,7 @@ import { PLACES, fix, heading, written, from } from './keeper-gps.js';
 import { Sound } from './keeper-sound.js';
 import * as V from './keeper-say.js';
 /** How many series are open. */
-export const OPEN = 1;
+export const OPEN = 9;
 const $ = (id) => document.getElementById(id), KEY = 'blueback_keeper_rage_v1', PACK = 'blueback.keeper-of-the-rage.kcmo.v1', calm = matchMedia('(prefers-reduced-motion: reduce)').matches, sound = new Sound();
 const fresh = () => ({ series: 0, stage: 0, ...START, cleared: [], log: ['Run initialized on I-70. Keep the ledger straight.'], picks: { hold: 0, receipt: 0, mark: 0 }, choir: 0, opened: false });
 const whole = (v, a, b, d) => (Number.isFinite(v) ? Math.max(a, Math.min(b, v)) : d);
