@@ -1,0 +1,18 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test:saas
+> node --test test-saas.mjs
+
+✔ trusted host registry rejects wildcard, aliases, malformed input and cross-tenant key reuse (2.338812ms)
+✔ AWS adapter isolates sessions, rooms, admin, Oracle, cache and persisted ledgers (4391.837103ms)
+✔ managed SaaS disables unaudited Ollama, keeps public asset cache scoped and gates voice by proof (1435.556852ms)
+✔ AWS pilot has encrypted retained storage, private compute, scoped TLS and single writer (2.394496ms)
+✔ ALB append mode uses only the controlled last IP for rate limits (1153.600344ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7333.75905

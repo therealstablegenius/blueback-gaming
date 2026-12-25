@@ -1,0 +1,1999 @@
+[
+  {
+    "name": "tunk-desktop",
+    "game": "tunk",
+    "viewport": [
+      960,
+      720
+    ],
+    "touch": false,
+    "motion": "reduce",
+    "quality": "",
+    "errors": [],
+    "warnings": [
+      "THREE.WebGLRenderer: Context Lost.",
+      "THREE.WebGLRenderer: Context Restored."
+    ],
+    "beforePreview": {
+      "label": "none",
+      "flag": null
+    },
+    "before": {
+      "quality": null,
+      "scrollY": 40,
+      "hitCards": [
+        {
+          "label": "2 of hearts",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        },
+        {
+          "label": "Queen of spades",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        },
+        {
+          "label": "7 of clubs",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        },
+        {
+          "label": "10 of clubs",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        },
+        {
+          "label": "4 of hearts",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        }
+      ],
+      "settled": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          14,
+          11,
+          45,
+          48,
+          16
+        ],
+        "selection": []
+      },
+      "after": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          14,
+          11,
+          45,
+          48,
+          16
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 46.5,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 55.1000000089407,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 35.900000005960464,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 36.5,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 38.900000005960464,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 42.20000000298023,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        202
+      ],
+      "css": [
+        960,
+        201.59375
+      ],
+      "bodyWidth": 960,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Draw stock",
+          false
+        ],
+        [
+          "Take upcard",
+          false
+        ],
+        [
+          "Drop",
+          false
+        ],
+        [
+          "Meld selected",
+          true
+        ],
+        [
+          "Discard",
+          true
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Draw stock",
+          "rect": [
+            109,
+            44
+          ]
+        },
+        {
+          "label": "Take upcard",
+          "rect": [
+            116,
+            44
+          ]
+        },
+        {
+          "label": "Drop",
+          "rect": [
+            69,
+            44
+          ]
+        },
+        {
+          "label": "Meld selected",
+          "rect": [
+            127,
+            44
+          ]
+        },
+        {
+          "label": "Discard",
+          "rect": [
+            87,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "2 of hearts",
+        "Queen of spades",
+        "7 of clubs",
+        "10 of clubs",
+        "4 of hearts"
+      ]
+    },
+    "beforePick": {
+      "index": 2,
+      "selected": [
+        "7 of clubs"
+      ]
+    },
+    "afterReadyMs": 649.2559979999996,
+    "after": {
+      "quality": null,
+      "scrollY": 40,
+      "hitCards": [
+        {
+          "label": "2 of hearts",
+          "top": 358.59375,
+          "bottom": 454.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "Queen of spades",
+          "top": 358.59375,
+          "bottom": 454.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "7 of clubs",
+          "top": 358.59375,
+          "bottom": 454.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "10 of clubs",
+          "top": 358.59375,
+          "bottom": 454.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "4 of hearts",
+          "top": 358.59375,
+          "bottom": 454.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        }
+      ],
+      "settled": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          14,
+          11,
+          45,
+          48,
+          16
+        ],
+        "selection": []
+      },
+      "after": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          14,
+          11,
+          45,
+          48,
+          16
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 31.799999997019768,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 37.29999999701977,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 32.400000005960464,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 38.30000001192093,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 34.69999998807907,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 47.3999999910593,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        202
+      ],
+      "css": [
+        960,
+        201.59375
+      ],
+      "bodyWidth": 960,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Draw stock",
+          false
+        ],
+        [
+          "Take upcard",
+          false
+        ],
+        [
+          "Drop",
+          false
+        ],
+        [
+          "Meld selected",
+          true
+        ],
+        [
+          "Discard",
+          true
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Draw stock",
+          "rect": [
+            109,
+            44
+          ]
+        },
+        {
+          "label": "Take upcard",
+          "rect": [
+            116,
+            44
+          ]
+        },
+        {
+          "label": "Drop",
+          "rect": [
+            69,
+            44
+          ]
+        },
+        {
+          "label": "Meld selected",
+          "rect": [
+            127,
+            44
+          ]
+        },
+        {
+          "label": "Discard",
+          "rect": [
+            87,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "2 of hearts",
+        "Queen of spades",
+        "7 of clubs",
+        "10 of clubs",
+        "4 of hearts"
+      ]
+    },
+    "afterPick": {
+      "index": 2,
+      "selected": [
+        "7 of clubs"
+      ]
+    },
+    "keyboardSelected": [
+      "10 of clubs"
+    ],
+    "contextRecovery": true,
+    "afterPreview": {
+      "label": "\"Sample cards · not your hand\"",
+      "flag": "true"
+    },
+    "passed": true
+  },
+  {
+    "name": "pitty-mobile",
+    "game": "pitty-pat",
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "motion": "reduce",
+    "quality": "",
+    "errors": [],
+    "warnings": [],
+    "beforePreview": {
+      "label": "none",
+      "flag": null
+    },
+    "before": {
+      "quality": null,
+      "scrollY": 0,
+      "hitCards": [
+        {
+          "label": "Ace of clubs",
+          "top": 708.296875,
+          "bottom": 772.296875,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 12.765625
+        },
+        {
+          "label": "8 of hearts",
+          "top": 708.296875,
+          "bottom": 772.296875,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 12.765625
+        },
+        {
+          "label": "Queen of clubs",
+          "top": 708.296875,
+          "bottom": 772.296875,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 12.765625
+        },
+        {
+          "label": "Jack of spades",
+          "top": 708.296875,
+          "bottom": 772.296875,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 12.765625
+        },
+        {
+          "label": "7 of hearts",
+          "top": 708.296875,
+          "bottom": 772.296875,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 12.765625
+        }
+      ],
+      "settled": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          39,
+          20,
+          50,
+          10,
+          19
+        ],
+        "selection": []
+      },
+      "after": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          39,
+          20,
+          50,
+          10,
+          19
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 18,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 28.599999994039536,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 25.30000001192093,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 28.5,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 46.70000000298023,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 34.599999994039536,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        390,
+        144
+      ],
+      "css": [
+        390,
+        144.296875
+      ],
+      "bodyWidth": 390,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Match selected rank",
+          true
+        ],
+        [
+          "Discard second card",
+          true
+        ],
+        [
+          "Turn stock card",
+          false
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Match selected rank",
+          "rect": [
+            113,
+            56
+          ]
+        },
+        {
+          "label": "Discard second card",
+          "rect": [
+            113,
+            56
+          ]
+        },
+        {
+          "label": "Turn stock card",
+          "rect": [
+            113,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "Ace of clubs",
+        "8 of hearts",
+        "Queen of clubs",
+        "Jack of spades",
+        "7 of hearts"
+      ]
+    },
+    "beforePick": {
+      "index": 2,
+      "selected": [
+        "Queen of clubs"
+      ]
+    },
+    "afterReadyMs": 652.3503920000003,
+    "after": {
+      "quality": null,
+      "scrollY": 0,
+      "hitCards": [
+        {
+          "label": "Ace of clubs",
+          "top": 431.296875,
+          "bottom": 495.296875,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "8 of hearts",
+          "top": 431.296875,
+          "bottom": 495.296875,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "Queen of clubs",
+          "top": 431.296875,
+          "bottom": 495.296875,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "Jack of spades",
+          "top": 431.296875,
+          "bottom": 495.296875,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "7 of hearts",
+          "top": 431.296875,
+          "bottom": 495.296875,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        }
+      ],
+      "settled": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          39,
+          20,
+          50,
+          10,
+          19
+        ],
+        "selection": []
+      },
+      "after": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          39,
+          20,
+          50,
+          10,
+          19
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 15.700000002980232,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 22.200000002980232,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 21.900000005960464,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 21.799999997019768,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 18.400000005960464,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 21.700000002980232,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        390,
+        144
+      ],
+      "css": [
+        390,
+        144.296875
+      ],
+      "bodyWidth": 390,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Match selected rank",
+          true
+        ],
+        [
+          "Discard second card",
+          true
+        ],
+        [
+          "Turn stock card",
+          false
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Match selected rank",
+          "rect": [
+            114,
+            56
+          ]
+        },
+        {
+          "label": "Discard second card",
+          "rect": [
+            114,
+            56
+          ]
+        },
+        {
+          "label": "Turn stock card",
+          "rect": [
+            114,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "Ace of clubs",
+        "8 of hearts",
+        "Queen of clubs",
+        "Jack of spades",
+        "7 of hearts"
+      ]
+    },
+    "afterPick": {
+      "index": 2,
+      "selected": [
+        "Queen of clubs"
+      ]
+    },
+    "keyboardSelected": [
+      "Jack of spades"
+    ],
+    "afterPreview": {
+      "label": "\"Sample cards · not your hand\"",
+      "flag": "true"
+    },
+    "passed": true
+  },
+  {
+    "name": "tunk-compact",
+    "game": "tunk",
+    "viewport": [
+      320,
+      568
+    ],
+    "touch": true,
+    "motion": "reduce",
+    "quality": "",
+    "errors": [],
+    "warnings": [],
+    "beforePreview": {
+      "label": "none",
+      "flag": null
+    },
+    "before": {
+      "quality": null,
+      "scrollY": 592,
+      "hitCards": [
+        {
+          "label": "6 of spades",
+          "top": 119,
+          "bottom": 183,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "8 of diamonds",
+          "top": 119,
+          "bottom": 183,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "7 of diamonds",
+          "top": 119,
+          "bottom": 183,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "6 of diamonds",
+          "top": 119,
+          "bottom": 183,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "6 of hearts",
+          "top": 119,
+          "bottom": 183,
+          "width": 43,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        }
+      ],
+      "settled": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          5,
+          33,
+          32,
+          31,
+          18
+        ],
+        "selection": []
+      },
+      "after": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          5,
+          33,
+          32,
+          31,
+          18
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 94.90000000596046,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 73.40000000596046,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 103.20000000298023,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 106.29999999701977,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 61.70000000298023,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 56.5,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        320,
+        130
+      ],
+      "css": [
+        320,
+        130
+      ],
+      "bodyWidth": 320,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Draw stock",
+          false
+        ],
+        [
+          "Take upcard",
+          false
+        ],
+        [
+          "Drop",
+          false
+        ],
+        [
+          "Meld selected",
+          true
+        ],
+        [
+          "Discard",
+          true
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Draw stock",
+          "rect": [
+            65,
+            56
+          ]
+        },
+        {
+          "label": "Take upcard",
+          "rect": [
+            65,
+            56
+          ]
+        },
+        {
+          "label": "Drop",
+          "rect": [
+            65,
+            44
+          ]
+        },
+        {
+          "label": "Meld selected",
+          "rect": [
+            70,
+            56
+          ]
+        },
+        {
+          "label": "Discard",
+          "rect": [
+            291,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "6 of spades",
+        "8 of diamonds",
+        "7 of diamonds",
+        "6 of diamonds",
+        "6 of hearts"
+      ]
+    },
+    "beforePick": {
+      "index": 2,
+      "selected": [
+        "7 of diamonds"
+      ]
+    },
+    "afterReadyMs": 1104.3725209999975,
+    "after": {
+      "quality": null,
+      "scrollY": 0,
+      "hitCards": [
+        {
+          "label": "6 of spades",
+          "top": 434,
+          "bottom": 498,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "8 of diamonds",
+          "top": 434,
+          "bottom": 498,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "7 of diamonds",
+          "top": 434,
+          "bottom": 498,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "6 of diamonds",
+          "top": 434,
+          "bottom": 498,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "6 of hearts",
+          "top": 434,
+          "bottom": 498,
+          "width": 44,
+          "height": 64,
+          "hit": true,
+          "barOverlap": 0
+        }
+      ],
+      "settled": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          5,
+          33,
+          32,
+          31,
+          18
+        ],
+        "selection": []
+      },
+      "after": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          5,
+          33,
+          32,
+          31,
+          18
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 10.200000002980232,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 16.299999997019768,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 11.599999994039536,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 10.300000011920929,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 11.299999997019768,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 12.099999994039536,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        320,
+        130
+      ],
+      "css": [
+        320,
+        130
+      ],
+      "bodyWidth": 320,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Draw stock",
+          false
+        ],
+        [
+          "Take upcard",
+          false
+        ],
+        [
+          "Drop",
+          false
+        ],
+        [
+          "Meld selected",
+          true
+        ],
+        [
+          "Discard",
+          true
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Draw stock",
+          "rect": [
+            66,
+            56
+          ]
+        },
+        {
+          "label": "Take upcard",
+          "rect": [
+            66,
+            56
+          ]
+        },
+        {
+          "label": "Drop",
+          "rect": [
+            66,
+            44
+          ]
+        },
+        {
+          "label": "Meld selected",
+          "rect": [
+            70,
+            56
+          ]
+        },
+        {
+          "label": "Discard",
+          "rect": [
+            291,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "6 of spades",
+        "8 of diamonds",
+        "7 of diamonds",
+        "6 of diamonds",
+        "6 of hearts"
+      ]
+    },
+    "afterPick": {
+      "index": 2,
+      "selected": [
+        "7 of diamonds"
+      ]
+    },
+    "keyboardSelected": [
+      "6 of diamonds"
+    ],
+    "afterPreview": {
+      "label": "\"Sample cards · not your hand\"",
+      "flag": "true"
+    },
+    "passed": true
+  },
+  {
+    "name": "pitty-high",
+    "game": "pitty-pat",
+    "viewport": [
+      960,
+      720
+    ],
+    "touch": false,
+    "motion": "no-preference",
+    "quality": "&quality=high",
+    "errors": [],
+    "warnings": [],
+    "beforePreview": {
+      "label": "none",
+      "flag": null
+    },
+    "before": {
+      "quality": "high",
+      "scrollY": 40,
+      "hitCards": [
+        {
+          "label": "King of spades",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        },
+        {
+          "label": "Queen of diamonds",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        },
+        {
+          "label": "King of clubs",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        },
+        {
+          "label": "King of diamonds",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        },
+        {
+          "label": "8 of clubs",
+          "top": 695.59375,
+          "bottom": 791.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": false,
+          "barOverlap": 1639.794921875
+        }
+      ],
+      "settled": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          12,
+          37,
+          51,
+          38,
+          46
+        ],
+        "selection": []
+      },
+      "after": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          12,
+          37,
+          51,
+          38,
+          46
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 56.79999999701977,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 54.30000001192093,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 41.20000000298023,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 33.3999999910593,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 49.29999999701977,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 3540,
+          "ms": 54.6000000089407,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        202
+      ],
+      "css": [
+        960,
+        201.59375
+      ],
+      "bodyWidth": 960,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Match selected rank",
+          true
+        ],
+        [
+          "Discard second card",
+          true
+        ],
+        [
+          "Turn stock card",
+          false
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Match selected rank",
+          "rect": [
+            167,
+            44
+          ]
+        },
+        {
+          "label": "Discard second card",
+          "rect": [
+            168,
+            44
+          ]
+        },
+        {
+          "label": "Turn stock card",
+          "rect": [
+            137,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "King of spades",
+        "Queen of diamonds",
+        "King of clubs",
+        "King of diamonds",
+        "8 of clubs"
+      ]
+    },
+    "beforePick": {
+      "index": 2,
+      "selected": [
+        "King of clubs"
+      ]
+    },
+    "afterReadyMs": 3794.3017060000057,
+    "after": {
+      "quality": "high",
+      "scrollY": 0,
+      "hitCards": [
+        {
+          "label": "King of spades",
+          "top": 398.59375,
+          "bottom": 494.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "Queen of diamonds",
+          "top": 398.59375,
+          "bottom": 494.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "King of clubs",
+          "top": 398.59375,
+          "bottom": 494.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "King of diamonds",
+          "top": 398.59375,
+          "bottom": 494.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        },
+        {
+          "label": "8 of clubs",
+          "top": 398.59375,
+          "bottom": 494.59375,
+          "width": 67.1875,
+          "height": 96,
+          "hit": true,
+          "barOverlap": 0
+        }
+      ],
+      "settled": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          12,
+          37,
+          51,
+          38,
+          46
+        ],
+        "selection": []
+      },
+      "after": {
+        "phase": "draw",
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          12,
+          37,
+          51,
+          38,
+          46
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 68.5,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 83,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 101,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 63.5,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 85.40000000596046,
+          "error": 0
+        },
+        {
+          "calls": 12,
+          "triangles": 1060,
+          "ms": 92.5,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        202
+      ],
+      "css": [
+        960,
+        201.59375
+      ],
+      "bodyWidth": 960,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Match selected rank",
+          true
+        ],
+        [
+          "Discard second card",
+          true
+        ],
+        [
+          "Turn stock card",
+          false
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Match selected rank",
+          "rect": [
+            167,
+            44
+          ]
+        },
+        {
+          "label": "Discard second card",
+          "rect": [
+            168,
+            44
+          ]
+        },
+        {
+          "label": "Turn stock card",
+          "rect": [
+            137,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "King of spades",
+        "Queen of diamonds",
+        "King of clubs",
+        "King of diamonds",
+        "8 of clubs"
+      ]
+    },
+    "afterPick": {
+      "index": 2,
+      "selected": [
+        "King of clubs"
+      ]
+    },
+    "keyboardSelected": [
+      "King of diamonds"
+    ],
+    "afterPreview": {
+      "label": "\"Sample cards · not your hand\"",
+      "flag": "true"
+    },
+    "passed": true
+  },
+  {
+    "name": "dominoes-control",
+    "game": "dominoes",
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "motion": "reduce",
+    "quality": "",
+    "errors": [],
+    "warnings": [],
+    "beforePreview": {
+      "label": "none",
+      "flag": null
+    },
+    "before": {
+      "quality": null,
+      "scrollY": 0,
+      "hitCards": [],
+      "settled": {
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "selection": []
+      },
+      "after": {
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 217,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 82.5,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 58.79999999701977,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 58.20000000298023,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 48.69999998807907,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 78.59999999403954,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        390,
+        135
+      ],
+      "css": [
+        390,
+        135.03125
+      ],
+      "bodyWidth": 390,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Play left",
+          true
+        ],
+        [
+          "Play right",
+          true
+        ],
+        [
+          "Draw tile",
+          true
+        ],
+        [
+          "Pass",
+          true
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Play left",
+          "rect": [
+            84,
+            44
+          ]
+        },
+        {
+          "label": "Play right",
+          "rect": [
+            84,
+            44
+          ]
+        },
+        {
+          "label": "Draw tile",
+          "rect": [
+            84,
+            44
+          ]
+        },
+        {
+          "label": "Pass",
+          "rect": [
+            84,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "Domino 1 and 3",
+        "Domino 0 and 2",
+        "Domino 5 and 6",
+        "Domino 0 and 3",
+        "Domino 3 and 5",
+        "Domino 2 and 6",
+        "Domino 0 and 5"
+      ]
+    },
+    "beforePick": {
+      "index": 3,
+      "selected": [
+        "Domino 0 and 3"
+      ]
+    },
+    "afterReadyMs": 915.5827040000004,
+    "after": {
+      "quality": null,
+      "scrollY": 0,
+      "hitCards": [],
+      "settled": {
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "selection": []
+      },
+      "after": {
+        "version": 1,
+        "seat": 0,
+        "hand": [
+          [
+            1,
+            3
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            5,
+            6
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            2,
+            6
+          ],
+          [
+            0,
+            5
+          ]
+        ],
+        "selection": []
+      },
+      "samples": [
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 34.70000000298023,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 32.20000000298023,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 32.70000000298023,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 24.19999998807907,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 26.599999994039536,
+          "error": 0
+        },
+        {
+          "calls": 16,
+          "triangles": 4860,
+          "ms": 24.900000005960464,
+          "error": 0
+        }
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        390,
+        135
+      ],
+      "css": [
+        390,
+        135.03125
+      ],
+      "bodyWidth": 390,
+      "status": "YOU VS THE SYSTEM",
+      "controls": [
+        [
+          "Play left",
+          true
+        ],
+        [
+          "Play right",
+          true
+        ],
+        [
+          "Draw tile",
+          true
+        ],
+        [
+          "Pass",
+          true
+        ]
+      ],
+      "buttons": [
+        {
+          "label": "Play left",
+          "rect": [
+            84,
+            44
+          ]
+        },
+        {
+          "label": "Play right",
+          "rect": [
+            84,
+            44
+          ]
+        },
+        {
+          "label": "Draw tile",
+          "rect": [
+            84,
+            44
+          ]
+        },
+        {
+          "label": "Pass",
+          "rect": [
+            84,
+            44
+          ]
+        }
+      ],
+      "labels": [
+        "Domino 1 and 3",
+        "Domino 0 and 2",
+        "Domino 5 and 6",
+        "Domino 0 and 3",
+        "Domino 3 and 5",
+        "Domino 2 and 6",
+        "Domino 0 and 5"
+      ]
+    },
+    "afterPick": {
+      "index": 3,
+      "selected": [
+        "Domino 0 and 3"
+      ]
+    },
+    "passed": true
+  }
+]

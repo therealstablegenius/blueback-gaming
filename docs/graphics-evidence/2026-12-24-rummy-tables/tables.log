@@ -1,0 +1,40 @@
+✔ scoring helpers: fives only, rounding to nearest five (0.910605ms)
+✔ a lone opening tile scores all its pips; a double counts both halves (1.229516ms)
+✔ open ends sum: 5-5 spinner, then 5-2 and 5-0 on the arms scores the ends (0.442918ms)
+✔ spinner up/down arms open only after both sides of the spinner are played (0.968703ms)
+✔ a tile only plays where its pips match, and the turn passes (0.26477ms)
+✔ going out scores the other hand rounded to five; the match ends at the target (0.258381ms)
+✔ a locked board goes to the lower hand by the pip difference (0.354606ms)
+✔ long arms fold 90 degrees and tiles never overlap (0.871245ms)
+✔ the AI never reads the player hand: same table + same passes give the same move whatever the player holds (2.426394ms)
+✔ 200 simulated matches finish with every tile accounted for and no illegal move (173.900848ms)
+✔ every parlor game finishes, solo and two-player, and never shows hidden cards (527.759428ms)
+✔ spades: follow suit, spades stay closed until broken, nil and bags score (1.214324ms)
+✔ bid whist: the dealer is stuck when everyone passes, and the kitty is a book (2.552064ms)
+✔ hold’em: best five of seven, fold hands the pot over (6.730814ms)
+✔ video poker pays 9/6 Jacks or Better; low pairs pay nothing (2.944837ms)
+✔ three card poker: straight beats flush; dealer must reach queen-high (0.635529ms)
+✔ pai gow: a foul is refused; the house way keeps a valid split (143.025692ms)
+✔ bingo lines and trucker calls (3.081283ms)
+✔ Root three variants: actual receipt renderer displays honest settled values and clears old results (33.370334ms)
+✔ Blueback five themes: actual receipt renderer displays honest settled values and clears old results (4.468408ms)
+✔ Orbital Slots: actual receipt renderer displays honest settled values and clears old results (5.300254ms)
+✔ Oracle Classic: actual receipt renderer displays honest settled values and clears old results (5.691004ms)
+✔ all interfaces use actual completed settlement, not animation or gross return (7.280073ms)
+✔ poker kickers, wheel, full house and straight flush (16.883848ms)
+✔ baccarat natural and banker three vs player third card eight (4.799799ms)
+✔ Pitty Pat resolves an impossible match without recycling forever (2.773108ms)
+✔ Pitty Pat keeps a possible match in the recycle pile playable (5.254856ms)
+✔ ten two-seat rooms over HTTP with retries, private hands and reconnect (5095.309704ms)
+✔ Ezmerelda accepts only a style choice and defaults locally on model errors (2.599116ms)
+✔ solo tables: the house takes seat two in all ten games, keeps its cards private and cannot sign in (1860.91533ms)
+✔ no sign-in wall: a guest seat in one call, solo vs the labeled AI house, open tables public, guest can claim a name (264.835053ms)
+✔ late initial session success or failure cannot undo a first-tap guest (12.885829ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9922.566135

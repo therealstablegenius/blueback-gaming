@@ -1,0 +1,96 @@
+# Portfolio coverage refresh — 2026-12-24 04:01 CST
+
+Parent: 37b6c86eb93f8370cfc98a0efa548ac2d3e9ede7 (synced during pass). Route definitions and lobby navigation unchanged since 0135aae. Prior inventory: [Sixth Street coverage](https://github.com/therealstablegenius/blueback-gaming/pull/114); historical component evidence: [portfolio baseline](../../graphics-quality-baseline.md). U = unverified this pass.
+
+| Canonical experience/route | Public route | Dec 24 evidence | Next |
+|---|---|---|---|
+| `/` | `/` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/cabinet?mode=classic` | `/cabinet?mode=classic` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/cabinet?mode=royale` | `/cabinet?mode=royale` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/#/chess` | `/casino-floor/#/chess` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/#/hallway` | `/casino-floor/#/hallway` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/#/walk` | `/casino-floor/#/walk` | Source/built navigation only; gameplay U | P1 Oracle whole-scene/composer and real GPU; previous draft remains held |
+| `/casino-floor/ales-circle.html` | `/ales-circle` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/badly-broken.html` | `/badly-broken` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/black-salt.html` | `/casino-floor/black-salt.html` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/black-salt.html?part=1` | `/black-salt` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/black-salt.html?part=2` | `/black-salt-2` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/black-salt.html?part=3` | `/black-salt-3` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/book-tour.html` | `/book-tour` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/bullet-train.html` | `/train` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/causeway.html` | `/causeway` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/cave-kit.html` | `/cave-kit` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/cave-world.html` | `/cave-world` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/courtroom.html` | `/courtroom` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/crossing.html` | `/crossing` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/diesel.html` | `/diesel` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/drag.html` | `/drag` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/dungeon-chamber.html` | `/dungeon` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/estates.html` | `/estates` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/fleet.html` | `/fleet` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/gate70.html` | `/last-exit` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/heavell.html` | `/heavell` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/heist.html` | `/heist` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/howard-mall.html` | `/mall` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/i70.html` | `/i-70` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/index.html` | `/casino-floor/` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/kc-3d.html` | `/kc-3d` | HTTP 200 HTML shell only; gameplay U | P1 coordinate civic map worker; map feature/accuracy and device test |
+| `/casino-floor/kc-3d.html?tab=3rd-district` | `/3rd-district` | Source/built navigation only; gameplay U | P1 coordinate civic map worker; map feature/accuracy and device test |
+| `/casino-floor/kc-3d.html?tab=tour` | `/tour` | Source/built navigation only; gameplay U | P1 coordinate civic map worker; map feature/accuracy and device test |
+| `/casino-floor/killa-city.html` | `/killa-city` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/npc-reactions.html` | `/npc-reactions` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/ozark-dive.html` | `/dive` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/paramotor.html` | `/paramotor` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/paseo.html` | `/paseo` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/prison-sim.html` | `/prison-sim` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/prison-werewolf.html` | `/prison-werewolf` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/prospect.html` | `/prospect` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/queen.html` | `/infinite-queen` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/riverboat.html` | `/casino-floor/river-run.html` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/she-devil.html` | `/she-devil` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/stl-nights.html` | `/stl-nights` | Source/built navigation only; gameplay U | P0 full scene launch, control/animation and physical GPU test before release |
+| `/casino-floor/sunken-town.html` | `/casino-floor/sunken-town.html` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truth-ave.html` | `/truth-ave` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truth-ave.html?city=anc` | `/anchorage` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truth-ave.html?city=como` | `/columbia` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truth-ave.html?city=cpt` | `/cape-town` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truth-ave.html?city=dxb` | `/dubai` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truth-ave.html?city=jc` | `/jefferson-city` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truth-ave.html?city=ldn` | `/london` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truth-ave.html?city=stl` | `/st-louis` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truth-ave.html?city=tyo` | `/tokyo` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/truthave.html` | `/truthave` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/underground.html` | `/underground` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/casino-floor/werewolf.html` | `/world-tour` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/room?game=baccarat` | `/room?game=baccarat` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=bid-whist` | `/room?game=bid-whist` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=bingo` | `/room?game=bingo` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=blackjack` | `/room?game=blackjack` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=craps` | `/room?game=craps` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=dominoes` | `/room?game=dominoes` | HTTP 200 live shell; matched local 3D tile pick regression control; live gameplay U | P1 full turn/round, physical mobile and multiplayer check |
+| `/room?game=holdem` | `/room?game=holdem` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=pai-gow` | `/room?game=pai-gow` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=pitty-pat` | `/room?game=pitty-pat` | HTTP 200 live shell; local matched browser candidate tests (see scorecard); actual hardware and live gameplay U | P0 real-device full practice lifecycle, screen reader and shared-bundle release gate |
+| `/room?game=poker` | `/room?game=poker` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=roulette` | `/room?game=roulette` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=slots` | `/room?game=slots` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=solitaire` | `/room?game=solitaire` | HTTP 200 HTML shell only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=spades` | `/room?game=spades` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=three-card` | `/room?game=three-card` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=trucker-bingo` | `/room?game=trucker-bingo` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/room?game=tunk` | `/room?game=tunk` | HTTP 200 live shell; local matched browser candidate tests (see scorecard); actual hardware and live gameplay U | P0 real-device full practice lifecycle, screen reader and shared-bundle release gate |
+| `/room?game=video-poker` | `/room?game=video-poker` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
+| `/slaughterhouse9/index.html` | `/slaughterhouse9/` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
+| `/the-don/director-cam.html` | `/the-don/director-cam.html` | Source/built navigation only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
+| `/the-don/garden.html` | `/the-don/garden.html` | Source/built navigation only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
+| `/the-don/index.html` | `/the-don/` | Source/built navigation only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
+| `/the-don/mobility.html` | `/the-don/mobility.html` | HTTP 200 HTML shell only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
+| `/the-don/skyshield.html` | `/the-don/skyshield.html` | Source/built navigation only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
+| `/slots.html` | `/slots.html` | Source/built navigation only; gameplay U | P1 walk-up, reel visibility and responsive controls |
+| `/orbital.html` | `/orbital.html` | Source/built navigation only; gameplay U | P1 reel layout, motion, controls and audio |
+| `/casino-floor/#/floor` | `/casino-floor/#/floor` | Source/built navigation only; gameplay U | P1 standalone floor/cabinets |
+| `/casino-floor/#/dominoes` | `/casino-floor/#/dominoes` | Source/built navigation only; gameplay U | P1 tile handling and multiplayer |
+| `/casino-floor/#/studio` | `/casino-floor/#/studio` | Source/built navigation only; gameplay U | P2 preserve existing audio and controls |
+| `/casino-floor/#/tv` | `/casino-floor/#/tv` | Source/built navigation only; gameplay U | P2 preserve media control and accessibility |
+
+88 route/experience rows; aliases and city variants are not an assertion of 88 distinct games. Oracle Sanctum, hall/cabinet props, amphitheater, portals/doors, chess, stage and city are individual components for rotation under the baseline. Slaughterhouse 9 has nine source acts, not nine verified live releases; THE DON has separate series, mobility, garden, skyshield and director-cam routes. All component/game scoring not specifically updated here retains historical evidence or U.

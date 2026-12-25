@@ -59,6 +59,37 @@ function blackjackPrint(c,v){
  corner();c.font='184px Georgia';c.fillText(suit,512/3.1,256);
  c.translate(512/1.55,512);c.rotate(Math.PI);corner();c.restore();
 }
+// Original Rummy-family print, drawn on metric-proportioned neutral paper.
+// Dual indices remain readable while the central pips distinguish rank.
+// Court cards use an original mirrored rank/suit motif, not licensed artwork.
+function tunkPrint(c,v){
+ const suit='♠♥♦♣'[Math.floor(v/13)],rank=v%13+1,label=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'][rank];
+ c.fillStyle='#eee8da';c.fillRect(0,0,512,512);
+ c.save();c.scale(1.4,1);
+ const W=512/1.4,ink='♥♦'.includes(suit)?'#9c2131':'#16222c';
+ c.strokeStyle='#bfb6a3';c.lineWidth=1.6;c.strokeRect(8,7,W-16,498);
+ c.fillStyle=ink;
+ const index=()=>{c.font='bold '+(rank===10?76:91)+'px Georgia';c.fillText(label,51,48);c.font='64px Georgia';c.fillText(suit,51,108)};
+ index();c.translate(W,512);c.rotate(Math.PI);index();c.rotate(-Math.PI);c.translate(-W,-512);
+ const x=W/2,pip=(xx,y,size=58,flip=false)=>{c.save();c.translate(xx,y);if(flip)c.rotate(Math.PI);c.font=size+'px Georgia';c.fillText(suit,0,0);c.restore()};
+ if(rank===1)pip(x,256,164);
+ else if(rank<=10){
+  const rows=[[2,[256]],[3,[178,256,334]],[4,[165,347]],[5,[165,347]],[6,[150,256,362]],[7,[150,256,362]],[8,[150,256,362]],[9,[140,217,295,372]],[10,[140,217,295,372]]];
+  if(rank<=3){for(const y of rank===2?[165,347]:rows[rank-2][1])pip(x,y,78,y>256)}
+  else {
+   const ys=rows[rank-2][1];for(const y of ys){pip(x-62,y,65,y>256);pip(x+62,y,65,y>256)}
+   if(rank===5||rank===9)pip(x,256,60);
+   if(rank===7||rank===8||rank===10)pip(x,190,60);
+   if(rank===8||rank===10)pip(x,322,60,true);
+  }
+ }else{
+  c.strokeStyle=ink;c.lineWidth=3;c.strokeRect(x-69,126,138,260);
+  c.font='bold 104px Georgia';c.fillText(label,x,205);
+  pip(x,318,91,true);
+ }
+ c.restore();
+}
+const rummyTable=game=>game==='tunk'||game==='pitty-pat';
 // Original ivory polymer artwork: near-neutral albedo with a dark inset-pip
 // approximation. The aspect correction keeps all pips circular on a 2:1 tile.
 function dominoPrint(c,v){
@@ -136,15 +167,15 @@ window.mountBlueback=host=>{
 
  function mesh(geo,mat,x=0,y=0,z=0,parent=group){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);parent.add(o);return o}
  const box=(w,h,d,mat,x,y,z)=>mesh(new RoundedBoxGeometry(w,h,d,3,Math.min(.055,d/3)),mat,x,y,z);
- let key='',objects=[],spin=null,began=0,raf=0,width=5,height=2,rotor=null,endAngle=0,priorRound=-1,lastDiceRoom=null,lastDiceRoll=0;
+ let rummyFrame=null,key='',objects=[],spin=null,began=0,raf=0,width=5,height=2,rotor=null,endAngle=0,priorRound=-1,lastDiceRoom=null,lastDiceRoll=0;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  function render(now){
-  if(cabinet&&renderer.getContext().isContextLost())return;
+  if((cabinet||rummyFrame)&&renderer.getContext().isContextLost())return;
   const angle=hyper._stepDeterministicPhysics(now);
   if(spin){
    const t=reduce.matches?1:Math.min(1,Math.max(0,(now-began)/850));
    if(rotor)rotor.rotation.z=endAngle+tau*2*(1-t)**3;
-   else objects.forEach((o,i)=>{const q=Math.min(1,t*1.35/(1+i*.055));o.rotation.x=(o.userData.restX??0)+(1-q)**2*(spin==='reels'?tau:spin==='dice'?-tau:-1);o.position.z=o.userData.z+.13*Math.sin(q*Math.PI)});
+   else objects.forEach((o,i)=>{const q=Math.min(1,t*1.35/(1+i*.055));o.rotation.x=(o.userData.restX??0)+(o.userData.flatDeal?0:(1-q)**2*(spin==='reels'?tau:spin==='dice'?-tau:-1));o.position.z=o.userData.z+.13*Math.sin(q*Math.PI)});
    if(t<1)raf=requestAnimationFrame(render);else{spin=null;hyper.injectAxiomTelemetry({})}
   }
   group.rotation.y=spin&&!reduce.matches?Math.sin(angle)*.025:0;
@@ -159,6 +190,7 @@ window.mountBlueback=host=>{
  const observer=new ResizeObserver(()=>{resize();if(!spin)render(performance.now())});observer.observe(host);
  renderer.domElement.addEventListener('webglcontextlost',()=>{document.body.classList.remove('rendered');cancelAnimationFrame(raf)});
  if(cabinet)renderer.domElement.addEventListener('webglcontextrestored',()=>requestAnimationFrame(()=>{if(key&&!renderer.getContext().isContextLost()){render(performance.now());document.body.classList.add('rendered')}}));
+ else renderer.domElement.addEventListener('webglcontextrestored',()=>requestAnimationFrame(()=>{if(rummyFrame&&!renderer.getContext().isContextLost())window.stageFrame?.(rummyFrame)}));
  const ray=new T.Raycaster();
  renderer.domElement.addEventListener('click',e=>{
   const rect=renderer.domElement.getBoundingClientRect();
@@ -193,8 +225,13 @@ window.mountBlueback=host=>{
   // Compact tier uses a neutral authored diffuse baize approximation; the
   // full tier shades the same weave under the existing environment.
   const rouletteFelt=game==='roulette'&&rouletteCompact()?art:pbrArt;
-  const felt=['blackjack','dominoes','roulette','craps'].includes(game)?null:art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,game==='baccarat'?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
-  const surface=game==='blackjack'?pbrArt('blackjack-felt-v1',c=>{
+  const felt=(rummyTable(game)||['blackjack','dominoes','roulette','craps'].includes(game))?null:art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,game==='baccarat'?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
+  const surface=rummyTable(game)?(qualityHigh?pbrArt:art)('rummy-felt:'+game+':'+qualityHigh,c=>{
+   c.fillStyle=game==='tunk'?'#493926':'#382640';c.fillRect(0,0,512,512);
+   c.fillStyle='#ffffff0a';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
+   c.fillStyle='#00000012';for(let a=0;a<512;a+=4)c.fillRect(0,a,512,1);
+   c.strokeStyle=game==='tunk'?'#bca36a':'#ae89bb';c.lineWidth=2;c.strokeRect(10,16,492,480);
+  },.96):game==='blackjack'?pbrArt('blackjack-felt-v1',c=>{
    c.fillStyle='#103225';c.fillRect(0,0,512,512);
    // Small deterministic woven threads; no external texture or baked glare.
    c.fillStyle='#ffffff0d';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
@@ -223,7 +260,7 @@ window.mountBlueback=host=>{
   const values=dice?(s?s.dice||[1,1]:[5,3]):tiles?s?.hand||[[6,6],[5,3],[4,1],[2,2],[6,3]]:
    game==='solitaire'?s?.board?.tableau.map(t=>t.cards.at(-1)).filter(v=>v!=null)||[0,12,24,36]:
    game==='baccarat'&&s?[...(s.player||[]),...(s.banker||[])]:s?.hand||s?.hands?.[p]||[0,25,37,49,9];
-  const w=Math.min(dice?1.15:tiles?.71:.88,4.95/values.length),h=dice?w:tiles?w*1.92:w*1.55;
+  const w=Math.min(dice?1.15:tiles?.71:.88,4.95/values.length),h=dice?w:tiles?w*1.92:rummyTable(game)?w*.94*1.4:w*1.55;
   values.forEach((v,i)=>{
    const x=(i-(values.length-1)/2)*(dice?1.43:w),sel=selection?.includes(i);
    if(dice){
@@ -231,6 +268,25 @@ window.mountBlueback=host=>{
     const o=mesh(createDieGeometry(v,{size:.97,detail:qualityHigh}),diceMaterial,x,0,.49);
     o.rotation.set(.22,i%2?.34:-.34,i%2?-.10:.10);
     o.userData.restX=o.rotation.x;o.userData.z=o.position.z;objects.push(o);return;
+   }
+   if(rummyTable(game)&&Number.isInteger(v)&&v>=0&&v<52){
+    const cw=w*.94,shape=roundedCard(cw,h),thickness=cw*.0048;
+    const geo=new T.ExtrudeGeometry(shape,{depth:thickness,bevelEnabled:false,curveSegments:4});
+    geo.translate(0,0,-thickness/2);
+    // Keep the pickable parent and object index exactly as before; visual
+    // print is a child, not a second clickable card. Avoid dipping under
+    // the cloth during the existing deal animation.
+    const z=-.172,o=mesh(geo,stock,x,sel?.16:0,z);
+    o.userData={z,flatDeal:true};objects.push(o);
+    const print=new T.ShapeGeometry(shape,4),positions=print.attributes.position,uv=print.attributes.uv;
+    for(let j=0;j<positions.count;j++)uv.setXY(j,positions.getX(j)/cw+.5,positions.getY(j)/h+.5);
+    mesh(print,(qualityHigh?pbrArt:art)('rummy-print-v1:'+v+':'+qualityHigh,c=>tunkPrint(c,v),.78),0,0,thickness/2+.0005,o);
+    if(sel){
+     const edge=roundedCard(cw*1.045,h*1.035);
+     // Non-pickable selected backing; no result inference or rank changes.
+     mesh(new T.ShapeGeometry(edge,4),art('rummy-selected',c=>{c.fillStyle='#e4bb62';c.fillRect(0,0,512,512)}),0,0,-thickness/2-.001,o);
+    }
+    return;
    }
    if(game==='blackjack'&&typeof v==='number'){
     const cw=w*.94,shape=roundedCard(cw,h),thickness=cw*.007;
@@ -263,6 +319,14 @@ window.mountBlueback=host=>{
  return ({game,grid,room,selection,spinning,winning,paylines})=>{
   if(cabinet){cabinet.update({grid,spinning,winning,paylines});if(!key){key='cabinet';resize()}if(renderer.getContext().isContextLost())return false;render(performance.now());return;}
   const p=room?.seat,s=room?.state;
+  // A lost WebGL context must not hide the canonical accessible 2D controls.
+  // Cache only the latest visible projection for this pair of games.
+  if(rummyTable(game)){
+   rummyFrame={game,grid,room,selection,spinning,winning,paylines};
+   host.dataset.rummyPreview=String(!s);
+   if(renderer.getContext().isContextLost())return false;
+  }else{rummyFrame=null;delete host.dataset.rummyPreview;}
+
   if(game==='slots')grid=s?.last[p]?.grid||[['SEVEN'],['BAR'],['CHERRY']];
   // A readiness/contract update is not a roll. Keep the same settled
   // model until the authoritative dice or roll counter changes. A double
