@@ -10,10 +10,10 @@ test('equipment search matches case-insensitive words across name, domain and de
  assert.deepEqual(matching('concept','Float rescue'),['float']);
  assert.deepEqual(matching('all','neverexists'),[]);
  assert.deepEqual(matching('vehicle','glyph'),[]);
- assert.equal(matching('utility','').length,13);
+ assert.equal(matching('utility','').length,14);
  assert.equal(matching('vehicle','').length,32);
  assert.equal(matching('baseline','').length,2);
- assert.equal(matching('concept','').length,11);
+ assert.equal(matching('concept','').length,10);
 });
 test('every equipment identity is searchable with its own readiness, and unknown values fail closed',()=>{
  for(const item of ARSENAL){
@@ -61,7 +61,7 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
-  const support=['veil-vest','dune-mask','medsling','float','storybox','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','tideway'];
+  const support=['veil-vest','dune-mask','medsling','float','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','tideway'];
   assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,58);
   filter.value='baseline';filter.dispatchEvent(new Event('change'));
   assert.deepEqual(visible(),['lumen-pulse','aegis-field']);
@@ -169,6 +169,21 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    const supply=run('supply');ui.update(supply);
    assert.equal(action.getAttribute('aria-disabled'),'false');assert.equal(action.textContent,'Deliver supplies · V');
    supply.player.x=30;ui.update(supply);assert.equal(action.getAttribute('aria-disabled'),'true');assert.match(guide.textContent,/Staging pad/);
+   const archive=run('storybox');ui.update(archive);
+   assert.equal(action.textContent,'Record milestone · V');
+   assert.equal(action.getAttribute('aria-label'),'Record a completed fictional mission milestone with Storybox');
+   assert.equal(action.getAttribute('aria-disabled'),'true');
+   assert.match(guide.textContent,/Storybox 0\/2 · Awaiting:/);
+   assert.equal(ui.activate(archive).ok,false);
+   // Complete only the first milestone of the actual chapter's mode.
+   archive.objects[0].state='following';
+   ui.update(archive);assert.equal(action.getAttribute('aria-disabled'),'false');
+   assert.match(guide.textContent,/Ready to record:/);
+   assert.ok(ui.activate(archive).ok);
+   assert.match(guide.textContent,/Storybox 1\/2 · Recorded:/);
+   assert.match(status.textContent,/1\/2 · 8s/);
+   assert.equal(action.getAttribute('aria-disabled'),'true');
+   assert.equal(action.title,'Utility recharging.');
    const iris=run('iris');expect(iris,false,'','');assert.equal(action.textContent,'Utility · V');
   }
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
@@ -181,7 +196,7 @@ test('domain and inspection filters partition the catalog without inventing play
  const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
  const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
  const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
- for(const [mode,count] of [['all',58],['vehicle',32],['utility',13],['baseline',2],['concept',11],['inspectable',58],['prototype',11],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
+ for(const [mode,count] of [['all',58],['vehicle',32],['utility',14],['baseline',2],['concept',10],['inspectable',58],['prototype',10],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
  for(const d of domains)for(const m of modes){
   const expected=ARSENAL.filter(item=>item.domain===d&&(
    m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||

@@ -42,7 +42,7 @@ const baseCatalog = [
   make('silt','Silt Skiff','Sea','Shallow-water rescue boat.','short open hull'),
   make('bluehaven','Bluehaven','Sea','Offshore support vessel.','aft work deck'),
   active('relay-tower','Relay Crown','Communications','Displays a 10-second fictional companion rendezvous guide when separated or your companion is down.','folding mast',3,14,'rendezvous'),
-  make('storybox','Storybox','Communications','Evidence and story playback terminal.','padded screen case'),
+  active('storybox','Storybox','Communications','Archive two chapter-specific mission milestones for 50 optional points each. Records only fictional game progress; never advances an objective.','padded screen case',2,8,'archive'),
   active('supply','Supply Loom','Logistics','Deliver an optional relief crate at the staging pad and evacuation gate for 75 points each. Follow the HUD guide; never advances mission objectives.','interlocking teal relief cases',2,10,'supply'),
   active('field-grid','Field Grid','Logistics','Emergency shield reserve: restore 55 simulated shield points only at 25% or less, while no protective field is active.','stackable power cells',2,24,'reserve'),
   active('shelter','Shelter Arc','Engineering','Recover up to 18 simulated personal health and 20 shield points at the staging pad or evacuation gate. No active protective field; cannot revive.','ribbed pavilion',2,24,'shelter'),
@@ -157,7 +157,7 @@ export function createLoadoutSession(storage) {
 }
 export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
-  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,...(item.effect==='supply'?{deliveries:[]}: {})};
+  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {})};
 }
 // Two existing fictional arena landmarks, never geographic coordinates.
 const SUPPLY_SITES=Object.freeze([
@@ -186,6 +186,47 @@ function shelterContext(s){
   shield:Math.max(0,Math.min(20,100-s.shield))};
 }
 const shelterGainLabel=({health,shield})=>[health>0?'+'+Number(health.toFixed(1))+' health':null,shield>0?'+'+Number(shield.toFixed(1))+' shield':null].filter(Boolean).join(' · ');
+// Storybox captures only completed in-game milestones, not conversations,
+// people, location data or external camera/audio feeds. Two fixed records per
+// attempt; no persisted telemetry, mission progress changes or objective shortcuts.
+const ARCHIVE_REWARD=50;
+function archiveMilestones(s){
+ const mode=s.episode.mode;
+ if(mode==='defend')return [
+  {id:'relay-started',label:'Relief relay established',ready:s.progress>=s.episode.count/3},
+  {id:'relay-sustained',label:'Relief relay sustained',ready:s.progress>=2*s.episode.count/3}
+ ];
+ if(mode==='boss')return [
+  {id:'automaton-check',label:'Automaton weakened',ready:!!s.boss&&s.boss.hp<=s.boss.maxHp*2/3},
+  {id:'automaton-safe',label:'Automaton disabled',ready:!!s.boss&&s.boss.hp<=0}
+ ];
+ if(mode==='collect')return [
+  {id:'evidence-found',label:'First module secured',ready:s.objects.some(o=>o.kind==='data'&&o.state==='secured')},
+  {id:'evidence-complete',label:'All modules secured',ready:s.objects.length>0&&s.objects.every(o=>o.kind==='data'&&o.state==='secured')}
+ ];
+ if(mode==='rescue'||mode==='escort')return [
+  {id:'contact',label:'Survivor contact established',ready:s.objects.some(o=>o.kind==='civilian'&&['following','secured'].includes(o.state))},
+  {id:'safe',label:'First survivor safe',ready:s.objects.some(o=>o.kind==='civilian'&&o.state==='secured')}
+ ];
+ return [];
+}
+function archiveStatus(s){
+ if(s.inventory?.id!=='storybox')return null;
+ const milestones=archiveMilestones(s),entries=s.inventory.entries;
+ const next=milestones.find(m=>!entries.some(e=>e.id===m.id));
+ // Return copies so the HUD/debug snapshot cannot edit an earned record.
+ return {entries:entries.map(e=>({...e})),total:milestones.length,
+  next:next?.label??null,ready:!!next?.ready};
+}
+function archiveGuide(s){
+ const a=archiveStatus(s);
+ if(!a)return '';
+ const last=a.entries.at(-1);
+ const summary='Storybox '+a.entries.length+'/'+a.total+(last?' · Recorded: '+last.label:'');
+ if(!a.next)return summary+' · Archive complete';
+ const cue=!a.ready?'Awaiting: ':s.time<s.inventory.nextAt?'Unlocked, recharging: ':'Ready to record: ';
+ return summary+' · '+cue+a.next;
+}
 const GLYPHS=Object.freeze(['Sun','Wave','Leaf']);
 const GLYPH_INTERVAL=1.5, GLYPH_WINDOW=21;
 function glyphState(s) {
@@ -197,7 +238,7 @@ function glyphState(s) {
 export function utilityStatus(s) {
   const inv=s.inventory;if(!inv)return null;
   const effectRemaining=Math.max(0,(inv.effect?.until??s.time)-s.time);
-  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s)};
+  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s),archive:archiveStatus(s)};
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function objectivePoint(s) {
@@ -270,6 +311,11 @@ export function utilityAvailability(s){
   if(item.effect==='relay'&&s.shield>=100)return blocked('full-shield','Shield energy is already full.','Shield reserve full.');
   if(item.effect==='rendezvous'&&s.ally.hp>0&&companionNearby(s))return blocked('companion-near','Companion is already nearby.','Companion is already nearby.');
   if((item.effect==='barrier'||item.effect==='decoy')&&s.shieldActive>0)return blocked('field-active','Protective field already active.','Protective field active.');
+  if(item.effect==='archive'){
+    const archive=archiveStatus(s);
+    if(!archive?.ready)return blocked('archive-awaiting',archive?.next?'Storybox: complete the next milestone first.':'Storybox archive complete.',archiveGuide(s));
+    return {available:true,code:'ready',reason:'',hint:archiveGuide(s)};
+  }
   if(item.effect==='supply'){
     const supply=nextSupply(s);
     if(!supply?.inRange)return blocked('supply-range',supply?.name?'Supply Loom: move to '+supply.name+'.':'Both relief deliveries complete.');
@@ -322,6 +368,12 @@ export function useUtility(s) {
     const offset=(s.episode.id+inv.charges)%GLYPHS.length;
     effect={kind:'glyph',started:s.time,until:s.time+GLYPH_WINDOW,offset,matched:0};
     message='Glyph Key: match the target when it appears on the dial.';
+  }else if(item.effect==='archive'){
+    const next=archiveMilestones(s).find(m=>!inv.entries.some(e=>e.id===m.id));
+    if(!next?.ready)return {ok:false,reason:'Storybox: no new milestone.'};
+    inv.entries.push({id:next.id,label:next.label,at:Math.floor(s.time)});
+    s.score+=ARCHIVE_REWARD;
+    message='Storybox: '+next.label+' archived · +'+ARCHIVE_REWARD+' points.';
   }else if(item.effect==='supply'){
     const supply=nextSupply(s);
     inv.deliveries.push(supply.target);s.score+=75;
@@ -333,6 +385,7 @@ export function useUtility(s) {
   return {ok:true,reason:message};
 }
 export function utilityGuide(s) {
+  if(s.inventory?.id==='storybox')return archiveGuide(s);
   const supply=nextSupply(s);
   if(supply){
     const progress='Relief deliveries '+supply.delivered+'/'+supply.total;

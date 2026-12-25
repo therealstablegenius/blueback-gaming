@@ -8,7 +8,7 @@ import {createAssetModel,modelTriangleBudget,animateAsset,disposeAsset} from '..
 test('Field Grid is an emergency reserve, valid for both modes in every episode but never stacks with a live field',()=>{
  const item=itemFor('field-grid');
  assert.deepEqual([item.ready,item.effect,item.charges,item.cooldown],['utility','reserve',2,24]);
- assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,13);
+ assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,14);
  assert.ok(catalogMatches(item,'utility','field grid','Logistics'));
  assert.equal(catalogMatches(item,'concept','field grid'),false);
  for(const ep of EPISODES)for(const role of ['don','ally']){
