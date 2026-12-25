@@ -109,7 +109,7 @@ test('catalog handlers equip, search, combine filters, release preview and prese
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
 
-import {createRun,triggerShield} from '../public/the-don/game-core.js';
+import {createRun,triggerShield,step} from '../public/the-don/game-core.js';
 import {EPISODES} from '../public/the-don/campaign.js';
 test('HUD exposes contextual readiness, preserves input labels, and clears stale hints as the game state changes',()=>{
  const previous=globalThis.document;
@@ -320,5 +320,50 @@ test('all 58 model triggers have distinct accessible names and provide their own
    assert.equal(previewButton.getAttribute('aria-expanded'),'false');
    previewButton.click();assert.deepEqual(opened.at(-1),{id:utility.id,trigger:previewButton});
   }
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+// The real locker HUD distinguishes a live timed effect from its much
+// longer recharge, and does not rewrite accessible names on every HUD tick.
+test('utility HUD distinguishes active time from recharge for both roles in all nine chapters',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let nameWrites=0;const setAttribute=action.setAttribute.bind(action);
+  action.setAttribute=(key,value)=>{if(key==='aria-label')nameWrites++;setAttribute(key,value)};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:null,onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const timed=[['iris',6],['echo',1.5],['harbor',3],['glimpse',8],['lifeline',8]];
+  for(const ep of EPISODES)for(const role of ['don','ally'])for(const [id,duration] of timed){
+   const run=createRun(ep,role,'runner',id);
+   ui.update(run);assert.doesNotMatch(status.textContent,/active|recharge/);
+   assert.ok(ui.activate(run).ok,id);
+   const recharge=itemFor(id).cooldown;
+   assert.match(status.textContent,new RegExp(recharge+'s recharge · '+Math.ceil(duration)+'s active'),id);
+   const count=nameWrites;
+   for(let tick=0;tick<20;tick++)ui.update(run);
+   assert.equal(nameWrites,count,'unchanged HUD should not mutate its accessible name');
+   run.status='paused';const frozen=run.time;step(run,.08);assert.equal(run.time,frozen);ui.update(run);
+   assert.match(status.textContent,new RegExp(Math.ceil(duration)+'s active'));
+   run.status='playing';run.time=duration-.01;ui.update(run);
+   assert.match(status.textContent,/1s active$/);
+   run.time=duration;ui.update(run);
+   assert.doesNotMatch(status.textContent,/active/);
+   assert.match(status.textContent,/recharge/);
+   run.time=recharge;run.shieldActive=0;ui.update(run);
+   assert.doesNotMatch(status.textContent,/active|recharge/);
+  }
+  const glyph=createRun(EPISODES[0],'don','runner','glyph');
+  assert.ok(ui.activate(glyph).ok);
+  assert.match(status.textContent,/24s recharge/);
+  assert.doesNotMatch(status.textContent,/active/,'the live glyph target already has its own timer');
+  assert.match(guide.textContent,/21s/);
+  const mender=createRun(EPISODES[0],'ally','runner','mender');
+  mender.player.hp=50;assert.ok(ui.activate(mender).ok);
+  assert.match(status.textContent,/20s recharge/);assert.doesNotMatch(status.textContent,/active/);
+  const supply=createRun(EPISODES[0],'ally','runner','supply');
+  assert.ok(ui.activate(supply).ok);assert.match(status.textContent,/10s recharge/);
+  assert.doesNotMatch(status.textContent,/active/);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });

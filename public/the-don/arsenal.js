@@ -185,7 +185,8 @@ function glyphState(s) {
 }
 export function utilityStatus(s) {
   const inv=s.inventory;if(!inv)return null;
-  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:inv.effect?.until>s.time?inv.effect.kind:null,glyph:glyphState(s),supply:nextSupply(s)};
+  const effectRemaining=Math.max(0,(inv.effect?.until??s.time)-s.time);
+  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s)};
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function objectivePoint(s) {

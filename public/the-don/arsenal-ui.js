@@ -106,13 +106,18 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     const u=utilityStatus(s);
     if(!u)return;
     const item=itemFor(u.id),cool=Math.ceil(u.cooldown),readiness=utilityAvailability(s);
-    const label=item.name+' · '+u.charges+'/'+item.charges+(cool?' · '+cool+'s':'');
+    // The recharge is not the lifetime of the current protective/guide
+    // effect. Both are measured in simulation time (and freeze on pause).
+    // Glyph already displays its own countdown alongside its target.
+    const active=u.effect!=='glyph'?Math.ceil(u.effectRemaining):0;
+    const label=item.name+' · '+u.charges+'/'+item.charges+(cool?' · '+cool+'s recharge':'')+(active?' · '+active+'s active':'');
     if(status.textContent!==label)status.textContent=label;
     const text=utilityGuide(s)||readiness.hint;if(guide.textContent!==text)guide.textContent=text;
     const matching=!!u.glyph;
     const actionLabel=matching?'Match glyph · V':u.supply?'Deliver supplies · V':'Utility · V';
     if(action.textContent!==actionLabel)action.textContent=actionLabel;
-    action.setAttribute('aria-label',matching?'Match the displayed symbol when it equals the target':u.supply?'Deliver relief supplies at the guided arena landmark':'Activate selected utility');
+    const accessibleLabel=matching?'Match the displayed symbol when it equals the target':u.supply?'Deliver relief supplies at the guided arena landmark':'Activate selected utility';
+    if(action.getAttribute('aria-label')!==accessibleLabel)action.setAttribute('aria-label',accessibleLabel);
     const disabled=String(!readiness.available);
     if(action.getAttribute('aria-disabled')!==disabled)action.setAttribute('aria-disabled',disabled);
     const title=readiness.available?'':readiness.reason;
