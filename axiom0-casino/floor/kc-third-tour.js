@@ -44,5 +44,6 @@ const candidates = [
   {"id": "satchel-paige-reference", "name": "Satchel Paige Memorial Stadium · approximate E 51st St map stop", "lat": 39.033456876029, "lon": -94.544528688491, "source": "https://kcparks.org/places/paige-satchel-stadium/", "tigerLineId": "91527150", "benchmark": "Public_AR_Current", "tileURL": "https://bluebackgaming.com/api/kc/tile/47/53"},
   {"id": "eastwood-park-reference", "name": "Eastwood Park · approximate Sni A Bar Road map stop", "lat": 39.036086707641, "lon": -94.509916463794, "source": "https://data.kcmo.org/d/6mtg-8522", "tigerLineId": "91527212", "benchmark": "Public_AR_Current", "tileURL": "https://bluebackgaming.com/api/kc/tile/54/54"},
   {"id": "santa-fe-trail-park-reference", "name": "Santa Fe Trail Park · approximate nearby map stop", "lat": 39.075917, "lon": -94.515662, "source": "https://kcparks.org/places/santa-fe-trail-park/", "tileURL": "https://bluebackgaming.com/api/kc/tile/53/63"},
+  {"id": "bales-lake-reference", "name": "Bales Lake · approximate nearby map stop", "lat": 39.080998, "lon": -94.515418, "source": "https://kcparks.org/places/bales-lake/", "tileURL": "https://bluebackgaming.com/api/kc/tile/53/65"},
 ].filter(Boolean);
 export const THIRD_TOUR=Object.freeze(candidates.filter(d=>{const t=tileAt(d.lat,d.lon);return inThird(d.lat,d.lon)&&onGrid(t.c,t.r);}).map(d=>Object.freeze({...d})));

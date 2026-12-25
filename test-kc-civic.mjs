@@ -37,13 +37,13 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,174);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,198);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
 });
-test('district tour contains forty-three distinct map waypoints inside playable grid and district',()=>{
- assert.equal(THIRD_TOUR.length,43);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,43);
+test('district tour contains forty-four distinct map waypoints inside playable grid and district',()=>{
+ assert.equal(THIRD_TOUR.length,44);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,44);
  for(const id of ['parade-park','blue-valley-park','bluford-library','black-archives']){const s=THIRD_TOUR.find(q=>q.id===id);assert.ok(s.tigerLineId&&s.benchmark==='Public_AR_Current'&&s.source);}
  for(const s of THIRD_TOUR){assert.ok(inThird(s.lat,s.lon),s.name);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r),s.name);}
 });
@@ -489,3 +489,28 @@ test('v29 ten verified civic resources and Santa Fe Trail Park map stop preserve
  for(const line of lines)assert.ok(line.pts.some(p=>Math.hypot(p.x-pt.x,p.z-pt.z)<.01),line.name);
  assert.deepEqual(w.independentRoadSource.intersection,[stop.lon,stop.lat]);assert.equal(d.nationalCoverage.newRuntimeMaps,0);
 });
+
+test('v30 nine new civic links and Bales Lake reference use verified evidence',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v30.json'));
+ assert.equal(d.references.length,9);assert.equal(d.waypoints.length,1);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url).length,1);}
+ assert.equal(new Set(d.references.find(r=>r.key==='labor').statesAndDC).size,51);
+ const [w]=d.waypoints,stop=THIRD_TOUR.find(x=>x.id===w.id);
+ assert.deepEqual([stop.lat,stop.lon,stop.source,stop.tileURL],[w.lat,w.lon,w.source,w.tileURL]);assert.ok(inThird(stop.lat,stop.lon));assert.match(stop.name,/approximate nearby map stop/);
+ const p=JSON.parse(readFileSync('docs/civic-map/sources/'+w.parkEvidence));assert.equal(p.objectid,'54');assert.equal(p.parkname,'Blue Valley Park');assert.ok(w.parkGeometry.offsetMeters<8);
+ const district=JSON.parse(readFileSync('docs/civic-map/sources/'+w.districtEvidence));assert.equal(district.dist_id,'3');
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile}=await floor('kc-grid'),geo=makeGeodesic(),pt=geo.toMeters(stop.lat,stop.lon);
+ const tile=JSON.parse(readFileSync('docs/civic-map/sources/'+w.roadEvidence));assert.deepEqual([tile.a,tile.b,tile.n],[[],[],[]]);assert.deepEqual(tileAt(stop.lat,stop.lon),{c:tile.c,r:tile.r});
+ const lines=decodeTile(tile,geo.toMeters).streets;assert.deepEqual(lines.map(s=>s.name).sort(),w.sourceRoads.slice().sort());
+ for(const line of lines)assert.ok(line.pts.some(p=>Math.hypot(p.x-pt.x,p.z-pt.z)<.01),line.name);
+ for(const vertices of Object.values(w.independentRoadSource.roadVertices))assert.ok(vertices.some(p=>p[0]===stop.lon&&p[1]===stop.lat));
+ assert.deepEqual(w.independentRoadSource.intersection,[stop.lon,stop.lat]);assert.equal(d.nationalCoverage.newRuntimeMaps,0);
+});
+
+ test('v31 public library sources remain static links with source evidence and no routing claims',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v31.json'));
+ assert.equal(d.references.length,15);assert.equal(d.candidateTotals.staticLinks,198);assert.equal(d.candidateTotals.tourStops,44);
+ for(const r of d.references){assert.ok(RESOURCES.some(q=>q.url===r.url&&q.name===r.name));assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link-candidate-only');if(r.sourceId)assert.equal(r.sourcePoint.type,'Point');}
+ assert.equal(d.referencePack.runtimeIntegrated,0);assert.equal(d.blufordMapStopReview.insideOfficialDistrict3,true);assert.ok(d.blufordMapStopReview.approxOffsetM>50&&d.blufordMapStopReview.approxOffsetM<65);
+ const b=THIRD_TOUR.find(q=>q.id==='bluford-library');assert.deepEqual([b.lon,b.lat],d.blufordMapStopReview.existingMapStop);
+ });
