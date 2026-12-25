@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## 2026-12-25 — Truth Ave family locomotion (isolated candidate; release HOLD)
+
+- In-progress release unit: original 11-bone family humans replace floating, footless city-life figures; corrected facing; road/path/schedule/mission/state/audio/payment untouched. CPU 1,440 floating poses to zero unsupported poses; max straight planted interval drift 0.763 mm at sampled 120 Hz. Scope is CityLife, not all NPCs. 9/9 scoped checks, 51/51 nested checks and local sandbox demo; paired desktop/touch fixture WebGL tests passed. Geometry complexity increased; full route, root/build/CI and dense/mobile hardware gate remain open. [Evidence and rotating portfolio](../../docs/realism-evidence/2026-12-25-truth-family-gait/README.md).
+
 ## 2026-12-25 — Keeper Crossroads street-name transition (tested candidate)
 
 - The original HUD retained W 19th St past Main Street. The shared 3D orientation and simulated GPS now trace the first East 19th leg, with the HUD changing names at the published TIGER/Line junction. At the sampled checkpoints, the maximum distance to the indicated centerline fell from 88.23 m to 0.80 m. OpenStreetMap independently corroborates the junction within 2.01 m. Desktop and touch inputs crossed and returned.

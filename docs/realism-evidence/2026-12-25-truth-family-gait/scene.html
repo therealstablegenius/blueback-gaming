@@ -1,0 +1,32 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Truth Ave · isolated family locomotion evidence fixture</title>
+<style>body{margin:0;background:#1d2832;color:#f5f5f5;font:14px system-ui} canvas{display:block;width:100%;height:calc(100dvh - 68px)} #bar{display:flex;align-items:center;justify-content:space-around;height:64px;gap:8px} button{min-height:48px;padding:10px 16px} </style>
+<div id="bar"><span>Family locomotion test</span><button id="step">Advance</button><button id="reverse">Reverse</button><span id="status"></span></div>
+<script type="module">
+const base=new URLSearchParams(location.search).has('original')?'/original':'';
+const THREE=await import(base+'/axiom0-casino/floor/three.module.js');
+const {CityLife}=await import(base+'/axiom0-casino/floor/city-life.js');
+const render=new THREE.WebGLRenderer({antialias:true});render.setPixelRatio(Math.min(devicePixelRatio,1.25));document.body.append(render.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0xaebdce);scene.add(new THREE.HemisphereLight(0xfff5e5,0x546070,2.0));
+const light=new THREE.DirectionalLight(0xffefd0,2.1);light.position.set(6,9,4);scene.add(light);
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.MeshStandardMaterial({color:0x686b70,roughness:.96}));ground.rotation.x=-Math.PI/2;scene.add(ground);
+const road={x1:-200,z1:0,x2:200,z2:0,width:8};
+const people=[{name:'Adult',role:'adult',age:35},{name:'Elder',role:'grandparent',age:75},{name:'Child',role:'child',age:8}];
+const life=new CityLife(scene,{roadSegments:[road]},{apartments:2});
+const w=life._spawn({family:'Fixture',household:'H1',people,pets:[{name:'Dog',type:'dog'}]},0,0);
+Object.assign(w.userData,{t:.5,dir:1,speed:1.4,phase:0,off:5.5});life.walkers=[w];life.hour=18;life.target=1;life.snap={lit:1,households:2,home:3,asleep:0,work:0,school:0};life._place(w);
+const camera=new THREE.PerspectiveCamera(43,1,.1,220);
+function draw(){
+ const W=innerWidth,H=Math.max(250,innerHeight-68);render.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
+ const center=w.position.clone().add(new THREE.Vector3(.4*w.userData.dir,.85,0));
+ camera.position.set(center.x+4.5*w.userData.dir,2.1,center.z+7.0);camera.lookAt(center);
+ render.render(scene,camera);
+ const m=w.children[0].children[0];document.querySelector('#status').textContent='Direction '+w.userData.dir;
+ window.results={drawCalls:render.info.render.calls,triangles:render.info.render.triangles,renderer:render.getContext().getParameter(render.getContext().RENDERER),direction:w.userData.dir,position:w.position.toArray(),skinned:!!m.isSkinnedMesh,meshCount:w.children.slice(0,3).reduce((s,c)=>s+c.children.length,0),webgl:!render.getContext().isContextLost()};
+}
+function step(){for(let i=0;i<30;i++)life.update(1/120,w.position.x,w.position.z,18);draw();}
+function reverse(){w.userData.dir*=-1;life._place(w);draw();}
+document.querySelector('#step').onclick=step;document.querySelector('#reverse').onclick=reverse;
+addEventListener('keydown',e=>{if(e.key==='ArrowRight')step();if(e.key==='ArrowLeft')reverse();});
+addEventListener('resize',draw);draw();
+</script>

@@ -1,0 +1,18 @@
+{"frames":480,"people":3,"soleSamples":2880,"minY":-7.450583761059448e-10,"maxY":0.10499876954700602,"support":1775,"intervals":1725,"maxDrift":0.0007630434129026753}
+✔ each family member has an 11-bone skinned rig, one mesh, shared appearance geometry; child scale is age-sensitive (48.425302ms)
+✔ adult, elder and child remain grounded, swing feet clear the road and planted feet do not slide in a straight walk (54.909239ms)
+✔ party faces its actual motion in both directions and the city schedule/route are unchanged (2.963386ms)
+✔ hour rebuild and out-of-range eviction dispose only per-person skeletons, not shared body geometry (1.734159ms)
+✔ canonical Truth Ave relay still imports, constructs and updates the exact CityLife module shipped by the floor builder (2.284621ms)
+✔ every apartment gets a household with people, and kids and pets exist (4.429719ms)
+✔ the city is never empty at any hour, and the night is quieter than the evening (7.479226ms)
+✔ schedules: kids at school on weekdays, night shift works at night, small children never out alone at night (0.46995ms)
+✔ snapshot adds up to everyone and lights are on in the evening (1.407916ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 369.86534

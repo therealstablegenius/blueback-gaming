@@ -34,3 +34,6 @@ test('snapshot adds up to everyone and lights are on in the evening', () => {
   for (const hr of [3, 11, 19]) { const s = L.snapshot(hh, hr); assert.equal(s.home + s.street + s.work + s.school + s.asleep, n); }
   assert.ok(L.snapshot(hh, 19).lit > 0);
 });
+
+// Keep the family renderer/contact regression inside the existing root city-life gate.
+import "./test-citylife-family.mjs";

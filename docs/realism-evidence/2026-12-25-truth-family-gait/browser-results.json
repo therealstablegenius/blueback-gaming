@@ -1,0 +1,190 @@
+[
+  {
+    "layout": "desktop",
+    "variant": "before",
+    "start": {
+      "drawCalls": 9,
+      "triangles": 458,
+      "renderer": "WebKit WebGL",
+      "direction": 1,
+      "position": [
+        0,
+        0,
+        5.5
+      ],
+      "skinned": false,
+      "meshCount": 6,
+      "webgl": true
+    },
+    "mid": {
+      "drawCalls": 9,
+      "triangles": 458,
+      "renderer": "WebKit WebGL",
+      "direction": 1,
+      "position": [
+        0.34999999999962483,
+        0.04744923096777931,
+        5.5
+      ],
+      "skinned": false,
+      "meshCount": 6,
+      "webgl": true
+    },
+    "final": {
+      "drawCalls": 9,
+      "triangles": 458,
+      "renderer": "WebKit WebGL",
+      "direction": -1,
+      "position": [
+        -2.842170943040401e-14,
+        0.029923607205197846,
+        5.5
+      ],
+      "skinned": false,
+      "meshCount": 6,
+      "webgl": true
+    },
+    "pageErrors": []
+  },
+  {
+    "layout": "desktop",
+    "variant": "after",
+    "start": {
+      "drawCalls": 6,
+      "triangles": 4172,
+      "renderer": "WebKit WebGL",
+      "direction": 1,
+      "position": [
+        0,
+        0,
+        5.5
+      ],
+      "skinned": true,
+      "meshCount": 3,
+      "webgl": true
+    },
+    "mid": {
+      "drawCalls": 6,
+      "triangles": 4172,
+      "renderer": "WebKit WebGL",
+      "direction": 1,
+      "position": [
+        0.34999999999962483,
+        0,
+        5.5
+      ],
+      "skinned": true,
+      "meshCount": 3,
+      "webgl": true
+    },
+    "final": {
+      "drawCalls": 6,
+      "triangles": 4172,
+      "renderer": "WebKit WebGL",
+      "direction": -1,
+      "position": [
+        -2.842170943040401e-14,
+        0,
+        5.5
+      ],
+      "skinned": true,
+      "meshCount": 3,
+      "webgl": true
+    },
+    "pageErrors": []
+  },
+  {
+    "layout": "touch",
+    "variant": "before",
+    "start": {
+      "drawCalls": 9,
+      "triangles": 458,
+      "renderer": "WebKit WebGL",
+      "direction": 1,
+      "position": [
+        0,
+        0,
+        5.5
+      ],
+      "skinned": false,
+      "meshCount": 6,
+      "webgl": true
+    },
+    "mid": {
+      "drawCalls": 9,
+      "triangles": 458,
+      "renderer": "WebKit WebGL",
+      "direction": 1,
+      "position": [
+        0.34999999999962483,
+        0.04744923096777931,
+        5.5
+      ],
+      "skinned": false,
+      "meshCount": 6,
+      "webgl": true
+    },
+    "final": {
+      "drawCalls": 9,
+      "triangles": 458,
+      "renderer": "WebKit WebGL",
+      "direction": -1,
+      "position": [
+        -2.842170943040401e-14,
+        0.029923607205197846,
+        5.5
+      ],
+      "skinned": false,
+      "meshCount": 6,
+      "webgl": true
+    },
+    "pageErrors": []
+  },
+  {
+    "layout": "touch",
+    "variant": "after",
+    "start": {
+      "drawCalls": 6,
+      "triangles": 4172,
+      "renderer": "WebKit WebGL",
+      "direction": 1,
+      "position": [
+        0,
+        0,
+        5.5
+      ],
+      "skinned": true,
+      "meshCount": 3,
+      "webgl": true
+    },
+    "mid": {
+      "drawCalls": 6,
+      "triangles": 4172,
+      "renderer": "WebKit WebGL",
+      "direction": 1,
+      "position": [
+        0.34999999999962483,
+        0,
+        5.5
+      ],
+      "skinned": true,
+      "meshCount": 3,
+      "webgl": true
+    },
+    "final": {
+      "drawCalls": 6,
+      "triangles": 4172,
+      "renderer": "WebKit WebGL",
+      "direction": -1,
+      "position": [
+        -2.842170943040401e-14,
+        0,
+        5.5
+      ],
+      "skinned": true,
+      "meshCount": 3,
+      "webgl": true
+    },
+    "pageErrors": []
+  }
+]

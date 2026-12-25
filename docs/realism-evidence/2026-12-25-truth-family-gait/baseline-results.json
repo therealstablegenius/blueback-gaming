@@ -1,0 +1,9 @@
+{
+  "bodyClearanceSamples": 1440,
+  "failures": 1440,
+  "min": 0.2945185099445118,
+  "max": 0.524999594754203,
+  "headingDot": -1,
+  "meshesPerHuman": 2,
+  "feet": 0
+}
