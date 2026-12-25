@@ -5,11 +5,14 @@
 import {readFileSync, writeFileSync} from 'node:fs';
 import {pathToFileURL, fileURLToPath} from 'node:url';
 export const WIDTH = {trunk: 14, primary: 14, secondary: 11, tertiary: 10, residential: 9, unclassified: 8, pedestrian: 6};
-export const under = (a, [lon, lat]) => a.lat1 === a.lat2 ? Math.abs(lat - a.lat1) * 110990 < 14 && lon >= Math.min(a.lon1, a.lon2) && lon <= Math.max(a.lon1, a.lon2) : Math.abs(lon - a.lon1) * 69300 < 14 && lat >= Math.min(a.lat1, a.lat2) && lat <= Math.max(a.lat1, a.lat2);
+/** A street's name in English where the map has one: the signs and the banner are in English. */
+export const named = (w) => w.en || w.name;
+const across = (a) => 111320 * Math.cos(a.lat1 * Math.PI / 180); // metres in a degree of longitude, there
+export const under = (a, [lon, lat]) => a.lat1 === a.lat2 ? Math.abs(lat - a.lat1) * 110990 < 14 && lon >= Math.min(a.lon1, a.lon2) && lon <= Math.max(a.lon1, a.lon2) : Math.abs(lon - a.lon1) * across(a) < 14 && lat >= Math.min(a.lat1, a.lat2) && lat <= Math.max(a.lat1, a.lat2);
 export function ways(map, night) {
   const [s, w, n, e] = night.offline, inside = ([lon, lat]) => lat >= s && lat <= n && lon >= w && lon <= e, out = [];
-  for (const q of map.ways) { if (!q.name || !WIDTH[q.kind]) continue; const main = night.arterials.filter((a) => a.way === q.name); let run = [];
-    const cut = () => { if (run.length > 1) out.push([q.id.slice(0, 8), q.name.toUpperCase(), run, WIDTH[q.kind]]); run = []; };
+  for (const q of map.ways) { if (!q.name || !WIDTH[q.kind]) continue; const main = night.arterials.filter((a) => a.way === named(q)); let run = [];
+    const cut = () => { if (run.length > 1) out.push([q.id.slice(0, 8), named(q).toUpperCase(), run, WIDTH[q.kind]]); run = []; };
     q.line.forEach((p, i) => { const was = q.line[i - 1]; if (!inside(p)) { cut(); return; } if (was && main.some((a) => under(a, was) && under(a, p))) cut(); run.push(p); }); cut(); }
   return out;
 }

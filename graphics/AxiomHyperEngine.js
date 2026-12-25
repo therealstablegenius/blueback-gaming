@@ -2,7 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 /**
- * AXIOM0 // HYPER-ENGINE v2.5 (Aerospace-Grade Deterministic SDF & Telemetry Core)
+ * AXIOM0 // HYPER-ENGINE v2.7 (Aerospace-Grade Deterministic SDF & Telemetry Core)
  * Rules enforced:
  *  - Zero dynamic allocations inside render/physics tick (NASA Power-of-Ten compliant)
  *  - Q32.32 Fixed-Point deterministic state transforms with edge-case dt clamping & overflow masks
@@ -10,6 +10,8 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
  *  - Adaptive resolution + temporal subpixel jitter for large-screen density (tablet/PC primary, phone fallback)
  *  - Model/controller separation: pure fixed-point model state, controller only advances and records
  *  - v2.5: Precomputed Halton table (zero-GC, deterministic, faster) for large-screen temporal density; quality-scaled soft-shadow penumbra + tighter energy wrap validation; fixed-timestep quantum bias correction
+ *  - v2.6: Quality-scaled surface epsilon for large-format density/precision; metallic Schlick F0 GGX; pure deterministic model checksum for validation robustness (zero-GC)
+ *  - v2.7: Residual fractional carry for frame-rate-independent Q32.32 angle/energy integration (zero-GC long-run determinism); quality-scaled volumetric bloom + higher max steps & denser fog for large-screen fidelity
  */
 export class AxiomHyperEngine {
   constructor(container, shared = null) {
@@ -45,6 +47,8 @@ export class AxiomHyperEngine {
       coreKelvin: 3200n << 32n,
       energyAcc: 0n, // deterministic flux accumulator (Q32.32)
       energyWrap: 0n, // overflow wrap count for long-running determinism validation
+      residualAngle: 0n, // fractional carry for frame-rate-independent integration
+      residualEnergy: 0n,
     };
 
     // Pre-allocated uniform scratchpads (zero heap churn)
@@ -130,6 +134,7 @@ export class AxiomHyperEngine {
         uJitterX: { value: 0.0 },
         uJitterY: { value: 0.0 },
         uQuality: { value: 1.0 },
+        uSurfEps: { value: 0.0004 },
       },
       vertexShader: /* glsl */ `
         varying vec2 vUv;
@@ -154,9 +159,9 @@ export class AxiomHyperEngine {
         uniform float uJitterX;
         uniform float uJitterY;
         uniform float uQuality;
+        uniform float uSurfEps;
 
         #define MAX_DIST 60.0
-        #define SURF_EPS 0.0004
 
         mat2 rot(float a) {
           float s = sin(a), c = cos(a);
@@ -237,7 +242,7 @@ export class AxiomHyperEngine {
 
         // Tetrahedral 4-tap analytic gradient normal
         vec3 calcNormal(vec3 p) {
-          vec2 e = vec2(1.0, -1.0) * 0.5773 * SURF_EPS;
+          vec2 e = vec2(1.0, -1.0) * 0.5773 * uSurfEps;
           return normalize(
             e.xyy * mapScene(p + e.xyy).x +
             e.yyx * mapScene(p + e.yyx).x +
@@ -274,8 +279,8 @@ export class AxiomHyperEngine {
           return clamp(1.0 - 2.2 * occ, 0.0, 1.0);
         }
 
-        // Simple GGX specular (Cook-Torrance style for titanium hull)
-        float ggxSpec(vec3 n, vec3 v, vec3 l, float rough) {
+        // Enhanced GGX specular with Schlick Fresnel F0 (metallic titanium PBR)
+        float ggxSpec(vec3 n, vec3 v, vec3 l, float rough, float metalness) {
           vec3 h = normalize(v + l);
           float NdotH = max(dot(n, h), 0.0);
           float NdotL = max(dot(n, l), 0.0);
@@ -287,7 +292,11 @@ export class AxiomHyperEngine {
           float Gv = NdotV / (NdotV * (1.0 - a) + a);
           float Gl = NdotL / (NdotL * (1.0 - a) + a);
           float G = Gv * Gl;
-          return D * G / max(4.0 * NdotV * NdotL, 0.001);
+          float spec = D * G / max(4.0 * NdotV * NdotL, 0.001);
+          // Schlick Fresnel with metallic F0
+          vec3 F0 = mix(vec3(0.04), vec3(0.56, 0.57, 0.58), metalness); // titanium-ish
+          float fresnel = pow(1.0 - max(dot(h, v), 0.0), 5.0);
+          return spec * (F0.x + (1.0 - F0.x) * fresnel); // return scalar approx; caller multiplies color
         }
 
         void main() {
@@ -317,7 +326,7 @@ export class AxiomHyperEngine {
             float coreDist = length(pos - vec3(0.0, 1.3, 0.0));
             glowAccum += 0.0045 / (0.04 + coreDist * coreDist);
 
-            if (d < SURF_EPS) {
+            if (d < uSurfEps) {
               matId = hit.y;
               break;
             }
@@ -362,11 +371,12 @@ export class AxiomHyperEngine {
             } else if (matId < 2.5) {
               // Material 2: Brushed Titanium Alloy Hull (higher-fidelity GGX Cook-Torrance)
               float rough = 0.35;
-              float spec = ggxSpec(nor, viewDir, keyDir, rough);
+              float metal = 0.85;
+              float spec = ggxSpec(nor, viewDir, keyDir, rough, metal);
               float fresnel = pow(1.0 - max(dot(nor, viewDir), 0.0), 4.0);
               vec3 albedo = vec3(0.11, 0.14, 0.19);
               col = albedo * (0.15 + 0.85 * diff * sh) * ao;
-              col += vec3(0.8, 0.9, 1.0) * spec * sh * 0.65;
+              col += vec3(0.8, 0.9, 1.0) * spec * sh * 0.75;
               col += vec3(0.12, 0.45, 0.75) * fresnel * 0.5;
               col += plasmaEmission * coreDiff * coreAtten * 0.85;
             } else {
@@ -375,11 +385,11 @@ export class AxiomHyperEngine {
               col = plasmaEmission * (1.2 + fresnel * 1.6);
             }
             // Quality-scaled exponential atmospheric distance fog (stronger on large/high-quality screens)
-            float fogFactor = 1.0 - exp(-0.00075 * (0.6 + 0.8 * uQuality) * t * t);
+            float fogFactor = 1.0 - exp(-0.0009 * (0.5 + 1.0 * uQuality) * t * t); // denser quality-scaled fog for large-screen atmosphere
             col = mix(col, skyCol, fogFactor);
           }
           // Add volumetric plasma bloom
-          col += plasmaEmission * glowAccum * 0.35;
+          col += plasmaEmission * glowAccum * (0.28 + 0.22 * uQuality); // quality-scaled volumetric bloom
           // ACES Filmic Tone Mapping + Gamma Correction
           col = (col * (2.51 * col + 0.03)) / (col * (2.43 * col + 0.59) + 0.14);
           col = pow(clamp(col, 0.0, 1.0), vec3(1.0 / 2.2));
@@ -396,7 +406,7 @@ export class AxiomHyperEngine {
    * Advances deterministic Q32.32 fixed-point model state & writes to Zero-GC Ring Buffer.
    * Controller only: clamps dt, masks overflow, records telemetry. Model remains pure.
    * Edge-case: clamp dt to avoid large jumps on hitch; fixed-point overflow protected by mask.
-   * v2.5: Precomputed Halton + quantum bias + quality-scaled shadows.
+   * v2.7: Residual carry for frame-rate-independent Q32.32 + quality-scaled volumetric/fog for large-screen density.
    */
   _stepDeterministicPhysics(nowMs) {
     const rawDtMs = Math.min(Math.max(nowMs - this._lastTime, 0), 33.333); // tighter clamp for 30+ Hz stability
@@ -407,15 +417,32 @@ export class AxiomHyperEngine {
     // Fixed-point integer step (60Hz quantum step equivalent)
     const dtFixed = BigInt(Math.floor((dtMs / 1000.0) * 4294967296));
     this.stateFixed.tick += 1n;
-    // Mask to prevent overflow; keep angle in [0, 2^64)
-    this.stateFixed.angleY =
-      (this.stateFixed.angleY + ((this.stateFixed.angularVelY * dtFixed) >> this.FIXED_SHIFT)) &
-      this.FIXED_MASK;
-    // Deterministic energy accumulator (flux * dt, with wrap tracking for long-running determinism)
+    // Residual fractional carry for frame-rate-independent Q32.32 determinism (zero-GC)
+    // Full product, carry residual low 32 bits
+    const angleProduct = this.stateFixed.angularVelY * dtFixed;
+    const angleDelta = angleProduct >> this.FIXED_SHIFT;
+    const angleFrac = angleProduct & 0xffffffffn;
+    this.stateFixed.residualAngle += angleFrac;
+    let angleCarry = 0n;
+    if (this.stateFixed.residualAngle >= (1n << this.FIXED_SHIFT)) {
+      angleCarry = this.stateFixed.residualAngle >> this.FIXED_SHIFT;
+      this.stateFixed.residualAngle &= 0xffffffffn;
+    }
+    this.stateFixed.angleY = (this.stateFixed.angleY + angleDelta + angleCarry) & this.FIXED_MASK;
+
+    // Deterministic energy accumulator with residual carry + wrap tracking
     const fluxFixed = BigInt(Math.floor((this.flux ?? 1.0) * 4294967296));
-    const deltaE = (fluxFixed * dtFixed) >> this.FIXED_SHIFT;
+    const energyProduct = fluxFixed * dtFixed;
+    const energyDelta = energyProduct >> this.FIXED_SHIFT;
+    const energyFrac = energyProduct & 0xffffffffn;
+    this.stateFixed.residualEnergy += energyFrac;
+    let energyCarry = 0n;
+    if (this.stateFixed.residualEnergy >= (1n << this.FIXED_SHIFT)) {
+      energyCarry = this.stateFixed.residualEnergy >> this.FIXED_SHIFT;
+      this.stateFixed.residualEnergy &= 0xffffffffn;
+    }
     const prev = this.stateFixed.energyAcc;
-    this.stateFixed.energyAcc = (prev + deltaE) & this.FIXED_MASK;
+    this.stateFixed.energyAcc = (prev + energyDelta + energyCarry) & this.FIXED_MASK;
     if (this.stateFixed.energyAcc < prev) this.stateFixed.energyWrap += 1n; // detect overflow wrap
     const rotYRad = Number(this.stateFixed.angleY) / 4294967296.0;
     const kelvin = Number(this.stateFixed.coreKelvin >> this.FIXED_SHIFT);
@@ -441,7 +468,7 @@ export class AxiomHyperEngine {
 
     if (this._shared) return rotYRad;
     // Adaptive max steps: full on large screens, reduced on phone for performance
-    const maxSteps = Math.floor(96 + 72 * this._renderScale);
+    const maxSteps = Math.floor(112 + 80 * this._renderScale); // higher for large-screen density
     // Push uniforms without object allocation
     this._uResolution.set(this.renderer.domElement.width, this.renderer.domElement.height);
     this.camera.updateMatrixWorld();
@@ -454,6 +481,8 @@ export class AxiomHyperEngine {
     this.sdfMaterial.uniforms.uJitterX.value = jitterX;
     this.sdfMaterial.uniforms.uJitterY.value = jitterY;
     this.sdfMaterial.uniforms.uQuality.value = this._renderScale;
+    // Tighter epsilon on large/high-quality screens for superior density & precision
+    this.sdfMaterial.uniforms.uSurfEps.value = 0.0008 - 0.0005 * this._renderScale;
   }
 
   /**
@@ -470,6 +499,21 @@ export class AxiomHyperEngine {
     if (!this._shared) this.sdfMaterial.uniforms.uFlux.value = this.flux;
   }
 
+
+  /** Pure deterministic model state checksum (zero-GC, for aerospace validation robustness). */
+  computeStateChecksum() {
+    const s = this.stateFixed;
+    // Simple XOR mix of low 32 bits of key fixed-point values (bit-identical)
+    let h = s.tick & 0xffffffffn;
+    h ^= (s.angleY & 0xffffffffn);
+    h ^= (s.energyAcc & 0xffffffffn);
+    h ^= (s.energyWrap & 0xffffffffn);
+    h ^= (s.residualAngle & 0xffffffffn);
+    h ^= (s.residualEnergy & 0xffffffffn);
+    h ^= (s.coreKelvin >> 32n) & 0xffffffffn;
+    return Number(h & 0xffffffffn);
+  }
+
   /** Pure validation of model state integrity (zero-GC, deterministic). */
   validateState() {
     const s = this.stateFixed;
@@ -479,7 +523,9 @@ export class AxiomHyperEngine {
       s.coreKelvin >= (1000n << 32n) && s.coreKelvin <= (12000n << 32n) &&
       s.angularVelY >= 0n && s.angularVelY < (2n << 32n) &&
       s.energyAcc >= 0n && s.energyAcc <= this.FIXED_MASK &&
-      s.energyWrap >= 0n && s.energyWrap < 1000000n  // practical long-run bound
+      s.energyWrap >= 0n && s.energyWrap < 1000000n &&
+      s.residualAngle >= 0n && s.residualAngle < (1n << 32n) &&
+      s.residualEnergy >= 0n && s.residualEnergy < (1n << 32n)
     );
   }
 
@@ -492,6 +538,7 @@ export class AxiomHyperEngine {
       kelvin: this.telemetryBuffer[o + 5],
       frameMs: this.telemetryBuffer[o + 7].toFixed(2),
       energy: this.telemetryBuffer[o + 8].toFixed(4),
+      checksum: this.computeStateChecksum(),
       valid: this.validateState(),
     };
   }

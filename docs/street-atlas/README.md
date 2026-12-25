@@ -1,3 +1,236 @@
+# Blueback street inventory v42 • 2026-12-24 CST
+
+The inventory remains at **9,581 distinct source-backed identities**, with **419 to reach 10,000**. This candidate bundles 56 surface ways for **33 existing London identities**. The earlier bridge and approach records remain in the atlas.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry | Local gameplay samples |
+|---|---:|---:|---:|---:|
+| London |976|403|403|403|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|5,262|105|
+| St. Louis |168|111|111|111|
+| Columbia |149|129|129|129|
+| Jefferson City |115|93|93|93|
+| I-70 Across Missouri |1|1|1|1|
+| Anchorage |61|2|2|2|
+| Cape Town |223|0|0|0|
+| Dubai |132|0|0|0|
+| Tokyo |83|0|0|0|
+| **Total** |**9,581**|**828**|**6,001**|**844**|
+
+The [London source review](sources/london-v42-road-review-2026-12-24.json) scanned 66 dated ways from the pinned Greater London OSM extract and checked current names, versions and tags through three batched OSM read requests. Eight source ways remain on hold for manual review, including sections of Bear Gardens, Queenhithe and Stoney Street. Desktop probing of the initial candidate exposed building collisions on one Swan Lane way and one Exeter Street way. Both ways are held. Their identification evidence remains in the ledger. The 56 retained ways missed all 915 labels in the prior offline runtime, with 136 blocked probes. Centerline widths use a game approximation unless source-tagged. Source © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+Local desktop and 390 × 844 touch Chromium each passed **915/915** street labels and WGS84 round trips with zero blocked checkpoints. Savoy Place walked 15.23 m and drove 6.80 m with the expected HUD street. The [London geometry catalog](london-v42-integrated.json) and [validation gate](london-v42-gate.json) retain the exact bundled ways, holds, identical city profile hash and per-layout results. **844** distinct identities now have local gameplay samples and **8,737** lack equivalent local samples. The Golden Jubilee and Millennium regression passed 70 bridge checkpoints and four approach HUD/GPS junctions per layout with zero blocked probes. Full road connectivity, turn legality, lane widths and physical devices remain unverified.
+
+The online road filter continues to skip stable bundled way IDs and the earlier name-based exclusions for legacy bundles. The new partial bundles admit eligible same-name continuations on unbundled ways. The fixture tests an unbundled continuation against bundled, restricted, one-way and elevated examples. The offline v40 source cache still contains 2,962 additional geometry-backed identities beyond this game geometry count. Another 618 lack equivalent source geometry. In total, 3,580 identities lack bundled or sampled live source geometry. Fictional and non-georeferenced streets stay out of the identity count.
+
+The public read-only check on main 447f03c returned all 18 existing map routes and 12 byte-matching map/civic modules. The new **The Things We Keep** anthology uses street labels in choice-driven scenes. Those labels do not establish a navigable real-world road network, so the game adds no atlas identities. [Episode 15 junction review](sources/kc-episode15-v42-review.json) found four source-backed marker offsets of **67.7–340.8 m** and one unresolved Broadway/Armour name pairing. The E 31st Street and Indiana Avenue vertex independently agrees with OSM within 2.09 m. These timed marker changes remain held for route and clock verification, along with the already documented Episode 14 candidates.
+
+
+Main advanced through `2bb5e4a` to `f795cf3` during verification. Both public builds matched all 12 map and civic modules and returned 200 on all 18 existing map routes. The unchanged geometry checks across six cities matched 23,288 labels and WGS84 round trips across desktop and touch with zero blocked probes on the initial candidate. I-70 passed ten MoDOT checkpoints per layout and moved 3.859 game metres in both local driving replays.
+
+The newly shipped Wicked Cricket source configures 20 named corridors across ten cached map areas. The public progression gate currently opens Series 1, while all of these corridors belong to Series 2–9. The [corridor review](sources/wicked-cricket-v42-review-2026-12-24.json) reproduces 19 distinct names and their exact scene associations, source IDs, WGS84 endpoints and straight-corridor implementation. Seventeen names already appear in the street inventory. [Two new candidates](wicked-v42-identity-candidates.csv), Billups Avenue and Church Road, overlap configured St. Louis preview corridors and independently match the U.S. Census 2026 TIGER/Line city extract. The 21 samples per corridor were within 2.124 m and 2.680 m of their respective TIGER/Line centerlines. Both candidates stay outside the current playable count until their series open. The core ten files and v29/v30 ledgers reproduce the 9,581 counted identities.
+
+Genine arrived on `f795cf3` with 100 selectable routes across 81 chapters. The [route crosswalk](genine-v42-overlaps.csv) links all 50 Kansas City and 50 St. Louis routes to existing street keys and records chapter and route number, three WGS84 references, extent and source. Ninety-seven source IDs match the core ledgers directly. The other three match verified segment IDs in prior sample evidence. The routes add 100 scene associations and zero distinct identities. The HUD formerly kept identical WGS84 coordinates across two rendered lanes 6.4 m apart. It now derives the simulated WGS84 position from the same lateral sample as the rendered car. Chouteau Avenue and North Jefferson Avenue use OSM ways, and the active route now credits the relevant publisher. Both emulated layouts drove center, left and right lanes. The six HUD readings were within 0.984 m of their projected simulated lanes at the displayed precision.
+
+---
+
+# Blueback street inventory v41 • 2026-12-24 CST
+
+The atlas contains **9,581 distinct source-backed street identities**. This batch corrects **19 already identified London streets** and leaves the 10,000 milestone **419 identities away**. The Civic v16 pass adds two service links and one map stop. The stop does not alter the road inventory.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry |
+|---|---:|---:|---:|
+| London |976|370|370|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|5,262|
+| St. Louis |168|111|111|
+| Columbia |149|129|129|
+| Jefferson City |115|93|93|
+| I-70 Across Missouri |1|1|1|
+| Anchorage |61|2|2|
+| Cape Town |223|0|0|
+| Dubai |132|0|0|
+| Tokyo |83|0|0|
+| **Total** |**9,581**|**795**|**5,968**|
+
+The [v40 offline source cache](https://github.com/therealstablegenius/blueback-gaming/commit/68ee7952feb08e2bcbb957f75c265530745f06a0) contains this cohort. Of 3,014 v40 backfills, 2,995 still have source-cache geometry only. An additional 618 identities lack equivalent source geometry. The candidate has local gameplay samples for 811 identities and 8,770 lack equivalent samples. Existing fictional roads, interior-only spaces and non-georeferenced areas do not contribute identities.
+
+The cache covers Greater London from the dated Geofabrik OSM extract. A bounded OSM API multiread confirmed exact way versions and names of 20 selected single-way surface streets. The [source ledger](sources/london-v41-road-review-2026-12-24.json) retains IDs, source times and exact coordinates, full source tags and pinned extract checksum. Dean's Yard is held because the source restricts motorcars. The existing public London runtime returned 0/490 correct labels across the 19 candidate ways, with 97 blocked centerline checkpoints in local desktop browser reproduction. Disposable desktop and touch Chromium each returned 490/490 with zero blocks and exact HUD latitude/longitude at a source checkpoint. Mitre Road walked 15.23 m and drove 6.81 m with the expected label on both layouts. Existing Golden Jubilee and Millennium bridge coverage passed 70/70 centerline checkpoints and 4/4 approach HUD/GPS checks per layout with zero sampled obstructions. These changes include Pudding Lane, Watling Court and St. Dunstan's Hill. Width remains a 9 m game approximation. The map pack does not establish surveyed width, full street connectivity, turn restrictions or lane accuracy. Source © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+The newly shipped Truth Ave Episode 14 has four named-junction markers approximately 290–2,133 m from matching shared TIGER/Line vertices. Three of those vertices were independently corroborated by OSM within 3.97 m. A fifth named pair lacked a shared source vertex. [Episode 14 mission marker evidence](sources/kc-episode14-v41-review.json) retains the source IDs, coordinates and offsets. I kept the timed objectives in place pending a full local route, clock and arrival check and resolution of the two ambiguous road names.
+
+The cross-city regression returned 23,288 matching named checkpoints and zero blocked probes across London, Truth Ave Kansas City, St. Louis, Columbia, Jefferson City and Anchorage on desktop and touch. An intermediate test build temporarily removed some decorative assets while this extended sweep was running. Its name, position and collision probes completed, and the focused London and civic browser tests ran before the shared build changed.
+
+The I-70 replay passed ten MoDOT checkpoints per layout and moved 3.859 game metres in local driving on each. This checks the compressed game route against the existing public checkpoint references.
+
+The public main check covered 12 byte-matched map/civic modules and 18 read-only route GETs through London, KC3D, Truth Ave cities, I-70 and georeferenced spinoffs. The unrelated Truth Ave Episode 14 arrived during the check and the candidate was based on its commit. The release requires a clear current-main window. [Candidate gameplay and centerline probe](../../deploy/check-london-v41-roads.py).
+
+---
+
+# Blueback street inventory v39 • 2026-12-24
+
+**9,581 distinct source-backed normalized identities** (zero newly identified); **419 remain** to 10,000. This pass adds geometry evidence for **223 existing identities**: 17 additional bundled London centerlines and 206 Kansas City metro source-to-game tile checkpoints. **5,949** have bundled or sampled live source geometry; **3,632** remain identification-only. **776** have bundled geometry; **792** retain distinct local gameplay sample coverage, **8,789** lack equivalent local samples. No boundaries, fictional-road counts or prior identities changed. This candidate reconciles the previously tested v38 street and v15 civic work onto intact current main e5a13c023fbf4f873c850ac4c8468e40545ba8cf.
+
+| Playable area | Identified | Bundled geometry | Bundled or sampled live geometry |
+|---|---:|---:|---:|
+| London |976|351|351|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|5,262|
+| St. Louis |168|111|111|
+| Columbia |149|129|129|
+| Jefferson City |115|93|93|
+| I-70 Across Missouri |1|1|1|
+| Anchorage |61|2|2|
+| Cape Town |223|0|0|
+| Dubai |132|0|0|
+| Tokyo |83|0|0|
+| **Total** |**9,581**|**776**|**5,949**|
+
+London first: five bounded official OSM read-only multi-fetch requests retrieved 50 previously identified named ways and 302 nodes. The [source review](sources/london-v39-road-review-2026-12-24.json) preserves dated versions, IDs, exact vertices, source tags, and positive-length play-box overlap. Seventeen public surface-way candidates (including Laurence Pountney Lane, Kennett Wharf Lane, John Carpenter Street and Great Guildford Street) reproduced **0/375** exact HUD names and **53** blocked probes in the previous candidate. All seventeen [integrated ways](london-v39-integrated.json) passed **375/375 per desktop and touch viewport** after correction, with zero collision probes and WGS84 round-trip errors below 1e-9 degrees. Fair Street walking 15.23 m and driving 6.80 m retained the expected street label on both layouts. The other 33 ways remain unintegrated for direction, access, grade, class or boundary review, explicitly including Leake Street's grade ambiguity, King Charles Street's restrictions and Hammett Street's vehicle restriction. Existing bridge and approach geometry is preserved. Width remains an approximation (9 m except tagged Great Guildford Street 6 m); no full-street, surveyed lane, elevation, legal access or routing assertion. © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+[KC metro v39 crosswalk, road-only fixtures and manifest](kc-metro-v39/) document 206 exact named matches of 210 references actually compared. 72 bounded fresh tile requests (69 retrieved, three unresolved after retry) plus one retained tile provided 70 road-only meshes. Nine requested references in unavailable tiles are explicitly held; four retrieved ordinal name conflicts are also held. Max reference-to-actual-decoder offset 0.0519 m; this is numerical source agreement, not surveyed accuracy. Existing live geometry is not newly bundled. Newbury Lane (Independence) desktop fixture walked 1.56 m / drove 1.67 m; Shadowbrook Drive (Kearney) touch viewport keyboard fixture walked 1.56 m / drove 1.76 m. Both passed HUD name and changing simulated WGS84. Local road-only flat terrain fixtures are not physical-device, full-road or offline live-tile validation. Source: Census [TIGERweb transportation](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer), public-domain US government data, [terms](https://www.census.gov/about/policies/quality/copyright.html). No private addresses or actual player location retained.
+
+At start, public /health was healthy DEMO_ONLY, /build.json matched e5a13c023fbf4f873c850ac4c8468e40545ba8cf, all 12 map/civic source modules matched main bytes and all 18 map routes returned 200 on the first read-only GET. Cached Anchorage, Cape Town, Dubai and Tokyo inventories reproduced 61, 223, 132 and 83 identities respectively. Prior KC v33–v38 evidence checks passed. The v28 ordinal alias reconciliation reproduced 3,438 canonical Kansas City core identities and 5,346 core total; the v29 and v30 inventory validators reproduced 3,124 and 1,111 additions respectively, preserving 9,581 total. Previous London bridge, eastern Missouri and I-70 source inventories remain intact; no new independently sourced identity or playable boundary was established in this pass. Fictional roads, interiors and non-georeferenced spaces are not applicable. Additional distinct identities require new evidence inside existing bounds or separately approved expansion; overlapping scene and route memberships do not increase identity count.
+
+Combined local smoke passed prior v37 and v38 London road samples, plus 70/70 previously validated bridge checkpoints and 4/4 approach HUD/GPS junctions on each layout (zero collision probes). Golden Jubilee and Millennium bridge movements passed. The independently authorized civic v15 menu was also reconciled: 130 unique resource links and 28 map stops; desktop and mobile menu, radar failure recovery, district tour and paraglider smoke passed. Fresh read-only source retry returned 200 for the Clerk and county assessment pages and a 403 challenge for Census QuickFacts (official rendered page verified previously; direct availability unverified). No personal/case/parcel records or official-service availability imported.
+
+Final sequential gates passed: 325 root tests plus 22 mocked Peer Pay checks, 175 release checks, five SaaS checks, fresh casino build, browser audio signal checks, new and retained KC movement samples, 51 nested casino tests and local sandbox tamper-detection demo. Final built-tree Newbury Lane walk 1.50 m / drive 1.65 m, Shadowbrook Drive walk 1.56 m / drive 1.57 m, expected GPS and labels. Physical-device playback and survey are not established. All release changes limited to the street atlas and public-reference menu.
+
+Reproduce with tools/street-atlas/check-kc-metro-v39.py and .mjs, deploy/check-london-v39-roads.py, deploy/test-kc-metro-v39.py, and prior London bridge/approach checks. Source review helper build-london-v39-review.py consumes bounded cached OSM responses; extract-kc-metro-v39.py performs at most 72 fresh three-concurrent tile reads. Source hypotheses without passing gameplay evidence remain held.
+
+---
+
+# Blueback street inventory v38 • 2026-12-24
+
+**9,581 distinct source-backed normalized identities** (zero newly identified); **419 remain** to 10,000. This pass adds geometry evidence for **231 existing identities**: 20 newly bundled London centerlines and 211 Kansas City metro source-to-game tile checkpoints. **5,726** have bundled or sampled live source geometry; **3,855** are identification-only. **759** have bundled geometry. Local gameplay sample counts are distinct street identities, not road segments or points. No playable boundary, prior identity or fictional-road count changed.
+
+| Playable area | Identified | Bundled geometry | Bundled or sampled live geometry |
+|---|---:|---:|---:|
+| London |976|334|334|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|5,056|
+| St. Louis |168|111|111|
+| Columbia |149|129|129|
+| Jefferson City |115|93|93|
+| I-70 Across Missouri |1|1|1|
+| Anchorage |61|2|2|
+| Cape Town |223|0|0|
+| Dubai |132|0|0|
+| Tokyo |83|0|0|
+| **Total** |**9,581**|**759**|**5,726**|
+
+London first: four bounded official OSM read-only multi-fetch requests retrieved 50 previously identified named ways and 281 nodes. The [source review](sources/london-v38-road-review-2026-12-24.json) retains source IDs, source edit dates, clipped overlap and exact source vertices. Of 22 initially eligible surface-way candidates, All Hallows Lane and Catherine Street each exposed one blocked checkpoint and remain on hold; 28 other ways were held for class, access, level, direction or boundary review. The [20 accepted roads and checkpoint evidence](london-v38-integrated.json) reproduced 0/535 exact telemetry street names and 135 blocked probes before integration, then passed 535/535 on **each** desktop and touch viewport with zero sampled obstructions and WGS84 round-trip errors below 1e-9 degrees. Brunswick Court moved 15.23 m walking and 6.80 m driving with the expected street name in both layouts. Existing bridges passed 70/70 source checkpoints and 4/4 approach HUD/GPS junctions per layout, zero collisions; Golden Jubilee and Millennium bridge movement passed. The prior seven v37 streets passed 115/115 checkpoint samples in both layouts. Width 9m is a game approximation except Chicheley Street (source width tag 7.5m); actual lanes, direction/level and full streets remain unverified. Source attribution: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+[KC metro v38 crosswalk, road-only tiles and manifest](kc-metro-v38/) retain 211 existing identities with exact named nearest-centerline matches across 72 fresh public fixed-grid tiles (216 attempted); max independent reference offset 0.0421 m, actual decoder offset 0.0423 m. The five ordinal name differences are held, not counted as new identities or accepted geometry. The KC runtime already served these lines; this is new evidence, not additional bundled gameplay geometry. Source: US Census [TIGERweb transportation service](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer), public-domain US government data, [terms](https://www.census.gov/about/policies/quality/copyright.html). Only public named road geometry retained; no private address or physical player positions. Offsets compare references to decoded source, not field-survey accuracy.
+
+At pass start the public build was 67b00a4e67342cd25ac698813f50ac3e199f094e, health DEMO_ONLY, all 12 map/civic source modules identical to this base and all 18 readonly map route GETs returned HTTP 200. Cached Anchorage and Cape Town/Dubai/Tokyo identity inventories reproduced (61, 223, 132, 83). Prior KC evidence validators v33–v37 passed. No new confirmed playable geographic bounds or distinct identities. The earlier bulk county, overseas, I-70 and London inventories remain intact; fictional roads, interiors, marine and non-georeferenced game areas remain excluded. New distinct identities need new source-backed overlap or separately approved boundaries. No padding.
+
+**773** identities retain local gameplay sample coverage; **8,808** lack equivalent local sampling. Lloyd Street (Kansas City, KS) desktop walked 1.62 m / drove 1.66 m; Coachlight Circle (Smithville, MO) touch viewport keyboard fixture walked 1.56 m / drove 1.57 m with expected street labels, centered source reference and changing in-game WGS84. These are isolated road-only flat-terrain fixtures, not continuous road, off-network offline tile or physical-device validation.
+
+Sequential local gates passed: 324 root tests plus 22 mocked Peer Pay checks, 174 release checks, five SaaS checks, full casino build, browser audio signal gate, 51 nested casino checks and isolated sandbox demo (tamper refused). No real payments, player data or odds changes. Current main subsequently advanced independently through FX hash-chain and external kiosk/hardware changes; Azure release for 4b00165b8d591e70efba998ed1e6fd7f093ba457 was still in progress. This candidate is retained on an isolated tested branch rather than releasing unrelated concurrent payment work. Reconcile onto latest main and retest during a clear release window.
+
+Reproduce: tools/street-atlas/check-kc-metro-v38.py and .mjs, deploy/check-london-v38-roads.py, deploy/check-london-v18-footbridges.py and deploy/test-kc-metro-v38.py. Source review helper build-london-v38-review.py uses the cached road-only multifech responses; extract-kc-metro-v38.py performs at most 72 fresh three-concurrent tile network reads.
+
+---
+
+# Blueback street inventory v37 • 2026-12-24
+
+**9,581 distinct source-backed normalized identities** (zero new); **419 remain** to 10,000. This pass adds verified geometry for **218 existing identities** (211 KC metro source-tile references and seven London source centerlines). Combined with preserved v33–v36 candidate evidence, this is 932 more geometry-evidenced identities than published v32. **5,495** have bundled or sampled live source geometry; **4,086** are identification-only. **739** have bundled geometry; **751** retain local gameplay sample coverage and **8,830** lack equivalent samples. No playable boundary, prior identity or fictional-road count changed.
+
+| Playable area | Identified | Bundled geometry | Bundled or sampled live geometry |
+|---|---:|---:|---:|
+| London |976|314|314|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|4,845|
+| St. Louis |168|111|111|
+| Columbia |149|129|129|
+| Jefferson City |115|93|93|
+| I-70 Across Missouri |1|1|1|
+| Anchorage |61|2|2|
+| Cape Town |223|0|0|
+| Dubai |132|0|0|
+| Tokyo |83|0|0|
+| **Total** |**9,581**|**739**|**5,495**|
+
+London first: current main and public London crossing, city and atlas assets were byte-identical. Overpass broad extraction returned HTTP 406; the official OSM read-only multi-fetch provided 25 ways and 141 nodes in three requests with dated source versions. The [source review](sources/london-v37-road-review-2026-12-24.json) preserves positive-length overlap for all 25 already-counted named ways. Seven public surface roads wholly within the existing play box (Zoar Street, America Street, Tanswell Street, Waterloo Court, Temple Avenue, Belvedere Place and Bedford Row) reproduced 0/115 exact offline HUD labels and 22 blocked checkpoint probes before integration. The [seven exact source centerlines](london-v37-integrated.json) yielded 115/115 correct labels, zero sampled obstructions and coordinate round-trip error below 1e-9 degrees on desktop and touch after integration. Existing width model remains approximate where source width is absent; no independent level, lane, legal access, field survey or whole-route validation. Eighteen other source-reviewed ways remain identification-only, not counted as geometry integrated or verified. OSM contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+The [v37 KC metro crosswalk, cached road-only tiles and source manifest](kc-metro-v37/) retain 211 exact named nearest-centreline matches of 216 attempted across 72 fresh bounded tiles (all retrieved); max independent reference offset 0.0340 m, actual decoder 0.0342 m. Five ordinal-name variants are held, not counted as new or accepted; no name inferred from a proximity match. Neva Drive (Kansas City, KS) desktop walk 1.50 m and drive 1.58 m; Trailside Drive (Parkville, MO) touch viewport with keyboard walk 1.50 m and drive 1.57 m; HUD and changing simulated WGS84 passed on both. The source is Census TIGER/Line and TIGERweb, public-domain US government data; source URL, source dates, geometry references and retrieval record preserved. These are local flat-terrain fixture checkpoints, not surveys, offline coverage of all live tiles or field GPS.
+
+The prior v33–v36 verified exact-coincident ordinal name correction and all evidence were reconciled without replacing current main's independent aerospace, graphics and practice-room restart change (1b8879d87fb803c08243da2ca8521839ca0fbcaa). Both base release workflows succeeded. All 12 read-only public map/civic modules matched exact main source, /health reported DEMO_ONLY, /build.json reported this same commit, and all 18 public map route GETs returned HTTP 200 after three bounded transient retries. These read-only route checks establish availability, not geography. The new Truth Ave Episode 12 source remains a reserve script rather than evidence of a new playable georeferenced boundary. Fictional and interior spaces remain excluded; cached worldwide sources outside existing playable bounds are not counted. No player physical location, private addresses, payment, odds, or production gameplay actions used.
+
+Final combined validation received 324/324 root tests and 22 mocked Peer Pay checks, 173/173 release checks, five SaaS checks, a fresh casino build and a passing browser audio gate (signals only). All v33–v37 Python/Node evidence validators passed. The local London source checks and both bridge/approach passes succeeded; America Street walk 15.23 m, drive 6.79 m, correct HUD on desktop and touch. On the final built tree Neva Drive desktop walk 1.56 m / drive 1.80 m and Trailside Drive touch walk 1.50 m / drive 1.57 m repeated with changing WGS84 and correct street names. The combined civic desktop/touch smoke passed with 127 links and 28 map stops. The recent local stale-room restart regression passed both layouts, along with 51 nested casino tests and the sandbox demo/tamper refusal. No full-route or physical-device verification.
+
+Reproduce with the v37 inventory Python and Node checks in tools/street-atlas, check-london-v37-roads.py, check-london-v18-footbridges.py and test-kc-metro-v37.py after build. The source review helper build-london-v37-review.py reads cached multi-fetch responses; extract-kc-metro-v37.py bounds fresh network reads to 72 tiles at three concurrent requests.
+
+---
+
+# Blueback street inventory v36 • 2026-12-24
+
+**9,581 distinct source-backed normalized identities** (zero added); **419 remain** to the 10,000 milestone. In this pass 283 previous identities gained verified source-to-decoder geometry checkpoint evidence from 72 fresh bounded KC metro road-only tiles (284 attempted). Across the held v33–v36 batches this is 714 more evidence-backed identities than published v32. **5,277** identities have bundled or sampled live source geometry evidence; **4,304** remain identification-only. 732 have bundled geometry. **742** have retained local gameplay sample coverage and **8,839** lack equivalent samples. No boundaries, fictional road counts, identity counts or earlier evidence changed.
+
+| Playable area | Identified | Bundled geometry | Bundled or sampled live geometry |
+|---|---:|---:|---:|
+| London |976|307|307|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|4,634|
+| St. Louis |168|111|111|
+| Columbia |149|129|129|
+| Jefferson City |115|93|93|
+| I-70 Across Missouri |1|1|1|
+| Anchorage |61|2|2|
+| Cape Town |223|0|0|
+| Dubai |132|0|0|
+| Tokyo |83|0|0|
+| **Total** |**9,581**|**732**|**5,277**|
+
+London first: read-only London crossings, Truth Ave city and atlas, KC grid/live/district, Truth Ave, St. Louis Nights and I-70 served JS exactly matched public main `e648d78a3fd7a081dfc317adaee1b71235f547d0`; /health returned healthy DEMO_ONLY and /build.json reported that commit. All 17 read-only game route GETs ultimately returned 200 (four transient connection timeouts recovered on bounded retry); route availability is not gameplay accuracy. Earlier London crossing and approach evidence remains unchanged. No new usable boundary or street identity established in this pass; the prior seven-county source inventory review and other city/route limits stand. Fictional or interior spaces have no applicable actual streets; inactive reserve episode source is not new playable coverage.
+
+The [v36 mapping ledger, road-only fixtures and manifest](kc-metro-v36/) retain existing source date, ID, URL, municipality, game scene association, projected and WGS84 references. Independent tangent-plane nearest-name comparison and actual decoder/mesh builder agreed on all 283 accepted references (maximum discrepancy 0.0462 m), without implying the original source has centimeter survey accuracy. Held: Lee's Summit SE 1st Ter vs SE 1 Ter (exact name mismatch even with zero offset); no alias correction without stronger evidence. All 72 source tile requests succeeded. Census TIGERweb public-domain data; [source service](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer) and [terms](https://www.census.gov/about/policies/quality/copyright.html). References are simulated/public road coordinates only; no private addresses, real player locations, lane, elevation, route, field survey, offline live-tile coverage or device GPS claims.
+
+The initial local London footbridge check reached the approach HUD assertion after passing its static bridge checkpoints and movement probes, but timed out at Boundary Row on software rendering. Diagnostic retry observed the exact expected street, GPS, Blackfriars Road cross street and 0 m distance after the deadline, with core coordinates equal to source coordinates. The probe now waits up to 45 seconds for the same exact HUD assertion and reports actual/expected telemetry on timeout; no gameplay logic or threshold changed.
+
+The exact London check subsequently passed desktop and touch: 70/70 source bridge checkpoints and 4/4 approach HUD/GPS junctions each, zero collisions, and movement on both Golden Jubilee and Millennium bridges. Progress Street (Liberty) desktop walk 1.56 m / drive 1.66 m and SW Hook Farm Drive (Lee’s Summit) touch-emulated walk 1.56 m / drive 1.75 m passed source HUD and changing WGS84 checks. Sequential gates passed: 320 root plus 22 mocked Peer Pay, 172 release, 5 SaaS, full build, browser audio signals, London desktop/touch, v33/v35/v36 local walk/drive and 51 nested tests, sandbox five-settlement/tamper refusal. No physical device or full route certification.
+
+Reproduce the inventory and source-to-game checks with `python tools/street-atlas/check-kc-metro-v36.py` and `node tools/street-atlas/check-kc-metro-v36.mjs`. `python tools/street-atlas/extract-kc-metro-v36.py` is the bounded, three-concurrent-read extractor (new network observations may differ with time). Existing v33–v35 code and evidence are carried forward on the intact e648 main.
+
+---
+
+# Blueback street inventory v35 • 2026-12-24
+
+**9,581 distinct source-backed normalized identities** (zero new identities); **419 remain** to the 10,000 milestone. Reconciles the previously held v33–v35 work onto intact public main `6c359886222c8fa8a683dc7a4d7df9ef4bb9b37c` without replacing any civic or casino changes. Combined with v33 and v34, this batch adds **431** source-geometry checkpoints for distinct existing identities since published v32; **4,994** now have bundled or live source-geometry evidence, **4,587** are identification-only. KC metro is 4,351 of 7,673 source-geometry evidenced; other city totals remain as listed in v31. Bundled coverage remains 732. **740** identities retain local gameplay sample coverage; **8,841** lack equivalent local gameplay samples. No map boundary expanded.
+
+v35 uses 48 previously unsampled KC metro road-only tiles and one retained tile, giving 192 accepted comparisons of 196 attempted. The [source ledger, tile fixtures and manifest](kc-metro-v35/) retain the Census source dates, IDs, links, coordinates and all scene associations. Maximum reference-to-decoder offset 0.0383 m. Four holds remain: W 10 St and W 8 St in Parkville (ordinal source labels without proven identical full geometry at the sampled lines), Derry Hale Way and Shannon Avenue in Smithville (reference offsets outside the 2 m threshold). These are not new identities, surveys or whole-street verification.
+
+The shared KC live decoder formerly allowed coincident complete source lines with an ordinal spelling and a bare number to expose different HUD street names and create a false same-road junction. The retained SW 11 Cir/SW 11th Cir fixture reproduced the issue. The correction selects the source-backed valid ordinal spelling **only** for an exact coextensive line of the same class and width, allowing reverse vertex order but not partial overlap, differing directionals or road classes. Raw names remain on source records for address and block association; no centerline, road width, collision surface, traffic rules or street count changes. The regression tests confirm exact duplicate aliases (including E 28th Ave and W 11th St). Existing civic source observations retain raw names and offsets; three civic checks now assert both the explicitly known canonical spelling and the actual identical source geometry. No private addresses or player positions were collected.
+
+London first: on current live build the crossings, city and atlas modules matched pinned main. KC grid, live and district, Truth Ave, STL nights and I-70 files also matched. No new London defects or boundary changes established; earlier bridge/approach evidence and limitations remain. Current changes since published street v32 are civic catalog, billboard and casino work, not new georeferenced street footprints. Other five-city and overseas retained evidence remains unchanged; fictional/interior/rail/marine spaces and inactive reserve episodes do not add identities. Further distinct names require verified new source evidence or an approved coverage expansion, not padding.
+
+Two additional local gameplay samples passed: East 28th Avenue, North Kansas City (desktop walk 1.56 m, drive 1.67 m) and West 11th Street, Parkville (touch-emulated viewport with keyboard input, walk 1.56 m, drive 1.59 m). Both HUD names and changing WGS84 matched the actual decoded source lines; see [gameplay samples](kc-metro-v35/gameplay-samples.csv). Repeated both v33 movement fixtures. Flat test terrain and explicitly missing buildings/addresses limit these results.
+
+Sequential tests on the pinned 6c35988 candidate passed: 320 root tests and 22 mock Peer Pay checks, 172 release tests, five SaaS tests, full casino build, browser audio diagnostics, both v35 movement samples, both v33 movement samples, 51 nested tests and the five-settlement/tamper-refusal demo. No physical-device playback or device GPS was tested. Release held at 17:17 CST because main advanced to `acf1e20604c90f3aae5a8593ca5135cf415c45a7` (Truth Ave Episode 12 source); its Cloudflare deployment succeeded but Azure failed. Public /build.json reports the concurrent new commit. Do not overlap releases or assume verification of the newer combined tree.
+
+Reproduce with `python tools/street-atlas/check-kc-metro-v35.py`, `node tools/street-atlas/check-kc-metro-v35.mjs`, `node --test test-kc-map.mjs test-kc-civic.mjs`, and the local road-only `deploy/test-kc-metro-v35.py` after building. The historic v34 shared-core blocker below is no longer present on current main. The 19 live route GETs (London first, Missouri profiles, KC3D, I-70, all four overseas profiles, Prospect, STL Nights, Paseo, She Devil, Last Exit, Diesel, Paramotor, Estates) returned 200; availability is not gameplay certification. A randomly spawned bus test failed twice before seeding the disposable traffic-test RNG; the current and original decoders return byte-equivalent road and address data for that fixture, and all existing traffic assertions are unchanged. No gameplay RNG changed. No field survey, lane/elevation, full-route, physical device or player GPS claim.
+
+---
+
+# Blueback street inventory v34 • 2026-12-24
+
+**9,581 distinct source-backed normalized identities** (zero added); **419 remain** to 10,000. This evidence supplement builds on the held v33 candidate and adds 119 prior identities with independently compared source geometry (24 previously unsampled KC metro tiles, 120 attempted). **4,802** have bundled or live source geometry evidence, including 4,159 of 7,673 KC metro identities; 4,779 are identification-only. 732 bundled and 738 retained local gameplay sample identities are unchanged (8,843 lack equivalent samples). All previous evidence is preserved. One exact-name mismatch, SW 11th Cir versus SW 11 Cir, was held despite zero reference offset. No count padded.
+
+The [v34 source crosswalk, manifest and road-only fixtures](kc-metro-v34/) retain source IDs, names, retrieval dates, associations and WGS84 references. Each accepted checkpoint passed both independent nearest-name matching and the intact game's road decoder, mesh builder and projector, max reference offset 0.0340 m. This is not field-survey, elevation, lane, full-route or gameplay verification. No actual player locations or private address/building data collected. Reproduce with `python tools/street-atlas/check-kc-metro-v34.py` and `node tools/street-atlas/check-kc-metro-v34.mjs`.
+
+Release blocker: main `c2110e9` replaced the entire shared GPS/player core with a placeholder and `504b5dc` restored only 32 lines (missing makeGeodesic, KCMO_GEODESIC_ANCHOR and AxiomHyperGeodesicCore). The public core matched the truncated main. The decoder checks use exact previously intact parent `d7487e0`, SHA256 007e0597125c391422cb5a3d02b55d4154c48f069bcc4335e246d9a0789b256e. No new gameplay coverage or release claimed while the runtime recovery is separately gated. No boundaries changed.
+
+---
+
+# Blueback street inventory v33 • 2026-12-24
+
+**9,581 distinct source-backed normalized identities** (zero new identities versus v32). Next 10,000 milestone: **419 remaining**. This pass adds 120 source-to-live-geometry checkpoints across 24 previously unsampled Kansas City metro tiles; **4,683** identities have bundled or sampled live geometry evidence, including 4,040 of 7,673 KC metro identities. 4,898 remain identification-only. Bundled geometry stays at 732. Two additional isolated local movement samples bring gameplay sample coverage to 738 identities; 8,843 lack equivalent coverage. All prior city counts and evidence are retained.
+
+London first: checked the crossing, city and atlas modules against current main and the public build. Twelve direct map modules matched source; the thirteenth, Prospect, matched the existing local built bundle rather than raw source. All 104 Truth Ave/city/route tests passed, including bridge and approach geometry. No new London full-browser pass; prior limitations still apply. Current main/playable build ac677a04e8cd894b52620bf305f17e98f1731e49 differs from the tested v32 source only in reserve files, which are not shipped playable rooms. No boundary or runtime geometry changes.
+
+The official Census county envelope query identified seven counties intersecting the existing KC grid. Leavenworth County, KS (20103), is newly covered by the source scan but contributes zero qualifying groups inside the existing area. Replayed all eight prior archive fingerprints and verified the ninth. A bounded GDAL extraction across seven county and two incorporated-place archives reviewed 14,868 normalized groups of named local/secondary roads; all were known, already-source-linked or conservatively held, including ambiguous direction/name variants and connected continuations. No artificial street additions. The [county and mapping evidence, source archive fingerprints, retrieval date and crosswalk](kc-metro-v33/) are versioned. This is not an assertion that all possible road classes or sources have been exhausted. Further identity gains require independent source/alias reconciliation or explicitly approved playable coverage expansion.
+
+The 120 independent nearest-name comparisons and actual decoder/road-mesh/projector checks passed (maximum reference offset 0.0389 m). Two local road-only fixture samples passed: Arnet Drive, Liberty, MO (desktop walk 1.62 m, drive 1.84 m) and Glen Brook Lane, Liberty, MO (touch viewport with keyboard walk 1.56 m, drive 1.65 m), matching HUD street and changing simulated WGS84. Elevation was flat fixture terrain; not continuous road, lane, collision, physical-device or field-survey verification. No player locations, personal address/building records, or production writes were collected.
+
+Reproduce offline with `python tools/street-atlas/check-kc-metro-v33.py`, `node tools/street-atlas/check-kc-metro-v33.mjs` and `python deploy/test-kc-metro-v33.py` (local Chromium/Playwright). Re-extract with `/usr/bin/python3 tools/street-atlas/extract-kc-metro-v33.py docs/street-atlas CACHE OUTPUT_JSON` using the nine archives identified in the manifest. This is evidence-only; the documented v32 sequential full release/SaaS/casino/audio gates were on the same playable runtime. This pass reran the relevant 104 map tests, integrity/decoder checks and both movement samples; no new full runtime gates are claimed. No change to gameplay source, road geometry, player data, or deployment configuration.
+
+---
+
 # Blueback street inventory v32 • 2026-12-24
 
 **9,581 distinct source-backed normalized identities** (+1,111 versus published v29; zero new identities versus v31). Next 10,000 milestone: **419 remaining**. This read-only follow-on samples **136 additional distinct prior identities** across 24 previously unsampled KC metro road tiles, reaching **4,563** identities with bundled or live source geometry evidence; **5,018** remain identification-only. The 732 bundled identities and 736 local gameplay sample identities (8,845 without equivalent coverage) are unchanged. KC metro geometry-evidenced coverage is now 3,920 of 7,673. All other per-area counts in the v31 table below remain unchanged.

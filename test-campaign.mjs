@@ -37,3 +37,36 @@ test('the playlist: songs by name, and the next one skips what will not play', a
   const P = await load('bb-player'), t = P.tracks(); assert.ok(t.length > 30); assert.ok(t.every((x) => x.artist && (x.title || x.n))); assert.equal(t.filter((x) => !x.title).length, 0, 'every song has its title'); assert.equal(new Set(t.map((x) => x.id || x.list)).size, t.length, 'no repeats');
   assert.equal(P.nextTrack(0, 1, [1, 2, 3], new Set([1]), false), 2); assert.equal(P.nextTrack(0, -1, [1, 2, 3], new Set(), false), 2); assert.equal(P.nextTrack(0, 1, [1, 2], new Set([0, 1]), false), -1); for (let i = 0; i < 20; i++) assert.notEqual(P.nextTrack(1, 1, [1, 2, 3], new Set(), true), 1);
 });
+
+test('dedicated City Hall screen finds one clear, grounded street-side spot and fails closed without map data', async () => {
+  const src=readFileSync(F+'kc3d/city-hall-billboard.js','utf8').replace('../three.module.js',three).replace('../kc-grid.js','./kc-grid.mjs');
+  writeFileSync(join(dir,'city-hall-billboard.mjs'),src);
+  const {selectCityHallSpot,CITY_HALL,SCREEN_WIDTH,SCREEN_HEIGHT}=await load('city-hall-billboard');
+  assert.ok(Math.abs(CITY_HALL.lat-39.099814)<1e-6&&Math.abs(CITY_HALL.lon+94.578317)<1e-6);
+  assert.ok(Math.abs(SCREEN_WIDTH/SCREEN_HEIGHT-512/1054)<1e-9);
+  const pts=[{x:-14,z:-14},{x:14,z:-14},{x:14,z:14},{x:-14,z:14}];
+  const tile={buildings:[{pts}],colliders:[{minX:-14,maxX:14,minZ:-14,maxZ:14}],streets:[
+    {pts:[{x:-120,z:25},{x:120,z:25}],width:14,cls:3},
+    {pts:[{x:25,z:-120},{x:25,z:120}],width:14,cls:3}]};
+  const G=await load('kc-grid'),a=selectCityHallSpot({x:0,z:0},[tile],()=>43);
+  assert.ok(a);assert.equal(a.y,43);
+  assert.ok(Math.hypot(a.x,a.z)<=100);
+  assert.ok(Math.max(Math.abs(a.x),Math.abs(a.z))>17.4);
+  const r=G.nearestOnStreets(tile.streets,a.x,a.z);
+  assert.ok(r.d>=10.4);assert.ok(Math.abs(Math.sin(a.yaw)*(r.x-a.x)+Math.cos(a.yaw)*(r.z-a.z)-r.d)<1e-8);
+  assert.deepEqual(selectCityHallSpot({x:0,z:0},[tile],()=>43),a);
+  assert.equal(selectCityHallSpot({x:0,z:0},[tile],()=>null),null);
+  assert.equal(selectCityHallSpot({x:0,z:0},[],()=>43),null);
+});
+
+test('new campaign clips are in the shared rotation while the mayor recording is reserved for City Hall',()=>{
+  const files=['howard-clip-01.mp4','howard-welcome-01.mp4','howard-final-cut-01.mp4'];
+  for(const f of files){assert.equal(pack.videos.filter(x=>x===f).length,1);assert.equal(readFileSync(F+'campaign/'+f).subarray(4,8).toString(),'ftyp');}
+  assert.ok(!pack.videos.some(x=>x.includes('city-hall')));
+  assert.equal(readFileSync(F+'kc3d/city-hall-video.mp4').subarray(4,8).toString(),'ftyp');
+  assert.ok(existsSync(F+'kc3d/city-hall-video.webp'));
+  const game=readFileSync(F+'kc-3d.js','utf8');
+  assert.equal((game.match(/new CityHallBillboard\(/g)||[]).length,1);
+  assert.match(game,/tab'\)==='city-hall-video'/);
+  assert.ok(!readFileSync(F+'truth-ave.js','utf8').includes('city-hall-billboard'));
+});

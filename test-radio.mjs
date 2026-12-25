@@ -40,3 +40,75 @@ test('a page is always sent as a page, even if a deploy loses the file types', (
   for (const none of [null, '', 'application/octet-stream', 'application/null']) assert.match(assetType(siteAssetPath('/'), none), /^text\/html/); assert.equal(assetType('/a.js', null), 'text/javascript; charset=utf-8'); assert.equal(assetType('/a.js', 'text/javascript'), null); assert.equal(assetType('/pose-lite.task', null), null);
   assert.ok(readFileSync('src/machine.ts', 'utf8').split('\n').length > 300, 'the casino engine is really there'); assert.doesNotMatch(readFileSync('src/index.ts', 'utf8'), /path==='\/health'\)return/, 'health must ask the game server, not just say yes');
 });
+
+test('the shared artist directory has the current roster and 32 non-airplay spotlights', () => {
+  assert.equal(S.STATION_ARTIST_NAMES.length, 18);
+  assert.equal(new Set(S.STATION_ARTIST_NAMES).size, 18);
+  assert.ok(S.STATION_ARTIST_NAMES.includes('Tech N9ne'));
+  assert.ok(S.STATION_ARTIST_NAMES.includes('Amy Winehouse'));
+  assert.equal(M.FEATURED_ARTIST_LINKS.length, 32);
+  assert.equal(new Set(M.FEATURED_ARTIST_LINKS.map(a=>a.key)).size, 32);
+  assert.equal(new Set(M.FEATURED_ARTIST_LINKS.map(a=>a.name)).size, 32);
+  assert.deepEqual(M.FEATURED_ARTIST_LINKS.filter(a=>a.region==='Kansas City, MO').map(a=>a.name), ["Solé","Shay Lyriq","SleazyWorld Skyy","Sundae","Miss Kush","Cashé",".Ori da B.O. LADY","Mz Certified","Sleazyworld Stormyy","Yung Chawn"]);
+  assert.deepEqual(M.FEATURED_ARTIST_LINKS.filter(a=>a.region==='St. Louis, MO').map(a=>a.name), ["Chingy","Smino","Huey","Murphy Lee","Sylk Smoov","Tiffany Foxx","J-Kwon","St. Lunatics","Jibbs"]);
+  assert.deepEqual(M.FEATURED_ARTIST_LINKS.filter(a=>['Oklahoma City, OK','Tulsa, OK','Oklahoma'].includes(a.region)).map(a=>a.name), ["Jabee","Gang51e June","PWAP & N7","Josh Sallee","Blake Fades","Juke 21K","B. Lou","Bash The Rappa","Nayborhood Barbie","Original Flow"]);
+  assert.deepEqual(M.FEATURED_ARTIST_LINKS.find(a=>a.key==='pwapN7').suggestedTitles, ['Spazzin','Uber','Narcos']);
+  const era = M.FEATURED_ARTIST_LINKS.filter(a=>a.feature==='Swing Mob & Timbaland era');
+  assert.deepEqual(era.map(a=>a.name), ['Missy Elliott','Ginuwine']);
+  assert.equal(new Set(era.flatMap(a=>a.suggestedTitles)).size, 10);
+  assert.ok(era.every(a=>!a.url));
+  assert.ok(S.STATION_ARTIST_NAMES.includes('Nelly'));
+  assert.ok(!M.FEATURED_ARTIST_LINKS.some(a=>a.name==='Nelly'));
+  assert.deepEqual(M.FEATURED_ARTIST_LINKS.filter(a=>a.url).map(({name,url})=>({name,url})), [
+    {name:'Miss Kush',url:'https://youtu.be/w1e8d_0iUpU'},
+    {name:'Roblo Dastar',url:'https://youtu.be/MBeSTAKVa0Q'},
+  ]);
+  for (const a of M.FEATURED_ARTIST_LINKS) {
+    assert.equal(a.trackStatus,'awaiting-authorized-audio');
+    assert.equal(M.ARTISTS[a.key],undefined);
+    assert.ok(!S.STATION_ARTIST_NAMES.includes(a.name));
+    assert.ok(!S.rotation(0).some(s=>s.artist===a.key));
+  }
+});
+
+test('the artist directory opens and closes without media and respects private-channel links', () => {
+  const previousDocument = globalThis.document;
+  const previousRAF = globalThis.requestAnimationFrame;
+  class FakeElement {
+    constructor(tag) { this.tag = tag; this.children = []; this.events = {}; this.attributes = {}; this.open = false; }
+    append(...nodes) { this.children.push(...nodes); }
+    setAttribute(key, value) { this.attributes[key] = value; }
+    addEventListener(key, handler) { (this.events[key] ||= []).push(handler); }
+    fire(key) { for (const handler of this.events[key] || []) handler({stopPropagation() {}}); }
+    showModal() { this.open = true; }
+    close() { this.open = false; this.fire('close'); }
+    focus() { this.focused = true; }
+  }
+  const flatten = (n) => [n, ...n.children.flatMap(flatten)];
+  try {
+    globalThis.document = {body: new FakeElement('body'), createElement: tag => new FakeElement(tag)};
+    globalThis.requestAnimationFrame = fn => fn();
+    for (const allowArtistLinks of [true, false]) {
+      const station = {allowArtistLinks, name: new FakeElement('button'), place() { this.placed = true; }};
+      S.Station.prototype.openArtists.call(station);
+      const dialog = station.artistDialog, nodes = flatten(dialog);
+      assert.equal(dialog.open, true);
+      assert.equal(nodes.find(n => n.className === 'sx8-roster').children.length, 18);
+      assert.equal(nodes.find(n => n.className === 'sx8-spotlights').children.length, 32);
+      assert.ok(!nodes.some(n => ['iframe', 'audio', 'video', 'img', 'script'].includes(n.tag)));
+      assert.deepEqual(nodes.filter(n => n.tag === 'a' && n.href.startsWith('https://')).map(n => n.href), allowArtistLinks ? M.FEATURED_ARTIST_LINKS.filter(a => a.url).map(a => a.url) : []);
+      nodes.find(n => n.tag === 'button').fire('click');
+      assert.equal(dialog.open, false);
+      assert.equal(station.name.focused, true);
+      assert.equal(station.placed, true);
+      S.Station.prototype.openArtists.call(station);
+      assert.equal(station.artistDialog, dialog);
+      assert.equal(dialog.open, true);
+      dialog.close();
+    }
+    assert.equal(globalThis.document.body.children.length, 2);
+  } finally {
+    if (previousDocument === undefined) delete globalThis.document; else globalThis.document = previousDocument;
+    if (previousRAF === undefined) delete globalThis.requestAnimationFrame; else globalThis.requestAnimationFrame = previousRAF;
+  }
+});
