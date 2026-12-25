@@ -1,0 +1,100 @@
+✔ default: the legacy seat and rug positions remain exact (11.807779ms)
+✖ default: all four support legs meet seat and rug, aprons meet legs, no footprint expansion (7.053295ms)
+✖ default: instance resources are disposed when the original home zone is cleared (3.777436ms)
+✔ low: the legacy seat and rug positions remain exact (4.394409ms)
+✖ low: all four support legs meet seat and rug, aprons meet legs, no footprint expansion (1.976996ms)
+✖ low: instance resources are disposed when the original home zone is cleared (3.560399ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.053249
+
+✖ failing tests:
+
+test at test-heavell-chair-contact.mjs:40:3
+✖ default: all four support legs meet seat and rug, aprons meet legs, no footprint expansion (7.053295ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(m?.isInstancedMesh)
+  
+      at TestContext.<anonymous> (file:///dev/shm/blueback-heavell-Ft8GOv/before/test-heavell-chair-contact.mjs:42:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test-heavell-chair-contact.mjs:60:3
+✖ default: instance resources are disposed when the original home zone is cleared (3.777436ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(m)
+  
+      at TestContext.<anonymous> (file:///dev/shm/blueback-heavell-Ft8GOv/before/test-heavell-chair-contact.mjs:61:45)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test-heavell-chair-contact.mjs:40:3
+✖ low: all four support legs meet seat and rug, aprons meet legs, no footprint expansion (1.976996ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(m?.isInstancedMesh)
+  
+      at TestContext.<anonymous> (file:///dev/shm/blueback-heavell-Ft8GOv/before/test-heavell-chair-contact.mjs:42:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test-heavell-chair-contact.mjs:60:3
+✖ low: instance resources are disposed when the original home zone is cleared (3.560399ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(m)
+  
+      at TestContext.<anonymous> (file:///dev/shm/blueback-heavell-Ft8GOv/before/test-heavell-chair-contact.mjs:61:45)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

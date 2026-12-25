@@ -1,0 +1,104 @@
+[
+  {
+    "floor": 0.012,
+    "gaps": [
+      0.41800000000000004,
+      0.41800000000000004,
+      0.41800000000000004,
+      0.41800000000000004
+    ],
+    "seatPositions": [
+      [
+        -1.25,
+        0.46,
+        0.35
+      ],
+      [
+        1.25,
+        0.46,
+        0.35
+      ],
+      [
+        -1.25,
+        0.46,
+        -1.5
+      ],
+      [
+        1.25,
+        0.46,
+        -1.5
+      ]
+    ],
+    "supports": [],
+    "info": {
+      "frame": 49,
+      "calls": 37,
+      "triangles": 4340,
+      "points": 200,
+      "lines": 0
+    },
+    "fx": true,
+    "webgl": true,
+    "goal": "Open the box",
+    "profile": "desktop",
+    "movement": [
+      2.6,
+      0.41084931067026387
+    ],
+    "pauseResume": true,
+    "reenter": true,
+    "errors": [],
+    "supportCountAfterReentry": 0
+  },
+  {
+    "floor": 0.012,
+    "gaps": [
+      0.41800000000000004,
+      0.41800000000000004,
+      0.41800000000000004,
+      0.41800000000000004
+    ],
+    "seatPositions": [
+      [
+        -1.25,
+        0.46,
+        0.35
+      ],
+      [
+        1.25,
+        0.46,
+        0.35
+      ],
+      [
+        -1.25,
+        0.46,
+        -1.5
+      ],
+      [
+        1.25,
+        0.46,
+        -1.5
+      ]
+    ],
+    "supports": [],
+    "info": {
+      "frame": 7,
+      "calls": 32,
+      "triangles": 2682,
+      "points": 60,
+      "lines": 0
+    },
+    "fx": false,
+    "webgl": true,
+    "goal": "Open the box",
+    "profile": "touch",
+    "movement": [
+      2.6,
+      1.1405662071135085
+    ],
+    "pauseResume": true,
+    "reenter": true,
+    "errors": [],
+    "supportCountAfterReentry": 0
+  }
+]
