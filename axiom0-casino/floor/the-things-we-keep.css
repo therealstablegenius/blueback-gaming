@@ -57,3 +57,6 @@ button.target.sel{border-color:#c9a227;background:#1f1a0c}
 button.action{width:100%;min-height:52px;border-radius:10px;border:1px solid #5a4632;background:#1d150e;color:#f2ecd9;font-size:15px;padding:11px 12px;cursor:pointer;font-family:Arial,sans-serif;text-align:left}
 #scene-climax{margin-top:14px;border-top:1px solid #4a2323;padding-top:10px}
 @media (max-width:390px){#view3d{height:44vh;min-height:250px}#scene-text{font-size:15px}}
+#scene-video-wrap{margin:10px 0}
+#scene-video{display:block;width:100%;border:1px solid #4a2c1c;border-radius:10px;background:#000}
+#scene-video-wrap figcaption{margin-top:6px}

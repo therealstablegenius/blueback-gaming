@@ -36,7 +36,7 @@ function build(canvas, onTap) {
   scene.fog = new THREE.FogExp2(0x050403, 0.035);
   const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 60);
   const S = { renderer, scene, camera, canvas, t: 0, active: false, raf: 0, last: 0,
-    yaw: 0.45, pitch: 0.33, dist: 6.6, boaAdvance: 0, cerebral: 0, replay: 0, boaView: 0,
+    yaw: 0.22, pitch: 0.33, dist: 5.9, boaAdvance: 0, cerebral: 0, replay: 0, boaView: 0,
     reveal: 0, spurt: 0, walkTo: null, walkSpeed: 0, hit: {}, onTap };
 
   const amb = new THREE.AmbientLight(0x2a2018, 0.25); scene.add(amb); S.amb = amb;
@@ -90,7 +90,7 @@ function build(canvas, onTap) {
   mama.position.set(1.15, 0.52, -1.15); mama.rotation.y = -0.5; room.add(mama); S.mama = mama;
   if (mama.userData.rig) { mama.userData.rig.neck.rotation.x = 0.55; mama.userData.rig.head.rotation.x = 0.5; mama.userData.rig.head.rotation.z = 0.35; }
   // the coil still on her: boa body wrapped at her torso, and crush bands beneath it
-  const boaM = std(0x44512e, 0.55), boaM2 = std(0x5a683c, 0.5);
+  const boaM = std(0x2c3717, 0.6), boaM2 = std(0x37451f, 0.55);
   const coilOnHer = new THREE.Group(); coilOnHer.position.set(1.15, 0, -1.15); coilOnHer.rotation.y = -0.5; room.add(coilOnHer);
   for (let i = 0; i < 3; i++) { const t = put(coilOnHer, new THREE.TorusGeometry(0.34 - i * 0.02, 0.075, 10, 22), i % 2 ? boaM : boaM2, 0, 1.02 + i * 0.13, 0.05, Math.PI / 2 + 0.12); t.scale.set(1, 1, 0.82); }
   put(coilOnHer, new THREE.TorusGeometry(0.3, 0.028, 8, 20), std(0x38182a, 0.7), 0, 0.92, 0.05, Math.PI / 2); // constriction bruise band, ribs under it
@@ -130,13 +130,13 @@ function build(canvas, onTap) {
 
   /* ---------- Chestnut: the player walks him ---------- */
   const chestnut = person('marcus', { height: 1.8, build: 'sturdy', skin: 0x8a5a3e, top: 0x2e3a2e, jacket: 0x2e3a2e, legs: 0x26292e, hair: 0x17110d });
-  chestnut.position.set(-0.7, 0, 0.9); chestnut.rotation.y = -0.4; room.add(chestnut); S.chestnut = chestnut;
+  chestnut.position.set(-1.7, 0, -0.6); chestnut.rotation.y = -0.4; room.add(chestnut); S.chestnut = chestnut;
   const mop = new THREE.Group(); mop.position.set(0.34, 0, 0.15); chestnut.add(mop);
   put(mop, new THREE.CylinderGeometry(0.022, 0.022, 1.35, 8), std(0x8a6a42), 0, 0.75, 0, 0, 0, 0.15);
   put(mop, box(0.16, 0.3, 0.1), std(0xb8b0a0, 0.95), 0.1, 0.12, 0);
   S.hit.chestnut = chestnut;
   // his bucket, left where the player leaves it
-  put(room, new THREE.CylinderGeometry(0.19, 0.15, 0.3, 14, 1, true), std(0x707880, 0.4, { metalness: 0.6 }), -0.35, 0.15, 1.25);
+  put(room, new THREE.CylinderGeometry(0.19, 0.15, 0.3, 14, 1, true), std(0x707880, 0.4, { metalness: 0.6 }), -1.15, 0.15, 0.85);
 
   /* ---------- cerebral: her ghost, and the skin that is shaped like him ---------- */
   const ghostM = new THREE.MeshStandardMaterial({ color: 0xcfd8e8, roughness: 1, transparent: true, opacity: 0 });
@@ -189,9 +189,9 @@ function build(canvas, onTap) {
       camera.position.lerp(new THREE.Vector3(hp.x, hp.y + 0.05, hp.z + 0.15), 0.12);
       camera.lookAt(S.chestnut.position.x, 1.35, S.chestnut.position.z);
     } else {
-      const cx = 0, cz = -0.5;
+      const cx = 0.3, cz = -0.6;
       camera.position.set(cx + Math.sin(S.yaw) * S.dist * 0.82, 1.1 + S.pitch * 3.4, cz + Math.cos(S.yaw) * S.dist * 0.82);
-      camera.lookAt(cx, 1.05, cz);
+      camera.lookAt(0.3, 1.0, -0.7);
     }
     /* the boa breathes, sways, tastes the air; it comes closer when he flinches */
     const adv = S.boaAdvance;
