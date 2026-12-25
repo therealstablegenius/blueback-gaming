@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## 2026-12-24 — London v41, civic v16 and lobby navigation (tested candidate)
+
+- Bundled 19 already identified London centerlines, 490/490 sample labels and zero collisions on each layout. Existing bridge and approach replays passed. KC3D adds two publisher links and the Van Brunt Park nearby map stop. The lobby now wraps navigation at its actual available width. The audio probe uses the current radio region name. Sequential root 347/347 plus 22 mock adapter checks, release 195/195, SaaS 5/5, build and browser audio checks passed. Browser checks covered both map layouts and I-70. Episode 14 marker corrections are held for timed route validation. No physical speaker verification.
+
 ## 2026-12-24 — casino practice restart recovery (tested candidate)
 
 - Scope: keep the existing completed/left practice table visible until a replacement is confirmed, report a failed creation in its visible status area, and allow a retry. No server, settlement, odds, auth, account or audio changes. Gate: disposable failed-create replay at mobile and desktop widths; successful retry, action and reload; prior delayed-poll regression; all sequential casino checks. All four failed-create replays passed, including active-forfeit and completed-table cases on 390 and 1100 CSS pixels. 325 root + 22 mock-only payment adapter, 175 release, five SaaS, full build, browser audio signals, ten rooms on both viewports, prior restart, delayed guest/duplicate tap, Solitaire, 51 nested and sandbox tamper-refusal checks passed. Scope is pre-write 503 recovery, not an ambiguous commit-and-lost-response retry.
@@ -731,3 +735,11 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - City Hall dedicated screen: 414 E 12th geocoded anchor, clearance from loaded mapped roads/buildings, portrait aspect preserved, muted autoplay with local play/pause and sound controls, distance and modal suspension, no app-store activation. The two Mayor screen recordings show the same clip; one dedicated copy, not a campaign ad. Link: /kc-3d?tab=city-hall-video.
 - Campaign: howard-clip-01, howard-welcome-01, howard-final-cut-01 added through the existing paid-disclosure 640×480 silent video pipeline; previous clips stay in the pack. Existing low/reduced-motion and store behavior is unchanged.
 - Verification: focused campaign tests 8/8 (included in root 318/318), Peer Pay mocked adapter 22/22, nested 51/51 and demo exit 0, release 172/172, SaaS 5/5, full build succeeded, four MP4s decoded end-to-end with ffmpeg. The concurrent repeat build/SaaS collided in dist-casino; serialized repeat both passed. Browser test added but not executed: missing Chromium binary in executor; actual map placement and iPhone playback are unverified.
+
+## 2026-12-24 — Wicked Cricket: The Twisted One, nine series of nine
+- Howard's character bible as the third book of the HEAVELL engine, at `/wicked-cricket` (`data-saga="wicked"`). Words: `wicked-book.js`. Levels: `wicked-levels.js`. Rules: `wicked-core.js`. Look: `wicked-kit.js`. Page: `wicked-page.js`.
+- Released one series at a time, as he asked: raise `OPEN` in `wicked.js`, and set `HELL_OPEN` last. A series needs its recordings first; `test-wicked.mjs` checks the open ones. `/wicked-cricket?preview=cricket` opens everything.
+- Outdoor episodes stand on 20 real blocks (12 Kansas City, 8 St. Louis) cut from the repository's own maps by `tools/wicked-streets.mjs`. What happens on them is made up.
+- Take Me to Hell: nine circles with his `hell-sim.js`, `satan-ledger.js`, `blueback-sigils.js` and `validate-hell-pack.js`. The Sovereign is a fictional boss with written lines, not a live model. Pack 1.1.0's circles, beat lock, contradiction lines and scars were written here to meet his validator.
+- Theme: SoundCloud's own player, loaded only when the player presses it. Campaign signs are left out of this game. The blood moon swells and never flashes.
+- Not tested: real phones, frame rate on real graphics cards, SoundCloud playback, how the voices sound to a listener.

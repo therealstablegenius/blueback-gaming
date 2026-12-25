@@ -29,5 +29,6 @@ const candidates = [
   {"id": "ashland-square-park", "name": "Ashland Square Park \u00b7 approximate map stop", "lat": 39.085337554247, "lon": -94.529552160309, "source": "https://kcparks.org/places/ashland-square/", "tigerLineId": "656480256", "benchmark": "Public_AR_Current"},
   {"id": "nelson-crews-square", "name": "Nelson C. Crews Square \u00b7 approximate map stop", "lat": 39.07915229881, "lon": -94.561536416834, "source": "https://kcparks.org/places/crews-nelson-c-square/", "tigerLineId": "91449656", "benchmark": "Public_AR_Current"},
   {"id": "grove-park", "name": "The Grove Park · approximate nearby map stop", "lat": 39.094494301509954, "lon": -94.54713627464956, "source": "https://kcparks.org/places/the-grove-park/", "boundarySource": "https://data.kcmo.org/d/6mtg-8522", "boundaryObjectId": "385", "tileURL": "https://bluebackgaming.com/api/kc/tile/47/68"},
+  {"id": "van-brunt-park", "name": "Van Brunt Park · approximate nearby map stop", "lat": 39.092334, "lon": -94.52347, "source": "https://kcparks.org/places/van-brunt-park/", "tileURL": "https://bluebackgaming.com/api/kc/tile/52/68"},
 ].filter(Boolean);
 export const THIRD_TOUR=Object.freeze(candidates.filter(d=>{const t=tileAt(d.lat,d.lon);return inThird(d.lat,d.lon)&&onGrid(t.c,t.r);}).map(d=>Object.freeze({...d})));

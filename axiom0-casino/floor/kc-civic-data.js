@@ -1,6 +1,7 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
 export const CHECKED = '2026-12-24';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "MARC food access", "Regional food assistance and meal program information; check eligibility with the publisher", "https://marc.org/aging-health/food-access"],
   ['City / regional','Open Data KC','Public maps and downloadable datasets','https://data.kcmo.org/'],
   ['City / regional','Parcel Viewer','Addresses, parcels, street intersections and map layers','https://maps.kcmo.org/apps/parcelviewer/'],
   ['City / regional','Council districts','Official district information and map','https://www.kcmo.gov/city-hall/kcmo-council-districts-map'],
@@ -72,6 +73,7 @@ export const RESOURCES = Object.freeze([
   ["City / regional", "KC Water financial assistance", "Public utility assistance information; confirm eligibility", "https://www.kcwater.us/customer-support/financial-assistance-resources/"],
   ["City / regional", "Kansas City legislation search", "Public ordinance and resolution search; no submissions or case data imported", "https://clerk.kcmo.gov/Legislation.aspx"],
   ["City / regional", "Jackson County assessment mapping", "County assessment map information; not legal property boundaries; no parcel data imported", "https://www.jacksongov.org/Government/Departments/Assessment/Assessment-Mapping"],
+  ["Missouri", "Missouri community mental health centers", "State directory of community mental health providers by county", "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers"],
   ['Missouri','MoDOT traveler map','Road conditions, closures, traffic and work zones','https://traveler.modot.org/mapv3/'],
   ['Missouri','State highway maps','Official state and regional transportation maps','https://www.modot.org/maps'],
   ['Missouri','State parks','Find Missouri parks and historic sites','https://mostateparks.com/page/find-your-park'],
