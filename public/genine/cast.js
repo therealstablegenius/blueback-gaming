@@ -254,6 +254,23 @@ export function makeActor(T,role='witness'){
   }
   return {s,thigh,shin,shoe,hand,arm};
  });
+ // Ground the half-kneel against the actor's actual baked boot and trouser
+ // geometry. The leg chains are evaluated in pelvis-local metres: no world
+ // matrix traversal, temporary geometry, or change to the scene root.
+ const supportMatrix=new T.Matrix4();
+ let lastKneel=-1,lastKneelY=0;
+ function kneelSupport(){
+  let minY=Infinity;
+  for(const {thigh,shin,shoe} of limbs){
+   supportMatrix.identity();
+   for(const part of [thigh,shin,shoe]){
+    part.updateMatrix();supportMatrix.multiply(part.matrix);
+    const m=supportMatrix.elements,p=part.geometry.attributes.position.array;
+    for(let i=0;i<p.length;i+=3)minY=Math.min(minY,m[1]*p[i]+m[5]*p[i+1]+m[9]*p[i+2]+m[13]);
+   }
+  }
+  return .001-minY;
+ }
  const seed=Object.keys(clothes).indexOf(role)*1.721;
  function pose(action='idle',t=0,talking=false,amount=1){
   const {sin,cos,abs,max}=Math;
@@ -268,9 +285,13 @@ export function makeActor(T,role='witness'){
   // lengths for each ankle to avoid pushing the shoe through the floor.
   const reach=(run?.404:skirt?.249:.316)*Math.asin(.975*stride)/1.347;
   const hipLevel=Math.sqrt(.829*.829-reach*reach);
-  hips.position.y=(move?hipLevel+.099:.935+breathing*.002)-.425*kneel-(seated?.435:0)-jolt*.065;
+  hips.position.y=(move?hipLevel+.099:.935+breathing*.002)-(seated?.435:0)-jolt*.065;
   hips.rotation.y=move?stride*.11:breathing*.012;
-  if(skirt)skirt.rotation.set(-kneel*.52-(move?.055:0),0,stride*.06);
+  if(skirt){
+   skirt.rotation.set(-kneel*.52-(move?.055:0),0,stride*.06);
+   // Gather the long hem as the pelvis descends; restore it on standing.
+   skirt.scale.y=1-.32*kneel;
+  }
   chest.position.y=.09+.003*breathing;
   chest.rotation.set((seated?.11:run?.23:.025)+.011*breathing+.14*strike+.19*kneel+(grief?.17*u:0)-jolt*.25,
    -.22*stride+(action==='turn'?1.17*u:0)-.11*bid,beat*.011+stride*.038+bid*.093);
@@ -287,12 +308,17 @@ export function makeActor(T,role='witness'){
    const legLift=move?max(0,s*cos(cycle)):0;
    const vertical=hipLevel-(run?.246:.10)*legLift;
    const knee=move?Math.acos(Math.min(1,(reach*reach+vertical*vertical-.426**2-.41**2)/(2*.426*.41))):
-     seated?1.17:.024+kneel*1.48+jolt*.68;
+     seated?1.17:.024+jolt*.68;
    const hip=move?-Math.atan2(reach*s,vertical)-Math.atan2(.41*sin(knee),.426+.41*cos(knee)):
-     seated?-1.38:-kneel*(s>0?1.49:.12)-jolt*.36;
-   thigh.rotation.set(hip,0,s*(.045+jolt*.09));
-   shin.rotation.x=knee;
-   shoe.rotation.set(-hip-knee+legLift*.44+kneel*(s<0?1.46:0),s*.09,0);
+     seated?-1.38:-jolt*.36;
+   // A forward supporting thigh and a rear knee with the toe tucked under.
+   // A single shared knee angle put the rear boot through the floor. Blend
+   // each leg independently while keeping both joint lengths unchanged.
+   const flex=hip+(s>0?-1.59:-.05)*kneel;
+   const bend=knee+((s>0?1.59:1.94)-.024)*kneel;
+   thigh.rotation.set(flex,0,s*(.045+jolt*.09));
+   shin.rotation.x=bend;
+   shoe.rotation.set(-flex-bend+legLift*.44+kneel*kneel*(s<0?1.52:0),s*.09,0);
    const right=s<0;
    let x=s*(width+.054+.008*beat),y=-.218+.009*breathing,z=.109+.018*beat;
    if(move){
@@ -329,6 +355,11 @@ export function makeActor(T,role='witness'){
    if(target){x+=(target[0]-x)*weight;y+=(target[1]-y)*weight;z+=(target[2]-z)*weight;}
    if(right)hand.geometry=action==='point'?template.point:template['hand'+s];
    arm(x,y,z);
+  }
+  if(kneel>0){
+   // Once the pose settles, dialogue can continue without re-scanning verts.
+   if(lastKneel!==kneel){lastKneel=kneel;lastKneelY=kneelSupport();}
+   hips.position.y=lastKneelY;
   }
  }
  pose();
