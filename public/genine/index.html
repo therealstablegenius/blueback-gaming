@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b0e"><title>GENINE · Blueback Gaming</title><meta name="description" content="The original Howard Rice supernatural horror saga: nine series, eighty-one chapters."><link rel="stylesheet" href="./genine.css"><script type="module" src="./game.js"></script></head>
+<body>
+<a class="skip" href="#story">Skip to story and controls</a>
+<div id="world"><canvas id="view" aria-label="Genine’s fictional nighttime road"></canvas></div>
+<div class="shade" aria-hidden="true"></div>
+<header><a href="/#universe" class="brand">BLUEBACK <span>GAMING</span></a><span class="status" id="renderStatus">Loading world</span><button id="sound" aria-pressed="false">Sound off</button><button id="pause" disabled>Pause</button></header>
+<main>
+<section class="story" id="story">
+<div class="kicker" id="seriesTag">THE AWAKENING</div>
+<h1>GENINE<span>1965</span></h1>
+<h2 id="chapterTitle">The Auction</h2>
+<p id="premise"></p><p id="routeLabel" class="routeLabel"></p>
+<div id="intro"><p class="tagline">Some cars carry passengers. This one carries the dead.</p><button class="primary" id="start">Start chapter</button><button id="select">Chapter archive</button></div>
+<div id="outcome" hidden><p id="result" role="status"></p><div id="choice" hidden><button id="remember" class="primary">Keep the truth</button><button id="release">Release the grief</button></div><div id="finish" hidden><button id="replay">Replay</button><button id="next" class="primary">Next chapter</button><button id="archive">Archive</button></div></div>
+</section>
+<section id="hud" aria-label="Driving progress" hidden><div class="readouts"><div><small>ROAD</small><strong id="distance">0 m</strong></div><div><small>CONTROL</small><strong id="health">100%</strong></div><div><small>EVIDENCE</small><strong id="evidence">0 / 3</strong></div></div><progress id="miles" max="100" value="0" aria-label="Chapter distance"></progress><div id="streetReadout"></div><div id="objective" role="status">Collect at least two amber evidence fragments; avoid red apparitions.</div><p id="collected"></p></section>
+<section class="archive" id="library" hidden><div class="archiveHead"><div><h2>Nine series · 81 chapters</h2><p id="completion"></p></div><button id="close">Close</button></div><label for="series">Series</label><select id="series"></select><div id="chapterList"></div></section>
+</main>
+<nav id="controls" hidden aria-label="Drive controls"><button id="left">‹<small>LEFT</small></button><button id="brake">Ⅱ<small>BRAKE</small></button><button id="right">›<small>RIGHT</small></button></nav>
+<footer><span>HOWARD RICE MEDIA · FICTIONAL HORROR · US CENSUS TIGER/LINE / BLUEBACK MAPS</span><span id="chapterCounter"></span></footer>
+<noscript>Enable JavaScript to play the 81-chapter saga.</noscript>
+</body></html>
