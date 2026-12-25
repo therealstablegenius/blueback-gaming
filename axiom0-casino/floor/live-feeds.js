@@ -1,5 +1,5 @@
 /**
- * Fixed regional public feeds. Missouri uses link-outs. London offers a gauge check on request.
+ * Fixed regional public feeds. Missouri uses link-outs. London and Anchorage offer station observations on request.
  * Scanner audio stays on Broadcastify / LiveATC / PulsePoint: their terms don't allow re-streaming it inside
  * another app, so the games link to them instead of playing them. Traffic cameras: MoDOT's Traveler
  * Information Map (statewide), KC Scout (Kansas City), Gateway Guide (St. Louis).
@@ -60,36 +60,80 @@ export function stageText(sample, now, cached) {
   return (cached ? 'Cached · ' : '') + label + ' ' + time + ' UTC · ' + sample.metres.toFixed(3) + ' m above local gauge datum.';
 }
 
-function londonPanel(el) {
+const anchorageURL = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter?product=water_level&application=BluebackGaming&range=1&datum=MLLW&station=9455920&time_zone=gmt&units=metric&format=json';
+const tideDelay = 30 * minute, tideExpiry = 120 * minute;
+function usableTide(sample, now) {
+  return sample?.station === '9455920' && sample.quality === 'p' &&
+    usable(sample, now) && now - sample.at < tideExpiry;
+}
+
+// Fixed UTC, metric, Mean Lower Low Water request. Reject predictions and flagged samples.
+export function anchorageLevel(data, now) {
+  if (data?.metadata?.id !== '9455920' || !Array.isArray(data.data) || data.data.length > 12) return null;
+  let latest = null;
+  for (const row of data.data) {
+    const reading = parseTideRow(row, now);
+    if (reading && (!latest || reading.at > latest.at)) latest = reading;
+  }
+  return latest;
+}
+
+function parseTideRow(row, now) {
+  if (row?.q !== 'p' || row.f !== '0,0,0,0' || typeof row.v !== 'string' ||
+      !/^-?\d{1,2}(?:\.\d{1,3})?$/.test(row.v) || typeof row.t !== 'string' ||
+      !/^\d{4}-\d\d-\d\d \d\d:\d\d$/.test(row.t)) return null;
+  const utc = row.t.replace(' ', 'T') + ':00.000Z';
+  const sample = { station: '9455920', quality: row.q, at: Date.parse(utc), metres: Number(row.v) };
+  return usableTide(sample, now) && new Date(sample.at).toISOString() === utc ? sample : null;
+}
+
+export function tideText(sample, now, cached) {
+  if (!usableTide(sample, now)) return 'Reading unavailable. You can still resume your run.';
+  const time = new Date(sample.at).toISOString().slice(0, 16).replace('T', ' ');
+  const label = now - sample.at >= tideDelay ? 'Delayed observation' : 'Observed';
+  return (cached ? 'Cached · ' : '') + label + ' ' + time + ' UTC · ' +
+    sample.metres.toFixed(3) + ' m relative to mean lower low water (preliminary).';
+}
+
+function gaugePanel(el, alaska) {
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'live-link';
-  button.textContent = 'Check Thames level at Kingston · Environment Agency';
+  button.textContent = alaska ? 'Check Anchorage water level · NOAA' : 'Check Thames level at Kingston · Environment Agency';
   const status = document.createElement('p');
   status.className = 'mono';
   status.setAttribute('role', 'status');
   const info = document.createElement('p');
   info.className = 'live-fine';
-  info.textContent = 'Upstream of central London. For game context only. This uses Environment Agency flood and river level data from the real-time data API (Beta). ';
-  const licence = document.createElement('a');
-  licence.href = 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/';
-  licence.className = 'live-link';
-  licence.textContent = 'Open Government Licence v3 (new tab)';
-  licence.target = '_blank';
-  licence.rel = 'noopener noreferrer';
-  info.append(licence);
+  if (alaska) {
+    info.textContent = 'NOAA CO-OPS · Anchorage, Alaska · Station 9455920. Local water level only. Do not use for navigation.';
+  } else {
+    info.textContent = 'Upstream of central London. For game context only. This uses Environment Agency flood and river level data from the real-time data API (Beta). ';
+    const licence = document.createElement('a');
+    licence.href = 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/';
+    licence.className = 'live-link';
+    licence.textContent = 'Open Government Licence v3 (new tab)';
+    licence.target = '_blank';
+    licence.rel = 'noopener noreferrer';
+    info.append(licence);
+  }
+  const key = alaska ? 'bb-anchorage-9455920-MLLW-v1' : cacheKey;
+  const valid = alaska ? usableTide : usable;
+  const describe = alaska ? tideText : stageText;
+  const parse = alaska ? anchorageLevel : kingstonStage;
+  const delayAt = alaska ? tideDelay : delayed, expireAt = alaska ? tideExpiry : expiry;
   el.append(button, status, info);
 
   let attempted = -Infinity, sample = null, cached = true, pending = false, timer;
   try {
-    const saved = JSON.parse(sessionStorage.getItem(cacheKey));
+    const saved = JSON.parse(sessionStorage.getItem(key));
     if (Number.isFinite(saved?.attempted) && saved.attempted <= Date.now()) {
       attempted = saved.attempted;
-      if (usable(saved.sample, Date.now())) sample = saved.sample;
+      if (valid(saved.sample, Date.now())) sample = saved.sample;
     }
   } catch { /* Session storage is optional. */ }
   function save() {
-    try { sessionStorage.setItem(cacheKey, JSON.stringify({ attempted, sample })); } catch { /* memory only */ }
+    try { sessionStorage.setItem(key, JSON.stringify({ attempted, sample })); } catch { /* memory only */ }
   }
   function draw() {
     clearTimeout(timer);
@@ -97,12 +141,12 @@ function londonPanel(el) {
     const wait = attempted <= now ? attempted + cooldown - now : 0;
     button.setAttribute('aria-disabled', String(pending || wait > 0));
     const hint = wait > 0 ? ' Next check from ' + new Date(attempted + cooldown).toISOString().slice(11, 19) + ' UTC.' : '';
-    const text = pending ? 'Checking Kingston gauge…' : attempted === -Infinity
-      ? 'Select to request a reading from the Environment Agency.'
-      : stageText(sample, now, cached) + hint;
+    const text = pending ? (alaska ? 'Checking Anchorage station…' : 'Checking Kingston gauge…') : attempted === -Infinity
+      ? (alaska ? 'Select to request a preliminary observation from NOAA.' : 'Select to request a reading from the Environment Agency.')
+      : describe(sample, now, cached) + hint;
     if (status.textContent !== text) status.textContent = text;
     if (pending || !el.isConnected) return;
-    const ageLimit = usable(sample, now) ? sample.at + (now - sample.at < delayed ? delayed : expiry) - now : Infinity;
+    const ageLimit = valid(sample, now) ? sample.at + (now - sample.at < delayAt ? delayAt : expireAt) - now : Infinity;
     const next = Math.min(wait > 0 ? wait : Infinity, ageLimit);
     if (Number.isFinite(next)) timer = setTimeout(draw, next + 1);
   }
@@ -118,11 +162,11 @@ function londonPanel(el) {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch(endpoint, { signal: controller.signal, credentials: 'omit',
+      const response = await fetch(alaska ? anchorageURL : endpoint, { signal: controller.signal, credentials: 'omit',
         referrerPolicy: 'no-referrer', redirect: 'error' });
       if (!response.ok) return;
-      const next = kingstonStage(await response.json(), Date.now());
-      if (next && (!usable(sample, Date.now()) || next.at >= sample.at)) {
+      const next = parse(await response.json(), Date.now());
+      if (next && (!valid(sample, Date.now()) || next.at >= sample.at)) {
         sample = next;
         cached = false;
       }
@@ -138,7 +182,7 @@ function londonPanel(el) {
 export function renderLive(el, region, note = '') {
   if (!el) return;
   el.textContent = '';
-  if (region === 'ldn') return londonPanel(el);
+  if (region === 'ldn' || region === 'anc') return gaugePanel(el, region === 'anc');
   // Never substitute Missouri links in unsupported worlds.
   if (!Object.hasOwn(LIVE, region)) return;
   const h = document.createElement('div'); h.className = 'live-head'; h.textContent = 'LIVE NEAR YOU' + (note ? ' · ' + note : ''); el.append(h);

@@ -1,10 +1,11 @@
-name: London transport panel
+name: London and Anchorage water levels
 on:
   pull_request:
     paths:
       - 'axiom0-casino/floor/live-feeds.js'
       - 'deploy/test-london-gauge.mjs'
       - 'deploy/check-london-gauge.mjs'
+      - 'deploy/check-anchorage-gauge.mjs'
       - '.github/workflows/london-gauge.yml'
 permissions:
   contents: read
@@ -26,6 +27,13 @@ jobs:
         working-directory: engine/axiom
       - run: npm run build:casino && npm run test:release && npm run test:saas
       - run: node deploy/check-london-gauge.mjs
+      - run: node deploy/check-anchorage-gauge.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: anchorage-panel
+          path: engine/axiom/visual-output/anchorage-panel
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:
