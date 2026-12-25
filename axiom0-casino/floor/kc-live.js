@@ -125,7 +125,7 @@ export class StreetFurniture {
     this.posts.forEach((p, i) => { const q = cs[i]; p.g.visible = !!q; if (!q) return;
       const A = q.c.arms[0], B = q.c.arms.find((a) => a.name !== A.name), off = (w) => w / 2 + 1.2, px = q.c.x + A.dx * off(B.width) + B.dx * off(A.width), pz = q.c.z + A.dz * off(B.width) + B.dz * off(A.width);
       p.g.position.set(px, this.height(px, pz), pz);
-      [A, B].forEach((a, k) => { const b = p.blades[k], text = a.name + '|' + hundredBlock(q.t.index, a.name, q.c.x, q.c.z); b.g.rotation.y = Math.atan2(-a.dz, a.dx); if (b.text === text) return; b.text = text; this.blade(b, ...text.split('|')); }); });
+      [A, B].forEach((a, k) => { const b = p.blades[k], alias = q.c.arms.find(o => o.name === a.name && o.sourceName)?.sourceName, text = a.name + '|' + (hundredBlock(q.t.index, a.name, q.c.x, q.c.z) || (alias ? hundredBlock(q.t.index, alias, q.c.x, q.c.z) : '')); b.g.rotation.y = Math.atan2(-a.dz, a.dx); if (b.text === text) return; b.text = text; this.blade(b, ...text.split('|')); }); });
     const list = this.city.addresses(x, z, 60);
     this.plates.forEach((p, i) => { const a = list[i]; p.s.visible = !!a; if (!a) return; p.s.position.set(a.x, this.height(a.x, a.z) + 2.4, a.z); const text = a.nums.length > 1 ? a.nums[0] + '–' + a.nums.at(-1) : a.nums[0]; if (p.text === text) return; p.text = text;
       const c = p.c.getContext('2d'); c.fillStyle = '#f4ecd6'; c.fillRect(0, 0, 256, 72); c.strokeStyle = '#7a5a24'; c.lineWidth = 6; c.strokeRect(3, 3, 250, 66); c.fillStyle = '#14181d'; c.font = '700 44px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(text, 128, 38, 232); p.t.needsUpdate = true; });

@@ -34,6 +34,26 @@ export function decodeTile(t, toMeters) {
   const sw = tileSW(t.c, t.r), at = (x, y) => toMeters(sw.lat + y / 1e6, sw.lon + x / 1e6);
   const line = (a) => { const p = []; for (let i = 0; i < a.length; i += 2) p.push(at(a[i], a[i + 1])); return p; };
   const streets = t.s.map(([name, cls, a]) => { const width = roadWidth(name, cls); return { name: name || (cls === 4 ? 'Ramp' : 'Service road'), cls, width, arterial: cls < 3 || width >= 14, pts: line(a) }; });
+  // TIGER sometimes serves a numbered street twice, with and without its ordinal.
+  // Resolve only complete coincident lines of the same class/width, never nearby or
+  // partly overlapping roads. Keep raw names for address association and source audit.
+  const ordinal = (name) => name.replace(/\b(\d+)(st|nd|rd|th)\b/gi, (m, digits, suffix) => {
+    const n = Number(digits), expected = n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+    return suffix.toLowerCase() === expected ? digits : m;
+  });
+  const explicit = new Map(), key = (name, cls, width, a) => {
+    const reverse = []; for (let i = a.length - 2; i >= 0; i -= 2) reverse.push(a[i], a[i + 1]);
+    const forward = a.join(','), backward = reverse.join(',');
+    return [cls, width, ordinal(name).toLowerCase(), forward < backward ? forward : backward].join('|');
+  };
+  t.s.forEach(([name, cls, a], i) => {
+    if (name && a.length >= 4 && ordinal(name) !== name) explicit.set(key(name, cls, streets[i].width, a), name);
+  });
+  t.s.forEach(([name, cls, a], i) => {
+    if (!name || a.length < 4 || ordinal(name) !== name) return;
+    const street = streets[i], verified = explicit.get(key(name, cls, street.width, a));
+    if (verified) { street.sourceName = name; street.name = verified; }
+  });
   return { c: t.c, r: t.r, missing: t.missing || [], origin: at(GRID.dLon * 5e5, GRID.dLat * 5e5), streets,
     buildings: t.b.map(([h, kind, a]) => ({ h: h / 10, kind, pts: line(a) })),
     addresses: t.a.map(([num, s, x, y, zip]) => ({ num: String(num), street: t.n[s], zip, ...at(x, y) })) };
@@ -67,7 +87,7 @@ export function fillAddresses(tile, { reach = 4, yard = 3.5 } = {}) {
   let added = 0;
   for (const g of groups.values()) {
     if ([...around(g.x, g.z, reach + 2)].some((b) => inPoly(b.pts, g.x, g.z) || edgeDist(b.pts, g.x, g.z) < reach)) continue; // its building is already there
-    const own = local.filter((s) => s.name === g.street), s = nearestOnStreets(own.length ? own : local, g.x, g.z); if (!s || s.d > 75) continue;
+    const own = local.filter((s) => (s.sourceName || s.name) === g.street), s = nearestOnStreets(own.length ? own : local, g.x, g.z); if (!s || s.d > 75) continue;
     let nx = (g.x - s.x) / (s.d || 1), nz = (g.z - s.z) / (s.d || 1); if (s.d < 0.5) { nx = -s.dz; nz = s.dx; }
     const ux = -nz, uz = nx, multi = g.n >= 3;
     for (const k of [1, 0.78, 0.6]) {
@@ -280,7 +300,7 @@ export function streetCorners(streets) {
   const at = new Map();
   for (const s of streets) if (s.cls <= 3) s.pts.forEach((p, i) => {
     const k = p.x.toFixed(1) + ',' + p.z.toFixed(1), c = at.get(k) || at.set(k, { x: p.x, z: p.z, arms: [] }).get(k);
-    for (const q of [s.pts[i - 1], s.pts[i + 1]]) if (q) { const L = Math.hypot(q.x - p.x, q.z - p.z); if (L > 3) c.arms.push({ name: s.name, dx: (q.x - p.x) / L, dz: (q.z - p.z) / L, width: s.width, arterial: s.arterial }); }
+    for (const q of [s.pts[i - 1], s.pts[i + 1]]) if (q) { const L = Math.hypot(q.x - p.x, q.z - p.z); if (L > 3) c.arms.push({ name: s.name, ...(s.sourceName ? { sourceName: s.sourceName } : {}), dx: (q.x - p.x) / L, dz: (q.z - p.z) / L, width: s.width, arterial: s.arterial }); }
   });
   return [...at.values()].filter((c) => new Set(c.arms.map((a) => a.name)).size > 1);
 }

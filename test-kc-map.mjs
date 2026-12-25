@@ -102,7 +102,11 @@ test('street trees and lamps line the real streets, clear of the roads, corners 
   for (const c of colliders.filter((q) => q.tree)) { const x = (c.minX + c.maxX) / 2, z = (c.minZ + c.maxZ) / 2, s = G.nearestOnStreets(t.streets, x, z); assert.ok(s.d > s.street.width / 2, 'off the roadway'); }
   assert.ok(layers.stone.pos.length > 0, 'limestone foundations');
 });
-test('traffic drives the real streets: right-hand lane, turns at corners, keeps a gap, stops for you, headlights at night, your vans in the mix', async () => {
+test('traffic drives the real streets: right-hand lane, turns at corners, keeps a gap, stops for you, headlights at night, your vans in the mix', async (context) => {
+  // Reproducible simulated traffic: random spawn/turn choices previously made
+  // the fixed-time bus assertion intermittent on an otherwise identical tile.
+  let rng = 0x9e3779b9;
+  context.mock.method(Math, 'random', () => { rng ^= rng << 13; rng ^= rng >>> 17; rng ^= rng << 5; return (rng >>> 0) / 4294967296; });
   writeFileSync(join(dir, 'kc-traffic.mjs'), readFileSync('axiom0-casino/floor/kc-traffic.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./bb-campaign.js'", "'./bb-campaign.mjs'").replace("'./motor-pool.js'", "'./pool/motor-pool.js'"));
   mkdirSync(join(dir, 'pool'), {recursive: true}); writeFileSync(join(dir, 'pool/package.json'), '{"type":"module"}'); for (const n of ['motor-pool', 'i70-fleet', 'i70-bike', 'i70-vehicle', 'i70-car', 'i70-light', 'i70-truck']) if (existsSync(`axiom0-casino/floor/${n}.js`)) writeFileSync(join(dir, `pool/${n}.js`), readFileSync(`axiom0-casino/floor/${n}.js`, 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href));
   writeFileSync(join(dir, 'bb-campaign.mjs'), readFileSync('axiom0-casino/floor/bb-campaign.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href));
@@ -330,4 +334,24 @@ test('Kansas City court: cases from real ties, jurors with no tie, damages paid 
 test('Kansas City 3D: no note in the residents\u2019 code swallows the code after it', () => {
   for (const f of ['kc-souls-view.js', 'kc-souls.js', 'kc-people.js']) for (const [i, l] of readFileSync('axiom0-casino/floor/' + f, 'utf8').split('\n').entries()) { const m = /[;)}]\s*\/\/(.*)$/.exec(l); if (m && !/https?:$/.test(l.slice(0, m.index + 1))) assert.doesNotMatch(m[1], /\w+\.\w+\([^)]*\).*;/, `${f}:${i + 1}`); }
   const s = readFileSync('axiom0-casino/floor/kc-souls-view.js', 'utf8').replace(/\/\/.*$/gm, ''); assert.match(s, /this\.bodies\.setMatrixAt\(n, M\); this\.heads\.setMatrixAt\(n, M\)/);
+});
+
+test('coincident numbered street aliases use one ordinal name without inventing a junction', () => {
+  const batch = JSON.parse(readFileSync('docs/street-atlas/kc-metro-v34/tile-samples.json'));
+  const source = batch.find(t => t.matches.some(s => s.street === 'SW 11th Cir' && !s.passed));
+  const [c,r] = source.tile, realTile = G.decodeTile({v:1,c,r,s:source.roads,b:[],a:[],n:[],missing:[]}, M);
+  const alias = realTile.streets.find(s => s.sourceName === 'SW 11 Cir');
+  const canonical = realTile.streets.find(s => s.name === 'SW 11th Cir' && !s.sourceName);
+  assert.ok(alias && canonical); assert.equal(alias.name, canonical.name);
+  assert.deepEqual(alias.pts, canonical.pts); assert.equal(alias.width, canonical.width);
+  const point = M(...source.matches.find(s => s.street === 'SW 11th Cir').point.slice().reverse());
+  assert.equal(G.nearestOnStreets(realTile.streets,point.x,point.z).street.name,'SW 11th Cir');
+  assert.ok(!G.streetCorners(realTile.streets).some(c=>c.arms.every(a=>a.name==='SW 11th Cir')));
+  // Partial overlap, different road class, nonordinal spellings and differing directionals must remain distinct.
+  const raw = {v:1,c,r,s:[['E 12 Ave',3,[100,100,500,500]],['E 12th Ave',3,[500,500,200,200]],
+    ['W 12 Ave',3,[100,100,500,500]],['W 12th Ave',2,[100,100,500,500]],['N 12 Ave',3,[100,100,500,500]],
+    ['N 12st Ave',3,[100,100,500,500]],['S 3 Ave',3,[100,100,500,500]],['S 3rd Ave',3,[500,500,100,100]]],b:[],a:[],n:[]};
+  const d=G.decodeTile(raw,M);
+  assert.deepEqual(d.streets.map(s=>s.name),['E 12 Ave','E 12th Ave','W 12 Ave','W 12th Ave','N 12 Ave','N 12st Ave','S 3rd Ave','S 3rd Ave']);
+  assert.equal(d.streets[6].sourceName,'S 3 Ave');
 });

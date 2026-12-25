@@ -11,6 +11,18 @@ for(const f of ['nasa-regional','kc-grid','kc-district','kc-third-tour','kc-civi
 const floor=f=>import(pathToFileURL(join(dir,f+'.js')));
 const {KC_TILE,nasaPath,radarURL,markerAt,cropRect}=await floor('nasa-regional');
 const {inThird}=await floor('kc-district'),{onGrid,tileAt}=await floor('kc-grid'),{THIRD_TOUR}=await floor('kc-third-tour'),{RESOURCES}=await floor('kc-civic-data');
+// The stored observations retain the raw TIGER label. The display may use
+// its valid ordinal counterpart only when both complete source lines coincide.
+function assertCivicStreet(near, raw, streets){
+ const display={'E 11 St':'E 11th St','E 29 St':'E 29th St','E 7 St':'E 7th St'}[raw] || raw;
+ assert.equal(near.street.name,display);
+ if(display!==raw){
+  assert.equal(near.street.sourceName,raw);
+  assert.ok(streets.some(q=>q!==near.street && q.name===display && !q.sourceName &&
+    q.cls===near.street.cls && q.width===near.street.width &&
+    (JSON.stringify(q.pts)===JSON.stringify(near.street.pts)||JSON.stringify(q.pts.slice().reverse())===JSON.stringify(near.street.pts))));
+ }
+}
 test('NASA raster, north-up GPS marker and map-ground crop use unchanged WGS84/Web Mercator coordinates',()=>{
  const d=JSON.parse(readFileSync('public/nasa-maps/manifest.json')),a=d.assets.find(a=>a.asset==='relief-8-60-97.jpg');
  assert.deepEqual(KC_TILE,{x:a.x,y:a.y,z:a.z});assert.equal(nasaPath('relief'),'/nasa-maps/tiles/'+a.asset);
@@ -25,13 +37,13 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,97);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,122);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
 });
-test('district tour contains twenty-four distinct map waypoints inside playable grid and district',()=>{
- assert.equal(THIRD_TOUR.length,24);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,24);
+test('district tour contains twenty-seven distinct map waypoints inside playable grid and district',()=>{
+ assert.equal(THIRD_TOUR.length,27);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,27);
  for(const id of ['parade-park','blue-valley-park','bluford-library','black-archives']){const s=THIRD_TOUR.find(q=>q.id===id);assert.ok(s.tigerLineId&&s.benchmark==='Public_AR_Current'&&s.source);}
  for(const s of THIRD_TOUR){assert.ok(inThird(s.lat,s.lon),s.name);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r),s.name);}
 });
@@ -69,8 +81,8 @@ test('v7 civic resources are verified static links; park stop matches Census and
  assert.equal(c.length,1);assert.equal(s.tigerLineId,c[0].tigerLine.tigerLineId);assert.equal(s.lat,c[0].coordinates.y);assert.equal(s.lon,c[0].coordinates.x);
  assert.ok(inThird(s.lat,s.lon));assert.match(s.name,/approximate map stop/);
  const {makeGeodesic}=await floor('truth-ave-core'), {decodeTile,nearestOnStreets}=await floor('kc-grid');
- const geo=makeGeodesic(),p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
- assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
+ const geo=makeGeodesic(),p=geo.toMeters(s.lat,s.lon),tile=decodeTile(w.tileRoads,geo.toMeters),n=nearestOnStreets(tile.streets,p.x,p.z);
+ assertCivicStreet(n,w.nearestGameStreet,tile.streets);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
  assert.ok(!THIRD_TOUR.some(q=>/Seven Oaks Park|North-East Branch/.test(q.name)));
 });
 
@@ -84,8 +96,8 @@ test('v9 civic links, Spring Valley Park and Truth Ave access use retained evide
  assert.equal(s.tigerLineId,matches[0].tigerLine.tigerLineId);assert.equal(s.lat,matches[0].coordinates.y);assert.equal(s.lon,matches[0].coordinates.x);
  assert.ok(inThird(s.lat,s.lon));assert.match(s.name,/approximate map stop/);
  const {makeGeodesic}=await floor('truth-ave-core'), {decodeTile,nearestOnStreets}=await floor('kc-grid');
- const geo=makeGeodesic(),p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
- assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
+ const geo=makeGeodesic(),p=geo.toMeters(s.lat,s.lon),tile=decodeTile(w.tileRoads,geo.toMeters),n=nearestOnStreets(tile.streets,p.x,p.z);
+ assertCivicStreet(n,w.nearestGameStreet,tile.streets);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
  assert.match(readFileSync('axiom0-casino/floor/truth-ave.js','utf8'),/href="\/kc-3d\?tab=civic" target="_blank" rel="noopener noreferrer"/);
 });
 
@@ -100,8 +112,8 @@ test('v8 public directory and both approximate park stops match dated source evi
   const s=THIRD_TOUR.find(q=>q.id===w.id),matches=JSON.parse(readFileSync('docs/civic-map/sources/'+w.id+'-census-2026-12-24.json')).result.addressMatches;
   assert.ok(s&&matches.length&&matches.every(m=>m.tigerLine.tigerLineId===s.tigerLineId&&m.coordinates.y===s.lat&&m.coordinates.x===s.lon));
   assert.ok(inThird(s.lat,s.lon));assert.match(s.name,/approximate map stop/);
-  const p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
-  assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
+  const p=geo.toMeters(s.lat,s.lon),tile=decodeTile(w.tileRoads,geo.toMeters),n=nearestOnStreets(tile.streets,p.x,p.z);
+  assertCivicStreet(n,w.nearestGameStreet,tile.streets);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
  }
 });
 
@@ -134,6 +146,44 @@ test('v11 public park and resource references match official links, Census and c
   const s=THIRD_TOUR.find(q=>q.id===w.id),m=JSON.parse(readFileSync('docs/civic-map/sources/'+w.id+'-census-2026-12-24.json')).result.addressMatches;
   assert.equal(m.length,1);assert.equal(s.lat,m[0].coordinates.y);assert.equal(s.lon,m[0].coordinates.x);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);
   assert.ok(inThird(s.lat,s.lon)&&w.independentCheck.polygonOffsetMeters<6);assert.match(s.name,/approximate map stop/);
+  const p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
+  assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
+ }
+ for(const r of d.heldWaypoints)assert.ok(!THIRD_TOUR.some(q=>q.name.startsWith(r.name)));
+});
+
+test('v12 public park and resource references match official links, Census and current road tiles',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v12.json'));
+ assert.equal(d.references.length,17);assert.equal(d.waypoints.length,1);
+ for(const r of d.references){assert.match(r.response,/^200\t/);assert.ok(r.title&&r.publisher&&r.coverage&&r.terms);assert.ok(RESOURCES.some(q=>q.url===r.url&&q.name===r.name));}
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile,nearestOnStreets}=await floor('kc-grid'),geo=makeGeodesic();
+ for(const w of d.waypoints){
+  const s=THIRD_TOUR.find(q=>q.id===w.id),m=JSON.parse(readFileSync('docs/civic-map/sources/'+w.id+'-census-2026-12-24.json')).result.addressMatches;
+  assert.equal(m.length,1);assert.equal(s.lat,m[0].coordinates.y);assert.equal(s.lon,m[0].coordinates.x);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);
+  assert.ok(inThird(s.lat,s.lon)&&w.independentCheck.polygonOffsetMeters<6);assert.match(s.name,/approximate map stop/);
+  const p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
+  assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
+ }
+ for(const r of d.heldWaypoints)assert.ok(!THIRD_TOUR.some(q=>q.name.startsWith(r.name)));
+});
+
+test('v13 public park and resource references match official links, Census and current road tiles',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v13.json'));
+ assert.equal(d.references.length,8);assert.equal(d.waypoints.length,2);
+ for(const r of d.references){assert.match(r.response,/^200\t/);assert.ok(r.title&&r.publisher&&r.coverage&&r.terms);assert.ok(RESOURCES.some(q=>q.url===r.url&&q.name===r.name));}
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile,nearestOnStreets}=await floor('kc-grid'),geo=makeGeodesic();
+ for(const w of d.waypoints){
+  const s=THIRD_TOUR.find(q=>q.id===w.id),m=JSON.parse(readFileSync('docs/civic-map/sources/'+w.id+'-census-2026-12-24.json')).result.addressMatches;
+  assert.equal(m.length,1);assert.equal(s.lat,m[0].coordinates.y);assert.equal(s.lon,m[0].coordinates.x);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);
+  assert.ok(inThird(s.lat,s.lon)&&w.independentCheck.polygonOffsetMeters<6);
+  const poly=JSON.parse(readFileSync("docs/civic-map/sources/"+w.id+"-park-geometry-2026-12-24.json"));assert.equal(String(poly.objectid),w.independentCheck.objectId);assert.equal(String(poly.council),"3");assert.equal(poly.the_geom.type,"MultiPolygon");
+  let edge=Infinity;const kx=111320*Math.cos(s.lat*Math.PI/180),ky=111132;
+  for(const polygon of poly.the_geom.coordinates)for(const ring of polygon)for(let i=1;i<ring.length;i++){
+    const [a,b]=[ring[i-1],ring[i]],x=(a[0]-s.lon)*kx,y=(a[1]-s.lat)*ky,dx=(b[0]-a[0])*kx,dy=(b[1]-a[1])*ky;
+    const t=Math.max(0,Math.min(1,-(x*dx+y*dy)/(dx*dx+dy*dy||1)));edge=Math.min(edge,Math.hypot(x+t*dx,y+t*dy));
+  }
+  assert.ok(Math.abs(edge-w.independentCheck.polygonOffsetMeters)<.01&&edge<6);
+assert.match(s.name,/approximate map stop/);
   const p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
   assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
  }
