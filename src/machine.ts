@@ -251,8 +251,11 @@ export class MachineCore{
  }
  async pairNode(req:Request){
   const data=await readBody(req);keys(data,['code','kind']);ensure(data.kind==='browser'||data.kind==='agent',400,'Invalid node kind');
+  // Browser pairing is same-origin only, enforced here in the handler as well as at the router. The Pi agent kind authenticates with its Bearer token server-to-server and is not origin-gated.
+  if(data.kind==='browser')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
   ensure(typeof data.code==='string'&&SEED.test(data.code),400,'Invalid pairing code');
-  this.limit('fleet-pair',30);
+  // Pairing attempts are limited per source, so a junk burst from one address cannot lock out legitimate pairing; the global bucket remains only as a high backstop.
+  const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('fleet-pair:'+await sha256(ip),30);this.limit('fleet-pair:global',300);
   const hash=await sha256(data.code),raw=freshSeed(),hashed=await sha256(raw),kind=data.kind as 'browser'|'agent',col=kind==='browser'?'browser_pair':'agent_pair',token=kind==='browser'?'browser_token':'agent_token';
   const found=this.db.tx(()=>{const n=this.one('SELECT * FROM fleet_nodes WHERE '+col+'=? AND revoked=0 AND pair_expires>=?',hash,NOW());ensure(n,401,'Pairing code invalid or expired');this.db.exec('UPDATE fleet_nodes SET '+col+'=NULL,'+token+'=? WHERE id=?',hashed,n.id);return n;});
   return kind==='agent'?reply({nodeId:found.id,label:found.label,token:raw}):reply({nodeId:found.id,label:found.label},200,{'Set-Cookie':'axiom_node='+raw+'; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000'+(new URL(req.url).protocol==='https:'?'; Secure':'')});
