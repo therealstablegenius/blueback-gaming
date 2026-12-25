@@ -52,10 +52,10 @@ vec3 streetWet(vec3 c) {
   vec3 v = normalize(cameraPosition - vStreetW); vec2 at = vStreetW.xz; vec4 fine = texture2D(uGrit, at * .23), big = texture2D(uGrit, at * .031); float g = 1. - max(v.y, 0.), road = step(abs(vStreet.y), uStreet.x - .8);
   float pool = smoothstep(.5, .57, big.r * .66 + big.g * .22 + fine.r * .12) * mix(.45, 1., road), f = g * g * g * g * g, hard = mix(70., 420., pool);
   vec3 n = normalize(vec3((fine.rb - .5) * mix(.12, .03, pool), 1.).xzy); c = c * mix(1., mix(.72, .5, pool), uWet) + uGloss * uWet * min(.6, .02 + f) * mix(.3, 1., pool);
-  if (uLamp.r > 0.) { float ahead = dot(-v.xz, vAlong) < 0. ? -1. : 1., near = floor((vStreet.x - ${FIRST.toFixed(1)}) / ${STEP.toFixed(1)}) + max(ahead, 0.), sum = 0.;
+  if (uLamp.r > 0.${low ? ' && road > 0.' : ''}) { float ahead = dot(-v.xz, vAlong) < 0. ? -1. : 1., at_ = (vStreet.x - ${FIRST.toFixed(1)}) / ${STEP.toFixed(1)}, near = floor(at_) + max(ahead, 0.), come = ahead > 0. ? fract(at_) : 1. - fract(at_), sum = 0.; // come: the farthest pair fades in, or a line shows across the road
     for (int k = 0; k < ${low ? 4 : 6}; k++) { float s = ${FIRST.toFixed(1)} + (near + ahead * float(k / 2)) * ${STEP.toFixed(1)}, ds = s - vStreet.x, dd = (k == 0 || k == 2 || k == 4 ? 1. : -1.) * uStreet.x - vStreet.y; if (s < 0. || s > uStreet.y) continue;
       vec3 l = vec3(vAlong.x * ds - vAlong.y * dd, ${HIGH.toFixed(1)}, vAlong.y * ds + vAlong.x * dd); float r2 = dot(l, l); l /= sqrt(r2);
-      vec3 h = normalize(l + v); float up = dot(n, h); if (up < .9) continue; float e = 1. - max(dot(v, h), 0.), e2 = e * e; sum += pow(up, hard) * (.04 + .96 * e2 * e2 * e) * (hard + 8.) / (1. + r2 * .004); }
+      vec3 h = l + v; float up = dot(n, h), hh = dot(h, h); if (up * up < .865 * hh) continue; hh = 1. / sqrt(hh); h *= hh; up *= hh; float e = 1. - max(dot(v, h), 0.), e2 = e * e; sum += (k < ${low ? 2 : 4} ? 1. : come) * pow(up, hard) * (.04 + .96 * e2 * e2 * e) * (hard + 8.) / (1. + r2 * .004); }
     c += uLamp / 230. * min(sum * .05 * uWet, 1.1); }
   return c;
 }

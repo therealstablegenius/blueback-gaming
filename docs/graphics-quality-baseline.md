@@ -1590,3 +1590,24 @@ It costs more to draw. In a software renderer, frames took 8 to 19% longer in th
 Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
 
 **Next target.** Measure She Devil on a real phone, then vary the upper floors and rooflines.
+
+## December 25, 2026 CST — She Devil: dusk and dawn, soft rain and snow, wet streets
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-25-she-devil-dusk-weather/README.md). Just after sunset the street was flat and dark, because its lamps and windows waited for full night and then came on at once. They now fade in through dusk and out through dawn, under a warm horizon. Rain is thin streaks and snow is soft flakes instead of square dots, and none can fill the screen near the camera. A wet road has puddles and long lamp reflections. Clearly better from the normal camera at dusk, at dawn and on rainy nights, on phones and desktop; a smaller gain in snow, mostly near the camera. Clear nights look the same as before. All 34 paired scripted runs match main exactly.
+
+In a software renderer, phone frames took 1 to 2% longer at dusk and dawn, 6 to 8% longer in snow and 11% longer in night rain; desktop 0 to 11% longer. About 3.4 KB more to download, compressed. No shared file changed.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/2/2/2/2/2/U/2 → 2/2/2/2/2/2/2/U/2. Lighting is now a sound 2 at every hour and in the wet. It is not a 3: buildings throw no shadows and wet roads mirror only lamps and sky. The others are carried over, not judged again.
+
+**What still looks fake.**
+
+- Wet roads do not mirror buildings, shop windows, vehicles or headlights.
+- Puddles have no splashes or ripples.
+- All windows fade in together.
+- Buildings throw no sun shadow.
+- Snow has no thickness on roofs, awnings or ledges.
+- The night sky is one flat blue.
+
+Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
+
+**Next target.** Measure She Devil on a real phone. Then building shadows by day, or headlights and shop windows in the wet road.
