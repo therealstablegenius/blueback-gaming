@@ -2544,14 +2544,14 @@ test('Cape Town keeps the source names on both sides of the Sachs and Upper Bloe
  assert.deepEqual(ways[0][2].at(-1),ways[1][2][0]);
 });
 
-test('London and Cape Town v46 surface packs preserve reviewed source coordinates and holds',()=>{
+for (const version of [46,47]) test(`London and Cape Town v${version} surface packs preserve reviewed source coordinates and holds`,()=>{
  const read=path=>JSON.parse(readFileSync('docs/street-atlas/'+path,'utf8'));
  for(const [slug,variable,module] of [
-  ['london','londonV46Ways','truth-ave-atlas'],
-  ['cpt','capeTownV46Ways','local-city-streets']
+  ['london',`londonV${version}Ways`,'truth-ave-atlas'],
+  ['cpt',`capeTownV${version}Ways`,'local-city-streets']
  ]){
-  const source=read(`sources/${slug}-v46-road-review-2026-12-25.json`);
-  const pack=read(`${slug}-v46-integrated.json`);
+  const source=read(`sources/${slug}-v${version}-road-review-2026-12-25.json`);
+  const pack=read(`${slug}-v${version}-integrated.json`);
   const code=readFileSync(`axiom0-casino/floor/${module}.js`,'utf8');
   const lines=code.split(`const ${variable} = [\n`)[1].split('\n];')[0].trim().split('\n');
   const ways=lines.map(line=>JSON.parse(line.trim().replace(/,$/,'')));
