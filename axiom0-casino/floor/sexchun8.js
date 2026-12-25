@@ -142,7 +142,11 @@ export class Station {
    * can. Only the position changes: the video is never moved in the page, so a song keeps playing.
    */
   place() {
-    const b = this.box; if (!b || document.hidden || this.settling || this.artistDialog?.open) return; const W = innerWidth, H = innerHeight, d = document.documentElement, scrolls = d.scrollHeight > H + 4;
+    const b = this.box; if (!b || document.hidden) return;
+    // An opt-in game dialog owns its layout; release any radio-imposed inline styles.
+    // This only changes placement, never station power, volume, media or the audio clock.
+    if (document.querySelector('[data-radio-priority]:not(.hidden):not([hidden])')) { this.undock(); return; }
+    if (this.settling || this.artistDialog?.open) return; const W = innerWidth, H = innerHeight, d = document.documentElement, scrolls = d.scrollHeight > H + 4;
     this.nodock ??= new WeakMap(); if (this.docked && this.redock(W, H, scrolls)) return;
     const x0 = b.offsetLeft, y0 = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight, c = CORNERS[this.corner % 5], seen = this.scan(W, H, scrolls);
     const cost = (x, y) => this.cost(seen, x, y, w, h);

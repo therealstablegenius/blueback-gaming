@@ -1,0 +1,49 @@
+name: Truth modal priority evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/truth-ave.*'
+      - 'axiom0-casino/floor/sexchun8.js'
+      - 'deploy/check-truth-modal-priority.mjs'
+      - '.github/workflows/graphics-truth-modal.yml'
+permissions:
+  contents: read
+concurrency:
+  group: truth-modal-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/truth-modal-priority-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin baseline
+        run: |
+          git fetch --no-tags --depth=1 origin 225089555be863f1907f21e2eca3c14a0fb3566c
+          mkdir -p /tmp/bb-modal-before
+          for f in truth-ave.css sexchun8.js; do git show 225089555be863f1907f21e2eca3c14a0fb3566c:axiom0-casino/floor/$f > /tmp/bb-modal-before/$f; done
+          test "$(git hash-object /tmp/bb-modal-before/truth-ave.css)" = 3af5af84b0ae830bac2d800759edd6fe3211e1bf
+          test "$(git hash-object /tmp/bb-modal-before/sexchun8.js)" = ea1cfb8c20254e396aeeede06f74ca30e28f0ced
+          echo "BB_MODAL_BASE=/tmp/bb-modal-before" >> "$GITHUB_ENV"
+          lscpu
+          node --check axiom0-casino/floor/sexchun8.js
+          node --check deploy/check-truth-modal-priority.mjs
+      - run: npm run build:casino
+      - run: npm run test:release
+      - run: npm run test:saas
+      - run: node deploy/check-truth-modal-priority.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: truth-modal-paired
+          path: engine/axiom/visual-output/truth-modal
+          if-no-files-found: ignore
