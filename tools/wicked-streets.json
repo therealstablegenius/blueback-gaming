@@ -1,0 +1,22 @@
+{
+ "2-1": ["kc-18th-and-vine", "Troost Avenue", "East 19th Street", 165, true],
+ "2-2": ["kc-35th-and-prospect", "Prospect Avenue", "East 34th Street", 205, true],
+ "2-3": ["kc-35th-and-prospect", "Benton Boulevard", "East 33rd Street", 205],
+ "2-4": ["kc-35th-and-prospect", "East 31st Street", "Olive Street", 200],
+ "2-5": ["kc-18th-and-vine", "Highland Avenue", "East 18th Street", 160],
+ "2-6": ["kc-west-bottoms", "Hickory Street", "Union Avenue", 198],
+ "2-8": ["kc-18th-and-vine", "Vine Street", "East 18th Street", 160],
+ "2-9": ["kc-west-bottoms", "Mulberry Street", "West 11th Street", 112],
+ "4-6": ["kc-18th-and-vine", "Flora Avenue", "East 23rd Street", 150],
+ "5-1": ["stl-the-ville", "Billups Avenue", "North Market Street", 200],
+ "5-6": ["kc-crossroads", "Grand Boulevard", "East 18th Street", 160],
+ "5-8": ["stl-grand-center", "North Grand Boulevard", "Olive Street", 160],
+ "6-4": ["stl-midtown-compton", "Market Street", "Laclede Avenue", 170],
+ "7-1": ["stl-soulard", "South 2nd Street", "Russell Boulevard", 180],
+ "7-6": ["stl-soulard", "South 3rd Street", "Shenandoah Avenue", 135],
+ "8-2": ["stl-baden", "Church Road", "Wall Street", 200],
+ "8-6": ["stl-delmar-loop", "Delmar Boulevard", "North Skinker Boulevard", 200],
+ "8-8": ["kc-crossroads", "Walnut Street", "East 20th Street", 160],
+ "9-1": ["kc-18th-and-vine", "The Paseo", "East 18th Street", 160],
+ "9-7": ["stl-soulard", "South 2nd Street", "Barton Street", 200]
+}
