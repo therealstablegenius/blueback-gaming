@@ -1,0 +1,15 @@
+# top speeds m/s {"orbiter":62,"orbiter+":69.4,"crewcab":42,"crewcab+":47,"dually":38,"dually+":42.6,"valkyrie":58,"valkyrie+":65,"interceptor":52,"interceptor+":58.2}
+✔ unknown vehicle names are refused, whatever a link or a save says (1.239091ms)
+✔ a ride keeps its model from one game to the next (2.169446ms)
+✔ ducted craft: lifts off, reaches 300 mph and no more, stops for buildings, lands (13.267556ms)
+✔ Truth Ave: the garage is on the street, drives, boosts and gets out of the way (1470.310222ms)
+✔ every model is finite, sits on the road and is about its stated size (98.573187ms)
+✔ people keep to the sidewalk, are the same for everyone, and thin out at night (31.152233ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1837.133692

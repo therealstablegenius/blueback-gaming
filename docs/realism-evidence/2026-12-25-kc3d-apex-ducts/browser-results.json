@@ -1,0 +1,254 @@
+[
+  {
+    "profile": "desktop",
+    "side": "base",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "speed": 0,
+      "landed": true,
+      "tilt": 0,
+      "info": {
+        "calls": 31,
+        "triangles": 11494
+      },
+      "held": []
+    },
+    "lift": {
+      "x": 0,
+      "y": 23.939944758195924,
+      "z": 0,
+      "speed": 0,
+      "landed": false,
+      "tilt": 0,
+      "info": {
+        "calls": 31,
+        "triangles": 11494
+      },
+      "held": [
+        "up"
+      ]
+    },
+    "forward": {
+      "x": 0,
+      "y": 34.42614213570801,
+      "z": 49.52558001876319,
+      "speed": 34.94054226223822,
+      "landed": false,
+      "tilt": 0.6117863309804059,
+      "info": {
+        "calls": 31,
+        "triangles": 11494
+      },
+      "held": [
+        "ahead"
+      ]
+    },
+    "land": {
+      "x": 0,
+      "y": 0,
+      "z": 103.53645474624513,
+      "speed": 0,
+      "landed": true,
+      "tilt": 1.2275756415857925e-13,
+      "info": {
+        "calls": 31,
+        "triangles": 11494
+      },
+      "held": [
+        "down"
+      ]
+    },
+    "pageErrors": []
+  },
+  {
+    "profile": "desktop",
+    "side": "candidate",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "speed": 0,
+      "landed": true,
+      "tilt": 0,
+      "info": {
+        "calls": 31,
+        "triangles": 14822
+      },
+      "held": []
+    },
+    "lift": {
+      "x": 0,
+      "y": 23.939944758195924,
+      "z": 0,
+      "speed": 0,
+      "landed": false,
+      "tilt": 0,
+      "info": {
+        "calls": 31,
+        "triangles": 14822
+      },
+      "held": [
+        "up"
+      ]
+    },
+    "forward": {
+      "x": 0,
+      "y": 34.42614213570801,
+      "z": 49.52558001876319,
+      "speed": 34.94054226223822,
+      "landed": false,
+      "tilt": 0.6117863309804059,
+      "info": {
+        "calls": 31,
+        "triangles": 14822
+      },
+      "held": [
+        "ahead"
+      ]
+    },
+    "land": {
+      "x": 0,
+      "y": 0,
+      "z": 103.53645474624513,
+      "speed": 0,
+      "landed": true,
+      "tilt": 1.2275756415857925e-13,
+      "info": {
+        "calls": 31,
+        "triangles": 14822
+      },
+      "held": [
+        "down"
+      ]
+    },
+    "pageErrors": []
+  },
+  {
+    "profile": "touch",
+    "side": "base",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "speed": 0,
+      "landed": true,
+      "tilt": 0,
+      "info": {
+        "calls": 31,
+        "triangles": 11494
+      },
+      "held": []
+    },
+    "lift": {
+      "x": 0,
+      "y": 23.939944758195924,
+      "z": 0,
+      "speed": 0,
+      "landed": false,
+      "tilt": 0,
+      "info": {
+        "calls": 31,
+        "triangles": 11494
+      },
+      "held": [
+        "up"
+      ]
+    },
+    "forward": {
+      "x": 0,
+      "y": 34.42614213570801,
+      "z": 49.52558001876319,
+      "speed": 34.94054226223822,
+      "landed": false,
+      "tilt": 0.6117863309804059,
+      "info": {
+        "calls": 31,
+        "triangles": 11494
+      },
+      "held": [
+        "ahead"
+      ]
+    },
+    "land": {
+      "x": 0,
+      "y": 0,
+      "z": 103.53645474624513,
+      "speed": 0,
+      "landed": true,
+      "tilt": 1.2275756415857925e-13,
+      "info": {
+        "calls": 31,
+        "triangles": 11494
+      },
+      "held": [
+        "down"
+      ]
+    },
+    "pageErrors": []
+  },
+  {
+    "profile": "touch",
+    "side": "candidate",
+    "start": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+      "speed": 0,
+      "landed": true,
+      "tilt": 0,
+      "info": {
+        "calls": 31,
+        "triangles": 9830
+      },
+      "held": []
+    },
+    "lift": {
+      "x": 0,
+      "y": 23.939944758195924,
+      "z": 0,
+      "speed": 0,
+      "landed": false,
+      "tilt": 0,
+      "info": {
+        "calls": 31,
+        "triangles": 9830
+      },
+      "held": [
+        "up"
+      ]
+    },
+    "forward": {
+      "x": 0,
+      "y": 34.42614213570801,
+      "z": 49.52558001876319,
+      "speed": 34.94054226223822,
+      "landed": false,
+      "tilt": 0.6117863309804059,
+      "info": {
+        "calls": 31,
+        "triangles": 9830
+      },
+      "held": [
+        "ahead"
+      ]
+    },
+    "land": {
+      "x": 0,
+      "y": 0,
+      "z": 103.53645474624513,
+      "speed": 0,
+      "landed": true,
+      "tilt": 1.2275756415857925e-13,
+      "info": {
+        "calls": 31,
+        "triangles": 9830
+      },
+      "held": [
+        "down"
+      ]
+    },
+    "pageErrors": []
+  }
+]

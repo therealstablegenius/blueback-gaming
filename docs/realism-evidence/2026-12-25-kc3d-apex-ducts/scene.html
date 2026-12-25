@@ -1,0 +1,24 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apex 300 isolated presentation check</title><style>
+*{box-sizing:border-box}body{margin:0;background:#101820;color:#e3edf7;font:15px system-ui}canvas{display:block;width:100%;height:calc(100vh - 64px)}nav{display:flex;align-items:center;gap:5px;height:64px;padding:6px}button{background:#24374a;color:white;border:1px solid #b1bdcf;padding:8px;min-height:44px;min-width:50px;touch-action:none}#status{font-size:12px;flex:1}
+</style></head><body><canvas aria-label="Isolated fictional aircraft rendering" id="view"></canvas><nav aria-label="Fixture flight controls"><button id="up">Lift</button><button id="ahead">Forward</button><button id="down">Land</button><button id="cam">Camera</button><span id="status" role="status">Loading</span></nav>
+<script type="module">
+const p=new URLSearchParams(location.search), side=p.get('side')==='candidate'?'candidate':'base', low=p.get('tier')==='low';
+const T=await import('../'+side+'/three.module.js'), A=await import('../'+side+'/aero-vehicles.js');
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:!low,logarithmicDepthBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,low?1.25:1.75));renderer.toneMapping=T.ACESFilmicToneMapping;
+const scene=new T.Scene();scene.background=new T.Color(0xa9c4dc);scene.add(new T.HemisphereLight(0xffffff,0x4c4a42,1.5));const sun=new T.DirectionalLight(0xffffff,2.6);sun.position.set(500,800,350);scene.add(sun);
+const ground=new T.Mesh(new T.PlaneGeometry(400,400),new T.MeshStandardMaterial({color:0x525761,roughness:.9}));ground.rotation.x=-Math.PI/2;ground.position.y=-.005;scene.add(ground);
+const grid=new T.GridHelper(400,80,0xa8adba,0x697582);grid.position.y=.001;scene.add(grid);
+const r=A.buildCraft(undefined,{ductDetail:side==='candidate'?(low?'low':'high'):'legacy'});scene.add(r);
+const c=new A.DuctedCraft(),camera=new T.PerspectiveCamera(55,1,.3,9000);
+const held=new Set(),m={Space:'up',KeyW:'ahead',KeyC:'down'};let close=true;
+addEventListener('keydown',e=>{if(m[e.code]){held.add(m[e.code]);e.preventDefault();}});addEventListener('keyup',e=>held.delete(m[e.code]));
+for(const k of ['up','ahead','down']){const el=document.getElementById(k);el.addEventListener('pointerdown',e=>{held.add(k);el.setPointerCapture(e.pointerId)});for(const evt of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(evt,()=>held.delete(k));}
+function render(){const W=renderer.domElement.clientWidth,H=renderer.domElement.clientHeight;renderer.setSize(W,H,false);camera.aspect=W/H;camera.updateProjectionMatrix();
+ if(close){camera.position.set(c.x+4.8,c.y+5.1,c.z-6.4);camera.lookAt(c.x,c.y+.95,c.z);}
+ else{const yaw=c.yaw+Math.PI,d=13+c.speed*.045,k=Math.cos(.24)*d;camera.position.set(c.x+Math.sin(yaw)*k,c.y+1.6+Math.sin(.24)*d,c.z+Math.cos(yaw)*k);camera.lookAt(c.x,c.y+2,c.z);}
+ renderer.render(scene,camera); document.getElementById('status').textContent=c.landed?'Landed':'In flight';}
+function step(n){for(let i=0;i<n;i++){c.step(1/60,{ahead:+held.has('ahead'),up:+held.has('up')-+held.has('down')});r.userData.aero.update(1/60,c);}render();return snapshot();}
+function snapshot(){return {x:c.x,y:c.y,z:c.z,speed:c.speed,landed:c.landed,tilt:c.tilt,info:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles},held:[...held]};}
+document.getElementById('cam').onclick=()=>{close=!close;render()};addEventListener('resize',render);
+r.userData.aero.update(0,c);render();window.fixture={step,snapshot}; 
+</script></body></html>

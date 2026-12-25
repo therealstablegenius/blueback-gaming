@@ -193,8 +193,19 @@ export function buildAero(id, color) {
   return root;
 }
 
+/** Original visual-only duct shell for the fictional Apex; metres, y is the rotor axis.
+ * Closed radial section, not an aerodynamic design or engineering specification.
+ * The rotor remains untouched. Detail is opt-in because other games share buildCraft. */
+export function apexDuctShell(detail = 'high') {
+  const low = detail === 'low';
+  const profile = low
+    ? [[.565,-.21],[.592,-.21],[.606,-.14],[.635,.18],[.624,.21],[.585,.21],[.57,.08],[.57,-.12],[.565,-.21]]
+    : [[.565,-.21],[.58,-.218],[.592,-.21],[.605,-.185],[.610,-.12],[.622,.08],[.635,.18],[.632,.201],[.624,.21],[.600,.214],[.585,.208],[.575,.18],[.57,.08],[.57,-.12],[.565,-.21]];
+  return new THREE.LatheGeometry(profile.map(([r,y]) => new THREE.Vector2(r,y)), low ? 20 : 32);
+}
+
 /** The Apex 300: four tilting ducted fans, two jets, skids. userData.aero.update(dt, craft) follows a DuctedCraft. */
-export function buildCraft(color = CRAFT.color) {
+export function buildCraft(color = CRAFT.color, { ductDetail = 'legacy' } = {}) {
   const s = shared(), root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const hull = new THREE.MeshPhysicalMaterial({ color, metalness: 0.55, roughness: 0.26, clearcoat: 1, clearcoatRoughness: 0.1, side: THREE.DoubleSide }), head = lamp(0xf2f7ff, 0xdfe9f5), tail = lamp(0xff2020, 0x5a0808), ring = lamp(0x38bdf8, 0x0b3a55), duct = new THREE.MeshStandardMaterial({ color: 0x98a3b0, metalness: 0.85, roughness: 0.28, side: THREE.DoubleSide }), p = new Parts();
   p.add(hull, loft([[-2.5, 0.12, 0.98, 1.22, 2.2], [-1.6, 0.6, 0.62, 1.42, 2.4], [-0.3, 0.92, 0.4, 1.46, 2.5], [0.9, 0.9, 0.4, 1.3, 2.5], [1.8, 0.62, 0.5, 1.08, 2.3], [2.35, 0.2, 0.68, 0.88, 2.1]], { seg: 32, sub: 6 }));
@@ -209,7 +220,12 @@ export function buildCraft(color = CRAFT.color) {
   p.into(body); sides(body, decal(CRAFT.code, 'KANSAS CITY AIR', 0xeef3f8, CRAFT.trim), 0.8, 0.25, 0.955, 0.93, -0.1, 0);
   const ducts = [[1.8, 0.95, 1.2], [-1.8, 0.95, 1.2], [1.9, 1.17, -1.4], [-1.9, 1.17, -1.4]].map(([x, y, z], i) => {
     const g = new THREE.Group(), fan = new THREE.Group(); g.position.set(x, y, z); body.add(g); g.add(fan);
-    new Parts().add(duct, new THREE.CylinderGeometry(0.62, 0.57, 0.42, 32, 1, true)).add(hull, new THREE.TorusGeometry(0.62, 0.045, 10, 32), 0, 0.21, 0, Math.PI / 2).add(ring, new THREE.TorusGeometry(0.57, 0.022, 8, 32), 0, -0.2, 0, Math.PI / 2).box(s.dark, 1.16, 0.05, 0.05, 0, -0.12, 0).box(s.dark, 0.05, 0.05, 1.16, 0, -0.12, 0).into(g);
+    const detailed = ductDetail === 'high' || ductDetail === 'low', low = ductDetail === 'low';
+    const wall = detailed ? apexDuctShell(ductDetail) : new THREE.CylinderGeometry(0.62, 0.57, 0.42, 32, 1, true);
+    // Retain the original painted inlet lip, status ring and fixed supports. The
+    // mobile tier reduces lathe/torus tessellation. Seat the original status
+    // ring on the new outer lip so the emissive cue remains visible.
+    new Parts().add(duct, wall).add(hull, new THREE.TorusGeometry(0.62, 0.045, low ? 6 : 10, low ? 20 : 32), 0, 0.21, 0, Math.PI / 2).add(ring, new THREE.TorusGeometry(detailed ? .595 : .57, .022, low ? 6 : 8, low ? 20 : 32), 0, detailed ? -.205 : -.2, 0, Math.PI / 2).box(s.dark, 1.16, 0.05, 0.05, 0, -0.12, 0).box(s.dark, 0.05, 0.05, 1.16, 0, -0.12, 0).into(g);
     const f = new Parts().tube(s.dark, 0.05, 0.14, 0.34, 0, 0.05, 0); for (let b = 0; b < 8; b++) { const a = b / 8 * Math.PI * 2, blade = new THREE.BoxGeometry(0.42, 0.014, 0.1); blade.rotateX(0.42); f.add(s.dark, blade, Math.cos(a) * 0.34, 0.03, -Math.sin(a) * 0.34, 0, a, 0); } f.into(fan); return { g, fan, d: i % 2 ? 1 : -1 };
   });
   const plumes = [-0.46, 0.46].map((x) => plume(body, x, 1.2, -2.45, 0.16, 2.3)); let burn = 0, t = 0, rpm = 0;

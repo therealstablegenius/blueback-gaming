@@ -1,0 +1,57 @@
+{
+  "baseline": "56f23f1203ba3a6fc240ee14dbca3e47d7718a13",
+  "sourceBlobs": {
+    "aero-vehicles.js": "1372891d8018d7463b0bc31236c6a309c6e24fde",
+    "aero-models.js": "5ee7a159a609db96b44b1b1a7d7f73b30cd82b99",
+    "kc-3d.js": "a72b053ba0814adc08c7906dbc0ee46292172cc0",
+    "kc-people.js": "24d8b66a0d578b3903f50d9b714f9a97e266a89a",
+    "truth-ave-travel.js": "84c9314607241eec97c3ef53616f06d0b2026a69",
+    "truth-ave-vehicle.js": "07718fff0bc7a9d36d87c1ccbaee639744e14f40",
+    "truth-ave-core.js": "c52e411b6b4d8e39513a25843b6818e22511d643",
+    "truth-ave-atlas.js": "88e6454a55730a85656d1636a69b2826b492dead",
+    "truth-ave-musclecar.js": "714f7dce10db46a5022fa92ba24627ae71fc0d90",
+    "truth-ave-carphysics.js": "d15c8869ebb2eca3bcfca51d4f8926d693126657",
+    "motor-pool.js": "1ccf52151d3c2ad0f9b59886e985e42b3989e116",
+    "truth-ave-city.js": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+    "local-city-streets.js": "d96eddb84663d7b740a8c9f0fef361f52f6b5bca",
+    "london-crossings.js": "4e7db11cef12af2c9178725b495560d45ae83572",
+    "i70-fleet.js": "085372ec0f841055499e7d022f4af438afc6b60a",
+    "i70-bike.js": "b6a32046591ab5168ff3f509421875ac6ea974fa",
+    "i70-vehicle.js": "10b978d0328bde035ce31d9b6c713b7b755920d0",
+    "bb-store.js": "da2369de90617c624c6edbda79607064a383dd2c",
+    "bb-music.js": "eabed07faaa97b74e82fa0f6f4c7649507ef285b",
+    "werewolf-tour.js": "7b12dbb93d56f1f92a54baa964852eeb162a29f4",
+    "i70-car.js": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1",
+    "i70-light.js": "106176cbae4e43fd6f0f5ef58e958403e82189d6"
+  },
+  "testAero": "9bcb77142d9dea867e5deb3b13c03d7e74f999ed",
+  "candidateBlobs": {
+    "aero-vehicles.js": "29b4f754ca6e28af872b70e71dfcbb0df2192f45",
+    "kc-3d.js": "62d1f803940e3b233d4458385bdf681ef03bc83e"
+  },
+  "threeVersion": "0.170.0",
+  "thirdPartyImports": [],
+  "originalAsset": {
+    "id": "apex-duct-wall",
+    "source": "Original Blueback procedural lathe profile; no external CAD or images.",
+    "scale": "1 scene unit = 1 metre",
+    "format": "THREE.LatheGeometry merged to nonindexed BufferGeometry in existing Parts pipeline",
+    "highSegments": 32,
+    "lowSegments": 20,
+    "textureResolution": null,
+    "collision": "presentation only; existing craft physical simulation unchanged",
+    "roughness": 0.28,
+    "metalness": 0.85,
+    "intendedGame": "Kansas City in 3D only; opt-in legacy remains default"
+  },
+  "candidateReview": {
+    "satellite.js": {
+      "version": "7.2.0",
+      "commit": "02cd3def8cd7a29ad2342c6382bea7d2098a893c",
+      "packageBlob": "32e8b8ff16821c65f86dd227d4ce00b0132674e5",
+      "licenseBlob": "a2d06db2aa2dd1e9859015d9e0ce801ffae23a1a",
+      "SPDX": "MIT",
+      "status": "candidate only; no code imported; exact upstream license and package reviewed; package archive checksum, source/file license/authorship review, dependency security, browser WASM/CSP, ephemerides tests and profiling pending"
+    }
+  }
+}
