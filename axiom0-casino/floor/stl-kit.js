@@ -259,3 +259,4 @@ export class StlZone extends VeilZone {
     this.drops.forEach(({ m, sh }, i) => { const r = fall[i]; m.visible = sh.visible = !!r; if (!r) return; if (m.userData.ch !== r.ch) { m.userData.ch = r.ch; const map = m.userData.tex[r.ch] ||= words(r.ch, 256, 256, { font: '700 240px Georgia, serif', fg: '#ffd9b8', bg: '#4a3c34', glow: '#ff5a28' }); m.material = [0, 1, 2, 3, 4, 5].map((k) => (k > 3 ? new THREE.MeshBasicMaterial({ map }) : M(0x7a7264, 0.6, 0.4))); } const h = Math.max(0, r.t); m.position.set(r.x, r.y + 1.1 + h * h * 9, r.z); m.rotation.set(h * 0.5, h * 0.9 + 0.3, h * 0.7 + (r.hit ? 0.25 : 0)); sh.position.set(r.x, r.y + 0.03, r.z); sh.material.opacity = r.hit ? 0 : 0.2 + (1.3 - h) * 0.4; });
   }
 }
+export { facade, tower, fuse, at4, words, paint };

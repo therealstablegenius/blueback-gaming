@@ -736,6 +736,14 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Campaign: howard-clip-01, howard-welcome-01, howard-final-cut-01 added through the existing paid-disclosure 640×480 silent video pipeline; previous clips stay in the pack. Existing low/reduced-motion and store behavior is unchanged.
 - Verification: focused campaign tests 8/8 (included in root 318/318), Peer Pay mocked adapter 22/22, nested 51/51 and demo exit 0, release 172/172, SaaS 5/5, full build succeeded, four MP4s decoded end-to-end with ffmpeg. The concurrent repeat build/SaaS collided in dist-casino; serialized repeat both passed. Browser test added but not executed: missing Chromium binary in executor; actual map placement and iPhone playback are unverified.
 
+## 2026-12-24 — Wicked Cricket: The Twisted One, nine series of nine
+- Howard's character bible as the third book of the HEAVELL engine, at `/wicked-cricket` (`data-saga="wicked"`). Words: `wicked-book.js`. Levels: `wicked-levels.js`. Rules: `wicked-core.js`. Look: `wicked-kit.js`. Page: `wicked-page.js`.
+- Released one series at a time, as he asked: raise `OPEN` in `wicked.js`, and set `HELL_OPEN` last. A series needs its recordings first; `test-wicked.mjs` checks the open ones. `/wicked-cricket?preview=cricket` opens everything.
+- Outdoor episodes stand on 20 real blocks (12 Kansas City, 8 St. Louis) cut from the repository's own maps by `tools/wicked-streets.mjs`. What happens on them is made up.
+- Take Me to Hell: nine circles with his `hell-sim.js`, `satan-ledger.js`, `blueback-sigils.js` and `validate-hell-pack.js`. The Sovereign is a fictional boss with written lines, not a live model. Pack 1.1.0's circles, beat lock, contradiction lines and scars were written here to meet his validator.
+- Theme: SoundCloud's own player, loaded only when the player presses it. Campaign signs are left out of this game. The blood moon swells and never flashes.
+- Not tested: real phones, frame rate on real graphics cards, SoundCloud playback, how the voices sound to a listener.
+
 ## 2026-12-24 — Judge Howard's court: 1,000 cases, the Prison Block, the Yard Court
 - `/courtroom` opens on the big docket: 133 charges (murder, rape, drugs, violence, theft, fraud, and 64 kinds of city ordinance case) in `court-offences.js`, mixed into 1,000 numbered cases by `court-cases.js`. No two share charge, scene, evidence and defense. The player is the defendant; Judge Howard presides over everything, the practice trial included. State cases go to twelve jurors, city cases to Howard alone.
 - Guilty opens `/prison-sim` with the player in cell 1 (`lockUp`, `inmate`, `letOut` in `underground-store.js`); a later acquittal clears it. Nothing leaves the device.
