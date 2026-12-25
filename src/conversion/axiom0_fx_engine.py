@@ -265,7 +265,7 @@ class Axiom0ConversionEngine:
         tx_id = f"tx_{uuid.uuid4().hex[:16]}"
         prev_hash = self._get_last_tx_hash()
         payload = json.dumps(
-            {"tx_id": tx_id, "prev": prev_hash, "entries": entries, "ts": now},
+            {"tx_id": tx_id, "prev": prev_hash, "entries": [[a, asset, amt] for a, asset, amt in entries], "ts": now},
             sort_keys=True,
         )
         tx_hash = hashlib.sha256(payload.encode("utf-8")).hexdigest()
@@ -466,6 +466,8 @@ class Axiom0ConversionEngine:
             updated["ledger_tx_id"] = ledger_tx_id
             cur.execute("COMMIT;")
             return updated
+        except ConstraintViolation:
+            raise
         except Exception:
             cur.execute("ROLLBACK;")
             raise
@@ -521,9 +523,72 @@ class Axiom0ConversionEngine:
             updated = dict(cur.execute("SELECT * FROM conversions WHERE quote_id = ?", (quote_id,)).fetchone())
             cur.execute("COMMIT;")
             return updated
+        except ConstraintViolation:
+            raise
         except Exception:
             cur.execute("ROLLBACK;")
             raise
+
+    def verify_hash_chain(self) -> Dict[str, Any]:
+        """
+        Walks ledger_transactions in insertion order and verifies:
+        1. prev_hash matches prior tx_hash (or GENESIS_0)
+        2. tx_hash matches SHA-256 of canonical tx payload + ordered entries
+        """
+        txs = self.conn.execute(
+            """
+            SELECT tx_id, prev_hash, tx_hash, created_at
+            FROM ledger_transactions
+            ORDER BY rowid ASC
+            """
+        ).fetchall()
+
+        expected_prev = "GENESIS_0"
+        for idx, tx in enumerate(txs):
+            if tx["prev_hash"] != expected_prev:
+                return {
+                    "chain_valid": False,
+                    "broken_at_index": idx,
+                    "tx_id": tx["tx_id"],
+                    "reason": "prev_hash_mismatch",
+                }
+
+            rows = self.conn.execute(
+                """
+                SELECT account_id, asset, amount_micro
+                FROM ledger_entries
+                WHERE tx_id = ?
+                ORDER BY entry_id ASC
+                """,
+                (tx["tx_id"],),
+            ).fetchall()
+            entries = [[r["account_id"], r["asset"], r["amount_micro"]] for r in rows]
+
+            payload = json.dumps(
+                {
+                    "tx_id": tx["tx_id"],
+                    "prev": tx["prev_hash"],
+                    "entries": entries,
+                    "ts": tx["created_at"],
+                },
+                sort_keys=True,
+            )
+            recomputed = hashlib.sha256(payload.encode("utf-8")).hexdigest()
+            if recomputed != tx["tx_hash"]:
+                return {
+                    "chain_valid": False,
+                    "broken_at_index": idx,
+                    "tx_id": tx["tx_id"],
+                    "reason": "tx_hash_mismatch",
+                }
+
+            expected_prev = tx["tx_hash"]
+
+        return {
+            "chain_valid": True,
+            "verified_tx_count": len(txs),
+            "head_hash": expected_prev,
+        }
 
     def audit_ledger(self) -> Dict[str, Any]:
         unbalanced = self.conn.execute(
@@ -535,10 +600,12 @@ class Axiom0ConversionEngine:
             """
         ).fetchall()
         tx_count = self.conn.execute("SELECT COUNT(*) AS c FROM ledger_transactions").fetchone()["c"]
+        chain = self.verify_hash_chain()
         return {
-            "healthy": len(unbalanced) == 0,
+            "healthy": len(unbalanced) == 0 and chain["chain_valid"],
             "tx_count": tx_count,
             "unbalanced_count": len(unbalanced),
+            "chain": chain,
         }
 
 
