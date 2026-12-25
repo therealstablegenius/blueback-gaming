@@ -1,18 +1,18 @@
+import {radioApi as api,validatePublicQueue} from './radio-queue-client.js';
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
 const state={queue:null,offset:0,monitor:true,kind:'request',loading:false,reviewing:false,adminKey:''};
 const displayTime=()=>Math.floor(Date.now()/1000)+state.offset;
-async function api(path,options={}){
-  const res=await fetch(path,{...options,cache:'no-store',credentials:'same-origin'});
-  let data;try{data=await res.json();}catch{throw Error('Station service unavailable. Please retry.');}
-  if(!res.ok)throw Error(typeof data.error==='string'?data.error:'Station service unavailable.');
-  return data;
-}
 function list(target,rows,format,empty){
   const nodes=rows.map(row=>{const item=el('li');format(item,row);return item;});
   target.replaceChildren(...(nodes.length?nodes:[el('li',empty)]));
 }
-let airId=null, activeAnnouncement=null;
+let airId=undefined, activeAnnouncement=null;
+let slot=null,scheduledName='Schedule unavailable';
+function clearAnnouncementScreen(){
+  $('source-label').textContent='STATION SCHEDULE';
+  $('scheduled-artist').textContent=scheduledName;
+}
 function renderQueue(){
   if(!state.monitor||!state.queue)return;
   const now=displayTime(),q=state.queue;
@@ -25,22 +25,48 @@ function renderQueue(){
   list($('shout-list'),all.filter(x=>x.starts_at>now),(li,x)=>li.append(el('strong',x.name),el('div',x.message)),'No approved shout-outs waiting.');
   list($('request-list'),q.requests,(li,x)=>li.append(el('strong',x.message)),'No approved requests waiting.');
 }
+// Never continue displaying cached moderated content after a failed poll or
+// intentional pause. Schedule metadata and local DJ decks remain independent.
+let queueEpoch=0;
+function clearQueue(message){
+  state.queue=null;airId=undefined;activeAnnouncement=null;
+  $('onair').textContent=message;
+  $('shout-list').replaceChildren(el('li',message));
+  $('request-list').replaceChildren(el('li',message));
+}
 async function refresh(){
-  if(state.loading)return;
+  if(state.loading||!state.monitor)return;
+  const epoch=++queueEpoch;
   state.loading=true;
   try{
-    state.queue=await api('/api/radio/queue');
+    const next=validatePublicQueue(await api('/api/radio/queue'));
+    if(epoch!==queueEpoch||!state.monitor)return;
+    state.queue=next;
     state.offset=state.queue.serverTime-Math.floor(Date.now()/1000);
     $('connection').textContent='QUEUE CONNECTED';
     renderQueue();
   }catch(e){
+    if(epoch!==queueEpoch||!state.monitor)return;
+    clearQueue('Queue unavailable. Waiting for a fresh connection.');
     $('connection').textContent='QUEUE OFFLINE · RETRYING';
-  }finally{state.loading=false;}
+    // Clear the schedule screen promptly; don't leave a withdrawn shout-out visible.
+    clearAnnouncementScreen();
+  }finally{if(epoch===queueEpoch)state.loading=false;}
 }
 $('monitor').addEventListener('click',()=>{
-  state.monitor=!state.monitor;$('monitor').textContent=state.monitor?'Pause queue':'Resume queue';
+  state.monitor=!state.monitor;
+  $('monitor').textContent=state.monitor?'Pause queue':'Resume queue';
   $('monitor').setAttribute('aria-pressed',String(state.monitor));
-  if(state.monitor){renderQueue();refresh();}
+  $('refresh').disabled=!state.monitor;
+  if(state.monitor){
+    $('connection').textContent='CONNECTING TO QUEUE';
+    refresh();
+  }else{
+    ++queueEpoch;state.loading=false;
+    clearQueue('Queue paused.');
+    $('connection').textContent='QUEUE PAUSED';
+    clearAnnouncementScreen();
+  }
 });
 $('refresh').addEventListener('click',refresh);
 let schedule=null;
@@ -83,7 +109,6 @@ try{
   filterArtists();
   $('lineup-count').textContent=(STATION_ARTIST_NAMES.length+FEATURED_ARTIST_LINKS.length)+' ENTRIES';
 }catch{$('scheduled-artist').textContent='Schedule unavailable';$('lineup-content').textContent='Lineup is temporarily unavailable.';}
-let slot=null,scheduledName='Schedule unavailable';
 function tick(){
   const d=new Date(displayTime()*1000);
   $('kc-clock').textContent=d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'});
