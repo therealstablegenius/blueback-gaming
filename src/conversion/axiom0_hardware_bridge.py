@@ -42,6 +42,7 @@ class ShiftReport:
     fee_revenue_usd_micro: int
     open_escrow_count: int
     notes: str = ""
+    supervisor_id: str = ""
 
 
 class BillAcceptorBridge:
@@ -230,6 +231,7 @@ class ShiftReconciler:
                 fee_revenue_usd_micro           INTEGER NOT NULL,
                 open_escrow_count               INTEGER NOT NULL,
                 notes                           TEXT NOT NULL DEFAULT '',
+                supervisor_id                   TEXT NOT NULL DEFAULT '',
                 report_json                     TEXT NOT NULL
             );
         """)
@@ -241,6 +243,8 @@ class ShiftReconciler:
         actual_cassette_usd_micro: int,
         actual_hopper_usd_micro: int,
         notes: str = "",
+        supervisor_id: str = "",
+        allow_open_escrows: bool = False,
     ) -> ShiftReport:
         audit = self.engine.audit_ledger()
         meter = self.engine.meter_snapshot(device_id)
@@ -259,6 +263,26 @@ class ShiftReconciler:
             (device_id,),
         ).fetchone()["c"]
 
+        # OPERATIONAL RULE — Open Escrows: a cabinet with a bill mid-stack
+        # blocks shift close unless a supervisor explicitly allows the flag.
+        if int(open_escrows) > 0 and not allow_open_escrows:
+            raise ConstraintViolation(
+                f"OPEN_ESCROW_BLOCKS_SHIFT_CLOSE: {int(open_escrows)} escrow(s) still open on {device_id}"
+            )
+
+        # OPERATIONAL RULE — Zero-Variance: any non-zero cassette or hopper
+        # variance is an exception requiring dual-control supervisor sign-off.
+        # The ledger is never silently overwritten to make a variance disappear.
+        cassette_variance = expected_cassette - actual_cassette_usd_micro
+        hopper_variance = expected_hopper - actual_hopper_usd_micro
+        if cassette_variance != 0 or hopper_variance != 0:
+            if not supervisor_id:
+                raise ConstraintViolation(
+                    "VARIANCE_EXCEPTION_REQUIRES_DUAL_CONTROL: "
+                    f"cassette_variance_micro={cassette_variance}, hopper_variance_micro={hopper_variance}"
+                )
+            notes = (notes + " " if notes else "") + f"VARIANCE_EXCEPTION dual-control sign-off by {supervisor_id}"
+
         now = int(time.time())
         shift_id = f"shf_{uuid.uuid4().hex[:14]}"
 
@@ -272,14 +296,15 @@ class ShiftReconciler:
             stacked_bill_cents=meter["stacked_bill_cents"],
             expected_cassette_usd_micro=expected_cassette,
             actual_cassette_usd_micro=actual_cassette_usd_micro,
-            cassette_variance_micro=expected_cassette - actual_cassette_usd_micro,
+            cassette_variance_micro=cassette_variance,
             expected_hopper_usd_micro=expected_hopper,
             actual_hopper_usd_micro=actual_hopper_usd_micro,
-            hopper_variance_micro=expected_hopper - actual_hopper_usd_micro,
+            hopper_variance_micro=hopper_variance,
             dispensed_usd_micro=meter["dispensed_micro"],
             fee_revenue_usd_micro=fee_revenue,
             open_escrow_count=int(open_escrows),
             notes=notes,
+            supervisor_id=supervisor_id,
         )
 
         self.engine.conn.execute(
@@ -289,8 +314,8 @@ class ShiftReconciler:
                 ledger_healthy, chain_valid, stacked_bill_cents,
                 expected_cassette_usd_micro, actual_cassette_usd_micro, cassette_variance_micro,
                 expected_hopper_usd_micro, actual_hopper_usd_micro, hopper_variance_micro,
-                dispensed_usd_micro, fee_revenue_usd_micro, open_escrow_count, notes, report_json
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                dispensed_usd_micro, fee_revenue_usd_micro, open_escrow_count, notes, supervisor_id, report_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 report.shift_id, report.device_id, report.operator_id, report.closed_at,
@@ -298,7 +323,7 @@ class ShiftReconciler:
                 report.expected_cassette_usd_micro, report.actual_cassette_usd_micro, report.cassette_variance_micro,
                 report.expected_hopper_usd_micro, report.actual_hopper_usd_micro, report.hopper_variance_micro,
                 report.dispensed_usd_micro, report.fee_revenue_usd_micro, report.open_escrow_count,
-                report.notes, json.dumps(report.__dict__, sort_keys=True),
+                report.notes, report.supervisor_id, json.dumps(report.__dict__, sort_keys=True),
             ),
         )
         return report
@@ -337,3 +362,22 @@ if __name__ == "__main__":
     )
     print("SHIFT REPORT:", report)
     print("ALERTS:", alerts)
+
+
+# ============================================================
+# OPERATIONAL NOTES FOR FLOOR DEPLOYMENT (Howard, 2026-12-24)
+# ============================================================
+# - Zero-Variance Rule: Treat non-zero cassette_variance_micro or
+#   hopper_variance_micro as an exception requiring dual-control supervisor
+#   sign-off - never silently overwrite ledger_entries.
+#   [Enforced in ShiftReconciler.close_shift: variance without a
+#   supervisor_id raises VARIANCE_EXCEPTION_REQUIRES_DUAL_CONTROL; a signed
+#   exception is persisted on the shift report.]
+# - Open Escrows: Block shift close (or flag open_escrow_count > 0) if a
+#   cabinet still has a bill mid-stack when power drops.
+#   [Enforced in close_shift: open escrows raise
+#   OPEN_ESCROW_BLOCKS_SHIFT_CLOSE unless allow_open_escrows=True.]
+# - Serial Framing: Pair BillAcceptorBridge with a pyserial reader loop that
+#   verifies CRC/checksums before constructing HardwareFrame, and drop any
+#   frame whose event_seq already exists in escrow_sessions.
+#   [Implemented in axiom0_serial_reader.py.]
