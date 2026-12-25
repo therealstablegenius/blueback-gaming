@@ -79,3 +79,11 @@ body.sd-help .sd-help { display: block; }
 @media(pointer:coarse) and (orientation:landscape){
   #ph[data-page="diesel"] #ph-sheet{max-height:calc(100dvh - 132px);max-width:min(62vw,360px)}
 }
+
+/* Original cab options; compact because the setup remains scrollable. */
+.sd-garage{margin:10px 0 14px;padding:8px 12px;border:1px solid #526775;border-radius:10px;background:#0c1921}
+.sd-garage summary{cursor:pointer;font-weight:750;color:var(--cream);min-height:44px;display:list-item;padding-top:10px;box-sizing:border-box}
+.sd-garage .sd-opts{margin:4px 0}
+.sd-pad-label{display:flex;align-items:center;gap:8px;min-height:44px}
+.sd-pad-label input{width:22px;height:22px;accent-color:var(--gold)}
+.sd-garage :focus-visible{outline:2px solid #fff5bc;outline-offset:2px}

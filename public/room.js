@@ -64,9 +64,37 @@ function showRules(box=$('rules-content')){box.replaceChildren();const texts={
  const lesson=window.ParlorRoom?.lessons[game];if(lesson){const d=document.createElement('div');d.className='oracle-lesson';d.append(BB.text('span','THE ORACLE’S LESSON','eyebrow'),BB.text('p',lesson));box.prepend(d)}
  if(game==='craps'&&crapsRules.length){const t=document.createElement('table');t.className='payout-table';const head=document.createElement('tr');head.append(BB.text('th','Bet'),BB.text('th','Profit odds'));t.append(head);for(const x of crapsRules){const tr=document.createElement('tr');tr.append(BB.text('td',x.label),BB.text('td',x.odds));t.append(tr)}box.append(t)}
 }
+// Local presentation only. Inspect the publicly projected board; never
+// infer hidden tiles, alter selections, rules, scores or send an action.
+const dominoView={roomId:null,detail:false,scroll:0};
+function rememberDominoView(area){
+ if(dominoView.roomId!==room.id){dominoView.roomId=room.id;dominoView.detail=false;dominoView.scroll=0;}
+ const previous=area.querySelector('.domino-chain');
+ if(game==='dominoes'&&previous&&dominoView.detail)dominoView.scroll=previous.scrollLeft;
+ return game==='dominoes'&&area.contains(document.activeElement)?document.activeElement.dataset.tableView:null;
+}
+function dominoInspector(chain,board){
+ const panel=document.createElement('div');panel.className='domino-inspector';
+ const summary=BB.text('p',board.length?'Left end '+board[0][0]+' · '+board.length+' placed · Right end '+board.at(-1)[1]:'Empty chain · both ends open','domino-inspector-summary');
+ const controls=document.createElement('div');controls.className='domino-view-controls';controls.setAttribute('role','group');controls.setAttribute('aria-label','Table view controls');
+ const control=(label,key,fn)=>{const b=document.createElement('button');b.type='button';b.className='outline-button';b.textContent=label;b.dataset.tableView=key;b.addEventListener('click',fn);controls.append(b);return b;};
+ const overview=control('Overview','overview',()=>setView(false));
+ const detail=control('Inspect chain','inspect',()=>setView(true));
+ const left=control('Left end','left',()=>chain.scrollLeft=0);
+ const right=control('Right end','right',()=>chain.scrollLeft=chain.scrollWidth);
+ chain.setAttribute('role','region');chain.setAttribute('aria-label','Public domino chain, left to right');chain.dataset.tableView='chain';
+ function setView(on){
+  if(dominoView.detail&&!on)dominoView.scroll=chain.scrollLeft;
+  dominoView.detail=on;chain.classList.toggle('domino-inspect',on);
+  overview.setAttribute('aria-pressed',String(!on));detail.setAttribute('aria-pressed',String(on));
+  left.hidden=right.hidden=!on;chain.tabIndex=on?0:-1;
+  if(on)chain.scrollLeft=dominoView.scroll;
+ }
+ panel.append(summary,controls);return {panel,setView};
+}
 function render(){if(!room)return;title(room.game);window.stageFrame?.({game,room,selection});$('room-setup').hidden=true;$('room-play').hidden=false;$('table-name').textContent=BB.names[room.game]+' · Table '+room.id.slice(0,8);$('table-status').textContent=room.status==='waiting'?'WAITING FOR SECOND PLAYER':room.status==='active'?(room.solo?'YOU VS THE SYSTEM':'TWO PLAYERS CONNECTED'):room.status.toUpperCase();$('invite').hidden=!!room.solo;flowState();
  const seats=$('seats');seats.replaceChildren();for(let i=0;i<2;i++){const e=document.createElement('div');e.className='seat'+(room.state?.turn===i||i===room.seat?' active':'');const av=BB.text('span',room.players[i]?.slice(0,1).toUpperCase()||'–','avatar'),txt=document.createElement('div');txt.append(BB.text('b',room.players[i]||'Open seat'),BB.text('small',i===room.seat?'You':room.solo?'AI dealer · same rules, own cards only':room.players[i]?(OPP()+''):'Share invite'));e.append(av,txt);seats.append(e)}
- const area=$('game-area'),ctrl=$('game-controls');const holdFocus=game==='video-poker'&&area.contains(document.activeElement)?document.activeElement.dataset.vpCard:null;area.replaceChildren();ctrl.replaceChildren();showRules();const s=room.state,p=room.seat;
+ const area=$('game-area'),ctrl=$('game-controls');const tableFocus=rememberDominoView(area);const holdFocus=game==='video-poker'&&area.contains(document.activeElement)?document.activeElement.dataset.vpCard:null;area.replaceChildren();ctrl.replaceChildren();showRules();const s=room.state,p=room.seat;
  if(!s){area.append(BB.text('div','Waiting for your second player…','waiting'));message('Share the invite link or ask another logged-in player to join this table.');return}
  const turn=s.turn===undefined||s.turn===p,active=room.status==='active'&&!s.finished,play=(a)=>send(a),add=(label,a,disabled=false,cls)=>ctrl.append(button(label,()=>play(a),!active||disabled,cls));
  message(s.finished?(s.winner===null?'Draw.':s.winner===p?'You won this practice table.':(OPP()+' won.'))+' '+(s.message||''):s.message||'');if(s.finished)$('table-status').textContent='SESSION COMPLETE';
@@ -137,7 +165,7 @@ function render(){if(!room)return;title(room.game);window.stageFrame?.({game,roo
  else if(game==='tunk'||game==='pitty-pat'){const deck=document.createElement('div');deck.className='deck-area';deck.append(group('Stock · '+s.stockCount,[card(null)]),group('Upcard',[card(s.upcard)]));area.append(deck,group((OPP()+' · ')+s.opponentCount+' cards',[cards(Array(s.opponentCount).fill(null))]),group('Your hand',[cards(s.hand,(i)=>toggle(i,game==='tunk'&&s.phase==='discard'))]));
  if(game==='tunk'){const melds=document.createElement('div');melds.className='tunk-melds';s.melds.forEach((m,i)=>{const g=group('Meld '+(i+1),[cards(m.cards),button('Lay selected card',()=>play({type:'layoff',meld:i,index:selected()}),!active||!turn||s.phase!=='discard'||selection.length!==1)]);g.classList.add('meld');melds.append(g)});area.append(melds);add('Draw stock',{type:'draw',source:'stock'},!turn||s.phase!=='draw');add('Take upcard',{type:'draw',source:'discard'},!turn||s.phase!=='draw');add('Drop',{type:'drop'},!turn||s.phase!=='draw');add('Meld selected',{type:'meld',cards:selection.map(i=>s.hand[i])},!turn||s.phase!=='discard'||selection.length<3);add('Discard',{type:'discard',index:selected()},!turn||s.phase!=='discard'||selection.length!==1,'gold-button')}
  else{add('Match selected rank',{type:'pair',index:selected()},!turn||s.phase==='finish-pair'||selection.length!==1,'gold-button');add('Discard second card',{type:'discard',index:selected()},!turn||s.phase!=='finish-pair'||selection.length!==1);add('Turn stock card',{type:'turn'},!turn||s.phase!=='draw')}}
- else if(game==='dominoes'){const chain=document.createElement('div');chain.className='domino-chain';const tile=(t,fn,sel=false)=>{const b=document.createElement('button');b.type='button';b.className='domino'+(sel?' selected':'');b.setAttribute('aria-label','Domino '+t[0]+' and '+t[1]);for(const n of t){const half=document.createElement('span');half.className='domino-half';half.setAttribute('aria-hidden','true');for(const position of [[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n]){const pip=document.createElement('span');pip.className='domino-pip';pip.style.gridArea=(Math.floor(position/3)+1)+' / '+(position%3+1);half.append(pip)}b.append(half)}b.disabled=!fn;if(fn){b.setAttribute('aria-pressed',String(sel));b.onclick=()=>{const focused=document.activeElement===b;const index=[...b.parentElement.children].indexOf(b);fn();if(focused)$('game-area').querySelectorAll('.cards .domino')[index]?.focus({preventScroll:true})}}return b};s.board.forEach(t=>chain.append(tile(t)));if(!s.board.length)chain.append(BB.text('span','Open table — place any tile.','muted'));area.append(score([['Stock',s.stockCount],[(OPP()+' tiles'),s.opponentCount]]),chain);const hand=document.createElement('div');hand.className='cards';s.hand.forEach((t,i)=>hand.append(tile(t,()=>toggle(i),selection.includes(i))));area.append(group('Your tiles',[hand]));const fits=(t,end)=>!s.board.length||t.includes(end==='left'?s.board[0][0]:s.board.at(-1)[1]);
+ else if(game==='dominoes'){const chain=document.createElement('div');chain.className='domino-chain';const tile=(t,fn,sel=false)=>{const b=document.createElement('button');b.type='button';b.className='domino'+(sel?' selected':'');b.setAttribute('aria-label','Domino '+t[0]+' and '+t[1]);for(const n of t){const half=document.createElement('span');half.className='domino-half';half.setAttribute('aria-hidden','true');for(const position of [[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n]){const pip=document.createElement('span');pip.className='domino-pip';pip.style.gridArea=(Math.floor(position/3)+1)+' / '+(position%3+1);half.append(pip)}b.append(half)}b.disabled=!fn;if(fn){b.setAttribute('aria-pressed',String(sel));b.onclick=()=>{const focused=document.activeElement===b;const index=[...b.parentElement.children].indexOf(b);fn();if(focused)$('game-area').querySelectorAll('.cards .domino')[index]?.focus({preventScroll:true})}}return b};s.board.forEach(t=>chain.append(tile(t)));if(!s.board.length)chain.append(BB.text('span','Open table — place any tile.','muted'));const inspect=dominoInspector(chain,s.board);area.append(score([['Stock',s.stockCount],[(OPP()+' tiles'),s.opponentCount]]),inspect.panel,chain);inspect.setView(dominoView.detail);const hand=document.createElement('div');hand.className='cards';s.hand.forEach((t,i)=>hand.append(tile(t,()=>toggle(i),selection.includes(i))));area.append(group('Your tiles',[hand]));const fits=(t,end)=>!s.board.length||t.includes(end==='left'?s.board[0][0]:s.board.at(-1)[1]);
  const canPlay=s.hand.some(t=>fits(t,'left')||fits(t,'right'));
  for(const end of ['left','right'])add('Play '+end,{type:'play',end,index:selected()},!turn||selection.length!==1||!fits(s.hand[selected()],end),'gold-button');
  add('Draw tile',{type:'draw'},!turn||canPlay||!s.stockCount);add('Pass',{type:'pass'},!turn||canPlay||!!s.stockCount)}
@@ -152,6 +180,7 @@ function render(){if(!room)return;title(room.game);window.stageFrame?.({game,roo
  }
  if(sending)$('game-controls').querySelectorAll('button').forEach(b=>b.disabled=true);
  cheer(s,p);veil();
+ if(tableFocus&&!paused)Array.from(area.querySelectorAll('[data-table-view]')).find(e=>e.dataset.tableView===tableFocus&&!e.hidden)?.focus({preventScroll:true});
  if(holdFocus)Array.from(area.querySelectorAll('[data-vp-card]:not(:disabled)')).find(b=>b.dataset.vpCard===holdFocus)?.focus({preventScroll:true});
 }
 // Pause / Restart / Stop for every table game. Slots duel does not need them.

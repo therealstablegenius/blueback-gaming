@@ -152,6 +152,22 @@ for (let i = 0; i < 24; i++) {
   depots.push(d);
 }
 
+// Original painted loading-bay guide geometry, aligned to the existing door
+// coordinates; purely visual, no changes to the docking acceptance envelope.
+const bayGuides = [];
+for (const dep of depots) for (const door of dep.doors) {
+  const rightX=Math.cos(door.hdg),rightZ=-Math.sin(door.hdg);
+  const forwardX=Math.sin(door.hdg),forwardZ=Math.cos(door.hdg);
+  for (const side of [-1,1]) bayGuides.push({x:door.x+rightX*side*2.15+forwardX*8.5,z:door.z+rightZ*side*2.15+forwardZ*8.5,hdg:door.hdg,w:.13,d:16});
+  bayGuides.push({x:door.x+forwardX*.6,z:door.z+forwardZ*.6,hdg:door.hdg,w:4.43,d:.16});
+}
+if (bayGuides.length) {
+  const marks=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1).rotateX(-Math.PI/2),M(0xd6ba71,{roughness:.93}),bayGuides.length);
+  marks.name='Original loading bay guide paint';const matrix=new THREE.Matrix4(),rotation=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);
+  bayGuides.forEach((mark,i)=>marks.setMatrixAt(i,matrix.compose(new THREE.Vector3(mark.x,.34,mark.z),rotation.setFromAxisAngle(up,mark.hdg),new THREE.Vector3(mark.w,1,mark.d))));
+  marks.computeBoundingSphere();marks.receiveShadow=true;scene.add(marks);
+}
+
 /* ---------------- the rigs ---------------- */
 function liveryTex(color, name) {
   return canvasTex(1024, 256, (x, w, h) => {
@@ -204,10 +220,13 @@ function batchParts(parent) {
   }
 }
 let doorAds = 0;
-function buildRig(color, name) {
+// Original interior-only options: livery / table driver identity stays fixed.
+const CAB_TRIMS=Object.freeze({slate:0x444743,saddle:0x76523b,graphite:0x292d33});
+const CAB_SEATS=Object.freeze({standard:[3.45,.28],raised:[3.60,.20],close:[3.34,.46]});
+function buildRig(color, name, cabTrim='slate') {
   const rig = new THREE.Group(), tractor = new THREE.Group(), trailer = new THREE.Group(); rig.add(tractor, trailer);
   const envMap=metalProbe();
-  const paint=M(color,{metalness:detail?.26:.09,roughness:.34,envMap,envMapIntensity:.65}), chrome=M(0xc7ced4,{metalness:detail?.83:.27,roughness:.29,envMap,envMapIntensity:.85}), black=M(0x202125,{roughness:.83}), rubber=M(0x1a1a1a,{roughness:.94}), interior=M(0x444743,{roughness:.86}), lamps=M(0xeae5cb,{emissive:0x292617,roughness:.25});
+  const paint=M(color,{metalness:detail?.26:.09,roughness:.34,envMap,envMapIntensity:.65}), chrome=M(0xc7ced4,{metalness:detail?.83:.27,roughness:.29,envMap,envMapIntensity:.85}), black=M(0x202125,{roughness:.83}), rubber=M(0x1a1a1a,{roughness:.94}), interior=M(CAB_TRIMS[cabTrim]??CAB_TRIMS.slate,{roughness:.86}), lamps=M(0xeae5cb,{emissive:0x292617,roughness:.25});
   const trim=M(0x8b9299,{metalness:.35,roughness:.45,envMap}), glass=new THREE.MeshStandardMaterial({color:0xa6c2d3,metalness:.05,roughness:.2,transparent:true,opacity:.12,depthWrite:false,side:THREE.DoubleSide,envMap,envMapIntensity:.35});
   const mesh=(p,g,m,x=0,y=0,z=0)=>{const o=new THREE.Mesh(g,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;p.add(o);return o;};
   const add=(p,w,h,d,m,x,y,z)=>{const o=box(w,h,d,m,x,y,z);p.add(o);return o;};
@@ -294,7 +313,7 @@ function buildRig(color, name) {
   const tail=[-1,1].map(side=>add(trailer,.23,.12,.055,new THREE.MeshBasicMaterial({color:0x801010}),side*1.05,1.4,-16.065));
   // Batching only stationary opaque parts. Tail lights stay separately addressable.
   batchParts(t);batchParts(trailer);
-  rig.userData={tractor,trailer,wheels,steerL,steerR,tail,wheelFrame,spin:0};return rig;
+  rig.userData={tractor,trailer,wheels,steerL,steerR,tail,wheelFrame,cabTrim:interior,spin:0};return rig;
 }
 function poseRig(rig,t) {
   const u=rig.userData;u.tractor.position.set(t.x,.3,t.z);u.tractor.rotation.y=t.hdg;
@@ -343,7 +362,7 @@ function speak(text) { if (!window.speechSynthesis || st.mute) return; try { win
 
 /* ---------------- game state ---------------- */
 let table = null; const rigs = [], trucks = [];
-const st = { phase: 'setup', cam: 'table', reverse: false, drive: null, mute: false, t: 0, look: 0 };
+const st = { phase: 'setup', cam: 'table', reverse: false, drive: null, mute: false, t: 0, look: 0, cabSeat:'standard', cabTrim:'slate', padEnabled:false };
 const keys = new Set();
 function setupMenu() {
   const box = $('sd-seats'); box.textContent = ''; const def = [['You', false], ['Big Mike', true], ['Lady Diesel', true], ['Smokey', true]];
@@ -362,8 +381,11 @@ $('sd-start').addEventListener('click', () => {
   if (seats.length < 2) { toast('Truck It Up needs 2 to 6 drivers.'); return; }
   if (!seats.some((x) => !x.ai)) { toast('Seat at least one human driver.'); return; }
   st.dockMode = $('sd-dock').value; st.drivePolicy = $('sd-drive').value; soundOn();
+  st.cabSeat=Object.hasOwn(CAB_SEATS,$('sd-seat-view')?.value)?$('sd-seat-view').value:'standard';
+  st.cabTrim=Object.hasOwn(CAB_TRIMS,$('sd-cab-trim')?.value)?$('sd-cab-trim').value:'slate';
+  st.padEnabled=!!$('sd-gamepad')?.checked; resetDrivePad();
   table = new Table(seats); for (const r of rigs) scene.remove(r); rigs.length = 0; trucks.length = 0;
-  table.drivers.forEach((d, k) => { const rig = buildRig(d.color, d.name); scene.add(rig); rigs.push(rig); const t = new Truck(16000); parkAt(t, 0, k); trucks.push(t); poseRig(rig, t); });
+  table.drivers.forEach((d, k) => { const rig = buildRig(d.color, d.name, d.ai?'slate':st.cabTrim); scene.add(rig); rigs.push(rig); const t = new Truck(16000); parkAt(t, 0, k); trucks.push(t); poseRig(rig, t); });
   $('sd-setup').hidden = true; $('sd-hud').hidden = false; patchSave((s) => { s.diesel = s.diesel || {}; s.diesel.games = (s.diesel.games || 0) + 1; });
   speak('Dispatch to all drivers. Everybody starts at Kansas City GO with fifty thousand dollars. First to a million wins.');
   nextTurn();
@@ -447,7 +469,7 @@ $('sd-again').addEventListener('click', () => { $('sd-over').hidden = true; $('s
 
 /* ---------------- you drive ---------------- */
 function startDrive(k, from, steps, s) {
-  st.phase = 'drive'; st.cam = 'chase'; st.reverse = false; const t = trucks[k]; t.load = s.freight ? 9000 + s.freight / 8 : 6000; // gross stays under the 80,000-lb limit
+  st.phase = 'drive'; st.cam = 'chase'; st.reverse = false; resetDrivePad(); const t = trucks[k]; t.load = s.freight ? 9000 + s.freight / 8 : 6000; // gross stays under the 80,000-lb limit
   const target = (from + steps) % 24, dist = ((STOP_S[target] - STOP_S[from] + LOOP) % LOOP) || LOOP;
   st.drive = { k, from, steps, s, target, dist, startS: STOP_S[from], prog: 0, stage: 'road', door: s.freight || s.go ? depots[target].doors[Math.min(3, k % 4)] : null, t0: st.t, jackT: 0 };
   // roll out of the yard onto the highway shoulder, heading clockwise
@@ -456,11 +478,43 @@ function startDrive(k, from, steps, s) {
   const where = ROUTE[target][0]; toast(`Haul it to ${where} — ${(dist / 1609).toFixed(1)} miles clockwise. ${coarse?'GAS / BRAKE, arrows to steer; AUTO lets dispatch take the highway.':"W/S throttle & brake, A/D steer, J lets dispatch's autopilot take the highway."}`, 7000);
   speak(`Load's on. ${where}, ${(dist / 1609).toFixed(1)} miles. Keep it under sixty-five.`);
 }
+// Standard gamepad opt-in. A newly connected/re-focused pad must first be
+// neutral; a held trigger never starts a vehicle accidentally. No new physics.
+const neutralPad=()=>({index:null,armed:false,y:false});
+let padState=neutralPad();
+function resetDrivePad(){padState=neutralPad();}
+function sampleDrivePad(pads, previous, enabled) {
+  const empty={throttle:0,brake:0,steer:0,camera:false,connected:false};
+  if(!enabled)return {state:neutralPad(),input:empty};
+  const valid=p=>p?.connected&&p.mapping==='standard'&&p.axes?.length>=1&&p.buttons?.length>=8;
+  const pad=Array.from(pads||[]).find(p=>valid(p)&&p.index===previous.index)||Array.from(pads||[]).find(valid);
+  if(!pad)return {state:neutralPad(),input:empty};
+  const state=previous.index===pad.index?{...previous}:{...neutralPad(),index:pad.index};
+  const raw=(v,min,max)=>Number.isFinite(v)?Math.max(min,Math.min(max,v)):0;
+  const dead=(v,d)=>Math.abs(v)<=d?0:Math.sign(v)*(Math.abs(v)-d)/(1-d);
+  const steer=-dead(raw(pad.axes[0],-1,1),.12);
+  const throttle=dead(raw(pad.buttons[7]?.value,0,1),.05),brake=dead(raw(pad.buttons[6]?.value,0,1),.05);
+  const y=!!pad.buttons[3]?.pressed;
+  if(!state.armed){state.armed=!steer&&!throttle&&!brake&&!y;state.y=y;return {state,input:{...empty,connected:true}};}
+  const camera=y&&!state.y;state.y=y;
+  return {state,input:{throttle:brake>0?0:throttle,brake,steer,camera,connected:true}};
+}
+function readDrivePad(){
+  const enabled=st.padEnabled&&st.phase==='drive'&&!document.hidden&&document.hasFocus();
+  let pads=[];if(enabled)try{pads=navigator.getGamepads?.()||[];}catch{}
+  const result=sampleDrivePad(pads,padState,enabled);
+  padState=result.state;if(result.input.camera)cycleCamera();return result.input;
+}
+function cycleCamera(){st.cam=st.cam==='chase'?'cab':st.cam==='cab'?'dock':'chase';}
 function driveInput() {
   const touch = st.touch || {};
   const thr = keys.has('KeyW') || keys.has('ArrowUp') || touch.gas ? 1 : 0, brk = keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Space') || touch.brake ? 1 : 0;
   const steer = ((keys.has('KeyA') || keys.has('ArrowLeft') || touch.left ? 1 : 0) - (keys.has('KeyD') || keys.has('ArrowRight') || touch.right ? 1 : 0));
-  return { throttle: thr, brake: brk, steer, reverse: st.reverse };
+  const pad=readDrivePad();
+  // Existing digital controls retain priority; do not mix opposing inputs.
+  const digitalActive=thr||brk||steer||keys.has('KeyA')||keys.has('KeyD')||keys.has('ArrowLeft')||keys.has('ArrowRight')||touch.left||touch.right;
+  return digitalActive ? { throttle:thr,brake:brk,steer,reverse:st.reverse } :
+    { throttle:pad.throttle,brake:pad.brake,steer:pad.steer,reverse:st.reverse };
 }
 function driveFrame(dt) {
   const D = st.drive, t = trucks[D.k]; if (!D) return;
@@ -521,7 +575,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyE') { t.jake = (t.jake + 1) % 4; toast(`Engine brake ${['OFF', 'LOW', 'MED', 'HIGH'][t.jake]}`, 1000); }
   if (e.code === 'KeyQ') { t.auto = !t.auto; toast(t.auto ? 'Automated shifting' : 'Manual: Shift up / Ctrl down', 1600); }
   if (e.code === 'ShiftLeft' || e.code === 'ShiftRight') t.shift(1); if (e.code === 'ControlLeft' || e.code === 'ControlRight') t.shift(-1);
-  if (e.code === 'KeyV') st.cam = st.cam === 'chase' ? 'cab' : st.cam === 'cab' ? 'dock' : 'chase';
+  if (e.code === 'KeyV' && !e.repeat) cycleCamera();
   if (e.code === 'KeyJ' && st.drive.stage === 'road') { st.drive.stage = 'auto'; toast('Dispatch autopilot has the highway (6×). It hands back before your exit.', 3000); }
   if (e.code === 'KeyY') yardDog();
   if (e.code === 'KeyP') t.park = !t.park;
@@ -529,7 +583,8 @@ addEventListener('keydown', (e) => {
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
 st.touch = {}; const touchPointers = new Map();
-function releaseInputs(){keys.clear();touchPointers.clear();for(const k of Object.keys(st.touch))st.touch[k]=false;}
+function releaseInputs(){keys.clear();touchPointers.clear();resetDrivePad();for(const k of Object.keys(st.touch))st.touch[k]=false;}
+addEventListener('gamepaddisconnected',resetDrivePad);
 addEventListener('blur',releaseInputs);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseInputs();});
 document.querySelectorAll('[data-t]').forEach(b=>{const k=b.dataset.t;
   b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture?.(e.pointerId);touchPointers.set(e.pointerId,k);st.touch[k]=true;});
@@ -560,7 +615,7 @@ function loop(now) {
   for (const d of depots) for (const l of d.lights || []) l.material.color.set(reduceMotion.matches || Math.floor(st.t * 4) % 2 ? 0xff2a2a : 0x2a5aff);
   const D = st.drive, k = D ? D.k : st.follow ?? 0, t = trucks[k];
   if (st.cam === 'table' || !t) { const a = (reduceMotion.matches ? 0 : st.t * 0.05) + st.look; camera.position.set(Math.sin(a) * 2600, 2300, Math.cos(a) * 2600); camera.lookAt(0, 0, 0); }
-  else if (st.cam === 'cab') { camera.position.set(t.x + Math.sin(t.hdg) * .28 - Math.cos(t.hdg) * .57, 3.45, t.z + Math.cos(t.hdg) * .28 + Math.sin(t.hdg) * .57); camera.rotation.set(-.035, t.hdg + Math.PI + st.look, 0, 'YXZ'); }
+  else if (st.cam === 'cab') { const [height,forward]=CAB_SEATS[st.cabSeat]||CAB_SEATS.standard; camera.position.set(t.x + Math.sin(t.hdg) * forward - Math.cos(t.hdg) * .57, height, t.z + Math.cos(t.hdg) * forward + Math.sin(t.hdg) * .57); camera.rotation.set(-.035, t.hdg + Math.PI + st.look, 0, 'YXZ'); }
   else if (st.cam === 'dock') { const r = t.trailerRear(); camera.position.set((t.x + r.x) / 2 + Math.sin(t.hdg) * 6, 36, (t.z + r.z) / 2 + Math.cos(t.hdg) * 6); camera.lookAt((t.x + r.x) / 2, 0, (t.z + r.z) / 2); }
   else { const h = t.trailerHdg + st.look, narrow=camera.aspect<.75, short=coarse&&camera.aspect>1.4, distance=narrow?43:short?36:32, offset=narrow?2.5:short?4:7, target=new THREE.Vector3(t.x-Math.sin(h)*distance+Math.cos(h)*offset,narrow||short?13:11,t.z-Math.cos(h)*distance-Math.sin(h)*offset); if (reduceMotion.matches || camera.position.distanceTo(target) > 200) camera.position.copy(target); else camera.position.lerp(target, Math.min(1, dt * 3)); camera.lookAt(t.x+Math.sin(t.hdg)*(narrow?1:short?2:8),2.5,t.z+Math.cos(t.hdg)*(narrow?1:short?2:8)); }
   renderer.shadowMap.enabled = detail || st.cam !== 'table';
