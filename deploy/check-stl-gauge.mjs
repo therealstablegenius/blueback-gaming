@@ -65,6 +65,15 @@ try {
       assert.match(label,width===844 ? /unavailable/ : /Delayed observation.*2\.37 ft.*provisional/);
       await button.dispatchEvent('click');assert.equal(calls,1);
       assert.ok(await page.locator(panel).evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      if(!truth){
+        const exitVisible=()=>page.locator(resume).evaluate(b=>{
+          const r=b.getBoundingClientRect();
+          return r.top>=0 && r.bottom<=innerHeight && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        });
+        assert.ok(await exitVisible(),'Back to road must accept taps after observation');
+        await status.scrollIntoViewIfNeeded();
+        assert.ok(await exitVisible(),'Back to road must remain accessible after scrolling');
+      }
       await page.screenshot({path:out+'/'+world+'-'+width+'.jpg',quality:75});
       await activate(page.locator(resume));await page.locator(panel).waitFor({state:'hidden'});
       if(truth)assert.equal(await page.locator('body').getAttribute('data-phase'),'running');
