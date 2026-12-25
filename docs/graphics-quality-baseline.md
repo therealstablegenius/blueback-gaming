@@ -1595,7 +1595,7 @@ Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
 
 [Matched pictures, cost and limits](graphics-evidence/2026-12-25-she-devil-dusk-weather/README.md). Just after sunset the street was flat and dark, because its lamps and windows waited for full night and then came on at once. They now fade in through dusk and out through dawn, under a warm horizon. Rain is thin streaks and snow is soft flakes instead of square dots, and none can fill the screen near the camera. A wet road has puddles and long lamp reflections. Clearly better from the normal camera at dusk, at dawn and on rainy nights, on phones and desktop; a smaller gain in snow, mostly near the camera. Clear nights look the same as before. All 34 paired scripted runs match main exactly.
 
-In a software renderer, phone frames took 1 to 2% longer at dusk and dawn, 6 to 8% longer in snow and 11% longer in night rain; desktop 0 to 11% longer. About 3.4 KB more to download, compressed. No shared file changed.
+In a software renderer, phone frames took 1 to 2% longer at dusk and dawn, 6 to 8% longer in snow and 11% longer in night rain; desktop 0 to 11% longer. About 3.5 KB more to download, compressed. No shared file changed.
 
 **Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/2/2/2/2/2/U/2 → 2/2/2/2/2/2/2/U/2. Lighting is now a sound 2 at every hour and in the wet. It is not a 3: buildings throw no shadows and wet roads mirror only lamps and sky. The others are carried over, not judged again.
 
