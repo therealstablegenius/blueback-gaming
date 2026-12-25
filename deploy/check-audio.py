@@ -193,7 +193,7 @@ def check_radio_master(browser, origin):
     """)
     try:
         page.goto(origin + "/casino-floor/#/studio", wait_until="domcontentloaded")
-        station = page.get_by_role("region", name="Sexchun 8 Radio")
+        station = page.get_by_role("region", name="Mandingo Wave Radio")
         pad = page.locator("#pads button").first
         master = page.locator("#studioSoundBtn")
         expect(station.get_by_role("switch", name="Radio")).to_have_attribute("aria-checked", "true")
@@ -365,7 +365,7 @@ def check(browser, origin):
     # Check against the requested viewport. Mobile auto-zoom can conceal overflow.
     page.emulate_media(reduced_motion="reduce")
     page.goto(origin + "/")
-    for width, height in [(320, 640), (821, 600), (844, 390), (960, 540), (1101, 768)]:
+    for width, height in [(320, 640), (821, 600), (844, 390), (960, 540), (1101, 768), (1180, 768), (1280, 800)]:
         page.set_viewport_size({"width": width, "height": height})
         right = page.locator(".club-nav a, .club-nav button").evaluate_all(
             "els => Math.max(...els.map(el => el.getBoundingClientRect().right))"
@@ -374,6 +374,7 @@ def check(browser, origin):
             raise RuntimeError(f"Lobby controls extend to {right:.1f}px at {width}px")
         for selector in ("#lobby-sound", "#lobby-host", "#signin"):
             page.locator(selector).tap(trial=True, timeout=4000)
+        page.locator('.club-nav nav a[href="/mandingo-wave-radio"]').tap(trial=True, timeout=4000)
         print(f"{width}x{height} · lobby audio and sign-in controls fit")
     # Exercise the rotation with a simulated end event. All provider requests are blocked.
     page.set_viewport_size({"width": 390, "height": 844})

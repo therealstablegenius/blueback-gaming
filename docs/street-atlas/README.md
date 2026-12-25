@@ -1,3 +1,35 @@
+# Blueback street inventory v41 • 2026-12-24 CST
+
+The atlas contains **9,581 distinct source-backed street identities**. This batch corrects **19 already identified London streets** and leaves the 10,000 milestone **419 identities away**. The Civic v16 pass adds two service links and one map stop. The stop does not alter the road inventory.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry |
+|---|---:|---:|---:|
+| London |976|370|370|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|5,262|
+| St. Louis |168|111|111|
+| Columbia |149|129|129|
+| Jefferson City |115|93|93|
+| I-70 Across Missouri |1|1|1|
+| Anchorage |61|2|2|
+| Cape Town |223|0|0|
+| Dubai |132|0|0|
+| Tokyo |83|0|0|
+| **Total** |**9,581**|**795**|**5,968**|
+
+The [v40 offline source cache](https://github.com/therealstablegenius/blueback-gaming/commit/68ee7952feb08e2bcbb957f75c265530745f06a0) contains this cohort. Of 3,014 v40 backfills, 2,995 still have source-cache geometry only. An additional 618 identities lack equivalent source geometry. The candidate has local gameplay samples for 811 identities and 8,770 lack equivalent samples. Existing fictional roads, interior-only spaces and non-georeferenced areas do not contribute identities.
+
+The cache covers Greater London from the dated Geofabrik OSM extract. A bounded OSM API multiread confirmed exact way versions and names of 20 selected single-way surface streets. The [source ledger](sources/london-v41-road-review-2026-12-24.json) retains IDs, source times and exact coordinates, full source tags and pinned extract checksum. Dean's Yard is held because the source restricts motorcars. The existing public London runtime returned 0/490 correct labels across the 19 candidate ways, with 97 blocked centerline checkpoints in local desktop browser reproduction. Disposable desktop and touch Chromium each returned 490/490 with zero blocks and exact HUD latitude/longitude at a source checkpoint. Mitre Road walked 15.23 m and drove 6.81 m with the expected label on both layouts. Existing Golden Jubilee and Millennium bridge coverage passed 70/70 centerline checkpoints and 4/4 approach HUD/GPS checks per layout with zero sampled obstructions. These changes include Pudding Lane, Watling Court and St. Dunstan's Hill. Width remains a 9 m game approximation. The map pack does not establish surveyed width, full street connectivity, turn restrictions or lane accuracy. Source © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+The newly shipped Truth Ave Episode 14 has four named-junction markers approximately 290–2,133 m from matching shared TIGER/Line vertices. Three of those vertices were independently corroborated by OSM within 3.97 m. A fifth named pair lacked a shared source vertex. [Episode 14 mission marker evidence](sources/kc-episode14-v41-review.json) retains the source IDs, coordinates and offsets. I kept the timed objectives in place pending a full local route, clock and arrival check and resolution of the two ambiguous road names.
+
+The cross-city regression returned 23,288 matching named checkpoints and zero blocked probes across London, Truth Ave Kansas City, St. Louis, Columbia, Jefferson City and Anchorage on desktop and touch. An intermediate test build temporarily removed some decorative assets while this extended sweep was running. Its name, position and collision probes completed, and the focused London and civic browser tests ran before the shared build changed.
+
+The I-70 replay passed ten MoDOT checkpoints per layout and moved 3.859 game metres in local driving on each. This checks the compressed game route against the existing public checkpoint references.
+
+The public main check covered 12 byte-matched map/civic modules and 18 read-only route GETs through London, KC3D, Truth Ave cities, I-70 and georeferenced spinoffs. The unrelated Truth Ave Episode 14 arrived during the check and the candidate was based on its commit. The release requires a clear current-main window. [Candidate gameplay and centerline probe](../../deploy/check-london-v41-roads.py).
+
+---
+
 # Blueback street inventory v39 • 2026-12-24
 
 **9,581 distinct source-backed normalized identities** (zero newly identified); **419 remain** to 10,000. This pass adds geometry evidence for **223 existing identities**: 17 additional bundled London centerlines and 206 Kansas City metro source-to-game tile checkpoints. **5,949** have bundled or sampled live source geometry; **3,632** remain identification-only. **776** have bundled geometry; **792** retain distinct local gameplay sample coverage, **8,789** lack equivalent local samples. No boundaries, fictional-road counts or prior identities changed. This candidate reconciles the previously tested v38 street and v15 civic work onto intact current main e5a13c023fbf4f873c850ac4c8468e40545ba8cf.
