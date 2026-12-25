@@ -1,3 +1,5 @@
+import { createStage } from './stage.js';
+import { drawFlatStage } from './stage-flat.js';
 import { buildImpala } from './impala.js';
 import { LANES, clamp } from './core.js';
 const PAL={city:['#080e19','#293646',0x6a85b7],industrial:['#1b141a','#483139',0xff985d],rural:['#111d24','#233827',0xc0d6b1],void:['#161123','#342140',0xb982ff],storm:['#101d25','#1f353d',0x8fc8d1],dawn:['#553c45','#a78979',0xffc48c]};
@@ -85,10 +87,13 @@ export async function createView(canvas,onStatus){
  let T,renderer;
  try{
   T=await import('/casino-floor/three.module.js');
-  renderer=new T.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
+  const context=canvas.getContext('webgl2',{antialias:true,powerPreference:'high-performance'});
+  if(!context)throw Error('WebGL2 unavailable');
+  renderer=new T.WebGLRenderer({canvas,context,antialias:true,powerPreference:'high-performance'});
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.45,Math.sqrt(1600000/(innerWidth*innerHeight))));
   renderer.outputColorSpace=T.SRGBColorSpace; renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.4;
  }catch(e){canvas=replaceCanvas(canvas);onStatus('Accessible road view');return flat(canvas);}
+ const stage=createStage(T,renderer);
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(55,1,.1,420);
  const root=new T.Group();scene.add(root);
  const ambient=new T.HemisphereLight(0x91afd5,0x2d2124,1.9);scene.add(ambient);
@@ -142,7 +147,7 @@ export async function createView(canvas,onStatus){
   root.clear();props=[];clueMeshes.clear();loadGeneration++;
  }
  function reset(r){
-  run=r;clear();const [sky,ground,light]=PAL[r.chapter.theme];scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,r.chapter.theme==='dawn'?.012:.017);moon.color.setHex(light);dirt.color.set(ground).multiplyScalar(.29);
+  run=r;clear();if(r.scene)stage.reset(r.chapter,r.scene);const [sky,ground,light]=PAL[r.chapter.theme];scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,r.chapter.theme==='dawn'?.012:.017);moon.color.setHex(light);dirt.color.set(ground).multiplyScalar(.29);
   const length=r.length,route=r.route;
   box(dirt,0,-.18,0,3000,.25,3000);
   // Continuous ribbons follow the sampled source centerline, with stylized lane and curb widths.
@@ -188,10 +193,11 @@ export async function createView(canvas,onStatus){
  }
  function size(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  let prevWidth=0,prevHeight=0,previousStill=null;
- function draw(r){
+ function draw(r,beat){
   if(lost)return;
   if(run!==r)reset(r);
   if(canvas.clientWidth!==prevWidth||canvas.clientHeight!==prevHeight){prevWidth=canvas.clientWidth;prevHeight=canvas.clientHeight;size();}
+  if(beat){previousStill=null;stage.draw(r,beat);return;}
   const still=r.phase==='drive'?null:[r.chapter.id,r.route.key,r.phase,r.reduced,r.inspectAngle,prevWidth,prevHeight,pbrCount,props.length,r.z].join('|');
   if(still&&previousStill===still)return;
   previousStill=still;
@@ -235,7 +241,8 @@ export async function createView(canvas,onStatus){
 function replaceCanvas(old){const n=old.cloneNode(false);old.replaceWith(n);return n;}
 function flat(canvas){
  const c=canvas.getContext('2d');let run;
- return {reset(r){run=r;},draw(r){
+ return {reset(r){run=r;},draw(r,beat){
+  if(beat)return drawFlatStage(canvas,r,beat);
   if(!c)return;run=r;const w=canvas.width=canvas.clientWidth*devicePixelRatio,h=canvas.height=canvas.clientHeight*devicePixelRatio;
   const [sky,ground]=PAL[r.chapter.theme];c.fillStyle=sky;c.fillRect(0,0,w,h);c.fillStyle=ground;c.fillRect(0,h*.35,w,h*.65);
   const horizon=h*.35,roadTop=w*.09,driverY=h*.78,depth=(driverY-horizon)/(h-horizon);

@@ -169,7 +169,9 @@ test('fresh HTML exposes an exit and a warning, with the game and sound gated', 
   assert.match(warning, /<a id="exitGame" href="\/#universe"/);
   assert.match(warning, /<button id="enterGame"[^>]*disabled>Continue/i);
   assert.match(html, /id="sound" aria-pressed="false">Sound off/);
-  assert.doesNotMatch(source('entry.js'), /^\s*import\s+|\b(Audio|AudioContext|speechSynthesis)\b/m);
+  const [beforeClick,afterClick]=source('entry.js').split("button.addEventListener('click'");
+  assert.doesNotMatch(beforeClick, /^\s*import\s+|\b(Audio|AudioContext|speechSynthesis)\b/m);
+  assert.match(afterClick, /if\(withVoice\)try\{\s*context=new \(window.AudioContext/);
 });
 
 test('entry waits for a click even on a deep link, fails closed, then permits retry', async () => {
