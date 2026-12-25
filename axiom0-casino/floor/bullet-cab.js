@@ -72,3 +72,28 @@ export class TrainCab {
     this.tex.needsUpdate = true;
   }
 }
+
+/** One combined, bounded forward beam for the two original train nose lamps.
+ * Scene-level rather than parented to the lead coach: cab view hides that mesh.
+ * Approximate inverse-square lighting, not a photometric lamp or volumetrics.
+ */
+export class TrainHeadlight {
+  constructor(scene) {
+    this.light = new THREE.SpotLight(0xfff1d6, 0, 260, THREE.MathUtils.degToRad(12), .6, 2);
+    this.light.name = 'show-me-bullet-forward-light';
+    this.light.target.name = 'show-me-bullet-forward-target';
+    // Bounded direct illumination only; no extra shadow pass or shader variant on toggles.
+    this.light.castShadow = false;
+    scene.add(this.light, this.light.target);
+  }
+  update(lead, daylight, running) {
+    if (!running) { this.light.intensity = 0; return; }
+    const heading = lead.rotation.y, x = Math.sin(heading), z = Math.cos(heading);
+    const p = lead.position;
+    // Just past the 22.45m nose; aim down the track at the rail-head plane.
+    this.light.position.set(p.x + x * 22.6, p.y + 2.93, p.z + z * 22.6);
+    this.light.target.position.set(p.x + x * 100, 1.69, p.z + z * 100);
+    const night = 1 - THREE.MathUtils.clamp(daylight, 0, 1);
+    this.light.intensity = 4000 + 116000 * night * night;
+  }
+}
