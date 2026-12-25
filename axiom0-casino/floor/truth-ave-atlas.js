@@ -15,7 +15,7 @@
 import * as THREE from './three.module.js';
 import { makeGeodesic } from './truth-ave-core.js';
 import { CITY } from './truth-ave-city.js';
-import { localCityWays, streetKey } from './local-city-streets.js';
+import { capeTownWays, localCityWays, streetKey } from './local-city-streets.js';
 import { sourceLondonCrossings, sourceLondonFootbridges } from './london-crossings.js';
 
 // Surface ways only. Coordinates are [longitude, latitude], in source order.
@@ -252,6 +252,43 @@ const londonV44Ways = [
   [1353670893,"LITTLE SOMERSET STREET",[[-0.0734252,51.5135483],[-0.0734727,51.5135415],[-0.073561,51.5135283],[-0.0736575,51.5135139]],9.0],
   [1353670898,"LITTLE SOMERSET STREET",[[-0.0746708,51.5138332],[-0.0746815,51.5138362],[-0.0746942,51.5138452],[-0.0747074,51.5138601],[-0.074782,51.5139978]],9.0],
   [158615412,"PILGRIM STREET",[[-0.1033234,51.5137326],[-0.1027876,51.5137317]],9.0],
+];
+// v45: partially bundled ODbL public surface ways.
+const londonV45Ways = [
+  [4260235,"EASTCHEAP",[[-0.0853116,51.5107226],[-0.0851753,51.5107254],[-0.0849078,51.5107329],[-0.0848503,51.5107347],[-0.0846513,51.5107324],[-0.0844621,51.510715],[-0.0843638,51.5107017]],9.0],
+  [4255600,"GREAT GEORGE STREET",[[-0.1277518,51.501134],[-0.1278705,51.501143]],9.0],
+  [554526,"FENCHURCH STREET",[[-0.0838564,51.5116853],[-0.0837741,51.5116705],[-0.0836666,51.5116525],[-0.0836201,51.5116447],[-0.0835627,51.5116384],[-0.0830001,51.5115763],[-0.0826785,51.5115706],[-0.0825064,51.5115725],[-0.0823156,51.5115852],[-0.0821093,51.5116116]],9.0],
+  [560997136,"LOMBARD STREET",[[-0.0872556,51.5126829],[-0.0871054,51.5126282],[-0.0868042,51.5124941]],5.8],
+  [155434160,"LIME STREET",[[-0.0816949,51.5135071],[-0.0816873,51.513464],[-0.0816837,51.5134355],[-0.0816874,51.5134034],[-0.0816919,51.5133672],[-0.0817006,51.5133353],[-0.0817046,51.5133271],[-0.0817565,51.5132357],[-0.0817812,51.51319]],9.0],
+  [5030941,"MINORIES",[[-0.0756907,51.5131217],[-0.07568,51.5130876],[-0.0756509,51.5129801],[-0.0756265,51.5128707],[-0.0756046,51.5127771],[-0.0755849,51.5126879]],9.0],
+  [288506485,"UPPER ST MARTIN'S LANE",[[-0.1271113,51.5118671],[-0.1271164,51.5118523],[-0.1271167,51.5118252],[-0.1271131,51.5117919]],9.0],
+  [1233592469,"UPPER MARSH",[[-0.1163215,51.4991415],[-0.1163157,51.499157],[-0.1162983,51.499201]],9.0],
+  [2700324,"HARPER ROAD",[[-0.0969485,51.499111],[-0.0968119,51.4990333]],9.0],
+  [3959459,"LEADENHALL STREET",[[-0.0776916,51.5132524],[-0.0777694,51.51325],[-0.0778622,51.5132486],[-0.0779081,51.5132462],[-0.0779906,51.5132443]],9.0],
+  [4254069,"ALDGATE",[[-0.0776916,51.5132524],[-0.0777352,51.5131894],[-0.0778052,51.5131336]],9.0],
+  [2424001,"LUDGATE HILL",[[-0.1007102,51.5137861],[-0.1010095,51.5137936],[-0.1011724,51.5138039],[-0.101438,51.5138282],[-0.1015252,51.5138388],[-0.1018788,51.5138932]],9.0],
+  [217408671,"ALDGATE HIGH STREET",[[-0.0754062,51.5139944],[-0.075463,51.5139761],[-0.0755277,51.513954]],9.0],
+  [1065099806,"NEW CHANGE",[[-0.0963416,51.513391],[-0.0963461,51.5133619],[-0.0963661,51.5132316],[-0.0963985,51.5130809]],9.0],
+  [49780450,"ST PAUL'S CHURCHYARD",[[-0.0977722,51.5131657],[-0.0976619,51.51314]],9.0],
+  [112697637,"CHEAPSIDE",[[-0.0923294,51.513823],[-0.0921497,51.5138016],[-0.0921106,51.5137955],[-0.092088,51.5137922],[-0.0920253,51.5137836]],9.0],
+  [939580169,"EASTCHEAP",[[-0.0843115,51.5106944],[-0.0841647,51.5106754],[-0.0839158,51.5106484],[-0.0833519,51.5106078],[-0.0832127,51.5105935]],9.0],
+  [939580170,"EASTCHEAP",[[-0.0843638,51.5107017],[-0.0843115,51.5106944]],9.0],
+  [1131266900,"EASTCHEAP",[[-0.0832127,51.5105935],[-0.0830821,51.5105779],[-0.082965,51.5105491],[-0.0827904,51.5104872],[-0.0825901,51.5104162]],9.0],
+  [615035502,"FENCHURCH STREET",[[-0.0784579,51.5127877],[-0.0783421,51.512843],[-0.0781307,51.5129573]],9.0],
+  [686373529,"FENCHURCH STREET",[[-0.0801887,51.5120987],[-0.0801295,51.5121127],[-0.0800514,51.5121316],[-0.0799799,51.5121522],[-0.0799195,51.51217],[-0.0796894,51.512242],[-0.0795488,51.5122904]],9.0],
+  [686373530,"FENCHURCH STREET",[[-0.0803852,51.512052],[-0.0801887,51.5120987]],9.0],
+  [1069542819,"FENCHURCH STREET",[[-0.0781307,51.5129573],[-0.0779241,51.5130618],[-0.077838,51.5131098]],9.0],
+  [1069542820,"FENCHURCH STREET",[[-0.077838,51.5131098],[-0.0778052,51.5131336]],9.0],
+  [1458837938,"FENCHURCH STREET",[[-0.0795488,51.5122904],[-0.0793661,51.5123701],[-0.0792279,51.5124327],[-0.0791423,51.5124678],[-0.0786779,51.5126757]],9.0],
+  [1554533513,"FENCHURCH STREET",[[-0.0786779,51.5126757],[-0.0784579,51.5127877]],9.0],
+  [1554533521,"FENCHURCH STREET",[[-0.0849213,51.5118595],[-0.0849079,51.511857],[-0.0848811,51.5118519],[-0.0838564,51.5116853]],9.0],
+  [1554689568,"FENCHURCH STREET",[[-0.0851131,51.5119252],[-0.0849213,51.5118595]],9.0],
+  [929084062,"LOMBARD STREET",[[-0.0867037,51.5124383],[-0.0863367,51.5122792],[-0.0862621,51.512248]],5.8],
+  [1554533509,"LOMBARD STREET",[[-0.0868042,51.5124941],[-0.0867037,51.5124383]],5.8],
+  [299659748,"MINORIES",[[-0.0753932,51.5119653],[-0.0753415,51.5117685],[-0.0753307,51.5117258],[-0.0753239,51.5117019],[-0.0753004,51.5116147]],9.0],
+  [326268780,"MINORIES",[[-0.0755849,51.5126879],[-0.0755516,51.5125853],[-0.0754177,51.5120606],[-0.0753932,51.5119653]],9.0],
+  [478293162,"MINORIES",[[-0.0759687,51.5136665],[-0.0759401,51.5136337],[-0.0758398,51.513484],[-0.075811,51.5134213],[-0.0757346,51.5132388],[-0.0757005,51.5131524],[-0.0756907,51.5131217]],9.0],
+  [628621598,"MINORIES",[[-0.0753004,51.5116147],[-0.0752916,51.5115849],[-0.0752677,51.5115041],[-0.0752628,51.5114883]],9.0],
 ];
 const londonWays = [
   // OS Open Roads October 2026, OpenData Licence. Named local road only.
@@ -910,8 +947,9 @@ const londonWays = [
 ];
 // Earlier bundles use name suppression to avoid overlapping their legacy approximations.
 const londonLegacyStreetKeys = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways].map(([,name]) => streetKey(name)));
-const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways].map(([,name]) => streetKey(name)));
-const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
+const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways].map(([,name]) => streetKey(name)));
+const capeTownWayIds = new Set(capeTownWays.map(([id]) => id));
+const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
 
 export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
@@ -1129,7 +1167,7 @@ export class KCMOStreetAtlasEngine {
   }
 
   _buildLondonStreets() {
-    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways]);
+    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways]);
     const beforeCrossings=this.roadSegments.length;
     for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
       const [,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
@@ -1146,7 +1184,7 @@ export class KCMOStreetAtlasEngine {
     // A side street can end at an interior vertex of a through approach.
     // Never infer a junction merely because projected lines intersect.
     const sourceNodes = new Map();
-    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
+    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
       for (const [lon,lat] of points) {
         const key=lon+','+lat;
         if(!sourceNodes.has(key)) sourceNodes.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});
@@ -1623,11 +1661,12 @@ export class KCMOStreetAtlasEngine {
         const key = streetKey(tags.name || '');
         const alreadyPaved = this.londonStreetCount
           ? londonWayIds.has(el.id) || londonLegacyStreetKeys.has(key)
-          : this.localStreetKeys?.has(key);
+          : CITY.id === 'cpt' ? capeTownWayIds.has(el.id) : this.localStreetKeys?.has(key);
         if (this.kcMap || alreadyPaved || CITY.arterialOSM.test(tags.name || '')) continue;
         // A partial local bundle must not suppress an eligible same-name continuation.
         // Its complementary ways still need the same limits as the flat offline layer.
-        if (this.londonStreetCount && londonPartialStreetKeys.has(key) &&
+        if (((this.londonStreetCount && londonPartialStreetKeys.has(key)) ||
+             (CITY.id === 'cpt' && this.localStreetKeys?.has(key))) &&
           ((tags.oneway && tags.oneway !== 'no') ||
             ['access','motorcar','motor_vehicle','vehicle'].some(k => tags[k] && tags[k] !== 'yes'))) continue;
         for (let i = 0; i < el.nodes.length - 1; i++) {

@@ -3,7 +3,14 @@
 // Selected source LINEARIDs and [longitude, latitude] vertices; see docs/street-atlas.
 // Local road centerlines only, not certified intersection levels, widths or traffic permissions.
 export const streetKey = name => name.toLowerCase().replace(/[.'’]/g, '').replace(/\b(north|south|east|west|road|street|avenue|boulevard|drive|place|court|terrace|lane|parkway|alley)\b/g, w => ({north:'n',south:'s',east:'e',west:'w',road:'rd',street:'st',avenue:'ave',boulevard:'blvd',drive:'dr',place:'pl',court:'ct',terrace:'ter',lane:'ln',parkway:'pkwy',alley:'aly'})[w]).replace(/\s+/g,' ').trim();
+// Cape Town uses bounded OpenStreetMap surface ways, ODbL 1.0.
+// https://www.openstreetmap.org/copyright
+export const capeTownWays = [
+  [8056632,"SACHS STREET",[[18.4125408,-33.9222273],[18.4121073,-33.9226292],[18.4120255,-33.9227038],[18.4119611,-33.9227316]],5.5],
+  [8056633,"UPPER BLOEM STREET",[[18.4119611,-33.9227316],[18.4119048,-33.9227182],[18.4118672,-33.9226904],[18.4117571,-33.9226079],[18.4116325,-33.9225146],[18.4114139,-33.9223443],[18.4113574,-33.9222585],[18.4113443,-33.9222385],[18.4112277,-33.9219365],[18.4106241,-33.9208827]],6.7],
+];
 export const localCityWays = {
+  cpt: capeTownWays,
   // US Census TIGER/Line 2026, Anchorage municipality. The two names meet at A Street.
   anc: [
     ["11050888938","E 9TH AVE",[[-149.883286,61.213624],[-149.882875,61.213624],[-149.881642,61.213625],[-149.881232,61.213626],[-149.880822,61.213626],[-149.879595,61.213627],[-149.879186,61.213628],[-149.878777,61.213627],[-149.877553,61.213626],[-149.877145,61.213626],[-149.876736,61.213625],[-149.875511,61.213624],[-149.875103,61.213624],[-149.874695,61.213623],[-149.873473,61.213622],[-149.873066,61.213622],[-149.872656,61.213622],[-149.871429,61.213622],[-149.87102,61.213622],[-149.870611,61.213621],[-149.869386,61.21362],[-149.868978,61.21362],[-149.868569,61.213619],[-149.868,61.21361853588907]]],

@@ -1,0 +1,227 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "references": [
+    {
+      "name": "MARC Emergency Preparedness",
+      "group": "City / regional",
+      "publisher": "Mid-America Regional Council",
+      "url": "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness",
+      "response": 200,
+      "termsUrl": "https://marc.org/privacy-policy-and-terms-use",
+      "terms": "Publisher link only. No live alert feed is imported.",
+      "datasetId": null,
+      "coverage": "Greater Kansas City, Missouri and Kansas",
+      "sourceDate": "Checked 2026-12-25; no edition date displayed"
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "maple-park",
+      "name": "Maple Park · approximate nearby map stop",
+      "lat": 39.109281796954,
+      "lon": -94.559307453584,
+      "source": "https://kcparks.org/places/maple-park/",
+      "tigerLineId": "91448884",
+      "benchmark": "Public_AR_Current",
+      "osmWayIds": [
+        467088557
+      ],
+      "attribution": "https://www.openstreetmap.org/copyright",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/44/72",
+      "coverage": "Kansas City, Missouri, Council District 3",
+      "officialDistrictReference": "https://kcparks.org/wp-content/uploads/flipbook/2/files/basic-html/page226.html",
+      "officialPublicAddress": "1832 East Missouri Avenue, Kansas City, MO 64124",
+      "censusMatchedAddress": "1832 E MISSOURI AVE, KANSAS CITY, MO, 64106",
+      "censusTerms": "https://www.census.gov/about/policies/quality/copyright.html",
+      "censusQuery": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1832+E+Missouri+Ave%2C+Kansas+City%2C+MO+64124&benchmark=Public_AR_Current&format=json",
+      "osmSource": "https://www.openstreetmap.org/way/467088557",
+      "osmSourceDate": "2025-01-17T08:33:40Z",
+      "osmVersion": 5,
+      "osmFootprint": [
+        [
+          -94.557575,
+          39.1123006
+        ],
+        [
+          -94.5576518,
+          39.1111749
+        ],
+        [
+          -94.5577595,
+          39.1111695
+        ],
+        [
+          -94.557838,
+          39.1111569
+        ],
+        [
+          -94.5579101,
+          39.1111342
+        ],
+        [
+          -94.5579959,
+          39.111107
+        ],
+        [
+          -94.5580764,
+          39.1110693
+        ],
+        [
+          -94.5581461,
+          39.1110166
+        ],
+        [
+          -94.558221,
+          39.1109642
+        ],
+        [
+          -94.5582659,
+          39.1109181
+        ],
+        [
+          -94.5583044,
+          39.1108636
+        ],
+        [
+          -94.5583453,
+          39.110804
+        ],
+        [
+          -94.5583797,
+          39.1107417
+        ],
+        [
+          -94.558398,
+          39.1106853
+        ],
+        [
+          -94.5584093,
+          39.1106097
+        ],
+        [
+          -94.5584203,
+          39.1105307
+        ],
+        [
+          -94.5584926,
+          39.1094189
+        ],
+        [
+          -94.5586713,
+          39.1094176
+        ],
+        [
+          -94.5586728,
+          39.1093559
+        ],
+        [
+          -94.5586822,
+          39.1093333
+        ],
+        [
+          -94.5586969,
+          39.1093141
+        ],
+        [
+          -94.5587197,
+          39.1092994
+        ],
+        [
+          -94.5587496,
+          39.1092881
+        ],
+        [
+          -94.5587902,
+          39.1092801
+        ],
+        [
+          -94.5588327,
+          39.1092773
+        ],
+        [
+          -94.5591895,
+          39.1092868
+        ],
+        [
+          -94.5591475,
+          39.109913
+        ],
+        [
+          -94.5591426,
+          39.1099866
+        ],
+        [
+          -94.5598698,
+          39.1100204
+        ],
+        [
+          -94.5604092,
+          39.1100362
+        ],
+        [
+          -94.5608902,
+          39.110055
+        ],
+        [
+          -94.5606471,
+          39.1106936
+        ],
+        [
+          -94.5606835,
+          39.1112978
+        ],
+        [
+          -94.5610225,
+          39.1114851
+        ],
+        [
+          -94.5606159,
+          39.1118895
+        ],
+        [
+          -94.5613285,
+          39.1123352
+        ],
+        [
+          -94.5608069,
+          39.1128516
+        ],
+        [
+          -94.5606456,
+          39.1130002
+        ],
+        [
+          -94.5606138,
+          39.1129719
+        ],
+        [
+          -94.5604797,
+          39.1127554
+        ],
+        [
+          -94.5596429,
+          39.1121133
+        ],
+        [
+          -94.5594557,
+          39.1123423
+        ],
+        [
+          -94.557575,
+          39.1123006
+        ]
+      ],
+      "sourceRoad": "E Missouri Ave",
+      "nearestRoadOffsetM": 6.38,
+      "nearestFootprintEdgeM": 10.2,
+      "limitations": "Census ZIP differs from Parks. Only the corroborated vicinity is used. Entrance, access and route traversal unverified."
+    }
+  ],
+  "held": [
+    {
+      "name": "KCMO Snow Plow Map",
+      "url": "https://www.kcmo.gov/city-hall/departments/public-works/snow-update-page/snow-map",
+      "reason": "HTTP 403 from bounded direct check; embedded map not verified"
+    }
+  ]
+}

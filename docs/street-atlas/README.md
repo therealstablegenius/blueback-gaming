@@ -1,3 +1,31 @@
+# Blueback street inventory v45 • 2026-12-25 CST
+
+**9,581 distinct source-backed streets**, **419 short of 10,000**. No new identities were counted. One Olathe spelling alias was removed from the distinct count, with both source records preserved. London and Cape Town add offline geometry on 18 existing identities.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry | Local gameplay samples |
+|---|---:|---:|---:|---:|
+| London | 976 | 484 | 484 | 484 |
+| Kansas City metro (KC3D / Truth Ave exterior) | 7,672 | 89 | 5,405 | 111 |
+| St. Louis | 168 | 111 | 111 | 111 |
+| Columbia | 149 | 129 | 129 | 129 |
+| Jefferson City | 115 | 93 | 93 | 93 |
+| I-70 Across Missouri | 1 | 1 | 1 | 1 |
+| Anchorage | 61 | 2 | 2 | 2 |
+| Cape Town | 224 | 2 | 2 | 2 |
+| Dubai | 132 | 0 | 0 | 0 |
+| Tokyo | 83 | 0 | 0 | 0 |
+| **Total** | **9,581** | **911** | **6,227** | **933** |
+
+**London.** The dated Geofabrik bulk record and two bounded OSM requests establish 34 eligible source ways representing 16 existing names inside the current offline rectangle. The cohort includes Great George Street by Parliament Square and segments of Aldgate, Eastcheap, Fenchurch Street and Ludgate Hill. One Poultry way and one Princes Street way remain held for source review. The previous offline build missed all 525 labels and blocked 126 checkpoints in the retained cohort. Desktop and touch each matched all 525 labels and WGS84 round trips with zero blocked probes. Each layout walked 15.23 m and drove 6.81 m on Fenchurch Street. The [source review](sources/london-v45-road-review-2026-12-25.json), [gate](london-v45-gate.json) and [catalog](london-v45-integrated.json) retain the exact geometry and exclusions. Lane widths and full route continuity are unverified. © OpenStreetMap contributors, ODbL.
+
+**Cape Town.** Two source legs now connect at the shared OSM node between Sachs Street and Upper Bloem Street. The prior offline build missed all 60 labels and blocked 20 checkpoints. Local desktop and touch matched all 60 labels with zero blocked probes, and walking 8.99 m and driving 6.81 m each crossed the correct street-name handoff. The nearest intersection names and simulated GPS draw from those same centerlines. The [pack](cpt-v45-integrated.json) and [gameplay gate](cpt-v45-gate.json) link the earlier independent municipal comparison. This pass's broader municipal bulk request did not return the layer. City linework was used only for comparison and is not redistributed. Cape Town Night 2 is in reserve. Its plan includes corridors east of the current Cape Town rectangle and adds no identities to this public-play count. © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+**KC metro.** The [tile evidence](kc-metro-v45/) covers 43 new exact decoder matches across seven municipal or county areas at a maximum sampled centerline offset of 0.0401 m. Two tile requests failed after retry, leaving four references unchecked. The adjacent Olathe tiles share the same source line at their seam. Current OSM ways 36806866 and 237542795 corroborate South Carriage Road, including fragments called S Carraige Rd in TIGER. Ninety-five centerline probes across the two tiles are within 2.11 m of the OSM linework. The HUD now uses S Carriage Rd on those two tiles and retains the original spelling in source metadata. The [crosswalk](sources/kc-olathe-carriage-v45-2026-12-25.json) keeps both source features and counts them once. The local desktop HUD and movement test used the previously misspelled leg. The touch smoke walked and drove on Eagle Lane with the expected label and simulated coordinate updates. These were isolated road-only fixtures. The name correction preserves centerline coordinates and limits its scope to the two affected tiles.
+
+The six-city local recheck passed 23,288 retained source label and GPS samples across desktop and touch, with zero blocked probes. Both layouts passed 70 bridge checkpoints, four bridge-approach name and GPS checks, and ten I-70 checkpoints with local driving. Public build `91ba501` matched the 12 checked map modules and returned HTTP 200 on all 18 checked map routes. The deduplicated count replays the existing KC ordinal crosswalk, metro increments and the single new Olathe alias. Run `python tools/street-atlas/check-atlas-v45.py` to verify it. Across the inventory, 3,354 streets lack bundled or sampled live geometry and 8,648 lack comparable local gameplay samples. Existing per-scene overlaps remain evidence only. The playable boundaries are unchanged. Fictional roads and non-georeferenced interiors remain outside the inventory.
+
+---
+
 # Blueback street inventory v44 • 2026-12-25 CST
 
 **9,582 distinct source-backed identities across the playable inventory**, up **1**, with **418** to reach **10,000**. Sachs Street in Cape Town now clears an existing name collision hold. London gains offline centerlines on 15 existing identities and Kansas City gains served-geometry evidence on 46.

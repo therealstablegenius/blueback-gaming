@@ -355,3 +355,17 @@ test('coincident numbered street aliases use one ordinal name without inventing 
   assert.deepEqual(d.streets.map(s=>s.name),['E 12 Ave','E 12th Ave','W 12 Ave','W 12th Ave','N 12 Ave','N 12st Ave','S 3rd Ave','S 3rd Ave']);
   assert.equal(d.streets[6].sourceName,'S 3 Ave');
 });
+
+test('Olathe South Carriage Road retains one display name through the source-backed tile seam',()=>{
+ const evidence=JSON.parse(readFileSync('docs/street-atlas/sources/kc-olathe-carriage-v45-2026-12-25.json','utf8'));
+ const twoTiles=[evidence,evidence.adjacentTile].map(({tile:[c,r],rawFeatures:s})=>G.decodeTile({c,r,s,b:[],a:[],n:[]},M));
+ for(const tile of twoTiles){
+  assert.equal(tile.streets.length,2);
+  assert.ok(tile.streets.every(road=>road.name==='S Carriage Rd'));
+  assert.deepEqual(tile.streets.filter(road=>road.sourceName).map(road=>road.sourceName),['S Carraige Rd']);
+ }
+ const bad=twoTiles.map(tile=>tile.streets.find(road=>road.sourceName));
+ assert.ok(bad[0].pts.some(a=>bad[1].pts.some(b=>Math.hypot(a.x-b.x,a.z-b.z)<.001)));
+ const elsewhere=G.decodeTile({c:8,r:23,s:evidence.rawFeatures,b:[],a:[],n:[]},M);
+ assert.equal(elsewhere.streets.filter(road=>road.name==='S Carraige Rd').length,1);
+});

@@ -5,11 +5,17 @@ from playwright.sync_api import sync_playwright
 
 ROOT=Path(__file__).resolve().parents[1]
 fixture=runpy.run_path(str(ROOT/'deploy/test-kc-metro-v33.py'))
-batch='v44' if '--v44' in sys.argv else 'v43'
+batch='v45' if '--v45' in sys.argv else ('v44' if '--v44' in sys.argv else 'v43')
 tiles=json.loads((ROOT/f'docs/street-atlas/kc-metro-{batch}/tile-samples.json').read_text())
 samples=[(False,'metro-2039350-mettee_st'),(True,'metro-2958178-hillcrest_dr')] if batch == 'v44' else [
  (False,'metro-2941348-nw_highcliffe_ct'),(True,'metro-2938072-prairie_creek_dr')]
 tile_map={tuple(t['tile']):t for t in tiles if not t.get('error')}
+if batch=='v45':
+ samples=[(False,'metro-2052575-s_carraige_rd'),(True,'metro-2956288-eagle_ln')]
+ alias=next(s for s in tile_map[(7,23)]['matches'] if s['key']==samples[0][1])
+ assert alias['canonicalKey']=='metro-2052575-s_carriage_rd'
+ # Visit the source typo's checkpoint while requiring the independently verified name.
+ alias.update(passed=True,decoderName='S Carriage Rd')
 with subprocess.Popen(['node','--input-type=module','-e',fixture['SERVER']],cwd=ROOT,stdout=subprocess.PIPE,text=True) as server:
  try:
   origin=server.stdout.readline().strip(); assert origin.startswith('http://127.0.0.1:')
