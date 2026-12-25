@@ -10,10 +10,10 @@ test('equipment search matches case-insensitive words across name, domain and de
  assert.deepEqual(matching('concept','Float rescue'),['float']);
  assert.deepEqual(matching('all','neverexists'),[]);
  assert.deepEqual(matching('vehicle','glyph'),[]);
- assert.equal(matching('utility','').length,10);
+ assert.equal(matching('utility','').length,11);
  assert.equal(matching('vehicle','').length,29);
  assert.equal(matching('baseline','').length,2);
- assert.equal(matching('concept','').length,17);
+ assert.equal(matching('concept','').length,16);
 });
 test('every equipment identity is searchable with its own readiness, and unknown values fail closed',()=>{
  for(const item of ARSENAL){
@@ -61,7 +61,7 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
-  const support=['veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
+  const support=['veil-vest','dune-mask','medsling','float','storybox','field-grid','shelter','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
   assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,58);
   filter.value='baseline';filter.dispatchEvent(new Event('change'));
   assert.deepEqual(visible(),['lumen-pulse','aegis-field']);
@@ -135,6 +135,13 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    assert.match(status.textContent,/2\/3 · 20s/);assert.equal(guide.textContent,'');
    const relay=run('whisper');expect(relay,true,'Shield reserve full.','Shield energy is already full.');
    relay.shield=80;expect(relay,false,'','');assert.ok(ui.activate(relay).ok);
+   const rendezvous=run('relay-tower');Object.assign(rendezvous.ally,rendezvous.player);
+   expect(rendezvous,true,'Companion is already nearby.','Companion is already nearby.');
+   assert.equal(action.textContent,'Locate companion · V');
+   assert.equal(action.getAttribute('aria-label'),'Activate Relay Crown companion guide');
+   rendezvous.ally.x+=5;expect(rendezvous,false,'','');assert.ok(ui.activate(rendezvous).ok);
+   assert.equal(guide.textContent,'Companion · E · 5 arena units');
+   rendezvous.ally.hp=0;ui.update(rendezvous);assert.match(guide.textContent,/Companion down/);
    const field=run('harbor');triggerShield(field);expect(field,true,'Protective field active.','Protective field already active.');
    field.shieldActive=0;expect(field,false,'','');assert.ok(ui.activate(field).ok);
    const glyph=run('glyph');assert.ok(ui.activate(glyph).ok);
@@ -155,7 +162,7 @@ test('domain and inspection filters partition the catalog without inventing play
  const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
  const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
  const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
- for(const [mode,count] of [['all',58],['vehicle',29],['utility',10],['baseline',2],['concept',17],['inspectable',58],['prototype',17],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
+ for(const [mode,count] of [['all',58],['vehicle',29],['utility',11],['baseline',2],['concept',16],['inspectable',58],['prototype',16],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
  for(const d of domains)for(const m of modes){
   const expected=ARSENAL.filter(item=>item.domain===d&&(
    m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||
@@ -169,6 +176,8 @@ test('domain and inspection filters partition the catalog without inventing play
  }
  assert.deepEqual(ids('prototype','Medical','TRIAGE'),[]);
  assert.deepEqual(ids('utility','Medical','TRIAGE'),['triage']);
+ assert.deepEqual(ids('utility','Communications','Relay Crown'),['relay-tower']);
+ assert.deepEqual(ids('prototype','Communications','Relay Crown'),[]);
  assert.deepEqual(ids('inspectable','Logistics','field grid'),['field-grid']);
  assert.deepEqual(ids('unmodeled','Sea','bluehaven'),[]);
  assert.deepEqual(ids('prototype','Sea','bluehaven'),['bluehaven']);
@@ -337,7 +346,7 @@ test('utility HUD distinguishes active time from recharge for both roles in all 
   let nameWrites=0;const setAttribute=action.setAttribute.bind(action);
   action.setAttribute=(key,value)=>{if(key==='aria-label')nameWrites++;setAttribute(key,value)};
   const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:null,onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
-  const timed=[['iris',6],['echo',1.5],['harbor',3],['glimpse',8],['lifeline',8]];
+  const timed=[['iris',6],['echo',1.5],['harbor',3],['glimpse',8],['lifeline',8],['relay-tower',10]];
   for(const ep of EPISODES)for(const role of ['don','ally'])for(const [id,duration] of timed){
    const run=createRun(ep,role,'runner',id);
    ui.update(run);assert.doesNotMatch(status.textContent,/active|recharge/);

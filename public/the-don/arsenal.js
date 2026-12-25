@@ -41,7 +41,7 @@ const baseCatalog = [
   make('albatross','Albatross','Sea','Coalition hospital and logistics ship.','tall white superstructure'),
   make('silt','Silt Skiff','Sea','Shallow-water rescue boat.','short open hull'),
   make('bluehaven','Bluehaven','Sea','Offshore support vessel.','aft work deck'),
-  make('relay-tower','Relay Crown','Communications','Portable fictional relief-network repeater.','folding mast'),
+  active('relay-tower','Relay Crown','Communications','Displays a 10-second fictional companion rendezvous guide when separated or your companion is down.','folding mast',3,14,'rendezvous'),
   make('storybox','Storybox','Communications','Evidence and story playback terminal.','padded screen case'),
   active('supply','Supply Loom','Logistics','Deliver an optional relief crate at the staging pad and evacuation gate for 75 points each. Follow the HUD guide; never advances mission objectives.','interlocking teal relief cases',2,10,'supply'),
   make('field-grid','Field Grid','Logistics','Portable fictional energy storage.','stackable power cells'),
@@ -201,6 +201,14 @@ function boundedDirection(from,to){
   if(Math.hypot(dx,dz)<1)return 'here';
   return ['N','NE','E','SE','S','SW','W','NW'][((Math.round(Math.atan2(dx,-dz)/(Math.PI/4))%8)+8)%8];
 }
+// Only the two existing fictional team actors are involved. This is a
+// text alternative to interpreting the arena radar, not a locator network.
+const companionNearby=s=>distance(s.player,s.ally)<3;
+function rendezvousGuide(s){
+  const down=s.ally.hp<=0, label=down?'Companion down':'Companion';
+  if(companionNearby(s))return label+' · Nearby'+(down?' · Stay close to assist':'');
+  return label+' · '+boundedDirection(s.player,s.ally)+' · '+Math.ceil(distance(s.player,s.ally))+' arena units';
+}
 // Shared read-only readiness contract: the HUD and activation path use the
 // same rules so a contextual restriction cannot look like an available charge.
 function healingTarget(s){
@@ -235,6 +243,7 @@ export function utilityAvailability(s){
     return {available:true,code:'ready',reason:'',hint:'Triage ready · '+triageLabel(targets)+' simulated health'};
   }
   if(item.effect==='relay'&&s.shield>=100)return blocked('full-shield','Shield energy is already full.','Shield reserve full.');
+  if(item.effect==='rendezvous'&&s.ally.hp>0&&companionNearby(s))return blocked('companion-near','Companion is already nearby.','Companion is already nearby.');
   if((item.effect==='barrier'||item.effect==='decoy')&&s.shieldActive>0)return blocked('field-active','Protective field already active.','Protective field active.');
   if(item.effect==='supply'){
     const supply=nextSupply(s);
@@ -275,6 +284,8 @@ export function useUtility(s) {
     effect={kind:'scan',until:s.time+6};message='Iris Compass: objective guide active.';
   }else if(item.effect==='survey'){
     effect={kind:'survey',until:s.time+8};message='Glimpse Tile: fictional camera summary active.';
+  }else if(item.effect==='rendezvous'){
+    effect={kind:'rendezvous',until:s.time+10};message='Relay Crown: companion guide active.';
   }else if(item.effect==='glyph'){
     // An invented 3-symbol matching game; not a simulation of security/access systems.
     const offset=(s.episode.id+inv.charges)%GLYPHS.length;
@@ -303,6 +314,7 @@ export function utilityGuide(s) {
     return g?'Glyph '+(g.matched+1)+'/3 · Target: '+g.target+' · Dial: '+g.dial+' · '+g.remaining+'s'+(g.dial===g.target?' · MATCH NOW':''):(s.time<s.inventory.nextAt?'Glyph sequence expired.':'');
   }
   if(effect.until<=s.time)return '';
+  if(effect.kind==='rendezvous')return rendezvousGuide(s);
   if(effect.kind==='survey'){
     const waiting=s.objects.filter(o=>o.state==='waiting').length,following=s.objects.filter(o=>o.state==='following').length;
     if(s.episode.mode==='defend')return 'Beacon integrity: '+Math.round(s.beacon.hp)+'%';

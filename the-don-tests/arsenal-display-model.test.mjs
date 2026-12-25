@@ -30,7 +30,7 @@ test('all actual fleet display previews reuse operation geometry budgets and ani
   assert.equal(preview.root.children.length,0);
  }
 });
-test('all nine utility previews retain the prior asset model and all concepts and standard-issue equipment are previewable',()=>{
+test('all selectable utility previews retain the prior asset model and all concepts and standard-issue equipment are previewable',()=>{
  for(const item of UTILITY){
   const preview=createDisplayModel(item.id);
   assert.ok(preview.root.isLOD,item.id);
@@ -39,7 +39,7 @@ test('all nine utility previews retain the prior asset model and all concepts an
   preview.pose(.5,false);assert.equal(preview.root.levels[0].object.visible,true);
   preview.dispose();preview.dispose();
  }
- const support=['veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
+ const support=['veil-vest','dune-mask','medsling','float','storybox','field-grid','shelter','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
  for(const a of ARSENAL.filter(x=>x.ready==='concept'||x.ready==='baseline')){
   const preview=createDisplayModel(a.id);
   if(support.includes(a.id)||['lumen-pulse','aegis-field'].includes(a.id)){
