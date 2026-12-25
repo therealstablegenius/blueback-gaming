@@ -68,3 +68,6 @@
 .vehicle-preview-controls button:disabled{opacity:.6;cursor:default}
 #vehicle-preview-title:focus-visible{outline:2px solid var(--green);outline-offset:4px}
 @media(max-width:700px){.selected{align-items:stretch;flex-direction:column}.selected-actions{max-width:none;justify-content:stretch}.selected-actions button{flex:1}.vehicle-preview-body{grid-template-columns:minmax(0,1fr)}.vehicle-preview-controls button{flex:1}.vehicle-preview-header button{font-size:.8rem}}
+
+/* Support labels use text rather than relying on the accent color. */
+.fleet button .fleet-support{color:#ffe29b;font-weight:650;overflow-wrap:anywhere}

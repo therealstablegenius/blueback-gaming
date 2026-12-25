@@ -68,3 +68,23 @@ test('fleet buttons use actual labels and route selection callbacks after changi
   active.onclick();assert.equal(selected,'deepwatch');
  }
 });
+
+
+test('relief category selects exactly the eight existing support-course craft across domains',()=>{
+ const expected=FLEET.filter(c=>reliefInfo(c.id));
+ assert.equal(expected.length,8);
+ assert.deepEqual([...new Set(expected.map(c=>c.kind))].sort(),['ground','surface']);
+ for(const order of ['catalog','pace','steering','untried']){
+  const rows=orderedFleet({kind:'relief',order});
+  assert.deepEqual(rows.map(c=>c.id),orderedFleet({order}).filter(c=>reliefInfo(c.id)).map(c=>c.id));
+  assert.deepEqual(orderedFleet({kind:'relief',order,embedded:true}).map(c=>c.id),['dustkart','shieldkart']);
+ }
+ const doc={createElement:tag=>({tag,dataset:{},attributes:{},children:[],setAttribute(k,v){this.attributes[k]=v},append(...nodes){this.children.push(...nodes)}})};
+ const host={ownerDocument:doc,children:[],replaceChildren(){this.children=[]},append(...nodes){this.children.push(...nodes)}};
+ renderFleetList(host,FLEET,'cairn',()=>{});
+ assert.equal(host.children.length,29);
+ for(const button of host.children){
+  const info=reliefInfo(button.dataset.craft),label=button.children.find(c=>c.className==='fleet-support');
+  if(info)assert.equal(label.textContent,info[2]);else assert.equal(label,undefined);
+ }
+});

@@ -4,7 +4,7 @@ import {FLEET,reliefInfo} from './mobility-core.js';
 const catalogIndex=new Map(FLEET.map((craft,index)=>[craft.id,index]));
 const tried=(profile,id)=>Object.hasOwn(profile?.courses??{},id);
 export function orderedFleet({kind='all',order='catalog',embedded=false,profile}={}){
- const pool=FLEET.filter(c=>embedded?c.kind==='land':kind==='all'||c.kind===kind);
+ const pool=FLEET.filter(c=>embedded?c.kind==='land':kind==='relief'?Boolean(reliefInfo(c.id)):kind==='all'||c.kind===kind);
  const compare={
   pace:(a,b)=>b.speed-a.speed,
   steering:(a,b)=>b.handling-a.handling,
@@ -31,7 +31,10 @@ export function renderFleetList(host,crafts,chosen,onSelect){
   name.textContent=craft.name;station.textContent=craft.station;
   stats.textContent='Pace '+craft.speed+' · Steering '+craft.handling.toFixed(2)+'×';
   stats.className='fleet-stats';
-  button.append(name,station,stats);button.onclick=()=>onSelect(craft.id);
+  button.append(name,station,stats);
+  const relief=reliefInfo(craft.id);
+  if(relief){const support=doc.createElement('small');support.className='fleet-support';support.textContent=relief[2];button.append(support)}
+  button.onclick=()=>onSelect(craft.id);
   host.append(button);
  }
 }
