@@ -21,6 +21,9 @@ export function aircraft(c,detail='standard'){
  const variant=detail!=='standard';
  const g=new T.Group(),shell=mat(c.paint,.45,.44),dark=mat(0x202f35,.78,.15),glass=mat(0x6ab2c9,.22,.35),light=mat(0x85e4d4,.4,.2,0x52cbb2);g.userData.spin=[];g.userData.wheels=[];g.userData.survey=[];
  const spinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);g.add(q);box(q,dark,0,0,0,r*2,.07,.14);box(q,light,0,0,0,.12,.07,r*2);g.userData.spin.push(q)};
+ // Fictional decorative rotary inserts in a vertical ring; the horizontal
+ // lift spinners keep their existing Y axis. Both LODs share the pivot.
+ const ringSpinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);q.userData.spinAxis='z';g.add(q);box(q,light,0,0,0,.13,r*2,.10);box(q,dark,0,0,0,r*2,.13,.10);g.userData.spin.push(q)};
  const wings=(w,d,y=0)=>{wing(g,shell,0,y,.4,w,d,1);wing(g,shell,0,y,.4,w,d,-1)};
  switch(c.style){
  case 'jet':case 'delta':case 'cargo':
@@ -60,14 +63,20 @@ export function aircraft(c,detail='standard'){
   break;
  case 'hover':
   ellipsoid(g,dark,0,-.23,0,1.7,.45,2.5);box(g,shell,0,.24,.1,2.7,.45,3.9);box(g,glass,0,.8,-.65,1.7,.65,1.2);
-  for(const x of [-.85,.85]){duct(g,shell,x,1.05,1.4,.64,.17);box(g,light,x,1.05,1.43,.13,1.05,.12)}
+  for(const x of [-.85,.85]){duct(g,shell,x,1.05,1.4,.64,.17);if(variant)ringSpinner(x,1.05,1.43,.50);else box(g,light,x,1.05,1.43,.13,1.05,.12)}
   if(detailed){for(const x of [-1.25,1.25]){box(g,light,x,.53,-.32,.10,.10,2.05);box(g,dark,x,.72,.83,.12,.44,1.2)}}
   break;
  case 'kart':
   box(g,shell,0,.28,0,1.5,.42,2.6);box(g,dark,0,.65,.4,.8,.5,.8);
   for(const x of [-.91,.91])for(const z of [-.88,.88]){
-   cylinder(g,dark,x,.2,z,.42,.42,.32,0,Math.PI/2);
-   if(detailed)cylinder(g,shell,x+Math.sign(x)*.18,.2,z,.24,.24,.08,0,Math.PI/2);
+   if(variant){
+    const wheel=new T.Group();wheel.position.set(x,.2,z);g.add(wheel);
+    cylinder(wheel,dark,0,0,0,.42,.42,.32,0,Math.PI/2);
+    if(detailed)cylinder(wheel,shell,Math.sign(x)*.18,0,0,.24,.24,.08,0,Math.PI/2);
+    // One contrasting radial inset makes rotation visible at reduced detail.
+    box(wheel,light,Math.sign(x)*(detailed?.23:.18),.21,0,.035,.28,.075);
+    g.userData.wheels.push(wheel);
+   }else cylinder(g,dark,x,.2,z,.42,.42,.32,0,Math.PI/2);
   }
   // Stylized, fictional pulse prop; no real weapon dimensions, mechanics or aiming instructions.
   box(g,dark,0,1.01,-.2,.5,.28,.6);box(g,shell,0,1.04,-.75,.3,.22,.65);box(g,light,0,1.04,-1.08,.19,.13,.08);
@@ -144,7 +153,8 @@ export function aircraft(c,detail='standard'){
  case 'sub':
   ellipsoid(g,shell,0,0,0,1.1,1,3.5);box(g,shell,0,1.05,.1,.75,.9,1.0);box(g,dark,0,1.7,.1,.14,.65,.14);
   for(const x of [-1.2,1.2]){box(g,shell,x,0,1.85,.85,.14,1.2);ellipsoid(g,light,x*.6,-.1,-2.05,.17,.17,.12)}
-  duct(g,dark,0,0,2.95,.62,.12);
+  if(variant){duct(g,dark,0,0,3.52,.62,.12);ringSpinner(0,0,3.55,.47)}
+  else duct(g,dark,0,0,2.95,.62,.12);
   if(detailed){for(const x of [-.94,.94]){box(g,light,x,.31,-.25,.09,.13,2.15);box(g,dark,x,.36,1.25,.1,.35,.85)}box(g,glass,0,1.33,-.43,.50,.24,.07)}
   break;
  }
@@ -176,8 +186,9 @@ export function mobilityQuality(mode,coarse,dpr){
 export function animateVehicleLOD(root,time,distance=0){
  // Drive both variants from the same simulation clock and travelled game distance.
  for(const mesh of [root.userData.high,root.userData.low]){
-  for(const rotor of mesh.userData.spin)rotor.rotation.y=time*9;
-  for(const wheel of mesh.userData.wheels)wheel.rotation.x=distance*2.2;
+  for(const rotor of mesh.userData.spin)rotor.rotation[rotor.userData.spinAxis||'y']=time*9;
+  // Routes advance in -Z; the visible contact edge rolls toward +Z.
+  for(const wheel of mesh.userData.wheels)wheel.rotation.x=-distance*2.2;
   for(const head of mesh.userData.survey){
    if(head.userData.inspection)head.rotation.x=Math.sin(time*1.2)*.12;
    else head.rotation.y=Math.sin(time*1.4)*.55;
