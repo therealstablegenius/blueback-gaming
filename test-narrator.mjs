@@ -21,8 +21,12 @@ test('the lines come from the games themselves, thousands of them, and every spe
   for (const l of lines) { const v = L.castOf(l.who); assert.match(v.voice, /^[abp][mf]_|^\w+\+\w+:/); assert.ok(v.fire >= 1.3, l.who); assert.ok(!/[<>{}]|https?:/.test(l.text), l.text); }
   assert.equal(L.castOf('HOWARD').voice, 'am_eric'); assert.deepEqual(L.castOf('Officer Reed'), L.castOf('OFFICER REED')); assert.ok(!Object.values(L.CAST).some((v) => /howard/i.test(v.voice)), 'nobody real');
 });
-test('every game page loads it, except the five with their own player', async () => { const src = readFileSync('deploy/build-casino.mjs', 'utf8'); assert.match(src, /addNarrator\(out\); addRadio\(out\)/); assert.match(src, /OWN_VOICE=new Set\(\['heavell\.html','stl-nights\.html','badly-broken\.html','fleet\.html','wicked\.html'\]\)/); });
+test('every game page loads it, except the five with their own player', async () => { const src = readFileSync('deploy/build-casino.mjs', 'utf8'); assert.match(src, /addNarrator\(out\);/); assert.match(src, /OWN_VOICE=new Set\(\['heavell\.html','stl-nights\.html','badly-broken\.html','fleet\.html','wicked\.html'\]\)/); });
 test('the recordings are there: every line the state file calls done has its file, and said.json lists exactly those files', () => {
   const dir = 'axiom0-casino/floor/', state = JSON.parse(readFileSync('deploy/voice-state.json', 'utf8')); for (const k of Object.keys(state)) assert.ok(existsSync(dir + k + '.mp3'), k); if (process.env.RECORDING) return;
   const files = readdirSync(dir + 'said-voice').filter((f) => f.endsWith('.mp3')).map((f) => f.slice(0, -4)).sort(); assert.deepEqual(JSON.parse(readFileSync(dir + 'said.json', 'utf8')).said.split(' ').sort(), files); const missing = [...said.keys()].filter((k) => !files.includes(k)); assert.ok(missing.length < said.size * 0.05, `${missing.length} lines wait for the voice worker`);
+});
+test('the narrator switch stands on its own and keeps off the controls of a game', () => {
+  const src = readFileSync('axiom0-casino/floor/narrator.js', 'utf8'); assert.doesNotMatch(src, /BBStation/); assert.match(src, /bb-say/);
+  assert.deepEqual(N.spot(390, 844, 90, 44, []), [292, 8]); const taken = [[200, 0, 390, 60]], [x, y] = N.spot(390, 844, 90, 44, taken); assert.ok(x + 90 <= 200 || y >= 60); assert.ok(x >= 8 && y >= 8 && x + 90 <= 390 && y + 44 <= 844);
 });

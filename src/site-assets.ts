@@ -44,8 +44,8 @@ const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data
 const KC3D = ESTATES.replace('https://basemap.nationalmap.gov https://s3.amazonaws.com','https://basemap.nationalmap.gov https://s3.amazonaws.com https://mapservices.weather.noaa.gov').replace("connect-src 'self' https: blob:", "connect-src 'self' https: blob: ws://localhost:8765 ws://127.0.0.1:8765");
 // Black Salt can use the player's camera, so the page and its camera worker may talk to this site and nowhere else.
 const SEEN = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
-// The card tables: the usual policy plus Sexchun 8 Radio (YouTube's player, his recorded voice).
-const ROOM = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'";
+// The card tables: the usual policy.
+const ROOM = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'";
 // THE DON: exact-page policies. The cave's embedded vehicle operation must be same-origin;
 // the entertainment tent accepts only the privacy-enhanced YouTube embed origin.
 const DON = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'";

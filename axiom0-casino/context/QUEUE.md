@@ -3,7 +3,7 @@
 One at a time, top to bottom. Finish, test, push and check each one live before starting the next. Mark it done here with the commit.
 
 1. DONE Dec 23: exact live KC weather, what it leaves on the ground, and local news that sets the day's job (`src/kc-today.ts`, `floor/kc-ground.js`, `floor/kc-today.js`; look with `?wx=snow`, `?ground=ice`)
-2. DONE Dec 23: Sexchun 8 Radio, Mandingo Wave, on every game with an on/off switch (`floor/sexchun8.js`, his lines `floor/sexchun8-lines.js`, recording `deploy/radio-lines.mjs`; the clock is the station, no server)
+2. REMOVED Dec 25 (Howard: "Remove Mandingo wave from games just keep the standalone player"): Mandingo Wave Radio is only at `/mandingo-wave-radio`. Don't put it back on game pages. `floor/sexchun8.js` stays because that page reads its schedule and lineup from it
 3. DONE Dec 23: vehicles that look real in every game: true sizes, original shapes, no real makes (`floor/motor-pool.js`: `solo()` for one, `Pool` for traffic; sizes held by `test-motor-pool.mjs`, pictures by `deploy/test-motor-pool-visual.mjs`)
 4. DONE Dec 23: Show Me the Dark, Night 4: Code Blue
 5. DONE Dec 23: Night 5: Water Main

@@ -48,9 +48,26 @@ export function watch(me, root = document.body) {
   const hello = () => setTimeout(() => { let n = 0; for (const e of root.querySelectorAll('h1,h2,p')) if (n < 2 && look(e)) n++; }, 500); return { hello, sweep };
 }
 
+/** The switch: one small button on an edge of the screen, moved along the edges to the nearest spot over none of the game's own controls. */
+export function spot(W, H, w, h, taken) {
+  const over = (x, y) => taken.reduce((sum, [l, t, r, b]) => sum + Math.max(0, Math.min(r, x + w) - Math.max(l, x)) * Math.max(0, Math.min(b, y + h) - Math.max(t, y)), 0), R = Math.max(8, W - w - 8), B = Math.max(8, H - h - 8), all = [];
+  for (let x = R; x >= 8; x -= 8) all.push([x, 8]); for (let y = 8; y <= B; y += 8) all.push([R, y], [8, y]); for (let x = R; x >= 8; x -= 8) all.push([x, B]);
+  let best = all[0], least = Infinity; for (const [x, y] of all) { const v = over(x, y); if (v < least) { best = [x, y]; least = v; } if (!v) break; } return best;
+}
+function settle(b) {
+  Object.assign(b.style, { position: 'fixed', zIndex: '41', left: '0', top: '0', width: 'auto', minWidth: '0', height: '32px', minHeight: '32px', margin: '0', padding: '0 9px', font: '600 12px/1 system-ui, sans-serif', letterSpacing: '0', textTransform: 'none', whiteSpace: 'nowrap', color: '#f4efe6', background: 'rgba(12, 10, 16, .85)', border: '1px solid rgba(255, 176, 66, .55)', borderRadius: '8px', cursor: 'pointer', pointerEvents: 'auto' });
+  if (matchMedia('(pointer: coarse)').matches) b.style.height = b.style.minHeight = '44px';
+  for (const k of ['pointerdown', 'mousedown', 'touchstart']) b.addEventListener(k, (e) => e.stopPropagation()); document.body.append(b);
+  const place = () => { if (document.hidden) return; const W = innerWidth, H = innerHeight, taken = [];
+    for (const e of document.querySelectorAll('button, a, input, select, textarea, [role="button"], [role="slider"], [class*="stick"], [class*="joy"], [class*="pad"], [id*="stick"], [id*="joy"]')) { if (e === b) continue; const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2 || q.right <= 0 || q.bottom <= 0 || q.left >= W || q.top >= H || q.width * q.height > W * H * 0.3 || (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) continue; taken.push([q.left - 6, q.top - 6, q.right + 6, q.bottom + 6]); }
+    const x = b.offsetLeft, y = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight; if (b.dataset.at === `${W}x${H}` && !taken.some(([l, t, r, u]) => l < x + w && r > x && t < y + h && u > y)) return; // clear where it is: stay put
+    const [nx, ny] = spot(W, H, w, h, taken); b.style.left = nx + 'px'; b.style.top = ny + 'px'; b.dataset.at = `${W}x${H}`; };
+  place(); addEventListener('resize', place); setInterval(place, 1000);
+}
+
 if (typeof document !== 'undefined' && document.querySelector('script[data-narrator]')) {
   let off = false; try { off = localStorage.getItem(KEY) === '1'; } catch { /* private window */ } const me = globalThis.BBNarrator = new Narrator({ off }); if (globalThis.speechSynthesis) takeOver(speechSynthesis, me);
   const go = () => { const first = !me.awake; me.wake(); if (first) eyes?.hello(); }; let eyes = null; for (const e of ['pointerup', 'keydown', 'touchend']) addEventListener(e, go, { capture: true, passive: true }); document.addEventListener('visibilitychange', () => { if (!me.current) return; if (document.hidden) me.el.pause(); else me.el.play()?.catch?.(() => {}); }); addEventListener('blueback-sound', () => { if (globalThis.BBAudio?.enabled === false) me.cancel(true); });
   fetch(HERE + 'said.json').then((r) => (r.ok ? r.json() : { said: '' })).then((d) => { me.have = new Set(d.said.split(' ').filter(Boolean)); }).catch(() => { /* the words are still on the screen */ });
-  const ready = () => { eyes = watch(me); const box = globalThis.BBStation?.box; if (!box) return; const b = document.createElement('button'); b.type = 'button'; b.className = 'sx8-say'; me.paint = () => { b.textContent = me.off ? 'Narrator off' : 'Narrator on'; b.setAttribute('aria-pressed', String(!me.off)); }; b.addEventListener('click', (e) => { e.stopPropagation(); me.set(me.off); b.blur(); }); me.paint(); box.append(b); }; if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
+  const ready = () => { eyes = watch(me); const b = document.createElement('button'); b.type = 'button'; b.className = 'bb-say'; b.dataset.noread = ''; me.paint = () => { b.textContent = me.off ? 'Narrator off' : 'Narrator on'; b.style.opacity = me.off ? '.6' : '.9'; b.setAttribute('aria-pressed', String(!me.off)); }; b.addEventListener('click', (e) => { e.stopPropagation(); me.set(me.off); b.blur(); }); me.paint(); settle(b); }; if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
 }

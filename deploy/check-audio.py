@@ -175,110 +175,7 @@ def check_welcome_signal(browser, origin):
     print("Audio diagnostic · blocked clip rejects ready chime, restored recording detected")
 
 
-def check_radio_master(browser, origin):
-    """The station's independent mixer must obey the casino's saved master mute."""
-    if not origin.startswith("http://127.0.0.1:"):
-        raise RuntimeError("Local preview required")
-    page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
-                            is_mobile=True, service_workers="block", reduced_motion="reduce")
-    page.route("**/*", lambda route: route.continue_()
-               if route.request.url.startswith(origin + "/") else route.abort())
-    page.add_init_script(PROBE)
-    page.add_init_script("""
-        if (!sessionStorage.getItem('test-radio-initialized')) {
-            localStorage.setItem('blueback-sound-v1', 'off');
-            localStorage.setItem('blueback-host-v1', 'off');
-            sessionStorage.setItem('test-radio-initialized', '1');
-        }
-    """)
-    try:
-        page.goto(origin + "/casino-floor/#/studio", wait_until="domcontentloaded")
-        station = page.get_by_role("region", name="Mandingo Wave Radio")
-        pad = page.locator("#pads button").first
-        master = page.locator("#studioSoundBtn")
-        expect(station.get_by_role("switch", name="Radio")).to_have_attribute("aria-checked", "true")
-
-        def assert_silent():
-            expect(station).not_to_have_class(re.compile(r"\bon\b"))
-            assert page.evaluate("!BBStation.live && !BBStation.wave.on && !BBStation.voice"), "Radio stayed active"
-            # Clear the analyser window from before the mute gesture.
-            page.wait_for_timeout(180)
-            page.evaluate("window.peak=0")
-            page.wait_for_timeout(450)
-            assert page.evaluate("window.peak") < .0001, "Radio bypassed master mute"
-
-        pad.tap()
-        assert_silent()
-        master.tap()
-        expect(master).to_have_attribute("aria-pressed", "true")
-        expect(station).to_have_class(re.compile(r"\bon\b"))
-        assert page.evaluate("BBStation.live && BBStation.wave.on"), "Station did not resume"
-        master.tap()
-        expect(master).to_have_attribute("aria-pressed", "false")
-        assert_silent()
-        expect(station.get_by_role("switch", name="Radio")).to_have_attribute("aria-checked", "true")
-        page.reload(wait_until="domcontentloaded")
-        expect(station.get_by_role("switch", name="Radio")).to_have_attribute("aria-checked", "true")
-        pad.tap()
-        assert_silent()
-    finally:
-        page.close()
-    print("Studio radio · first tap respects saved mute; restore, re-mute and reload passed")
-
-
-def check_table_radio_layout(browser, origin):
-    # A station video opens after the first gesture. Block the third-party stream
-    # but retain its real iframe and hit-testing, with the clock inside a song slot.
-    if not origin.startswith("http://127.0.0.1:"):
-        raise RuntimeError("Local preview required")
-    for w, h, mobile in [(320, 640, True), (390, 844, True),
-                         (568, 320, True), (1280, 800, False)]:
-        page = browser.new_page(viewport={"width": w, "height": h}, has_touch=mobile,
-                                is_mobile=mobile, service_workers="block",
-                                reduced_motion="reduce")
-        page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
-        page.add_init_script("""const realNow = Date.now.bind(Date), started = realNow();
-            const song = Math.floor(started / 240000) * 240000 + 60000;
-            Date.now = () => song + realNow() - started;""")
-        page.set_default_timeout(10000)
-
-        def activate(control, trial=False):
-            if mobile:
-                control.tap(trial=trial)
-            else:
-                control.click(trial=trial)
-
-        try:
-            page.goto(origin + "/room?game=poker", wait_until="domcontentloaded")
-            activate(page.locator("#solo-table"))
-            expect(page.locator("#room-play")).to_be_visible()
-            expect(page.locator(".sx8.tv iframe")).to_be_visible()
-            action = page.locator("#game-controls").get_by_role("button", name="Stand pat")
-            expect(action).to_be_enabled()
-            # Focus is automatic for an active table. Both layouts must be usable.
-            activate(action, trial=True)
-            activate(page.locator("#focus"))
-            activate(action, trial=True)
-            assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
-            # Confirm the actual action enters the normal disposable game pipeline.
-            with page.expect_response(lambda r: "/action" in r.url and r.request.method == "POST") as response:
-                activate(action)
-            assert response.value.ok
-            # Preserve the radio's power and volume controls in the dock.
-            switch = page.get_by_role("switch", name="Radio", exact=True)
-            activate(switch)
-            expect(switch).to_have_attribute("aria-checked", "false")
-            activate(switch)
-            expect(switch).to_have_attribute("aria-checked", "true")
-            expect(page.get_by_role("slider", name="Radio volume")).to_be_enabled()
-        finally:
-            page.close()
-        print(f"{w}x{h} · radio on, table action reachable in focus and restore")
-
-
 def check(browser, origin):
-    check_radio_master(browser, origin)
-    check_table_radio_layout(browser, origin)
     check_welcome_signal(browser, origin)
     check_machine_switch(browser, origin)
     check_result_replay(browser, origin)
@@ -288,8 +185,6 @@ def check(browser, origin):
     page.set_default_timeout(12000)
     page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
     page.add_init_script(PROBE)
-    # The station has its own regression above. Measure only ELI and the master mixer here.
-    page.add_init_script("localStorage.setItem('bb-sexchun8-v1', JSON.stringify({on:false}))")
     page.goto(origin + "/casino-floor/#/studio", wait_until="domcontentloaded")
 
     def measure(selector, delay=300, silence=False):

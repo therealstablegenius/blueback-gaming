@@ -1,4 +1,4 @@
-// Sexchun 8 Radio: one station by the clock, on every game, off when you say off, and honest about what it plays.
+// Mandingo Wave Radio: one station by the clock, on its own page and on no game.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, readdirSync, writeFileSync, mkdtempSync, existsSync} from 'node:fs';
@@ -27,11 +27,11 @@ test('every line is recorded, short enough for the break, and every artist has a
   const all = clips(), have = new Set(readdirSync(F + 'sexchun8-voice').map((f) => f.slice(0, -4))); assert.deepEqual([...have].sort(), Object.keys(all).sort());
   for (const s of S.rotation(0)) assert.ok(all['next-' + s.artist], s.artist); assert.match(spoken('Sexchun 8 Radio'), /^Section Eight Radio/); assert.doesNotMatch(Object.values(all).map(spoken).join(' '), /Sexchun|N9ne/);
 });
-test('the switch: on every game page, never on store editions, and Black Salt loads nothing from outside', async () => {
-  const {addRadio} = await import('./deploy/build-casino.mjs'); assert.equal(typeof addRadio, 'function');
-  if (!existsSync('dist-casino/casino-floor/sexchun8.js')) return; const at = 'dist-casino/casino-floor/', has = (f) => readFileSync(f, 'utf8').split('data-sexchun8').length - 1;
-  for (const f of readdirSync(at).filter((x) => x.endsWith('.html'))) { const n = has(at + f), quiet = /store|privacy|terms|manual|npc-reactions|book-tour|truthave|^werewolf\.html/.test(f); assert.equal(n, quiet ? 0 : 1, f); if (n && f !== 'black-salt.html') assert.match(sitePagePolicy('/casino-floor/' + f) || '', /frame-src https:\/\/www\.youtube-nocookie\.com/, f + ' must be allowed to show the player'); }
-  assert.equal(has('dist-casino/room.html'), 1); assert.match(sitePagePolicy(siteAssetPath('/room')), /youtube-nocookie/); assert.match(readFileSync(at + 'black-salt.html', 'utf8'), /data-youtube="no"/); assert.doesNotMatch(sitePagePolicy('/casino-floor/black-salt.html'), /youtube/);
+test('the radio is on its own page and on no game page', () => {
+  assert.doesNotMatch(readFileSync('deploy/build-casino.mjs', 'utf8'), /addRadio|data-sexchun8/); assert.equal(siteAssetPath('/mandingo-wave-radio'), '/sexchun8-radio.html');
+  assert.doesNotMatch(sitePagePolicy(siteAssetPath('/room')), /youtube/); if (!existsSync('dist-casino/casino-floor/sexchun8.js')) return;
+  const at = 'dist-casino/casino-floor/', clean = (f) => assert.doesNotMatch(readFileSync(f, 'utf8'), /sexchun8/i, f); for (const f of readdirSync(at).filter((x) => x.endsWith('.html'))) clean(at + f); clean('dist-casino/room.html');
+  assert.ok(existsSync('dist-casino/sexchun8-radio.html')); assert.match(readFileSync('dist-casino/index.html', 'utf8'), /href="\/mandingo-wave-radio"/);
 });
 test("Truth's car radio goes quiet while the station is on, and comes back when it's off", () => {
   const src = readFileSync(F + 'truth-ave-radio.js', 'utf8'); for (const m of ['update(dt, dist, muted) {', 'updateInCar(dt, speed, muted) {']) assert.ok(src.slice(src.indexOf(m), src.indexOf(m) + 420).includes('if (this.station88) return this.hush();'), m); assert.match(readFileSync(F + 'bb-music.js', 'utf8'), /BBStation\?\.on/); assert.match(readFileSync(F + 'bb-player.js', 'utf8'), /BBStation\?\.power\(false\)/);

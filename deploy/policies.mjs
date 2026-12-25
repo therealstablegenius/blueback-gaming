@@ -3,7 +3,7 @@
 // Truth Ave's own page is hand-written: axiom0-casino/floor/truth-ave-privacy.html
 import {mkdirSync,writeFileSync,cpSync} from 'node:fs';
 import {join} from 'node:path';
-export const EFFECTIVE='December 23, 2026',EMAIL='therealhowardrice@gmail.com';
+export const EFFECTIVE='December 25, 2026',EMAIL='therealhowardrice@gmail.com';
 const CITY='grid chat voice member youtube weather osm links';
 const g=(slug,name,play,facts,where)=>({slug,name,play,facts:facts.split(' ').filter(Boolean),where});
 const table=(slug,name)=>g(slug,name,'/room?game='+slug,'account',"in Blueback Gaming's game rooms");
@@ -61,9 +61,6 @@ export const GAMES=[
  table('spades','Spades'),table('bid-whist','Bid Whist'),table('holdem',"Texas Hold'em"),table('video-poker','Video Poker'),
  table('three-card','Three Card Poker'),table('pai-gow','Pai Gow Poker'),table('bingo','Bingo'),table('trucker-bingo','Trucker Bingo'),
 ];
-// Sexchun 8 Radio plays YouTube's official uploads on every game with a page of its own but these.
-const NO_RADIO=new Set(['black-salt','blueback-royale','blueback-slots','orbital-slots']);
-for(const x of GAMES)if(!NO_RADIO.has(x.slug)&&!x.facts.includes('youtube'))x.facts.push('youtube');
 const RECEIVES={
  grid:'<strong>Player record:</strong> a random runner ID, your callsign, your character, game results and the time of the last update. We save this so your standing carries over between sessions. Games in the Truth Ave family share this record.',
  city:'<strong>Soul Auction activity:</strong> your runner ID, callsign and the play credits you pledge. We save this to run auctions and return credits.',

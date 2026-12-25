@@ -17,22 +17,15 @@ floorFiles.splice(i70ExitIndex + 1, 0, 'i70-route.js', 'i70-scenery.js', 'i70-bu
 // casino-floor name -> file in assets/photoreal
 export const streetKit=Object.fromEntries(['atlas-color','atlas-normal','atlas-orm','rooms','sidewalk'].flatMap(n=>['','-512'].map(q=>[`street-kit-${n}${q}.webp`,`models/kc-street-kit/${n}${q}.webp`]))); // She Devil's street
 export const i70Kit={'i70-kit-road.glb':'models/i70-road-segment-40ft/i70-road-segment-40ft.glb','i70-kit-guardrail.glb':'models/i70-guardrail-mgs/i70-guardrail-mgs_lod0.glb','i70-kit-guardrail-lod1.glb':'derived/i70/guardrail-lod1.glb','i70-kit-sign-kc.glb':'models/i70-guide-sign-kansas-city/i70-guide-sign-kansas-city_lod0.glb','i70-kit-grass-base.webp':'derived/i70/grass-base.webp','i70-kit-grass-normal.webp':'derived/i70/grass-normal.webp','i70-kit-night-env.webp':'derived/i70/night-env.webp'};
-// Sexchun 8 Radio goes on every game page. [page, options]; corner: 0 bottom left, 1 top left, 2 top right, 3 bottom right, 4 right side.
-// Black Salt can use the camera, so nothing outside this site loads there: he plays his own beat instead of YouTube.
+// Mandingo Wave Radio is only at /mandingo-wave-radio (Howard, Dec 25, 2026): it is not put on any game page.
+// QUIET: pages that aren't games, and the store editions.
 const QUIET=new Set(['manual.html','truth-ave-privacy.html','truth-ave-terms.html','npc-reactions.html','book-tour.html','truthave.html','werewolf.html','truth-ave-store.html','truth-ave-store-ldn.html']);
-export const RADIO_CORNER={'truth-ave.html':4,'room.html':3,'paseo.html':0,'she-devil.html':0,'bullet-train.html':0,'black-salt.html':0};
 /** Games with their own player for recorded lines, and pages that aren't games. Everything else gets the narrator (narrator.js). */
 const OWN_VOICE=new Set(['heavell.html','stl-nights.html','badly-broken.html','fleet.html','wicked.html']);
 export function addNarrator(out){
   const dir=join(out,'casino-floor'),pages=readdirSync(dir).filter(f=>f.endsWith('.html')&&!QUIET.has(f)&&!OWN_VOICE.has(f)&&f!=='index.html');
   for(const f of pages){const file=join(dir,f),html=readFileSync(file,'utf8');writeFileSync(file,html.replace('</head>','<script type="module" src="/casino-floor/narrator.js" data-narrator></script>\n</head>'));}
   return pages;
-}
-export function addRadio(out){
-  const dir=join(out,'casino-floor'),pages=[...readdirSync(dir).filter(f=>f.endsWith('.html')&&!QUIET.has(f)).map(f=>[join(dir,f),f]),[join(out,'room.html'),'room.html']];
-  for(const [file,name] of pages){const html=readFileSync(file,'utf8');if(!html.includes('</body>')||!html.includes('</head>'))throw Error('No place for the radio: '+name);
-    writeFileSync(file,html.replace('</head>','<link rel="stylesheet" href="/casino-floor/sexchun8.css">\n</head>').replace('</body>',`<script type="module" src="/casino-floor/sexchun8.js" data-sexchun8 data-youtube="${name==='black-salt.html'?'no':'yes'}" data-corner="${RADIO_CORNER[name]??2}"></script>\n</body>`));}
-  return pages.map(p=>p[1]);
 }
 export function buildCasino(out=join(repo,'dist-casino')) {
   out=resolve(out);
@@ -82,7 +75,7 @@ function assemble(out) {
   cpSync(join(floor,'queen-voice'),join(target,'queen-voice'),{recursive:true}); // Queen Arrion's
   cpSync(join(floor,'badly-voice'),join(target,'badly-voice'),{recursive:true}); // everything Badly Broken says
   cpSync(join(floor,'heavell-voice'),join(target,'heavell-voice'),{recursive:true});
-  cpSync(join(floor,'sexchun8-voice'),join(target,'sexchun8-voice'),{recursive:true}); // the DJ on every station
+  cpSync(join(floor,'sexchun8-voice'),join(target,'sexchun8-voice'),{recursive:true}); // the DJ's recorded lines
   cpSync(join(floor,'stl-voice'),join(target,'stl-voice'),{recursive:true});
   cpSync(join(floor,'wicked-voice'),join(target,'wicked-voice'),{recursive:true}); // Wicked Cricket's cast
   cpSync(join(floor,'keeper-map'),join(target,'keeper-map'),{recursive:true}); // Keeper of the Rage: nine real blocks
@@ -157,7 +150,7 @@ function assemble(out) {
   writeFileSync(join(out,'slots.html'),withAudio(standalone));
   writeFileSync(join(out,'orbital.html'),withAudio(readFileSync(join(repo,'orbital-slots','index.html'),'utf8'),'orbital'));
   writeStorePages(target); // app-store editions of Truth Ave and the werewolf
-  addNarrator(out); addRadio(out); // after the store editions, which carry no YouTube
+  addNarrator(out);
   writePolicies(repo,out); // /privacy/<game>: one privacy policy per game
   stamp(repo,out);
   refuseBrokenBuild(repo,out); // last: throws if any game code in it cannot load
