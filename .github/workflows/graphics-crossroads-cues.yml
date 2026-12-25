@@ -1,0 +1,43 @@
+name: Crossroads cinematic cues and accessibility
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/crossroads.js'
+      - 'axiom0-casino/floor/crossroads.css'
+      - 'deploy/check-crossroads-cues.mjs'
+      - '.github/workflows/graphics-crossroads-cues.yml'
+permissions:
+  contents: read
+concurrency:
+  group: crossroads-cues-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pair:
+    if: github.head_ref == 'graphics/crossroads-cues-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin baseline
+        run: |
+          git fetch --no-tags --depth=1 origin 95e9fb08753f7ff089760b92879af218065d7092
+          mkdir -p /tmp/crossroads-before
+          git show 95e9fb08753f7ff089760b92879af218065d7092:axiom0-casino/floor/crossroads.js > /tmp/crossroads-before/crossroads.js
+          git show 95e9fb08753f7ff089760b92879af218065d7092:axiom0-casino/floor/crossroads.css > /tmp/crossroads-before/crossroads.css
+          echo "BASELINE_ASSET_DIR=/tmp/crossroads-before" >> "$GITHUB_ENV"
+          echo "EVIDENCE_DIR=$GITHUB_WORKSPACE/engine/axiom/visual-output/crossroads-cues" >> "$GITHUB_ENV"
+          lscpu
+      - run: npm run build:casino && npm run test:release && npm run test:saas
+      - run: node deploy/check-crossroads-cues.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: crossroads-cues
+          path: engine/axiom/visual-output/crossroads-cues
+          if-no-files-found: ignore
