@@ -1,0 +1,8 @@
+{
+  "parent-desktop-noshadow": {
+    "error": "Page.evaluate: Target crashed "
+  },
+  "candidate-desktop-noshadow": {
+    "error": "Page.evaluate: Target crashed "
+  }
+}

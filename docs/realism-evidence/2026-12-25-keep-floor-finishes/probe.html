@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#111}canvas{width:100vw;height:100vh;display:block}</style><canvas id="v"></canvas>
+<script type="module">
+import {Run,PX} from './keep-core.js';
+import {View} from './keep-view.js';
+import * as THREE from './three.module.js';
+const view = new View(document.getElementById('v'),{calm:true});
+if(new URLSearchParams(location.search).has('noShadow')){view.R.shadowMap.enabled=false;view.torch.castShadow=false;}
+const floors = () => view.set.children.filter(o => o.isMesh && Math.abs(o.position.y + .15)<1e-7 && Math.abs(o.scale.y-.3)<1e-7 && Math.abs(o.scale.z-4.6)<1e-7);
+const hashImage = image => {const d=image.getContext('2d').getImageData(0,0,image.width,image.height).data;let h=2166136261; for(let i=0;i<d.length;i+=68){h=Math.imul(h^d[i],16777619)}return (h>>>0).toString(16)};
+const desc = o => ({a:(o.position.x-o.scale.x/2)*PX,b:(o.position.x+o.scale.x/2)*PX,top:o.position.y+o.scale.y/2,depth:o.scale.z,kind:o.userData.keepFloor?.kind??null,roughness:o.material.roughness,metalness:o.material.metalness,repeat:o.material.map.repeat.toArray(),offset:o.material.map.offset.toArray(),pixels:hashImage(o.material.map.image),size:[o.material.map.image.width,o.material.map.image.height],tris:o.geometry.index.count/3});
+window.audit = () => {const all=[]; for(const n of [1,3,13]) {const r=new Run(n);view.open(r); const built=floors();view.set.updateMatrixWorld(true);const probes=[];const ray=new THREE.Raycaster();for (const room of r.L.rooms) for(const [a,b] of r.L.floors) {const lo=Math.max(a,room.x0),hi=Math.min(b,room.x1);if(lo>=hi)continue;ray.set(new THREE.Vector3((lo+hi)/2/PX,1,0),new THREE.Vector3(0,-1,0));const hits=ray.intersectObjects(built,false);const o=hits[0]?.object;probes.push({a:lo,b:hi,expected:room.floor,actual:o?desc(o):null,hit:hits[0]?.point.y??null})}for(let i=0;i<r.L.floors.length-1;i++){const a=r.L.floors[i][1],b=r.L.floors[i+1][0];ray.set(new THREE.Vector3((a+b)/2/PX,1,0),new THREE.Vector3(0,-1,0));probes.push({a,b,gap:true,hits:ray.intersectObjects(built,false).length})}all.push({n,rooms:r.L.rooms,floors:r.L.floors,built:built.map(desc),probes});}return all};
+window.shot = async (n,x) => {const r=new Run(n);r.p.x=x;view.open(r);await Promise.allSettled([view.k,...view.people.map(p=>p.root)].map(o=>o.userData.humanReady));view.cx=x/PX;view.draw(r,0);return {camera:view.cam.position.toArray(),target:view.look.toArray(),snapshot:view.R.info.render,metrics:view.R.info.memory,pixels:[view.cv.width,view.cv.height],floor:floors().map(desc)}};
+window.ready=true;
+</script>

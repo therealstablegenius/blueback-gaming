@@ -1,0 +1,34 @@
+{
+  "parent-touch": {
+    "before": 70,
+    "moved": 97.16666666666664,
+    "pauseResumeRestart": true,
+    "warningSaved": true,
+    "webglFallback": true,
+    "pageErrors": []
+  },
+  "parent-compact-desktop": {
+    "before": 70,
+    "moved": 97.16666666666664,
+    "pauseResumeRestart": true,
+    "warningSaved": true,
+    "webglFallback": true,
+    "pageErrors": []
+  },
+  "candidate-touch": {
+    "before": 70,
+    "moved": 97.16666666666664,
+    "pauseResumeRestart": true,
+    "warningSaved": true,
+    "webglFallback": true,
+    "pageErrors": []
+  },
+  "candidate-compact-desktop": {
+    "before": 70,
+    "moved": 97.16666666666664,
+    "pauseResumeRestart": true,
+    "warningSaved": true,
+    "webglFallback": true,
+    "pageErrors": []
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "parent-touch": {
+    "shot": {
+      "camera": [
+        47,
+        2.1,
+        15
+      ],
+      "target": [
+        47,
+        1.25,
+        -0.4
+      ],
+      "snapshot": {
+        "frame": 1,
+        "calls": 57,
+        "triangles": 5556,
+        "points": 80,
+        "lines": 0
+      },
+      "metrics": {
+        "geometries": 46,
+        "textures": 5
+      },
+      "pixels": [
+        390,
+        844
+      ],
+      "floor": [
+        {
+          "a": 0,
+          "b": 1484,
+          "top": 0,
+          "depth": 4.6,
+          "kind": null,
+          "roughness": 0.9,
+          "metalness": 0,
+          "repeat": [
+            18.55,
+            2
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "pixels": "14300954",
+          "size": [
+            512,
+            512
+          ],
+          "tris": 12
+        },
+        {
+          "a": 1583.9999999999998,
+          "b": 2400,
+          "top": 0,
+          "depth": 4.6,
+          "kind": null,
+          "roughness": 0.9,
+          "metalness": 0,
+          "repeat": [
+            10.2,
+            2
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "pixels": "36061df7",
+          "size": [
+            512,
+            512
+          ],
+          "tris": 12
+        }
+      ]
+    },
+    "pageErrors": []
+  },
+  "parent-desktop": {
+    "error": "Page.evaluate: Target crashed "
+  },
+  "candidate-touch": {
+    "shot": {
+      "camera": [
+        47,
+        2.1,
+        15
+      ],
+      "target": [
+        47,
+        1.25,
+        -0.4
+      ],
+      "snapshot": {
+        "frame": 1,
+        "calls": 58,
+        "triangles": 5568,
+        "points": 80,
+        "lines": 0
+      },
+      "metrics": {
+        "geometries": 46,
+        "textures": 5
+      },
+      "pixels": [
+        390,
+        844
+      ],
+      "floor": [
+        {
+          "a": 0,
+          "b": 520,
+          "top": 0,
+          "depth": 4.6,
+          "kind": "boards",
+          "roughness": 0.9,
+          "metalness": 0,
+          "repeat": [
+            6.5,
+            2.0535714285714284
+          ],
+          "offset": [
+            0,
+            0
+          ],
+          "pixels": "14300954",
+          "size": [
+            512,
+            512
+          ],
+          "tris": 12
+        },
+        {
+          "a": 520,
+          "b": 1484,
+          "top": 0,
+          "depth": 4.6,
+          "kind": "boards_rot",
+          "roughness": 0.9,
+          "metalness": 0,
+          "repeat": [
+            12.05,
+            2.0535714285714284
+          ],
+          "offset": [
+            6.5,
+            0
+          ],
+          "pixels": "36061df7",
+          "size": [
+            512,
+            512
+          ],
+          "tris": 12
+        },
+        {
+          "a": 1583.9999999999998,
+          "b": 1880,
+          "top": 0,
+          "depth": 4.6,
+          "kind": "boards_rot",
+          "roughness": 0.9,
+          "metalness": 0,
+          "repeat": [
+            3.7,
+            2.0535714285714284
+          ],
+          "offset": [
+            19.8,
+            0
+          ],
+          "pixels": "36061df7",
+          "size": [
+            512,
+            512
+          ],
+          "tris": 12
+        },
+        {
+          "a": 1880,
+          "b": 2400,
+          "top": 0,
+          "depth": 4.6,
+          "kind": "tile",
+          "roughness": 0.35,
+          "metalness": 0,
+          "repeat": [
+            5.416666666666667,
+            1.9166666666666665
+          ],
+          "offset": [
+            19.583333333333336,
+            0
+          ],
+          "pixels": "10e94109",
+          "size": [
+            512,
+            512
+          ],
+          "tris": 12
+        }
+      ]
+    },
+    "pageErrors": []
+  },
+  "candidate-desktop": {
+    "error": "Page.evaluate: Target crashed "
+  }
+}

@@ -1,0 +1,2055 @@
+{
+  "summary": {
+    "parent": {
+      "wrong": 21,
+      "count": 53,
+      "wrongPx": 12924,
+      "wrongMetres": 323.1,
+      "solidMetres": 802.5,
+      "meshes": 14,
+      "tris": 168,
+      "maxMeshes": 2,
+      "actualFinishFingerprints": {
+        "boards": "2fe305d9",
+        "boards_wet": "f538ce6e",
+        "boards_rot": "c8fb3326",
+        "concrete": "5e451903"
+      }
+    },
+    "candidate": {
+      "wrong": 0,
+      "count": 53,
+      "wrongPx": 0,
+      "wrongMetres": 0,
+      "solidMetres": 802.5,
+      "meshes": 27,
+      "tris": 324,
+      "maxMeshes": 4,
+      "actualFinishFingerprints": {
+        "boards": "2fe305d9",
+        "linoleum": "27ce02bd",
+        "boards_wet": "f538ce6e",
+        "joists": "e0ae6ed3",
+        "boards_rot": "c8fb3326",
+        "tile": "7c589845",
+        "concrete": "5e451903",
+        "carpet": "5ef5a008"
+      }
+    }
+  },
+  "houses": {
+    "parent": [
+      {
+        "n": 1,
+        "built": [
+          {
+            "a": 0,
+            "b": 2340,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              29.25,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 520,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 520,
+            "hi": 1160,
+            "expected": "linoleum",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1160,
+            "hi": 1920,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1920,
+            "hi": 2340,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2340
+      },
+      {
+        "n": 2,
+        "built": [
+          {
+            "a": 0,
+            "b": 2500,
+            "kind": "boards_wet",
+            "imageHash": "f538ce6e",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              31.25,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 520,
+            "expected": "boards_wet",
+            "actual": "boards_wet",
+            "imageHash": "f538ce6e",
+            "hitY": 0
+          },
+          {
+            "lo": 520,
+            "hi": 1300,
+            "expected": "boards_wet",
+            "actual": "boards_wet",
+            "imageHash": "f538ce6e",
+            "hitY": 0
+          },
+          {
+            "lo": 1300,
+            "hi": 1940,
+            "expected": "boards",
+            "actual": "boards_wet",
+            "imageHash": "f538ce6e",
+            "hitY": 0
+          },
+          {
+            "lo": 1940,
+            "hi": 2500,
+            "expected": "joists",
+            "actual": "boards_wet",
+            "imageHash": "f538ce6e",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2500
+      },
+      {
+        "n": 3,
+        "built": [
+          {
+            "a": 0,
+            "b": 1484,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              18.55,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1584,
+            "b": 2400,
+            "kind": "boards_rot",
+            "imageHash": "c8fb3326",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              10.2,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 520,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 520,
+            "hi": 1160,
+            "expected": "boards_rot",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1160,
+            "hi": 1484,
+            "expected": "boards_rot",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1584,
+            "hi": 1880,
+            "expected": "boards_rot",
+            "actual": "boards_rot",
+            "imageHash": "c8fb3326",
+            "hitY": 0
+          },
+          {
+            "lo": 1880,
+            "hi": 2400,
+            "expected": "tile",
+            "actual": "boards_rot",
+            "imageHash": "c8fb3326",
+            "hitY": 0
+          },
+          {
+            "lo": 1484,
+            "hi": 1584,
+            "gap": true
+          }
+        ],
+        "solidPx": 2300
+      },
+      {
+        "n": 4,
+        "built": [
+          {
+            "a": 0,
+            "b": 2460,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              30.75,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 540,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 540,
+            "hi": 1300,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1300,
+            "hi": 1940,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1940,
+            "hi": 2460,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2460
+      },
+      {
+        "n": 5,
+        "built": [
+          {
+            "a": 0,
+            "b": 2520,
+            "kind": "concrete",
+            "imageHash": "5e451903",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              31.5,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 520,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 520,
+            "hi": 1280,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 1280,
+            "hi": 2000,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 2000,
+            "hi": 2520,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2520
+      },
+      {
+        "n": 6,
+        "built": [
+          {
+            "a": 0,
+            "b": 2420,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              30.25,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 540,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 540,
+            "hi": 1180,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1180,
+            "hi": 1900,
+            "expected": "linoleum",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1900,
+            "hi": 2420,
+            "expected": "linoleum",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2420
+      },
+      {
+        "n": 7,
+        "built": [
+          {
+            "a": 0,
+            "b": 2400,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              30,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 540,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 540,
+            "hi": 1240,
+            "expected": "carpet",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1240,
+            "hi": 1880,
+            "expected": "carpet",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1880,
+            "hi": 2400,
+            "expected": "carpet",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2400
+      },
+      {
+        "n": 8,
+        "built": [
+          {
+            "a": 0,
+            "b": 2560,
+            "kind": "concrete",
+            "imageHash": "5e451903",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              32,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1320,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 1320,
+            "hi": 2040,
+            "expected": "carpet",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 2040,
+            "hi": 2560,
+            "expected": "carpet",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2560
+      },
+      {
+        "n": 9,
+        "built": [
+          {
+            "a": 0,
+            "b": 2480,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              31,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1320,
+            "expected": "boards_wet",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1320,
+            "hi": 1960,
+            "expected": "boards_wet",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1960,
+            "hi": 2480,
+            "expected": "boards_wet",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2480
+      },
+      {
+        "n": 10,
+        "built": [
+          {
+            "a": 0,
+            "b": 2400,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              30,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1240,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1240,
+            "hi": 1880,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1880,
+            "hi": 2400,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2400
+      },
+      {
+        "n": 11,
+        "built": [
+          {
+            "a": 0,
+            "b": 2580,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              32.25,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1380,
+            "expected": "carpet",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1380,
+            "hi": 2060,
+            "expected": "carpet",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 2060,
+            "hi": 2580,
+            "expected": "carpet",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2580
+      },
+      {
+        "n": 12,
+        "built": [
+          {
+            "a": 0,
+            "b": 2560,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              32,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1360,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1360,
+            "hi": 2040,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 2040,
+            "hi": 2560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2560
+      },
+      {
+        "n": 13,
+        "built": [
+          {
+            "a": 0,
+            "b": 2580,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              32.25,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1260,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1260,
+            "hi": 1980,
+            "expected": "linoleum",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1980,
+            "hi": 2580,
+            "expected": "concrete",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2580
+      }
+    ],
+    "candidate": [
+      {
+        "n": 1,
+        "built": [
+          {
+            "a": 0,
+            "b": 520,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              6.5,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 520,
+            "b": 1160,
+            "kind": "linoleum",
+            "imageHash": "27ce02bd",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.65,
+            "metalness": 0,
+            "repeat": [
+              8,
+              2
+            ],
+            "offset": [
+              6.5,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1160,
+            "b": 2340,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              14.75,
+              2.0535714285714284
+            ],
+            "offset": [
+              14.5,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 520,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 520,
+            "hi": 1160,
+            "expected": "linoleum",
+            "actual": "linoleum",
+            "imageHash": "27ce02bd",
+            "hitY": 0
+          },
+          {
+            "lo": 1160,
+            "hi": 1920,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1920,
+            "hi": 2340,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2340
+      },
+      {
+        "n": 2,
+        "built": [
+          {
+            "a": 0,
+            "b": 1300,
+            "kind": "boards_wet",
+            "imageHash": "f538ce6e",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.55,
+            "metalness": 0,
+            "repeat": [
+              16.25,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1300,
+            "b": 1940,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              8,
+              2.0535714285714284
+            ],
+            "offset": [
+              16.25,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1940,
+            "b": 2500,
+            "kind": "joists",
+            "imageHash": "e0ae6ed3",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              7,
+              2
+            ],
+            "offset": [
+              24.25,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 520,
+            "expected": "boards_wet",
+            "actual": "boards_wet",
+            "imageHash": "f538ce6e",
+            "hitY": 0
+          },
+          {
+            "lo": 520,
+            "hi": 1300,
+            "expected": "boards_wet",
+            "actual": "boards_wet",
+            "imageHash": "f538ce6e",
+            "hitY": 0
+          },
+          {
+            "lo": 1300,
+            "hi": 1940,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1940,
+            "hi": 2500,
+            "expected": "joists",
+            "actual": "joists",
+            "imageHash": "e0ae6ed3",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2500
+      },
+      {
+        "n": 3,
+        "built": [
+          {
+            "a": 0,
+            "b": 520,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              6.5,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 520,
+            "b": 1484,
+            "kind": "boards_rot",
+            "imageHash": "c8fb3326",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              12.05,
+              2.0535714285714284
+            ],
+            "offset": [
+              6.5,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1584,
+            "b": 1880,
+            "kind": "boards_rot",
+            "imageHash": "c8fb3326",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              3.7,
+              2.0535714285714284
+            ],
+            "offset": [
+              19.8,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1880,
+            "b": 2400,
+            "kind": "tile",
+            "imageHash": "7c589845",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.35,
+            "metalness": 0,
+            "repeat": [
+              5.416666666666667,
+              1.9166666666666665
+            ],
+            "offset": [
+              19.583333333333336,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 520,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 520,
+            "hi": 1160,
+            "expected": "boards_rot",
+            "actual": "boards_rot",
+            "imageHash": "c8fb3326",
+            "hitY": 0
+          },
+          {
+            "lo": 1160,
+            "hi": 1484,
+            "expected": "boards_rot",
+            "actual": "boards_rot",
+            "imageHash": "c8fb3326",
+            "hitY": 0
+          },
+          {
+            "lo": 1584,
+            "hi": 1880,
+            "expected": "boards_rot",
+            "actual": "boards_rot",
+            "imageHash": "c8fb3326",
+            "hitY": 0
+          },
+          {
+            "lo": 1880,
+            "hi": 2400,
+            "expected": "tile",
+            "actual": "tile",
+            "imageHash": "7c589845",
+            "hitY": 0
+          },
+          {
+            "lo": 1484,
+            "hi": 1584,
+            "gap": true
+          }
+        ],
+        "solidPx": 2300
+      },
+      {
+        "n": 4,
+        "built": [
+          {
+            "a": 0,
+            "b": 2460,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              30.75,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 540,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 540,
+            "hi": 1300,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1300,
+            "hi": 1940,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1940,
+            "hi": 2460,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2460
+      },
+      {
+        "n": 5,
+        "built": [
+          {
+            "a": 0,
+            "b": 2520,
+            "kind": "concrete",
+            "imageHash": "5e451903",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              31.5,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 520,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 520,
+            "hi": 1280,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 1280,
+            "hi": 2000,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 2000,
+            "hi": 2520,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2520
+      },
+      {
+        "n": 6,
+        "built": [
+          {
+            "a": 0,
+            "b": 1180,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              14.75,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1180,
+            "b": 2420,
+            "kind": "linoleum",
+            "imageHash": "27ce02bd",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.65,
+            "metalness": 0,
+            "repeat": [
+              15.5,
+              2
+            ],
+            "offset": [
+              14.75,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 540,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 540,
+            "hi": 1180,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1180,
+            "hi": 1900,
+            "expected": "linoleum",
+            "actual": "linoleum",
+            "imageHash": "27ce02bd",
+            "hitY": 0
+          },
+          {
+            "lo": 1900,
+            "hi": 2420,
+            "expected": "linoleum",
+            "actual": "linoleum",
+            "imageHash": "27ce02bd",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2420
+      },
+      {
+        "n": 7,
+        "built": [
+          {
+            "a": 0,
+            "b": 540,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              6.75,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 540,
+            "b": 2400,
+            "kind": "carpet",
+            "imageHash": "5ef5a008",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.97,
+            "metalness": 0,
+            "repeat": [
+              23.25,
+              2
+            ],
+            "offset": [
+              6.75,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 540,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 540,
+            "hi": 1240,
+            "expected": "carpet",
+            "actual": "carpet",
+            "imageHash": "5ef5a008",
+            "hitY": 0
+          },
+          {
+            "lo": 1240,
+            "hi": 1880,
+            "expected": "carpet",
+            "actual": "carpet",
+            "imageHash": "5ef5a008",
+            "hitY": 0
+          },
+          {
+            "lo": 1880,
+            "hi": 2400,
+            "expected": "carpet",
+            "actual": "carpet",
+            "imageHash": "5ef5a008",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2400
+      },
+      {
+        "n": 8,
+        "built": [
+          {
+            "a": 0,
+            "b": 1320,
+            "kind": "concrete",
+            "imageHash": "5e451903",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              16.5,
+              2
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1320,
+            "b": 2560,
+            "kind": "carpet",
+            "imageHash": "5ef5a008",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.97,
+            "metalness": 0,
+            "repeat": [
+              15.5,
+              2
+            ],
+            "offset": [
+              16.5,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1320,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          },
+          {
+            "lo": 1320,
+            "hi": 2040,
+            "expected": "carpet",
+            "actual": "carpet",
+            "imageHash": "5ef5a008",
+            "hitY": 0
+          },
+          {
+            "lo": 2040,
+            "hi": 2560,
+            "expected": "carpet",
+            "actual": "carpet",
+            "imageHash": "5ef5a008",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2560
+      },
+      {
+        "n": 9,
+        "built": [
+          {
+            "a": 0,
+            "b": 560,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              7,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 560,
+            "b": 2480,
+            "kind": "boards_wet",
+            "imageHash": "f538ce6e",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.55,
+            "metalness": 0,
+            "repeat": [
+              24,
+              2.0535714285714284
+            ],
+            "offset": [
+              7,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1320,
+            "expected": "boards_wet",
+            "actual": "boards_wet",
+            "imageHash": "f538ce6e",
+            "hitY": 0
+          },
+          {
+            "lo": 1320,
+            "hi": 1960,
+            "expected": "boards_wet",
+            "actual": "boards_wet",
+            "imageHash": "f538ce6e",
+            "hitY": 0
+          },
+          {
+            "lo": 1960,
+            "hi": 2480,
+            "expected": "boards_wet",
+            "actual": "boards_wet",
+            "imageHash": "f538ce6e",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2480
+      },
+      {
+        "n": 10,
+        "built": [
+          {
+            "a": 0,
+            "b": 2400,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              30,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1240,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1240,
+            "hi": 1880,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1880,
+            "hi": 2400,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2400
+      },
+      {
+        "n": 11,
+        "built": [
+          {
+            "a": 0,
+            "b": 560,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              7,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 560,
+            "b": 2580,
+            "kind": "carpet",
+            "imageHash": "5ef5a008",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.97,
+            "metalness": 0,
+            "repeat": [
+              25.25,
+              2
+            ],
+            "offset": [
+              7,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1380,
+            "expected": "carpet",
+            "actual": "carpet",
+            "imageHash": "5ef5a008",
+            "hitY": 0
+          },
+          {
+            "lo": 1380,
+            "hi": 2060,
+            "expected": "carpet",
+            "actual": "carpet",
+            "imageHash": "5ef5a008",
+            "hitY": 0
+          },
+          {
+            "lo": 2060,
+            "hi": 2580,
+            "expected": "carpet",
+            "actual": "carpet",
+            "imageHash": "5ef5a008",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2580
+      },
+      {
+        "n": 12,
+        "built": [
+          {
+            "a": 0,
+            "b": 2560,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              32,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1360,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1360,
+            "hi": 2040,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 2040,
+            "hi": 2560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2560
+      },
+      {
+        "n": 13,
+        "built": [
+          {
+            "a": 0,
+            "b": 1260,
+            "kind": "boards",
+            "imageHash": "2fe305d9",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              15.75,
+              2.0535714285714284
+            ],
+            "offset": [
+              0,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1260,
+            "b": 1980,
+            "kind": "linoleum",
+            "imageHash": "27ce02bd",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.65,
+            "metalness": 0,
+            "repeat": [
+              9,
+              2
+            ],
+            "offset": [
+              15.75,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          },
+          {
+            "a": 1980,
+            "b": 2580,
+            "kind": "concrete",
+            "imageHash": "5e451903",
+            "size": [
+              512,
+              512
+            ],
+            "roughness": 0.9,
+            "metalness": 0,
+            "repeat": [
+              7.5,
+              2
+            ],
+            "offset": [
+              24.75,
+              0
+            ],
+            "top": 0,
+            "depth": 4.6,
+            "tris": 12
+          }
+        ],
+        "probes": [
+          {
+            "lo": 0,
+            "hi": 560,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 560,
+            "hi": 1260,
+            "expected": "boards",
+            "actual": "boards",
+            "imageHash": "2fe305d9",
+            "hitY": 0
+          },
+          {
+            "lo": 1260,
+            "hi": 1980,
+            "expected": "linoleum",
+            "actual": "linoleum",
+            "imageHash": "27ce02bd",
+            "hitY": 0
+          },
+          {
+            "lo": 1980,
+            "hi": 2580,
+            "expected": "concrete",
+            "actual": "concrete",
+            "imageHash": "5e451903",
+            "hitY": 0
+          }
+        ],
+        "solidPx": 2580
+      }
+    ]
+  }
+}

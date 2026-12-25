@@ -34,6 +34,39 @@ function paint(kind) {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; texCache.set(kind, t); return t;
 }
 const surface = (kind, rx, ry) => { const t = paint(kind).clone(); t.needsUpdate = true; t.repeat.set(rx, ry); return new THREE.MeshStandardMaterial({ map: t, roughness: kind.startsWith('tile') ? 0.35 : 0.9 }); };
+/** Intersect authored room finishes with the *existing* solid floor spans.
+ * Keep gaps intact; coalesce consecutive spans of the same finish inside each solid run. */
+export function floorSections(L) {
+  const sections = [];
+  for (const [a, b] of L.floors) {
+    const first = sections.length;
+    for (const rm of L.rooms) {
+      const start = Math.max(a, rm.x0), end = Math.min(b, rm.x1);
+      if (start >= end) continue;
+      const previous = sections[sections.length - 1];
+      if (sections.length > first && previous.b === start && previous.kind === rm.floor) previous.b = end;
+      else sections.push({ a: start, b: end, kind: rm.floor });
+    }
+  }
+  return sections;
+}
+/** One 512 px tile image has eight courses; a boards image has sixteen.
+ * Use metres per repeat, independent of segment width. These are authored
+ * finish estimates (not measurements of the real addresses in the tales). */
+export function floorFinish(kind) {
+  if (kind.startsWith('tile')) return { x: 2.4, z: 2.4, roughness: 0.35 };
+  if (kind.startsWith('boards')) return { x: 2, z: 2.24, roughness: kind === 'boards_wet' ? 0.55 : 0.9 };
+  return { x: 2, z: (FRONT - BACK) / 2, roughness: kind === 'linoleum' ? 0.65 : kind === 'carpet' ? 0.97 : 0.9 };
+}
+function floorSurface(section) {
+  const { a, b, kind } = section, finish = floorFinish(kind);
+  const map = paint(kind).clone();
+  map.needsUpdate = true;
+  map.repeat.set(M(b - a) / finish.x, (FRONT - BACK) / finish.z);
+  // World-anchored u prevents the printed pattern restarting across a hole.
+  map.offset.x = M(a) / finish.x;
+  return new THREE.MeshStandardMaterial({ map, roughness: finish.roughness, metalness: 0 });
+}
 let blobT = null; const blob = () => { if (blobT) return blobT; const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d'); for (let i = 0; i < 26; i++) { const r = 10 + 30 * hash(i), x = 64 + (hash(i * 3) - 0.5) * 70, y = 64 + (hash(i * 5) - 0.5) * 50; const G = g.createRadialGradient(x, y, 0, x, y, r); G.addColorStop(0, 'rgba(255,255,255,.95)'); G.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = G; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } return (blobT = new THREE.CanvasTexture(c)); };
 let softT = null; const soft = () => { if (softT) return softT; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), G = g.createRadialGradient(32, 32, 0, 32, 32, 32); G.addColorStop(0, 'rgba(255,255,255,1)'); G.addColorStop(0.4, 'rgba(255,255,255,.3)'); G.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = G; g.fillRect(0, 0, 64, 64); return (softT = new THREE.CanvasTexture(c)); };
 const glow = (color, size, o = 0.6) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft(), color, transparent: true, opacity: o, blending: THREE.AdditiveBlending, depthWrite: false })); s.scale.set(size, size, 1); return s; };
@@ -97,7 +130,11 @@ export class View {
     }
     add(box, std(0x2a1d14, 0.6), end, H / 2, BACK + 0.4, 0.22, H, 0.5);
     // the floor, with holes where the tale rotted it through
-    for (const [a, z] of L.floors) { const x0 = M(a), x1 = M(z), rm = L.rooms.find((q) => a < q.x1) || L.rooms[0]; add(box, surface(rm.floor, (x1 - x0) / 2, 2), (x0 + x1) / 2, -0.15, (BACK + FRONT) / 2, x1 - x0, 0.3, FRONT - BACK); }
+    for (const section of floorSections(L)) {
+      const x0 = M(section.a), x1 = M(section.b);
+      const floor = add(box, floorSurface(section), (x0 + x1) / 2, -0.15, (BACK + FRONT) / 2, x1 - x0, 0.3, FRONT - BACK);
+      floor.userData.keepFloor = section;
+    }
     add(box, std(0x020203, 1), end / 2, -3, 0, end + 40, 0.2, 10);
     // platforms: the furniture he climbs
     this.plats = L.plats.map((o) => { const g = new THREE.Group(), w = M(o.w), y = M(o.y); this.set.add(g); const wood = std(o.look === 'crate' ? 0x7a5a36 : o.look === 'joist' ? 0x4a3622 : o.look === 'tankstand' ? 0x2a2e30 : 0x5a3c26, 0.75);
