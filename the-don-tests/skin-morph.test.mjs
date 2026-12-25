@@ -18,7 +18,7 @@ test('both hero heads have bounded, localized position AND normal morphs; civili
  for(const don of [false,true]){
   const rig=buildCharacterRig(don),skin=rig.userData.headSkin,g=skin.geometry;
   const base=allVertices(skin);
-  assert.equal(base.length,1617);
+  assert.equal(base.length,don?2925:1617);
   assert.deepEqual(Object.keys(skin.morphTargetDictionary),poseNames);
   assert.equal(g.morphAttributes.normal.length,4);
   const initialNormals=Array.from(g.attributes.normal.array);

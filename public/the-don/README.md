@@ -550,5 +550,39 @@ Reproduce: `node --test the-don-tests/*.test.mjs`, then the loopback-only static
 
 Main was inspected separately at `e5a13c023fbf4f873c850ac4c8468e40545ba8cf`; it contains older character assets and distinct arsenal/vehicle/garden systems. The development patch changes only the rig, its regression and this evidence. The existing audio draft PR #105 is a separate candidate, not integrated or independently playback-verified here. The isolated narration manifest still has zero installed recordings for 230 authored cues; no audible narration, generated voice or recording-driven lip-sync is claimed. Physical phones/controllers, hardware GPU performance, full nine-episode human playthrough and the production-level release gate remain unexecuted. Next priority: approved recording reconciliation with the audio candidate, real playback and audio-driven facial timing; then the remaining stylized brow/nose/cheek continuity. No merge or deployment.
 
+## Continuous sculpted nasal relief — 2026-12-24
+
+Pinned isolated parent `4fd034f1a40a0a7082fe3a73f899219c0deeacd4`; main was separately inspected at `2fbae9bff6cc94ccb3ff21ec2281ae364ac20415` (the older segmented nose remains there). Fresh character-inspection renders of the pinned development parent showed a separate capsule-like bridge above an obvious detached-looking oval tip. The parent also had two individual shaded nostril ellipsoids. These overlapping objects were not part of the existing deformable facial skin, producing abrupt depth changes where their visible outlines met the head.
+
+This milestone removes those four Don-only primitives and sculpts a tapered bridge, continuous tip, two nasal wings and small lower recesses into the existing indexed PBR head itself. Nonuniform spherical sampling concentrates Don-only topology around the central face, retaining support around the temples, rear and neck. The same four absolute position/normal morphs now include this surface. The coalition partner and civilians keep their existing geometry and all other character/control, campaign, regional scenery, dialogue, memory, save and narration code remains unchanged. This is original stylized geometry; it is not a scan, measured likeness, texture or biometric reconstruction.
+
+Actual native Three.js r170 ray measurements at a 0.005-head-local-unit grid spacing across a fixed nasal region, including the actual geometry of the parent head and four nasal components:
+
+| Measurement | Pinned parent | Revised |
+|---|---:|---:|
+| First ray hits on nasal primitives separate from deformable skin | 721 / 1,189 | 0 / 1,189 |
+| Holes in sampled anterior profile | 0 | 0 |
+| Largest adjacent ray depth step (head-local units) | 0.053134 | 0.011485 |
+| Maximum nasal relief over analytical baseline face | 0.078705 | 0.077150 |
+| Separate nose meshes | 4 | 0 |
+| Total Don mesh objects | 59 | 55 |
+| Don base mesh vertices | 11,681 | 12,105 |
+| Don indexed triangles | 19,364 | 20,484 |
+
+The sampled largest depth step fell approximately 78.4%, while maximum protrusion is comparable. The new profile is integrated, not just masked by more meshes. The authored topology choice adds 424 net vertices and 1,120 triangles; no FPS gain is claimed. Across two role fixtures and five expression targets, actual skin ray protrusion remained 0.076987–0.077351 at the tip and 0.042413–0.045833 at the wings. The partner's original head remains 1,617 vertices and the civilian head 825. Both new groups fail on the pinned parent and pass against the candidate; existing garment and morph budget assertions were explicitly adjusted for the Don-only geometry. Native Node v24.24.0: **86/86** test groups passed, including eyelid attachment/closure, bounded facial morphs, role movement, recovery, campaign continuity, dialogue and narration regressions. All JavaScript syntax checks and Python browser harness parsing passed. The isolated source/test fixture was fetched at the pinned commit; 48 original files were checked against their recorded blob SHAs before edits, with the shared input source independently SHA-verified and Three.js supplied from the package-pinned 0.170.0 build.
+
+Actual Chromium 158.0.8127.0 / Playwright software-WebGL smoke passed all four independent candidate sessions with zero page errors; desktop used keyboard movement and touch-mobile used emulated touch. Opening/briefing, character inspection, check-in dialogue/nod, movement, pause/resume, wide view, fictional humor/reflection and chapter-two memory restoration were exercised in both roles.
+
+| Viewport | Role | Manual check-in heading error (rad) | Close/wide actor heights (px, player; companion) | Page errors |
+|---|---|---:|---|---:|
+| 1366×768 | alongside | 0.02127 | 190;213 / 42;43 | 0 |
+| 1366×768 | Don | 0.02005 | 190;215 / 42;44 | 0 |
+| 390×844 touch | alongside | 0.00116 | 159;175 / 43;46 | 0 |
+| 390×844 touch | Don | 0.00528 | 159;177 / 43;46 | 0 |
+
+Parent desktop inspection and all four candidate character-inspection screenshots were visually reviewed. The bridge now flows into the face and nose tip rather than appearing as two stacked pieces. The brows, mouth, skin detail and hair remain visibly stylized. Reproduce with `node --test the-don-tests/*.test.mjs` and the documented loopback-only `browser_smoke.py` gate. This run does not establish real phone/controller operation, hardware GPU frame time, a full nine-episode playthrough or production release readiness.
+
+The isolated narration manifest continues to list **0 installed recordings for 230 authored cues**. Separate audio PR #105 (head `b29972b48883e69d31aa88e2a543b91ae6cc2338`) reports 30 audio assets but targets main and uses a text-keyed `cues`/music manifest instead of this branch's `clips` catalog; importing the manifest alone would not install or verify all recordings. It was inspected only at the metadata/manifest level, not merged, fetched for playback, or independently audio-verified. Next priority: reconcile approved original voice recordings against the exact development catalog and validate audible playback and measured speech-to-face timing; improve remaining floating-looking brow/lip silhouettes. No simulated state is actual consciousness, and no new real-person quotations or biography were added. Development branch only; no merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

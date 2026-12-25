@@ -12,17 +12,38 @@ function curve(parent,m,points,r){return mesh(parent,new T.TubeGeometry(new T.Ca
 // Localized continuous surface poses complement the existing feature transforms.
 const SKIN_POSES=Object.freeze(['warm','concern','resolve','attention']);
 const bump=(x,y,cx,cy,rx,ry)=>Math.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2));
+// Redistribute the Don's spherical samples toward the central face. Preserve
+// the rear/temple support and use the same indexed, deformable head surface
+// rather than stacking separate nose primitives on top of that surface.
+function remapSpan(t,a,b,c,d){
+  return t<a?t*c/a:t>b?d+(t-b)*(1-d)/(1-b):c+(t-a)*(d-c)/(b-a);
+}
+function nasalRelief(x,y){
+  // Local original sculpt: a tapered bridge, continuous tip and two alae,
+  // with small underside depressions, not separate nostril discs.
+  return .035*bump(x,y,0,.055,.031,.10)
+    +.063*bump(x,y,0,-.036,.040,.035)
+    +.029*bump(Math.abs(x),y,.043,-.050,.023,.025)
+    -.016*bump(Math.abs(x),y,.034,-.073,.015,.011);
+}
 function sculptHead(parent,skin,don,civilian){
-  // Keep the many civilians on the original mesh budget; the two hero rigs
-  // get enough topology to support continuous cheek, brow and chin deformation.
-  const geo=new T.SphereGeometry(1,civilian?32:48,civilian?24:32),p=geo.attributes.position;
+  // Keep the partner and all civilian heads on their existing mesh budget.
+  const width=don?64:civilian?32:48,height=don?44:civilian?24:32;
+  const geo=new T.SphereGeometry(1,width,height),p=geo.attributes.position;
   for(let i=0;i<p.count;i++){
-    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    if(don){
+      const phi=2*Math.PI*remapSpan((i%(width+1))/width,9/64,27/64,.195,.305);
+      const theta=Math.PI*remapSpan(Math.floor(i/(width+1))/height,11/44,33/44,.36,.63);
+      x=-Math.cos(phi)*Math.sin(theta);y=Math.cos(theta);z=Math.sin(phi)*Math.sin(theta);
+    }
     // Fuller lower cheeks, a narrower temple, and a flattened chin; original stylized anatomy.
     const cheek=don?1+.095*Math.exp(-((y+.28)**2)/.15):1;
     const jaw=1-.13*Math.max(0,-y-.25);
     const chin=Math.max(-.94,y);
-    p.setXYZ(i,x*.275*cheek*jaw,chin*.34,z*.247*(1+.045*Math.max(0,-y)));
+    const sx=x*.275*cheek*jaw,sy=chin*.34,sz=z*.247*(1+.045*Math.max(0,-y));
+    const relief=don&&z>0?nasalRelief(sx,sy+.02)*Math.min(1,z/.6)**2:0;
+    p.setXYZ(i,sx,sy,sz+relief);
   }
   geo.computeVertexNormals();
   if(!civilian){
@@ -301,10 +322,13 @@ export function buildCharacterRig(don=false,civilian=false){
   const head=group(chest,0,1.10,0);head.scale.set(.60,.58,.60);
   const headSkin=sculptHead(head,skin,don,civilian);
   for(const side of [-1,1]){ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}
-  // Sculpted nose bridge, tip and nasolabial marks with individual facial transform controls.
-  const bridge=ell(head,skin,0,.047,.239,.055,.112,.057);bridge.rotation.x=-.15;
-  ell(head,skin,0,-.028,.267,.058,.042,.058);
-  for(const side of [-1,1])ell(head,skinShadow,side*.036,-.056,.273,.018,.009,.012);
+  // The Don's nose is part of his indexed skin, so every expression deforms
+  // it along with the cheeks and forehead. Keep other rigs' original noses.
+  if(!don){
+    const bridge=ell(head,skin,0,.047,.239,.055,.112,.057);bridge.rotation.x=-.15;
+    ell(head,skin,0,-.028,.267,.058,.042,.058);
+    for(const side of [-1,1])ell(head,skinShadow,side*.036,-.056,.273,.018,.009,.012);
+  }
   const eyes=[],brows=[];
   for(const side of [-1,1]){
     const eye=group(head,side*.107,.104,don ? .205 : .213);
