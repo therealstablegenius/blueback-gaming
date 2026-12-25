@@ -69,8 +69,22 @@ function utility(id,high,m){
      mesh(field,new T.OctahedronGeometry(.065,0),light,0,.52,0);
    }
  }else if(id==='iris'){
-   c(g,shell,.44,.6,.27,6,0,.27);c(g,edge,.34,.44,.14,6,0,.44);c(g,light,.055,.27,.29,3,0,.66);
-   if(high){ring(g,dark,.41,.035,n,0,.39);for(let i=0;i<3;i++)b(g,edge,.1,.04,.21,Math.sin(i*2.094)*.41,.43,Math.cos(i*2.094)*.41,0,i*2.094)}
+   // A suspended cyan compass crystal framed by an original ceramic cradle.
+   // Its rotating arrow is an abstract arena-objective visualization.
+   c(g,dark,.42,.48,.13,6,0,.11);
+   c(g,shell,.42,.38,.16,6,0,.255).name='iris-cradle';
+   for(const sign of [-1,1]){
+     plate(g,shell,[[sign*.23,.30],[sign*.46,.30],[sign*.48,.93],[sign*.39,1.15],[sign*.31,.94]],.17);
+     b(g,edge,.08,.08,.20,sign*.41,.92);
+   }
+   const pointer=new T.Group();pointer.position.y=.83;g.add(pointer);g.userData.irisPointer=pointer;
+   const prism=mesh(pointer,new T.OctahedronGeometry(.32,0),glass);prism.scale.set(.65,1.25,.65);prism.name='iris-prism';
+   plate(pointer,light,[[-.11,-.08],[.11,-.08],[0,.18]],.075,0,0,.21).name='iris-pointer';
+   if(high){
+     ring(pointer,edge,.27,.024,12,0,-.14);
+     for(const x of [-.34,.34])b(g,light,.075,.09,.035,x,.46,.10);
+     ring(g,edge,.36,.021,12,0,.34);
+   }
  }else if(id==='echo'){
    mesh(g,new T.OctahedronGeometry(.56,0),shell,0,.59,0,0,.2);
    mesh(g,new T.OctahedronGeometry(.19,0),light,0,1.12,0,0,.2);ring(g,edge,.35,.04,n,0,.11);
@@ -84,12 +98,37 @@ function utility(id,high,m){
    b(g,light,.1,.32,.04,0,.48,.335);b(g,light,.26,.1,.04,0,.48,.335);
    if(high){ring(g,light,.34,.025,n,0,.69);ring(g,edge,.34,.03,n,0,.26)}
  }else if(id==='harbor'){
-   c(g,dark,.58,.46,.18,6,0,.2);c(g,shell,.49,.52,.16,6,0,.36);c(g,light,.34,.34,.045,6,0,.46);
-   if(high){ring(g,edge,.46,.03,6,0,.46);for(let i=0;i<6;i++)b(g,edge,.08,.045,.12,Math.sin(i*Math.PI/3)*.43,.51,Math.cos(i*Math.PI/3)*.43)}
+   // Upright hexagonal field lens with layered teal glass and a projected
+   // protective symbol. This is decorative fantasy art, not device hardware.
+   const hex=[[-.49,.42],[-.49,.89],[0,1.20],[.49,.89],[.49,.42],[0,.13]];
+   plate(g,shell,hex,.15,0,0,0).name='harbor-frame';
+   const inner=hex.map(([x,y])=>[x*.80,.665+(y-.665)*.80]);
+   plate(g,edge,inner,.075,0,0,.09);
+   plate(g,glass,inner.map(([x,y])=>[x*.88,.665+(y-.665)*.88]),.09,0,0,.16).name='harbor-facet';
+   b(g,dark,.56,.13,.34,0,.13,-.045);
+   const emblem=new T.Group();emblem.position.set(0,.665,.225);g.add(emblem);g.userData.harborEmblem=emblem;
+   const jewel=mesh(emblem,new T.OctahedronGeometry(.19,0),light,0,0,.035);jewel.scale.set(1,1,.32);jewel.name='harbor-emblem';
+   ring(emblem,edge,.26,.019,high?16:8,0,0,.045,0);
+   if(high){
+     for(const sign of [-1,1])for(const y of [.49,.83])b(g,light,.047,.095,.04,sign*.40,y,.11);
+     b(g,edge,.38,.04,.06,0,.25,-.11);
+   }
  }else if(id==='glimpse'){
-   b(g,shell,.92,.23,.64,0,.23);b(g,dark,.79,.06,.52,0,.38);c(g,edge,.22,.22,.14,n,.13,.44);
-   c(g,light,.15,.15,.025,n,.13,.53);
-   if(high){ring(g,edge,.22,.035,n,.13,.52);b(g,light,.18,.025,.09,-.26,.42,.14);b(g,edge,.1,.05,.36,-.38,.25)}
+   // Amber archive-viewing tile with a wide, faceted case and rotating
+   // fictional scene glyph. No real cameras, access systems or signals.
+   const contour=[[-.68,.14],[-.78,.25],[-.78,.56],[-.67,.69],[.67,.69],[.78,.56],[.78,.25],[.68,.14]];
+   plate(g,shell,contour,.30).name='glimpse-shell';
+   plate(g,dark,contour.map(([x,y])=>[x*.91,.415+(y-.415)*.85]),.065,0,0,.16);
+   b(g,glass,.70,.35,.045,-.21,.415,.21);
+   const optic=c(g,edge,.17,.19,.07,high?16:8,.46,.415,.23,Math.PI/2);optic.name='glimpse-optic';
+   c(g,light,.105,.105,.04,high?12:6,.46,.415,.28,Math.PI/2);
+   const glyph=new T.Group();glyph.position.set(-.21,.415,.25);g.add(glyph);g.userData.glimpseGlyph=glyph;
+   mesh(glyph,new T.OctahedronGeometry(.13,0),light).name='glimpse-glyph';
+   if(high){
+     ring(g,edge,.20,.022,16,.46,.415,.28,0);
+     for(const x of [-.61,.61])b(g,edge,.05,.17,.065,x,.415,-.17);
+     for(const x of [-.22,0,.22])b(g,light,.09,.035,.045,x,.19,.17);
+   }
  }else if(id==='glyph'){
    // Original ceramic archive medallion: stepped hex shell, rotating emblem disc.
    c(g,dark,.47,.55,.16,6,0,.13);c(g,shell,.51,.51,.2,6,0,.29);
@@ -407,6 +446,9 @@ export function animateAsset(model,time){
    if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
    if(level.userData.havenFlag)level.userData.havenFlag.rotation.y=time*1.1;
    if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
+   if(level.userData.irisPointer)level.userData.irisPointer.rotation.y=time*1.35;
+   if(level.userData.harborEmblem)level.userData.harborEmblem.rotation.z=time*.8;
+   if(level.userData.glimpseGlyph)level.userData.glimpseGlyph.rotation.z=time*1.1;
    if(level.userData.floatBeacon){level.userData.floatBeacon.position.y=.5+.035*Math.sin(time*3);level.userData.floatBeacon.rotation.y=time*1.2;}
    if(level.userData.relayCrown)level.userData.relayCrown.rotation.y=time*1.4;
    if(level.userData.storyDial)level.userData.storyDial.rotation.z=time*1.35;
