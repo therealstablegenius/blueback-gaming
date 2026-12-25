@@ -34,6 +34,7 @@ export const GAMES=[
  g('causeway','The Chroma Toxic Causeway','/causeway',''),
  g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
  g('ales-circle','Ales Circle','/ales-circle','saves'),
+ g('crossroads','Crossroads: The Ninth Frequency','/crossroads','saves'),
  g('heavell','HEAVELL','/heavell','saves'),
  g('wicked-cricket','Wicked Cricket: The Twisted One','/wicked-cricket','saves soundcloud'),
  g('stl-nights','Show Me the Dark','/stl-nights','saves'),

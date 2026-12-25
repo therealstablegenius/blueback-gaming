@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crossroads: The Ninth Frequency | Blueback Gaming</title>
+<meta name="description" content="Every street remembers something. A Kansas City supernatural mystery by Howard Rice, played on the real streets: the Crossroads, 18th and Vine, Troost, Prospect. Game II of the anthology.">
+<meta name="theme-color" content="#07060c">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./crossroads.css">
+</head>
+<body>
+<canvas id="view" aria-label="Crossroads, 3D view of Kansas City"></canvas><div id="veil"></div>
+<div id="hud" hidden><b id="act"></b><span id="goal" role="status"></span></div>
+<ol id="tasks" hidden aria-label="What to do"></ol>
+<div id="tools" hidden><button id="sound" aria-pressed="false">Sound off</button><a class="b" href="/causeway">Leave</a></div>
+<section id="intro" class="card mid">
+  <p class="kick">BLUEBACK GAMING · GAME II OF THE ANTHOLOGY</p>
+  <h1>Crossroads<small>The Ninth Frequency</small></h1>
+  <p class="tag">Every street remembers something.</p>
+  <p>Kansas City has two maps. Malcolm Reed, host of Crossroads Radio, takes a call from a man he buried, and a voice in the soundboard tells him to find G on Troost.</p>
+  <p>Played on the real Kansas City streets: the Crossroads, 18th and Vine, Troost, Prospect, the West Bottoms, Independence Avenue. Nine acts. One choice at the end that follows you into Slaughterhaus 8.</p>
+  <p class="fine">Supernatural mystery and psychological horror. No gore. A few frightening sights. Saves your place on this device.</p>
+  <div class="row"><button id="enter" class="go">Tune in</button><button id="resume" hidden></button><a class="b" href="/causeway">Causeway</a></div>
+  <details><summary>The cast</summary><ul id="cast"></ul></details>
+  <p class="keys">WASD to move, mouse or drag to look, E to use. On a phone: the pad and USE.</p>
+</section>
+<section id="talk" class="card low" hidden aria-live="polite"><p id="who"></p><p id="line"></p><div class="row" id="picks"></div></section>
+<p id="slug" aria-live="polite"></p><p id="cue"></p>
+<div id="meter" hidden><i></i><span></span></div>
+<div id="arrow" hidden aria-hidden="true">▲</div>
+<div id="key9" hidden title="The brass key engraved with the number nine">9</div>
+<div id="map" hidden title="The hidden street map"></div>
+<ul id="abil" hidden aria-label="G's abilities"></ul>
+<div id="gps" hidden aria-hidden="true"></div>
+<nav id="travel" hidden aria-label="The other Kansas City"></nav>
+<figure id="funeral" hidden><div></div><figcaption>MALCOLM REED · HOMEGOING</figcaption></figure>
+<div id="dial" hidden><i></i></div>
+<section id="title-card" hidden><h2>CROSSROADS</h2><p></p></section>
+<section id="end" class="card mid" hidden><h2 id="end-t"></h2><p id="end-b"></p>
+  <div class="row"><a class="b go" href="/slaughterhaus-8" id="next-game">Next: Slaughterhaus 8</a><a class="b" href="/slaughterhouse9/">Slaughterhouse 9</a><button id="again">Start over</button><a class="b" href="/causeway">Causeway</a></div>
+  <p class="keys">Story by Howard Rice. An all-Black cast, set in Kansas City, Missouri. <span id="credit"></span></p></section>
+<div id="pad"><button data-k="KeyW" aria-label="Forward">▲</button><button data-k="KeyA" aria-label="Left">◀</button><button data-k="KeyS" aria-label="Back">▼</button><button data-k="KeyD" aria-label="Right">▶</button></div>
+<button id="use">USE</button><div id="extra"></div>
+<p id="say" role="status"></p><p id="hint"></p>
+<script type="module" src="./crossroads.js"></script>
+</body>
+</html>
