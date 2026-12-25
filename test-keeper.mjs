@@ -33,3 +33,11 @@ test('the page ships with everything it asks for', () => {
   for (const p of ['/keeper-of-the-rage', '/keeper']) assert.equal(SITE_REDIRECTS[p], '/casino-floor/keeper.html'); assert.ok(sitePagePolicy('/casino-floor/keeper.html'));
   const g = GAMES.find((q) => q.slug === 'keeper-of-the-rage'); assert.match(policyHtml(g), /your location is not sent to us or saved/); assert.doesNotMatch(policyHtml(GAMES.find((q) => q.slug === 'paseo')), /How far am I/);
 });
+test('fully narrated: every word of the story, every number and every moment has a line for the voice worker', async () => {
+  const V = await load(F + 'keeper-say.js'), { said, name } = await import('./deploy/narrate-lines.mjs'), plan = said(), page = readFileSync(F + 'keeper.html', 'utf8'), js = readFileSync(F + 'keeper.js', 'utf8'), voiced = (list) => { for (const t of list) assert.ok(plan.has(name(V.spoken(t))), t); };
+  for (const x of [B.PROLOGUE, B.INTROS, B.OUTCOMES, B.SERIES_ENDS, B.SERIES, B.STAGES, B.HINTS, Object.values(B.LINES), Object.entries(B.VERDICTS), Object.values(B.LOSSES)]) voiced(x.flat(3));
+  for (const [k, n] of all) { voiced(V.briefing(k, n)); assert.ok(V.briefing(k, n).includes(B.INTROS[k][n])); voiced(V.paused(k, n)); voiced(V.lost('broke', n)); voiced(V.lost('boxed', n)); }
+  for (let q = 0; q <= 100; q++) voiced(V.score({ cleared: Array(Math.min(81, q)), rage: q, composure: 100 - q, heat: q + 0.4, receipts: q })); for (const [lat, lon] of [[39.0998, -94.5785], [39.09, -94.5], [38.95, -94.75], [39.3, -94.9], [39.1, -90]]) for (let n = 0; n < 9; n++) voiced(V.distance(n, G.from(lat, lon)));
+  const log = ['>>> 81-RUN CYCLE COMPLETE. Verdict: UNBROKEN WITNESS.', '>>> Advanced to Cold Iron.', '[S1E1] Held composure at I-70 Overpass Gridlock.', '[S2E9] Filed receipt #4 into the ledger.', '[S3E2] BLACK MARK stamped on Prospect & 31st Corner Store.', 'Run initialized on I-70. Keep the ledger straight.']; assert.equal(V.ledger(log, 9).length, 11); voiced(V.ledger(log, 9));
+  for (const t of [...V.WELCOME, ...V.WARNING, V.NEAR.kept, V.CONTROLS.join(' ')]) assert.ok(page.includes(t), t); assert.match(page, /<main id="game" data-noread>/); for (const w of ['briefing(', 'paused(', 'lost(', 'CHOICES)', 'WARNING)', 'PROLOGUE[i]]', '[m].flat()', 'distance(', 'score(']) assert.ok(js.includes(w), w);
+});
