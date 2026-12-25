@@ -8,10 +8,13 @@ await mkdir(out, {recursive:true});
 const browser = await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const types = {'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
 try {
-  for (const world of ['truth','highway']) for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
+  for (const world of ['truth','highway','jefferson']) for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
     const touch = width < 1000;
+    const jc = world === 'jefferson';
+    const city = jc ? 'jc' : 'stl';
+    const station = jc ? 'USGS-06910450' : 'USGS-07010000';
     const page = await browser.newPage({viewport:{width,height}, deviceScaleFactor:1, hasTouch:touch, isMobile:touch,
-      reducedMotion:'reduce', serviceWorkers:'block'});
+      reducedMotion:jc && !touch ? 'no-preference' : 'reduce', serviceWorkers:'block'});
     page.setDefaultTimeout(90000);
     const errors = [];
     if(world==='highway')await page.addInitScript(()=>{const get=Storage.prototype.getItem,set=Storage.prototype.setItem;Storage.prototype.getItem=function(k){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return get.call(this,k)};Storage.prototype.setItem=function(k,v){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return set.call(this,k,v)}});
@@ -20,13 +23,13 @@ try {
     await page.routeWebSocket(/.*/, ws=>ws.close());
     await page.route('**/*',async route=>{
       const req = route.request(), url = new URL(req.url());
-      if (url.href === 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_id=USGS-07010000&parameter_code=00065&limit=2&f=json') {
+      if (url.href === 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_id=' + station + '&parameter_code=00065&limit=2&f=json') {
         calls++;
         if (width === 844) return route.abort();
         assert.equal(req.headers().referer,undefined);
         const t = new Date(Date.now()-75*60000).toISOString().slice(0,19)+'Z';
         return route.fulfill({headers:{'access-control-allow-origin':'*'},json:{
-          type:'FeatureCollection',features:[{type:'Feature',properties:{monitoring_location_id:'USGS-07010000',parameter_code:'00065',statistic_id:'00011',unit_of_measure:'ft',value:'2.37',time:t,qualifier:null,approval_status:'Provisional'}}]
+          type:'FeatureCollection',features:[{type:'Feature',properties:{monitoring_location_id:station,parameter_code:'00065',statistic_id:'00011',unit_of_measure:'ft',value:jc?'7.43':'2.37',time:t,qualifier:null,approval_status:'Provisional'}}]
         }});
       }
       if (url.origin !== 'https://blueback.test' || req.method() !== 'GET' || url.pathname.startsWith('/api/') ||
@@ -44,10 +47,10 @@ try {
           await activate(page.locator('#ph-tabs').getByRole('button',{name:'LIVE',exact:true}));
         } else await activate(page.locator('#i70-live-btn'));
       };
-      const truth=world==='truth', list=truth?'#live-feeds':'#i70-live-list', panel=truth?'#pause-modal':'#i70-live', resume=truth?'#btn-resume':'#i70-live-close';
+      const truth=world!=='highway', list=truth?'#live-feeds':'#i70-live-list', panel=truth?'#pause-modal':'#i70-live', resume=truth?'#btn-resume':'#i70-live-close';
       if(truth){
-        await page.goto('https://blueback.test/casino-floor/truth-ave.html?city=stl&quality=low',{waitUntil:'domcontentloaded'});
-        await page.waitForFunction(()=>window.TruthAve?.city==='stl' && !document.querySelector('#btn-start').disabled);
+        await page.goto('https://blueback.test/casino-floor/truth-ave.html?city='+city+'&quality=low',{waitUntil:'domcontentloaded'});
+        await page.waitForFunction(id=>window.TruthAve?.city===id && !document.querySelector('#btn-start').disabled,city);
         await activate(page.locator('#btn-start'));await page.waitForFunction(()=>document.body.dataset.phase==='running');await page.keyboard.press('p');
       }else{
         await page.goto('https://blueback.test/casino-floor/i70.html?quality=low',{waitUntil:'domcontentloaded'});
@@ -57,12 +60,14 @@ try {
       }
       await page.locator(panel).waitFor({state:'visible'});
       const button=page.locator(list+' button'), status=page.locator(list+' [role=status]');
-      assert.equal(calls,0);assert.match(await button.innerText(),/Mississippi River level/);
+      assert.equal(calls,0);assert.match(await button.innerText(),jc ? /Missouri River level/ : /Mississippi River level/);
+      assert.equal(await page.locator(list+' a[href*="monitoring-location"]').getAttribute('href'),
+        'https://waterdata.usgs.gov/monitoring-location/'+station+'/');
       assert.ok(await page.locator(list+' a[href*="modot"]').count()>0);
       if(touch)await button.tap();else{await button.focus();await page.keyboard.press('Enter');}
       await status.waitFor();await page.waitForFunction(sel=>/Delayed observation|Reading unavailable/.test(document.querySelector(sel).textContent),list+' [role=status]');
       const label=await status.innerText();
-      assert.match(label,width===844 ? /unavailable/ : /Delayed observation.*2\.37 ft.*provisional/);
+      assert.match(label,width===844 ? /unavailable/ : jc ? /Delayed observation.*7\.43 ft.*provisional/ : /Delayed observation.*2\.37 ft.*provisional/);
       await button.dispatchEvent('click');assert.equal(calls,1);
       assert.ok(await page.locator(panel).evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       if(!truth){
