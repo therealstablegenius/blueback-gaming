@@ -1,0 +1,41 @@
+Local HEAD: 8d00b930d96e8d864369d3aefcc1af2a287704c8
+Selected-source-equivalent base: 70270d31ac4662da638140d25e5d8ee2529573f6
+Final source blob SHA:
+b053f51ea60ccbb09543456dbecc2fbe6b1204ce
+74d516a11818ff753efe06a14b2769a5be21dbc6
+CPU model:
+model name	: AMD EPYC 9V74 80-Core Processor
+--- build-before ---
+> node deploy/build-casino.mjs
+
+Built full casino: <isolated-worktree>/dist-casino
+Floor uses existing checked-in Blueback opening; separate HRM cut not in source.
+--- build-final ---
+> node deploy/build-casino.mjs
+
+Built full casino: <isolated-worktree>/dist-casino
+Floor uses existing checked-in Blueback opening; separate HRM cut not in source.
+--- lighting-final ---
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+ℹ duration_ms 253.542468
+--- engine ---
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+ℹ duration_ms 7316.980425
+--- release-final ---
+ℹ tests 172
+ℹ pass 172
+ℹ fail 0
+ℹ duration_ms 42329.267445
+--- saas ---
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+ℹ duration_ms 18897.782947
+--- browser-availability ---
+Playwright executable: <playwright-cache>/chromium-1234/chrome-linux64/chrome exists: false
+System Chromium actual binary exists: false
+Browser blocked: browserType.launch: Executable doesn't exist at <playwright-cache>/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell

@@ -19,7 +19,7 @@ import { createCopilot } from './ez-copilot.js';
 import { campaign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { ESTATES, ESTATE, runwayOf, deeds, buyDeed, priceOf, DEED_PRICE, CALLSIGN, toLonLat, fmtGPS, MSL0, AIRSPACE_NM } from './estates-data.js';
-import { buildEstate, buildMissouri, buildAircraft } from './estate-world.js';
+import { buildEstate, buildMissouri, buildAircraft, createEstateCourtyardLighting } from './estate-world.js';
 import { poseMountedRider, poseWagonRider, resetSeatedRider, saddleHorse, releaseEquine } from './estate-equine.js';
 import { BREEDS, HORSE_MISSIONS, gait, buildTeam, buildMarker, MountedPatrol, buildHorseBreed, PatrolBeat, BEAT_ROUTE } from './estate-horses.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
@@ -73,6 +73,7 @@ const missouri = buildMissouri(scene, { terrain: terrain.enabled });
 const fallbackTex = missouri.farm.clone(); fallbackTex.repeat.set(10, 10); fallbackTex.needsUpdate = true;
 const imagery = new ImageryGround(scene, { enabled: !params.has('noimagery'), terrain, fallback: terrain.enabled ? fallbackTex : null, anisotropy: renderer.capabilities.getMaxAnisotropy() });
 const estates = Object.fromEntries(ESTATES.map((e) => { const b = buildEstate(e, { low: params.get('quality') === 'low' }); scene.add(b.root); b.pad = terrain.addPad(e.x, e.z - 170, 900, 700); terrain.load(e.lon, e.lat, 12); return [e.id, b]; }));
+const courtyard = createEstateCourtyardLighting(scene, estates);
 const ground = (x, z) => terrain.height(x, z);
 /* ---------------- farm life: the field, the tractor, the trough ---------------- */
 for (const b of Object.values(estates)) {
@@ -1091,6 +1092,7 @@ function loop(now) {
   netUpdate(dt); comms.update(dt);
   st.saveT += dt; if (st.saveT > 4) { st.saveT = 0; if (st.mode !== 'menu') autosave(); }
   if (Math.floor(st.t * 4) !== Math.floor((st.t - dt) * 4)) gps();
+  courtyard.update({ daylight: kcSky.state.daylight, mode: st.mode, estateId: st.estate, cameraPosition: camera.position });
   renderer.render(st.mode==='house' && interiorScene ? interiorScene : scene, camera);
 }
 renderMenu();

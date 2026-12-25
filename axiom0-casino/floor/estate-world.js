@@ -282,6 +282,67 @@ function buildGarage(e, stoneM, trimM, slots) {
   return g;
 }
 
+// Original four-post courtyard lighting; one two-light pool for all four estates.
+// Local coordinates are meters relative to the estate pad. Posts stay outside
+// the eight-meter drive and portico blockers; no gameplay colliders are changed.
+const COURTYARD_PAIRS = Object.freeze([{ x: 6.2, z: 76 }, { x: 14, z: 23 }]);
+export function createEstateCourtyardLighting(scene, estates) {
+  const height = 3.6, range = 30, intensity = 700;
+  const metal = M(0x302c27, { roughness: 0.42, metalness: 0.68 });
+  const glass = M(0xffd3a1, { roughness: 0.26, emissive: 0xffbb73, emissiveIntensity: 0 });
+  const specs = [
+    [new THREE.CylinderGeometry(.10, .15, 3.45, 12), metal, 1.725],
+    [new THREE.CylinderGeometry(.22, .28, .25, 12), metal, .125],
+    [new THREE.CylinderGeometry(.16, .20, .46, 12), glass, height],
+    [new THREE.ConeGeometry(.27, .23, 12), metal, height + .35],
+  ];
+  const matrix = new THREE.Matrix4();
+  for (const b of Object.values(estates)) {
+    const fixtures = new THREE.Group(); fixtures.name = 'estate-courtyard-fixtures';
+    for (const [geom, mat, y] of specs) {
+      const meshes = new THREE.InstancedMesh(geom, mat, 4);
+      let i = 0;
+      for (const pair of COURTYARD_PAIRS) for (const side of [-1, 1]) {
+        meshes.setMatrixAt(i++, matrix.makeTranslation(pair.x * side, y, pair.z));
+      }
+      meshes.instanceMatrix.needsUpdate = true;
+      meshes.computeBoundingSphere();
+      fixtures.add(meshes);
+    }
+    b.root.add(fixtures);
+  }
+  // Shadowless inverse-square practicals. Two total, irrespective of how many
+  // estates are loaded. No extra shadow-map renders or global exposure change.
+  const lamps = new THREE.Group(); lamps.name = 'estate-courtyard-light-pool';
+  const lights = [-1, 1].map(() => new THREE.PointLight(0xffc28a, 0, range, 2));
+  lamps.add(...lights); lamps.visible = false; scene.add(lamps);
+  function update({ daylight, mode, estateId, cameraPosition }) {
+    const dark = Number.isFinite(daylight) ? THREE.MathUtils.clamp((.28 - daylight) / .28, 0, 1) : 0;
+    glass.emissiveIntensity = dark * 1.35;
+    const b = estates[estateId];
+    if (mode !== 'estate' || !b || !b.root.visible || !(dark > 0)) {
+      lamps.visible = false; return;
+    }
+    // The root's elevation follows streamed terrain. Select the closer pair
+    // using its center so lights change together, rather than at different feet.
+    const localX = cameraPosition.x - b.root.position.x;
+    const localZ = cameraPosition.z - b.root.position.z;
+    const localY = cameraPosition.y - b.root.position.y;
+    const pair = COURTYARD_PAIRS.reduce((a, p) =>
+      Math.abs(p.z - localZ) < Math.abs(a.z - localZ) ? p : a);
+    const near = Math.min(...[-1, 1].map(side =>
+      Math.hypot(localX - side * pair.x, localY - height, localZ - pair.z)));
+    if (near >= range) { lamps.visible = false; return; }
+    lamps.visible = true;
+    lights.forEach((light, i) => {
+      light.position.set(b.root.position.x + (i ? 1 : -1) * pair.x,
+        b.root.position.y + height, b.root.position.z + pair.z);
+      light.intensity = intensity * dark;
+    });
+  }
+  return { update };
+}
+
 export function buildEstate(e, opts = {}) {
   const root = new THREE.Group(); root.name = 'estate-' + e.id;
   root.position.set(e.x, 0, e.z);
