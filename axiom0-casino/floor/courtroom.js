@@ -255,7 +255,7 @@ crowd.push(person('juror',0x54404a,0x815034,0x241d1a,2.9,0,-9.25,0,true,.46)); /
 const sd=new Uint8Array(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const d=Math.hypot((x-31.5)/31.5,(y-31.5)/31.5);sd[(y*64+x)*4+3]=Math.round(145*Math.pow(Math.max(0,1-d),1.6));}
 const st=new THREE.DataTexture(sd,64,64);st.needsUpdate=true;st.magFilter=THREE.LinearFilter;const sg=new THREE.PlaneGeometry(2,2);sg.rotateX(-Math.PI/2);
 let people=null;
-if(high)import('./court-people.js').then(({seatCourt})=>{const seats=Array.from({length:12},(_,i)=>[i<6?-10.4:-11.7,i<6?.3:.6,-8+(i%6)*1.4,Math.PI/2]);if(!coarse){actors.jury.visible=false;crowd.forEach((g,i)=>{if(i<11)g.visible=false;});}people=seatCourt(scene,actors,{bailiff:[-6.9,0,-9.6,.7],jurors:seats,gallery:[[-4.2,0,4.2,Math.PI],[-7.1,0,4.2,Math.PI],[3.4,0,4.2,Math.PI],[5.3,0,4.2,Math.PI],[-3.1,0,6.6,Math.PI],[7.8,0,6.6,Math.PI]],full:!coarse});}).catch((e)=>console.warn('Plain figures stay:',e?.message||e));
+if(high)import('./court-people.js').then(({seatCourt})=>{const seats=Array.from({length:12},(_,i)=>[i<6?-10.4:-11.7,i<6?.3:.6,-8+(i%6)*1.4,Math.PI/2]);if(!coarse){actors.jury.visible=false;crowd.forEach((g,i)=>{if(i<11)g.visible=false;});}people=seatCourt(scene,actors,{bailiff:[-6.9,0,-9.6,.7],jurors:seats,gallery:[[-4.2,0,4.2,Math.PI],[-7.1,0,4.2,Math.PI],[3.4,0,4.2,Math.PI],[5.3,0,4.2,Math.PI],[-3.1,0,6.6,Math.PI],[7.8,0,6.6,Math.PI]],full:!coarse});}).catch((e)=>console.warn('plain figures stay',e?.message||e));
 const sh=new THREE.InstancedMesh(sg,new THREE.MeshBasicMaterial({map:st,transparent:true,depthWrite:false,toneMapped:false}),15);
 let si=0;const contact=(x,y,z,w,d)=>sh.setMatrixAt(si++,temp.compose(v3.set(x,y+.008,z),q.identity(),s3.set(w,1,d)));
 contact(0,.60,-12.6,.75,.70);contact(-4.6,.4,-10.6,.45,.42);for(const x of [-3.4,3.4,4.3])contact(x,0,-2.3,.46,.42);
@@ -298,8 +298,8 @@ class TrialFSM {
     const win = !!n.isContradiction; if (win) { this.struck = true; this.strikes = (this.strikes || 0) + 1; n.canObject = false; n.gone = true; } else this.misses = (this.misses || 0) + 1; this.cred += win ? 1 : -1; $('cred-n').textContent = this.cred;
     this.sub = [
       { state: 'OBJECTION_INTERRUPT', speaker: 'defense', name: 'Defense Counsel (You)', cam: 'defense', instantCut: true, canObject: false, text: win ? 'Objection! ' + n.objectionReason : 'Objection! Relevance, Your Honor!' },
-      win ? { state: 'RULING_SUSTAINED', speaker: 'judge', name: 'Judge Howard', cam: 'judge', canObject: false, text: this.big ? (this.big.city ? 'Sustained. That is struck from the record. I will not consider it.' : 'Sustained. That is struck from the record. The jury will disregard it.') : 'Sustained! The witness’s hearsay is stricken from the record. Jury, disregard that.' }
-          : { state: 'RULING_OVERRULED', speaker: 'judge', name: 'Judge Howard', cam: 'judge', canObject: false, text: this.kc || this.big ? 'Overruled. The witness may continue.' : 'Overruled. The witness is establishing timeline context. Proceed, Mr. Vance.' }
+      win ? { state: 'RULING_SUSTAINED', who: 'Judge Howard', speaker: 'judge', name: 'Judge Howard', cam: 'judge', canObject: false, text: this.big ? (this.big.city ? 'Sustained. That is struck from the record. I will not consider it.' : 'Sustained. That is struck from the record. The jury will disregard it.') : 'Sustained! The witness’s hearsay is stricken from the record. Jury, disregard that.' }
+          : { state: 'RULING_OVERRULED', who: 'Judge Howard', speaker: 'judge', name: 'Judge Howard', cam: 'judge', canObject: false, text: this.kc || this.big ? 'Overruled. The witness may continue.' : 'Overruled. The witness is establishing timeline context. Proceed, Mr. Vance.' }
     ];
     this.next();
   }

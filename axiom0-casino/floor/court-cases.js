@@ -59,30 +59,31 @@ export function nextCase(heard = [], group = '', rand = Math.random) {
 }
 export const countIn = (group) => PLAN.filter(([o]) => OFFENCE_LIST[o].group === group).length;
 
+const named = (l) => ({ ...l, name: l.who }); // who: is also how the voice recorder knows whose line it is (deploy/narrate-lines.mjs)
 /** The trial, in the order a real one runs. You are the defendant. */
 export function caseLines(c) {
   const side = c.city ? 'The City' : 'The State', dc = c.charge.replace(' (city ordinance)', '');
   return [
-    { role: 'bailiff', name: 'Bailiff', text: 'All rise. This court is in session, the Honorable Judge Howard presiding. Be seated.' },
-    { role: 'judge', name: 'Judge Howard', text: `Case ${c.id}, ${side} against the defendant. The charge is ${dc[0].toLowerCase() + dc.slice(1)}, ${CLASS_NAME[c.cls]}. How do you plead?` },
-    { role: 'defendant', name: 'You', text: 'Not guilty, Your Honor.' },
-    { role: 'prosecution', name: 'Prosecutor', text: `${side} will prove that the defendant ${c.scene}.` },
-    { role: 'prosecution', name: 'Prosecutor', text: `Exhibit one. ${c.evidence}` },
-    { role: 'judge', name: 'Judge Howard', text: `Exhibit one is received. ${side} calls ${c.witness}, ${c.witnessIs}. Raise your right hand. Do you swear to tell the truth?` },
-    { role: 'witness', name: c.witness, text: 'I do.' },
-    ...c.testimony.map((l) => ({ role: 'witness', name: c.witness, text: l.text, canObject: true, improper: !!l.why, objection: l.why })),
-    { role: 'prosecution', name: 'Prosecutor', text: `${side} rests, Your Honor.` },
-    { role: 'judge', name: 'Judge Howard', text: 'The defense may speak. You don\u2019t have to, and nobody may hold it against you if you don\u2019t.' },
-    { role: 'defendant', name: 'You', text: c.defense },
-    { role: 'judge', name: 'Judge Howard', text: c.city ? `This is a city case, so there is no jury. I decide it. ${side} has to prove it beyond a reasonable doubt.` : 'Members of the jury, the defendant is presumed innocent. Unless you all agree beyond a reasonable doubt, you may not say guilty. Go and decide.' },
-    { role: c.city ? 'judge' : 'jury', name: c.city ? 'Judge Howard' : 'Jury foreperson', verdict: true, text: '' },
-  ];
+    { role: 'bailiff', who: 'Bailiff', text: 'All rise. This court is in session, the Honorable Judge Howard presiding. Be seated.' },
+    { role: 'judge', who: 'Judge Howard', text: `Case ${c.id}, ${side} against the defendant. The charge is ${dc[0].toLowerCase() + dc.slice(1)}, ${CLASS_NAME[c.cls]}. How do you plead?` },
+    { role: 'defendant', who: 'You', text: 'Not guilty, Your Honor.' },
+    { role: 'prosecution', who: 'Prosecutor', text: `${side} will prove that the defendant ${c.scene}.` },
+    { role: 'prosecution', who: 'Prosecutor', text: `Exhibit one. ${c.evidence}` },
+    { role: 'judge', who: 'Judge Howard', text: `Exhibit one is received. ${side} calls ${c.witness}, ${c.witnessIs}. Raise your right hand. Do you swear to tell the truth?` },
+    { role: 'witness', who: c.witness, text: 'I do.' },
+    ...c.testimony.map((l) => ({ role: 'witness', who: c.witness, text: l.text, canObject: true, improper: !!l.why, objection: l.why })),
+    { role: 'prosecution', who: 'Prosecutor', text: `${side} rests, Your Honor.` },
+    { role: 'judge', who: 'Judge Howard', text: 'The defense may speak. You don\u2019t have to, and nobody may hold it against you if you don\u2019t.' },
+    { role: 'defendant', who: 'You', text: c.defense },
+    { role: 'judge', who: 'Judge Howard', text: c.city ? `This is a city case, so there is no jury. I decide it. ${side} has to prove it beyond a reasonable doubt.` : 'Members of the jury, the defendant is presumed innocent. Unless you all agree beyond a reasonable doubt, you may not say guilty. Go and decide.' },
+    { role: c.city ? 'judge' : 'jury', who: c.city ? 'Judge Howard' : 'Jury foreperson', verdict: true, text: '' },
+  ].map(named);
 }
 /** How likely a guilty verdict is. Each improper line you get struck helps a lot; each bad objection hurts a little. */
 export const odds = (c, { struck = 0, missed = 0 } = {}) => Math.min(0.97, Math.max(0.04, c.strength - 0.22 * struck + 0.08 * missed));
 /** The verdict: { guilty, lines }. rand is for tests. */
 export function verdict(c, play = {}, rand = Math.random) {
-  const guilty = rand() < odds(c, play), J = { role: 'judge', name: 'Judge Howard' };
-  const said = c.city ? { ...J, text: guilty ? 'I have weighed it. I find you guilty.' : 'The City hasn\u2019t proved it. I find you not guilty.' } : { role: 'jury', name: 'Jury foreperson', text: guilty ? `Your Honor, all twelve of us agree. We find the defendant guilty.` : 'Your Honor, we find the defendant not guilty.' };
-  return { guilty, lines: [said, { ...J, text: guilty ? `The sentence of this court is ${c.term}. Officers, take the defendant to the Prison Block.` : 'You are free to go. This case is closed.' }] };
+  const guilty = rand() < odds(c, play), J = { role: 'judge', who: 'Judge Howard' };
+  const said = c.city ? { ...J, who: 'Judge Howard', text: guilty ? 'I have weighed it. I find you guilty.' : 'The City hasn\u2019t proved it. I find you not guilty.' } : { role: 'jury', who: 'Jury foreperson', text: guilty ? `Your Honor, all twelve of us agree. We find the defendant guilty.` : 'Your Honor, we find the defendant not guilty.' };
+  return { guilty, lines: [said, { ...J, who: 'Judge Howard', text: guilty ? `The sentence of this court is ${c.term}. Officers, take the defendant to the Prison Block.` : 'You are free to go. This case is closed.' }].map(named) };
 }
