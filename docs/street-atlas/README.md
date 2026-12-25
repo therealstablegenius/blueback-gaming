@@ -1,3 +1,31 @@
+# Blueback street inventory v47 • 2026-12-25 CST
+
+**9,581 distinct source-backed street identities, 419 short of 10,000.** This pass extends 18 existing London streets, adds offline centerlines for 22 already identified Cape Town streets, and records 48 additional Kansas City metro road-tile matches. Net new identities: zero.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry | Local gameplay samples |
+|---|---:|---:|---:|---:|
+| London | 976 | 503 | 503 | 503 |
+| Kansas City metro (KC3D / Truth Ave exterior) | 7,672 | 89 | 5,501 | 115 |
+| St. Louis | 168 | 111 | 111 | 111 |
+| Columbia | 149 | 129 | 129 | 129 |
+| Jefferson City | 115 | 93 | 93 | 93 |
+| I-70 Across Missouri | 1 | 1 | 1 | 1 |
+| Anchorage | 61 | 2 | 2 | 2 |
+| Cape Town | 224 | 45 | 45 | 45 |
+| Dubai | 132 | 0 | 0 | 0 |
+| Tokyo | 83 | 0 | 0 | 0 |
+| **Total** | **9,581** | **973** | **6,385** | **999** |
+
+**London.** The bounded bulk extraction and current OSM way check produced 51 eligible ways. The baseline matched 110 of 580 labels and blocked 58 probes. Desktop and touch each matched all 580 and had zero blocked probes. The sample includes additional curved surface legs on Stamford Street and York Road by Waterloo and Northumberland Avenue by the Thames. The independent TfL red-route check placed 192 of 219 sample points within 12 m of a like-named TfL line. All 93 Stamford Street samples agreed within 1.48 m. Twenty-seven Marshalsea Road samples lacked nearby like-named TfL coverage. Six ways remain held, including Poultry, Gracechurch Street and three Duke Street Hill legs. The Blackfriars hold continues because the documented A3211 underpass and A201 bridge approach occupy different levels. [Source review](sources/london-v47-road-review-2026-12-25.json) · [Runtime catalog](london-v47-integrated.json) · [Gameplay checks](london-v47-gate.json) · [TfL comparison](sources/london-v47-tfl-comparison-2026-12-25.json) · [Blackfriars transport assessment, section 18.4](https://tideway.london/media/1177/transport-assessment_blackfriars-bridge-foreshore.pdf#page=43)
+
+**Cape Town.** Twenty-two source ways cover 22 names. The baseline missed all 570 labels and blocked 104 probes. Both layouts matched all 570 labels and coordinate round trips with zero blocked probes. All 342 comparison points on retained ways are within 3.66 m of a matching municipal centerline. Longmarket Street remains held for restricted access. Vos Street remains held because the municipal record ends at the Strand Street junction and the longest unmatched sample is 41.67 m from the municipal Vos segment. The road widths are modeled when absent in OSM. [Source review](sources/cpt-v47-road-review-2026-12-25.json) · [Runtime catalog](cpt-v47-integrated.json) · [Gameplay checks](cpt-v47-gate.json) · [Municipal offset comparison](sources/cpt-v47-municipal-comparison-2026-12-25.json)
+
+**Kansas City metro.** Twenty-four bounded road-only tile requests produced 48 additional exact matches across six municipal or county areas. The largest source-to-decoder offset was 0.048 m. The local walk/drive replays used Knight Street in Merriam and Royalty Way in Overland Park. [Source, tile and movement status](kc-metro-v47/)
+
+The inventory has 3,196 identities without bundled or sampled geometry and 8,582 without comparable local gameplay checks. Full route continuity, lane placement and grade separation remain unverified outside the checked legs. The existing playable limits and distinct-count rules apply. Fictional roads and non-georeferenced interiors are outside the inventory. Earlier catalog versions and scene overlaps retain their source evidence. © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). Independent comparison by Transport for London, [OGL v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+---
+
 # Blueback street inventory v46 • 2026-12-25 CST
 
 **9,581 distinct source-backed streets, 419 short of 10,000.** This batch adds offline centerlines to 40 existing identities and records 48 more Kansas City live-tile matches. Nine previously bundled London identities gained additional segments. The distinct count is unchanged.

@@ -1,0 +1,1088 @@
+{
+  "cachedSource": "cpt-v22.json",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "reviewed": "2026-12-25",
+  "play_box": [
+    18.409,
+    -33.93,
+    18.431,
+    -33.905
+  ],
+  "ways": [
+    {
+      "street_key": "cpt-rose_st",
+      "street": "Rose Street",
+      "source_id": 150945569,
+      "source_url": "https://www.openstreetmap.org/way/150945569",
+      "source_date": "2019-07-22T20:44:36Z",
+      "source_version": 3,
+      "geometry": [
+        [
+          18.4177509,
+          -33.9188464
+        ],
+        [
+          18.418233,
+          -33.9184006
+        ],
+        [
+          18.4183035,
+          -33.918322
+        ],
+        [
+          18.4188929,
+          -33.9177897
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Rose Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "9.2"
+      },
+      "width": 9.2,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-hout_st",
+      "street": "Hout Street",
+      "source_id": 678031328,
+      "source_url": "https://www.openstreetmap.org/way/678031328",
+      "source_date": "2026-01-10T11:54:02Z",
+      "source_version": 6,
+      "geometry": [
+        [
+          18.4181233,
+          -33.9200061
+        ],
+        [
+          18.4179382,
+          -33.9198728
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "60",
+        "name": "Hout Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-chiappini_st",
+      "street": "Chiappini Street",
+      "source_id": 701918794,
+      "source_url": "https://www.openstreetmap.org/way/701918794",
+      "source_date": "2024-12-11T03:37:56Z",
+      "source_version": 5,
+      "geometry": [
+        [
+          18.4176324,
+          -33.9178322
+        ],
+        [
+          18.4176938,
+          -33.9177837
+        ],
+        [
+          18.4182719,
+          -33.9172612
+        ],
+        [
+          18.4183301,
+          -33.9172086
+        ],
+        [
+          18.4186404,
+          -33.9169284
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "name": "Chiappini Street",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-shortmarket_st",
+      "street": "Shortmarket Street",
+      "source_id": 636072968,
+      "source_url": "https://www.openstreetmap.org/way/636072968",
+      "source_date": "2026-01-10T11:53:54Z",
+      "source_version": 10,
+      "geometry": [
+        [
+          18.4182174,
+          -33.9210214
+        ],
+        [
+          18.4181547,
+          -33.9209768
+        ],
+        [
+          18.4179373,
+          -33.9208203
+        ],
+        [
+          18.4178983,
+          -33.9207922
+        ],
+        [
+          18.4175434,
+          -33.9205365
+        ],
+        [
+          18.4173775,
+          -33.9203917
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "60",
+        "name": "Shortmarket Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "8.8"
+      },
+      "width": 8.8,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-waterkant_st",
+      "street": "Waterkant Street",
+      "source_id": 6013129,
+      "source_url": "https://www.openstreetmap.org/way/6013129",
+      "source_date": "2024-06-22T15:33:08Z",
+      "source_version": 10,
+      "geometry": [
+        [
+          18.4170976,
+          -33.9163189
+        ],
+        [
+          18.4171062,
+          -33.9163639
+        ],
+        [
+          18.4171207,
+          -33.9163897
+        ],
+        [
+          18.4173435,
+          -33.9165551
+        ],
+        [
+          18.4178688,
+          -33.9169532
+        ],
+        [
+          18.4182719,
+          -33.9172612
+        ],
+        [
+          18.4188563,
+          -33.9177051
+        ],
+        [
+          18.4188804,
+          -33.9177302
+        ],
+        [
+          18.4188935,
+          -33.9177636
+        ],
+        [
+          18.4188929,
+          -33.9177897
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Waterkant Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "11"
+      },
+      "width": 11.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-hudson_st",
+      "street": "Hudson Street",
+      "source_id": 5173173,
+      "source_url": "https://www.openstreetmap.org/way/5173173",
+      "source_date": "2024-06-22T15:33:08Z",
+      "source_version": 11,
+      "geometry": [
+        [
+          18.4186837,
+          -33.9162183
+        ],
+        [
+          18.4186095,
+          -33.9162804
+        ],
+        [
+          18.4179206,
+          -33.9169053
+        ],
+        [
+          18.4178688,
+          -33.9169532
+        ],
+        [
+          18.4172346,
+          -33.9175204
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Hudson Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "9.2"
+      },
+      "width": 9.2,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-longmarket_st",
+      "street": "Longmarket Street",
+      "source_id": 8056626,
+      "source_url": "https://www.openstreetmap.org/way/8056626",
+      "source_date": "2026-01-10T11:53:46Z",
+      "source_version": 10,
+      "geometry": [
+        [
+          18.4171351,
+          -33.9209083
+        ],
+        [
+          18.4169574,
+          -33.9207865
+        ]
+      ],
+      "tags": {
+        "foot": "no",
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "60",
+        "name": "Longmarket Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": "restricted user access or direction"
+    },
+    {
+      "street_key": "cpt-vos_st",
+      "street": "Vos Street",
+      "source_id": 24523960,
+      "source_url": "https://www.openstreetmap.org/way/24523960",
+      "source_date": "2024-03-29T04:50:25Z",
+      "source_version": 8,
+      "geometry": [
+        [
+          18.4166459,
+          -33.917213
+        ],
+        [
+          18.4167253,
+          -33.9171478
+        ],
+        [
+          18.4167813,
+          -33.9171003
+        ],
+        [
+          18.4168337,
+          -33.9170401
+        ],
+        [
+          18.4168638,
+          -33.9170008
+        ],
+        [
+          18.4169995,
+          -33.9168666
+        ],
+        [
+          18.4170091,
+          -33.9168427
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Vos Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "6.5"
+      },
+      "width": 6.5,
+      "hold": "Municipal Vos segment ends near the Strand Street junction; the remainder of the OSM way lacks a matching municipal Vos centerline"
+    },
+    {
+      "street_key": "cpt-loader_st",
+      "street": "Loader Street",
+      "source_id": 693635993,
+      "source_url": "https://www.openstreetmap.org/way/693635993",
+      "source_date": "2026-07-05T06:29:16Z",
+      "source_version": 10,
+      "geometry": [
+        [
+          18.4157094,
+          -33.9146884
+        ],
+        [
+          18.4157271,
+          -33.9147234
+        ],
+        [
+          18.4162102,
+          -33.9156794
+        ],
+        [
+          18.4166132,
+          -33.9164876
+        ],
+        [
+          18.4166471,
+          -33.9165346
+        ],
+        [
+          18.4167131,
+          -33.9165955
+        ],
+        [
+          18.4169912,
+          -33.9168038
+        ],
+        [
+          18.4170036,
+          -33.9168233
+        ],
+        [
+          18.4170091,
+          -33.9168427
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Loader Street",
+        "sidewalk": "both",
+        "smoothness": "good",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "5.6"
+      },
+      "width": 5.6,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-morris_st",
+      "street": "Morris Street",
+      "source_id": 8056666,
+      "source_url": "https://www.openstreetmap.org/way/8056666",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 3,
+      "geometry": [
+        [
+          18.4146999,
+          -33.9200201
+        ],
+        [
+          18.4149818,
+          -33.9197716
+        ],
+        [
+          18.4152565,
+          -33.9195159
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Morris Street",
+        "source": "City of Cape Town",
+        "surface": "paving_stones",
+        "width": "5.2"
+      },
+      "width": 5.2,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-dixon_st",
+      "street": "Dixon Street",
+      "source_id": 604991876,
+      "source_url": "https://www.openstreetmap.org/way/604991876",
+      "source_date": "2019-11-08T22:20:09Z",
+      "source_version": 5,
+      "geometry": [
+        [
+          18.4175486,
+          -33.9161572
+        ],
+        [
+          18.4170976,
+          -33.9163189
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Dixon Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "7.8"
+      },
+      "width": 7.8,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-church_st",
+      "street": "Church Street",
+      "source_id": 8056678,
+      "source_url": "https://www.openstreetmap.org/way/8056678",
+      "source_date": "2022-02-17T16:19:52Z",
+      "source_version": 7,
+      "geometry": [
+        [
+          18.4173791,
+          -33.9219237
+        ],
+        [
+          18.4172942,
+          -33.9218606
+        ],
+        [
+          18.4172319,
+          -33.9218143
+        ],
+        [
+          18.4167942,
+          -33.9214891
+        ],
+        [
+          18.4166389,
+          -33.9213737
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Church Street",
+        "name:etymology:wikidata": "Q16970",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "6"
+      },
+      "width": 6.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-signal_st",
+      "street": "Signal Street",
+      "source_id": 8056667,
+      "source_url": "https://www.openstreetmap.org/way/8056667",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 3,
+      "geometry": [
+        [
+          18.41429,
+          -33.9192371
+        ],
+        [
+          18.4149818,
+          -33.9197716
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Signal Street",
+        "source": "City of Cape Town",
+        "surface": "paving_stones",
+        "width": "5.3"
+      },
+      "width": 5.3,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-stadzicht_st",
+      "street": "Stadzicht Street",
+      "source_id": 24522715,
+      "source_url": "https://www.openstreetmap.org/way/24522715",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 3,
+      "geometry": [
+        [
+          18.4136463,
+          -33.9189719
+        ],
+        [
+          18.4142917,
+          -33.9187342
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Stadzicht Street",
+        "source": "City of Cape Town",
+        "surface": "concrete",
+        "width": "5.6"
+      },
+      "width": 5.6,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-napier_st",
+      "street": "Napier Street",
+      "source_id": 693635996,
+      "source_url": "https://www.openstreetmap.org/way/693635996",
+      "source_date": "2024-06-22T17:19:34Z",
+      "source_version": 7,
+      "geometry": [
+        [
+          18.4182199,
+          -33.9149744
+        ],
+        [
+          18.4186421,
+          -33.9148255
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "60",
+        "name": "Napier Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "10.9"
+      },
+      "width": 10.9,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-helliger_ln",
+      "street": "Helliger Lane",
+      "source_id": 740833673,
+      "source_url": "https://www.openstreetmap.org/way/740833673",
+      "source_date": "2026-11-09T12:07:34Z",
+      "source_version": 6,
+      "geometry": [
+        [
+          18.4143151,
+          -33.9201618
+        ],
+        [
+          18.4143755,
+          -33.9201711
+        ],
+        [
+          18.414784,
+          -33.9204782
+        ],
+        [
+          18.415429,
+          -33.9209477
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Helliger Lane",
+        "source": "City of Cape Town",
+        "surface": "unhewn_cobblestone",
+        "width": "4.2"
+      },
+      "width": 4.2,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-prestwich_st",
+      "street": "Prestwich Street",
+      "source_id": 678030956,
+      "source_url": "https://www.openstreetmap.org/way/678030956",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 3,
+      "geometry": [
+        [
+          18.4215828,
+          -33.9179329
+        ],
+        [
+          18.4216603,
+          -33.9180061
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "60",
+        "name": "Prestwich Street",
+        "sidewalk": "both",
+        "source": "City of Cape Town",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-carl_st",
+      "street": "Carl Street",
+      "source_id": 24522711,
+      "source_url": "https://www.openstreetmap.org/way/24522711",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 3,
+      "geometry": [
+        [
+          18.4134748,
+          -33.9183777
+        ],
+        [
+          18.4139171,
+          -33.9182217
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Carl Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "5.4"
+      },
+      "width": 5.4,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-alfred_st",
+      "street": "Alfred Street",
+      "source_id": 5170969,
+      "source_url": "https://www.openstreetmap.org/way/5170969",
+      "source_date": "2025-11-27T13:31:07Z",
+      "source_version": 10,
+      "geometry": [
+        [
+          18.4210494,
+          -33.9147327
+        ],
+        [
+          18.4206926,
+          -33.91486
+        ],
+        [
+          18.4203206,
+          -33.9149973
+        ],
+        [
+          18.41961,
+          -33.9152596
+        ],
+        [
+          18.4194968,
+          -33.915297
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Alfred Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "8.6"
+      },
+      "width": 8.6,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-mechau_st",
+      "street": "Mechau Street",
+      "source_id": 6086936,
+      "source_url": "https://www.openstreetmap.org/way/6086936",
+      "source_date": "2022-12-27T17:08:59Z",
+      "source_version": 9,
+      "geometry": [
+        [
+          18.4213428,
+          -33.9168252
+        ],
+        [
+          18.4214003,
+          -33.9168714
+        ],
+        [
+          18.4220269,
+          -33.9173723
+        ],
+        [
+          18.4220892,
+          -33.9174221
+        ],
+        [
+          18.4221144,
+          -33.9174422
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Mechau Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "10.3"
+      },
+      "width": 10.3,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-yusuf_dr",
+      "street": "Yusuf Drive",
+      "source_id": 4882675,
+      "source_url": "https://www.openstreetmap.org/way/4882675",
+      "source_date": "2025-05-01T13:19:49Z",
+      "source_version": 8,
+      "geometry": [
+        [
+          18.4123286,
+          -33.917441
+        ],
+        [
+          18.4121749,
+          -33.9175174
+        ],
+        [
+          18.4120442,
+          -33.9175875
+        ],
+        [
+          18.4119782,
+          -33.9176346
+        ],
+        [
+          18.4119182,
+          -33.9176923
+        ],
+        [
+          18.4118642,
+          -33.9177559
+        ],
+        [
+          18.4118258,
+          -33.9178151
+        ],
+        [
+          18.4117687,
+          -33.9179506
+        ],
+        [
+          18.4117435,
+          -33.9180497
+        ],
+        [
+          18.4117363,
+          -33.918179
+        ],
+        [
+          18.4117423,
+          -33.9183771
+        ],
+        [
+          18.4117577,
+          -33.9188404
+        ],
+        [
+          18.4117582,
+          -33.9188763
+        ],
+        [
+          18.4117643,
+          -33.9193063
+        ],
+        [
+          18.4117649,
+          -33.9194039
+        ],
+        [
+          18.4117653,
+          -33.9195054
+        ],
+        [
+          18.4117532,
+          -33.9196011
+        ],
+        [
+          18.4117117,
+          -33.9197413
+        ],
+        [
+          18.4116431,
+          -33.919891
+        ],
+        [
+          18.4115923,
+          -33.9200017
+        ],
+        [
+          18.4115331,
+          -33.9201319
+        ],
+        [
+          18.4115121,
+          -33.9202109
+        ],
+        [
+          18.4115101,
+          -33.9202567
+        ],
+        [
+          18.4115309,
+          -33.9203218
+        ],
+        [
+          18.4115505,
+          -33.9203604
+        ],
+        [
+          18.4115782,
+          -33.9203936
+        ],
+        [
+          18.4116328,
+          -33.9204403
+        ],
+        [
+          18.4116887,
+          -33.9204791
+        ],
+        [
+          18.4117745,
+          -33.9205034
+        ],
+        [
+          18.4118585,
+          -33.9205001
+        ],
+        [
+          18.4119195,
+          -33.9204913
+        ],
+        [
+          18.4119676,
+          -33.9204785
+        ],
+        [
+          18.4120313,
+          -33.9204522
+        ],
+        [
+          18.4120896,
+          -33.9204213
+        ],
+        [
+          18.4122675,
+          -33.920315
+        ],
+        [
+          18.4123856,
+          -33.9202493
+        ],
+        [
+          18.412525,
+          -33.9201876
+        ],
+        [
+          18.4126445,
+          -33.9201535
+        ],
+        [
+          18.4129671,
+          -33.9200857
+        ],
+        [
+          18.4131884,
+          -33.9200425
+        ],
+        [
+          18.4132818,
+          -33.9200378
+        ],
+        [
+          18.4133526,
+          -33.9200473
+        ],
+        [
+          18.4134062,
+          -33.9200691
+        ],
+        [
+          18.4134718,
+          -33.9201056
+        ],
+        [
+          18.4136054,
+          -33.9201937
+        ],
+        [
+          18.4138963,
+          -33.9204436
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "name": "Yusuf Drive",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-keerom_st",
+      "street": "Keerom Street",
+      "source_id": 5170262,
+      "source_url": "https://www.openstreetmap.org/way/5170262",
+      "source_date": "2021-04-12T14:56:53Z",
+      "source_version": 8,
+      "geometry": [
+        [
+          18.4157887,
+          -33.9264768
+        ],
+        [
+          18.4159506,
+          -33.9263282
+        ],
+        [
+          18.4162363,
+          -33.9260515
+        ],
+        [
+          18.4169982,
+          -33.9253511
+        ],
+        [
+          18.4174655,
+          -33.9249216
+        ],
+        [
+          18.4179047,
+          -33.9245189
+        ],
+        [
+          18.4179197,
+          -33.924492
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Keerom Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "7.7"
+      },
+      "width": 7.7,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-burg_st",
+      "street": "Burg Street",
+      "source_id": 5368281,
+      "source_url": "https://www.openstreetmap.org/way/5368281",
+      "source_date": "2020-07-05T13:43:32Z",
+      "source_version": 7,
+      "geometry": [
+        [
+          18.4186742,
+          -33.9239943
+        ],
+        [
+          18.4187404,
+          -33.9239333
+        ],
+        [
+          18.4187862,
+          -33.9238926
+        ],
+        [
+          18.4189701,
+          -33.9237287
+        ],
+        [
+          18.4193149,
+          -33.9234215
+        ],
+        [
+          18.4198688,
+          -33.9228948
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "name": "Burg Street",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-frederick_st",
+      "street": "Frederick Street",
+      "source_id": 24522713,
+      "source_url": "https://www.openstreetmap.org/way/24522713",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 3,
+      "geometry": [
+        [
+          18.4133038,
+          -33.9177754
+        ],
+        [
+          18.4136348,
+          -33.9176674
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Frederick Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "4.8"
+      },
+      "width": 4.8,
+      "hold": null
+    }
+  ]
+}

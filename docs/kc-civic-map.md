@@ -1,6 +1,6 @@
 # Kansas City 3D civic map and travel tools
 
-The Dec 25, 2026 v21 includes 138 static resource destinations and 34 district map stops.
+The Dec 25, 2026 v22 includes 139 static resource destinations and 35 district map stops.
 
 This batch adds a **City services & maps** dialog in the 3D game (or `/kc-3d?tab=civic`), a twelve-stop Third District map tour, and a direct Paraglider control. It preserves the existing city grid, GPS transform, street/terrain geometry, existing history tour and travel simulation. The external agency links are a public reference directory; Blueback is not an agency portal and neither reads account data nor submits requests. Locations are simulated game coordinates, not device geolocation.
 
@@ -254,3 +254,9 @@ All 22 civic unit tests passed. Desktop and 390 × 844 touch Chromium opened the
 KC Water’s public reports page adds one destination to the local directory. Checked the page and terms by bounded GET. The directory links to the agency’s annual water-quality reports. Reports and live data remain on the publisher’s site. [KC Water reports](https://www.kcwater.us/about-us/reports/) · [Publisher terms](https://www.kcwater.us/terms-and-conditions/)
 
 Concourse Park is the 34th District 3 map stop. KC Parks lists 200 Benton Boulevard in Council District 3. The Census address-range match returns a different ZIP. Its coordinate is in the current in-game Council District 3 polygon and 6.38 m from the decoded Benton Boulevard centerline. The historical municipal parks layer puts the coordinate 6.31 m from the park edge and carries a different district code. The point uses the corroborated vicinity and the current Council boundary. Entrance placement, accessibility and road traversal remain unverified. [KC Parks](https://kcparks.org/places/the-concourse/) · [Source IDs, dates, terms and placement](civic-map/sources/civic-reference-v21.json)
+
+## Civic v22 • Dec 25, 2026 CST
+
+The directory adds the official MARC household hazardous waste page for Cass, Clay, Jackson, Platte and Ray counties in Missouri. The catalog stores a link. Participating communities, collection locations and dates remain on the publisher’s site. [MARC resource](https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste) · [Publisher terms](https://marc.org/privacy-policy-and-terms-use)
+
+Vineyard Park becomes the 35th District 3 map stop. The KC Parks page identifies E. 40th Terrace at Vineyard Drive. Both lines share the same vertex in the existing Kansas City 3D road tile. The point falls inside the current in-game district and about 8.52 m from the historic park footprint. This resolves the earlier Census-address hold with a public intersection. Entrance placement and road traversal remain unverified. [KC Parks](https://kcparks.org/places/vineyard-park/) · [Provenance, district and tile evidence](civic-map/sources/civic-reference-v22.json)
