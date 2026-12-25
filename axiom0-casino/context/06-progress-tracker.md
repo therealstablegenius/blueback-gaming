@@ -751,3 +751,12 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Not tested: real phones, frame rate on real graphics cards, SoundCloud playback, how the voices sound to a listener.
 - Same night: his merged `hell-sim.js` (ARC_LOCK, two beating oscillators) and `blueback-capstone.js`, which runs the Sovereign's panel and draws the verdict picture. Putting out an Usher shatters a rift.
 - He asked for it to be highly disturbing and to carry a warning: `#warn` stands in front of the page each visit, each episode says what its series contains, and `wicked-dread.js` puts company behind the player. No flashing, no jump-outs, no gore added.
+
+## 2026-12-25 — Keeper of the Rage, nine series of nine
+- Howard's pack (`assets/packs/blueback_keeper_rage_pack.json`, kept as sent) as a side-on 3D game at `/keeper-of-the-rage`. Rules: `keeper-core.js`. Corridors: `keeper-levels.js`. Words: `keeper-book.js`. Picture: `keeper-view.js`, with `keeper-art.js` (drawn) when 3D can't run. Page: `keeper.js`.
+- Each corridor is a real street found by GPS. `tools/keeper-map.mjs` saves the nine squares of city around each from our own tile service to `keeper-map/`; `tools/keeper-city.mjs` saves the main roads for the map on the front. The city engine, cars, people, City Hall and surfaces are the ones the other games use. The stores, rooms, people and events are invented.
+- "How far am I?" uses the player's location on their device only. The privacy page says so (`near` in `deploy/policies.mjs`).
+- `tools/keeper-solve.mjs` finds a way through every run from the worst state a player can arrive in; `keeper-tapes.json` holds the buttons and `test-keeper.mjs` replays them. Run it again after any change to the rules or the corridors.
+- Released a step at a time: raise `OPEN` in `keeper.js`. No campaign signs and no city staff: the Collector is a supernatural villain.
+- The opening is real footage, supplied for the game, behind a content warning with a skip.
+- Not tested: real phones, frame rate on real graphics cards, how the voices sound to a listener.

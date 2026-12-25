@@ -1,0 +1,150 @@
+{
+  "packId": "blueback.keeper-of-the-rage.kcmo.v1",
+  "namespace": "BluebackMedia.BluebackGaming",
+  "version": "1.0.0",
+  "setting": {
+    "city": "Kansas City, MO",
+    "stagesPerSeries": 9,
+    "seriesCount": 9,
+    "totalRuns": 81
+  },
+  "meters": {
+    "rage": {
+      "min": 0,
+      "max": 100,
+      "initial": 28
+    },
+    "composure": {
+      "min": 0,
+      "max": 100,
+      "initial": 75
+    },
+    "heat": {
+      "min": 0,
+      "max": 100,
+      "initial": 15
+    },
+    "ledgerReceipts": {
+      "min": 0,
+      "max": 99,
+      "initial": 1
+    }
+  },
+  "series": [
+    {
+      "id": "S1",
+      "name": "Black Mark",
+      "modifier": "Baseline KCMO walk"
+    },
+    {
+      "id": "S2",
+      "name": "Paper Trail",
+      "modifier": "Receipts & citations compound"
+    },
+    {
+      "id": "S3",
+      "name": "Brownout",
+      "modifier": "60Hz voltage sag & flicker"
+    },
+    {
+      "id": "S4",
+      "name": "Witness Choir",
+      "modifier": "Bystander memory carries forward"
+    },
+    {
+      "id": "S5",
+      "name": "Cold Iron",
+      "modifier": "Heavy hardware drain"
+    },
+    {
+      "id": "S6",
+      "name": "Ghost Docket",
+      "modifier": "Noise spikes draw patrols"
+    },
+    {
+      "id": "S7",
+      "name": "Redline",
+      "modifier": "High starting rage"
+    },
+    {
+      "id": "S8",
+      "name": "Limestone Echo",
+      "modifier": "Cavern/tunnel corridor variants"
+    },
+    {
+      "id": "S9",
+      "name": "Sovereign Reckoning",
+      "modifier": "Cross-series scars bleed into City Hall"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "corridor": "I-70 Overpass Gridlock",
+      "beat": "Heat shimmers off stalled bumpers. Your briefcase weighs like wet iron."
+    },
+    {
+      "stage": 2,
+      "corridor": "Prospect & 31st Corner Store",
+      "beat": "A 400% convenience markup and a dead card reader test your patience."
+    },
+    {
+      "stage": 3,
+      "corridor": "Troost Pawn & Check-Cashing",
+      "beat": "Behind bulletproof glass, a clerk offers pennies for ten years of labor."
+    },
+    {
+      "stage": 4,
+      "corridor": "Brush Creek Floodwall",
+      "beat": "Orange cones funnel every car toward a washout with no detour sign."
+    },
+    {
+      "stage": 5,
+      "corridor": "12th & Oak Bureaucracy",
+      "beat": "Three stamps missing; the shutter drops two minutes before your number."
+    },
+    {
+      "stage": 6,
+      "corridor": "Crossroads Freight Alley",
+      "beat": "Forklifts block the cut-through while dispatch barks over static."
+    },
+    {
+      "stage": 7,
+      "corridor": "Union Station Concourse",
+      "beat": "Marble echoes with announcements for trains that already left."
+    },
+    {
+      "stage": 8,
+      "corridor": "SubTropolis Limestone Rim",
+      "beat": "Cold air hits your collar at the cavern mouth; signal drops to zero."
+    },
+    {
+      "stage": 9,
+      "corridor": "City Hall Plaza",
+      "beat": "Sirens box the square. One last ledger entry decides your name."
+    }
+  ],
+  "assets": {
+    "sprites": [
+      "spr_briefcase_dented",
+      "spr_black_mark_stamp",
+      "spr_kc_streetlamp_arc",
+      "spr_overpass_traffic_wall",
+      "spr_city_hall_steps"
+    ],
+    "audioPresets": [
+      "aud_asphalt_heat_drone",
+      "aud_60hz_fluorescent_hum",
+      "aud_register_clack",
+      "aud_distant_siren_doppler",
+      "aud_ledger_slam"
+    ],
+    "palettes": {
+      "asphalt": "#090a0d",
+      "sodiumAmber": "#e88a25",
+      "blackMarkInk": "#c81d25",
+      "receiptBone": "#e6dfd3",
+      "steelFog": "#495463"
+    }
+  }
+}
