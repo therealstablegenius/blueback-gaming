@@ -17,7 +17,7 @@ export const turnOf = (ms, every) => Math.floor(ms / 1000 / Math.max(10, every |
 
 if (typeof window !== 'undefined') queueMicrotask(() => { window.BBCampaign = campaign; });
 const far = new Set();
-let asked = null, turn = -1, clip = null, screenMat = null, worker = 0;
+let asked = null, turn = -1, clip = null, screenMat = null, still = null, worker = 0; // still: the picture a screen shows whenever there is no film to show
 export const campaign = { pack: null, roots: new Set(), screens: new Set(), camera: null, get turn() { return turn; }, get clip() { return clip; } };
 export const loadPack = () => (asked ||= STORE || !WEB ? Promise.resolve(EMPTY) : fetch(new URL('pack.json', HERE), { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : EMPTY)).catch(() => EMPTY).then((p) => ({ ...EMPTY, ...p })));
 export const mediaUrl = (name) => new URL(name, HERE).href;
@@ -54,10 +54,17 @@ function work() {
 function film() {
   const list = campaign.pack.videos; if (LOW || CALM || !list.length) return; let at = showing(0, turn, list.length);
   clip = document.createElement('video'); clip.muted = true; clip.playsInline = true; clip.setAttribute('playsinline', ''); clip.preload = 'auto'; clip.src = mediaUrl(list[at]);
-  clip.addEventListener('playing', () => { if (!clip.tex) { clip.tex = new THREE.VideoTexture(clip); clip.tex.colorSpace = THREE.SRGBColorSpace; } if (screenMat.map !== clip.tex) { screenMat.map = clip.tex; screenMat.needsUpdate = true; } });
-  const next = () => { at = (at + 1) % list.length; clip.src = mediaUrl(list[at]); clip.play().catch(() => {}); }; clip.addEventListener('ended', next); let bad = 0; clip.addEventListener('error', () => { if (++bad < list.length) next(); });
+  // The board never goes black: the picture stays until a frame of film is really there, and a frame that was waiting to be
+  // copied is dropped before the clip moves on, which leaves the last good one up. A clip's opening frame is skipped (one of ours is black).
+  const tex = clip.tex = new THREE.VideoTexture(clip), byFrame = 'requestVideoFrameCallback' in clip, OPENING = 0.02; let copied = 0; tex.colorSpace = THREE.SRGBColorSpace; tex.onUpdate = () => { copied = tex.version; };
+  const wear = (map) => { if (screenMat.map !== map) { screenMat.map = map; screenMat.needsUpdate = true; } };
+  const hold = () => { tex.version = copied; if (!copied) wear(still); };
+  const frame = (t) => { if (t < OPENING) hold(); else wear(tex); };
+  if (byFrame) { const each = (_, info) => { frame(info.mediaTime); clip.requestVideoFrameCallback(each); }; clip.requestVideoFrameCallback(each); } // asked after the texture's own callback, so it runs after it
+  else { tex.update = () => { if (clip.readyState >= 2 && clip.currentTime >= OPENING) tex.needsUpdate = true; }; clip.addEventListener('timeupdate', () => { if (clip.readyState >= 2) frame(clip.currentTime); }); }
+  const next = () => { hold(); at = (at + 1) % list.length; clip.src = mediaUrl(list[at]); clip.play().catch(() => {}); }; clip.addEventListener('ended', next); let bad = 0; clip.addEventListener('error', () => { if (++bad < list.length) next(); else { hold(); wear(still); } });
 }
-function screenSkin() { if (!screenMat) { screenMat = new THREE.MeshBasicMaterial({ color: 0xd4d4d4, visible: false }); start(); loadPack().then(async (p) => { const t = p.on && p.signs.length && await picture(p.signs[0]); if (t && !screenMat.map) screenMat.map = t; screenMat.visible = p.on; screenMat.needsUpdate = true; }); } return screenMat; }
+function screenSkin() { if (!screenMat) { screenMat = new THREE.MeshBasicMaterial({ color: 0xd4d4d4, visible: false }); start(); loadPack().then(async (p) => { const t = p.on && p.signs.length && await picture(p.signs[0]); if (t) { still = t; if (!screenMat.map) screenMat.map = t; } screenMat.visible = p.on; screenMat.needsUpdate = true; }); } return screenMat; }
 
 /* ---------------- things to put up. Each faces +z, its foot at the origin. ---------------- */
 let steel = null, dark = null; const plane = (w, h) => new THREE.PlaneGeometry(w, h), part = (g, w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; };

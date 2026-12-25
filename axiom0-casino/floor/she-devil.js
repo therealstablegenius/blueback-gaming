@@ -42,6 +42,11 @@ const pick = (a) => { const fresh = a.filter((x) => !recent.includes(x)); const 
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.shadowMap.enabled = true;
 $('stage').append(renderer.domElement);
+let pace = null; // resolution eases down on a slow device (bb-pace.js). Looks only: without it the resolution stays as set above
+Promise.all([import('./axiom-quality.js'), import('./bb-pace.js')]).then(([{ QualityGovernor, requestedTier }, { createPace }]) => {
+  if (['high', 'ultra'].includes(requestedTier())) return; // ?quality= or the stored choice asked for the full picture
+  pace = createPace({ QualityGovernor, full: renderer.getPixelRatio(), apply: (r) => renderer.setPixelRatio(r) });
+}).catch((e) => console.warn('She Devil: resolution stays fixed.', e.message));
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0716); scene.fog = new THREE.Fog(0x0a0716, 40, 800);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 4000);
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
@@ -405,8 +410,9 @@ function loop(now) {
   kit.update(you.s, run.phase === 'fight', camera); // after the camera has moved: only what it can see is drawn
   // HUD
   if ((hudT -= dt) <= 0 && W.group) { hudT = 0.1; const n = noteAt(you.s), ll = latLonAt(you.obj.position); $('sd-street').textContent = n.street; $('sd-note').textContent = n.note; $('sd-ll').textContent = `${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}`; $('sd-speed').textContent = you.mode === 'plane' ? `${Math.round(MPH(you.v))} MPH · ${Math.round(you.h * 3.28)} FT` : `${Math.round(MPH(Math.abs(you.v)))} MPH`; $('sd-hex').style.width = `${run.hex}%`; $('sd-hexbox').classList.toggle('hot', run.hex > 75); $('sd-gems').textContent = `💎 ${run.gems}/${TOTAL_GEMS}`; $('sd-stars').textContent = run.stars >= 0.5 ? '★'.repeat(Math.ceil(run.stars)) : ''; $('sd-duck').hidden = !you.duck; $('sd-prog').style.width = `${you.s / W.L * 100}%`; drawGPS(ll); }
+  pace?.frame(raw * 1000, run.phase === 'play' || run.phase === 'fight'); // last, so a change is drawn in the same frame
   renderer.render(scene, camera);
 }
 { const d = sdOf(loadSave()); $('sd-record').textContent = `Won: ${d.wins} · Lost the house: ${d.losses} · Gems ever found: ${d.gemsEver.length}/${TOTAL_GEMS}`; }
 ready = true; nightLights(); renderer.setSize(innerWidth, innerHeight); requestAnimationFrame(loop);
-window.SheDevil = { you, run, startMission, startFight, ending, W, get ent() { return ent; }, get gems() { return gems; }, F, funk };
+window.SheDevil = { get pace() { return pace; }, you, run, startMission, startFight, ending, W, get ent() { return ent; }, get gems() { return gems; }, F, funk };

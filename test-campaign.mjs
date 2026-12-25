@@ -70,3 +70,34 @@ test('new campaign clips are in the shared rotation while the mayor recording is
   assert.match(game,/tab'\)==='city-hall-video'/);
   assert.ok(!readFileSync(F+'truth-ave.js','utf8').includes('city-hall-billboard'));
 });
+
+/* ---------------- the film on a screen, with a made-up clip: no browser, so what the graphics card would show is worked out here ---------------- */
+async function screen({ byFrame = true, posters = true } = {}) {
+  const T = await import(three), keep = {}, clips = [], G = { location: { search: '' }, matchMedia: () => ({ matches: false }), fetch: async () => ({ ok: true, json: async () => ({ ...pack, on: true }) }), setInterval: (fn) => { G.tick = fn; return 1; } };
+  const video = () => { const on = {}, v = { paused: true, readyState: 0, currentTime: 0, pending: [], isVideo: true, setAttribute() {}, addEventListener: (n, fn) => (on[n] ||= []).push(fn), fire: (n) => on[n]?.forEach((fn) => fn()), play: async () => { v.paused = false; }, pause: () => { v.paused = true; }, set src(u) { v.file = u.split('/').pop(); v.readyState = 0; v.currentTime = 0; }, HAVE_CURRENT_DATA: 2 };
+    if (byFrame) v.requestVideoFrameCallback = (fn) => v.pending.push(fn);
+    v.show = (t) => { v.currentTime = t; v.readyState = 4; for (const fn of v.pending.splice(0)) fn(0, { mediaTime: t }); v.fire('timeupdate'); }; clips.push(v); return v; };
+  G.document = { hidden: false, querySelector: () => null, createElement: video, createElementNS: () => { const on = {}, i = { addEventListener: (n, fn) => { on[n] = fn; }, removeEventListener() {}, set src(u) { i.file = u.split('/').pop(); setTimeout(() => on[posters ? 'load' : 'error']?.call(i, {}), 0); } }; return i; } };
+  for (const k of ['document', 'location', 'matchMedia', 'fetch', 'setInterval']) { keep[k] = Object.getOwnPropertyDescriptor(globalThis, k); Object.defineProperty(globalThis, k, { value: G[k], configurable: true, writable: true }); }
+  const C = await import(pathToFileURL(join(dir, 'bb-campaign.mjs')).href + '?' + Math.random()), scene = new T.Scene(), camera = new T.PerspectiveCamera(); const [board] = C.place(scene, camera, [{ x: 0, z: -20, kind: 'screen' }]); const face = [...C.campaign.screens][0];
+  for (let i = 0; i < 20 && !(G.tick && face.material.visible); i++) await new Promise((r) => setTimeout(r, 2)); G.tick(); // near: the film starts
+  let card = null, seen = null; // what the card holds for the film, and what was last on the board
+  /** What three.js would put on the board now, the way its setTexture2D does it. */
+  const draw = () => { const m = face.material.map; if (!m) return (seen = 'plain'); if (!m.isVideoTexture) return (seen = m.image.file); m.update(); if (m.version > 0 && card?.version !== m.version) { card = { version: m.version, what: m.image.readyState >= 2 ? `${m.image.file}@${m.image.currentTime}` : 'BLACK' }; m.onUpdate?.(m); } return (seen = card ? card.what : 'BLACK'); };
+  return { v: clips[0], draw, tick: G.tick, camera, done: () => { for (const k in keep) if (keep[k]) Object.defineProperty(globalThis, k, keep[k]); else delete globalThis[k]; } };
+}
+for (const byFrame of [true, false]) test(`a video board keeps its picture until a real frame is there, and never goes black${byFrame ? '' : ' (browsers without frame callbacks)'}`, async () => {
+  const s = await screen({ byFrame }), first = pack.signs[0]; try {
+    assert.equal(s.draw(), first); s.v.fire('playing'); assert.equal(s.draw(), first, 'playing, but no frame yet'); s.v.fire('waiting'); s.v.fire('stalled'); assert.equal(s.draw(), first, 'stalled before it began');
+    s.v.show(0); assert.equal(s.draw(), first, 'the opening frame is skipped'); s.v.show(0.033); const a = s.v.file; assert.equal(s.draw(), a + '@0.033', 'then the film'); s.v.show(5); assert.equal(s.draw(), a + '@5');
+    if (byFrame) s.v.show(5.03); // a frame arrives, the board is out of sight so it is never copied, and the clip ends
+    s.v.fire('ended'); assert.notEqual(s.v.file, a); assert.equal(s.draw(), a + '@5', 'the last frame stays while the next clip loads'); s.v.fire('playing'); assert.equal(s.draw(), a + '@5');
+    if (byFrame) { s.v.show(0); assert.equal(s.draw(), a + '@5', 'the next clip opens on a black frame'); } s.v.show(0.04); assert.equal(s.draw(), s.v.file + '@0.04');
+    for (let i = 0; i < pack.videos.length; i++) { s.v.readyState = 0; s.v.fire('error'); assert.notEqual(s.draw(), 'BLACK', 'error ' + i); } assert.equal(s.draw(), first, 'nothing will play: the picture comes back');
+  } finally { s.done(); }
+});
+test('a video board whose clips all fail never leaves its picture, and one seen for the first time between clips is not black', async () => {
+  const s = await screen(); try { for (let i = 0; i < pack.videos.length; i++) { s.v.fire('error'); assert.equal(s.draw(), pack.signs[0]); } } finally { s.done(); }
+  const t = await screen(); try { t.v.show(0); t.v.show(1); t.v.fire('ended'); assert.equal(t.draw(), pack.signs[0]); } finally { t.done(); }
+  const n = await screen({ posters: false }); try { assert.equal(n.draw(), 'plain', 'no picture either: a plain grey board'); n.v.show(1); assert.match(n.draw(), /@1$/); } finally { n.done(); }
+});
