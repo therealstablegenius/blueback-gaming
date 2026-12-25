@@ -1,3 +1,4 @@
+import { readMemory, consequence } from './memory.js';
 import { getChapter, CHAPTERS } from './catalog.js';
 import { routeFor, routeOptions, isRouteKey } from './routes.js';
 export const LANES=[-3.2,0,3.2];
@@ -8,7 +9,8 @@ export function sanitizeSave(raw){
  const last=getChapter(raw?.last)?.id??1;
  const routeDone=Array.isArray(raw?.routeDone)?[...new Set(raw.routeDone.filter(k=>typeof k==='string'&&isRouteKey(k)))].sort():[];
  const lastRoute=Number.isInteger(raw?.lastRoute)&&routeOptions(getChapter(last)).some(r=>r.routeNumber===raw.lastRoute)?raw.lastRoute:1;
- return {done,routeDone,last,lastRoute,muted:raw?.muted===true};
+ const memory=readMemory(raw?.memory);
+ return {done,routeDone,last,lastRoute,muted:raw?.muted===true,...(memory?{memory}:{})};
 }
 export function markComplete(save,id,number=1){ const s=sanitizeSave(save),ch=getChapter(id);if(!ch)return s;const route=routeOptions(ch).find(r=>r.routeNumber===number);if(!route)return s;if(!s.done.includes(id))s.done.push(id);s.done.sort((a,b)=>a-b);if(!s.routeDone.includes(route.key))s.routeDone.push(route.key);s.last=id===81?81:id+1;s.lastRoute=1;return sanitizeSave(s); }
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
@@ -53,9 +55,9 @@ export function step(run,dt,{brake=false}={}){
      else events.push({type:'miss',name:o.name});
    } else if(aligned){run.health=Math.max(0,run.health-26);events.push({type:'hit'});}
  }
- if(run.health===0){run.phase='failed';run.notice='The Passenger took the wheel.';}
+ if(run.health===0){run.phase='failed';run.notice='Your hands lift off the wheel. In the mirror they keep driving. You lost control. Avoid the red figures.';}
  else if(run.z>=run.length){
-   if(run.clues.length<2){run.phase='failed';run.notice='Not enough evidence. Return and recover at least two fragments.';}
+   if(run.clues.length<2){run.phase='failed';run.notice='The Passenger remembers making this trip alone. Recover at least two amber fragments to prove you were here.';}
    else{run.phase='choice';run.notice='The Passenger offers a bargain. Choose what you carry forward.';}
  }
  return events;
@@ -63,7 +65,7 @@ export function step(run,dt,{brake=false}={}){
 export function choose(run,choice){
  if(run.phase!=='choice'||!['remember','release'].includes(choice))return false;
  run.choice=choice;run.phase='complete';
- run.notice=choice==='remember'?'You keep the truth, not the curse.':'You release the grief, but never forget the truth.';
+ run.notice=consequence(run,choice);
  return true;
 }
 export function nextId(id){return id<CHAPTERS.length?id+1:null;}
