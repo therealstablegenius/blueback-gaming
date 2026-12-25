@@ -44,7 +44,7 @@ const baseCatalog = [
   active('relay-tower','Relay Crown','Communications','Displays a 10-second fictional companion rendezvous guide when separated or your companion is down.','folding mast',3,14,'rendezvous'),
   make('storybox','Storybox','Communications','Evidence and story playback terminal.','padded screen case'),
   active('supply','Supply Loom','Logistics','Deliver an optional relief crate at the staging pad and evacuation gate for 75 points each. Follow the HUD guide; never advances mission objectives.','interlocking teal relief cases',2,10,'supply'),
-  make('field-grid','Field Grid','Logistics','Portable fictional energy storage.','stackable power cells'),
+  active('field-grid','Field Grid','Logistics','Emergency shield reserve: restore 55 simulated shield points only at 25% or less, while no protective field is active.','stackable power cells',2,24,'reserve'),
   make('shelter','Shelter Arc','Engineering','Deployable aid structure.','ribbed pavilion'),
   make('lightbridge','Lightbridge','Engineering','Temporary traversal bridge for scripted fictional stages.','folding panel span'),
   active('triage','Triage Arc','Medical','Restore up to 16 simulated health to each living injured teammate in reach (including yourself). A team-support alternative to Mender Pod.','folding clinic shelter',2,24,'triage'),
@@ -242,6 +242,11 @@ export function utilityAvailability(s){
     if(!targets.length)return blocked('no-injury','No injured teammate in reach.','Triage Arc: needs a living, injured teammate in reach.');
     return {available:true,code:'ready',reason:'',hint:'Triage ready · '+triageLabel(targets)+' simulated health'};
   }
+  if(item.effect==='reserve'){
+    if(s.shield>25)return blocked('reserve-high','Emergency reserve requires shield at 25% or less.','Field Grid: available at 25% shield or less.');
+    if(s.shieldActive>0)return blocked('field-active','Wait for the active protective field to expire.','Field Grid: wait for the active field to expire.');
+    return {available:true,code:'ready',reason:'',hint:'Field Grid ready · +55 shield points'};
+  }
   if(item.effect==='relay'&&s.shield>=100)return blocked('full-shield','Shield energy is already full.','Shield reserve full.');
   if(item.effect==='rendezvous'&&s.ally.hp>0&&companionNearby(s))return blocked('companion-near','Companion is already nearby.','Companion is already nearby.');
   if((item.effect==='barrier'||item.effect==='decoy')&&s.shieldActive>0)return blocked('field-active','Protective field already active.','Protective field active.');
@@ -275,6 +280,8 @@ export function useUtility(s) {
     const targets=triageRestorations(s);
     for(const {target,amount} of targets)target.hp=Math.min(100,target.hp+amount);
     message='Triage Arc: '+triageLabel(targets)+' simulated health.';
+  }else if(item.effect==='reserve'){
+    s.shield=Math.min(100,s.shield+55);message='Field Grid: +55 simulated shield points.';
   }else if(item.effect==='relay'){
     s.shield=Math.min(100,s.shield+30);message='Whisper Bead: shield reserve restored.';
   }else if(item.effect==='barrier'||item.effect==='decoy'){

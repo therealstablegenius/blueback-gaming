@@ -132,9 +132,9 @@ test('remaining eight equipment concepts complete the model registry without add
   roadrunner:[576,18,232,12],tideway:[204,15,132,9],
   breakwater:[228,18,132,10],bluehaven:[260,18,152,11]
  };
- assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,16);
+ assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,15);
  assert.equal(ARSENAL.filter(a=>a.ready==='concept'&&!catalogCanInspect(a,MODEL_IDS)).length,0);
- assert.equal(UTILITY.length,11);
+ assert.equal(UTILITY.length,12);
  for(const [id,counts] of Object.entries(expected)){
   const item=itemFor(id);
   assert.equal(item.ready,'concept',id);

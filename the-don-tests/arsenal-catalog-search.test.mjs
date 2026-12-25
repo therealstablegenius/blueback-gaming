@@ -10,10 +10,10 @@ test('equipment search matches case-insensitive words across name, domain and de
  assert.deepEqual(matching('concept','Float rescue'),['float']);
  assert.deepEqual(matching('all','neverexists'),[]);
  assert.deepEqual(matching('vehicle','glyph'),[]);
- assert.equal(matching('utility','').length,11);
+ assert.equal(matching('utility','').length,12);
  assert.equal(matching('vehicle','').length,29);
  assert.equal(matching('baseline','').length,2);
- assert.equal(matching('concept','').length,16);
+ assert.equal(matching('concept','').length,15);
 });
 test('every equipment identity is searchable with its own readiness, and unknown values fail closed',()=>{
  for(const item of ARSENAL){
@@ -61,7 +61,7 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
-  const support=['veil-vest','dune-mask','medsling','float','storybox','field-grid','shelter','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
+  const support=['veil-vest','dune-mask','medsling','float','storybox','shelter','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
   assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,58);
   filter.value='baseline';filter.dispatchEvent(new Event('change'));
   assert.deepEqual(visible(),['lumen-pulse','aegis-field']);
@@ -142,6 +142,15 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    rendezvous.ally.x+=5;expect(rendezvous,false,'','');assert.ok(ui.activate(rendezvous).ok);
    assert.equal(guide.textContent,'Companion · E · 5 arena units');
    rendezvous.ally.hp=0;ui.update(rendezvous);assert.match(guide.textContent,/Companion down/);
+   const reserve=run('field-grid');
+   expect(reserve,true,'Field Grid: available at 25% shield or less.','Emergency reserve requires shield at 25% or less.');
+   assert.equal(action.textContent,'Restore shield · V');
+   assert.equal(action.getAttribute('aria-label'),'Activate Field Grid emergency shield reserve');
+   reserve.shield=25;reserve.shieldActive=1;
+   expect(reserve,true,'Field Grid: wait for the active field to expire.','Wait for the active protective field to expire.');
+   reserve.shieldActive=0;expect(reserve,false,'Field Grid ready · +55 shield points','');
+   assert.ok(ui.activate(reserve).ok);assert.equal(reserve.shield,80);
+   expect(reserve,true,'','Utility recharging.');assert.match(status.textContent,/1\/2 · 24s/);
    const field=run('harbor');triggerShield(field);expect(field,true,'Protective field active.','Protective field already active.');
    field.shieldActive=0;expect(field,false,'','');assert.ok(ui.activate(field).ok);
    const glyph=run('glyph');assert.ok(ui.activate(glyph).ok);
@@ -162,7 +171,7 @@ test('domain and inspection filters partition the catalog without inventing play
  const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
  const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
  const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
- for(const [mode,count] of [['all',58],['vehicle',29],['utility',11],['baseline',2],['concept',16],['inspectable',58],['prototype',16],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
+ for(const [mode,count] of [['all',58],['vehicle',29],['utility',12],['baseline',2],['concept',15],['inspectable',58],['prototype',15],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
  for(const d of domains)for(const m of modes){
   const expected=ARSENAL.filter(item=>item.domain===d&&(
    m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||
