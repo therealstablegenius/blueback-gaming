@@ -1,0 +1,13 @@
+✔ jump pose does not depend on the walking oscillator or change simulation or root position (39.256579ms)
+✔ velocity drives bounded knee tuck and landing extension at both motion settings (21.303985ms)
+✔ real Run jump locks walk phase, preserves ground animation after landing and leaves rule state untouched (12.677193ms)
+✔ grounded call is a no-op, absence of a rig is harmless (3.282527ms)
+✔ flat renderer flight has two articulated legs, landing extension and reduced-motion range (0.486395ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 897.764733

@@ -35,6 +35,33 @@ function card(text, { bg = 'rgba(9,10,13,.88)', fg = '#e6dfd3' } = {}) { const k
 const tag = (text, h, o) => { const { t, a } = card(text, o), s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, transparent: true, depthTest: false, fog: false })); s.scale.set(h * a, h, 1); s.renderOrder = 9; return s; };
 const sign = (text, h, o) => { const { t, a } = card(text, o), m = new THREE.Mesh(pane, new THREE.MeshBasicMaterial({ map: t })); m.scale.set(h * a, h, 1); return m; };
 
+/** Airborne silhouette follows the actual jump/fall velocity, never the walk clock.
+ * Joint rotations only: primitive and asynchronously upgraded rigs use the same pivots.
+ * The simulation owns position; no collision, platform, or state changes here. */
+export function keeperFlight(root, p, calm = false) {
+  const r = root.userData.rig;
+  if (!r || p.ground) return;
+  // 500 px/s is close to the authored jump impulse (545). Ease from tuck at
+  // apex / rising to an extended, slightly bent landing-ready silhouette.
+  const fall = Math.max(0, Math.min(1, -p.vy / 500));
+  const extend = fall * fall * (3 - 2 * fall);
+  const motion = calm ? 0.6 : 1;
+  const tuck = 1 - extend;
+  r.legs.forEach((l, i) => {
+    l.hip.rotation.x = motion * (i ? 0.16 * tuck - 0.08 : -0.12 - 0.42 * tuck);
+    l.knee.rotation.x = motion * (0.14 + tuck * (i ? 0.66 : 0.49));
+    // Limit ankle angle while keeping the sole near level on the approach.
+    l.ankle.rotation.x = Math.max(-0.45, Math.min(0.25, -(l.hip.rotation.x + l.knee.rotation.x) * 0.68));
+  });
+  r.spine.rotation.x = motion * (0.06 + 0.12 * tuck);
+  // The case remains attached to its existing elbow; hold/file/ring poses in
+  // draw() retain precedence over these quiet balancing arms.
+  r.arms.forEach((a, i) => {
+    a.sh.rotation.x = motion * (i ? -0.48 - 0.22 * tuck : 0.08 + 0.12 * tuck);
+    a.elbow.rotation.x = -0.25 - 0.30 * tuck * motion;
+  });
+}
+
 export class View {
   constructor(canvas, { calm = false } = {}) {
     this.cv = canvas; this.calm = calm; this.time = 0; this.shake = 0; this.night = { value: 1 }; this.run = null; this.city = null; this.cityOf = -1;
@@ -137,7 +164,7 @@ export class View {
     // light: the hour, the sag, the dark, and his own
     const deep = L.dark ? (n === 7 && r.series === 7 ? 0.12 : 0.3) : 1, echo = r.echo > 0 ? Math.min(1, r.echo) : 0, k = Math.max(deep * lerp(0.3, 1, on), echo * 0.85); this.sun.intensity = mood[4] * k; this.hemi.intensity = mood[6] * (0.25 + 0.75 * k); this.night.value = mood[8] * on * (r.series === 7 ? 0.25 : 1); dusk(mood[8] * on); this.heart.intensity = (r.rage / 100) ** 1.5 * 26 + (r.ring > 0 ? 80 * r.ring : 0); this.heart.position.set(x, y + 1.2, 0.8); this.torch.intensity = (1 - k) * 80 + 4; this.torch.position.set(x + 0.4 * p.face, y + 2.3, 1.9); this.power.forEach((m) => { m.visible = on > 0.04; m.material.opacity0 ??= m.material.opacity; m.material.opacity = m.material.opacity0 * on; });
     // him
-    const K = this.k, going = p.ground ? Math.abs(p.vx) / PX : 3; if (r.done) this.after += dt; const leave = Math.min(1, this.after / 1.1); K.visible = !(p.hurt > 0 && p.hurt < 1 && !this.calm && Math.floor(p.hurt * 9) % 2); this.pose(K, leave ? lerp(x, M(L.len) - 1.3, Math.min(1, leave * 1.6)) : x, y, p.face, r.done ? 1.6 : r.lost ? 0 : going, dt, -2.2 * Math.max(0, leave - 0.3)); if (leave) K.rotation.y = lerp(Math.PI / 2, Math.PI, Math.min(1, leave * 2)); if (r.lost) { K.rotation.z = Math.min(1.4, (K.rotation.z || 0) + dt * 2.5); } if (p.hold) this.reach(K, 1, -2.1, -1.1); else if (p.act > 0) { this.reach(K, 1, -1.2, -0.7); } else if (!p.ground) this.reach(K, 1, -0.9, -0.5); if (r.ring > 0.2) { this.reach(K, 0, -2.5, -0.2); this.reach(K, 1, -2.5, -0.2); }
+    const K = this.k, going = p.ground ? Math.abs(p.vx) / PX : 0; if (r.done) this.after += dt; const leave = Math.min(1, this.after / 1.1); K.visible = !(p.hurt > 0 && p.hurt < 1 && !this.calm && Math.floor(p.hurt * 9) % 2); this.pose(K, leave ? lerp(x, M(L.len) - 1.3, Math.min(1, leave * 1.6)) : x, y, p.face, r.done ? 1.6 : r.lost ? 0 : going, dt, -2.2 * Math.max(0, leave - 0.3)); if (!r.done && !r.lost) keeperFlight(K, p, this.calm); if (leave) K.rotation.y = lerp(Math.PI / 2, Math.PI, Math.min(1, leave * 2)); if (r.lost) { K.rotation.z = Math.min(1.4, (K.rotation.z || 0) + dt * 2.5); } if (p.hold) this.reach(K, 1, -2.1, -1.1); else if (p.act > 0) { this.reach(K, 1, -1.2, -0.7); } if (r.ring > 0.2) { this.reach(K, 0, -2.5, -0.2); this.reach(K, 1, -2.5, -0.2); }
     const a = r.rage / 100; this.aura.position.set(x, y + 1, -0.3); this.aura.material.opacity = 0.08 + 0.5 * a * a; this.aura.scale.setScalar(2.4 + 2 * a); this.aura.material.color.set(r.taken > 0 ? 0xff3030 : C.mark); if (!this.calm && a > 0.45 && Math.random() < a * 0.4) this.burst(x, y + 1.2, Math.random() < 0.5 ? C.mark : C.amber, 1, 3);
     const [ring, hold] = this.waves; ring.visible = r.ring > 0; if (ring.visible) { const q = 1 - r.ring / 0.45; ring.position.set(x, y + 0.9, 0); ring.scale.setScalar(0.6 + 3.8 * q); ring.material.opacity = 0.9 * (1 - q); } hold.visible = p.hold; if (hold.visible) { hold.position.set(x, y + 0.95, 0.5); hold.scale.setScalar(1.15); hold.material.opacity = 0.25 + 0.5 * Math.max(0, r.breath / 1.7); }
     // what moves

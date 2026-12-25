@@ -1,0 +1,16 @@
+✔ all 81 runs can be finished from the worst state a player can be sent in with (474.311482ms)
+✔ standing still or leaning on one key never wins (1180.404803ms)
+✔ his stages, series and numbers are the ones in the pack (79.984551ms)
+✔ 81 openings, no two alike, and every ending has words (0.923334ms)
+✔ nine real places, each with the squares of city around its start (43.125998ms)
+✔ Crossroads changes from west to east 19th at Main Street in either direction (5.091047ms)
+✔ the page ships with everything it asks for (3.558374ms)
+✔ fully narrated: every word of the story, every number and every moment has a line for the voice worker (2095.491659ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4224.144096
