@@ -110,8 +110,40 @@ plane(26,4,0,2,-13,0,0,brick);plane(26,4,0,2,9,0,Math.PI,brick);plane(22,4,-13,2
 for(const z of [-12.85,8.85]){box(0,.13,z,26,.26,.16,trim);box(0,3.82,z,26,.22,.22,walnut);}
 for(const x of [-12.85,12.85]){box(x,.13,-2,.16,.26,22,trim);box(x,3.82,-2,.22,.22,22,walnut);for(const z of [-12,-6,0,6,8.3])box(x,2,z,.35,4,.35,trim);}
 for(const z of [-9,-2,5]){box(0,3.88,z,26,.22,.38,trim);}
+// Original spun-metal pendant in metres: curved outer shade, a rolled lip,
+// an inner wall and a slightly recessed opal diffuser. Separate geometry
+// is shared by all three fixtures. Existing light positions/energy stay fixed.
+function pendantGeometry(qualityHigh){
+ const segments=qualityHigh?24:12;
+ const lathe=(profile,closed=false)=>{
+  const geo=new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),segments);
+  const n=geo.attributes.normal,v=new THREE.Vector3(),w=new THREE.Vector3();
+  for(let i=0;i<n.count;i++){v.fromBufferAttribute(n,i).normalize();n.setXYZ(i,v.x,v.y,v.z);}
+  // LatheGeometry's endpoints are duplicated; smooth the closed profile seam.
+  if(closed)for(let i=0;i<=segments;i++){
+   const a=i*profile.length,b=a+profile.length-1;
+   v.fromBufferAttribute(n,a).add(w.fromBufferAttribute(n,b)).normalize();
+   n.setXYZ(a,v.x,v.y,v.z);n.setXYZ(b,v.x,v.y,v.z);
+  }
+  return geo;
+ };
+ const shell=lathe([[.231,-.111],[.239,-.124],[.255,-.122],[.270,-.111],[.280,-.092],
+  [.278,-.064],[.259,-.017],[.221,.034],[.161,.081],[.092,.111],[.077,.115],
+  [.075,.102],[.151,.066],[.208,.022],[.246,-.024],[.262,-.066],[.264,-.091],[.231,-.111]],true);
+ const diffuser=lathe([[0,-.016],[.113,-.016],[.213,-.010],[.233,0],[.233,.012],[0,.012]]);
+ if(!qualityHigh){
+  const n=shell.attributes.normal,col=[];
+  for(let i=0;i<n.count;i++){const k=diffuseNormal(n.getX(i),n.getY(i),n.getZ(i));col.push(k,k,k);}
+  shell.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ }
+ return {shell,diffuser};
+}
+const {shell:pendantShell,diffuser:pendantDiffuser}=pendantGeometry(high);
 for(const [x,z] of [[0,2.2],[-4.8,-5.5],[4.8,-5.5]]){
-  cyl(x,3.72,z,.025,.55,brass);cyl(x,3.27,z,.28,.24,shade);cyl(x,3.11,z,.23,.055,glow);cyl(x,3.46,z,.08,.16,brass);
+  cyl(x,3.72,z,.025,.55,brass);cyl(x,3.9775,z,.09,.045,brass);
+  batch(pendantShell,shade,x,3.27,z,1,1,1);
+  batch(pendantDiffuser,glow,x,3.166,z,1,1,1);
+  cyl(x,3.46,z,.08,.16,brass);
 }
 // Front bar: inset veneer panels, stone overhang, raised brass kick rail.
 box(0,.56,-5,9,1.12,1.22,trim);box(0,1.16,-5,9.25,.17,1.48,stone);box(0,.12,-4.33,9.15,.18,.11,trim);
