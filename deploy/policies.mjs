@@ -40,6 +40,7 @@ export const GAMES=[
  g('infinite-queen','Infinite Queen','/infinite-queen','saves'),
  g('badly-broken','Badly Broken','/badly-broken','saves'),
  g('black-salt','Black Salt','/black-salt','saves camera'),
+ g('keeper-of-the-rage','Keeper of the Rage','/keeper-of-the-rage','saves near'),
  g('gulf-fleet','Gulf Fleet','/fleet',''),
  g('underground','The Underground','/underground',''),
  g('courtroom','Courtroom','/courtroom',''),
@@ -133,7 +134,7 @@ export function policyHtml(x){
 <p class="date">Effective ${EFFECTIVE}</p>
 <p>This policy covers the game ${x.name}${x.where?' '+x.where:''}, in the app and on bluebackgaming.com. The game is published by Howard Rice, doing business as Blueback Gaming, in Kansas City, Missouri. Privacy questions go to ${mail}.</p>
 <h2>The short version</h2>
-${li([(has('account')?"You can play as a guest. We don't ask":"You can play without an account. We don't ask")+' for your real name, email, phone number or location.',"We don't show ads, use analytics trackers or sell your data.",...(social?['Playing online lets other players see the name you choose and what you do in the game.']:[]),'There are no real-money purchases or payouts. Credits in this game are for play only and have no cash value.'])}
+${li([(has('account')?"You can play as a guest. We don't ask":"You can play without an account. We don't ask")+(has('near')?' for your real name, email or phone number. If you press "How far am I?", your device asks before it shares your location. The distance is worked out on your device, and your location is not sent to us or saved.':' for your real name, email, phone number or location.'),"We don't show ads, use analytics trackers or sell your data.",...(social?['Playing online lets other players see the name you choose and what you do in the game.']:[]),'There are no real-money purchases or payouts. Credits in this game are for play only and have no cash value.'])}
 <h2>What stays on your device</h2>
 <p>${has('account')?'Your browser or app keeps a sign-in cookie so you stay seated at your tables, along with your sound settings.':has('cabinet')?'Your browser or app keeps a session cookie and your display and sound settings.':has('local')?'Spins and credits are worked out on your device and are not sent to us. The game may save small settings there.':x.facts.length?'Your progress, play credits and settings are saved on your device.':'The game runs on your device. It does not send your play to us.'}</p>
 ${receives.length?`<h2>What our server receives</h2>\n${li(receives)}${social?"\n<p>Please don't use your real name or share personal details in names or messages. Other players can see them.</p>":''}\n`:''}${has('voice')?`<h2>Voice chat and your microphone</h2>

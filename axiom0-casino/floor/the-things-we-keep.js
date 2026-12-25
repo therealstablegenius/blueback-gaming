@@ -117,6 +117,13 @@ const EPISODES = [
 const FINALE = { n:13, title:"Chestnuts Roasting", city:"Kansas City, MO", place:"Chestnut's own house — The Paseo at 31st St",
   map:"KC3D city-data.js: The Paseo x=155, 31st St z=215; HUBS.paseo = {x:155,z:215,'Paseo hub'}",
   body:"Christmas week, back in Kansas City, the call comes in on Chestnut's own phone, in his own dispatcher's voice, for his own address off the Paseo. Furnace fire. One occupant. Cleanup authorized. He goes home the way he's gone into thirteen hundred houses — gloves on, bucket in hand, philosopher in his chest keeping the fear filed down to a size a man can carry. The house is warm. Something is roasting. The smell is sweet, and nutty, and wrong in a way that lives under the tongue." };
+/* Sentience (fiction): the things are aware minds, and what is KEPT knows the Bag.
+   Kept items are not inert — each carries its tale's sentience profile (from
+   boa-room.js DAMAGE_MODEL when loaded) and a weight equal to its tale's place
+   on the escalation curve, which the finale reads. In our docs we describe this
+   truthfully as scripted, state-driven behavior — the software is not sentient. */
+const SENTIENCE = (typeof DAMAGE_MODEL !== 'undefined') ? DAMAGE_MODEL.map(d => ({ tale: d.tale, wants: d.sentience.wants, weight: d.severity })) : [];
+function keptWeight(keptCount) { return SENTIENCE.slice(0, keptCount).reduce((a, s) => a + s.weight, 0); }
 function endingFor(kept, choice){
   if(kept>=8) return { id:'the-house-keeps-you', title:'ENDING — THE HOUSE KEEPS YOU',
     body:"You brought home eight, nine, ten, eleven pieces of other people's endings, and a house is just a bag with rooms. In the kitchen, everything you kept has arranged itself — skin over the door, dish on the stove, collar by the water bowl you don't remember filling, a fifth plate set beside yours. The roasting smell is the smell of a chestnut over a fire: a hard shell, splitting, giving up what's inside. Chestnut sits down at his own table, in his own twelfth room, and eats, because everybody eats. The cleanup, when the next man comes, will take a while. You left a lot behind. You always did reveal who you were." };
@@ -131,11 +138,49 @@ if (typeof document !== 'undefined') {
   let S = { idx:0, kept:[], haunt:0, done:false };
   try { const s = localStorage.getItem('twk-save'); if (s) { S = JSON.parse(s); $('btn-resume').hidden = false; $('btn-reset').hidden = false; } } catch(e){}
   const save = () => { try { localStorage.setItem('twk-save', JSON.stringify(S)); } catch(e){} };
-  const show = id => { for (const s of ['screen-intro','screen-tale','screen-outcome','screen-end']) $(s).hidden = s !== id; window.scrollTo(0,0); };
+  const show = id => { for (const s of ['screen-intro','screen-tale','screen-outcome','screen-end','screen-scene']) $(s).hidden = s !== id; window.scrollTo(0,0); };
+  /* ---------- Stage 1: Tale 1 plays as the Boa Room (boa-room.js + boa-3d.js + boa-audio.js) ---------- */
+  let room = null, roomTarget = null, sceneFinishText = '';
+  function sceneSay(who, text) { $('scene-who').textContent = who; $('scene-text').textContent = text; }
+  function renderTargets() { const box = $('scene-targets'); box.innerHTML = '';
+    for (const t of window.BOA_ROOM.BOA_TARGETS) { const b = document.createElement('button'); b.className = 'target' + (roomTarget === t.id ? ' sel' : '');
+      b.innerHTML = '<strong>' + t.label + '</strong><span>' + t.hint + '</span>'; b.onclick = () => selectTarget(t.id); box.appendChild(b); } }
+  function renderActions() { const box = $('scene-actions'); box.innerHTML = ''; if (!room || !roomTarget) return;
+    for (const o of room.optionsFor(roomTarget)) { const b = document.createElement('button'); b.className = 'action'; b.textContent = o.label;
+      b.onclick = () => doAction(roomTarget, o.id); box.appendChild(b); } }
+  function selectTarget(id) { roomTarget = id; renderTargets(); renderActions();
+    if (window.TWK_BOA3D) window.TWK_BOA3D.apply({ walkTo: id });
+    if (window.TWK_AUDIO) window.TWK_AUDIO.rustle(); }
+  function doAction(target, action) { const res = room.act(target, action);
+    sceneSay(res.who, res.text);
+    if (window.TWK_AUDIO) { if (res.events.includes('sound-crunch-soft')) { window.TWK_AUDIO.crunch(0.5); window.TWK_AUDIO.spurt(); }
+      if (res.cerebral >= 2) window.TWK_AUDIO.heartbeat(0.3); if (res.events.includes('boa-advance')) window.TWK_AUDIO.rustle(); }
+    if (window.TWK_BOA3D) window.TWK_BOA3D.apply({ events: res.events, state: res.state, walkTo: target });
+    $('scene-truths').textContent = 'Truths earned: ' + res.truths + ' of 3' + (res.climax ? ' — the room is done with you. Decide below.' : ' — work the room. The choice comes when the room is done with you.');
+    if (res.climax) $('scene-climax').hidden = false;
+    renderActions(); }
+  function startScene() { S.phase = 'tale'; hud(); room = window.BOA_ROOM.createBoaRoom(); roomTarget = null; sceneFinishText = '';
+    $('scene-climax').hidden = true; $('scene-truths').textContent = 'Truths earned: 0 of 3 — work the room. The choice comes when the room is done with you.';
+    sceneSay('The Room — Prospect Ave & 31st St', 'The flashlight finds her face first. Half of it. Then the coil in her chair, then the animal wearing it, then the rest of the room she fed a block from. Animal control has not come yet. Nobody is coming but you. Work the room, Chestnut. Everyone in it is waiting on something specific.');
+    renderTargets(); renderActions(); show('screen-scene');
+    if (window.TWK_AUDIO) { window.TWK_AUDIO.unlock(); window.TWK_AUDIO.toneStart(); }
+    const cv = $('view3d'); let started = null;
+    if (window.TWK_BOA3D) started = window.TWK_BOA3D.start(cv, id => selectTarget(id));
+    if (!started) { let tries = 0; const iv = setInterval(() => { tries++;
+      if (window.TWK_BOA3D && window.TWK_BOA3D.start(cv, id => selectTarget(id))) { clearInterval(iv); $('scene-3d-note').hidden = true; }
+      else if (tries > 12) { clearInterval(iv); $('scene-3d-note').hidden = false; } }, 250); } }
+  document.querySelectorAll('#scene-climax button').forEach(b => b.onclick = () => { if (!room) return;
+    const fin = room.finish(b.dataset.schoice); sceneFinishText = fin.text;
+    if (window.TWK_AUDIO) window.TWK_AUDIO.crunch(0.35);
+    if (window.TWK_BOA3D) window.TWK_BOA3D.stop(); if (window.TWK_AUDIO) window.TWK_AUDIO.toneStop();
+    choose(b.dataset.schoice); });
+  /* ---------- warning gate: the first thing seen, an informed tap ---------- */
+  $('btn-warning').onclick = () => { $('screen-warning').hidden = true; $('app').hidden = false;
+    if (window.TWK_AUDIO) window.TWK_AUDIO.unlock(); window.scrollTo(0,0); };
   function hud(){ $('progress').textContent = 'Tale ' + Math.min(S.idx + (S.phase==='tale'?1:0), 13) + ' of 13'; $('haunt-label').textContent = 'Haunting: ' + S.haunt + '%';
     $('haunt-fill').style.width = S.haunt + '%';
     $('bag-items').innerHTML = S.kept.length ? S.kept.map(k => '<span>' + k + '</span>').join('') : '<em>Empty. For now.</em>'; }
-  function tale(i){ const e = EPISODES[i]; S.phase = 'tale'; hud();
+  function tale(i){ if (i === 0 && window.BOA_ROOM) { startScene(); return; } const e = EPISODES[i]; S.phase = 'tale'; hud();
     $('tale-kicker').textContent = 'TALE ' + e.n + ' OF 13 · ' + e.city.toUpperCase();
     $('tale-title').textContent = e.title; $('tale-street').textContent = '📍 ' + e.place;
     $('tale-body').innerHTML = e.body.map(p => '<p>' + p + '</p>').join('');
@@ -153,7 +198,7 @@ if (typeof document !== 'undefined') {
     if (c === 'keep') { S.kept.push(e.item); S.haunt = Math.min(100, S.haunt + 8); }
     if (c === 'destroy') S.haunt = Math.min(100, S.haunt + 2);
     $('outcome-title').textContent = e.title + ' — ' + (c === 'keep' ? 'You kept it.' : c === 'leave' ? 'You left it.' : 'You destroyed it.');
-    $('outcome-body').innerHTML = '<p>' + e[c] + '</p>';
+    $('outcome-body').innerHTML = (sceneFinishText ? '<p>' + sceneFinishText + '</p>' : '') + '<p>' + e[c] + '</p>'; sceneFinishText = '';
     $('outcome-haunt').textContent = c === 'keep' ? 'It goes in the bag. The bag goes home. Haunting: ' + S.haunt + '%' : 'The bag stays ' + (c === 'leave' ? 'lighter' : 'lighter — mostly') + '. Haunting: ' + S.haunt + '%';
     S.idx++; save(); hud(); show('screen-outcome'); }
   document.querySelectorAll('#choices button').forEach(b => b.onclick = () => choose(b.dataset.choice));
@@ -163,5 +208,24 @@ if (typeof document !== 'undefined') {
   $('btn-reset').onclick = () => { S = { idx:0, kept:[], haunt:0, done:false }; save(); tale(0); };
   $('btn-again').onclick = () => { try { localStorage.removeItem('twk-save'); } catch(e){} S = { idx:0, kept:[], haunt:0, done:false }; tale(0); };
   hud();
+  /* ---------- headless autotest hook (?autotest=1 full play / ?autotest=scene stops in the room) ---------- */
+  if (new URLSearchParams(location.search).has('autotest')) {
+    const mode = new URLSearchParams(location.search).get('autotest');
+    const log = document.createElement('div'); log.id = 'autotest-log'; document.body.appendChild(log);
+    const step = (name, fn, delay) => setTimeout(() => { try { fn(); log.textContent += '|' + name + ':OK'; } catch (e) { log.textContent += '|' + name + ':FAIL:' + e.message; } }, delay);
+    step('warning', () => { if ($('screen-warning').hidden) throw Error('warning not first'); $('btn-warning').click(); if ($('screen-intro').hidden) throw Error('intro not shown'); }, 300);
+    step('start', () => $('btn-start').click(), 700);
+    step('scene', () => { if ($('screen-scene').hidden) throw Error('scene not shown'); if (!document.querySelectorAll('#scene-targets button').length) throw Error('no targets'); }, 1100);
+    if (mode !== 'scene') {
+      step('ledger', () => doAction('ledger', 'read-last'), 1500);
+      step('night', () => doAction('bigmama', 'ask-night'), 1900);
+      step('steady', () => doAction('boa', 'hold-steady'), 2300);
+      step('climax-ready', () => { if ($('scene-climax').hidden) throw Error('climax locked'); }, 2700);
+      step('keep', () => document.querySelector('#scene-climax button[data-schoice="keep"]').click(), 3100);
+      step('outcome', () => { if ($('screen-outcome').hidden) throw Error('no outcome'); if (!/Shed Skin/.test($('bag-items').textContent)) throw Error('bag missing skin'); }, 3500);
+      step('next', () => $('btn-next').click(), 3900);
+      step('tale2', () => { if ($('screen-tale').hidden || !/Eight Legs/.test($('tale-title').textContent)) throw Error('tale 2 not reached intact'); log.textContent += '|AUTOTEST-DONE'; document.title = 'AUTOTEST-DONE'; }, 4300);
+    } else { step('scene-shot', () => { log.textContent += '|AUTOTEST-SCENE'; document.title = 'AUTOTEST-SCENE'; }, 3200); }
+  }
 }
-if (typeof module !== 'undefined') module.exports = { EPISODES, FINALE, endingFor };
+if (typeof module !== 'undefined') module.exports = { EPISODES, FINALE, endingFor, SENTIENCE, keptWeight };
