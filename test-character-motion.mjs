@@ -235,3 +235,51 @@ test('She Devil sky: clouds follow the weather, night is left alone, and the sun
   street.dusk(false, look); air.light(false, state); assert.equal(air.dome.visible, true); assert.ok(hemi.intensity > look.hemi && street.uniforms.uDay.value === 1); air.frame(fog, state, null, .1, purple, 0); assert.deepEqual(air.uniforms.uHaze.value.toArray(), fog.toArray(), 'the sky meets the fog colour'); assert.equal(street.uniforms.snowCover.value, 0); air.frame(fog, state, { cover: { value: .75 } }, .1, purple, 0); assert.equal(street.uniforms.snowCover.value, .75);
   const way = (x) => { air.sun(new THREE.Vector3(x, 0, x * 3), camera, [man]); return sun.position.clone().sub(sun.target.position).normalize(); }; assert.ok(way(0).distanceTo(way(731.3)) < 1e-6); assert.equal(sun.shadow.autoUpdate, true); assert.equal(body.castShadow, true); assert.equal(shade.castShadow, false, 'the soft patch under him throws nothing');
 });
+
+/* She Devil's street kit (she-devil-street-kit.js): looks only. */
+import * as Kit from './dist-casino/casino-floor/she-devil-street-kit.js';
+import { MISSIONS, MODE_SPEC } from './dist-casino/casino-floor/she-devil-core.js';
+import { streetKit } from './deploy/build-casino.mjs';
+const kitStreets = MISSIONS.filter((m) => m.mode !== 'boat' && m.mode !== 'plane').map((m) => {
+  const L = new THREE.CatmullRomCurve3(m.pts.map((p) => new THREE.Vector3((p[1] - m.pts[0][1]) * 111320 * Math.cos(m.pts[0][0] * Math.PI / 180) * m.squeeze, 0, -(p[0] - m.pts[0][0]) * 111320 * m.squeeze)), false, 'centripetal', 0.5).getLength(), H = MODE_SPEC[m.mode].half, w = m.mode === 'foot' ? 8 : 10, blds = []; for (let s = 6; s < L; s += m.mode === 'foot' ? 9 : 13) for (const side of [1, -1]) blds.push({ s, side, d: H + 11, w, dep: 12, h: 10 }); return { m, L, H, blds };
+});
+test('She Devil street kit: the same street every time, behind the curb, clear of what matters', () => {
+  const src = readFileSync('axiom0-casino/floor/she-devil-street-kit.js', 'utf8'), game = readFileSync('axiom0-casino/floor/she-devil.js', 'utf8'); assert.doesNotMatch(src, /[=(,+*]\s*Math\.random\(/, "never uses the game's random numbers");
+  // The kit works these out for itself; if the game moves something, this is where it shows.
+  assert.deepEqual({ ...Kit.LAMP }, { first: 10, step: 28 }); assert.ok(game.includes('for (let s = 10; s < W.L; s += 28)')); assert.ok(game.includes("for (let s = 24, k = 0; s < W.L - 16; s += m.mode === 'foot' ? 55 : boat ? 260 : 130, k++) { const side = k % 2 ? 1 : -1")); assert.ok(game.includes('lm(g, W.L * 0.2, 1, 15)') && game.includes('lm(g, 4, -1, 15)'));
+  assert.equal(kitStreets.length, 4);
+  for (const { m, L, H, blds } of kitStreets) {
+    const before = JSON.stringify(blds), a = Kit.plan(m, H, L, blds); assert.deepEqual(Kit.plan(m, H, L, blds), a); assert.equal(JSON.stringify(blds), before);
+    assert.ok(a.fronts.length > blds.length * 0.8, m.id); assert.ok(a.props.length > 20, m.id); assert.ok(new Set(a.fronts.map((o) => o.kind)).size >= 4);
+    for (const o of a.props) { assert.ok(Math.abs(o.d) >= H + 0.6, `${m.id} ${o.kind} is on the road`); for (let s = 10; s < L; s += 28) assert.ok(Math.hypot(o.s - s, Math.abs(o.d) - H - 0.8) > 1, `${o.kind} in a lamp post`); }
+    for (const t of m.threats) if (t.kind === 'ex' || t.kind === 'wife') for (const o of a.props) assert.ok(Math.abs(o.s - L * t.at) >= 5, `${m.id} ${o.kind} beside ${t.kind}`);
+    for (let s = 24, k = 0; s < L - 16; s += m.mode === 'foot' ? 55 : 130, k++) for (const o of a.props) if (o.side === (k % 2 ? 1 : -1)) assert.ok(o.kind === 'tree' ? o.s < s - 34 || o.s > s + 7 : Math.abs(o.s - s) >= 4.5, `${m.id} ${o.kind} in front of the billboard at ${s}`);
+    for (let i = 0; i < a.props.length; i++) for (let j = 0; j < i; j++) { const p = a.props[i], q = a.props[j]; if (p.side === q.side) assert.ok(Math.hypot(p.s - q.s, p.d - q.d) > 1, `${p.kind} in ${q.kind}`); }
+  }
+});
+test('She Devil street kit: sound shapes, a light far version, and maps that ship', () => {
+  const tris = {}; for (const [kind, make] of [...Object.entries(Kit.FRONTS), ...Object.entries(Kit.PROPS)]) for (const plain of [false, true]) {
+    const s = new Kit.Shape(plain); if (Kit.FRONTS[kind]) make(s, 12); else make(s, false); const g = s.geometry(), p = g.attributes.position; (tris[kind] ||= []).push(g.index.count / 3);
+    for (const a of Object.values(g.attributes)) assert.ok(a.array.every(Number.isFinite), kind); assert.ok(Math.max(...g.index.array) < p.count); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) assert.ok(uv.getX(i) >= -0.001 && uv.getX(i) <= 1.001 && uv.getY(i) >= -0.001 && uv.getY(i) <= 1.001, `${kind} map place`);
+    g.computeBoundingBox(); if (Kit.FRONTS[kind]) assert.ok(g.boundingBox.max.z < 2.2 && g.boundingBox.max.y < 5.2, `${kind} reaches out too far`);
+  }
+  console.log('street kit triangles near/far', JSON.stringify(tris)); for (const [k, [near, far]] of Object.entries(tris)) assert.ok(near < 2200 && far < near && far < 260, `${k} ${near} ${far}`);
+  const wanted = Kit.KIT_MAPS.flatMap((n) => [Kit.kitFile(n, false), Kit.kitFile(n, true)]); assert.deepEqual(Object.keys(streetKit).sort(), wanted.sort());
+  // The shader edits depend on three.js's own text.
+  assert.ok(THREE.ShaderChunk.lights_fragment_begin.includes('pointLight = pointLights[ i ];') && THREE.ShaderChunk.normal_fragment_begin.includes('gl_FrontFacing ? 1.0 : - 1.0'));
+});
+test('She Devil street kit: only what the camera cannot see is left out', () => {
+  const eye = { x: 0, z: 0, fx: 0, fz: 1, t: 0.6 }; assert.ok(Kit.inView(eye, 0, 50, 1) && Kit.inView(eye, 29, 50, 1) && Kit.inView(eye, -31, 50, 1) && Kit.inView(eye, 0, 900, 1)); assert.ok(!Kit.inView(eye, 0, -30, 6) && !Kit.inView(eye, 60, 50, 6) && !Kit.inView(eye, -60, 50, 6));
+  // Whatever falls inside the picture is kept, also after the camera has moved 2 m and turned 2.8 degrees since the last look.
+  for (let i = 0; i < 4000; i++) { const h = (n) => Kit.hash(i, n), a = h(1) * 6.283, t = 0.27 + h(2) * 0.9, r = 1 + h(3) * 8, e = { x: h(4) * 80, z: h(5) * 80, fx: Math.sin(a), fz: Math.cos(a), t }, b = a + (h(6) - 0.5) * 0.097, m = h(7) * 6.283, x0 = e.x + Math.cos(m) * 1.4, z0 = e.z + Math.sin(m) * 1.4, d = h(8) * 300, c = (h(9) * 2 - 1) * t * d; const q = h(10) * 6.283, x = x0 + Math.sin(b) * d + Math.cos(b) * c + Math.cos(q) * r * 0.99, z = z0 + Math.cos(b) * d - Math.sin(b) * c + Math.sin(q) * r * 0.99; assert.ok(Kit.inView(e, x, z, r), `${i}`); }
+});
+test('She Devil street kit: building a street never uses the game\'s random numbers', () => {
+  const { m, L, H, blds } = kitStreets[1], real = Math.random, doc = globalThis.document; let used = 0; Math.random = () => { used++; return 0.5; };
+  globalThis.document = { createElementNS: () => ({ addEventListener() {}, removeEventListener() {} }) };
+  try {
+    const light = { uniforms: { uLamp: { value: new THREE.Color(0, 0, 0) }, uStreet: { value: new THREE.Vector2(9, L) } } }, hemi = { intensity: 1 }, g = { add(o) { o.parent = g; this.kit = o; } }, pose = (s, d, out) => out.set(-d, 0, s), way = () => new THREE.Vector3(0, 0, 1), out = () => new THREE.Vector3(-1, 0, 0);
+    const kit = Kit.createStreetKit({ light, hemi, low: true }); kit.build(g, { mission: m, H, L, blds, pose, tanAt: way, norAt: out }); assert.equal(kit.ready, false); assert.equal(g.kit.visible, false, 'nothing shows until the maps are here');
+    for (let s = 0; s < 400; s += 40) kit.update(s, false); const shown = () => g.kit.children.filter((o) => !/front|fight/.test(o.name)).reduce((n, o) => n + o.count, 0), all = shown(); assert.ok(all > 0); kit.update(300, false); const a = shown(); kit.update(300, true); assert.ok(shown() < a, 'a fight clears the sidewalk in front of the camera');
+    assert.equal(used, 0);
+  } finally { Math.random = real; globalThis.document = doc; }
+});
