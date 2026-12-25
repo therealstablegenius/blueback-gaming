@@ -1,0 +1,13 @@
+const {chromium}=require('playwright');const assert=require('node:assert/strict');
+(async()=>{const b=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE || undefined,headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+for(const [name,w,h,touch] of [['desktop',1280,720,false],['touch',390,844,true]]){
+ const p=await b.newPage({viewport:{width:w,height:h},hasTouch:touch,isMobile:touch,deviceScaleFactor:1,reducedMotion:'reduce'});let errors=[];p.on('pageerror',e=>errors.push(e.message));p.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+ const action=async id=>touch?p.locator(id).tap():p.locator(id).click();
+ await p.goto('http://127.0.0.1:8791/genine/index.html?chapter=1');assert.equal(await p.locator('body').getAttribute('data-phase'),'warning');assert.equal(await p.locator('#experience').isVisible(),false);
+ await action('#enterGame');await p.waitForFunction(()=>document.body.dataset.phase==='scene');await p.waitForFunction(()=>document.querySelector('#renderStatus').textContent.includes('PBR 3/3'));await action('#stepLeft');await action('#skipScene');await p.waitForFunction(()=>document.body.dataset.phase==='drive');
+ let first=await p.locator('#streetReadout').innerText();if(touch)await action('#left');else await p.keyboard.press('ArrowLeft');await p.waitForTimeout(500);let second=await p.locator('#streetReadout').innerText();assert.notEqual(first,second);
+ let distance=await p.locator('#distance').innerText();await p.waitForTimeout(500);assert.notEqual(distance,await p.locator('#distance').innerText());
+ if(touch){await action('#right')}else await p.keyboard.press('ArrowRight');await action('#pause');await p.waitForFunction(()=>document.body.dataset.phase==='paused');await action('#inspect');await p.waitForFunction(()=>document.body.dataset.phase==='inspect');await action('#backToStory');await p.waitForFunction(()=>document.body.dataset.phase==='paused');await action('#pause');await p.waitForFunction(()=>document.body.dataset.phase==='drive');
+ assert.equal(await p.locator('#soft').isChecked(),true);assert.equal(await p.locator('#sound').getAttribute('aria-pressed'),'false');let save=await p.evaluate(()=>JSON.parse(localStorage.getItem('blueback.genine.v1')));assert.equal(save.last,1);
+ console.log(JSON.stringify({name,initial:first,afterSteer:second,phase:await p.locator('body').getAttribute('data-phase'),status:await p.locator('#renderStatus').innerText(),save,errors}));assert.equal(errors.length,0);await p.close();
+}await b.close()})().catch(e=>{console.error(e);process.exit(1)});

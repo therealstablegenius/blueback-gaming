@@ -1,0 +1,8 @@
+<!DOCTYPE html><html><style>html,body,canvas{margin:0;width:100%;height:100%;display:block}</style><canvas id="v"></canvas><script type="module">
+import {makeRun,start,step} from '/genine/core.js';
+import {createView} from '/genine/render.js';
+await import('/casino-floor/motor-pool.js');
+const r=makeRun(1); start(r);r.z=26;r.phase='paused';r.reduced=true;
+const v=await createView(document.querySelector('canvas'),s=>{window.statusText=s});
+v.reset(r);window.draw=()=>v.draw(r);v.draw(r);window.ready=true;
+</script></html>

@@ -1,0 +1,32 @@
+✔ 9 series x 9 distinct chapters with 3 evidence items each (4.773972ms)
+✔ all 100 source routes are reachable, finite, mapped, clipped and playable; 81 unique main routes and 19 alternate roads (137.399268ms)
+✔ route credits identify OSM and Census sources and WGS84 follows the rendered lane (1.877138ms)
+✔ pause prevents movement and brake slows the run (0.408265ms)
+✔ save validation, replay and final completion (0.850862ms)
+✔ missed evidence blocks success, no choice outside actual completion (1.701573ms)
+✔ old chapter saves survive; street completion and the selected alternate persist independently (5.316509ms)
+✔ each road starts in an interactive performance and enters a moving car without another click (71.659848ms)
+✔ pause preserves motion and line, skip advances once, brake cannot stay down (1.918345ms)
+✔ auction voice files and preview are shipped without automatic playback before the warning (39.071752ms)
+✔ a slow frame cannot skip the first syllable of a recorded line (0.66376ms)
+✔ all selected centerlines are exact subsets of existing Blueback map files (57.636073ms)
+✔ short URL, chapter query, gallery and page security are additive (1.058695ms)
+✔ 81 distinct omens and 162 independent consequences fit the reading limits (40.976587ms)
+✔ each testimony uses an actual pickup and exactly one impossible pickup, even after a replay (38.417796ms)
+✔ only a displayed answer can be given, once, before the final choice (1.083963ms)
+✔ both testimony outcomes and both bargains persist independently on all 100 streets (107.87311ms)
+✔ saves reject malformed IDs and choices and never trust stored prose (1.362843ms)
+✔ fresh HTML exposes an exit and a warning, with the game and sound gated (1.837929ms)
+✔ entry waits for a click even on a deep link, fails closed, then permits retry (7.777265ms)
+✔ packed linear ORM uses one texture, matched tiling and no double roughness scaling (3.097626ms)
+✔ independent load ordering counts complete material sets, never just albedo (0.801778ms)
+✔ missing packed map leaves legacy fallback and never advertises a full set (0.393413ms)
+✔ coarse-pointer tier keeps wetness and skips the nearly uniform marginal channels (0.330488ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 619.279112

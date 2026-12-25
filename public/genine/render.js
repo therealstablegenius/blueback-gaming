@@ -3,6 +3,7 @@ import { drawFlatStage } from './stage-flat.js';
 import { buildImpala } from './impala.js';
 import { LANES, clamp } from './core.js';
 import { loadRoadMaterials } from './road-materials.js';
+import { ROAD_Y, GRADE_Y, ROAD_EDGE, WALK_TILE, roadExtent, sidewalkProfile, surfaceData, parkingOffset } from './road-surface.js';
 const PAL={city:['#080e19','#293646',0x6a85b7],industrial:['#1b141a','#483139',0xff985d],rural:['#111d24','#233827',0xc0d6b1],void:['#161123','#342140',0xb982ff],storm:['#101d25','#1f353d',0x8fc8d1],dawn:['#553c45','#a78979',0xffc48c]};
 const assetRoot='/casino-floor/kc3d/';
 
@@ -139,7 +140,7 @@ export async function createView(canvas,onStatus){
  // All vehicle code stays in the shared game build. Optional assets never block progress.
  import('/casino-floor/motor-pool.js').then(m=>{motor=m;m.dusk(1);if(run)parkCars();}).catch(()=>{});
  function parkCars(){if(!motor||!run)return;const generation=loadGeneration;if(props.some(x=>x.userData.genineTraffic))return;
-  for(let j=0;j<6&&35+j*63<run.length-10;j++)try{const v=motor.solo(j%2?'sedan':'coupe',j%2?0x23323e:0x403133,{detail:false,shadow:false});const pt=run.route.sample(Math.min(run.length-10,35+j*63),j%2?8:-8);v.position.set(pt.x,0,pt.z);v.rotation.y=pt.angle+(j%2?0:Math.PI);v.userData.genineTraffic=true;if(generation===loadGeneration){root.add(v);props.push(v);}}catch{}
+  for(let j=0;j<6&&35+j*63<run.length-10;j++)try{const v=motor.solo(j%2?'sedan':'coupe',j%2?0x23323e:0x403133,{detail:false,shadow:false});const pt=run.route.sample(Math.min(run.length-10,35+j*63),(j%2?1:-1)*parkingOffset(v.userData.W));v.position.set(pt.x,GRADE_Y,pt.z);v.rotation.y=pt.angle+(j%2?0:Math.PI);v.userData.genineTraffic=true;if(generation===loadGeneration){root.add(v);props.push(v);}}catch{}
  }
  function clear(){
   if(echo){echo.dispose();echo.material.dispose();echo=null;}
@@ -149,19 +150,17 @@ export async function createView(canvas,onStatus){
  function reset(r){
   run=r;clear();if(r.scene)stage.reset(r.chapter,r.scene);const [sky,ground,light]=PAL[r.chapter.theme];scene.background=new T.Color(sky);scene.fog=new T.FogExp2(sky,r.chapter.theme==='dawn'?.012:.017);moon.color.setHex(light);dirt.color.set(ground).multiplyScalar(.29);
   const length=r.length,route=r.route;
-  box(dirt,0,-.18,0,3000,.25,3000);
-  // Continuous ribbons follow the sampled source centerline, with stylized lane and curb widths.
-  function ribbon(material,left,right,y){
-   const pos=[],uv=[],idx=[];let i=0;
-   const from=-Math.min(route.start,22),to=length+Math.min(25,route.sourceLength-route.start-length);
-   for(let d=from;;d=Math.min(to,d+4)){
-    const a=route.sample(d,left),b=route.sample(d,right);pos.push(a.x,y,a.z,b.x,y,b.z);uv.push(0,d/20,1,d/20);
-    if(i){const k=i*2;idx.push(k-2,k,k-1,k-1,k,k+1);}i++;if(d>=to)break;
-   }
-   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
+  box(dirt,0,GRADE_Y-.125,0,3000,.25,3000);
+  // Keep the source centerline and gameplay lanes unchanged; close the visual
+  // cross-section with metric sidewalk sides and continuous battered curbs.
+  const [from,to]=roadExtent(route,length);
+  function ribbon(material,profile,tileWidth,tileLength){
+   const data=surfaceData(route,from,to,profile,tileWidth,tileLength);
+   const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(data.positions,3));geo.setAttribute('uv',new T.Float32BufferAttribute(data.uv,2));geo.setIndex(data.indices);geo.computeVertexNormals();
    const m=new T.Mesh(geo,material);m.userData.ownedRoad=true;root.add(m);
   }
-  ribbon(asphalt,-5.75,5.75,.01);ribbon(sidewalk,-7.25,-5.75,.09);ribbon(sidewalk,5.75,7.25,.09);
+  ribbon(asphalt,[[-ROAD_EDGE,ROAD_Y],[ROAD_EDGE,ROAD_Y]],ROAD_EDGE*2,20);
+  for(const side of [-1,1])ribbon(sidewalk,sidewalkProfile(side),WALK_TILE,WALK_TILE);
   function roadBox(m,lane,y,d,w,h,depth){const p=route.sample(d,lane),o=box(m,p.x,y,p.z,w,h,depth);o.rotation.y=p.angle;return o;}
   for(let z=4;z<length-4;z+=8)for(const x of [-1.6,1.6])roadBox(mark,x,.035,z,.10,.025,3.1);
   for(const side of [-1,1]){
@@ -176,7 +175,7 @@ export async function createView(canvas,onStatus){
     const p=route.sample(z,side*7.5);mesh(cylGeo,chrome,p.x,2.8,p.z,.12,5.6,.12);roadBox(chrome,side*6.8,5.6,z,1.4,.11,.1);const lamp=roadBox(lampGlass,side*6.2,5.5,z,.45,.13,.32);
     const aureole=new T.Sprite(glowMat);aureole.position.copy(lamp.position);aureole.position.y-=.12;aureole.scale.set(4.2,3.7,1);root.add(aureole);
     const lit=route.sample(z,side*5.3);
-    const pool=mesh(patch,lightPool,lit.x,.102,lit.z,10,17,1);pool.rotateY(lit.angle);pool.rotateX(-Math.PI/2);
+    const pool=mesh(patch,lightPool,lit.x,ROAD_Y+.055,lit.z,10,17,1);pool.rotateY(lit.angle);pool.rotateX(-Math.PI/2);
    }
   }
   // Camera looks down local +Z. Positive road offsets project to screen left.

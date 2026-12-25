@@ -1,0 +1,38 @@
+
+> axiom-vlt@4.0.0 test:genine
+> node --test tests/genine/*.test.mjs
+
+✔ 9 series x 9 distinct chapters with 3 evidence items each (1.249052ms)
+✔ all 100 source routes are reachable, finite, mapped, clipped and playable; 81 unique main routes and 19 alternate roads (43.324864ms)
+✔ route credits identify OSM and Census sources and WGS84 follows the rendered lane (0.908359ms)
+✔ pause prevents movement and brake slows the run (0.765914ms)
+✔ save validation, replay and final completion (0.50448ms)
+✔ missed evidence blocks success, no choice outside actual completion (1.442593ms)
+✔ old chapter saves survive; street completion and the selected alternate persist independently (0.582367ms)
+✔ each road starts in an interactive performance and enters a moving car without another click (19.229656ms)
+✔ pause preserves motion and line, skip advances once, brake cannot stay down (1.030533ms)
+✔ auction voice files and preview are shipped without automatic playback before the warning (5.62722ms)
+✔ a slow frame cannot skip the first syllable of a recorded line (0.717962ms)
+✔ all selected centerlines are exact subsets of existing Blueback map files (27.666038ms)
+✔ short URL, chapter query, gallery and page security are additive (0.59726ms)
+✔ 81 distinct omens and 162 independent consequences fit the reading limits (15.168727ms)
+✔ each testimony uses an actual pickup and exactly one impossible pickup, even after a replay (8.34166ms)
+✔ only a displayed answer can be given, once, before the final choice (0.85606ms)
+✔ both testimony outcomes and both bargains persist independently on all 100 streets (34.265638ms)
+✔ saves reject malformed IDs and choices and never trust stored prose (0.614065ms)
+✔ fresh HTML exposes an exit and a warning, with the game and sound gated (1.203954ms)
+✔ entry waits for a click even on a deep link, fails closed, then permits retry (2.40918ms)
+✔ packed linear ORM uses one texture, matched tiling and no double roughness scaling (2.79408ms)
+✔ independent load ordering counts complete material sets, never just albedo (0.322716ms)
+✔ missing packed map leaves legacy fallback and never advertises a full set (0.29167ms)
+✔ coarse-pointer tier keeps wetness and skips the nearly uniform marginal channels (0.20555ms)
+✔ metric sidewalk profile meets road and grade, with mirrored 150 mm curb and 4:1 batter (3.736209ms)
+✔ both sidewalk batches follow every actual source route; all seams meet, UVs are metric, budget bounded (116.795198ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 267.887518
