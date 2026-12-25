@@ -75,7 +75,8 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/riverboat.html')return FLOOR;
   if(path==='/casino-floor/bullet-train.html')return ESTATES;
   if(path==='/casino-floor/heist.html')return FLOOR;
-  if(path==='/casino-floor/paseo.html'||path==='/casino-floor/keeper.html')return FLOOR;
+  if(path==='/casino-floor/paseo.html')return FLOOR;
+  if(path==='/casino-floor/keeper.html')return FLOOR;
   if(path==='/casino-floor/she-devil.html')return FLOOR;
   if(path==='/casino-floor/prospect.html')return FLOOR;
   if(path==='/casino-floor/index.html')return FLOOR;
