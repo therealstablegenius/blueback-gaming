@@ -37,13 +37,13 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,133);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,134);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
 });
-test('district tour contains thirty distinct map waypoints inside playable grid and district',()=>{
- assert.equal(THIRD_TOUR.length,30);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,30);
+test('district tour contains thirty-one distinct map waypoints inside playable grid and district',()=>{
+ assert.equal(THIRD_TOUR.length,31);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,31);
  for(const id of ['parade-park','blue-valley-park','bluford-library','black-archives']){const s=THIRD_TOUR.find(q=>q.id===id);assert.ok(s.tigerLineId&&s.benchmark==='Public_AR_Current'&&s.source);}
  for(const s of THIRD_TOUR){assert.ok(inThird(s.lat,s.lon),s.name);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r),s.name);}
 });
@@ -55,7 +55,7 @@ test('new public facility map stops match retained Census reference IDs and coor
  }
 });
 
-test('nine public links and Gregg/Klice point match dated retained evidence without counting unlocated facilities',async()=>{
+test('nine public links and Gregg/Klice point match dated retained evidence',async()=>{
  const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v6.json'));
  assert.equal(d.references.length,9);
  for(const r of d.references){assert.match(r.response,/^200\t/); assert.ok(RESOURCES.some(q=>q.url===r.url&&q.name===r.name));}
@@ -69,7 +69,6 @@ test('nine public links and Gregg/Klice point match dated retained evidence with
  const p=geo.toMeters(w.osmReference.lat,w.osmReference.lon),near=nearestOnStreets(tile.streets,p.x,p.z);
  assert.equal(near.street.name,w.gameStreet);assert.ok(Math.abs(near.d-w.offsetMeters)<0.01&&near.d<3);
  const q=geo.toLatLon(near.x,near.z);assert.ok(Math.abs(q.lat-s.lat)<1e-9&&Math.abs(q.lon-s.lon)<1e-9);
- assert.ok(!THIRD_TOUR.some(q=>/Williams-Neal/.test(q.name)));
 });
 
 test('v7 civic resources are verified static links; park stop matches Census and current road-only reference',async()=>{
@@ -259,4 +258,21 @@ test('v17 regional planning link and athletic fields stop match retained road ev
  assert.ok(!inThird(w.junction.lat,w.junction.lon)&&inThird(stop.lat,stop.lon));
  assert.ok(at(p).some(s=>s.name==='Van Brunt Blvd')&&Math.hypot(p.x-j.x,p.z-j.z)<37);
  assert.ok(at(j).some(s=>s.name==='Van Brunt Blvd')&&at(j).some(s=>/E 9(?:th)? St\b/.test(s.name)));
+});
+
+
+test('MoDOT corridor link and Williams-Neal map stop match the verified public references',async()=>{
+ const evidence=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v18.json'));
+ const r=evidence.references[0],w=evidence.waypoints[0],stop=THIRD_TOUR.find(s=>s.id===w.id);
+ assert.equal(r.response,200);
+ assert.ok(RESOURCES.some(q=>q.url===r.url&&q.name===r.name));
+ assert.equal(stop.lat,w.lat);assert.equal(stop.lon,w.lon);assert.equal(stop.source,w.source);
+ assert.match(stop.name,/approximate nearby map stop/);assert.ok(inThird(stop.lat,stop.lon));
+ assert.deepEqual(stop.osmWayIds,[172959462]);assert.equal(stop.attribution,w.osmTerms);
+ const tile=JSON.parse(readFileSync('docs/civic-map/sources/williams-neal-road-reference-2026-12-25.json'));
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile}=await floor('kc-grid');
+ const geo=makeGeodesic(),p=geo.toMeters(stop.lat,stop.lon), [lon,lat]=w.osmPublicFootprintBoundsCenter;
+ const c=geo.toMeters(lat,lon),streets=decodeTile({...tile,b:[],a:[]},geo.toMeters).streets;
+ assert.ok(streets.some(s=>s.name==='Cleveland Ave'&&s.pts.some(q=>Math.hypot(q.x-p.x,q.z-p.z)<.01)));
+ assert.ok(Math.abs(Math.hypot(p.x-c.x,p.z-c.z)-w.stopOffsetFromFootprintBoundsCenterM)<1);
 });

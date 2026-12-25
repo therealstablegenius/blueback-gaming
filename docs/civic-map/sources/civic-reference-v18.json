@@ -1,0 +1,133 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "references": [
+    {
+      "name": "Improve I-70 Kansas City",
+      "group": "Missouri",
+      "publisher": "Missouri Department of Transportation",
+      "url": "https://www.modot.org/projects/improvei70kc",
+      "response": 200,
+      "datasetId": null,
+      "coverage": "I-70 between The Paseo and U.S. 40 / 31st Street in Kansas City, Missouri",
+      "terms": "Static link only. Publisher terms apply to linked material."
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "williams-neal-center",
+      "name": "Mary Williams-Neal Community Center · approximate nearby map stop",
+      "lat": 39.037831,
+      "lon": -94.540664,
+      "source": "https://kcparks.org/places/williams-neal-community-center/",
+      "osmWayIds": [
+        172959462
+      ],
+      "attribution": "https://www.openstreetmap.org/copyright",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/48/54",
+      "coverage": "Kansas City, Missouri, Council District 3",
+      "officialDistrictReference": "https://kcparks.org/wp-content/uploads/flipbook/2/files/basic-html/page378.html",
+      "officialPublicAddress": "3801 Emanuel Cleaver II Blvd., Kansas City, MO 64130",
+      "publisherPriorName": "Brush Creek Community Center",
+      "osmName": "Brush Creek Community Center",
+      "osmSource": "https://www.openstreetmap.org/way/172959462",
+      "osmTerms": "https://www.openstreetmap.org/copyright",
+      "osmVersion": 2,
+      "osmSourceDate": "2015-11-12T10:57:40Z",
+      "osmPublicFootprint": [
+        [
+          -94.5399305,
+          39.0375348
+        ],
+        [
+          -94.539748,
+          39.0377004
+        ],
+        [
+          -94.5397298,
+          39.0376899
+        ],
+        [
+          -94.5396308,
+          39.0377857
+        ],
+        [
+          -94.5396999,
+          39.0378267
+        ],
+        [
+          -94.5396772,
+          39.0378302
+        ],
+        [
+          -94.5397364,
+          39.037868
+        ],
+        [
+          -94.5397293,
+          39.0379175
+        ],
+        [
+          -94.5398655,
+          39.0379324
+        ],
+        [
+          -94.5398636,
+          39.0379412
+        ],
+        [
+          -94.5401532,
+          39.0379717
+        ],
+        [
+          -94.5401545,
+          39.037964
+        ],
+        [
+          -94.54029,
+          39.0379788
+        ],
+        [
+          -94.5403161,
+          39.0378424
+        ],
+        [
+          -94.5403145,
+          39.0378156
+        ],
+        [
+          -94.54031,
+          39.0377893
+        ],
+        [
+          -94.5402957,
+          39.0377654
+        ],
+        [
+          -94.5402752,
+          39.0377454
+        ],
+        [
+          -94.5399305,
+          39.0375348
+        ]
+      ],
+      "osmPublicFootprintBoundsCenter": [
+        -94.5399734,
+        39.0377568
+      ],
+      "stopOffsetFromFootprintBoundsCenterM": 60.3,
+      "tileSourceTerms": "https://www.census.gov/about/policies/quality/copyright.html",
+      "tileDataset": "TIGERweb Transportation MapServer street source via KC3D tile 48/54",
+      "censusAddressRange": {
+        "benchmarkId": 4,
+        "tigerLineId": "91453249",
+        "coordinates": [
+          -94.540583423735,
+          39.038255472994
+        ],
+        "matchedAddress": "3801 EMAUNUEL CLEAVER II BLVD W, KANSAS CITY, MO, 64130",
+        "verification": "Neighborhood corroboration only. Street spelling and directional are inconsistent with the publisher address."
+      }
+    }
+  ]
+}
