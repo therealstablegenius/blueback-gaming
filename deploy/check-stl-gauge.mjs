@@ -1,0 +1,97 @@
+// Exercise the compiled scene without contacting external services or joining multiplayer.
+import { chromium } from '../engine/axiom/node_modules/playwright/index.mjs';
+import { mkdir, readFile } from 'node:fs/promises';
+import { resolve, extname } from 'node:path';
+import assert from 'node:assert/strict';
+const root = resolve('dist-casino'), out = 'engine/axiom/visual-output/stl-gauge-panel';
+await mkdir(out, {recursive:true});
+const browser = await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const types = {'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
+try {
+  for (const world of ['truth','highway']) for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
+    const touch = width < 1000;
+    const page = await browser.newPage({viewport:{width,height}, deviceScaleFactor:1, hasTouch:touch, isMobile:touch,
+      reducedMotion:'reduce', serviceWorkers:'block'});
+    page.setDefaultTimeout(90000);
+    const errors = [];
+    if(world==='highway')await page.addInitScript(()=>{const get=Storage.prototype.getItem,set=Storage.prototype.setItem;Storage.prototype.getItem=function(k){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return get.call(this,k)};Storage.prototype.setItem=function(k,v){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return set.call(this,k,v)}});
+    let calls = 0;
+    page.on('pageerror',e=>{errors.push(e.message); console.error(e.message)});
+    await page.routeWebSocket(/.*/, ws=>ws.close());
+    await page.route('**/*',async route=>{
+      const req = route.request(), url = new URL(req.url());
+      if (url.href === 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_id=USGS-07010000&parameter_code=00065&limit=2&f=json') {
+        calls++;
+        if (width === 844) return route.abort();
+        assert.equal(req.headers().referer,undefined);
+        const t = new Date(Date.now()-75*60000).toISOString().slice(0,19)+'Z';
+        return route.fulfill({headers:{'access-control-allow-origin':'*'},json:{
+          type:'FeatureCollection',features:[{type:'Feature',properties:{monitoring_location_id:'USGS-07010000',parameter_code:'00065',statistic_id:'00011',unit_of_measure:'ft',value:'2.37',time:t,qualifier:null,approval_status:'Provisional'}}]
+        }});
+      }
+      if (url.origin !== 'https://blueback.test' || req.method() !== 'GET' || url.pathname.startsWith('/api/') ||
+          /\.(mp3|wav|ogg|m4a|mp4|webm)$/i.test(url.pathname)) return route.abort();
+      const file = resolve(root,'.'+url.pathname);
+      if (!file.startsWith(root+'/')) return route.abort();
+      const body = await readFile(file).catch(()=>null);
+      return body ? route.fulfill({body,contentType:types[extname(file)]||'application/octet-stream'}) : route.fulfill({status:404,body:''});
+    });
+    try {
+      const activate = async locator => touch ? locator.tap() : locator.click();
+      const openHighwayLive=async()=>{
+        if(await page.locator('body').evaluate(el=>el.classList.contains('ph-on'))){
+          await activate(page.locator('#ph-menu'));
+          await activate(page.locator('#ph-tabs').getByRole('button',{name:'LIVE',exact:true}));
+        } else await activate(page.locator('#i70-live-btn'));
+      };
+      const truth=world==='truth', list=truth?'#live-feeds':'#i70-live-list', panel=truth?'#pause-modal':'#i70-live', resume=truth?'#btn-resume':'#i70-live-close';
+      if(truth){
+        await page.goto('https://blueback.test/casino-floor/truth-ave.html?city=stl&quality=low',{waitUntil:'domcontentloaded'});
+        await page.waitForFunction(()=>window.TruthAve?.city==='stl' && !document.querySelector('#btn-start').disabled);
+        await activate(page.locator('#btn-start'));await page.waitForFunction(()=>document.body.dataset.phase==='running');await page.keyboard.press('p');
+      }else{
+        await page.goto('https://blueback.test/casino-floor/i70.html?quality=low',{waitUntil:'domcontentloaded'});
+        await page.waitForFunction(()=>window.I70?.start);
+        await activate(page.locator('[data-mode="gates"]'));await activate(page.locator('#i70-go'));
+        await page.waitForFunction(()=>I70.st.phase==='drive');await openHighwayLive();
+      }
+      await page.locator(panel).waitFor({state:'visible'});
+      const button=page.locator(list+' button'), status=page.locator(list+' [role=status]');
+      assert.equal(calls,0);assert.match(await button.innerText(),/Mississippi River level/);
+      assert.ok(await page.locator(list+' a[href*="modot"]').count()>0);
+      if(touch)await button.tap();else{await button.focus();await page.keyboard.press('Enter');}
+      await status.waitFor();await page.waitForFunction(sel=>/Delayed observation|Reading unavailable/.test(document.querySelector(sel).textContent),list+' [role=status]');
+      const label=await status.innerText();
+      assert.match(label,width===844 ? /unavailable/ : /Delayed observation.*2\.37 ft.*provisional/);
+      await button.dispatchEvent('click');assert.equal(calls,1);
+      assert.ok(await page.locator(panel).evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+      if(!truth){
+        const exitVisible=()=>page.locator(resume).evaluate(b=>{
+          const r=b.getBoundingClientRect();
+          return r.top>=0 && r.bottom<=innerHeight && b.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));
+        });
+        assert.ok(await exitVisible(),'Back to road must accept taps after observation');
+        await status.scrollIntoViewIfNeeded();
+        assert.ok(await exitVisible(),'Back to road must remain accessible after scrolling');
+      }
+      await page.screenshot({path:out+'/'+world+'-'+width+'.jpg',quality:75});
+      await activate(page.locator(resume));await page.locator(panel).waitFor({state:'hidden'});
+      if(truth)assert.equal(await page.locator('body').getAttribute('data-phase'),'running');
+      else{
+        assert.equal(await page.evaluate(()=>I70.st.phase),'drive');
+        // I-70 rebuilds the panel on re-open. Blocked storage must not defeat cooldown.
+        await openHighwayLive();
+        await page.locator(panel).waitFor({state:'visible'});
+        await button.dispatchEvent('click');assert.equal(calls,1);
+        assert.match(await status.innerText(),width===844?/unavailable/:/Cached · Delayed observation/);
+        await activate(page.locator(resume));await page.locator(panel).waitFor({state:'hidden'});
+        assert.equal(await page.evaluate(()=>I70.st.phase),'drive');
+      }
+      assert.deepEqual(errors,[]);
+      console.log({world,width,height,calls,label,resumed:true});
+    } catch (e) {
+      await page.screenshot({path:out+'/'+world+'-'+width+'-failed.jpg',timeout:10000}).catch(()=>{});
+      throw e;
+    } finally {await page.close()}
+  }
+} finally {await browser.close()}
