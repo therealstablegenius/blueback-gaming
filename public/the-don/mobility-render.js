@@ -44,11 +44,60 @@ export function aircraft(c,detail='standard'){
   spinner(0,1.05,c.style==='tandem'?-1:0,3);if(c.style==='tandem')spinner(0,1.1,1.6,2.7);else box(g,shell,0,.6,3.6,.18,1.1,.7);
   if(detailed){for(const x of [-1.14,1.14]){box(g,glass,x,.25,.05,.07,.44,.94);box(g,dark,x,-.28,.05,.09,.11,1.3);box(g,light,x,-.49,.25,.09,.13,.45)}}
   break;
- case 'wing':case 'glider':case 'canopy':
+ case 'wing':case 'glider':case 'canopy': {
+  // Original personal-flyer art only: three deliberately different wing
+  // profiles. Both inspection/operation LODs preserve the silhouettes;
+  // headquarters callers retain the unchanged standard display geometry.
+  if(variant){
+   const named=(name,node)=>{node.name=name;return node};
+   // Sculpted flat decorative panels in fictional scene units, not airfoil
+   // specifications. A shared mirror operation keeps the art symmetric.
+   const panel=(name,material,points,sign,y,depth)=>{
+    const shape=new T.Shape();
+    points.forEach(([x,z],i)=>i?shape.lineTo(sign*x,-z):shape.moveTo(sign*x,-z));
+    shape.closePath();
+    const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,steps:1});
+    geo.rotateX(-Math.PI/2);
+    return named(name,part(g,geo,material,0,y,0));
+   };
+   if(c.style==='wing'){
+    named('petal-hull',ellipsoid(g,shell,0,-.03,0,.37,.32,1.19));
+    named('petal-seat',box(g,dark,0,.30,.14,.40,.20,.62));
+    box(g,glass,0,.24,-.63,.34,.16,.25,-.23);
+    for(const [side,sign] of [['left',-1],['right',1]]){
+     panel('petal-'+side+'-wing',shell,[[.24,-.75],[1.18,-.52],[2.12,.12],[2.32,.56],[1.7,1.18],[.8,1.02],[.24,.45]],sign,.06,.10);
+     panel('petal-'+side+'-tip',light,[[1.9,.16],[2.12,.12],[2.32,.56],[2.05,.81]],sign,.164,.035);
+     if(detailed){box(g,dark,sign*.88,.18,.36,.09,.045,.92,0,-sign*.45);box(g,light,sign*1.39,.18,.69,.24,.04,.10,0,sign*.25)}
+    }
+   }else if(c.style==='glider'){
+    named('veil-hull',ellipsoid(g,shell,0,-.025,0,.34,.30,1.53));
+    named('veil-canopy',ellipsoid(g,glass,0,.25,-.40,.24,.17,.50));
+    box(g,dark,0,-.19,.54,.38,.16,.60);
+    for(const [side,sign] of [['left',-1],['right',1]]){
+     panel('veil-'+side+'-wing',shell,[[.25,-.46],[1.15,-.34],[3.55,.14],[3.60,.43],[2.05,.50],[.25,.22]],sign,.045,.075);
+     panel('veil-'+side+'-tail',dark,[[.16,.92],[.96,1.14],[1.12,1.43],[.16,1.40]],sign,.12,.075);
+     box(g,light,sign*3.52,.135,.28,.12,.04,.18);
+     if(detailed){box(g,light,sign*2.22,.132,.32,.32,.035,.12,0,-sign*.13);box(g,dark,sign*.65,.13,-.11,.35,.035,.09)}
+    }
+   }else{
+    named('drift-keel',ellipsoid(g,shell,0,-.22,0,.46,.38,1.30));
+    named('drift-seat',box(g,dark,0,.22,.23,.52,.27,.65));
+    box(g,glass,0,.25,-.48,.41,.24,.16,-.20);
+    for(const [side,sign] of [['left',-1],['right',1]]){
+     named('drift-'+side+'-spar',box(g,dark,sign*.52,.43,0,.095,1.27,.095,0,0,-sign*.38));
+     panel('drift-'+side+'-wing',shell,[[.08,-.71],[.86,-.71],[2.17,-.30],[2.32,.44],[1.65,.93],[.08,.72]],sign,1.00,.12);
+     box(g,light,sign*1.86,1.14,.20,.36,.055,.21,0,sign*.23);
+     if(detailed){box(g,dark,sign*.85,1.145,.32,.10,.04,.71,0,-sign*.18);box(g,light,sign*.35,-.28,-.85,.12,.06,.22)}
+    }
+    box(g,shell,0,1.064,0,.22,.12,1.43);
+   }
+   break;
+  }
   ellipsoid(g,shell,0,0,0,.35,.45,1.45);wings(c.style==='glider'?3.5:2.3,c.style==='canopy'?2.3:1.6,c.style==='canopy'?.8:0);
   box(g,dark,0,-.45,0,.7,.4,.8);
   if(detailed){box(g,glass,0,.23,-.35,.38,.24,.4);for(const x of [-1.35,1.35])box(g,light,x,.11,.62,.20,.06,.36)}
   if(c.style==='canopy')for(const x of [-.7,.7])box(g,dark,x,.25,0,.08,1.1,.08);break;
+ }
  case 'bike':case 'sled':case 'board':case 'trike':
   // Operation and inspection silhouettes distinguish the four original
   // personal flyers at either tier. These are fictional decorative shapes,
