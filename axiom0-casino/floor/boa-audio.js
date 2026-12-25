@@ -80,7 +80,7 @@
     return true;
   }
   function toneStop() { if (toneNodes) { try { toneNodes.src.stop(); toneNodes.hum.stop(); } catch (e) {} toneNodes = null; } }
-  window.TWK_AUDIO = { crunch, spurt, rustle, heartbeat, toneStart, toneStop, unlock: () => !!ac(),
+  if (typeof window !== 'undefined') window.TWK_AUDIO = { crunch, spurt, rustle, heartbeat, toneStart, toneStop, unlock: () => !!ac(),
     describe: 'WebAudio-synthesized: crunch/spurt/rustle/heartbeat/room-tone generated in code at play time; no audio files, no narration audio in this layer.' };
   if (typeof module !== 'undefined') module.exports = { api: ['crunch', 'spurt', 'rustle', 'heartbeat', 'toneStart', 'toneStop'] };
 })();
