@@ -15,7 +15,7 @@ import { DELILAH_SAYS, delilahPitch, SHE, INLAWS, MISSIONS, MODE_SPEC, hexStep, 
 import { MOVES, HOWARD_MOVES as BRO_MOVES, resolveHit } from './paseo-core.js';
 import { buildHuman, buildRunner, animateHuman } from './truth-ave-humans.js';
 import { createRunner, createFighter, createRider, nightEdge } from './she-devil-men.js';
-import { createStreetLight } from './she-devil-light.js';
+import { createStreetLight, lampLevel } from './she-devil-light.js';
 import { createDaySky } from './she-devil-sky.js';
 import { createStreetKit } from './she-devil-street-kit.js';
 import { makeVehicle, seated } from './kc-vehicles.js';
@@ -47,9 +47,9 @@ const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 40
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
 const hemi = new THREE.HemisphereLight(0xd8d0ff, 0x2a1a24, 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff0d8, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, far: 900 }); scene.add(sun, sun.target);
-let night = false, ready = false;
-const sky = createKCSky(THREE, { scene, sun, hemi, onChange: (s) => { night = s.night; if (ready) nightLights(); } });
-night = sky.state.night;
+let night = 0, ready = false; // night: how far the lamps are on, 0 to 1
+const sky = createKCSky(THREE, { scene, sun, hemi, onChange: (s) => { night = lampLevel(s.daylight); if (ready) nightLights(); } });
+night = lampLevel(sky.state.daylight);
 const funk = createDeepFunk({ bpm: 98 });
 const PURPLE = new THREE.Color(0x3b0a4f), skyC = new THREE.Color();
 
@@ -198,7 +198,7 @@ function buildMission(mi) {
   nightLights();
 }
 function buildMansion(g, at) { const h = new THREE.Group(); h.position.copy(at); g.add(h); const stone = M(0xe8e1d3); box(h, 30, 13, 16, stone, 0, 6.5, -8); for (let f = 0; f < 3; f++) for (let k = 0; k < 7; k++) box(h, 2, 2.4, 0.2, new THREE.MeshStandardMaterial({ color: 0x1b2430, emissive: 0xffd58a, emissiveIntensity: 0.6 }), -12 + k * 4, 2 + f * 4.2, 0.05); for (let k = 0; k < 4; k++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.45, 8, 16), M(0xf1ede6)); c.position.set(-6 + k * 4, 4, 1.4); h.add(c); } const t = sign('YOUR MANSION', 10, 1.4, '#ffd36b'); t.position.set(0, 14.2, 0.2); h.add(t); const lawn = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), M(0x3f6b2a)); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.04, 10); h.add(lawn); return h; }
-function nightLights() { nightEdge(night); bldMat.emissive.setHex(night ? 0xffffff : 0x000000); bldMat.emissiveIntensity = night ? 0.7 : 0; lampHeads.emissiveIntensity = night ? 3 : 0.1; street.dusk(night, sky.state.look); air.light(night, sky.state); }
+function nightLights() { nightEdge(night); bldMat.emissive.setHex(night ? 0xffffff : 0x000000); bldMat.emissiveIntensity = 0.7 * night; lampHeads.emissiveIntensity = lerp(0.1, 3, night); street.dusk(night, sky.state.look); air.light(night, sky.state); }
 // Who else stands in the lamplight: the men in a fist fight, or the nearest vehicles and people.
 function inLamplight() { if (run.phase === 'fight') return [[F.b, 'fight']]; const near = []; for (const c of cops) near.push([Math.abs(c.s - you.s), c.mesh, 'car']); if (inlaws) near.push([Math.abs(inlaws.s - you.s), inlaws.mesh, 'vehicle']); for (const e of ent) if (e.mesh.visible && e.kind !== 'doll') near.push([Math.abs((e.done && e.follow > 0 ? Math.max(e.s, you.s - 6) : e.s) - you.s), e.mesh, 'foot']); return near.filter((x) => x[0] < 60).sort((a, b) => a[0] - b[0]).map((x) => [x[1], x[2]]); }
 
@@ -401,7 +401,7 @@ function loop(now) {
   if (run.phase === 'fight') fightUpdate(dt);
   else if (run.phase === 'end') { run.endT += dt; const a = reduceMotion.matches ? 0 : run.endT * 0.25, c = run.endAt; camera.position.set(c.x + Math.sin(a) * 34, 12, c.z + 30 + Math.cos(a) * 14); camera.lookAt(c.x, 6, c.z); if (run.endDelilah) { animateHuman(run.endDelilah, dt, 0, 0); if ($('sd-end-t').textContent.startsWith('THE HEX')) { run.endDelilah.position.y += dt * 1.6; run.endDelilah.rotation.y += dt * 6; run.endDelilah.scale.multiplyScalar(1 - dt * 0.25); } } }
   else { const o = you.obj, fwd = tmp.set(Math.sin(o.rotation.y), 0, Math.cos(o.rotation.y)), back = { foot: 4.6, car: 9, bike: 6.5, truck: 10, boat: 14, plane: 22 }[you.mode], up = { foot: 2.4, car: 3.4, bike: 3, truck: 4.2, boat: 5.5, plane: 7 }[you.mode]; const want = o.position.clone().addScaledVector(fwd, -back); want.y += up; camPos.lerp(want, Math.min(1, dt * 4)); camera.position.copy(camPos); camLook.copy(o.position).addScaledVector(fwd, 8); camLook.y += 1.2; camera.lookAt(camLook); camera.fov = lerp(camera.fov, 62 + Math.abs(you.v) * 0.2, dt * 2); camera.updateProjectionMatrix(); }
-  air.sun(run.phase === 'end' ? run.endAt : you.obj ? you.obj.position : camera.position, camera, night ? [] : [you.obj, F.me, ...inLamplight().map((x) => x[0])]);
+  air.sun(run.phase === 'end' ? run.endAt : you.obj ? you.obj.position : camera.position, camera, night > 0.6 ? [] : [you.obj, F.me, ...inLamplight().map((x) => x[0])]);
   kit.update(you.s, run.phase === 'fight', camera); // after the camera has moved: only what it can see is drawn
   // HUD
   if ((hudT -= dt) <= 0 && W.group) { hudT = 0.1; const n = noteAt(you.s), ll = latLonAt(you.obj.position); $('sd-street').textContent = n.street; $('sd-note').textContent = n.note; $('sd-ll').textContent = `${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}`; $('sd-speed').textContent = you.mode === 'plane' ? `${Math.round(MPH(you.v))} MPH · ${Math.round(you.h * 3.28)} FT` : `${Math.round(MPH(Math.abs(you.v)))} MPH`; $('sd-hex').style.width = `${run.hex}%`; $('sd-hexbox').classList.toggle('hot', run.hex > 75); $('sd-gems').textContent = `💎 ${run.gems}/${TOTAL_GEMS}`; $('sd-stars').textContent = run.stars >= 0.5 ? '★'.repeat(Math.ceil(run.stars)) : ''; $('sd-duck').hidden = !you.duck; $('sd-prog').style.width = `${you.s / W.L * 100}%`; drawGPS(ll); }

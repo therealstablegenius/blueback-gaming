@@ -19,7 +19,7 @@ function contact(w, l) {
 }
 const edge = { value: new THREE.Color(0) };
 /** Street light catching the outline of a body, so a dark figure does not melt into a dark road. Off by day. */
-export function nightEdge(night) { edge.value.setHex(night ? 0x8d8797 : 0).multiplyScalar(0.5); }
+export function nightEdge(level) { edge.value.setHex(0x8d8797).multiplyScalar(0.5 * level); }
 function catchLight(root) {
   const seen = new Set();
   root.traverse((o) => { if (!o.isSkinnedMesh || seen.has(o.material)) return; const m = o.material, was = m.onBeforeCompile, key = m.customProgramCacheKey?.() || ''; seen.add(m);

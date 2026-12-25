@@ -1,0 +1,452 @@
+{
+ "baseline": "6b6001eb (main with #119)",
+ "renderer": "software (SwiftShader), shared machine; not a frame rate",
+ "timing": [
+  {
+   "tier": "phone",
+   "case": "1:1711:clear:6",
+   "before": [
+    83,
+    51154
+   ],
+   "after": [
+    69,
+    39833
+   ],
+   "medianMs": [
+    186.0,
+    188.9
+   ],
+   "lowerQuartileMs": [
+    180.4,
+    182.9
+   ],
+   "change": "1%",
+   "run": "r10"
+  },
+  {
+   "tier": "phone",
+   "case": "0:0722:clear:6",
+   "before": [
+    110,
+    47244
+   ],
+   "after": [
+    97,
+    34488
+   ],
+   "medianMs": [
+    171.8,
+    171.8
+   ],
+   "lowerQuartileMs": [
+    164.9,
+    167.9
+   ],
+   "change": "2%",
+   "run": "r10"
+  },
+  {
+   "tier": "phone",
+   "case": "1:1650:clear:6",
+   "before": [
+    83,
+    51154
+   ],
+   "after": [
+    83,
+    51154
+   ],
+   "medianMs": [
+    190.2,
+    193.2
+   ],
+   "lowerQuartileMs": [
+    184.2,
+    186.3
+   ],
+   "change": "1%",
+   "run": "r10"
+  },
+  {
+   "tier": "phone",
+   "case": "1:night:clear:6",
+   "before": [
+    68,
+    39473
+   ],
+   "after": [
+    68,
+    39473
+   ],
+   "medianMs": [
+    178.9,
+    183.6
+   ],
+   "lowerQuartileMs": [
+    172.0,
+    178.9
+   ],
+   "change": "4%",
+   "run": "r10"
+  },
+  {
+   "tier": "phone",
+   "case": "1:day:snow:6",
+   "before": [
+    84,
+    51154
+   ],
+   "after": [
+    84,
+    53354
+   ],
+   "medianMs": [
+    197.6,
+    211.2
+   ],
+   "lowerQuartileMs": [
+    192.7,
+    205.1
+   ],
+   "change": "6%",
+   "run": "r10"
+  },
+  {
+   "tier": "phone",
+   "case": "1:night:snow:6",
+   "before": [
+    69,
+    39473
+   ],
+   "after": [
+    69,
+    41673
+   ],
+   "medianMs": [
+    188.2,
+    202.2
+   ],
+   "lowerQuartileMs": [
+    183.1,
+    197.0
+   ],
+   "change": "8%",
+   "run": "r10"
+  },
+  {
+   "tier": "phone",
+   "case": "0:night:rain:6",
+   "before": [
+    97,
+    34128
+   ],
+   "after": [
+    97,
+    35558
+   ],
+   "medianMs": [
+    155.9,
+    174.4
+   ],
+   "lowerQuartileMs": [
+    153.3,
+    169.4
+   ],
+   "change": "11%",
+   "run": "r14"
+  },
+  {
+   "tier": "phone",
+   "case": "1:night:rain:6",
+   "before": [
+    69,
+    39473
+   ],
+   "after": [
+    69,
+    40903
+   ],
+   "medianMs": [
+    177.6,
+    202.0
+   ],
+   "lowerQuartileMs": [
+    173.1,
+    192.9
+   ],
+   "change": "11%",
+   "run": "r14"
+  },
+  {
+   "tier": "desktop",
+   "case": "1:1711:clear:6",
+   "before": [
+    119,
+    103982
+   ],
+   "after": [
+    100,
+    74020
+   ],
+   "medianMs": [
+    564.8,
+    561.7
+   ],
+   "lowerQuartileMs": [
+    555.3,
+    554.8
+   ],
+   "change": "0%",
+   "run": "r10"
+  },
+  {
+   "tier": "desktop",
+   "case": "1:night:clear:6",
+   "before": [
+    99,
+    73660
+   ],
+   "after": [
+    99,
+    73660
+   ],
+   "medianMs": [
+    538.2,
+    550.0
+   ],
+   "lowerQuartileMs": [
+    530.6,
+    536.8
+   ],
+   "change": "1%",
+   "run": "r10"
+  },
+  {
+   "tier": "desktop",
+   "case": "1:night:snow:6",
+   "before": [
+    100,
+    73660
+   ],
+   "after": [
+    100,
+    78860
+   ],
+   "medianMs": [
+    552.6,
+    591.3
+   ],
+   "lowerQuartileMs": [
+    544.8,
+    583.7
+   ],
+   "change": "7%",
+   "run": "r10"
+  },
+  {
+   "tier": "desktop",
+   "case": "1:night:rain:6",
+   "before": [
+    100,
+    73660
+   ],
+   "after": [
+    100,
+    77040
+   ],
+   "medianMs": [
+    526.7,
+    578.7
+   ],
+   "lowerQuartileMs": [
+    513.8,
+    571.4
+   ],
+   "change": "11%",
+   "run": "r13"
+  }
+ ],
+ "earlierVersionsOfTheWetRoad": [
+  {
+   "tier": "phone",
+   "case": "0:night:rain:6",
+   "before": [
+    97,
+    34128
+   ],
+   "after": [
+    97,
+    35558
+   ],
+   "medianMs": [
+    160.4,
+    177.7
+   ],
+   "lowerQuartileMs": [
+    152.8,
+    174.5
+   ],
+   "change": "14%",
+   "run": "r10"
+  },
+  {
+   "tier": "phone",
+   "case": "1:night:rain:6",
+   "before": [
+    69,
+    39473
+   ],
+   "after": [
+    69,
+    40903
+   ],
+   "medianMs": [
+    178.6,
+    196.1
+   ],
+   "lowerQuartileMs": [
+    175.1,
+    191.0
+   ],
+   "change": "9%",
+   "run": "r10"
+  },
+  {
+   "tier": "desktop",
+   "case": "1:night:rain:6",
+   "before": [
+    100,
+    73660
+   ],
+   "after": [
+    100,
+    77040
+   ],
+   "medianMs": [
+    541.0,
+    605.4
+   ],
+   "lowerQuartileMs": [
+    530.3,
+    587.1
+   ],
+   "change": "11%",
+   "run": "r10"
+  },
+  {
+   "tier": "phone",
+   "case": "0:night:rain:6",
+   "before": [
+    97,
+    34128
+   ],
+   "after": [
+    97,
+    35558
+   ],
+   "medianMs": [
+    160.9,
+    179.2
+   ],
+   "lowerQuartileMs": [
+    159.1,
+    172.1
+   ],
+   "change": "8%",
+   "run": "r11x"
+  },
+  {
+   "tier": "phone",
+   "case": "0:night:rain:6",
+   "before": [
+    97,
+    34128
+   ],
+   "after": [
+    97,
+    35558
+   ],
+   "medianMs": [
+    159.7,
+    173.5
+   ],
+   "lowerQuartileMs": [
+    154.8,
+    170.8
+   ],
+   "change": "10%",
+   "run": "r11x"
+  },
+  {
+   "tier": "phone",
+   "case": "1:night:rain:6",
+   "before": [
+    69,
+    39473
+   ],
+   "after": [
+    69,
+    40903
+   ],
+   "medianMs": [
+    181.2,
+    199.6
+   ],
+   "lowerQuartileMs": [
+    174.7,
+    195.2
+   ],
+   "change": "12%",
+   "run": "r11x"
+  },
+  {
+   "tier": "phone",
+   "case": "0:night:rain:6",
+   "before": [
+    97,
+    34128
+   ],
+   "after": [
+    97,
+    35558
+   ],
+   "medianMs": [
+    152.5,
+    174.3
+   ],
+   "lowerQuartileMs": [
+    150.4,
+    170.1
+   ],
+   "change": "13%",
+   "run": "r13"
+  },
+  {
+   "tier": "phone",
+   "case": "1:night:rain:6",
+   "before": [
+    69,
+    39473
+   ],
+   "after": [
+    69,
+    40903
+   ],
+   "medianMs": [
+    173.6,
+    196.0
+   ],
+   "lowerQuartileMs": [
+    169.3,
+    191.7
+   ],
+   "change": "13%",
+   "run": "r13"
+  }
+ ],
+ "pairedRuns": {
+  "merged": "12 of 12 match main exactly",
+  "beforeMergeOf119": "22 of 22 match"
+ }
+}
