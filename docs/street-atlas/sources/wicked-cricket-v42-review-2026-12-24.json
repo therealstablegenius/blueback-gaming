@@ -1,0 +1,659 @@
+{
+  "reviewDate": "2026-12-24 CST",
+  "main": "2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7",
+  "license": "Open Database License 1.0, https://www.openstreetmap.org/copyright",
+  "credit": "\u00a9 OpenStreetMap contributors",
+  "distinctRouteNames": 19,
+  "routeScenes": 20,
+  "sourceTiles": 10,
+  "counting": "Seventeen names already appear in existing ledgers. Billups Avenue and Church Road have independent source evidence and remain outside the public-playable total while their series are gated.",
+  "model": "Local straight corridor based on WGS84 centerline source. Compiler reproduces the named route and source cross streets. Nearby unnamed visualization lines and other scenes are outside this audit.",
+  "routes": [
+    {
+      "gameSpace": "Wicked Cricket 2-1",
+      "episode": "2-1",
+      "municipality": "Kansas City",
+      "street": "Troost Avenue",
+      "from": "East 19th Street",
+      "lenM": 165,
+      "startWgs84": [
+        -94.570336,
+        39.090035
+      ],
+      "endWgs84": [
+        -94.5702673,
+        39.0915188
+      ],
+      "sourceIds": [
+        "71abec22-a475-439f-9e7b-eb7d4fba2c2c",
+        "146055c5-c610-438c-8542-def393096c50"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-18th-and-vine.json",
+      "sourceTile": "kc-18th-and-vine",
+      "centerlineDeviationM": 0,
+      "inventoryNameMatches": [
+        "kc-troost_ave"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 2-2",
+      "episode": "2-2",
+      "municipality": "Kansas City",
+      "street": "Prospect Avenue",
+      "from": "East 34th Street",
+      "lenM": 205,
+      "startWgs84": [
+        -94.553108,
+        39.064446
+      ],
+      "endWgs84": [
+        -94.5530134,
+        39.0662892
+      ],
+      "sourceIds": [
+        "3dfcee1c-a9a8-4690-bbc0-ff6486c5ece2",
+        "8ce861d7-7223-4842-b823-1e9053a26961"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-35th-and-prospect.json",
+      "sourceTile": "kc-35th-and-prospect",
+      "centerlineDeviationM": 0,
+      "inventoryNameMatches": [
+        "kc-prospect_ave"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 2-3",
+      "episode": "2-3",
+      "municipality": "Kansas City",
+      "street": "Benton Boulevard",
+      "from": "East 33rd Street",
+      "lenM": 205,
+      "startWgs84": [
+        -94.546164,
+        39.066028
+      ],
+      "endWgs84": [
+        -94.5462619,
+        39.0641849
+      ],
+      "sourceIds": [
+        "f1dd6f0e-4a0a-4fd7-8aed-3d0dc45430af",
+        "0503ed67-6752-42bf-ba82-95a3c74d893a"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-35th-and-prospect.json",
+      "sourceTile": "kc-35th-and-prospect",
+      "centerlineDeviationM": 0.1,
+      "inventoryNameMatches": [
+        "kc-benton_blvd"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 2-4",
+      "episode": "2-4",
+      "municipality": "Kansas City",
+      "street": "East 31st Street",
+      "from": "Olive Street",
+      "lenM": 200,
+      "startWgs84": [
+        -94.555149,
+        39.069944
+      ],
+      "endWgs84": [
+        -94.5528373,
+        39.0698658
+      ],
+      "sourceIds": [
+        "1af7c42a-44c2-4817-bbac-506c4c87d7ab",
+        "2e9afe49-d21a-4a1b-9373-f5a7397471fd",
+        "06eafb79-d2f0-4114-a60a-1205e28943f3"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-35th-and-prospect.json",
+      "sourceTile": "kc-35th-and-prospect",
+      "centerlineDeviationM": 0.1,
+      "inventoryNameMatches": [
+        "kc-e_31st_st"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 2-5",
+      "episode": "2-5",
+      "municipality": "Kansas City",
+      "street": "Highland Avenue",
+      "from": "East 18th Street",
+      "lenM": 160,
+      "startWgs84": [
+        -94.562147,
+        39.091175
+      ],
+      "endWgs84": [
+        -94.5622382,
+        39.0897385
+      ],
+      "sourceIds": [
+        "99ff59a0-c3fc-4651-aadb-1454966737a8",
+        "30060aa0-a243-4a02-a08d-6054cde3a5bf"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-18th-and-vine.json",
+      "sourceTile": "kc-18th-and-vine",
+      "centerlineDeviationM": 1.9,
+      "inventoryNameMatches": [
+        "kc-highland_ave"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 2-6",
+      "episode": "2-6",
+      "municipality": "Kansas City",
+      "street": "Hickory Street",
+      "from": "Union Avenue",
+      "lenM": 198,
+      "startWgs84": [
+        -94.601364,
+        39.102533
+      ],
+      "endWgs84": [
+        -94.6014414,
+        39.1007527
+      ],
+      "sourceIds": [
+        "078247fc-3da3-4e59-97da-5d0117f70573",
+        "38e60b4b-2996-4bc0-be4b-0c08b9b2e056",
+        "25e44e84-4415-48cd-978c-11265a8764d0"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-west-bottoms.json",
+      "sourceTile": "kc-west-bottoms",
+      "centerlineDeviationM": 0.3,
+      "inventoryNameMatches": [
+        "kc-hickory_st"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 2-8",
+      "episode": "2-8",
+      "municipality": "Kansas City",
+      "street": "Vine Street",
+      "from": "East 18th Street",
+      "lenM": 160,
+      "startWgs84": [
+        -94.563354,
+        39.091212
+      ],
+      "endWgs84": [
+        -94.5634255,
+        39.0897734
+      ],
+      "sourceIds": [
+        "c09d0c69-8fb4-4dbd-9867-e2ea45574dcd",
+        "66bac2c9-3ae9-4457-83b4-42e0f1d05d47"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-18th-and-vine.json",
+      "sourceTile": "kc-18th-and-vine",
+      "centerlineDeviationM": 0.1,
+      "inventoryNameMatches": [
+        "kc-vine_st"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 2-9",
+      "episode": "2-9",
+      "municipality": "Kansas City",
+      "street": "Mulberry Street",
+      "from": "West 11th Street",
+      "lenM": 112,
+      "startWgs84": [
+        -94.599838,
+        39.101576
+      ],
+      "endWgs84": [
+        -94.5998723,
+        39.1005685
+      ],
+      "sourceIds": [
+        "459b3979-27ed-4f3a-8fe9-b77f7e7cd997",
+        "7812b168-1938-4523-9ee6-b04a241157b2"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-west-bottoms.json",
+      "sourceTile": "kc-west-bottoms",
+      "centerlineDeviationM": 0.1,
+      "inventoryNameMatches": [
+        "kc-mulberry_st"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 4-6",
+      "episode": "4-6",
+      "municipality": "Kansas City",
+      "street": "Flora Avenue",
+      "from": "East 23rd Street",
+      "lenM": 150,
+      "startWgs84": [
+        -94.56483,
+        39.084758
+      ],
+      "endWgs84": [
+        -94.5649092,
+        39.0834097
+      ],
+      "sourceIds": [
+        "67313e07-4a7d-4377-b450-e3203053f72f",
+        "c30e36a1-9fd5-4aeb-bb0f-e76dd2e0ca31"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-18th-and-vine.json",
+      "sourceTile": "kc-18th-and-vine",
+      "centerlineDeviationM": 0.3,
+      "inventoryNameMatches": [
+        "kc-flora_ave"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 5-1",
+      "episode": "5-1",
+      "municipality": "St. Louis",
+      "street": "Billups Avenue",
+      "from": "North Market Street",
+      "lenM": 200,
+      "startWgs84": [
+        -90.241115,
+        38.658905
+      ],
+      "endWgs84": [
+        -90.2399949,
+        38.660477
+      ],
+      "sourceIds": [
+        "b82262fd-8eec-4724-9bb2-352e98239e21",
+        "a38cebcb-350a-4c2a-99b4-854ee4b02efd"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/stl-the-ville.json",
+      "sourceTile": "stl-the-ville",
+      "centerlineDeviationM": 0.1,
+      "inventoryNameMatches": [],
+      "verification": "Positive source geometry overlap with the configured preview corridor and independent TIGER/Line alignment. Public progression is gated.",
+      "inventoryStatus": "Source-backed candidate in an unreleased series",
+      "tigerComparison": {
+        "sourceName": "Billups Ave",
+        "samples": 21,
+        "maximumOffsetM": 2.124,
+        "rmsOffsetM": 1.461,
+        "sourceIds": [
+          "110451966957"
+        ],
+        "offsetMeaning": "Distance between the rendered corridor axis and the independently mapped TIGER/Line centerline."
+      },
+      "streetKey": "stl-billups_ave",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 5-6",
+      "episode": "5-6",
+      "municipality": "Kansas City",
+      "street": "Grand Boulevard",
+      "from": "East 18th Street",
+      "lenM": 160,
+      "startWgs84": [
+        -94.581324,
+        39.091725
+      ],
+      "endWgs84": [
+        -94.5814152,
+        39.0902871
+      ],
+      "sourceIds": [
+        "55d9b260-64b1-4f9e-8ea1-962522d53b98",
+        "b49453b9-49b7-41f0-a73e-9b9f7a9ba787"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-crossroads.json",
+      "sourceTile": "kc-crossroads",
+      "centerlineDeviationM": 0.1,
+      "inventoryNameMatches": [
+        "kc-grand_blvd"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 5-8",
+      "episode": "5-8",
+      "municipality": "St. Louis",
+      "street": "North Grand Boulevard",
+      "from": "Olive Street",
+      "lenM": 160,
+      "startWgs84": [
+        -90.232192,
+        38.638166
+      ],
+      "endWgs84": [
+        -90.2312733,
+        38.6394133
+      ],
+      "sourceIds": [
+        "010c4565-f51b-48d6-91c8-00f66ec5db84",
+        "1521de26-3e17-4f01-8938-b48df81a3990"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/stl-grand-center.json",
+      "sourceTile": "stl-grand-center",
+      "centerlineDeviationM": 0.8,
+      "inventoryNameMatches": [
+        "stl-n_grand_blvd"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 6-4",
+      "episode": "6-4",
+      "municipality": "St. Louis",
+      "street": "Market Street",
+      "from": "Laclede Avenue",
+      "lenM": 170,
+      "startWgs84": [
+        -90.223297,
+        38.63105
+      ],
+      "endWgs84": [
+        -90.2213431,
+        38.6310979
+      ],
+      "sourceIds": [
+        "2237faec-ba13-43b0-acfa-1ea82d3cfd23",
+        "bad44f7d-0048-4258-8fff-d23159fbb927"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/stl-midtown-compton.json",
+      "sourceTile": "stl-midtown-compton",
+      "centerlineDeviationM": 0.1,
+      "inventoryNameMatches": [
+        "stl-market_st"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 7-1",
+      "episode": "7-1",
+      "municipality": "St. Louis",
+      "street": "South 2nd Street",
+      "from": "Russell Boulevard",
+      "lenM": 180,
+      "startWgs84": [
+        -90.19988,
+        38.604642
+      ],
+      "endWgs84": [
+        -90.2005782,
+        38.6031173
+      ],
+      "sourceIds": [
+        "d0b21841-c23a-487f-b373-d1a345c13321",
+        "0f744ac9-e142-4ae0-97d7-5a14857b9473",
+        "89a16db4-e0a4-44ce-b8f5-78b4df3c7ef2"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/stl-soulard.json",
+      "sourceTile": "stl-soulard",
+      "centerlineDeviationM": 0.1,
+      "inventoryNameMatches": [
+        "stl-s_2nd_st"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 7-6",
+      "episode": "7-6",
+      "municipality": "St. Louis",
+      "street": "South 3rd Street",
+      "from": "Shenandoah Avenue",
+      "lenM": 135,
+      "startWgs84": [
+        -90.201565,
+        38.603946
+      ],
+      "endWgs84": [
+        -90.201046,
+        38.6050907
+      ],
+      "sourceIds": [
+        "b0a77942-894f-4086-a783-5c558f199235",
+        "15d64727-3841-40c1-8268-a7d3db5da6d1"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/stl-soulard.json",
+      "sourceTile": "stl-soulard",
+      "centerlineDeviationM": 0.5,
+      "inventoryNameMatches": [
+        "stl-s_3rd_st"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 8-2",
+      "episode": "8-2",
+      "municipality": "St. Louis",
+      "street": "Church Road",
+      "from": "Wall Street",
+      "lenM": 200,
+      "startWgs84": [
+        -90.232826,
+        38.719624
+      ],
+      "endWgs84": [
+        -90.2331337,
+        38.7178406
+      ],
+      "sourceIds": [
+        "73d48fe2-869d-4db3-9fd5-d7c1c58d2db2",
+        "30b9bc5c-95d5-454b-a0bb-3ac47bc7f79f",
+        "04245868-ff7e-49f6-9eae-2e568c570267"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/stl-baden.json",
+      "sourceTile": "stl-baden",
+      "centerlineDeviationM": 0.8,
+      "inventoryNameMatches": [],
+      "verification": "Positive source geometry overlap with the configured preview corridor and independent TIGER/Line alignment. Public progression is gated.",
+      "inventoryStatus": "Source-backed candidate in an unreleased series",
+      "tigerComparison": {
+        "sourceName": "Church Rd",
+        "samples": 21,
+        "maximumOffsetM": 2.68,
+        "rmsOffsetM": 0.745,
+        "sourceIds": [
+          "1105598244589"
+        ],
+        "offsetMeaning": "Distance between the rendered corridor axis and the independently mapped TIGER/Line centerline."
+      },
+      "streetKey": "stl-church_rd",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 8-6",
+      "episode": "8-6",
+      "municipality": "St. Louis",
+      "street": "Delmar Boulevard",
+      "from": "North Skinker Boulevard",
+      "lenM": 200,
+      "startWgs84": [
+        -90.299707,
+        38.655456
+      ],
+      "endWgs84": [
+        -90.3019907,
+        38.6556737
+      ],
+      "sourceIds": [
+        "af59cce1-c7ef-47e2-8213-4c6a958c29ed",
+        "8afa3be3-88e9-43a7-a900-96991e6df4a0",
+        "6c5ea17f-e3ec-4a0e-be9f-103491b30310"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/stl-delmar-loop.json",
+      "sourceTile": "stl-delmar-loop",
+      "centerlineDeviationM": 0.4,
+      "inventoryNameMatches": [
+        "stl-delmar_blvd"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 8-8",
+      "episode": "8-8",
+      "municipality": "Kansas City",
+      "street": "Walnut Street",
+      "from": "East 20th Street",
+      "lenM": 160,
+      "startWgs84": [
+        -94.58264,
+        39.089077
+      ],
+      "endWgs84": [
+        -94.582563,
+        39.0905154
+      ],
+      "sourceIds": [
+        "33cb75b2-284c-439a-ad1a-5e7c2cc2e01e",
+        "267acbfb-cb58-4dd4-a817-3b93fbba7f6f"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-crossroads.json",
+      "sourceTile": "kc-crossroads",
+      "centerlineDeviationM": 0.3,
+      "inventoryNameMatches": [
+        "kc-walnut_st"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 9-1",
+      "episode": "9-1",
+      "municipality": "Kansas City",
+      "street": "The Paseo",
+      "from": "East 18th Street",
+      "lenM": 160,
+      "startWgs84": [
+        -94.564479,
+        39.09123
+      ],
+      "endWgs84": [
+        -94.5645511,
+        39.0897914
+      ],
+      "sourceIds": [
+        "aaf72d80-a7e2-4c64-8423-2cef7c9630ac",
+        "bf255452-46c0-4c16-af85-4580d8ab611e"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/kc-18th-and-vine.json",
+      "sourceTile": "kc-18th-and-vine",
+      "centerlineDeviationM": 0.1,
+      "inventoryNameMatches": [
+        "kc-the_paseo"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    },
+    {
+      "gameSpace": "Wicked Cricket 9-7",
+      "episode": "9-7",
+      "municipality": "St. Louis",
+      "street": "South 2nd Street",
+      "from": "Barton Street",
+      "lenM": 200,
+      "startWgs84": [
+        -90.2014954,
+        38.6011494
+      ],
+      "endWgs84": [
+        -90.2022725,
+        38.5994561
+      ],
+      "sourceIds": [
+        "89a16db4-e0a4-44ce-b8f5-78b4df3c7ef2",
+        "ed3d7792-388f-46fb-b785-a6aff14b5bc2",
+        "5c6e1b83-380a-49e9-85c5-b0feb907eedc"
+      ],
+      "sourceDate": "2026-12-23",
+      "sourceURL": "https://github.com/therealstablegenius/blueback-gaming/blob/2bb5e4a3dfdd9fbbdcc2ac94d108e167c20fe6a7/maps/streets/stl-soulard.json",
+      "sourceTile": "stl-soulard",
+      "centerlineDeviationM": 1.1,
+      "inventoryNameMatches": [
+        "stl-s_2nd_st"
+      ],
+      "verification": "Reproduced route compiler output and positive source-centerline overlap. Local traversal pending.",
+      "inventoryStatus": "known name",
+      "publicPlayability": "Series gate closed"
+    }
+  ],
+  "tigerSource": {
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29510_roads.zip",
+    "date": "2026-09-28",
+    "dateMeaning": "Archived feature-file timestamp",
+    "sha256": "fcb3afffd69c0e3593fb696f64a976623396cc6cf7e054ef3ed91657daceac9f",
+    "geography": "St. Louis City, Missouri (county-equivalent 29510)",
+    "terms": "https://www.census.gov/about/policies/quality/copyright.html"
+  },
+  "releaseGate": {
+    "openSeries": 1,
+    "routeSeries": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "status": "These 20 configured corridors are outside ordinarily available public progression on this commit."
+  }
+}

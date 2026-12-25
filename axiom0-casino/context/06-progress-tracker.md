@@ -1,5 +1,11 @@
 # 06 — Progress Tracker
 
+## 2026-12-24 — London v42, civic v17 and Genine route coordinates (tested candidate)
+
+- Bundled 56 reviewed London ways for 33 existing streets. Both layouts passed 915 centerline checkpoints and the same-name filter fixture. Existing bridge, approach, six-city and I-70 regressions passed on the earlier unchanged map build.
+- Added the MARC Smart Moves KC link and the approximate 9th & Van Brunt Athletic Fields stop. Desktop and touch smoke passed on the rebased candidate. Genine now projects the rendered lane into the GPS readout and credits two OSM ways correctly. Its 100 routes are recorded as existing street associations.
+- Candidate on `f795cf3` passed 355 root checks plus 22 mock adapter checks, 196 release tests, 5 SaaS tests, the casino build, browser audio, 16 Genine tests, 51 nested checks and the local demo. The read-only casino audit on that parent passed 93 served hashes and 27 routes. Browser audio verifies a signal. Device speakers and the separate unprovided HRM floor cut remain open.
+
 ## 2026-12-24 — London v41, civic v16 and lobby navigation (tested candidate)
 
 - Bundled 19 already identified London centerlines, 490/490 sample labels and zero collisions on each layout. Existing bridge and approach replays passed. KC3D adds two publisher links and the Van Brunt Park nearby map stop. The lobby now wraps navigation at its actual available width. The audio probe uses the current radio region name. Sequential root 347/347 plus 22 mock adapter checks, release 195/195, SaaS 5/5, build and browser audio checks passed. Browser checks covered both map layouts and I-70. Episode 14 marker corrections are held for timed route validation. No physical speaker verification.

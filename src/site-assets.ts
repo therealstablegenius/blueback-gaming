@@ -1,6 +1,7 @@
 // Shared routing for the premium static assets. APIs are routed before this.
 /** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
 export const SITE_REDIRECTS: Record<string,string> = {
+  '/genine':'/genine/index.html','/genine/':'/genine/index.html',
   '/the-don':'/the-don/index.html','/the-don/':'/the-don/index.html',
   '/slaughterhouse9':'/slaughterhouse9/index.html','/slaughterhouse9/':'/slaughterhouse9/index.html',
   '/truth-ave':'/casino-floor/truth-ave.html','/truth-ave/':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html',
@@ -54,6 +55,7 @@ export function siteFrameOptions(path:string): string | undefined {
   return path==='/the-don/mobility.html'?'SAMEORIGIN':undefined;
 }
 export function sitePagePolicy(path: string): string | undefined {
+  if(path==='/genine/index.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/the-don/index.html')return DON.replace("frame-src 'none'","frame-src 'self'");
   if(path==='/the-don/mobility.html')return DON.replace("frame-ancestors 'none'","frame-ancestors 'self'");
   if(path==='/the-don/garden.html')return DON.replace("frame-src 'none'","frame-src https://www.youtube-nocookie.com");

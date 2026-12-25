@@ -1988,7 +1988,7 @@ test('London v16 bundles only reviewed non-area surface service roads from the v
 test('London v17 uses narrow reviewed walking geometry and retains the seven collision holds', () => {
  const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
  const batch=source.split('// v17 reviewed public London footways and cycleways from the v15 identity batch.\n')[1]
-   .split('];\nconst londonWayIds',1)[0];
+   .split('\n];',1)[0];
  const ways=batch.split('\n').filter(line=>line.trim().startsWith('[')).map(line=>JSON.parse(line.trim().replace(/,$/,'')));
  assert.equal(ways.length,52);
  assert.equal(new Set(ways.map(way=>way[0])).size,52,'source way IDs are not duplicated');
@@ -2373,7 +2373,7 @@ test('London v37 offline surfaces use reviewed source vertices and preserve seve
   assert.ok(points.every(([lon,lat])=>lon>=bounds[0]&&lat>=bounds[1]&&lon<=bounds[2]&&lat<=bounds[3]));
   assert.match(readFileSync('docs/street-atlas/ldn.csv','utf8'),new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
  }
- assert.match(code,/this\._buildLocalSurfaceStreets\(\[\.\.\.londonWays,\.\.\.londonV37Ways,\.\.\.londonV38Ways,\.\.\.londonV39Ways,\.\.\.londonV41Ways\]\)/);
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[\.\.\.londonWays,\.\.\.londonV37Ways,\.\.\.londonV38Ways,\.\.\.londonV39Ways,\.\.\.londonV41Ways,\.\.\.londonV42Ways\]\)/);
  assert.match(code,/const londonWayIds = new Set\(\[\.\.\.londonWays,\.\.\.londonV37Ways,/);
 });
 
@@ -2395,7 +2395,7 @@ test('London v38 offline surfaces use reviewed source vertices and preserve twen
   assert.ok(points.every(([lon,lat])=>lon>=bounds[0]&&lat>=bounds[1]&&lon<=bounds[2]&&lat<=bounds[3]));
   assert.match(readFileSync('docs/street-atlas/ldn.csv','utf8'),new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
  }
- assert.match(code,/this\._buildLocalSurfaceStreets\(\[\.\.\.londonWays,\.\.\.londonV37Ways,\.\.\.londonV38Ways,\.\.\.londonV39Ways,\.\.\.londonV41Ways\]\)/);
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[\.\.\.londonWays,\.\.\.londonV37Ways,\.\.\.londonV38Ways,\.\.\.londonV39Ways,\.\.\.londonV41Ways,\.\.\.londonV42Ways\]\)/);
  assert.match(code,/const londonWayIds = new Set\(\[\.\.\.londonWays,\.\.\.londonV37Ways,\.\.\.londonV38Ways,/);
 });
 
@@ -2418,7 +2418,7 @@ test('London v39 offline surfaces use reviewed source vertices and preserve seve
   assert.ok(points.every(([lon,lat])=>lon>=bounds[0]&&lat>=bounds[1]&&lon<=bounds[2]&&lat<=bounds[3]));
   assert.match(readFileSync('docs/street-atlas/ldn.csv','utf8'),new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
  }
- assert.match(code,/this\._buildLocalSurfaceStreets\(\[\.\.\.londonWays,\.\.\.londonV37Ways,\.\.\.londonV38Ways,\.\.\.londonV39Ways,\.\.\.londonV41Ways\]\)/);
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[\.\.\.londonWays,\.\.\.londonV37Ways,\.\.\.londonV38Ways,\.\.\.londonV39Ways,\.\.\.londonV41Ways,\.\.\.londonV42Ways\]\)/);
  assert.match(code,/const londonWayIds = new Set\(\[\.\.\.londonWays,\.\.\.londonV37Ways,\.\.\.londonV38Ways,\.\.\.londonV39Ways,/);
 });
 
@@ -2449,4 +2449,22 @@ test('London v41 renders exact reviewed surface ways and withholds motor-restric
   assert.match(catalog,new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
  }
  assert.match(code,/const londonWayIds = new Set\([^\n]+londonV41Ways/);
+});
+
+test('London v42 keeps partial centerline identities tied to reviewed OSM ways',()=>{
+ const review=JSON.parse(readFileSync('docs/street-atlas/sources/london-v42-road-review-2026-12-24.json','utf8'));
+ const integrated=JSON.parse(readFileSync('docs/street-atlas/london-v42-integrated.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const ways=code.split('const londonV42Ways = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ const expected=review.ways.filter(w=>!w.hold);
+ assert.equal(review.ways.length,66);
+ assert.equal(expected.length,56);
+ assert.equal(new Set(expected.map(w=>w.street_key)).size,33);
+ assert.deepEqual(ways,integrated.ways);
+ assert.deepEqual(ways,expected.map(w=>[w.source_id,w.street.toUpperCase(),w.geometry,w.width]));
+ const catalog=readFileSync('docs/street-atlas/ldn.csv','utf8');
+ for(const w of review.ways){
+  assert.equal(ways.filter(r=>r[0]===w.source_id).length,w.hold?0:1);
+  if(!w.hold)assert.match(catalog,new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
+ }
 });
