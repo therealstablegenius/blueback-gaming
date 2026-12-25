@@ -30,11 +30,11 @@ with sync_playwright() as p:
    links=page.locator('#equipment-catalog [data-vehicle]').evaluate_all("(nodes)=>nodes.map(n=>({id:n.dataset.vehicle,url:n.getAttribute('href')}))")
    assert {l['id'] for l in links}==FLEET and len(links)==29
    assert all(l['url']==f"./mobility.html?vehicle={l['id']}&role={role}&episode={ep}" for l in links)
-   for value,count in [('utility',9),('baseline',2),('concept',18),('all',58)]:
+   for value,count in [('utility',10),('baseline',2),('concept',17),('all',58)]:
     page.locator('#equipment-filter').select_option(value)
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==count
-   assert page.locator('#equipment-catalog [data-preview]').count()==48
-   for concept in ['storybox','field-grid','shelter','lightbridge','triage']:
+   assert page.locator('#equipment-catalog [data-preview]').count()==58
+   for concept in ['storybox','field-grid','shelter','lightbridge','medsling']:
     row=page.locator('#equipment-catalog [data-asset-id='+concept+']')
     assert row.get_attribute('data-readiness')=='concept'
     assert '3D prototype · inspection only' in row.inner_text()

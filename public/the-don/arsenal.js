@@ -47,7 +47,7 @@ const baseCatalog = [
   make('field-grid','Field Grid','Logistics','Portable fictional energy storage.','stackable power cells'),
   make('shelter','Shelter Arc','Engineering','Deployable aid structure.','ribbed pavilion'),
   make('lightbridge','Lightbridge','Engineering','Temporary traversal bridge for scripted fictional stages.','folding panel span'),
-  make('triage','Triage Arc','Medical','Mobile field aid station.','folding clinic shelter'),
+  active('triage','Triage Arc','Medical','Restore up to 16 simulated health to each living injured teammate in reach (including yourself). A team-support alternative to Mender Pod.','folding clinic shelter',2,24,'triage'),
   make('medsling','MedSling','Rescue','Recovery and evacuation stretcher.','soft cradle frame'),
   make('float','Float Petal','Rescue','Fictional water rescue float.','orange petal-shaped buoy')
 ];
@@ -210,6 +210,16 @@ function healingTarget(s){
   if(playerEligible&&(!allyEligible||player.hp<=ally.hp))return player;
   return allyEligible?ally:null;
 }
+// The Triage Arc is an abstract cooperation bonus. It uses only the two
+// existing game actors and game health points; it cannot revive or heal
+// objectives, civilians or remote teammates.
+function triageRestorations(s){
+ const {player,ally}=s;
+ return [['You',player],['Companion',ally]].filter(([,target])=>
+  target.hp>0&&target.hp<100&&(target===player||distance(player,target)<=5)
+ ).map(([name,target])=>({name,target,amount:Math.min(16,100-target.hp)}));
+}
+const triageLabel=targets=>targets.map(({name,amount})=>name+' +'+Number(amount.toFixed(1))).join(' · ');
 export function utilityAvailability(s){
   const inv=s?.inventory,item=itemFor(inv?.id);
   const blocked=(code,reason,hint='')=>({available:false,code,reason,hint});
@@ -219,6 +229,11 @@ export function utilityAvailability(s){
   if(inv.charges<=0)return blocked('empty','No charges remaining.');
   if(s.time<inv.nextAt)return blocked('cooldown','Utility recharging.');
   if(item.effect==='heal'&&!healingTarget(s))return blocked('no-injury','No injured teammate in reach.','Needs an injured teammate in reach.');
+  if(item.effect==='triage'){
+    const targets=triageRestorations(s);
+    if(!targets.length)return blocked('no-injury','No injured teammate in reach.','Triage Arc: needs a living, injured teammate in reach.');
+    return {available:true,code:'ready',reason:'',hint:'Triage ready · '+triageLabel(targets)+' simulated health'};
+  }
   if(item.effect==='relay'&&s.shield>=100)return blocked('full-shield','Shield energy is already full.','Shield reserve full.');
   if((item.effect==='barrier'||item.effect==='decoy')&&s.shieldActive>0)return blocked('field-active','Protective field already active.','Protective field active.');
   if(item.effect==='supply'){
@@ -247,6 +262,10 @@ export function useUtility(s) {
   let message='',effect=null;
   if(item.effect==='heal'){
     const target=healingTarget(s);target.hp=Math.min(100,target.hp+25);message='Mender Pod: teammate restored.';
+  }else if(item.effect==='triage'){
+    const targets=triageRestorations(s);
+    for(const {target,amount} of targets)target.hp=Math.min(100,target.hp+amount);
+    message='Triage Arc: '+triageLabel(targets)+' simulated health.';
   }else if(item.effect==='relay'){
     s.shield=Math.min(100,s.shield+30);message='Whisper Bead: shield reserve restored.';
   }else if(item.effect==='barrier'||item.effect==='decoy'){

@@ -10,10 +10,10 @@ test('equipment search matches case-insensitive words across name, domain and de
  assert.deepEqual(matching('concept','Float rescue'),['float']);
  assert.deepEqual(matching('all','neverexists'),[]);
  assert.deepEqual(matching('vehicle','glyph'),[]);
- assert.equal(matching('utility','').length,9);
+ assert.equal(matching('utility','').length,10);
  assert.equal(matching('vehicle','').length,29);
  assert.equal(matching('baseline','').length,2);
- assert.equal(matching('concept','').length,18);
+ assert.equal(matching('concept','').length,17);
 });
 test('every equipment identity is searchable with its own readiness, and unknown values fail closed',()=>{
  for(const item of ARSENAL){
@@ -61,7 +61,7 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
-  const support=['veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
+  const support=['veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
   assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,58);
   filter.value='baseline';filter.dispatchEvent(new Event('change'));
   assert.deepEqual(visible(),['lumen-pulse','aegis-field']);
@@ -155,7 +155,7 @@ test('domain and inspection filters partition the catalog without inventing play
  const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
  const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
  const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
- for(const [mode,count] of [['all',58],['vehicle',29],['utility',9],['baseline',2],['concept',18],['inspectable',58],['prototype',18],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
+ for(const [mode,count] of [['all',58],['vehicle',29],['utility',10],['baseline',2],['concept',17],['inspectable',58],['prototype',17],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
  for(const d of domains)for(const m of modes){
   const expected=ARSENAL.filter(item=>item.domain===d&&(
    m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||
@@ -167,7 +167,8 @@ test('domain and inspection filters partition the catalog without inventing play
   assert.equal(catalogCanInspect(item,MODEL_IDS),knownModel(item),item.id);
   assert.ok(ids(item.ready,item.domain,item.id).includes(item.id),item.id);
  }
- assert.deepEqual(ids('prototype','Medical','TRIAGE'),['triage']);
+ assert.deepEqual(ids('prototype','Medical','TRIAGE'),[]);
+ assert.deepEqual(ids('utility','Medical','TRIAGE'),['triage']);
  assert.deepEqual(ids('inspectable','Logistics','field grid'),['field-grid']);
  assert.deepEqual(ids('unmodeled','Sea','bluehaven'),[]);
  assert.deepEqual(ids('prototype','Sea','bluehaven'),['bluehaven']);
@@ -198,9 +199,11 @@ test('locker combines domain, preview readiness and search, resets all filters, 
     assert.equal(domain.value,'all');assert.equal(filter.value,'all');assert.equal(search.value,'');
     assert.ok(clear.disabled);assert.equal(visible().length,58);
     change(domain,'Medical');assert.deepEqual(visible(),['mender','triage']);assert.equal(results.textContent,'2 of 58 equipment entries');
-    change(filter,'prototype');assert.deepEqual(visible(),['triage']);
+    change(filter,'prototype');assert.deepEqual(visible(),[]);
+    change(filter,'utility');change(search,'triage','input');assert.deepEqual(visible(),['triage']);
     const preview=row('triage').children.find(n=>n.dataset.preview==='triage');preview.click();assert.equal(opened.at(-1),'triage');
-    assert.equal(row('triage').children.some(n=>n.dataset.equip||n.dataset.vehicle),false);
+    assert.ok(row('triage').children.some(n=>n.dataset.equip==='triage'));
+    assert.equal(row('triage').children.some(n=>n.dataset.vehicle),false);
     const before=closes;change(search,'absent','input');assert.ok(closes>before&&catalog.hidden&&!controls.hidden);
     assert.match(results.textContent,/No equipment matches/);assert.ok(!clear.disabled);
     clear.click();assert.ok(search.focused&&!catalog.hidden&&clear.disabled);

@@ -60,7 +60,7 @@ test('five support concepts use bounded detailed and reduced PBR meshes, with ma
  }
 });
 
-test('story, energy, shelter, traversal and relief concepts use bounded PBR geometry and identical decorative LOD poses',()=>{
+test('story, energy, shelter, traversal and relief equipment use bounded PBR geometry and identical decorative LOD poses',()=>{
  const expected={
   storybox:{near:[452,16],far:[188,8],pose:['storyDial','z',1.35]},
   'field-grid':{near:[348,17],far:[132,10],pose:['fieldCore','y',1.5]},
@@ -132,9 +132,9 @@ test('remaining eight equipment concepts complete the model registry without add
   roadrunner:[576,18,232,12],tideway:[204,15,132,9],
   breakwater:[228,18,132,10],bluehaven:[260,18,152,11]
  };
- assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,18);
+ assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,17);
  assert.equal(ARSENAL.filter(a=>a.ready==='concept'&&!catalogCanInspect(a,MODEL_IDS)).length,0);
- assert.equal(UTILITY.length,9);
+ assert.equal(UTILITY.length,10);
  for(const [id,counts] of Object.entries(expected)){
   const item=itemFor(id);
   assert.equal(item.ready,'concept',id);
