@@ -1,5 +1,10 @@
 # THE THINGS WE KEEP — DESIGN NOTES (Stage 1)
 
+## GAMIFICATION REVAMP (Howard, 2026-12-25): "doesn't play as a game, needs to be revamped for gamification"
+The rooms are the content; `game-loop.js` is the game. Per house (proven in Tale 1): an objectives HUD (secure the room / document the 3 truths / CLEAN to 100% / decide the thing's fate); hands-on cleaning — tap-or-hold scrub tasks that fill a Clean % meter, with danger-zone tasks inside the thing's reach; NERVE, the fail state — the worst sights drain it, the doorway restores some, zero means Chestnut breaks and flees (house failed, no pay, nothing kept, campaign continues); the thing's ATTENTION track as antagonist system (noise, speed, flinches, and danger work raise it; stillness and steady hands lower it; at the top it strikes — HOLD STEADY at the brink is the dodge); a light-battery drain (dark work is half-speed work); results with grade (S/A/B/C/D/Fled) and a cleanup fee (in-game money only — no real money, no gambling, ever); and a between-house supply shop (tools unlock across the houses; consumables are used in the house). Leaving early banks partial pay — risk/reward on every house. Campaign state (fees, score, tools, stock, bag, haunting, houses fled) persists in the same save.
+ENDINGS RE-KEYED by this revamp: the finale now reads total score + kept count + houses fled (via `endingForRevamp`), not kept count alone — fleeing follows him home, and a low-score keeper is easier for the house to keep. Called without campaign data, the original kept-count behavior is preserved.
+Substitution note (one line, per the freeze): extra-bag/carry-capacity shop stock was cut — the Bag has no capacity limit in the current engine, so there was nothing for it to buy; the shop ships gloves/blacklight/batteries/coffee/sedative instead.
+
 ## The form (Howard, 2026-12-25)
 "Characters in rooms with the things that killed them, not just the narration —
 create video and interactive play with everyone in every scene."
@@ -18,6 +23,9 @@ body, worse in Chestnut's head. The per-tale values in `DAMAGE_MODEL`
 rising curve across all 13 tales, enforced by the harness. Tale 1 is the FLOOR
 of the curve, not its peak. Tale 13 is worse than the worst house before it,
 because everything kept is in his house with him.
+
+## The avoidance rule (Howard, 2026-12-25): "The people should avoid what it was that killed them."
+Victims are never passive. In Tale 1's replay Big Mama fights for the door — broom, chair, her hand on the knob — and the boa's sentience, not its speed, is why it doesn't save her. The same rule governs the live houses (3, 5, 8, 10, 11, 13) when they convert: the person in the room flees, hides, fights, and avoids their killer in real time, their survival effort already running when Chestnut enters — whether help arrives in time is gameplay inside the loop (a rescue-or-fail stake), never a cutscene.
 
 ## The damage model (per tale, in `DAMAGE_MODEL`, boa-room.js)
 Each creature's feeding leaves a different body:
