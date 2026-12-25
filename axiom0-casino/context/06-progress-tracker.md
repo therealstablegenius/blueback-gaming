@@ -800,3 +800,7 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Add the U.S. coverage ledger and a reproducible road reference pack clipped to part of Lawrence, Kansas. The candidate adds no playable boundaries or identities.
 - Both local layouts matched all 425 retained source checkpoints and WGS84 round trips with zero blocked probes. Old Palace Yard and St. Margaret Street resolved each other as nearest cross streets. Both layouts walked 15.23 m and drove 6.79 m on Leadenhall Street.
 - Sequential gates passed 372 npm tests, 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, the casino build and the browser audio gate. Nested core passed 51 tests, and the sandbox demo refused the tampered result.
+
+## 2026-12-25 — civic map v23 (verified release candidate)
+- Stage one regional publisher link and a Troost Park map stop. Keep the verified existing district and road geometry.
+- Local desktop and touch menus passed, including RecycleSpot search and the Troost Park map stop. Gates passed 373 repository tests, 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, the full build, browser audio and 51 nested tests. The standalone casino recheck matched 93 public hashes and 27 read-only routes; all ten disposable room layouts and the restart recovery passed.

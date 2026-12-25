@@ -36,5 +36,6 @@ const candidates = [
   {"id": "maple-park", "name": "Maple Park · approximate nearby map stop", "lat": 39.109281796954, "lon": -94.559307453584, "source": "https://kcparks.org/places/maple-park/", "tigerLineId": "91448884", "benchmark": "Public_AR_Current", "osmWayIds": [467088557], "attribution": "https://www.openstreetmap.org/copyright", "tileURL": "https://bluebackgaming.com/api/kc/tile/44/72"},
   {"id": "concourse-park", "name": "Concourse Park · approximate nearby map stop", "lat": 39.112363197659, "lon": -94.544397669941, "source": "https://kcparks.org/places/the-concourse/", "tigerLineId": "91449243", "benchmark": "Public_AR_Current", "tileURL": "https://bluebackgaming.com/api/kc/tile/47/73"},
   {"id": "vineyard-park", "name": "Vineyard Park · approximate nearby map stop", "lat": 39.049665, "lon": -94.529053, "source": "https://kcparks.org/places/vineyard-park/", "tileURL": "https://bluebackgaming.com/api/kc/tile/50/57"},
+  {"id": "troost-park", "name": "Troost Park · approximate nearby map stop", "lat": 39.070344, "lon": -94.566733, "source": "https://kcparks.org/places/troost-park/", "tileURL": "https://bluebackgaming.com/api/kc/tile/43/62"},
 ].filter(Boolean);
 export const THIRD_TOUR=Object.freeze(candidates.filter(d=>{const t=tileAt(d.lat,d.lon);return inThird(d.lat,d.lon)&&onGrid(t.c,t.r);}).map(d=>Object.freeze({...d})));
