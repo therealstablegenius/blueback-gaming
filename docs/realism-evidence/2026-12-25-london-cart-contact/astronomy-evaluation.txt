@@ -1,0 +1,20 @@
+peak 2024-04-08T18:17:19.495Z difference seconds vs published UT 1.195
+{
+  e: 1.0015056010911183,
+  sun: 1.0015039491569147,
+  moon: 0.0024049175429687298
+}
+round-trip AU error 1.2412670766236366e-16
+500 ephemeris+horizon samples ms 21.052649000000002 checksum 13631.69656358943
+✔ total solar eclipse classification and NASA 2024 timing cross-check (13.834445ms)
+✔ Earth/Sun range and Earth-Moon units plausible in AU (0.74836ms)
+✔ forward/inverse equatorial frame round trip (0.325211ms)
+✔ bounded local horizon outputs and CPU probe (21.716311ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 260.018923

@@ -1,0 +1,57 @@
+✔ original cart body, canopy, uprights and vendor transforms preserved (6.217361ms)
+✖ four tires on floor; wheel dimensions and canopy footprint (1.164799ms)
+✖ axles join both tires, hubs seated, frame bridges axle and original body (0.624323ms)
+✖ static batch budget, repeated disposal, no shared geometry disposal (1.528068ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1198.653008
+
+✖ failing tests:
+
+test at test-london-cart-geometry.mjs:43:1
+✖ four tires on floor; wheel dimensions and canopy footprint (1.164799ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'count')
+      at TestContext.<anonymous> (file:///dev/shm/bb-london-1047/test-london-cart-geometry.mjs:45:78)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at test-london-cart-geometry.mjs:49:1
+✖ axles join both tires, hubs seated, frame bridges axle and original body (0.624323ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'length')
+      at TestContext.<anonymous> (file:///dev/shm/bb-london-1047/test-london-cart-geometry.mjs:51:68)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at test-london-cart-geometry.mjs:57:1
+✖ static batch budget, repeated disposal, no shared geometry disposal (1.528068ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0 !== 3
+  
+      at TestContext.<anonymous> (file:///dev/shm/bb-london-1047/test-london-cart-geometry.mjs:60:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

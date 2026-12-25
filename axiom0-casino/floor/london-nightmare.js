@@ -46,12 +46,43 @@ const FOE = {
   raven: (g) => { part(g, G.ball, M.steel, 0, 1.9, 0, 0.36, 0.34, 0.75); part(g, G.cone, M.brass, 0, 1.9, 0.48, 0.12, 0.3, 0.12, Math.PI / 2); g.wings = [-1, 1].map((s) => part(g, G.box, M.steel, s * 0.5, 1.95, 0, 0.9, 0.04, 0.4)); },
   beast: (g) => { g.add(wolf(1.7)); g.chain = part(g, G.cyl, M.steel, 0, 2.6, -4, 0.09, 8, 0.09, Math.PI / 2); }, // 12 ft at the ears
 };
+// London-only original cart undercarriage. Metres, with wheel bottoms at the
+// nightmare's ground-plane Y=0. Shared primitives, three static instance batches;
+// no collider, new texture, light, animation or change to the existing cart art.
+const CART_M = {
+  rubber: std(0x222126, 0, 1, { roughness: 0.88, metalness: 0 }),
+  metal: std(0x969ba2, 0, 1, { roughness: 0.48, metalness: 0.75 }),
+  frame: std(0x392e2b, 0, 1, { roughness: 0.72, metalness: 0.25 }),
+};
+function cartChassis(g) {
+  const make = (name, geo, mat, rows) => {
+    const mesh = new THREE.InstancedMesh(geo, mat, rows.length), tmp = new THREE.Object3D();
+    mesh.name = 'london-cart-' + name; mesh.userData.cartChassis = true;
+    rows.forEach(([x,y,z,sx,sy,sz,rx], i) => {
+      tmp.position.set(x,y,z); tmp.scale.set(sx,sy,sz); tmp.rotation.set(rx,0,0);
+      tmp.updateMatrix(); mesh.setMatrixAt(i,tmp.matrix);
+    });
+    mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); g.add(mesh);
+  };
+  const tires = [], metal = [], rails = [];
+  for (const x of [-0.97,0.97]) {
+    metal.push([x,0.30,0,0.08,1.72,0.08,Math.PI/2]); // transverse axle
+    for (const s of [-1,1]) {
+      tires.push([x,0.30,s*0.85,0.60,0.14,0.60,Math.PI/2]);
+      metal.push([x,0.30,s*0.93,0.27,0.038,0.27,Math.PI/2]); // seated hub
+    }
+  }
+  for (const z of [-0.53,0.53]) rails.push([0,0.335,z,2.36,0.16,0.13,0]);
+  make('tires', G.cyl, CART_M.rubber, tires);
+  make('axles-hubs', G.cyl, CART_M.metal, metal);
+  make('frame', G.box, CART_M.frame, rails);
+}
 const PROP = {
   pub: (g) => { part(g, G.cyl, M.wood, 0, 0.55, 0, 1.6, 1.1, 1.6); part(g, G.cyl, M.brass, 0, 1.2, 0, 0.2, 0.3, 0.2); },
   dishes: (g) => { part(g, G.cyl, M.stone, 0, 0.8, 0, 3.4, 1.6, 3.4); part(g, G.cyl, M.steel, 0, 2.6, 0, 0.5, 2.2, 0.5); part(g, G.ball, M.eyeSkin, 0, 9, 0, 6, 4, 6); for (let k = 0; k < 12; k++) part(g, G.ball, M.eye, Math.cos(k * 2.4) * 2.7, 8.4 + (k % 3) * 0.6, Math.sin(k * 2.4) * 2.7, 0.5); for (let k = 0; k < 6; k++) part(g, G.cyl, M.eyeSkin, Math.cos(k) * 1.8, 6.2, Math.sin(k) * 1.8, 0.3, 3.4, 0.3, 0.3, k); },
   tube: (g) => { part(g, G.box, M.red, 0, 1.5, 19, 26, 2.8, 2.6); for (let k = 0; k < 9; k++) { part(g, G.box, M.lit, -11 + k * 2.75, 1.9, 17.68, 1.5, 0.9, 0.06); part(g, G.ball, M.dark, -11 + k * 2.75, 1.75, 17.6, 0.45, 0.6, 0.2); } },
   museum: (g) => { part(g, G.cyl, M.stone, 0, 0.7, 0, 1.6, 1.4, 1.6); const w = wolf(0.8, M.stone); w.position.y = 1.4; g.add(w); },
-  cart: (g) => { part(g, G.box, M.red, 0, 1, 0, 3, 1.2, 1.6); part(g, G.box, M.lit, 0, 3, 0, 3.4, 0.16, 2); for (const x of [-1.5, 1.5]) for (const z of [-0.8, 0.8]) part(g, G.cyl, M.steel, x, 2.2, z, 0.08, 1.6, 0.08); part(g, G.cyl, M.dark, 1, 1.9, 0, 0.6, 0.7, 0.6); part(g, G.cap, M.bone, -0.4, 1.75, -1.3, 0.9); part(g, G.ball, M.wood, -0.4, 2.65, -1.3, 0.42); },
+  cart: (g) => { part(g, G.box, M.red, 0, 1, 0, 3, 1.2, 1.6); part(g, G.box, M.lit, 0, 3, 0, 3.4, 0.16, 2); for (const x of [-1.5, 1.5]) for (const z of [-0.8, 0.8]) part(g, G.cyl, M.steel, x, 2.2, z, 0.08, 1.6, 0.08); part(g, G.cyl, M.dark, 1, 1.9, 0, 0.6, 0.7, 0.6); part(g, G.cap, M.bone, -0.4, 1.75, -1.3, 0.9); part(g, G.ball, M.wood, -0.4, 2.65, -1.3, 0.42); if (CITY.id === 'ldn') cartChassis(g); },
   gallery: (g) => { for (let k = 0; k < 10; k++) { const q = k / 10 * Math.PI * 2; part(g, G.cone, M.mist, Math.cos(q) * 4, 1.2, Math.sin(q) * 4, 1.1, 2.4, 1.1); part(g, G.cone, M.bone, Math.cos(q) * 4, 2.8, Math.sin(q) * 4, 0.5, 0.8, 0.25); } },
   forms: (g) => { part(g, G.box, M.wood, 0, 0.55, 0, 3, 1.1, 1.4); part(g, G.cap, M.dark, 0, 1.4, -0.9, 0.9); part(g, G.ball, M.clay, 0, 2.3, -0.9, 0.44); part(g, G.cyl, M.dark, 0, 2.68, -0.9, 0.4, 0.4, 0.4); for (let k = 0; k < 4; k++) part(g, G.box, M.bone, -1 + k * 0.6, 1.3 + (k % 2) * 0.12, 0, 0.45, 0.4 + (k % 3) * 0.2, 0.6); },
   bridge: () => {}, beast: () => {},
@@ -120,12 +151,12 @@ export class NightmareWorld {
   }
   /** Compile every nightmare material while the start screen is up, so a scene never stutters open (Howard's Hyper-Shell prototype). */
   async prewarm(renderer) {
-    const g = new THREE.Group(); Object.values(M).forEach((m) => part(g, G.box, m, 0, 0, 0)); part(g, G.ring, M.shock, 0, 0, 0);
-    try { if (renderer.compileAsync) await renderer.compileAsync(g, this.camera, this.scene); else renderer.compile(g, this.camera, this.scene); } catch { /* the scene compiles on first use instead */ }
+    const g = new THREE.Group(); Object.values(M).forEach((m) => part(g, G.box, m, 0, 0, 0)); if (CITY.id === 'ldn') { cartChassis(g); } part(g, G.ring, M.shock, 0, 0, 0);
+    try { if (renderer.compileAsync) await renderer.compileAsync(g, this.camera, this.scene); else renderer.compile(g, this.camera, this.scene); } catch { /* the scene compiles on first use instead */ } finally { g.traverse(o => { if (o.isInstancedMesh && o.userData.cartChassis) o.dispose(); }); }
   }
   reset() { this.run.reset(); this.lycan.reset(); this.clear(); this.shape(); this.moonTurned = false; this.moonRise = 0; this.moonEl = MOON.low; this.howlT = -1; if (this.howlRing) this.howlRing.visible = false; }
   shape() { this.claws.visible = this.lycan.on; document.body.classList.toggle('wolf', this.lycan.on); }
-  clear() { if (this.stage) { this.scene.remove(this.stage); this.stage.traverse((o) => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } }); } this.stage = null; this.light.intensity = 0; }
+  clear() { if (this.stage) { this.scene.remove(this.stage); this.stage.traverse((o) => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } if (o.isInstancedMesh && o.userData.cartChassis) o.dispose(); }); } this.stage = null; this.light.intensity = 0; }
   build() {
     this.clear(); const a = this.run.active, s = a.s, root = this.stage = new THREE.Group(); this.scene.add(root);
     const prop = new THREE.Group(); prop.position.set(s.x, 0, s.z); PROP[s.kind](prop); root.add(prop); this.prop = prop;

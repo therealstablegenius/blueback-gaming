@@ -812,3 +812,9 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 ## 2026-12-25 — world map screen near the Central Library (Kansas City in 3D)
 - One 8 × 4.5 m screen on a clear Main Street spot near 14 W 10th St: an original silent 20 s animation, Mercator turning into Equal Earth (Natural Earth data, public domain). No CBS footage: the supplied clip was a broadcast recording, so the city links to CBS's own page instead. Link: /kc-3d?tab=world-map
 - `/admin` → City screen sets the button's link and text and turns the screen on or off (`src/city-screen.ts`, public read, admin-only write, https only). Off in app-store editions, and outside the campaign rotation. Facts shown: U.N. General Assembly vote 164–1 with six abstentions, Sept 4, 2026.
+
+
+## 2026-12-25 — London Nightmare 5 original cart contact (In Progress, isolated visual candidate)
+- London only: four ground-seated 0.60 m tires, two axles, four seated hubs and two frame rails under unchanged 3.0 × 1.6 m cart body. Original primitives/materials; +3 static instance batches, +584 triangles; no collider or gameplay, audio, route, payment or settlement edit.
+- Local exact-source CPU London 1/4 expected baseline → 4/4 candidate; four other tour-city CPU fixtures 16/16; existing tour tests 5/5 and nested 51/51 + sandbox demo exit 0 on source-matched older build. Four actual local London desktop/touch sessions; 8/8 wheel contact probes within 1 mm and repeated build/clear disposal; paired scene screenshots. Desktop synchronous software sample increased 7.3→16.0 ms; touch 9.0→7.9 ms. Not hardware FPS.
+- Evidence: docs/realism-evidence/2026-12-25-london-cart-contact. HOLD until exact current-main build, full/nightmare/device/audio and warmed dense-scene benchmarks; no merge/deploy. Preserve pending facade/claw/GIS work. Astronomy Engine evaluated separately (MIT source, four numeric checks, zero integration). Next Estates horse/rider contact.

@@ -1,0 +1,12 @@
+✔ original cart body, canopy, uprights and vendor transforms preserved (8.918662ms)
+✔ four tires on floor; wheel dimensions and canopy footprint (5.650175ms)
+✔ axles join both tires, hubs seated, frame bridges axle and original body (7.269421ms)
+✔ static batch budget, repeated disposal, no shared geometry disposal (1.222817ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 669.140144
