@@ -293,3 +293,32 @@ test('a failed write retains session changes without clobbering an externally up
   assert.doesNotMatch(a.description.textContent,/local saving is unavailable/);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+
+test('all 58 model triggers have distinct accessible names and provide their own explicit return-focus target',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const opened=[];
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:null,onPreview:(id,trigger)=>opened.push({id,trigger}),onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const names=new Set();
+  ui.setRole('don',9);catalogToggle.click();
+  for(const row of catalog.querySelectorAll('[data-asset-id]')){
+   const id=row.dataset.assetId,b=row.children.find(n=>n.dataset.preview===id);
+   const name=b.getAttribute('aria-label');
+   assert.equal(name,'Inspect '+itemFor(id).name+' 3D model');
+   assert.equal(b.getAttribute('aria-controls'),'asset-preview');
+   assert.equal(b.getAttribute('aria-expanded'),'false');
+   names.add(name);b.click();assert.deepEqual(opened.at(-1),{id,trigger:b});
+  }
+  assert.equal(names.size,58);
+  for(const utility of ARSENAL.filter(i=>i.ready==='utility')){
+   select.value=utility.id;select.dispatchEvent(new Event('change'));
+   assert.equal(previewButton.getAttribute('aria-label'),'Inspect '+utility.name+' 3D model');
+   assert.equal(previewButton.getAttribute('aria-controls'),'asset-preview');
+   assert.equal(previewButton.getAttribute('aria-expanded'),'false');
+   previewButton.click();assert.deepEqual(opened.at(-1),{id:utility.id,trigger:previewButton});
+  }
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});

@@ -7,7 +7,10 @@ import {createAssetPreview} from '../public/the-don/arsenal-preview.js';
 
 class Element extends EventTarget{
   constructor(){super();this.hidden=true;this.disabled=false;this.dataset={};this.children=[];this.attrs={};this.textContent='';}
-  setAttribute(key,value){this.attrs[key]=value}
+  setAttribute(key,value){this.attrs[key]=String(value)}
+  get isConnected(){return !!this.ownerDocument&&!this.detached}
+  closest(q){if(q!=='[hidden]')throw Error('unexpected selector');for(let n=this;n;n=n.parent)if(n.hidden)return n;return null}
+  focus(){if(this.isConnected&&!this.disabled&&!this.closest('[hidden]'))this.ownerDocument.activeElement=this}
   append(el){this.children.push(el);el.parent=this}
   remove(){if(this.parent){const list=this.parent.children;list.splice(list.indexOf(this),1);this.parent=null}}
   scrollIntoView(){}
@@ -15,6 +18,11 @@ class Element extends EventTarget{
 }
 function harness(){
   const view=Object.fromEntries(['panel','host','title','turn','quality','stats','close'].map(k=>[k,new Element()]));
+  const doc={activeElement:null};
+  for(const el of Object.values(view)){el.ownerDocument=doc;el.hidden=false;}
+  view.title.id='preview-title';view.panel.hidden=true;
+  view.panel.append(view.title,view.host,view.turn,view.quality,view.stats,view.close);
+  const trigger=()=>{const e=new Element();e.ownerDocument=doc;e.hidden=false;e.setAttribute('aria-expanded','false');return e};
   const renderers=[];
   let failFactory=false;
   const preview=createAssetPreview(view,{rendererFactory:()=>{
@@ -39,7 +47,7 @@ function harness(){
     };
     renderers.push(r);return r;
   }});
-  return {view,preview,renderers,failFactory:()=>{failFactory=true},allowFactory:()=>{failFactory=false}};
+  return {view,preview,renderers,doc,trigger,failFactory:()=>{failFactory=true},allowFactory:()=>{failFactory=false}};
 }
 function watchResources(root){
   const counts=new Map();
@@ -141,4 +149,52 @@ test('quality toggles reuse exact camera framing; turns and asset selections ref
   r.lose();r.restore();assert.equal(r.camera,rotated);
   h.preview.show('float');assert.notEqual(r.camera,rotated);
   assert.equal(h.renderers.length,1);h.preview.close();
+});
+
+
+test('explicit inspection dismissal returns keyboard focus to its latest visible opener, while scripted closure never steals focus',()=>{
+  const h=harness(),{view,doc}=h,a=h.trigger(),b=h.trigger(),other=h.trigger();
+  a.focus();h.preview.show('iris',a);
+  assert.equal(doc.activeElement,view.title);
+  assert.equal(view.panel.attrs['aria-labelledby'],'preview-title');
+  assert.equal(view.title.attrs.tabindex,'-1');
+  assert.equal(a.attrs['aria-expanded'],'true');
+  h.preview.show('cairn',b);
+  assert.equal(doc.activeElement,view.title);
+  assert.equal(a.attrs['aria-expanded'],'false');
+  assert.equal(b.attrs['aria-expanded'],'true');
+  view.turn.focus();
+  const e=new Event('keydown',{cancelable:true});
+  Object.defineProperty(e,'key',{value:'Escape'});
+  view.panel.dispatchEvent(e);
+  assert.ok(e.defaultPrevented);assert.ok(view.panel.hidden);
+  assert.equal(b.attrs['aria-expanded'],'false');assert.equal(doc.activeElement,b);
+  h.preview.show('iris',a);view.close.click();
+  assert.equal(doc.activeElement,a);assert.equal(a.attrs['aria-expanded'],'false');
+  h.preview.show('iris',a);other.focus();h.preview.close();
+  assert.equal(doc.activeElement,other);assert.equal(a.attrs['aria-expanded'],'false');
+  h.preview.show('iris',a);a.hidden=true;other.focus();view.close.click();
+  assert.equal(doc.activeElement,other);assert.equal(a.attrs['aria-expanded'],'false');
+  h.preview.show('iris',b);b.detached=true;other.focus();view.close.click();
+  assert.equal(doc.activeElement,other);assert.equal(b.attrs['aria-expanded'],'false');
+});
+
+test('lost context and rendering errors move focus off disabled preview controls without stealing external focus',()=>{
+  const h=harness(),{view,doc}=h,a=h.trigger(),outside=h.trigger();
+  h.preview.show('glyph',a);view.quality.focus();
+  const r=h.renderers[0];r.lose();
+  assert.equal(doc.activeElement,view.title);assert.ok(view.quality.disabled);
+  assert.equal(a.attrs['aria-expanded'],'true');
+  outside.focus();r.restore();
+  assert.equal(doc.activeElement,outside);
+  r.lose();assert.equal(doc.activeElement,outside);r.restore();
+  view.turn.focus();r.failDraw=true;view.turn.click();
+  assert.equal(doc.activeElement,view.title);
+  assert.equal(view.panel.dataset.previewState,'unavailable');
+  assert.equal(a.attrs['aria-expanded'],'true');view.close.click();
+  assert.equal(doc.activeElement,a);assert.equal(a.attrs['aria-expanded'],'false');
+  h.failFactory();h.preview.show('cairn',a);
+  assert.equal(doc.activeElement,view.title);
+  assert.equal(a.attrs['aria-expanded'],'true');view.close.click();
+  assert.equal(doc.activeElement,a);
 });

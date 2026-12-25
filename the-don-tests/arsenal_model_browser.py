@@ -16,9 +16,26 @@ with sync_playwright() as p:
         page.wait_for_function("document.body.dataset.ready==='true'",timeout=45000)
         page.locator('#continue').click()
         page.locator('#utility-select').select_option('iris')
+        # Keyboard entry/exit for the selected-model trigger; preview is
+        # nonmodal and returns focus to the exact button on explicit dismissal.
+        selected=page.locator('#utility-preview')
+        selected.press('Enter')
+        page.wait_for_function("document.getElementById('asset-preview').dataset.modelId==='iris'")
+        assert selected.get_attribute('aria-expanded')=='true'
+        assert page.evaluate("document.activeElement.id==='preview-title'")
+        page.keyboard.press('Tab')
+        assert page.evaluate("document.activeElement.id==='preview-close'")
+        page.keyboard.press('Tab')
+        assert page.evaluate("document.activeElement.id==='preview-turn'")
+        page.keyboard.press('Escape')
+        assert page.locator('#asset-preview').is_hidden()
+        assert selected.get_attribute('aria-expanded')=='false'
+        assert page.evaluate("document.activeElement.id==='utility-preview'")
         page.locator('#equipment-toggle').click()
         model_ids=page.locator('#equipment-catalog [data-preview]').evaluate_all("(nodes)=>nodes.map(n=>n.dataset.preview)")
         assert len(model_ids)==58
+        names=page.locator('#equipment-catalog [data-preview]').evaluate_all("(nodes)=>nodes.map(n=>n.getAttribute('aria-label'))")
+        assert len(set(names))==58 and all(names)
         # Switch objects without closing the turntable: one canvas/context,
         # new identity, reset LOD, and graceful interruption/recovery.
         preview=page.locator('#asset-preview')
@@ -31,7 +48,11 @@ with sync_playwright() as p:
         assert page.evaluate("window.previewFixtureCanvas===document.querySelector('#preview-canvas canvas')")
         assert preview.get_attribute('data-lod')=='high'
         assert preview.get_attribute('data-preview-state')=='ready'
+        assert page.locator('[data-preview=iris]').get_attribute('aria-expanded')=='false'
+        assert page.locator('[data-preview=cairn]').get_attribute('aria-expanded')=='true'
+        assert page.evaluate("document.activeElement.id==='preview-title'")
         # Actual extension-driven context loss, when supported by this browser.
+        page.locator('#preview-quality').focus()
         has_extension=page.evaluate("""()=>{
             const gl=window.previewFixtureCanvas.getContext('webgl2');
             window.previewFixtureLoss=gl?.getExtension('WEBGL_lose_context');
@@ -42,6 +63,7 @@ with sync_playwright() as p:
             page.wait_for_function("document.getElementById('asset-preview').dataset.previewState==='context-lost'")
             assert preview.get_attribute('data-triangles') is None
             assert page.locator('#preview-turn').is_disabled() and page.locator('#preview-quality').is_disabled()
+            assert page.evaluate("document.activeElement.id==='preview-title'")
             page.locator('[data-preview=mender]').click()
             assert preview.get_attribute('data-preview-state')=='context-lost'
             page.evaluate("window.previewFixtureLoss.restoreContext()")
@@ -52,6 +74,18 @@ with sync_playwright() as p:
         page.locator('#preview-close').click()
         assert page.locator('#preview-canvas canvas').count()==0
         assert preview.get_attribute('data-preview-state') is None
+        expected_opener='mender' if has_extension else 'cairn'
+        assert page.evaluate("id=>document.activeElement.dataset.preview===id",expected_opener)
+        assert page.locator('[data-preview='+expected_opener+']').get_attribute('aria-expanded')=='false'
+        # Filtering closes a preview without pulling focus away from search.
+        page.locator('[data-preview=iris]').press('Enter')
+        search=page.locator('#equipment-search')
+        search.fill('cairn')
+        assert preview.is_hidden()
+        assert page.evaluate("document.activeElement.id==='equipment-search'")
+        assert page.locator('[data-preview=iris]').get_attribute('aria-expanded')=='false'
+        page.locator('#equipment-clear').click()
+        assert page.evaluate("document.activeElement.id==='equipment-search'")
         page.evaluate("delete window.previewFixtureCanvas;delete window.previewFixtureLoss")
         print(json.dumps({'viewport':label,'preview_canvas_reused':True,'actual_context_loss_restore':has_extension}),flush=True)
         checked=model_ids if label=='desktop' else ['lumen-pulse','aegis-field','iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer','veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven']

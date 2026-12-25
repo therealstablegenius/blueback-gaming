@@ -6,10 +6,16 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   const labels={baseline:'Standard issue',utility:'Playable utility',concept:'Design concept only',vehicle:'Playable in vehicle operations'};
   for(const item of UTILITY){const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;select.append(option)}
   const equipButtons=new Map();
+  function namePreview(button,item){
+    button.setAttribute('aria-label','Inspect '+item.name+' 3D model');
+    button.setAttribute('aria-controls','asset-preview');
+    button.setAttribute('aria-expanded','false');
+  }
   description.setAttribute('aria-live','polite');
   action.setAttribute('aria-describedby','utility-status utility-guide');
   function describe(){
     const item=itemFor(select.value);
+    namePreview(previewButton,item);
     description.textContent=item.description+' '+item.charges+' charges · '+item.cooldown+'s recharge.'+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.');
     for(const [id,b] of equipButtons){
       const equipped=id===select.value;
@@ -63,7 +69,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       }
       if(catalogCanInspect(item,MODEL_IDS)){
         if(item.ready==='concept')tag.textContent='3D prototype · inspection only';
-        const b=document.createElement('button');b.type='button';b.textContent=item.ready==='vehicle'?'Inspect vehicle model':'Inspect 3D model';b.dataset.preview=item.id;b.addEventListener('click',()=>onPreview(item.id));row.append(b);
+        const b=document.createElement('button');b.type='button';b.textContent=item.ready==='vehicle'?'Inspect vehicle model':'Inspect 3D model';b.dataset.preview=item.id;namePreview(b,item);b.addEventListener('click',()=>onPreview(item.id,b));row.append(b);
       }list.append(row);
     }
     section.append(title,list);catalog.append(section);
@@ -94,7 +100,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     applyFilter();
   }
   catalogToggle.addEventListener('click',()=>expand(controls.hidden));
-  previewButton.addEventListener('click',()=>onPreview(select.value));
+  previewButton.addEventListener('click',()=>onPreview(select.value,previewButton));
   const setRole=(mode,chapter=1)=>{onClosePreview();role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role);describe();expand(false)};
   function update(s){
     const u=utilityStatus(s);
