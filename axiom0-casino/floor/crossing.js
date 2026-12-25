@@ -166,13 +166,32 @@ for(const side of [-1,1]){
 }
 const swimRig={trunk,head,arms,legs,phase:0};
 function poseSwimmer(dt,stroke,sprint,dive,steer){
- const r=swimRig,active=stroke>0;r.phase+=dt*(active?(sprint?9.2:6.4):1.5);trunk.rotation.z=motion.matches?0:active?.24*Math.sin(r.phase):0;
- head.rotation.y=motion.matches?0:active?.15*Math.sin(r.phase):0;
- for(let i=0;i<2;i++){const p=r.phase+i*Math.PI,side=i?1:-1,{shoulder,elbow}=arms[i],{hip,knee}=legs[i];
-   shoulder.rotation.x=active?-Math.PI/2+Math.sin(p)*1.52:dive?.45:.25;shoulder.rotation.y=side*(active?.20+.17*Math.cos(p):.65);elbow.rotation.x=active?-.65-.50*Math.max(0,Math.sin(p)):-.5;
-   hip.rotation.x=(active?.22:.06)*Math.sin(p*1.6);knee.rotation.x=-.30-.24*Math.max(0,Math.sin(p*1.6));
+ const r=swimRig,reduced=motion.matches,active=stroke>0&&!reduced;
+ if(active)r.phase=(r.phase+dt*(sprint?9.2:6.4))%(2*Math.PI);
+ // Move continuously through the front-crawl cycle: reach toward -Z, pull
+ // below the shoulder, follow through toward +Z, recover above the body.
+ // Ease wrapped angles along the shortest arc, including start/stop.
+ const blend=reduced?1:1-Math.exp(-16*dt);
+ const easeAngle=(rotation,axis,target)=>{
+   const delta=target-rotation[axis];
+   rotation[axis]+=Math.atan2(Math.sin(delta),Math.cos(delta))*blend;
+ };
+ trunk.rotation.z=THREE.MathUtils.lerp(trunk.rotation.z,active?.20*Math.sin(r.phase):0,blend);
+ head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,active?.12*Math.sin(r.phase):0,blend);
+ for(let i=0;i<2;i++){
+   const p=r.phase+i*Math.PI,side=i?1:-1,{shoulder,elbow}=arms[i],{hip,knee}=legs[i];
+   const angle=Math.PI-p,sweep=Math.sin(p),flex=sweep*sweep;
+   easeAngle(shoulder.rotation,'x',active?angle:dive?.36:.16);
+   easeAngle(shoulder.rotation,'y',side*(active?.16*Math.cos(angle):.38));
+   easeAngle(elbow.rotation,'x',active?.12+(sweep<0?.85:.60)*flex:.10);
+   const kick=active?Math.sin(r.phase*2+i*Math.PI):0;
+   easeAngle(hip.rotation,'x',.16*kick);
+   easeAngle(knee.rotation,'x',active?-.15-.16*Math.max(0,kick):-.12);
  }
- swimmer.rotation.y=THREE.MathUtils.lerp(swimmer.rotation.y,-steer*.26,Math.min(1,dt*6));swimmer.rotation.x=THREE.MathUtils.lerp(swimmer.rotation.x,dive?-.12:0,Math.min(1,dt*6));
+ // Direction and diving remain visible state cues; never alter simulation.
+ const orient=reduced?1:Math.min(1,dt*6);
+ swimmer.rotation.y=THREE.MathUtils.lerp(swimmer.rotation.y,-steer*.26,orient);
+ swimmer.rotation.x=THREE.MathUtils.lerp(swimmer.rotation.x,dive?-.12:0,orient);
 }
 scene.add(swimmer);
 const pilot=new THREE.Group();
