@@ -22,6 +22,16 @@ import { sourceLondonCrossings, sourceLondonFootbridges } from './london-crossin
 // © OpenStreetMap contributors, ODbL 1.0, BBBike London 2026-12-19.
 // https://www.openstreetmap.org/copyright • IDs link to /way/{id}.
 // These local streets supply no traffic lanes or implied turn permissions.
+// v37: OSM public surface centerlines (2026-12-24 review). Width 9m where unmeasured; no lane/access claim.
+const londonV37Ways = [
+  [3996619,"ZOAR STREET",[[-0.097701,51.506192],[-0.0978961,51.5061607],[-0.0985365,51.5061665],[-0.0989474,51.5061703],[-0.099001,51.506154],[-0.0990497,51.5061535]],9.0],
+  [4255850,"AMERICA STREET",[[-0.0968055,51.504378],[-0.0957973,51.5044241]],9.0],
+  [23486394,"TANSWELL STREET",[[-0.1114112,51.5014103],[-0.1113682,51.5013681],[-0.1111766,51.5011986]],9.0],
+  [24709568,"WATERLOO COURT",[[-0.108858,51.5053314],[-0.1089267,51.5053821],[-0.1090687,51.5053564]],9.0],
+  [148685788,"TEMPLE AVENUE",[[-0.1079892,51.5125407],[-0.1079826,51.5125035],[-0.1079826,51.5124927],[-0.1079819,51.5122865],[-0.1079826,51.5122468],[-0.107989,51.5118759],[-0.1079919,51.5113266]],6.7],
+  [1147669565,"BELVEDERE PLACE",[[-0.1005869,51.4990021],[-0.100598,51.4990714],[-0.1006197,51.4992088],[-0.1006334,51.4992526],[-0.1006788,51.4992903],[-0.100753,51.4992999]],9.0],
+  [1566597015,"BEDFORD ROW",[[-0.0926415,51.4987242],[-0.0926834,51.4986805],[-0.0927041,51.4986589]],9.0],
+];
 const londonWays = [
   // OS Open Roads October 2026, OpenData Licence. Named local road only.
   // Contains OS data © Crown copyright and database right 2026.
@@ -677,7 +687,7 @@ const londonWays = [
   [1164020779,"WHEELER WAY",[[-0.0920437,51.5011755],[-0.0920659,51.501194],[-0.0921435,51.5012524]],3.2],
   [1164020780,"WHEELER WAY",[[-0.09201,51.5011463],[-0.0920155,51.5011517],[-0.0920246,51.5011608],[-0.0920437,51.5011755]],3.2],
 ];
-const londonWayIds = new Set([...londonWays,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
+const londonWayIds = new Set([...londonWays,...londonV37Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
 
 export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
@@ -895,7 +905,7 @@ export class KCMOStreetAtlasEngine {
   }
 
   _buildLondonStreets() {
-    this._buildLocalSurfaceStreets(londonWays);
+    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways]);
     const beforeCrossings=this.roadSegments.length;
     for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
       const [,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
@@ -912,7 +922,7 @@ export class KCMOStreetAtlasEngine {
     // A side street can end at an interior vertex of a through approach.
     // Never infer a junction merely because projected lines intersect.
     const sourceNodes = new Map();
-    for (const [,name,points] of [...londonWays,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
+    for (const [,name,points] of [...londonWays,...londonV37Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
       for (const [lon,lat] of points) {
         const key=lon+','+lat;
         if(!sourceNodes.has(key)) sourceNodes.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});

@@ -2356,3 +2356,23 @@ test('Prospect v27 objective markers use shared source vertices and preserve ide
  assert.ok(rename.nameNote.officialUrl.includes('kcparks.org')&&rename.ways.some(w=>w.name==='Volker Blvd'));
  assert.equal(evidence.corrections.find(r=>r.key==='gregoryRaytown').municipalityEvidence.GEOID,'2960788');
 });
+
+test('London v37 offline surfaces use reviewed source vertices and preserve seven prior identities',()=>{
+ const review=JSON.parse(readFileSync('docs/street-atlas/sources/london-v37-road-review-2026-12-24.json','utf8'));
+ const integrated=JSON.parse(readFileSync('docs/street-atlas/london-v37-integrated.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const ways=code.split('const londonV37Ways = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ assert.equal(review.ways.length,25);assert.equal(ways.length,7);assert.deepEqual(ways,integrated.ways);
+ const bounds=review.playable_bbox;
+ for(const [id,name,points,width] of ways){
+  const w=review.ways.find(w=>w.source_id===id);
+  assert.ok(w);assert.equal(name,w.street.toUpperCase());assert.deepEqual(points,w.geometry);
+  assert.deepEqual(w.holds,['geometry_clearance_and_gameplay_review']);
+  assert.ok(w.tags.highway==='residential'||w.tags.highway==='unclassified');
+  assert.equal(width,Number(w.tags.width||9));
+  assert.ok(points.every(([lon,lat])=>lon>=bounds[0]&&lat>=bounds[1]&&lon<=bounds[2]&&lat<=bounds[3]));
+  assert.match(readFileSync('docs/street-atlas/ldn.csv','utf8'),new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
+ }
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[\.\.\.londonWays,\.\.\.londonV37Ways\]\)/);
+ assert.match(code,/const londonWayIds = new Set\(\[\.\.\.londonWays,\.\.\.londonV37Ways,/);
+});

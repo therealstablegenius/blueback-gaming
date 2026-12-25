@@ -1,0 +1,109 @@
+{
+  "version": 33,
+  "review_date": "2026-12-24",
+  "identity_total": 9581,
+  "new_identities": 0,
+  "baseline_version": 32,
+  "source_geometry_evidenced": 4683,
+  "identification_only": 4898,
+  "local_gameplay_sample_coverage": 738,
+  "without_local_gameplay_sample": 8843,
+  "tile_samples_passed": 120,
+  "tile_samples_attempted": 120,
+  "tile_count": 24,
+  "tile_sample_sha256": "861202865e6124242367633ebf03315c305e64e2216550a05ba0f7353755f062",
+  "source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+  "retrieval": "Bounded public road-only tile GETs; unrelated buildings and addresses discarded",
+  "projection_max_offset_m": 0.038896459479780404,
+  "new_local_gameplay_samples": 2,
+  "hold": "No mapping holds; zero new qualifying identities from seven-county scan.",
+  "source_license": "U.S. Census Bureau TIGER/Line and TIGERweb public-domain government data; source and attribution preserved",
+  "grid_wgs84": [
+    -94.784,
+    38.82,
+    -94.344,
+    39.4
+  ],
+  "source_terms_url": "https://www.census.gov/about/policies/quality/copyright.html",
+  "county_query_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1/query?where=1%3D1&geometry=-94.784%2C38.82%2C-94.344%2C39.4&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=GEOID%2CNAME%2CSTATE&returnGeometry=false&f=json",
+  "sources": [
+    {
+      "id": "20091",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_20091_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "e70969277dc67f7a149d56593e2eec568e34f08da8acf327c3e27998de39f082",
+      "bytes": 2771941
+    },
+    {
+      "id": "20209",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_20209_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "5f4e81055ec10f7324279b8946ec6298987bd035e1bdf7a30c0ca41933c291e2",
+      "bytes": 998106
+    },
+    {
+      "id": "29037",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29037_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "164058c28cd1b8f42d39448f872448233092da5bc582c8a712d99f18763425d0",
+      "bytes": 944796
+    },
+    {
+      "id": "29047",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29047_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "7586fbbf8de2ac87367b2c350e9560b0959b1509e61be18d1852d55b68402531",
+      "bytes": 1444937
+    },
+    {
+      "id": "29095",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "2d57afe1f0bd9932a86b234ac35a87449812c6dd5aaacc7b589a627fdbfa6a02",
+      "bytes": 2890221
+    },
+    {
+      "id": "29165",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29165_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "bb4b980d29076915af930158462a0803ab19f639572b95dac8a55194fc0a0c78",
+      "bytes": 1023412
+    },
+    {
+      "id": "place-20",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_20_place.zip",
+      "date": "2026-10-14",
+      "sha256": "e154312852b91faf8f51c886123ca3c02322a2716a07d44a09414bb757dcfd56",
+      "bytes": 1678130
+    },
+    {
+      "id": "place-29",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_29_place.zip",
+      "date": "2026-10-14",
+      "sha256": "be9b13d02046854c1e7900243191f0bc123a88a0be965c4f4b60008ad5b642e6",
+      "bytes": 3099569
+    },
+    {
+      "id": "20103",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_20103_roads.zip",
+      "date": "2026-10-06",
+      "sha256": "36c9d9491ad8f199a46483d3460232c7d5c720e74da43508c4f41b3c0b08169d",
+      "bytes": 786868
+    }
+  ],
+  "county_scan": {
+    "rows": [],
+    "holds": {
+      "shared_named_edge": 4024,
+      "existing_place_name_or_direction": 4319,
+      "possible_connected_or_directional_alias": 2648,
+      "municipal_continuation": 341,
+      "established_source_id": 381,
+      "existing_KCMO_municipality": 3135,
+      "same_jurisdiction_direction_variant": 20
+    },
+    "groups_total": 14868,
+    "separation_threshold_m": 750
+  },
+  "source_main": "ac677a04e8cd894b52620bf305f17e98f1731e49"
+}
