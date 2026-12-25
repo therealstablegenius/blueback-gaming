@@ -771,3 +771,9 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Released a step at a time: raise `OPEN` in `keeper.js`. No campaign signs and no city staff: the Collector is a supernatural villain.
 - The opening is real footage, supplied for the game, behind a content warning with a skip.
 - Not tested: real phones, frame rate on real graphics cards, how the voices sound to a listener.
+
+## 2026-12-25 — street atlas v44 and civic map v19 (tested candidate)
+- London first: 29 current OSM ways across 15 existing identities, four ways held. The previous offline build missed all 405 retained source labels with 46 blocked samples. Candidate desktop and touch each match 405/405 with zero blocked and pass walking/driving on Watling Street.
+- KC road-only fixture: 46 exact decoder matches from 51 references, with two desktop/touch walk and drive samples. Cape Town adds Sachs Street after the separate municipal and OSM name check. Total 9,582, gap 418. No change to city boundaries. Existing evidence retained in docs/street-atlas.
+- Civic: two static MARC links and a sourced Blue Valley Recreation Center Park Football Field map stop. 136 publisher destinations and 32 District 3 stops. The map stop and both search links passed desktop/touch offline fixtures.
+- Gates: 368 root, 22 mock-only Peer Pay, 203 release, five SaaS, build, 51 nested tests and sandbox tamper-refusal demo; the retained bridges, six-city geometry and I-70 local checks passed. See the separate inventory and civic evidence for scope limits.

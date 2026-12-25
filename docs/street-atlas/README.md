@@ -1,3 +1,33 @@
+# Blueback street inventory v44 • 2026-12-25 CST
+
+**9,582 distinct source-backed identities across the playable inventory**, up **1**, with **418** to reach **10,000**. Sachs Street in Cape Town now clears an existing name collision hold. London gains offline centerlines on 15 existing identities and Kansas City gains served-geometry evidence on 46.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry | Local gameplay samples |
+|---|---:|---:|---:|---:|
+| London | 976 | 468 | 468 | 468 |
+| Kansas City metro (KC3D / Truth Ave exterior) | 7,673 | 89 | 5,362 | 109 |
+| St. Louis | 168 | 111 | 111 | 111 |
+| Columbia | 149 | 129 | 129 | 129 |
+| Jefferson City | 115 | 93 | 93 | 93 |
+| I-70 Across Missouri | 1 | 1 | 1 | 1 |
+| Anchorage | 61 | 2 | 2 | 2 |
+| Cape Town | 224 | 0 | 0 | 0 |
+| Dubai | 132 | 0 | 0 | 0 |
+| Tokyo | 83 | 0 | 0 | 0 |
+| **Total** | **9,582** | **893** | **6,166** | **913** |
+
+**London.** The pinned Geofabrik Greater London extract was screened inside the existing offline bounds. Two bounded OSM requests verified current names, versions and tags for 33 source ways. The [source review](sources/london-v44-road-review-2026-12-25.json), [catalog](london-v44-integrated.json) and [gate](london-v44-gate.json) retain 29 ways on 15 already-counted streets, including Watling Street, Pilgrim Street and St Andrew's Hill. The previous build missed all 405 labels and blocked 46 checkpoints across those retained ways. Desktop and touch each matched all 405 source labels and WGS84 round trips with zero blocked probes. Watling Street passed 15.23 m of walking and 6.81 m of driving on each layout, with the expected street in the HUD. Four ways remain held, including a Russell Street fragment with a local HUD or clearance conflict. Widths are modeled where absent from the source. © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+**Kansas City.** One cached and 24 freshly requested public road-only tiles yielded 51 references, 46 exact source-to-decoder matches and five spelling or ordinal holds. The maximum offset among accepted references was 0.0315 m. Local movement and simulated WGS84 passed on Mettee Street in Lenexa (desktop) and Hillcrest Drive in Platte City (touch). The other 44 added samples establish decoder and road mesh agreement at the reference only. The [v44 evidence](kc-metro-v44/) lists source IDs, dates, tiles, offsets and statuses. Live-tile coverage is provider dependent. [Census TIGERweb](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer)
+
+**World Tour.** The bounded recheck carried forward 3,193 source ways in Cape Town, Dubai and Tokyo and reproduced positive overlap for all 439 currently counted street identities. Of those, 202, 115 and 75 respectively overlap the existing offline boxes and remain candidates for local geometry. Cape Town's [Sachs Street review](sources/cpt-v44-street-names-2026-12-25.json) retains the current OSM way and its shared node with Upper Bloem Street. Both roads have separately named municipal centerlines. The 15 Sachs samples were within 2.74 m of the municipal record. The older cached Upper Bloem line merged the two names. Lower Street remains held because the municipal query found Cullinan records and yielded no separate Lower record. Municipal linework stayed local for comparison. [City of Cape Town Transport Road Centreline](https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_6/FeatureServer/8)
+
+The local six-city replay matched 23,288 retained source label and GPS samples with zero blocked probes across desktop and touch. Each layout passed 70 bridge checkpoints, four bridge-approach HUD/GPS checks and ten I-70 route checkpoints with local driving. The baseline public build at `3689671` matched 12 served map modules and returned HTTP 200 on 24 read-only map and game routes. [Previous London bridge evidence](v18-london-footbridges.csv)
+
+Across the inventory, 3,416 identities lack bundled or sampled live geometry and 8,669 lack comparable gameplay samples. The count replays the 730-entry [KC ordinal crosswalk](v28-kc-ordinal-aliases.csv) and the v29/v30 disjoint metro additions. Street counts are deduplicated across scene memberships. Existing bridge approaches, I-70 and scene overlaps carry forward. Playable boundaries are unchanged. Fictional roadways and non-georeferenced scenes remain outside the geographic inventory. Whole-route connectivity, grade separation beyond the checked crossings, lanes and traffic direction remain open. The next eligibility checks are additional named roads inside the current playable boxes and separate-authority records for unresolved name conflicts.
+
+---
+
 # Blueback street inventory v43 • 2026-12-25 CST
 
 **9,581 distinct source-backed identities** remain in the playable inventory, **419 below 10,000**. This batch bundles source geometry for **50 existing London streets** and confirms source-to-live tile agreement for **54 existing Kansas City metro streets**. No new identity qualifies for the count this pass.

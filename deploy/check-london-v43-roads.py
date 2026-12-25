@@ -1,15 +1,16 @@
-"""Local offline source-way checkpoint regression for conservative London v43 roads."""
+"""Local offline source-way checkpoint regression for the London v43 and v44 road batches."""
 import json,math,os,runpy,subprocess,sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 SERVER=runpy.run_path(str(ROOT/'deploy/check-audio.py'))['SERVER']
-source=json.loads((ROOT/'docs/street-atlas/sources/london-v43-road-review-2026-12-25.json').read_text())
+batch='v44' if '--v44' in sys.argv else 'v43'
+source=json.loads((ROOT/f'docs/street-atlas/sources/london-{batch}-road-review-2026-12-25.json').read_text())
 baseline='--baseline' in sys.argv
 probe='--probe' in sys.argv
 ids={w['source_id'] for w in source['ways'] if not w['hold']}
 if not baseline and not probe:
- ids={w[0] for w in json.loads((ROOT/'docs/street-atlas/london-v43-integrated.json').read_text())['ways']}
+ ids={w[0] for w in json.loads((ROOT/f'docs/street-atlas/london-{batch}-integrated.json').read_text())['ways']}
 ways=[w for w in source['ways'] if w['source_id'] in ids]
 points=[]
 for w in ways:
@@ -42,6 +43,9 @@ def check(browser,origin,mobile):
   moved=page.evaluate("""([name,a,b])=>{const t=TruthAve,c=t.core,v=t.vehicles,m=t.atlas,A=m.latLonToMeters(a[1],a[0]),B=m.latLonToMeters(b[1],b[0]);const x=A.x+(B.x-A.x)*.25,z=A.z+(B.z-A.z)*.25,yaw=Math.atan2(B.x-A.x,B.z-A.z);c.dynamic=[];c.setPosition(x,z);c.yaw=yaw+Math.PI;for(let i=0;i<120;i++)c.step(1/60,{forward:1,right:0},null);const walked=Math.hypot(c.x-x,c.z-z),walkStreet=m.getPlayerLocationTelemetry(c.x,c.z).street;const car=v.add(x,z,yaw,0xff0000);v.enter(car);for(let i=0;i<120;i++)v.drive(1/60,{throttle:1,steer:0,handbrake:false},c.spatialIndex,[],Infinity);return {name,walked,walkStreet,driven:Math.hypot(car.x-x,car.z-z),driveStreet:m.getPlayerLocationTelemetry(car.x,car.z).street};}""",way)
   assert moved['walked']>1 and moved['driven']>1 and moved['name']==moved['walkStreet']==moved['driveStreet'],moved
   print('movement',json.dumps(moved),flush=True)
+  evidence_dir=os.getenv('BLUEBACK_STREET_SCREENSHOTS')
+  if evidence_dir:
+   page.screenshot(path=str(Path(evidence_dir)/f'london-{batch}-{"touch" if mobile else "desktop"}.jpg'),type='jpeg',quality=80)
   # Exercise the actual online filter using an in-memory payload. These test
   # ways are synthetic, never exported as GIS evidence. All network stays local.
   w=ways[0]

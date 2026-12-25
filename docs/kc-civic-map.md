@@ -1,6 +1,6 @@
 # Kansas City 3D civic map and travel tools
 
-The Dec 25, 2026 candidate includes 134 static resource destinations and 31 district map stops.
+The Dec 25, 2026 v19 candidate includes 136 static resource destinations and 32 district map stops.
 
 This batch adds a **City services & maps** dialog in the 3D game (or `/kc-3d?tab=civic`), a twelve-stop Third District map tour, and a direct Paraglider control. It preserves the existing city grid, GPS transform, street/terrain geometry, existing history tour and travel simulation. The external agency links are a public reference directory; Blueback is not an agency portal and neither reads account data nor submits requests. Locations are simulated game coordinates, not device geolocation.
 
@@ -232,3 +232,11 @@ The civic directory adds [MoDOT Improve I-70 Kansas City](https://www.modot.org/
 The district tour adds an approximate nearby map stop for Mary Williams-Neal Community Center. [Kansas City Parks](https://kcparks.org/places/williams-neal-community-center/) identifies it as the former Brush Creek Community Center. The mapped Cleveland Avenue vertex is 60.3 m from the OpenStreetMap public facility footprint bounds center. Both the playable tile and District 3 check accept the map stop. A Census range corroborates the vicinity, with spelling and directional differences retained in the source record. Entrance location and route traversal remain unverified. [Provenance, dates, geometry and terms](civic-map/sources/civic-reference-v18.json)
 
 The menu contains 134 publisher links and the District 3 tour contains 31 map stops. All 20 focused tests passed. Desktop and touch Chromium opened the district tour, selected the sourced stop coordinates, and reached the MoDOT resource from the local catalog.
+
+## Civic v19 • Dec 25, 2026 CST
+
+Two verified MARC destinations were added to the offline catalog: the [2025 regional mitigation plan](https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan) for five Missouri counties and the [2026 Greater Kansas City trails and bikeways map](https://marc.org/regional-trails-bikeways-map). Bounded browser-independent GETs returned HTTP 200 for both pages and the publisher's terms. The plan link is a preparedness reference. The map remains on the publisher's site, whose terms and service status apply.
+
+The 32nd District 3 stop is the [Blue Valley Recreation Center Park Football Field](https://kcparks.org/places/blue-valley-recreation-center-park-football-field/), distinct from the existing Blue Valley Park stop. The parks publisher lists 1801 White Avenue, and the city parks master plan confirms Council District 3. The Census public-address range returned TIGER line 91458948; its interpolated coordinate falls within the current district and tile polygons and 6.38 m from White Avenue's decoded road line. It is labeled an approximate map stop. Entrance placement, accessibility, hours and routing remain unverified. [Dates, URLs, terms and retained sources](civic-map/sources/civic-reference-v19.json)
+
+All 21 civic unit tests passed. Local desktop and 390 × 844 touch Chromium exercised the civic search, both official link targets, all tour labels, the new stop’s simulated coordinates, and radar success/failure fixtures. The first smoke intentionally bypassed travel for unchanged stops and had omitted the new stop from the real-travel list. The corrected fixture called the game’s actual map-stop travel on both layouts.

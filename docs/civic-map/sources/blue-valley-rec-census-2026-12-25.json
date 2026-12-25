@@ -1,0 +1,42 @@
+{
+  "result": {
+    "input": {
+      "address": {
+        "address": "1801 White Ave, Kansas City, MO 64126"
+      },
+      "benchmark": {
+        "isDefault": true,
+        "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+        "id": "4",
+        "benchmarkName": "Public_AR_Current"
+      }
+    },
+    "addressMatches": [
+      {
+        "tigerLine": {
+          "side": "L",
+          "tigerLineId": "91458948"
+        },
+        "coordinates": {
+          "x": -94.512598611126,
+          "y": 39.089675551543
+        },
+        "addressComponents": {
+          "zip": "64126",
+          "streetName": "WHITE",
+          "preType": "",
+          "city": "KANSAS CITY",
+          "preDirection": "",
+          "suffixDirection": "",
+          "fromAddress": "1701",
+          "state": "MO",
+          "suffixType": "AVE",
+          "toAddress": "1899",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        },
+        "matchedAddress": "1801 WHITE AVE, KANSAS CITY, MO, 64126"
+      }
+    ]
+  }
+}
