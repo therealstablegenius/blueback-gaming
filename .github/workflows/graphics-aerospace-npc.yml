@@ -1,0 +1,40 @@
+name: KC3D optional civil NPC aerospace
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/npc-aerospace-core.js'
+      - 'axiom0-casino/floor/kc-air-npcs.js'
+      - 'axiom0-casino/floor/kc-3d.js'
+      - 'axiom0-casino/floor/kc-3d.html'
+      - 'deploy/check-kc-air-npcs.mjs'
+      - '.github/workflows/graphics-aerospace-npc.yml'
+permissions:
+  contents: read
+concurrency:
+  group: graphics-air-npc-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  checks:
+    if: github.head_ref == 'graphics/aerospace-npc-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: lscpu
+      - run: npm run build:casino && npm run test:release && npm run test:saas
+      - run: node --test test-npc-aerospace.mjs test-aero.mjs test-kc-map.mjs
+      - run: node deploy/check-kc-air-npcs.mjs
+        env:
+          EVIDENCE_DIR: engine/axiom/visual-output/kc-air-npc
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kc-air-npc
+          path: engine/axiom/visual-output/kc-air-npc
+          if-no-files-found: ignore
