@@ -1,5 +1,5 @@
 /**
- * Live public feeds by place — links out to the official listening/viewing pages (opened in a new tab).
+ * Fixed regional public feeds. Missouri uses link-outs. London offers a gauge check on request.
  * Scanner audio stays on Broadcastify / LiveATC / PulsePoint: their terms don't allow re-streaming it inside
  * another app, so the games link to them instead of playing them. Traffic cameras: MoDOT's Traveler
  * Information Map (statewide), KC Scout (Kansas City), Gateway Guide (St. Louis).
@@ -57,7 +57,7 @@ export function stageText(sample, now, cached) {
   if (!usable(sample, now)) return 'Reading unavailable. You can still resume your run.';
   const time = new Date(sample.at).toISOString().slice(0, 16).replace('T', ' ');
   const label = now - sample.at >= delayed ? 'Delayed observation' : 'Observed';
-  return (cached ? 'Cached · ' : '') + label + ' ' + time + ' UTC · ' + sample.metres.toFixed(3) + ' m above local gauge datum';
+  return (cached ? 'Cached · ' : '') + label + ' ' + time + ' UTC · ' + sample.metres.toFixed(3) + ' m above local gauge datum.';
 }
 
 function londonPanel(el) {

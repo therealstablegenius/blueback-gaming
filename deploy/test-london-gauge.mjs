@@ -1,6 +1,9 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {kingstonStage, stageText, renderLive, regionForMile, LIVE} from '../axiom0-casino/floor/live-feeds.js';
+import {readFile} from 'node:fs/promises';
+// The floor package is CommonJS in Node, but browsers load this standalone file as an ES module.
+const source = await readFile(new URL('../axiom0-casino/floor/live-feeds.js', import.meta.url));
+const {kingstonStage, stageText, renderLive, regionForMile, LIVE} = await import('data:text/javascript;base64,'+source.toString('base64'));
 const measure = 'http://environment.data.gov.uk/flood-monitoring/id/measures/3400TH-level-stage-i-15_min-mASD';
 const row = {measure,dateTime:'2026-12-25T17:45:00Z',value:4.552};
 const t = Date.parse(row.dateTime);
