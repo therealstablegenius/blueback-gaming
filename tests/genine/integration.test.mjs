@@ -10,7 +10,8 @@ test('all selected centerlines are exact subsets of existing Blueback map files'
   assert.ok(lines[name].some(([sourceId,...v])=>sourceId===id&&JSON.stringify(Array.from({length:v.length/2},(_,i)=>[-94.564+v[i*2]/1e6,39.088+v[i*2+1]/1e6]))===JSON.stringify(coords)));
  }
  for(const road of SOURCE_ROADS.stl)assert.ok(localCityWays.stl.some(x=>JSON.stringify(x)===JSON.stringify(road)));
- assert.equal(SOURCE_ROADS.kc.length,15);assert.equal(SOURCE_ROADS.stl.length,15);
+ assert.equal(SOURCE_ROADS.kc.length,50);assert.equal(SOURCE_ROADS.stl.length,50);
+ for(const roads of Object.values(SOURCE_ROADS))assert.equal(new Set(roads.map(x=>x[1].trim().toUpperCase())).size,50);
 });
 test('short URL, chapter query, gallery and page security are additive',()=>{
  assert.equal(siteRedirect('/genine','?chapter=81'),'/genine/index.html?chapter=81');

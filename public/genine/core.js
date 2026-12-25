@@ -1,23 +1,29 @@
 import { getChapter, CHAPTERS } from './catalog.js';
-import { routeFor } from './routes.js';
+import { routeFor, routeOptions, isRouteKey } from './routes.js';
 export const LANES=[-3.2,0,3.2];
 export const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 export const SAVE_KEY='blueback.genine.v1';
 export function sanitizeSave(raw){
  const done=Array.isArray(raw?.done)?[...new Set(raw.done.filter(x=>Number.isInteger(x)&&getChapter(x)))].sort((a,b)=>a-b):[];
- return {done,last:getChapter(raw?.last)?.id??1,muted:raw?.muted===true};
+ const last=getChapter(raw?.last)?.id??1;
+ const routeDone=Array.isArray(raw?.routeDone)?[...new Set(raw.routeDone.filter(k=>typeof k==='string'&&isRouteKey(k)))].sort():[];
+ const lastRoute=Number.isInteger(raw?.lastRoute)&&routeOptions(getChapter(last)).some(r=>r.routeNumber===raw.lastRoute)?raw.lastRoute:1;
+ return {done,routeDone,last,lastRoute,muted:raw?.muted===true};
 }
-export function markComplete(save,id){ const s=sanitizeSave(save); if(getChapter(id)&&!s.done.includes(id))s.done.push(id);s.done.sort((a,b)=>a-b);s.last=id===81?81:id+1;return sanitizeSave(s); }
+export function markComplete(save,id,number=1){ const s=sanitizeSave(save),ch=getChapter(id);if(!ch)return s;const route=routeOptions(ch).find(r=>r.routeNumber===number);if(!route)return s;if(!s.done.includes(id))s.done.push(id);s.done.sort((a,b)=>a-b);if(!s.routeDone.includes(route.key))s.routeDone.push(route.key);s.last=id===81?81:id+1;s.lastRoute=1;return sanitizeSave(s); }
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
-export function makeRun(id){
+export function makeRun(id,number=1){
  const chapter=getChapter(id);if(!chapter)throw Error('Unknown chapter');
- const r=rng(id*18791),route=routeFor(chapter,410+chapter.chapter*31+chapter.series*16),length=route.length;
+ const route=routeFor(chapter,410+chapter.chapter*31+chapter.series*16,number),r=rng(id*18791+3419*(route.routeNumber-1)),length=route.length;
  const objects=[];
  for(let i=0;i<3;i++){const z=Math.round(length*(.19+i*.24));objects.push({id:'clue'+i,kind:'clue',z,lane:Math.floor(r()*3),name:chapter.clues[i],done:false});}
- for(let i=0;i<4+Math.floor(id/18);i++){
-   let z=68+i*(length-138)/(4+Math.floor(id/18));
-   if(objects.some(o=>Math.abs(o.z-z)<18))z+=24;
-   if(objects.some(o=>Math.abs(o.z-z)<13))continue;
+ // Use distance-aware placement, with enough separation to steer even on the shortest streets.
+ const count=Math.min(4+Math.floor(id/18),Math.max(2,Math.floor(length/60)));
+ for(let i=0;i<count;i++){
+   const preferred=length*(.10+.80*(i+.5)/count);
+   const positions=[preferred,preferred+22,preferred-22,preferred+44,preferred-44];
+   const z=positions.find(v=>v>18&&v<length-20&&!objects.some(o=>Math.abs(o.z-v)<18));
+   if(z===undefined)continue;
    objects.push({id:'hazard'+i,kind:'hazard',z,lane:Math.floor(r()*3),done:false});
  }
  objects.sort((a,b)=>a.z-b.z);

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { routeOptions, allRoutes, TOTAL_STREETS } from '../../public/genine/routes.js';
 import { SERIES, CHAPTERS, getChapter } from '../../public/genine/catalog.js';
 import { makeRun, start, pause, steer, step, choose, markComplete, sanitizeSave, nextId } from '../../public/genine/core.js';
 test('9 series x 9 distinct chapters with 3 evidence items each',()=>{
@@ -7,11 +8,12 @@ test('9 series x 9 distinct chapters with 3 evidence items each',()=>{
  for(const s of SERIES)assert.equal(s.chapters.length,9);
  for(const ch of CHAPTERS){assert.equal(ch.clues.length,3);assert.equal(getChapter(ch.id),ch);}
 });
-test('all 81 source routes are finite, mapped to KCMO or STL, clipped and playable',()=>{
- const cities=new Set(),streets=new Set();
- for(let id=1;id<=81;id++){
-  const run=makeRun(id);cities.add(run.route.city);streets.add(run.route.city+run.route.street);
-  assert.ok(run.route.sourceId);assert.ok(run.length>=250);assert.ok(run.route.start+run.length<=run.route.sourceLength);
+test('all 100 source routes are reachable, finite, mapped, clipped and playable; 81 unique main routes and 19 alternate roads',()=>{
+ const cities=new Set(),streets=new Set(),primary=new Set();
+ assert.equal(TOTAL_STREETS,100);assert.equal(allRoutes().length,100);assert.equal(allRoutes('kc').length,50);assert.equal(allRoutes('stl').length,50);
+ for(const r of allRoutes()){const id=r.chapterId;
+  const run=makeRun(id,r.routeNumber);cities.add(run.route.city);streets.add(run.route.key);if(r.routeNumber===1)primary.add(run.route.key);assert.equal(run.route.key,r.key);
+  assert.ok(run.route.sourceId);assert.ok(run.length>=180);assert.ok(run.route.start+run.length<=run.route.sourceLength);
   const p0=run.route.sample(0),p1=run.route.sample(run.length);
   for(let s=0;s<=run.length;s+=5){let p=run.route.sample(s);assert.ok(Number.isFinite(p.lat)&&Number.isFinite(p.lon)&&Number.isFinite(p.angle));assert.ok(p.lat>38&&p.lat<40&&p.lon>-95&&p.lon<-90);}
   assert.ok(Math.hypot(p1.x-p0.x,p1.z-p0.z)>50);
@@ -24,17 +26,27 @@ test('all 81 source routes are finite, mapped to KCMO or STL, clipped and playab
   }
   assert.equal(run.phase,'choice','chapter '+id);assert.equal(run.clues.length,3);assert.ok(choose(run,'remember'));assert.equal(run.phase,'complete');
  }
- assert.deepEqual([...cities].sort(),['kc','stl']);assert.ok(streets.size>=12);
+ assert.deepEqual([...cities].sort(),['kc','stl']);assert.equal(streets.size,100);assert.equal(primary.size,81);
+ assert.equal(CHAPTERS.filter(ch=>routeOptions(ch).length===2).length,19);
 });
 test('pause prevents movement and brake slows the run',()=>{
  const r=makeRun(1);start(r);for(let i=0;i<50;i++)step(r,.05);const p=r.z,speed=r.speed;pause(r);step(r,10);assert.equal(r.z,p);start(r);for(let i=0;i<15;i++)step(r,.05,{brake:true});assert.ok(r.speed<speed);
 });
 test('save validation, replay and final completion',()=>{
- assert.deepEqual(sanitizeSave({done:[1,1,81,92,0,'3'],last:100}),{done:[1,81],last:1,muted:false});
- const s=markComplete({done:[80],last:81},81);assert.deepEqual(s.done,[80,81]);assert.equal(nextId(81),null);assert.equal(s.last,81);
+ assert.deepEqual(sanitizeSave({done:[1,1,81,92,0,'3'],last:100}),{done:[1,81],routeDone:[],last:1,lastRoute:1,muted:false});
+ const s=markComplete({done:[80],last:81},81);assert.deepEqual(s.done,[80,81]);assert.equal(nextId(81),null);assert.equal(s.last,81);assert.equal(s.routeDone.length,1);
 });
 test('missed evidence blocks success, no choice outside actual completion',()=>{
  const r=makeRun(5);assert.equal(choose(r,'remember'),false);start(r);let ticks=0;
  while(r.phase==='drive'&&ticks++<9000){const o=r.objects.find(o=>!o.done);if(o&&o.z-r.z<40){let l=(o.lane+1)%3;steer(r,l-r.lane);}step(r,.075);}
  assert.equal(r.phase,'failed');
+});
+
+test('old chapter saves survive; street completion and the selected alternate persist independently',()=>{
+ const old=sanitizeSave({done:[1,3],last:1});assert.deepEqual(old.done,[1,3]);assert.deepEqual(old.routeDone,[]);
+ const r1=makeRun(1),r2=makeRun(1,2);assert.notEqual(r1.route.street,r2.route.street);
+ const a=markComplete(old,1,2);assert.deepEqual(a.done,[1,3]);assert.deepEqual(a.routeDone,[r2.route.key]);
+ const b=markComplete(a,1,1);assert.equal(b.routeDone.length,2);
+ assert.equal(sanitizeSave({last:1,lastRoute:2,routeDone:[r2.route.key,'unknown']}).lastRoute,2);
+ assert.equal(sanitizeSave({last:81,lastRoute:999}).lastRoute,1);
 });

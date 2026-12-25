@@ -1,25 +1,27 @@
 import { SERIES, CHAPTERS, getChapter, finalLine } from './catalog.js';
 import { makeRun, start, pause, steer, step, choose, nextId, sanitizeSave, markComplete, SAVE_KEY } from './core.js';
 import { createView } from './render.js';
+import { routeOptions, allRoutes, TOTAL_STREETS } from './routes.js';
 const $=id=>document.getElementById(id),show=(id,on)=>{$(id).hidden=!on},write=(id,v)=>{$(id).textContent=v};
 let save=sanitizeSave(null),run,view,prev=0,brake=false,sound=false,ctx=null,wasPlaying=false,storageOK=true;
 try{save=sanitizeSave(JSON.parse(localStorage.getItem(SAVE_KEY)));}catch{storageOK=false}
 function persist(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(save));}catch{storageOK=false}}
-const requested=new URLSearchParams(location.search).get('chapter');
+const params=new URLSearchParams(location.search),requested=params.get('chapter'),requestedRoute=params.get('route');
 function narrate(text){if(!sound||!window.speechSynthesis||!window.SpeechSynthesisUtterance)return;try{speechSynthesis.cancel();const line=new SpeechSynthesisUtterance(text);line.lang='en-US';line.rate=.89;line.pitch=.83;speechSynthesis.speak(line);}catch{}}
 function cue(kind){
  if(!sound)return;try{ctx??=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state!=='running')ctx.resume().catch(()=>{});const t=ctx.currentTime,o=ctx.createOscillator(),g=ctx.createGain();o.type=kind==='hit'?'sawtooth':'sine';o.frequency.setValueAtTime(kind==='hit'?145:310,t);o.frequency.exponentialRampToValueAtTime(kind==='hit'?34:89,t+.26);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.085,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.28);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+.3);}catch{}
 }
 function soundOn(on){sound=on;$('sound').setAttribute('aria-pressed',String(sound));write('sound',sound?'Sound on':'Sound off');if(sound){cue('clue');narrate(run.chapter.title+'. '+run.chapter.story);}else{window.speechSynthesis?.cancel();ctx?.suspend().catch(()=>{});}}
-function selectChapter(id){
- const ch=getChapter(id);if(!ch)return;run=makeRun(ch.id);view?.reset(run);save.last=ch.id;persist();show('library',false);
+function selectChapter(id,number=1){
+ const ch=getChapter(id);if(!ch)return;run=makeRun(ch.id,number);view?.reset(run);save.last=ch.id;save.lastRoute=run.route.routeNumber;persist();show('library',false);
  write('seriesTag',SERIES[ch.series-1].title.toUpperCase()+' · '+ch.era);write('chapterTitle',ch.title);write('premise',ch.story);write('routeLabel',run.route.cityName+' · '+run.route.street+' · fictional events on source-mapped roads');write('chapterCounter','SERIES '+ch.series+'/9 · CHAPTER '+ch.chapter+'/9 · '+ch.id+'/81');
+ const choices=routeOptions(ch);$('routeChoice').replaceChildren(...choices.map(r=>{const opt=document.createElement('option');opt.value=r.routeNumber;opt.textContent=r.street+(r.routeNumber>1?' · Alternate':' · Main route');return opt;}));$('routeChoice').value=String(run.route.routeNumber);
  sync();narrate(ch.title+'. '+ch.story);
 }
 function sync(){
  document.body.dataset.phase=run.phase;
  const driving=run.phase==='drive',paused=run.phase==='paused',ready=run.phase==='ready',choicePhase=run.phase==='choice',ended=['complete','failed'].includes(run.phase);
- show('intro',ready||paused);show('outcome',choicePhase||ended);show('choice',choicePhase);show('finish',ended);
+ show('intro',ready||paused);show('routeChoices',ready&&routeOptions(run.chapter).length>1);show('outcome',choicePhase||ended);show('choice',choicePhase);show('finish',ended);
  show('hud',driving);show('controls',driving);$('pause').disabled=!driving&&!paused;write('pause',paused?'Resume':'Pause');write('start',paused?'Resume':'Start chapter');
  if(ended||choicePhase)write('result',run.phase==='complete'?(run.chapter.id===81?run.notice+' The radio whispers: “'+finalLine+'”':run.notice):run.notice);
  $('next').hidden=run.phase!=='complete'||nextId(run.chapter.id)===null;
@@ -34,18 +36,29 @@ function archive(){
 }
 function closeLibrary(){show('library',false);show('story',true);sync();}
 function populate(){
- const series=SERIES[Number($('series').value)-1];
- write('completion',save.done.length+' of 81 completed'+(storageOK?' · saved on this device':' · session only'));
+ const scope=$('series').value,series=SERIES[Number(scope)-1];
+ write('completion',save.done.length+' of 81 chapters · '+save.routeDone.length+' of '+TOTAL_STREETS+' streets completed'+(storageOK?' · saved on this device':' · session only'));
+ const entries=series?series.chapters.flatMap(routeOptions):allRoutes(scope);
  const frag=document.createDocumentFragment();
- for(const ch of series.chapters){const b=document.createElement('button');b.className='chapterItem';const title=document.createElement('strong'),flag=document.createElement('span');title.textContent=String(ch.chapter).padStart(2,'0')+' · '+ch.title;flag.textContent=save.done.includes(ch.id)?'Completed':'Play';b.append(title,flag);b.addEventListener('click',()=>{show('story',true);selectChapter(ch.id);});frag.append(b);}
+ for(const r of entries){
+   const ch=getChapter(r.chapterId),b=document.createElement('button');b.className='chapterItem';
+   const entry=document.createElement('div'),title=document.createElement('strong'),road=document.createElement('span'),flag=document.createElement('span');
+   entry.className='entry';road.className='roadName';flag.className='flag';
+   title.textContent=String(ch.id).padStart(2,'0')+' · '+ch.title;
+   road.textContent=r.street+' · '+(r.city==='kc'?'KCMO':'STL')+(r.routeNumber>1?' · Alternate route':'');
+   flag.textContent=save.routeDone.includes(r.key)?'Driven':'Play';entry.append(title,road);b.append(entry,flag);
+   b.addEventListener('click',()=>{show('story',true);selectChapter(ch.id,r.routeNumber);});frag.append(b);
+ }
  $('chapterList').replaceChildren(frag);
 }
 for(const s of SERIES){const o=document.createElement('option');o.value=s.id;o.textContent=s.id+' · '+s.title;$('series').append(o);}
+for(const [city,label] of [['kc','Kansas City · all 50 streets'],['stl','St. Louis · all 50 streets']]){const o=document.createElement('option');o.value=city;o.textContent=label;$('series').append(o);}
 $('series').onchange=populate;
+$('routeChoice').onchange=()=>selectChapter(run.chapter.id,Number($('routeChoice').value));
 $('start').onclick=drive;$('select').onclick=archive;$('archive').onclick=archive;$('close').onclick=closeLibrary;
 $('pause').onclick=()=>run.phase==='drive'?halt():drive();
-$('sound').onclick=()=>soundOn(!sound);$('replay').onclick=()=>selectChapter(run.chapter.id);$('next').onclick=()=>{const id=nextId(run.chapter.id);if(id)selectChapter(id)};
-for(const id of ['remember','release'])$(id).onclick=()=>{if(!choose(run,id))return;save=markComplete(save,run.chapter.id);persist();sync();cue('clue');narrate(run.notice+(run.chapter.id===81?' '+finalLine:''));};
+$('sound').onclick=()=>soundOn(!sound);$('replay').onclick=()=>selectChapter(run.chapter.id,run.route.routeNumber);$('next').onclick=()=>{const id=nextId(run.chapter.id);if(id)selectChapter(id)};
+for(const id of ['remember','release'])$(id).onclick=()=>{if(!choose(run,id))return;save=markComplete(save,run.chapter.id,run.route.routeNumber);persist();sync();cue('clue');narrate(run.notice+(run.chapter.id===81?' '+finalLine:''));};
 $('left').onclick=()=>steer(run,-1);$('right').onclick=()=>steer(run,1);
 $('brake').onpointerdown=e=>{brake=true;e.currentTarget.setPointerCapture(e.pointerId);};
 $('brake').onpointerup=$('brake').onpointercancel=$('brake').onlostpointercapture=()=>{brake=false;};
@@ -75,6 +88,6 @@ function loop(t){
  }catch(e){console.error('Genine render',e);if(run.phase==='drive')halt();write('renderStatus','Graphics interrupted');return;}
  requestAnimationFrame(loop);
 }
-selectChapter(getChapter(requested)?.id??save.last);
+selectChapter(getChapter(requested)?.id??save.last,requestedRoute!==null?Number(requestedRoute):(requested!==null?1:save.lastRoute));
 $('start').disabled=true;
 createView($('view'),s=>write('renderStatus',s)).then(v=>{view=v;view.reset(run);$('start').disabled=false;requestAnimationFrame(loop);});
