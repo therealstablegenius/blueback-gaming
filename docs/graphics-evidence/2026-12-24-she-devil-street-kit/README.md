@@ -86,7 +86,7 @@ These are single runs and good to a point or two. No one part stood out. Taking 
 - Real keyboard and touch move and steer the player.
 - All six missions start; no page or shader errors in the picture, control or scripted runs.
 - Tests in `test-character-motion.mjs` cover placement, clear zones, random numbers and what the camera can see.
-- After merging main `aa1f5e8e`: `npm test` 358, `test:release` 200, `test:azure` 5, `test:saas` 5 and `test-character-motion.mjs` 31, all pass.
+- After merging main `a6cb5a3a`: `npm test` 365, `test:release` 200, `test:azure` 5, `test:saas` 5 and `test-character-motion.mjs` 31, all pass.
 - The live-games picture gate compares a June midday, so its two She Devil baselines show trees in leaf. Both were replaced with the gate's own new pictures after looking at them.
 
 ## The dark billboard
