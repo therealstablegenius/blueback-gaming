@@ -114,3 +114,44 @@ export class ProceduralParagliderAsset {
     this.wingGeometry.attributes.position.needsUpdate = true; this.wingGeometry.computeVertexNormals();
   }
 }
+
+/** Portable night-launch work lamp. Decorative, fixed to the selected launch field;
+ * no collision, moving camera light, changes to sky, or shadow pass. */
+export class LaunchWorkLight {
+  constructor(scene) {
+    this.group = new THREE.Group();
+    this.group.name = 'Sky Run portable launch work lamp';
+    const metal = new THREE.MeshStandardMaterial({ color: 0x586575, metalness: .55, roughness: .48 });
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(.34, .42, .10, 12), metal);
+    base.position.y = .05;
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(.045, .06, 2.55, 10), metal);
+    mast.position.y = 1.275;
+    const lensMaterial = new THREE.MeshStandardMaterial({ color: 0xffeed5, emissive: 0xffeed5, emissiveIntensity: 0, roughness: .42 });
+    const lens = new THREE.Mesh(new THREE.SphereGeometry(.13, 12, 8), lensMaterial);
+    lens.position.y = 2.65;
+    this.light = new THREE.PointLight(0xffeed5, 0, 22, 2);
+    this.light.position.y = 2.65;
+    this.light.castShadow = false;
+    this.lensMaterial = lensMaterial;
+    this.group.add(base, mast, lens, this.light);
+    this.group.visible = false;
+    this.placed = false;
+    scene.add(this.group);
+  }
+  place(from) {
+    // 4.8 m to the right and 3 m behind the original heading: clear of the initial running line.
+    const s = Math.sin(from.hdg), c = Math.cos(from.hdg);
+    this.group.position.x = from.x + 4.8*c - 3*s;
+    this.group.position.z = from.z + 4.8*s + 3*c;
+    this.placed = true;
+  }
+  update(daylight, phase, playerPosition, ground) {
+    const night = 1 - THREE.MathUtils.smoothstep(daylight, .08, .4);
+    const dx = playerPosition.x - this.group.position.x, dz = playerPosition.z - this.group.position.z;
+    const active = this.placed && (phase === 'fly' || phase === 'paused') && night > 0 && dx*dx + dz*dz < 40*40;
+    this.group.visible = active;
+    this.light.intensity = active ? 190*night : 0;
+    this.lensMaterial.emissiveIntensity = active ? 2*night : 0;
+    if (active) this.group.position.y = ground(this.group.position.x, this.group.position.z);
+  }
+}
