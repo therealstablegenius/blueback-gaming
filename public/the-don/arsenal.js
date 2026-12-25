@@ -122,6 +122,39 @@ export function readLoadout(storage) {
 export function writeLoadout(storage,loadout) {
   try{storage.setItem(STORE_KEY,JSON.stringify(Object.fromEntries(['don','ally'].map(role=>[role,validUtility(loadout?.[role])?loadout[role]:defaultUtility(role)]))));return true}catch{return false}
 }
+// The locker can be open in multiple tabs. Refresh only at briefing/equip
+// boundaries so the chosen utility cannot silently change between display
+// and launch. Keep at most one unsaved choice per role for this page session.
+export function createLoadoutSession(storage) {
+ const roles=['don','ally'],current=Object.fromEntries(roles.map(role=>[role,defaultUtility(role)]));
+ const pending=new Set();
+ let readable=false;
+ function refresh(){
+  let record;
+  try{
+   const raw=storage.getItem(STORE_KEY);
+   record=raw==null?{}:JSON.parse(raw);
+   if(!record||typeof record!=='object'||Array.isArray(record))throw Error('Invalid loadout record');
+  }catch{readable=false;return null;}
+  readable=true;
+  for(const role of roles)if(!pending.has(role))current[role]=validUtility(record[role])?record[role]:defaultUtility(role);
+  return record;
+ }
+ function equip(role,id){
+  if(!roles.includes(role)||!validUtility(id))return false;
+  current[role]=id;pending.add(role);
+  // Read the latest record before any write, retaining the other role's
+  // preference. A corrupt/denied read must not be replaced with defaults.
+  const record=refresh();
+  if(!record)return false;
+  try{
+   storage.setItem(STORE_KEY,JSON.stringify({...record,...current}));
+   pending.clear();return true;
+  }catch{return false;}
+ }
+ refresh();
+ return {refresh,equip,selection:mode=>current[mode==='don'?'don':'ally'],saved:()=>readable&&pending.size===0};
+}
 export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
   return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,...(item.effect==='supply'?{deliveries:[]}: {})};
@@ -262,4 +295,5 @@ export function utilityGuide(s) {
   }
   return '';
 }
+
 

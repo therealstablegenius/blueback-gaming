@@ -220,3 +220,76 @@ test('locker combines domain, preview readiness and search, resets all filters, 
   assert.ok(!description.textContent.includes('local saving is unavailable'));assert.equal(ui.selection('don'),'iris');
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+// Two separate briefing sessions sharing one local loadout key. The DOM double
+// executes the real dropdown and role/episode handlers; no layout claims.
+function locker(storage){
+ const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+ wrapper.append(select,description,catalogToggle,catalog,previewButton);
+ const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+ return {ui,select,description,equip(id){select.value=id;select.dispatchEvent(new Event('change'))}};
+}
+const LOADOUT_KEY='bb-the-don-loadout-v1';
+test('sequential edits from separate lockers preserve the opposite role and the visible mission choice',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  let record=JSON.stringify({don:'harbor',ally:'mender'}),writes=0;
+  const storage={getItem:key=>{assert.equal(key,LOADOUT_KEY);return record},setItem:(key,value)=>{assert.equal(key,LOADOUT_KEY);record=value;writes++}};
+  const a=locker(storage),b=locker(storage);
+  a.ui.setRole('don',9);b.ui.setRole('ally',5);
+  a.equip('glyph');b.equip('iris');
+  assert.deepEqual(JSON.parse(record),{don:'glyph',ally:'iris'});
+  // A launched run must keep the shown loadout until the next briefing.
+  b.equip('lifeline');a.equip('harbor');
+  assert.equal(b.ui.selection('ally'),b.select.value);
+  assert.equal(b.ui.selection('ally'),'lifeline');
+  assert.deepEqual(JSON.parse(record),{don:'harbor',ally:'lifeline'});
+  a.ui.setRole('ally',2);assert.equal(a.select.value,'lifeline');
+  b.equip('supply');
+  assert.equal(a.select.value,'lifeline');assert.equal(a.ui.selection('ally'),'lifeline');
+  assert.equal(JSON.parse(record).ally,'supply');
+  a.ui.setRole('ally',3);assert.equal(a.select.value,'supply');
+  b.ui.setRole('don',1);assert.equal(b.select.value,'harbor');
+  assert.equal(writes,5,'entering a briefing does not write preferences');
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+test('a blocked or malformed loadout read never replaces stored role choices; pending edits retry safely',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  let record=JSON.stringify({don:'whisper',ally:'lifeline'}),denied=true,writes=0;
+  const storage={getItem:()=>{if(denied)throw Error('denied read');return record},setItem:(_key,value)=>{writes++;record=value}};
+  const a=locker(storage);
+  a.ui.setRole('don',1);a.equip('glyph');
+  assert.equal(writes,0);assert.equal(a.ui.selection('don'),'glyph');
+  assert.match(a.description.textContent,/local saving is unavailable/);
+  denied=false;
+  a.ui.setRole('ally',9);assert.equal(a.select.value,'lifeline');
+  assert.match(a.description.textContent,/local saving is unavailable/);
+  a.equip('iris');
+  assert.deepEqual(JSON.parse(record),{don:'glyph',ally:'iris'});
+  assert.equal(writes,1);assert.doesNotMatch(a.description.textContent,/local saving is unavailable/);
+  record='broken json';
+  a.ui.setRole('don',3);a.equip('echo');
+  assert.equal(record,'broken json');assert.equal(writes,1);assert.equal(a.ui.selection('don'),'echo');
+  assert.match(a.description.textContent,/local saving is unavailable/);
+  // A repaired record is read before the next explicit equip. Unchanged
+  // role data is retained even when the other role had a pending choice.
+  record=JSON.stringify({don:'harbor',ally:'supply'});
+  a.equip('glyph');assert.deepEqual(JSON.parse(record),{don:'glyph',ally:'supply'});
+  assert.equal(writes,2);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+test('a failed write retains session changes without clobbering an externally updated untouched role',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  let record=JSON.stringify({don:'harbor',ally:'mender'}),fail=true;
+  const storage={getItem:()=>record,setItem:(_key,value)=>{if(fail)throw Error('quota');record=value}};
+  const a=locker(storage);a.ui.setRole('don',1);a.equip('glyph');
+  record=JSON.stringify({don:'harbor',ally:'glimpse'});fail=false;
+  a.ui.setRole('ally',2);assert.equal(a.select.value,'glimpse');
+  a.ui.setRole('don',3);assert.equal(a.select.value,'glyph');assert.match(a.description.textContent,/local saving is unavailable/);
+  a.equip('echo');
+  assert.deepEqual(JSON.parse(record),{don:'echo',ally:'glimpse'});
+  assert.doesNotMatch(a.description.textContent,/local saving is unavailable/);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
