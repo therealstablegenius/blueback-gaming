@@ -27,6 +27,36 @@ test('nine real places, each with the squares of city around its start', () => {
   for (const [n, p] of G.PLACES.entries()) { assert.ok(p.lat > 39 && p.lat < 39.2 && p.lon > -94.65 && p.lon < -94.4, p.name); assert.ok(Math.abs(Math.hypot(...p.dir) - 1) < 0.001); const t = JSON.parse(readFileSync(`${F}keeper-map/${n + 1}.json`)), c = Math.floor((p.lon + 94.784) / 0.005), r = Math.floor((p.lat - 38.82) / 0.004); assert.equal(t.length, 9); for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) assert.ok(t.some((q) => q.c === c + a && q.r === r + b), `${p.name}: ${c + a}/${r + b}`); assert.ok(t.some((q) => q.s.some((s) => s[0] === p.street)), p.street);
     const f = G.fix(n, 0), g = G.fix(n, 3100), m = Math.hypot((g.lat - f.lat) * 111130, (g.lon - f.lon) * 111320 * Math.cos(p.lat * Math.PI / 180)); assert.ok(Math.abs(f.lat - p.lat) < 1e-6 && Math.abs(m - 100) < 1, `${p.name}: ${m}`); assert.equal(G.from(p.lat, p.lon)[0].n, n); }
 });
+test('Crossroads changes from west to east 19th at Main Street in either direction', () => {
+  const stage = 5;
+  const [mainLon, mainLat] = [-94.583637, 39.090420];
+  const [eastLon, eastLat] = [-94.582548, 39.090380];
+  const [westLon, westLat] = [-94.584789, 39.090414];
+  const geo = G.geoOf(stage);
+  const main = geo.toMeters(mainLat, mainLon);
+  const east = geo.toMeters(eastLat, eastLon);
+  const west = geo.toMeters(westLat, westLon);
+  const headingEast = G.PLACES[stage].dir[0];
+  const crossing = main.x / headingEast * G.PX;
+
+  for (const [delta, expected] of [[-1, 'W 19th St'], [1, 'E 19th St'], [-1, 'W 19th St']]) {
+    assert.equal(G.streetAt(stage, G.fix(stage, crossing + delta * G.PX).lon), expected);
+  }
+  for (let series = 0; series < 9; series++) {
+    const run = new C.Run(series, stage);
+    const end = run.L.len - 5;
+    for (let pixels = run.p.x; pixels <= end; pixels = pixels === end ? end + 1 : Math.min(end, pixels + G.PX)) {
+      const { lat, lon } = G.fix(stage, pixels);
+      const point = geo.toMeters(lat, lon);
+      const expected = lon < mainLon ? 'W 19th St' : 'E 19th St';
+      const tip = lon < mainLon ? west : east;
+      const onSourceZ = main.z + (point.x - main.x) * (tip.z - main.z) / (tip.x - main.x);
+      assert.equal(G.streetAt(stage, lon), expected);
+      assert.ok(Math.abs(point.z - onSourceZ) < 1, `series ${series + 1}, ${pixels} px`);
+    }
+  }
+  assert.equal(G.streetAt(2, mainLon), 'Troost Ave');
+});
 test('the page ships with everything it asks for', () => {
   const build = readFileSync('deploy/build-casino.mjs', 'utf8'), html = readFileSync(F + 'keeper.html', 'utf8'); for (const f of ['keeper.html', 'keeper.css', 'keeper.js', 'keeper-core.js', 'keeper-levels.js', 'keeper-book.js', 'keeper-places.js', 'keeper-gps.js', 'keeper-view.js', 'keeper-art.js', 'keeper-sound.js', 'keeper-city.json', 'keeper-floor.mp4', 'keeper-floor.jpg', 'keeper-share.jpg']) { assert.ok(existsSync(F + f), f); assert.ok(build.includes(`'${f}'`), 'build: ' + f); }
   assert.ok(build.includes('keeper-map')); assert.doesNotMatch(html, /<style| style=|<script(?! type="module" src=)/); assert.ok(html.indexOf('id="warn"') < html.indexOf('id="reel"'), 'the warning comes before the film');

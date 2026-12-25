@@ -76,6 +76,7 @@ export const RESOURCES = Object.freeze([
   ["City / regional", "Jackson County assessment mapping", "County assessment map information; not legal property boundaries; no parcel data imported", "https://www.jacksongov.org/Government/Departments/Assessment/Assessment-Mapping"],
   ["Missouri", "Missouri community mental health centers", "State directory of community mental health providers by county", "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers"],
   ['Missouri','MoDOT traveler map','Road conditions, closures, traffic and work zones','https://traveler.modot.org/mapv3/'],
+  ["Missouri","Improve I-70 Kansas City","MoDOT project information for the corridor between The Paseo and U.S. 40 / 31st Street","https://www.modot.org/projects/improvei70kc"],
   ['Missouri','State highway maps','Official state and regional transportation maps','https://www.modot.org/maps'],
   ['Missouri','State parks','Find Missouri parks and historic sites','https://mostateparks.com/page/find-your-park'],
   ['Missouri','Social Services','Food, cash, utility, child and health assistance','https://dss.mo.gov/'],
