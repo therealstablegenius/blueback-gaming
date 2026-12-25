@@ -47,7 +47,7 @@ function nightRule(dt) {
 const wolf = async (f) => { const load = (x) => import('data:text/javascript;base64,' + Buffer.from(read(x)).toString('base64')), m = await load(f), t = await load('werewolf-tour.js'); return m.lines(t.nightCity((d) => ({...d, transit: [{lane: 0}, {lane: 0}]}), () => null, m).story.scripts).map((text) => [text, f]); };
 const WOLF_NIGHTS = [];
 /** Everything the narrator can say: name`, 'narrator');
-  o.voices = swap(v, "\n  return all;\n}\n/** How it's written", "\n  for (const [text, f] of WOLF_NIGHTS.flat()) put(text, 'HOWARD', f);\n  return all;\n}\n/** How it's written", 'said()');
+  o.voices = swap(v, "return all;\n}\n/** How it's written", "for (const [text, f] of WOLF_NIGHTS.flat()) put(text, 'HOWARD', f);\n  return all;\n}\n/** How it's written", 'said()');
   return o;
 }
 /** The live sources, with this night in them. */
