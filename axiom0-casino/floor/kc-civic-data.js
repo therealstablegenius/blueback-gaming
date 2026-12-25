@@ -1,6 +1,7 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
 export const CHECKED = '2026-12-24';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "KC Water quality reports", "Annual drinking-water reports and monitoring summaries", "https://www.kcwater.us/about-us/reports/"],
   ["City / regional", "MARC Emergency Preparedness", "Regional household preparedness resources and emergency planning information", "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"],
   ["City / regional", "MARC Regional Hazard Mitigation Plan", "Regional hazard planning for five Missouri counties; use current alerts for emergencies", "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan"],
   ["City / regional", "MARC 2026 Regional Trails and Bikeways Map", "Greater Kansas City trail and bikeway map and publisher download options", "https://marc.org/regional-trails-bikeways-map"],

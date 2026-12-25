@@ -1,6 +1,6 @@
 # Kansas City 3D civic map and travel tools
 
-The Dec 25, 2026 v20 includes 137 static resource destinations and 33 district map stops.
+The Dec 25, 2026 v21 includes 138 static resource destinations and 34 district map stops.
 
 This batch adds a **City services & maps** dialog in the 3D game (or `/kc-3d?tab=civic`), a twelve-stop Third District map tour, and a direct Paraglider control. It preserves the existing city grid, GPS transform, street/terrain geometry, existing history tour and travel simulation. The external agency links are a public reference directory; Blueback is not an agency portal and neither reads account data nor submits requests. Locations are simulated game coordinates, not device geolocation.
 
@@ -248,3 +248,9 @@ Added [MARC Emergency Preparedness](https://marc.org/safety-security/emergency-s
 [Maple Park](https://kcparks.org/places/maple-park/) is now the 33rd District 3 stop. The official Parks listing and master plan place it in District 3. The Census address-range match has a different ZIP from the official Parks listing, so the stop uses the corroborated vicinity. The point falls within the existing playable grid and district polygon, 6.38 m from decoded East Missouri Avenue and about 10.2 m from the mapped park edge. It is labeled an approximate nearby map stop. Entrance, accessibility, hours and drivable route remain unverified. [Sources, dates and terms](civic-map/sources/civic-reference-v20.json)
 
 All 22 civic unit tests passed. Desktop and 390 × 844 touch Chromium opened the bundled civic menu, found the new publisher link, traversed all 33 tour labels and exercised the game’s own map-stop travel and simulated GPS for Maple Park. The browser checks used local radar fixtures.
+
+## Civic v21 • Dec 25, 2026 CST
+
+KC Water’s public reports page adds one destination to the local directory. Checked the page and terms by bounded GET. The directory links to the agency’s annual water-quality reports. Reports and live data remain on the publisher’s site. [KC Water reports](https://www.kcwater.us/about-us/reports/) · [Publisher terms](https://www.kcwater.us/terms-and-conditions/)
+
+Concourse Park is the 34th District 3 map stop. KC Parks lists 200 Benton Boulevard in Council District 3. The Census address-range match returns a different ZIP. Its coordinate is in the current in-game Council District 3 polygon and 6.38 m from the decoded Benton Boulevard centerline. The historical municipal parks layer puts the coordinate 6.31 m from the park edge and carries a different district code. The point uses the corroborated vicinity and the current Council boundary. Entrance placement, accessibility and road traversal remain unverified. [KC Parks](https://kcparks.org/places/the-concourse/) · [Source IDs, dates, terms and placement](civic-map/sources/civic-reference-v21.json)

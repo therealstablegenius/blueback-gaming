@@ -1,3 +1,31 @@
+# Blueback street inventory v46 • 2026-12-25 CST
+
+**9,581 distinct source-backed streets, 419 short of 10,000.** This batch adds offline centerlines to 40 existing identities and records 48 more Kansas City live-tile matches. Nine previously bundled London identities gained additional segments. The distinct count is unchanged.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry | Local gameplay samples |
+|---|---:|---:|---:|---:|
+| London | 976 | 503 | 503 | 503 |
+| Kansas City metro (KC3D / Truth Ave exterior) | 7,672 | 89 | 5,453 | 113 |
+| St. Louis | 168 | 111 | 111 | 111 |
+| Columbia | 149 | 129 | 129 | 129 |
+| Jefferson City | 115 | 93 | 93 | 93 |
+| I-70 Across Missouri | 1 | 1 | 1 | 1 |
+| Anchorage | 61 | 2 | 2 | 2 |
+| Cape Town | 224 | 23 | 23 | 23 |
+| Dubai | 132 | 0 | 0 | 0 |
+| Tokyo | 83 | 0 | 0 | 0 |
+| **Total** | **9,581** | **951** | **6,315** | **975** |
+
+**London.** Inside the existing offline rectangle, 76 OSM surface ways cover 28 existing names. The batch includes parts of Upper Thames Street, Victoria Embankment and the Waterloo Bridge approaches. The previous build gave the expected label at 33 of 1,110 checkpoints and blocked 118. Desktop and touch each matched all 1,110 labels and WGS84 round trips with zero blocked probes. Both resolved the Old Palace Yard and St. Margaret Street cross-street labels and walked 15.23 m and drove 6.80 m on Victoria Embankment. Eleven ways were held for access, direction or structural review, including four Blackfriars Underpass ways and two time-restricted ways on Poultry and Gracechurch Street. The London and Cape Town live import now also skips conditional vehicle access and direction tags. A bounded TfL red-route extract returned 845 features. Across 12 shared names, 358 of 495 sampled OSM positions were within 12 m of a like-named TfL centerline. Marshalsea Road and Minories had no nearby like-named TfL match. Waterloo Road and Victoria Embankment have partial agreement. The independent comparison leaves the remaining legs open. Three TfL slip-road links add no distinct street. [Source review](sources/london-v46-road-review-2026-12-25.json) · [Offline catalog](london-v46-integrated.json) · [Game checks](london-v46-gate.json) · [TfL comparison and reference IDs](sources/london-v46-tfl-comparison-2026-12-25.json)
+
+**Cape Town.** Twenty-seven OSM ways cover 21 names inside the existing offline rectangle. The previous build gave none of the 915 expected labels and blocked 300 checkpoints. Desktop and touch each matched all 915 labels and WGS84 round trips with zero blocked probes. Both layouts resolved the Pentz Street and Upper Leeuwen Street intersection and walked 15.23 m and drove 6.80 m on Lion Street. Four uncertain-width ways were held. This batch uses OSM geometry and does not extend the separate municipal comparison previously performed at Sachs Street. [Source review](sources/cpt-v46-road-review-2026-12-25.json) · [Offline catalog](cpt-v46-integrated.json) · [Game checks](cpt-v46-gate.json)
+
+**Kansas City.** Twenty-four bounded road-only tile requests yielded 48 exact name and centerline matches across seven municipal or county areas. The largest independent horizontal offset was 0.0259 m. Verde Drive in Kansas City, Kansas and Clear Creek Drive in Parkville also passed disposable desktop and touch walking and driving fixtures respectively. The remaining 46 matches are decoder checks. [Tile evidence and source IDs](kc-metro-v46/) · [Census TIGERweb](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer)
+
+The atlas still has 3,266 identities without bundled or sampled geometry and 8,606 without comparable local gameplay checks. Gameplay counts describe checks along retained segments. Surveyed widths, lane placement, grade and full connectivity beyond the checked segments remain open. Approximate arterials are still labeled as such. The two offline boundaries stayed the same. Fictional roads and non-georeferenced interiors are outside the inventory. Existing CSVs, alias evidence and overlap records remain the source of the distinct count. Reconcile the batch with `python tools/street-atlas/check-atlas-v46.py`. Geometry attribution: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright). Comparison data: Transport for London, [OGL v3](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+---
+
 # Blueback street inventory v45 • 2026-12-25 CST
 
 **9,581 distinct source-backed streets**, **419 short of 10,000**. No new identities were counted. One Olathe spelling alias was removed from the distinct count, with both source records preserved. London and Cape Town add offline geometry on 18 existing identities.
