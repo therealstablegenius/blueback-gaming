@@ -1,3 +1,35 @@
+# Blueback street inventory v38 • 2026-12-24
+
+**9,581 distinct source-backed normalized identities** (zero newly identified); **419 remain** to 10,000. This pass adds geometry evidence for **231 existing identities**: 20 newly bundled London centerlines and 211 Kansas City metro source-to-game tile checkpoints. **5,726** have bundled or sampled live source geometry; **3,855** are identification-only. **759** have bundled geometry. Local gameplay sample counts are distinct street identities, not road segments or points. No playable boundary, prior identity or fictional-road count changed.
+
+| Playable area | Identified | Bundled geometry | Bundled or sampled live geometry |
+|---|---:|---:|---:|
+| London |976|334|334|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|5,056|
+| St. Louis |168|111|111|
+| Columbia |149|129|129|
+| Jefferson City |115|93|93|
+| I-70 Across Missouri |1|1|1|
+| Anchorage |61|2|2|
+| Cape Town |223|0|0|
+| Dubai |132|0|0|
+| Tokyo |83|0|0|
+| **Total** |**9,581**|**759**|**5,726**|
+
+London first: four bounded official OSM read-only multi-fetch requests retrieved 50 previously identified named ways and 281 nodes. The [source review](sources/london-v38-road-review-2026-12-24.json) retains source IDs, source edit dates, clipped overlap and exact source vertices. Of 22 initially eligible surface-way candidates, All Hallows Lane and Catherine Street each exposed one blocked checkpoint and remain on hold; 28 other ways were held for class, access, level, direction or boundary review. The [20 accepted roads and checkpoint evidence](london-v38-integrated.json) reproduced 0/535 exact telemetry street names and 135 blocked probes before integration, then passed 535/535 on **each** desktop and touch viewport with zero sampled obstructions and WGS84 round-trip errors below 1e-9 degrees. Brunswick Court moved 15.23 m walking and 6.80 m driving with the expected street name in both layouts. Existing bridges passed 70/70 source checkpoints and 4/4 approach HUD/GPS junctions per layout, zero collisions; Golden Jubilee and Millennium bridge movement passed. The prior seven v37 streets passed 115/115 checkpoint samples in both layouts. Width 9m is a game approximation except Chicheley Street (source width tag 7.5m); actual lanes, direction/level and full streets remain unverified. Source attribution: © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+[KC metro v38 crosswalk, road-only tiles and manifest](kc-metro-v38/) retain 211 existing identities with exact named nearest-centerline matches across 72 fresh public fixed-grid tiles (216 attempted); max independent reference offset 0.0421 m, actual decoder offset 0.0423 m. The five ordinal name differences are held, not counted as new identities or accepted geometry. The KC runtime already served these lines; this is new evidence, not additional bundled gameplay geometry. Source: US Census [TIGERweb transportation service](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer), public-domain US government data, [terms](https://www.census.gov/about/policies/quality/copyright.html). Only public named road geometry retained; no private address or physical player positions. Offsets compare references to decoded source, not field-survey accuracy.
+
+At pass start the public build was 67b00a4e67342cd25ac698813f50ac3e199f094e, health DEMO_ONLY, all 12 map/civic source modules identical to this base and all 18 readonly map route GETs returned HTTP 200. Cached Anchorage and Cape Town/Dubai/Tokyo identity inventories reproduced (61, 223, 132, 83). Prior KC evidence validators v33–v37 passed. No new confirmed playable geographic bounds or distinct identities. The earlier bulk county, overseas, I-70 and London inventories remain intact; fictional roads, interiors, marine and non-georeferenced game areas remain excluded. New distinct identities need new source-backed overlap or separately approved boundaries. No padding.
+
+**773** identities retain local gameplay sample coverage; **8,808** lack equivalent local sampling. Lloyd Street (Kansas City, KS) desktop walked 1.62 m / drove 1.66 m; Coachlight Circle (Smithville, MO) touch viewport keyboard fixture walked 1.56 m / drove 1.57 m with expected street labels, centered source reference and changing in-game WGS84. These are isolated road-only flat-terrain fixtures, not continuous road, off-network offline tile or physical-device validation.
+
+Sequential local gates passed: 324 root tests plus 22 mocked Peer Pay checks, 174 release checks, five SaaS checks, full casino build, browser audio signal gate, 51 nested casino checks and isolated sandbox demo (tamper refused). No real payments, player data or odds changes. Current main subsequently advanced independently through FX hash-chain and external kiosk/hardware changes; Azure release for 4b00165b8d591e70efba998ed1e6fd7f093ba457 was still in progress. This candidate is retained on an isolated tested branch rather than releasing unrelated concurrent payment work. Reconcile onto latest main and retest during a clear release window.
+
+Reproduce: tools/street-atlas/check-kc-metro-v38.py and .mjs, deploy/check-london-v38-roads.py, deploy/check-london-v18-footbridges.py and deploy/test-kc-metro-v38.py. Source review helper build-london-v38-review.py uses the cached road-only multifech responses; extract-kc-metro-v38.py performs at most 72 fresh three-concurrent tile network reads.
+
+---
+
 # Blueback street inventory v37 • 2026-12-24
 
 **9,581 distinct source-backed normalized identities** (zero new); **419 remain** to 10,000. This pass adds verified geometry for **218 existing identities** (211 KC metro source-tile references and seven London source centerlines). Combined with preserved v33–v36 candidate evidence, this is 932 more geometry-evidenced identities than published v32. **5,495** have bundled or sampled live source geometry; **4,086** are identification-only. **739** have bundled geometry; **751** retain local gameplay sample coverage and **8,830** lack equivalent samples. No playable boundary, prior identity or fictional-road count changed.
