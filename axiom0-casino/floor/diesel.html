@@ -25,6 +25,15 @@
     <label>Your turns: <select id="sd-drive"><option value="drive">I drive every load</option><option value="auto">Dispatch drives (board game pace)</option></select></label>
     <label>Docking: <select id="sd-dock"><option value="me">I back it in</option><option value="yard">Yard dog can help (Y)</option></select></label>
   </div>
+  <details class="sd-garage" id="sd-garage">
+    <summary>Cab customization &amp; controller</summary>
+    <div class="sd-opts">
+      <label>Interior finish <select id="sd-cab-trim"><option value="slate">Slate (original)</option><option value="saddle">Saddle brown</option><option value="graphite">Graphite</option></select></label>
+      <label>Seat view <select id="sd-seat-view"><option value="standard">Standard</option><option value="raised">Raised</option><option value="close">Closer</option></select></label>
+      <label class="sd-pad-label"><input id="sd-gamepad" type="checkbox"> Enable standard gamepad</label>
+    </div>
+    <p class="sd-fine">Human drivers use the selected interior and seat view. Standard gamepad: left stick steers, RT/R2 accelerates, LT/L2 brakes, Y/△ cycles the camera. Release all controls after connecting. Keyboard and touch still work.</p>
+  </details>
   <button type="button" id="sd-start" class="sd-btn gold">START YO DIESEL ▸</button>
   <p class="sd-fine"><span id="sd-record"></span> Everyone plays on this device: pass it between human drivers or fill seats with AI drivers. Your deliveries and wins earn play credits. They have no cash value. <a href="/casino-floor/">Hallway</a> · <a href="/manual#diesel">Manual</a> · <a href="/privacy/start-yo-diesel">Privacy</a></p>
 </div>
