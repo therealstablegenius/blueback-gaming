@@ -9,6 +9,7 @@ import { Wheels } from './ales-core.js';
 import { sedan, horse, helicopter } from './ales-models.js';
 import { BOOK, ACTS } from './crossroads-book.js';
 import * as C from './crossroads-core.js';
+import { KCLife, todayAir } from './misfits-world.js';
 
 /* ---------------- the voice: every card and every narrated line is spoken (narrator.js plays the recordings it has) ---------------- */
 const VOICE = { NARRATOR: [0.9, 0.88], MALCOLM: [0.95, 0.86], IMANI: [1.02, 1.08], GABRIEL: [0.92, 0.8], HOWARD: [0.9, 0.78], 'THE UNREMEMBERED': [0.7, 0.55], 'UNKNOWN VOICE': [0.78, 0.6], CALLER: [0.85, 0.7] };
@@ -24,13 +25,15 @@ const line = async (w, text) => { who = w; await talk([[w === 'NARRATOR' ? '' : 
 const geo = makeGeodesic(), night = { value: 1 }, colliders = [];
 const city = new LiveCity(scene, geo, { materials: kcMaterials(night), ring: LOW ? 1 : 2, shadows: false, detail: !LOW,
   onTile: (t) => { for (const c of t.colliders) { c.live = t; colliders.push(c); } }, offTile: (t) => { for (let i = colliders.length - 1; i >= 0; i--) if (colliders[i].live === t) colliders.splice(i, 1); } });
-let outside = false, focus = null; city.group.visible = false;
+let outside = false, focus = null, quietStreet = false; city.group.visible = false;
+const life = new KCLife(scene, city, W.camera, { low: LOW, night }); // today's Kansas City around the story: corners, people, traffic, shops, billboards
+let today = null; todayAir().then((t) => { today = t; if (t) $('today').textContent = t.line; });
 const solid = (x, z) => { if (!outside) return false; for (const c of colliders) if ((c.maxY ?? 9) > 1 && x > c.minX - 0.35 && x < c.maxX + 0.35 && z > c.minZ - 0.35 && z < c.maxZ + 0.35) return true; return false; };
-always(() => { if (outside) city.update(focus ? focus.x : eye.x, focus ? focus.z : eye.z); });
+always((dt) => { if (!outside) return; const x = focus ? focus.x : eye.x, z = focus ? focus.z : eye.z; city.update(x, z); life.update(dt, x, z); });
 const toM = (p) => geo.toMeters(p.lat, p.lon);
 /** Go outside at a real place: the middle of its nearest real street. If the atlas can't load, the street is drawn plain and the story goes on. */
-async function arrive(p, { yawTo } = {}) {
-  outside = true; city.group.visible = true; ground.visible = true; let s;
+async function arrive(p, { yawTo, quiet = false } = {}) {
+  outside = true; city.group.visible = true; ground.visible = true; life.show(true, { quiet }); let s;
   try { s = await Promise.race([city.arrive(p.lat, p.lon), new Promise((_, no) => setTimeout(() => no(Error('slow')), 9000))]); } catch { const m = toM(p); s = { x: m.x, z: m.z, yaw: 0, along: 0 }; say('The street atlas didn\u2019t load here, so the street is drawn plain. The story goes on.', 6); }
   stand(s.x, s.z, yawTo ?? s.along ?? 0); const t0 = g.t; await until(() => city.live.size > 0 || g.t - t0 > 6); unplain(); if (!city.live.size) plainStreet(s.x, s.z, yawTo ?? s.along ?? 0); $('veil').classList.remove('on'); return s;
 }
@@ -42,7 +45,7 @@ function plainStreet(x, z, yaw) {
   for (let i = -14; i <= 14; i += 5) { const l = new THREE.PointLight(0xffd8a0, 4, 18); l.position.set(7, 5, i * 11); plain.add(l); }
   scene.add(plain);
 }
-const inside = () => { outside = false; city.group.visible = false; focus = null; unplain(); $('veil').classList.remove('on'); };
+const inside = () => { outside = false; city.group.visible = false; life.show(false); focus = null; unplain(); $('veil').classList.remove('on'); };
 
 /* ---------------- people ---------------- */
 const LOOKS = {
@@ -140,7 +143,7 @@ async function act1(A) {
 function photo(year, body, w = 0.8, h = 1.0, turned = false) { const c = document.createElement('canvas'); c.width = 160; c.height = 200; const k = c.getContext('2d'); k.fillStyle = '#d8ccb0'; k.fillRect(0, 0, 160, 200); k.fillStyle = '#6a5a44'; k.fillRect(10, 10, 140, 160); if (body) { k.fillStyle = '#2a2018'; k.beginPath(); k.ellipse(80, 75, 20, 25, 0, 0, 7); k.fill(); k.fillRect(52, 100, 56, 70); if (turned) { k.fillStyle = '#fff'; k.fillRect(70, 70, 6, 4); k.fillRect(84, 70, 6, 4); } else { k.fillStyle = '#d8ccb0'; k.fillRect(66, 70, 4, 3); } k.fillStyle = '#c8b8a0'; k.fillRect(88, 58, 10, 2); } k.fillStyle = '#2a2018'; k.font = '700 18px Georgia'; k.fillText(year, 56, 192); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.6 })); return m; }
 async function act2(A) {
   const P = split(A); inside(); weather({ ...NIGHT, amb: 0.5, moon: 0.2, fog: 0x050507, thick: 0.05 });
-  const L = 34, Wd = 7, G = room(Wd, L, 3.4, 0x3a3634, 0x2a2420); G.position.z = 0; const lamp = new THREE.PointLight(0xffe0b0, 3, 20, 1.5); lamp.position.set(0, 3, L / 2 - 3); G.add(lamp);
+  const L = 34, Wd = 7, G = room(Wd, L, 3.4, 0x3a3634, 0x2a2420); G.position.z = 0; const lamp = new THREE.PointLight(0xffe0b0, 6, 22, 1.3); lamp.position.set(0, 3, L / 2 - 3); G.add(lamp); G.add(new THREE.AmbientLight(0x2a2a34, 0.35));
   const photos = []; for (let i = 0; i < 44; i++) { const side = i % 2 ? 1 : -1, z = -L / 2 + 2 + Math.floor(i / 2) * 1.4, y = 1.2 + (i % 3) * 0.6; const p = photo(String(1920 + ((i * 7) % 60)), i % 4 !== 0); p.position.set(side * (Wd / 2 - 0.12), y, z); p.rotation.y = -side * Math.PI / 2; G.add(p); photos.push(p); }
   const key = photo('1956', true, 1.0, 1.3); key.position.set(0, 1.7, L / 2 - 0.12 - 9); const keyWall = box(2.4, 3, 0.2, std(0x3a3634), 0, 1.5, L / 2 - 9 - 0.1, G); keyWall.position.z = L / 2 - 9 - 0.25; key.position.z = L / 2 - 9 - 0.13; key.rotation.y = Math.PI; G.add(key);
   const isaiah = person('isaiah'); at(isaiah, 0.8, 0, L / 2 - 4.5, Math.PI); crowd.push(isaiah); G.add(isaiah); stage(G); stand(-0.5, L / 2 - 1.5, 0);
@@ -182,7 +185,7 @@ async function act3(A) {
   await play(P.open.slice(radio + 1, P.open.findIndex((b) => b.k === 'place' && /JAZZ/.test(b.text))), async () => { await shot(STILL ? 1 : 4, (k) => look(w.x + 30 - k * 10, 18 - k * 8, w.z + 30, to.x, 2, to.z)); }, { stage: async (t) => { if (/transforms into a historical/.test(t)) setYear(true); } });
   await pause(STILL ? 0.5 : 3); setYear(false); focus = null;
   // INT. JAZZ CLUB
-  inside(); const J = room(12, 10, 3.6, 0x3a1a14, 0x2a1810); const warm = new THREE.PointLight(0xffa860, 5, 16, 1.4); warm.position.set(0, 3, 0); J.add(warm); box(1.2, 0.08, 1.2, std(0x2a1a10), 0, 0.75, -1.5, J); box(0.08, 0.75, 0.08, std(0x1a1010), 0, 0.37, -1.5, J); box(5, 0.5, 2.4, std(0x4a2a18), 0, 0.25, -4, J); const ev = person('evelyn'); at(ev, 0, 0, -2.2, 0); ev.userData.sit = true; crowd.push(ev); J.add(ev);
+  inside(); const J = room(12, 10, 3.6, 0x3a1a14, 0x2a1810); const warm = new THREE.PointLight(0xffa860, 14, 18, 1.2); warm.position.set(0, 3, -1); J.add(warm); J.add(new THREE.AmbientLight(0x6a4a3a, 0.7)); const stageL = new THREE.SpotLight(0xffd8a0, 30, 14, 0.6, 0.5); stageL.position.set(0, 3.4, -2); stageL.target.position.set(0, 0, -4); J.add(stageL, stageL.target); box(1.2, 0.08, 1.2, std(0x2a1a10), 0, 0.75, -1.5, J); box(0.08, 0.75, 0.08, std(0x1a1010), 0, 0.37, -1.5, J); box(5, 0.5, 2.4, std(0x4a2a18), 0, 0.25, -4, J); const ev = person('evelyn'); at(ev, 0, 0, -2.2, 0); ev.userData.sit = true; crowd.push(ev); J.add(ev);
   const keyM = box(0.06, 0.02, 0.2, std(0xc8a040, 0.3, 0.9), 0.3, 0.8, -1.3, J); stage(J); setYear(true); stand(0, 2.5, 0);
   await play(P.open.slice(P.open.findIndex((b) => b.k === 'place' && /JAZZ/.test(b.text))), async () => {}, { stage: async (t) => { if (/brass key/.test(t)) { keyM.visible = false; $('key9').hidden = false; snd.hit(660, 0.1, 0.8); } } });
   setYear(false);
@@ -197,7 +200,7 @@ async function act3(A) {
 
 /* ---------------- ACT IV — G in Yo Troost ---------------- */
 async function act4(A) {
-  const P = split(A); weather(NIGHT); const s = await arrive(C.PLACES.troost31); const fwd = { x: -Math.sin(eye.yaw), z: -Math.cos(eye.yaw) };
+  const P = split(A); weather(NIGHT); rain.visible = !!today?.rain; const s = await arrive(C.PLACES.troost31); const fwd = { x: -Math.sin(eye.yaw), z: -Math.cos(eye.yaw) };
   const G = person('gabriel'); crowd.push(G); const shadow = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 40), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.75, depthWrite: false })); shadow.rotation.x = -Math.PI / 2; const lamp = new THREE.PointLight(0xffe0a8, 8, 16); 
   const gp = { x: s.x + fwd.x * 8, z: s.z + fwd.z * 8 }; at(G, gp.x, 0, gp.z); face(G, eye.x, eye.z); shadow.position.set(gp.x + fwd.x * 20, 0.04, gp.z + fwd.z * 20); shadow.rotation.z = Math.atan2(fwd.x, fwd.z); lamp.position.set(gp.x, 5, gp.z); stage(G, shadow, lamp);
   always(() => { if (lamp.parent) lamp.intensity = Math.random() > 0.93 ? 1 : 8; });
@@ -225,7 +228,7 @@ async function act4(A) {
 /* ---------------- ACT V — The Other Kansas City ---------------- */
 const INCIDENTS = { crossroads: 'A gallery window shows tomorrow\u2019s rain', downtown: 'City Hall\u2019s clock runs backward for nine seconds', bottoms: 'Stockyard gates swing with no wind', market: 'A streetcar stops for a passenger no one can see', swblvd: 'A neon sign spells a name it never had', troost: 'Both sides of Troost show different weather', prospect: 'A porch light answers your footsteps', independence: 'A pharmacy sign flickers with a price from 1956', i70: 'Headlights come on in a lane that isn\u2019t paved' }; // GAME TEXT: one supernatural incident per district
 async function act5(A) {
-  const P = split(A); weather(NIGHT); const s = await arrive(C.DISTRICTS[1]);
+  const P = split(A); weather(today?.fog ? { ...NIGHT, thick: 0.03 } : NIGHT); rain.visible = !!today?.rain; const s = await arrive(C.DISTRICTS[1]);
   const sign = label('MALCOLM REED', 0.32, '#1a6a3a', '#ffffff'); sign.position.set(s.x + 3, 2.8, s.z - 3); const post = box(0.08, 2.8, 0.08, std(0x7b848d, 0.4, 0.7), s.x + 3, 1.4, s.z - 3); stage(sign, post); $('gps').hidden = false;
   await play(P.open, async (cam) => { if (/360-degree orbit/.test(cam)) { await shot(STILL ? 1 : 6, (k) => { const a = k * Math.PI * 2; look(s.x + Math.cos(a) * 9, 3, s.z + Math.sin(a) * 9, s.x, 1.6, s.z); }); document.body.classList.add('other'); await pause(1); document.body.classList.remove('other'); } }, { stage: async (t) => { if (/street sign/.test(t)) look(eye.x, 1.62, eye.z, sign.position.x, 2.8, sign.position.z); } });
   await cueCard(P.cue.text); const left = new Set(C.DISTRICTS.map((d) => d.id)), recs = [];
@@ -278,7 +281,7 @@ async function act7(A) {
 /* ---------------- ACT VIII — Midnight on Troost ---------------- */
 let choice = null;
 async function act8(A) {
-  const P = split(A); weather({ ...NIGHT, amb: 0.5, moon: 0.4 }); night.value = 0; const s = await arrive(C.PLACES.troostMid); rain.visible = true;
+  const P = split(A); weather({ ...NIGHT, amb: 0.5, moon: 0.4 }); night.value = 0; const s = await arrive(C.PLACES.troostMid, { quiet: true }); rain.visible = true;
   const fwd = { x: -Math.sin(eye.yaw), z: -Math.cos(eye.yaw) }, G = person('gabriel'), U2 = person('passer', { height: 2.6 }); ghost(U2, 0x050505, 0.8); crowd.push(G, U2);
   at(G, s.x + fwd.x * 6, 0, s.z + fwd.z * 6); face(G, eye.x, eye.z); at(U2, s.x + fwd.x * 10, 0, s.z + fwd.z * 10); face(U2, eye.x, eye.z); stage(G, U2);
   always(() => { if (U2.parent) U2.scale.setScalar(1 + 0.05 * Math.sin(g.t * 3)); });
@@ -324,4 +327,4 @@ const NAMES = ACTS.map((A) => 'Act ' + A.roman + ' \u2014 ' + A.title).concat(['
 $('cast').replaceChildren(...BOOK.cast.map((c) => { const li = document.createElement('li'); li.innerHTML = '<b></b> <span></span>'; li.firstChild.textContent = c.name; li.lastChild.textContent = c.about; return li; }));
 $('credit').textContent = KC_CREDIT;
 const G0 = start({ key: C.SAVE, chapters: CH, names: NAMES, preview() { const m = toM(C.PLACES.studio); outside = true; city.group.visible = true; stand(m.x, m.z, 0.6); eye.y = 40; eye.pitch = -0.35; focus = { x: m.x, z: m.z }; } });
-globalThis.crossroads = { g, eye, city, get choice() { return choice; }, wit, C };
+globalThis.crossroads = { g, eye, city, W, scene, get choice() { return choice; }, wit, C };
