@@ -808,3 +808,7 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 ## 2026-12-25 — civic map v25 (verified isolated candidate; production held)
 - Three verified static municipal/regional resource links and one approximate Jackson Avenue public facility address-reference stop. 145 destinations and 37 stops in the candidate. No changes to roads, boundaries, physics, player data or casino systems. See the civic map provenance and release gates.
 - Gates: focused 31/31, root 375/375 + 22 mock adapter, release 207/207, SaaS 5/5, full build, browser audio, nested 51/51 and isolated tamper refusal. Desktop and full touch tests passed on separate runs; transient Chromium target crashes were retried. Main advanced and an Azure workflow was active, so no overlapping civic deployment. Physical device playback and verified road routes are not claimed.
+
+## 2026-12-25 — world map screen near the Central Library (Kansas City in 3D)
+- One 8 × 4.5 m screen on a clear Main Street spot near 14 W 10th St: an original silent 20 s animation, Mercator turning into Equal Earth (Natural Earth data, public domain). No CBS footage: the supplied clip was a broadcast recording, so the city links to CBS's own page instead. Link: /kc-3d?tab=world-map
+- `/admin` → City screen sets the button's link and text and turns the screen on or off (`src/city-screen.ts`, public read, admin-only write, https only). Off in app-store editions, and outside the campaign rotation. Facts shown: U.N. General Assembly vote 164–1 with six abstentions, Sept 4, 2026.

@@ -1,5 +1,6 @@
 import {Casino} from './casino.ts';
 import {StageQueue,StageFault,readStageBody} from './stage.ts';
+import {CityScreen} from './city-screen.ts';
 import {RadioQueue,RadioFault} from './radio-queue.ts';
 import {RELEASE,NODE_SCHEMA,telemetryValid} from './fleet.ts';
 import {DEFAULT_SETTINGS,validateSettings} from './settings.ts';
@@ -44,7 +45,7 @@ function reply(data:any,status=200,headers:Record<string,string>={}){return new 
 export class MachineCore{
  private radioInbox?:RadioQueue;
  radio(){return this.radioInbox??=new RadioQueue(this.db);}
- db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino; stage:StageQueue;
+ db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino; stage:StageQueue; cityScreen:CityScreen;
  constructor(db:Store,adminKey?:string,oracle:OracleConfig={}){
   this.db=db;this.adminKey=typeof adminKey==='string'&&adminKey.length>=32?adminKey:undefined;
   this.oracleAccount=oracle.account||ORACLE_ACCOUNT;
@@ -84,6 +85,7 @@ export class MachineCore{
   this.db.exec('INSERT OR IGNORE INTO machine_funds VALUES(1,0,?,0,0,0)',INITIAL_RESERVE);
   this.casino=new Casino(this.db,(bucket,max)=>this.limit(bucket,max));
   this.stage=new StageQueue(this.db);
+  this.cityScreen=new CityScreen(this.db);
   this.db.tx(()=>{const initial=JSON.stringify(DEFAULT_SETTINGS),t=NOW();
    this.db.exec('INSERT OR IGNORE INTO cabinet_settings VALUES(1,1,?,?)',initial,t);
    this.db.exec('INSERT OR IGNORE INTO settings_journal SELECT revision,?,settings_json,changed FROM cabinet_settings WHERE revision=1','initial-settings');
@@ -344,6 +346,8 @@ export class MachineCore{
   if(req.method==='POST'&&path==='/api/admin/radio/queue')return reply(this.radio().review(await readBody(req),NOW()));
   if(req.method==='GET'&&path==='/api/admin/stage/queue')return reply(this.stage.read());
   if(req.method==='PUT'&&path==='/api/admin/stage/queue'){try{return reply(this.stage.write(await readStageBody(req),NOW()));}catch(e){if(e instanceof StageFault)return reply({error:e.message},(e as any).status||400);throw e;}}
+  if(req.method==='GET'&&path==='/api/admin/city-screen')return reply(this.cityScreen.read());
+  if(req.method==='PUT'&&path==='/api/admin/city-screen'){try{return reply(this.cityScreen.write(await readStageBody(req),NOW()));}catch(e){if(e instanceof StageFault)return reply({error:e.message},(e as any).status||400);throw e;}}
   if(req.method==='GET'&&path==='/api/admin/fleet')return reply(this.fleet(new URL(req.url).searchParams.get('after')||''));
   if(req.method==='POST'&&path==='/api/admin/fleet/enroll')return await this.newNode(req);
   if(req.method==='POST'&&path==='/api/admin/fleet/command')return reply(this.fleetCommand(idem(req),await readBody(req)));
@@ -397,6 +401,7 @@ export class MachineCore{
     }
     return reply({error:'Method not allowed'},405);
    }
+   if(req.method==='GET'&&path==='/api/city-screen'){const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('stage:screen:'+await sha256(ip),60);return reply(this.cityScreen.read());}
    if(req.method==='GET'&&path==='/api/stage/queue'){const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('stage:'+await sha256(ip),90);return reply({...this.stage.read(),serverTime:NOW()});}
    if(req.method==='POST')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
    if(req.method==='POST'&&path==='/fleet/pair')return await this.pairNode(req);

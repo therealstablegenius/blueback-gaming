@@ -168,4 +168,6 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
 /* Mounted inline media source; the picture is rendered on one 3D screen. */
 .kc-city-hall-source { position: fixed; width: 1px; height: 1px; left: 0; top: 0; opacity: 0; pointer-events: none; }
 /* The district strip's stronger background selector must not hide pressed-state text. */
-#places #city-hall-play[aria-pressed="true"], #places #city-hall-sound[aria-pressed="true"] { background: #f5b942; border-color: #f5b942; color: #14100a; }
+#places #city-hall-play[aria-pressed="true"], #places #city-hall-sound[aria-pressed="true"], #places #world-map-play[aria-pressed="true"] { background: #f5b942; border-color: #f5b942; color: #14100a; }
+#places a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 9px 13px; border: 1px solid #f5b942; border-radius: 8px; background: rgba(22, 29, 43, .94); color: #f5b942; text-decoration: none; white-space: nowrap; }
+@media (max-width: 720px) { #places a { min-height: 36px; padding: 6px 10px; font-size: 13px; } }

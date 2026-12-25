@@ -29,6 +29,7 @@ import { Player } from './bb-player.js';
 import { Tour } from './kc-tour.js';
 import { HonkCorner } from './kc-honk.js';
 import { CityHallBillboard, CITY_HALL } from './kc3d/city-hall-billboard.js';
+import { WorldMapBillboard, WORLD_MAP } from './kc3d/world-map-billboard.js';
 import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
 
@@ -156,10 +157,17 @@ hallSound.id='city-hall-sound';hallSound.hidden=true;
 $('places').append(hallNav,hallPlay,hallSound);
 const hall = new CityHallBillboard(scene,{geo,city,ground,camera,calm:still,playButton:hallPlay,soundButton:hallSound});
 hallNav.hidden=!hall.enabled;
+const mapNav = document.createElement('button'), mapPlay = document.createElement('button'), mapLink = document.createElement('a');
+mapNav.type=mapPlay.type='button';mapNav.textContent=WORLD_MAP.name;mapNav.id='world-map-btn';mapPlay.id='world-map-play';mapPlay.hidden=true;
+mapLink.id='world-map-link';mapLink.target='_blank';mapLink.rel='noopener noreferrer';mapLink.hidden=true;
+$('places').append(mapNav,mapLink,mapPlay);
+const worldMap = new WorldMapBillboard(scene,{geo,city,ground,camera,calm:still,signs,navButton:mapNav,playButton:mapPlay,linkButton:mapLink});
+let focusMap=false;
+mapNav.addEventListener('click',()=>{ if(!worldMap.enabled)return; setMode('orbit');focusHall=false;focusMap=true;go(WORLD_MAP.lat,WORLD_MAP.lon,WORLD_MAP.name); });
 let focusHall=false;
 hallNav.addEventListener('click',()=>{
   if(!hall.enabled)return;
-  setMode('orbit');focusHall=true;go(CITY_HALL.lat,CITY_HALL.lon,CITY_HALL.name);
+  setMode('orbit');focusMap=false;focusHall=true;go(CITY_HALL.lat,CITY_HALL.lon,CITY_HALL.name);
 });
 
 const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
@@ -342,7 +350,7 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0;
 function frame(now) {
-  if ($('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if ($('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
@@ -377,6 +385,11 @@ function frame(now) {
   }
   const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD();
   hall.update(dt,x,z);
+  if(focusMap&&(!worldMap.enabled||Math.hypot(x-worldMap.anchor.x,z-worldMap.anchor.z)>220))focusMap=false;
+  if(focusMap&&worldMap.spot&&cam.mode==='orbit'){
+    const p=worldMap.spot;focusMap=false;cam.x=cam.px=p.x;cam.z=cam.pz=p.z;cam.y=p.y;cam.yaw=p.yaw;cam.pitch=.12;cam.dist=innerWidth<innerHeight?20:13;
+    say('World map screen, near the Central Library.');
+  }
   if(focusHall&&Math.hypot(x-hall.anchor.x,z-hall.anchor.z)>220)focusHall=false;
   if(focusHall&&hall.spot&&cam.mode==='orbit'){
     const p=hall.spot;focusHall=false;cam.x=cam.px=p.x;cam.z=cam.pz=p.z;cam.y=p.y;cam.yaw=p.yaw;cam.pitch=.12;cam.dist=18;
@@ -386,7 +399,7 @@ function frame(now) {
   const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
   dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
-  tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
+  tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); worldMap.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
   if (now - hud > 220) { hud = now; furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
@@ -396,8 +409,8 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { hall, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
-if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
+if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
 requestAnimationFrame(frame);
