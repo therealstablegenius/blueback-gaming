@@ -584,5 +584,40 @@ Parent desktop inspection and all four candidate character-inspection screenshot
 
 The isolated narration manifest continues to list **0 installed recordings for 230 authored cues**. Separate audio PR #105 (head `b29972b48883e69d31aa88e2a543b91ae6cc2338`) reports 30 audio assets but targets main and uses a text-keyed `cues`/music manifest instead of this branch's `clips` catalog; importing the manifest alone would not install or verify all recordings. It was inspected only at the metadata/manifest level, not merged, fetched for playback, or independently audio-verified. Next priority: reconcile approved original voice recordings against the exact development catalog and validate audible playback and measured speech-to-face timing; improve remaining floating-looking brow/lip silhouettes. No simulated state is actual consciousness, and no new real-person quotations or biography were added. Development branch only; no merge or deployment.
 
+## Surface-conforming expressive brows — 2026-12-24
+
+Pinned isolated parent `622cbdb5bbda69a8c11a1d4f2bd3c26bbace163e`; main separately inspected at `298db0b170c10078df566642233df9eb30d59317` (it retains the earlier solid capsule brows). The parent desktop character-inspection render shows two visibly raised, oval brows; their front profile has excessive separation from the forehead, particularly at the outer ends. This is measured against the actual morphed head surface, not a subjective likeness score.
+
+Replace only the Don's two brow capsules with original tapered, gently arched, five-row indexed PBR relief surfaces. Each uses the very same silent-expression height and tilt controls, including the injury blend. A cached triangle lookup interpolates the real deformed head triangles under the brow; the perimeter is tucked into the skin and its center remains visible. It blends only an anterior mesh patch, reuses the previous containing triangle and skips equal-pose updates. The partner and civilian rigs are unchanged. This is not a scan, strand-by-strand hair simulation or biometric likeness. No new third-party assets, changes to dialogue, geography, audio, simulation, input, camera, gameplay or saves.
+
+Native Three.js r170 measurements: 429 frontal ray positions per eyebrow on a fixed brow-local X/Y grid (0.004 head-local-unit spacing with animated translation/rotation; no parent ellipsoid scale applied). Visible means the brow ray depth exceeds skin by 0.0005; elevated samples exceed skin by 0.015.
+
+| Objective brow evidence | Pinned parent | Revised |
+|---|---:|---:|
+| Elevated samples | 340 / 858 | 0 / 858 |
+| Visible brow samples | 408 / 858 | 301 / 858 |
+| Maximum front-profile lift | 0.067998 | 0.006046 |
+| Skin-profile holes | 0 | 0 |
+| Total Don mesh objects | 55 | 55 |
+| Don base vertices | 12,105 | 11,833 |
+| Don indexed triangles | 20,484 | 20,036 |
+
+The largest measured brow protrusion fell about 91.1%; the thinner visible coverage is intentional. Across both roles, 52 sampled neutral/warm/concern/resolve/attention and blended-injury/recovery poses yielded 1,560 actual skin-depth vertex checks. Sampled edge relief ranged from -0.001800003 to -0.001799997 and center relief from 0.003822220 to 0.006700000 head-local units. Both new test groups fail on the parent and pass on the revised rig; no hardware FPS improvement is inferred from reduced geometry.
+
+Native Node v24.24.0: **88/88** test groups passed (86 parent plus two new); all THE DON JavaScript syntax checks and Python harness parses passed. All 49 existing isolated source/test files were verified by Git blob SHA against the pinned parent before editing, as were the package manifest and shared input source; Three.js was reconstructed from the package-pinned 0.170.0 offline tarball. Parent desktop/alongside browser smoke passed before refactoring; after its screenshot was obtained, further redundant parent sessions were stopped to prioritize full candidate testing.
+
+Actual Chromium 158.0.8127.0 / Playwright software-WebGL browser smoke: **4/4** candidate sessions passed with zero page errors. Desktop used a keyboard and mobile used emulated touch, testing both playable roles. Each exercised opening/briefing, movement, check-in dialogue/nod, pause/resume, wide and character-inspection cameras, humor/reflection and chapter-two memory restored from seeded local storage. All four character inspection screenshots and the parent desktop capture were visually reviewed: the thinner brow relief sits along the forehead rather than reading as a separate oval above the face. The rest of the character remains visibly stylized.
+
+| Viewport | Role | Manual facing error (rad) | Close/wide player; companion height (px) | Page errors |
+|---|---|---:|---:|---:|
+| 1366×768 desktop | alongside | 0.01545 | 190;214 / 42;44 | 0 |
+| 1366×768 desktop | Don | 0.01888 | 190;215 / 42;44 | 0 |
+| 390×844 touch | alongside | 0.00144 | 159;176 / 43;46 | 0 |
+| 390×844 touch | Don | 0.00063 | 160;176 / 43;46 | 0 |
+
+Reproduce with `node --test the-don-tests/*.test.mjs` and the documented loopback-only `browser_smoke.py` gate. Remaining checks: native phone/controller hardware, GPU performance, human playthrough of all nine episodes, and the production release gate. The complete character is still stylized: mouth, cheek folds, hair, skin detail and clothing need additional passes.
+
+The development narration manifest contains **0 installed recordings for 230 prepared cues**, and the UI reports narration unavailable. Audio PR #105 is open (head `b29972b48883e69d31aa88e2a543b91ae6cc2338`, base main; 30 recorded audio files listed in its diff), not merged or compatible-verified against this branch's clip catalog. Await safe reconciliation and actual playback; no lip synchronization, imitated real voice or actual consciousness is claimed. This isolated brow change neither imports the audio candidate nor touches other games or concurrent workers. Next priorities: reconcile original voice recordings into the isolated catalog, test audible narration and real timing on device; then integrate mouth contours into the face surface. No merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
