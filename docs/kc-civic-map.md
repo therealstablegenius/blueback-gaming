@@ -1,6 +1,6 @@
 # Kansas City 3D civic map and travel tools
 
-The Dec 24, 2026 candidate includes 133 static resource destinations and 30 district map stops.
+The Dec 25, 2026 candidate includes 134 static resource destinations and 31 district map stops.
 
 This batch adds a **City services & maps** dialog in the 3D game (or `/kc-3d?tab=civic`), a twelve-stop Third District map tour, and a direct Paraglider control. It preserves the existing city grid, GPS transform, street/terrain geometry, existing history tour and travel simulation. The external agency links are a public reference directory; Blueback is not an agency portal and neither reads account data nor submits requests. Locations are simulated game coordinates, not device geolocation.
 
@@ -223,3 +223,12 @@ Added the official MARC Smart Moves KC transit planning page after direct HTTP 2
 The 30th Third District tour waypoint is an approximate nearby map stop for **9th & Van Brunt Athletic Fields**. KC Parks lists the public facility at 901 Van Brunt Boulevard in District 3. Census address-range evidence corroborates the vicinity but returns a different ZIP, so the stop does not use the matched postal address. The decoded game road junction lies just outside the simplified district polygon. The stop uses the next sourced Van Brunt Boulevard vertex about 36 m south, inside the existing polygon and grid. The coordinate represents a map stop. Entrance placement and road traversal await separate verification. [v17 source ledger](civic-map/sources/civic-reference-v17.json)
 
 The civic unit suite passed 19/19. Desktop and touch Chromium found the MARC link through search and moved the tour to the sourced coordinates with the official park link reachable. The local run also exercised the existing radar success and failure fixtures.
+
+
+## Civic v18 • Dec 25, 2026 CST
+
+The civic directory adds [MoDOT Improve I-70 Kansas City](https://www.modot.org/projects/improvei70kc), checked by a bounded successful HTTPS GET. The public project page covers The Paseo to U.S. 40 / 31st Street. It is a publisher link with no imported project feed.
+
+The district tour adds an approximate nearby map stop for Mary Williams-Neal Community Center. [Kansas City Parks](https://kcparks.org/places/williams-neal-community-center/) identifies it as the former Brush Creek Community Center. The mapped Cleveland Avenue vertex is 60.3 m from the OpenStreetMap public facility footprint bounds center. Both the playable tile and District 3 check accept the map stop. A Census range corroborates the vicinity, with spelling and directional differences retained in the source record. Entrance location and route traversal remain unverified. [Provenance, dates, geometry and terms](civic-map/sources/civic-reference-v18.json)
+
+The menu contains 134 publisher links and the District 3 tour contains 31 map stops. All 20 focused tests passed. Desktop and touch Chromium opened the district tour, selected the sourced stop coordinates, and reached the MoDOT resource from the local catalog.

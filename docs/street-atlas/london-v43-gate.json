@@ -1,0 +1,62 @@
+{
+  "version": 43,
+  "baselineCommit": "628007478c4264cff05f8e129e554b73866554b1",
+  "city": "ldn",
+  "londonIdentities": 976,
+  "newlyIdentified": 0,
+  "bundledInThisBatch": 50,
+  "sourceWaysInThisBatch": 62,
+  "heldSourceWays": {
+    "142173265": "manual source review",
+    "195406732": "manual source review",
+    "3978923": "manual source review",
+    "407944600": "manual source review"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "unchangedCityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "centerlinePackSha256": "a331a049924385fe6d1b37df4c9b0bd3df8239f15ad976e2b76bede3780598ca",
+  "layouts": {
+    "desktop": {
+      "centerlineCheckpoints": {
+        "total": 1135,
+        "exact": 1135,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "movement": {
+        "name": "UFFORD STREET",
+        "walked": 15.226024331675838,
+        "walkStreet": "UFFORD STREET",
+        "driven": 6.804846281143065,
+        "driveStreet": "UFFORD STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    },
+    "touch": {
+      "centerlineCheckpoints": {
+        "total": 1135,
+        "exact": 1135,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "movement": {
+        "name": "UFFORD STREET",
+        "walked": 15.226024331675838,
+        "walkStreet": "UFFORD STREET",
+        "driven": 6.804846281143065,
+        "driveStreet": "UFFORD STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    }
+  },
+  "baselineCheckpoints": {
+    "total": 1135,
+    "exact": 0,
+    "blocked": 204
+  }
+}
