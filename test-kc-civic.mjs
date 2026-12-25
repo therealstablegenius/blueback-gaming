@@ -37,7 +37,7 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,140);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,142);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -377,4 +377,18 @@ test('RecycleSpot and the Troost Park stop match publisher and road-tile evidenc
  const streets=decodeTile(tile,geo.toMeters).streets;
  assert.deepEqual(streets.map(s=>s.sourceName||s.name).sort(),w.sourceRoads.slice().sort());
  for(const street of streets)assert.ok(street.pts.some(p=>Math.hypot(p.x-point.x,p.z-point.z)<.01),street.name);
+});
+
+test('KC Water service pages are distinct civic references with dated provenance', () => {
+ const batch=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v24.json'));
+ assert.equal(batch.references.length,2);
+ assert.deepEqual(batch.waypoints,[]);
+ for(const record of batch.references){
+  assert.equal(record.response,200);
+  assert.equal(record.termsResponse,200);
+  assert.equal(record.integration,'static-link');
+  assert.equal(record.importedRecords,0);
+  assert.equal(record.datasetId,null);
+  assert.equal(RESOURCES.filter(resource=>resource.url===record.url&&resource.name===record.name).length,1);
+ }
 });
