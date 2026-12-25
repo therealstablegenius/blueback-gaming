@@ -5,12 +5,15 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 SERVER=runpy.run_path(str(ROOT/'deploy/check-audio.py'))['SERVER']
 city,slug=('cpt','cpt') if any(arg.startswith('--cpt-v') for arg in sys.argv) else ('ldn','london')
-batch=next((version for version in ('v51','v48','v47','v46','v45','v44') if '--'+version in sys.argv or '--cpt-'+version in sys.argv),'v43')
+batch=next((version for version in ('v52','v51','v48','v47','v46','v45','v44') if '--'+version in sys.argv or '--cpt-'+version in sys.argv),'v43')
 source=json.loads((ROOT/f'docs/street-atlas/sources/{slug}-{batch}-road-review-2026-12-25.json').read_text())
 baseline='--baseline' in sys.argv
 probe='--probe' in sys.argv
+existing='--existing' in sys.argv
 ids={w['source_id'] for w in source['ways'] if not w['hold']}
-if not baseline and not probe:
+if existing:
+ ids={w['source_id'] for w in source['ways'] if (w.get('hold') or '').startswith('baseline centerline samples already')}
+elif not baseline and not probe:
  ids={w[0] for w in json.loads((ROOT/f'docs/street-atlas/{slug}-{batch}-integrated.json').read_text())['ways']}
 ways=[w for w in source['ways'] if w['source_id'] in ids]
 points=[]
@@ -35,12 +38,14 @@ def check(browser,origin,mobile):
   if q['name']!=q['street']:r['otherNames'].add(q['street'])
  for r in report.values():r['otherNames']=sorted(r['otherNames'])
  print('touch' if mobile else 'desktop',json.dumps(report),flush=True)
- if not baseline and not probe:
+ if existing:
+  assert all(r['exact']==r['total'] and not r['blocked'] and not r['roundtripFailures'] for r in report.values()),report
+ elif not baseline and not probe:
   assert all(r['exact']==r['total'] and not r['blocked'] and not r['roundtripFailures'] for r in report.values()),report
   name,_,lon,lat=points[len(points)//2]
   page.evaluate("([lon,lat])=>{const t=TruthAve,p=t.atlas.latLonToMeters(lat,lon);t.core.setPosition(p.x,p.z)}",[lon,lat])
   page.wait_for_function("""([name,lat,lon])=>document.querySelector('#hud-street').textContent===name&&document.querySelector('#hud-gps').textContent===Math.abs(lat).toFixed(6)+(lat>=0?'°N, ':'°S, ')+Math.abs(lon).toFixed(6)+(lon>=0?'°E':'°W')""",arg=[name,lat,lon])
-  if batch in ('v46', 'v47', 'v48', 'v51'):
+  if batch in ('v46', 'v47', 'v48', 'v51', 'v52'):
    # Each pair shares a source vertex. Sample the named legs on either side.
    if city == 'ldn':
     junction = [-.1261098, 51.4993648]

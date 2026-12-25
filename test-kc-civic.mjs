@@ -37,7 +37,7 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,202);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,205);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -517,7 +517,17 @@ test('v30 nine new civic links and Bales Lake reference use verified evidence',a
 
 test('civic v33 source-reviewed public links are integrated with no imported records or service claims',()=>{
  const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v33.json'));
- assert.equal(d.references.length,4);assert.equal(d.candidateTotals.staticLinks,RESOURCES.length);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ assert.equal(d.references.length,4);assert.equal(d.candidateTotals.staticLinks,202);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);
+  assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');
+  assert.ok(RESOURCES.some(q=>q.name===r.name&&q.url===r.url&&q.description===r.description));
+ }
+});
+
+test('civic v34 retains three reviewed static nationwide links with no data imports',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v34.json'));
+ assert.equal(d.references.length,3);assert.equal(d.candidateTotals.staticLinks,RESOURCES.length);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
  for(const r of d.references){
   assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);
   assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');

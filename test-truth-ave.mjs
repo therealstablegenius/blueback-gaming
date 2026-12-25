@@ -2590,3 +2590,24 @@ test('London v51 keeps partial centerline identities tied to reviewed OSM ways',
   if(!w.hold)assert.match(catalog,new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
  }
 });
+
+test('London v52 keeps partial centerline identities tied to reviewed OSM ways',()=>{
+ const review=JSON.parse(readFileSync('docs/street-atlas/sources/london-v52-road-review-2026-12-25.json','utf8'));
+ const integrated=JSON.parse(readFileSync('docs/street-atlas/london-v52-integrated.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const ways=code.split('const londonV52Ways = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ const expected=review.ways.filter(w=>!w.hold);
+ assert.equal(review.ways.length,194);
+ assert.equal(expected.length,148);
+ assert.equal(new Set(expected.map(w=>w.street_key)).size,49);
+ assert.deepEqual(ways,integrated.ways);
+ assert.deepEqual(ways,expected.map(w=>[w.source_id,w.street.toUpperCase(),w.geometry,w.width]));
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[[^\n]+londonV52Ways/);
+ assert.match(code,/const londonWayIds = new Set\([^\n]+londonV52Ways/);
+ assert.match(code,/const londonPartialStreetKeys = new Set\([^\n]+londonV52Ways/);
+ const catalog=readFileSync('docs/street-atlas/ldn.csv','utf8');
+ for(const w of review.ways){
+  assert.equal(ways.filter(r=>r[0]===w.source_id).length,w.hold?0:1);
+  if(!w.hold)assert.match(catalog,new RegExp('^'+w.street_key+',.*additional v52 segments','m'));
+ }
+});
