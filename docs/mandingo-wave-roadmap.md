@@ -36,3 +36,41 @@ measurement. All work stays isolated from game, wallet and payment functionality
 - Record measured startup/response latency, audible playback, performance and WCAG
   accessibility results; distinguish target metrics and test simulations from measurements.
 - Obtain owner release approval; monitoring and a rollback plan must be ready.
+
+## December 24, 2026 — queue/inbox hardening and browser verification
+- On the stacked radio-only draft, an inbox receives a distinct in-memory
+  session generation. Lock, navigation (including back/forward cache), and a
+  new login immediately clear the private inbox and invalidate all prior
+  responses, even when the same key is re-entered. An in-flight moderation
+  response cannot unlock, refresh, or overwrite another operator session.
+  Lock cannot reverse a server write already received; refresh the inbox before
+  attempting a review after an ambiguous error. No automatic POST retries.
+- The request dialog now has its accessible name attached to its visible title.
+- Real browser smoke (Chromium 158, loopback MachineCore, allowlisted station
+  files only) exercises desktop 1280×900 and emulated mobile 390×844,
+  compact 320×640, and landscape 844×390 with reduced motion. All four routes
+  and gallery reference, directory, favorites, skins, keyboard dialog and
+  focus return, request approval, private inbox lock, queue outage/recovery,
+  Web Audio initialization/silent suspend/resume, EQ/cue/crossfader and invalid
+  file rejection passed. No media was loaded or played; external requests and
+  media requests are blocked and asserted absent. Reproduce:
+  `PLAYWRIGHT_MODULE=playwright node deploy/test-mandingo-radio-browser.mjs`
+  (or specify an installed module path and `CHROMIUM_EXECUTABLE_PATH`).
+- Observed local queue+directory readiness in a single four-profile run:
+  202/155/175/187 ms, respectively. Target for later measurement: p95 under
+  2 s on defined representative mobile broadband; queue request deadline 8 s
+  is a configured bound, not latency evidence. No production performance,
+  complete WCAG conformance, audible playback, background/vehicle support,
+  or physical device result is asserted.
+- Focused queue and mixer tests (19), related practice game/table and receipt
+  tests (22), nine selected existing backend/checkout/accounting tests, and seven
+  selected legacy station tests passed. The new
+  session-generation regression fails on the prior implementation (stale
+  private rows reappear); an independent two-tenant queue test checks storage,
+  credential and ledger isolation. Full production build, complete root,
+  release, SaaS and legacy media/build tests remain outstanding. The local
+  text-only fixture deliberately omits media; it is not a release bundle.
+- Read-only Git merge-tree checks found no content conflicts between main
+  `df0bbc6` and either the approved player head `14fa6d8` or its queue draft
+  parent `c7d9f27`. This does not authorize a merge or guarantee that current
+  GitHub branch protection and the complete integrated release gates will pass.

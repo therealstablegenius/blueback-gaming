@@ -147,14 +147,27 @@ $('submit-form').addEventListener('submit',async e=>{
     await refresh();
   }catch(e){$('submit-status').textContent=e.message;}finally{$('send').disabled=false;}
 });
-function lock(){state.adminKey='';$('dj-key').value='';$('dj-rows').replaceChildren();$('dj-close').hidden=true;$('dj-refresh').hidden=true;}
+// An inbox is a distinct, in-memory authorization session. Even when the
+// same key is re-entered, responses from a previous session must never
+// repopulate private rows, change the new session's status, or unlock it.
+let inboxEpoch=0,inboxLoading=false;
+const currentInbox=epoch=>epoch===inboxEpoch&&!!state.adminKey;
+function lock(){
+  ++inboxEpoch;inboxLoading=false;state.reviewing=false;state.adminKey='';
+  $('dj-key').value='';$('dj-rows').replaceChildren();
+  $('dj-close').hidden=true;$('dj-refresh').hidden=true;$('dj-refresh').disabled=true;
+}
 $('dj-close').addEventListener('click',()=>{lock();$('dj-status').textContent='DJ inbox locked.';});
-$('dj-refresh').addEventListener('click',()=>{if(!state.reviewing)loadDJ();});
-async function loadDJ(){
-  const key=state.adminKey;if(!key)return;
+window.addEventListener('pagehide',()=>{lock();$('dj-status').textContent='DJ inbox locked.';});
+$('dj-refresh').addEventListener('click',()=>{if(!state.reviewing)loadDJ(inboxEpoch);});
+async function loadDJ(epoch){
+  if(!currentInbox(epoch)||inboxLoading)return;
+  const key=state.adminKey;inboxLoading=true;
+  $('dj-refresh').disabled=true;$('dj-rows').replaceChildren();
+  $('dj-status').textContent='Checking DJ inbox…';
   try{
     const r=await api('/api/admin/radio/queue',{headers:{'x-admin-key':key}});
-    if(state.adminKey!==key)return;
+    if(!currentInbox(epoch))return;
     const rows=r.rows.map(row=>{
       const item=el('article');item.className='review-row';
       item.append(el('strong',row.kind==='request'?'Song request':'Shout-out'),el('p',row.name+': '+row.message),el('p','Status: '+row.status));
@@ -162,24 +175,43 @@ async function loadDJ(){
       const actions=el('div');actions.className='actions';
       for(const action of row.status==='pending'?['approve','reject']:row.status==='approved'?['remove']:[]){
         const b=el('button',action[0].toUpperCase()+action.slice(1));b.type='button';
-        b.addEventListener('click',()=>review(row.id,action));actions.append(b);
+        b.addEventListener('click',()=>review(row.id,action,epoch));actions.append(b);
       }
       item.append(actions);return item;
     });
     $('dj-rows').replaceChildren(...(rows.length?rows:[el('p','No submissions yet.')]));
-    $('dj-status').textContent=r.rows.filter(x=>x.status==='pending').length+' awaiting review';$('dj-close').hidden=false;$('dj-refresh').hidden=false;
-  }catch(e){lock();$('dj-status').textContent=e.message;}
+    $('dj-status').textContent=r.rows.filter(x=>x.status==='pending').length+' awaiting review';
+    $('dj-refresh').hidden=false;
+  }catch(e){
+    if(!currentInbox(epoch))return;
+    lock();$('dj-status').textContent=e.message;
+  }finally{
+    if(currentInbox(epoch)){inboxLoading=false;$('dj-refresh').disabled=state.reviewing;}
+  }
 }
-async function review(id,action){
-  if(state.reviewing||!state.adminKey)return;state.reviewing=true;
-  $('dj-rows').querySelectorAll('button').forEach(b=>b.disabled=true);
+async function review(id,action,epoch){
+  if(!currentInbox(epoch)||state.reviewing||inboxLoading)return;
+  const key=state.adminKey;state.reviewing=true;
+  $('dj-refresh').disabled=true;$('dj-rows').replaceChildren();
+  $('dj-status').textContent='Sending review…';
   try{
-    await api('/api/admin/radio/queue',{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':state.adminKey},body:JSON.stringify({id,action})});
-    await loadDJ();await refresh();
-  }catch(e){$('dj-status').textContent=e.message;}
-  finally{state.reviewing=false;$('dj-rows').querySelectorAll('button').forEach(b=>b.disabled=false);}
+    await api('/api/admin/radio/queue',{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':key},body:JSON.stringify({id,action})});
+    if(currentInbox(epoch))await loadDJ(epoch);
+    void refresh(); // public queue only; never opens or refreshes a different private inbox
+  }catch(e){
+    if(currentInbox(epoch))$('dj-status').textContent=e.message+' Refresh the inbox before another review.';
+  }finally{
+    if(currentInbox(epoch)){
+      state.reviewing=false;$('dj-refresh').disabled=inboxLoading;
+    }
+  }
 }
-$('dj-form').addEventListener('submit',e=>{e.preventDefault();state.adminKey=$('dj-key').value;$('dj-key').value='';loadDJ();});
+$('dj-form').addEventListener('submit',e=>{
+  e.preventDefault();const key=$('dj-key').value;
+  lock();if(!key)return;
+  state.adminKey=key;$('dj-close').hidden=false; // lock is available even during the first request
+  loadDJ(inboxEpoch);
+});
 const shareAddress=$('station-address');
 $('share-station').addEventListener('click',async()=>{
   const url=shareAddress.value;

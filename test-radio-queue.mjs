@@ -192,3 +192,93 @@ test('queue client module is available on both local and production asset routes
   await new Promise(resolve=>server.close(resolve));store.db.close();
  }
 });
+
+test('private DJ inbox ignores stale authorization and review responses across lock, relogin and navigation',async()=>{
+ // Controlled async mock DOM fixture; tests UI isolation, not browser layout.
+ class Element {
+  constructor(tag='div',text=''){this.tag=tag;this.textContent=text;this.value='';this.children=[];this.events={};this.hidden=false;this.disabled=false;}
+  addEventListener(name,fn){this.events[name]=fn;}
+  setAttribute(){}
+  append(...children){this.children.push(...children);}
+  replaceChildren(...children){this.children=children;this.textContent='';}
+  get text(){return [this.textContent,...this.children.map(child=>child.text)].join(' ');}
+  querySelectorAll(tag){return this.children.flatMap(child=>[...(child.tag===tag?[child]:[]),...child.querySelectorAll(tag)]);}
+ }
+ const elements=new Map(),get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
+ const previous={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch,setInterval:globalThis.setInterval};
+ const pending=[],windowEvents={};
+ const flush=()=>new Promise(resolve=>setImmediate(resolve));
+ const rows=message=>({rows:[{id:'one',kind:'request',name:'Private listener',message,url:'https://youtu.be/reference-only',status:'pending'}]});
+ const submit=key=>{get('dj-key').value=key;get('dj-form').events.submit({preventDefault(){}});};
+ const reply=(entry,data,ok=true)=>entry.resolve({ok,json:async()=>data});
+ const latest=()=>pending.at(-1);
+ const status=()=>get('dj-status').textContent;
+ try{
+  globalThis.document={getElementById:get,createElement:tag=>new Element(tag),addEventListener(){},hidden:false};
+  globalThis.window={addEventListener(name,fn){windowEvents[name]=fn;}};
+  globalThis.setInterval=()=>0;
+  globalThis.fetch=(path,options)=>new Promise(resolve=>pending.push({path,options,resolve}));
+  await import('./public/sexchun8-radio.js?test=inbox-session');
+  reply(latest(),{serverTime:now,active:null,upcoming:[],requests:[]});await flush();
+
+  submit('same-key');const old=latest();assert.equal(old.path,'/api/admin/radio/queue');
+  assert.equal(get('dj-key').value,'');assert.equal(get('dj-close').hidden,false);
+  get('dj-close').events.click();assert.equal(get('dj-rows').text,'');
+  submit('same-key');const fresh=latest();
+  reply(old,rows('OLD PRIVATE MESSAGE'));await flush();
+  assert.doesNotMatch(get('dj-rows').text,/OLD PRIVATE MESSAGE/);
+  reply(fresh,rows('CURRENT PRIVATE MESSAGE'));await flush();
+  assert.match(get('dj-rows').text,/CURRENT PRIVATE MESSAGE/);
+
+  // A failed previous login must not lock a successful new session.
+  submit('old-key');const denied=latest();assert.equal(get('dj-rows').text,'');
+  submit('new-key');const valid=latest();
+  reply(valid,rows('VALID SESSION'));await flush();
+  reply(denied,{error:'Unauthorized old key'},false);await flush();
+  assert.match(get('dj-rows').text,/VALID SESSION/);
+  assert.doesNotMatch(status(),/Unauthorized/);
+  const staleButton=get('dj-rows').querySelectorAll('button')[0];
+  staleButton.events.click();const write=latest();assert.equal(write.options.method,'POST');
+  assert.equal(write.options.headers['x-admin-key'],'new-key');
+  assert.equal(get('dj-rows').text,'');
+  get('dj-close').events.click();submit('other-key');const other=latest();
+  reply(other,rows('OTHER SESSION'));await flush();
+  reply(write,{ok:true});await flush();
+  // Review completion may refresh public data, but cannot issue a GET using
+  // the new operator's credentials or overwrite their inbox.
+  assert.equal(latest().path,'/api/radio/queue');
+  reply(latest(),{serverTime:now,active:null,upcoming:[],requests:[]});await flush();
+  assert.match(get('dj-rows').text,/OTHER SESSION/);
+  const number=pending.length;staleButton.events.click();assert.equal(pending.length,number);
+
+  // In-flight responses cannot survive navigation / bfcache restoration.
+  get('dj-refresh').events.click();const closing=latest();
+  windowEvents.pagehide({persisted:true});
+  reply(closing,rows('AFTER NAVIGATION'));await flush();
+  assert.equal(get('dj-rows').text,'');assert.equal(get('dj-close').hidden,true);
+  assert.match(status(),/locked/i);
+ }finally{
+  Object.assign(globalThis,previous);
+ }
+});
+
+test('radio private requests and review credentials remain isolated in separate tenant stores',async()=>{
+ const {MachineCore}=await import('./src/machine.ts');
+ const alpha=setup(),beta=setup();
+ const keyA='alpha-radio-test-key-only-not-real-'.repeat(2),keyB='beta-radio-test-key-only-not-real-'.repeat(2);
+ const a=new MachineCore(alpha.store,keyA),b=new MachineCore(beta.store,keyB);
+ const call=(core,base,path,method='GET',body,key)=>core.fetch(new Request(base+path,{method,headers:{Origin:base,...(body?{'Content-Type':'application/json'}:{}),...(key?{'x-admin-key':key}:{})},...(body?{body:JSON.stringify(body)}:{})}));
+ const A='https://alpha.example',B='https://beta.example';
+ const pub='/api/radio/queue',admin='/api/admin/radio/queue';
+ try{
+  const before=[alpha.store,beta.store].map(store=>store.exec('SELECT COUNT(*) AS n FROM ledger')[0].n);
+  const made=await call(a,A,pub,'POST',req());assert.equal(made.status,201);const row=await made.json();
+  assert.equal((await call(b,B,admin,'GET',undefined,keyA)).status,401);
+  assert.deepEqual((await (await call(b,B,admin,'GET',undefined,keyB)).json()).rows,[]);
+  assert.equal((await call(b,B,admin,'POST',{id:row.id,action:'approve'},keyB)).status,404);
+  assert.equal((await call(a,A,admin,'POST',{id:row.id,action:'approve'},keyA)).status,200);
+  const viewA=await (await call(a,A,pub)).json(),viewB=await (await call(b,B,pub)).json();
+  assert.equal(viewA.requests.length,1);assert.equal(viewB.requests.length,0);assert.ok(!Object.hasOwn(viewA.requests[0],'url'));
+  assert.deepEqual([alpha.store,beta.store].map(store=>store.exec('SELECT COUNT(*) AS n FROM ledger')[0].n),before);
+ }finally{alpha.db.close();beta.db.close();}
+});
