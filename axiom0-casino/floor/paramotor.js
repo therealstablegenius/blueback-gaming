@@ -12,7 +12,7 @@ import { ESTATES, ESTATE, geo, toLonLat, fmtGPS, MSL0, CITIES, I70, MISSOURI_RIV
 import { buildEstate, buildMissouri } from './estate-world.js';
 import { buildMarker } from './estate-horses.js';
 import { buildHuman, animateHuman } from './truth-ave-humans.js';
-import { ProceduralParagliderAsset } from './paraglider-asset.js';
+import { ProceduralParagliderAsset, LaunchWorkLight } from './paraglider-asset.js';
 import { Terrain, TERRAIN_CREDIT } from './geo-terrain.js';
 import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
 import { STOPS, gpsAtMile } from './i70-exits.js';
@@ -266,7 +266,7 @@ function startMission(id) {
   const m = MISSIONS[id], from = m.from();
   sfx.unlock(); varioOn(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp();
   pm = new Paramotor(ground); terrain.load(toLonLat(from.x, from.z).lon, toLonLat(from.x, from.z).lat, 12);
-  pm.place(from.x, from.z, from.hdg); pm.throttle = 0; pm.wind.dir = Math.PI * 1.5 + (Math.random() - 0.5) * 0.6; pm.wind.ms = 2 + Math.random() * 4;
+  pm.place(from.x, from.z, from.hdg); launchWorkLight.place(from); pm.throttle = 0; pm.wind.dir = Math.PI * 1.5 + (Math.random() - 0.5) * 0.6; pm.wind.ms = 2 + Math.random() * 4;
   Object.assign(st, { phase: 'fly', mission: m, rate: 1, track: [], dist: 0, startT: 0, cityT: 0, patrolDone: false, said: {}, musicAt: null, lastLand: null });
   patrol.stop(); engine?.stop(); engine = sfx.engine('prop', { rpm: 7200, blades: 2 });
   $('pm-menu').hidden = true; $('pm-hud').hidden = false; $('pm-end').hidden = true;
@@ -505,6 +505,7 @@ function loop(now) {
   st.terrT = (st.terrT || 0) + dt; if (st.terrT > 1) { st.terrT = 0; terrain.around(camera.position.x, camera.position.z, agl > 2000 ? 2 : 1); if (terrainDirty) { terrainDirty = false; missouri.reground(terrain); for (const k of markers) k.m.position.y = ground(k.p.x, k.p.z); } }
   imagery.update(dt, camera.position.x, camera.position.z, agl);
   flightAtmosphere(kcSky.state, agl);
+  launchWorkLight.update(kcSky.state.daylight, st.phase, p, ground);
   sun.position.set(camera.position.x + 200, camera.position.y + 500, camera.position.z + 150); sun.target.position.set(p.x, p.y, p.z);
   for (const b of Object.values(estates)) { const d = Math.hypot(camera.position.x - b.e.x, camera.position.z - b.e.z); b.root.visible = d < 9000; b.root.position.y = b.pad.h ?? 0; if (d < 1500) b.tick(dt, st.t); }
   if (st.phase === 'fly' || st.phase === 'paused') { st.hudT = (st.hudT || 0) - dt; if (st.hudT <= 0) { st.hudT = 0.15; hud(); drawMap(); } }
@@ -512,6 +513,7 @@ function loop(now) {
 }
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
+const launchWorkLight = new LaunchWorkLight(scene);
 renderMenu(); requestAnimationFrame(loop);
 $('pm-credit').textContent = `${IMAGERY_CREDIT} · ${TERRAIN_CREDIT} · Offline backdrop is illustrative`;
 window.SkyRun = { st, get pm() { return pm; }, startMission, keys, patrol, MISSIONS, CASTLE, BBQ, FUEL, flyFrame, end, simulate(sec) { for (let i = 0; i < sec * 20 && st.phase === 'fly'; i++) flyFrame(0.05); }, camera, scene, thermalAt };
