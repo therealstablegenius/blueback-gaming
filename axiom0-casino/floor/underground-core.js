@@ -200,7 +200,7 @@ export class Justice {
     rows.forEach(([n, o], i) => { const p = this.arrest(n, o, 'marshal'); this.sentence(p.id, Math.max(...OFFENCES.find((x) => x.id === o).days.slice(0, 1)) + (i % 3)); }); }
   free(f) { const used = new Set(this.people.filter((p) => p.facility === f && p.status === 'held').map((p) => p.cell)); const max = f === 'jail' ? this.cellsJail : this.cellsPrison; for (let c = 1; c <= max; c++) if (!used.has(c)) return c; return 0; }
   arrest(name, offenceId, by = 'marshal') {
-    const off = OFFENCES.find((o) => o.id === offenceId) || OFFENCES[0]; const cell = this.free('jail'); if (!cell) return null;
+    const off = typeof offenceId === 'object' && offenceId ? offenceId : OFFENCES.find((o) => o.id === offenceId) || OFFENCES[0]; /* or a charge from the big docket: { id, name, tier, days } */ const cell = this.free('jail'); if (!cell) return null;
     const p = { id: 'J' + (++this.n), name, offence: off, facility: 'jail', cell, status: 'held', bookedDay: this.w.day, minutesHeld: 0, daysLeft: off.days[0], checks: [{ day: this.w.day, clock: this.w.clock, by: 'booking', ok: true }], health: 100, conduct: 0, notes: [], lastCheckMin: this.w.min + this.w.day * 1440, cam: 'JAIL-' + String.fromCharCode(64 + Math.ceil(cell / 6)) };
     this.people.push(p); this.w.note(`${name} booked into the jail, cell ${cell}: ${off.name}.`); this.w.witness('jail', { type: 'law', text: `${name} was booked today for ${off.name}.`, about: 'jail', w: 0.7 }); return p;
   }
@@ -231,7 +231,7 @@ export class Justice {
 /** Everyone held, with why and how long. */
 export function roster(world) {
   const J = world.justice, now = world.day;
-  const rows = J.people.filter((p) => p.status === 'held').map((p) => ({ id: p.id, name: p.name, facility: p.facility.toUpperCase(), cell: p.cell, why: p.offence.name, tier: p.offence.tier, bookedDay: p.bookedDay, sentenceDays: p.sentenced ?? null, daysLeft: Math.max(0, Math.ceil(p.daysLeft)), releaseDay: now + Math.ceil(Math.max(0, p.daysLeft)), status: p.sentenced == null ? 'AWAITING TRIAL' : 'SERVING' }));
+  const rows = J.people.filter((p) => p.status === 'held').map((p) => ({ id: p.id, name: p.name, facility: p.facility.toUpperCase(), cell: p.cell, why: p.offence.name, tier: p.offence.tier, bookedDay: p.bookedDay, sentenceDays: p.sentenced ?? null, term: p.term || null, daysLeft: Math.max(0, Math.ceil(p.daysLeft)), releaseDay: now + Math.ceil(Math.max(0, p.daysLeft)), status: p.sentenced == null ? 'AWAITING TRIAL' : 'SERVING' }));
   rows.sort((a, b) => (a.facility === b.facility ? a.cell - b.cell : a.facility < b.facility ? 1 : -1));
   const text = rows.map((r) => `${r.facility} cell ${r.cell} · ${r.name} · ${r.why} · ${r.status} · ${r.sentenceDays == null ? 'no sentence yet' : r.sentenceDays + ' day sentence'} · ${r.daysLeft} day(s) left (out day ${r.releaseDay})`).join('\n');
   return { rows, text, jail: rows.filter((r) => r.facility === 'JAIL').length, prison: rows.filter((r) => r.facility === 'PRISON').length };

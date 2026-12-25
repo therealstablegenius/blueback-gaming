@@ -1,21 +1,25 @@
 // COURTROOM — 3D courtroom + dialogue/objection FSM. Fiction; scripted, no LLM connected. Play credits only.
 import * as THREE from './three.module.js';
-import { sentence, OFFENCES } from './underground-store.js';
+import { sentence, OFFENCES, lockUp, letOut } from './underground-store.js';
 import { Speaker } from './bb-speech.js';
 import { CitizenWorld } from './kc-mind.js';
 import { fileCase, caseScript, decide, verdictLines } from './kc-court.js';
+import { TOTAL, GROUPS, caseAt, nextCase, countIn, caseLines, verdict } from './court-cases.js';
 
 // Original courtroom art; dimensions in metres. No external meshes, photographs or licensing.
 const $ = (id) => document.getElementById(id);
-const params=new URLSearchParams(location.search),high=['high','ultra'].includes(params.get('quality'));
+/* Full lighting, shadows and real bodies wherever there is a graphics chip for it. A device that can't keep up drops back by itself (see animate) and stays there for the visit. */
+const params=new URLSearchParams(location.search),SLOW='court-light';
+const chip=()=>{try{if(sessionStorage.getItem(SLOW))return false;}catch{/* no storage */}const g=document.createElement('canvas').getContext('webgl2');if(!g)return false;const x=g.getExtension('WEBGL_debug_renderer_info'),name=String(g.getParameter(x?x.UNMASKED_RENDERER_WEBGL:g.RENDERER));g.getExtension('WEBGL_lose_context')?.loseContext();return !/swiftshader|llvmpipe|software|basic render/i.test(name);};
+const high=['high','ultra'].includes(params.get('quality'))||(!params.has('quality')&&chip());
 const coarse=matchMedia('(pointer: coarse)').matches,low=params.get('quality')==='low'||(coarse&&!high),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scene=new THREE.Scene();scene.background=new THREE.Color(0x171818);scene.fog=new THREE.Fog(0x171818,32,72);
 const camera=new THREE.PerspectiveCamera(50,innerWidth/innerHeight,.1,100);
-const renderer=new THREE.WebGLRenderer({antialias:high});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;
+const renderer=new THREE.WebGLRenderer({antialias:high});renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.08;if(high){renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;}
 const stage=$('court-stage');stage.append(renderer.domElement);renderer.domElement.setAttribute('aria-label','Rendered courtroom with selectable camera views');renderer.domElement.tabIndex=0;
 function resize(){
  const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
- camera.aspect=w/h;camera.fov=THREE.MathUtils.clamp(2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(25))*1.15/camera.aspect)),50,86);camera.updateProjectionMatrix();
+ camera.aspect=w/h;camera.fov=THREE.MathUtils.clamp(2*THREE.MathUtils.radToDeg(Math.atan(Math.tan(THREE.MathUtils.degToRad(25))*1.15/camera.aspect)),50,86);if(camera.aspect<.9)camera.setViewOffset(w,h,0,-h*.21,w,h);else camera.clearViewOffset();camera.updateProjectionMatrix(); // on a phone the radio sits at the top, so faces go below it
  renderer.setPixelRatio(Math.min(devicePixelRatio,low?1.0:1.4,Math.sqrt(1920*1080/(w*h))));renderer.setSize(w,h,false);
 }
 // Procedural artwork in the authored court palette, sRGB color and linear bump/roughness.
@@ -52,7 +56,7 @@ const green=mat(0x3a5551,.72),red=mat(0x702c2d,.7),glass=new THREE.MeshBasicMate
 const lightField=[[-7,6.6,-10,0xffdeae,93],[7,6.6,-10,0xffdfb6,93],[0,6.2,-2,0xffecd1,100],[-7,6.8,5,0xe4ecff,80],[7,6.8,5,0xe4ecff,80]];
 if(high){
  scene.add(new THREE.HemisphereLight(0xfff4e7,0x6c6255,.94));
- const sun=new THREE.DirectionalLight(0xfff3df,1.35);sun.position.set(4,12,5);scene.add(sun);
+ const sun=new THREE.DirectionalLight(0xfff3df,1.35);sun.position.set(4,8.3,4);sun.target.position.set(-2.5,0,-7.5);scene.add(sun,sun.target);sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-13,right:13,top:13,bottom:-13,near:.1,far:26});sun.shadow.mapSize.set(coarse?1024:2048,coarse?1024:2048);sun.shadow.normalBias=.03;sun.shadow.bias=-.0004;
  for(const [x,y,z,color,intensity] of lightField.slice(0,3)){const l=new THREE.PointLight(color,intensity,22,2);l.position.set(x,y,z);scene.add(l);}
  // Original synthetic float HDR dome with overhead warm and cool window lobes.
  // This approximates room radiance; it is not a captured HDRI or scene reflection.
@@ -76,7 +80,7 @@ function illumination(p,normal=null){
  return c;
 }
 function flush(){
- if(high){for(const [geo,materials] of batches)for(const [m,items] of materials){const mesh=new THREE.InstancedMesh(geo,m,items.length);items.forEach((p,i)=>mesh.setMatrixAt(i,p));mesh.computeBoundingSphere();scene.add(mesh);}}
+ if(high){for(const [geo,materials] of batches)for(const [m,items] of materials){const mesh=new THREE.InstancedMesh(geo,m,items.length);items.forEach((p,i)=>mesh.setMatrixAt(i,p));mesh.computeBoundingSphere();mesh.castShadow=m!==lampGlow&&m!==glass;mesh.receiveShadow=true;scene.add(mesh);}}
  else{
   // Static room geometry is transformed and shaded once, merged by material
   // and longitudinal room section to avoid submitting off-camera sections.
@@ -100,7 +104,7 @@ function flush(){
 function panel(w,h,x,y,z,rx,ry,m){
  const geo=new THREE.PlaneGeometry(w,h,high?1:Math.ceil(w/1.4),high?1:Math.ceil(h/1.4)),o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.rotation.set(rx,ry,0);o.updateMatrixWorld(true);
  if(!high){const a=geo.attributes.position,colors=[],normal=new THREE.Vector3(0,0,1).transformDirection(o.matrixWorld);for(let i=0;i<a.count;i++){const col=illumination(v3.fromBufferAttribute(a,i).applyMatrix4(o.matrixWorld),normal);colors.push(col.r,col.g,col.b);}geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));}
- scene.add(o);
+ o.receiveShadow=high;scene.add(o);
 }
 // Original court architecture: coffered ceiling, paneled stone/plaster shell, timber dado.
 panel(26,32,0,0,0,-Math.PI/2,0,carpet);
@@ -145,6 +149,7 @@ function chair(x,z,base,ry=0,seat=.46,wide=.52,back=.88){
 }
 chair(0,-12.66,.60,0,.92,.84,1.43);
 for(let i=0;i<6;i++)chair(-10.4,-8+i*1.4,.30,Math.PI/2,.47,.52,.88);
+for(let i=0;i<6;i++)chair(-11.7,-8+i*1.4,.60,Math.PI/2,.47,.52,.88); // twelve jurors, two rows
 for(const x of [-3.4,3.4]){
  box(3.4,.14,1.6,oak,x,.85,-3.5);box(3.30,.10,1.52,walnut,x,.76,-3.5);
  for(const dx of [-1.5,1.5]){box(.13,.77,1.4,walnut,x+dx,.40,-3.5);box(.22,.11,1.48,edge,x+dx,.06,-3.5);}
@@ -168,7 +173,24 @@ function sign(text,w,h,x,y,z,ry=0){
  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,toneMapped:false}));o.position.set(x,y,z);o.rotation.y=ry;scene.add(o);
 }
 sign('COURT OF THE CONCOURSE',7.6,.75,0,6.32,-15.46);
-box(1.28,.19,.06,dark,0,1.97,-10.63);sign('HON. JUDGE VANCE',1.22,.16,0,1.97,-10.59);
+box(1.28,.19,.06,dark,0,1.97,-10.63);sign('JUDGE HOWARD',1.22,.16,0,1.97,-10.59);
+// The working parts of a courtroom: the reporter's desk, a flag each side of the bench, a clock that is right, and the screen that shows the case.
+box(1.5,.07,.8,oak,2.9,.74,-8.6);for(const x of [2.25,3.55])box(.08,.72,.7,walnut,x,.36,-8.6);box(.34,.09,.26,black,2.9,.83,-8.55);tube(.02,.3,bronze,2.9,.6,-8.55);chair(2.9,-9.3,0,0,.46,.5,.86);
+box(.9,.05,.6,oak,-2.1,.98,-9.1);tube(.05,.95,walnut,-2.1,.5,-9.1);tube(.26,.05,dark,-2.1,.03,-9.1); // the lectern
+tube(.05,.16,glass,-2.35,1.0,-3.7);tube(.05,.16,glass,4.3,1.0,-3.75);tube(.05,.16,glass,-.95,2.18,-11.6); // water on the tables and the bench
+const art=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'));const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t;};
+const hang=(map,w,h,x,y,z,ry=0,lit=false)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h,lit?1:16,1),lit||!high?new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,toneMapped:!lit}):new THREE.MeshStandardMaterial({map,side:THREE.DoubleSide,roughness:.9}));m.position.set(x,y,z);m.rotation.y=ry;m.castShadow=high&&!lit;scene.add(m);return m;};
+const fold=(m)=>{const a=m.geometry.attributes.position;for(let i=0;i<a.count;i++)a.setZ(i,Math.sin(a.getX(i)*15)*.03);m.geometry.computeVertexNormals();return m;};
+// Hung straight down, the way flags hang indoors: the stars at the viewer's top left.
+const usa=art(200,380,(g)=>{for(let i=0;i<13;i++){g.fillStyle=i%2?'#f1efe8':'#a3192b';g.fillRect(i*200/13,0,16,380);}g.fillStyle='#1d2b55';g.fillRect(0,0,108,152);g.fillStyle='#f1efe8';for(let r=0;r<9;r++)for(let c=0;c<(r%2?5:6);c++){g.beginPath();g.arc(11+r*10.8,13+(r%2?12.6:0)+c*25.2,3.6,0,7);g.fill();}});
+const court=art(200,380,(g)=>{g.fillStyle='#1b2a4a';g.fillRect(0,0,200,380);g.strokeStyle='#c9a227';g.lineWidth=8;g.strokeRect(6,6,188,368);g.fillStyle='#c9a227';g.font='700 34px Georgia,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('BLUEBACK',100,150,170);g.fillText('COURT',100,196,170);g.beginPath();g.arc(100,265,26,0,7);g.stroke();});
+for(const [x,map] of [[-3.75,usa],[3.75,court]]){tube(.03,3.3,brass,x,2.25,-14.6);tube(.2,.06,brass,x,.63,-14.6);batch(sphereGeo,brass,x,3.95,-14.6,.07,.07,.07);const f=fold(hang(map,.95,1.75,x+.42,2.95,-14.55));void f;}
+const clockFace=document.createElement('canvas');clockFace.width=clockFace.height=256;const clockMap=new THREE.CanvasTexture(clockFace);clockMap.colorSpace=THREE.SRGBColorSpace;let clockMin=-1;
+function tellTime(){const d=new Date();if(d.getMinutes()===clockMin)return;clockMin=d.getMinutes();const g=clockFace.getContext('2d');g.fillStyle='#3a2517';g.fillRect(0,0,256,256);g.fillStyle='#f3ecdc';g.beginPath();g.arc(128,128,112,0,7);g.fill();g.fillStyle='#221a14';g.font='600 27px Georgia,serif';g.textAlign='center';g.textBaseline='middle';for(let i=1;i<=12;i++)g.fillText(i,128+Math.sin(i*Math.PI/6)*90,129-Math.cos(i*Math.PI/6)*90);g.strokeStyle='#221a14';g.lineCap='round';for(const [a,l,w] of [[(d.getHours()%12+clockMin/60)*Math.PI/6,52,9],[clockMin*Math.PI/30,80,5]]){g.lineWidth=w;g.beginPath();g.moveTo(128,128);g.lineTo(128+Math.sin(a)*l,128-Math.cos(a)*l);g.stroke();}clockMap.needsUpdate=true;}
+tellTime();hang(clockMap,.95,.95,-7.6,6.2,-15.4,0,true);
+const board=document.createElement('canvas');board.width=768;board.height=432;const boardMap=new THREE.CanvasTexture(board);boardMap.colorSpace=THREE.SRGBColorSpace;box(3.5,2.06,.12,black,7.6,3.95,-15.1);hang(boardMap,3.32,1.87,7.6,3.95,-15.02,0,true);
+/** The screen beside the bench: what is being tried. */
+function showCase(top,title,lines){const g=board.getContext('2d');g.fillStyle='#0e1a24';g.fillRect(0,0,768,432);g.fillStyle='#c9a227';g.fillRect(0,0,768,10);g.textAlign='left';g.textBaseline='top';g.font='600 34px system-ui,sans-serif';g.fillText(top,40,42,690);const wrap=(t,y,px,step,max,c)=>{g.font=`${px>40?700:500} ${px}px system-ui,sans-serif`;g.fillStyle=c;let l='',n=0;for(const w of t.split(' ')){if(g.measureText(l+w).width>690&&n<max-1){g.fillText(l,40,y);y+=step;l='';n++;}l+=w+' ';}g.fillText(l,40,y,690);return y+step;};wrap(lines,wrap(title,102,54,62,3,'#ffffff')+14,31,42,3,'#c5d2dc');boardMap.needsUpdate=true;}
 flush();
 // Original anatomy-aware, articulated low-poly actors with distinct attire and skin tones.
 // Not skeletal skinning or performance-capture; frame-stable root positions.
@@ -205,7 +227,7 @@ function person(role,color,skin,hair,x,y,z,ry,seated=false,seat=.46){
  const head=new THREE.Group();head.position.set(0,neck+.015,0);
  const face=[[headGeo,skin,0,.134,0,.103,.137,.098],[headGeo,skin,0,.060,.022,.083,.076,.076],[headGeo,hair,0,.211,-.026,.108,.069,.105],[smallGeo,skin,0,.117,.096,.024,.036,.036],[smallGeo,skin,0,.084,.102,.033,.017,.022]];
  for(const s of [-1,1])face.push([smallGeo,skin,s*.105,.120,-.002,.018,.032,.022],[smallGeo,0xe2d9c8,s*.039,.149,.088,.023,.010,.011],[smallGeo,0x332520,s*.039,.149,.096,.009,.009,.006],[smallGeo,hair,s*.041,.17,.088,.027,.006,.009],[smallGeo,skin,s*.04,.098,.078,.045,.025,.029]);
- face.push([smallGeo,0x6e4334,0,.062,.096,.034,.006,.008]);if(judge)for(const s of [-1,1])face.push([smallGeo,0x50473c,s*.050,.152,.09,.032,.018,.008]);
+ face.push([smallGeo,0x6e4334,0,.062,.096,.034,.006,.008]);if(judge)face.push([smallGeo,0x2a170d,-.052,.093,.099,.0055,.0055,.004]); // Howard's mole, the right side of his face, always
  head.add(merged(face));g.add(head);
  let gesture,leftArm;for(const s of [-1,1]){
   const a=new THREE.Group();a.position.set(s*.235,shoulder-.035,0);
@@ -218,7 +240,7 @@ function person(role,color,skin,hair,x,y,z,ry,seated=false,seat=.46){
  g.position.set(x,y,z);g.rotation.y=ry;g.userData={baseY:y,head,gesture,role,seated};scene.add(g);return g;
 }
 const actors={
- judge:person('judge',0x222528,0x976346,0x322e29,0,.6,-12.6,0,true,.92),
+ judge:person('judge',0x222528,0x7a4a30,0x1a1411,0,.6,-12.6,0,true,.92),
  witness:person('witness',0x985f46,0xb78056,0x35281f,-4.6,.4,-10.6,.57),
  prosecution:person('prosecution',0x304964,0x855336,0x241d1a,-3.4,0,-2.3,Math.PI),
  defense:person('defense',0x475c68,0xb98661,0x4a3830,3.4,0,-2.3,Math.PI),
@@ -226,10 +248,14 @@ const actors={
  jury:person('jury',0x4e6266,0xc38d62,0x47382b,-10.4,.3,-8,Math.PI/2,true,.47)
 };
 const juryColors=[0x6b4e36,0x394a59,0x6b5f50,0x384f46,0x77534d],skins=[0xb37d57,0x815034,0xe0b18a,0x9c6546,0x5c3825];
-for(let i=1;i<6;i++)person('juror',juryColors[i-1],skins[i-1],i%2?0x34251e:0x5f5141,-10.4,.3,-8+i*1.4,Math.PI/2,true,.47);
+const crowd=[];
+for(let i=1;i<12;i++)crowd.push(person('juror',juryColors[(i-1)%5],skins[(i*3)%5],i%2?0x34251e:0x5f5141,i<6?-10.4:-11.7,i<6?.3:.6,-8+(i%6)*1.4,Math.PI/2,true,.47));
+crowd.push(person('juror',0x54404a,0x815034,0x241d1a,2.9,0,-9.25,0,true,.46)); // the court reporter
 // Soft, original analytic contact proxies under floor-contact furniture/actors.
 const sd=new Uint8Array(64*64*4);for(let y=0;y<64;y++)for(let x=0;x<64;x++){const d=Math.hypot((x-31.5)/31.5,(y-31.5)/31.5);sd[(y*64+x)*4+3]=Math.round(145*Math.pow(Math.max(0,1-d),1.6));}
 const st=new THREE.DataTexture(sd,64,64);st.needsUpdate=true;st.magFilter=THREE.LinearFilter;const sg=new THREE.PlaneGeometry(2,2);sg.rotateX(-Math.PI/2);
+let people=null;
+if(high)import('./court-people.js').then(({seatCourt})=>{const seats=Array.from({length:12},(_,i)=>[i<6?-10.4:-11.7,i<6?.3:.6,-8+(i%6)*1.4,Math.PI/2]);if(!coarse){actors.jury.visible=false;crowd.forEach((g,i)=>{if(i<11)g.visible=false;});}people=seatCourt(scene,actors,{bailiff:[-6.9,0,-9.6,.7],jurors:seats,gallery:[[-4.2,0,4.2,Math.PI],[-7.1,0,4.2,Math.PI],[3.4,0,4.2,Math.PI],[5.3,0,4.2,Math.PI],[-3.1,0,6.6,Math.PI],[7.8,0,6.6,Math.PI]],full:!coarse});}).catch((e)=>console.warn('Plain figures stay:',e?.message||e));
 const sh=new THREE.InstancedMesh(sg,new THREE.MeshBasicMaterial({map:st,transparent:true,depthWrite:false,toneMapped:false}),15);
 let si=0;const contact=(x,y,z,w,d)=>sh.setMatrixAt(si++,temp.compose(v3.set(x,y+.008,z),q.identity(),s3.set(w,1,d)));
 contact(0,.60,-12.6,.75,.70);contact(-4.6,.4,-10.6,.45,.42);for(const x of [-3.4,3.4,4.3])contact(x,0,-2.3,.46,.42);
@@ -238,7 +264,8 @@ sh.count=si;sh.computeBoundingSphere();scene.add(sh);
 
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const presets = {
-  wide: { pos: V(0, 6.5, 8.5), target: V(0, 1.5, -8) }, judge: { pos: V(0, 2.84, -9.55), target: V(0, 2.43, -12.6) },
+  wide: { pos: V(0, 6.5, 8.5), target: V(0, 1.5, -8) }, judge: { pos: V(0.22, 2.74, -10.72), target: V(0, 2.4, -12.6) },
+  bailiff: { pos: V(0, 6.5, 8.5), target: V(0, 1.5, -8) }, defendant: { pos: V(2.2, 1.75, -6.6), target: V(4.1, 1.05, -2.3) },
   witness: { pos: V(-2.25, 2.25, -8.15), target: V(-4.6, 1.95, -10.6) }, prosecution: { pos: V(-1.5, 2, -6.8), target: V(-3.4, 1.2, -2.3) },
   defense: { pos: V(1.5, 2, -6.8), target: V(3.6, 1.2, -2.3) }, jury: { pos: V(-3.5, 2.4, -4.5), target: V(-10.4, 1.3, -4.5) }
 };
@@ -250,10 +277,10 @@ function setCam(key,instant){
  if(instant||quiet){smoothPos.copy(tPos);camera.position.copy(tPos);look.copy(tLook);camera.lookAt(look);}
 }
 const bar = $('cam-bar');
-Object.keys(presets).forEach((k) => { const b = document.createElement('button'); b.className = 'cam-btn'; b.dataset.camera=k; b.setAttribute('aria-pressed','false'); b.textContent = k[0].toUpperCase() + k.slice(1); b.addEventListener('click', () => setCam(k)); bar.appendChild(b); });
+Object.keys(presets).filter((k)=>k!=='bailiff'&&k!=='defendant').forEach((k) => { const b = document.createElement('button'); b.className = 'cam-btn'; b.dataset.camera=k; b.setAttribute('aria-pressed','false'); b.textContent = k[0].toUpperCase() + k.slice(1); b.addEventListener('click', () => setCam(k)); bar.appendChild(b); });
 
 const script = [
-  { state: 'OPENING', speaker: 'judge', name: 'Hon. Judge Vance', cam: 'judge', canObject: false, text: 'Court is now in session. Prosecution, you may proceed with your witness examination.', alt: ['Be seated. This court is in session. Prosecution, call your witness.', 'Order. We are on the record. Prosecution, proceed.'] },
+  { state: 'OPENING', speaker: 'judge', name: 'Judge Howard', cam: 'judge', canObject: false, text: 'Court is now in session. Prosecution, you may proceed with your witness examination.', alt: ['Be seated. This court is in session. Prosecution, call your witness.', 'Order. We are on the record. Prosecution, proceed.'] },
   { state: 'EXAMINATION', speaker: 'prosecution', name: 'Prosecutor Miller', cam: 'prosecution', canObject: false, text: 'Mr. Vance, please tell the court what you saw outside the warehouse at midnight.', alt: ['Mr. Vance, in your own words: what happened at the warehouse that night?', 'Walk the jury through midnight at the warehouse, Mr. Vance.'] },
   { state: 'TESTIMONY', speaker: 'witness', name: 'Witness (Marcus Vance)', cam: 'witness', canObject: true, isContradiction: false, text: 'I was walking my dog across the street when I heard glass shattering near the loading dock.' },
   { state: 'TESTIMONY', speaker: 'witness', name: 'Witness (Marcus Vance)', cam: 'witness', canObject: true, isContradiction: true, objectionReason: 'Hearsay & contradiction! Flight logs prove the witness was out of state that night.', text: 'And my neighbor told me the defendant was definitely holding a crowbar by the gate!' },
@@ -263,16 +290,16 @@ const script = [
 class TrialFSM {
   constructor(s) { this.script = s; this.index = 0; this.state = 'IDLE'; this.speaker = null; this.sub = []; this.cred = 0; this.render(s[0]); }
   render(n) { if (n.kcVerdict && this.onVerdict && !n.text) this.onVerdict(n); this.line = n.alt && Math.random() < 0.67 ? [n.text, ...n.alt][Math.floor(Math.random() * (n.alt.length + 1))] : n.text; this.speaker = n.speaker; this.state = n.state; setCam(n.cam, !!n.instantCut); $('speaker-name').textContent = n.name; $('fsm-state').textContent = 'STATE: ' + n.state; $('dialogue-text').textContent = this.line; this.onLine?.(n, this.line); $('btn-object').disabled = !n.canObject; }
-  next() { if (this.sub.length) { this.render(this.sub.shift()); return; } if (this.kc && this.index >= this.script.length - 1) { this.onEnd?.(); return; } this.index = (this.index + 1) % this.script.length; this.render(this.script[this.index]); }
+  next() { if (this.sub.length) { this.render(this.sub.shift()); return; } if ((this.kc || this.big) && this.index >= this.script.length - 1) { this.onEnd?.(); return; } this.index = (this.index + 1) % this.script.length; this.render(this.script[this.index]); }
   object() {
     const n = this.script[this.index];
     if (!n.canObject || this.state === 'OBJECTION_INTERRUPT' || this.sub.length) return;
     shake = quiet ? 0 : 0.12; const ban = $('objection-banner'); ban.classList.add('show'); setTimeout(() => ban.classList.remove('show'), 1100);
-    const win = !!n.isContradiction; if (win) this.struck = true; this.cred += win ? 1 : -1; $('cred-n').textContent = this.cred;
+    const win = !!n.isContradiction; if (win) { this.struck = true; this.strikes = (this.strikes || 0) + 1; n.canObject = false; n.gone = true; } else this.misses = (this.misses || 0) + 1; this.cred += win ? 1 : -1; $('cred-n').textContent = this.cred;
     this.sub = [
       { state: 'OBJECTION_INTERRUPT', speaker: 'defense', name: 'Defense Counsel (You)', cam: 'defense', instantCut: true, canObject: false, text: win ? 'Objection! ' + n.objectionReason : 'Objection! Relevance, Your Honor!' },
-      win ? { state: 'RULING_SUSTAINED', speaker: 'judge', name: this.kc ? 'Judge Howard' : 'Hon. Judge Vance', cam: 'judge', canObject: false, text: 'Sustained! The witness’s hearsay is stricken from the record. Jury, disregard that.' }
-          : { state: 'RULING_OVERRULED', speaker: 'judge', name: this.kc ? 'Judge Howard' : 'Hon. Judge Vance', cam: 'judge', canObject: false, text: this.kc ? 'Overruled. The witness may continue.' : 'Overruled. The witness is establishing timeline context. Proceed, Mr. Vance.' }
+      win ? { state: 'RULING_SUSTAINED', speaker: 'judge', name: 'Judge Howard', cam: 'judge', canObject: false, text: this.big ? (this.big.city ? 'Sustained. That is struck from the record. I will not consider it.' : 'Sustained. That is struck from the record. The jury will disregard it.') : 'Sustained! The witness’s hearsay is stricken from the record. Jury, disregard that.' }
+          : { state: 'RULING_OVERRULED', speaker: 'judge', name: 'Judge Howard', cam: 'judge', canObject: false, text: this.kc || this.big ? 'Overruled. The witness may continue.' : 'Overruled. The witness is establishing timeline context. Proceed, Mr. Vance.' }
     ];
     this.next();
   }
@@ -282,7 +309,7 @@ const voice = new Speaker();
 let auto = !params.has('manual');
 const speakNow = (n, text) => { voice.stop(); if (auto) voice.say({ who: n.name, text }, () => fsm.next()); else if (voice.sound) voice.say({ who: n.name, text }); };
 TrialFSM.prototype.onLine = function (n, text) { speakNow(n, text); };
-const fsm = new TrialFSM(script);
+const fsm = new TrialFSM(script); showCase('BLUEBACK COURT', 'Judge Howard presiding', 'Practice trial: the warehouse at midnight');
 {
   const mk = (t, label) => { const b = document.createElement('button'); b.className = 'cam-btn'; b.textContent = t; b.setAttribute('aria-pressed', 'false'); b.title = label; return b; };
   const autoB = mk(auto ? 'Auto: on' : 'Auto: off', 'The trial runs by itself'), soundB = mk('Sound: off', 'Hear them speak');
@@ -310,14 +337,16 @@ addEventListener('keydown',(e)=>{
   fields.append(name,off,mk('span','Days'),days,go,out);
   box.append(mk('summary','Sentencing'),fields);$('court-tools').append(box);
 }
-const clock=new THREE.Clock();
+const clock=new THREE.Clock(),pace=[];
 function animate(){
  requestAnimationFrame(animate);
- const dt=Math.min(.08,clock.getDelta()),t=clock.elapsedTime,a=quiet?1:1-Math.exp(-7*dt);
+ const raw=clock.getDelta(),dt=Math.min(.08,raw),t=clock.elapsedTime,a=quiet?1:1-Math.exp(-7*dt);tellTime();
+ if(high&&!params.has('quality')&&people&&!document.hidden&&raw<1&&pace.length<150){pace.push(raw);if(pace.length===150&&pace.slice(60).sort((x,y)=>x-y)[45]>.045){try{sessionStorage.setItem(SLOW,'1');const u=new URL(location.href);if(fsm.big)u.searchParams.set('case',fsm.big.n);location.replace(u);}catch{/* no storage: leave it */}}}
+ people?.update(quiet?0:dt,t,fsm.speaker);
  smoothPos.lerp(tPos,a);look.lerp(tLook,a);camera.position.copy(smoothPos);
  if(!quiet&&shake>.002){camera.position.x+=Math.sin(t*48)*shake;camera.position.y+=Math.sin(t*37)*shake*.55;shake*=Math.exp(-9*dt);}
  camera.lookAt(look);
- Object.entries(actors).forEach(([k,g])=>{
+ Object.entries(actors).forEach(([k,g])=>{if(!g.visible)return;
   const talking=k===fsm.speaker,head=g.userData.head,arm=g.userData.gesture;
   const hx=!quiet&&talking?Math.sin(t*2.2)*.035:0,hy=!quiet&&talking?Math.sin(t*1.45)*.055:0,ax=!quiet&&talking?-.04+.06*Math.sin(t*2.4):0;
   head.rotation.x=THREE.MathUtils.lerp(head.rotation.x,hx,a);head.rotation.y=THREE.MathUtils.lerp(head.rotation.y,hy,a);arm.rotation.x=THREE.MathUtils.lerp(arm.rotation.x,ax,a);
@@ -332,19 +361,43 @@ const toNode = (l) => ({ state: l.verdict ? 'VERDICT' : { judge: 'BENCH', witnes
 let docketWorld = null, docketTimer = 0;
 const docketOut = document.createElement('div'); docketOut.id = 'docket-out'; docketOut.setAttribute('role', 'status');
 function openDocket() {
-  clearTimeout(docketTimer); docketWorld = kcWorld(); const c = fileCase(docketWorld, docketWorld.day * 100 + docketWorld.cases.length + 1);
+  clearTimeout(docketTimer); fsm.big = null; docketWorld = kcWorld(); const c = fileCase(docketWorld, docketWorld.day * 100 + docketWorld.cases.length + 1);
   if (!c) { docketOut.textContent = 'No case on the docket today.'; return; }
   fsm.kc = c; fsm.struck = false; fsm.sub = []; fsm.index = 0; fsm.script = caseScript(c).map(toNode);
   fsm.onVerdict = (n) => { decide(docketWorld, c, { struck: fsm.struck }); const [fore, judge] = verdictLines(c); n.text = fore.text; fsm.script.push(toNode(judge)); };
   fsm.onEnd = () => { docketOut.textContent = `Case ${c.id} decided: ${c.winner === 'plaintiff' ? 'plaintiff' : 'defendant'} wins, ${c.votes.plaintiff} to ${c.votes.defendant}. Everyone in it will remember, back in Kansas City.`; if (auto) docketTimer = setTimeout(openDocket, 7000); };
-  docketOut.textContent = `Now hearing ${c.id}: ${c.title}.`; fsm.render(fsm.script[0]);
+  docketOut.textContent = `Now hearing ${c.id}: ${c.title}.`; showCase(`CASE ${c.id}`, c.title[0].toUpperCase() + c.title.slice(1), 'Small claims between neighbors'); fsm.render(fsm.script[0]);
 }
+/* THE BIG DOCKET: 1,000 cases, and you are the defendant. Guilty means the Prison Block (court-cases.js). */
+const RKEY = 'bb-court-docket', readRecord = () => { try { const r = JSON.parse(localStorage.getItem(RKEY) || 'null'); if (r && Array.isArray(r.heard)) return { heard: r.heard.filter((n) => Number.isInteger(n)).slice(-TOTAL), guilty: r.guilty | 0, free: r.free | 0 }; } catch { /* start fresh */ } return { heard: [], guilty: 0, free: 0 }; };
+const record = readRecord(), caseBox = document.createElement('details'), pickGroup = document.createElement('select'), pickNumber = document.createElement('input'); let toPrison = false;
+const nextLabel = () => { $('btn-next').textContent = toPrison ? 'Go to the Prison Block \u2192' : 'Next Statement \u2192'; };
+const bigNode = (l) => ({ state: { bailiff: 'IN SESSION', prosecution: 'THE CASE', witness: 'TESTIMONY', defendant: 'DEFENSE', jury: 'VERDICT' }[l.role] || (l.verdict ? 'VERDICT' : 'BENCH'), speaker: l.role, name: l.name, cam: l.role, canObject: !!l.canObject, isContradiction: !!l.improper, objectionReason: l.objection, text: l.text, kcVerdict: !!l.verdict });
+function stopCase() { clearTimeout(docketTimer); fsm.kc = fsm.big = null; fsm.onEnd = fsm.onVerdict = null; fsm.sub = []; fsm.index = 0; fsm.struck = false; fsm.strikes = fsm.misses = 0; toPrison = false; docketOut.textContent = ''; nextLabel(); }
+function hear(c) {
+  if (!c) { docketOut.textContent = `Pick a case from 1 to ${TOTAL}.`; return; } stopCase(); caseBox.open = false; fsm.big = c; pickNumber.value = c.n; fsm.script = caseLines(c).map(bigNode); let out = null;
+  showCase(`CASE ${c.id}`, c.charge.replace(' (city ordinance)', ''), `${c.city ? 'The City' : 'The State'} against you \u00b7 ${c.city ? 'Judge Howard decides' : 'Twelve jurors decide'}`);
+  fsm.onVerdict = (n) => {
+    out = verdict(c, { struck: fsm.strikes, missed: fsm.misses }); const [said, sentence] = out.lines; n.text = said.text; n.speaker = n.cam = said.role; n.name = said.name; fsm.script.push(bigNode(sentence));
+    if (!record.heard.includes(c.n)) record.heard.push(c.n); record[out.guilty ? 'guilty' : 'free']++; try { localStorage.setItem(RKEY, JSON.stringify(record)); } catch { /* this visit only */ }
+    if (out.guilty) lockUp(c); else letOut(); toPrison = out.guilty; nextLabel(); showCase(`CASE ${c.id}`, out.guilty ? 'GUILTY' : 'NOT GUILTY', out.guilty ? `${c.charge.replace(' (city ordinance)', '')} \u00b7 ${c.term}` : 'The defendant is free to go'); tally();
+  };
+  fsm.onEnd = () => { if (out?.guilty) location.href = '/prison-sim'; else hear(nextCase(record.heard, pickGroup.value)); };
+  fsm.render(fsm.script[0]);
+}
+const tallyOut = document.createElement('div'), tally = () => { tallyOut.textContent = `Heard ${record.heard.length} of ${TOTAL.toLocaleString()}. Guilty ${record.guilty}, walked free ${record.free}.`; };
 {
-  const b = document.createElement('button'); b.className = 'cam-btn'; b.textContent = 'Kansas City docket'; b.title = 'Real cases between the 50,000 residents';
-  const classic = document.createElement('button'); classic.className = 'cam-btn'; classic.textContent = 'Classic trial';
-  b.addEventListener('click', openDocket); classic.addEventListener('click', () => { clearTimeout(docketTimer); fsm.kc = null; fsm.onEnd = fsm.onVerdict = null; fsm.script = script; fsm.index = 0; fsm.sub = []; docketOut.textContent = ''; fsm.render(script[0]); });
-  $('court-tools').append(b, classic, docketOut);
-  if (params.get('docket') === 'kc') openDocket();
+  caseBox.id = 'case-panel'; const sum = document.createElement('summary'), f = document.createElement('div'), btn = (text, go) => { const b = document.createElement('button'); b.className = 'cam-btn'; b.type = 'button'; b.textContent = text; b.addEventListener('click', go); return b; }, note = (text) => { const p = document.createElement('p'); p.textContent = text; return p; };
+  sum.textContent = `${TOTAL.toLocaleString()} cases`; f.className = 'sentence-fields'; pickGroup.setAttribute('aria-label', 'Kind of case'); pickNumber.type = 'number'; pickNumber.min = 1; pickNumber.max = TOTAL; pickNumber.setAttribute('aria-label', `Case number, 1 to ${TOTAL}`);
+  for (const [id, name] of [['', `Every kind (${TOTAL})`], ...Object.entries(GROUPS).map(([k, v]) => [k, `${v} (${countIn(k)})`])]) { const o = document.createElement('option'); o.value = id; o.textContent = name; pickGroup.append(o); }
+  f.append(note('You are the defendant. Judge Howard presides. If you are found guilty you go to the Prison Block. Object when a witness repeats gossip, guesses, or attacks your character.'), pickGroup, btn('Next case', () => hear(nextCase(record.heard, pickGroup.value))), pickNumber, btn('Hear this case number', () => hear(caseAt(Number(pickNumber.value)))), tallyOut,
+    btn('Neighbors\u2019 small claims', () => { stopCase(); caseBox.open = false; openDocket(); }), btn('Practice trial', () => { stopCase(); caseBox.open = false; fsm.script = script; for (const n of script) if (n.gone) { n.gone = false; n.canObject = true; } showCase('BLUEBACK COURT', 'Judge Howard presiding', 'Practice trial: the warehouse at midnight'); fsm.render(script[0]); }), note('Every case and everyone in it is made up for this game. It is not legal advice.'));
+  caseBox.append(sum, f); $('court-tools').append(caseBox, docketOut); tally();
+  if (params.get('docket') === 'kc') openDocket(); else if (params.get('trial') !== 'classic') hear(caseAt(Number(params.get('case'))) || nextCase(record.heard));
 }
-window.COURT={fsm,setCam,actors,voice,openDocket,get world(){return docketWorld;},get auto(){return auto;}};
+{ // on a phone only the trial stays on screen: cameras and tools tuck behind one button
+  const head = $('court-header'), m = document.createElement('button'); m.id = 'court-menu'; m.type = 'button'; m.className = 'cam-btn'; const set = (on) => { head.classList.toggle('open', on); m.textContent = on ? 'Close' : 'Menu'; m.setAttribute('aria-expanded', String(on)); }; m.addEventListener('click', () => set(!head.classList.contains('open'))); set(false);
+  head.append(m); head.prepend(caseBox); for (const b of [caseBox, $('sentence-panel')]) b.addEventListener('toggle', () => { if (b.open) for (const o of [caseBox, $('sentence-panel')]) if (o !== b) o.open = false; });
+}
+window.COURT={fsm,setCam,actors,voice,openDocket,hear,record,get people(){return people;},get world(){return docketWorld;},get auto(){return auto;}};
 animate();

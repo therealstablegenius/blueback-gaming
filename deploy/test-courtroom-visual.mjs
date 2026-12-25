@@ -36,7 +36,7 @@ try{for(const profile of process.env.PROFILE?[process.env.PROFILE]:Object.keys(p
     if(version==='before'&&['courtroom.html','courtroom.css'].includes(f))return route.fulfill({contentType:f.endsWith('.html')?'text/html':'text/css',body:await readFile(resolve(base,f),'utf8')});
     return route.continue();
    });
-   const t0=Date.now();await page.goto(origin+'/casino-floor/courtroom.html?manual'+(process.env.QUALITY?'&quality='+process.env.QUALITY:''),{waitUntil:'domcontentloaded',...opts});
+   const t0=Date.now();await page.goto(origin+'/casino-floor/courtroom.html?manual&trial=classic'+(process.env.QUALITY?'&quality='+process.env.QUALITY:''),{waitUntil:'domcontentloaded',...opts});
    await page.waitForFunction(()=>window.COURT&&window.__cv,null,opts);const readyMs=Date.now()-t0;
    await page.evaluate(()=>{__cv.setCam('judge',true);});
    await page.waitForTimeout(180);
@@ -51,6 +51,7 @@ try{for(const profile of process.env.PROFILE?[process.env.PROFILE]:Object.keys(p
     const visible=await locator.evaluate(el=>{const a=el.getBoundingClientRect();return el.contains(document.elementFromPoint(a.x+a.width/2,a.y+a.height/2));});
     if(!visible&&version==='before'){blocked.push(label);await locator.evaluate(el=>el.click());}else if(mobile){await locator.tap();}else await locator.click();
    }
+   const menu=page.locator('#court-menu');if(version==='after'&&await menu.isVisible())await click(menu,'Menu');
    for(const k of cameras){const label=k[0].toUpperCase()+k.slice(1);await click(page.getByRole('button',{name:label,exact:true}),'camera '+k);assert.ok(await page.evaluate(k=>__cv.pos.distanceTo(__cv.presets[k].pos)<.0001,k));}
    assert.equal(await page.locator('#fsm-state').textContent(),'STATE: OPENING');assert.ok(await page.locator('#btn-object').isDisabled());
    const next=async(s)=>{await click(page.locator('#btn-next'),'Next');assert.equal(await page.locator('#fsm-state').textContent(),'STATE: '+s);};

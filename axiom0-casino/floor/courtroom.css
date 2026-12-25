@@ -3,7 +3,7 @@ html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#141717;col
 body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:relative}
 #court-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) 8px max(10px,env(safe-area-inset-left));background:#191b1b;border-bottom:1px solid #826b4c;z-index:15;position:relative}
 #cam-bar{display:flex;gap:5px;flex-wrap:wrap}
-.cam-btn,#sentence-panel summary{background:#26302f;color:#f2e8d9;border:1px solid #8d806b;padding:7px 10px;cursor:pointer;border-radius:4px;font-size:12px;line-height:1.25;white-space:nowrap}
+.cam-btn,#sentence-panel summary,#case-panel summary{background:#26302f;color:#f2e8d9;border:1px solid #8d806b;padding:7px 10px;cursor:pointer;border-radius:4px;font-size:12px;line-height:1.25;white-space:nowrap}
 .cam-btn:hover,.cam-btn[aria-pressed=true]{background:#7b5a32;color:#fff5df;border-color:#e5bd7e}
 #court-tools{display:flex;align-items:center;justify-content:flex-end;gap:7px;flex:none}
 #cred{background:#242421;border:1px solid #8d806b;color:#f3e9d7;padding:7px 9px;border-radius:5px;white-space:nowrap;font-size:12px}
@@ -23,7 +23,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;posit
 #objection-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
 #sentence-panel summary{list-style-position:inside;user-select:none}
 .sentence-fields{position:absolute;right:10px;top:100%;width:min(310px,calc(100vw - 20px));max-height:60dvh;overflow:auto;background:#1e2321;border:1px solid #9a805a;color:#f3e9d7;padding:12px;border-radius:6px;font-size:13px;display:flex;flex-direction:column;gap:7px;box-shadow:0 8px 32px #0009}
-#sentence-panel input,#sentence-panel select{background:#303633;color:#fff;border:1px solid #a2947d;padding:9px;border-radius:4px;width:100%;min-width:0;font-size:14px}
+#sentence-panel input,#sentence-panel select,#case-panel input,#case-panel select{background:#303633;color:#fff;border:1px solid #a2947d;padding:9px;border-radius:4px;width:100%;min-width:0;font-size:14px}
 #sentence-panel button{background:#8c3a2a;color:#fff}
 #sentence-out{color:#f3d6a1;line-height:1.4;overflow-wrap:anywhere}#sentence-out a{color:#ffd498;text-decoration:underline}
 :focus-visible{outline:3px solid #ffe0ab;outline-offset:2px}
@@ -32,7 +32,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;posit
  #cam-bar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
  .cam-btn{min-height:42px;padding:6px 3px;font-size:12px}
  #court-tools{justify-content:space-between}
- #cred,#sentence-panel summary{font-size:12px;padding:5px 8px;min-height:30px}
+ #cred,#sentence-panel summary,#case-panel summary{font-size:12px;padding:5px 8px;min-height:30px}
  #dialogue-hud{padding:8px 9px max(8px,env(safe-area-inset-bottom))}
  #speaker-name{font-size:13px}
  #fsm-state{font-size:10px;max-width:48%}
@@ -40,9 +40,14 @@ body{height:100dvh;display:grid;grid-template-rows:auto minmax(0,1fr) auto;posit
  #controls-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
  .action-btn{font-size:12px;padding:8px 4px;min-height:44px}
  .sentence-fields{right:6px;width:min(315px,calc(100vw - 12px));max-height:56dvh}
- #sentence-panel input,#sentence-panel select{min-height:44px;font-size:16px}
+ #sentence-panel input,#sentence-panel select,#case-panel input,#case-panel select{min-height:44px;font-size:16px}
 }
 @media(max-width:650px) and (max-height:600px){
  .cam-btn{min-height:36px} #dialogue-text{min-height:34px;max-height:18dvh}
 }
 @media(prefers-reduced-motion:reduce){#objection-banner,#objection-banner.show{transition:none;transform:translate(-50%,-50%)}}
+
+#case-panel p{margin:0;line-height:1.4}#case-panel .cam-btn{white-space:normal;min-height:44px}#docket-out:empty{display:none}#docket-out{font-size:12px;max-width:260px}
+@media(max-width:650px){#court-tools{flex-wrap:wrap}}
+#court-menu{display:none}#court-header:has(details[open]){z-index:2147483000}#case-panel{position:static;flex:none}
+@media(max-width:650px){#court-header,#court-header.open{display:flex;flex-wrap:wrap;justify-content:space-between}#court-menu{display:block;min-width:84px}#case-panel summary{min-height:42px;display:flex;align-items:center;padding:6px 12px}#cam-bar,#court-tools{display:none}#court-header.open #cam-bar{display:grid;flex:1 0 100%;order:3}#court-header.open #court-tools{display:flex;flex:1 0 100%;order:4}}

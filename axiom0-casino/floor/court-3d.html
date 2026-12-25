@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE YARD COURT // BLUEBACK</title>
+<link rel="stylesheet" href="court-3d.css">
+</head>
+<body>
+<main id="court" aria-label="Basketball court"></main>
+<header id="score" role="status"><span>HOME <b id="home">0</b></span><span>AWAY <b id="away">0</b></span><span>SHOTS <b id="shots">0</b></span><span>STREAK <b id="streak">0</b></span></header>
+<details id="menu"><summary>Menu</summary><div>
+  <p>Hold Shoot and let go in the gold. Tap the floor to move there. Drag to look around, pinch or scroll to zoom. On a keyboard, hold Space.</p>
+  <div id="cams"><button data-cam="player">Player</button><button data-cam="broadcast">Broadcast</button><button data-cam="baseline">Baseline</button><button data-cam="rim">Rim cam</button><button data-cam="top">Top-down</button></div>
+  <button id="switch">Shoot at the other basket</button>
+  <a href="/prison-sim">Back to the Prison Block</a><a href="/courtroom">Go to court</a>
+</div></details>
+<div id="toast" aria-live="polite"></div>
+<footer><div id="meter" aria-hidden="true"><i></i><b></b></div><button id="shoot">Shoot</button></footer>
+<script type="module" src="court-3d.js"></script>
+</body>
+</html>

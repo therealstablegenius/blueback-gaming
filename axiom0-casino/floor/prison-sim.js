@@ -1,7 +1,8 @@
 // Original Blueback prison-block simulation, with a presentation-only cutaway.
 // Existing fictional schedule, six cell locks, AI, roster and player rules follow.
 import * as THREE from './three.module.js';
-import { cells as storeCells } from './underground-store.js';
+import { cells as storeCells, inmate } from './underground-store.js';
+let yourCase = null; const me = inmate(); // you, if Judge Howard sent you here
 
 const params = new URLSearchParams(location.search);
 const high = params.get('quality') === 'high';
@@ -344,8 +345,13 @@ const prisoners=[];
 
     // Name the prisoners from the shared justice store (what the courtroom sentenced) and list them on the board.
     {
-      const held = storeCells().prison.filter(Boolean).slice(0, prisoners.length), board = document.createElement('div'); board.id = 'inmate-board';
+      const all = storeCells().prison.filter(Boolean), held = all.filter((o) => !o.you).slice(0, prisoners.length), mine = all.find((o) => o.you), board = document.createElement('div'); board.id = 'inmate-board';
       const ttl = document.createElement('b'); ttl.textContent = 'PRISON ROSTER'; board.append(ttl);
+      if (me) {
+        const row = document.createElement('div'); row.textContent = `You (prison cell ${mine?.cell ?? 1}): ${me.charge} · ${me.term}`; board.append(row);
+        const d = document.createElement('details'), s = document.createElement('summary'), t = document.createElement('div'), line = (text) => { const p = document.createElement('p'); p.textContent = text; t.append(p); }, link = (href, text) => { const a = document.createElement('a'); a.href = href; a.textContent = text; t.append(a); };
+        d.id = 'your-case'; t.id = 'your-case-text'; s.textContent = 'Your case'; line(`Case ${me.id}: guilty of ${me.charge[0].toLowerCase() + me.charge.slice(1)}.`); line(`Judge Howard gave you ${me.term}. You are in cell 1 until the guards unlock it.`); link('/court-3d', 'Play ball in the yard'); link('/courtroom', 'Go back to court. Win your next case and you walk.'); d.append(s, t); d.open = true; yourCase = d; document.getElementById('panels').prepend(d);
+      }
       held.forEach((o, i) => {
         const row = document.createElement('div'); row.textContent = `Cell ${i + 1} (prison cell ${o.cell}): ${o.name} · ${o.offence.name} · ${o.daysLeft} days left`; board.append(row);
         const c = document.createElement('canvas'); c.width = 256; c.height = 48; const g = c.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(0, 0, 256, 48); g.fillStyle = '#ffd9a0'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center'; g.fillText(o.name, 128, 32);
@@ -435,9 +441,11 @@ triggerScheduleChange('YARD_TIME');
 // ==========================================
 // 6. PLAYER INFILTRATOR CONTROLLER & INPUTS
 // ==========================================
-const playerMesh = createCharacterMesh('player',4);
+const playerMesh = createCharacterMesh(me ? 'prisoner' : 'player',4);
 playerMesh.position.set(0, 0, 10);
+if (me) playerMesh.position.copy(cells[0].cellInteriorPos).add(new THREE.Vector3(1, 0, 1.4)); // you wake up in cell 1
 scene.add(playerMesh);
+let youInside = !!me, cellView = me ? 1 : 0;
 const playerState = {
 isCrouching: false,
 detected: false
@@ -524,7 +532,11 @@ if (moveDir.lengthSq() > 0) {
 moveDir.normalize();
 playerMesh.position.addScaledVector(moveDir, moveSpeed * dt);
 playerMesh.rotation.y = Math.atan2(moveDir.x, moveDir.z);
+if (yourCase?.open) yourCase.open = false; // out of the way once you move
 }
+// An inmate can't walk through his own cell: the walls hold him, and so does the door until a guard unlocks it.
+if (me && playerMesh.position.x < -8.2) { const c = cells[0], z = c.cellInteriorPos.z; if (youInside) { playerMesh.position.z = THREE.MathUtils.clamp(playerMesh.position.z, z - 2.9, z + 2.9); if (c.locked) playerMesh.position.x = Math.min(playerMesh.position.x, -8.7); } }
+youInside = !!me && playerMesh.position.x < -8.2 && Math.abs(playerMesh.position.z - cells[0].cellInteriorPos.z) < 3;
 // Clamp player inside hall bounds
 playerMesh.position.x = THREE.MathUtils.clamp(playerMesh.position.x, -12.8, 12.8);
 playerMesh.position.z = THREE.MathUtils.clamp(playerMesh.position.z, -19.5, 12.0);
@@ -620,12 +632,14 @@ p.waitTimer = 1.5 + Math.random() * 3.0;
 }
 }
 });
-// 6. Camera Follow
+// 6. Camera Follow (looks down into the cell while you're in it, over the walls)
+cellView += ((youInside ? 1 : 0) - cellView) * (reduced.matches ? 1 : Math.min(1, 4 * dt));
 camera.position.lerp(
-new THREE.Vector3(playerMesh.position.x * 0.65, 7.5, playerMesh.position.z + 8.2),
+new THREE.Vector3(playerMesh.position.x * (0.65 + 0.32 * cellView), 7.5 + 2.7 * cellView, playerMesh.position.z + 8.2 - 4.8 * cellView),
 reduced.matches?1:Math.min(1,8.0*dt)
 );
-camera.lookAt(playerMesh.position.x * 0.5, 1.0, playerMesh.position.z - 3.0);
+if (me) { const w = stage.clientWidth, h = stage.clientHeight; if (w < h && cellView > 0.01) camera.setViewOffset(w, h, w * 0.27 * cellView, 0, w, h); else if (camera.view?.enabled) camera.clearViewOffset(); } // on a phone, left of the radio
+camera.lookAt(playerMesh.position.x * (0.5 + 0.47 * cellView), 1.0, playerMesh.position.z - 3.0 + 2.6 * cellView);
 animateActors(dt,playerState.isCrouching);
 renderer.render(scene, camera);
 }
