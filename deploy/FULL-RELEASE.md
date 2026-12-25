@@ -312,3 +312,11 @@ All ten rooms separately rendered and fit both viewports (20/20) with
 disposable local solo tables. The 51 nested casino tests and sandbox
 tamper-refusal demo also passed. These are browser and local demo checks,
 not confirmation of physical device playback or external media providers.
+
+## 2026-12-24 — table restart failure recovery
+
+On the public-source baseline 158d571 (healthy DEMO_ONLY, 27 stamped public route GETs and all 93 manifest hashes checked across the two builds), isolated practice roulette reproduced a false fresh-table status at 390 and 1100 CSS pixels after the next room creation was rejected before any server write with HTTP 503. The completed table ID remained in the URL, but the client discarded its current table and the retry did nothing; the actual error was hidden in the setup view.
+
+Restart now serializes leave/create, retains the prior room or confirmed ended room until a fresh creation succeeds, and reports a failed creation visibly. Repeated taps cannot start two new tables during a request. No server, account, payment, settlement, odds, or audio changes. The new check `python deploy/check-room-restart-failure.py` uses only disposable loopback data: completed and active-forfeit cases at both widths, injected pre-write 503, visible retry, exactly one replacement, practice action and reload.
+
+Sequential gates passed: 325 root + 22 mock-only Peer Pay, 175 release, five SaaS, casino build, browser audio signal diagnostic, new four-case test, existing delayed-guest/duplicate-tap and restart checks, all ten original table rooms desktop/touch, Solitaire and 51 nested checks, isolated five-settlement/tamper-refusal demo. No production games or transactions ran. Physical speaker output, the absent separate HRM floor cut and an ambiguous commit-but-response-lost create are not verified.

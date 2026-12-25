@@ -163,13 +163,15 @@ function veil(){const area=$('game-area');area.querySelector('.pause-veil')?.rem
  const v=document.createElement('div');v.className='pause-veil';v.append(BB.text('b','PAUSED'),BB.text('p',room?.solo?'The table is on hold. The system only moves after you do.':'Your seat is on hold. Nothing is sent from your side until you resume.'));v.append(button('Resume',()=>setPaused(false),false,'gold-button'));area.append(v)}
 function setPaused(on){if(on&&!(room?.status==='active'&&!room.state?.finished))return;paused=on;selection=[];source=null;render();message(on?'Game paused.':'Welcome back. Your move when ready.')}
 function cheer(s,p){if(!room||!s)return;if(!s.finished){seenLive.add(room.id);return}if(s.winner===p&&seenLive.has(room.id)&&!cheered.has(room.id)){cheered.add(room.id);window.EzCheckin?.win()}}
-async function quit(){if(room?.status==='active'&&!room.state?.finished)await BB.api('/rooms/'+room.id+'/leave','POST',{})}
+async function quit(){if(room?.status==='active'&&!room.state?.finished)return BB.api('/rooms/'+room.id+'/leave','POST',{})}
 $('pause-game').onclick=()=>setPaused(!paused);
-$('restart-game').onclick=async()=>{if(!room||sending||pending)return;const solo=!!room.solo,g=room.game;if(room.status==='active'&&!room.state?.finished&&!confirm('Restart this game? The current game counts as a forfeit and a fresh table opens.'))return;
- try{await quit();paused=false;game=g;room=null;roomId=null;pending=null;selection=[];source=null;await openTable(solo);message(solo?'Fresh table. New shuffle, same rules.':'Fresh table opened. Copy the invite link for your second player.')}catch(e){message(e.message,true)}};
-$('stop-game').onclick=async()=>{if(!room)return;if(room.status==='active'&&!room.state?.finished&&!confirm('Stop this game? It counts as a forfeit and you return to the table menu.'))return;
+$('restart-game').onclick=async()=>{if(!room||sending||pending||seating)return;const solo=!!room.solo;if(room.status==='active'&&!room.state?.finished&&!confirm('Restart this game? The current game counts as a forfeit and a fresh table opens.'))return;
+ // Keep the old table (or the confirmed leave result) until creation succeeds.
+ // A rejected create must not mark the table fresh or discard the retry target.
+ await withSeat(async()=>{const ended=await quit();if(ended){room=ended;paused=false;render()}await createRoom(solo,true);message(solo?'Fresh table. New shuffle, same rules.':'Fresh table opened. Copy the invite link for your second player.')},e=>message(e.message,true))};
+$('stop-game').onclick=async()=>{if(!room||seating)return;if(room.status==='active'&&!room.state?.finished&&!confirm('Stop this game? It counts as a forfeit and you return to the table menu.'))return;
  try{await quit();location.assign('/room?game='+encodeURIComponent(room.game))}catch(e){message(e.message,true)}};
-async function send(action){if(paused||sending||!room||pending)return;pending={key:BB.key(),version:room.version,action};await retry()}
+async function send(action){if(paused||sending||seating||!room||pending)return;pending={key:BB.key(),version:room.version,action};await retry()}
 async function retry(){if(!pending||sending)return;sending=true;$('retry-action').hidden=true;render();try{room=await BB.api('/rooms/'+room.id+'/action','POST',pending);pending=null;selection=[];source=null;render()}catch(e){if(e.status&&e.status<500&&e.status!==429){pending=null;sending=false;await pollRoom();message(e.message,true)}else{message('Connection interrupted. Retry the same action.',true);$('retry-action').hidden=false}}finally{sending=false;const m=$('game-status').textContent,err=$('game-status').classList.contains('error');render();message(m,err)}}
 $('retry-action').onclick=retry;window.bluebackCabinetBusy=()=>sending||!!pending||room?.status==='active';
 // Opponent-only room updates must not silently discard an in-progress video poker hold.
@@ -195,11 +197,13 @@ async function loadOpen(){if(roomId)return;const box=$('available-tables');try{c
 /** No sign-in wall: a guest seat is made on the first click that needs one. */
 async function ensureUser(){if(user)return user;$('setup-message').textContent='Seating you as a guest…';return await auth.guest()}
 // The first seating intent owns the guest and table requests until they finish.
-async function withSeat(work){if(seating)return;seating=true;const controls=['solo-table','create-table','join-table'].map($);
- controls.forEach(b=>b.disabled=true);$('room-setup').setAttribute('aria-busy','true');
- try{await work()}catch(e){$('setup-message').textContent=e.message}
- finally{seating=false;controls.forEach(b=>b.disabled=false);$('room-setup').removeAttribute('aria-busy')}}
-async function openTable(solo){return withSeat(async()=>{await ensureUser();const r=await BB.api('/rooms','POST',{game,key:BB.key(),solo});room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()})}
+async function withSeat(work,onError=e=>{$('setup-message').textContent=e.message}){if(seating)return;seating=true;const controls=['solo-table','create-table','join-table','restart-game','stop-game','pause-game'].map($);
+ const busy=$('room-play').hidden?$('room-setup'):$('room-play');
+ controls.forEach(b=>b.disabled=true);busy.setAttribute('aria-busy','true');
+ try{await work()}catch(e){onError(e)}
+ finally{seating=false;controls.forEach(b=>b.disabled=false);busy.removeAttribute('aria-busy')}}
+async function createRoom(solo,restarting=false){await ensureUser();const r=await BB.api('/rooms','POST',{game,key:BB.key(),solo});if(restarting){paused=false;pending=null;selection=[];source=null}room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()}
+async function openTable(solo){return withSeat(()=>createRoom(solo))}
 $('create-table').onclick=()=>openTable(false);$('solo-table').onclick=()=>openTable(true);
 $('join-table').onclick=()=>withSeat(async()=>{await ensureUser();const r=await BB.api('/rooms/'+roomId+'/join','POST',{});room=r;if(r.game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()});
 $('invite').onclick=async()=>{const url=location.origin+'/room?id='+room.id;try{await navigator.clipboard.writeText(url);message('Invite link copied. Share it with another Blueback player.')}catch{message('Invite: '+url)}};

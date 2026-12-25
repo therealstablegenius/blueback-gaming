@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## 2026-12-24 — casino practice restart recovery (tested candidate)
+
+- Scope: keep the existing completed/left practice table visible until a replacement is confirmed, report a failed creation in its visible status area, and allow a retry. No server, settlement, odds, auth, account or audio changes. Gate: disposable failed-create replay at mobile and desktop widths; successful retry, action and reload; prior delayed-poll regression; all sequential casino checks. All four failed-create replays passed, including active-forfeit and completed-table cases on 390 and 1100 CSS pixels. 325 root + 22 mock-only payment adapter, 175 release, five SaaS, full build, browser audio signals, ten rooms on both viewports, prior restart, delayed guest/duplicate tap, Solitaire, 51 nested and sandbox tamper-refusal checks passed. Scope is pre-write 503 recovery, not an ambiguous commit-and-lost-response retry.
+
 ## 2026-12-24 — Civic map v9 (verified isolated candidate)
 
 - [Civic expansion](../../docs/kc-civic-map.md) reconciles the held v8 references, adds nine further distinct destinations and a Truth Ave Kansas City-only civic link. Compared with current main, 15 new static links (77 total) and two approximate district map stops (18 total), with both current public road-only tiles checked. No road geometry, boundary, permissions, player data, odds, or financial changes.
