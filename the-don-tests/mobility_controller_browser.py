@@ -43,6 +43,16 @@ with sync_playwright() as p:
   tap(9);assert snap()['status']=='paused';frozen=snap()['player']
   page.wait_for_timeout(200);assert snap()['player']==frozen
   tap(9);assert snap()['status']=='playing'
+  # Pointer/click resume must not inherit motion held through pause.
+  page.evaluate("virtualPad.axes=[1,-1]");buttons([5])
+  page.locator('#pause').click();assert snap()['status']=='paused';held=snap()
+  page.locator('#pause').click();assert snap()['status']=='playing'
+  page.wait_for_function("z=>TheDonMobility.snapshot().player.z<z",arg=held['player']['z']);after=snap()
+  assert after['player']['x']==held['player']['x'] and after['player']['y']==held['player']['y'] and after['throttle']==held['throttle']
+  assert after['player']['z']<held['player']['z']
+  page.wait_for_function("document.getElementById('controller-status').textContent==='Release controller controls to continue'")
+  page.evaluate("virtualPad.axes=[0,0]");buttons([])
+  page.wait_for_function("document.getElementById('controller-status').textContent==='Controller ready'")
   page.evaluate("virtualPad.connected=false")
   page.wait_for_function("TheDonMobility.snapshot().status==='paused'")
   frozen=snap()['player']
@@ -51,6 +61,6 @@ with sync_playwright() as p:
   buttons([]);tap(9);assert snap()['status']=='playing'
   tap(9);tap(1);assert page.locator('#hangar').is_visible();assert page.locator('#scene canvas').count()==0
   assert not errors,errors
-  print(json.dumps({'viewport':label,'role_selected':role,'menu':True,'role':True,'episode':True,'quality':True,'motion_power':True,'view_latch':True,'lights':True,'rescue':True,'pause':True,'disconnect_rearm':True,'hangar_disposal':True,'errors':errors}),flush=True)
+  print(json.dumps({'viewport':label,'role_selected':role,'menu':True,'role':True,'episode':True,'quality':True,'motion_power':True,'view_latch':True,'lights':True,'rescue':True,'pause':True,'resume_neutral_gate':True,'disconnect_rearm':True,'hangar_disposal':True,'errors':errors}),flush=True)
   ctx.close()
  browser.close()

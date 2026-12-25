@@ -113,7 +113,7 @@ function menuPad(edges){
 }
 function pollPad(){
  let pads=[];try{pads=navigator.getGamepads?.()||[]}catch{}
- const pad=padInput.poll(pads),status=pad.connected?(pad.armed?'Controller ready':'Release controller controls to reconnect'):'No standard controller detected';
+ const pad=padInput.poll(pads),status=pad.connected?(pad.armed?'Controller ready':'Release controller controls to continue'):'No standard controller detected';
  if(status!==padStatus){
   padStatus=status;document.body.classList.toggle('controller-connected',pad.connected);$('controller-status').textContent=status;$('pad-help').hidden=!pad.connected;
  }
@@ -181,7 +181,7 @@ function hangar(){
  $('scene').replaceChildren();
  list();const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus();
 }
-function pause(){if(state){if(state.status==='paused'&&!renderer?.canRender())return;toggleMobilityPause(state);held.clear();last=performance.now();if(state.status==='playing')clearGraphicsNotice();hud()}}
+function pause(){if(state){if(state.status==='paused'&&!renderer?.canRender())return;toggleMobilityPause(state);held.clear();last=performance.now();if(state.status==='playing'){padInput.requireNeutral();clearGraphicsNotice()}hud()}}
 function camera(){if(state&&renderer?.canRender()){state.view=state.view==='station'?'chase':'station';hud();renderer.render(state)}}
 $('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('retry').onclick=retry;$('pause').onclick=pause;$('camera').onclick=camera;$('aux').onclick=()=>{if(state&&renderer?.canRender()){useAux(state);hud()}};$('lights').onclick=()=>{if(state&&renderer?.canRender()){state.lights=!state.lights;hud()}};$('rescue').onclick=()=>{if(state&&renderer?.canRender()){useAux(state,'rescue');hud()}};
 window.addEventListener('keydown',e=>{

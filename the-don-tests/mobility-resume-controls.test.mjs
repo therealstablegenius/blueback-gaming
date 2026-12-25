@@ -1,0 +1,101 @@
+// Native controller/simulation regression; no browser or renderer required.
+// Reuse the actual event loop, substituting only DOM, storage and the draw sink.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import * as core from '../public/the-don/mobility-core.js';
+import {MobilityInput,MobilityMotion} from '../public/the-don/mobility-input.js';
+import {suspendMobilityForGraphics} from '../public/the-don/mobility-graphics.js';
+import {createMobilityRecords} from '../public/the-don/mobility-records.js';
+import {orderedFleet,fleetSelection,renderFleetList} from '../public/the-don/mobility-hangar.js';
+
+const virtualPad=(buttons=[],axes=[0,0])=>[{index:0,id:'virtual',connected:true,mapping:'standard',axes,buttons:Array.from({length:16},(_,i)=>({pressed:buttons.includes(i),value:+buttons.includes(i)}))}];
+
+test('resume neutral gate preserves identity and discards held axes, shoulders and action edges in every vehicle context',()=>{
+ let checked=0;
+ for(const craft of core.FLEET)for(const role of ['don','ally'])for(let chapter=1;chapter<=9;chapter++){
+  const input=new MobilityInput(),s=core.begin(core.createMobility(craft.id,role,chapter));
+  input.poll(virtualPad());
+  core.stepMobility(s,.06,input.poll(virtualPad([5],[1,-1])));
+  core.toggleMobilityPause(s);core.toggleMobilityPause(s);
+  input.requireNeutral();
+  const before={x:s.player.x,y:s.player.y,power:s.throttle,uses:s.auxUses};
+  for(let i=0;i<3;i++){
+   const pad=input.poll(virtualPad([0,5],[1,-1]));
+   assert.equal(pad.armed,false);assert.deepEqual(pad.edges,[]);
+   assert.deepEqual([pad.x,pad.y,pad.power],[0,0,0]);
+   core.stepMobility(s,.06,pad);
+  }
+  assert.deepEqual({x:s.player.x,y:s.player.y,power:s.throttle,uses:s.auxUses},before);
+  assert.equal(input.poll(virtualPad()).armed,true);
+  const fresh=input.poll(virtualPad([0,5],[1,-1]));
+  assert.deepEqual(fresh.edges,[0,5]);assert.equal(fresh.power,1);
+  core.stepMobility(s,.06,fresh);assert.ok(s.player.x>before.x&&s.throttle>before.power);
+  input.requireNeutral();assert.equal(input.poll([]).lost,true);
+  assert.equal(input.poll(virtualPad([9])).armed,false);
+  checked++;
+ }
+ assert.equal(checked,core.FLEET.length*18);
+});
+
+function fixture(role){
+ const ids=new Map();
+ const doc={hidden:false,activeElement:null,body:{dataset:{},classList:{toggle(){}}},addEventListener(){},querySelectorAll(){return []}};
+ class Element {
+  constructor(tag,id=''){this.tagName=tag.toUpperCase();this.id=id;this.children=[];this.dataset={};this.style={};this.attrs={};this.hidden=false;this.disabled=false;this.value='';this.textContent='';this.ownerDocument=doc}
+  append(...nodes){this.children.push(...nodes)}
+  replaceChildren(...nodes){this.children=nodes}
+  setAttribute(k,v){this.attrs[k]=String(v)}
+  getAttribute(k){return this.attrs[k]??null}
+  querySelectorAll(q){return q==='button'?this.children.filter(e=>e.tagName==='BUTTON'):[]}
+  querySelector(q){return q==='[aria-pressed=true]'?this.children.find(e=>e.attrs['aria-pressed']==='true'):null}
+  addEventListener(){}
+  focus(){doc.activeElement=this}
+  blur(){doc.activeElement=null}
+  click(){this.onclick?.()}
+ }
+ const html=readFileSync(new URL('../public/the-don/mobility.html',import.meta.url),'utf8');
+ for(const m of html.matchAll(/<([a-z]+)[^>]*?\bid="([^"]+)"[^>]*>/g)){
+  const el=new Element(m[1],m[2]);el.hidden=/\bhidden\b/.test(m[0]);ids.set(el.id,el);
+ }
+ const $=id=>{assert.ok(ids.has(id),'missing UI element '+id);return ids.get(id)};
+ doc.getElementById=$;doc.createElement=tag=>new Element(tag);
+ $('role').value='ally';$('quality').value='auto';$('fleet-order').value='catalog';
+ const storage={getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(){}};win.parent=win;
+ let now=0,callback,pads=virtualPad(),raf=fn=>{callback=fn;return 1};
+ const renderer=class {canRender(){return true}setup(){}render(){}close(){}telemetry(){return {}}};
+ // This test-only wrapper binds the real imported logic and runs the exact
+ // mobility.js top-level code with a fake DOM instead of a browser.
+ const bindings={...core,MobilityInput,MobilityMotion,suspendMobilityForGraphics,createMobilityRecords,orderedFleet,fleetSelection,renderFleetList,
+  MobilityRenderer:renderer,createAssetPreview:()=>({show(){},close(){}}),
+  document:doc,window:win,localStorage:storage,location:{search:'?vehicle=deepwatch&episode=9&role='+role},
+  navigator:{getGamepads:()=>pads},performance:{now:()=>now},requestAnimationFrame:raf,cancelAnimationFrame(){}};
+ const source=readFileSync(new URL('../public/the-don/mobility.js',import.meta.url),'utf8').replace(/^import .*$/gm,'');
+ Function(...Object.keys(bindings),source)(...Object.values(bindings));
+ const tick=(n=1)=>{for(let i=0;i<n;i++){now+=16;callback(now)}};
+ const set=(buttons=[],axes=[0,0])=>{pads=virtualPad(buttons,axes)};
+ const snap=()=>win.TheDonMobility.snapshot();
+ $('start').click();tick(2);assert.equal(snap().status,'playing');assert.equal(snap().role,role);assert.equal(snap().episode,9);assert.equal(snap().id,'deepwatch');
+ return {$,tick,set,snap,disconnect:()=>{pads=[]}};
+}
+const controls=s=>[s.player.x,s.player.y,s.throttle,s.auxUses];
+test('real vehicle event loop requires neutral after pause-button and controller-menu resume, without blocking normal fresh controls',()=>{
+ for(const [role,method] of [['don','button'],['ally','menu']]){
+  const f=fixture(role);
+  f.set([0,5],[1,-1]);f.tick(3);
+  f.$('pause').click();assert.equal(f.snap().status,'paused');
+  const frozen=f.snap();f.tick(4);assert.deepEqual(f.snap(),frozen);
+  if(method==='menu'){f.set([0,5,9],[1,-1]);f.tick();f.set([0,5],[1,-1])}
+  else f.$('pause').click();
+  assert.equal(f.snap().status,'playing');
+  f.tick(3);assert.deepEqual(controls(f.snap()),controls(frozen));
+  assert.ok(f.snap().player.z<frozen.player.z,'course clock resumes without stale steering');
+  assert.equal(f.$('controller-status').textContent,'Release controller controls to continue');
+  f.set();f.tick();assert.equal(f.$('controller-status').textContent,'Controller ready');
+  f.set([5],[1,-1]);f.tick(3);
+  assert.ok(f.snap().player.x>frozen.player.x&&f.snap().player.y>frozen.player.y&&f.snap().throttle>frozen.throttle);
+  // Disconnect during the neutral-required interval must still pause.
+  f.$('pause').click();f.$('pause').click();
+  f.tick();f.disconnect();f.tick();assert.equal(f.snap().status,'paused');
+ }
+});

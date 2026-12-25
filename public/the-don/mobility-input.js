@@ -6,7 +6,10 @@ const held=(pad,i)=>!!(pad.buttons?.[i]?.pressed||pad.buttons?.[i]?.value>.5);
 const empty=()=>({connected:false,lost:false,armed:false,x:0,y:0,power:0,edges:[]});
 export class MobilityInput {
  constructor(){this.reset()}
- reset(){this.identity=null;this.armed=false;this.previous=[]}
+ reset(){this.identity=null;this.requireNeutral()}
+ // Preserve the connected identity so disconnects remain observable while
+ // a resumed course is waiting for fresh, deliberate controller input.
+ requireNeutral(){this.armed=false;this.previous=[]}
  poll(pads){
   const pad=Array.from(pads||[]).find(p=>p?.connected&&p.mapping==='standard');
   if(!pad){const lost=this.identity!==null;this.reset();return {...empty(),lost}}
