@@ -8,7 +8,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(**({'executable_path':CHROME} if CHROME else {}),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  for label,options,cases in [
   ('desktop',dict(viewport={'width':1100,'height':730}),['cairn','bastion','apricot','stoneback']),
-  ('mobile',dict(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=2),['mosaic','silt','puffer','albatross','bluehaven','roadrunner'])]:
+  ('mobile',dict(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=2),['mosaic','silt','puffer','albatross','bluehaven','roadrunner','breakwater'])]:
   role='don' if label=='desktop' else 'ally'
   ctx=browser.new_context(**options);page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   # Actual catalog navigation, including role selection and valid hangar pick.

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {FLEET} from '../public/the-don/mobility-core.js';
 import {aircraft,createVehicleLOD,setVehicleLOD,mobilityQuality,vehicleModelBudget,animateVehicleLOD} from '../public/the-don/mobility-render.js';
 
-test('all 31 fictional vehicles have finite PBR geometry at both tiers and fewer reduced triangles/meshes',()=>{
+test('all 32 fictional vehicles have finite PBR geometry at both tiers and fewer reduced triangles/meshes',()=>{
  for(const c of FLEET){
   const model=createVehicleLOD(c),{high,low,budgets}=model.userData;
   for(const level of [high,low]){

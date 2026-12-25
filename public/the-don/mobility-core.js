@@ -32,7 +32,8 @@ export const FLEET=Object.freeze([
  craft('puffer','Puffer Survey Catamaran','surface','catamaran',27,1.3,0x9abdc4,'remote station'),
  craft('albatross','Albatross Relief Ship','surface','reliefship',21,.85,0xe0ddd0,'bridge'),
  craft('bluehaven','Bluehaven Offshore Support','surface','offshore',24,1.05,0x527e88,'bridge'),
- craft('roadrunner','Roadrunner Survey Rover','ground','observation',30,1.48,0x9b8061,'driver station')
+ craft('roadrunner','Roadrunner Survey Rover','ground','observation',30,1.48,0x9b8061,'driver station'),
+ craft('breakwater','Breakwater Harbor Relief','surface','harbor-relief',23,1.2,0x546b82,'bridge')
 ]);
 export const CAVES=Object.freeze(Array.from({length:9},(_,i)=>Object.freeze({id:i+1,name:['Ember Vault','Cedar Hollow','Silver Atrium','Echo Nexus','Amber Grotto','Jade Hall','Meridian Cavern','Lantern Citadel','Garden Core'][i],color:[0x94694d,0x617b60,0x7a8796,0x6e7399,0xa78c58,0x537f75,0x8d7694,0x9a7458,0x61918b][i]})));
 export const fleetFor=id=>FLEET.find(v=>v.id===id)||FLEET[0];
@@ -46,7 +47,8 @@ const relief=Object.freeze({
  puffer:['Survey signal','Remote twin-hull environmental survey craft.','Water surveys'],
  albatross:['Supply relay','Large fictional relief ship with a medical and cargo deck.','Supply deliveries'],
  bluehaven:['Support signal','Original offshore relief vessel with a forward bridge, aft work deck and rotating survey pennant.','Offshore check-ins'],
- roadrunner:['Survey signal','Open-frame environmental observation rover with original animated running gear and survey emblem.','Environment reports']
+ roadrunner:['Survey signal','Open-frame environmental observation rover with original animated running gear and survey emblem.','Environment reports'],
+ breakwater:['Harbor lantern','Wide-deck fictional harbor relief vessel with two cargo bays and a sweeping ceremonial lantern.','Harbor check-ins']
 });
 for(const info of Object.values(relief))Object.freeze(info);
 export const reliefInfo=id=>Object.hasOwn(relief,id)?relief[id]:null;

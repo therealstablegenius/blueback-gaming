@@ -18,7 +18,7 @@ with sync_playwright() as p:
   page.wait_for_function("document.body.dataset.ready==='true' && document.querySelector('#controller-status').textContent==='Controller ready'")
   def ids():return page.locator('#fleet button').evaluate_all('(nodes)=>nodes.map(n=>n.dataset.craft)')
   def selected():return page.locator('#fleet [aria-pressed=true]').get_attribute('data-craft')
-  initial=ids();assert len(initial)==31 and selected()=='cairn'
+  initial=ids();assert len(initial)==32 and selected()=='cairn'
   assert '4/5 rings · 3/5 support' in page.locator('#selected-record').inner_text()
   page.locator('#fleet-order').select_option('pace')
   assert ids()[0]=='solstice' and selected()=='cairn'
@@ -52,6 +52,6 @@ with sync_playwright() as p:
   assert frame.locator('#episode').input_value()=='8'
   assert frame.locator('#episode').is_disabled() and frame.locator('#role').is_disabled()
   assert not errors,errors
-  print(json.dumps({'viewport':label,'fleet':31,'sorts':4,'record':True,'controller_sort':True,'embedded_cave_only':True,'role':role,'episode':episode,'errors':errors}),flush=True)
+  print(json.dumps({'viewport':label,'fleet':32,'sorts':4,'record':True,'controller_sort':True,'embedded_cave_only':True,'role':role,'episode':episode,'errors':errors}),flush=True)
   ctx.close()
  browser.close()

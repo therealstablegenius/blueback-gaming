@@ -27,14 +27,14 @@ with sync_playwright() as p:
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==58
     visible=page.locator('#equipment-catalog [data-asset-id]:visible')
     assert domain.input_value()=='all' and page.locator('#equipment-clear').is_disabled()
-    for choice,count in [('inspectable',58),('prototype',12),('unmodeled',0)]:
+    for choice,count in [('inspectable',58),('prototype',11),('unmodeled',0)]:
       readiness.select_option(choice)
       assert visible.count()==count
       if choice=='unmodeled':
         assert not page.locator('#equipment-catalog').is_visible()
         assert page.locator('#equipment-results').inner_text().startswith('No equipment matches')
       if choice=='prototype':
-        assert visible.locator('[data-preview]').count()==12
+        assert visible.locator('[data-preview]').count()==11
         assert visible.locator('[data-equip], [data-vehicle]').count()==0
     readiness.select_option('baseline')
     assert visible.count()==2
@@ -95,5 +95,5 @@ with sync_playwright() as p:
     page.locator('#continue').click()
     assert page.locator('#utility-select').input_value()==utility
     assert not errors,errors
-    print(json.dumps({'viewport':label,'role':role,'episode':9,'model_filter_counts':[58,12,0],'domain_filter':True,'filter_results':[58,1,0,58,1],'direct_equip':utility,'preview_released':True,'activated':True,'persisted':True,'errors':errors}),flush=True)
+    print(json.dumps({'viewport':label,'role':role,'episode':9,'model_filter_counts':[58,11,0],'domain_filter':True,'filter_results':[58,1,0,58,1],'direct_equip':utility,'preview_released':True,'activated':True,'persisted':True,'errors':errors}),flush=True)
     browser.close()

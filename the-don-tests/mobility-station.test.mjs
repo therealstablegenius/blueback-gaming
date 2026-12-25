@@ -9,7 +9,7 @@ import {MobilityRenderer,vehicleModelBudget} from '../public/the-don/mobility-re
 const profileExamples={zephyr:'flight',wren:'lift',cloudline:'transport',kite:'relay',petal:'deck',tideglide:'bridge',cairn:'rover',deepwatch:'deep'};
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8,`${a} != ${b}`);
 const shapes=root=>root.userData.motion.children.map(o=>[o.geometry.type,...o.position.toArray(),...o.scale.toArray(),o.rotation.x,o.rotation.z]);
-test('31 craft select eight original station profiles, each with distinct grips at both low-budget PBR tiers',()=>{
+test('32 craft select eight original station profiles, each with distinct grips at both low-budget PBR tiers',()=>{
  const signatures={detailed:new Map(),reduced:new Map()};
  for(const [id,profile] of Object.entries(profileExamples))assert.equal(stationProfile(FLEET.find(c=>c.id===id)),profile);
  for(const c of FLEET){

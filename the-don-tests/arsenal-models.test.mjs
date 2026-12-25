@@ -125,14 +125,13 @@ test('fifteen concept and standard-issue models fit the current locker camera th
  }
 });
 
-test('remaining six equipment concepts complete the model registry without adding playable or equippable items',()=>{
+test('remaining five equipment concepts complete the model registry without adding playable or equippable items',()=>{
  const expected={
   'trace-gloves':[256,16,160,8],'sable-kit':[380,11,120,7],
   'bridge-guard':[176,11,116,6],caretaker:[300,13,120,9],
-  tideway:[204,15,132,9],
-  breakwater:[228,18,132,10]
+  tideway:[204,15,132,9]
  };
- assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,12);
+ assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,11);
  assert.equal(ARSENAL.filter(a=>a.ready==='concept'&&!catalogCanInspect(a,MODEL_IDS)).length,0);
  assert.equal(UTILITY.length,13);
  for(const [id,counts] of Object.entries(expected)){

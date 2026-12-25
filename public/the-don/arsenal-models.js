@@ -463,18 +463,36 @@ function vehicle(id,high,m){
    }
    if(high){b(g,edge,.85,.07,.48,0,1.93,-.52);b(g,light,.39,.045,.11,0,1.12,1.61);}
  }else if(id==='breakwater'){
-   // Wide-deck fictional harbor relief ship. This silhouette is not a
-   // ship plan; lamps and shapes are original environmental game art.
-   shape(g,shell,[[0,-2.54],[1.14,-1.65],[1.22,1.75],[.84,2.18],[-.84,2.18],[-1.22,1.75],[-1.14,-1.65]],.72,0,.43);
-   b(g,edge,2.11,.13,3.72,0,.87,.03);
-   b(g,dark,1.86,.07,2.03,0,.99,-.69);
-   b(g,shell,1.64,.68,1.09,0,1.24,1.13);
-   b(g,glass,1.42,.23,.08,0,1.48,.54);
-   b(g,edge,1.78,.085,1.17,0,1.63,1.13);
-   for(const x of [-.94,.94])b(g,light,.085,.06,1.91,x,1.01,-.65);
-   for(const x of [-.5,.5])b(g,shell,.64,.36,.7,x,1.17,-.62);
-   if(high){for(const x of [-.99,.99])for(const z of [-1.39,.3,1.45])b(g,edge,.065,.27,.065,x,1.12,z);
-     b(g,dark,.23,.2,.31,0,1.8,1.12);b(g,light,.28,.06,.32,0,1.93,1.12);}
+   // Original slate/cyan harbor relief ship: retain the broad deck and
+   // forward cabin, with stylized cargo bays and a sweeping game lantern.
+   // Art only: no real vessel equipment, capacities or procedures.
+   shape(g,shell,[[0,-2.54],[1.14,-1.65],[1.22,1.75],[.84,2.18],[-.84,2.18],[-1.22,1.75],[-1.14,-1.65]],.72,0,.43).name='breakwater-hull';
+   b(g,edge,2.11,.13,3.72,0,.87,.03).name='breakwater-deck';
+   b(g,shell,1.64,.68,1.09,0,1.24,1.13).name='breakwater-bridge';
+   b(g,glass,1.42,.23,.08,0,1.48,1.71).name='breakwater-forward-glass';
+   b(g,edge,1.78,.085,1.17,0,1.63,1.13).name='breakwater-roof';
+   if(high){
+     b(g,dark,1.86,.07,2.03,0,.99,-.69).name='breakwater-work-deck';
+     for(const x of [-.5,.5]){
+       b(g,shell,.64,.36,.7,x,1.17,-.62).name='breakwater-cargo-bay';
+       b(g,light,.42,.05,.07,x,1.38,-.62);
+       b(g,glass,.055,.23,.68,Math.sign(x)*.84,1.48,1.13);
+       c(g,edge,.10,.10,.075,16,Math.sign(x)*1.06,.72,-.9,0,0,Math.PI/2).name='breakwater-trim';
+       b(g,light,.085,.06,1.91,Math.sign(x)*.94,1.01,-.65);
+       for(const z of [-1.39,.3,1.45])b(g,edge,.065,.27,.065,Math.sign(x)*.99,1.12,z);
+     }
+     b(g,dark,.23,.20,.31,0,1.8,1.12);
+     c(g,edge,.065,.11,.34,14,0,1.91,1.12);
+   }else{
+     b(g,dark,1.86,.07,2.03,0,.99,-.69).name='breakwater-work-deck';
+     b(g,shell,1.42,.36,.72,0,1.17,-.62).name='breakwater-cargo-bay';
+     b(g,edge,.12,.45,.12,0,1.86,1.12);
+   }
+   const lantern=new T.Group();lantern.name='breakwater-harbor-lantern';lantern.position.set(0,2.14,1.12);g.add(lantern);
+   // The asymmetric bright insert makes the animation visible at both tiers.
+   mesh(lantern,new T.OctahedronGeometry(.19,0),light,0,.06,.10,0,0,Math.PI/12);
+   g.userData.spin=[];g.userData.wheels=[];g.userData.survey=[lantern];
+   g.rotation.y=Math.PI;g.scale.setScalar(1.45);g.position.y=-.65;
  }else if(id==='bluehaven'){
    // Promote the existing prototype to one canonical operation/locker
    // silhouette. Preserve its teal hull, deck cases and amber survey flag.
@@ -521,6 +539,7 @@ function assetMaterials(id){
 }
 // Build one actual tier; the mobility renderer owns its resources and clock.
 // No duplicate geometry registry or extra LOD/context is allocated.
+export function createBreakwaterTier(detail){return vehicle('breakwater',detail!=='reduced',assetMaterials('breakwater'));}
 export function createRoadrunnerTier(detail){return vehicle('roadrunner',detail!=='reduced',assetMaterials('roadrunner'));}
 export function createBluehavenTier(detail){
  const g=vehicle('bluehaven',detail!=='reduced',assetMaterials('bluehaven'));
@@ -542,7 +561,7 @@ export function animateAsset(model,time){
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
    if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
    if(level.userData.wheels)for(const wheel of level.userData.wheels)wheel.rotation.x=-time*2.2;
-   if(level.userData.survey&&model.userData.id==='roadrunner')for(const marker of level.userData.survey)marker.rotation.y=Math.sin(time*1.4)*.55;
+   if(level.userData.survey&&['roadrunner','breakwater'].includes(model.userData.id))for(const marker of level.userData.survey)marker.rotation.y=Math.sin(time*1.4)*.55;
    if(level.userData.havenFlag)level.userData.havenFlag.rotation.y=time*1.1;
    if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
    if(level.userData.echoOrbit)level.userData.echoOrbit.rotation.y=time*1.25;

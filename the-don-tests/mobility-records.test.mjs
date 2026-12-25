@@ -10,7 +10,7 @@ const fixture=()=>{
  const storage={getItem:key=>bag.get(key)??null,setItem:(key,value)=>{calls.push(key);bag.set(key,value)}};
  return {bag,calls,storage};
 };
-test('vehicle records match the established scoring contract for all 31 craft, including zero-ring records',()=>{
+test('vehicle records match the established scoring contract for all 32 craft, including zero-ring records',()=>{
  const a=fixture(),b=fixture(),records=createMobilityRecords(()=>a.storage);
  for(const c of FLEET){
   for(const [gates,support] of [[0,5],[3,4],[2,1],[5,9],[-2,-4]]){
@@ -19,7 +19,7 @@ test('vehicle records match the established scoring contract for all 31 craft, i
    assert.deepEqual(readGarden(a.storage),expected);
   }
  }
- assert.equal(Object.keys(records.read().profile.courses).length,31);
+ assert.equal(Object.keys(records.read().profile.courses).length,32);
  assert.equal(Object.keys(records.read().profile.support).length,FLEET.filter(c=>reliefInfo(c.id)).length);
  assert.ok(a.calls.every(key=>key===GARDEN_KEY));
  const prior=a.calls.length;records.read();records.complete('zephyr',0);assert.equal(a.calls.length,prior);
