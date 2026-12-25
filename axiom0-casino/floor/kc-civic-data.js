@@ -1,6 +1,7 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-25.
 export const CHECKED = '2026-12-25';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "KCATA historical bus stop map", "Public November 2024 stop inventory; not live routes, accessibility or service status", "https://data.kcmo.org/d/ydqf-pvmx"],
   ["City / regional", "Kansas City Central Library", "Central Library public resources and venue information; check current hours", "https://kclibrary.org/locations/central"],
   ["City / regional", "Kansas City Plaza Branch Library", "Public branch resources; check current hours", "https://kclibrary.org/locations/plaza"],
   ["City / regional", "Kansas City Waldo Branch Library", "Public branch resources; check current hours", "https://kclibrary.org/locations/waldo"],
@@ -199,4 +200,7 @@ export const RESOURCES = Object.freeze([
   ["Federal", "EPA environmental maps and visualizations", "Public environmental mapping tool directory", "https://www.epa.gov/enviro/maps-visualizations"],
   ["Federal", "NASA Earthdata Search", "Earth observation data discovery; dataset terms vary", "https://search.earthdata.nasa.gov/search"],
   ["Federal", "Census Kansas City QuickFacts", "City-level aggregate statistics on housing, economy and population; consult source dates", "https://www.census.gov/quickfacts/kansascitycitymissouri"],
+  ["Federal", "USDA Food Access Research Atlas", "Census-tract food-access indicators; historical estimates, not directions or current retailer availability", "https://www.ers.usda.gov/data-products/food-access-research-atlas"],
+  ["Federal", "USDA Food Environment Atlas", "County-level aggregate food access and nutrition program indicators; consult individual source years", "https://www.ers.usda.gov/data-products/food-environment-atlas"],
+  ["Federal", "USDA ERS geospatial resources", "Official geospatial discovery for food access and rural communities; dataset-specific terms apply", "https://www.ers.usda.gov/geospatial-resources"],
 ].map(([group,name,description,url]) => Object.freeze({ group,name,description,url })));

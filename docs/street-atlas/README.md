@@ -1,3 +1,31 @@
+# Blueback street inventory v51 • 2026-12-25 CST
+
+**9,581 distinct source-backed playable identities; 419 to 10,000 and 10,419 to 20,000.** We retain all established evidence and add verified local surface-centerline legs on five previously identified London streets, not five new identities. The five city profiles and existing gameplay bounds remain unchanged. The 34,047 screened outer-London candidate groups remain outside the playable ledger; the national primary-road and I-70 road/terrain packs are still separate source references.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry | Local gameplay samples |
+|---|---:|---:|---:|---:|
+| London | 976 | 508 | 508 | 508 |
+| Kansas City metro (KC3D / Truth Ave exterior) | 7,672 | 89 | 5,501 | 115 |
+| St. Louis | 168 | 111 | 111 | 111 |
+| Columbia | 149 | 129 | 129 | 129 |
+| Jefferson City | 115 | 93 | 93 | 93 |
+| I-70 Across Missouri | 1 | 1 | 1 | 1 |
+| Anchorage | 61 | 2 | 2 | 2 |
+| Cape Town | 224 | 45 | 45 | 45 |
+| Dubai | 132 | 0 | 0 | 0 |
+| Tokyo | 83 | 0 | 0 | 0 |
+| **Total** | **9,581** | **978** | **6,390** | **1,004** |
+
+**London first.** In the Dec 24 pinned Geofabrik Greater London PBF, a broad match of existing ID-only reference groups identified 26 candidate OSM ways for further tag and geometry review. Fifteen source ways remain after conditional/proposed access, single-lane clearance and actual local collision holds. Their five names are Aldwych, Friday Street, Spring Gardens, The Sanctuary and Wellington Street. On these exact 345 source-segment probes, the previous runtime labeled none correctly and blocked 81; both the corrected desktop and touch local builds labeled 345/345 correctly, blocked zero and round-tripped WGS84 coordinates. Both also preserved the Old Palace Yard / St. Margaret Street cross-street labels, simulated walking 15.23 m and driving 6.80 m on Wellington Street, and the isolated online continuation filter. This is partial coverage, not verified lane placement, widths, whole-road connectivity or legal routing. Six candidate ways still fail clearance and five other source ways remain held. Source way IDs, raw tags, original coordinates, dates and hold explanations are kept in the [source review](sources/london-v51-road-review-2026-12-25.json), [bundled reference](london-v51-integrated.json) and [offline gate](london-v51-gate.json). Contains OpenStreetMap data © OpenStreetMap contributors, [ODbL attribution and terms](https://www.openstreetmap.org/copyright).
+
+Read-only production inspection before this candidate: all 15 tested map/civic modules matched main 01d60d576fe50aa67b3551fb7f67b0fa6efa7884 and all 15 checked map/connected game routes returned HTML. This includes London, KC3D/District 3, Truth Ave KC, St. Louis, Columbia, Jefferson City, Cape Town, Anchorage, Dubai, Tokyo, I-70, Genine and the Werewolf page. These are availability and source-hash checks, not runtime proof of every road. I-170 remains held for direction-specific geometry; all maps retain prior evidence. Fictional streets and non-geographic interiors remain out of the atlas.
+
+**I-70 water reference.** The new independently replayed [national v4 ledger](us-regions/coverage-v4.json) records 12 Census AREAWATER county archives, 926 unique HYDROID source IDs and 936 clipped polygon parts, all reference-only. No lane, water-level or bridge-deck heights and no new playable streets claimed.
+
+Local combined release verification: 391 root tests and 22 mock-only adapter checks; 208 release tests; five SaaS tests; full casino build and browser audio check; London offline desktop/touch source geometry and movement gate; civic desktop/touch smoke. Source inventory validation recursively replayed v48 and confirmed 9,581 identities, all prior source evidence and v51's five mapping-status changes. The browser checks use disposable local data and signals, not physical speakers or surveyed streets.
+
+---
+
 # Blueback street inventory v50 • 2026-12-25 CST
 
 **9,581 distinct playable street identities, 419 short of 10,000.** The v48 per-space totals still apply. The inventory retains 973 bundled identities, 6,385 bundled or sampled live, and 999 with comparable local gameplay samples. This pass adds 19 USGS bare-earth reference chunks across the existing Kansas City–St. Louis I-70 corridor. All 1,002 existing route checkpoints land in the 503,898-cell reference. The 40 m horizontal grid is documented separately from source vertical accuracy. The terrain pack adds zero runtime-mapped or gameplay-verified geometry and no new playable identities. The [v3 regional ledger](us-regions/coverage-v3.json) records the terrain and a cached national Census Primary Roads source.

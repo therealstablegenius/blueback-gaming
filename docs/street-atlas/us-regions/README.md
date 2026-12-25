@@ -1,6 +1,6 @@
 # United States 3D GIS coverage ledger
 
-The [current coverage ledger](coverage-v3.json), building on [v2](coverage-v2.json) and [v1](coverage-v1.json), indexes all 50 states and Washington, DC using the Census Bureau's 2026 TIGER/Line state file. It links existing atlas regions in Alaska, Kansas and Missouri. Coverage for those states is limited to the listed local regions. The Kansas City metro spans two states, so use the parent atlas for its deduplicated counts.
+The [current coverage ledger](coverage-v4.json), building on [v2](coverage-v2.json) and [v1](coverage-v1.json), indexes all 50 states and Washington, DC using the Census Bureau's 2026 TIGER/Line state file. It links existing atlas regions in Alaska, Kansas and Missouri. Coverage for those states is limited to the listed local regions. The Kansas City metro spans two states, so use the parent atlas for its deduplicated counts.
 
 The [Lawrence pilot](ks-lawrence-road-pilot-v1.geojson) contains 94 named TIGER/Line road features clipped to a 0.021° × 0.022° rectangle in Douglas County, Kansas. Its source is EPSG:4269 and the output is WGS84 in GeoJSON longitude/latitude order. The pilot keeps original Census feature IDs, classes and names so later verification can group or disambiguate them without losing source evidence. It is a reference pack with zero runtime-mapped or gameplay-verified features. It contributes zero identities to the playable atlas.
 
@@ -59,3 +59,8 @@ At game mile 238.75, separately length-normalized MoDOT eastbound and westbound 
 ### National source acquisition
 
 The cached 2026 Census Primary Roads archive contains 17,678 source features, including 5,645 interstate-coded features. The ledger records its extent, source URL, release, bytes and hash. These are source feature counts. The archive remains source-cached pending regional clipping, topology and runtime verification. [2026 TIGER/Line source release](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html)
+
+
+## Missouri I-70 areal hydrography reference
+
+The [v1 water reference manifest](mo-i70-hydrography-v1-manifest.json) records 12 official TIGER/Line 2026 AREAWATER county archives and clipped geometry in the existing 1 km corridor from Kansas City to St Louis. All requested archives passed ZIP integrity and the GDAL replay matched the original chunks byte-for-byte. There are 926 source HYDROID IDs, 936 polygon parts and 15 distinct nonempty source name labels. The area sum is 9.789 km² (not union area). November/seasonal water levels, every waterbody, linear streams, road-deck elevation, navigation and bridge clearance are not verified. NAD83 source, NAD83 UTM Zone 15N clipping, WGS84 GeoJSON output. No live runtime mapped geometry, verified spawns or playable street identities are added. The separate source/cache ZIP is retained in the private Library, referenced in [coverage-v4](coverage-v4.json). Credit U.S. Census Bureau, TIGER/Line 2026. Source-specific terms are in the manifest.

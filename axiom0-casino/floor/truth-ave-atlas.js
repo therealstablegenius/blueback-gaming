@@ -464,6 +464,23 @@ const londonV48Ways = [
   [1054959913,"LEADENHALL STREET",[[-0.082569,51.5134661],[-0.0825028,51.5134684]],9.0],
   [1054959914,"LEADENHALL STREET",[[-0.0836052,51.5134279],[-0.0833432,51.5134372],[-0.0831831,51.5134437]],9.0],
 ];
+const londonV51Ways = [
+  [2190803,"ALDWYCH",[[-0.1189767,51.5114855],[-0.1189719,51.5115286],[-0.1189783,51.5116106],[-0.1189871,51.5116498],[-0.1189936,51.511695],[-0.1189772,51.5119203],[-0.1189579,51.5119959],[-0.1189345,51.5120871]],9.0],
+  [17933748,"WELLINGTON STREET",[[-0.1212083,51.5126672],[-0.1211308,51.5125987],[-0.1206201,51.5121514],[-0.1205229,51.5120922]],9.0],
+  [17933751,"WELLINGTON STREET",[[-0.1205229,51.5120922],[-0.120479,51.512073],[-0.1199358,51.5118533],[-0.119913,51.5118441],[-0.1198861,51.5118331]],9.0],
+  [38901195,"ALDWYCH",[[-0.1166577,51.5133026],[-0.1165214,51.5133091],[-0.1164021,51.5133109],[-0.1163036,51.5133088],[-0.1162229,51.5133044],[-0.1161724,51.5133014],[-0.116068,51.513295]],9.0],
+  [38901196,"ALDWYCH",[[-0.1151841,51.5131096],[-0.1150747,51.5130719],[-0.1150229,51.5130548]],9.0],
+  [39123705,"ALDWYCH",[[-0.1150229,51.5130548],[-0.1149377,51.5130288],[-0.1148711,51.5130063],[-0.1148143,51.5129829],[-0.1147216,51.5129394],[-0.1146699,51.5129096],[-0.114614,51.5128688],[-0.1145202,51.5127745]],9.0],
+  [43892838,"ALDWYCH",[[-0.1175413,51.5131575],[-0.1173602,51.5132056]],9.0],
+  [48741701,"FRIDAY STREET",[[-0.0957978,51.5119765],[-0.0958233,51.5120956],[-0.0958245,51.5121122],[-0.0958216,51.5121542],[-0.0958128,51.5121991],[-0.0957331,51.5125594],[-0.0957239,51.5126025],[-0.0957133,51.5126524],[-0.0956783,51.5127731]],9.0],
+  [431040155,"ALDWYCH",[[-0.1181265,51.5129341],[-0.1178866,51.5130503],[-0.1178188,51.5130736],[-0.1177629,51.5130928],[-0.1177063,51.5131106],[-0.1175413,51.5131575]],9.0],
+  [474368743,"THE SANCTUARY",[[-0.128936,51.4996943],[-0.1288958,51.4996591],[-0.1288582,51.4996168],[-0.1288728,51.4994964],[-0.1288828,51.4994229],[-0.1289212,51.4994117],[-0.1291705,51.4994191],[-0.129452,51.4994205],[-0.1294981,51.4994479]],10.0],
+  [498958807,"SPRING GARDENS",[[-0.128137,51.5069342],[-0.1280782,51.5068868],[-0.1280286,51.5068251],[-0.12799,51.5067509],[-0.1278709,51.5064342],[-0.1278101,51.5062901]],9.0],
+  [974889687,"ALDWYCH",[[-0.1189345,51.5120871],[-0.1189007,51.5121711],[-0.1188924,51.5121919]],9.0],
+  [975104460,"ALDWYCH",[[-0.1173602,51.5132056],[-0.1172776,51.5132219],[-0.1172026,51.5132352],[-0.117122,51.5132496],[-0.1169498,51.5132746],[-0.1168907,51.5132809]],9.0],
+  [975429217,"ALDWYCH",[[-0.116068,51.513295],[-0.115839,51.5132696],[-0.1157993,51.5132604],[-0.1157324,51.5132447],[-0.1151841,51.5131096]],9.0],
+  [1418624810,"ALDWYCH",[[-0.1168907,51.5132809],[-0.1167794,51.513293],[-0.1166577,51.5133026]],9.0],
+];
 const londonWays = [
   // OS Open Roads October 2026, OpenData Licence. Named local road only.
   // Contains OS data © Crown copyright and database right 2026.
@@ -1121,9 +1138,9 @@ const londonWays = [
 ];
 // Earlier bundles use name suppression to avoid overlapping their legacy approximations.
 const londonLegacyStreetKeys = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways].map(([,name]) => streetKey(name)));
-const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways].map(([,name]) => streetKey(name)));
+const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways].map(([,name]) => streetKey(name)));
 const capeTownWayIds = new Set(localCityWays.cpt.map(([id]) => id));
-const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
+const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
 
 export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
@@ -1341,7 +1358,7 @@ export class KCMOStreetAtlasEngine {
   }
 
   _buildLondonStreets() {
-    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways]);
+    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways]);
     const beforeCrossings=this.roadSegments.length;
     for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
       const [,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
@@ -1358,7 +1375,7 @@ export class KCMOStreetAtlasEngine {
     // A side street can end at an interior vertex of a through approach.
     // Never infer a junction merely because projected lines intersect.
     const sourceNodes = new Map();
-    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
+    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
       for (const [lon,lat] of points) {
         const key=lon+','+lat;
         if(!sourceNodes.has(key)) sourceNodes.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});
