@@ -46,6 +46,12 @@ jobs:
           test "$(git hash-object "$RUNNER_TEMP/ug-baseline.mjs")" = 7bc5dfd38b3d62850a3e4f3abaaf2b1f6af56b1d
           UG_BASELINE_FILE="$RUNNER_TEMP/ug-baseline.mjs" node --test deploy/test-underground-pendants.mjs
           UG_BASELINE_FILE="$RUNNER_TEMP/ug-baseline.mjs" node deploy/underground-pendant-pair.mjs
+      - name: Draft release and Underground core gates
+        if: github.head_ref == 'graphics/2026-12-25-underground-pendant'
+        run: |
+          node --test test-underground.mjs
+          npm run test:release
+          npm run test:saas
       - uses: actions/upload-artifact@v4
         if: always() && github.head_ref == 'graphics/2026-12-25-underground-pendant'
         with:
