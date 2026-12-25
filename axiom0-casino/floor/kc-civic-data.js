@@ -1,6 +1,10 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
 export const CHECKED = '2026-12-24';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "Cleveland Park", "District 3 park information and published Cleveland Avenue address; confirm access", "https://kcparks.org/places/cleveland-park/"],
+  ["City / regional", "Blue Banks Park", "District 3 park information and published Colorado Avenue address; confirm access", "https://kcparks.org/places/blue-banks-park/"],
+  ["City / regional", "Satchel Paige Memorial Stadium", "District 3 stadium information; facility use agreement applies; confirm access with publisher", "https://kcparks.org/places/paige-satchel-stadium/"],
+  ["City / regional", "MARC Destination Safe", "Regional transportation safety program and planning information; not live road conditions", "https://marc.org/transportation/transportation-programs/destination-safe"],
   ["City / regional", "Blues Park", "Public park information and published E 20th Street address; confirm access with publisher", "https://kcparks.org/places/blues-park/"],
   ["City / regional", "Blues Park playground", "Public playground information at the same published park address; confirm access", "https://kcparks.org/places/blues-park-playground/"],
   ["City / regional", "MARC regional housing partnership", "Regional housing policy, planning and partnership information; not an availability directory", "https://marc.org/economy-housing/housing"],
@@ -114,6 +118,9 @@ export const RESOURCES = Object.freeze([
   ["Missouri", "Missouri SNAP", "Official food assistance program information; confirm eligibility", "https://dss.mo.gov/food-assistance/apply-for-snap"],
   ["Missouri", "Missouri child care assistance", "Public child care assistance information; confirm eligibility", "https://dese.mo.gov/childhood/child-care-subsidy"],
   ["Missouri", "Missouri housing resources", "Public housing assistance directory; confirm program eligibility", "https://dmh.mo.gov/housing/unit/housing-resources"],
+  ["Federal", "USA.gov state emergency management agencies", "State and territorial emergency management agency directory; not current emergency alerts", "https://www.usa.gov/state-emergency-management"],
+  ["Federal", "USA.gov state health departments", "State and territorial public health department directory; confirm services with agency", "https://www.usa.gov/state-health/"],
+  ["Federal", "USA.gov state social service agencies", "State and territorial social services directory; confirm eligibility with agency", "https://www.usa.gov/state-social-services"],
   ['Federal','USA.gov','Government service directory','https://www.usa.gov/'],
   ['Federal','Benefits finder','Find food, housing, health and other assistance programs','https://www.usa.gov/benefit-finder'],
   ['Federal','VA locations','Find public VA facilities','https://www.va.gov/find-locations/'],

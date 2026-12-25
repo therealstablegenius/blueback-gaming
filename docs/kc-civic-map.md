@@ -1,5 +1,7 @@
 # Kansas City 3D civic map and travel tools
 
+The Dec 25, 2026 v27 includes 155 static resource destinations and 41 district map stops.
+
 The Dec 25, 2026 v26 includes 148 static resource destinations and 38 district map stops.
 
 The Dec 25, 2026 v25 included 145 static resource destinations and 37 district map stops. See the following v25 notes; v24 remains retained below.
@@ -293,3 +295,19 @@ One **Blues Park · approximate E 20th Street map stop** uses the shared publish
 [Source review, coordinates, source checksums and limitations](civic-map/sources/civic-reference-v26.json). The shared [national region ledger](street-atlas/us-regions/coverage-v3.json) is unchanged; no national geometry or new runtime maps were added. The directory and map reference are local; publisher websites require connectivity.
 
 Local release verification on Dec 25: `npm test` (376 tests plus 22 mock Peer Pay checks), `npm run test:release` (207), `npm run test:saas` (5), `npm run build:casino`, and `python deploy/check-audio.py` passed in that order. Separate desktop and 390×844 touch-context focused civic smoke checks passed all three new searches, all 38 tour labels, the final actual simulated map jump and fixture terrain readiness; earlier target jumps were stubbed in the focused test. External providers and WebSocket connections were blocked apart from local fixtures. The terrain and road imagery in those browser smoke screenshots is simulated fixture data, not evidence of the actual park's appearance. The source-coordinate comparison uses the separately retained public game road extract and Census road archive. No physical-device audio or on-road route is certified.
+
+
+## Dec 25 civic map v27
+
+Seven additional official static reference links: Cleveland Park, Blue Banks Park, Satchel Paige Memorial Stadium, MARC Destination Safe and USAGov directories for state emergency management, public health and social services. Bounded publisher and terms GETs all returned HTTP 200. Each USAGov directory lists all 50 states and DC; these are three integrated links, not 153 integrated agency records. No publisher images or data copied. MARC Destination Safe covers four Kansas and nine Missouri counties and is not live closure or collision data.
+
+Three new District 3 **approximate map stops** use unique matched public Census address-range points, inside unchanged game boundaries. Independent 2026 Jackson County TIGER and retained road-only tile geometry agree: Cleveland Avenue 6.37/6.39 m, Colorado Avenue 6.38/6.38 m and East 51st Street 6.36/6.36 m (game/independent line offsets). These are public road reference offsets, not surveyed facility entrances. Stadium is subject to a facility use agreement. No access, route, terrain or real-world service availability is certified. No private or player location data was retained.
+
+[Source review, checksums, coverage, public coordinates and limits](civic-map/sources/civic-reference-v27.json). Local menu and stops work without external provider data; linked publisher pages require internet. No new national geometry or playable area, shared [coverage ledger](street-atlas/us-regions/coverage-v3.json) unchanged.
+
+
+### v27 local verification
+
+Focused civic tests: 29/29. Sequential release gates: root 381/381 plus 22 mock-only Peer Pay checks, release 207/207, SaaS 5/5, full casino build, and local browser audio diagnostic passed. The first audio launch lacked a Playwright-managed browser executable; the retry using the available local Chromium completed all assertions, including 16 pads and mute persistence. This is not physical speaker verification. Desktop 1100×720 and touch 390×844 focused civic checks each passed ten source-link searches, all 41 tour labels, and the three new simulated map jumps/terrain-ready checks. Earlier stops in the focused browser flow use stubbed jumps, and external providers are blocked in favor of local fixtures. The coordinates and road offsets above are separately verified against retained public road and Census sources.
+
+The tested game source was based on `1e0631fc7f2777e739a72eeb82a6e369435ac2c9`. Main then advanced to `54e42656b65f4fcf6407a84439c5fb14400c9a60`, changing only `monitor-report.md`; the candidate was fast-forwarded without modifying tested game code. The public build briefly disagreed with its manifest during the competing deployment. After it completed, all 93 manifest hashes, 27 public HTML route checks and the KC3D/civic/tour source hashes matched the new main. No production player activity occurred.
