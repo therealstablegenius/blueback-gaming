@@ -298,9 +298,14 @@ const st = { phase: 'menu', mode: 'castle', veh: 'car', dir: 1, s: 0, r: LANE_OU
 try { st.best = JSON.parse(localStorage.getItem('bb-i70-best') || '{}'); } catch { /* storage blocked */ }
 let player = null;
 const keys = new Set();
-addEventListener('keydown', (e) => { keys.add(e.code); if (e.code === 'KeyE' || e.code === 'Enter') tryExit(); if (e.code === 'KeyP' || e.code === 'Escape') togglePause(); });
+addEventListener('keydown', (e) => { if (e.repeat || document.hidden) return; keys.add(e.code); if (e.code === 'KeyE' || e.code === 'Enter') tryExit(); if (e.code === 'KeyP' || e.code === 'Escape') togglePause(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const touch = { gas: false, brake: false, left: false, right: false };
+// A tab switch, interrupted touch gesture or lost window focus can swallow keyup/pointerup.
+// Release only transient input; leave vehicle state and the active gamepad path alone.
+function releaseDriveInput() { keys.clear(); for (const k of Object.keys(touch)) touch[k] = false; }
+addEventListener('blur', releaseDriveInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseDriveInput(); });
 for (const [id, k] of [['t-gas', 'gas'], ['t-brake', 'brake'], ['t-left', 'left'], ['t-right', 'right']]) {
   const el = $(id); if (!el) continue;
   const on = (e) => { e.preventDefault(); touch[k] = true; }, off = (e) => { e.preventDefault(); touch[k] = false; };
