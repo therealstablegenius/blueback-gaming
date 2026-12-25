@@ -29,6 +29,25 @@ test('all 100 source routes are reachable, finite, mapped, clipped and playable;
  assert.deepEqual([...cities].sort(),['kc','stl']);assert.equal(streets.size,100);assert.equal(primary.size,81);
  assert.equal(CHAPTERS.filter(ch=>routeOptions(ch).length===2).length,19);
 });
+test('route credits identify OSM and Census sources and WGS84 follows the rendered lane',()=>{
+ const osmRoutes=allRoutes().filter(r=>r.sourceId.startsWith('osm:'));
+ assert.deepEqual(osmRoutes.map(r=>r.sourceId).sort(),['osm:1324457808','osm:1350829602']);
+ const census=allRoutes().find(r=>!r.sourceId.startsWith('osm:'));
+ for(const choice of [...osmRoutes,census]){
+  const road=makeRun(choice.chapterId,choice.routeNumber).route;
+  const osm=choice.sourceId.startsWith('osm:');
+  assert.equal(road.source,osm?'© OpenStreetMap contributors':'US Census TIGER/Line');
+  assert.equal(new URL(road.sourceUrl).hostname,osm?'www.openstreetmap.org':'www.census.gov');
+  for(const distance of [0,road.length/2,road.length]){
+   const left=road.sample(distance,-3.2),center=road.sample(distance),right=road.sample(distance,3.2);
+   const toMeters=(a,b)=>Math.hypot((a.lat-b.lat)*111195,(a.lon-b.lon)*111195*Math.cos(center.lat*Math.PI/180));
+   assert.ok(Math.abs(toMeters(left,right)-6.4)<0.01);
+   assert.ok(Math.abs(toMeters(left,center)-3.2)<0.01);
+   assert.ok(Math.abs(toMeters(right,center)-3.2)<0.01);
+   assert.ok(Math.abs(Math.hypot(left.x-right.x,left.z-right.z)-toMeters(left,right))<0.01);
+  }
+ }
+});
 test('pause prevents movement and brake slows the run',()=>{
  const r=makeRun(1);start(r);for(let i=0;i<50;i++)step(r,.05);const p=r.z,speed=r.speed;pause(r);step(r,10);assert.equal(r.z,p);start(r);for(let i=0;i<15;i++)step(r,.05,{brake:true});assert.ok(r.speed<speed);
 });

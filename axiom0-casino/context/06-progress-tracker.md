@@ -1,5 +1,11 @@
 # 06 — Progress Tracker
 
+## 2026-12-24 — London v42, civic v17 and Genine route coordinates (tested candidate)
+
+- Bundled 56 reviewed London ways for 33 existing streets. Both layouts passed 915 centerline checkpoints and the same-name filter fixture. Existing bridge, approach, six-city and I-70 regressions passed on the earlier unchanged map build.
+- Added the MARC Smart Moves KC link and the approximate 9th & Van Brunt Athletic Fields stop. Desktop and touch smoke passed on the rebased candidate. Genine now projects the rendered lane into the GPS readout and credits two OSM ways correctly. Its 100 routes are recorded as existing street associations.
+- Candidate on `f795cf3` passed 355 root checks plus 22 mock adapter checks, 196 release tests, 5 SaaS tests, the casino build, browser audio, 16 Genine tests, 51 nested checks and the local demo. The read-only casino audit on that parent passed 93 served hashes and 27 routes. Browser audio verifies a signal. Device speakers and the separate unprovided HRM floor cut remain open.
+
 ## 2026-12-24 — London v41, civic v16 and lobby navigation (tested candidate)
 
 - Bundled 19 already identified London centerlines, 490/490 sample labels and zero collisions on each layout. Existing bridge and approach replays passed. KC3D adds two publisher links and the Van Brunt Park nearby map stop. The lobby now wraps navigation at its actual available width. The audio probe uses the current radio region name. Sequential root 347/347 plus 22 mock adapter checks, release 195/195, SaaS 5/5, build and browser audio checks passed. Browser checks covered both map layouts and I-70. Episode 14 marker corrections are held for timed route validation. No physical speaker verification.
@@ -743,6 +749,8 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Take Me to Hell: nine circles with his `hell-sim.js`, `satan-ledger.js`, `blueback-sigils.js` and `validate-hell-pack.js`. The Sovereign is a fictional boss with written lines, not a live model. Pack 1.1.0's circles, beat lock, contradiction lines and scars were written here to meet his validator.
 - Theme: SoundCloud's own player, loaded only when the player presses it. Campaign signs are left out of this game. The blood moon swells and never flashes.
 - Not tested: real phones, frame rate on real graphics cards, SoundCloud playback, how the voices sound to a listener.
+- Same night: his merged `hell-sim.js` (ARC_LOCK, two beating oscillators) and `blueback-capstone.js`, which runs the Sovereign's panel and draws the verdict picture. Putting out an Usher shatters a rift.
+- He asked for it to be highly disturbing and to carry a warning: `#warn` stands in front of the page each visit, each episode says what its series contains, and `wicked-dread.js` puts company behind the player. No flashing, no jump-outs, no gore added.
 
 ## 2026-12-24 — Judge Howard's court: 1,000 cases, the Prison Block, the Yard Court
 - `/courtroom` opens on the big docket: 133 charges (murder, rape, drugs, violence, theft, fraud, and 64 kinds of city ordinance case) in `court-offences.js`, mixed into 1,000 numbered cases by `court-cases.js`. No two share charge, scene, evidence and defense. The player is the defendant; Judge Howard presides over everything, the practice trial included. State cases go to twelve jurors, city cases to Howard alone.

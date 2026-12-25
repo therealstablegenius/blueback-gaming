@@ -23,4 +23,4 @@ function choose(data,ids){
  return result;
 }
 const routes={kc:choose(kc,kcIds),stl:choose(localCityWays.stl,stlIds)};
-writeFileSync(new URL('../../public/genine/routes-data.js',import.meta.url),'// Extracted from Blueback Gaming commit ff5d62153d535ad57cc99802b25d67c6933913dd\n// US Census TIGER/Line 2025 roads: public domain; geographic coordinates only.\n// Source: axiom0-casino/floor/kc-centerlines.js and local-city-streets.js (stl).\n// 50 distinct source-named streets from each city. Original 30 roads retained.\nexport const SOURCE_ROADS = '+JSON.stringify(routes,null,0)+';\n');
+writeFileSync(new URL('../../public/genine/routes-data.js',import.meta.url),'// Extracted from Blueback Gaming commit ff5d62153d535ad57cc99802b25d67c6933913dd\n// US Census TIGER/Line 2025 roads (public domain) and © OpenStreetMap contributors (ODbL, https://www.openstreetmap.org/copyright).\n// Source: axiom0-casino/floor/kc-centerlines.js and local-city-streets.js (stl).\n// 50 distinct source-named streets from each city. Original 30 roads retained.\nexport const SOURCE_ROADS = '+JSON.stringify(routes,null,0)+';\n');

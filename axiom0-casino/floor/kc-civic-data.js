@@ -1,6 +1,7 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
 export const CHECKED = '2026-12-24';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "MARC Smart Moves KC transit planning", "Regional transit planning maps for 2024, 2034 and 2044; use RideKC for current service", "https://marc.org/transportation/transportation-plans-and-studies/smart-moves"],
   ["City / regional", "MARC food access", "Regional food assistance and meal program information; check eligibility with the publisher", "https://marc.org/aging-health/food-access"],
   ['City / regional','Open Data KC','Public maps and downloadable datasets','https://data.kcmo.org/'],
   ['City / regional','Parcel Viewer','Addresses, parcels, street intersections and map layers','https://maps.kcmo.org/apps/parcelviewer/'],

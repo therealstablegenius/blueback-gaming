@@ -2,7 +2,7 @@
   "packId": "blueback.hell.dc.v1",
   "namespace": "BluebackMedia.WickedCricket",
   "theme": "darkness-and-dc-hell",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "simulation": {
     "tickRateHz": 60,
     "worldMetrics": {
@@ -282,7 +282,8 @@
         "You said one thing in the sermon and did another in the dark. I keep both copies.",
         "Mercy with one hand, and the other one in my pocket. Which of you am I speaking to?",
         "You came to me for power, and now you want to be clean. Pick a door."
-      ]
+      ],
+      "arcLockLine": "Breakers fused shut. Shatter a rift before you preach."
     }
   },
   "persistence": {

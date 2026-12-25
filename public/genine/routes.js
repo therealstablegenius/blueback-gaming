@@ -42,8 +42,15 @@ export function routeFor(chapter,desired,number=1){
  function sample(s,lane=0){
    const d=clamp(offset+s,0,total),p=locate(d),a=rot(locate(d-2)),b=rot(locate(d+2)),v=rot(p);
    const dx=b.x-a.x,dz=b.z-a.z,n=mag(dx,dz)||1;
-   return {x:v.x+lane*dz/n,z:v.z-lane*dx/n,angle:Math.atan2(dx,dz),lat:p.lat,lon:p.lon};
+   const sideX=lane*dz/n,sideZ=-lane*dx/n;
+   // Invert the route rotation so the simulated coordinate follows the rendered lane.
+   const lon=p.lon+(sideX*cos+sideZ*sin)/lonM;
+   const lat=p.lat+(-sideX*sin+sideZ*cos)/E;
+   return {x:v.x+sideX,z:v.z+sideZ,angle:Math.atan2(dx,dz),lat,lon};
  }
- return Object.freeze({...routeOptions(chapter)[choice-1],length,start:offset,sourceLength:total,source:'US Census TIGER/Line · Blueback street atlas',sample});
+ const osm=sourceId.startsWith('osm:');
+ const source=osm?'© OpenStreetMap contributors':'US Census TIGER/Line';
+ const sourceUrl=osm?'https://www.openstreetmap.org/copyright':'https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html';
+ return Object.freeze({...routeOptions(chapter)[choice-1],length,start:offset,sourceLength:total,source,sourceUrl,sample});
 }
 export const routeCity=cityFor;
