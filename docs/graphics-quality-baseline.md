@@ -1571,3 +1571,22 @@ By day 9 or 10 more draw calls, and in a software renderer about 3 to 13% more t
 Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
 
 **Next target.** Wet roads that reflect the lamps and headlights, and rain and snow that are not squares.
+
+## December 24, 2026 CST — She Devil: shopfronts, sidewalk furniture and trees
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-24-she-devil-street-kit/README.md). Every building was one brick block on a bare grass strip. The street now has five kinds of ground-floor front, hydrants, meters, trash cans, benches, street trees and a paved, scored sidewalk. Clearly better from the normal camera in the four street missions, day and night; less so on a phone-sized screen and in the truck. The boat and plane do not change. 24 scripted runs match main exactly on 6,240 steps.
+
+It costs more to draw. In a software renderer, frames took 8 to 19% longer in the phone vehicle missions, 17 to 23% longer on foot on the phone tier, and 37 to 57% longer on desktop. The first version cost up to 57% on phones; it was cut by skipping pieces outside the picture and simplifying distant ones. Maps add 650 KB on desktop or 132 KB on phones.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/2/2/2/2/2/U/2 → 2/2/2/2/2/2/2/U/2. The street is better, but the upper walls, road and far fronts are still plain, so no score moves a whole point. The others are carried over, not judged again.
+
+**What still looks fake.**
+
+- Above the ground floor every building is the same brick block.
+- Bare trees are flat twig cards and look dense.
+- Snow on awnings, ledges and tree pits is flat paint with no thickness.
+- Far fronts are plain, and the change can be seen if you look for it.
+
+Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
+
+**Next target.** Measure She Devil on a real phone, then vary the upper floors and rooflines.
