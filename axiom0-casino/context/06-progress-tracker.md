@@ -804,3 +804,7 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 ## 2026-12-25 — civic map v23 (verified release candidate)
 - Stage one regional publisher link and a Troost Park map stop. Keep the verified existing district and road geometry.
 - Local desktop and touch menus passed, including RecycleSpot search and the Troost Park map stop. Gates passed 373 repository tests, 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, the full build, browser audio and 51 nested tests. The standalone casino recheck matched 93 public hashes and 27 read-only routes; all ten disposable room layouts and the restart recovery passed.
+
+## 2026-12-25 — civic map v25 (verified isolated candidate; production held)
+- Three verified static municipal/regional resource links and one approximate Jackson Avenue public facility address-reference stop. 145 destinations and 37 stops in the candidate. No changes to roads, boundaries, physics, player data or casino systems. See the civic map provenance and release gates.
+- Gates: focused 31/31, root 375/375 + 22 mock adapter, release 207/207, SaaS 5/5, full build, browser audio, nested 51/51 and isolated tamper refusal. Desktop and full touch tests passed on separate runs; transient Chromium target crashes were retried. Main advanced and an Azure workflow was active, so no overlapping civic deployment. Physical device playback and verified road routes are not claimed.
