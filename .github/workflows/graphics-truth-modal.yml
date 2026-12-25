@@ -35,7 +35,7 @@ jobs:
           test "$(git hash-object /tmp/bb-modal-before/sexchun8.js)" = ea1cfb8c20254e396aeeede06f74ca30e28f0ced
           echo "BB_MODAL_BASE=/tmp/bb-modal-before" >> "$GITHUB_ENV"
           lscpu
-          node --check axiom0-casino/floor/sexchun8.js
+          node --input-type=module --check < axiom0-casino/floor/sexchun8.js
           node --check deploy/check-truth-modal-priority.mjs
       - run: npm run build:casino
       - run: npm run test:release
