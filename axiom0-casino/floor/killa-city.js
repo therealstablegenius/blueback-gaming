@@ -152,6 +152,42 @@ function masonryFacade() {
   };
   return { geometry, materials: [side, side, roof, roof, side, side] };
 }
+/* Original post-top street fixtures. All dimensions are metres; three batches for the eight
+ * existing posts. The optical panes are directional-looking, not a new photometric simulation.
+ * No new collision, light, random number, textures, or game-state dependencies. */
+export function buildArenaStreetlights(scene, lamps, low) {
+  const poleMat = new THREE.MeshStandardMaterial({ color: 0x181b20, metalness: 0.85, roughness: 0.3 });
+  const housingMat = new THREE.MeshStandardMaterial({ color: 0x363b40, metalness: 0.72, roughness: 0.42 });
+  const lensMat = new THREE.MeshStandardMaterial({ color: 0xfff0dd, emissive: 0xffb86c, emissiveIntensity: 8, toneMapped: false });
+  // Flanged base, tapered shaft, neck meeting the underside of its metal fixture.
+  const profile = [[0, 0], [.12, 0], [.12, .08], [.109, .12], [.106, .22],
+    [.08, 7.28], [.08, 7.35], [0, 7.35]].map(([r, y]) => new THREE.Vector2(r, y));
+  const poles = new THREE.InstancedMesh(new THREE.LatheGeometry(profile, low ? 8 : 12), poleMat, lamps.length);
+  // Chamfered original housing, 0.70 x 0.175 x 0.28 m; high tier has a beveled casting.
+  const bevel = low ? 0 : .015, x = .35 - bevel, z = .14 - bevel, c = .035;
+  const shape = new THREE.Shape();
+  [[-x+c,-z],[x-c,-z],[x,-z+c],[x,z-c],[x-c,z],[-x+c,z],[-x,z-c],[-x,-z+c]]
+    .forEach(([a,b],i) => i ? shape.lineTo(a,b) : shape.moveTo(a,b));
+  shape.closePath();
+  const body = new THREE.ExtrudeGeometry(shape, { depth: .175 - 2*bevel, steps: 1,
+    bevelEnabled: !low, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 1 });
+  body.rotateX(-Math.PI / 2); body.translate(0, 7.305 + bevel, 0);
+  const housings = new THREE.InstancedMesh(body, housingMat, lamps.length);
+  // Two underside optical panels, separated by the central post; upper surfaces seat in the housing.
+  const optical = new THREE.BoxGeometry(.18, .035, .16); optical.translate(0, 7.31, 0);
+  const lenses = new THREE.InstancedMesh(optical, lensMat, lamps.length * 2);
+  const matrix = new THREE.Matrix4();
+  lamps.forEach(([px,pz], i) => {
+    poles.setMatrixAt(i, matrix.makeTranslation(px, 0, pz));
+    housings.setMatrixAt(i, matrix.makeTranslation(px, 0, pz));
+    for (const [j, offset] of [-.185, .185].entries()) lenses.setMatrixAt(2*i+j, matrix.makeTranslation(px+offset, 0, pz));
+  });
+  for (const [name, mesh] of [['post', poles], ['housing', housings], ['lens', lenses]]) {
+    mesh.name = 'kc-streetlight-' + name; mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingBox(); mesh.computeBoundingSphere(); scene.add(mesh);
+  }
+}
+
 let street = null; // lit shopfronts, the light they throw and the shadows under characters (killa-light.js)
 function buildArena() {
   const colliders = [];
@@ -232,12 +268,9 @@ function buildArena() {
   if (kitOn('fountain')) paseoFountain(scene, FOUNTAIN.x, FOUNTAIN.z, 3.2, [basin, water, jet]).then((ok) => { window.__kcFountain = ok; }); // the same vaultable basin collider
   colliders.push({ minX: FOUNTAIN.x - 3.2, maxX: FOUNTAIN.x + 3.2, minZ: FOUNTAIN.z - 3.2, maxZ: FOUNTAIN.z + 3.2, maxY: 0.9 });
   // streetlights: sodium heads (emissive) + a few real lights
-  const pole = new THREE.MeshStandardMaterial({ color: 0x181b20, metalness: 0.85, roughness: 0.3 });
-  const bulb = new THREE.MeshStandardMaterial({ color: 0xfff0dd, emissive: 0xffb86c, emissiveIntensity: 8, toneMapped: false });
   const lamps = [[-14, 40], [14, 40], [-14, 0], [14, 0], [-14, -44], [14, -44], [-48, 4], [48, 4]];
+  buildArenaStreetlights(scene, lamps, LOW);
   lamps.forEach(([x, z], i) => {
-    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 7.5, 8), pole); p.position.set(x, 3.75, z); scene.add(p);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.28), bulb); b.position.set(x, 7.45, z); scene.add(b);
     if (!LOW || i % 2 === 0) { const l = new THREE.PointLight(0xffb36b, 34, 26, 1.6); l.position.set(x, 7, z); scene.add(l); }
   });
   if (wantStreet) {

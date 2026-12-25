@@ -1,0 +1,13 @@
+{"cases":300,"stationaryCases":15,"maxPosKm":1.4563433137135906e-11,"maxHeightKm":7.275957614183426e-12,"maxLatRad":1.6653345369377348e-15,"maxLonRad":4.440892098500626e-16,"maxVelKmPerS":7.850462293418876e-17}
+✔ WGS84 equator and pole reference dimensions (km) (1.567748ms)
+✔ coordinate roundtrip at 0, 400, and 35786 km geometric altitude (5.028835ms)
+✔ terrestrial fixed point has zero Earth-fixed velocity, frame velocity reverses (0.485183ms)
+✔ latitude and longitude boundary validation (0.58258ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16.522423

@@ -1,0 +1,194 @@
+[
+  {
+    "profile": "desktop",
+    "version": "base",
+    "errors": [],
+    "browser": "158.0.8127.0",
+    "phase": "playing",
+    "paused": false,
+    "camera": {
+      "position": [
+        14.025,
+        1.75,
+        45
+      ],
+      "quaternion": [
+        0.35227423327508994,
+        0,
+        0,
+        0.9358968236779348
+      ],
+      "fov": 75,
+      "aspect": 1.7777777777777777
+    },
+    "screenshot": "02cb492a65b63b4089637598369992bb0ee18c2ec204c2f37ebadb5952183721",
+    "move_start": [
+      11,
+      49
+    ],
+    "move_end": [
+      11,
+      48.37559344651343
+    ],
+    "distance": 0.6244065534865726,
+    "post_release": [
+      11,
+      48.203806324250245
+    ],
+    "state": {
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "wave": 0,
+      "online": false,
+      "street": true,
+      "lightCount": 8,
+      "fixtureBatches": 0
+    },
+    "pass": true
+  },
+  {
+    "profile": "desktop",
+    "version": "candidate",
+    "errors": [],
+    "browser": "158.0.8127.0",
+    "phase": "playing",
+    "paused": false,
+    "camera": {
+      "position": [
+        14.025,
+        1.75,
+        45
+      ],
+      "quaternion": [
+        0.35227423327508994,
+        0,
+        0,
+        0.9358968236779348
+      ],
+      "fov": 75,
+      "aspect": 1.7777777777777777
+    },
+    "screenshot": "4b3e8307a28579e33aaa74e101f7f697cb09fbbae7c26ab62d0b9dd8c709ddf0",
+    "move_start": [
+      11,
+      49
+    ],
+    "move_end": [
+      11,
+      48.37559344651343
+    ],
+    "distance": 0.6244065534865726,
+    "post_release": [
+      11,
+      48.203806324250245
+    ],
+    "state": {
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "wave": 0,
+      "online": false,
+      "street": true,
+      "lightCount": 8,
+      "fixtureBatches": 3
+    },
+    "pass": true
+  },
+  {
+    "profile": "touch",
+    "version": "base",
+    "errors": [],
+    "browser": "158.0.8127.0",
+    "phase": "playing",
+    "paused": false,
+    "camera": {
+      "position": [
+        14.025,
+        1.75,
+        45
+      ],
+      "quaternion": [
+        0.35227423327508994,
+        0,
+        0,
+        0.9358968236779348
+      ],
+      "fov": 75,
+      "aspect": 0.46208530805687204
+    },
+    "screenshot": "9046ee47fb4917f955f9b016c13ff295714de1467ed40b685c6fb861b1b7d3da",
+    "move_start": [
+      11,
+      49
+    ],
+    "move_end": [
+      11,
+      48.37559344651343
+    ],
+    "distance": 0.6244065534865726,
+    "post_release": [
+      11,
+      48.203806324250245
+    ],
+    "state": {
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "wave": 0,
+      "online": false,
+      "street": false,
+      "lightCount": 4,
+      "fixtureBatches": 0
+    },
+    "pass": true
+  },
+  {
+    "profile": "touch",
+    "version": "candidate",
+    "errors": [],
+    "browser": "158.0.8127.0",
+    "phase": "playing",
+    "paused": false,
+    "camera": {
+      "position": [
+        14.025,
+        1.75,
+        45
+      ],
+      "quaternion": [
+        0.35227423327508994,
+        0,
+        0,
+        0.9358968236779348
+      ],
+      "fov": 75,
+      "aspect": 0.46208530805687204
+    },
+    "screenshot": "d04ddd4a628b150cae6c559da128b50c5f0f7678150a589936ee5c9013659c5c",
+    "move_start": [
+      11,
+      49
+    ],
+    "move_end": [
+      11,
+      48.37559344651343
+    ],
+    "distance": 0.6244065534865726,
+    "post_release": [
+      11,
+      48.203806324250245
+    ],
+    "state": {
+      "phase": "playing",
+      "paused": false,
+      "health": 100,
+      "wave": 0,
+      "online": false,
+      "street": false,
+      "lightCount": 4,
+      "fixtureBatches": 3
+    },
+    "pass": true
+  }
+]

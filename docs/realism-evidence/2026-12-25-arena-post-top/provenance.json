@@ -1,0 +1,225 @@
+{
+  "parent": "74e4858a22fc4f252660e34ca0bd88d994a559bf",
+  "sourceFiles": [
+    {
+      "file": "killa-city.js",
+      "sha": "f9a71cd97b3af2a7470c6aa43387a4e4af377e68"
+    },
+    {
+      "file": "killa-city.html",
+      "sha": "1e8ec15126a885cbc371d1c7ae9c597e8369530d"
+    },
+    {
+      "file": "truth-ave.css",
+      "sha": "3af5af84b0ae830bac2d800759edd6fe3211e1bf"
+    },
+    {
+      "file": "killa-city.css",
+      "sha": "d94aa43a43fbcb133650c3583d2406f916f57f0b"
+    },
+    {
+      "file": "phone-hud.css",
+      "sha": "65b473ca65fd8e6ad5fb23632e308ddaceaf52bf"
+    },
+    {
+      "file": "bb-campaign.js",
+      "sha": "df3cd9c2c0bd28ea2fdcaef8da3eae90da90c8d8"
+    },
+    {
+      "file": "truth-ave-core.js",
+      "sha": "c52e411b6b4d8e39513a25843b6818e22511d643"
+    },
+    {
+      "file": "truth-ave-combat.js",
+      "sha": "72d0b4537eff893b4c608a1d81b43e277974a3ac"
+    },
+    {
+      "file": "truth-ave-armory.js",
+      "sha": "da147a46196a6d8e1d1076e5a25297e6a31e37f2"
+    },
+    {
+      "file": "truth-ave-arsenal.js",
+      "sha": "ea93d927093019825eb95122518ec2461990e666"
+    },
+    {
+      "file": "truth-ave-tactical.js",
+      "sha": "d0e2ba5854b6c56767e737bac66505b29f72f665"
+    },
+    {
+      "file": "truth-ave-audio.js",
+      "sha": "c31b1f423d2d3d8d829adff368e586e77669a043"
+    },
+    {
+      "file": "truth-ave-radio.js",
+      "sha": "384c8aede131313ac0c4c7f17802902c8ec1a1c2"
+    },
+    {
+      "file": "truth-ave-humans.js",
+      "sha": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f"
+    },
+    {
+      "file": "kc-kit.js",
+      "sha": "db98f7eeffa4c7ded06996f5cab2088a977ae04d"
+    },
+    {
+      "file": "killa-light.js",
+      "sha": "0eb7838a673e3c791f1d34820af28d6bde88955d"
+    },
+    {
+      "file": "game-input.js",
+      "sha": "4b86115c18a3ec456b8ac33fc3445f1d6ce1d881"
+    },
+    {
+      "file": "kc-sky.js",
+      "sha": "b58c1d5b8a8b9a18088fa9c3fd2e596c5f9465b5"
+    },
+    {
+      "file": "run-record.js",
+      "sha": "ee8b552e8ea569af2b5f476ff61f3d7100df5aba"
+    },
+    {
+      "file": "phone-hud.js",
+      "sha": "8636a744752171aa8ac6f18502a3f65338b55e76"
+    },
+    {
+      "file": "truth-ave-master.js",
+      "sha": "c1394c0e605ab57152a91500abf1d3ddfecd2e57"
+    },
+    {
+      "file": "bb-store.js",
+      "sha": "da2369de90617c624c6edbda79607064a383dd2c"
+    },
+    {
+      "file": "kc-ground.js",
+      "sha": "6df6cc6c4df0d5eb0dab880fb0c66b084bc9a444"
+    },
+    {
+      "file": "truth-ave-seal.js",
+      "sha": "6ec299427caa89bb7ddeb32b38063d5273d470e7"
+    },
+    {
+      "file": "i70-snow.js",
+      "sha": "597b59c15c34686b47a83eb48c0a46a90963fa68"
+    },
+    {
+      "file": "postfx-src.js",
+      "sha": "6eee4e13d97b15357c9b8750c8f92015e13548e1"
+    }
+  ],
+  "additionalScopedRegressionFiles": [
+    {
+      "path": "src/arena-hub.ts",
+      "sha": "4c6485ba1e1e6e4ea9fb1ca9971ba0b251a99701"
+    },
+    {
+      "path": "src/world.ts",
+      "sha": "80a702481ca17d3ed42b43e60a8b79a2364ccc68"
+    },
+    {
+      "path": "deploy/build-casino.mjs",
+      "sha": "d53fd3ea9c844a41f4879507971664f8f11e93e9"
+    },
+    {
+      "path": "test-truth-ave.mjs",
+      "sha": "9499240db739f7fd329ecfd6a059d9e3703022be"
+    }
+  ],
+  "asset": {
+    "id": "arena-post-top-fixture",
+    "origin": "Original procedural art created for Blueback Gaming; no external asset geometry, images, textures or recordings",
+    "reference": "https://highways.fhwa.dot.gov/safety/other/visibility/fhwa-lighting-handbook-august-2012/7-lighting-application",
+    "intendedUse": "Killa City Arena fictional corridor; do not infer surveyed KC fixture",
+    "unit": "m",
+    "dimensions": {
+      "head": [
+        0.7,
+        0.175,
+        0.28
+      ],
+      "postHeight": 7.35,
+      "headTop": 7.48,
+      "lens": [
+        0.18,
+        0.035,
+        0.16
+      ]
+    },
+    "quality": {
+      "high": {
+        "trianglesAll8": 2016,
+        "meshBatches": 3
+      },
+      "low": {
+        "trianglesAll8": 1312,
+        "meshBatches": 3
+      }
+    },
+    "materials": {
+      "pole": {
+        "roughness": 0.3,
+        "metalness": 0.85
+      },
+      "housing": {
+        "roughness": 0.42,
+        "metalness": 0.72
+      },
+      "lens": {
+        "roughness": 1,
+        "metalness": 0,
+        "emissiveIntensity": 8
+      }
+    },
+    "textures": [],
+    "collision": "Unchanged; no new mesh collider",
+    "lod": "Existing binary low/high switch; no streaming; instanced procedural batches",
+    "externalLicenses": []
+  },
+  "aerospaceCandidate": {
+    "upstream": "shashwatak/satellite-js",
+    "ref": "02cd3def8cd7a29ad2342c6382bea7d2098a893c",
+    "version": "7.2.0",
+    "spdx": "MIT",
+    "sourceBlobs": [
+      {
+        "path": "LICENSE.md",
+        "sha": "a2d06db2aa2dd1e9859015d9e0ce801ffae23a1a"
+      },
+      {
+        "path": "package.json",
+        "sha": "32e8b8ff16821c65f86dd227d4ce00b0132674e5"
+      },
+      {
+        "path": "src/transforms.ts",
+        "sha": "4235ecac014ed3d9466bf5592b38fc3f175a8431"
+      },
+      {
+        "path": "src/constants.ts",
+        "sha": "a3d92f64cc44a3578713cfa352ce1c809e998968"
+      },
+      {
+        "path": "src/index.ts",
+        "sha": "56399c44fe3cbb526a8b3820271fb0d58fde0cab"
+      },
+      {
+        "path": "src/common-types.ts",
+        "sha": "5b4cc6b13943bbe1ff19e37b09c0e67190ef2deb"
+      }
+    ],
+    "browserBundleSha256": "9b127ae2e4c32a2e186dcfed1642b6cba0379897cad3ad355ac80f43d30d6f39",
+    "status": "Local reviewed exact source-only transform evaluation, not vendored or shipped; tarball, SGP4/WASM and dependency/security review pending"
+  },
+  "runtime": {
+    "three": "0.170.0",
+    "threeSha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb",
+    "esbuild": "0.25.12",
+    "localPostfxSha256": "173c5dfc991ace87e148c00487dbae311fc15a717c1cf1c37d1af0f1182f4c42",
+    "candidateBlobSha": "878b1fc49814bd8589576fa06437cdff0c9603bf"
+  },
+  "engineProbe": {
+    "path": "engine/axiom/src/fixedpoint.js",
+    "blob": "cca36860423236ad81c73fc3c06fc890d6e3040a",
+    "failedSignCombinations": 3,
+    "tested": 4,
+    "status": "Do not integrate; coordinate engine owner"
+  }
+}

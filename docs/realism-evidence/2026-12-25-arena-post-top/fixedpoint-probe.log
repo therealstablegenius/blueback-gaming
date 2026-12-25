@@ -1,0 +1,4 @@
+{"a":-2,"b":0.5,"product":2147483647,"expectedProduct":-1,"quotient":-4,"expectedQuotient":-4,"pass":false}
+{"a":2,"b":-0.5,"product":-1,"expectedProduct":-1,"quotient":4.656612873077393e-10,"expectedQuotient":-4,"pass":false}
+{"a":-2,"b":-0.5,"product":-2147483647,"expectedProduct":1,"quotient":0.9999999995343387,"expectedQuotient":4,"pass":false}
+{"a":2,"b":0.5,"product":1,"expectedProduct":1,"quotient":4,"expectedQuotient":4,"pass":true}

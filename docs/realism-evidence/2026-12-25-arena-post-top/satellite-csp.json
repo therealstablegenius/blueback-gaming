@@ -1,0 +1,10 @@
+{
+  "browser": "158.0.8127.0",
+  "result": {
+    "longitude": 0,
+    "latitude": 0.7853981633974473,
+    "height": 400.0000000000009
+  },
+  "pageErrors": [],
+  "policy": "default-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; worker-src 'none'"
+}

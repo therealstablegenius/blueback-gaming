@@ -1,0 +1,10 @@
+✔ Killa City Arena page: client layout matches the server arena blocks (118.1932ms)
+✔ Killa City street light: walls on the collision boxes, light only from lit panes, left out on request (323.752124ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 650.473718

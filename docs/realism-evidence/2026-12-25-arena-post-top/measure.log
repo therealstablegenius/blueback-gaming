@@ -1,0 +1,16 @@
+{"tier":"high","base":{"meshCalls":16,"triangles":352,"bounds":[[-48.349999994039536,0,-44.14000000059605],[48.349999994039536,7.5,40.14000000059605]]},"candidate":{"meshCalls":3,"triangles":2016,"bounds":[[-48.349999994039536,0,-44.14000000059605],[48.349999994039536,7.480000019073486,40.14000000059605]]},"components":[{"name":"kc-streetlight-post","triPer":168,"count":8,"bounds":[[-0.11999999731779099,0,-0.11999999731779099],[0.11999999731779099,7.349999904632568,0.11999999731779099]],"roughness":0.3,"metalness":0.85},{"name":"kc-streetlight-housing","triPer":60,"count":8,"bounds":[[-0.3499999940395355,7.304999828338623,-0.14000000059604645],[0.3499999940395355,7.480000019073486,0.14000000059604645]],"roughness":0.42,"metalness":0.72},{"name":"kc-streetlight-lens","triPer":12,"count":16,"bounds":[[-0.09000000357627869,7.292500019073486,-0.07999999821186066],[0.09000000357627869,7.327499866485596,0.07999999821186066]],"roughness":1,"metalness":0}],"lightCount":8}
+{"tier":"low","base":{"meshCalls":16,"triangles":352,"bounds":[[-48.349999994039536,0,-44.14000000059605],[48.349999994039536,7.5,40.14000000059605]]},"candidate":{"meshCalls":3,"triangles":1312,"bounds":[[-48.349999994039536,0,-44.14000000059605],[48.349999994039536,7.480000019073486,40.14000000059605]]},"components":[{"name":"kc-streetlight-post","triPer":112,"count":8,"bounds":[[-0.11999999731779099,0,-0.11999999731779099],[0.11999999731779099,7.349999904632568,0.11999999731779099]],"roughness":0.3,"metalness":0.85},{"name":"kc-streetlight-housing","triPer":28,"count":8,"bounds":[[-0.3499999940395355,7.304999828338623,-0.14000000059604645],[0.3499999940395355,7.480000019073486,0.14000000059604645]],"roughness":0.42,"metalness":0.72},{"name":"kc-streetlight-lens","triPer":12,"count":16,"bounds":[[-0.09000000357627869,7.292500019073486,-0.07999999821186066],[0.09000000357627869,7.327499866485596,0.07999999821186066]],"roughness":1,"metalness":0}],"lightCount":4}
+✔ exact original client parity outside lamp section and helper (2.796954ms)
+✔ all lamp placements and point-light settings retained across high/low (1.076706ms)
+✔ all post bases contact ground and all housings overlap the post neck (5.473607ms)
+✔ lens fronts visible below metal cases and backs seat into housing, while clear of post (0.455018ms)
+✔ stationary horizontal envelope unchanged to 1 mm, height does not increase, no shadow or texture (0.313543ms)
+✔ 3 batches and quality budget (0.111849ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 27.879045
