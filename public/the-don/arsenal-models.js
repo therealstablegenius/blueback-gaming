@@ -24,7 +24,7 @@ const mesh=(g,geometry,material,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{
 };
 const b=(g,m,w,h,d,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>mesh(g,new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz);
 const c=(g,m,r1,r2,h,n,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>mesh(g,new T.CylinderGeometry(r1,r2,h,n),m,x,y,z,rx,ry,rz);
-const ring=(g,m,r,t,n,x=0,y=0,z=0,rx=Math.PI/2)=>mesh(g,new T.TorusGeometry(r,t,6,n),m,x,y,z,rx);
+const ring=(g,m,r,t,n,x=0,y=0,z=0,rx=Math.PI/2,radial=6)=>mesh(g,new T.TorusGeometry(r,t,radial,n),m,x,y,z,rx);
 const shape=(g,m,points,depth,x=0,y=0,z=0)=>{
  const s=new T.Shape();points.forEach(([a,b],i)=>i?s.lineTo(a,b):s.moveTo(a,b));s.closePath();
  const geo=new T.ExtrudeGeometry(s,{depth,bevelEnabled:false,steps:1});geo.rotateX(-Math.PI/2);geo.translate(0,-depth/2,0);
@@ -60,9 +60,12 @@ function utility(id,high,m){
    c(g,edge,.24,.29,.09,8,0,.365);
    const field=new T.Group();field.position.y=.91;g.add(field);g.userData.aegisOrbit=field;
    mesh(field,new T.IcosahedronGeometry(.34,high?1:0),glass);
-   ring(field,light,.52,.025,high?32:12,0,0,0,Math.PI/2);
-   ring(field,light,.52,.025,high?32:12,0,0,0,0);
-   const hoop=ring(field,edge,.52,.025,high?32:12,0,0,0,Math.PI/2);
+   // Reduced tier retains all three hoops, centerline radii and motion;
+   // only the tube cross-section is simplified (the 12-sided orbit stays).
+   const orbitTube=high?6:3;
+   ring(field,light,.52,.025,high?32:12,0,0,0,Math.PI/2,orbitTube);
+   ring(field,light,.52,.025,high?32:12,0,0,0,0,orbitTube);
+   const hoop=ring(field,edge,.52,.025,high?32:12,0,0,0,Math.PI/2,orbitTube);
    hoop.rotation.y=Math.PI/2;hoop.rotation.x=0;
    if(high){
      for(const x of [-.52,.52])mesh(field,new T.OctahedronGeometry(.065,0),light,x,0,0);

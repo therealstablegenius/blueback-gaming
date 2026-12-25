@@ -32,6 +32,8 @@ TRIAL = """id=>{
  const high=metrics();document.getElementById('preview-turn').click();document.getElementById('preview-quality').click();
  if(panel.dataset.lod!=='low'||panel.dataset.modelId!==id)fail('reduced preview not ready');
  const low=metrics();
+ if(high.triangles>3000||low.triangles>350)fail('catalog per-model triangle budget exceeded');
+ if(high.draws>32||low.draws>18)fail('catalog per-model draw budget exceeded');
  if(!(high.triangles>low.triangles&&low.triangles>0&&high.draws>=low.draws&&low.draws>0))fail('non-decreasing LOD');
  if(!(high.shapePixels>20&&low.shapePixels>20))fail('blank pixel readback');
  return {id,high,low};
@@ -40,6 +42,7 @@ TRIAL = """id=>{
 with sync_playwright() as p:
     browser=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_EXECUTABLE']} if 'CHROMIUM_EXECUTABLE' in os.environ else {}),
         headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    baseline=None
     for viewport,opts in [('desktop',dict(viewport={'width':1366,'height':768})),
         ('touch',dict(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2))]:
         ctx=browser.new_context(**opts);page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
@@ -57,6 +60,17 @@ with sync_playwright() as p:
         assert page.locator('#preview-canvas canvas').count()==1
         page.locator('#preview-close').click();assert page.locator('#preview-canvas canvas').count()==0
         assert not errors,errors
-        print(json.dumps({'viewport':viewport,'models':len(results),'same_canvas':True,'actual_nonblank_pixels':True,'errors':errors}),flush=True)
+        counts={r['id']:{tier:{k:r[tier][k] for k in ('triangles','draws')} for tier in ('high','low')} for r in results}
+        if baseline is None:
+            baseline=counts
+        else:
+            assert counts==baseline, 'Desktop/touch rendered geometry differs'
+        totals={tier:sum(r[tier]['triangles'] for r in results) for tier in ('high','low')}
+        assert totals['low']<=.25*totals['high'],totals
+        maxima={tier:{k:max(r[tier][k] for r in results) for k in ('triangles','draws')} for tier in ('high','low')}
+        min_pixels=min(r[tier]['shapePixels'] for r in results for tier in ('high','low'))
+        print(json.dumps({'viewport':viewport,'models':len(results),'same_canvas':True,'actual_nonblank_pixels':True,
+            'triangle_totals':totals,'maxima':maxima,'min_shape_pixels':min_pixels,
+            'reduction_percent':round(100*(1-totals['low']/totals['high']),2),'errors':errors}),flush=True)
         ctx.close()
     browser.close()

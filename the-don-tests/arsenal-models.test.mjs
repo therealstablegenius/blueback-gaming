@@ -19,6 +19,7 @@ test('original PBR models have near/far geometry with finite vertex data and low
    assert.ok(m.isLOD&&m.levels.length===2,id);
    assert.ok(counts.far.triangles<counts.near.triangles,id+JSON.stringify(counts));
    assert.ok(counts.near.triangles<=3000&&counts.near.meshes<=25,id+JSON.stringify(counts));
+   assert.ok(counts.far.triangles<=350,id+JSON.stringify(counts));
    m.traverse(o=>{if(o.isMesh){assert.ok(o.material.isMeshStandardMaterial);assert.ok(Number.isFinite(o.material.roughness));assert.ok(Number.isFinite(o.material.metalness));assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));}});
    if(id==='wren'){animateAsset(m,1);assert.equal(m.userData.near.userData.rotor.rotation.y,7);assert.equal(m.userData.far.userData.rotor.rotation.y,7)}
    if(id==='glyph'){animateAsset(m,2);assert.equal(m.userData.near.userData.glyphDial.rotation.y,3.6);assert.equal(m.userData.far.userData.glyphDial.rotation.y,3.6)}
@@ -169,7 +170,7 @@ test('remaining five equipment concepts complete the model registry without addi
 test('both issued equipment displays use bounded PBR geometry and preserve identical decorative LOD poses',()=>{
  const expected={
   'lumen-pulse':{near:[392,11],far:[212,8],key:'lumenPrism',rate:1.6},
-  'aegis-field':{near:[1352,10],far:[548,7],key:'aegisOrbit',rate:.85}
+  'aegis-field':{near:[1352,10],far:[332,7],key:'aegisOrbit',rate:.85}
  };
  for(const [id,{near,far,key,rate}] of Object.entries(expected)){
   const item=itemFor(id);assert.equal(item.ready,'baseline');
@@ -196,4 +197,23 @@ test('both issued equipment displays use bounded PBR geometry and preserve ident
   disposeAsset(model);
  }
  assert.equal(ARSENAL.filter(item=>catalogCanInspect(item,MODEL_IDS)).length,ARSENAL.length);
+});
+
+
+test('Aegis reduced guard keeps the three original orbital hoops and their centerline geometry while reducing only tube tessellation',()=>{
+ const model=createAssetModel('aegis-field');
+ const getOrbit=tier=>model.userData[tier].userData.aegisOrbit;
+ const getHoops=tier=>getOrbit(tier).children.filter(o=>o.geometry?.type==='TorusGeometry');
+ const near=getHoops('near'),far=getHoops('far');
+ assert.equal(near.length,3);assert.equal(far.length,3);
+ for(let i=0;i<3;i++){
+  const a=near[i],b=far[i],g=a.geometry.parameters,h=b.geometry.parameters;
+  assert.deepEqual([g.radius,g.tube,g.tubularSegments,g.radialSegments],[.52,.025,32,6]);
+  assert.deepEqual([h.radius,h.tube,h.tubularSegments,h.radialSegments],[.52,.025,12,3]);
+  assert.deepEqual(a.rotation.toArray(),b.rotation.toArray());
+  assert.deepEqual(a.position.toArray(),b.position.toArray());
+  assert.equal(a.material,b.material);
+ }
+ assert.deepEqual(getOrbit('near').position.toArray(),getOrbit('far').position.toArray());
+ disposeAsset(model);
 });
