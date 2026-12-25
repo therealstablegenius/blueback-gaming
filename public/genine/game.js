@@ -53,13 +53,15 @@ function sync(){
  }
  $('next').hidden=run.phase!=='complete'||nextId(run.chapter.id)===null;
  if(driving){
+   write('streetSource',run.route.source);
+   $('streetSource').href=run.route.sourceUrl;
    write('objective','Recover two amber fragments. Avoid the red figures.');
    write('omen',run.sawOmen&&run.z/run.length<.75?omenFor(run):'');
    updateHud();
  }
 }
 function updateHud(){
- const gps=run.route.sample(run.z);
+ const gps=run.route.sample(run.z,-run.x);
  write('streetReadout',run.route.street+' · '+gps.lat.toFixed(5)+', '+gps.lon.toFixed(5));
  write('distance',Math.round(run.z)+' / '+run.length+' m');write('health',run.health+'%');
  write('evidence',run.clues.length+' / 3');$('miles').value=100*run.z/run.length;

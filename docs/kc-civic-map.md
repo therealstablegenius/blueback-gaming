@@ -1,6 +1,6 @@
 # Kansas City 3D civic map and travel tools
 
-Latest candidate: Dec 24, 2026 — 132 static resource destinations and 29 district map stops. See the dated latest pass below; prior counts and release notes are preserved as historical evidence.
+The Dec 24, 2026 candidate includes 133 static resource destinations and 30 district map stops.
 
 This batch adds a **City services & maps** dialog in the 3D game (or `/kc-3d?tab=civic`), a twelve-stop Third District map tour, and a direct Paraglider control. It preserves the existing city grid, GPS transform, street/terrain geometry, existing history tour and travel simulation. The external agency links are a public reference directory; Blueback is not an agency portal and neither reads account data nor submits requests. Locations are simulated game coordinates, not device geolocation.
 
@@ -215,3 +215,11 @@ Added two public reference links for regional food access through MARC and for M
 The 29th district tour stop is an approximate nearby map stop at East 16th Street and Van Brunt Boulevard. KC Parks identifies the intersection and District 3. The city park master plan corroborates it, and both road names share the actual decoded game tile vertex at 39.092334, -94.523470. The point is inside the existing game grid and simplified council district. Historical KCMO 6mtg-8522 object 670 puts a same-named polygon over 2 km away, so its boundary was excluded. The stop identifies the publisher's nearby intersection. Entrance, crossing and road-route safety have not been validated. The program and park source checks used public references.
 
 The focused civic suite passed 18/18. Local desktop and 390 × 844 touch Chromium passed the full directory and radar fixtures, publisher link targets, and the new stop's simulated position. The earlier 28 labels remained in order. The road-only waypoint evidence is retained with the source ledger.
+
+## Dec 24 night — v17 regional transit reference and athletic fields stop
+
+Added the official MARC Smart Moves KC transit planning page after direct HTTP 200 verification. Its maps cover the 2024 baseline and the 2034 and 2044 planning horizons. The catalog points to RideKC for current service and contains 133 static destinations. This adds one source link.
+
+The 30th Third District tour waypoint is an approximate nearby map stop for **9th & Van Brunt Athletic Fields**. KC Parks lists the public facility at 901 Van Brunt Boulevard in District 3. Census address-range evidence corroborates the vicinity but returns a different ZIP, so the stop does not use the matched postal address. The decoded game road junction lies just outside the simplified district polygon. The stop uses the next sourced Van Brunt Boulevard vertex about 36 m south, inside the existing polygon and grid. The coordinate represents a map stop. Entrance placement and road traversal await separate verification. [v17 source ledger](civic-map/sources/civic-reference-v17.json)
+
+The civic unit suite passed 19/19. Desktop and touch Chromium found the MARC link through search and moved the tour to the sourced coordinates with the official park link reachable. The local run also exercised the existing radar success and failure fixtures.

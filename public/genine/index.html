@@ -55,7 +55,7 @@
 <section id="hud" aria-label="Driving progress" hidden>
   <div class="readouts"><div><small>ROAD</small><strong id="distance">0 m</strong></div><div><small>CONTROL</small><strong id="health">100%</strong></div><div><small>EVIDENCE</small><strong id="evidence">0 / 3</strong></div></div>
   <progress id="miles" max="100" value="0" aria-label="Chapter distance"></progress>
-  <div id="streetReadout"></div><div id="objective" role="status"></div><p id="collected"></p>
+  <div><span id="streetReadout"></span> · <a id="streetSource"></a></div><div id="objective" role="status"></div><p id="collected"></p>
 </section>
 <div id="reflection" hidden><canvas id="mirror" width="540" height="126" aria-hidden="true"></canvas><div id="omen" role="status"></div></div>
 <section id="showroom" hidden aria-label="Inspect the Impala">
@@ -66,6 +66,6 @@
 <section class="archive" id="library" hidden><div class="archiveHead"><div><h2>Nine series · 81 chapters · 100 streets</h2><p id="completion"></p></div><button id="close">Close</button></div><label for="series">Series or street archive</label><select id="series"></select><div id="chapterList"></div></section>
 </main>
 <nav id="controls" hidden aria-label="Drive controls"><button id="left">‹<small>LEFT</small></button><button id="brake">II<small>BRAKE</small></button><button id="right">›<small>RIGHT</small></button></nav>
-<footer><span>HOWARD RICE MEDIA · FICTION · US CENSUS TIGER/LINE / BLUEBACK MAPS</span><span id="chapterCounter"></span></footer>
+<footer><span>HOWARD RICE MEDIA · FICTION · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">US Census TIGER/Line</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span><span id="chapterCounter"></span></footer>
 </div>
 </body></html>

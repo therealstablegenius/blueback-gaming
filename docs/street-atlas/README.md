@@ -1,3 +1,38 @@
+# Blueback street inventory v42 • 2026-12-24 CST
+
+The inventory remains at **9,581 distinct source-backed identities**, with **419 to reach 10,000**. This candidate bundles 56 surface ways for **33 existing London identities**. The earlier bridge and approach records remain in the atlas.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry | Local gameplay samples |
+|---|---:|---:|---:|---:|
+| London |976|403|403|403|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|5,262|105|
+| St. Louis |168|111|111|111|
+| Columbia |149|129|129|129|
+| Jefferson City |115|93|93|93|
+| I-70 Across Missouri |1|1|1|1|
+| Anchorage |61|2|2|2|
+| Cape Town |223|0|0|0|
+| Dubai |132|0|0|0|
+| Tokyo |83|0|0|0|
+| **Total** |**9,581**|**828**|**6,001**|**844**|
+
+The [London source review](sources/london-v42-road-review-2026-12-24.json) scanned 66 dated ways from the pinned Greater London OSM extract and checked current names, versions and tags through three batched OSM read requests. Eight source ways remain on hold for manual review, including sections of Bear Gardens, Queenhithe and Stoney Street. Desktop probing of the initial candidate exposed building collisions on one Swan Lane way and one Exeter Street way. Both ways are held. Their identification evidence remains in the ledger. The 56 retained ways missed all 915 labels in the prior offline runtime, with 136 blocked probes. Centerline widths use a game approximation unless source-tagged. Source © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+Local desktop and 390 × 844 touch Chromium each passed **915/915** street labels and WGS84 round trips with zero blocked checkpoints. Savoy Place walked 15.23 m and drove 6.80 m with the expected HUD street. The [London geometry catalog](london-v42-integrated.json) and [validation gate](london-v42-gate.json) retain the exact bundled ways, holds, identical city profile hash and per-layout results. **844** distinct identities now have local gameplay samples and **8,737** lack equivalent local samples. The Golden Jubilee and Millennium regression passed 70 bridge checkpoints and four approach HUD/GPS junctions per layout with zero blocked probes. Full road connectivity, turn legality, lane widths and physical devices remain unverified.
+
+The online road filter continues to skip stable bundled way IDs and the earlier name-based exclusions for legacy bundles. The new partial bundles admit eligible same-name continuations on unbundled ways. The fixture tests an unbundled continuation against bundled, restricted, one-way and elevated examples. The offline v40 source cache still contains 2,962 additional geometry-backed identities beyond this game geometry count. Another 618 lack equivalent source geometry. In total, 3,580 identities lack bundled or sampled live source geometry. Fictional and non-georeferenced streets stay out of the identity count.
+
+The public read-only check on main 447f03c returned all 18 existing map routes and 12 byte-matching map/civic modules. The new **The Things We Keep** anthology uses street labels in choice-driven scenes. Those labels do not establish a navigable real-world road network, so the game adds no atlas identities. [Episode 15 junction review](sources/kc-episode15-v42-review.json) found four source-backed marker offsets of **67.7–340.8 m** and one unresolved Broadway/Armour name pairing. The E 31st Street and Indiana Avenue vertex independently agrees with OSM within 2.09 m. These timed marker changes remain held for route and clock verification, along with the already documented Episode 14 candidates.
+
+
+Main advanced through `2bb5e4a` to `f795cf3` during verification. Both public builds matched all 12 map and civic modules and returned 200 on all 18 existing map routes. The unchanged geometry checks across six cities matched 23,288 labels and WGS84 round trips across desktop and touch with zero blocked probes on the initial candidate. I-70 passed ten MoDOT checkpoints per layout and moved 3.859 game metres in both local driving replays.
+
+The newly shipped Wicked Cricket source configures 20 named corridors across ten cached map areas. The public progression gate currently opens Series 1, while all of these corridors belong to Series 2–9. The [corridor review](sources/wicked-cricket-v42-review-2026-12-24.json) reproduces 19 distinct names and their exact scene associations, source IDs, WGS84 endpoints and straight-corridor implementation. Seventeen names already appear in the street inventory. [Two new candidates](wicked-v42-identity-candidates.csv), Billups Avenue and Church Road, overlap configured St. Louis preview corridors and independently match the U.S. Census 2026 TIGER/Line city extract. The 21 samples per corridor were within 2.124 m and 2.680 m of their respective TIGER/Line centerlines. Both candidates stay outside the current playable count until their series open. The core ten files and v29/v30 ledgers reproduce the 9,581 counted identities.
+
+Genine arrived on `f795cf3` with 100 selectable routes across 81 chapters. The [route crosswalk](genine-v42-overlaps.csv) links all 50 Kansas City and 50 St. Louis routes to existing street keys and records chapter and route number, three WGS84 references, extent and source. Ninety-seven source IDs match the core ledgers directly. The other three match verified segment IDs in prior sample evidence. The routes add 100 scene associations and zero distinct identities. The HUD formerly kept identical WGS84 coordinates across two rendered lanes 6.4 m apart. It now derives the simulated WGS84 position from the same lateral sample as the rendered car. Chouteau Avenue and North Jefferson Avenue use OSM ways, and the active route now credits the relevant publisher. Both emulated layouts drove center, left and right lanes. The six HUD readings were within 0.984 m of their projected simulated lanes at the displayed precision.
+
+---
+
 # Blueback street inventory v41 • 2026-12-24 CST
 
 The atlas contains **9,581 distinct source-backed street identities**. This batch corrects **19 already identified London streets** and leaves the 10,000 milestone **419 identities away**. The Civic v16 pass adds two service links and one map stop. The stop does not alter the road inventory.
