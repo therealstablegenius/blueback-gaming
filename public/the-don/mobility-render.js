@@ -20,7 +20,7 @@ export function aircraft(c,detail='standard'){
  const duct=(g,m,x,y,z,r,t=.1,rx=0)=>part(g,new T.TorusGeometry(r,t,detailed?8:reduced?4:6,detailed?32:reduced?10:24),m,x,y,z,rx);
  const variant=detail!=='standard';
  const g=new T.Group(),shell=mat(c.paint,.45,.44),dark=mat(0x202f35,.78,.15),glass=mat(0x6ab2c9,.22,.35),light=mat(0x85e4d4,.4,.2,0x52cbb2);g.userData.spin=[];g.userData.wheels=[];g.userData.survey=[];
- const spinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);g.add(q);box(q,dark,0,0,0,r*2,.07,.14);box(q,light,0,0,0,.12,.07,r*2);g.userData.spin.push(q)};
+ const spinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);g.add(q);box(q,dark,0,0,0,r*2,.07,.14);box(q,light,0,0,0,.12,.07,r*2);g.userData.spin.push(q);return q};
  // Fictional decorative rotary inserts in a vertical ring; the horizontal
  // lift spinners keep their existing Y axis. Both LODs share the pivot.
  const ringSpinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);q.userData.spinAxis='z';g.add(q);box(q,light,0,0,0,.13,r*2,.10);box(q,dark,0,0,0,r*2,.13,.10);g.userData.spin.push(q)};
@@ -50,6 +50,57 @@ export function aircraft(c,detail='standard'){
   if(detailed){box(g,glass,0,.23,-.35,.38,.24,.4);for(const x of [-1.35,1.35])box(g,light,x,.11,.62,.20,.06,.36)}
   if(c.style==='canopy')for(const x of [-.7,.7])box(g,dark,x,.25,0,.08,1.1,.08);break;
  case 'bike':case 'sled':case 'board':case 'trike':
+  // Operation and inspection silhouettes distinguish the four original
+  // personal flyers at either tier. These are fictional decorative shapes,
+  // not functional mechanisms. Leave the Garden's standard art intact.
+  if(variant){
+   const named=(name,node)=>{node.name=name;return node};
+   if(c.style==='bike'){
+    named('spark-spine',ellipsoid(g,shell,0,.04,0,.39,.38,1.30));
+    named('spark-saddle',box(g,dark,0,.46,.38,.48,.18,.66));
+    box(g,shell,0,.53,-.69,.20,.54,.20,-.22);
+    named('spark-grip',box(g,dark,0,.83,-.64,.96,.095,.13));
+    for(const [side,x] of [['left',-.60],['right',.60]]){
+     named('spark-'+side+'-fairing',ellipsoid(g,dark,x,-.08,.28,.23,.21,.84));
+     box(g,light,x,.13,.36,.12,.055,.64);
+     if(detailed)box(g,shell,x,-.13,-.38,.28,.15,.32);
+    }
+    if(detailed)box(g,glass,0,.65,-.92,.32,.17,.24);
+   }else if(c.style==='board'){
+    named('humming-deck',ellipsoid(g,shell,0,.01,0,.50,.17,1.36));
+    box(g,dark,0,.15,0,.62,.12,1.55);
+    for(const [side,x] of [['left',-1.06],['right',1.06]]){
+     box(g,shell,x*.63,.02,0,.65,.16,.28);
+     named('humming-'+side+'-ring',duct(g,shell,x,0,0,.58,.14,Math.PI/2));
+     named('humming-'+side+'-insert',spinner(x,.055,0,.45));
+     if(detailed)box(g,light,x,.14,.46,.25,.08,.17);
+    }
+    if(detailed){box(g,light,0,.24,-.60,.36,.05,.16);box(g,light,0,.24,.60,.36,.05,.16)}
+   }else if(c.style==='trike'){
+    ellipsoid(g,shell,0,.10,0,.54,.38,1.20);
+    named('lark-seat',box(g,dark,0,.53,.34,.55,.21,.66));
+    box(g,glass,0,.66,-.51,.50,.24,.19,-.22);
+    named('lark-front-pod',ellipsoid(g,shell,0,-.15,-1.16,.39,.27,.57));
+    box(g,light,0,.04,-1.52,.25,.10,.12);
+    for(const [side,x] of [['left',-.97],['right',.97]]){
+     named('lark-'+side+'-pod',ellipsoid(g,dark,x,-.10,.63,.36,.25,.73));
+     box(g,shell,x*.54,-.02,.42,.82,.20,.32);
+     box(g,light,x,.14,.77,.19,.07,.40);
+     if(detailed)box(g,shell,x,.15,.28,.37,.08,.42);
+    }
+   }else{
+    named('comet-shell',ellipsoid(g,shell,0,-.01,0,.55,.25,1.85));
+    named('comet-canopy',ellipsoid(g,glass,0,.25,-.48,.36,.16,.71));
+    for(const [side,x] of [['left',-.77],['right',.77]]){
+     named('comet-'+side+'-skid',ellipsoid(g,dark,x,-.11,.17,.24,.17,1.30));
+     box(g,light,x,.08,.28,.12,.06,1.32);
+     if(detailed)box(g,shell,x,.10,1.13,.33,.13,.38);
+    }
+    box(g,shell,0,.17,1.36,1.26,.12,.35);
+    if(detailed)box(g,light,0,.25,1.36,.62,.06,.12);
+   }
+   break;
+  }
   ellipsoid(g,shell,0,0,0,.47,.32,1.5);box(g,dark,0,.3,.2,.45,.22,.6);
   for(const x of [-.75,.75]){ellipsoid(g,dark,x,-.05,.15,.3,.21,.95);box(g,light,x,-.05,1,.23,.14,.1)}
   if(c.style==='trike')ellipsoid(g,shell,0,-.24,-1.1,.36,.27,.36);if(c.style==='board')box(g,shell,0,-.28,0,1.65,.15,2.5);
