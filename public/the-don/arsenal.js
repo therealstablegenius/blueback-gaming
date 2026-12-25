@@ -45,7 +45,7 @@ const baseCatalog = [
   make('storybox','Storybox','Communications','Evidence and story playback terminal.','padded screen case'),
   active('supply','Supply Loom','Logistics','Deliver an optional relief crate at the staging pad and evacuation gate for 75 points each. Follow the HUD guide; never advances mission objectives.','interlocking teal relief cases',2,10,'supply'),
   active('field-grid','Field Grid','Logistics','Emergency shield reserve: restore 55 simulated shield points only at 25% or less, while no protective field is active.','stackable power cells',2,24,'reserve'),
-  make('shelter','Shelter Arc','Engineering','Deployable aid structure.','ribbed pavilion'),
+  active('shelter','Shelter Arc','Engineering','Recover up to 18 simulated personal health and 20 shield points at the staging pad or evacuation gate. No active protective field; cannot revive.','ribbed pavilion',2,24,'shelter'),
   make('lightbridge','Lightbridge','Engineering','Temporary traversal bridge for scripted fictional stages.','folding panel span'),
   active('triage','Triage Arc','Medical','Restore up to 16 simulated health to each living injured teammate in reach (including yourself). A team-support alternative to Mender Pod.','folding clinic shelter',2,24,'triage'),
   make('medsling','MedSling','Rescue','Recovery and evacuation stretcher.','soft cradle frame'),
@@ -175,6 +175,17 @@ function nextSupply(s){
   return {delivered:deliveries.length,total:SUPPLY_SITES.length,target:site.id,name:site.name,
     inRange:range<=SUPPLY_RANGE,range:Math.ceil(range),direction:boundedDirection(s.player,site)};
 }
+// Stationary restorative aid at an existing fictional arena landmark. This
+// reuses the supply landmarks without adding terrain or physical structures.
+function shelterContext(s){
+ const site=SUPPLY_SITES.reduce((best,p)=>distance(s.player,p)<distance(s.player,best)?p:best);
+ const range=distance(s.player,site);
+ return {name:site.name,inRange:range<=SUPPLY_RANGE,range:Math.ceil(range),
+  direction:boundedDirection(s.player,site),
+  health:s.player.hp>0?Math.max(0,Math.min(18,100-s.player.hp)):0,
+  shield:Math.max(0,Math.min(20,100-s.shield))};
+}
+const shelterGainLabel=({health,shield})=>[health>0?'+'+Number(health.toFixed(1))+' health':null,shield>0?'+'+Number(shield.toFixed(1))+' shield':null].filter(Boolean).join(' · ');
 const GLYPHS=Object.freeze(['Sun','Wave','Leaf']);
 const GLYPH_INTERVAL=1.5, GLYPH_WINDOW=21;
 function glyphState(s) {
@@ -247,6 +258,15 @@ export function utilityAvailability(s){
     if(s.shieldActive>0)return blocked('field-active','Wait for the active protective field to expire.','Field Grid: wait for the active field to expire.');
     return {available:true,code:'ready',reason:'',hint:'Field Grid ready · +55 shield points'};
   }
+  if(item.effect==='shelter'){
+    if(s.player.hp<=0)return blocked('player-down','Shelter Arc cannot revive a downed player.');
+    const site=shelterContext(s);
+    if(!site.inRange)return blocked('shelter-range','Shelter Arc: move to '+site.name+'.',
+      'Shelter Arc · '+site.name+' · '+site.direction+' · '+site.range+' arena units');
+    if(s.shieldActive>0)return blocked('field-active','Wait for the active protective field to expire.','Shelter Arc: wait for the active field to expire.');
+    if(!site.health&&!site.shield)return blocked('full-reserves','Personal health and shield are full.','Shelter Arc · '+site.name+' · reserves full');
+    return {available:true,code:'ready',reason:'',hint:'Shelter Arc · '+site.name+' · '+shelterGainLabel(site)};
+  }
   if(item.effect==='relay'&&s.shield>=100)return blocked('full-shield','Shield energy is already full.','Shield reserve full.');
   if(item.effect==='rendezvous'&&s.ally.hp>0&&companionNearby(s))return blocked('companion-near','Companion is already nearby.','Companion is already nearby.');
   if((item.effect==='barrier'||item.effect==='decoy')&&s.shieldActive>0)return blocked('field-active','Protective field already active.','Protective field active.');
@@ -282,6 +302,10 @@ export function useUtility(s) {
     message='Triage Arc: '+triageLabel(targets)+' simulated health.';
   }else if(item.effect==='reserve'){
     s.shield=Math.min(100,s.shield+55);message='Field Grid: +55 simulated shield points.';
+  }else if(item.effect==='shelter'){
+    const site=shelterContext(s);
+    s.player.hp=Math.min(100,s.player.hp+site.health);s.shield=Math.min(100,s.shield+site.shield);
+    message='Shelter Arc: '+shelterGainLabel(site)+' at '+site.name+'.';
   }else if(item.effect==='relay'){
     s.shield=Math.min(100,s.shield+30);message='Whisper Bead: shield reserve restored.';
   }else if(item.effect==='barrier'||item.effect==='decoy'){

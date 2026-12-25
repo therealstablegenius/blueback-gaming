@@ -30,16 +30,20 @@ with sync_playwright() as p:
    links=page.locator('#equipment-catalog [data-vehicle]').evaluate_all("(nodes)=>nodes.map(n=>({id:n.dataset.vehicle,url:n.getAttribute('href')}))")
    assert {l['id'] for l in links}==FLEET and len(links)==29
    assert all(l['url']==f"./mobility.html?vehicle={l['id']}&role={role}&episode={ep}" for l in links)
-   for value,count in [('utility',12),('baseline',2),('concept',15),('all',58)]:
+   for value,count in [('utility',13),('baseline',2),('concept',14),('all',58)]:
     page.locator('#equipment-filter').select_option(value)
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==count
    assert page.locator('#equipment-catalog [data-preview]').count()==58
-   for concept in ['storybox','shelter','lightbridge','medsling']:
+   for concept in ['storybox','lightbridge','medsling']:
     row=page.locator('#equipment-catalog [data-asset-id='+concept+']')
     assert row.get_attribute('data-readiness')=='concept'
     assert '3D prototype · inspection only' in row.inner_text()
     assert row.locator('[data-preview]').count()==1
     assert row.locator('[data-equip], [data-vehicle]').count()==0
+   shelter=page.locator('#equipment-catalog [data-asset-id=shelter]')
+   assert shelter.get_attribute('data-readiness')=='utility'
+   assert shelter.locator('[data-preview], [data-equip]').count()==2
+   assert shelter.locator('[data-vehicle]').count()==0
    page.locator('#brief-back').click()
    print(f'{label} chapter {ep}: links and filters verified',flush=True)
   assert not errors,errors
