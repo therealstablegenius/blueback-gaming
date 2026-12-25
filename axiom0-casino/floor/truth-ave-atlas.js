@@ -369,6 +369,60 @@ const londonV46Ways = [
   [317711941,"DUKE STREET HILL",[[-0.0879963,51.5060962],[-0.0880444,51.506106],[-0.0880651,51.5061104]],9.0],
   [317711946,"DUKE STREET HILL",[[-0.0872632,51.5059746],[-0.0872905,51.5059792],[-0.0878832,51.5060758]],9.0],
 ];
+// v47: partially bundled ODbL public surface ways.
+const londonV47Ways = [
+  [902848238,"DUKE STREET HILL",[[-0.0878832,51.5060758],[-0.0879358,51.5060846],[-0.0879963,51.5060962]],9.0],
+  [196980268,"STAMFORD STREET",[[-0.1081744,51.5069221],[-0.108283,51.5068882],[-0.1084308,51.5068338]],9.0],
+  [300869140,"NORTHUMBERLAND AVENUE",[[-0.125863,51.5071417],[-0.1265054,51.5072601]],9.0],
+  [507934071,"YORK ROAD",[[-0.1168564,51.501878],[-0.1169356,51.5017882]],9.0],
+  [1594929595,"BYWARD STREET",[[-0.0795497,51.5096166],[-0.079699,51.5096071],[-0.0798404,51.5095846],[-0.079997,51.5095481],[-0.0801025,51.5095138],[-0.080121,51.5095088]],9.0],
+  [1067864770,"MARSHALSEA ROAD",[[-0.0959209,51.5027714],[-0.0958965,51.5027391],[-0.0958436,51.5026617],[-0.0957889,51.5025774]],9.0],
+  [542594210,"BAYLIS ROAD",[[-0.1104103,51.5018003],[-0.1103704,51.5018581],[-0.1103479,51.5018831]],9.0],
+  [1070232801,"ST. MARGARET STREET",[[-0.1261739,51.499588],[-0.1261668,51.4995341]],9.0],
+  [507998511,"LAMBETH PALACE ROAD",[[-0.1167575,51.5002497],[-0.1167237,51.5002023],[-0.1167271,51.5001662],[-0.1167293,51.5001473]],9.0],
+  [539534590,"GREAT DOVER STREET",[[-0.0925783,51.5004192],[-0.0925042,51.5002996],[-0.0924394,51.5001994],[-0.0923882,51.5001201],[-0.092209,51.4998465],[-0.0919152,51.4995201],[-0.0917725,51.4993728],[-0.0917333,51.4993347],[-0.0917116,51.4993116]],9.0],
+  [4382813,"CHARING CROSS ROAD",[[-0.1283895,51.511322],[-0.128386,51.5114268],[-0.1283819,51.5114884],[-0.1283812,51.5115011],[-0.1283762,51.511599],[-0.1283715,51.5116901],[-0.1283705,51.5117331],[-0.1283797,51.5118562]],9.0],
+  [271816292,"SHAFTESBURY AVENUE",[[-0.1292912,51.5131285],[-0.1291225,51.5132543]],9.0],
+  [1240913106,"OLD PALACE YARD",[[-0.1260527,51.4992099],[-0.1260076,51.4990876]],9.0],
+  [414348845,"LEADENHALL STREET",[[-0.0786182,51.5132725],[-0.0787327,51.5132796],[-0.0791649,51.5133073],[-0.0793131,51.5133195]],9.0],
+  [901407350,"LUDGATE HILL",[[-0.1024053,51.5139721],[-0.1025526,51.5139969]],9.0],
+  [478293189,"ALDGATE HIGH STREET",[[-0.0760125,51.5137904],[-0.0761561,51.5137454]],9.0],
+  [1383329539,"NEW CHANGE",[[-0.0963361,51.5134411],[-0.0963416,51.513391]],9.0],
+  [896794978,"ST PAUL'S CHURCHYARD",[[-0.1001002,51.5135708],[-0.1002281,51.5136556]],9.0],
+  [902848239,"DUKE STREET HILL",[[-0.0868483,51.5059032],[-0.086999,51.5059289],[-0.0872632,51.5059746]],9.0],
+  [407604645,"STAMFORD STREET",[[-0.1081744,51.5069221],[-0.1080574,51.5069484],[-0.1073308,51.5070862],[-0.1073056,51.5070904],[-0.1072428,51.5071001],[-0.1069011,51.5071485],[-0.106842,51.5071538],[-0.1067193,51.5071598],[-0.1065658,51.5071601],[-0.1064116,51.5071607],[-0.1061589,51.507166]],9.0],
+  [1015370840,"STAMFORD STREET",[[-0.112762,51.5052057],[-0.112583,51.5052724],[-0.1122208,51.5054062],[-0.1121614,51.5054291],[-0.1116289,51.5056303]],9.0],
+  [1068268844,"STAMFORD STREET",[[-0.1116289,51.5056303],[-0.1115655,51.5056539],[-0.1115238,51.5056691]],9.0],
+  [1068268845,"STAMFORD STREET",[[-0.1115238,51.5056691],[-0.1113516,51.5057315]],9.0],
+  [1563554387,"STAMFORD STREET",[[-0.1089407,51.5066383],[-0.1088253,51.5066826],[-0.1086866,51.5067358],[-0.1084308,51.5068338]],9.0],
+  [1563554391,"STAMFORD STREET",[[-0.1055724,51.5071603],[-0.1055605,51.5071601],[-0.1055317,51.5071597],[-0.1053556,51.5071573],[-0.1049683,51.5071519]],9.0],
+  [1563554392,"STAMFORD STREET",[[-0.1061589,51.507166],[-0.106134,51.5071665],[-0.1058639,51.5071628],[-0.1058149,51.5071635],[-0.1057603,51.5071628],[-0.1055724,51.5071603]],9.0],
+  [300869141,"NORTHUMBERLAND AVENUE",[[-0.1249053,51.5069654],[-0.1250936,51.507],[-0.1251541,51.5070112],[-0.1252119,51.5070218],[-0.1254643,51.5070683],[-0.125863,51.5071417]],9.0],
+  [480094741,"NORTHUMBERLAND AVENUE",[[-0.1265054,51.5072601],[-0.126659,51.5072857]],9.0],
+  [483872216,"NORTHUMBERLAND AVENUE",[[-0.126659,51.5072857],[-0.1266935,51.5072947]],9.0],
+  [507934075,"YORK ROAD",[[-0.1163462,51.5024864],[-0.1163758,51.5024551],[-0.1164091,51.5024182],[-0.1164407,51.5023854]],9.0],
+  [776641654,"YORK ROAD",[[-0.1167809,51.5019733],[-0.1168564,51.501878]],9.0],
+  [1068268850,"YORK ROAD",[[-0.1162116,51.50263],[-0.1163462,51.5024864]],9.0],
+  [1068268851,"YORK ROAD",[[-0.1164407,51.5023854],[-0.1165668,51.5022378]],9.0],
+  [1242702162,"YORK ROAD",[[-0.1166309,51.5013118],[-0.1165434,51.5012882],[-0.1161868,51.5011876]],9.0],
+  [1067864771,"MARSHALSEA ROAD",[[-0.0961057,51.5029682],[-0.0960966,51.5029606],[-0.0960147,51.5029027],[-0.095979,51.5028576],[-0.0959731,51.5028488]],9.0],
+  [1068268843,"MARSHALSEA ROAD",[[-0.0959731,51.5028488],[-0.0959525,51.5028184]],9.0],
+  [1209218955,"MARSHALSEA ROAD",[[-0.0959525,51.5028184],[-0.0959209,51.5027714]],9.0],
+  [739692447,"BAYLIS ROAD",[[-0.1118775,51.4994604],[-0.1118329,51.4995007]],9.0],
+  [739692452,"BAYLIS ROAD",[[-0.1121818,51.4991667],[-0.1119686,51.4993706],[-0.1118775,51.4994604]],9.0],
+  [739695735,"BAYLIS ROAD",[[-0.1111211,51.50026],[-0.1110548,51.5003418],[-0.1110338,51.5003657],[-0.1110111,51.5003916]],9.0],
+  [776378769,"BAYLIS ROAD",[[-0.1104293,51.501758],[-0.1104103,51.5018003]],9.0],
+  [787687477,"BAYLIS ROAD",[[-0.1115756,51.4997636],[-0.1113507,51.5000054]],9.0],
+  [787687478,"BAYLIS ROAD",[[-0.1118329,51.4995007],[-0.1116195,51.4997142],[-0.1115756,51.4997636]],9.0],
+  [816026844,"BAYLIS ROAD",[[-0.1123004,51.4990544],[-0.1122722,51.4990803],[-0.1121818,51.4991667]],9.0],
+  [833239789,"BAYLIS ROAD",[[-0.1105073,51.5012202],[-0.110497,51.5013162],[-0.1104905,51.5014735]],9.0],
+  [1577283517,"BAYLIS ROAD",[[-0.1104653,51.5016724],[-0.1104432,51.5017271]],9.0],
+  [1577283518,"BAYLIS ROAD",[[-0.1104432,51.5017271],[-0.1104293,51.501758]],9.0],
+  [1577283519,"BAYLIS ROAD",[[-0.1103479,51.5018831],[-0.1102907,51.5019454]],9.0],
+  [557185007,"LAMBETH PALACE ROAD",[[-0.116781,51.5000802],[-0.116836,51.4998633]],9.0],
+  [632679935,"LAMBETH PALACE ROAD",[[-0.116881,51.4996115],[-0.1168991,51.4994656]],9.0],
+  [632679945,"LAMBETH PALACE ROAD",[[-0.1169714,51.4991302],[-0.1169852,51.4990809],[-0.1170082,51.4990129]],9.0],
+];
 const londonWays = [
   // OS Open Roads October 2026, OpenData Licence. Named local road only.
   // Contains OS data © Crown copyright and database right 2026.
@@ -1026,9 +1080,9 @@ const londonWays = [
 ];
 // Earlier bundles use name suppression to avoid overlapping their legacy approximations.
 const londonLegacyStreetKeys = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways].map(([,name]) => streetKey(name)));
-const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways].map(([,name]) => streetKey(name)));
+const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways].map(([,name]) => streetKey(name)));
 const capeTownWayIds = new Set(localCityWays.cpt.map(([id]) => id));
-const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
+const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
 
 export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
@@ -1246,7 +1300,7 @@ export class KCMOStreetAtlasEngine {
   }
 
   _buildLondonStreets() {
-    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways]);
+    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways]);
     const beforeCrossings=this.roadSegments.length;
     for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
       const [,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
@@ -1263,7 +1317,7 @@ export class KCMOStreetAtlasEngine {
     // A side street can end at an interior vertex of a through approach.
     // Never infer a junction merely because projected lines intersect.
     const sourceNodes = new Map();
-    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
+    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
       for (const [lon,lat] of points) {
         const key=lon+','+lat;
         if(!sourceNodes.has(key)) sourceNodes.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});

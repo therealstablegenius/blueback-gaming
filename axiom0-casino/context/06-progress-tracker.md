@@ -788,3 +788,9 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - KC captures 48 more exact source-to-decoder matches and two local movement checks. The reconciled count is 9,581 with 419 to reach 10,000. Existing playable bounds remain in use.
 - KC Civic adds one KC Water publisher link and the Concourse Park approximate District 3 map stop. Current totals are 138 links and 34 stops. The 2016 park layer is used only as a geometry cross-check.
 - Sequential gates passed 371 repository tests, 22 mock-only Peer Pay checks, 206 release tests, five SaaS tests, the casino build and the browser audio gate. Nested core passed 51 tests and the sandbox demo rejected the altered result. Civic desktop and touch previews passed. Audio evidence is a browser signal check.
+
+## 2026-12-25 — street atlas v47
+- Extend surface coverage by Waterloo and the Thames in London. Add source-backed Cape Town centerlines in the existing offline area. Keep the grade-separated Blackfriars underpass and restricted ways held.
+- Sample 48 more KC metro road references. Preserve the published identity count and earlier source evidence. See docs/street-atlas for playable bounds and checkpoints.
+- Civic v22 adds the official MARC household hazardous waste reference and a Vineyard Park map stop at the verified public intersection. The catalog totals 139 links and 35 District 3 stops.
+- Local sequential gates passed 372 repository tests plus 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, a full build, and browser audio. Nested core passed 51 tests and the demo rejected the altered result.

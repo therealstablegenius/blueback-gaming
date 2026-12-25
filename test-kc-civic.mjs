@@ -37,13 +37,13 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,138);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,139);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
 });
-test('district tour contains thirty-four distinct map waypoints inside playable grid and district',()=>{
- assert.equal(THIRD_TOUR.length,34);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,34);
+test('district tour contains thirty-five distinct map waypoints inside playable grid and district',()=>{
+ assert.equal(THIRD_TOUR.length,35);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,35);
  for(const id of ['parade-park','blue-valley-park','bluford-library','black-archives']){const s=THIRD_TOUR.find(q=>q.id===id);assert.ok(s.tigerLineId&&s.benchmark==='Public_AR_Current'&&s.source);}
  for(const s of THIRD_TOUR){assert.ok(inThird(s.lat,s.lon),s.name);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r),s.name);}
 });
@@ -133,7 +133,11 @@ test('v10 two park waypoints match public address range, district and actual gam
   const p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
   assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
  }
- for(const r of d.heldWaypoints)assert.ok(!THIRD_TOUR.some(q=>q.name.startsWith(r.name)));
+ for(const r of d.heldWaypoints){
+  const stop=THIRD_TOUR.find(q=>q.name.startsWith(r.name));
+  if(r.name==='Vineyard Park')assert.equal(stop?.id,'vineyard-park');
+  else assert.equal(stop,undefined);
+ }
 });
 
 test('v11 public park and resource references match official links, Census and current road tiles',async()=>{
@@ -166,7 +170,11 @@ test('v12 public park and resource references match official links, Census and c
   const p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
   assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
  }
- for(const r of d.heldWaypoints)assert.ok(!THIRD_TOUR.some(q=>q.name.startsWith(r.name)));
+ for(const r of d.heldWaypoints){
+  const stop=THIRD_TOUR.find(q=>q.name.startsWith(r.name));
+  if(r.name==='Vineyard Park')assert.equal(stop?.id,'vineyard-park');
+  else assert.equal(stop,undefined);
+ }
 });
 
 test('v13 public park and resource references match official links, Census and current road tiles',async()=>{
@@ -332,4 +340,22 @@ test('Concourse Park map stop matches its Census reference, district and Benton 
  const nearest=nearestOnStreets(decodeTile(tile,geo.toMeters).streets,p.x,p.z);
  assert.equal(nearest.street.name,w.sourceRoad);
  assert.ok(Math.abs(nearest.d-w.nearestRoadOffsetM)<.2);
+});
+
+test('Vineyard Park map stop uses the two published road lines at the official intersection',async()=>{
+ const {references:[r],waypoints:[w]}=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v22.json'));
+ assert.equal(r.response,200);
+ assert.ok(RESOURCES.some(e=>e.url===r.url&&e.name===r.name));
+ const stop=THIRD_TOUR.find(s=>s.id===w.id);
+ assert.deepEqual([stop.lat,stop.lon,stop.source,stop.tileURL],[w.lat,w.lon,w.source,w.tileURL]);
+ assert.match(stop.name,/approximate nearby map stop/);
+ assert.ok(inThird(stop.lat,stop.lon));
+ const tile=JSON.parse(readFileSync('docs/civic-map/sources/vineyard-park-road-reference-2026-12-25.json'));
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile,tileAt}=await floor('kc-grid');
+ const geo=makeGeodesic(),point=geo.toMeters(stop.lat,stop.lon);
+ const where=tileAt(stop.lat,stop.lon);
+ assert.deepEqual([where.c,where.r],[tile.c,tile.r]);
+ const streets=decodeTile(tile,geo.toMeters).streets;
+ assert.deepEqual(streets.map(s=>s.name).sort(),w.sourceRoads.slice().sort());
+ for(const street of streets)assert.ok(street.pts.some(p=>Math.hypot(p.x-point.x,p.z-point.z)<.01),street.name);
 });
