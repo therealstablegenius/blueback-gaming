@@ -52,7 +52,8 @@ export function playScene(r,seconds){
  const length=r.sequence[r.line].duration;
  if(r.elapsed>=length){
   if(r.line===r.sequence.length-1){cutToRoad(r);return null;}
-  r.elapsed-=length;r.line++;
+  // A dropped frame must never seek into a new performance or clip its first word.
+  r.elapsed=0;r.line++;
  }
  return currentBeat(r);
 }

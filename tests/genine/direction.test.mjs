@@ -45,3 +45,15 @@ test('auction voice files and preview are shipped without automatic playback bef
  assert.match(html,/href="\.\/the-auction\.mp4"/);
  assert.doesNotMatch(html,/<(video|audio)\b/i);
 });
+
+test('a slow frame cannot skip the first syllable of a recorded line',()=>{
+ const r=makeRun(1);beginScene(r);
+ const shots=new Set([0]);
+ for(let i=0;i<70&&r.phase==='scene';i++){
+  const b=playScene(r,.47);
+  if(b&&!shots.has(b.index)){
+   assert.equal(b.t,0);assert.equal(b.progress,0);shots.add(b.index);
+  }
+ }
+ assert.equal(shots.size,4);assert.equal(r.phase,'drive');
+});
