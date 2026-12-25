@@ -29,50 +29,59 @@ try{
   const dialog=page.locator('#civic-map');
   // The modal intentionally pauses the 3D frame loop. Deep-link first, check
   // the visible directory, then close it so the initial terrain can render.
-  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),155);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
+  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),164);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
   await page.waitForFunction(()=>window.KC3D&&[...KC3D.city.live.values()].some(e=>e.tile.ground),null,{timeout:120000});
   await page.locator('#civic-btn').click();await dialog.waitFor({state:'visible'});
 
-  if(process.env.CIVIC_FOCUSED==='1'){
-    assert.equal(await dialog.locator('.civic-links li').count(),155);
-    for(const [name,url] of [["Cleveland Park", "https://kcparks.org/places/cleveland-park/"], ["Blue Banks Park", "https://kcparks.org/places/blue-banks-park/"], ["Satchel Paige Memorial Stadium", "https://kcparks.org/places/paige-satchel-stadium/"], ["MARC Destination Safe", "https://marc.org/transportation/transportation-programs/destination-safe"], ["USA.gov state emergency management agencies", "https://www.usa.gov/state-emergency-management"], ["USA.gov state health departments", "https://www.usa.gov/state-health/"], ["USA.gov state social service agencies", "https://www.usa.gov/state-social-services"],['Blues Park','https://kcparks.org/places/blues-park/'],['Blues Park playground','https://kcparks.org/places/blues-park-playground/'],['MARC regional housing partnership','https://marc.org/economy-housing/housing']]){
+  if(['1','latest'].includes(process.env.CIVIC_FOCUSED)){
+    const latestOnly=process.env.CIVIC_FOCUSED==='latest';
+    assert.equal(await dialog.locator('.civic-links li').count(),164);
+    for(const [name,url] of [["KC Parks boundary geometry", "https://data.kcmo.org/d/6mtg-8522"], ["About Open Data KC", "https://data.kcmo.org/stories/s/r6fc-iv6d"], ["GO KC capital projects archive", "https://data.kcmo.org/d/5kdn-nmb7"], ["KC Water drinking water quality", "https://www.kcwater.us/water-quality/"], ["MARC coordinated mobility plan", "https://marc.org/transportation/plans-and-studies/coordinated-public-transit-human-services-transportation-plan"], ["USA.gov state consumer protection offices", "https://www.usa.gov/state-consumer"], ["USA.gov state election offices", "https://www.usa.gov/state-election-office/"], ["USA.gov state motor vehicle services", "https://www.usa.gov/state-motor-vehicle-services"], ["HUD public housing agency directory", "https://www.hud.gov/contactus/public-housing-contacts/"],["Cleveland Park", "https://kcparks.org/places/cleveland-park/"], ["Blue Banks Park", "https://kcparks.org/places/blue-banks-park/"], ["Satchel Paige Memorial Stadium", "https://kcparks.org/places/paige-satchel-stadium/"], ["MARC Destination Safe", "https://marc.org/transportation/transportation-programs/destination-safe"], ["USA.gov state emergency management agencies", "https://www.usa.gov/state-emergency-management"], ["USA.gov state health departments", "https://www.usa.gov/state-health/"], ["USA.gov state social service agencies", "https://www.usa.gov/state-social-services"],['Blues Park','https://kcparks.org/places/blues-park/'],['Blues Park playground','https://kcparks.org/places/blues-park-playground/'],['MARC regional housing partnership','https://marc.org/economy-housing/housing']]){
       await dialog.getByRole('searchbox').fill(name);
       assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
     }
     await dialog.getByRole('button',{name:'Close',exact:true}).click();
     await page.locator('#third-btn').click();
     await page.getByRole('button',{name:'Start district tour'}).click();
-    await page.getByText('Stop 1 of 41',{exact:false}).waitFor();
-    await page.evaluate(()=>{const p=KC3D.third,original=p.go;p.go=(lat,lon,label)=>(label.startsWith("Cleveland Park")||label.startsWith("Blue Banks Park")||label.startsWith("Satchel Paige Memorial Stadium"))?original(lat,lon,label):Promise.resolve();});
+    await page.getByText('Stop 1 of 42',{exact:false}).waitFor();
+    await page.evaluate(latest=>{const p=KC3D.third,original=p.go;p.go=(lat,lon,label)=>(label.startsWith("Eastwood Park")||(!latest&&(label.startsWith("Cleveland Park")||label.startsWith("Blue Banks Park")||label.startsWith("Satchel Paige Memorial Stadium"))))?original(lat,lon,label):Promise.resolve();},latestOnly);
     const next=page.getByRole('button',{name:'Next stop',exact:true});
-    for(let i=2;i<=38;i++){await next.click();await page.getByText('Stop '+i+' of 41',{exact:false}).waitFor();}
-    await next.click();await page.getByText("Stop 39 of 41 · Cleveland Park",{exact:false}).waitFor();
+    for(let i=2;i<=38;i++){await next.click();await page.getByText('Stop '+i+' of 42',{exact:false}).waitFor();}
+    if(latestOnly){
+      for(let i=39;i<=41;i++){await next.click();await page.getByText('Stop '+i+' of 42',{exact:false}).waitFor();}
+    }else{
+    await next.click();await page.getByText("Stop 39 of 42 · Cleveland Park",{exact:false}).waitFor();
     assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),"https://kcparks.org/places/cleveland-park/");
     await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.049361050997))<1e-7&&Math.abs(w.lon-(-94.539991087502))<1e-7;});
     await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-    await next.click();await page.getByText("Stop 40 of 41 · Blue Banks Park",{exact:false}).waitFor();
+    await next.click();await page.getByText("Stop 40 of 42 · Blue Banks Park",{exact:false}).waitFor();
     assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),"https://kcparks.org/places/blue-banks-park/");
     await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.038099749278))<1e-7&&Math.abs(w.lon-(-94.523342024471))<1e-7;});
     await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-    await next.click();await page.getByText("Stop 41 of 41 · Satchel Paige Memorial Stadium",{exact:false}).waitFor();
+    await next.click();await page.getByText("Stop 41 of 42 · Satchel Paige Memorial Stadium",{exact:false}).waitFor();
     assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),"https://kcparks.org/places/paige-satchel-stadium/");
     await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.033456876029))<1e-7&&Math.abs(w.lon-(-94.544528688491))<1e-7;});
     await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
+    }
+    await next.click();await page.getByText("Stop 42 of 42 · Eastwood Park",{exact:false}).waitFor();
+    assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),"https://data.kcmo.org/d/6mtg-8522");
+    await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.036086707641)<1e-7&&Math.abs(w.lon+94.509916463794)<1e-7;});
+    await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
     assert.ok(await next.isDisabled());assert.deepEqual(errors,[]);
-    await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-satchel-paige.png'});
-    console.log((mobile?'Mobile':'Desktop')+' focused civic v27: 155 links, ten searches, 41 tour labels, three actual new map jumps and terrain fixtures PASS');
+    await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-eastwood-park.png'});
+    console.log((mobile?'Mobile':'Desktop')+' focused civic v28: 164 links, nineteen searches, 42 tour labels, '+(latestOnly?'one new actual map jump':'four actual map jumps')+' and terrain fixtures PASS');
     await ctx.close();continue;
   }
   await dialog.locator('img').first().evaluate(i=>i.decode());
   assert.match(await dialog.innerText(),/Simulated map position: 39\.07700, -94\.55220/);
-  assert.equal(await dialog.locator('.civic-links li').count(),155);
+  assert.equal(await dialog.locator('.civic-links li').count(),164);
   for (const [name,url] of [["Cleveland Park", "https://kcparks.org/places/cleveland-park/"], ["Blue Banks Park", "https://kcparks.org/places/blue-banks-park/"], ["Satchel Paige Memorial Stadium", "https://kcparks.org/places/paige-satchel-stadium/"], ["MARC Destination Safe", "https://marc.org/transportation/transportation-programs/destination-safe"], ["USA.gov state emergency management agencies", "https://www.usa.gov/state-emergency-management"], ["USA.gov state health departments", "https://www.usa.gov/state-health/"], ["USA.gov state social service agencies", "https://www.usa.gov/state-social-services"],["Blues Park", "https://kcparks.org/places/blues-park/"], ["Blues Park playground", "https://kcparks.org/places/blues-park-playground/"], ["MARC regional housing partnership", "https://marc.org/economy-housing/housing"], ["Seven Oaks Park tennis courts", "https://kcparks.org/places/seven-oaks-park-tennis-courts/"], ["MARC interactive data tools", "https://marc.org/data-maps/data-tools-and-interactive-maps"], ["MARC Population Explorer", "https://data.marc.org/populationexplorer/"], ["KC Water wastewater", "https://www.kcwater.us/about-us/wastewater/"], ["KC Water stormwater", "https://www.kcwater.us/about-us/stormwater/"], ["RecycleSpot · MARC", "https://recyclespot.org/"], ["MARC household hazardous waste", "https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste"], ["KC Water quality reports", "https://www.kcwater.us/about-us/reports/"], ["MARC Emergency Preparedness", "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"], ["MARC Regional Hazard Mitigation Plan", "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan"], ["MARC 2026 Regional Trails and Bikeways Map", "https://marc.org/regional-trails-bikeways-map"], ["Improve I-70 Kansas City", "https://www.modot.org/projects/improvei70kc"], ["MARC Smart Moves KC transit planning", "https://marc.org/transportation/transportation-plans-and-studies/smart-moves"], ["MARC food access", "https://marc.org/aging-health/food-access"], ["Missouri community mental health centers", "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers"]]) {
     await dialog.getByRole('searchbox').fill(name);
     const link=dialog.getByRole('link',{name,exact:true});
     assert.equal(await link.getAttribute('href'),url);
   }
   await dialog.getByText('City open-data source terms',{exact:true}).click();assert.equal(await dialog.getByRole('link',{name:'KCMO Open Data terms of use'}).getAttribute('href'),'https://data.kcmo.org/terms');await dialog.getByText('City open-data source terms',{exact:true}).click();
-  await dialog.getByRole('searchbox').fill('Bluford');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('MARC');assert.equal(await dialog.locator('.civic-links li').count(),15);await dialog.getByRole('searchbox').fill('GTFS');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('DSS office finder');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Black Archives');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('RideKC Freedom');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Gregg/Klice');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('animal');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Harvesters');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('GeoSTRAT');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Prospect Plaza');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Spring Valley Park');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('veterans service');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Lykins Square');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('RideKC service alerts');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('HRSA');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Dunbar Park');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Missouri WIC');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('FCC broadband map');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Chelsea Park');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Indiana Park');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('EPA EnviroAtlas');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('vocational rehabilitation');assert.equal(await dialog.locator('.civic-links li').count(),1);
+  await dialog.getByRole('searchbox').fill('Bluford');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('MARC');assert.equal(await dialog.locator('.civic-links li').count(),16);await dialog.getByRole('searchbox').fill('GTFS');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('DSS office finder');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Black Archives');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('RideKC Freedom');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Gregg/Klice');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('animal');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Harvesters');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('GeoSTRAT');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Prospect Plaza');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Spring Valley Park');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('veterans service');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Lykins Square');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('RideKC service alerts');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('HRSA');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Dunbar Park');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Missouri WIC');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('FCC broadband map');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Chelsea Park');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Indiana Park');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('EPA EnviroAtlas');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('vocational rehabilitation');assert.equal(await dialog.locator('.civic-links li').count(),1);
   for(const [query,url] of [['KC Water financial assistance','https://www.kcwater.us/customer-support/financial-assistance-resources/'],['EPA environmental maps','https://www.epa.gov/enviro/maps-visualizations'],['Ashland Square Park','https://kcparks.org/places/ashland-square/'],['Missouri SNAP','https://dss.mo.gov/food-assistance/apply-for-snap'],['Kansas City Housing Authority','https://www.hakc.org/portfolio/how-to-apply-for-public-housing/'],['Kansas City legislation search','https://clerk.kcmo.gov/Legislation.aspx'],['Jackson County assessment mapping','https://www.jacksongov.org/Government/Departments/Assessment/Assessment-Mapping'],['Census Kansas City QuickFacts','https://www.census.gov/quickfacts/kansascitycitymissouri']]){
     await dialog.getByRole('searchbox').fill(query);assert.equal(await dialog.locator('.civic-links li').count(),1);assert.equal(await dialog.locator('.civic-links li a').getAttribute('href'),url);
   }
@@ -91,17 +100,17 @@ try{
   await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='ride'&&KC3D.tour.mode==='glide'&&KC3D.tour.wing.visible);
   const p=await page.evaluate(()=>({...KC3D.tour.air}));await page.waitForFunction(q=>Math.hypot(KC3D.tour.air.x-q.x,KC3D.tour.air.z-q.z)>1,p,{timeout:20000});
   await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='walk'&&!KC3D.tour.mode);
-  await page.locator('#third-btn').click();await page.getByRole('button',{name:'Start district tour'}).click();await page.getByText('Stop 1 of 41',{exact:false}).waitFor();assert.ok(await page.locator('#third').isVisible());
+  await page.locator('#third-btn').click();await page.getByRole('button',{name:'Start district tour'}).click();await page.getByText('Stop 1 of 42',{exact:false}).waitFor();assert.ok(await page.locator('#third').isVisible());
   // Walk the real accessible tour controls. Stub only intervening travel to avoid loading seven unrelated tile rings,
   // leaving the new public map stop on the actual disposable local go() path.
   await page.evaluate(()=>{const p=KC3D.third,original=p.go;p.go=(lat,lon,label)=>(label.startsWith('Gregg/Klice')||label.startsWith('Prospect Plaza Park')||label.startsWith('Spring Valley Park')||label.startsWith('Lykins Square')||label.startsWith('Dunbar Park')||label.startsWith('Yvonne Starks Wilson Park')||label.startsWith('Central Park')||label.startsWith('Montgall Park')||label.startsWith('Harmony Park')||label.startsWith('Chelsea Park')||label.startsWith('Indiana Park')||label.startsWith('Ashland Square Park')||label.startsWith('Nelson C. Crews Square')||label.startsWith('The Grove Park')||label.startsWith('Van Brunt Park')||label.startsWith('9th & Van Brunt Athletic Fields')||label.startsWith('Mary Williams-Neal Community Center')||label.startsWith('Blue Valley Recreation Center Park Football Field')||label.startsWith('Maple Park')||label.startsWith('Concourse Park')||label.startsWith('Vineyard Park')||label.startsWith('Troost Park')||label.startsWith('Seven Oaks tennis courts')||label.startsWith('Blues Park')||label.startsWith("Cleveland Park")||label.startsWith("Blue Banks Park")||label.startsWith("Satchel Paige Memorial Stadium"))?original(lat,lon,label):Promise.resolve();});
   const next=page.getByRole('button',{name:'Next stop',exact:true});
-  for(let i=2;i<=5;i++){await next.click();await page.getByText('Stop '+i+' of 41',{exact:false}).waitFor();}
-  await page.getByText(/Stop 5 of 41 · Prospect Plaza Park/).waitFor();
+  for(let i=2;i<=5;i++){await next.click();await page.getByText('Stop '+i+' of 42',{exact:false}).waitFor();}
+  await page.getByText(/Stop 5 of 42 · Prospect Plaza Park/).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/prospect-plaza-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.100584083407)<1e-7&&Math.abs(w.lon+94.551399803235)<1e-7&&location.search.includes('39.10058');});
-  for(let i=6;i<=9;i++){await next.click();await page.getByText('Stop '+i+' of 41',{exact:false}).waitFor();}
-  await page.getByText(/Stop 9 of 41 · Gregg\/Klice/).waitFor();
+  for(let i=6;i<=9;i++){await next.click();await page.getByText('Stop '+i+' of 42',{exact:false}).waitFor();}
+  await page.getByText(/Stop 9 of 42 · Gregg\/Klice/).waitFor();
   const osm=page.getByRole('link',{name:'© OpenStreetMap contributors'});
   assert.equal(await osm.getAttribute('href'),'https://www.openstreetmap.org/copyright');
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/greggklice-community-center/');
@@ -134,115 +143,119 @@ try{
   }
 
   await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-gregg-klice.png'});
-  await next.click();await page.getByText('Stop 10 of 41',{exact:false}).waitFor();assert.ok(!(await osm.isVisible()));
-  for(let i=11;i<=17;i++){await next.click();await page.getByText('Stop '+i+' of 41',{exact:false}).waitFor();}
-  await page.getByText(/Stop 17 of 41 · Lykins Square/).waitFor();
+  await next.click();await page.getByText('Stop 10 of 42',{exact:false}).waitFor();assert.ok(!(await osm.isVisible()));
+  for(let i=11;i<=17;i++){await next.click();await page.getByText('Stop '+i+' of 42',{exact:false}).waitFor();}
+  await page.getByText(/Stop 17 of 42 · Lykins Square/).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/lykins-dr-johnstone-square/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.103860143981)<1e-7&&Math.abs(w.lon+94.53395957949)<1e-7&&location.search.includes('39.10386');});
-  await next.click();await page.getByText(/Stop 18 of 41 · Spring Valley Park/).waitFor();
+  await next.click();await page.getByText(/Stop 18 of 42 · Spring Valley Park/).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/spring-valley-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.073696579751)<1e-7&&Math.abs(w.lon+94.557849946879)<1e-7&&location.search.includes('39.07370');});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-  await next.click();await page.getByText(/Stop 19 of 41 · Dunbar Park/).waitFor();
+  await next.click();await page.getByText(/Stop 19 of 42 · Dunbar Park/).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/dunbar-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.059886593632)<1e-7&&Math.abs(w.lon+94.51942636289)<1e-7;});
-  await next.click();await page.getByText(/Stop 20 of 41 · Yvonne Starks Wilson Park/).waitFor();
+  await next.click();await page.getByText(/Stop 20 of 42 · Yvonne Starks Wilson Park/).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/starks-wilson-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.062792749731)<1e-7&&Math.abs(w.lon+94.516546991661)<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-  await next.click();await page.getByText('Stop 21 of 41 · Central Park',{exact:false}).waitFor();
+  await next.click();await page.getByText('Stop 21 of 42 · Central Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/central-park-2-2/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.069495600637))<1e-7&&Math.abs(w.lon-(-94.5434740128))<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-  await next.click();await page.getByText('Stop 22 of 41 · Montgall Park',{exact:false}).waitFor();
+  await next.click();await page.getByText('Stop 22 of 42 · Montgall Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/montgall-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.086418875474))<1e-7&&Math.abs(w.lon-(-94.545751475438))<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-  await next.click();await page.getByText('Stop 23 of 41 · Harmony Park',{exact:false}).waitFor();
+  await next.click();await page.getByText('Stop 23 of 42 · Harmony Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/harmony-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.101240481297))<1e-7&&Math.abs(w.lon-(-94.546889640888))<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-  await next.click();await page.getByText('Stop 24 of 41 · Chelsea Park',{exact:false}).waitFor();
+  await next.click();await page.getByText('Stop 24 of 42 · Chelsea Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/chelsea-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.078001940618))<1e-7&&Math.abs(w.lon-(-94.526677941267))<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-  await next.click();await page.getByText('Stop 25 of 41 · Indiana Park',{exact:false}).waitFor();
+  await next.click();await page.getByText('Stop 25 of 42 · Indiana Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/indiana-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.080460486927)<1e-7&&Math.abs(w.lon-(-94.543005680652))<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-  await next.click();await page.getByText('Stop 26 of 41 · Ashland Square Park',{exact:false}).waitFor();
+  await next.click();await page.getByText('Stop 26 of 42 · Ashland Square Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/ashland-square/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.085337554247))<1e-7&&Math.abs(w.lon-(-94.529552160309))<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-  await next.click();await page.getByText('Stop 27 of 41 · Nelson C. Crews Square',{exact:false}).waitFor();
+  await next.click();await page.getByText('Stop 27 of 42 · Nelson C. Crews Square',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/crews-nelson-c-square/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.07915229881))<1e-7&&Math.abs(w.lon-(-94.561536416834))<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-  await next.click();await page.getByText('Stop 28 of 41 · The Grove Park',{exact:false}).waitFor();
+  await next.click();await page.getByText('Stop 28 of 42 · The Grove Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/the-grove-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.094494301509954)<1e-7&&Math.abs(w.lon+94.54713627464956)<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 29 of 41 · Van Brunt Park',{exact:false}).waitFor();
+  await page.getByText('Stop 29 of 42 · Van Brunt Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/van-brunt-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.092334)<1e-7&&Math.abs(w.lon+94.52347)<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 30 of 41 · 9th & Van Brunt Athletic Fields',{exact:false}).waitFor();
+  await page.getByText('Stop 30 of 42 · 9th & Van Brunt Athletic Fields',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/9th-van-brunt-athletic-fields/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.101383)<1e-7&&Math.abs(w.lon+94.525977)<1e-7;});
   await page.waitForFunction(()=>!document.querySelector('.th-tour button').disabled&&KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 31 of 41 · Mary Williams-Neal Community Center',{exact:false}).waitFor();
+  await page.getByText('Stop 31 of 42 · Mary Williams-Neal Community Center',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/williams-neal-community-center/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.037831)<1e-7&&Math.abs(w.lon+94.540664)<1e-7;});
   await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 32 of 41 · Blue Valley Recreation Center Park Football Field',{exact:false}).waitFor();
+  await page.getByText('Stop 32 of 42 · Blue Valley Recreation Center Park Football Field',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/blue-valley-recreation-center-park-football-field/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.089675551543)<1e-7&&Math.abs(w.lon+94.512598611126)<1e-7;});
   await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 33 of 41 · Maple Park',{exact:false}).waitFor();
+  await page.getByText('Stop 33 of 42 · Maple Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/maple-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.109281796954)<1e-7&&Math.abs(w.lon+94.559307453584)<1e-7;});
   await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 34 of 41 · Concourse Park',{exact:false}).waitFor();
+  await page.getByText('Stop 34 of 42 · Concourse Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/the-concourse/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.112363197659)<1e-7&&Math.abs(w.lon+94.544397669941)<1e-7;});
   await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 35 of 41 · Vineyard Park',{exact:false}).waitFor();
+  await page.getByText('Stop 35 of 42 · Vineyard Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/vineyard-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.049665)<1e-7&&Math.abs(w.lon+94.529053)<1e-7;});
   await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 36 of 41 · Troost Park',{exact:false}).waitFor();
+  await page.getByText('Stop 36 of 42 · Troost Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/troost-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.070344)<1e-7&&Math.abs(w.lon+94.566733)<1e-7;});
   await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 37 of 41 · Seven Oaks tennis courts',{exact:false}).waitFor();
+  await page.getByText('Stop 37 of 42 · Seven Oaks tennis courts',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/seven-oaks-park-tennis-courts/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.057583678534)<1e-7&&Math.abs(w.lon+94.534937604652)<1e-7;});
   await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
-  await page.getByText('Stop 38 of 41 · Blues Park',{exact:false}).waitFor();
+  await page.getByText('Stop 38 of 42 · Blues Park',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/blues-park/');
   await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.088188443627)<1e-7&&Math.abs(w.lon+94.554174685089)<1e-7;});
   await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-    await next.click();await page.getByText("Stop 39 of 41 · Cleveland Park",{exact:false}).waitFor();
+    await next.click();await page.getByText("Stop 39 of 42 · Cleveland Park",{exact:false}).waitFor();
     assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),"https://kcparks.org/places/cleveland-park/");
     await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.049361050997))<1e-7&&Math.abs(w.lon-(-94.539991087502))<1e-7;});
     await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-    await next.click();await page.getByText("Stop 40 of 41 · Blue Banks Park",{exact:false}).waitFor();
+    await next.click();await page.getByText("Stop 40 of 42 · Blue Banks Park",{exact:false}).waitFor();
     assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),"https://kcparks.org/places/blue-banks-park/");
     await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.038099749278))<1e-7&&Math.abs(w.lon-(-94.523342024471))<1e-7;});
     await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
-    await next.click();await page.getByText("Stop 41 of 41 · Satchel Paige Memorial Stadium",{exact:false}).waitFor();
+    await next.click();await page.getByText("Stop 41 of 42 · Satchel Paige Memorial Stadium",{exact:false}).waitFor();
     assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),"https://kcparks.org/places/paige-satchel-stadium/");
     await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-(39.033456876029))<1e-7&&Math.abs(w.lon-(-94.544528688491))<1e-7;});
+    await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
+    await next.click();await page.getByText("Stop 42 of 42 · Eastwood Park",{exact:false}).waitFor();
+    assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),"https://data.kcmo.org/d/6mtg-8522");
+    await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.036086707641)<1e-7&&Math.abs(w.lon+94.509916463794)<1e-7;});
     await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   assert.ok(await next.isDisabled());
 

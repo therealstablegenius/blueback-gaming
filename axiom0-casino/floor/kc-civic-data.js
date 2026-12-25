@@ -1,6 +1,11 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
-export const CHECKED = '2026-12-24';
+export const CHECKED = '2026-12-25';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "KC Parks boundary geometry", "Official historical parks and boulevards polygons (6mtg-8522, 2016 data); not current district assignments", "https://data.kcmo.org/d/6mtg-8522"],
+  ["City / regional", "About Open Data KC", "City data guide, usage and public data policy", "https://data.kcmo.org/stories/s/r6fc-iv6d"],
+  ["City / regional", "GO KC capital projects archive", "Official capital projects catalog (5kdn-nmb7); archived 2022 data, not current closures or project status", "https://data.kcmo.org/d/5kdn-nmb7"],
+  ["City / regional", "KC Water drinking water quality", "Public drinking-water information, report links and water treatment overview", "https://www.kcwater.us/water-quality/"],
+  ["City / regional", "MARC coordinated mobility plan", "Regional 2025 transit and human-services transportation plan and map; not a live schedule", "https://marc.org/transportation/plans-and-studies/coordinated-public-transit-human-services-transportation-plan"],
   ["City / regional", "Cleveland Park", "District 3 park information and published Cleveland Avenue address; confirm access", "https://kcparks.org/places/cleveland-park/"],
   ["City / regional", "Blue Banks Park", "District 3 park information and published Colorado Avenue address; confirm access", "https://kcparks.org/places/blue-banks-park/"],
   ["City / regional", "Satchel Paige Memorial Stadium", "District 3 stadium information; facility use agreement applies; confirm access with publisher", "https://kcparks.org/places/paige-satchel-stadium/"],
@@ -121,6 +126,10 @@ export const RESOURCES = Object.freeze([
   ["Federal", "USA.gov state emergency management agencies", "State and territorial emergency management agency directory; not current emergency alerts", "https://www.usa.gov/state-emergency-management"],
   ["Federal", "USA.gov state health departments", "State and territorial public health department directory; confirm services with agency", "https://www.usa.gov/state-health/"],
   ["Federal", "USA.gov state social service agencies", "State and territorial social services directory; confirm eligibility with agency", "https://www.usa.gov/state-social-services"],
+  ["Federal", "USA.gov state consumer protection offices", "State offices for consumer complaints and assistance; contact agency directly", "https://www.usa.gov/state-consumer"],
+  ["Federal", "USA.gov state election offices", "Nonpartisan directory of state election offices and official voting information", "https://www.usa.gov/state-election-office/"],
+  ["Federal", "USA.gov state motor vehicle services", "State motor vehicle agency directory; real-world services external to gameplay", "https://www.usa.gov/state-motor-vehicle-services"],
+  ["Federal", "HUD public housing agency directory", "Find local public housing agency contact directories by state; check eligibility and availability", "https://www.hud.gov/contactus/public-housing-contacts/"],
   ['Federal','USA.gov','Government service directory','https://www.usa.gov/'],
   ['Federal','Benefits finder','Find food, housing, health and other assistance programs','https://www.usa.gov/benefit-finder'],
   ['Federal','VA locations','Find public VA facilities','https://www.va.gov/find-locations/'],

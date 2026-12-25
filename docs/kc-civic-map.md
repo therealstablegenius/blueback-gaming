@@ -1,5 +1,7 @@
 # Kansas City 3D civic map and travel tools
 
+The Dec 25, 2026 v28 candidate includes 164 static resource destinations and 42 district map stops.
+
 The Dec 25, 2026 v27 includes 155 static resource destinations and 41 district map stops.
 
 The Dec 25, 2026 v26 includes 148 static resource destinations and 38 district map stops.
@@ -311,3 +313,12 @@ Three new District 3 **approximate map stops** use unique matched public Census 
 Focused civic tests: 29/29. Sequential release gates: root 381/381 plus 22 mock-only Peer Pay checks, release 207/207, SaaS 5/5, full casino build, and local browser audio diagnostic passed. The first audio launch lacked a Playwright-managed browser executable; the retry using the available local Chromium completed all assertions, including 16 pads and mute persistence. This is not physical speaker verification. Desktop 1100×720 and touch 390×844 focused civic checks each passed ten source-link searches, all 41 tour labels, and the three new simulated map jumps/terrain-ready checks. Earlier stops in the focused browser flow use stubbed jumps, and external providers are blocked in favor of local fixtures. The coordinates and road offsets above are separately verified against retained public road and Census sources.
 
 The tested game source was based on `1e0631fc7f2777e739a72eeb82a6e369435ac2c9`. Main then advanced to `54e42656b65f4fcf6407a84439c5fb14400c9a60`, changing only `monitor-report.md`; the candidate was fast-forwarded without modifying tested game code. The public build briefly disagreed with its manifest during the competing deployment. After it completed, all 93 manifest hashes, 27 public HTML route checks and the KC3D/civic/tour source hashes matched the new main. No production player activity occurred.
+
+
+## Dec 25 civic map v28 candidate
+
+Nine additional static links: KC parks historical geometry, Open Data KC guide, GO KC archived capital projects, KC Water drinking-water information, MARC's 2025 coordinated mobility plan, and nationwide directories for consumer protection, election offices, motor vehicle services and HUD public housing agencies. All nine official destinations and their terms/privacy pages returned HTTP 200 on bounded checks. Four directories list all 50 states and DC; count four links, not 204 separate integrated agencies. The capital-project catalog last reported rows updated in Oct 2022 and is explicitly an archive, not current closures or project status. No provider records imported.
+
+Eastwood Park public address-range map stop: unique Census current match at 39.036086707641, -94.509916463794. The 2016 municipal park polygon (6mtg-8522, object 516) is 6.44 m away; its historical council field says 5. The exact current effective-2023 district polygon (5qar-bf4m) and existing game polygon both contain the point, and the current publisher's indexed page identifies District 3. The direct parks publisher returned HTTP 508, so the stop links the reachable official City data catalog instead. Independent 2026 TIGER/Line and complete live read-only tile agree on nearest Sni A Bar Rd (6.38/6.37 m); only the single public road line and public park polygon were retained. This is a map reference, not a surveyed entrance, current footprint, or validated travel route. Palmer Park and Watkins Center remain held (no unique Census match and provider 508), as does Brush Creek Greenway's link.
+
+[Source checksums, dates, dataset IDs, geographic scope, public coordinates and limitations](civic-map/sources/civic-reference-v28.json). No new playable area, street identities, agency records or national road geometry. Shared national coverage ledger remains under street-worker ownership. No player GPS or private data.
