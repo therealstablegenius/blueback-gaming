@@ -32,6 +32,11 @@ export function localServer(core,options={}){
   const donDir=path.join(root,'the-don');if(fs.existsSync(donDir))for(const e of fs.readdirSync(donDir,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   const geninedir=path.join(root,'genine');
   if(fs.existsSync(geninedir))for(const name of fs.readdirSync(geninedir))if(fs.statSync(path.join(geninedir,name)).isFile())assets['/genine/'+name]='genine/'+name;
+  // Serve only the game's published dialogue files alongside its top-level assets.
+  const dialogueDir=path.join(geninedir,'voices');
+  if(fs.existsSync(dialogueDir))for(const clip of fs.readdirSync(dialogueDir,{withFileTypes:true})){
+    if(clip.isFile()&&/^[a-z0-9-]+\.mp3$/.test(clip.name))assets['/genine/voices/'+clip.name]='genine/voices/'+clip.name;
+  }
   const sh9dir=path.join(root,'slaughterhouse9');
   if(fs.existsSync(sh9dir))for(const name of fs.readdirSync(sh9dir))assets['/slaughterhouse9/'+name]='slaughterhouse9/'+name;
   const policies=path.join(root,'privacy');if(fs.existsSync(policies)){for(const name of fs.readdirSync(policies)){assets['/privacy/'+name]='privacy/'+name;if(name.endsWith('.html'))assets['/privacy/'+name.slice(0,-5)]='privacy/'+name;}assets['/privacy']=assets['/privacy/']='privacy/index.html';}
