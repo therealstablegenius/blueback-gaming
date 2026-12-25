@@ -619,5 +619,42 @@ Reproduce with `node --test the-don-tests/*.test.mjs` and the documented loopbac
 
 The development narration manifest contains **0 installed recordings for 230 prepared cues**, and the UI reports narration unavailable. Audio PR #105 is open (head `b29972b48883e69d31aa88e2a543b91ae6cc2338`, base main; 30 recorded audio files listed in its diff), not merged or compatible-verified against this branch's clip catalog. Await safe reconciliation and actual playback; no lip synchronization, imitated real voice or actual consciousness is claimed. This isolated brow change neither imports the audio candidate nor touches other games or concurrent workers. Next priorities: reconcile original voice recordings into the isolated catalog, test audible narration and real timing on device; then integrate mouth contours into the face surface. No merge or deployment.
 
+## Surface-conforming expressive mouth — 2026-12-24
+
+Pinned isolated parent `97a3d39b6ea58a6f494e438cef9d4b316567e2d4`; main was separately inspected at `bd9b1d3256770dc0d58e050265d4e688223707ab`, where the earlier lip ellipsoids remain. The parent desktop inspection capture showed two distinct protruding lip capsules. Actual frontal ray sampling reproduced the separation: 366 sampled locations rose more than .015 head-local units above the deformable skin.
+
+Replace only the Don's five raised lip/corner primitives with three original indexed PBR ribbons, a tapered upper and fuller lower lip plus a muted seam. Their depth is interpolated from the actual blended skin triangles with the previously validated cached front-surface sampler, generalized to a second bounded patch. Outer edges are tucked into the skin and inner edges overlap the seam. Existing smile/concern width, corner height, and injury aperture controls remain; the visual seam is a silent expression accent, not an open oral cavity, jaw simulation or timing-driven viseme. Other rigs retain all five original primitives. No external likeness assets, audio, dialogue, gameplay, geography, save, controller or other-game changes.
+
+Native Three.js r170 frontal ray measurements at 0.004 head-local-unit spacing, fixed neutral mouth region (41 columns × 21 rows):
+
+| Objective mouth evidence | Parent | Candidate |
+|---|---:|---:|
+| Samples with relief above .015 | 366 / 861 | 0 / 861 |
+| Visible samples above skin by .0005 | 411 / 861 | 255 / 861 |
+| Visible dark seam samples | 33 | 41 |
+| Maximum relief | .034745229 | .007218015 |
+| Skin ray misses | 0 | 0 |
+| Don mouth mesh objects | 5 | 3 |
+| Total Don mesh objects | 55 | 53 |
+| Don base vertices | 11,833 | 11,053 |
+| Don indexed triangles | 20,036 | 18,756 |
+
+Peak measured mouth relief fell approximately 79.2%; less visible lip coverage is intentional. Across both role fixtures and 52 neutral/warm/concern/resolve/attention and blended-injury/recovery poses, 1,560 actual skin ray/vertex checks measured lip edge relief from -.001800010 to .001400009 and center relief from .004916976 to .007400008. Both new regression groups failed against the pinned parent and passed on the candidate. The garment mesh budget assertion was adjusted only for the two removed corner meshes. The reduced geometry is not a measured frame-rate gain.
+
+Native Node v24.24.0: **90/90** test groups passed (88 baseline plus two new), including brow and nose continuity, gait, garment/hand, recovery, character state, dialogue, narration and campaign regressions. All THE DON JavaScript source syntax checks and Python harness parses passed. 50 original scoped files (including the README, source, regional map, narration data and tests), the package manifest and shared Blueback input source were independently Git blob-SHA checked against the pinned parent; the fixture uses package-pinned Three.js 0.170.0.
+
+Actual Chromium 158.0.8127.0 / Playwright software-WebGL browser smoke: **4/4** candidate sessions passed with zero page errors. Each session exercised Episode 1 opening/briefing, check-in and nod, keyboard or emulated-touch movement, wide and close camera, pause and inspection, resume, fictional humor/reflection and restoration of chapter-two simulated memory from seeded local storage.
+
+| Viewport | Role | Manual check-in heading error (rad) | Close/wide player; companion height (px) | Page errors |
+|---|---|---:|---:|---:|
+| 1366×768 desktop | alongside | 0.01818 | 190;211 / 42;43 | 0 |
+| 1366×768 desktop | Don | 0.01849 | 190;216 / 42;44 | 0 |
+| 390×844 touch | alongside | 0.00010 | 159;175 / 43;46 | 0 |
+| 390×844 touch | Don | 0.00486 | 159;177 / 43;46 | 0 |
+
+The actual parent desktop character capture and all four candidate inspection captures were visually reviewed: pronounced lip capsules have been replaced by a shallower continuous contour. The result is not photorealistic. Reproduce with `node --test the-don-tests/*.test.mjs` and the documented loopback-only `browser_smoke.py` gate. Physical phone/controller hardware, hardware GPU frame time, complete human playthrough of all nine episodes, and the production release gate remain unexecuted.
+
+The isolated narration manifest still has **0 installed recordings for 230 prepared cues**. Audio PR #105 remains open at `b29972b48883e69d31aa88e2a543b91ae6cc2338` targeting main, and reports 30 recorded audio assets. It was inspected at the metadata level, not merged or playback-tested. The priority remains reconciliation of approved original recordings with this branch's catalog and audible playback/actual speech-to-face timing verification. The face is still stylized, with visible cheek-fold and hair geometry that need subsequent passes; none of these expression states represents consciousness or a verified real-person likeness. No merge, deployment, or other-game changes.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

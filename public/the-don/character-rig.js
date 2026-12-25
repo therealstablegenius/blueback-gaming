@@ -136,7 +136,7 @@ function updateDonLids(lids,aperture){
 // through the air above the forehead. The tracked transform remains the
 // existing silent facial-expression control.
 const BROW_COLUMNS=17,BROW_ROWS=5;
-function browSampler(skin,side){
+function frontSampler(skin,side,minX,maxX,minY,maxY,capacity){
   const g=skin.geometry,p=g.attributes.position,indices=g.index.array,poses=g.morphAttributes.position;
   const tris=[],ids=new Set(),xyz=new Float64Array(p.count*3);
   // The full supported expression envelope stays within this anterior patch.
@@ -144,11 +144,11 @@ function browSampler(skin,side){
   for(let i=0;i<indices.length;i+=3){
     const t=[indices[i],indices[i+1],indices[i+2]];
     const xs=t.map(j=>side*p.getX(j)),ys=t.map(j=>p.getY(j)+skin.position.y);
-    if(Math.max(...xs)<-.01||Math.min(...xs)>.205||Math.max(...ys)<.083||Math.min(...ys)>.25||
+    if(Math.max(...xs)<minX||Math.min(...xs)>maxX||Math.max(...ys)<minY||Math.min(...ys)>maxY||
         t.some(j=>p.getZ(j)<=0))continue;
     tris.push(t);for(const j of t)ids.add(j);
   }
-  const cached=new Int32Array(BROW_COLUMNS*BROW_ROWS).fill(-1);
+  const cached=new Int32Array(capacity).fill(-1);
   function blend(){
     for(const j of ids){
       const i=j*3,x=p.getX(j),y=p.getY(j),z=p.getZ(j);
@@ -173,8 +173,8 @@ function browSampler(skin,side){
     for(let j=0;j<tris.length;j++){
       const z=depthAt(tris[j],x,y);if(z!==null){cached[i]=j;return z;}
     }
-    // Conservative fallback outside the authored patch. Tuck the hair into
-    // the baseline surface rather than producing a floating brow.
+    // Conservative fallback outside the authored patch. Tuck the feature
+    // into the baseline skin rather than producing floating geometry.
     return donFaceFront(x,y)-.012;
   }
   return {blend,depth};
@@ -190,7 +190,7 @@ function buildDonBrow(head,skin,hair,side){
   const m=hair.clone();m.color.multiplyScalar(.78);m.roughness=.88;
   const brow=mesh(head,g,m,side*.107,.16,.218);brow.name='don-attached-brow';
   brow.rotation.z=side*.085;brow.frustumCulled=false;
-  brow.userData={side,sampler:browSampler(skin,side),last:null};
+  brow.userData={side,sampler:frontSampler(skin,side,-.01,.205,.083,.25,BROW_COLUMNS*BROW_ROWS),last:null};
   updateDonBrow(brow,skin);return brow;
 }
 function updateDonBrow(brow,skin){
@@ -210,6 +210,69 @@ function updateDonBrow(brow,skin){
   }
   p.needsUpdate=true;brow.geometry.computeVertexNormals();
   brow.geometry.computeBoundingBox();brow.geometry.computeBoundingSphere();
+}
+// Original stylized lip surfaces use the same real facial triangle sampler as
+// the brows. Three attached relief meshes replace five raised ellipsoids.
+// The dark seam is an expression accent, not an open oral cavity or viseme rig.
+const MOUTH_COLUMNS=25,LIP_ROWS=5,SEAM_ROWS=3;
+function mouthRibbon(head,material,rows,descending,name){
+  const g=new T.BufferGeometry(),p=new T.Float32BufferAttribute(new Float32Array(MOUTH_COLUMNS*rows*3),3),indices=[];
+  p.setUsage(T.DynamicDrawUsage);g.setAttribute('position',p);
+  for(let r=0;r<rows-1;r++)for(let i=0;i<MOUTH_COLUMNS-1;i++){
+    const a=r*MOUTH_COLUMNS+i,b=a+1,c=a+MOUTH_COLUMNS,d=c+1;
+    if(descending)indices.push(a,c,b,b,c,d);else indices.push(a,b,c,b,d,c);
+  }
+  g.setIndex(indices);
+  const ribbon=mesh(head,g,material);ribbon.name=name;ribbon.frustumCulled=false;
+  return ribbon;
+}
+function buildDonMouth(head,skin,lip,dark){
+  const upper=lip.clone(),lower=lip.clone(),seam=dark.clone();
+  upper.color.lerp(skin.material.color,.30);
+  lower.color.lerp(skin.material.color,.40);
+  seam.color.setHex(0x694b43);seam.roughness=.9;
+  const upperLip=mouthRibbon(head,upper,LIP_ROWS,true,'don-upper-lip');
+  const lowerLip=mouthRibbon(head,lower,LIP_ROWS,false,'don-lower-lip');
+  const mouth=mouthRibbon(head,seam,SEAM_ROWS,false,'don-mouth-seam');
+  upperLip.scale.x=lowerLip.scale.x=.073;mouth.scale.set(.068,.004,1);
+  // Keep the existing corner positions as expression controls, without
+  // independent visible geometry at either end of the seam.
+  const corners=[-1,1].map(side=>group(head,side*.06,-.132,.225));
+  const state={upperLip,lowerLip,mouth,corners,
+    sampler:frontSampler(skin,1,-.13,.13,-.22,-.085,MOUTH_COLUMNS*(2*LIP_ROWS+SEAM_ROWS)),last:null};
+  updateDonMouth(state,skin);return state;
+}
+function updateDonMouth(d,skin){
+  const {upperLip,lowerLip,mouth,corners,sampler}=d;
+  const state=[upperLip.scale.x,lowerLip.scale.x,mouth.scale.x,mouth.scale.y,corners[0].position.y,...skin.morphTargetInfluences];
+  if(d.last&&state.every((v,i)=>Math.abs(v-d.last[i])<1e-6))return;
+  d.last=state;sampler.blend();
+  const corner=corners[0].position.y;
+  const midline=t=>-.145+(corner+.145)*t*t;
+  for(const [part,sign,rows,offset] of [[upperLip,1,LIP_ROWS,0],[lowerLip,-1,LIP_ROWS,LIP_ROWS*MOUTH_COLUMNS],[mouth,0,SEAM_ROWS,2*LIP_ROWS*MOUTH_COLUMNS]]){
+    const p=part.geometry.attributes.position;
+    for(let r=0;r<rows;r++)for(let i=0;i<MOUTH_COLUMNS;i++){
+      const t=2*i/(MOUTH_COLUMNS-1)-1,v=r/(rows-1),arc=Math.sqrt(Math.max(0,1-t*t));
+      const taper=.035+.965*arc,x=t*part.scale.x;
+      const yCenter=midline(t*part.scale.x/upperLip.scale.x);
+      let y,lift;
+      if(sign){
+        const thickness=(sign>0?.015:.018)*taper;
+        // A subtle paired peak in the upper contour, fuller lower lip.
+        const cup=sign>0?.0035*Math.exp(-(((Math.abs(t)-.27)/.18)**2))*arc:0;
+        const inner=(mouth.scale.y*.67)*arc;
+        y=yCenter+sign*(inner+(1-v)*(thickness+cup));
+        lift=(-.0018*(1-v)+.0014*v)+.0076*Math.sin(v*Math.PI)*taper;
+      }else{
+        y=yCenter+(2*v-1)*mouth.scale.y*arc;
+        lift=.003*arc-.0007;
+      }
+      const k=r*MOUTH_COLUMNS+i;
+      p.setXYZ(k,t,y/part.scale.y,sampler.depth(x,y,offset+k)+lift);
+    }
+    p.needsUpdate=true;part.geometry.computeVertexNormals();
+    part.geometry.computeBoundingBox();part.geometry.computeBoundingSphere();
+  }
 }
 // A single indexed, weighted garment spans each joint. The existing gameplay
 // joint pivots are the bones, not a second animation system. Extra joint rings
@@ -429,10 +492,11 @@ export function buildCharacterRig(don=false,civilian=false){
     if(don){const fold=ell(head,skinShadow,side*.129,-.088,.224,.005,.038,.006);fold.rotation.z=side*.26;}
   }
   const jaw=group(head,0,-.145,.209);
-  const upperLip=ell(head,lip,0,-.131,.229,.073,.014,.018);
-  const mouth=ell(jaw,dark,0,-.003,.021,.068,.004,.011);
-  const lowerLip=ell(jaw,lip,0,-.013,.023,.073,.013,.017);
-  const corners=[-1,1].map(side=>ell(head,lip,side*.06,-.132,.225,.018,.009,.009));
+  const donMouth=don?buildDonMouth(head,headSkin,lip,dark):null;
+  const upperLip=donMouth?.upperLip??ell(head,lip,0,-.131,.229,.073,.014,.018);
+  const mouth=donMouth?.mouth??ell(jaw,dark,0,-.003,.021,.068,.004,.011);
+  const lowerLip=donMouth?.lowerLip??ell(jaw,lip,0,-.013,.023,.073,.013,.017);
+  const corners=donMouth?.corners??[-1,1].map(side=>ell(head,lip,side*.06,-.132,.225,.018,.009,.009));
   if(don){
     // Layered crown and original swept ridges, not a photographic texture.
     const crown=ell(head,hair,0,.255,-.041,.291,.14,.221,24);crown.rotation.z=-.08;
@@ -481,7 +545,7 @@ export function buildCharacterRig(don=false,civilian=false){
   root.updateMatrixWorld(true);
   for(const {garment,bones} of garments)garment.bind(new T.Skeleton(bones));
   for(const {hand,bones} of hands)hand.bind(new T.Skeleton(bones));
-  root.userData={don,civilian,hands,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,gazeX:0,pace:0,hurt:0,recoveryBlend:0,placed:false,lastX:0,lastZ:0};
+  root.userData={don,civilian,hands,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,donMouth,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,gazeX:0,pace:0,hurt:0,recoveryBlend:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
 // Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
@@ -643,6 +707,7 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   u.jaw.rotation.x=.027*u.hurt;u.mouth.scale.y=.004*(1+.8*u.hurt);
   u.upperLip.scale.x=.073*(1+face.lip);u.lowerLip.scale.x=.073*(1+face.lip);
   u.mouth.scale.x=.068*(1+face.lip);
+  if(u.donMouth)updateDonMouth(u.donMouth,u.headSkin);
   // The leg swing previously lifted both boot soles while the body bobbed
   // upward, producing a floating stride. Reuse the existing analytical boot
   // projection to keep the lower boot near the flat floor while moving.

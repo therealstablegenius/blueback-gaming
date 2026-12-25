@@ -20,7 +20,7 @@ test('both hero outfits replace rigid segments with four closed, normalized two-
   const rig=buildCharacterRig(don),u=rig.userData;
   assert.equal(rigSnapshot(rig).garmentMeshes,4);
   assert.equal(rigSnapshot(rig).garmentVertices,768);
-  assert.equal(meshes(rig),don?55:42); // Don nose integrated into skin; partner unchanged.
+  assert.equal(meshes(rig),don?53:42); // Don nose and lips use integrated relief; partner unchanged.
   for(const [i,g] of u.garments.entries()){
    assert.equal(g.isSkinnedMesh,true);
    assert.equal(g.material.isMeshStandardMaterial,true);
