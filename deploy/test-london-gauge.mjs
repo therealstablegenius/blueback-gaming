@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 // The floor package is CommonJS in Node, but browsers load this standalone file as an ES module.
 const source = await readFile(new URL('../axiom0-casino/floor/live-feeds.js', import.meta.url));
-const {stlStage, stlStageText, anchorageLevel, tideText, kingstonStage, stageText, renderLive, regionForMile, LIVE} = await import('data:text/javascript;base64,'+source.toString('base64'));
+const {jcStage, jcStageText, stlStage, stlStageText, anchorageLevel, tideText, kingstonStage, stageText, renderLive, regionForMile, LIVE} = await import('data:text/javascript;base64,'+source.toString('base64'));
 const measure = 'http://environment.data.gov.uk/flood-monitoring/id/measures/3400TH-level-stage-i-15_min-mASD';
 const row = {measure,dateTime:'2026-12-25T17:45:00Z',value:4.552};
 const t = Date.parse(row.dateTime);
@@ -83,4 +83,19 @@ test('St Louis accepts only timestamped fixed-station gage height in feet',()=>{
  const earlier={...stlProps,time:'2026-12-25T19:15:00Z',value:'2.3'};
  assert.equal(stlStage(stlCollection(earlier,stlProps),stlNow).feet,2.37);
  assert.equal(stlStage(stlCollection(earlier,stlProps,earlier),stlNow),null);
+});
+
+test('Jefferson City rejects St Louis readings and cache entries in both directions',()=>{
+  const jc = {...stlProps,monitoring_location_id:'USGS-06910450',value:'7.43'};
+  const local = jcStage(stlCollection(jc),stlNow);
+  assert.equal(local.feet,7.43);
+  assert.equal(jcStage(stlCollection(stlProps),stlNow),null);
+  assert.equal(stlStage(stlCollection(jc),stlNow),null);
+  assert.match(stlStageText(local,stlNow,true),/unavailable/);
+  assert.match(jcStageText(stlStage(stlCollection(stlProps),stlNow),stlNow,true),/unavailable/);
+  assert.match(jcStageText(local,stlNow+3600000,true),/^Cached · Delayed observation.*7\.43 ft/);
+  assert.match(jcStageText(local,stlNow+21600000,true),/unavailable/);
+  for(const bad of [{unit_of_measure:'m'},{qualifier:'estimated'},{parameter_code:'00060'},{value:'-999'},{approval_status:null}])
+    assert.equal(jcStage(stlCollection({...jc,...bad}),stlNow),null);
+  assert.equal(jcStage(stlCollection(jc),stlNow-1),null);
 });
