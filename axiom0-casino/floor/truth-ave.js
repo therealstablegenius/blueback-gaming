@@ -16,6 +16,8 @@
  * ============================================================================
  */
 import { place, roadside } from './bb-campaign.js';
+import { mountVideoBillboard } from './bb-video-billboard.js';
+import { truthRoof } from './bb-video-billboard-core.js';
 import { CitySigns } from './kc-signs.js';
 import { HonkCorner } from './kc-honk.js';
 import * as THREE from './three.module.js';
@@ -2525,6 +2527,8 @@ async function boot() {
   place(scene, camera, roadside(atlas.roadSegments.filter((r) => r.arterial && !r.live), { every: LOW ? 260 : 170, max: LOW ? 14 : 36, off: 7, w: 7.5, up: 5.4, far: LOW ? 260 : 420,
     clear: (x, z, h) => atlas._clear(x - h, x + h, z - h, z + h) && !atlas._onRoad(x - 1, x + 1, z - 1, z + 1) && !atlas.colliders.some((c) => x + h > c.minX && x - h < c.maxX && z + h > c.minZ && z - h < c.maxZ) }));
   transit = new TransitSystem(scene, atlas.kcMap?.lanes);
+  // Featured local screen: above Blueback Radio in KC's 18th & Vine entertainment district only.
+  if (CITY.id === 'kc' && atlas.burningSpear) void mountVideoBillboard(scene,camera,()=>truthRoof(atlas.burningSpear),renderer.domElement,{active:running,allowed:()=>!audio.muted}).catch(()=>{});
   traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio, lanes: atlas.kcMap?.lanes });
   combat = new StreetCombat(scene, { audio, low: LOW });
   tactical = new TacticalSystem(scene, { audio });

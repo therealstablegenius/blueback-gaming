@@ -1,0 +1,25 @@
+/* Intentional, local media control: never blocks unrelated game input. */
+.bb-billboard-sound {
+  position: fixed;
+  left: 50%;
+  top: max(36%, calc(env(safe-area-inset-top, 0px) + 56px));
+  transform: translateX(-50%);
+  z-index: 18;
+  min-height: 44px;
+  max-width: calc(100vw - 32px);
+  padding: 10px 18px;
+  border: 1px solid #8ab9de;
+  border-radius: 12px;
+  background: #101923;
+  color: #fff;
+  font: 600 15px/1.2 system-ui, sans-serif;
+  box-shadow: 0 4px 18px #0008;
+  text-align: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  pointer-events: auto;
+}
+.bb-billboard-sound[hidden] { display: none !important; }
+.bb-billboard-sound[aria-pressed="true"] { background: #15445c; border-color: #b8e2ff; }
+.bb-billboard-sound:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.bb-billboard-sound:disabled { opacity: .75; cursor: default; }
