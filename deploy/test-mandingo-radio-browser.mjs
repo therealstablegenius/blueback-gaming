@@ -106,6 +106,58 @@ try{
     assert.equal(await page.locator('#dj-rows').textContent(),'');
     assert.equal(await page.locator('#dj-key').inputValue(),'');
 
+    if(name==='desktop'){
+      // A slow POST must never clear or overwrite a different form after the
+      // listener closes the first dialog and opens another. Use a controlled
+      // acknowledgement to avoid adding fixture submissions or retrying.
+      const pattern='**/api/radio/queue';
+      let release,postCount=0;
+      const gate=new Promise(resolve=>{release=resolve;});
+      await page.route(pattern,async route=>{
+        if(route.request().method()!=='POST')return route.continue();
+        postCount++;
+        await gate;
+        return route.fulfill({status:201,json:{id:'test-ack',status:'pending',kind:'request'}});
+      });
+      try{
+        await page.locator('#request-open').click();
+        await page.locator('#message').fill('First request');
+        const seen=page.waitForRequest(r=>r.url().endsWith('/api/radio/queue')&&r.method()==='POST',{timeout:5000});
+        await page.locator('#send').click();
+        assert.equal((await seen).postDataJSON().kind,'request');
+        await page.keyboard.press('Escape');
+        await page.locator('#shout-open').click();
+        await page.locator('#message').fill('Second form must survive');
+        assert.equal(await page.locator('#send').isDisabled(),true);
+        release();
+        await page.waitForFunction(()=>!document.getElementById('send').disabled);
+        assert.equal(await page.locator('#message').inputValue(),'Second form must survive');
+        assert.match(await page.locator('#submit-status').textContent(),/Previous request.*DJ review queue/i);
+        assert.equal(postCount,1);
+        await page.locator('#form-close').click();
+        assert.match(await page.locator('#submission-result').textContent(),/request.*DJ review queue/i);
+      }finally{release();await page.unroute(pattern);}
+
+      // A structurally invalid success response is not a confirmed receipt;
+      // keep the current draft for correction and do not retry automatically.
+      let malformedPosts=0;
+      await page.route(pattern,route=>{
+        if(route.request().method()!=='POST')return route.continue();
+        malformedPosts++;
+        return route.fulfill({status:200,json:{status:'ok'}});
+      });
+      try{
+        await page.locator('#shout-open').click();
+        await page.locator('#message').fill('Keep this draft');
+        await page.locator('#send').click();
+        await page.waitForFunction(()=>!document.getElementById('send').disabled);
+        assert.match(await page.locator('#submit-status').textContent(),/may have been received/i);
+        assert.equal(await page.locator('#message').inputValue(),'Keep this draft');
+        assert.equal(malformedPosts,1);
+        await page.locator('#form-close').click();
+      }finally{await page.unroute(pattern);}
+    }
+
     // Real browser transport interrupted, then restored. Previously moderated
     // text is cleared while offline or paused and reloaded only on success.
     const queuePattern='**/api/radio/queue';

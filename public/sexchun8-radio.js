@@ -136,28 +136,56 @@ function tick(){
   $('scheduled-artist').textContent=a?a.name+': '+a.message:scheduledName;
 }
 const dialog=$('submit-dialog');
-let opener=null;
+let opener=null,formEpoch=0,pendingSubmission=null;
+const submissionLabel=kind=>kind==='request'?'request':'shout-out';
+function syncSubmissionControls(){
+  // At most one listener write is in flight. Keep a new dialog editable,
+  // but freeze the form actually being sent until its acknowledgement.
+  const sendingThisForm=pendingSubmission?.epoch===formEpoch;
+  $('send').disabled=!!pendingSubmission;
+  for(const id of ['listener','message','request-link'])$(id).readOnly=sendingThisForm;
+}
 function openForm(kind,button){
-  state.kind=kind;opener=button;$('submit-form').reset();$('submit-status').textContent='';
+  ++formEpoch;state.kind=kind;opener=button;$('submit-form').reset();
+  $('submit-status').textContent=pendingSubmission?'Previous '+submissionLabel(pendingSubmission.kind)+' is still sending. You can prepare this form while you wait.':'';
   $('form-title').textContent=kind==='request'?'Request a song':'Send a shout-out';
   $('message-label').textContent=kind==='request'?'Artist and song title':'Your shout-out';
   $('form-intro').textContent=kind==='request'?'Send a song request to the DJ.':'Send a message for the station’s approved announcement queue.';
   $('message').maxLength=kind==='request'?160:200;$('link-field').hidden=kind!=='request';
-  $('request-link').disabled=kind!=='request';dialog.showModal();$('listener').focus();
+  $('request-link').disabled=kind!=='request';syncSubmissionControls();dialog.showModal();$('listener').focus();
 }
 $('request-open').addEventListener('click',()=>openForm('request',$('request-open')));
 $('shout-open').addEventListener('click',()=>openForm('shoutout',$('shout-open')));
 $('form-close').addEventListener('click',()=>dialog.close());
-dialog.addEventListener('close',()=>opener?.focus());
+dialog.addEventListener('close',()=>{if(!dialog.open)opener?.focus();});
 $('submit-form').addEventListener('submit',async e=>{
-  e.preventDefault();if($('send').disabled)return;$('send').disabled=true;
+  e.preventDefault();if(pendingSubmission||!dialog.open)return;
+  const sending={epoch:formEpoch,kind:state.kind};
+  const label=submissionLabel(sending.kind);
+  const payload={kind:sending.kind,name:$('listener').value,message:$('message').value,url:sending.kind==='request'?$('request-link').value:''};
+  pendingSubmission=sending;syncSubmissionControls();
   $('submit-status').textContent='Sending…';
+  $('submission-result').textContent='Sending '+label+'…';
+  let result,received=false;
   try{
-    const data=await api('/api/radio/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:state.kind,name:$('listener').value,message:$('message').value,url:state.kind==='request'?$('request-link').value:''})});
-    $('submit-status').textContent='Received! Your '+(data.kind==='request'?'request':'shout-out')+' is in the DJ review queue.';
-    $('submit-form').reset();
-    await refresh();
-  }catch(e){$('submit-status').textContent=e.message;}finally{$('send').disabled=false;}
+    const data=await api('/api/radio/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+    // A proxy or stale service response with HTTP 2xx is not a receipt.
+    if(data?.kind!==sending.kind||data.status!=='pending'||typeof data.id!=='string'||!data.id||data.id.length>80){
+      throw Error('Station response unavailable. The submission may have been received; check before retrying.');
+    }
+    received=true;
+    result=label+' received! Your '+label+' is in the DJ review queue.';
+  }catch(e){result=label+': '+e.message;}
+  finally{
+    const sameForm=dialog.open&&sending.epoch===formEpoch;
+    pendingSubmission=null;syncSubmissionControls();
+    $('submission-result').textContent=result;
+    if(dialog.open){
+      $('submit-status').textContent=sameForm?result:'Previous '+result;
+      if(sameForm&&received)$('submit-form').reset();
+    }
+    if(received)void refresh();
+  }
 });
 // An inbox is a distinct, in-memory authorization session. Even when the
 // same key is re-entered, responses from a previous session must never

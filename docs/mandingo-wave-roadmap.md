@@ -111,3 +111,56 @@ measurement. All work stays isolated from game, wallet and payment functionality
   until the updated integration is reviewed, full gates are verified and
   owner approval applies to the exact candidate. No rights/source configuration
   has been supplied for worldwide audio; keep global broadcast disabled.
+
+## December 24, 2026 — listener receipt isolation and full integration gates
+
+- One listener write can be in flight at a time. The sending form's fields
+  are read-only until its result, but Close/Escape remains available. A
+  newly opened request or shout-out can be prepared while the previous
+  submission completes. A late receipt can never reset that newer draft;
+  the receipt identifies the previous submission kind and remains visible
+  outside the dialog. No submitted private details are copied into this
+  status, persisted by the new code, or automatically retried.
+- A successful HTTP response is accepted as a receipt only if its payload
+  has the expected submission kind, pending status, and bounded nonempty
+  receipt ID. Unexpected success responses are reported as ambiguous
+  delivery, retaining the current draft for manual checking.
+- Regression evidence: real Chromium on the prior `93fbb36` code erased a
+  newly typed shout-out when a held song request completed, and claimed a
+  receipt for a malformed HTTP 200 response. Both regressions fail before
+  this patch and pass after it. The test intercepts only the controlled
+  local POSTs, asserts exactly one write per submission, and retains the
+  prior keyboard, queue moderation, silent Web Audio and network checks.
+- The original approved #140 head is unchanged; this patch is limited to
+  standalone station markup, CSS, script, browser regression and roadmap.
+  Main, game audio, payments, tenant code and broadcast configuration are
+  untouched.
+- The complete local integration was verified against current main
+  `158d57112818144cc281f2eac1a25b007aabe1a9` plus parent draft `93fbb36`
+  and the four changed functional/test files. A read-only merge-tree had no
+  content conflicts (base integration tree `77bb186486cd0e7acab6459ab617a492de52debe`);
+  all 9,299 tracked source/assets matched the expected blob IDs or exact
+  tested patch bytes. The full verification used existing cached repo assets; neither the
+  player nor the tests requested external music/media URLs, and no audio
+  or music was generated or played.
+- **Executed gates on this integration:** full build succeeded; root suite
+  346/346 plus 22 mock Peer Pay checks (zero transfers); release suite
+  194/194; complete SaaS suite 5/5 (including isolation and persistence);
+  nested casino suite 51/51; sandbox evidence demo accepted clean records
+  and rejected intentionally tampered records. Four real Chromium profiles
+  passed with no media playback or external network requests. The built
+  lobby and all four new/legacy route variants returned local HTTP 200;
+  seven station assets were byte-identical to the tested source. The full
+  gates also passed on the earlier observed main `6c04cb3`. The previous
+  draft head's GitHub graphics gate #70 passed; the new commit's remote CI
+  result must be verified separately.
+- Observed local queue/directory ready times: 405 ms desktop (held metadata +
+  dialog interaction), 104 ms mobile, 121 ms compact and 107 ms landscape.
+  These are one loopback Chromium run, not production performance.
+- Public GET checks still returned HTTP 404 for both radio aliases and
+  trailing-slash variants; lobby, health, cabinet, solitaire room, Truth
+  Ave, KC 3D and The Don returned 200. The hold is not a production outage
+  of those games. The stacked candidate now has full local software-gate
+  evidence, but still needs integrated review/owner approval for the exact
+  head, production and real-device checks, and authorized audio/source
+  configuration. No public merge/deployment or audio enablement.
