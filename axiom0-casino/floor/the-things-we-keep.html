@@ -10,19 +10,27 @@
 </head>
 <body>
 <main id="game">
-  <div id="stage"><canvas id="view" aria-label="Chestnut working through the house"></canvas></div>
-  <p id="nogl" hidden>This device can't draw the 3D house. The tales, the choices and the voice still work.</p>
+  <div id="stage"><canvas id="view" aria-label="Chestnut working through the house"></canvas><canvas id="field-view" hidden aria-label="Simplified playable house view"></canvas></div>
+  <p id="nogl" hidden>Simplified view · 3D is unavailable on this device.</p>
   <p id="line" aria-live="polite"></p>
 
   <section id="home" class="panel" aria-labelledby="t-title">
-    <p class="kick">BLUEBACK GAMING · BLUEBACK MEDIA</p>
-    <h1 id="t-title">THE THINGS WE KEEP</h1>
-    <p class="tag">13 Tales of Disaster, Death, and Unnatural Appetites</p>
-    <p class="lede">East Side, Kansas City. When the fire is out, when the family is gone, when the landlord gives up — they call <strong>Chestnut Morris</strong>. Janitor. Disaster-cleanup specialist. Working-class philosopher.</p>
-    <p>Walk every house room by room. Find the three truths. Clean it to 100%. Then face <em>the thing</em> at its heart and decide: <strong>KEEP IT</strong>, <strong>LEAVE IT</strong>, or <strong>DESTROY IT</strong>. What you keep goes home with you — and in Tale 13 everything you brought home comes due.</p>
-    <p id="stats"></p>
-    <p class="bagline">Chestnut's bag: <span id="bag"></span></p>
-    <div class="row"><button id="go" class="btn main" type="button">Go in</button><button id="shop-open" class="btn" type="button">Supply shop</button></div>
+    <div class="title-lockup">
+      <p class="kick">BLUEBACK GAMING / CHESTNUT MORRIS</p>
+      <h1 id="t-title">THE THINGS<br>WE <em>KEEP</em></h1>
+      <p class="tag">13 Tales of Disaster, Death, and Unnatural Appetites</p>
+      <p class="byline">A psychological horror anthology by Howard Rice</p>
+    </div>
+    <p class="lede">Some things should never have been brought home.</p>
+    <p>Chestnut Morris cleans what the world leaves behind. Find three truths, clean each house, and decide what to keep, leave or destroy. Everything you carry changes what awaits at home.</p>
+    <section class="casefile" aria-label="Current case">
+      <div class="case-meta"><span id="case-num"></span><span id="case-city"></span></div>
+      <h2 id="case-title"></h2>
+      <p id="case-place"></p><div id="case-progress" aria-label="Campaign progress"></div>
+      <p id="stats"></p>
+      <p class="bagline">Chestnut's bag: <span id="bag"></span></p>
+      <div class="row"><button id="go" class="btn main" type="button">Go in</button><button id="shop-open" class="btn" type="button">Supply shop</button></div>
+    </section>
     <details><summary>The thirteen houses</summary><ol id="houses"></ol></details>
     <details><summary>How to play</summary>
       <p><b>Walk</b> ◀ ▶ or A/D · <b>Jump</b> Space/W · <b>Work</b> hold F — scrub, document, take · <b>Hold steady</b> hold Shift/H — stand still and breathe.</p>
@@ -51,16 +59,18 @@
     <div id="c-row" class="row stack"></div>
   </section>
 
-  <section id="hud" hidden aria-label="Status">
+  <section id="hud" hidden aria-label="Status" data-noread>
+    <div id="mission"><p id="mission-title"></p><p id="room"></p><p id="count"></p><p id="threat"></p></div>
     <div class="meters">
       <label>Nerve<b><i id="m-nerve"></i></b><span id="n-nerve"></span></label>
       <label class="att">Attention<b><i id="m-attention"></i></b><span id="n-attention"></span></label>
       <label>Light<b><i id="m-light"></i></b><span id="n-light"></span></label>
       <label>Clean<b><i id="m-clean"></i></b><span id="n-clean"></span></label>
     </div>
-    <p id="room"></p><p id="count"></p><p id="act"></p>
+    <div id="field-log"><div id="house-map" aria-label="Room progress"></div><p id="objective"></p><button id="guide-toggle" aria-pressed="true" type="button">Guide on</button></div>
+    <p id="act"></p>
     <div id="items"></div>
-    <button id="pause" type="button" aria-label="Pause">II</button>
+    <button id="pause" type="button" aria-label="Pause">Ⅱ</button><button id="run-mute" type="button" aria-label="Mute sound and voice" aria-pressed="false">Sound on</button>
   </section>
 
   <div id="pad" hidden>

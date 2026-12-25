@@ -33,5 +33,28 @@ test('every house has three truths, a thing, and its tale read as beats', () => 
 });
 test('the page ships every file it loads', () => {
   const build = readFileSync(new URL('./deploy/build-casino.mjs', import.meta.url), 'utf8');
-  for (const f of ['keep-book.js', 'keep-core.js', 'keep-levels.js', 'keep-view.js', 'keep-say.js', 'keep-game.js', 'keeper-sound.js', 'truth-ave-humans.js', 'narrator.js']) assert.ok(build.includes(`'${f}'`), f);
+  for (const f of ['keep-book.js', 'keep-core.js', 'keep-levels.js', 'keep-view.js', 'keep-field.js', 'keep-say.js', 'keep-game.js', 'keeper-sound.js', 'truth-ave-humans.js', 'narrator.js']) assert.ok(build.includes(`'${f}'`), f);
+});
+
+test('field guidance is read-only, returns unfinished work, and prioritizes danger and finale', async () => {
+  const F = await load('keep-field.js');
+  for(let n=1;n<=13;n++){
+    const r=new C.Run(n), before=JSON.stringify(r), obj=F.objective(r);
+    assert.ok(['truth','stain'].includes(obj.kind)); assert.ok(obj.x>=0 && obj.x<=r.L.len);
+    assert.equal(JSON.stringify(r),before);
+    r.thing.state='TELL'; assert.equal(F.fieldState(r).hint,'HOLD STEADY — now');
+    r.stains.forEach(s=>s.done=s.work);r.truths.forEach(q=>q.got=true);
+    assert.equal(F.objective(r).kind,'thing');
+    assert.equal(F.fieldState(r).remaining,0);
+  }
+});
+
+test('simplified renderer visits all 13 houses without WebGL or mutating Run', async () => {
+  const F=await load('keep-field.js');
+  let painted=0;
+  const ctx={setTransform(){},fillRect(){painted++},beginPath(){},arc(){},fill(){},fillText(){},createRadialGradient(){return {addColorStop(){}}}};
+  const cv={getContext(kind){assert.equal(kind,'2d');return ctx},getBoundingClientRect(){return {width:390,height:844}}};
+  const v=new F.FieldView(cv);
+  for(let n=1;n<=13;n++){ const r=new C.Run(n);const before=JSON.stringify(r);v.open(r);v.draw(r,1/60);assert.equal(JSON.stringify(r),before); }
+  assert.ok(painted>50);
 });

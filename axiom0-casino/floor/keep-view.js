@@ -100,7 +100,7 @@ export class View {
     for (const [a, z] of L.floors) { const x0 = M(a), x1 = M(z), rm = L.rooms.find((q) => a < q.x1) || L.rooms[0]; add(box, surface(rm.floor, (x1 - x0) / 2, 2), (x0 + x1) / 2, -0.15, (BACK + FRONT) / 2, x1 - x0, 0.3, FRONT - BACK); }
     add(box, std(0x020203, 1), end / 2, -3, 0, end + 40, 0.2, 10);
     // platforms: the furniture he climbs
-    this.plats = L.plats.map((o) => { const g = new THREE.Group(), w = M(o.w), y = M(o.y); this.set.add(g); const wood = std(o.look === 'crate' ? 0x7a5a36 : o.look === 'joist' ? 0x4a3622 : o.look === 'tankstand' ? 0x2a2e30 : 0x5a3c26, 0.75);
+    this.plats = L.plats.map((o) => { const g = new THREE.Group(), w = M(o.w), y = M(o.y); this.set.add(g); g.position.x=M(o.x); const wood = std(o.look === 'crate' ? 0x7a5a36 : o.look === 'joist' ? 0x4a3622 : o.look === 'tankstand' ? 0x2a2e30 : 0x5a3c26, 0.75);
       if (o.look === 'sofa' || o.look === 'bed' || o.look === 'chair') { add(box, std(o.look === 'bed' ? 0xd8d0c0 : 0x5a2e2e, 0.95), w / 2, y - 0.22, -0.6, w, 0.44, 1.3, g); add(box, std(o.look === 'bed' ? 0x8a7a6a : 0x4a2424, 0.95), w / 2, y + 0.2, -1.15, w, 0.7, 0.25, g); add(box, std(0x3a2418, 0.8), w / 2, (y - 0.44) / 2, -0.6, w * 0.95, Math.max(0.05, y - 0.44), 1.1, g); }
       else if (o.look === 'joist') { add(box, wood, w / 2, y - 0.1, 0, w, 0.2, 3.6, g); for (let x = 0.2; x < w; x += 0.6) add(box, wood, x, y + 0.6, -0.2, 0.12, 1.2, 0.12, g); }
       else { add(box, wood, w / 2, y - 0.05, -0.4, w, 0.1, 1.5, g); for (const lx of [0.1, w - 0.1]) for (const lz of [-1.05, 0.25]) add(box, wood, lx, y / 2, lz, 0.08, y, 0.08, g); if (o.look === 'counter' || o.look === 'case') add(box, std(o.look === 'case' ? 0x9ab4b8 : 0x6a5a4a, o.look === 'case' ? 0.1 : 0.7, 0, o.look === 'case' ? { transparent: true, opacity: 0.45 } : {}), w / 2, y / 2, -0.4, w, y, 1.4, g); if (o.look === 'tankstand') add(box, std(0x2a6a4a, 0.1, 0, { transparent: true, opacity: 0.4, emissive: 0x0a3a20 }), w / 2, y + 0.6, -0.6, w * 0.9, 1.1, 1, g); }
@@ -244,11 +244,13 @@ export class View {
     const speed = p.ground ? Math.min(1.4, Math.abs(p.vx) / 140) : 0.3; this.pose(this.k, px, py, p.face, speed, dt, 0, r.nerve < 40 ? 0.6 : 0);
     if (p.act > 0 || r.near()?.kind === 'stain' && false) { this.reach(this.k, 0, -1.2 + 0.3 * Math.sin(t * 14), -0.5); this.reach(this.k, 1, -1.0 - 0.3 * Math.sin(t * 14), -0.5); }
     if (p.still) { this.k.position.y -= 0.06; }
-    this.k.visible = !(p.hurt > 0 && Math.floor(t * 16) % 2);
+    this.k.visible = this.calm || !(p.hurt > 0 && Math.floor(t * 16) % 2);
     // the light: the battery runs it down, the dark is hungry
-    const bat = r.battery / 100, flick = r.dark ? 0 : bat < 0.15 ? (Math.sin(t * 37) > 0.2 ? 1 : 0.25) : 1;
+    const bat = r.battery / 100, flick = r.dark ? 0 : bat < 0.15 && !this.calm ? (Math.sin(t * 12) > 0.2 ? 1 : 0.5) : 1;
     this.torch.position.set(px + 0.2 * p.face, py + 1.45, 0.6); this.torchAim.position.set(px + 4 * p.face, py + 0.7, -0.6); this.torch.intensity = (10 + 38 * bat) * flick; this.halo.position.set(px, py + 1.6, 1.2); this.halo.intensity = r.dark ? 0.6 : 2.2;
-    this.hemi.intensity = 0.12 + 0.18 * bat; for (const q of this.lamps) q.l.intensity = q.base * (0.35 + 0.65 * bat) * (0.85 + 0.15 * Math.sin(t * 3 + q.ph) * (hash(Math.floor(t * 8) + q.ph) > 0.92 ? 4 : 1));
+    this.hemi.intensity = 0.12 + 0.18 * bat; for (const q of this.lamps) q.l.intensity = q.base * (0.35 + 0.65 * bat) * (this.calm ? 1 : 0.88 + 0.12 * Math.sin(t * 2 + q.ph));
+    // Moving furniture follows the same coordinates as the physics, including vertical motion.
+    L.plats.forEach((q,i)=>{const at=r.plat(q);this.plats[i].position.set(M(at.x),M(at.y-q.y),0);});
     // jobs
     r.stains.forEach((s, i) => { const v = this.stains[i], left = 1 - s.done / s.work; v.m.material.opacity = 0.92 * left; v.sp.material.opacity = 0.8 * left; const here = Math.abs(s.x - p.x) < 40 && left > 0; v.ring.material.opacity = here ? 0.35 + 0.2 * Math.sin(t * 6) : 0; });
     r.truths.forEach((q, i) => { const g = this.truths[i]; g.visible = !q.got; g.children[0].material.opacity = 0.35 + 0.25 * Math.sin(t * 3 + i); g.rotation.y = 0.3 * Math.sin(t + i); });
@@ -267,7 +269,7 @@ export class View {
     this.parts = this.parts.filter((q) => { q.t += dt; q.vy -= 6 * dt; q.s.position.x += q.vx * dt; q.s.position.y += q.vy * dt; q.s.material.opacity = Math.max(0, 0.9 - q.t * 1.2); if (q.t > 0.8) { q.s.removeFromParent(); return false; } return true; });
     // dread: the red light breathes with its attention
     this.dreadT = Math.max(0, (this.dreadT || 0) - dt); this.dread.position.set(M(r.thing.x), 1.4, 0.4); this.dread.intensity = (r.attention / 100) * 3 + this.dreadT * 8;
-    this.flash = Math.max(0, this.flash - dt * 2); this.R.toneMappingExposure = 1.15 + this.flash * 0.8;
+    this.flash = Math.max(0, this.flash - dt * 2); this.R.toneMappingExposure = 1.15 + (this.calm ? 0 : this.flash * 0.45);
     // camera: a little ahead of him, shaking when the house hits back
     this.shake = Math.max(0, this.shake - dt); const sh = this.calm ? 0 : this.shake * 0.25;
     this.cx += (px + 1.4 * p.face - this.cx) * Math.min(1, dt * 2.5);
