@@ -1,0 +1,38 @@
+{
+  "before": {
+    "three": "170",
+    "meshCount": 35,
+    "triangles": 49592,
+    "wheelCount": 4,
+    "groundGap": [
+      0.0030000147819518874,
+      0.0030000147819518874,
+      0.0030000147819518874,
+      0.0030000147819518874
+    ],
+    "radius": 0.3529999852180481,
+    "rollingDistance": 99.15729921855284,
+    "rollMeanAbsoluteRGB": 16.822193324664067,
+    "rollMaxRGB": 189,
+    "comparedChannels": 46140,
+    "errors": []
+  },
+  "after": {
+    "three": "170",
+    "meshCount": 35,
+    "triangles": 49592,
+    "wheelCount": 4,
+    "groundGap": [
+      1.478195188475695e-08,
+      1.478195188475695e-08,
+      1.478195188475695e-08,
+      1.478195188475695e-08
+    ],
+    "radius": 0.3529999852180481,
+    "rollingDistance": 99.99999581247822,
+    "rollMeanAbsoluteRGB": 0.035110533159947985,
+    "rollMaxRGB": 24,
+    "comparedChannels": 46140,
+    "errors": []
+  }
+}

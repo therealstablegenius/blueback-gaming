@@ -1,0 +1,38 @@
+{
+  "before-desktop": {
+    "status": "3D \u00b7 Blueback PBR 3/3",
+    "distance": "3 / 457 m",
+    "persisted": 1,
+    "sound": "Sound off",
+    "errors": [],
+    "failed": [],
+    "orbit_mae": 0.2525
+  },
+  "before-touch": {
+    "status": "3D \u00b7 Blueback PBR 3/3",
+    "distance": "3 / 457 m",
+    "persisted": 1,
+    "sound": "Sound off",
+    "errors": [],
+    "failed": [],
+    "orbit_mae": 0.2803
+  },
+  "after-desktop": {
+    "status": "3D \u00b7 Blueback PBR 3/3",
+    "distance": "3 / 457 m",
+    "persisted": 1,
+    "sound": "Sound off",
+    "errors": [],
+    "failed": [],
+    "orbit_mae": 7.9805
+  },
+  "after-touch": {
+    "status": "3D \u00b7 Blueback PBR 3/3",
+    "distance": "3 / 457 m",
+    "persisted": 1,
+    "sound": "Sound off",
+    "errors": [],
+    "failed": [],
+    "orbit_mae": 3.5739
+  }
+}

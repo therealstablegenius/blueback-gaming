@@ -1,0 +1,10 @@
+{
+  "game": "GENINE",
+  "source_parent": "041fd23c0bc84f3313f6531ea5aa90715d20c763",
+  "assets": [
+    {"id":"hero-coupe","source":"existing Blueback public/genine/impala.js","rights":"existing original repo geometry; no manufacturer accuracy or endorsement asserted","unit":"metre","tire_radius_m":0.353,"meshes":35,"triangles":49592,"texture_dimensions":[[512,256],[384,176],[128,128]],"external_assets_added":0,"lod":"existing single authored model","collision":"existing game collision unchanged; nominal mesh/floor contact verified","paint":{"metalness":0.42,"roughness":0.155},"chrome":{"metalness":0.89,"roughness":0.16},"rubber":{"metalness":0,"roughness":0.91}},
+    {"id":"inspection-floor","source":"original primitive authored in public/genine/render.js","rights":"new local procedural geometry; no third-party asset","dimensions_m":[40,40],"triangles":2,"draws_when_visible":1,"textures":0,"albedo":"#343943","roughness":0.87,"metalness":0,"lod":"same primitive desktop/mobile","collision":"visual only; inspection does not change gameplay collision","scope":"inspection only"}
+  ],
+  "tiers":"parent desktop packed ORM, coarse pointer roughness-only road material tiers preserved",
+  "aerospace_candidate":{"package":"satellite.js","version":"7.2.0","commit":"02cd3def8cd7a29ad2342c6382bea7d2098a893c","spdx":"MIT","state":"metadata/license reviewed; no import; third-party and package integrity audit pending"}
+}

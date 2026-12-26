@@ -1,0 +1,28 @@
+✔ 9 series x 9 distinct chapters with 3 evidence items each (1.336043ms)
+✔ all 100 source routes are reachable, finite, mapped, clipped and playable; 81 unique main routes and 19 alternate roads (36.310768ms)
+✔ route credits identify OSM and Census sources and WGS84 follows the rendered lane (1.350255ms)
+✔ pause prevents movement and brake slows the run (0.367344ms)
+✔ save validation, replay and final completion (0.839505ms)
+✔ missed evidence blocks success, no choice outside actual completion (1.723957ms)
+✔ old chapter saves survive; street completion and the selected alternate persist independently (0.615367ms)
+✔ 81 distinct omens and 162 independent consequences fit the reading limits (9.276847ms)
+✔ each testimony uses an actual pickup and exactly one impossible pickup, even after a replay (10.622475ms)
+✔ only a displayed answer can be given, once, before the final choice (0.703711ms)
+✔ both testimony outcomes and both bargains persist independently on all 100 streets (59.205533ms)
+✔ saves reject malformed IDs and choices and never trust stored prose (0.819835ms)
+✔ fresh HTML exposes an exit and a warning, with the game and sound gated (1.611578ms)
+✔ entry waits for a click even on a deep link, fails closed, then permits retry (2.373827ms)
+✔ packed linear ORM uses one texture, matched tiling and no double roughness scaling (2.295118ms)
+✔ independent load ordering counts complete material sets, never just albedo (0.702799ms)
+✔ missing packed map leaves legacy fallback and never advertises a full set (0.33852ms)
+✔ coarse-pointer tier keeps wetness and skips the nearly uniform marginal channels (0.346021ms)
+✔ metric sidewalk profile meets road and grade, with mirrored 150 mm curb and 4:1 batter (2.611044ms)
+✔ both sidewalk batches follow every actual source route; all seams meet, UVs are metric, budget bounded (112.761684ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 327.244703

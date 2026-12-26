@@ -110,6 +110,10 @@ export async function createView(canvas,onStatus){
  function mesh(g,m,x,y,z,w=1,h=1,d=1,parent=root){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(w,h,d);parent.add(o);return o;}
  const box=(m,x,y,z,w,h,d,p=root)=>mesh(boxGeo,m,x,y,z,w,h,d,p);
  const impala=buildImpala(T),car=impala.car;scene.add(car);
+ // Inspection is a presentation-only space. Hide street furniture so that
+ // the orbit never clips a lamp or building, particularly on portrait screens.
+ const showroomFloor=new T.Mesh(new T.PlaneGeometry(40,40),mat(0x343943,.87,0));
+ showroomFloor.rotation.x=-Math.PI/2;showroomFloor.visible=false;scene.add(showroomFloor);
  const key=new T.DirectionalLight(0xffdec0,1.6);
  key.position.set(-5,7,2);key.target.position.set(0,0,-7);camera.add(key,key.target);scene.add(camera);
  const figure=passengerGeometry(T),shroud=new T.MeshBasicMaterial({vertexColors:true,side:T.DoubleSide,toneMapped:false});
@@ -188,7 +192,7 @@ export async function createView(canvas,onStatus){
    }
    clueMeshes.set(o.id,g);
   }
-  car.position.set(0,0,0);parkCars();
+  car.position.set(0,ROAD_Y,0);parkCars();
  }
  function size(){const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();}
  let prevWidth=0,prevHeight=0,previousStill=null;
@@ -201,9 +205,13 @@ export async function createView(canvas,onStatus){
   if(still&&previousStill===still)return;
   previousStill=still;
   impala.update(r);
-  const route=r.route,p=route.sample(r.z,-r.x),front=route.sample(Math.min(r.length,r.z+45),-r.x);car.position.set(p.x,0,p.z);car.rotation.y=p.angle-(LANES[r.lane]-r.x)*.05;
+  const route=r.route,p=route.sample(r.z,-r.x),front=route.sample(Math.min(r.length,r.z+45),-r.x);car.position.set(p.x,ROAD_Y,p.z);car.rotation.y=p.angle-(LANES[r.lane]-r.x)*.05;
   beam.position.set(p.x,.95,p.z);beam.target.position.set(front.x,0,front.z);
-  let playing=r.phase==='drive'||r.phase==='paused';
+  const inspecting=r.inspectAngle!=null;
+  root.visible=!inspecting;
+  showroomFloor.visible=inspecting;
+  if(inspecting)showroomFloor.position.set(p.x,ROAD_Y,p.z);
+  const playing=r.phase==='drive'||(r.phase==='paused'&&!inspecting);
   const dx=Math.sin(p.angle),dz=Math.cos(p.angle);
   if(playing){
     // Keep all three lanes and the contact point in view, including portrait.

@@ -1,0 +1,10 @@
+✔ all four assembled tyres meet the stage and road datum; no tire hover or penetration at rest (150.246096ms)
+✔ rolling angle matches the authored nominal tyre radius on the existing centerline distance; brake leaves the geometry intact (140.40967ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 857.319195

@@ -1,5 +1,7 @@
 // Original game geometry, metres. The front of the coupe points along local +Z.
 // Sections describe the shoulder, waist, flared wheel openings and a low roof.
+// Tire dimensions are those of the authored model, not manufacturer specifications.
+export const TIRE_RADIUS = .287 + .066;
 export function buildImpala(T) {
   const car=new T.Group();
   car.name='Genine · 1965 Impala SS';
@@ -45,12 +47,17 @@ export function buildImpala(T) {
         vec3 v=normalize(eye);
         vec3 n=normalize(viewNormal);
         if(dot(v,n)<0.0)n=-n;
-        vec3 reflected=reflect(-v,n);
+        // The procedural sky represents a fixed world, not a camera-mounted
+        // backdrop. Inverse view rotation maps view-space vectors to world space.
+        // The view matrix is rigid, so its rotation inverse is its transpose.
+        vec3 worldNormal=vec3(dot(viewMatrix[0].xyz,n),dot(viewMatrix[1].xyz,n),dot(viewMatrix[2].xyz,n));
+        vec3 reflectedView=reflect(-v,n);
+        vec3 reflected=vec3(dot(viewMatrix[0].xyz,reflectedView),dot(viewMatrix[1].xyz,reflectedView),dot(viewMatrix[2].xyz,reflectedView));
         vec2 uv=vec2(atan(reflected.z,reflected.x)*0.159155+0.5,asin(clamp(reflected.y,-1.0,1.0))*0.31831+0.5);
         vec3 env=texture2D(sky,uv,rough*4.0).rgb;
         float edge=pow(1.0-clamp(dot(v,n),0.0,1.0),4.0);
         vec3 f=mix(vec3(.046),base,metal);
-        float key=clamp(dot(n,normalize(vec3(.38,.82,.45))),0.,1.);
+        float key=clamp(dot(worldNormal,normalize(vec3(.38,.82,.45))),0.,1.);
         vec3 light=base*(.26+key*.84)*(1.-metal*.79);
         light+=power*env*mix(f,vec3(.52),edge)*(1.0-rough*.65);
         light+=pow(max(dot(reflected,normalize(vec3(-.5,.59,.66))),0.),80.)*.36*(1.-rough);
@@ -177,7 +184,7 @@ export function buildImpala(T) {
   }
   const wheels=[];
   for(const side of [-1,1])for(const z of axles){
-    const pivot=new T.Group();car.add(pivot);pivot.position.set(side*.846,.356,z);wheels.push(pivot);
+    const pivot=new T.Group();car.add(pivot);pivot.position.set(side*.846,TIRE_RADIUS,z);pivot.name="Genine wheel";wheels.push(pivot);
     const rim=(m,d,r,t)=>ring(m,d*side,0,0,r,t,1,pivot);
     const hub=(m,d,r,t)=>disk(m,d*side,0,0,r,t,1,pivot);
     hub(rubber,0,.343,.207);rim(rubber,.06,.287,.066);rim(rubber,-.06,.287,.066);
@@ -224,7 +231,7 @@ export function buildImpala(T) {
     const flare=new T.Sprite(lamp);flare.scale.set(.91,.53,1);flare.position.set(.645*s,.762,-2.804);car.add(flare);
   }
   return {car,update(run){
-    for(const w of wheels)w.rotation.x=run.z/.356;
+    for(const w of wheels)w.rotation.x=run.z/TIRE_RADIUS;
     const braking=run.braking&&run.phase==='drive';
     lamp.opacity=braking?.93:.45;wash.opacity=braking?.67:.29;hot.color.setHex(braking?0xffead1:0xff855b);
   }};

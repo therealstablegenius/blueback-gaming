@@ -1,0 +1,11 @@
+✔ each road starts in an interactive performance and enters a moving car without another click (16.357132ms)
+✔ pause preserves motion and line, skip advances once, brake cannot stay down (1.140089ms)
+✔ a slow frame cannot skip the first syllable of a recorded line (0.267312ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 141.437169

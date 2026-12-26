@@ -1,0 +1,49 @@
+✖ all four assembled tyres meet the stage and road datum; no tire hover or penetration at rest (126.483499ms)
+✖ rolling angle matches the authored nominal tyre radius on the existing centerline distance; brake leaves the geometry intact (162.936912ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 503.843133
+
+✖ failing tests:
+
+test at tests/genine/impala-contact.test.mjs:19:1
+✖ all four assembled tyres meet the stage and road datum; no tire hover or penetration at rest (126.483499ms)
+  AssertionError [ERR_ASSERTION]: tire gap 0.0030000147819518874
+      at TestContext.<anonymous> (file:///workspace/scratch/63087b58388f/before/tests/genine/impala-contact.test.mjs:28:14)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/genine/impala-contact.test.mjs:33:1
+✖ rolling angle matches the authored nominal tyre radius on the existing centerline distance; brake leaves the geometry intact (162.936912ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(Math.abs(w.rotation.x*radius-z)<1e-4)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/63087b58388f/before/tests/genine/impala-contact.test.mjs:39:34)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
