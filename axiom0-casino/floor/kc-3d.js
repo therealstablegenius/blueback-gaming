@@ -21,6 +21,7 @@ import { connectPublicSafetyPanel } from './public-safety-manager.js';
 import { KMKC, airportScenery } from './kmkc-airport.js';
 import { SoulsView } from './kc-souls-view.js';
 import { Drive, GARAGE } from './kc-drive.js';
+import {passed,getSchoolProgress,writeSchoolProgress} from './cdl-training-core.js';
 import { ShopsView, assignShops } from './kc-shops.js';
 import { openInside, Inside } from './bb-interior.js';
 import { openDock, Dock } from './bb-fishing.js';
@@ -53,6 +54,7 @@ import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
 
 const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
+const cdlMode=params.get('cdl')==='1', cdlStore={getItem:k=>sessionStorage.getItem(k),setItem:(k,v)=>sessionStorage.setItem(k,v)}, cdlProgress=getSchoolProgress(cdlStore);let cdlReady=false,cdlDistance=0,cdlStartBusy=false;
 const touch = matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const geo = makeGeodesic(), BASE = 225; // metres above sea level at y = 0, about the Missouri River
 // Use the existing disposable capability probe before choosing the renderer's AA and tile budget.
@@ -231,7 +233,9 @@ hallNav.addEventListener('click',()=>{
 });
 
 const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
-const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars });
+const cdlBlockMatrix=new THREE.Matrix4();
+function cdlHazards(){const out=[];for(const b of tour.buses.values()){if(b.g.visible)out.push({x:b.g.position.x,z:b.g.position.z,radius:7});}if(people.mesh.visible)for(let i=0;i<people.mesh.count;i++){people.mesh.getMatrixAt(i,cdlBlockMatrix);out.push({x:cdlBlockMatrix.elements[12],z:cdlBlockMatrix.elements[14],radius:1.65});}return out;}
+const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars,training:cdlMode,hazards:cdlHazards });
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
 const ship = buildCraft(), craft = new DuctedCraft().withTrack(new KernelTrack({ mass: 1450, msl0: BASE })), look = { yaw: 0, pitch: 0 }; // flies on the aerospace kernel (kc-flight.js)
@@ -257,12 +261,13 @@ function streetNames() {
 /* ---------------- getting around ---------------- */
 const V3 = new THREE.Vector3(), keys = new Set(), touchKeys = new Map(), pressed = k => { if (keys.has(k)) return true; for (const code of touchKeys.values()) if (code === k) return true; return false; }, say = (t) => { $('say').textContent = t; };
 function setMode(m) {
+  if(cdlMode&&m==='drive'&&!cdlReady){say('Use Enter training truck after the school highway checkpoint and street geometry load.');return;}
   if (m === cam.mode && m !== 'ride') return; const from = cam.mode; cam.mode = m; if (m !== 'ride') { tour.leave(true); if (from === 'ride') cam.pitch = 0; } touchKeys.clear();
   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === m);
   if (m === 'orbit') { drive.leave(); cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
   else {
     if (from === 'orbit') { cam.px = cam.x; cam.pz = cam.z; }
-    if (m === 'drive') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 300).flatMap((t) => t.streets.filter((q) => q.cls <= 4)), cam.px, cam.pz); const x = n ? n.x - n.dz * n.street.width / 4 : cam.px, z = n ? n.z + n.dx * n.street.width / 4 : cam.pz; drive.enter(x, z, n ? Math.atan2(n.dx, n.dz) : cam.yaw + Math.PI); say(`Driving ${GARAGE[drive.pick].mine && !GARAGE[drive.pick].small ? '' : 'the '}${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); }
+    if (m === 'drive') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 300).flatMap((t) => t.streets.filter((q) => cdlMode?q.cls===3:q.cls<=4)), cam.px, cam.pz); const x = n ? n.x - n.dz * n.street.width / 4 : cam.px, z = n ? n.z + n.dx * n.street.width / 4 : cam.pz; drive.enter(x, z, n ? Math.atan2(n.dx, n.dz) : cam.yaw + Math.PI); say(`Driving ${drive.spec.mine && !drive.spec.small ? '' : 'the '}${drive.spec.name}. W/S gas and brake, A/D steer, Space hand brake.`); }
     else drive.leave();
     if (m === 'walk') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 250).flatMap((t) => t.streets.filter((s) => s.cls === 3)), cam.px, cam.pz); if (n) { cam.px = n.x; cam.pz = n.z; if (from === 'orbit') cam.yaw = Math.atan2(-n.dx, -n.dz); } cam.pitch = 0; cam.vy = 0; cam.py = (ground(cam.px, cam.pz) ?? cam.y) + 1.75; }
     else if (m === 'fly') { cam.pitch = -0.3; board(cam.px, cam.pz, cam.yaw + Math.PI, from === 'walk' ? 30 : 110); }
@@ -296,7 +301,7 @@ $('time').addEventListener('click', () => setTime(time + 1));
 $('dash-btn').addEventListener('click', () => dash.toggle());
 // The 3rd District tab, the music player, Dash and People share the same corner: opening one closes the others.
 $('third-btn').addEventListener('click', () => { third.show(); if (third.open) { dash.toggle(false); souls.toggle(false); player.show(false); } });
-$('tour-btn').addEventListener('click', () => tour.show()); tour.onShow = (on) => { $('tour-btn').setAttribute('aria-pressed', on); if (on) { dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); $('card').hidden = true; } }; tour.onCount = (n) => { $('tour-btn').textContent = n > 1 ? `History Tour \u00b7 ${n} here` : 'History Tour'; }; tour.duck = (on) => { if (player.on) player.cmd('setVolume', [on ? Math.round(player.volume * 0.25) : player.volume]); }; tour.onCar = () => { $('garage').textContent = GARAGE[drive.pick].name; };
+$('tour-btn').addEventListener('click', () => tour.show()); tour.onShow = (on) => { $('tour-btn').setAttribute('aria-pressed', on); if (on) { dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); $('card').hidden = true; } }; tour.onCount = (n) => { $('tour-btn').textContent = n > 1 ? `History Tour \u00b7 ${n} here` : 'History Tour'; }; tour.duck = (on) => { if (player.on) player.cmd('setVolume', [on ? Math.round(player.volume * 0.25) : player.volume]); }; tour.onCar = () => { $('garage').textContent = drive.spec.name; };
 $('third-btn').addEventListener('click', () => { if (third.open) tour.show(false); }); $('music-btn').addEventListener('click', () => { if (!$('player').hidden) tour.show(false); });
 $('music-btn').addEventListener('click', () => { player.show(); if (!$('player').hidden) { dash.toggle(false); souls.toggle(false); third.show(false); } });
 player.onShow = (on) => $('music-btn').setAttribute('aria-pressed', on); player.onState = (p) => { $('music-btn').textContent = p.on ? '\u266a Music' : 'Music'; }; third.onShow = (on) => $('third-btn').setAttribute('aria-pressed', on);
@@ -336,8 +341,8 @@ $('kmkc-demo-btn').addEventListener('click',()=>{if(airportTraffic.enabled){setA
 // Public FlightAware page stays on the provider's site, not embedded, proxied or scraped.
 // Desktop browsers may open a separate window for side-by-side viewing; mobile may open a tab.
 $('kmkc-flightaware-btn').addEventListener('click',()=>{window.open('https://www.flightaware.com/live/airport/KMKC','_blank','noopener,noreferrer,width=950,height=760');});
-$('garage').addEventListener('click', () => { drive.choose(drive.pick + 1); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); else say(`Driving ${GARAGE[drive.pick].mine && !GARAGE[drive.pick].small ? '' : 'the '}${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); });
-$('bike-btn').addEventListener('click', () => { const bikes = GARAGE.map((c, i) => (c.bike ? i : -1)).filter((i) => i >= 0), on = cam.mode === 'drive' ? bikes.indexOf(drive.pick) : -1; drive.choose(bikes[(on + 1) % bikes.length]); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); else say(`Riding the ${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); });
+$('garage').addEventListener('click', () => { drive.choose(drive.pick + 1); $('garage').textContent = drive.spec.name; if (cam.mode !== 'drive') setMode('drive'); else say(`Driving ${drive.spec.mine && !drive.spec.small ? '' : 'the '}${drive.spec.name}. W/S gas and brake, A/D steer, Space hand brake.`); });
+$('bike-btn').addEventListener('click', () => { const bikes = GARAGE.map((c, i) => (c.bike ? i : -1)).filter((i) => i >= 0), on = cam.mode === 'drive' ? bikes.indexOf(drive.pick) : -1; drive.choose(bikes[(on + 1) % bikes.length]); $('garage').textContent = drive.spec.name; if (cam.mode !== 'drive') setMode('drive'); else say(`Riding the ${drive.spec.name}. W/S gas and brake, A/D steer, Space hand brake.`); });
 $('souls-btn').addEventListener('click', () => { souls.toggle(); if (souls.open) dash.toggle(false); });
 $('dash-btn').addEventListener('click', () => { if (dash.open) souls.toggle(false); });
 const cam2 = cameraPanel({ target: () => (souls.sel !== null ? { id: souls.sel, name: soul(souls.sel).name } : null),
@@ -499,9 +504,10 @@ function frame(now) {
     camera.lookAt(cam.x, cam.y + 4, cam.z);
   } else {
     if (cam.mode === 'drive') {
-      const d = drive.update(dt, { ahead: f, turn: -s, brake: pressed('Space') }); cam.px = d.x; cam.pz = d.z;
+      const beforeX=drive.state.x,beforeZ=drive.state.z;const d = drive.update(dt, { ahead: f, turn: -s, brake: pressed('Space') }); cam.px = d.x; cam.pz = d.z;
+      if(cdlMode&&cdlReady){cdlDistance+=Math.hypot(d.x-beforeX,d.z-beforeZ);if(drive.wasBlocked)say('Training stop: obstacle or nearby road user. Check your surroundings before moving.');}
       const t = tileAt(...Object.values(geo.toLatLon(d.x, d.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { d.v = 0; say('That is the edge of the Kansas City map.'); }
-      const yaw = d.yaw + Math.PI + look.yaw, g = ground(d.x, d.z) ?? cam.py, want = V3.set(d.x + Math.sin(yaw) * 9, g + 3.6, d.z + Math.cos(yaw) * 9), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.5);
+      const yaw = d.yaw + Math.PI + look.yaw, g = ground(d.x, d.z) ?? cam.py, want = V3.set(d.x + Math.sin(yaw) * (cdlMode?22:9), g + (cdlMode?8:3.6), d.z + Math.cos(yaw) * (cdlMode?22:9)), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.5);
       camera.position.lerp(want, Math.min(1, dt * 6)); camera.lookAt(d.x, g + 1.4, d.z); cam.x = d.x; cam.z = d.z; cam.yaw = yaw; cam.py = g + 1.75;
     }
     else if (cam.mode === 'ride') { ridden = tour.ride(dt, { ahead: f, turn: -s, up: pressed('Space'), brake: pressed('KeyC') }); }
@@ -546,6 +552,7 @@ function frame(now) {
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
   if (now - hud > 220) { hud = now;
+    if(cdlMode){const v=cam.mode==='drive'?Math.abs(drive.state.v):0;$('cdl-city-metrics').textContent=cam.mode==='drive'?Math.round(v*2.237)+' mph · '+Math.floor(cdlDistance)+' m · contact warnings '+drive.trainingHits+' · nearby tour buses '+tour.buses.size:'School route practice';$('cdl-city-complete').disabled=!(cdlReady&&cam.mode==='drive'&&cdlDistance>=60&&v<.2&&drive.trainingHits===0);}
     workZones.update({ x, z, hide:real.active || cam.mode === 'fly' });
     furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
     if (real.active) { real.mark(); googleLine.lastElementChild.textContent = real.words(); googleLine.style.bottom = innerHeight - $('tools').getBoundingClientRect().top + 8 + 'px'; } // clear of the buttons, on any screen
@@ -567,6 +574,17 @@ function aeroHud(off) {
 }
 window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
-if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
+if(cdlMode){go(DISTRICTS[0].lat,DISTRICTS[0].lon,'18th & Vine · school gateway');}else if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
+if(cdlMode){
+  $('cdl-city-panel').hidden=false;$('cdl-city-metrics').hidden=false;$('garage').textContent=drive.spec.name;$('garage').disabled=true;$('bike-btn').disabled=true;
+  const eligible=passed(cdlProgress.answers)&&cdlProgress.highway===true;
+  $('cdl-city-start').disabled=!eligible;$('cdl-city-status').textContent=eligible?'Drive 60 simulated metres without contact warnings; come to a safe stop. Tour buses and pedestrians follow the existing world systems.':'Complete the pre-trip and I-70 training checkpoint first.';
+  $('cdl-city-start').onclick=async()=>{if(!eligible||cdlStartBusy)return;cdlStartBusy=true;const btn=$('cdl-city-start');btn.disabled=true;try{clearInput();if(cam.mode!=='orbit')setMode('orbit');cdlReady=false;cdlDistance=0;drive.trainingHits=0;drive.wasBlocked=false;const d=DISTRICTS[0];await go(d.lat,d.lon,'18th & Vine · training gateway');let road=null;
+    for(let i=0;i<50;i++){road=nearestOnStreets(city.near(cam.x,cam.z,120).flatMap(t=>t.streets.filter(s=>s.cls===3)),cam.x,cam.z);if(road&&road.d<90&&ground(road.x,road.z)!==null)break;road=null;await new Promise(r=>setTimeout(r,200));}
+    if(road){cdlReady=true;setMode('drive');$('cdl-city-status').textContent='Training truck ready. Keep distance from traffic, the tour bus and pedestrians. Stop before entering uncertain areas.';$('view').focus({preventScroll:true});}else $('cdl-city-status').textContent='Street or terrain data unavailable. Training truck withheld; try again.';
+    }catch(e){cdlReady=false;$('cdl-city-status').textContent='Training world did not load; try again.';}finally{btn.textContent='Restart city exercise';btn.disabled=false;cdlStartBusy=false;}
+  };
+  $('cdl-city-complete').onclick=()=>{if(!cdlReady||cam.mode!=='drive'||cdlDistance<60||Math.abs(drive.state.v)>=.2||drive.trainingHits!==0)return;cdlProgress.city=true;if(writeSchoolProgress(cdlStore,cdlProgress)){$('cdl-city-status').textContent='City orientation practice completed. No official credit.';location.assign('/casino-floor/cdl-school.html');}else $('cdl-city-status').textContent='Tab storage blocked; completion could not be saved.';};
+}
 requestAnimationFrame(frame);
