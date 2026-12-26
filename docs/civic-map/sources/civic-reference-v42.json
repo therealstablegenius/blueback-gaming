@@ -1,0 +1,78 @@
+{
+  "version": 42,
+  "date": "2026-12-26",
+  "references": [
+    {
+      "group": "Federal",
+      "name": "FTA National Transit Database",
+      "description": "Historical US transit agency data and planning products; not a live timetable",
+      "url": "https://www.transit.dot.gov/ntd/ntd-data",
+      "finalURL": "https://www.transit.dot.gov/ntd/ntd-data",
+      "publisher": "Federal Transit Administration",
+      "coverage": "United States; publisher dataset geography varies",
+      "response": 200,
+      "sha256AtReview": "5d19836b467fab50f5d25ab027ad342b71396dc186b3f94883b59061009ee243",
+      "termsURL": "https://www.transit.dot.gov/fta-web-policies/web-policies/terms-use",
+      "termsResponse": 200,
+      "termsSHA256": "541fa0453c3a7d2a09b6d70aa7adce07e0dfa76aadaec3d10a2282db6d08c674",
+      "termsScope": "Outbound link only; no copied data, service availability, endorsement or blanket redistribution rights inferred",
+      "datasetId": "NTD data products",
+      "sourceDate": "Publisher page checked 2026-12-26; no geometry vintage asserted",
+      "crs": "Not applicable to static link",
+      "reviewDate": "2026-12-26",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "group": "Federal",
+      "name": "HUD Open Data Portal",
+      "description": "Federal housing and community development data directory; check provider terms and eligibility",
+      "url": "https://data.hud.gov/",
+      "finalURL": "https://data.hud.gov/",
+      "publisher": "U.S. Department of Housing and Urban Development",
+      "coverage": "United States; publisher dataset geography varies",
+      "response": 200,
+      "sha256AtReview": "58b0b2a20f04fea7d64a7d72fb0ee6670e21f557c9bebab327a3c3c4d303eb79",
+      "termsURL": "https://www.hud.gov/aboutus/privacy-policy",
+      "termsResponse": 200,
+      "termsSHA256": "0e5ea4b40878b5bfbb7a6f187c464446e671ec4512d95fb9fbba42c736f12c59",
+      "termsScope": "Outbound link only; no copied data, service availability, endorsement or blanket redistribution rights inferred",
+      "datasetId": "HUD open data directory",
+      "sourceDate": "Publisher page checked 2026-12-26; no geometry vintage asserted",
+      "crs": "Not applicable to static link",
+      "reviewDate": "2026-12-26",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "group": "Federal",
+      "name": "Census geography glossary",
+      "description": "Definitions of Census geographic areas; statistical units are not necessarily legal jurisdictions",
+      "url": "https://www.census.gov/programs-surveys/geography/about/glossary.html",
+      "finalURL": "https://www.census.gov/programs-surveys/geography/about/glossary.html",
+      "publisher": "U.S. Census Bureau",
+      "coverage": "United States; publisher dataset geography varies",
+      "response": 200,
+      "sha256AtReview": "4a92ca09f49fedbfc1f6593abf1cbf5553fea76daeea12e5c9a7242be45d346f",
+      "termsURL": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "termsResponse": 200,
+      "termsSHA256": "630045db42cb37e3595ae22f0240cf56b0825bd21597c2cd81ab1e0e9185509f",
+      "termsScope": "Outbound link only; no copied data, service availability, endorsement or blanket redistribution rights inferred",
+      "datasetId": "Reference documentation, no dataset ID",
+      "sourceDate": "Publisher page checked 2026-12-26; no geometry vintage asserted",
+      "crs": "Not applicable to static link",
+      "reviewDate": "2026-12-26",
+      "integration": "static-link",
+      "importedRecords": 0
+    }
+  ],
+  "candidateTotals": {
+    "staticLinks": 231,
+    "tourStops": 44
+  },
+  "nationalCoverage": {
+    "newRuntimeMaps": 0,
+    "importedRecords": 0
+  },
+  "limitations": "Three verified federal links only. Four KCMO candidates held because current direct publisher/policy verification failed; no new stops, road routes, current services or records. County subdivision polygons are separate offline thematic references."
+}

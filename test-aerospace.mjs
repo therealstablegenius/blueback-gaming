@@ -203,3 +203,76 @@ test('nonfinite shear components become zero and sea-level contact excludes shea
   assert.deepEqual(withShear.state, atFloor.state);
   assert.deepEqual(withShear.telemetry, atFloor.telemetry);
 });
+
+test('tick-locked vertical gust contributes to forecast-free simulated airspeed with mean wind and altitude shear', () => {
+  const flight = windScenario();
+  const amp = 8, omega = Math.PI / 60, shear = [0.006, 0.002, -0.004];
+  flight.setWindShear(...shear);
+  flight.setGust(amp, omega);
+  for (let tick = 0; tick < 121; tick++) {
+    assert.equal(flight.tickCount, BigInt(tick));
+    flight.step();
+    if (tick % 30 !== 0) continue;
+    const [, altitude, , vx, vy, vz] = flight.state;
+    const gust = amp * Math.sin(tick * omega);
+    const speed = Math.hypot(vx - (5 + shear[0] * altitude),
+      vy - (-1 + shear[1] * altitude + gust), vz - (4 + shear[2] * altitude));
+    const [, , density, soundSpeed] = flight.atmo.sampleAtmosphere(altitude);
+    assert.ok(Math.abs(flight.telemetry[1] - speed) < 1e-9, 'airspeed at tick ' + tick);
+    assert.ok(Math.abs(flight.telemetry[2] - speed / soundSpeed) < 1e-12, 'Mach at tick ' + tick);
+    assert.ok(Math.abs(flight.telemetry[3] - 0.5 * density * speed ** 2) < 1e-8, 'dynamic pressure at tick ' + tick);
+  }
+});
+
+test('a vertical gust changes the simulated flight trajectory and repeats at fixed tick checkpoints', () => {
+  const run = (amp) => {
+    const flight = windScenario();
+    flight.setWindShear(0.006, 0.002, -0.004);
+    flight.setGust(amp, Math.PI / 60);
+    const checkpoints = [];
+    for (let i = 1; i <= 1200; i++) {
+      flight.step();
+      if (i % 120 === 0) checkpoints.push([flight.tickCount, [...flight.state], [...flight.fixedState], [...flight.telemetry]]);
+    }
+    return checkpoints;
+  };
+  const gust = run(8);
+  assert.deepEqual(gust, run(8));
+  assert.notDeepEqual(gust, run(0));
+  assert.ok(Math.abs(gust[0][1][4] - run(0)[0][1][4]) > 1e-5, 'vertical motion responds to gust');
+});
+
+test('zero or invalid gust settings are inert and extreme settings are flagged', () => {
+  const reference = windScenario();
+  const variants = [windScenario(), windScenario(), windScenario(), windScenario()];
+  variants[0].setGust(0, 0.1);
+  variants[1].setGust(8, 0);
+  variants[2].setGust(NaN, Infinity);
+  variants[3].setGust(8, -Infinity);
+  for (let i = 0; i < 120; i++) {
+    reference.step();
+    for (const f of variants) {
+      f.step();
+      assert.deepEqual(f.state, reference.state);
+      assert.deepEqual(f.fixedState, reference.fixedState);
+      assert.deepEqual(f.telemetry, reference.telemetry);
+    }
+  }
+  const extreme = windScenario();
+  extreme.setGust(31, 1.01);
+  assert.ok(extreme.validate().includes('gust amplitude extreme'));
+  assert.ok(extreme.validate().includes('gust frequency extreme'));
+});
+
+test('simulated gust stays isolated per aircraft and never defeats the kernel floor clamp', () => {
+  const plain = windScenario(-1), windy = windScenario(-1), control = windScenario(-1);
+  windy.setGust(8, Math.PI / 60);
+  for (let i = 0; i < 240; i++) {
+    plain.step();
+    windy.step();
+    control.step();
+    assert.ok(windy.state[1] >= 0 && windy.state.every(Number.isFinite));
+    assert.deepEqual(plain.state, control.state);
+    assert.deepEqual(plain.telemetry, control.telemetry);
+  }
+});

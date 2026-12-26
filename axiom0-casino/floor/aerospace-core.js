@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.6) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.7) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -8,7 +8,7 @@
  *  - Hybrid Precision: Q32.32 BigInt fixed-point authoritative network/ledger
  *    state + Float64Array double-precision RK4 6-DOF solver
  *  - Geodesy: WGS-84 Ellipsoid -> ECEF -> Local Tangent Plane (ENU)
- *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind + altitude wind shear + lift + explicit densityRatio
+ *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind + altitude wind shear + vertical gust + lift + explicit densityRatio
  *  - Guidance, Navigation & Control (GNC): Closed-loop Attitude & Waypoint PID
  *  - Accurate local ENU Earth-rate Coriolis + altitude-dependent gravity (zero-alloc)
  *  - Residual fractional carry on fixed-point latch for long-run determinism
@@ -16,6 +16,8 @@
  *          default path preserves prior lockstep/replay behavior & edge cases
  *  - v4.6: Zero-GC deterministic altitude wind shear (linear in height) + single atmosphere sample in hot path;
  *          shear defaults to zero for bit-compatible lockstep; higher fidelity for long-range / stratified flights
+ *  - v4.7: Zero-GC deterministic vertical gust (sinusoidal, tick-locked) for stratified turbulence fidelity;
+ *          gust amplitude/frequency default 0 preserves bit-compatible lockstep & edge cases
  * ============================================================================
  */
 
@@ -258,7 +260,8 @@ export class AerospaceGNC {
  * Primary 6-DOF RK4 Rigid-Body Physics & Telemetry Core
  * v4.5: Explicit zero-alloc ISA densityRatio for altitude-scaled qBar (higher fidelity aero).
  * v4.6: Zero-GC deterministic altitude wind shear + single atmosphere sample (higher long-range fidelity).
- * Prior Cl0=0 & wind=0 & shear=0 paths remain bit-compatible for lockstep.
+ * v4.7: Zero-GC deterministic vertical gust (tick-locked sinusoid) for turbulence fidelity.
+ * Prior Cl0=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -289,6 +292,9 @@ export class HyperAerospaceCore {
     this.wind = new Float64Array(3); // [east, up, north]
     // Deterministic altitude wind shear (dWind/dAlt in 1/s); zero-alloc, default 0 preserves lockstep
     this.windShear = new Float64Array(3);
+    // Deterministic vertical gust amplitude (m/s) and angular frequency (rad/tick); defaults 0 for lockstep
+    this.gustAmp = 0.0;
+    this.gustOmega = 0.0;
 
     // Vehicle physical parameters
     this.mass = 2400.0;
@@ -327,6 +333,12 @@ export class HyperAerospaceCore {
     this.windShear[2] = Number.isFinite(sz) ? sz : 0.0;
   }
 
+  /** Zero-alloc set of deterministic vertical gust (amp m/s, omega rad per tick). Default zero. Call outside hot path. */
+  setGust(amp, omega) {
+    this.gustAmp = Number.isFinite(amp) ? amp : 0.0;
+    this.gustOmega = Number.isFinite(omega) ? omega : 0.0;
+  }
+
   /** Zero-alloc set of reference lift coefficient. Default 0. */
   setCl0(cl) {
     this.cl0 = Number.isFinite(cl) ? cl : 0.0;
@@ -336,9 +348,9 @@ export class HyperAerospaceCore {
     const invM = 1.0 / this.mass;
     const vx = s[3], vy = s[4], vz = s[5];
     const alt = Math.max(0.0, s[1]);
-    // Effective wind = mean + shear * altitude (zero-alloc, deterministic stratified wind)
+    // Effective wind = mean + shear * altitude + vertical gust (zero-alloc, deterministic stratified + turbulence)
     const wx = this.wind[0] + this.windShear[0] * alt;
-    const wy = this.wind[1] + this.windShear[1] * alt;
+    const wy = this.wind[1] + this.windShear[1] * alt + this.gustAmp * Math.sin(Number(this.tickCount) * this.gustOmega);
     const wz = this.wind[2] + this.windShear[2] * alt;
     // Relative air velocity (ground vel - effective wind) for aero; zero-alloc
     const vrx = vx - wx;
@@ -472,7 +484,7 @@ export class HyperAerospaceCore {
     // Update live flight telemetry (airspeed quantities relative to effective wind)
     const alt = Math.max(0.0, this.state[1]);
     const wx = this.wind[0] + this.windShear[0] * alt;
-    const wy = this.wind[1] + this.windShear[1] * alt;
+    const wy = this.wind[1] + this.windShear[1] * alt + this.gustAmp * Math.sin(Number(this.tickCount) * this.gustOmega);
     const wz = this.wind[2] + this.windShear[2] * alt;
     const vrx = this.state[3] - wx;
     const vry = this.state[4] - wy;
@@ -503,6 +515,8 @@ export class HyperAerospaceCore {
     if (windSpd > 200) issues.push('wind extreme');
     const shearMag = Math.hypot(this.windShear[0], this.windShear[1], this.windShear[2]);
     if (shearMag > 0.05) issues.push('wind shear extreme');
+    if (Math.abs(this.gustAmp) > 30.0) issues.push('gust amplitude extreme');
+    if (Math.abs(this.gustOmega) > 1.0) issues.push('gust frequency extreme');
     if (Math.abs(this.cl0) > 5.0) issues.push('Cl0 extreme');
     // Coriolis edge check (should be small)
     const corMag = Math.hypot(this.omegaEarth[0], this.omegaEarth[1], this.omegaEarth[2]);
