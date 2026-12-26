@@ -19,6 +19,12 @@ def coverage_bands(db, dataset_id, bands=(300,600,900)):
 def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traffic_factor=1.0, diverted=()):
     """Deterministic hourly batch accounting. Capacity means hypothetical calls/hour, not crew dispatch."""
     wave_tag=_dataset(db,waves_id,"CALL_WAVES")
+    if wave_tag=="HISTORICAL":
+        # Fail closed for legacy rows or revoked reviews. Reapply the additive
+        # schema migration before using historical replay.
+        review=db.execute("SELECT 1 FROM ems_reviewed_wave_sources WHERE dataset_id=?", (waves_id,)).fetchone()
+        if not review:
+            raise ValueError("historical EMS source review required")
     route_tag=_dataset(db,routes_id,"CELL_ROUTES")
     if not isfinite(traffic_factor) or not 1<=traffic_factor<=5:
         raise ValueError("invalid traffic scenario")
@@ -49,3 +55,4 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
             served=count-remaining
             result.append({**base,"status":"MODELED" if pairs else "NO_ROUTE","demand":count,"modeled_served":served,"modeled_unserved":remaining,"mean_route_sec_est":round(total/served) if served else None})
     return result
+
