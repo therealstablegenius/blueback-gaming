@@ -40,6 +40,22 @@ test('pins: a correction survives the next drop and is logged; bad ones are refu
   for (const bad of [['S-6', '51.5', '-0.1', '--by', 'H'], ['nope', '39.09', '-94.56', '--by', 'H'], ['S-6', '39.09', '-94.56']]) assert.notEqual(pin(...bad).status, 0); assert.equal(pin('S-6', '--remove', '--by', 'Howard').status, 0); assert.ok(again().approx);
   assert.equal(py(`import sqlite3; print([r for r in sqlite3.connect(${JSON.stringify(at('p.db'))}).execute('select actor, action from audit_log')])`).trim(), "[('Howard', 'CREATE_PIN'), ('Howard', 'DELETE_PIN')]");
 });
+const pillow = spawnSync('python3', ['-c', 'import PIL']).status === 0;
+test('photos: front first, camera data gone, only with permission, served from this site by fingerprint', {skip: !pillow && 'needs Pillow'}, async () => {
+  py(`m.build(${JSON.stringify(at('ph.zip'))}, photos=True); m.build(${JSON.stringify(at('ph0.zip'))}, photos=True, photos_ok=False); m.build(${JSON.stringify(at('ph1.zip'))}, rows=m.R[:1])`);
+  const run = (z) => { const r = ingest(at(z), at('ph.db'), at('ph.geojson'), '--feed', at('ph.json')); assert.equal(r.status, 0, r.stderr); return [r.stdout, H.readFeed(JSON.parse(readFileSync(at('ph.json'), 'utf8')))]; };
+  const [log, f] = run('ph.zip'), a = f.homes.find((h) => h.id === 'S-1'), c = f.homes.find((h) => h.id === 'S-3'); assert.equal(a.photos.length, 3); assert.equal(c.photos.length, 0, 'a broken file is skipped'); assert.match(log, /photos\/gone: no such listing/);
+  const up = JSON.parse(readFileSync(at('ph-photos-001.json'), 'utf8')); assert.equal(up.length, 4); assert.equal(up[0].key.length, 30); assert.ok(up.every((q) => q.base64 && q.expiration_ttl === 2592000));
+  const store = {get: async (k, t) => { const q = up.find((v) => v.key === k); return q && t === 'arrayBuffer' ? Buffer.from(q.value, 'base64') : null; }}, get = (n) => homesFeed(new Request('https://x.test/api/homes/photo/' + n), store);
+  const one = await get(a.photos[0] + '.webp'), bytes = Buffer.from(await one.arrayBuffer()); assert.equal(one.headers.get('Content-Type'), 'image/webp'); assert.equal(bytes.toString('latin1', 8, 12), 'WEBP'); assert.ok(!bytes.includes('SECRET-CAMERA')); assert.ok(bytes.length < 200000);
+  for (const bad of ['feed', '../feed', 'f'.repeat(24) + '.webp', a.photos[0]]) assert.equal((await get(bad)).status, 404, bad);
+  const [held, g] = run('ph0.zip'); assert.match(held, /Photos held back/); assert.ok(g.homes.every((h) => !h.photos.length)); run('ph1.zip'); assert.equal(py(`import sqlite3; print(sqlite3.connect(${JSON.stringify(at('ph.db'))}).execute("select count(distinct listing_key) from photos").fetchone()[0])`).trim(), '1', 'a home taken down loses its photos');
+});
+test('photos on the house: the street wall is chosen, the picture keeps its proportions', async () => {
+  writeFileSync(join(dir, 'ph.mjs'), readFileSync('axiom0-casino/floor/homes-photos.js', 'utf8').replace(/^import \* as THREE.*$/m, '').replace('./homes-core.js', './core.mjs')); const P = await import(pathToFileURL(join(dir, 'ph.mjs')).href);
+  const house = [[0, 0], [10, 0], [10, 14], [0, 14]].map(([x, z]) => ({x, z})); for (const pts of [house, [...house].reverse()]) { const w = P.frontWall(pts, {x: 5, z: -12}); assert.deepEqual([w.x, w.z, Math.round(w.nz), w.len], [5, 0, -1, 10]); }
+  for (const [wall, tall, asp] of [[10, 6, 1.5], [6, 9, 0.75], [40, 5, 1.78]]) { const f = P.fitPhoto(wall, tall, asp); assert.ok(Math.abs(f.w / f.h - asp) < 1e-9); assert.ok(f.h <= Math.max(2.6, tall * 1.3) + 1e-9); } assert.equal(P.nearness(100), 0); assert.equal(P.nearness(10), 1);
+});
 test('list: house by house down the block, search, price and beds', () => {
   assert.deepEqual(H.list(feed.homes).map((h) => h.id), ['S-3', 'S-1', 'S-2', 'S-6']); assert.deepEqual(H.list(feed.homes, {q: 'prospect 64128'}).length, 2); assert.deepEqual(H.list(feed.homes, {max: 200000}).map((h) => h.id), ['S-1', 'S-2']); assert.equal(H.list(feed.homes, {beds: 4}).length, 1);
   assert.deepEqual(H.list(feed.homes, {sort: 'low'}).map((h) => h.id), ['S-2', 'S-1', 'S-3', 'S-6'], 'no price goes last'); assert.equal(H.list(feed.homes, {sort: 'near', from: {lat: 39.0912, lon: -94.5634}})[0].id, 'S-6'); assert.equal(H.short(1250000), '$1.25M'); assert.equal(H.short(185000), '$185K');

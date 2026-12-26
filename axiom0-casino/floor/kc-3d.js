@@ -26,6 +26,7 @@ import { buildCraft, DuctedCraft } from './aero-vehicles.js';
 import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
 import { CitySigns } from './kc-signs.js';
 import { HomeSigns } from './homes-signs.js';
+import { HomePhotos } from './homes-photos.js';
 import { homesList, homeSheet, sheet } from './homes-list.js';
 import { money, place } from './homes-core.js';
 import { DistrictPanel } from './kc-third.js';
@@ -153,9 +154,12 @@ const souls = new SoulsView(scene, city, { ground: (x, z) => ground(x, z), say: 
 const signs = new CitySigns(scene, city, { ground: (x, z) => ground(x, z), camera, low: LOW });
 // Homes for sale (tools/homes): a yard sign out front, a price tag from above, and the whole list by address.
 const homes = new HomeSigns(scene, { geo, ground: (x, z) => ground(x, z), max: LOW ? 8 : 16, when: new Promise((ok) => { const up = () => (city.live.size ? ok() : setTimeout(up, 400)); up(); }), road: (x, z) => { const n = nearestOnStreets(city.near(x, z, 90).flatMap((t) => t.streets.filter((s) => s.cls <= 3)), x, z); return n && { x: n.x, z: n.z, d: n.d, width: n.street.width }; } });
-let homesPanel = null;
+const homeBuilding = (h) => { const all = city.near(h.x, h.z, 40).flatMap((t) => t.buildings), on = all.find((b) => holds(b.pts, h.x, h.z)); if (on) return on; let best = null, bd = 9; for (const b of all) { const c = centre(b), d = Math.hypot(c.x - h.x, c.z - h.z); if (d < bd) { bd = d; best = b; } } return best; };
+// The front photo of a home for sale settles on its real house as you come up to it.
+const homePhotos = new HomePhotos(scene, { signs: homes, camera, building: homeBuilding, road: homes.road, ground: (x, z) => ground(x, z), night, calm: still, max: LOW ? 2 : 4, offset: (b) => (b.kind === 1 ? 2 : 0.35) });
+let homesPanel = null, homeView = null; // homeView: turn to the front of this house once its photo is placed
 function showHomes(on = $('homes-panel').hidden) { $('homes-panel').hidden = !on; $('homes-btn').setAttribute('aria-pressed', on); if (on) { dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); tour.show(false); $('card').hidden = true; homesPanel?.refresh(); } }
-function goHome(h) { if (cam.mode === 'ride' || cam.mode === 'drive') setMode('orbit'); if (innerWidth <= 720) showHomes(false); if (cam.mode === 'orbit') { cam.dist = 150; cam.pitch = 0.7; } go(h.lat, h.lon, h.address + ' \u00b7 ' + money(h.price)); }
+function goHome(h) { if (cam.mode === 'ride' || cam.mode === 'drive') setMode('orbit'); if (innerWidth <= 720) showHomes(false); if (cam.mode === 'orbit') { cam.dist = 150; cam.pitch = 0.7; } homePhotos.show(h); homeView = h.photos.length ? h : null; go(h.lat, h.lon, h.address + ' \u00b7 ' + money(h.price)); }
 homes.ready.then((feed) => {
   if (!feed.homes.length) return; $('homes-btn').hidden = false; const top = document.createElement('div'), title = document.createElement('h2'), shut = document.createElement('button'), body = document.createElement('div');
   top.className = 'homes-top'; title.textContent = 'Homes for sale'; shut.type = 'button'; shut.textContent = 'Close'; shut.addEventListener('click', () => showHomes(false)); top.append(title, shut); $('homes-panel').append(top, body);
@@ -362,7 +366,7 @@ function pick(px, py) {
     if (y !== null) building.push(['Ground elevation', Math.round((y + BASE) * 3.281).toLocaleString() + ' ft']); if ([n, e, w, u].every((v) => v !== null)) { const k = Math.round(Math.hypot(e - w, u - n) / 40 * 100); building.push(['Ground slope', (k < 1 ? 'Level' : 'About ' + k + '%')]); }
   }
   const sale = homes.near(c.x, c.z, 60).filter((h) => (b && holds(b.pts, h.x, h.z)) || Math.hypot(h.x - c.x, h.z - c.z) < 9); // apartments can have several
-  $('card-sale').replaceChildren(...sale.slice(0, 6).flatMap((h) => { const p = document.createElement('p'); p.className = 'sheet-tag'; p.textContent = 'For sale'; const n = document.createElement('p'); n.className = 'sheet-place'; n.textContent = [h.address, place(h)].filter(Boolean).join(', '); return [p, n, homeSheet(h)]; }), sheet({ lines: building })); if (sale.length) $('homes-panel').hidden || homesPanel?.mark(sale[0].id);
+  $('card-sale').replaceChildren(...sale.slice(0, 6).flatMap((h) => { const p = document.createElement('p'); p.className = 'sheet-tag'; p.textContent = 'For sale'; const n = document.createElement('p'); n.className = 'sheet-place'; n.textContent = [h.address, place(h)].filter(Boolean).join(', '); return [p, n, homeSheet(h, (i) => homePhotos.show(h, i))]; }), sheet({ lines: building })); if (sale.length) { homePhotos.show(sale[0]); $('homes-panel').hidden || homesPanel?.mark(sale[0].id); }
   inBtn.hidden = !b; inBtn.onclick = () => { $('card').hidden = true; enter(b); };
   $('drop').href = '/truth-ave?at=' + g.lat.toFixed(6) + ',' + g.lon.toFixed(6); $('card').hidden = false;
 }
@@ -428,7 +432,8 @@ function frame(now) {
   const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
   airNPC.update(dt, cam.mode === 'orbit' || cam.mode === 'fly');
   dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
-  homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260);
+  homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
+  if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
   tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); worldMap.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
@@ -440,7 +445,7 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { homes, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();

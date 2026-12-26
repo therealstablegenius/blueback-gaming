@@ -1,6 +1,13 @@
 /** The list of homes for sale, address by address. The /homes page and the panel in Kansas City 3D both use it. */
 import { SORTS, list, money, place, specs, lines, noted, dated } from './homes-core.js';
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+/** The listing's own photos, one at a time. onPhoto(i): somebody asked for picture i, so the map can show it too. */
+function gallery(h, onPhoto) {
+  const box = el('figure', '', 'sheet-photos'), img = el('img'), n = h.photos.length; let i = 0; img.loading = 'lazy'; img.decoding = 'async'; img.width = 960; img.height = 640;
+  const put = () => { img.src = '/api/homes/photo/' + h.photos[i] + '.webp'; img.alt = `Listing photo ${i + 1} of ${n}, ${h.address}`; count.textContent = `${i + 1} of ${n}`; }, count = el('span'); img.addEventListener('error', () => { box.hidden = true; }); img.addEventListener('load', () => { box.hidden = false; }); box.append(img);
+  if (n > 1) { const bar = el('figcaption'), step = (text, by) => { const b = el('button', text); b.type = 'button'; b.setAttribute('aria-label', text + ' photo'); b.addEventListener('click', () => { i = (i + by + n) % n; put(); onPhoto?.(i); }); return b; }; count.setAttribute('role', 'status'); bar.append(step('Previous', -1), count, step('Next', 1)); box.append(bar); }
+  put(); return box;
+}
 /** The body of a property sheet, the same for a home in the list and a building on the map. */
 export function sheet({ price = '', specs = [], lines = [], notes = [] }) {
   const box = el('div', '', 'sheet'); if (price) box.append(el('p', price, 'sheet-price'));
@@ -9,7 +16,7 @@ export function sheet({ price = '', specs = [], lines = [], notes = [] }) {
   if (notes.length) { const d = el('details'), ul = el('ul'); d.append(el('summary', notes.length + (notes.length === 1 ? ' public record' : ' public records'))); ul.append(...notes.map((n) => el('li', noted(n)))); d.append(ul); box.append(d); }
   return box;
 }
-export const homeSheet = (h) => sheet({ price: money(h.price), specs: specs(h), lines: lines(h), notes: h.notes });
+export const homeSheet = (h, onPhoto) => { const box = sheet({ price: money(h.price), specs: specs(h), lines: lines(h), notes: h.notes }); if (h.photos.length) box.prepend(gallery(h, onPhoto)); return box; };
 const PAGE = 40;
 /** go(home): shown as "Show on the map" when the map is on this page. from(): where you are, for Nearest. */
 export function homesList(host, feed, { go = null, from = null } = {}) {

@@ -6,6 +6,7 @@ A drop is the whole market: a home missing from the newest one is taken down. Us
 --feed is refused unless manifest.json says the listings may be shown in public. See tools/homes/README.md.
 """
 import argparse
+import base64
 import csv
 import datetime
 import hashlib
@@ -145,6 +146,9 @@ def init_db(db_path: Path) -> sqlite3.Connection:
             doc_date       TEXT NOT NULL,
             ocr_confidence REAL,
             verified_bool  INTEGER NOT NULL DEFAULT 0
+        );
+        CREATE TABLE IF NOT EXISTS photos (
+            listing_key TEXT NOT NULL, position INTEGER NOT NULL, photo_id TEXT NOT NULL, PRIMARY KEY (listing_key, position)
         );
         CREATE TABLE IF NOT EXISTS pins (
             listing_key TEXT PRIMARY KEY, lat REAL NOT NULL, lng REAL NOT NULL, updated_by TEXT NOT NULL, updated_at TEXT NOT NULL
@@ -325,6 +329,7 @@ def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool =
         old = [(k,) for (k,) in conn.execute("SELECT listing_key FROM listings") if k not in keep]
         conn.executemany("DELETE FROM listings WHERE listing_key = ?", old)
         conn.executemany("DELETE FROM media_3d WHERE listing_key = ?", old)
+        conn.executemany("DELETE FROM photos WHERE listing_key = ?", old)
         gone = len(old)
     return len(valid_rows), skipped, gone
 
@@ -458,6 +463,73 @@ def public_notes(rows: List[sqlite3.Row], today: str) -> List[List[str]]:
             if r["layer"] in PUBLIC_LAYERS and r["verified_bool"] and (not r["expires"] or r["expires"] >= today)][:8]
 
 
+MAX_PHOTOS = 5
+
+
+def load_photos(conn: sqlite3.Connection, zf: zipfile.ZipFile, folder: Path) -> int:
+    """photos/<listing_key>/1.jpg, 2.jpg...: the listing's own pictures, front of the house first. Each is turned upright, shrunk, and
+    saved fresh as WebP, which leaves behind camera data such as GPS and serial numbers."""
+    found: Dict[str, List[str]] = {}
+    for name in zf.namelist():
+        m = re.match(r"^photos/([^/]+)/([^/]+)\.(jpe?g|png|webp)$", name, re.I)
+        if m:
+            found.setdefault(m[1], []).append(name)
+    if not found:
+        return 0
+    try:
+        from PIL import Image, ImageOps
+    except ImportError:
+        raise ValueError("The zip has photos. Install Pillow first: pip install pillow")
+    folder.mkdir(parents=True, exist_ok=True)
+    natural = lambda s: [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s)]
+    known, n = {k for (k,) in conn.execute("SELECT listing_key FROM listings")}, 0
+    for key, names in found.items():
+        if key not in known:
+            print(f"[skip] photos/{key}: no such listing")
+            continue
+        ids: List[str] = []
+        for name in sorted(names, key=natural):
+            if len(ids) == MAX_PHOTOS:
+                break
+            try:
+                if zf.getinfo(name).file_size > 40_000_000:
+                    raise ValueError("over 40 MB")
+                with Image.open(io.BytesIO(zf.read(name))) as raw:
+                    if raw.width * raw.height > 80_000_000:
+                        raise ValueError("over 80 megapixels")
+                    img = ImageOps.exif_transpose(raw).convert("RGB")
+                img.thumbnail((1280, 1280))
+                out = io.BytesIO()
+                img.save(out, "WEBP", quality=76)
+            except Exception as e:
+                print(f"[skip] {name}: {e}")
+                continue
+            pid = sha256_bytes(out.getvalue())[:24]
+            (folder / f"{pid}.webp").write_bytes(out.getvalue())
+            if pid not in ids:
+                ids.append(pid)
+        conn.execute("DELETE FROM photos WHERE listing_key = ?", (key,))
+        conn.executemany("INSERT INTO photos VALUES (?, ?, ?)", [(key, i, pid) for i, pid in enumerate(ids)])
+        n += len(ids)
+    return n
+
+
+def export_photos(ids: List[str], folder: Path, feed: Path) -> List[Path]:
+    """Upload files for `wrangler kv bulk put`, under its 100 MB limit each. A photo leaves the store 30 days after its last upload."""
+    for old in feed.parent.glob(feed.stem + "-photos-*.json"):
+        old.unlink()
+    files, batch, size = [], [], 0
+    for i, pid in enumerate(ids):
+        data = base64.b64encode((folder / f"{pid}.webp").read_bytes()).decode()
+        batch.append({"key": "photo:" + pid, "value": data, "base64": True, "expiration_ttl": 2592000})
+        size += len(data) + 120
+        if size > 80_000_000 or len(batch) == 5000 or i == len(ids) - 1:
+            files.append(feed.parent / f"{feed.stem}-photos-{len(files) + 1:03}.json")
+            files[-1].write_text(json.dumps(batch), encoding="utf-8")
+            batch, size = [], 0
+    return files
+
+
 def export_geojson(conn: sqlite3.Connection, out_path: Path) -> List[Dict[str, Any]]:
     query = """
         SELECT
@@ -540,14 +612,14 @@ def export_geojson(conn: sqlite3.Connection, out_path: Path) -> List[Dict[str, A
 
 # The live Kansas City map: the same edges as GRID in src/kc-tiles.ts (a test compares them).
 KC = {"south": 38.82, "north": 39.40, "west": -94.784, "east": -94.344}
-COLUMNS = ["id", "mls", "a", "zip", "p", "bd", "ba", "sf", "lat", "lon", "zn", "av", "by", "fl", "tour", "model", "n", "unit", "z4", "x"]
+COLUMNS = ["id", "mls", "a", "zip", "p", "bd", "ba", "sf", "lat", "lon", "zn", "av", "by", "fl", "tour", "model", "n", "unit", "z4", "x", "ph"]
 
 
 def slim(v: Any) -> Any:
     return "" if v is None else int(v) if isinstance(v, float) and v.is_integer() else v
 
 
-def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manifest: Dict[str, Any], out_path: Path) -> int:
+def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manifest: Dict[str, Any], out_path: Path) -> Tuple[int, List[str]]:
     """What the live Kansas City map reads: one short row a home. No owner names, no parcel numbers."""
     show = manifest.get("display") or {}
     if show.get("permitted") is not True or not str(show.get("credit") or "").strip() or not str(show.get("broker") or "").strip():
@@ -556,12 +628,16 @@ def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manife
             "the brokerage whose MLS agreement covers this site, and the credit line that MLS requires."
         )
     homes = []
+    shown: Dict[str, None] = {}
+    photos_ok = show.get("photos_permitted") is True  # photos have their own copyright, apart from the listing facts
     today = datetime.date.today().isoformat()
     areas = [(*r[:8], polygons(json.loads(r[8]))) for r in conn.execute("SELECT * FROM overlays ORDER BY layer")]
     for f in features:
         p = f["properties"]
         if not (KC["south"] <= p["lat"] < KC["north"] and KC["west"] <= p["lng"] < KC["east"]):
             continue  # off the Kansas City map: still in the database and the GeoJSON
+        pics = [pid for (pid,) in conn.execute("SELECT photo_id FROM photos WHERE listing_key = ? ORDER BY position", (p["listing_key"],))] if photos_ok else []
+        shown.update(dict.fromkeys(pics))
         open_link = bool(p["license_type"]) and not re.search(r"private|restrict|internal|no.?display", p["license_type"], re.I)
         homes.append([slim(v) for v in (
             p["listing_key"], p["mls_number"], p["address"], p["postal_code"], p["price"], p["beds"], p["baths"], p["sqft"],
@@ -569,12 +645,14 @@ def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manife
             p["tour_url"] if open_link else None, p["model_3d_url"] if open_link else None,
             ([] if approximate(p["dpv_status"], p["postal_match_confidence"]) else overlay_notes(areas, p["lat"], p["lng"]))
             + public_notes(records_for(conn, p["parcel_id"], p["address"], p["postal_code"]), today),
-            p["unit"], p["zip4"], 1 if approximate(p["dpv_status"], p["postal_match_confidence"]) else 0,
+            p["unit"], p["zip4"], 1 if approximate(p["dpv_status"], p["postal_match_confidence"]) else 0, pics,
         )])
     updated = str(manifest.get("generated_at") or "") or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     feed = {"v": 1, "updated": updated, "broker": show["broker"].strip(), "credit": show["credit"].strip(), "sample": show.get("sample") is True, "c": COLUMNS, "homes": homes}
     out_path.write_text(json.dumps(feed, separators=(",", ":"), allow_nan=False), encoding="utf-8")
-    return len(homes)
+    if not photos_ok and conn.execute("SELECT 1 FROM photos").fetchone():
+        print('[info] Photos held back: manifest.json needs "photos_permitted": true inside "display".')
+    return len(homes), list(shown)
 
 
 def main() -> None:
@@ -596,14 +674,18 @@ def main() -> None:
                 n_media = load_media_3d(conn, zf)
                 n_records = load_records(conn, zf)
                 n_overlays = load_overlays(conn, zf)
+                folder = a.db_path.parent / "photos"
+                n_photos = load_photos(conn, zf, folder)
 
         features = export_geojson(conn, a.out_geojson)
         print(
             f"[done] parcels={n_parcels}, listings={n_listings} (skipped={n_skipped}, taken down={n_gone}), "
-            f"media_3d={n_media}, records={n_records}, overlays={n_overlays} -> exported {len(features)} homes for sale to {a.out_geojson}"
+            f"media_3d={n_media}, records={n_records}, overlays={n_overlays}, photos={n_photos} -> exported {len(features)} homes for sale to {a.out_geojson}"
         )
         if a.feed:
-            print(f"[done] {export_feed(conn, features, manifest, a.feed)} homes in the map feed {a.feed}")
+            n, ids = export_feed(conn, features, manifest, a.feed)
+            files = export_photos(ids, folder, a.feed)
+            print(f"[done] {n} homes in the map feed {a.feed}" + (f", {len(ids)} photos in {', '.join(f.name for f in files)}" if files else ""))
     except (PermissionError, FileNotFoundError, ValueError) as e:
         sys.exit(f"[stop] {e}")
     finally:

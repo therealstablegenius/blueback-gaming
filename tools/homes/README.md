@@ -58,3 +58,20 @@ The map already uses USGS 3DEP for its hills, and each address shows ground elev
 ## Left out on purpose
 
 Crime and income are not accepted as layers. Shown beside homes for sale they can steer buyers by neighborhood, which is a Fair Housing Act risk for the broker whose feed this is. They belong in a civic view by district or tract, away from listings.
+
+## Listing photos (optional, in the same zip)
+
+```
+photos/<listing_key>/1.jpg    the front of the house: this one settles on the real wall in Kansas City 3D
+photos/<listing_key>/2.jpg    up to five a home, shown in the property sheet
+```
+
+`pip install pillow` first. Photos are turned upright, shrunk to 1280 px and saved fresh, which removes GPS and camera data. They go in the feed only when `display` in `manifest.json` also has `"photos_permitted": true`, because photos carry their own copyright, apart from the listing facts.
+
+The importer writes `homes-photos-001.json` and so on next to the feed. Upload those before the feed:
+
+```
+npx wrangler kv bulk put homes-photos-001.json --binding HOMES --remote --config wrangler.production.jsonc
+```
+
+A photo leaves the store 30 days after its last upload, so load a fresh drop at least monthly. The map fetches only the photos of the few homes nearest the visitor, from this site and nowhere else.

@@ -41,16 +41,29 @@ def table(rows):
     s = io.StringIO(newline=""); csv.writer(s).writerows(rows); return s.getvalue().encode()
 
 
-def build(path, permitted=True, rows=R):
+def picture(n, house, w=1500, h=1000):
+    """A drawing that plainly is one, standing in for a listing photo."""
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new("RGB", (w, h), (150, 190, 222)); d = ImageDraw.Draw(im); font = ImageFont.load_default(size=70)
+    d.rectangle((0, 760, w, h), fill=(104, 140, 80)); d.rectangle((300, 400, 1200, 820), fill=house); d.polygon([(240, 410), (750, 130), (1260, 410)], fill=(70, 62, 60))
+    for x in (380, 600, 960): d.rectangle((x, 480, x + 130, 640), fill=(245, 240, 215), outline="white", width=10)
+    d.rectangle((770, 580, 900, 820), fill=(120, 40, 36)); d.polygon([(780, 820), (890, 820), (1010, h), (680, h)], fill=(190, 186, 176)); d.text((40, 30), f"SAMPLE PHOTO {n}", fill="white", font=font)
+    ex = Image.Exif(); ex[0x010F] = "SECRET-CAMERA"; b = io.BytesIO(); im.save(b, "JPEG", quality=88, exif=ex); return b.getvalue()
+
+
+def build(path, permitted=True, rows=R, photos=False, photos_ok=True):
     files = {"listings.csv": table([H, *rows]), "media_and_3d.csv": table(M), "records.csv": table(C), "overlays.geojson": json.dumps(OV).encode(),
              "parcels.geojson": json.dumps({"type": "FeatureCollection", "features": [lot("2944001", 39.07677, -94.55227, "R-1.5"), lot("2944002", 39.0764, -94.5523, "R-1.5")]}).encode()}
     man = {"generated_at": "2026-12-25T12:00:00Z", "checksums": {k: hashlib.sha256(v).hexdigest() for k, v in files.items()}}
     if permitted:
-        man["display"] = {"permitted": True, "sample": True, "broker": "Sample Realty, not a real broker", "credit": "SAMPLE DATA. These homes are not for sale."}
+        man["display"] = {"permitted": True, "sample": True, "broker": "Sample Realty, not a real broker", "credit": "SAMPLE DATA. These homes are not for sale.", "photos_permitted": photos_ok}
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
         for k, v in files.items(): z.writestr(k, v)
         z.writestr("manifest.json", json.dumps(man))
+        if photos:
+            for i, c in ((1, (196, 160, 112)), (2, (150, 90, 80)), (10, (120, 140, 160))): z.writestr(f"photos/S-1/{i}.jpg", picture(i, c))
+            z.writestr("photos/S-2/1.jpg", picture(1, (170, 180, 170))); z.writestr("photos/S-3/1.jpg", b"not a picture"); z.writestr("photos/gone/1.jpg", b"")
 
 
 if __name__ == "__main__":
-    build(sys.argv[1] if len(sys.argv) > 1 else "market_drop.zip")
+    build(sys.argv[1] if len(sys.argv) > 1 else "market_drop.zip", photos=True)

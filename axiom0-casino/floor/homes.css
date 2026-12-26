@@ -15,6 +15,10 @@
 .sheet-lines { margin-top: 14px !important; border-top: 1px solid var(--rule); } .sheet-lines > div { display: flex; justify-content: space-between; gap: 20px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 14px; } .sheet-lines dt { color: var(--soft); flex: none; } .sheet-lines dd { text-align: right; overflow-wrap: anywhere; min-width: 0; }
 .sheet summary { cursor: pointer; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--green); } .sheet ul { margin: 0; padding: 0 0 8px 18px; font-size: 14px; } .sheet ul li { margin: 3px 0; }
 
+.sheet-photos { margin: 12px 0 0; } .sheet-photos img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--rule); border-radius: 4px; }
+.sheet-photos figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
+.homes-page .sheet-photos button, #homes-panel .sheet-photos button, #card .sheet-photos button { font: inherit; font-weight: 600; color: var(--green); background: transparent; border: 0; padding: 8px 4px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+
 /* the list */
 .homes-find { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .homes-find input { grid-column: 1 / -1; }
 .homes-find input, .homes-find select { width: 100%; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; color: var(--ink); background: #fff; border: 1px solid #8d918a; border-radius: 6px; } .homes-find input::placeholder { color: #666b66; }
