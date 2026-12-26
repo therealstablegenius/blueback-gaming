@@ -278,44 +278,104 @@ export function aircraft(c,detail='standard'){
  case 'armored':case 'carrier':case 'clinic':case 'engineering':case 'crawler': {
   const crawler=c.style==='crawler',tracked=c.style==='carrier'||c.style==='engineering',clinic=c.style==='clinic';
   const W=crawler?1.12:1.55,L=crawler?1.4:2.45;
-  // Wheel groups and the inspection head use the same simulation clock in each LOD.
+  // Keep the Garden's original display art. Operation and locker tiers
+  // share sculpted relief silhouettes and the existing arcade motion clock.
+  // All panels and markings are decorative fictional shapes.
+  const named=(name,node)=>{if(variant)node.name=c.id+'-'+name;return node};
+  const panel=(name,material,points,width)=>{
+   const outline=new T.Shape();
+   points.forEach(([z,y],i)=>i?outline.lineTo(z,y):outline.moveTo(z,y));outline.closePath();
+   const geo=new T.ExtrudeGeometry(outline,{depth:width,bevelEnabled:false,steps:1});
+   geo.rotateY(-Math.PI/2);geo.translate(width/2,0,0);
+   return named(name,part(g,geo,material));
+  };
+  // Contrasting painted role panels stay readable under the bright shared
+  // hangar lights; the original emissive markers remain reserved for signals.
+  const roleAccent=variant?mat({cairn:0x245263,bastion:0xa86b30,apricot:0x197e83,stoneback:0x98602a,mosaic:0x27636c}[c.id]||0x27636c,.64,.18):light;
+  const rollingMat=reduced?mat(0xffffff,.78,.15):null;
+  if(rollingMat)rollingMat.vertexColors=true;
+  // Reduced wheels now have a visible asymmetric inlay without another
+  // geometry, material group, draw call or texture for each wheel.
   const wheel=(x,z,r=.48)=>{
-   const q=new T.Group();q.position.set(x,.15,z);g.add(q);
-   cylinder(q,dark,0,0,0,r,r,.31,0,Math.PI/2);
+   const q=named('wheel-'+(x<0?'left':'right')+'-'+g.userData.wheels.length,new T.Group());
+   q.position.set(x,.15,z);g.add(q);
+   const tire=named('tire-'+g.userData.wheels.length,cylinder(q,rollingMat||dark,0,0,0,r,r,.31,0,Math.PI/2));
+   if(rollingMat){
+    const pos=tire.geometry.attributes.position,colors=new Float32Array(pos.count*3);
+    for(let i=0;i<pos.count;i++){
+     const accent=Math.abs(pos.getY(i))>.14&&pos.getZ(i)>r*.50&&pos.getX(i)>=-r*.02;
+     const color=accent?light.color:dark.color;
+     colors[i*3]=color.r;colors[i*3+1]=color.g;colors[i*3+2]=color.b;
+    }
+    tire.geometry.setAttribute('color',new T.BufferAttribute(colors,3));
+   }
    if(detailed){cylinder(q,shell,Math.sign(x)*.17,0,0,r*.57,r*.57,.08,0,Math.PI/2);box(q,light,Math.sign(x)*.22,0,0,.03,r*.95,.07)}
    g.userData.wheels.push(q);
   };
-  box(g,shell,0,.53,0,W*2,.64,L*2);
+  if(variant){
+   if(crawler)panel('chassis',shell,[[-L,.39],[-L+.24,.17],[L-.22,.17],[L,.38],[L-.25,.85],[-L+.28,.85]],W*2);
+   else panel('chassis',shell,[[-L,.38],[-L+.35,.21],[L-.31,.21],[L,.39],[L-.23,.85],[-L+.26,.85]],W*2);
+  }else box(g,shell,0,.53,0,W*2,.64,L*2);
   if(tracked){
-   for(const x of [-W,W]){box(g,dark,x,.18,0,.46,.66,L*1.86);for(const z of [-L*.60,L*.60])wheel(x,z,.40)}
+   for(const x of [-W,W]){named(x<0?'left-running-skirt':'right-running-skirt',box(g,dark,x,.18,0,variant?.27:.46,.66,L*1.86));for(const z of [-L*.60,L*.60])wheel(x,z,.40)}
   }else for(const x of [-W,W])for(const z of (clinic?[-1.5,1.5]:[-L*.67,0,L*.67]))wheel(x,z,crawler?.37:.49);
   if(crawler){
-   box(g,shell,0,.97,0,1.37,.42,1.48);
-   const head=new T.Group();head.position.set(0,1.37,-.14);g.add(head);
-   cylinder(head,dark,0,.10,0,.19,.26,.31);box(head,glass,0,.25,-.24,.56,.38,.50);
+   if(variant)panel('survey-deck',shell,[[-.74,.80],[.74,.80],[.66,1.13],[-.50,1.22],[-.74,1.04]],1.37);
+   else box(g,shell,0,.97,0,1.37,.42,1.48);
+   const head=named('survey-head',new T.Group());head.position.set(0,1.37,-.14);g.add(head);
+   named('sensor-pivot',cylinder(head,dark,0,.10,0,.19,.26,.31));
+   named('sensor-face',box(head,glass,0,.25,-.24,.56,.38,.50));
    if(detailed){cylinder(head,shell,0,.25,-.53,.16,.16,.11,Math.PI/2);box(head,light,0,.49,-.16,.35,.08,.32)}
+   if(variant)named('survey-stripe',box(g,roleAccent,0,1.10,.71,.74,.075,.08));
    g.userData.survey.push(head);
   }else if(clinic){
-   box(g,shell,0,1.49,.52,2.75,1.40,2.85);box(g,dark,0,1.03,-1.64,2.3,.93,1.07);
-   box(g,glass,0,1.27,-2.20,1.85,.42,.08);
-   for(const x of [-1.4,1.4]){box(g,light,x,1.47,.56,.06,.18,2.12);if(detailed)box(g,glass,x,1.83,.35,.07,.35,.78)}
-   box(g,light,0,2.27,.30,.95,.09,.22);
+   if(variant){
+    panel('clinic-cabin',shell,[[-.90,.80],[1.95,.80],[1.95,1.96],[1.68,2.22],[-.62,2.22],[-.90,1.96]],2.75);
+    panel('driver-cab',dark,[[-2.18,.57],[-1.08,.57],[-1.08,1.55],[-1.70,1.55],[-2.18,1.19]],2.3);
+   }else{box(g,shell,0,1.49,.52,2.75,1.40,2.85);box(g,dark,0,1.03,-1.64,2.3,.93,1.07);}
+   named('windscreen',box(g,glass,0,1.27,-2.20,1.85,.42,.08));
+   for(const x of [-1.4,1.4]){
+    const side=x<0?'left':'right';
+    named(side+'-aid-stripe',box(g,roleAccent,x,1.47,.56,.06,.18,2.12));
+    if(detailed)box(g,glass,x,1.83,.35,.07,.35,.78);
+   }
+   named('aid-crown',box(g,light,0,2.27,.30,.95,.09,.22));
+   if(variant){
+    // Blueback's original two-bar clinic sign, avoiding real medical marks.
+    named('aid-door',box(g,roleAccent,0,1.35,1.99,1.06,.93,.09));
+    named('aid-door-inlay',box(g,light,0,1.65,2.05,.66,.10,.05));
+   }
   }else if(c.style==='engineering'){
-   box(g,shell,0,1.18,.55,1.94,.84,1.45);box(g,glass,0,1.34,-.22,1.55,.42,.07);
-   const boom=new T.Group();boom.position.set(0,.8,-1.16);g.add(boom);
-   box(boom,shell,0,.44,-.25,.31,1.08,.34,-.35);
-   box(boom,shell,0,.98,-.66,.29,.23,1.14,-.18);
-   box(boom,light,0,.97,-1.28,.61,.27,.31);
+   if(variant)panel('engineer-cab',shell,[[-.22,.76],[1.28,.76],[1.28,1.45],[.99,1.65],[.03,1.65],[-.22,1.33]],1.94);
+   else box(g,shell,0,1.18,.55,1.94,.84,1.45);
+   named('windscreen',box(g,glass,0,1.34,-.22,1.55,.42,.07));
+   const boom=named('inspection-arm',new T.Group());boom.position.set(0,.8,-1.16);g.add(boom);
+   named('arm-upright',box(boom,shell,0,.44,-.25,.31,1.08,.34,-.35));
+   named('arm-reach',box(boom,shell,0,.98,-.66,.29,.23,1.14,-.18));
+   named('inspection-lamp',box(boom,light,0,.97,-1.28,.61,.27,.31));
    if(detailed)for(const x of [-.58,.58])box(g,dark,x,.98,-1.78,.23,.32,.75);
+   if(variant)named('rear-tool-pod',box(g,roleAccent,0,.99,1.74,1.22,.40,.52));
    boom.userData.inspection=true;g.userData.survey.push(boom);
   }else{
-   box(g,shell,0,1.15,-1.1,2.5,.75,1.65);box(g,glass,0,1.37,-1.94,1.94,.28,.08);
-   box(g,c.style==='carrier'?dark:shell,0,.98,.9,2.5,.68,2.25);
-   if(c.style==='carrier'){for(const x of [-.67,.67])box(g,light,x,1.43,1.02,.98,.24,1.35)}
-   else{box(g,shell,0,1.50,.72,2.4,.35,2.1);box(g,light,0,1.76,.72,.63,.12,.53)}
+   const carrier=c.style==='carrier';
+   if(variant)panel('driver-cab',shell,[[-1.94,.78],[-.28,.78],[-.28,1.52],[-1.53,1.52],[-1.94,1.20]],2.5);
+   else box(g,shell,0,1.15,-1.1,2.5,.75,1.65);
+   named('windscreen',box(g,glass,0,1.37,-1.94,1.94,.28,.08));
+   named(carrier?'cargo-deck':'escort-module',box(g,carrier?dark:shell,0,.98,.9,2.5,.68,2.25));
+   if(carrier){
+    for(const x of [-.67,.67]){
+     named(x<0?'left-cargo-bay':'right-cargo-bay',box(g,roleAccent,x,1.43,1.02,.98,.24,1.35));
+     if(variant)named(x<0?'left-cargo-end':'right-cargo-end',box(g,shell,x,1.33,1.78,.98,.37,.13));
+    }
+   }else{
+    if(variant)panel('escort-roof',shell,[[-.33,1.28],[1.77,1.28],[1.52,1.68],[-.08,1.68]],2.4);
+    else box(g,shell,0,1.50,.72,2.4,.35,2.1);
+    named('escort-emblem',box(g,light,0,1.76,.72,.63,.12,.53));
+    if(variant)named('escort-rear-band',box(g,roleAccent,0,1.25,2.05,1.44,.25,.08));
+   }
    if(detailed)for(const x of [-1.29,1.29]){box(g,dark,x,1.03,.32,.06,.35,.83);box(g,light,x,1.27,1.13,.08,.11,.63)}
   }
-  for(const x of [-W*.62,W*.62])box(g,light,x,.59,-L-.03,.30,.13,.07);
+  for(const x of [-W*.62,W*.62])named(x<0?'left-marker':'right-marker',box(g,light,x,.59,-L-.03,.30,.13,.07));
   break;
  }
  case 'skiff':case 'catamaran':case 'reliefship': {
