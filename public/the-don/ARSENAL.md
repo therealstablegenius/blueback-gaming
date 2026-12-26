@@ -1,7 +1,7 @@
 # THE DON — Arsenal, transport and original gadget program
 Development feature branch only. The Don is a fictional alternate-history adventure; the systems below use imaginary arenas, machines and abstract game values. No real weapon specifications, tactical procedures, sensitive facility data, targeting packages, real sensors/cameras, surveillance services, or external assets are included.
 
-**Current inventory snapshot (2026-12-25):** 58 original equipment entries in 12 domains — 29 playable vehicles, 13 selectable utilities, two standard-issue items, 14 inspection-only prototypes, and no unmodeled entries. All 58 have 3D inspection models. The sections below retain historical checkpoint counts; the final dated milestone is the current evidence.
+**Current inventory snapshot (2026-12-26):** 58 original equipment entries in 12 domains — 32 playable vehicles, 15 selectable utilities, two standard-issue items, nine inspection-only prototypes, and no unmodeled entries. All 58 have 3D inspection models. See [MedSling recovery checkpoint](ARSENAL-MEDSLING.md) for current verification. The sections below retain historical checkpoint counts.
 
 ## Baseline and reuse review
 * Base inspected: main `7cb9dbb58ff35da5f5b33fddb5c0e51f8153e30c`; the-don-production `1eb618f910fb102f66a0f7b66dd0f7a9237a9ce1` (campaign and role-aware continuity). Feature branch advanced from its ancestor without a force push. The campaign, regional map, character runtime, facial geometry, dialogue, narration and other games are not changed by the arsenal changes.

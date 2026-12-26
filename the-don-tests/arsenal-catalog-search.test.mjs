@@ -10,10 +10,10 @@ test('equipment search matches case-insensitive words across name, domain and de
  assert.deepEqual(matching('concept','Float rescue'),['float']);
  assert.deepEqual(matching('all','neverexists'),[]);
  assert.deepEqual(matching('vehicle','glyph'),[]);
- assert.equal(matching('utility','').length,14);
+ assert.equal(matching('utility','').length,15);
  assert.equal(matching('vehicle','').length,32);
  assert.equal(matching('baseline','').length,2);
- assert.equal(matching('concept','').length,10);
+ assert.equal(matching('concept','').length,9);
 });
 test('every equipment identity is searchable with its own readiness, and unknown values fail closed',()=>{
  for(const item of ARSENAL){
@@ -61,7 +61,7 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
-  const support=['veil-vest','dune-mask','medsling','float','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','tideway'];
+  const support=['veil-vest','dune-mask','float','lightbridge','trace-gloves','sable-kit','bridge-guard','caretaker','tideway'];
   assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,58);
   filter.value='baseline';filter.dispatchEvent(new Event('change'));
   assert.deepEqual(visible(),['lumen-pulse','aegis-field']);
@@ -161,6 +161,18 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    expect(shelter,false,'Shelter Arc · Staging pad · +18 health · +20 shield','');
    assert.ok(ui.activate(shelter).ok);
    expect(shelter,true,'','Utility recharging.');assert.match(status.textContent,/1\/2 · 24s/);
+   const medsling=run('medsling');
+   expect(medsling,true,'MedSling: needs a downed companion.','Companion is not down.');
+   assert.equal(action.textContent,'Recover companion · V');
+   assert.equal(action.getAttribute('aria-label'),'Recover downed fictional companion with MedSling');
+   medsling.ally.hp=0;Object.assign(medsling.ally,{x:medsling.player.x+6,z:medsling.player.z});
+   expect(medsling,true,'MedSling · Companion down · E · 6 arena units','Move within five arena units of your companion.');
+   assert.equal(ui.activate(medsling).ok,false);assert.equal(medsling.inventory.charges,2);
+   medsling.ally.x=medsling.player.x+4;
+   expect(medsling,false,'MedSling ready · Recover companion to 20 game health','');
+   assert.ok(ui.activate(medsling).ok);assert.equal(medsling.ally.hp,20);
+   assert.equal(messages.at(-1),'Companion +20 HP');
+   expect(medsling,true,'','Utility recharging.');assert.match(status.textContent,/1\/2 · 24s/);
    const field=run('harbor');triggerShield(field);expect(field,true,'Protective field active.','Protective field already active.');
    field.shieldActive=0;expect(field,false,'','');assert.ok(ui.activate(field).ok);
    const glyph=run('glyph');assert.ok(ui.activate(glyph).ok);
@@ -196,7 +208,7 @@ test('domain and inspection filters partition the catalog without inventing play
  const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
  const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
  const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
- for(const [mode,count] of [['all',58],['vehicle',32],['utility',14],['baseline',2],['concept',10],['inspectable',58],['prototype',10],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
+ for(const [mode,count] of [['all',58],['vehicle',32],['utility',15],['baseline',2],['concept',9],['inspectable',58],['prototype',9],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
  for(const d of domains)for(const m of modes){
   const expected=ARSENAL.filter(item=>item.domain===d&&(
    m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||

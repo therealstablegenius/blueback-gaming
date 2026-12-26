@@ -132,9 +132,9 @@ test('remaining five equipment concepts complete the model registry without addi
   'bridge-guard':[176,11,116,6],caretaker:[300,13,120,9],
   tideway:[204,15,132,9]
  };
- assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,10);
+ assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,9);
  assert.equal(ARSENAL.filter(a=>a.ready==='concept'&&!catalogCanInspect(a,MODEL_IDS)).length,0);
- assert.equal(UTILITY.length,14);
+ assert.equal(UTILITY.length,15);
  for(const [id,counts] of Object.entries(expected)){
   const item=itemFor(id);
   assert.equal(item.ready,'concept',id);

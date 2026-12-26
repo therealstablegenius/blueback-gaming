@@ -7,7 +7,7 @@ import {createAssetModel,disposeAsset,modelTriangleBudget,animateAsset} from '..
 
 test('Triage Arc promotes the existing preview to bounded team-support inventory in every episode and role',()=>{
  const item=itemFor('triage');
- assert.equal(item.ready,'utility');assert.equal(UTILITY.length,14);assert.equal(ARSENAL.length,58);
+ assert.equal(item.ready,'utility');assert.equal(UTILITY.length,15);assert.equal(ARSENAL.length,58);
  assert.equal(item.charges,2);assert.equal(item.cooldown,24);assert.equal(item.effect,'triage');
  for(const episode of EPISODES)for(const role of ['don','ally']){
   const s=createRun(episode,role,'runner','triage');

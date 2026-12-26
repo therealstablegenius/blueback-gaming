@@ -235,7 +235,7 @@ function utility(id,high,m){
    shape(g,shell,[[-.28,-.73],[-.31,-.54],[-.29,.74],[-.18,.85],[.18,.85],[.29,.74],[.31,-.54],[.28,-.73]],.16,0,.34);
    for(const x of [-.44,.44])b(g,edge,.085,.1,1.74,x,.27);
    for(const z of [-.96,.96])b(g,edge,.5,.09,.1,0,.26,z);
-   b(g,light,.32,.025,.12,0,.435,-.52);
+   const tab=b(g,light,.32,.025,.12,0,.435,-.52);tab.name='medsling-registration';g.userData.medslingTab=tab;
    if(high){for(const x of [-.45,.45])for(const z of [-.52,.52])b(g,dark,.14,.12,.25,x,.32,z);
      for(const z of [-.3,.08,.46])b(g,edge,.59,.035,.085,0,.435,z);}
  }else if(id==='float'){
@@ -574,6 +574,7 @@ export function animateAsset(model,time){
    if(level.userData.irisPointer)level.userData.irisPointer.rotation.y=time*1.35;
    if(level.userData.harborEmblem)level.userData.harborEmblem.rotation.z=time*.8;
    if(level.userData.glimpseGlyph)level.userData.glimpseGlyph.rotation.z=time*1.1;
+   if(level.userData.medslingTab)level.userData.medslingTab.scale.x=1+.10*Math.sin(time*3);
    if(level.userData.floatBeacon){level.userData.floatBeacon.position.y=.5+.035*Math.sin(time*3);level.userData.floatBeacon.rotation.y=time*1.2;}
    if(level.userData.relayCrown)level.userData.relayCrown.rotation.y=time*1.4;
    if(level.userData.storyDial)level.userData.storyDial.rotation.z=time*1.35;

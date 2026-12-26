@@ -44,7 +44,7 @@ function gameplay(s){
 test('original Storybox is selectable and captures two distinct game-only milestones for each of 18 role/chapter contexts',()=>{
  const item=itemFor('storybox');
  assert.deepEqual([item.ready,item.effect,item.charges,item.cooldown],['utility','archive',2,8]);
- assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,14);
+ assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,15);
  assert.ok(catalogMatches(item,'utility','Storybox','Communications'));
  assert.equal(catalogMatches(item,'prototype','Storybox','Communications'),false);
  let checked=0;
