@@ -1,6 +1,10 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-25.
 export const CHECKED = '2026-12-26';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "Manheim Green Park", "District 3 public park information; confirm access with KC Parks", "https://kcparks.org/places/manheim-green/"],
+  ["City / regional", "Raytown Road Athletic Field", "District 3 public recreation facility information; confirm access with KC Parks", "https://kcparks.org/places/raytown-road-athletic-field/"],
+  ["City / regional", "Margaret Kemp Park", "District 3 public park and recreation information; confirm access with KC Parks", "https://kcparks.org/places/kemp-margaret-park/"],
+  ["City / regional", "Sanford Brown Plaza Playground", "District 3 public recreation information; confirm access with KC Parks", "https://kcparks.org/places/sanford-brown-plaza-playground/"],
   ["City / regional", "Independence Plaza", "District 3 public park information; check access and current conditions with KC Parks", "https://kcparks.org/places/independence-plaza/"],
   ["City / regional", "MARC KC Meal Link", "Regional food and nutrition resource information; confirm eligibility and availability with the publisher", "https://marc.org/aging/kc-meal-link"],
   ["City / regional", "MARC aging services boundary map", "Official regional aging and adult service area reference; not an eligibility determination or game route", "https://marc.org/aging-and-adult-services-boundaries-map"],
@@ -14,6 +18,9 @@ export const RESOURCES = Object.freeze([
   ["City / regional", "MARC regional climate action plan", "Voluntary ten-county regional resilience plan and publisher documents; no official endorsement or live hazard status", "https://marc.org/environment/environment-plans/climate-action-plan"],
   ["Missouri", "Missouri school directory and map", "Official public school district and building directory; reference maps, verify district boundaries with local authorities", "https://dese.mo.gov/data-system-management/directory"],
   ["Missouri", "Missouri school district reference maps", "Official school district area and legislative-district references; not legal boundaries or eligibility determinations", "https://dese.mo.gov/financial-admin-services/school-governance/maps"],
+  ["Federal", "Census reference maps", "Official reference map catalog, source vintages vary; not legal jurisdiction or navigation maps", "https://www.census.gov/geographies/reference-maps.html"],
+  ["Federal", "Census standardized geographic codes", "Official geographic identifier documentation; source vintage and legal responsibility vary", "https://www.census.gov/library/reference/code-lists/ansi.html"],
+  ["Federal", "Census geographic levels", "Official Economic Census geography definitions; statistical references, not legal/service boundaries", "https://www.census.gov/programs-surveys/economic-census/guidance-geographies/levels.html"],
   ["Federal", "Census geographic relationship files", "Official links to geographic boundary relationship files; vintages vary, not precise legal jurisdiction boundaries", "https://www.census.gov/geographies/reference-files/time-series/geo/relationship-files.html"],
   ["Federal", "Census ACS geography guidance", "Official statistical geography guidance for the American Community Survey; not individual data, service eligibility or legal boundaries", "https://www.census.gov/programs-surveys/acs/geography-acs.html"],
   ["Federal", "Census urban and rural classification", "National statistical urban-area definitions and historical delineations; not legal or service boundaries", "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html"],

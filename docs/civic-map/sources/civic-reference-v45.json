@@ -1,0 +1,1428 @@
+{
+  "version": 45,
+  "reviewed": "2026-12-26",
+  "baselineCommit": "b15a4ca9d784cc772e479f6e5b146bfc7702b6ef",
+  "baselineTotals": {
+    "staticLinks": 240,
+    "tourStops": 49
+  },
+  "candidateTotals": {
+    "staticLinks": 247,
+    "tourStops": 55
+  },
+  "references": [
+    {
+      "name": "Manheim Green Park",
+      "group": "City / regional",
+      "description": "District 3 public park information; confirm access with KC Parks",
+      "url": "https://kcparks.org/places/manheim-green/",
+      "publisher": "Kansas City Parks & Recreation",
+      "sourceDate": "publisher page, undated revision; reviewed 2026-12-26",
+      "datasetId": "not applicable: publisher information page (static URL)",
+      "coverage": "KCMO Council District 3 public park",
+      "crs": "not applicable: static link",
+      "response": 200,
+      "title": "Manheim Green Park - Kansas City Parks & Recreation",
+      "sha256AtReview": "c66ab0f09f264bbf6f6f9afce43eebf94cf05febd66f2dbfcdb4c8207a470dc1",
+      "terms": "https://kcparks.org/legal-disclaimer/",
+      "termsResponse": 200,
+      "termsSHA256": "5732ba7196558d9ba11634884f31e932615d9f8efdfb7d2950533249dca92437",
+      "importedRecords": 0,
+      "integration": "static-link",
+      "limitations": "Link only; no content redistribution, service availability, legal jurisdiction or official endorsement asserted."
+    },
+    {
+      "name": "Raytown Road Athletic Field",
+      "group": "City / regional",
+      "description": "District 3 public recreation facility information; confirm access with KC Parks",
+      "url": "https://kcparks.org/places/raytown-road-athletic-field/",
+      "publisher": "Kansas City Parks & Recreation",
+      "sourceDate": "publisher page, undated revision; reviewed 2026-12-26",
+      "datasetId": "not applicable: publisher information page (static URL)",
+      "coverage": "KCMO Council District 3 public park",
+      "crs": "not applicable: static link",
+      "response": 200,
+      "title": "Raytown Road Athletic Field - Kansas City Parks & Recreation",
+      "sha256AtReview": "a68930adf32204596a6ffa3f5c53fbc2e2dbfd88f5aad196b9a8fe4d92b40920",
+      "terms": "https://kcparks.org/legal-disclaimer/",
+      "termsResponse": 200,
+      "termsSHA256": "5732ba7196558d9ba11634884f31e932615d9f8efdfb7d2950533249dca92437",
+      "importedRecords": 0,
+      "integration": "static-link",
+      "limitations": "Link only; no content redistribution, service availability, legal jurisdiction or official endorsement asserted."
+    },
+    {
+      "name": "Margaret Kemp Park",
+      "group": "City / regional",
+      "description": "District 3 public park and recreation information; confirm access with KC Parks",
+      "url": "https://kcparks.org/places/kemp-margaret-park/",
+      "publisher": "Kansas City Parks & Recreation",
+      "sourceDate": "publisher page, undated revision; reviewed 2026-12-26",
+      "datasetId": "not applicable: publisher information page (static URL)",
+      "coverage": "KCMO Council District 3 public park",
+      "crs": "not applicable: static link",
+      "response": 200,
+      "title": "Margaret Kemp Park - Kansas City Parks & Recreation",
+      "sha256AtReview": "2b910a6b1762da83249128ab405f9f157da0e408f1907f10325f3d9092dd49e9",
+      "terms": "https://kcparks.org/legal-disclaimer/",
+      "termsResponse": 200,
+      "termsSHA256": "5732ba7196558d9ba11634884f31e932615d9f8efdfb7d2950533249dca92437",
+      "importedRecords": 0,
+      "integration": "static-link",
+      "limitations": "Link only; no content redistribution, service availability, legal jurisdiction or official endorsement asserted."
+    },
+    {
+      "name": "Sanford Brown Plaza Playground",
+      "group": "City / regional",
+      "description": "District 3 public recreation information; confirm access with KC Parks",
+      "url": "https://kcparks.org/places/sanford-brown-plaza-playground/",
+      "publisher": "Kansas City Parks & Recreation",
+      "sourceDate": "publisher page, undated revision; reviewed 2026-12-26",
+      "datasetId": "not applicable: publisher information page (static URL)",
+      "coverage": "KCMO Council District 3 public park",
+      "crs": "not applicable: static link",
+      "response": 200,
+      "title": "Sanford Brown Plaza Playground - Kansas City Parks & Recreation",
+      "sha256AtReview": "a97b700f1d6ec4fa1a27804548b46fa483e3b8e940a73f17c464e1abd93fb18f",
+      "terms": "https://kcparks.org/legal-disclaimer/",
+      "termsResponse": 200,
+      "termsSHA256": "5732ba7196558d9ba11634884f31e932615d9f8efdfb7d2950533249dca92437",
+      "importedRecords": 0,
+      "integration": "static-link",
+      "limitations": "Link only; no content redistribution, service availability, legal jurisdiction or official endorsement asserted."
+    },
+    {
+      "name": "Census reference maps",
+      "group": "Federal",
+      "description": "Official reference map catalog, source vintages vary; not legal jurisdiction or navigation maps",
+      "url": "https://www.census.gov/geographies/reference-maps.html",
+      "publisher": "US Census Bureau",
+      "sourceDate": "publisher page, undated revision; reviewed 2026-12-26",
+      "datasetId": "not applicable: publisher information page (static URL)",
+      "coverage": "United States and Census-defined geographic areas, source-specific",
+      "crs": "not applicable: static link",
+      "response": 200,
+      "title": "Reference Maps",
+      "sha256AtReview": "d78fd84d5a672062b9b9e4598c420cda13bb234702aceff890eed3d458ff5987",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "termsResponse": 200,
+      "termsSHA256": "630045db42cb37e3595ae22f0240cf56b0825bd21597c2cd81ab1e0e9185509f",
+      "importedRecords": 0,
+      "integration": "static-link",
+      "limitations": "Link only; no content redistribution, service availability, legal jurisdiction or official endorsement asserted."
+    },
+    {
+      "name": "Census standardized geographic codes",
+      "group": "Federal",
+      "description": "Official geographic identifier documentation; source vintage and legal responsibility vary",
+      "url": "https://www.census.gov/library/reference/code-lists/ansi.html",
+      "publisher": "US Census Bureau",
+      "sourceDate": "publisher page, undated revision; reviewed 2026-12-26",
+      "datasetId": "not applicable: publisher information page (static URL)",
+      "coverage": "United States and Census-defined geographic areas, source-specific",
+      "crs": "not applicable: static link",
+      "response": 200,
+      "title": "American National Standards Institute (ANSI), Federal Information Processing Series (FIPS), and Other Standardized Geographic Codes",
+      "sha256AtReview": "634a44012e11b995fb25acca55d10923ded35617f233d749e01c87e71ac19459",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "termsResponse": 200,
+      "termsSHA256": "630045db42cb37e3595ae22f0240cf56b0825bd21597c2cd81ab1e0e9185509f",
+      "importedRecords": 0,
+      "integration": "static-link",
+      "limitations": "Link only; no content redistribution, service availability, legal jurisdiction or official endorsement asserted."
+    },
+    {
+      "name": "Census geographic levels",
+      "group": "Federal",
+      "description": "Official Economic Census geography definitions; statistical references, not legal/service boundaries",
+      "url": "https://www.census.gov/programs-surveys/economic-census/guidance-geographies/levels.html",
+      "publisher": "US Census Bureau",
+      "sourceDate": "publisher page, undated revision; reviewed 2026-12-26",
+      "datasetId": "not applicable: publisher information page (static URL)",
+      "coverage": "United States and Census-defined geographic areas, source-specific",
+      "crs": "not applicable: static link",
+      "response": 200,
+      "title": "Geographic Levels",
+      "sha256AtReview": "b629e45301bcabeefd245108cd68964348741a3e02c665406dea1585cd7cf363",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "termsResponse": 200,
+      "termsSHA256": "630045db42cb37e3595ae22f0240cf56b0825bd21597c2cd81ab1e0e9185509f",
+      "importedRecords": 0,
+      "integration": "static-link",
+      "limitations": "Link only; no content redistribution, service availability, legal jurisdiction or official endorsement asserted."
+    }
+  ],
+  "newStops": [
+    {
+      "key": "manheim",
+      "id": "manheim-park-reference",
+      "name": "Manheim Green Park \u00b7 approximate park map stop",
+      "lat": 39.054543055724025,
+      "lon": -94.56927082548157,
+      "source": "https://kcparks.org/places/manheim-green/",
+      "boundarySource": "https://data.kcmo.org/d/6mtg-8522",
+      "boundaryObjectId": "634",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/42/58",
+      "parkGeometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -94.56965707553886,
+                39.05479360570701
+              ],
+              [
+                -94.56884712980852,
+                39.054753946731864
+              ],
+              [
+                -94.56887851464595,
+                39.05429132972366
+              ],
+              [
+                -94.56969968974097,
+                39.054332164716186
+              ],
+              [
+                -94.56965707553886,
+                39.05479360570701
+              ]
+            ]
+          ]
+        ]
+      },
+      "districtAreaOverlapFraction": 0.999999999982231,
+      "pointInsideFullDistrict": true,
+      "pointWithinHistoricalPark": true,
+      "pointDerivedBy": "OGR PointOnSurface; not a surveyed entrance or road route",
+      "tileSHA256": "d228fe80e42306588d236e5b8658dafcfc4eb3fb9083dc8e2af6eb7995ddddae",
+      "tileRoadFeatures": 11,
+      "tileBuildingFeatures": 206,
+      "pointIntersectedMappedBuildingCount": 0,
+      "tileMissing": [],
+      "publisherEvidence": {
+        "url": "https://kcparks.org/places/manheim-green/",
+        "status": 200,
+        "title": "Manheim Green Park - Kansas City Parks &amp; Recreation",
+        "sha256": "c66ab0f09f264bbf6f6f9afce43eebf94cf05febd66f2dbfcdb4c8207a470dc1",
+        "finalURL": "https://kcparks.org/places/manheim-green/"
+      },
+      "publisherCouncilDistrict": 3,
+      "sourceDate": "publisher reviewed 2026-12-26; historical 2016 park polygon; 2023 effective district boundary",
+      "geometryCRS": "EPSG:4326",
+      "terms": "https://data.kcmo.org/terms",
+      "parkDatasetId": "6mtg-8522",
+      "districtDatasetId": "5qar-bf4m",
+      "limitation": "Approximate historic park interior reference, not a surveyed entrance, crash-free spawn, verified route, opening hours or current access guarantee."
+    },
+    {
+      "key": "raytown",
+      "id": "raytown-park-reference",
+      "name": "Raytown Road Athletic Field \u00b7 approximate park map stop",
+      "lat": 39.0440590490483,
+      "lon": -94.48498197560812,
+      "source": "https://kcparks.org/places/raytown-road-athletic-field/",
+      "boundarySource": "https://data.kcmo.org/d/6mtg-8522",
+      "boundaryObjectId": "95",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/59/56",
+      "parkGeometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -94.49110467619627,
+                39.04483215928831
+              ],
+              [
+                -94.49061479122746,
+                39.04465601341819
+              ],
+              [
+                -94.48996286395158,
+                39.04450458820382
+              ],
+              [
+                -94.49000106334057,
+                39.043278632281464
+              ],
+              [
+                -94.49215867615558,
+                39.043328522087116
+              ],
+              [
+                -94.49288254133316,
+                39.044739945424126
+              ],
+              [
+                -94.4937576586923,
+                39.04422102907849
+              ],
+              [
+                -94.49541847833657,
+                39.04560963854885
+              ],
+              [
+                -94.49626669305327,
+                39.04698966170992
+              ],
+              [
+                -94.49625597469068,
+                39.04703656263238
+              ],
+              [
+                -94.49624420879296,
+                39.04708330792962
+              ],
+              [
+                -94.49623139829285,
+                39.04712988844908
+              ],
+              [
+                -94.49621754612352,
+                39.0471762881739
+              ],
+              [
+                -94.49620265521824,
+                39.04722248879908
+              ],
+              [
+                -94.49618674024683,
+                39.047268483460435
+              ],
+              [
+                -94.4961697924057,
+                39.047314251564465
+              ],
+              [
+                -94.4961518263649,
+                39.047359783958846
+              ],
+              [
+                -94.4961328391892,
+                39.047405064626375
+              ],
+              [
+                -94.496112845549,
+                39.047450079838505
+              ],
+              [
+                -94.49609184544335,
+                39.047494815866216
+              ],
+              [
+                -94.49606984767416,
+                39.047539258980706
+              ],
+              [
+                -94.49604685810917,
+                39.04758339545308
+              ],
+              [
+                -94.49602288555026,
+                39.04762721384263
+              ],
+              [
+                -94.49599793293116,
+                39.047670698132194
+              ],
+              [
+                -94.49597201492246,
+                39.04771383688124
+              ],
+              [
+                -94.4959451344577,
+                39.04775661864879
+              ],
+              [
+                -94.49591729740534,
+                39.04779902284157
+              ],
+              [
+                -94.49588851843576,
+                39.047841044883235
+              ],
+              [
+                -94.49585880341729,
+                39.04788266875668
+              ],
+              [
+                -94.49582816115245,
+                39.04792388073299
+              ],
+              [
+                -94.4957965975093,
+                39.04796467165931
+              ],
+              [
+                -94.4957641300935,
+                39.04800502551886
+              ],
+              [
+                -94.49573076183928,
+                39.048044928582534
+              ],
+              [
+                -94.4956965074176,
+                39.04808437398579
+              ],
+              [
+                -94.49566137563129,
+                39.04812335028773
+              ],
+              [
+                -94.49562537528358,
+                39.04816183918324
+              ],
+              [
+                -94.4955885181116,
+                39.04819983151956
+              ],
+              [
+                -94.49555082172117,
+                39.048237318144224
+              ],
+              [
+                -94.49551228317827,
+                39.048274285327786
+              ],
+              [
+                -94.4954729288918,
+                39.04831072391808
+              ],
+              [
+                -94.49546629404063,
+                39.04831674362345
+              ],
+              [
+                -94.49418569704243,
+                39.04729223590514
+              ],
+              [
+                -94.49361028413747,
+                39.04681242081801
+              ],
+              [
+                -94.49305980923066,
+                39.046321950991675
+              ],
+              [
+                -94.49240889347145,
+                39.045766728228344
+              ],
+              [
+                -94.49169697483251,
+                39.04515943652827
+              ],
+              [
+                -94.49163962194878,
+                39.04512223036646
+              ],
+              [
+                -94.49155093457782,
+                39.04506472883489
+              ],
+              [
+                -94.49110467619627,
+                39.04483215928831
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -94.47643966896833,
+                39.03739273264244
+              ],
+              [
+                -94.47673077771286,
+                39.03732129272875
+              ],
+              [
+                -94.47751797597205,
+                39.03802830325784
+              ],
+              [
+                -94.47751875029903,
+                39.038028989835084
+              ],
+              [
+                -94.47832416494788,
+                39.03874022674454
+              ],
+              [
+                -94.4783241649395,
+                39.038740254201635
+              ],
+              [
+                -94.48036443562722,
+                39.04054180210207
+              ],
+              [
+                -94.48092793670173,
+                39.04080389132512
+              ],
+              [
+                -94.48123608315329,
+                39.04091245179024
+              ],
+              [
+                -94.48154642073959,
+                39.040992980368465
+              ],
+              [
+                -94.48197212605824,
+                39.041066110301195
+              ],
+              [
+                -94.48232250823139,
+                39.04114779161712
+              ],
+              [
+                -94.4826403062313,
+                39.041252752947976
+              ],
+              [
+                -94.48300780712499,
+                39.04140804953528
+              ],
+              [
+                -94.48329659348381,
+                39.04155965903936
+              ],
+              [
+                -94.48345595015078,
+                39.04165660075056
+              ],
+              [
+                -94.48536354990007,
+                39.04314288888397
+              ],
+              [
+                -94.48575156396956,
+                39.04344521209523
+              ],
+              [
+                -94.48603791614593,
+                39.04364809973847
+              ],
+              [
+                -94.48604876219626,
+                39.04365504768104
+              ],
+              [
+                -94.48657089219584,
+                39.04395680750602
+              ],
+              [
+                -94.48714815031984,
+                39.04416129059057
+              ],
+              [
+                -94.4875465630747,
+                39.04427088760394
+              ],
+              [
+                -94.4886951386135,
+                39.04448596614407
+              ],
+              [
+                -94.48869527944858,
+                39.044485991326724
+              ],
+              [
+                -94.48974812876313,
+                39.044683919237436
+              ],
+              [
+                -94.49051511683801,
+                39.044862043350776
+              ],
+              [
+                -94.4909665582974,
+                39.045024405492384
+              ],
+              [
+                -94.4913821865397,
+                39.04524099098812
+              ],
+              [
+                -94.49145946678235,
+                39.04529113331243
+              ],
+              [
+                -94.49150203257793,
+                39.04531873079323
+              ],
+              [
+                -94.49220099490574,
+                39.04591492785108
+              ],
+              [
+                -94.492849865416,
+                39.04646839438195
+              ],
+              [
+                -94.49340140211905,
+                39.0469597987875
+              ],
+              [
+                -94.49398195234987,
+                39.047443898462035
+              ],
+              [
+                -94.49534304191425,
+                39.04853282592158
+              ],
+              [
+                -94.49534325317414,
+                39.048532990672456
+              ],
+              [
+                -94.49597112131137,
+                39.049033117123486
+              ],
+              [
+                -94.4972107833314,
+                39.05025444364985
+              ],
+              [
+                -94.49691379638924,
+                39.05047061019914
+              ],
+              [
+                -94.49661740065248,
+                39.05055815797372
+              ],
+              [
+                -94.49646376567446,
+                39.050589701580535
+              ],
+              [
+                -94.4964182000967,
+                39.050593791292286
+              ],
+              [
+                -94.49641816194936,
+                39.050593793579196
+              ],
+              [
+                -94.49635914794534,
+                39.05059908867672
+              ],
+              [
+                -94.49616459780283,
+                39.050587303361986
+              ],
+              [
+                -94.49587997425522,
+                39.050510029483576
+              ],
+              [
+                -94.4949356068462,
+                39.05000513699512
+              ],
+              [
+                -94.49449317599424,
+                39.049819564390255
+              ],
+              [
+                -94.49430204749903,
+                39.049763048569424
+              ],
+              [
+                -94.49399781628249,
+                39.0497171800107
+              ],
+              [
+                -94.49344991482631,
+                39.04968398239265
+              ],
+              [
+                -94.49276313212266,
+                39.04934778493634
+              ],
+              [
+                -94.49127679622853,
+                39.04872781245878
+              ],
+              [
+                -94.49128185634304,
+                39.04852594845344
+              ],
+              [
+                -94.488912363101,
+                39.0475408620481
+              ],
+              [
+                -94.4888175772182,
+                39.047503758489626
+              ],
+              [
+                -94.48872363964271,
+                39.04746537360567
+              ],
+              [
+                -94.48863057091704,
+                39.047425714264534
+              ],
+              [
+                -94.48853840625374,
+                39.0473847942003
+              ],
+              [
+                -94.48844717206302,
+                39.04734262257003
+              ],
+              [
+                -94.488356897687,
+                39.04729922225975
+              ],
+              [
+                -94.48826760660228,
+                39.047254595562066
+              ],
+              [
+                -94.4881793222823,
+                39.047208763074394
+              ],
+              [
+                -94.48809208580772,
+                39.04716173395559
+              ],
+              [
+                -94.48800591184941,
+                39.047113524226084
+              ],
+              [
+                -94.4879208326836,
+                39.04706414990817
+              ],
+              [
+                -94.48783686884919,
+                39.04701362702299
+              ],
+              [
+                -94.48775404968843,
+                39.046961967016465
+              ],
+              [
+                -94.48767240160784,
+                39.04690918819849
+              ],
+              [
+                -94.48759194221134,
+                39.046855306590025
+              ],
+              [
+                -94.48751270377383,
+                39.04680033821358
+              ],
+              [
+                -94.48746183041023,
+                39.04676400932804
+              ],
+              [
+                -94.47647818314653,
+                39.039945648265466
+              ],
+              [
+                -94.47625482536154,
+                39.03952869192983
+              ],
+              [
+                -94.47628628861689,
+                39.038932881231496
+              ],
+              [
+                -94.47638392896191,
+                39.038898991502556
+              ],
+              [
+                -94.47650587642688,
+                39.0375458743711
+              ],
+              [
+                -94.47642332483173,
+                39.03752405675931
+              ],
+              [
+                -94.47643966896833,
+                39.03739273264244
+              ]
+            ]
+          ]
+        ]
+      },
+      "districtAreaOverlapFraction": 0.9999999999982768,
+      "pointInsideFullDistrict": true,
+      "pointWithinHistoricalPark": true,
+      "pointDerivedBy": "OGR PointOnSurface; not a surveyed entrance or road route",
+      "tileSHA256": "a2ce87fc4d974a76a102a91d7ab3f966d4fecd0a949d59ff92b6f1e5c4d28b53",
+      "tileRoadFeatures": 4,
+      "tileBuildingFeatures": 6,
+      "pointIntersectedMappedBuildingCount": 0,
+      "tileMissing": [],
+      "publisherEvidence": {
+        "url": "https://kcparks.org/places/raytown-road-athletic-field/",
+        "status": 200,
+        "title": "Raytown Road Athletic Field - Kansas City Parks &amp; Recreation",
+        "sha256": "a68930adf32204596a6ffa3f5c53fbc2e2dbfd88f5aad196b9a8fe4d92b40920",
+        "finalURL": "https://kcparks.org/places/raytown-road-athletic-field/"
+      },
+      "publisherCouncilDistrict": 3,
+      "sourceDate": "publisher reviewed 2026-12-26; historical 2016 park polygon; 2023 effective district boundary",
+      "geometryCRS": "EPSG:4326",
+      "terms": "https://data.kcmo.org/terms",
+      "parkDatasetId": "6mtg-8522",
+      "districtDatasetId": "5qar-bf4m",
+      "limitation": "Approximate historic park interior reference, not a surveyed entrance, crash-free spawn, verified route, opening hours or current access guarantee."
+    },
+    {
+      "key": "kemp",
+      "id": "kemp-park-reference",
+      "name": "Margaret Kemp Park \u00b7 approximate park map stop",
+      "lat": 39.10160108031751,
+      "lon": -94.57168953300047,
+      "source": "https://kcparks.org/places/kemp-margaret-park/",
+      "boundarySource": "https://data.kcmo.org/d/6mtg-8522",
+      "boundaryObjectId": "620",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/42/70",
+      "parkGeometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -94.57123496220615,
+                39.10178597822935
+              ],
+              [
+                -94.5712386636972,
+                39.10171741629944
+              ],
+              [
+                -94.57124236523644,
+                39.101648909282225
+              ],
+              [
+                -94.57124603150288,
+                39.1015803748288
+              ],
+              [
+                -94.5712497330004,
+                39.101511840352934
+              ],
+              [
+                -94.57125343449084,
+                39.101443305876145
+              ],
+              [
+                -94.5712571007362,
+                39.10137477141997
+              ],
+              [
+                -94.57131577547554,
+                39.101308180219426
+              ],
+              [
+                -94.57175890636044,
+                39.10132372345238
+              ],
+              [
+                -94.57180324031978,
+                39.10132528865292
+              ],
+              [
+                -94.57190926673955,
+                39.10138993902609
+              ],
+              [
+                -94.5719213263775,
+                39.10139803134852
+              ],
+              [
+                -94.57200715433689,
+                39.101455555317486
+              ],
+              [
+                -94.57202260350113,
+                39.101470180258325
+              ],
+              [
+                -94.57208224854698,
+                39.10152656944423
+              ],
+              [
+                -94.57209290538479,
+                39.10154122250707
+              ],
+              [
+                -94.57212886349237,
+                39.101590732363704
+              ],
+              [
+                -94.57213942079355,
+                39.101611428271305
+              ],
+              [
+                -94.57217497680054,
+                39.101681228948735
+              ],
+              [
+                -94.57218671801763,
+                39.1017225441873
+              ],
+              [
+                -94.57218826151373,
+                39.10175024715844
+              ],
+              [
+                -94.57208497461285,
+                39.10174668447607
+              ],
+              [
+                -94.57208183764254,
+                39.10181513854404
+              ],
+              [
+                -94.57177668983424,
+                39.10190002878749
+              ],
+              [
+                -94.57173239355348,
+                39.10189832855794
+              ],
+              [
+                -94.57133887230468,
+                39.10188341384613
+              ],
+              [
+                -94.57123496220615,
+                39.10178597822935
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -94.5711520805485,
+                39.10211189089079
+              ],
+              [
+                -94.57115524191606,
+                39.10204342997194
+              ],
+              [
+                -94.5717193714189,
+                39.1020648667243
+              ],
+              [
+                -94.57176759113665,
+                39.10206669038741
+              ],
+              [
+                -94.57183856987871,
+                39.102069392356015
+              ],
+              [
+                -94.57205151713852,
+                39.10214600274593
+              ],
+              [
+                -94.57204809229852,
+                39.102214418089055
+              ],
+              [
+                -94.57204472615952,
+                39.10228281051431
+              ],
+              [
+                -94.57204129837,
+                39.102351225857475
+              ],
+              [
+                -94.57202025649784,
+                39.10241898854201
+              ],
+              [
+                -94.571999299629,
+                39.102486636766095
+              ],
+              [
+                -94.57197825474002,
+                39.10255439944335
+              ],
+              [
+                -94.57195723912984,
+                39.10262211633665
+              ],
+              [
+                -94.57193619418376,
+                39.10268990188547
+              ],
+              [
+                -94.57193262233228,
+                39.102758271548204
+              ],
+              [
+                -94.5718835613073,
+                39.10282488457261
+              ],
+              [
+                -94.57183444155162,
+                39.102891589134565
+              ],
+              [
+                -94.57178535106911,
+                39.102958293657025
+              ],
+              [
+                -94.57177998763453,
+                39.103026550011684
+              ],
+              [
+                -94.57177299522701,
+                39.103115903349725
+              ],
+              [
+                -94.57167103970895,
+                39.10311248820689
+              ],
+              [
+                -94.57110705127347,
+                39.10309361377669
+              ],
+              [
+                -94.57111127026428,
+                39.10300213884299
+              ],
+              [
+                -94.57111440823562,
+                39.10293369625452
+              ],
+              [
+                -94.57111754030716,
+                39.102865233076145
+              ],
+              [
+                -94.57112067240034,
+                39.10279679735368
+              ],
+              [
+                -94.57112380446455,
+                39.10272833874969
+              ],
+              [
+                -94.57112696879734,
+                39.102659852668296
+              ],
+              [
+                -94.57113009786478,
+                39.10259134601493
+              ],
+              [
+                -94.57113322988582,
+                39.10252286223953
+              ],
+              [
+                -94.57113636192848,
+                39.102454405920064
+              ],
+              [
+                -94.571139493933,
+                39.102385917566764
+              ],
+              [
+                -94.57114268464399,
+                39.10231741087221
+              ],
+              [
+                -94.57114581661581,
+                39.10224890192456
+              ],
+              [
+                -94.5711489485863,
+                39.10218039755215
+              ],
+              [
+                -94.5711520805485,
+                39.10211189089079
+              ]
+            ]
+          ]
+        ]
+      },
+      "districtAreaOverlapFraction": 1,
+      "pointInsideFullDistrict": true,
+      "pointWithinHistoricalPark": true,
+      "pointDerivedBy": "OGR PointOnSurface; not a surveyed entrance or road route",
+      "tileSHA256": "346c9e496af927537c563ae47ce0b4da4019695afdd1f582c1daf44d1fd6337e",
+      "tileRoadFeatures": 28,
+      "tileBuildingFeatures": 30,
+      "pointIntersectedMappedBuildingCount": 0,
+      "tileMissing": [],
+      "publisherEvidence": {
+        "url": "https://kcparks.org/places/kemp-margaret-park/",
+        "status": 200,
+        "title": "Margaret Kemp Park - Kansas City Parks &amp; Recreation",
+        "sha256": "2b910a6b1762da83249128ab405f9f157da0e408f1907f10325f3d9092dd49e9",
+        "finalURL": "https://kcparks.org/places/kemp-margaret-park/"
+      },
+      "publisherCouncilDistrict": 3,
+      "sourceDate": "publisher reviewed 2026-12-26; historical 2016 park polygon; 2023 effective district boundary",
+      "geometryCRS": "EPSG:4326",
+      "terms": "https://data.kcmo.org/terms",
+      "parkDatasetId": "6mtg-8522",
+      "districtDatasetId": "5qar-bf4m",
+      "limitation": "Approximate historic park interior reference, not a surveyed entrance, crash-free spawn, verified route, opening hours or current access guarantee."
+    },
+    {
+      "key": "sanford-play",
+      "id": "sanford-play-park-reference",
+      "name": "Sanford Brown Plaza \u00b7 approximate park map stop",
+      "lat": 39.06868090135413,
+      "lon": -94.55695008686644,
+      "source": "https://kcparks.org/places/sanford-brown-plaza-playground/",
+      "boundarySource": "https://data.kcmo.org/d/6mtg-8522",
+      "boundaryObjectId": "595",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/45/62",
+      "parkGeometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -94.55645954079023,
+                39.06900469850685
+              ],
+              [
+                -94.55649287057987,
+                39.06832480194366
+              ],
+              [
+                -94.55744082777201,
+                39.068357104201404
+              ],
+              [
+                -94.55740700938229,
+                39.0690386029266
+              ],
+              [
+                -94.55693320159504,
+                39.06902165171487
+              ],
+              [
+                -94.5566004913179,
+                39.06900973260247
+              ],
+              [
+                -94.55645954079023,
+                39.06900469850685
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                -94.55654226053089,
+                39.067394604263775
+              ],
+              [
+                -94.55654361813752,
+                39.06736716950692
+              ],
+              [
+                -94.5565447922133,
+                39.06736721698737
+              ],
+              [
+                -94.55701430278036,
+                39.067383139960995
+              ],
+              [
+                -94.55701459628979,
+                39.0673831398175
+              ],
+              [
+                -94.55748856854157,
+                39.06739922115404
+              ],
+              [
+                -94.55748718195106,
+                39.067426658224015
+              ],
+              [
+                -94.55748030769197,
+                39.067563852695024
+              ],
+              [
+                -94.55747340403884,
+                39.067701026584196
+              ],
+              [
+                -94.55745416661046,
+                39.068083900725654
+              ],
+              [
+                -94.5571912015863,
+                39.06807494630009
+              ],
+              [
+                -94.55698007234533,
+                39.06806777355036
+              ],
+              [
+                -94.55676894608175,
+                39.06806060041691
+              ],
+              [
+                -94.55650947119824,
+                39.068051780039916
+              ],
+              [
+                -94.55652856698497,
+                39.06766892900034
+              ],
+              [
+                -94.55653541378015,
+                39.067531778074276
+              ],
+              [
+                -94.55654226053089,
+                39.067394604263775
+              ]
+            ]
+          ]
+        ]
+      },
+      "districtAreaOverlapFraction": 0.9999999999898004,
+      "pointInsideFullDistrict": true,
+      "pointWithinHistoricalPark": true,
+      "pointDerivedBy": "OGR PointOnSurface; not a surveyed entrance or road route",
+      "tileSHA256": "982e9be18605c8c0a724a69340f80e36c66fa65798e4b37f1c0ce829def93a7b",
+      "tileRoadFeatures": 11,
+      "tileBuildingFeatures": 116,
+      "pointIntersectedMappedBuildingCount": 0,
+      "tileMissing": [],
+      "publisherEvidence": {
+        "url": "https://kcparks.org/places/sanford-brown-plaza-playground/",
+        "status": 200,
+        "title": "Sanford Brown Plaza Playground - Kansas City Parks &amp; Recreation",
+        "sha256": "a97b700f1d6ec4fa1a27804548b46fa483e3b8e940a73f17c464e1abd93fb18f",
+        "finalURL": "https://kcparks.org/places/sanford-brown-plaza-playground/"
+      },
+      "publisherCouncilDistrict": 3,
+      "sourceDate": "publisher reviewed 2026-12-26; historical 2016 park polygon; 2023 effective district boundary",
+      "geometryCRS": "EPSG:4326",
+      "terms": "https://data.kcmo.org/terms",
+      "parkDatasetId": "6mtg-8522",
+      "districtDatasetId": "5qar-bf4m",
+      "limitation": "Approximate historic park interior reference, not a surveyed entrance, crash-free spawn, verified route, opening hours or current access guarantee."
+    },
+    {
+      "key": "west-rock",
+      "id": "west-rock-park-reference",
+      "name": "West Rock Creek Park \u00b7 approximate park map stop",
+      "lat": 39.07692800969093,
+      "lon": -94.4755116826286,
+      "source": "https://kcparks.org/places/west-rock-creek-park/",
+      "boundarySource": "https://data.kcmo.org/d/6mtg-8522",
+      "boundaryObjectId": "272",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/61/64",
+      "parkGeometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -94.47445735435711,
+                39.074415574705874
+              ],
+              [
+                -94.47641459224968,
+                39.074473921148254
+              ],
+              [
+                -94.47634135241412,
+                39.07586847200233
+              ],
+              [
+                -94.47671040352964,
+                39.07588381235196
+              ],
+              [
+                -94.47661095785531,
+                39.07803130928048
+              ],
+              [
+                -94.47432140150593,
+                39.0779722070299
+              ],
+              [
+                -94.47445735435711,
+                39.074415574705874
+              ]
+            ]
+          ]
+        ]
+      },
+      "districtAreaOverlapFraction": 0.9999999999994919,
+      "pointInsideFullDistrict": true,
+      "pointWithinHistoricalPark": true,
+      "pointDerivedBy": "OGR PointOnSurface; not a surveyed entrance or road route",
+      "tileSHA256": "0fd8bd1a6c629a6b9a3998a070079c88c58b5a490ee8bab5a204e35199a09fb2",
+      "tileRoadFeatures": 4,
+      "tileBuildingFeatures": 17,
+      "pointIntersectedMappedBuildingCount": 0,
+      "tileMissing": [],
+      "publisherEvidence": {
+        "url": "https://kcparks.org/places/west-rock-creek-park/",
+        "status": 200,
+        "title": "West Rock Creek Park - Kansas City Parks &amp; Recreation",
+        "sha256": "74f626dedba3f7270a89a7317306dcc2a7cebf1f9f25d0c782e5c3a6ebcb6913",
+        "finalURL": "https://kcparks.org/places/west-rock-creek-park/"
+      },
+      "publisherCouncilDistrict": 3,
+      "sourceDate": "publisher reviewed 2026-12-26; historical 2016 park polygon; 2023 effective district boundary",
+      "geometryCRS": "EPSG:4326",
+      "terms": "https://data.kcmo.org/terms",
+      "parkDatasetId": "6mtg-8522",
+      "districtDatasetId": "5qar-bf4m",
+      "limitation": "Approximate historic park interior reference, not a surveyed entrance, crash-free spawn, verified route, opening hours or current access guarantee."
+    },
+    {
+      "key": "freeway",
+      "id": "freeway-park-reference",
+      "name": "Freeway Park \u00b7 approximate park map stop",
+      "lat": 39.095806309723784,
+      "lon": -94.54278254343681,
+      "source": "https://kcparks.org/places/freeway-park/",
+      "boundarySource": "https://data.kcmo.org/d/6mtg-8522",
+      "boundaryObjectId": "551",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/48/68",
+      "parkGeometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                -94.54407758867633,
+                39.096766955539486
+              ],
+              [
+                -94.54334855276167,
+                39.09675382992649
+              ],
+              [
+                -94.5433583708873,
+                39.09661810710488
+              ],
+              [
+                -94.54294747969851,
+                39.09660516226568
+              ],
+              [
+                -94.54294307328122,
+                39.096485754078984
+              ],
+              [
+                -94.54242537150559,
+                39.09645230897099
+              ],
+              [
+                -94.54247093127509,
+                39.09516031047657
+              ],
+              [
+                -94.54407758867633,
+                39.096766955539486
+              ]
+            ]
+          ]
+        ]
+      },
+      "districtAreaOverlapFraction": 0.999999999992586,
+      "pointInsideFullDistrict": true,
+      "pointWithinHistoricalPark": true,
+      "pointDerivedBy": "OGR PointOnSurface; not a surveyed entrance or road route",
+      "tileSHA256": "75490926771a43e8e84847afbeda592f0f1efef3785d626cc993f7c4dd4e09a7",
+      "tileRoadFeatures": 14,
+      "tileBuildingFeatures": 25,
+      "pointIntersectedMappedBuildingCount": 0,
+      "tileMissing": [],
+      "publisherEvidence": {
+        "url": "https://kcparks.org/places/freeway-park/",
+        "status": 200,
+        "title": "Freeway Park - Kansas City Parks &amp; Recreation",
+        "sha256": "521371574b56a778791743a19768c5b2f075267f947934983c359cff827e0038",
+        "finalURL": "https://kcparks.org/places/freeway-park/"
+      },
+      "publisherCouncilDistrict": 3,
+      "sourceDate": "publisher reviewed 2026-12-26; historical 2016 park polygon; 2023 effective district boundary",
+      "geometryCRS": "EPSG:4326",
+      "terms": "https://data.kcmo.org/terms",
+      "parkDatasetId": "6mtg-8522",
+      "districtDatasetId": "5qar-bf4m",
+      "limitation": "Approximate historic park interior reference, not a surveyed entrance, crash-free spawn, verified route, opening hours or current access guarantee."
+    }
+  ],
+  "sourceGeometry": {
+    "district": {
+      "url": "https://data.kcmo.org/resource/5qar-bf4m.json?$where=dist_id%3D%273%27&$select=dist_id,the_geom&$limit=1",
+      "status": 200,
+      "finalURL": "https://data.kcmo.org/resource/5qar-bf4m.json?$where=dist_id%3D%273%27&$select=dist_id,the_geom&$limit=1",
+      "sha256": "da27ad6888ba5caba70e13912a78164b662de92104aca13b428989cbae335e3f",
+      "bytes": 24122,
+      "title": "",
+      "exit": 0
+    },
+    "parks": {
+      "url": "https://data.kcmo.org/resource/6mtg-8522.json?$select=objectid,parkname,the_geom&$limit=1000",
+      "status": 200,
+      "finalURL": "https://data.kcmo.org/resource/6mtg-8522.json?$select=objectid,parkname,the_geom&$limit=1000",
+      "sha256": "a4bf1bdb8b60417df3c33f879eb1d491f29bce2518840f6e7eaf6f054bdb95db",
+      "bytes": 1266776,
+      "title": "",
+      "exit": 0
+    },
+    "terms": {
+      "url": "https://data.kcmo.org/terms",
+      "status": 200,
+      "finalURL": "https://data.kcmo.org/terms",
+      "sha256": "4f139c8ca55930e95a9b2003654477e293e6e061e158744fe04220dd930c6a78",
+      "bytes": 600245,
+      "title": "Terms of Use | KCMO | Open Data KC | data.kcmo.org",
+      "exit": 0
+    }
+  },
+  "held": [
+    {
+      "name": "Linwood Green Park",
+      "reason": "official candidate URL redirects to image only; no current dedicated publisher page confirmed",
+      "url": "https://kcparks.org/places/linwood-green-park/"
+    },
+    {
+      "name": "Sanford Brown Plaza parent page",
+      "reason": "redirects to image; verified related official playground page links to named park",
+      "url": "https://kcparks.org/places/sanford-brown-plaza/"
+    },
+    {
+      "name": "Census counties guidance candidate",
+      "reason": "HTTP 404",
+      "url": "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/counties.html"
+    }
+  ],
+  "nationalCoverage": {
+    "package": "Blueback-Civic-Administrative-Boundary-Reference-v1.zip",
+    "libraryId": "libfile_fde3_f-dfa97d576db881919e22955218922aec_5b02d22908b48191bfdd13f99fffdb44",
+    "geometryReady": 3304,
+    "sourceDiscovered": 3304,
+    "catalogOnly": 0,
+    "newRuntimeMaps": 0,
+    "gameplayVerified": 0,
+    "importedRecords": 0,
+    "integratedResources": 0
+  }
+}

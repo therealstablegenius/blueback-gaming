@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.8) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.9) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -20,6 +20,8 @@
  *          gust amplitude/frequency default 0 preserves bit-compatible lockstep & edge cases
  *  - v4.8: Zero-GC proper perpendicular lift vector (cross-product orthogonal to Vrel, bias to Up) + deterministic lateral gust component (tick-locked, phase-offset);
  *          defaults (cl0=0, gust=0) preserve bit-compatible lockstep & edge-case robustness
+ *  - v4.9: Zero-GC induced drag polar (Oswald efficiency / AR) + optional AOA-linear Cl alpha term for higher aero fidelity;
+ *          defaults (kInd=0 or cl0=0, cla=0) preserve bit-compatible lockstep & edge cases
  * ============================================================================
  */
 
@@ -264,7 +266,8 @@ export class AerospaceGNC {
  * v4.6: Zero-GC deterministic altitude wind shear + single atmosphere sample (higher long-range fidelity).
  * v4.7: Zero-GC deterministic vertical gust (tick-locked sinusoid) for turbulence fidelity.
  * v4.8: Zero-GC proper perpendicular lift (cross-product) + lateral gust component (phase-offset, tick-locked).
- * Prior Cl0=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
+ * v4.9: Zero-GC induced drag polar (Oswald/AR) + optional AOA-linear Cl for aero fidelity.
+ * Prior Cl0=0 & cla=0 & kInd=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -305,6 +308,10 @@ export class HyperAerospaceCore {
     this.refArea = 14.5;
     this.cd0 = 0.028;
     this.cl0 = 0.0; // reference lift coefficient; default 0 for lockstep compatibility
+    this.cla = 0.0; // dCl/dAlpha (per rad); default 0 preserves lockstep
+    this.aspectRatio = 8.0; // wing AR for induced drag
+    this.oswaldE = 0.8; // Oswald efficiency; used only when cl nonzero
+    this.kInd = 0.0; // induced drag factor Cl^2 / (pi AR e); default 0 for lockstep (set >0 for polar)
     this.maxThrust = 48000.0;
     this.invInertia = new Float64Array([1.0 / 3200.0, 1.0 / 5400.0, 1.0 / 4800.0]);
 
@@ -349,6 +356,16 @@ export class HyperAerospaceCore {
     this.cl0 = Number.isFinite(cl) ? cl : 0.0;
   }
 
+  /** Zero-alloc set of Cl-alpha slope (per rad). Default 0. */
+  setCla(cla) {
+    this.cla = Number.isFinite(cla) ? cla : 0.0;
+  }
+
+  /** Zero-alloc enable induced drag polar (k = 1/(pi AR e) or custom). Default 0 preserves lockstep. */
+  setInducedDrag(k) {
+    this.kInd = Number.isFinite(k) && k >= 0 ? k : 0.0;
+  }
+
   _evalDerivative(s, out) {
     const invM = 1.0 / this.mass;
     const vx = s[3], vy = s[4], vz = s[5];
@@ -373,8 +390,17 @@ export class HyperAerospaceCore {
     const mach = speed / Math.max(1.0, env[3]);
     const qBar = 0.5 * rho * speed * speed;
     const cd = this.atmo.computeDragCoefficient(this.cd0, mach);
-    const dragMag = qBar * this.refArea * cd;
-    const liftMag = qBar * this.refArea * this.cl0; // zero-alloc lift
+    // Approximate alpha from relative vertical component (zero-alloc, body-agnostic for kernel); Cl = cl0 + cla*alpha
+    let alpha = 0.0;
+    if (speed > 1e-5) {
+      alpha = Math.atan2(vry, Math.hypot(vrx, vrz)); // rad, positive nose-up relative to path
+    }
+    const cl = this.cl0 + this.cla * alpha;
+    const clClamped = Math.max(-2.5, Math.min(2.5, cl)); // stall-ish clamp, edge-case robust
+    const kIndEff = this.kInd > 0 ? this.kInd : (Math.abs(clClamped) > 1e-6 ? 1.0 / (Math.PI * this.aspectRatio * this.oswaldE) : 0.0);
+    const cdInd = kIndEff * clClamped * clClamped;
+    const dragMag = qBar * this.refArea * (cd + cdInd);
+    const liftMag = qBar * this.refArea * clClamped; // zero-alloc lift with polar
 
     let fdx = 0.0, fdy = 0.0, fdz = 0.0;
     if (speed > 1e-5) {
@@ -384,7 +410,7 @@ export class HyperAerospaceCore {
       fdy = -dragMag * vry * invSpd;
       fdz = -dragMag * vrz * invSpd;
       // Proper zero-alloc lift vector: perpendicular to Vrel, biased toward world Up via cross products
-      if (Math.abs(this.cl0) > 1e-6) {
+      if (Math.abs(clClamped) > 1e-6) {
         // liftDir = normalize( cross(Vrel, cross(Vrel, Up)) ) but scaled; Up = (0,1,0)
         // cross(Vrel, Up) = (vrz, 0, -vrx)
         // then cross(Vrel, that) = (vry*(-vrx), -(vrx*vrx + vrz*vrz), vry*(-vrz)) wait correct:
@@ -534,6 +560,8 @@ export class HyperAerospaceCore {
     if (Math.abs(this.gustAmp) > 30.0 || Math.abs(this.gustAmpLat) > 30.0) issues.push('gust amplitude extreme');
     if (Math.abs(this.gustOmega) > 1.0) issues.push('gust frequency extreme');
     if (Math.abs(this.cl0) > 5.0) issues.push('Cl0 extreme');
+    if (Math.abs(this.cla) > 10.0) issues.push('Cla extreme');
+    if (this.kInd < 0 || this.kInd > 1.0) issues.push('kInd extreme');
     // Coriolis edge check (should be small)
     const corMag = Math.hypot(this.omegaEarth[0], this.omegaEarth[1], this.omegaEarth[2]);
     if (corMag > 1e-3) issues.push('Earth rate magnitude extreme');
