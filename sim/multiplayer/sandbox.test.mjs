@@ -274,3 +274,92 @@ test('failed durable write does not acknowledge or consume a command; retry comm
   assert.equal((await f.command(a.token,move(1,'east'))).status,200);
   assert.equal(f.dbRead().revision,1);
 });
+
+test('semi-souls pursue finite purposeful activities and hold deterministic NPC conversations',async()=>{
+  const {purposeAt,npcConversations,introduction}=await import('./semi-souls.mjs');
+  const id='npc:demo:maya', slots=Array.from({length:48},(_,i)=>purposeAt(id,i*30));
+  assert.ok(slots.some(x=>x.activity==='work'));assert.ok(slots.some(x=>x.activity==='rest'));assert.ok(slots.some(x=>x.activity==='community'));
+  assert.equal(slots.filter(x=>x.activity.startsWith('walk')).length,2);
+  assert.match(introduction(id,540),/Maya Reed.*library assistant.*neighborhood library/);
+  const c=npcConversations(750,2);assert.equal(c.length,3);
+  assert.deepEqual(c,npcConversations(751,2));assert.equal(npcConversations(60,2).length,0);
+  assert.ok(c.every(x=>x.fictional&&x.messages.every(m=>m.from!==m.to)));
+});
+test('only a nearby authenticated visitor may meet a resident; no cross-seat contact exposure',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B),npc='npc:demo:maya';
+  const view=token=>f.request('/semi-souls',{token});
+  assert.equal((await view(undefined)).status,401);
+  assert.equal((await f.command(b.token,{seq:1,type:'npc-meet',npc})).body.error,'npc_out_of_range');
+  assert.equal((await f.command(a.token,{seq:1,type:'npc-opt-in',npc,channel:'sms'})).body.error,'meet_first');
+  assert.equal((await f.command(a.token,{seq:1,type:'npc-meet',npc})).status,200);
+  assert.equal((await view(a.token)).body.contacts.length,1);
+  assert.deepEqual((await view(b.token)).body.contacts,[]);
+  assert.equal((await f.command(a.token,{seq:2,type:'npc-opt-in',npc,channel:'sms',phone:'+12025550101'})).status,400);
+});
+test('NPC messages and calls require per-NPC consent; email/text/telephone are held, never sent',async t=>{
+  const f=await fixture(t),a=await f.login(A),npc='npc:demo:maya';
+  const cmd=(seq,type,extra={})=>f.command(a.token,{seq,type,npc,...extra});
+  await cmd(1,'npc-meet');
+  for(const [i,channel] of ['inbox','call','email','sms','telephone'].entries()){
+    const r=await cmd(i+2,'npc-opt-in',{channel});assert.equal(r.status,200);
+    assert.deepEqual(await cmd(i+2,'npc-opt-in',{channel}),r);
+  }
+  const v=(await f.request('/semi-souls',{token:a.token})).body.contacts[0];
+  assert.equal(v.messages.find(m=>m.channel==='inbox').status,'received');
+  assert.equal(v.messages.find(m=>m.channel==='call').status,'ringing');
+  for(const ch of ['email','sms','telephone'])assert.equal(v.messages.find(m=>m.channel===ch).status,'held-provider-unconfigured');
+  assert.equal((await cmd(7,'npc-call-answer',{answer:'accepted'})).status,200);
+  assert.equal((await cmd(8,'npc-call-answer',{answer:'accepted'})).body.error,'no_pending_call');
+  await f.restart();const again=await f.login(A);
+  const recovered=(await f.request('/semi-souls',{token:again.token})).body.contacts[0];
+  assert.equal(recovered.messages.find(m=>m.channel==='call').status,'accepted');
+  assert.equal((await f.command(again.token,{seq:8,type:'npc-revoke',npc,channel:'sms'})).status,200);
+  const after=(await f.request('/semi-souls',{token:again.token})).body.contacts[0];
+  assert.ok(!after.permissions.includes('sms'));assert.ok(!after.messages.some(m=>m.channel==='sms'));
+});
+test('schema 1 checkpoint migrates losslessly to private contacts',async t=>{
+  const f=await fixture(t),a=await f.login(A);await f.command(a.token,move(1,'east'));
+  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));const old=f.dbRead();delete old.contacts;old.schema=1;
+  db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
+  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,2);assert.deepEqual(newer.contacts[A],{met:[],permissions:[],messages:[]});
+  delete newer.contacts;newer.schema=1;assert.deepEqual(newer,old);
+});
+
+test('phone enrollment requires verification and never returns a number or provider reference to visitor/NPC',async()=>{
+  const {createPhoneEnrollment}=await import('./phone-enrollment.mjs');
+  const unavailable=createPhoneEnrollment();
+  assert.deepEqual(await unavailable.begin(A,'+12025550101'),{status:'provider-unconfigured'});
+  let now=1000,seen;
+  const broker=createPhoneEnrollment({now:()=>now,provider:{async begin(n){seen=n;return 'challenge:demo';},async verify(c,code){assert.equal(c,'challenge:demo');return code==='123456'?{contactRef:'vault:demo-only'}:null;}}});
+  await assert.rejects(broker.begin(A,'not a number'),/E.164/);
+  assert.deepEqual(await broker.begin(A,'+12025550101'),{status:'verification-required'});assert.equal(seen,'+12025550101');
+  assert.equal(broker.deliveryReference(A),null);
+  assert.deepEqual(await broker.confirm(B,'123456'),{status:'verification-expired'});
+  assert.deepEqual(await broker.confirm(A,'000000'),{status:'verification-failed'});
+  assert.deepEqual(await broker.confirm(A,'123456'),{status:'verified'});
+  assert.deepEqual(broker.status(A),{status:'verified'});assert.equal(broker.deliveryReference(A),'vault:demo-only');
+  assert.deepEqual(broker.revoke(A),{status:'revoked'});assert.equal(broker.deliveryReference(A),null);
+  await broker.begin(A,'+12025550101');now+=300001;
+  assert.deepEqual(await broker.confirm(A,'123456'),{status:'verification-expired'});
+});
+
+test('NPC-to-NPC in-world texts reflect completed shifts and are deterministically bounded',async()=>{
+  const {npcTexts}=await import('./semi-souls.mjs');
+  const messages=npcTexts(1000,8);
+  assert.equal(messages.length,3);assert.equal(new Set(messages.map(m=>m.id)).size,3);
+  assert.deepEqual(messages,npcTexts(1001,8));assert.notDeepEqual(messages,npcTexts(1000,9));
+  assert.equal(npcTexts(600,8).length,0);
+  assert.ok(messages.every(m=>m.from!==m.to&&m.channel==='npc-inbox'&&m.body.includes('finished my shift')));
+});
+
+test('speech adapter requires user activation, local voices, and does not use cloud voice or microphone',async()=>{
+  const {createLocalSpeech}=await import('./voice-adapter.mjs');
+  let active=false,spoken,canceled=0;
+  const synth={getVoices:()=>[{lang:'en-US',localService:false},{lang:'en-US',localService:true}],speak:u=>{spoken=u;},cancel:()=>{canceled++;}};
+  const tts=createLocalSpeech({synth,Utterance:class{constructor(text){this.text=text;}},hasUserActivation:()=>active});
+  assert.equal(tts.enable(),false);assert.equal(tts.speak('Hello').status,'unavailable');
+  active=true;assert.equal(tts.enable(),true);
+  assert.equal(tts.speak('Hello, I am a fictional resident.').status,'queued-local-speech');
+  assert.equal(spoken.voice.localService,true);assert.match(spoken.text,/fictional resident/);
+  tts.disable();assert.ok(canceled>=2);assert.equal(tts.speak('Again').status,'unavailable');
+});
