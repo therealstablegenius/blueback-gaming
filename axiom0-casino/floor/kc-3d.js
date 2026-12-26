@@ -33,6 +33,12 @@ import { AerospaceTelemetryHUD } from './aerospace-hud.js';
 import { BRIDGE_SLOTS } from './aerospace-bridge-slots.js';
 import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
 import { CitySigns } from './kc-signs.js';
+import { HomeSigns } from './homes-signs.js';
+import { HomePhotos } from './homes-photos.js';
+import { openTour } from './homes-tour.js';
+import { commutePanel } from './homes-commute.js';
+import { homesList, homeSheet, sheet } from './homes-list.js';
+import { money, place, loadHomes } from './homes-core.js';
 import { DistrictPanel } from './kc-third.js';
 import { Player } from './bb-player.js';
 import { Tour } from './kc-tour.js';
@@ -95,7 +101,14 @@ function demTile(x, y) {
 }
 const N = 30, UP = new Float32Array((N + 1) ** 2 * 3).map((_, i) => (i % 3 === 1 ? 1 : 0));
 let photos = true, nasaMode = false;
+// A home for sale wears the wall and roof colors from its own front photo. The map waits for the listings two seconds at most, once.
+const dressed = Promise.race([loadHomes().then((f) => f.homes.filter((h) => !h.approx && h.look)), new Promise((ok) => setTimeout(() => ok(null), 2000))]);
+async function dress(tile) {
+  const list = await dressed || (await Promise.race([loadHomes(), null]))?.homes.filter((h) => !h.approx && h.look); if (!list) return;
+  for (const h of list) { const t = tileAt(h.lat, h.lon); if (t.c !== tile.c || t.r !== tile.r) continue; const p = geo.toMeters(h.lat, h.lon), b = buildingAt(tile.buildings, p.x, p.z); if (b) { b.look = { wall: h.look[0], roof: h.look[1] }; if (!b.h && h.floors) b.h = h.floors * 3; } }
+}
 async function prepare(tile) {
+  await dress(tile);
   const sw = tileSW(tile.c, tile.r), a = merc(sw.lat + GRID.dLat, sw.lon, Z), b = merc(sw.lat, sw.lon + GRID.dLon, Z), need = new Map();
   for (let x = Math.floor(a.x); x <= Math.floor(b.x + 0.01); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y + 0.01); y++) need.set(x + ',' + y, await demTile(x, y));
   const px = (X, Y) => { const h = need.get(Math.floor(X / 256) + ',' + Math.floor(Y / 256)); return h ? h[(Y & 255) * 256 + (X & 255)] : null; };
@@ -161,6 +174,23 @@ const traffic = new Traffic(scene, city, { max: LOW ? 16 : 40, reach: LOW ? 180 
 const shops = new ShopsView(scene, city, { ground: (x, z) => ground(x, z) });
 const souls = new SoulsView(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t), goTo: (lat, lon, label) => go(lat, lon, label), low: LOW, enter: (id) => enterHome(id) });
 const signs = new CitySigns(scene, city, { ground: (x, z) => ground(x, z), camera, low: LOW });
+// Homes for sale (tools/homes): a yard sign out front, a price tag from above, and the whole list by address.
+const homes = new HomeSigns(scene, { geo, ground: (x, z) => ground(x, z), max: LOW ? 8 : 16, when: new Promise((ok) => { const up = () => (city.live.size ? ok() : setTimeout(up, 400)); up(); }), road: (x, z) => { const n = nearestOnStreets(city.near(x, z, 90).flatMap((t) => t.streets.filter((s) => s.cls <= 3)), x, z); return n && { x: n.x, z: n.z, d: n.d, width: n.street.width }; } });
+/** The building a listing stands on: the one its point is in, or the one whose walls come within 9 m of it. */
+function buildingAt(all, x, z) { const on = all.find((b) => holds(b.pts, x, z)); if (on) return on; let best = null, bd = 9; for (const b of all) { if (Math.abs(b.pts[0].x - x) > 120 || Math.abs(b.pts[0].z - z) > 120) continue; const c = centre(b), d = Math.min(Math.hypot(c.x - x, c.z - z), ...b.pts.map((p) => Math.hypot(p.x - x, p.z - z))); if (d < bd) { bd = d; best = b; } } return best; }
+const homeBuilding = (h) => buildingAt(city.near(h.x, h.z, 40).flatMap((t) => t.buildings), h.x, h.z);
+// The front photo of a home for sale settles on its real house as you come up to it.
+const homePhotos = new HomePhotos(scene, { signs: homes, camera, building: homeBuilding, road: homes.road, ground: (x, z) => ground(x, z), night, calm: still, max: LOW ? 2 : 4, offset: (b) => (b.kind === 1 ? 2 : 0.35) });
+let homesPanel = null, homeView = null; // homeView: turn to the front of this house once its photo is placed
+function showHomes(on = $('homes-panel').hidden) { $('homes-panel').hidden = !on; $('homes-btn').setAttribute('aria-pressed', on); if (on) { dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); tour.show(false); $('card').hidden = true; homesPanel?.refresh(); } }
+function goHome(h) { if (cam.mode === 'ride' || cam.mode === 'drive') setMode('orbit'); if (innerWidth <= 720) showHomes(false); if (cam.mode === 'orbit') { cam.dist = 150; cam.pitch = 0.7; } homePhotos.show(h); homeView = h.photos.length ? h : null; go(h.lat, h.lon, h.address + ' \u00b7 ' + money(h.price)); }
+homes.ready.then((feed) => {
+  if (!feed.homes.length) return; $('homes-btn').hidden = false; const top = document.createElement('div'), title = document.createElement('h2'), shut = document.createElement('button'), body = document.createElement('div');
+  top.className = 'homes-top'; title.textContent = 'Homes for sale'; shut.type = 'button'; shut.textContent = 'Close'; shut.addEventListener('click', () => showHomes(false)); top.append(title, shut); $('homes-panel').append(top, body);
+  homesPanel = homesList(body, feed, { go: goHome, inside: (h) => walkInside(h), from: () => geo.toLatLon(cam.x, cam.z) }); $('homes-btn').addEventListener('click', () => showHomes());
+  for (const id of ['dash-btn', 'souls-btn', 'third-btn', 'tour-btn', 'music-btn']) $(id).addEventListener('click', () => showHomes(false));
+  const mine = feed.homes.find((h) => h.id === params.get('home')); if (mine) { goHome(mine); if (params.get('inside') === '1' && mine.rooms.length) walkInside(mine); } else if (params.get('tab') === 'homes') showHomes(true);
+});
 const honk = new HonkCorner(scene, camera, { canvas: renderer.domElement, geo, near: (x, z, r) => city.near(x, z, r), ground: (x, z) => ground(x, z), signs });
 const third = new DistrictPanel(document.getElementById('third'), { scene, geo, ground: (x, z) => ground(x, z), go: (lat, lon, label) => {if(cam.mode==='ride'||cam.mode==='drive')setMode('orbit');return go(lat, lon, label);}, low: LOW, where: () => geo.toLatLon(cam.x, cam.z), base: () => cam.y });
 const player = new Player(document.getElementById('player'));
@@ -341,8 +371,12 @@ function enterHome(id) {
   let best = null, bd = 30; for (const t of city.near(h.home.x, h.home.z, 40)) for (const b of t.buildings) if (b.kind <= 2) { const c = centre(b), d = Math.hypot(c.x - h.home.x, c.z - h.home.z); if (d < bd) { bd = d; best = b; } }
   if (best) enter(best); else say('No house found at their address yet.');
 }
+const saleAt = (b, c) => homes.near(c.x, c.z, 60).filter((h) => (b ? homeBuilding(h) === b : Math.hypot(h.x - c.x, h.z - c.z) < 9)); // apartments can have several
+function walkInside(h) { openTour(h, { onExit: () => say('Back outside ' + h.address + '.') }); }
 function enter(b) {
-  const c = centre(b), tile = city.near(c.x, c.z, 1).find((t) => t.buildings.includes(b)), shop = tile && assignShops(tile).find((s) => s.pts === b.pts);
+  const c = centre(b), sale = saleAt(b, c), open = sale.find((h) => h.rooms.length && h === homePhotos.picked?.home) || sale.find((h) => h.rooms.length); if (open) return walkInside(open);
+  if (sale.length && b.kind <= 2) return openInside({ kind: 'home', name: sale[0].address, sub: 'a made-up room: this listing has no indoor photos' }, { onExit: () => say('Back outside.') });
+  const tile = city.near(c.x, c.z, 1).find((t) => t.buildings.includes(b)), shop = tile && assignShops(tile).find((s) => s.pts === b.pts);
   if (shop) return openInside({ ...shop }, { onExit: () => say(`You stepped out of ${shop.name}.`) });
   const where = city.addresses(c.x, c.z, 40)[0];
   if (b.kind <= 2) {
@@ -366,8 +400,14 @@ function pick(px, py) {
   let c = q; if (b) c = { x: b.pts.reduce((a, v) => a + v.x, 0) / b.pts.length, z: b.pts.reduce((a, v) => a + v.z, 0) / b.pts.length };
   const near = city.addresses(c.x, c.z, 60), a = (b && near.find((v) => holds(b.pts, v.x, v.z))) || near[0], g = geo.toLatLon(q.x, q.z), spot = city.locate(q.x, q.z);
   $('card-title').textContent = a ? (a.d < 25 ? '' : 'Near ') + a.text : spot.street === 'OFF STREET' ? 'No address on file here' : 'On ' + (tiles.flatMap((t) => t.streets).find((s) => s.name.toUpperCase() === spot.street)?.name || 'this street');
-  $('card-text').textContent = [b && USE[b.kind], b && (b.h ? Math.round(b.h * 3.281) + ' ft tall' : 'height not measured'), b && Math.round(Math.abs(area(b.pts)) * 10.764).toLocaleString() + ' sq ft footprint', a?.zip && 'ZIP ' + a.zip].filter(Boolean).join(' · ') || 'Street level';
-  inBtn.hidden = !b; inBtn.onclick = () => { $('card').hidden = true; enter(b); };
+  $('card-text').textContent = a?.zip ? 'ZIP ' + a.zip : 'Kansas City'; const building = b ? [['Building', USE[b.kind]], ['Height', b.h ? Math.round(b.h * 3.281) + ' ft' : 'Not measured'], ['Footprint', Math.round(Math.abs(area(b.pts)) * 10.764).toLocaleString() + ' sq ft']] : [['Location', 'Street level']];
+  if (!flatGround) { // the 3DEP ground this map already stands on: rise over 40 m, both ways, so it needs no new request
+    const y = ground(c.x, c.z), [n, e, w, u] = [[0, -20], [20, 0], [-20, 0], [0, 20]].map(([i, j]) => ground(c.x + i, c.z + j));
+    if (y !== null) building.push(['Ground elevation', Math.round((y + BASE) * 3.281).toLocaleString() + ' ft']); if ([n, e, w, u].every((v) => v !== null)) { const k = Math.round(Math.hypot(e - w, u - n) / 40 * 100); building.push(['Ground slope', (k < 1 ? 'Level' : 'About ' + k + '%')]); }
+  }
+  const sale = saleAt(b, c);
+  $('card-sale').replaceChildren(...sale.slice(0, 6).flatMap((h) => { const p = document.createElement('p'); p.className = 'sheet-tag'; p.textContent = 'For sale'; const n = document.createElement('p'); n.className = 'sheet-place'; n.textContent = [h.address, place(h)].filter(Boolean).join(', '); return [p, n, homeSheet(h, (i) => homePhotos.show(h, i)), commutePanel(h)]; }), sheet({ lines: building })); if (sale.length) { homePhotos.show(sale[0]); $('homes-panel').hidden || homesPanel?.mark(sale[0].id); }
+  inBtn.textContent = sale.some((h) => h.rooms.length) ? '3D tour' : 'Go inside'; inBtn.hidden = !b; inBtn.onclick = () => { $('card').hidden = true; enter(b); };
   $('drop').href = '/truth-ave?at=' + g.lat.toFixed(6) + ',' + g.lon.toFixed(6); $('card').hidden = false;
 }
 
@@ -377,6 +417,7 @@ function drawRadar(x, z, yaw) {
   const c = radar, R = 160, k = 0.42; c.clearRect(0, 0, 320, 320); c.save(); c.beginPath(); c.arc(R, R, R - 2, 0, 7); c.clip(); c.translate(R, R); c.rotate(yaw);
   for (const t of city.near(x, z, 380)) { c.fillStyle = '#3c4658'; for (const b of t.buildings) { if (Math.abs(b.pts[0].x - x) > 420 || Math.abs(b.pts[0].z - z) > 420) continue; c.beginPath(); b.pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo']((p.x - x) * k, (p.z - z) * k)); c.fill(); }
     for (const s of t.streets) { c.strokeStyle = s.arterial ? '#f5b942' : '#8995a8'; c.lineWidth = s.arterial ? 4 : 1.6; c.beginPath(); s.pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo']((p.x - x) * k, (p.z - z) * k)); c.stroke(); } }
+  c.fillStyle = '#7ee2a8'; for (const h of homes.near(x, z, 380)) { c.beginPath(); c.arc((h.x - x) * k, (h.z - z) * k, 6, 0, 7); c.fill(); }
   c.restore(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(R, R - 13); c.lineTo(R + 9, R + 10); c.lineTo(R, R + 5); c.lineTo(R - 9, R + 10); c.fill();
   c.fillStyle = '#fff'; c.font = '700 22px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', R + Math.sin(yaw) * (R - 18), R - Math.cos(yaw) * (R - 18));
 }
@@ -432,6 +473,8 @@ function frame(now) {
   airNPC.update(dt, cam.mode === 'orbit' || cam.mode === 'fly');
   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
   dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+  homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
+  if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
   tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); worldMap.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
@@ -452,7 +495,7 @@ function aeroHud(off) {
   if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = 'auto'; V.after(telemetry.hud.canvas); } // right over the 3D view, under every panel, button and toast
   telemetry.hud.canvas.style.display = ''; telemetry.hud.render(track.snapshot(telemetry.snap));
 }
-window.KC3D = { hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, observedAir, observedRail, airport, transportAudio, callManager, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, observedAir, observedRail, airport, transportAudio, callManager, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();

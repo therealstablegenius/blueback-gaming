@@ -9,6 +9,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {MachineCore,SECURITY} from './src/machine.ts';
 import {kcToday} from './src/kc-today.ts';
 import {kcMap} from './src/kc-tiles.ts';
+import {homesFeed} from './src/homes.ts';
 import {siteAssetPath,sitePagePolicy,assetCacheControl,siteRedirect,siteFrameOptions} from './src/site-assets.ts';
 const here=path.dirname(fileURLToPath(import.meta.url));
 export function openStore(filename=':memory:'){
@@ -80,14 +81,14 @@ export function localServer(core,options={}){
    }
    const chunks=[];let n=0;for await(const c of req){n+=c.length;if(n>8192){res.writeHead(413);res.end();return;}chunks.push(c);}
    const body=chunks.length?Buffer.concat(chunks):undefined;
-   const r=(p==='/api/kc-today'&&await kcToday(new Request(url,{method:req.method}),{fetch:options.todayFetch}))||(p.startsWith('/api/kc/')&&await kcMap(new Request(url,{method:req.method,headers,body}),{fetch:options.kcFetch,cache:options.kcCache}))||await (tenant?.core||core).fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
+   const r=((p==='/api/homes'||p.startsWith('/api/homes/'))&&await homesFeed(new Request(url,{method:req.method}),options.homes))||(p==='/api/kc-today'&&await kcToday(new Request(url,{method:req.method}),{fetch:options.todayFetch}))||(p.startsWith('/api/kc/')&&await kcMap(new Request(url,{method:req.method,headers,body}),{fetch:options.kcFetch,cache:options.kcCache}))||await (tenant?.core||core).fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
   }catch(e){console.error(e);if(!res.headersSent)res.writeHead(500);res.end();}
  });
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const dataDir=process.env.DATA_DIR||path.join(here,'data');fs.mkdirSync(dataDir,{recursive:true,mode:0o700});process.umask(0o077);
  if(process.env.BIND_HOST&&process.env.BIND_HOST!=='127.0.0.1'&&!process.env.PUBLIC_ORIGIN)throw Error('Non-loopback binding requires PUBLIC_ORIGIN');
- const store=openStore(path.join(dataDir,'machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY,{readKey:process.env.ORACLE_READ_KEY,signingKey:process.env.ORACLE_SIGNING_KEY,peerWalletAddress:process.env.ORACLE_PEER_WALLET_ADDRESS}),server=localServer(core,{publicOrigin:process.env.PUBLIC_ORIGIN,assetsDir:process.env.CASINO_ASSETS_DIR});
+ const store=openStore(path.join(dataDir,'machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY,{readKey:process.env.ORACLE_READ_KEY,signingKey:process.env.ORACLE_SIGNING_KEY,peerWalletAddress:process.env.ORACLE_PEER_WALLET_ADDRESS}),server=localServer(core,{publicOrigin:process.env.PUBLIC_ORIGIN,assetsDir:process.env.CASINO_ASSETS_DIR,homes:process.env.HOMES_FEED&&{get:async(k)=>k==='feed'?fs.readFileSync(process.env.HOMES_FEED,'utf8'):fs.readFileSync(path.join(process.env.HOMES_PHOTOS||'photos',k.slice(6)+'.webp'))}});
    if(process.env.OLLAMA_MODEL){core.casino.welcome=hostSelector({fetch},process.env.OLLAMA_MODEL);core.casino.opening=openingSelector({fetch},process.env.OLLAMA_MODEL);}
  const timer=setInterval(()=>core.settleDue(),1500);timer.unref();
  server.listen(Number(process.env.PORT)||3000,process.env.BIND_HOST||'127.0.0.1',()=>console.log('AXIOM VLT demo: http://127.0.0.1:'+(Number(process.env.PORT)||3000)));
