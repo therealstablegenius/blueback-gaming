@@ -36,6 +36,19 @@ with sync_playwright() as p:
       if choice=='prototype':
         assert visible.locator('[data-preview]').count()==count
         assert visible.locator('[data-equip], [data-vehicle]').count()==0
+    # Episode 9 has no escort group. The complete catalog and the
+    # chapter-compatible view intentionally report different utility counts.
+    readiness.select_option('chapter-utility')
+    assert visible.count()==17
+    assert not page.locator('[data-asset-id=float]').is_visible()
+    readiness.select_option('utility')
+    assert visible.count()==18
+    page.locator('[data-equip=float]').click()
+    assert page.locator('#utility-select').input_value()=='float'
+    assert 'Not usable in this episode' in page.locator('#utility-description').inner_text()
+    page.locator('[data-equip=caretaker]').click()
+    assert '1 available check-in' in page.locator('#utility-description').inner_text()
+    assert 'Only the companion is eligible' in page.locator('[data-asset-id=caretaker]').inner_text()
     readiness.select_option('baseline')
     assert visible.count()==2
     assert visible.locator('[data-preview]').count()==2

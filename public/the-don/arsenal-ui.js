@@ -1,11 +1,22 @@
+import {EPISODES} from './campaign.js';
 import {MODEL_IDS} from './arsenal-models.js';
-import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,validUtility} from './arsenal.js';
+import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,validUtility,utilityChapterFit} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
   const loadout=createLoadoutSession(storage);
   let role='ally',episode=1;
   const labels={baseline:'Standard issue',utility:'Playable utility',concept:'Design concept only',vehicle:'Playable in vehicle operations'};
   for(const item of UTILITY){const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;select.append(option)}
-  const equipButtons=new Map();
+  const equipButtons=new Map(),utilityDetails=new Map();
+  const chapter=()=>EPISODES.find(ep=>ep.id===episode);
+  const chapterFit=item=>utilityChapterFit(item,chapter());
+  function utilityDetail(item){
+    const fit=chapterFit(item);
+    if(!fit.compatible)return item.description+' '+(fit.note||'Chapter compatibility unavailable.')+' The selection is kept for later chapters.';
+    const allowance=item.effect==='care-checkin'
+      ?fit.capacity+' available check-in'+(fit.capacity===1?'':'s')
+      :fit.capacity+' charges';
+    return item.description+' '+allowance+' · '+item.cooldown+'s recharge.'+(fit.note?' '+fit.note:'');
+  }
   function namePreview(button,item){
     button.setAttribute('aria-label','Inspect '+item.name+' 3D model');
     button.setAttribute('aria-controls','asset-preview');
@@ -16,8 +27,10 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   function describe(){
     const item=itemFor(select.value);
     namePreview(previewButton,item);
-    description.textContent=item.description+' '+item.charges+' charges · '+item.cooldown+'s recharge.'+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.');
+    description.textContent=utilityDetail(item)+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.');
     for(const [id,b] of equipButtons){
+      const entry=itemFor(id),details=utilityDetails.get(id),next=utilityDetail(entry);
+      if(details.textContent!==next)details.textContent=next;
       const equipped=id===select.value;
       b.setAttribute('aria-pressed',String(equipped));
       b.setAttribute('aria-label','Equip '+itemFor(id).name+' for '+(role==='don'?'The Don':'ally'));
@@ -33,7 +46,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   const controls=document.createElement('div'),filterLabel=document.createElement('label'),filter=document.createElement('select');
   controls.className='equipment-filter';controls.id='equipment-controls';
   filter.id='equipment-filter';filterLabel.htmlFor=filter.id;filterLabel.textContent='Readiness';
-  for(const [value,label] of [['all','All'],['vehicle','Playable vehicles'],['utility','Playable utilities'],['baseline','Standard issue'],['concept','All concepts'],['inspectable','All 3D previews'],['prototype','Prototype concepts'],['unmodeled','Concepts without models']]){
+  for(const [value,label] of [['all','All'],['vehicle','Playable vehicles'],['utility','Playable utilities'],['chapter-utility','Chapter-compatible utilities'],['baseline','Standard issue'],['concept','All concepts'],['inspectable','All 3D previews'],['prototype','Prototype concepts'],['unmodeled','Concepts without models']]){
     const opt=document.createElement('option');opt.value=value;opt.textContent=label;filter.append(opt);
   }
   const domainLabel=document.createElement('label'),domainFilter=document.createElement('select');
@@ -60,6 +73,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       name.textContent=item.name;tag.textContent=labels[item.ready];details.textContent=item.description;
       row.append(name,tag,details);
       if(item.ready==='utility'){
+        utilityDetails.set(item.id,details);
         const b=document.createElement('button');b.type='button';b.dataset.equip=item.id;
         b.addEventListener('click',()=>equip(item.id));equipButtons.set(item.id,b);row.append(b);
       }
@@ -79,7 +93,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     for(const section of catalog.querySelectorAll('section')){
       let visible=false;
       for(const row of section.querySelectorAll('[data-asset-id]')){
-        row.hidden=!catalogMatches(itemFor(row.dataset.assetId),filter.value,search.value,domainFilter.value,MODEL_IDS);
+        row.hidden=!catalogMatches(itemFor(row.dataset.assetId),filter.value,search.value,domainFilter.value,MODEL_IDS,chapter());
         if(!row.hidden){visible=true;shown++;}
       }
       section.hidden=!visible;

@@ -94,9 +94,28 @@ export const catalogCanInspect=(item,modelIds=[])=>!!item&&(item.ready==='vehicl
 export const CATALOG_DOMAINS=Object.freeze([...new Set(ARSENAL.map(item=>item.domain))].sort());
 // Readiness, exact domain and all case-insensitive search terms must match.
 // Inspection categories never imply equip, operation or simulation readiness.
-export function catalogMatches(item,readiness='all',query='',domain='all',modelIds=[]){
+// Chapter fit is a briefing-time contract, not a guarantee that a utility
+// can activate at any instant. Runtime proximity, cooldown and state gates
+// remain authoritative. An unavailable saved preference is never rewritten.
+export function utilityChapterFit(item,chapter){
+ const mode=chapter?.mode;
+ if(item?.ready!=='utility'||!['rescue','escort','collect','defend','boss'].includes(mode))
+  return {compatible:false,capacity:0,note:''};
+ const survivors=mode==='rescue'||mode==='escort';
+ if(item.effect==='escort-beacon')return survivors
+  ?{compatible:true,capacity:item.charges,note:'Contact a survivor first.'}
+  :{compatible:false,capacity:0,note:'Not usable in this episode. Rescue and escort chapters only.'};
+ if(item.effect==='care-checkin'){
+  const capacity=survivors?item.charges:1;
+  return {compatible:true,capacity,note:survivors?'Check in with distinct recipients.':'Only the companion is eligible in this episode.'};
+ }
+ return {compatible:true,capacity:item.charges,note:''};
+}
+export function catalogMatches(item,readiness='all',query='',domain='all',modelIds=[],chapter=null){
  if(!item||(domain!=='all'&&domain!==item.domain))return false;
- if(readiness==='inspectable'){
+ if(readiness==='chapter-utility'){
+  if(!utilityChapterFit(item,chapter).compatible)return false;
+ }else if(readiness==='inspectable'){
   if(!catalogCanInspect(item,modelIds))return false;
  }else if(readiness==='prototype'||readiness==='unmodeled'){
   if(item.ready!=='concept'||catalogCanInspect(item,modelIds)!==(readiness==='prototype'))return false;
@@ -300,7 +319,7 @@ function petalGroup(s){
  return {following:group.length,separated,safe:people.filter(o=>o.state==='secured').length,total:people.length};
 }
 function petalReadiness(s){
- if(!['rescue','escort'].includes(s.episode.mode))
+ if(!utilityChapterFit(itemFor('float'),s.episode).compatible)
   return {available:false,code:'escort-only',reason:'Float Petal is for rescue and escort chapters.',hint:'Choose Float Petal for survivor chapters.'};
  if(!(s.player.hp>0))return {available:false,code:'player-down',reason:'Float Petal requires an active player.',hint:''};
  const group=petalGroup(s);

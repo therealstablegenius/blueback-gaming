@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ARSENAL,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,itemFor} from '../public/the-don/arsenal.js';
+import {ARSENAL,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,itemFor,UTILITY,utilityChapterFit,utilityAvailability,utilityStatus} from '../public/the-don/arsenal.js';
 test('equipment search matches case-insensitive words across name, domain and description',()=>{
  const matching=(filter,query)=>ARSENAL.filter(item=>catalogMatches(item,filter,query)).map(item=>item.id);
  assert.equal(matching('all','').length,58);
@@ -462,3 +462,66 @@ test('utility HUD distinguishes active time from recharge for both roles in all 
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
 
+
+test('chapter-compatible filter uses real chapter modes and never promises instantaneous activation',()=>{
+ for(const ep of EPISODES)for(const role of ['don','ally']){
+  const escort=['rescue','escort'].includes(ep.mode);
+  const compatible=ARSENAL.filter(item=>catalogMatches(item,'chapter-utility','','all',MODEL_IDS,ep));
+  assert.equal(compatible.length,escort?18:17);
+  assert.ok(compatible.every(item=>item.ready==='utility'));
+  assert.equal(compatible.some(item=>item.id==='float'),escort);
+  assert.equal(catalogMatches(itemFor('float'),'chapter-utility','float rescue','Rescue',MODEL_IDS,ep),escort);
+  assert.equal(catalogMatches(itemFor('float'),'chapter-utility','float rescue','Medical',MODEL_IDS,ep),false);
+  for(const item of UTILITY){
+   const s=createRun(ep,role,'runner',item.id);
+   const before=JSON.stringify(s);
+   const fit=utilityChapterFit(item,ep);
+   assert.equal(fit.compatible,item.id!=='float'||escort);
+   assert.equal(fit.capacity,item.id==='float'&&!escort?0:item.id==='caretaker'&&!escort?1:item.charges);
+   if(item.id==='float')assert.equal(utilityAvailability(s).code,escort?'no-escort':'escort-only');
+   if(item.id==='caretaker')assert.equal(utilityStatus(s).care.limit,fit.capacity);
+   assert.equal(JSON.stringify(s),before);
+  }
+ }
+ assert.equal(ARSENAL.filter(item=>catalogMatches(item,'chapter-utility','','all',MODEL_IDS)).length,0);
+ assert.equal(utilityChapterFit(itemFor('float'),{mode:'invalid'}).compatible,false);
+});
+test('briefing and locker warn of a chapter-incompatible utility, retain role preferences, and show the effective check-in capacity',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const store={};let writes=0,opened=[];
+  const storage={getItem:k=>store[k],setItem:(k,v)=>{writes++;store[k]=v}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onPreview:id=>opened.push(id),onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const filter=wrapper.children.find(n=>n.id==='equipment-controls').children.find(n=>n.id==='equipment-filter');
+  const rows=catalog.querySelectorAll('[data-asset-id]'),row=id=>rows.find(n=>n.dataset.assetId===id);
+  const detail=id=>row(id).children.find(n=>n.tagName==='SMALL').textContent;
+  const equip=id=>row(id).children.find(n=>n.dataset.equip===id);
+  for(const role of ['don','ally']){
+   ui.setRole(role,1);catalogToggle.click();equip('float').click();
+   assert.match(description.textContent,/Contact a survivor first/);
+   assert.equal(ui.selection(role),'float');
+   const before=writes;
+   ui.setRole(role,2);catalogToggle.click();
+   assert.equal(writes,before);assert.equal(select.value,'float');
+   assert.match(description.textContent,/Not usable in this episode/);
+   assert.match(detail('float'),/Not usable in this episode/);
+   previewButton.click();assert.equal(opened.at(-1),'float');
+   filter.value='chapter-utility';filter.dispatchEvent(new Event('change'));
+   assert.equal(rows.filter(n=>!n.hidden).length,17);assert.ok(row('float').hidden);
+   filter.value='utility';filter.dispatchEvent(new Event('change'));
+   assert.equal(rows.filter(n=>!n.hidden).length,18);assert.equal(row('float').hidden,false);
+   equip('caretaker').click();
+   assert.match(description.textContent,/1 available check-in · 12s recharge/);
+   assert.match(detail('caretaker'),/Only the companion is eligible/);
+   ui.setRole(role,4);
+   assert.match(description.textContent,/2 available check-ins · 12s recharge/);
+   assert.match(detail('float'),/Contact a survivor first/);
+   assert.doesNotMatch(description.textContent,/Only the companion is eligible/);
+   catalogToggle.click();filter.value='chapter-utility';filter.dispatchEvent(new Event('change'));
+   assert.equal(rows.filter(n=>!n.hidden).length,18);
+  }
+  assert.equal(ui.selection('don'),'caretaker');assert.equal(ui.selection('ally'),'caretaker');
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
