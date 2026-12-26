@@ -18,7 +18,7 @@ const records=createMobilityRecords(()=>window.localStorage);
 const inspection=createAssetPreview({panel:$('vehicle-inspection'),host:$('vehicle-preview-canvas'),title:$('vehicle-preview-title'),turn:$('vehicle-preview-turn'),quality:$('vehicle-preview-quality'),stats:$('vehicle-preview-stats'),close:$('vehicle-preview-close')});
 $('inspect-vehicle').onclick=()=>inspection.show(chosen,$('inspect-vehicle'));
 
-let padStatus='',visible=!document.hidden,previousAttempt=null,finalRedraw=false;
+let padStatus='',visible=!document.hidden,previousAttempt=null,staticRedraw=false;
 try{$('role').value=JSON.parse(localStorage.getItem('bb-the-don-v1')||'{}').mode==='don'?'don':'ally'}catch{}
 for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;opt.textContent='Episode '+c.id+' · '+c.name;$('episode').append(opt)}
 $('episode').value=String(Math.min(9,Math.max(1,Number(query.get('episode'))||1)));
@@ -38,17 +38,17 @@ for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=d
 $('fleet-order').addEventListener('change',list);
 list();
 function clearGraphicsNotice(){
- finalRedraw=false;
+ staticRedraw=false;
  const notice=$('graphics-status');notice.hidden=true;notice.textContent='';delete notice.dataset.phase;
  for(const id of ['pause','camera','lights','retry'])$(id).disabled=false;
 }
 function graphicsChanged(phase){
  if(!state)return;
  const graphicsLost=phase==='lost';
- // A debrief normally stops all draws. Restoration invalidates that last
- // frame too, so request one frozen-state draw on the next visible frame.
- finalRedraw=!graphicsLost&&state.status==='complete';
+ // A static scene (pause or debrief) needs one fresh frame after recovery,
+ // not a continuous draw loop. Keep the simulation frozen.
  suspendMobilityForGraphics(state,held,padInput);
+ staticRedraw=!graphicsLost&&state.status!=='playing';
  last=performance.now();
  const notice=$('graphics-status');
  notice.dataset.phase=phase;
@@ -153,9 +153,9 @@ function frame(t){
  renderer?.canRender();
  const before=state,pad=pollPad();
  if(!state||!renderer||state!==before||!renderer.canRender())return;
- if(state.status==='complete'){
-  if(finalRedraw){finalRedraw=false;renderer.render(state)}
-  return; // no simulation step, score write, or debrief rebuild
+ if(state.status!=='playing'){
+  if(staticRedraw){staticRedraw=false;renderer.render(state)}
+  return; // no simulation step, repeated HUD update, score write or debrief rebuild
  }
  stepMobility(state,dt,input(pad));renderer.render(state);hud();
  if(state.status==='complete'){const record=records.complete(state.craft.id,state.cleared,state.support?.completed||0);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'+(state.support?' '+supportStatus(state).label+': '+state.support.completed+'/5'+(record.persistent?' · Local best ':' · Available best ')+(record.profile.support[state.craft.id]||0)+'/5.':'');showDebrief(state,record);$('again').focus()}
@@ -169,9 +169,9 @@ function launch(next,previous=null){
  state=begin(next);previousAttempt=previous;
  try{
   renderer ||= new MobilityRenderer($('scene'),$('quality').value,graphicsChanged,()=>{
-   // A viewport change (including emulated portrait/landscape rotation)
-   // clears the prior frame without a context loss. Coalesce redraw requests.
-   if(state?.status==='complete')finalRedraw=true;
+   // A viewport change clears a frozen frame without a context loss.
+   // Coalesce resize, recovery, and inspection changes for pause/debrief.
+   if(state&&state.status!=='playing')staticRedraw=true;
   });
   renderer.setup(state);
   clearDebrief();$('hangar').hidden=true;$('result').hidden=true;$('hud').hidden=false;$('pause').hidden=false;
@@ -193,9 +193,10 @@ function hangar(){
  $('scene').replaceChildren();
  list();const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus();
 }
-function pause(){if(state){if(state.status==='paused'&&!renderer?.canRender())return;toggleMobilityPause(state);held.clear();last=performance.now();if(state.status==='playing'){padInput.requireNeutral();clearGraphicsNotice()}hud()}}
-function camera(){if(state&&renderer?.canRender()){state.view=state.view==='station'?'chase':'station';hud();renderer.render(state)}}
-$('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('retry').onclick=retry;$('pause').onclick=pause;$('camera').onclick=camera;$('aux').onclick=()=>{if(state&&renderer?.canRender()){useAux(state);hud()}};$('lights').onclick=()=>{if(state&&renderer?.canRender()){state.lights=!state.lights;hud()}};$('rescue').onclick=()=>{if(state&&renderer?.canRender()){useAux(state,'rescue');hud()}};
+function pause(){if(state){if(state.status==='paused'&&!renderer?.canRender())return;toggleMobilityPause(state);held.clear();last=performance.now();if(state.status==='playing'){padInput.requireNeutral();clearGraphicsNotice()}else if(state.status==='paused')staticRedraw=true;hud()}}
+function camera(){if(state&&renderer?.canRender()){state.view=state.view==='station'?'chase':'station';hud();if(state.status==='paused')staticRedraw=true;else renderer.render(state)}}
+function lights(){if(state&&renderer?.canRender()){state.lights=!state.lights;hud();if(state.status==='paused')staticRedraw=true}}
+$('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('retry').onclick=retry;$('pause').onclick=pause;$('camera').onclick=camera;$('aux').onclick=()=>{if(state&&renderer?.canRender()){useAux(state);hud()}};$('lights').onclick=lights;$('rescue').onclick=()=>{if(state&&renderer?.canRender()){useAux(state,'rescue');hud()}};
 window.addEventListener('keydown',e=>{
  if(!state||$('hud').hidden||!renderer?.canRender()||/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||''))return;
  // A focused button retains its native Space/Enter activation.

@@ -124,12 +124,30 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   $('pause').onclick();$('camera').onclick();$('aux').onclick();$('rescue').onclick();$('lights').onclick();tick(10);
   assert.deepEqual(snap(),frozen);assert.equal(writes,0);
   renderer.restore();tick(5);assert.equal($('graphics-status').dataset.phase,'ready');
-  assert.deepEqual(snap(),frozen);assert.ok(renderer.frames>beforeFrames);
+  assert.deepEqual(snap(),frozen);assert.equal(renderer.frames,beforeFrames+1,'paused recovery draws exactly once');
   assert.equal(renders.length,1);assert.equal($('pause').disabled,false);
+  tick(10);assert.equal(renderer.frames,beforeFrames+1,'paused scene must not render continuously');
+  renderer.resize();renderer.resize();tick(5);
+  assert.equal(renderer.frames,beforeFrames+2,'paused viewport changes coalesce');
+  assert.deepEqual(snap(),frozen);
+  // Camera and light remain deliberate, visible inspection actions on a
+  // paused frame, with no simulation step or extra redraw loop.
+  $('camera').click();$('lights').click();tick(5);
+  assert.equal(renderer.frames,beforeFrames+3,'paused camera/light changes coalesce');
+  assert.notEqual(snap().view,frozen.view);assert.notEqual(snap().lights,frozen.lights);
+  assert.deepEqual({...snap(),view:frozen.view,lights:frozen.lights},frozen);
+  $('camera').click();$('lights').click();tick(5);
+  assert.equal(renderer.frames,beforeFrames+4);assert.deepEqual(snap(),frozen);assert.equal(writes,0);
   buttons=[];axes=[0,0];tick();buttons=[9];tick();
   assert.equal(snap().status,'playing');assert.equal($('graphics-status').hidden,true);
   buttons=[];tick(4);assert.ok(snap().player.z<frozen.player.z);
   assert.equal(snap().auxUses,frozen.auxUses);
+  // Manual pause also freezes the drawing loop and keeps explicit resume.
+  const manualStart=renderer.frames;$('pause').click();const manual=snap();
+  tick(6);assert.equal(renderer.frames,manualStart+1);
+  tick(6);assert.equal(renderer.frames,manualStart+1);assert.deepEqual(snap(),manual);
+  $('pause').click();tick(3);assert.equal(snap().status,'playing');
+  assert.ok(renderer.frames>manualStart+1&&snap().player.z<manual.player.z);
   // Second loss: return to hangar remains available while context stays unavailable.
   renderer.lost=true;renderer.lossEvent();assert.equal(snap().status,'paused');
   $('reset').click();assert.equal(snap(),null);assert.equal(renderer.closed,true);
