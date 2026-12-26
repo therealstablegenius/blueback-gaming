@@ -20,6 +20,24 @@ test('fixed KC gauge, observed only, Chicago time and expiry', () => {
     assert.equal(observation({...data,status:{observed:{...row,...patch}}}, now), null);
   }
 });
+test('observed discharge shares the stage timestamp and preserves optional legacy readings', () => {
+  const parse = (patch) => observation({...data,status:{
+    observed:{...row,...patch},forecast:{...row,secondary:999,secondaryUnit:'kcfs'}
+  }}, now);
+  const sample = parse({secondary:40.3,secondaryUnit:'kcfs'});
+  assert.equal(sample.dischargeCfs, 40300);
+  assert.match(describeStage(sample, now), /^Delayed observation.*Discharge 40,300 ft³\/s$/);
+  assert.match(describeStage(sample, now, true), /^Cached · Delayed/);
+  assert.doesNotMatch(describeStage(sample, sample.at + 21600000), /Discharge/);
+  assert.match(describeStage(parse({secondary:0,secondaryUnit:'kcfs'}), now), /Discharge 0 ft³\/s$/);
+  for (const secondary of [undefined,null,'40.3',-9999,Infinity,NaN,1e30]) {
+    const invalid = parse({secondary,secondaryUnit:'kcfs'});
+    assert.equal(invalid.dischargeCfs, null);
+    assert.doesNotMatch(describeStage(invalid, now), /Discharge/);
+  }
+  assert.doesNotMatch(describeStage(parse({secondary:40.3,secondaryUnit:'cfs'}), now), /Discharge/);
+  assert.doesNotMatch(describeStage({feet:10,at:sample.at}, now, true), /Discharge/);
+});
 test('user-triggered only, cache, timeout policy, failure and offline recovery',async t=>{
   let clock=now, reads=0, respond=()=>new Response(JSON.stringify(data));
   t.mock.method(Date,'now',()=>clock);
