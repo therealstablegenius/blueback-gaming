@@ -1,0 +1,160 @@
+[
+  {
+    "name": "desktop",
+    "w": 1280,
+    "h": 720,
+    "touch": false,
+    "reduce": false,
+    "checks": {
+      "rhythm-library": true,
+      "canvas-calipers": true,
+      "quiz-counts-once": true,
+      "monitor-start-muted": true,
+      "radio-visible-off": true,
+      "no-horizontal-overflow": true,
+      "drag-correct-transform": true,
+      "select-and-tap": false,
+      "keyboard-select-place": false,
+      "cancel-removes-ghost": false,
+      "letterbox-rejects-drop": false,
+      "reset-restores-chips": true,
+      "reset-with-keyboard": true,
+      "no-page-errors": true
+    },
+    "errors": [],
+    "geometry": {
+      "rect": {
+        "x": 52,
+        "y": 141.34375,
+        "w": 560,
+        "h": 504
+      },
+      "scale": 5.02,
+      "letterbox": 58.00000000000006
+    },
+    "lastMarker": {
+      "x": 44.621429443359375,
+      "y": 41.035715738932296,
+      "fill": "#22c55e"
+    },
+    "dragDelta": 0.6224549518490657
+  },
+  {
+    "name": "portrait",
+    "w": 390,
+    "h": 844,
+    "touch": true,
+    "reduce": true,
+    "checks": {
+      "rhythm-library": true,
+      "canvas-calipers": true,
+      "quiz-counts-once": true,
+      "monitor-start-muted": true,
+      "radio-visible-off": true,
+      "no-horizontal-overflow": true,
+      "drag-correct-transform": true,
+      "select-and-tap": false,
+      "keyboard-select-place": false,
+      "cancel-removes-ghost": false,
+      "reset-restores-chips": true,
+      "reset-with-keyboard": true,
+      "no-page-errors": true
+    },
+    "errors": [],
+    "geometry": {
+      "rect": {
+        "x": 12,
+        "y": 306.09375,
+        "w": 366,
+        "h": 366
+      },
+      "scale": 3.64,
+      "letterbox": 2
+    },
+    "lastMarker": {
+      "x": 44.03278788582223,
+      "y": 41.0491776596653,
+      "fill": "#22c55e"
+    },
+    "dragDelta": 0.059105732943999546
+  },
+  {
+    "name": "compact",
+    "w": 320,
+    "h": 568,
+    "touch": true,
+    "reduce": true,
+    "checks": {
+      "rhythm-library": true,
+      "canvas-calipers": true,
+      "quiz-counts-once": true,
+      "monitor-start-muted": true,
+      "radio-visible-off": true,
+      "no-horizontal-overflow": true,
+      "drag-correct-transform": true,
+      "select-and-tap": false,
+      "keyboard-select-place": false,
+      "cancel-removes-ghost": false,
+      "reset-restores-chips": false,
+      "reset-with-keyboard": true,
+      "no-page-errors": true
+    },
+    "errors": [],
+    "geometry": {
+      "rect": {
+        "x": 12,
+        "y": 211.6875,
+        "w": 296,
+        "h": 296
+      },
+      "scale": 2.94,
+      "letterbox": 2
+    },
+    "lastMarker": {
+      "x": 44.04054074674039,
+      "y": 41.06081369760874,
+      "fill": "#22c55e"
+    },
+    "dragDelta": 0.07308801518111795
+  },
+  {
+    "name": "landscape",
+    "w": 568,
+    "h": 320,
+    "touch": true,
+    "reduce": true,
+    "checks": {
+      "rhythm-library": true,
+      "canvas-calipers": true,
+      "quiz-counts-once": true,
+      "monitor-start-muted": true,
+      "radio-visible-off": true,
+      "no-horizontal-overflow": true,
+      "drag-correct-transform": false,
+      "select-and-tap": false,
+      "keyboard-select-place": false,
+      "cancel-removes-ghost": false,
+      "letterbox-rejects-drop": false,
+      "reset-restores-chips": false,
+      "reset-with-keyboard": true,
+      "no-page-errors": true
+    },
+    "errors": [],
+    "geometry": {
+      "rect": {
+        "x": 12,
+        "y": 65.34375,
+        "w": 544,
+        "h": 224
+      },
+      "scale": 2.22,
+      "letterbox": 322
+    },
+    "lastMarker": {
+      "x": 47.55146924187155,
+      "y": 41.08035905020578,
+      "fill": "#22c55e"
+    },
+    "dragDelta": 3.552378267148597
+  }
+]
