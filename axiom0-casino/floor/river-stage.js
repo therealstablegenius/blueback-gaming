@@ -12,11 +12,20 @@ function usable(sample, now) {
     Number.isFinite(sample.at) && sample.at <= now && now - sample.at < expiry;
 }
 
+const formatDischarge = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
+
+function dischargeCfs(observed) {
+  if (observed.secondaryUnit !== 'kcfs' || !Number.isFinite(observed.secondary) ||
+      observed.secondary < 0) return null;
+  const cfs = observed.secondary * 1000;
+  return cfs <= Number.MAX_SAFE_INTEGER ? cfs : null;
+}
+
 export function observation(data, now = Date.now()) {
   const row = data?.status?.observed;
   if (data?.usgsId !== '06893000' || data.lid !== 'KCDM7' || row?.primaryUnit !== 'ft' ||
       typeof row.validTime !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?Z$/.test(row.validTime)) return null;
-  const sample = { feet: row.primary, at: Date.parse(row.validTime) };
+  const sample = { feet: row.primary, at: Date.parse(row.validTime), dischargeCfs: dischargeCfs(row) };
   return usable(sample, now) ? sample : null;
 }
 
@@ -24,7 +33,11 @@ export function describeStage(sample, now, fallback = false) {
   if (!usable(sample, now)) return 'Observation unavailable. You can still cast off.';
   const prefix = fallback ? 'Cached · ' : '';
   const age = now - sample.at >= 60 * minute ? 'Delayed observation' : 'Observed';
-  return prefix + age + ' · ' + sample.feet.toFixed(2) + ' ft · ' + localTime.format(sample.at);
+  const stage = prefix + age + ' · ' + sample.feet.toFixed(2) + ' ft · ' + localTime.format(sample.at);
+  // Older cached stage records have no discharge field.
+  if (!Number.isFinite(sample.dischargeCfs) || sample.dischargeCfs < 0 ||
+      sample.dischargeCfs > Number.MAX_SAFE_INTEGER) return stage;
+  return stage + ' · Discharge ' + formatDischarge.format(sample.dischargeCfs) + ' ft³/s';
 }
 
 export function mountGauge(panel, output) {
