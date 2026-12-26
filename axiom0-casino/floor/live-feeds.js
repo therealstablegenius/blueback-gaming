@@ -7,6 +7,7 @@
 export const LIVE = {
   kc: [
     ['RideKC · Bus arrival predictions and alerts (new tab)', 'https://lets.ridekc.org/'],
+    ['MCI · Airport arrivals and departures (new tab)', 'https://flykc.com/flight-information'],
     ['📻 KC Regional Public Safety (incl. Missouri State Highway Patrol)', 'https://www.broadcastify.com/listen/feed/23630'],
     ['🚒 Kansas City Fire & EMS', 'https://www.broadcastify.com/listen/feed/36219'],
     ['✈️ MCI air traffic (Broadcastify)', 'https://www.broadcastify.com/listen/feed/44501'],
@@ -243,7 +244,7 @@ export function renderLive(el, region, note = '') {
   for (const [label, url] of LIVE[region]) {
     const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'live-link'; a.textContent = label;
     // Preserve native keyboard activation without triggering chat or the highway exit shortcut.
-    if (url === 'https://lets.ridekc.org/') a.addEventListener('keydown', event => {
+    if (url === 'https://lets.ridekc.org/' || url === 'https://flykc.com/flight-information') a.addEventListener('keydown', event => {
       if (event.key === 'Enter') event.stopPropagation();
     });
     el.append(a);
