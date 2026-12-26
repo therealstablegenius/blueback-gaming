@@ -36,8 +36,10 @@ try {
    c.position.set(m.eye.x,m.eye.y,m.eye.z);c.rotation.set(m.eye.pitch,m.eye.yaw,0);c.updateMatrixWorld();
    W.renderer.render(m.scene,c);
    const gl=W.renderer.getContext(), ext=gl.getExtension('WEBGL_debug_renderer_info');
+   const a=document.querySelector('#talk').getBoundingClientRect(), radio=document.querySelector('.sx8'), b=radio?.getBoundingClientRect(), overlap=b?Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)):0;
+   const ui={caption:{x:a.x,y:a.y,w:a.width,h:a.height},radio:b?{x:b.x,y:b.y,w:b.width,h:b.height}:null,overlapPixels:overlap};
    const parts=[];m.scene.traverse(o=>{if(o.name.startsWith('doobe-classroom-')) parts.push({name:o.name,count:o.count});});
-   return {eye:{x:m.eye.x,y:m.eye.y,z:m.eye.z,yaw:m.eye.yaw,pitch:m.eye.pitch},parts,gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),drawing:[W.renderer.domElement.width,W.renderer.domElement.height],calls:W.renderer.info.render.calls,triangles:W.renderer.info.render.triangles,sound:document.querySelector('#sound').getAttribute('aria-pressed')};
+   return {ui,eye:{x:m.eye.x,y:m.eye.y,z:m.eye.z,yaw:m.eye.yaw,pitch:m.eye.pitch},parts,gpu:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),drawing:[W.renderer.domElement.width,W.renderer.domElement.height],calls:W.renderer.info.render.calls,triangles:W.renderer.info.render.triangles,sound:document.querySelector('#sound').getAttribute('aria-pressed')};
   });
   assert.equal(diagnostic.parts.length,version==='after'?6:0);
   if(version==='after'){assert.equal(diagnostic.parts.find(o=>o.name.endsWith('-top')).count,12);assert.equal(diagnostic.parts.find(o=>o.name.endsWith('-board')).count,1);}
@@ -45,25 +47,25 @@ try {
   await page.screenshot({path:resolve(out,p.name+'-'+version+'-actual.png'),timeout:90000});
   // Fixed, identical diagnostic room view to exclude camera position and HUD from cost/appearance comparison.
   const fixed=await page.evaluate(()=>{
-   const m=misfits,W=m.W,c=W.camera;document.querySelectorAll('#talk,#hud,#tools,#say,#hint,#pad,#use,#extra,#slug,#cue,#camnote').forEach(e=>e.style.visibility='hidden');
+   const m=misfits,W=m.W,c=W.camera;document.querySelectorAll('#talk,#hud,#tools,#say,#hint,#pad,#use,#extra,#slug,#cue,#camnote,.sx8').forEach(e=>e.style.visibility='hidden');
    c.position.set(5,1.65,4.2);c.lookAt(0,0.9,-2);c.updateMatrixWorld();
    const gl=W.renderer.getContext();W.renderer.render(m.scene,c);gl.finish();
    const times=[]; for(let i=0;i<5;i++){const t=performance.now();W.renderer.render(m.scene,c);gl.finish();times.push(performance.now()-t);}
    return {calls:W.renderer.info.render.calls,triangles:W.renderer.info.render.triangles,textures:W.renderer.info.memory.textures,geometries:W.renderer.info.memory.geometries,renderFinishMs:times};
   });
   await page.screenshot({path:resolve(out,p.name+'-'+version+'-fixed.png'),timeout:90000});
-  await page.evaluate(()=>{document.querySelectorAll('#talk,#hud,#tools,#say,#hint,#pad,#use,#extra,#slug,#cue,#camnote').forEach(e=>e.style.visibility='');misfits.g.fast=20;});
+  await page.evaluate(()=>{document.querySelectorAll('#talk,#hud,#tools,#say,#hint,#pad,#use,#extra,#slug,#cue,#camnote,.sx8').forEach(e=>e.style.visibility='');misfits.g.fast=20;});
   // Advance through authored dialogue using the original button, then verify the actual task entry.
   const seen=[];
   for(let i=0;i<12;i++){
    await page.waitForFunction(()=>!document.querySelector('#talk').hidden||!document.querySelector('#tasks').hidden,{},{timeout:90000});
-   if(await page.locator('#tasks').isVisible())break;
+   if(await page.locator('#tasks').evaluate(e=>!e.hidden))break; // landscape intentionally CSS-hides the list; goal is still the HUD
    const line=await page.locator('#line').innerText();seen.push(line);
    await page.locator('#picks button').first().click();
    await page.waitForFunction(prev=>document.querySelector('#talk').hidden||document.querySelector('#line').textContent!==prev,line,{timeout:90000});
   }
   await page.waitForFunction(()=>!document.querySelector('#tasks').hidden&&!!misfits.target,{},{timeout:90000});
-  const task=await page.locator('#tasks li.now').innerText();assert.equal(task,'Place eight student tokens next to five.');
+  const task=await page.locator('#tasks li.now').textContent();assert.equal(task,'Place eight student tokens next to five.');assert.equal(await page.locator('#goal').textContent(),task);
   await page.evaluate(()=>{misfits.g.fast=1;document.exitPointerLock?.();});
   const before=await page.evaluate(()=>({x:misfits.eye.x,z:misfits.eye.z}));
   if(!p.touch){await page.keyboard.down('KeyW');}else{
