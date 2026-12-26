@@ -1,0 +1,90 @@
+name: Public safety fallback verification
+
+# Validation only: no push/deploy events or production credentials.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'axiom0-casino/floor/kc-3d.html'
+      - 'axiom0-casino/floor/kc-3d.js'
+      - 'axiom0-casino/floor/public-safety-fallback.js'
+      - 'test-public-safety-fallback.mjs'
+      - 'test-public-safety-fallback-browser.mjs'
+      - 'deploy/build-casino.mjs'
+      - '.github/workflows/public-safety-fallback-verification.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  ems-source-review:
+    name: Public safety fallback and replay fixtures
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check GIS schema and replay (fictional fixtures only)
+        run: |
+          python3 -m py_compile gis/ems_replay.py
+          python3 gis/test_ems_context.py
+          python3 gis/test_ems_replay.py
+      - name: Check public safety call manager
+        run: node --test test-public-safety-manager.mjs test-public-safety-fallback.mjs
+
+  game-regression:
+    name: Existing games and full release regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      # The character-motion release test imports the assembled three.module.js.
+      - run: npm run build:casino
+      - run: npm run test:genine
+      - run: npm run verify:saas
+
+  browser-fallback:
+    name: Isolated public safety browser fallback
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: node --test test-public-safety-fallback-browser.mjs
+
+  graphics-regression:
+    name: Graphics and visual regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: npm run test:engine
+      - run: npm run test:visual

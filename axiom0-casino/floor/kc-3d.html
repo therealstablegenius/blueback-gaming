@@ -46,7 +46,7 @@
  <div class="safety-controls"><button type="button" data-safety-service="POLICE">Police exercise</button><button type="button" data-safety-service="FIRE">Fire exercise</button><button type="button" data-safety-service="EMS">EMS exercise</button></div>
  <div class="safety-controls"><button type="button" data-safety-advance>Advance SIM queue</button><button type="button" data-safety-read disabled>Hear SIM radio</button><button type="button" data-safety-reset>Clear</button><button type="button" data-safety-auto aria-pressed="false">Auto SIM off</button></div>
  <p data-safety-status role="status">Simulation ready.</p>
- <ul data-safety-queue aria-label="Simulated call queue"></ul><p>Assigned SIM vehicles drive on nearby loaded roads after closing this panel. This is not a real incident route. See Living city &amp; church for shift rosters.</p>
+ <ul data-safety-queue aria-label="Simulated call queue"></ul><p data-safety-map-status>Assigned SIM vehicles drive on nearby loaded roads after closing this panel. This is not a real incident route. See Living city &amp; church for shift rosters.</p>
 </dialog>
 <dialog id="living-city" aria-labelledby="living-city-title"><h2 id="living-city-title">Living city · fictional community</h2><form method="dialog"><button autofocus>Close</button></form><div data-living-body></div></dialog>
 <dialog id="city-news" aria-labelledby="city-news-title">
@@ -62,5 +62,6 @@
 <p id="google" hidden><b translate="no">Google Maps</b> <span>buildings and ground</span> <small></small></p>
 <footer><span id="keys">Drag to move · scroll to zoom · right-drag to turn · click a building</span> <span id="credit"></span> <a href="/truth-ave">Truth Ave</a> <a href="/nasa-maps/index.html?area=kc">Satellite atlas</a> <a href="/causeway">Causeway</a> <a href="/privacy/kansas-city-3d">Privacy</a></footer>
 <script type="module" src="./kc-3d.js"></script>
+<script type="module" src="./public-safety-fallback.js"></script>
 </body>
 </html>
