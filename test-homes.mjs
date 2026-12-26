@@ -75,6 +75,11 @@ test('nearby and the drive to work: closest of each kind, sensible times, honest
 pages = [{'features': [{'attributes': {'NAME': 'TRUMAN HOSPITAL', 'STATUS': 'OPEN'}, 'geometry': {'x': -94.5, 'y': 39}}, {'attributes': {'NAME': 'Old', 'STATUS': 'CLOSED'}, 'geometry': {'x': -94.5, 'y': 39}}], 'exceededTransferLimit': True}, {'features': [{'attributes': {'NAME': 'Second', 'STATUS': 'OPEN'}, 'geometry': {'x': -94.6, 'y': 39.1}}]}]
 print(json.dumps(p.fetch('hospital', lambda u: pages.pop(0))))`)); assert.deepEqual(got, [['hospital', 'Truman Hospital', 39, -94.5], ['hospital', 'Second', 39.1, -94.6]]);
 });
+test('the full sheet: every public detail, grouped, and nothing private from the export', () => {
+  const a = feed.homes.find((h) => h.id === 'S-1'), g = Object.fromEntries(H.buffet(a).map(([k, rows]) => [k, Object.fromEntries(rows)]));
+  assert.deepEqual(Object.keys(g), ['The home', 'Inside', 'Outside', 'Costs and history']); assert.equal(g['The home'].Built, '1924'); assert.equal(g.Outside.Lot, '5,227 sq ft'); assert.equal(g.Inside.Heating, 'Forced Air, Natural Gas'); assert.equal(g['Costs and history']['Property tax a year'], '$1,840'); assert.equal(g['Costs and history'].Listed, 'December 10, 2026'); assert.match(a.details.description, /^SAMPLE description/);
+  for (const file of [raw, readFileSync(at('x.geojson'), 'utf8')]) assert.doesNotMatch(file, /PRIVATE-NOTE|OWNER-NAME|LOCKBOX/); assert.deepEqual(H.buffet(feed.homes.find((h) => h.id === 'S-3')), []);
+});
 test('list: house by house down the block, search, price and beds', () => {
   assert.deepEqual(H.list(feed.homes).map((h) => h.id), ['S-3', 'S-1', 'S-2', 'S-6']); assert.deepEqual(H.list(feed.homes, {q: 'prospect 64128'}).length, 2); assert.deepEqual(H.list(feed.homes, {max: 200000}).map((h) => h.id), ['S-1', 'S-2']); assert.equal(H.list(feed.homes, {beds: 4}).length, 1);
   assert.deepEqual(H.list(feed.homes, {sort: 'low'}).map((h) => h.id), ['S-2', 'S-1', 'S-3', 'S-6'], 'no price goes last'); assert.equal(H.list(feed.homes, {sort: 'near', from: {lat: 39.0912, lon: -94.5634}})[0].id, 'S-6'); assert.equal(H.short(1250000), '$1.25M'); assert.equal(H.short(185000), '$185K');
@@ -90,4 +95,8 @@ test('route: empty without a store, one read per five minutes, trouble says so',
   for (let i = 0; i < 3; i++) assert.equal(H.readFeed(await (await homesFeed(get(), store, {cache})).json()).homes.length, 4); assert.equal(reads, 1);
   assert.equal((await homesFeed(get(), {get: async () => { throw Error('down'); }})).status, 503); assert.equal((await homesFeed(get({method: 'POST'}), store)).status, 405);
   const bad = await H.loadHomes(async () => new Response('no', {status: 503})); assert.equal(bad.failed, true); assert.equal(bad.homes.length, 0);
+});
+test('the hourly worker: good drops go up, bad ones never do, a dead source comes down by itself', {skip: !pillow && 'needs Pillow'}, () => {
+  const r = spawnSync('python3', ['-B', 'tools/homes/test_worker.py'], {encoding: 'utf8'}); assert.equal(r.status, 0, r.stderr); assert.match(r.stderr, /Ran 5 tests/);
+  const y = readFileSync('.github/workflows/homes-worker.yml', 'utf8'); assert.match(y, /contents: read/); assert.doesNotMatch(y, /contents: write|git push|wrangler deploy/);
 });

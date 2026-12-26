@@ -1,9 +1,11 @@
 """Writes a pretend market_drop.zip for tests. Every listing is made up and says SAMPLE; none of these homes is known to be for sale."""
 import csv, hashlib, io, json, sys, zipfile
 
-H = "listing_key mls_number status price beds baths sqft address postal_code parcel_id lat lng updated_at listing_office unit zip4 dpv_status rdi_type postal_match_confidence".split()
+H = "listing_key mls_number status price beds baths sqft address postal_code parcel_id lat lng updated_at listing_office unit zip4 dpv_status rdi_type postal_match_confidence YearBuilt PropertySubType LotSizeSquareFeet Heating Cooling Basement GarageSpaces TaxAnnualAmount TaxYear AssociationFee Appliances Flooring Roof ConstructionMaterials ListingContractDate OriginalListPrice PublicRemarks PrivateRemarks OwnerName LockBoxCode".split()
 R = [
-    ["S-1", "SAMPLE-1", "Active", "$185,000", 3, 1.5, "1,420", "SAMPLE 2701 Prospect Ave", "64128", "29-440-01", 39.07677, -94.55227, "2026-12-24", "Sample Realty, not a real broker"],
+    ["S-1", "SAMPLE-1", "Active", "$185,000", 3, 1.5, "1,420", "SAMPLE 2701 Prospect Ave", "64128", "29-440-01", 39.07677, -94.55227, "2026-12-24", "Sample Realty, not a real broker", "", "", "", "", "",
+     1924, "Single Family Residence", "5,227", "Forced Air,Natural Gas", "Central Air", "Full,Unfinished", 1, "$1,840", 2025, 0, "Dishwasher,Range,Refrigerator", "Hardwood,Tile", "Composition", "Frame,Stone", "2026-12-10", 199000,
+     "SAMPLE description. A made-up shirtwaist with a deep front porch, wide oak trim and an updated kitchen.", "PRIVATE-NOTE", "OWNER-NAME", "LOCKBOX-1234"],
     ["S-2", "SAMPLE-2", "ACTIVE", 92500, 2, 1, 980, 'SAMPLE 2715 Prospect Ave,\nrear house', "64128", "29 440 02", 39.07640, -94.55230, "2026-12-24", "Sample Realty, not a real broker"],
     ["S-3", "SAMPLE-3", "active", 240000, 4, 2, 2100, "SAMPLE 2700 Montgall Ave", "64128", "", 39.07690, -94.55110, "2026-12-23", ""],
     ["S-4", "SAMPLE-4", "Sold", 150000, 3, 1, 1200, "SAMPLE 2720 Montgall Ave", "64128", "", 39.07620, -94.55110, "2026-12-01", ""],

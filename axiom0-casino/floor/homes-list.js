@@ -1,6 +1,6 @@
 /** The list of homes for sale, address by address. The /homes page and the panel in Kansas City 3D both use it. */
 import { commute, commutePanel, drive, milesText, minutesText, toWork } from './homes-commute.js';
-import { SORTS, list, money, place, specs, lines, noted, dated } from './homes-core.js';
+import { SORTS, list, money, place, specs, lines, noted, dated, buffet } from './homes-core.js';
 const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
 /** The listing's own photos, one at a time. onPhoto(i): somebody asked for picture i, so the map can show it too. */
 function gallery(h, onPhoto) {
@@ -23,7 +23,9 @@ function nearbyList(h) {
   for (const n of h.nearby) { const q = drive(n.straight), r = el('div'), t = el('dt'), v = el('dd'); t.append(el('span', n.kind), el('b', n.name)); v.append(el('b', minutesText(q.minutes)), el('span', milesText(q.miles))); r.append(t, v); d.append(r); }
   box.append(el('p', 'Estimated drives. The closest school may not be the assigned one.', 'commute-fine')); return box;
 }
-export const homeSheet = (h, onPhoto) => { const box = sheet({ price: money(h.price), specs: specs(h), lines: lines(h), notes: h.notes }); if (h.photos.length) box.prepend(gallery(h, onPhoto)); if (h.nearby.length) box.append(nearbyList(h)); return box; };
+export const homeSheet = (h, onPhoto) => { const box = sheet({ price: money(h.price), specs: specs(h), lines: lines(h), notes: h.notes }); if (h.photos.length) box.prepend(gallery(h, onPhoto)); if (h.details.description) box.append(el('h4', 'About this home'), el('p', h.details.description, 'sheet-about'));
+  for (const [name, rows] of buffet(h)) { const d = el('dl', '', 'sheet-lines'); for (const [k, v] of rows) { const r = el('div'); r.append(el('dt', k), el('dd', v)); d.append(r); } box.append(el('h4', name), d); }
+  if (h.nearby.length) box.append(nearbyList(h)); return box; };
 const PAGE = 40;
 /** go(home): shown as "Show on the map" when the map is on this page. from(): where you are, for Nearest. */
 export function homesList(host, feed, { go = null, inside = null, from = null } = {}) {

@@ -3,7 +3,8 @@
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
  *  Model/controller separation: pure model step + external controller inputs.
- *  v1.1: 7th-order sinApprox for improved attitude accuracy; tighter angular wrap.
+ *  v1.2: zero-GC Newton sqrtApprox + quadratic drag in vehicleTick for realistic aero forces;
+ *        retains 7th-order sinApprox, residual velocity carry, tighter validation.
  */
 
 const ONE = 1n << 32n;
@@ -65,6 +66,27 @@ export function div(a, b) {
 }
 
 /**
+ * Approximate sqrt for non-negative Q32.32 using Newton-Raphson.
+ * Zero allocation, deterministic, bounded iterations (Power-of-Ten: max 6 for convergence on aero speeds).
+ * Handles 0 and small values robustly. Used for speed norms in quadratic drag.
+ */
+export function sqrtApprox(x) {
+  if ((x & SIGN_BIT) || x === 0n) return 0n;
+  // Initial guess: bit-length based or simple shift
+  let y = x;
+  let iters = 0;
+  // Newton: y = (y + x/y) / 2 , fixed-point aware
+  while (iters < 6) {
+    const y2 = mul(y, y);
+    if (abs(sub(y2, x)) <= (1n << 16n)) break; // early exit when close enough (~0.001)
+    const quot = div(x, y);
+    y = (add(y, quot) >> 1n) & MASK;
+    iters++;
+  }
+  return y;
+}
+
+/**
  * Fixed-point Euler integration step for 3D position/velocity.
  * pos and vel are length-3 arrays of BigInt (Q32.32).
  * accel is length-3 array of Q32.32 accelerations (m/s^2).
@@ -121,6 +143,7 @@ export function cosApprox(x) {
  * dt: Q32.32
  * Mutates state in place. No GC — accelerations computed inline, no temporary arrays.
  * Optional residualVel: length-3 BigInt array for fractional carry (long-run frame-rate independence).
+ * v1.2: quadratic drag using sqrtApprox(speed) for higher-fidelity aerodynamic forces (still zero-GC).
  */
 export function vehicleTick(state, inputs, dt, residualVel = null) {
   const { pos, vel, yaw, pitch } = state;
@@ -128,7 +151,7 @@ export function vehicleTick(state, inputs, dt, residualVel = null) {
   const turn = inputs.turn || 0n;
   const pitchRate = inputs.pitchRate || 0n;
 
-  // Attitude update (simple rates) — now higher-fidelity trig
+  // Attitude update (simple rates) — higher-fidelity trig
   state.yaw = add(yaw, mul(turn, dt));
   state.pitch = clamp(add(pitch, mul(pitchRate, dt)), toFixed(-1.2), toFixed(1.2));
 
@@ -142,11 +165,18 @@ export function vehicleTick(state, inputs, dt, residualVel = null) {
   let ay = sub(mul(thrust, sp), FIXED_G);
   let az = mul(mul(thrust, cy), cp);
 
-  // Drag approx: -0.05 * vel
-  const drag = toFixed(0.05);
-  ax = sub(ax, mul(drag, vel[0]));
-  ay = sub(ay, mul(drag, vel[1]));
-  az = sub(az, mul(drag, vel[2]));
+  // Quadratic drag approx for aero realism: -k * |v| * v  (k ~ 0.002 for light vehicles; scales with speed)
+  // speed^2 = vx^2 + vy^2 + vz^2 , then speed = sqrt, drag_i = -k * speed * vel_i
+  const vx2 = mul(vel[0], vel[0]);
+  const vy2 = mul(vel[1], vel[1]);
+  const vz2 = mul(vel[2], vel[2]);
+  const speed2 = add(add(vx2, vy2), vz2);
+  const speed = sqrtApprox(speed2);
+  const kDrag = toFixed(0.002); // tunable quadratic coefficient (zero-GC)
+  const dragScale = mul(kDrag, speed);
+  ax = sub(ax, mul(dragScale, vel[0]));
+  ay = sub(ay, mul(dragScale, vel[1]));
+  az = sub(az, mul(dragScale, vel[2]));
 
   // Semi-implicit Euler with optional residual carry for velocity (zero-GC long-run determinism)
   const integrateAxis = (i, a) => {
@@ -171,17 +201,25 @@ export function vehicleTick(state, inputs, dt, residualVel = null) {
 /**
  * Zero-allocation telemetry: write numbers into provided Float64Array buffer.
  * buffer[0..5] = px,py,pz,vx,vy,vz. Call outside tick or with pre-allocated buf.
+ * Extended: buffer[6] optional speed if length >= 7.
  */
 export function telemetry3(pos, vel, buffer) {
   if (!buffer || buffer.length < 6) return;
   buffer[0] = fromFixed(pos[0]); buffer[1] = fromFixed(pos[1]); buffer[2] = fromFixed(pos[2]);
   buffer[3] = fromFixed(vel[0]); buffer[4] = fromFixed(vel[1]); buffer[5] = fromFixed(vel[2]);
+  if (buffer.length >= 7) {
+    const vx2 = mul(vel[0], vel[0]);
+    const vy2 = mul(vel[1], vel[1]);
+    const vz2 = mul(vel[2], vel[2]);
+    buffer[6] = fromFixed(sqrtApprox(add(add(vx2, vy2), vz2)));
+  }
 }
 
 /**
  * Validation: check state for NaN/Inf equivalents, extreme values, NaN inputs.
  * Returns { ok: boolean, issues: string[] }. Use in tests or edge-case guards.
  * Stricter: also flags residual overflow candidates and non-finite dt equivalents.
+ * v1.2: also checks speed for extreme aero cases.
  */
 export function validateState(pos, vel, maxSpeed = 1000, residualVel = null) {
   const issues = [];
@@ -192,6 +230,12 @@ export function validateState(pos, vel, maxSpeed = 1000, residualVel = null) {
     if (asSigned(pos[i]) > (1n << 40n) || asSigned(pos[i]) < -(1n << 40n)) issues.push(`pos[${i}] extreme`);
     if (residualVel && (residualVel[i] < 0n || residualVel[i] > 0xffffffffn)) issues.push(`residualVel[${i}] out of range`);
   }
+  // Additional aero speed check
+  const vx2 = mul(vel[0], vel[0]);
+  const vy2 = mul(vel[1], vel[1]);
+  const vz2 = mul(vel[2], vel[2]);
+  const speed = sqrtApprox(add(add(vx2, vy2), vz2));
+  if (speed > maxV) issues.push(`speed exceeds ${maxSpeed} m/s`);
   return { ok: issues.length === 0, issues };
 }
 

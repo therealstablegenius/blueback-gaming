@@ -87,3 +87,19 @@ The 3D tour projects each indoor picture onto a room from where the camera stood
 `python tools/homes/places.py places.json` once, on a computer with normal internet access, and keep `places.json` next to the database. It saves public schools (NCES), hospitals (HIFLD) and grocery stores (USDA). Add shopping centers or anything missing with `places.csv` in the drop: `kind,name,lat,lng`, where kind is grocery, shopping, school or hospital.
 
 Every home then shows its closest of each, by estimated drive. The drive-to-work calculator needs nothing: visitors type an address, which goes through the map's own address search, and it is kept only on their device. Times are estimates from distance and typical speeds, with no live traffic.
+
+## The worker, around the clock
+
+`.github/workflows/homes-worker.yml` runs `worker.py` every hour from the main branch. It does everything above by itself: fetches the drop, imports it, uploads photos and then the list, refreshes schools, hospitals and groceries monthly, refuses a bad drop, and lets the list expire three days after the last good one. Until it is set up it stands by and does nothing.
+
+Set it up once:
+
+1. Make the store: `npx wrangler kv namespace create HOMES`. Bind it as `HOMES` in `wrangler.production.jsonc`, and save its id as the repository variable `HOMES_KV_ID`.
+2. Let the `CLOUDFLARE_API_TOKEN` secret edit Workers KV Storage.
+3. Save where the market drop comes from as the secret `MARKET_DROP_URL` (https), and `MARKET_DROP_TOKEN` if it needs a key.
+
+Corrected pins: after `pin.py`, send the `pins.json` it writes: `npx wrangler kv key put private:pins --path pins.json --binding HOMES --remote --config wrangler.production.jsonc`.
+
+## Everything about each home
+
+`listings.csv` can carry any of these, under our name or the MLS standard (RESO) one: type, year built, style, stories, basement, finished areas, heating, cooling, appliances, flooring, roof, walls, foundation, porch, garage, parking, fence, pool, water, sewer, taxes, HOA, first list price, list date, days on market, subdivision, county, school district, accessibility, energy features and the public description. `DETAILS` in `ingest_bundle.py` has the exact names. Whatever is there shows on the sheet and beside the 3D tour; whatever is missing is left out. Columns not on that list, such as owner names, lockbox codes and private remarks, are never read.

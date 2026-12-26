@@ -61,6 +61,32 @@ PRIVATE_LAYERS = {"utility_locate", "pipeline", "utility_shutoff", "condemnation
 
 
 # CASS/DPV fields from a licensed postal vendor, if the drop has them. Vacancy flags are not read: a public map of empty houses invites break-ins.
+# Everything else a listing may say about the house, by our column name or the MLS standard (RESO) one. Only these are read, so
+# owner names, lockbox codes, showing notes and agent-only remarks in an export are never picked up.
+DETAILS = {
+    "property_type": ("PropertySubType", "PropertyType"), "year_built": ("YearBuilt",), "style": ("ArchitecturalStyle",), "condition": ("PropertyCondition",),
+    "lot_sqft": ("LotSizeSquareFeet",), "lot_acres": ("LotSizeAcres",), "stories": ("StoriesTotal", "Stories"), "basement": ("Basement",),
+    "above_sqft": ("AboveGradeFinishedArea",), "below_sqft": ("BelowGradeFinishedArea",), "half_baths": ("BathroomsHalf",), "rooms": ("RoomsTotal",), "fireplaces": ("FireplacesTotal",),
+    "heating": ("Heating",), "cooling": ("Cooling",), "appliances": ("Appliances",), "flooring": ("Flooring",), "laundry": ("LaundryFeatures",), "interior": ("InteriorFeatures",),
+    "construction": ("ConstructionMaterials",), "roof": ("Roof",), "foundation": ("FoundationDetails",), "windows": ("WindowFeatures",), "exterior": ("ExteriorFeatures",), "porch": ("PatioAndPorchFeatures",),
+    "garage": ("GarageSpaces",), "parking": ("ParkingFeatures",), "fence": ("Fencing",), "pool": ("PoolFeatures",), "water": ("WaterSource",), "sewer": ("Sewer",),
+    "tax_year": ("TaxYear",), "annual_tax": ("TaxAnnualAmount",), "hoa_fee": ("AssociationFee",), "hoa_frequency": ("AssociationFeeFrequency",), "original_price": ("OriginalListPrice",),
+    "list_date": ("ListingContractDate",), "days_on_market": ("DaysOnMarket",), "subdivision": ("SubdivisionName",), "county": ("CountyOrParish",), "school_district": ("HighSchoolDistrict", "ElementarySchoolDistrict"),
+    "accessibility": ("AccessibilityFeatures",), "green": ("GreenEnergyEfficient",), "description": ("PublicRemarks",),
+}
+
+
+def read_details(r: Dict[str, Any]) -> Optional[str]:
+    out = {}
+    for key, others in DETAILS.items():
+        for name in (key, *others):
+            v = re.sub(r"\s+", " ", str(r.get(name) or "")).strip()
+            if v and v.lower() not in {"none", "null", "nan", "n/a", "unknown"}:
+                out[key] = v[:1500] if key == "description" else re.sub(r"\s*,\s*(?=[^\d\s])", ", ", v)[:240]
+                break
+    return json.dumps(out, ensure_ascii=False) if out else None
+
+
 POSTAL = ("unit", "zip4", "dpv_status", "rdi_type")
 MAIL_DROP = re.compile(r"^\s*(P\.?\s*O\.?\s*BOX|POST OFFICE BOX|PMB)\b", re.I)
 
@@ -119,7 +145,8 @@ def init_db(db_path: Path) -> sqlite3.Connection:
             zip4           TEXT,
             dpv_status     TEXT,
             rdi_type       TEXT,
-            postal_match_confidence REAL
+            postal_match_confidence REAL,
+            details        TEXT
         );
 
         CREATE TABLE IF NOT EXISTS media_3d (
@@ -170,7 +197,7 @@ def init_db(db_path: Path) -> sqlite3.Connection:
         """
     )
     have = {c[1] for c in conn.execute("PRAGMA table_info(listings)")}
-    for col, kind in (("listing_office", "TEXT"), *((c, "TEXT") for c in POSTAL), ("postal_match_confidence", "REAL")):
+    for col, kind in (("listing_office", "TEXT"), *((c, "TEXT") for c in POSTAL), ("postal_match_confidence", "REAL"), ("details", "TEXT")):
         if col not in have:
             conn.execute(f"ALTER TABLE listings ADD COLUMN {col} {kind}")  # databases made before this column
     return conn
@@ -291,6 +318,7 @@ def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool =
                 (r.get("listing_office") or "").strip() or None,
                 *((r.get(c) or "").strip() or None for c in POSTAL),
                 _to_float(r.get("postal_match_confidence")),
+                read_details(r),
             )
         )
 
@@ -301,9 +329,9 @@ def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool =
         INSERT INTO listings (
             listing_key, mls_number, status, price, beds, baths, sqft,
             address_raw, address_norm, postal_code, parcel_id, lat, lng, updated_at, listing_office,
-            unit, zip4, dpv_status, rdi_type, postal_match_confidence
+            unit, zip4, dpv_status, rdi_type, postal_match_confidence, details
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(listing_key) DO UPDATE SET
             mls_number   = excluded.mls_number,
             status       = excluded.status,
@@ -323,7 +351,8 @@ def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool =
             zip4         = excluded.zip4,
             dpv_status   = excluded.dpv_status,
             rdi_type     = excluded.rdi_type,
-            postal_match_confidence = excluded.postal_match_confidence
+            postal_match_confidence = excluded.postal_match_confidence,
+            details      = excluded.details
         """,
         valid_rows,
     )
@@ -608,7 +637,7 @@ def export_geojson(conn: sqlite3.Connection, out_path: Path) -> List[Dict[str, A
             l.listing_key, l.mls_number, l.status, l.price, l.beds, l.baths, l.sqft,
             l.address_raw, l.postal_code, l.parcel_id, l.lat, l.lng, l.updated_at,
             m.tour_url, m.model_3d_url, m.height_m, m.floors, m.license_type,
-            l.listing_office, m.parcel_id, l.unit, l.zip4, l.dpv_status, l.rdi_type, l.postal_match_confidence
+            l.listing_office, m.parcel_id, l.unit, l.zip4, l.dpv_status, l.rdi_type, l.postal_match_confidence, l.details
         FROM listings l
         LEFT JOIN media_3d m ON m.listing_key = l.listing_key
         ORDER BY l.address_norm, l.listing_key
@@ -621,7 +650,7 @@ def export_geojson(conn: sqlite3.Connection, out_path: Path) -> List[Dict[str, A
             listing_key, mls_number, status, price, beds, baths, sqft,
             address_raw, postal_code, parcel_id, lat, lng, updated_at,
             tour_url, model_3d_url, height_m, floors, license_type,
-            listing_office, media_parcel, unit, zip4, dpv_status, rdi_type, match_confidence,
+            listing_office, media_parcel, unit, zip4, dpv_status, rdi_type, match_confidence, details,
         ) = row
         if status not in FOR_SALE:
             continue
@@ -671,6 +700,7 @@ def export_geojson(conn: sqlite3.Connection, out_path: Path) -> List[Dict[str, A
                     "dpv_status": dpv_status,
                     "rdi_type": rdi_type,
                     "postal_match_confidence": match_confidence,
+                    "details": json.loads(details) if details else None,
                     "zoning": zoning,
                     "assessed_value": assessed_value,
                 },
@@ -684,7 +714,7 @@ def export_geojson(conn: sqlite3.Connection, out_path: Path) -> List[Dict[str, A
 
 # The live Kansas City map: the same edges as GRID in src/kc-tiles.ts (a test compares them).
 KC = {"south": 38.82, "north": 39.40, "west": -94.784, "east": -94.344}
-COLUMNS = ["id", "mls", "a", "zip", "p", "bd", "ba", "sf", "lat", "lon", "zn", "av", "by", "fl", "tour", "model", "n", "unit", "z4", "x", "ph", "lk", "nr"]
+COLUMNS = ["id", "mls", "a", "zip", "p", "bd", "ba", "sf", "lat", "lon", "zn", "av", "by", "fl", "tour", "model", "n", "unit", "z4", "x", "ph", "lk", "nr", "dt"]
 
 
 def slim(v: Any) -> Any:
@@ -719,7 +749,7 @@ def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manife
             ([] if approximate(p["dpv_status"], p["postal_match_confidence"]) else overlay_notes(areas, p["lat"], p["lng"]))
             + public_notes(records_for(conn, p["parcel_id"], p["address"], p["postal_code"]), today),
             p["unit"], p["zip4"], 1 if approximate(p["dpv_status"], p["postal_match_confidence"]) else 0, pics, [c or "" for c in look] if look and any(look) else None,
-            nearest(places, p["lat"], p["lng"]),
+            nearest(places, p["lat"], p["lng"]), p["details"],
         )])
     updated = str(manifest.get("generated_at") or "") or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     feed = {"v": 1, "updated": updated, "broker": show["broker"].strip(), "credit": show["credit"].strip(), "sample": show.get("sample") is True, "c": COLUMNS, "homes": homes}

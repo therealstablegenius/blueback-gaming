@@ -42,6 +42,7 @@ try:
         action = "DELETE_PIN" if a.remove else "MOVE_PIN" if old else "CREATE_PIN"
         conn.execute("INSERT INTO audit_log (actor, action, target_id, before_json, after_json, created_at) VALUES (?, ?, ?, ?, ?, ?)",
                      (a.by.strip(), action, a.listing_key, json.dumps(old) if old else None, None if a.remove else json.dumps([a.lat, a.lng]), now))
+    (a.db.parent / "pins.json").write_text(json.dumps(conn.execute("SELECT * FROM pins").fetchall()), encoding="utf-8")  # for the worker: see README
     print(f"[ok] {action} {a.listing_key}. Run ingest_bundle.py again to update the map feed.")
 finally:
     conn.close()

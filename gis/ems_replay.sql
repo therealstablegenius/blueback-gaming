@@ -1,0 +1,74 @@
+-- Independent extension to gis/ems_context.sql. Run with foreign keys enabled.
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS ems_datasets (
+ dataset_id TEXT PRIMARY KEY,
+ source_tag TEXT NOT NULL CHECK(source_tag IN ('SIM','HISTORICAL','AUTHORIZED_LIVE')),
+ kind TEXT NOT NULL CHECK(kind IN ('FACILITIES','PARCEL_ROUTES','CELL_ROUTES','CALL_WAVES','CITY_AGGREGATE')),
+ origin TEXT NOT NULL CHECK(origin IN ('SYNTHETIC','OFFICIAL_GIS','AGENCY_AGGREGATE','LICENSED_AGGREGATE','AUTHORIZED_TELEMETRY')),
+ source_url TEXT, source_vintage TEXT NOT NULL, published_at_ms INTEGER NOT NULL CHECK(published_at_ms>=0),
+ authorization_ref TEXT,
+ UNIQUE(dataset_id,source_tag,kind),
+ CHECK((source_tag='SIM' AND origin='SYNTHETIC' AND kind IN ('PARCEL_ROUTES','CELL_ROUTES','CALL_WAVES')) OR
+       (source_tag='HISTORICAL' AND source_url LIKE 'https://%' AND
+        ((kind IN ('FACILITIES','PARCEL_ROUTES','CELL_ROUTES') AND origin='OFFICIAL_GIS') OR
+         (kind='CALL_WAVES' AND origin IN ('AGENCY_AGGREGATE','LICENSED_AGGREGATE')))) OR
+       (source_tag='AUTHORIZED_LIVE' AND kind='CITY_AGGREGATE' AND origin='AUTHORIZED_TELEMETRY'
+        AND source_url LIKE 'https://%' AND authorization_ref IS NOT NULL AND length(authorization_ref)>0))
+);
+CREATE TABLE IF NOT EXISTS ems_facility_provenance (
+ facility_id TEXT PRIMARY KEY REFERENCES ems_facilities(facility_id) ON DELETE CASCADE,
+ dataset_id TEXT NOT NULL,source_tag TEXT NOT NULL DEFAULT 'HISTORICAL' CHECK(source_tag='HISTORICAL'),
+ kind TEXT NOT NULL DEFAULT 'FACILITIES' CHECK(kind='FACILITIES'),
+ FOREIGN KEY(dataset_id,source_tag,kind) REFERENCES ems_datasets(dataset_id,source_tag,kind)
+);
+CREATE TABLE IF NOT EXISTS ems_parcel_routes (
+ dataset_id TEXT NOT NULL,source_tag TEXT NOT NULL CHECK(source_tag IN ('SIM','HISTORICAL')),
+ kind TEXT NOT NULL DEFAULT 'PARCEL_ROUTES' CHECK(kind='PARCEL_ROUTES'),
+ parcel_id TEXT NOT NULL,station_id TEXT NOT NULL REFERENCES ems_facilities(facility_id),
+ route_version TEXT NOT NULL,drive_sec INTEGER NOT NULL CHECK(drive_sec>=0),
+ PRIMARY KEY(dataset_id,parcel_id,station_id),
+ FOREIGN KEY(dataset_id,source_tag,kind) REFERENCES ems_datasets(dataset_id,source_tag,kind)
+);
+CREATE TABLE IF NOT EXISTS ems_cell_routes (
+ dataset_id TEXT NOT NULL,source_tag TEXT NOT NULL CHECK(source_tag IN ('SIM','HISTORICAL')),
+ kind TEXT NOT NULL DEFAULT 'CELL_ROUTES' CHECK(kind='CELL_ROUTES'),
+ h3_r8 TEXT NOT NULL CHECK(length(h3_r8)=15 AND h3_r8 NOT GLOB '*[^a-f0-9]*'),
+ facility_id TEXT NOT NULL REFERENCES ems_facilities(facility_id),
+ direction TEXT NOT NULL CHECK(direction IN ('STATION_TO_CELL','CELL_TO_HOSPITAL')),
+ drive_sec INTEGER NOT NULL CHECK(drive_sec>=0),route_version TEXT NOT NULL,
+ PRIMARY KEY(dataset_id,h3_r8,facility_id,direction),
+ FOREIGN KEY(dataset_id,source_tag,kind) REFERENCES ems_datasets(dataset_id,source_tag,kind)
+);
+CREATE TABLE IF NOT EXISTS ems_call_waves (
+ dataset_id TEXT NOT NULL,source_tag TEXT NOT NULL CHECK(source_tag IN ('SIM','HISTORICAL')),
+ kind TEXT NOT NULL DEFAULT 'CALL_WAVES' CHECK(kind='CALL_WAVES'),
+ h3_r8 TEXT NOT NULL CHECK(length(h3_r8)=15 AND h3_r8 NOT GLOB '*[^a-f0-9]*'),
+ bucket_ms INTEGER NOT NULL CHECK(bucket_ms>=0 AND bucket_ms%3600000=0),
+ call_count INTEGER CHECK(call_count IS NULL OR (typeof(call_count)='integer' AND call_count>=0)),
+ PRIMARY KEY(dataset_id,h3_r8,bucket_ms),
+ FOREIGN KEY(dataset_id,source_tag,kind) REFERENCES ems_datasets(dataset_id,source_tag,kind),
+ CHECK(source_tag='SIM' OR call_count IS NULL OR call_count>=10)
+);
+-- Historical public replay is delayed by at least seven days from the end of each hour;
+-- no scan-derived observations, precise incident addresses or dispatch information.
+CREATE TRIGGER IF NOT EXISTS ems_wave_delay_insert BEFORE INSERT ON ems_call_waves
+WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (SELECT 1 FROM ems_datasets d WHERE d.dataset_id=NEW.dataset_id AND d.published_at_ms>=NEW.bucket_ms+3600000+604800000)
+BEGIN SELECT RAISE(ABORT,'historical window not mature'); END;
+CREATE TRIGGER IF NOT EXISTS ems_wave_immutable BEFORE UPDATE ON ems_call_waves
+BEGIN SELECT RAISE(ABORT,'call wave revisions require a new dataset'); END;
+CREATE TRIGGER IF NOT EXISTS ems_dataset_immutable BEFORE UPDATE ON ems_datasets
+BEGIN SELECT RAISE(ABORT,'source revisions require a new dataset'); END;
+CREATE TRIGGER IF NOT EXISTS ems_parcel_route_station BEFORE INSERT ON ems_parcel_routes
+WHEN NOT EXISTS(SELECT 1 FROM ems_facilities f WHERE f.facility_id=NEW.station_id AND f.kind='station')
+BEGIN SELECT RAISE(ABORT,'station route must point to station'); END;
+CREATE TRIGGER IF NOT EXISTS ems_cell_route_kind BEFORE INSERT ON ems_cell_routes
+WHEN NOT EXISTS(SELECT 1 FROM ems_facilities f WHERE f.facility_id=NEW.facility_id AND
+ ((NEW.direction='STATION_TO_CELL' AND f.kind='station') OR (NEW.direction='CELL_TO_HOSPITAL' AND f.kind='hospital')))
+BEGIN SELECT RAISE(ABORT,'route facility kind mismatch'); END;
+CREATE TRIGGER IF NOT EXISTS ems_parcel_route_immutable BEFORE UPDATE ON ems_parcel_routes
+BEGIN SELECT RAISE(ABORT,'route revisions require a new dataset'); END;
+CREATE TRIGGER IF NOT EXISTS ems_cell_route_immutable BEFORE UPDATE ON ems_cell_routes
+BEGIN SELECT RAISE(ABORT,'route revisions require a new dataset'); END;
+CREATE TRIGGER IF NOT EXISTS ems_route_facility_kind BEFORE UPDATE OF kind ON ems_facilities
+WHEN NEW.kind<>OLD.kind AND (EXISTS(SELECT 1 FROM ems_parcel_routes WHERE station_id=OLD.facility_id) OR EXISTS(SELECT 1 FROM ems_cell_routes WHERE facility_id=OLD.facility_id))
+BEGIN SELECT RAISE(ABORT,'facility used in immutable route dataset'); END;

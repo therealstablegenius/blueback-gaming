@@ -6,6 +6,8 @@
 import * as THREE from './three.module.js';
 import { Inside } from './bb-interior.js';
 import { photoURL } from './homes-photos.js';
+import { homeSheet } from './homes-list.js';
+import { commutePanel } from './homes-commute.js';
 
 export const ROOM = Object.freeze({ w: 4.6, eye: 1.5, h: 2.7, back: 5, front: 2.2 }); // metres; the photographer stands at 0, looking at -z
 /** Half-widths of the picture's view, as tangents: a wide real-estate lens across the picture's long side. */
@@ -39,7 +41,8 @@ export function openTour(home, { onExit = () => {} } = {}) {
   const root = mk('div', 'tour-in'), renderer = new THREE.WebGLRenderer({ antialias: true }), view = renderer.domElement, bar = mk('div', 'tour-bar'), head = mk('div', 'tour-head'), title = mk('b', '', home.address), where = mk('span'), note = mk('small', '', 'Listing photos shown as rooms. Sizes are approximate.');
   root.setAttribute('role', 'dialog'); root.setAttribute('aria-label', 'Inside ' + home.address); where.setAttribute('role', 'status'); renderer.setPixelRatio(Math.min(2, devicePixelRatio)); renderer.toneMapping = THREE.NoToneMapping;
   const button = (text, fn) => { const b = mk('button', '', text); b.type = 'button'; b.addEventListener('click', fn); return b; }, prev = button('Previous room', () => { play(false); enter(at - 1); }), next = button('Next room', () => { play(false); enter(at + 1); }), auto = button('Play tour', () => play(!playing)), out = button('Back outside', () => close());
-  head.append(title, where, note); bar.append(prev, next, auto, out); prev.hidden = next.hidden = rooms.length < 2; root.append(view, head, bar); document.body.append(root); const was = document.activeElement;
+  const facts = mk('aside', 'tour-facts'), more = button('Property details', () => { facts.hidden = !facts.hidden; more.setAttribute('aria-pressed', String(!facts.hidden)); if (!facts.hidden) { play(false); if (!facts.childElementCount) facts.append(homeSheet(home, (i) => { const r = rooms.findIndex((q) => q.id === home.photos[i]); if (r >= 0) enter(r); }), commutePanel(home)); facts.scrollTop = 0; } }); facts.hidden = true; facts.setAttribute('aria-label', 'Property details'); facts.tabIndex = 0; more.setAttribute('aria-pressed', 'false');
+  head.append(title, where, note); bar.append(prev, next, auto, more, out); prev.hidden = next.hidden = rooms.length < 2; root.append(view, head, facts, bar); document.body.append(root); const was = document.activeElement;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, 1, 0.05, 40), loader = new THREE.TextureLoader(), blank = new THREE.DataTexture(new Uint8Array([20, 20, 20, 255]), 1, 1); blank.needsUpdate = true;
   const u = { map: { value: blank }, lens: { value: new THREE.Vector2(0.84, 0.56) }, eye: { value: ROOM.eye }, half_w: { value: ROOM.w / 2 }, tall: { value: ROOM.h }, show: { value: 0 } }; for (const k of ['low', 'high', 'left', 'right']) u[k] = { value: new THREE.Color(0x222222) };
   const geo = new THREE.BoxGeometry(ROOM.w, ROOM.h, ROOM.back + ROOM.front); geo.translate(0, ROOM.h / 2, (ROOM.front - ROOM.back) / 2); const mat = new THREE.ShaderMaterial({ uniforms: u, vertexShader: VERT, fragmentShader: FRAG, side: THREE.BackSide }); scene.add(new THREE.Mesh(geo, mat));
@@ -55,7 +58,7 @@ export function openTour(home, { onExit = () => {} } = {}) {
     }, undefined, () => { if (mine === seq) where.textContent = `${r.label || 'Room'} did not load. Try the next room.`; });
   }
   const K = { arrowup: 'w', arrowdown: 's', arrowleft: 'a', arrowright: 'd' }, key = (e) => K[e.key.toLowerCase()] || e.key.toLowerCase();
-  const kd = (e) => { const k = key(e); if (e.key === 'Tab' || ((k === 'enter' || k === ' ') && e.target.tagName === 'BUTTON')) return e.stopPropagation(); e.stopPropagation(); if ('wasd'.includes(k) && k.length === 1) { e.preventDefault(); keys.add(k); } else if (k === 'escape') close(); else if (!e.repeat && (k === 'e' || k === 'n')) enter(at + 1); }, ku = (e) => { keys.delete(key(e)); e.stopPropagation(); };
+  const kd = (e) => { if (facts.contains(e.target) && e.key !== 'Escape') return e.stopPropagation(); const k = key(e); if (e.key === 'Tab' || ((k === 'enter' || k === ' ') && e.target.tagName === 'BUTTON')) return e.stopPropagation(); e.stopPropagation(); if ('wasd'.includes(k) && k.length === 1) { e.preventDefault(); keys.add(k); } else if (k === 'escape') { if (facts.hidden) close(); else more.click(); } else if (!e.repeat && (k === 'e' || k === 'n')) enter(at + 1); }, ku = (e) => { keys.delete(key(e)); e.stopPropagation(); };
   view.addEventListener('pointerdown', (e) => { play(false); view.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY, t: performance.now() }; });
   view.addEventListener('pointermove', (e) => { if (!drag) return; me.yaw += (e.clientX - drag.x) * 0.0035; me.pitch = Math.max(-0.7, Math.min(0.7, me.pitch + (e.clientY - drag.y) * 0.003)); drag.x = e.clientX; drag.y = e.clientY; });
   for (const n of ['pointerup', 'pointercancel']) view.addEventListener(n, (e) => { if (drag && n === 'pointerup' && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 8 && performance.now() - drag.t < 400) { const far = e.clientY < innerHeight * 0.8 ? 1.3 : -1.3; glide = step(me.x - Math.sin(me.yaw) * far, me.z - Math.cos(me.yaw) * far); } drag = null; }); // tap to step forward
