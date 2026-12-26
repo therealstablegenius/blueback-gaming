@@ -8,7 +8,7 @@ import {createAssetModel,disposeAsset,modelTriangleBudget,animateAsset,MODEL_IDS
 test('Caretaker is a bounded, proximity-based optional care check-in in all 18 chapter and role contexts',()=>{
  const item=itemFor('caretaker');
  assert.deepEqual([item.ready,item.domain,item.effect,item.charges,item.cooldown],['utility','Infantry','care-checkin',2,12]);
- assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,16);
+ assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,17);
  assert.ok(catalogMatches(item,'utility','caretaker','Infantry',MODEL_IDS));
  assert.equal(catalogMatches(item,'prototype','caretaker','Infantry',MODEL_IDS),false);
  for(const episode of EPISODES)for(const role of ['don','ally']){
@@ -92,3 +92,4 @@ test('Caretaker reuses the original named PBR pack and animated marker in both L
   }
  }finally{disposeAsset(model);}
 });
+

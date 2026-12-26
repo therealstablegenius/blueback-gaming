@@ -1,5 +1,5 @@
 // Deterministic, fictional sandbox simulation. Coordinates are arena units, not coordinates on Earth.
-import {createInventory} from "./arsenal.js";
+import {createInventory,companionGuardActive} from "./arsenal.js";
 export const SIZE=42, EXIT={x:0,z:-34}, START={x:0,z:31};
 export const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 export const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -36,7 +36,7 @@ export function step(s,dt,input={}){
  for(const d of s.drones){if(d.hp<=0)continue;let target=s.episode.mode==='defend'&&s.rng()<.7?s.beacon:s.ally.hp>0&&distance(d,s.ally)<distance(d,s.player)?s.ally:s.player;const v=normalize(target.x-d.x,target.z-d.z),dd=distance(d,target);if(dd>8)move(s,d,v.x*4.1*dt,v.z*4.1*dt,.5);d.heading=Math.atan2(v.x,v.z);d.cool-=dt;if(d.cool<=0&&dd<27){enemyFire(s,d,target);d.cool=2+s.rng()*1.5}}
  if(s.boss?.hp>0){const b=s.boss;b.phase=b.hp<135?2:1;b.cool-=dt;let v=normalize(s.player.x-b.x,s.player.z-b.z);if(distance(b,s.player)>12)move(s,b,v.x*2.4*dt,v.z*2.4*dt,1.7);if(b.cool<=0){enemyFire(s,b,s.player);b.cool=b.phase===2?1.25:2.15;if(b.phase===2&&s.drones.filter(x=>x.hp>0).length<5)addDrone(s,true)}}
  for(const p of s.shots){p.x+=p.vx*dt;p.z+=p.vz*dt;p.life-=dt;if(isBlocked(s,p.x,p.z,.1))p.life=0; if(p.life<=0)continue;const enemy=[...s.drones,...(s.boss&&s.boss.hp>0?[s.boss]:[])].find(e=>e.hp>0&&distance(p,e)<(e===s.boss?2.4:1.45));if(enemy){enemy.hp=Math.max(0,enemy.hp-p.damage);p.life=0;if(enemy.hp===0){s.kills++;s.score+=enemy===s.boss?1000:90;if(enemy===s.boss)s.events.push('The Dominion automaton is disabled. Reach extraction.')}}}
- for(const p of s.enemyShots){p.x+=p.vx*dt;p.z+=p.vz*dt;p.life-=dt;if(isBlocked(s,p.x,p.z,.1))p.life=0;if(p.life<=0)continue;const target=p.target==='ally'?s.ally:p.target==='beacon'?s.beacon:s.player;if(distance(p,target)<1.25){p.life=0;if(target===s.player&&s.shieldActive>0)continue;const mult=s.difficulty==='recruit'?.45:s.difficulty==='killa'?1:.7;target.hp=Math.max(0,target.hp-p.damage*mult);if(target===s.player&&s.damageCd<=0){s.damageCd=1;s.events.push('Stay near your partner. Use your protective field.')}}}
+ for(const p of s.enemyShots){p.x+=p.vx*dt;p.z+=p.vz*dt;p.life-=dt;if(isBlocked(s,p.x,p.z,.1))p.life=0;if(p.life<=0)continue;const target=p.target==='ally'?s.ally:p.target==='beacon'?s.beacon:s.player;if(distance(p,target)<1.25){p.life=0;if(target===s.player&&s.shieldActive>0)continue;const mult=s.difficulty==='recruit'?.45:s.difficulty==='killa'?1:.7;const guard=target===s.ally&&companionGuardActive(s);target.hp=Math.max(0,target.hp-p.damage*mult*(guard ? .5 : 1));if(guard&&target.hp===0)s.inventory.effect=null;if(target===s.player&&s.damageCd<=0){s.damageCd=1;s.events.push('Stay near your partner. Use your protective field.')}}}
  s.shots=s.shots.filter(p=>p.life>0);s.enemyShots=s.enemyShots.filter(p=>p.life>0);
  if(s.spawnCd<=0&&s.drones.filter(x=>x.hp>0).length<Math.min(13,s.episode.drones+1)){addDrone(s,true);s.spawnCd=7}
  if(s.episode.mode==='defend'){if(distance(s.player,s.beacon)<11||distance(s.ally,s.beacon)<11)s.progress=Math.min(s.episode.count,s.progress+dt);if(s.beacon.hp<=0)fail(s,'The beacon has failed. Try again.');if(s.progress>=s.episode.count)finish(s)}
@@ -48,4 +48,5 @@ export function progressOf(s){return s.episode.mode==='boss'?s.progress/s.boss.m
 export function goalOf(s){if(s.extraction)return 'Reach the blue evacuation zone';if(s.episode.mode==='defend')return 'Protect beacon · '+Math.floor(s.progress)+' / '+s.episode.count+' s';if(s.episode.mode==='boss')return 'Disable the Dominion automaton';if(s.episode.mode==='collect')return 'Recover data modules · '+s.progress+'/'+s.episode.count;return 'Evacuate survivors · '+s.progress+'/'+s.episode.count}
 export function getSave(storage){try{const s=JSON.parse(storage.getItem('bb-the-don-v1')||'{}');return{mode:s.mode==='don'?'don':'ally',completed:Array.isArray(s.completed)?s.completed.filter(x=>Number.isInteger(x)&&x>=1&&x<=9):[],best:s.best&&typeof s.best==='object'?s.best:{},narration:!!s.narration}}catch{return {mode:'ally',completed:[],best:{},narration:false}}}
 export function putSave(storage,s){try{storage.setItem('bb-the-don-v1',JSON.stringify(s));return true}catch{return false}}
+
 

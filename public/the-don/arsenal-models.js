@@ -358,10 +358,11 @@ function utility(id,high,m){
    // Oversized escort prop with a luminous fictional field motif.
    // Purely cosmetic shield silhouette; no ballistic or material specification.
    const outline=[[-.52,.17],[-.67,.47],[-.61,1.23],[-.35,1.47],[.35,1.47],[.61,1.23],[.67,.47],[.52,.17],[0,.02]];
-   plate(g,dark,outline,.16);
-   plate(g,shell,outline.map(([x,y])=>[x*.9,.07+y*.91]),.18,0,0,.1);
-   plate(g,glass,[[-.4,.91],[-.27,1.26],[.27,1.26],[.4,.91],[0,.74]],.055,0,0,.23);
-   b(g,light,.07,.49,.045,0,.49,.22);
+   plate(g,dark,outline,.16).name='bridge-guard-frame';
+   plate(g,shell,outline.map(([x,y])=>[x*.9,.07+y*.91]),.18,0,0,.1).name='bridge-guard-shell';
+   plate(g,glass,[[-.4,.91],[-.27,1.26],[.27,1.26],[.4,.91],[0,.74]],.055,0,0,.23).name='bridge-guard-lens';
+   const core=b(g,light,.07,.49,.045,0,.49,.22);core.name='bridge-guard-core';
+   g.userData.bridgeGuardCore=core;
    for(const x of [-.24,.24])b(g,edge,.1,.52,.14,x,.63,-.15,0,0,x*.4);
    if(high){for(const x of [-.48,.48])for(const y of [.45,1.04])b(g,light,.065,.18,.04,x,y,.22);
      b(g,edge,.38,.045,.04,0,1.33,.22);}
@@ -562,6 +563,7 @@ export function animateAsset(model,time){
    if(level.userData.lumenPrism){level.userData.lumenPrism.rotation.y=time*1.6;level.userData.lumenPrism.position.y=.80+.035*Math.sin(time*3);}
    if(level.userData.aegisOrbit)level.userData.aegisOrbit.rotation.y=time*.85;
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
+   if(level.userData.bridgeGuardCore)level.userData.bridgeGuardCore.scale.y=1+.10*Math.sin(time*3);
    if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
    if(level.userData.wheels)for(const wheel of level.userData.wheels)wheel.rotation.x=-time*2.2;
    if(level.userData.survey&&['roadrunner','breakwater'].includes(model.userData.id))for(const marker of level.userData.survey)marker.rotation.y=Math.sin(time*1.4)*.55;
@@ -596,3 +598,4 @@ export function modelTriangleBudget(model){
 export function setAssetLOD(model,low){
  model.autoUpdate=false;model.levels[0].object.visible=!low;model.levels[1].object.visible=!!low;
 }
+

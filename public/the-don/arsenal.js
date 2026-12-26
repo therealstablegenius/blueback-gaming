@@ -22,7 +22,7 @@ const baseCatalog = [
   make('dune-mask','Dune Mask','Protection','Environmental face protection class.','sand-colored visor'),
   make('trace-gloves','Trace Gloves','Protection','Engineer grip and inspection class.','graphite gloves'),
   make('sable-kit','Sable Kit','Infantry','Compact support load for machine-only encounters.','short pulse pack'),
-  make('bridge-guard','Bridge Guard','Infantry','Heavy escort support class.','large protective panel'),
+  active('bridge-guard','Bridge Guard','Infantry','Give a living companion within five arena units a four-second fictional protective shimmer that halves incoming synthetic pulse damage. Does not protect or heal the player.','large protective panel',2,20,'companion-guard'),
   active('caretaker','Caretaker','Infantry','Check in with your living companion or a survivor already following you for 30 optional points each. Two distinct recipients per attempt (one in chapters without survivors); no healing or mission progress.','white utility pack',2,12,'care-checkin'),
   make('cairn','Cairn 6','Land','Armored transport for coalition evacuation.','six-wheel angular hull'),
   make('bastion','Bastion Carrier','Land','Heavy protected relief carrier.','tracked rectangular hull'),
@@ -319,6 +319,22 @@ function medslingReadiness(s){
   hint:'MedSling · Companion down · '+boundedDirection(s.player,s.ally)+' · '+Math.ceil(range)+' arena units'};
  return {available:true,code:'ready',reason:'',hint:'MedSling ready · Recover companion to '+MEDSLING_HEALTH+' game health'};
 }
+// Game-only companion protection. Absolute simulation time freezes naturally
+// when paused; no real material, equipment or defensive procedures are modeled.
+const GUARD_RANGE=5, GUARD_WINDOW=4;
+export function companionGuardActive(s){
+ const e=s?.inventory?.effect;
+ return s?.inventory?.id==='bridge-guard'&&e?.kind==='companion-guard'&&
+   e.until>s.time&&s.ally.hp>0;
+}
+function bridgeGuardReadiness(s){
+ if(!(s.player.hp>0))return {available:false,code:'player-down',reason:'Bridge Guard requires an active player.',hint:'Bridge Guard · Player down'};
+ if(!(s.ally.hp>0))return {available:false,code:'companion-down',reason:'Bridge Guard cannot recover a downed companion.',hint:'Bridge Guard · Companion down'};
+ const range=distance(s.player,s.ally);
+ if(!(range<=GUARD_RANGE))return {available:false,code:'companion-range',reason:'Move within five arena units of your companion.',
+  hint:'Bridge Guard · Companion · '+boundedDirection(s.player,s.ally)+' · '+Math.ceil(range)+' units'};
+ return {available:true,code:'ready',reason:'',hint:'Bridge Guard ready · Companion protection for '+GUARD_WINDOW+'s'};
+}
 const triageLabel=targets=>targets.map(({name,amount})=>name+' +'+Number(amount.toFixed(1))).join(' · ');
 export function utilityAvailability(s){
   const inv=s?.inventory,item=itemFor(inv?.id);
@@ -330,6 +346,7 @@ export function utilityAvailability(s){
   if(inv.charges<=0)return blocked('empty','No charges remaining.');
   if(s.time<inv.nextAt)return blocked('cooldown','Utility recharging.');
   if(item.effect==='companion-recovery')return medslingReadiness(s);
+  if(item.effect==='companion-guard')return bridgeGuardReadiness(s);
   if(item.effect==='care-checkin')return caretakerReadiness(s);
   if(item.effect==='heal'&&!healingTarget(s))return blocked('no-injury','No injured teammate in reach.','Needs an injured teammate in reach.');
   if(item.effect==='triage'){
@@ -387,6 +404,9 @@ export function useUtility(s) {
     const care=caretakerStatus(s);
     inv.checkIns.push(care.target);s.score+=CARE_REWARD;
     message='Care check-in +'+CARE_REWARD+' pts';
+  }else if(item.effect==='companion-guard'){
+    effect={kind:'companion-guard',until:s.time+GUARD_WINDOW};
+    message='Companion guard active · 4s';
   }else if(item.effect==='companion-recovery'){
     s.ally.hp=MEDSLING_HEALTH;
     // Newer campaign recovery builds track a separate progress meter.
@@ -458,6 +478,7 @@ export function utilityGuide(s) {
   }
   if(effect.until<=s.time)return '';
   if(effect.kind==='rendezvous')return rendezvousGuide(s);
+  if(effect.kind==='companion-guard')return companionGuardActive(s)?'Companion guard · Half pulse damage · '+Math.ceil(effect.until-s.time)+'s':'';
   if(effect.kind==='survey'){
     const waiting=s.objects.filter(o=>o.state==='waiting').length,following=s.objects.filter(o=>o.state==='following').length;
     if(s.episode.mode==='defend')return 'Beacon integrity: '+Math.round(s.beacon.hp)+'%';
@@ -470,5 +491,6 @@ export function utilityGuide(s) {
   }
   return '';
 }
+
 
 

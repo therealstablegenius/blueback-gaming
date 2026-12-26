@@ -10,10 +10,10 @@ test('equipment search matches case-insensitive words across name, domain and de
  assert.deepEqual(matching('concept','Float rescue'),['float']);
  assert.deepEqual(matching('all','neverexists'),[]);
  assert.deepEqual(matching('vehicle','glyph'),[]);
- assert.equal(matching('utility','').length,16);
+ assert.equal(matching('utility','').length,17);
  assert.equal(matching('vehicle','').length,32);
  assert.equal(matching('baseline','').length,2);
- assert.equal(matching('concept','').length,8);
+ assert.equal(matching('concept','').length,7);
 });
 test('every equipment identity is searchable with its own readiness, and unknown values fail closed',()=>{
  for(const item of ARSENAL){
@@ -61,7 +61,7 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
-  const support=['veil-vest','dune-mask','float','lightbridge','trace-gloves','sable-kit','bridge-guard','tideway'];
+  const support=['veil-vest','dune-mask','float','lightbridge','trace-gloves','sable-kit','tideway'];
   assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,58);
   filter.value='baseline';filter.dispatchEvent(new Event('change'));
   assert.deepEqual(visible(),['lumen-pulse','aegis-field']);
@@ -92,6 +92,8 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(closes>before);assert.ok(catalog.hidden&&!control.hidden);assert.match(results.textContent,/No equipment matches/);
   clear.click();assert.ok(search.focused&&!catalog.hidden);assert.equal(visible().length,58);
   filter.value='utility';filter.dispatchEvent(new Event('change'));
+  search.value='bridge guard';search.dispatchEvent(new Event('input'));
+  assert.deepEqual(visible(),['bridge-guard']);equip('bridge-guard').click();assert.equal(ui.selection('don'),'bridge-guard');
   search.value='iris reconnaissance';search.dispatchEvent(new Event('input'));
   assert.deepEqual(visible(),['iris']);
   equip('iris').click();assert.equal(ui.selection('don'),'iris');assert.equal(ui.selection('ally'),'mender');
@@ -224,7 +226,7 @@ test('domain and inspection filters partition the catalog without inventing play
  const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
  const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
  const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
- for(const [mode,count] of [['all',58],['vehicle',32],['utility',16],['baseline',2],['concept',8],['inspectable',58],['prototype',8],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
+ for(const [mode,count] of [['all',58],['vehicle',32],['utility',17],['baseline',2],['concept',7],['inspectable',58],['prototype',7],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
  for(const d of domains)for(const m of modes){
   const expected=ARSENAL.filter(item=>item.domain===d&&(
    m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||
@@ -444,3 +446,4 @@ test('utility HUD distinguishes active time from recharge for both roles in all 
   assert.doesNotMatch(status.textContent,/active/);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+

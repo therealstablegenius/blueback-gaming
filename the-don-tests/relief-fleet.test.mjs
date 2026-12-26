@@ -6,7 +6,7 @@ import {createVehicleLOD,animateVehicleLOD,setVehicleLOD} from '../public/the-do
 const ids=['cairn','bastion','apricot','stoneback','mosaic','silt','puffer','albatross','bluehaven','roadrunner','breakwater'];
 test('relief fleet work roles and catalog readiness agree; all 9 campaign cave sectors remain unchanged',()=>{
  assert.equal(ARSENAL.filter(a=>a.ready==='vehicle').length,FLEET.length);
- assert.equal(UTILITY.length,16);
+ assert.equal(UTILITY.length,17);
  const selectable=new Set(FLEET.map(c=>c.id));
  for(const a of ARSENAL.filter(a=>a.ready==='vehicle'))assert.ok(selectable.has(a.id),a.id);
  for(const id of ids)for(let episode=1;episode<10;episode++)for(const role of ['don','ally']){
@@ -35,3 +35,4 @@ test('wheel and inspection animations keep matching poses across both PBR geomet
   setVehicleLOD(model,'detailed',0);assert.equal(high.visible,true);
  }
 });
+

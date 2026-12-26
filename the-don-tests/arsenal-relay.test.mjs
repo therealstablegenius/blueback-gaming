@@ -8,7 +8,7 @@ import {createAssetModel,modelTriangleBudget,animateAsset,disposeAsset} from '..
 test('Relay Crown is selectable in every episode and role and only reports the fictional companion state',()=>{
  const item=itemFor('relay-tower');
  assert.deepEqual([item.ready,item.effect,item.charges,item.cooldown],['utility','rendezvous',3,14]);
- assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,16);
+ assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,17);
  assert.ok(catalogMatches(item,'utility','relay crown','Communications'));
  assert.equal(catalogMatches(item,'concept','relay crown'),false);
  for(const episode of EPISODES)for(const role of ['don','ally']){
@@ -53,3 +53,4 @@ test('Relay Crown retains its original animated two-tier PBR model and saves sep
  }
  disposeAsset(model);
 });
+

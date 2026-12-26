@@ -16,8 +16,8 @@ with sync_playwright() as p:
         page.locator('#episode-grid button').first.click()
         page.locator('#equipment-toggle').click()
         assert page.locator('#equipment-catalog [data-asset-id]').count()==58
-        assert page.locator('#equipment-catalog [data-readiness=utility]').count()==16
-        assert page.locator('#equipment-catalog [data-readiness=concept]').count()==8
+        assert page.locator('#equipment-catalog [data-readiness=utility]').count()==17
+        assert page.locator('#equipment-catalog [data-readiness=concept]').count()==7
         assert page.locator('#equipment-catalog [data-readiness=vehicle]').count()==32
         assert page.locator('[data-vehicle=cairn]').get_attribute('href').endswith('vehicle=cairn&role='+role+'&episode=1')
         page.locator('#equipment-toggle').click()
@@ -50,4 +50,5 @@ with sync_playwright() as p:
         print(json.dumps({'viewport':label,'role':role,'catalog':58,'utility':utility,'remaining_after_use':2,'pause_frozen':True,'persisted':True,'errors':errors}),flush=True)
         context.close()
     browser.close()
+
 

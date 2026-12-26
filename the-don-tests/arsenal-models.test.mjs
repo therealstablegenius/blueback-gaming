@@ -126,20 +126,20 @@ test('fifteen concept and standard-issue models fit the current locker camera th
  }
 });
 
-test('remaining four equipment concepts and playable Caretaker retain the original model registry and readiness',()=>{
+test('remaining three equipment concepts and playable Caretaker and Bridge Guard retain the original model registry and readiness',()=>{
  const expected={
   'trace-gloves':[256,16,160,8],'sable-kit':[380,11,120,7],
   'bridge-guard':[176,11,116,6],caretaker:[300,13,120,9],
   tideway:[204,15,132,9]
  };
- assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,8);
+ assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,7);
  assert.equal(ARSENAL.filter(a=>a.ready==='concept'&&!catalogCanInspect(a,MODEL_IDS)).length,0);
- assert.equal(UTILITY.length,16);
+ assert.equal(UTILITY.length,17);
  for(const [id,counts] of Object.entries(expected)){
   const item=itemFor(id);
-  assert.equal(item.ready,id==='caretaker'?'utility':'concept',id);
-  assert.equal(item.charges,id==='caretaker'?2:undefined,id);
-  assert.equal(item.effect,id==='caretaker'?'care-checkin':undefined,id);
+  assert.equal(item.ready,['caretaker','bridge-guard'].includes(id)?'utility':'concept',id);
+  assert.equal(item.charges,['caretaker','bridge-guard'].includes(id)?2:undefined,id);
+  assert.equal(item.effect,id==='caretaker'?'care-checkin':id==='bridge-guard'?'companion-guard':undefined,id);
   const model=createAssetModel(id),{near,far}=modelTriangleBudget(model);
   assert.deepEqual([near.triangles,near.meshes,far.triangles,far.meshes],counts,id);
   assert.ok(near.triangles<=600&&near.meshes<=18,id);
@@ -217,3 +217,4 @@ test('Aegis reduced guard keeps the three original orbital hoops and their cente
  assert.deepEqual(getOrbit('near').position.toArray(),getOrbit('far').position.toArray());
  disposeAsset(model);
 });
+

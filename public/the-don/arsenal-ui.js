@@ -119,10 +119,10 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     if(status.textContent!==label)status.textContent=label;
     const text=utilityGuide(s)||readiness.hint;if(guide.textContent!==text)guide.textContent=text;
     const matching=!!u.glyph;
-    const rendezvous=item.effect==='rendezvous',reserve=item.effect==='reserve',shelter=item.effect==='shelter',archive=item.effect==='archive',medsling=item.effect==='companion-recovery',care=item.effect==='care-checkin';
-    const actionLabel=matching?'Match glyph · V':u.supply?'Deliver supplies · V':rendezvous?'Locate companion · V':reserve?'Restore shield · V':shelter?'Rest at shelter · V':archive?'Record milestone · V':medsling?'Recover companion · V':care?'Care check-in · V':'Utility · V';
+    const rendezvous=item.effect==='rendezvous',reserve=item.effect==='reserve',shelter=item.effect==='shelter',archive=item.effect==='archive',medsling=item.effect==='companion-recovery',care=item.effect==='care-checkin',bridgeGuard=item.effect==='companion-guard';
+    const actionLabel=matching?'Match glyph · V':u.supply?'Deliver supplies · V':rendezvous?'Locate companion · V':reserve?'Restore shield · V':shelter?'Rest at shelter · V':archive?'Record milestone · V':medsling?'Recover companion · V':care?'Care check-in · V':bridgeGuard?'Guard companion · V':'Utility · V';
     if(action.textContent!==actionLabel)action.textContent=actionLabel;
-    const accessibleLabel=matching?'Match the displayed symbol when it equals the target':u.supply?'Deliver relief supplies at the guided arena landmark':rendezvous?'Activate Relay Crown companion guide':reserve?'Activate Field Grid emergency shield reserve':shelter?'Activate Shelter Arc restorative aid':archive?'Record a completed fictional mission milestone with Storybox':medsling?'Recover downed fictional companion with MedSling':care?'Check in with nearby fictional teammate or escorted survivor':'Activate selected utility';
+    const accessibleLabel=matching?'Match the displayed symbol when it equals the target':u.supply?'Deliver relief supplies at the guided arena landmark':rendezvous?'Activate Relay Crown companion guide':reserve?'Activate Field Grid emergency shield reserve':shelter?'Activate Shelter Arc restorative aid':archive?'Record a completed fictional mission milestone with Storybox':medsling?'Recover downed fictional companion with MedSling':care?'Check in with nearby fictional teammate or escorted survivor':bridgeGuard?'Activate Bridge Guard fictional companion protection':'Activate selected utility';
     if(action.getAttribute('aria-label')!==accessibleLabel)action.setAttribute('aria-label',accessibleLabel);
     const disabled=String(!readiness.available);
     if(action.getAttribute('aria-disabled')!==disabled)action.setAttribute('aria-disabled',disabled);
@@ -135,5 +135,6 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   setRole(role);
   return {setRole,selection:loadout.selection,update,activate};
 }
+
 
 

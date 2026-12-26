@@ -8,7 +8,7 @@ import {createAssetModel,disposeAsset,modelTriangleBudget,animateAsset,MODEL_IDS
 test('MedSling recovery is an optional, bounded inventory choice in all nine chapters and both roles',()=>{
  const item=itemFor('medsling');
  assert.deepEqual([item.ready,item.domain,item.effect,item.charges,item.cooldown],['utility','Rescue','companion-recovery',2,24]);
- assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,16);
+ assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,17);
  assert.ok(catalogMatches(item,'utility','medsling','Rescue',MODEL_IDS));
  assert.equal(catalogMatches(item,'prototype','medsling','Rescue',MODEL_IDS),false);
  for(const episode of EPISODES)for(const role of ['don','ally']){
@@ -80,3 +80,4 @@ test('MedSling reuses the original two-tier PBR cradle and animated registration
  }
  disposeAsset(model);
 });
+

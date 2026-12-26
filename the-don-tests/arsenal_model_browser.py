@@ -95,7 +95,7 @@ with sync_playwright() as p:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='baseline'
                 assert row.locator('[data-equip],[data-vehicle]').count()==0
-            if id in ['trace-gloves','sable-kit','bridge-guard','tideway']:
+            if id in ['trace-gloves','sable-kit','tideway']:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='concept'
                 assert row.locator('[data-equip],[data-vehicle]').count()==0
@@ -128,3 +128,4 @@ with sync_playwright() as p:
         print(json.dumps({'viewport':label,'synthetic_controller_X':True,'page_errors':errors}),flush=True)
         ctx.close()
     browser.close()
+
