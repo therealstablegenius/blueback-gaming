@@ -8,11 +8,11 @@ await mkdir(out, {recursive:true});
 const browser = await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const types = {'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
 try {
-  for (const world of ['truth','highway','jefferson']) for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
+  for (const world of ['truth','highway','jefferson','columbia']) for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
     const touch = width < 1000;
-    const jc = world === 'jefferson';
-    const city = jc ? 'jc' : 'stl';
-    const station = jc ? 'USGS-06910450' : 'USGS-07010000';
+    const jc = world === 'jefferson', como = world === 'columbia';
+    const city = jc ? 'jc' : como ? 'como' : 'stl';
+    const station = jc ? 'USGS-06910450' : como ? 'USGS-06910230' : 'USGS-07010000';
     const page = await browser.newPage({viewport:{width,height}, deviceScaleFactor:1, hasTouch:touch, isMobile:touch,
       reducedMotion:jc && !touch ? 'no-preference' : 'reduce', serviceWorkers:'block'});
     page.setDefaultTimeout(90000);
@@ -29,7 +29,7 @@ try {
         assert.equal(req.headers().referer,undefined);
         const t = new Date(Date.now()-75*60000).toISOString().slice(0,19)+'Z';
         return route.fulfill({headers:{'access-control-allow-origin':'*'},json:{
-          type:'FeatureCollection',features:[{type:'Feature',properties:{monitoring_location_id:station,parameter_code:'00065',statistic_id:'00011',unit_of_measure:'ft',value:jc?'7.43':'2.37',time:t,qualifier:null,approval_status:'Provisional'}}]
+          type:'FeatureCollection',features:[{type:'Feature',properties:{monitoring_location_id:station,parameter_code:'00065',statistic_id:'00011',unit_of_measure:'ft',value:jc?'7.43':como?'4.02':'2.37',time:t,qualifier:null,approval_status:'Provisional'}}]
         }});
       }
       if (url.origin !== 'https://blueback.test' || req.method() !== 'GET' || url.pathname.startsWith('/api/') ||
@@ -60,14 +60,14 @@ try {
       }
       await page.locator(panel).waitFor({state:'visible'});
       const button=page.locator(list+' button'), status=page.locator(list+' [role=status]');
-      assert.equal(calls,0);assert.match(await button.innerText(),jc ? /Missouri River level/ : /Mississippi River level/);
+      assert.equal(calls,0);assert.match(await button.innerText(),jc ? /Missouri River level/ : como ? /Hinkson Creek level/ : /Mississippi River level/);
       assert.equal(await page.locator(list+' a[href*="monitoring-location"]').getAttribute('href'),
         'https://waterdata.usgs.gov/monitoring-location/'+station+'/');
       assert.ok(await page.locator(list+' a[href*="modot"]').count()>0);
       if(touch)await button.tap();else{await button.focus();await page.keyboard.press('Enter');}
       await status.waitFor();await page.waitForFunction(sel=>/Delayed observation|Reading unavailable/.test(document.querySelector(sel).textContent),list+' [role=status]');
       const label=await status.innerText();
-      assert.match(label,width===844 ? /unavailable/ : jc ? /Delayed observation.*7\.43 ft.*provisional/ : /Delayed observation.*2\.37 ft.*provisional/);
+      assert.match(label,width===844 ? /unavailable/ : jc ? /Delayed observation.*7\.43 ft.*provisional/ : como ? /Delayed observation.*4\.02 ft.*provisional/ : /Delayed observation.*2\.37 ft.*provisional/);
       await button.dispatchEvent('click');assert.equal(calls,1);
       assert.ok(await page.locator(panel).evaluate(el=>el.scrollWidth<=el.clientWidth+1));
       if(!truth){
