@@ -1,6 +1,13 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-25.
 export const CHECKED = '2026-12-26';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "Linwood Green Park", "Official District 3 park information; check access and current conditions with KC Parks", "https://kcparks.org/places/linwood-green/"],
+  ["City / regional", "Belvidere Park closure notice", "KC Parks reports the park closed and no trespassing as checked December 26, 2026; consult the official notice for current status", "https://kcparks.org/places/belvidere-park/"],
+  ["City / regional", "MARC older adult services and programs", "Regional in-home, nutrition, transport and caregiver referral information; confirm eligibility and availability", "https://marc.org/aging/aging-and-adult-services/find-services-and-programs"],
+  ["City / regional", "MARC community center map", "Regional public center directory and map; confirm access, services and eligibility with the provider", "https://marc.org/aging-health/aging-and-adult-services/community-centers"],
+  ["City / regional", "MARC long-term care ombudsman", "Regional advocacy and referral information for older adults and long-term care residents; no case data", "https://marc.org/aging-health/aging-and-adult-services/long-term-care-ombudsman"],
+  ["City / regional", "Oak Park", "Official District 3 public park information; confirm access and current conditions with KC Parks", "https://kcparks.org/places/oak-park/"],
+  ["City / regional", "Goin’ to Kansas City Plaza at Twelfth Street and Vine", "Official District 3 public park information; confirm access and current conditions with KC Parks", "https://kcparks.org/places/goin-to-kansas-city-plaza-at-twelfth-street-and-vine/"],
   ["City / regional", "Manheim Green Park", "District 3 public park information; confirm access with KC Parks", "https://kcparks.org/places/manheim-green/"],
   ["City / regional", "Raytown Road Athletic Field", "District 3 public recreation facility information; confirm access with KC Parks", "https://kcparks.org/places/raytown-road-athletic-field/"],
   ["City / regional", "Margaret Kemp Park", "District 3 public park and recreation information; confirm access with KC Parks", "https://kcparks.org/places/kemp-margaret-park/"],

@@ -1,0 +1,19 @@
+{
+  "operationalLayers": [
+    {
+      "id": "HDM_AgingServices_5212",
+      "itemId": null,
+      "title": "Senior Centers",
+      "url": "https://gis2.marc2.org/arcgis/rest/services/HumanServices/AgingSeniorCenters/MapServer/0",
+      "layerType": "ArcGISFeatureLayer"
+    }
+  ],
+  "spatialReference": {
+    "latestWkid": 3857,
+    "wkid": 102100
+  },
+  "sourceURL": "https://marc-gis.maps.arcgis.com/sharing/rest/content/items/9f9e26ea1a7d43e1b7a03852e6953b1e/data?f=json",
+  "sourceSHA256": "e56bb0c26d14b698dfdb9e3799075eecde0d747398d0b625ad64b9e84ac14a36",
+  "reviewed": "2026-12-26",
+  "status": "catalog only; no individual coordinates or layer contents acquired"
+}

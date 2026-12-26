@@ -1,0 +1,34 @@
+{
+  "id": "9f9e26ea1a7d43e1b7a03852e6953b1e",
+  "title": "MARC Area Agency on Aging - Senior Centers",
+  "type": "Web Map",
+  "created": 1473441220000,
+  "modified": 1786973420000,
+  "access": "public",
+  "licenseInfo": "",
+  "accessInformation": "",
+  "extent": [
+    [
+      -98.19929274902177,
+      37.16870134379809
+    ],
+    [
+      -90.30012282714718,
+      40.81761491511496
+    ]
+  ],
+  "spatialReference": "",
+  "url": "",
+  "typeKeywords": [
+    "ArcGIS API for JavaScript",
+    "ArcGIS Online",
+    "Explorer Web Map",
+    "Map",
+    "Online Map",
+    "Web Map"
+  ],
+  "sourceURL": "https://marc-gis.maps.arcgis.com/sharing/rest/content/items/9f9e26ea1a7d43e1b7a03852e6953b1e?f=json",
+  "sourceSHA256": "40132f137fe909468470e9b042a7e052600218cbe2b7a6fea8c53912ed4fdae3",
+  "reviewed": "2026-12-26",
+  "status": "catalog only; no individual coordinates or layer contents acquired"
+}

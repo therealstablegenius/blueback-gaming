@@ -1,0 +1,122 @@
+{
+  "reviewed": "2026-12-26",
+  "terms": {
+    "url": "https://marc.org/about-marc/policies",
+    "response": "200\thttps://marc.org/about-marc/policies\ttext/html; charset=UTF-8",
+    "returncode": 0,
+    "sha256": "7572f12e1943bf8b13a58507e38ca4aae599ce14833a68c56f893bc1b6171adf",
+    "verified": true,
+    "termsScope": "Publisher web policies and copyright notice. Outbound links only; no redistribution right assumed."
+  },
+  "references": [
+    {
+      "name": "MARC older adult services and programs",
+      "description": "Regional in-home, nutrition, transport and caregiver referral information; confirm eligibility and availability",
+      "url": "https://marc.org/aging/aging-and-adult-services/find-services-and-programs",
+      "title": "Find Services and Programs | MARC",
+      "expectedTitle": "Find Services and Programs",
+      "response": "200\thttps://marc.org/aging/aging-and-adult-services/find-services-and-programs\ttext/html; charset=UTF-8",
+      "returncode": 0,
+      "sha256": "5176b8c57490dc4ab00c184b631fee3a1ed3652c61ab643abd05aa0b36862d9d",
+      "publisher": "Mid-America Regional Council",
+      "reviewed": "2026-12-26",
+      "coverage": "Cass, Clay, Jackson, Platte and Ray counties, Missouri; includes Kansas City District 3",
+      "terms": "https://marc.org/about-marc/policies",
+      "datasetID": null,
+      "CRS": null,
+      "kind": "official outbound public directory; no imported coordinates, private case data, embedded third-party tiles or copied content; no availability or eligibility guarantee",
+      "verified": true
+    },
+    {
+      "name": "MARC community center map",
+      "description": "Regional public center directory and map; confirm access, services and eligibility with the provider",
+      "url": "https://marc.org/aging-health/aging-and-adult-services/community-centers",
+      "title": "Community Centers | MARC",
+      "expectedTitle": "Community Centers",
+      "response": "200\thttps://marc.org/aging-health/aging-and-adult-services/community-centers\ttext/html; charset=UTF-8",
+      "returncode": 0,
+      "sha256": "ed2a60946f1222dde3094822674b665be94f71eecf186016b3eb01cd421267fe",
+      "publisher": "Mid-America Regional Council",
+      "reviewed": "2026-12-26",
+      "coverage": "Cass, Clay, Jackson, Platte and Ray counties, Missouri; includes Kansas City District 3",
+      "terms": "https://marc.org/about-marc/policies",
+      "datasetID": "9f9e26ea1a7d43e1b7a03852e6953b1e",
+      "CRS": "Web map EPSG:3857; source service ESRI:102698; link only, no geometry imported",
+      "kind": "official outbound public directory; no imported coordinates, private case data, embedded third-party tiles or copied content; no availability or eligibility guarantee",
+      "verified": true
+    },
+    {
+      "name": "MARC long-term care ombudsman",
+      "description": "Regional advocacy and referral information for older adults and long-term care residents; no case data",
+      "url": "https://marc.org/aging-health/aging-and-adult-services/long-term-care-ombudsman",
+      "title": "Long-term Care Ombudsman | MARC",
+      "expectedTitle": "Long-term Care Ombudsman",
+      "response": "200\thttps://marc.org/aging-health/aging-and-adult-services/long-term-care-ombudsman\ttext/html; charset=UTF-8",
+      "returncode": 0,
+      "sha256": "d4d0105c16a7cb63d4f4d81691453ca0f9211cd6f8e5a05bf7513c19de905c1e",
+      "publisher": "Mid-America Regional Council",
+      "reviewed": "2026-12-26",
+      "coverage": "Cass, Clay, Jackson, Platte and Ray counties, Missouri; includes Kansas City District 3",
+      "terms": "https://marc.org/about-marc/policies",
+      "datasetID": null,
+      "CRS": null,
+      "kind": "official outbound public directory; no imported coordinates, private case data, embedded third-party tiles or copied content; no availability or eligibility guarantee",
+      "verified": true
+    }
+  ],
+  "version": 47,
+  "baselineMain": "a670350a39965828598a2e30b091ca696b5a460e",
+  "baselineTotals": {
+    "staticLinks": 247,
+    "tourStops": 55
+  },
+  "previousLocalCandidateTotals": {
+    "staticLinks": 249,
+    "tourStops": 57
+  },
+  "candidateTotals": {
+    "staticLinks": 252,
+    "tourStops": 57
+  },
+  "localCandidateAdditions": 3,
+  "integratedAdditions": 0,
+  "gameplayVerifiedAdditions": 0,
+  "releaseStatus": "held; current branch candidate, active releases and full local verification required",
+  "newStops": [],
+  "heldKcmoSourceReview": "civic-v47-kcmo-held-2026-12-26.json",
+  "nationalStreetReference": "Separate v23 street ledger: 44 states + DC county road reference, 42 states + DC archive-complete; not counted as civic resources or geometry integration.",
+  "catalogDiscovered": {
+    "webMapID": "9f9e26ea1a7d43e1b7a03852e6953b1e",
+    "serviceItemID": "f3b364b51275467983041b1b860f7765",
+    "layerID": 0,
+    "layerSource": "https://gis2.marc2.org/arcgis/rest/services/HumanServices/AgingSeniorCenters/MapServer/0",
+    "webMapCRS": "EPSG:3857",
+    "sourceLayerCRS": "ESRI:102698 NAD_1983_StatePlane_Missouri_West_FIPS_2403_Feet",
+    "geographicExtent": [
+      [
+        -94.6851643235498,
+        38.6699186016392
+      ],
+      [
+        -93.9890505063177,
+        39.3793268196262
+      ]
+    ],
+    "webMapModifiedUTC": "2026-08-17T13:30:20+00:00",
+    "serviceModifiedUTC": "2026-08-19T20:21:04+00:00",
+    "copyright": "MARC Aging and Adult Services Department; public service but no express reuse license in checked web map or service item",
+    "status": "catalog-only, no point data downloaded or imported; hold redistribution and actual map stops pending permission/terms and location/runtime verification",
+    "metadataFiles": [
+      "v47-marc-community-map-metadata.json",
+      "v47-marc-community-map-layers.json",
+      "v47-marc-community-map-layer-metadata.json",
+      "v47-marc-community-map-service-item.json"
+    ]
+  },
+  "latestMainObserved": "a631fe00aec7257c12c782eb3bc6ab8b3492cc2e",
+  "latestMainReleaseHold": {
+    "cloudflareRun": 51967552202,
+    "azureRun": 51967552199,
+    "conclusions": "both failed; build refused, Azure seven aerospace export/constructor failures; current candidate intentionally remains on prior audited base, no overlap or push"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "id": "f3b364b51275467983041b1b860f7765",
+  "title": "Aging Senior Centers",
+  "type": "Map Service",
+  "created": 1777302471000,
+  "modified": 1787170864000,
+  "access": "public",
+  "licenseInfo": "",
+  "accessInformation": "",
+  "extent": [
+    [
+      -94.6851643235498,
+      38.6699186016392
+    ],
+    [
+      -93.9890505063177,
+      39.3793268196262
+    ]
+  ],
+  "spatialReference": "NAD_1983_StatePlane_Missouri_West_FIPS_2403_Feet",
+  "url": "https://gis2.marc2.org/arcgis/rest/services/HumanServices/AgingSeniorCenters/MapServer",
+  "error": null,
+  "sourceURL": "https://marc-gis.maps.arcgis.com/sharing/rest/content/items/f3b364b51275467983041b1b860f7765?f=json",
+  "sourceSHA256": "4952db7a782a769cc5b09133c0837b6e64303729fadaa17e83edd5b4f8b4c56c",
+  "reviewed": "2026-12-26",
+  "status": "catalog only; no feature retrieval",
+  "HTTP": "200"
+}
