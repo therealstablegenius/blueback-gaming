@@ -84,7 +84,7 @@ export class Station {
     // The Music control owns its panel. Never reposition another game's HUD or auto-expand.
     addEventListener('resize', () => this.place());
     addEventListener('blueback-room', () => this.place());
-    addEventListener('keydown', e => { if (e.key === 'Escape' && this.expanded && !this.artistDialog?.open && !this.dockEl.closest('#ph')) { this.setExpanded(false); this.anchor.focus(); } });
+    addEventListener('keydown', e => { if (e.key === 'Escape' && this.expanded && !this.artistDialog?.open && !this.dockEl.closest('#ph')) { if (this.kcMusicButton && !this.kcMusicHost.hidden) { this.kcMusicButton.click(); this.kcMusicButton.focus(); } else { this.setExpanded(false); this.anchor.focus(); } } });
 
   }
   /** Hold the box's look as it is until the click from the current touch has been delivered (or 800 ms, if none comes). */
@@ -144,6 +144,12 @@ export class Station {
   /** Keep the boombox attached to its own Music button, or the existing phone Music tab. */
   place() {
     if (!this.dockEl) return;
+    // Kansas City's existing Music button is the sole owner of its music panel.
+    if (this.kcMusicHost) {
+      if (this.dockEl.parentElement !== this.kcMusicHost) this.kcMusicHost.append(this.dockEl);
+      this.setExpanded(!this.kcMusicHost.hidden);
+      return;
+    }
     const inDrawer=!!this.dockEl.closest('#ph');
     this.dockEl.classList.toggle('sx8-in-drawer',inDrawer);
     const studioBar = document.getElementById('studioBar');
@@ -220,7 +226,17 @@ export class Station {
     row.append(vol); const close=btn('Close','Close music controls',()=>{this.setExpanded(false);this.anchor.focus();});
     close.className='sx8-close';
     box.append(head,this.screen,row,close);
-    dock.append(anchor,box); document.body.append(dock);
+    dock.append(anchor,box);
+    const kcButton = document.querySelector('#tools #music-btn[aria-controls="player"]');
+    const kcHost = document.getElementById('player');
+    if (kcButton && kcHost && document.getElementById('view')) {
+      this.kcMusicHost = kcHost; this.kcMusicButton = kcButton;
+      dock.classList.add('sx8-kc-owned');
+      anchor.hidden = true; close.hidden = true;
+      kcHost.append(dock);
+      this.kcMusicObserver = new MutationObserver(() => this.place());
+      this.kcMusicObserver.observe(kcHost, { attributes: true, attributeFilter: ['hidden'] });
+    } else document.body.append(dock);
     for(const k of ['pointerdown','mousedown','touchstart']) dock.addEventListener(k,e=>e.stopPropagation());
 
   }
