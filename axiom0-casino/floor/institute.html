@@ -66,7 +66,37 @@
 
 <section id="enroll">
   <h2>Enroll</h2>
-  <p>Online enrollment and the student portal open soon. To reserve a seat in a free course now, email <a href="mailto:therealhowardrice@gmail.com?subject=Blueback%20Institute%20enrollment">therealhowardrice@gmail.com</a> with your name, the course you want and the job you&rsquo;re working toward. Students under 18 need a parent or guardian to write for them.</p>
+  <p id="enroll-offline">Online enrollment opens soon. To reserve a seat in a free course now, email <a href="mailto:therealhowardrice@gmail.com?subject=Blueback%20Institute%20enrollment">therealhowardrice@gmail.com</a> with your name, the course you want and the job you&rsquo;re working toward. Students under 18 need a parent or guardian to write for them.</p>
+  <form id="apply-form" class="form" hidden>
+    <label>Full name <input name="name" required maxlength="100" autocomplete="name"></label>
+    <label>Email <input name="email" type="email" required autocomplete="email"></label>
+    <label>Phone (optional) <input name="phone" maxlength="30" autocomplete="tel"></label>
+    <label>Age group
+      <select name="ageBand" required><option value="18+">18 or older</option><option value="13-17">13 to 17</option><option value="7-12">7 to 12</option></select>
+    </label>
+    <fieldset class="guardian" hidden>
+      <legend>Parent or guardian</legend>
+      <label>Name <input name="guardianName" maxlength="100"></label>
+      <label>Email <input name="guardianEmail" type="email"></label>
+      <label class="check"><input name="guardianConsent" type="checkbox"> I am this student&rsquo;s parent or guardian and I consent to their enrollment.</label>
+    </fieldset>
+    <label>First course <select name="courseId" class="course-select" required></select></label>
+    <label>What job are you working toward? (optional) <textarea name="goal" maxlength="500" rows="3"></textarea></label>
+    <label class="check"><input name="wantsSupport" type="checkbox"> Help me find grants or an employer sponsor.</label>
+    <button class="button">Send application</button>
+    <p class="result" role="status"></p>
+  </form>
+</section>
+
+<section id="portal" hidden>
+  <h2>Student sign-in</h2>
+  <form id="login-form" class="form narrow">
+    <label>Email <input name="email" type="email" required autocomplete="email"></label>
+    <label>Access code <input name="code" required autocomplete="off"></label>
+    <button class="button">Sign in</button>
+    <p class="result" role="status"></p>
+  </form>
+  <div id="record" hidden></div>
 </section>
 
 <section id="disclosures" class="fine">

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Registrar | Blueback Institute</title>
+<link rel="stylesheet" href="./institute.css">
+<script type="module" src="./registrar.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="/institute"><span class="mark">B</span> Blueback Institute &middot; Registrar</a></header>
+<main>
+<section>
+  <h1>Official register</h1>
+  <p class="muted">For the registrar only. The token is held in this page while it is open and never saved.</p>
+  <form id="token-form" class="form narrow">
+    <label>Registrar token <input name="token" type="password" required autocomplete="off"></label>
+    <button class="button">Open the register</button>
+    <p class="result" role="status"></p>
+  </form>
+</section>
+
+<div id="desk" hidden>
+<section>
+  <h2>New applications</h2>
+  <div id="apps"><p class="muted">None yet.</p></div>
+  <p class="result" id="admit-result" role="status"></p>
+</section>
+
+<section>
+  <h2>Student record</h2>
+  <form id="transcript-form" class="form narrow">
+    <label>Student number <input name="id" required placeholder="BBI202600001"></label>
+    <button class="button">Show transcript</button>
+    <p class="result" role="status"></p>
+  </form>
+  <div id="transcript"></div>
+</section>
+
+<section>
+  <h2>Record a mastery check</h2>
+  <form id="mastery-form" class="form narrow">
+    <label>Enrollment id <input name="enrollmentId" required></label>
+    <label>Unit <input name="unit" type="number" min="1" required></label>
+    <label>Score (0 to 100) <input name="score" type="number" min="0" max="100" required></label>
+    <button class="button">Save score</button>
+    <p class="result" role="status"></p>
+  </form>
+</section>
+
+<section>
+  <h2>Issue a certificate</h2>
+  <form id="complete-form" class="form narrow">
+    <label>Enrollment id <input name="enrollmentId" required></label>
+    <button class="button">Issue certificate</button>
+    <p class="result" role="status"></p>
+  </form>
+</section>
+
+<section>
+  <h2>Tuition and money</h2>
+  <form id="tuition-form" class="form narrow">
+    <label>Course <select name="courseId" class="paid-select"></select></label>
+    <label>Tuition in dollars <input name="dollars" type="number" min="0" step="0.01" required></label>
+    <button class="button">Set tuition</button>
+    <p class="result" role="status"></p>
+  </form>
+  <form id="ledger-form" class="form narrow">
+    <label>Enrollment id <input name="enrollmentId" required></label>
+    <label>Kind
+      <select name="kind"><option value="payment">Payment</option><option value="grant">Grant</option><option value="sponsor">Employer sponsor</option><option value="afk_scholarship">AfroKoin scholarship</option><option value="refund">Refund</option></select>
+    </label>
+    <label>Amount in dollars <input name="dollars" type="number" min="0.01" step="0.01" required></label>
+    <label>Source (grant, sponsor or fund name) <input name="source" maxlength="120"></label>
+    <label>Reference (receipt or award number) <input name="reference" maxlength="120"></label>
+    <button class="button">Record</button>
+    <p class="result" role="status"></p>
+  </form>
+  <form id="plan-form" class="form narrow">
+    <label>Enrollment id <input name="enrollmentId" required></label>
+    <label>Payments (1 to 4, no interest, no fees) <input name="installments" type="number" min="1" max="4" value="4" required></label>
+    <button class="button">Create payment plan</button>
+    <p class="result" role="status"></p>
+  </form>
+</section>
+</div>
+</main>
+</body>
+</html>
