@@ -335,23 +335,48 @@ function stoneMaps(seed, size) {
     const eelGroup = new THREE.Group();
     const eelSegs = [];
     for(let i=0;i<7;i++){const segment=new THREE.Object3D();segment.position.z=i*.32;eelGroup.add(segment);eelSegs.push(segment);}
-    const eelRings=18,eelSides=low?7:10,eelPos=new Float32Array((eelRings+1)*(eelSides+1)*3),eelColor=new Float32Array(eelPos.length),eelIdx=[];
-    for(let i=0;i<=eelRings;i++)for(let j=0;j<=eelSides;j++){
-      const k=(i*(eelSides+1)+j)*3,a=j/eelSides*Math.PI*2,band=Math.exp(-Math.pow(Math.sin(a)*4,2))*.55;
+    const eelRings=18,eelSides=low?7:10,eelStride=eelSides+1;
+    // One original, closed creature skin: a short blunt muzzle and tail tip.
+    // Preserve each authored body ring and the seven segment motion anchors.
+    const skinRings=eelRings+2, nose=skinRings*eelStride, tailTip=nose+1;
+    const eelPos=new Float32Array((tailTip+1)*3),eelColor=new Float32Array(eelPos.length),eelIdx=[];
+    for(let i=0;i<skinRings;i++)for(let j=0;j<=eelSides;j++){
+      const k=(i*eelStride+j)*3,a=j/eelSides*Math.PI*2,band=Math.exp(-Math.pow(Math.sin(a)*4,2))*.55;
       eelColor[k]=.15+band*.2;eelColor[k+1]=.34+band;eelColor[k+2]=.32+band*.73;
     }
-    for(let i=0;i<eelRings;i++)for(let j=0;j<eelSides;j++){const a=i*(eelSides+1)+j,b=a+eelSides+1;eelIdx.push(a,a+1,b,b,a+1,b+1);}
+    for(const cap of [nose,tailTip])eelColor.set([.18,.42,.39],cap*3);
+    for(let i=0;i<skinRings-1;i++)for(let j=0;j<eelSides;j++){const a=i*eelStride+j,b=a+eelStride;eelIdx.push(a,a+1,b,b,a+1,b+1);}
+    const lastRing=(skinRings-1)*eelStride;
+    for(let j=0;j<eelSides;j++)eelIdx.push(nose,j+1,j,tailTip,lastRing+j,lastRing+j+1);
     const eelGeo=new THREE.BufferGeometry();eelGeo.setAttribute('position',new THREE.BufferAttribute(eelPos,3).setUsage(THREE.DynamicDrawUsage));eelGeo.setAttribute('color',new THREE.BufferAttribute(eelColor,3));eelGeo.setIndex(eelIdx);
     const eelBody=new THREE.Mesh(eelGeo,mat(0x448f86,.58,{vertexColors:true,emissive:0x02493a,emissiveIntensity:.4}));eelBody.frustumCulled=false;eelGroup.add(eelBody);
     const eyeMat=new THREE.MeshBasicMaterial({color:0x99ffe5});
     const eelEyes=[-1,1].map(side=>part(eelSegs[0],sphereGeo,eyeMat,side*.15,.06,-.06,.04,.04,.04));
+    const seamA=new THREE.Vector3(),seamB=new THREE.Vector3();
+    function eelRing(i,x,z,radius){
+      for(let j=0;j<=eelSides;j++){
+        // Exact seam coincidence; the duplicate vertices share an averaged normal.
+        const a=(j%eelSides)/eelSides*Math.PI*2,n=(i*eelStride+j)*3;
+        eelPos[n]=x+Math.cos(a)*radius;eelPos[n+1]=Math.sin(a)*radius*.68;eelPos[n+2]=z;
+      }
+    }
     function updateEelVisual(){
+      eelRing(0,eelSegs[0].position.x,-.085,.145);
       for(let i=0;i<=eelRings;i++){
         const t=i/eelRings,u=t*6,k=Math.min(5,Math.floor(u)),x=lerp(eelSegs[k].position.x,eelSegs[k+1].position.x,u-k),z=t*1.92;
         const radius=(.225*(1-t)**.75+.012)*(i===0?.72:1);
-        for(let j=0;j<=eelSides;j++){const a=j/eelSides*Math.PI*2,n=(i*(eelSides+1)+j)*3;eelPos[n]=x+Math.cos(a)*radius;eelPos[n+1]=Math.sin(a)*radius*.68;eelPos[n+2]=z;}
+        eelRing(i+1,x,z,radius);
       }
+      eelPos.set([eelSegs[0].position.x,0,-.145],nose*3);
+      eelPos.set([eelSegs[6].position.x,0,1.965],tailTip*3);
       eelGeo.attributes.position.needsUpdate=true;eelGeo.computeVertexNormals();
+      const normals=eelGeo.attributes.normal;
+      for(let i=0;i<skinRings;i++){
+        const a=i*eelStride,b=a+eelSides;
+        seamA.fromBufferAttribute(normals,a).add(seamB.fromBufferAttribute(normals,b)).normalize();
+        normals.setXYZ(a,seamA.x,seamA.y,seamA.z);normals.setXYZ(b,seamA.x,seamA.y,seamA.z);
+      }
+      normals.needsUpdate=true;
     }
     updateEelVisual();
     const eelLight = new THREE.PointLight(0x00ffaa, high?13:8, 9,2);

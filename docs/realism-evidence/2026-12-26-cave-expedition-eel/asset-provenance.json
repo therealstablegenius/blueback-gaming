@@ -1,0 +1,46 @@
+{
+  "asset": "Cave Expedition fictional bioluminescent eel closed procedural skin",
+  "origin": "Original Blueback source geometry; no third-party model or textures",
+  "implementation": "axiom0-casino/floor/cave-kit.js",
+  "baseline_commit": "bdae3717df2d7354ae58c4e24f326c01d3d21766",
+  "base_blob": "a06d5ee0a13e99c3e24118830129d37109dbadb8",
+  "candidate_blob": "34894fb97ef7551514d4c8e211c24370099d90f4",
+  "reference_only": [
+    "https://www.fws.gov/species/american-eel-anguilla-rostrata",
+    "https://nas.er.usgs.gov/queries/GreatLakes/FactSheet.aspx?Species_ID=310"
+  ],
+  "provenance_note": "Original stylized fantasy; references for elongated locomotion, blunt snout and forward eye placement only, no asset bytes copied. No species or geospatial accuracy.",
+  "units": "m",
+  "skin_length": 2.11,
+  "tiers": {
+    "high": {
+      "triangles": 400,
+      "vertices": 222,
+      "material": "MeshStandardMaterial",
+      "roughness": 0.58,
+      "metalness": 0
+    },
+    "auto_desktop": {
+      "triangles": 400,
+      "vertices": 222,
+      "material": "MeshLambertMaterial"
+    },
+    "low": {
+      "triangles": 280,
+      "vertices": 162,
+      "material": "MeshLambertMaterial"
+    }
+  },
+  "material": {
+    "color": "0x448f86",
+    "emissive": "0x02493a",
+    "emissiveIntensity": 0.4,
+    "vertexColors": true,
+    "new_textures": 0
+  },
+  "collision": "unchanged game proximity trigger; no per-triangle collision",
+  "animation": "existing 7 segment undulation and 19 body rings; nose and tail track ends",
+  "intended_game": "Cave Expedition only; no unverified cross-game reuse",
+  "license": "Original Blueback project asset; no external asset license or additional runtime dependency",
+  "quality_gate": "CPU verified only; browser not launched; release hold"
+}

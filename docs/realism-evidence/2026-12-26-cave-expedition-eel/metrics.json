@@ -1,0 +1,101 @@
+{
+  "high": {
+    "poses": 48,
+    "before": {
+      "vertices": 209,
+      "triangles": 360,
+      "boundaryEdges": 20,
+      "maxSeamDegrees": 51.91106072392829,
+      "eyeGapsPositive": 96,
+      "maxEyeGapMm": 20.4358133671402,
+      "maxEyeCenterDistanceMm": 60.4358133671402,
+      "lengthM": 1.9199999570846558,
+      "nonManifold": 0,
+      "wrongWinding": 0
+    },
+    "after": {
+      "vertices": 222,
+      "triangles": 400,
+      "boundaryEdges": 0,
+      "maxSeamDegrees": 0,
+      "eyeGapsPositive": 0,
+      "maxEyeGapMm": -17.252324006738156,
+      "maxEyeCenterDistanceMm": 22.747675993261844,
+      "lengthM": 2.110000029206276,
+      "nonManifold": 0,
+      "wrongWinding": 0
+    },
+    "originalRingMaxShiftM": 3.7900287392824206e-17,
+    "gameplaySnapshots": 5,
+    "groupChildrenBefore": 9,
+    "groupChildrenAfter": 9,
+    "visibleBodyMeshesBefore": 1,
+    "visibleBodyMeshesAfter": 1
+  },
+  "low": {
+    "poses": 48,
+    "before": {
+      "vertices": 152,
+      "triangles": 252,
+      "boundaryEdges": 14,
+      "maxSeamDegrees": 71.07317208311773,
+      "eyeGapsPositive": 96,
+      "maxEyeGapMm": 22.59400199142778,
+      "maxEyeCenterDistanceMm": 62.59400199142778,
+      "lengthM": 1.9199999570846558,
+      "nonManifold": 0,
+      "wrongWinding": 0
+    },
+    "after": {
+      "vertices": 162,
+      "triangles": 280,
+      "boundaryEdges": 0,
+      "maxSeamDegrees": 0,
+      "eyeGapsPositive": 0,
+      "maxEyeGapMm": -8.342260248163972,
+      "maxEyeCenterDistanceMm": 31.65773975183603,
+      "lengthM": 2.110000029206276,
+      "nonManifold": 0,
+      "wrongWinding": 0
+    },
+    "originalRingMaxShiftM": 3.7900287392824206e-17,
+    "gameplaySnapshots": 5,
+    "groupChildrenBefore": 9,
+    "groupChildrenAfter": 9,
+    "visibleBodyMeshesBefore": 1,
+    "visibleBodyMeshesAfter": 1
+  },
+  "auto": {
+    "poses": 48,
+    "before": {
+      "vertices": 209,
+      "triangles": 360,
+      "boundaryEdges": 20,
+      "maxSeamDegrees": 51.91106072392829,
+      "eyeGapsPositive": 96,
+      "maxEyeGapMm": 20.4358133671402,
+      "maxEyeCenterDistanceMm": 60.4358133671402,
+      "lengthM": 1.9199999570846558,
+      "nonManifold": 0,
+      "wrongWinding": 0
+    },
+    "after": {
+      "vertices": 222,
+      "triangles": 400,
+      "boundaryEdges": 0,
+      "maxSeamDegrees": 0,
+      "eyeGapsPositive": 0,
+      "maxEyeGapMm": -17.252324006738156,
+      "maxEyeCenterDistanceMm": 22.747675993261844,
+      "lengthM": 2.110000029206276,
+      "nonManifold": 0,
+      "wrongWinding": 0
+    },
+    "originalRingMaxShiftM": 3.7900287392824206e-17,
+    "gameplaySnapshots": 5,
+    "groupChildrenBefore": 9,
+    "groupChildrenAfter": 9,
+    "visibleBodyMeshesBefore": 1,
+    "visibleBodyMeshesAfter": 1
+  }
+}
