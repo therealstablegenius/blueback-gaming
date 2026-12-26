@@ -823,3 +823,8 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Census 2026 Gazetteer cache contains 16 CRC-valid source archives and 212,110 distinct fully qualified public geographic IDs across geography layers; 13,351 school district records. Lower chamber link points to a 2025 archive and is held. No coordinates treated as entrances or new stops, no runtime or playable identity credit.
 - Live build 7ce50ae KC3D and exact civic/tour hashes checked read-only; isolated candidate not live.
 - Sequential gates on 7ce50ae: 436 root + 22 mock-only adapter, 210 release, five SaaS, build, browser signal, 51 nested, sandbox tamper refusal; local restart/retry and Solitaire passed. No production player interactions. Both base workflows completed successfully at release review.
+
+## 2026-12-26 — The Underground, original bar-stool support (isolated realism candidate; release held)
+- Scope: six Burning Spear pedestal stools; floor contact, collar overlap and connected footrest ring only. Keep original venue, lights, player controls, civic/justice simulation, story, speech and settlement invariants. Pendant PR #169 remains separate.
+- Gate: baseline 0/3 → candidate 3/3 paired Three geometry checks; 21/21 existing rules groups on both versions; six matched local software-WebGL desktop/touch source-page checks. See `docs/realism-evidence/2026-12-26-underground-stools/` for images, provenance, camera and exact metrics.
+- Nested sandbox: 47/51 on both partial snapshots (four missing unrelated asset inputs), pure core 23/23; demo exit 0 with tamper refusal. Full build/CI, dense/hardware/physical audio and downstream gameplay remain HOLD; not a closed release unit. No main merge or deployment.

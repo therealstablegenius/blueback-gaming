@@ -1,0 +1,77 @@
+✖ high: six grounded seats, connected collars and footrest supports; unchanged envelope (309.895165ms)
+✖ default: six grounded seats, connected collars and footrest supports; unchanged envelope (257.477961ms)
+✖ low: six grounded seats, connected collars and footrest supports; unchanged envelope (87.468413ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1080.61111
+
+✖ failing tests:
+
+test at docs/realism-evidence/2026-12-26-underground-stools/stools.test.mjs:64:2
+✖ high: six grounded seats, connected collars and footrest supports; unchanged envelope (309.895165ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(base&&stem&&collar&&seat&&ring)
+  
+      at checkContacts (file:///workspace/scratch/00b84aae0186/docs/realism-evidence/2026-12-26-underground-stools/stools.test.mjs:45:10)
+      at TestContext.<anonymous> (file:///workspace/scratch/00b84aae0186/docs/realism-evidence/2026-12-26-underground-stools/stools.test.mjs:65:34)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at docs/realism-evidence/2026-12-26-underground-stools/stools.test.mjs:64:2
+✖ default: six grounded seats, connected collars and footrest supports; unchanged envelope (257.477961ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(base&&stem&&collar&&seat&&ring)
+  
+      at checkContacts (file:///workspace/scratch/00b84aae0186/docs/realism-evidence/2026-12-26-underground-stools/stools.test.mjs:45:10)
+      at TestContext.<anonymous> (file:///workspace/scratch/00b84aae0186/docs/realism-evidence/2026-12-26-underground-stools/stools.test.mjs:65:34)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at docs/realism-evidence/2026-12-26-underground-stools/stools.test.mjs:64:2
+✖ low: six grounded seats, connected collars and footrest supports; unchanged envelope (87.468413ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(base&&stem&&collar&&seat&&ring)
+  
+      at checkContacts (file:///workspace/scratch/00b84aae0186/docs/realism-evidence/2026-12-26-underground-stools/stools.test.mjs:45:10)
+      at TestContext.<anonymous> (file:///workspace/scratch/00b84aae0186/docs/realism-evidence/2026-12-26-underground-stools/stools.test.mjs:65:34)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

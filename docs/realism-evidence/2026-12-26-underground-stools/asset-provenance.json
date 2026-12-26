@@ -1,0 +1,20 @@
+{
+  "asset": "burning-spear-original-pedestal-stool-foot-support",
+  "scope": "The Underground fictional venue only",
+  "provenance": "Original procedural geometry; existing approved stool and materials; no downloaded asset or texture.",
+  "reference": {
+    "url": "https://takenbarstools.com/products/seattle-classic-barstools-with-pedestal",
+    "reviewed": "2026-12-26",
+    "use": "Factual dimensions only: 762 mm example seat / 305 mm footrest. No images, drawings, marks or CAD copied; no manufacturer's asset redistribution claimed."
+  },
+  "units": "m",
+  "dimensions": {"seatTop":0.84,"seatRadius":0.28,"baseRadius":0.24,"ringMajorRadius":0.205,"ringTubeRadius":0.018,"ringTop":0.308,"spokesPerStool":4,"spokeCrossSection":0.028,"spokeLength":0.186},
+  "instances": 6,
+  "materials": {"high":{"type":"MeshStandardMaterial","roughness":0.34,"metalness":0.55,"color":"#9a6b33"},"defaultLow":"existing MeshBasicMaterial diffuse vertex color approximation"},
+  "lod":{"high":{"ringMajorSegments":24,"ringTubeSegments":8,"addedVenueTriangles":2592},"defaultLow":{"ringMajorSegments":16,"ringTubeSegments":8,"addedVenueTriangles":1824}},
+  "collision": "unchanged; visual geometry contact only",
+  "texturesAdded": 0,
+  "drawBatchesAdded": 1,
+  "format": "native Three.js procedural TorusGeometry and shared BoxGeometry, InstancedMesh",
+  "redistribution": "original Blueback repo assets only; no third-party assets"
+}

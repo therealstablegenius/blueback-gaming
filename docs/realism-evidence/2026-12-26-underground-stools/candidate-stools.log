@@ -1,0 +1,14 @@
+{"quality":"high","before":{"instances":414,"triangles":12168},"after":{"instances":444,"triangles":14760},"stoolRingCount":6,"sceneChildrenDelta":1}
+{"quality":"default","before":{"instances":414,"triangles":8968},"after":{"instances":444,"triangles":10792},"stoolRingCount":6,"sceneChildrenDelta":1}
+{"quality":"low","before":{"instances":414,"triangles":8968},"after":{"instances":444,"triangles":10792},"stoolRingCount":6,"sceneChildrenDelta":1}
+✔ high: six grounded seats, connected collars and footrest supports; unchanged envelope (518.936193ms)
+✔ default: six grounded seats, connected collars and footrest supports; unchanged envelope (441.160595ms)
+✔ low: six grounded seats, connected collars and footrest supports; unchanged envelope (216.108178ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1624.88498

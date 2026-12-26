@@ -66,6 +66,8 @@ const trim=mat(0x291c17,.53),black=mat(0x242526,.63),ceiling=mat(0x24201d,.86),b
 const shade=mat(0x39261b,.48,.25),glow=new THREE.MeshBasicMaterial({color:0xffddaa,toneMapped:false});
 const bottleMats=[0x546844,0xa26c32,0x758f89,0x714d34,0x8f7060].map(c=>mat(c,.3,.05)),caps=mat(0x302a22,.45,.3),label=mat(0xc8b28a,.82);
 const boxGeo=new THREE.BoxGeometry(1,1,1),cylGeo=new THREE.CylinderGeometry(1,1,1,high?12:8),sphereGeo=new THREE.SphereGeometry(1,high?12:8,high?8:6);
+// Local ring, original geometry in metres: 36 mm brass tube, inside existing base/seat footprint.
+const stoolRingGeo=new THREE.TorusGeometry(.205,.018,8,high?24:16);
 const batches=new Map(),m4=new THREE.Matrix4(),vv=new THREE.Vector3(),ss=new THREE.Vector3(),qq=new THREE.Quaternion(),ee=new THREE.Euler();
 function batch(geo,m,x,y,z,w,h,d,rx=0,ry=0,rz=0){
   let byMat=batches.get(geo);if(!byMat)batches.set(geo,byMat=new Map());let items=byMat.get(m);if(!items)byMat.set(m,items=[]);
@@ -76,7 +78,7 @@ const cyl=(x,y,z,r,h,m,rx=0,rz=0)=>batch(cylGeo,m,x,y,z,r,h,r,rx,0,rz);
 // Default diffuse fixture illumination is stored in instance colors and per-vertex
 // face variation. High quality retains full dynamic PBR for capable devices.
 const diffuseNormal=(x,y,z)=>.60+.36*Math.max(0,y)+.16*Math.max(0,z)+.15*Math.max(0,-x);
-if(!high)for(const geo of [boxGeo,cylGeo,sphereGeo]){
+if(!high)for(const geo of [boxGeo,cylGeo,sphereGeo,stoolRingGeo]){
  const a=geo.attributes.normal,col=[];for(let i=0;i<a.count;i++){const k=diffuseNormal(a.getX(i),a.getY(i),a.getZ(i));col.push(k,k,k);}geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
 }
 function flush(){
@@ -119,7 +121,17 @@ for(let i=0;i<6;i++){const x=-3.75+i*1.5;box(x,.57,-4.365,1.38,.74,.08,walnut);b
 cyl(0,.26,-4.08,.036,8.8,brass,0,Math.PI/2);
 for(const x of [-4,-2,0,2,4])box(x,.26,-4.2,.055,.055,.27,brass);
 for(let i=0;i<6;i++){
- const x=-3.6+i*1.45,z=-3.55;cyl(x,.79,z,.28,.10,leather);cyl(x,.69,z,.23,.08,brass);cyl(x,.37,z,.043,.65,black);cyl(x,.042,z,.24,.07,black);
+ const x=-3.6+i*1.45,z=-3.55;
+ // Existing seat height and footprint retained. Base rests on the floor;
+ // pedestal collar overlaps the seat underside by 5 mm rather than floating.
+ cyl(x,.79,z,.28,.10,leather);cyl(x,.6925,z,.23,.105,brass);
+ cyl(x,.37,z,.043,.65,black);cyl(x,.035,z,.24,.07,black);
+ // Ring top at 308 mm; four radial brackets connect ring to the column.
+ batch(stoolRingGeo,brass,x,.29,z,1,1,1,Math.PI/2);
+ for(const sign of [-1,1]){
+   box(x+sign*.119,.29,z,.186,.028,.028,brass);
+   box(x,.29,z+sign*.119,.028,.028,.186,brass);
+ }
 }
 // Back bar: open shelves physically layered, bottles with necks, caps, labels.
 box(0,.55,-12.35,9.5,1.10,.9,walnut);box(0,1.15,-12.3,9.65,.12,1.05,stone);

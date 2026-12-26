@@ -1,0 +1,29 @@
+✔ the city: ten depth levels, a ten-floor manor and the Apex, twelve council seats in six districts (2.565928ms)
+✔ agents live on schedules and keep memories that spread by gossip (30.836803ms)
+✔ council: majority passes, mayor signs or vetoes, override needs nine, executive orders skip the vote (3.130508ms)
+✔ justice: platform referrals land in the jail, long sentences in the prison, the monitor reports and alerts, time served releases (3.145361ms)
+✔ the ledger run: nineteen-plus segments, every hazard kind, an autopilot with sense wins most runs; one with none fails (390.896079ms)
+✔ bites make you sick and sickness can strand you (0.336047ms)
+✔ roster lists everyone held: why, sentence, days left; the court has staff, a jury of twelve, and the judge rules (2.73357ms)
+✔ execution rooms: five dispatch rooms, judge schedules, last appeal can commute, the Warden carries it out, the roster drops them (1.779021ms)
+✔ traps: pendulum hits a standing player in its path, a crouch passes; spikes telegraph then hit; the snare is escaped by struggling (1.164626ms)
+✔ covered pit: drops whoever steps on it, resets after its delay, and is missed by stepping aside (0.695058ms)
+✔ net snare: stepping in hoists the player and raises an alarm; four slashes cut free; stepping aside misses it (0.931023ms)
+✔ laser grid: a standing player trips it, a cloak or EMP passes, a well-timed crawl can slip the gap (0.841018ms)
+✔ gadget belt: four gadgets on cooldowns; EMP stops the grid, cloak lasts 4.5 s, lure quiets noise, grapple pulls you forward (0.293102ms)
+✔ ice sheet: cracks under weight, breaks past the grace window and drops you in the water, refreezes; a quick sprint crosses (0.408596ms)
+✔ stalactites: tremor warns, then it falls and hits only whoever stays under it; it regrows (0.319622ms)
+✔ bat swarm: loud walking wakes the roost and inverts steering; quiet passage and the Sonic Lure rules hold (0.891985ms)
+✔ orbit bay: lunar gravity jumps higher and drifts, vents shove a floating player off the deck, grapple reels back (2.577931ms)
+✔ crawlspace: standing input in a crawl or squeeze segment is forced into a crawl at crawl speed (0.319973ms)
+✔ flooded sump: swimming through drains oxygen but a healthy swimmer makes it; dawdling or fever drowns; air recovers on the far ledge (5.611839ms)
+✔ sump currents and eels: a current pushes a plain swimmer back, a sprint breaks through; an eel shock stuns and costs oxygen (1.169432ms)
+✔ the Council meets and speaks by itself: real debate from focus and temper, the real roll call, the Mayor still decides (2.256531ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 757.044652
