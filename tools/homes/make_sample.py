@@ -51,6 +51,16 @@ def picture(n, house, w=1500, h=1000):
     ex = Image.Exif(); ex[0x010F] = "SECRET-CAMERA"; b = io.BytesIO(); im.save(b, "JPEG", quality=88, exif=ex); return b.getvalue()
 
 
+def interior(name, wall, floor, w=1500, h=1000):
+    """A drawn room, plainly not a photograph: back wall, window, door and a sofa in one-point perspective."""
+    from PIL import Image, ImageDraw, ImageFont
+    im = Image.new("RGB", (w, h), wall); d = ImageDraw.Draw(im); L, R, T, B = 340, 1160, 285, 770; dim = tuple(int(c * .86) for c in wall)
+    d.polygon([(0, h), (w, h), (R, B), (L, B)], fill=floor); d.polygon([(0, 0), (w, 0), (R, T), (L, T)], fill=(238, 236, 230)); d.polygon([(0, 0), (L, T), (L, B), (0, h)], fill=dim); d.polygon([(w, 0), (R, T), (R, B), (w, h)], fill=dim)
+    for i in range(-8, 24): d.line([(w / 2 + (i * 100 - 700) * .53, B), (i * 190 - 700, h)], fill=tuple(int(c * .8) for c in floor), width=3)
+    d.rectangle((640, 360, 860, 560), fill=(160, 205, 235), outline="white", width=14); d.rectangle((1010, 430, 1120, 770), fill=(120, 82, 54)); d.rounded_rectangle((420, 620, 900, 800), 24, fill=(70, 92, 120)); d.polygon([(80, 180), (230, 300), (230, 620), (80, 700)], fill=(190, 150, 90))
+    d.text((430, 300), "SAMPLE " + name, fill=(60, 60, 60), font=ImageFont.load_default(size=44)); b = io.BytesIO(); im.save(b, "JPEG", quality=88); return b.getvalue()
+
+
 def build(path, permitted=True, rows=R, photos=False, photos_ok=True):
     files = {"listings.csv": table([H, *rows]), "media_and_3d.csv": table(M), "records.csv": table(C), "overlays.geojson": json.dumps(OV).encode(),
              "parcels.geojson": json.dumps({"type": "FeatureCollection", "features": [lot("2944001", 39.07677, -94.55227, "R-1.5"), lot("2944002", 39.0764, -94.5523, "R-1.5")]}).encode()}
@@ -61,7 +71,8 @@ def build(path, permitted=True, rows=R, photos=False, photos_ok=True):
         for k, v in files.items(): z.writestr(k, v)
         z.writestr("manifest.json", json.dumps(man))
         if photos:
-            for i, c in ((1, (196, 160, 112)), (2, (150, 90, 80)), (10, (120, 140, 160))): z.writestr(f"photos/S-1/{i}.jpg", picture(i, c))
+            for i, c in (("1-front", (196, 160, 112)), ("2-side yard", (150, 90, 80)), ("10-rear", (120, 140, 160))): z.writestr(f"photos/S-1/{i}.jpg", picture(i, c))
+            z.writestr("photos/S-1/3-living-room.jpg", interior("LIVING ROOM", (222, 208, 184), (150, 108, 70))); z.writestr("photos/S-1/4_kitchen.jpg", interior("KITCHEN", (196, 214, 206), (176, 170, 160)))
             z.writestr("photos/S-2/1.jpg", picture(1, (170, 180, 170))); z.writestr("photos/S-3/1.jpg", b"not a picture"); z.writestr("photos/gone/1.jpg", b"")
 
 

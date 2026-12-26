@@ -220,11 +220,11 @@ export function buildGeometry(tile, { height = () => 0, triangulate, detail = tr
     const house = b.kind <= 2 && A < 330 && (b.h || 7) < 12.5, gable = house && A > box.A * 0.7 && box.W > 1.8;
     let top = b.h || (house ? 5.2 + seed * 2.6 : 4.4 + Math.min(3.6, A / 700)); top = Math.max(top, 2.8);
     const rise = gable ? Math.min(3.2, Math.max(1.1, box.W * 0.72), top * 0.45) : 0, eave = Math.max(2.4, top - rise);
-    const wall = house ? (seed2 > 0.72 ? 'brick' : 'siding') : top > 32 ? 'glass' : b.kind === 4 || seed > 0.45 ? 'brick' : 'stone';
-    const col = wall === 'siding' ? SIDING[Math.floor(seed * SIDING.length)] : NONE, roof = SHINGLE[Math.floor(seed2 * SHINGLE.length)];
+    const own = house && b.look, wall = own?.wall ? 'siding' : house ? (seed2 > 0.72 ? 'brick' : 'siding') : top > 32 ? 'glass' : b.kind === 4 || seed > 0.45 ? 'brick' : 'stone';
+    const col = own?.wall ? rgb(own.wall) : wall === 'siding' ? SIDING[Math.floor(seed * SIDING.length)] : NONE, roof = own?.roof ? rgb(own.roof) : SHINGLE[Math.floor(seed2 * SHINGLE.length)]; // look: a home for sale wears the colors in its own front photo
     // Houses stand on a limestone foundation. About a third of the frame houses are Kansas City shirtwaists: a stone or brick
     // first storey under a frame second storey (ours: which houses, and the split height).
-    const shirt = house && wall === 'siding' && seed2 > 0.42 && eave > 4.8, split = shirt ? 3.1 : house ? Math.min(0.85, eave * 0.2) : 0, low = shirt && seed > 0.5 ? 'brick' : 'stone';
+    const shirt = house && !own?.wall && wall === 'siding' && seed2 > 0.42 && eave > 4.8, split = shirt ? 3.1 : house ? Math.min(0.85, eave * 0.2) : 0, low = shirt && seed > 0.5 ? 'brick' : 'stone';
     for (let i = 0; i < p.length; i++) { const a = p[i], c = p[(i + 1) % p.length], len = Math.hypot(c.x - a.x, c.z - a.z), n = [(c.z - a.z) / len, 0, -(c.x - a.x) / len];
       if (split) quad(low, [a.x, base, a.z], [c.x, base, c.z], [c.x, g + split, c.z], [a.x, g + split, a.z], n, NONE);
       quad(wall, [a.x, split ? g + split : base, a.z], [c.x, split ? g + split : base, c.z], [c.x, g + eave, c.z], [a.x, g + eave, a.z], n, col); }

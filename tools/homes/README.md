@@ -62,9 +62,13 @@ Crime and income are not accepted as layers. Shown beside homes for sale they ca
 ## Listing photos (optional, in the same zip)
 
 ```
-photos/<listing_key>/1.jpg    the front of the house: this one settles on the real wall in Kansas City 3D
-photos/<listing_key>/2.jpg    up to five a home, shown in the property sheet
+photos/<listing_key>/1-front.jpg         the front of the house: settles on the real wall, and its wall and roof colors dress the 3D house
+photos/<listing_key>/2-living-room.jpg   an indoor picture becomes a room in the 3D tour, named from the file
+photos/<listing_key>/3-kitchen.jpg
+photos/<listing_key>/4-back-yard.jpg     yards, garages, aerials and floor plans stay in the picture gallery and out of the tour
 ```
+
+Up to twelve a home. Name them: a picture called only `5.jpg` is taken to be indoors. The first picture is taken to be the front unless its name says it is a room.
 
 `pip install pillow` first. Photos are turned upright, shrunk to 1280 px and saved fresh, which removes GPS and camera data. They go in the feed only when `display` in `manifest.json` also has `"photos_permitted": true`, because photos carry their own copyright, apart from the listing facts.
 
@@ -75,3 +79,5 @@ npx wrangler kv bulk put homes-photos-001.json --binding HOMES --remote --config
 ```
 
 A photo leaves the store 30 days after its last upload, so load a fresh drop at least monthly. The map fetches only the photos of the few homes nearest the visitor, from this site and nowhere else.
+
+The 3D tour projects each indoor picture onto a room from where the camera stood. From the doorway you see the picture exactly; walk and the room opens up. It is not a measured scan: room sizes are ours, and what a picture doesn't show is plain wall in its own colors.

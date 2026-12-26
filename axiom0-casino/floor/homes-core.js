@@ -3,11 +3,13 @@ const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null), str
 const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } };
 export const NONE = Object.freeze({ homes: Object.freeze([]), credit: '', broker: '', updated: null, sample: false });
 
+/** photos: every picture's id. labels: what each shows. rooms: the ones taken indoors, for the walk inside. */
+function pictures(ph) { const list = (Array.isArray(ph) ? ph : []).filter((p) => /^[a-f0-9]{24}$/.test(p?.[0])).slice(0, 12).map((p) => ({ id: p[0], label: str(p[1], 40), inside: p[2] === 1 })); return { photos: list.map((p) => p.id), labels: list.map((p) => p.label), rooms: list.filter((p) => p.inside) }; }
 /** The feed, checked. A home with no address or no place on the map is left out; a missing price stays missing. */
 export function readFeed(d) {
   if (d?.v !== 1 || !Array.isArray(d.homes)) throw Error('not a homes feed');
   const c = Array.isArray(d.c) ? d.c : [], homes = d.homes.map((row) => Object.fromEntries(c.map((k, i) => [k, row?.[i]]))).map((h) => ({ id: str(h.id, 60), mls: str(h.mls, 60), address: str(h.a), zip: str(h.zip, 10), price: num(h.p) > 0 ? h.p : null, beds: num(h.bd), baths: num(h.ba), sqft: num(h.sf) > 0 ? h.sf : null,
-    lat: num(h.lat), lon: num(h.lon), zoning: str(h.zn, 40), assessed: num(h.av), office: str(h.by, 120), floors: num(h.fl) > 0 ? h.fl : null, unit: str(h.unit, 20), zip4: /^\d{4}$/.test(h.z4) ? h.z4 : '', approx: h.x === 1, photos: (Array.isArray(h.ph) ? h.ph : []).filter((p) => /^[a-f0-9]{24}$/.test(p)).slice(0, 5), tour: https(h.tour), model: https(h.model), notes: (Array.isArray(h.n) ? h.n : []).slice(0, 12).map((n) => ({ layer: str(n?.[0], 60), text: str(n?.[1], 200), agency: str(n?.[2], 80), date: str(n?.[3], 10) })).filter((n) => n.layer && n.text && n.agency) })).filter((h) => h.id && h.address && h.lat !== null && h.lon !== null);
+    lat: num(h.lat), lon: num(h.lon), zoning: str(h.zn, 40), assessed: num(h.av), office: str(h.by, 120), floors: num(h.fl) > 0 ? h.fl : null, unit: str(h.unit, 20), zip4: /^\d{4}$/.test(h.z4) ? h.z4 : '', approx: h.x === 1, ...pictures(h.ph), look: Array.isArray(h.lk) ? h.lk.slice(0, 2).map((v) => (/^[a-f0-9]{6}$/.test(v) ? parseInt(v, 16) : null)) : null, tour: https(h.tour), model: https(h.model), notes: (Array.isArray(h.n) ? h.n : []).slice(0, 12).map((n) => ({ layer: str(n?.[0], 60), text: str(n?.[1], 200), agency: str(n?.[2], 80), date: str(n?.[3], 10) })).filter((n) => n.layer && n.text && n.agency) })).filter((h) => h.id && h.address && h.lat !== null && h.lon !== null);
   return { homes, credit: str(d.credit, 600), broker: str(d.broker, 160), updated: str(d.updated, 40) || null, sample: d.sample === true };
 }
 let asked = null;

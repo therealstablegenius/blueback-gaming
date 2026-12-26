@@ -147,8 +147,12 @@ def init_db(db_path: Path) -> sqlite3.Connection:
             ocr_confidence REAL,
             verified_bool  INTEGER NOT NULL DEFAULT 0
         );
+        CREATE TABLE IF NOT EXISTS looks (
+            listing_key TEXT PRIMARY KEY, wall TEXT, roof TEXT
+        );
         CREATE TABLE IF NOT EXISTS photos (
-            listing_key TEXT NOT NULL, position INTEGER NOT NULL, photo_id TEXT NOT NULL, PRIMARY KEY (listing_key, position)
+            listing_key TEXT NOT NULL, position INTEGER NOT NULL, photo_id TEXT NOT NULL,
+            label TEXT NOT NULL DEFAULT '', inside INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (listing_key, position)
         );
         CREATE TABLE IF NOT EXISTS pins (
             listing_key TEXT PRIMARY KEY, lat REAL NOT NULL, lng REAL NOT NULL, updated_by TEXT NOT NULL, updated_at TEXT NOT NULL
@@ -330,6 +334,7 @@ def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool =
         conn.executemany("DELETE FROM listings WHERE listing_key = ?", old)
         conn.executemany("DELETE FROM media_3d WHERE listing_key = ?", old)
         conn.executemany("DELETE FROM photos WHERE listing_key = ?", old)
+        conn.executemany("DELETE FROM looks WHERE listing_key = ?", old)
         gone = len(old)
     return len(valid_rows), skipped, gone
 
@@ -463,7 +468,36 @@ def public_notes(rows: List[sqlite3.Row], today: str) -> List[List[str]]:
             if r["layer"] in PUBLIC_LAYERS and r["verified_bool"] and (not r["expires"] or r["expires"] >= today)][:8]
 
 
-MAX_PHOTOS = 5
+MAX_PHOTOS = 12
+OUTSIDE = re.compile(r"\b(front|rear|back|exterior|outside|yard|street|curb|aerial|drone|deck|patio|porch|garage|driveway|pool|view|lot|plan|floorplan|map)\b", re.I)
+
+
+def photo_label(name: str) -> str:
+    """'photos/S-1/03-living_room.jpg' is 'Living room'. A name that is only a number has no label."""
+    words = re.sub(r"^[\d\s._-]+", "", name.rsplit("/", 1)[-1].rsplit(".", 1)[0])
+    return re.sub(r"[\s._-]+", " ", words).strip().capitalize()[:40]
+
+
+def house_colors(img: Any) -> Tuple[Optional[str], Optional[str]]:
+    """The wall and roof color in a front photo: the commonest color where walls and roofs usually are, leaving out sky, lawn and trees.
+    A photo with no clear answer gives none, and the 3D house keeps the colors it had."""
+    small = img.resize((120, 80))
+
+    def common(box: Tuple[int, int, int, int], roof: bool) -> Optional[str]:
+        bins: Dict[Tuple[int, int, int], List[Tuple[int, int, int]]] = {}
+        px = list(small.crop(box).convert("RGB").get_flattened_data()) if hasattr(small, "get_flattened_data") else list(small.crop(box).getdata())
+        for r, g, b in px:
+            sky = b > r + 12 and b >= g and b > 120
+            leaf = g > r + 6 and g > b + 12
+            if sky or leaf or max(r, g, b) < 24 or (roof and min(r, g, b) > 205):
+                continue
+            bins.setdefault((r // 32, g // 32, b // 32), []).append((r, g, b))
+        best = max(bins.values(), key=len, default=[])
+        if len(best) < len(px) * 0.12:
+            return None
+        return "".join(f"{sum(c[i] for c in best) // len(best):02x}" for i in range(3))
+
+    return common((26, 34, 94, 60), False), common((34, 12, 86, 32), True)
 
 
 def load_photos(conn: sqlite3.Connection, zf: zipfile.ZipFile, folder: Path) -> int:
@@ -488,6 +522,8 @@ def load_photos(conn: sqlite3.Connection, zf: zipfile.ZipFile, folder: Path) -> 
             print(f"[skip] photos/{key}: no such listing")
             continue
         ids: List[str] = []
+        rows: List[Tuple[Any, ...]] = []
+        look: Tuple[Optional[str], Optional[str]] = (None, None)
         for name in sorted(names, key=natural):
             if len(ids) == MAX_PHOTOS:
                 break
@@ -507,9 +543,15 @@ def load_photos(conn: sqlite3.Connection, zf: zipfile.ZipFile, folder: Path) -> 
             pid = sha256_bytes(out.getvalue())[:24]
             (folder / f"{pid}.webp").write_bytes(out.getvalue())
             if pid not in ids:
+                label = photo_label(name)
+                first = not ids
+                if first and (not label or OUTSIDE.search(label)):
+                    look = house_colors(img)
+                rows.append((key, len(ids), pid, label, 0 if OUTSIDE.search(label) or (first and not label) else 1))
                 ids.append(pid)
         conn.execute("DELETE FROM photos WHERE listing_key = ?", (key,))
-        conn.executemany("INSERT INTO photos VALUES (?, ?, ?)", [(key, i, pid) for i, pid in enumerate(ids)])
+        conn.executemany("INSERT INTO photos VALUES (?, ?, ?, ?, ?)", rows)
+        conn.execute("INSERT OR REPLACE INTO looks VALUES (?, ?, ?)", (key, *look))
         n += len(ids)
     return n
 
@@ -612,7 +654,7 @@ def export_geojson(conn: sqlite3.Connection, out_path: Path) -> List[Dict[str, A
 
 # The live Kansas City map: the same edges as GRID in src/kc-tiles.ts (a test compares them).
 KC = {"south": 38.82, "north": 39.40, "west": -94.784, "east": -94.344}
-COLUMNS = ["id", "mls", "a", "zip", "p", "bd", "ba", "sf", "lat", "lon", "zn", "av", "by", "fl", "tour", "model", "n", "unit", "z4", "x", "ph"]
+COLUMNS = ["id", "mls", "a", "zip", "p", "bd", "ba", "sf", "lat", "lon", "zn", "av", "by", "fl", "tour", "model", "n", "unit", "z4", "x", "ph", "lk"]
 
 
 def slim(v: Any) -> Any:
@@ -636,8 +678,9 @@ def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manife
         p = f["properties"]
         if not (KC["south"] <= p["lat"] < KC["north"] and KC["west"] <= p["lng"] < KC["east"]):
             continue  # off the Kansas City map: still in the database and the GeoJSON
-        pics = [pid for (pid,) in conn.execute("SELECT photo_id FROM photos WHERE listing_key = ? ORDER BY position", (p["listing_key"],))] if photos_ok else []
-        shown.update(dict.fromkeys(pics))
+        pics = [list(r) for r in conn.execute("SELECT photo_id, label, inside FROM photos WHERE listing_key = ? ORDER BY position", (p["listing_key"],))] if photos_ok else []
+        shown.update(dict.fromkeys(r[0] for r in pics))
+        look = conn.execute("SELECT wall, roof FROM looks WHERE listing_key = ?", (p["listing_key"],)).fetchone() if photos_ok else None
         open_link = bool(p["license_type"]) and not re.search(r"private|restrict|internal|no.?display", p["license_type"], re.I)
         homes.append([slim(v) for v in (
             p["listing_key"], p["mls_number"], p["address"], p["postal_code"], p["price"], p["beds"], p["baths"], p["sqft"],
@@ -645,7 +688,7 @@ def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manife
             p["tour_url"] if open_link else None, p["model_3d_url"] if open_link else None,
             ([] if approximate(p["dpv_status"], p["postal_match_confidence"]) else overlay_notes(areas, p["lat"], p["lng"]))
             + public_notes(records_for(conn, p["parcel_id"], p["address"], p["postal_code"]), today),
-            p["unit"], p["zip4"], 1 if approximate(p["dpv_status"], p["postal_match_confidence"]) else 0, pics,
+            p["unit"], p["zip4"], 1 if approximate(p["dpv_status"], p["postal_match_confidence"]) else 0, pics, [c or "" for c in look] if look and any(look) else None,
         )])
     updated = str(manifest.get("generated_at") or "") or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     feed = {"v": 1, "updated": updated, "broker": show["broker"].strip(), "credit": show["credit"].strip(), "sample": show.get("sample") is True, "c": COLUMNS, "homes": homes}

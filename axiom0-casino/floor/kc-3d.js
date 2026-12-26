@@ -27,8 +27,9 @@ import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
 import { CitySigns } from './kc-signs.js';
 import { HomeSigns } from './homes-signs.js';
 import { HomePhotos } from './homes-photos.js';
+import { openTour } from './homes-tour.js';
 import { homesList, homeSheet, sheet } from './homes-list.js';
-import { money, place } from './homes-core.js';
+import { money, place, loadHomes } from './homes-core.js';
 import { DistrictPanel } from './kc-third.js';
 import { Player } from './bb-player.js';
 import { Tour } from './kc-tour.js';
@@ -91,7 +92,14 @@ function demTile(x, y) {
 }
 const N = 30, UP = new Float32Array((N + 1) ** 2 * 3).map((_, i) => (i % 3 === 1 ? 1 : 0));
 let photos = true, nasaMode = false;
+// A home for sale wears the wall and roof colors from its own front photo. The map waits for the listings two seconds at most, once.
+const dressed = Promise.race([loadHomes().then((f) => f.homes.filter((h) => !h.approx && h.look)), new Promise((ok) => setTimeout(() => ok(null), 2000))]);
+async function dress(tile) {
+  const list = await dressed || (await Promise.race([loadHomes(), null]))?.homes.filter((h) => !h.approx && h.look); if (!list) return;
+  for (const h of list) { const t = tileAt(h.lat, h.lon); if (t.c !== tile.c || t.r !== tile.r) continue; const p = geo.toMeters(h.lat, h.lon), b = tile.buildings.find((q) => holds(q.pts, p.x, p.z)); if (b) { b.look = { wall: h.look[0], roof: h.look[1] }; if (!b.h && h.floors) b.h = h.floors * 3; } }
+}
 async function prepare(tile) {
+  await dress(tile);
   const sw = tileSW(tile.c, tile.r), a = merc(sw.lat + GRID.dLat, sw.lon, Z), b = merc(sw.lat, sw.lon + GRID.dLon, Z), need = new Map();
   for (let x = Math.floor(a.x); x <= Math.floor(b.x + 0.01); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y + 0.01); y++) need.set(x + ',' + y, await demTile(x, y));
   const px = (X, Y) => { const h = need.get(Math.floor(X / 256) + ',' + Math.floor(Y / 256)); return h ? h[(Y & 255) * 256 + (X & 255)] : null; };
@@ -163,9 +171,9 @@ function goHome(h) { if (cam.mode === 'ride' || cam.mode === 'drive') setMode('o
 homes.ready.then((feed) => {
   if (!feed.homes.length) return; $('homes-btn').hidden = false; const top = document.createElement('div'), title = document.createElement('h2'), shut = document.createElement('button'), body = document.createElement('div');
   top.className = 'homes-top'; title.textContent = 'Homes for sale'; shut.type = 'button'; shut.textContent = 'Close'; shut.addEventListener('click', () => showHomes(false)); top.append(title, shut); $('homes-panel').append(top, body);
-  homesPanel = homesList(body, feed, { go: goHome, from: () => geo.toLatLon(cam.x, cam.z) }); $('homes-btn').addEventListener('click', () => showHomes());
+  homesPanel = homesList(body, feed, { go: goHome, inside: (h) => walkInside(h), from: () => geo.toLatLon(cam.x, cam.z) }); $('homes-btn').addEventListener('click', () => showHomes());
   for (const id of ['dash-btn', 'souls-btn', 'third-btn', 'tour-btn', 'music-btn']) $(id).addEventListener('click', () => showHomes(false));
-  const mine = feed.homes.find((h) => h.id === params.get('home')); if (mine) goHome(mine); else if (params.get('tab') === 'homes') showHomes(true);
+  const mine = feed.homes.find((h) => h.id === params.get('home')); if (mine) { goHome(mine); if (params.get('inside') === '1' && mine.rooms.length) walkInside(mine); } else if (params.get('tab') === 'homes') showHomes(true);
 });
 const honk = new HonkCorner(scene, camera, { canvas: renderer.domElement, geo, near: (x, z, r) => city.near(x, z, r), ground: (x, z) => ground(x, z), signs });
 const third = new DistrictPanel(document.getElementById('third'), { scene, geo, ground: (x, z) => ground(x, z), go: (lat, lon, label) => {if(cam.mode==='ride'||cam.mode==='drive')setMode('orbit');return go(lat, lon, label);}, low: LOW, where: () => geo.toLatLon(cam.x, cam.z), base: () => cam.y });
@@ -335,8 +343,12 @@ function enterHome(id) {
   let best = null, bd = 30; for (const t of city.near(h.home.x, h.home.z, 40)) for (const b of t.buildings) if (b.kind <= 2) { const c = centre(b), d = Math.hypot(c.x - h.home.x, c.z - h.home.z); if (d < bd) { bd = d; best = b; } }
   if (best) enter(best); else say('No house found at their address yet.');
 }
+const saleAt = (b, c) => homes.near(c.x, c.z, 60).filter((h) => (b && holds(b.pts, h.x, h.z)) || Math.hypot(h.x - c.x, h.z - c.z) < 9); // apartments can have several
+function walkInside(h) { openTour(h, { onExit: () => say('Back outside ' + h.address + '.') }); }
 function enter(b) {
-  const c = centre(b), tile = city.near(c.x, c.z, 1).find((t) => t.buildings.includes(b)), shop = tile && assignShops(tile).find((s) => s.pts === b.pts);
+  const c = centre(b), sale = saleAt(b, c), open = sale.find((h) => h.rooms.length && h === homePhotos.picked?.home) || sale.find((h) => h.rooms.length); if (open) return walkInside(open);
+  if (sale.length && b.kind <= 2) return openInside({ kind: 'home', name: sale[0].address, sub: 'a made-up room: this listing has no indoor photos' }, { onExit: () => say('Back outside.') });
+  const tile = city.near(c.x, c.z, 1).find((t) => t.buildings.includes(b)), shop = tile && assignShops(tile).find((s) => s.pts === b.pts);
   if (shop) return openInside({ ...shop }, { onExit: () => say(`You stepped out of ${shop.name}.`) });
   const where = city.addresses(c.x, c.z, 40)[0];
   if (b.kind <= 2) {
@@ -365,9 +377,9 @@ function pick(px, py) {
     const y = ground(c.x, c.z), [n, e, w, u] = [[0, -20], [20, 0], [-20, 0], [0, 20]].map(([i, j]) => ground(c.x + i, c.z + j));
     if (y !== null) building.push(['Ground elevation', Math.round((y + BASE) * 3.281).toLocaleString() + ' ft']); if ([n, e, w, u].every((v) => v !== null)) { const k = Math.round(Math.hypot(e - w, u - n) / 40 * 100); building.push(['Ground slope', (k < 1 ? 'Level' : 'About ' + k + '%')]); }
   }
-  const sale = homes.near(c.x, c.z, 60).filter((h) => (b && holds(b.pts, h.x, h.z)) || Math.hypot(h.x - c.x, h.z - c.z) < 9); // apartments can have several
+  const sale = saleAt(b, c);
   $('card-sale').replaceChildren(...sale.slice(0, 6).flatMap((h) => { const p = document.createElement('p'); p.className = 'sheet-tag'; p.textContent = 'For sale'; const n = document.createElement('p'); n.className = 'sheet-place'; n.textContent = [h.address, place(h)].filter(Boolean).join(', '); return [p, n, homeSheet(h, (i) => homePhotos.show(h, i))]; }), sheet({ lines: building })); if (sale.length) { homePhotos.show(sale[0]); $('homes-panel').hidden || homesPanel?.mark(sale[0].id); }
-  inBtn.hidden = !b; inBtn.onclick = () => { $('card').hidden = true; enter(b); };
+  inBtn.textContent = sale.some((h) => h.rooms.length) ? '3D tour' : 'Go inside'; inBtn.hidden = !b; inBtn.onclick = () => { $('card').hidden = true; enter(b); };
   $('drop').href = '/truth-ave?at=' + g.lat.toFixed(6) + ',' + g.lon.toFixed(6); $('card').hidden = false;
 }
 

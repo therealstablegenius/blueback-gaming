@@ -19,6 +19,11 @@
 .sheet-photos figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; font-size: 14px; color: var(--soft); font-variant-numeric: tabular-nums; }
 .homes-page .sheet-photos button, #homes-panel .sheet-photos button, #card .sheet-photos button { font: inherit; font-weight: 600; color: var(--green); background: transparent; border: 0; padding: 8px 4px; min-height: 44px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 
+/* walking inside, through the listing's pictures */
+.tour-in { position: fixed; inset: 0; z-index: 60; background: #14150f; --paper: #f7f5ef; --ink: #1c1f1d; --soft: #575c57; --green: #0f5c4a; --face: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; } .tour-in canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.tour-head { position: absolute; left: 12px; top: calc(12px + env(safe-area-inset-top)); max-width: min(420px, calc(100vw - 24px)); padding: 12px 16px; background: var(--paper); color: var(--ink); border-radius: 8px; display: grid; gap: 2px; pointer-events: none; } .tour-head b { font: 600 20px/1.2 var(--face); } .tour-head span { font-size: 15px; color: var(--green); font-weight: 600; } .tour-head small { font-size: 13px; color: var(--soft); }
+.tour-bar { position: absolute; left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)); display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; pointer-events: none; } .tour-bar button { pointer-events: auto; font: 600 15px/1.2 system-ui, sans-serif; min-height: 46px; padding: 10px 16px; border: 1px solid var(--green); border-radius: 6px; background: var(--paper); color: var(--green); cursor: pointer; } .tour-bar button:nth-child(2) { background: var(--green); color: #fff; } .tour-bar button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
 /* the list */
 .homes-find { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .homes-find input { grid-column: 1 / -1; }
 .homes-find input, .homes-find select { width: 100%; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; color: var(--ink); background: #fff; border: 1px solid #8d918a; border-radius: 6px; } .homes-find input::placeholder { color: #666b66; }
