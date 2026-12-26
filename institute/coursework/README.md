@@ -1,0 +1,46 @@
+# Blueback University · Kansas City and nationwide
+
+Howard Rice’s school combines guided study, simulation and evidence from work or community projects. The public entry is [Course directory](https://bluebackgaming.com/university-directory.html). The [simulation labs](https://bluebackgaming.com/university-directory.html#labs) open existing Blueback experiences. Student services run on a configured Azure host. Free access is limited to beta. Closing beta preserves records and does not start billing.
+
+## Course directory
+
+Each subject file below is a human-readable syllabus and assessment source. The public site shows overviews and first-step samples. The course files contain teaching keys. Use them for practice and require independently reviewed work for advancement.
+
+| Sequence | Courses | Focus |
+| --- | ---: | --- |
+| [Start Here](subjects/core.md) | 9 | Discovery, reasoning, literacy, quantitative work, evidence and employment |
+| [CDL](subjects/cdl.md) | 9 | Classroom transport theory, dispatch records, fleets and network design |
+| [Captain](subjects/captain.md) | 9 | River service, chart interpretation, evidence and port logistics |
+| [Pilot](subjects/pilot.md) | 9 | Aerodynamics, mapping, measurement, weather and simulation |
+| [Broker](subjects/broker.md) | 9 | Freight decisions, data systems, supply chains and public service |
+| [Medicine](subjects/medicine.md) | 9 | Terminology, models, signals, ethics and research |
+| [Youth](subjects/youth.md) | 9 | Preparatory activities and advanced lesson design for mentors |
+| [Extra credit](subjects/extra.md) | 4 | Basic Algebra, Howard Rice’s Metacognitive Algebra, Axiom0 and Extended Metacognitive Thinking |
+
+The 67 course plans include 603 weekly activities and 335 formative questions. Nine assignments and the five-question test are separate checks in each course. Three reviewed milestones make up each of seven track capstones. The program is educational. No accredited degree, government license, operating authority, medical training credential or clinical hours are awarded.
+
+### Where to start
+
+- [Simulator engineering and creator credits](SIMULATORS.md)
+- [Teaching, assessment, accessibility and references](TEACHING.md)
+- [Operations and Azure readiness](OPERATIONS.md)
+- [2027–2031 course design and storage scenarios](FIVE-YEARS.md)
+
+## Preserve the existing school
+
+The existing [browser catalog](../../axiom0-casino/floor/institute-catalog.js) and [registrar catalog](../src/catalog.mjs) agree. They contain 37 original courses across seven tracks and 12 certificate programs. The older registrar README understates these counts. The [original practice bank](../../axiom0-casino/floor/institute-tests.js) has 154 questions. Its self-study scores never unlock a graded semester.
+
+This directory references 35 existing IDs and adds 28 new subjects in the seven sequences. MED-201 and MED-210 remain available in the original school for specialist programs. Extra credit adds four independent courses. Original mastery units vary by course and are separate from semester weeks. Existing course IDs, grade calculations, admission decisions, fees, game assets, finance, registrar migrations and certificates are unchanged. New records never overwrite official registrar mastery.
+
+The Markdown tables are the curriculum source. Keep the heading, briefing, nine focus rows, five question rows and five matching key rows intact. The parser checks IDs, distinct options, answer keys and numbering. Publish new material with a fresh ID. Review prerequisites, learner age, outcomes and source currency with faculty before promotion. For a breaking change, create a new course version and preserve earlier work and grading rules.
+
+## Verify on Node 24
+
+```sh
+node --test institute/coursework/test/*.test.mjs
+npm --prefix institute test
+node --test test-institute.mjs
+npm run test:azure
+```
+
+The first three commands exercise the school without cloud credentials. The last command also builds the complete site and needs the normal root dependencies. The Azure workflow runs it before deployment. The school tests use fictional accounts, a temporary SQLite store and simulated delivery. No real learner data belongs in Git.
