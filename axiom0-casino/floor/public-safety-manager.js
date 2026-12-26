@@ -1,10 +1,16 @@
 // Read-only public listening links. No scanner ingestion, scraping, audio proxy, or live incident geocoding.
+// "reviewedAt" records a catalog-link review, not a data-as-of timestamp.
+const radio=(service,label,id,note)=>Object.freeze({service,label,url:'https://status.broadcastify.com/listen/feed/'+id,kind:'EXTERNAL_AUDIO',sourceTag:null,sourceVintage:null,reviewedAt:null,access:'LINK_ONLY',license:'Commercial/programmatic use not authorized',note});
+const resource=(entry)=>Object.freeze({...entry,access:'LINK_ONLY',license:'Public resource link only; data reuse terms not verified',reviewedAt:'2026-12-25',sourceVintage:null});
 export const PUBLIC_SAFETY_SOURCES=Object.freeze([
- {service:'POLICE',label:'Regional law enforcement radio',url:'https://status.broadcastify.com/listen/feed/23630',kind:'EXTERNAL_AUDIO',note:'Regional agencies; KCPD dispatch coverage not verified.'},
- {service:'FIRE',label:'Kansas City Fire radio',url:'https://status.broadcastify.com/listen/feed/36219',kind:'EXTERNAL_AUDIO',note:'Shared KCFD fire/EMS audio; source may be offline.'},
- {service:'EMS',label:'Kansas City EMS / ambulance radio',url:'https://status.broadcastify.com/listen/feed/36219',kind:'EXTERNAL_AUDIO',note:'Same KCFD fire/EMS feed, not a vehicle-position API.'},
- {service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'HISTORICAL',note:'Official GIS facilities, not live incidents.'},
- {service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',note:'Monthly KCPD-dispatched records, not EMS demand or live calls.'}
+ resource({service:'POLICE',label:'KCPD official services',url:'https://www.kcpolice.org/',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Police department services and public information.'}),
+ resource({service:'FIRE',label:'KCFD official services',url:'https://www.kcmo.gov/city-hall/departments/fire',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Fire prevention, department information and public resources.'}),
+ resource({service:'EMS',label:'KCFD emergency medical services',url:'https://www.kcmo.gov/city-hall/departments/fire',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'City fire department EMS information; not a patient or dispatch feed.'}),
+ radio('POLICE','Regional law enforcement radio','23630','Regional agencies; KCPD dispatch coverage and live status not verified.'),
+ radio('FIRE','Kansas City Fire radio','36219','Shared KCFD fire/EMS audio; live status not verified.'),
+ radio('EMS','Kansas City EMS / ambulance radio','36219','Same KCFD fire/EMS feed, not a vehicle-position API.'),
+ resource({service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'STATIC_GIS',sourceTag:'HISTORICAL',note:'Official GIS facilities, not live incidents. Dataset vintage not verified.'}),
+ resource({service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',sourceTag:'HISTORICAL',note:'Monthly KCPD-dispatched records, not EMS demand or live calls. Dataset vintage not verified.'})
 ]);
 const TYPES=Object.freeze({POLICE:'Community assistance exercise',FIRE:'Fire-service readiness exercise',EMS:'Medical-service readiness exercise'});
 const STAGES=Object.freeze(['QUEUED','ASSIGNED_SIM','COMPLETE_SIM']);
