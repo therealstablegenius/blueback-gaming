@@ -1,0 +1,449 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, readFileSync, chmodSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { startSandbox, newSecret, SEATS } from './sandbox.mjs';
+
+const [A,B]=SEATS;
+const move=(seq,direction)=>({seq,type:'move',direction});
+const block=(seq,target,enabled)=>({seq,type:'block',target,enabled});
+const report=(seq,target,reason='spam')=>({seq,type:'report',target,reason});
+async function fixture(t,options={}) {
+  const directory=mkdtempSync(join(tmpdir(),'blueback-mp-'));
+  const credentials={ [A]:newSecret(),[B]:newSecret() };
+  let time=100_000, service;
+  const config={directory,credentials,now:()=>time,limit:100,...options};
+  service=await startSandbox(config);
+  t.after(async()=>{await service.close();rmSync(directory,{recursive:true,force:true});});
+  async function request(path,{token,body,method=body===undefined?'GET':'POST',headers={}}={}) {
+    const res=await fetch(service.url+path,{method,
+      headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},
+      ...(body!==undefined?{body:JSON.stringify(body)}:{})});
+    return {status:res.status,body:await res.json(),headers:res.headers};
+  }
+  const login=async seat=>{
+    const r=await request('/session',{body:{seat,secret:credentials[seat]}});
+    assert.equal(r.status,200,JSON.stringify(r.body));
+    return r.body;
+  };
+  const snapshot=token=>request('/snapshot',{token});
+  const command=(token,body)=>request('/command',{token,body});
+  const disconnect=token=>request('/disconnect',{token,method:'POST'});
+  function dbRead() {
+    const db=new DatabaseSync(join(directory,'fictional-city.sqlite'),{readOnly:true});
+    try{return JSON.parse(db.prepare('SELECT state FROM checkpoint WHERE id=1').get().state);}finally{db.close();}
+  }
+  return {directory, config, credentials,request,login,snapshot,command,disconnect,dbRead,
+    get url(){return service.url;}, advance(ms){time+=ms;},
+    async restart(){await service.close();service=await startSandbox(config);}};
+}
+
+test('both authorized HTTP clients see each other and agree after concurrent server-owned moves',async t=>{
+  const f=await fixture(t), [a,b]=await Promise.all([f.login(A),f.login(B)]);
+  const [s1,s2]=await Promise.all([f.snapshot(a.token),f.snapshot(b.token)]);
+  assert.deepEqual(s1.body.peers,[{id:B,x:5,z:1}]);
+  assert.deepEqual(s2.body.peers,[{id:A,x:1,z:1}]);
+  assert.equal(s1.body.fictional,true);
+  const r=await Promise.all([f.command(a.token,move(1,'east')),f.command(b.token,move(1,'south'))]);
+  assert.deepEqual(r.map(x=>x.status),[200,200]);
+  const [afterA,afterB]=await Promise.all([f.snapshot(a.token),f.snapshot(b.token)]);
+  assert.deepEqual(afterA.body.peers,[{id:B,x:afterB.body.self.x,z:afterB.body.self.z}]);
+  assert.deepEqual(afterB.body.peers,[{id:A,x:afterA.body.self.x,z:afterA.body.self.z}]);
+  assert.equal(afterA.body.self.x,2);assert.equal(afterB.body.self.z,2);
+  assert.equal(f.dbRead().revision,2);assert.notEqual(afterA.body.viewVersion,s1.body.viewVersion);
+  assert.equal(afterA.headers.get('cache-control'),'no-store');
+});
+test('missing, forged, wrong-seat credentials and anonymous commands fail closed',async t=>{
+  const f=await fixture(t);
+  assert.equal((await f.snapshot()).status,401);
+  assert.equal((await f.snapshot(newSecret())).status,401);
+  assert.equal((await f.request('/session',{body:{seat:A,secret:f.credentials[B]}})).status,401);
+  assert.equal((await f.request('/session',{body:{seat:'admin',secret:f.credentials[A]}})).status,401);
+  assert.equal((await f.command(undefined,move(1,'east'))).status,401);
+  assert.equal(f.dbRead().revision,0);
+});
+test('actor ownership, strict fields, no teleport and no privilege/wallet claims',async t=>{
+  const f=await fixture(t), a=await f.login(A);
+  for(const bad of [
+    {...move(1,'east'),actor:B},{...move(1,'east'),x:5},{...move(1,'east'),role:'police'},
+    {seq:1,type:'grant',target:B},{seq:1,type:'payment',amount:100},
+    move(1,'__proto__'),move(1,{toString:'east'}),block(1,A,true),report(1,A),
+    {...report(1,B),text:'untrusted private data'},move(0,'east')
+  ]) assert.equal((await f.command(a.token,bad)).status,400,JSON.stringify(bad));
+  assert.equal((await f.command(a.token,move(1,'west'))).status,200);
+  assert.equal((await f.command(a.token,move(2,'west'))).status,409);
+  assert.equal(f.dbRead().players[A].x,0);assert.equal(f.dbRead().players[B].x,5);
+  assert.equal(f.dbRead().players[A].nextSeq,2);
+});
+test('concurrent identical commands are exactly-once; changed retry and sequence gap rejected',async t=>{
+  const f=await fixture(t), a=await f.login(A);
+  const results=await Promise.all(Array.from({length:5},()=>f.command(a.token,move(1,'east'))));
+  assert.ok(results.every(x=>x.status===200));
+  assert.ok(results.every(x=>JSON.stringify(x.body)===JSON.stringify(results[0].body)));
+  assert.deepEqual(results[0].body,{seq:1,accepted:true});
+  assert.equal((await f.command(a.token,move(1,'south'))).body.error,'sequence_conflict');
+  assert.equal((await f.command(a.token,move(3,'south'))).body.error,'out_of_order');
+  assert.equal(f.dbRead().revision,1);assert.equal(f.dbRead().players[A].x,2);
+});
+test('retired keys cannot apply twice, while recent retries remain replay-safe',async t=>{
+  const f=await fixture(t), a=await f.login(A);
+  for(let i=1;i<=34;i++)assert.equal((await f.command(a.token,move(i,i%2?'east':'west'))).status,200);
+  assert.equal((await f.command(a.token,move(1,'east'))).body.error,'sequence_retired');
+  assert.equal((await f.command(a.token,move(34,'west'))).status,200);
+  assert.equal(f.dbRead().revision,34);assert.equal(f.dbRead().players[A].receipts.length,32);
+});
+test('snapshot and idempotency survive server restart, sessions never do',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  const receipt=await f.command(a.token,move(1,'east'));
+  await f.command(b.token,report(1,A));
+  const disk=f.dbRead();
+  await f.restart();
+  assert.equal((await f.snapshot(a.token)).status,401);
+  assert.equal((await f.snapshot(b.token)).status,401);
+  const again=await f.login(A);
+  assert.equal(again.snapshot.self.x,2);assert.deepEqual(again.snapshot.peers,[]);
+  assert.deepEqual((await f.command(again.token,move(1,'east'))).body,receipt.body);
+  assert.deepEqual(f.dbRead(),disk);
+  assert.equal((await f.login(B)).snapshot.peers[0].x,2);
+  const raw=readFileSync(join(f.directory,'fictional-city.sqlite'));
+  for(const secret of [a.token,b.token,again.token,f.credentials[A],f.credentials[B]]) assert.equal(raw.includes(secret),false);
+});
+test('explicit disconnect, expiry and reconnect rotation preserve durable state and revoke old tokens',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  await f.command(a.token,move(1,'east'));
+  assert.equal((await f.disconnect(a.token)).status,200);
+  assert.equal((await f.snapshot(a.token)).status,401);
+  assert.deepEqual((await f.snapshot(b.token)).body.peers,[]);
+  const fresh=await f.login(A),newer=await f.login(A);
+  assert.equal((await f.snapshot(fresh.token)).status,401);
+  assert.equal(newer.snapshot.self.x,2);
+  f.advance(300_001);
+  assert.equal((await f.snapshot(newer.token)).status,401);
+  assert.equal((await f.snapshot(b.token)).status,401);
+  assert.equal((await f.login(A)).snapshot.self.nextSeq,2);
+});
+test('block is symmetric, survives restart, and report content and revision gaps are private',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  const before=(await f.snapshot(b.token)).body;
+  assert.equal((await f.command(a.token,report(1,B,'harassment'))).status,200);
+  assert.deepEqual((await f.snapshot(b.token)).body,before,'peer cannot infer report from version');
+  assert.equal(f.dbRead().reports.length,1);
+  assert.equal((await f.command(a.token,block(2,B,true))).status,200);
+  const [av,bv]=await Promise.all([f.snapshot(a.token),f.snapshot(b.token)]);
+  assert.deepEqual(av.body.peers,[]);assert.deepEqual(bv.body.peers,[]);
+  assert.equal(av.body.self.blocked,true);assert.equal(bv.body.self.blocked,false);
+  assert.ok(!JSON.stringify(bv.body).includes('harassment'));assert.ok(!Object.hasOwn(bv.body,'reports'));
+  const beforeHidden=bv.body;
+  await f.command(a.token,move(3,'east'));
+  assert.deepEqual((await f.snapshot(b.token)).body,beforeHidden,'blocked movement is private');
+  await f.restart();
+  const a2=await f.login(A),b2=await f.login(B);
+  assert.deepEqual(b2.snapshot.peers,[]);assert.equal(a2.snapshot.self.blocked,true);
+  assert.equal((await f.command(a2.token,block(4,B,false))).status,200);
+  assert.equal((await f.snapshot(b2.token)).body.peers[0].x,2);
+});
+test('moderation report queue bounded, replay safe and not public; no automatic sanctions',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  for(let i=1;i<=8;i++)assert.equal((await f.command(a.token,report(i,B))).status,200);
+  assert.equal((await f.command(a.token,report(8,B))).status,200);
+  assert.equal((await f.command(a.token,report(9,B))).body.error,'report_queue_full');
+  assert.equal(f.dbRead().reports.length,8);
+  assert.equal((await f.snapshot(b.token)).body.peers.length,1);
+  for(let i=1;i<=8;i++)assert.equal((await f.command(b.token,report(i,A))).status,200,'peer retains independent report capacity');
+  assert.equal((await f.command(b.token,report(9,A))).body.error,'report_queue_full');
+  assert.equal(f.dbRead().reports.length,16);
+  assert.equal((await f.command(b.token,move(9,'east'))).status,200);
+});
+test('request quotas bound replay and allow independent peer use and recovery',async t=>{
+  const f=await fixture(t,{limit:3}),a=await f.login(A),b=await f.login(B);
+  for(let i=0;i<3;i++) assert.equal((await f.command(a.token,move(1,'east'))).status,200);
+  assert.equal((await f.command(a.token,move(2,'east'))).status,429);
+  assert.equal((await f.snapshot(b.token)).status,200);
+  assert.equal(f.dbRead().revision,1);
+  for(let i=0;i<3;i++) assert.equal((await f.snapshot(newSecret())).status,401);
+  assert.equal((await f.snapshot(newSecret())).status,429);
+  f.advance(1000);
+  assert.equal((await f.command(a.token,move(2,'east'))).status,200);
+});
+test('login attempts rate-limited, with no arbitrary user resource creation',async t=>{
+  const f=await fixture(t,{limit:2});
+  for(let i=0;i<4;i++)assert.equal((await f.request('/session',{body:{seat:'invalid'+i,secret:newSecret()}})).status,401);
+  assert.equal((await f.request('/session',{body:{seat:A,secret:f.credentials[A]}})).status,429);
+  f.advance(1000);
+  assert.ok((await f.login(A)).token);
+  assert.deepEqual(Object.keys(f.dbRead().players),SEATS);
+});
+test('native-only HTTP rejects browser origin, forged Host, oversized and non-JSON mutation',async t=>{
+  const f=await fixture(t),a=await f.login(A);
+  assert.equal((await f.request('/snapshot',{token:a.token,headers:{Origin:'https://example.invalid'}})).status,403);
+  // fetch may rewrite Host, use node:http for an actual forged host header.
+  const {request}=await import('node:http');
+  const status=await new Promise((resolve,reject)=>{
+    const q=request(f.url+'/snapshot',{headers:{Host:'attacker.invalid',Authorization:'Bearer '+a.token}},res=>{res.resume();resolve(res.statusCode);});
+    q.on('error',reject);q.end();
+  });
+  assert.equal(status,403);
+  assert.equal((await f.request('/command',{token:a.token,body:{junk:'x'.repeat(1500)}})).status,413);
+  assert.equal((await f.request('/command',{token:a.token,body:move(1,'east'),headers:{'Content-Type':'text/plain'}})).status,415);
+  assert.equal((await f.request('/snapshot?token='+a.token,{token:a.token})).status,404);
+  assert.equal(f.dbRead().revision,0);
+});
+test('store refuses non-private directories and invalid existing snapshots rather than resetting',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'blueback-mp-invalid-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const config={directory:dir,credentials:{[A]:newSecret(),[B]:newSecret()}};
+  chmodSync(dir,0o755);
+  await assert.rejects(startSandbox(config),/private/);
+  chmodSync(dir,0o700);
+  const service=await startSandbox(config);await service.close();
+  const db=new DatabaseSync(join(dir,'fictional-city.sqlite'));
+  db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run('{"schema":99}');db.close();
+  await assert.rejects(startSandbox(config),/invalid sandbox checkpoint/);
+  const verify=new DatabaseSync(join(dir,'fictional-city.sqlite'),{readOnly:true});
+  assert.equal(verify.prepare('SELECT state FROM checkpoint').get().state,'{"schema":99}');verify.close();
+});
+
+test('a second session authority cannot claim the same storage directory', async t=>{
+  const f=await fixture(t);
+  await assert.rejects(startSandbox(f.config),/storage already owned/);
+  const a=await f.login(A);
+  assert.equal((await f.command(a.token,move(1,'east'))).status,200);
+  await f.restart();assert.equal((await f.login(A)).snapshot.self.x,2);
+});
+
+test('a committed receipt and ownership lease recover after abrupt process loss', async t=>{
+  const {spawn}=await import('node:child_process');
+  const {once}=await import('node:events');
+  const directory=mkdtempSync(join(tmpdir(),'blueback-mp-crash-'));
+  const credentials={[A]:newSecret(),[B]:newSecret()};
+  const moduleURL=new URL('./sandbox.mjs',import.meta.url).href;
+  const child=spawn(process.execPath,['--input-type=module','-e',
+    `import {startSandbox} from ${JSON.stringify(moduleURL)};
+     process.once('message',async config=>{try{const s=await startSandbox(config);process.send({url:s.url});}
+      catch {process.send({error:'start failed'});}});`],{stdio:['ignore','ignore','ignore','ipc']});
+  let recovered;
+  const exited=once(child,'exit');
+  t.after(async()=>{
+    if(child.exitCode===null&&child.signalCode===null){child.kill('SIGKILL');await exited;}
+    if(recovered)await recovered.close();
+    rmSync(directory,{recursive:true,force:true});
+  });
+  const ready=once(child,'message');child.send({directory,credentials});
+  const [started]=await Promise.race([ready,exited.then(()=>{throw Error('child exited before readiness');})]);
+  assert.ok(started.url,JSON.stringify(started));
+  async function post(url,path,body,token) {
+    const r=await fetch(url+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+    return {status:r.status,body:await r.json()};
+  }
+  const login=await post(started.url,'/session',{seat:A,secret:credentials[A]});
+  assert.equal(login.status,200);
+  const receipt=await post(started.url,'/command',move(1,'north'),login.body.token);
+  assert.equal(receipt.status,200);
+  child.kill('SIGKILL');await exited;
+  recovered=await startSandbox({directory,credentials});
+  assert.equal((await fetch(recovered.url+'/snapshot',{headers:{Authorization:'Bearer '+login.body.token}})).status,401);
+  const newLogin=await post(recovered.url,'/session',{seat:A,secret:credentials[A]});
+  assert.equal(newLogin.body.snapshot.self.z,0);assert.equal(newLogin.body.snapshot.self.nextSeq,2);
+  assert.deepEqual(await post(recovered.url,'/command',move(1,'north'),newLogin.body.token),receipt);
+});
+
+test('a missing saved row is never silently reseeded',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'blueback-mp-erased-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const config={directory:dir,credentials:{[A]:newSecret(),[B]:newSecret()}};
+  const service=await startSandbox(config);await service.close();
+  const db=new DatabaseSync(join(dir,'fictional-city.sqlite'));
+  db.exec('DELETE FROM checkpoint');db.close();
+  await assert.rejects(startSandbox(config),/missing sandbox checkpoint/);
+  const verify=new DatabaseSync(join(dir,'fictional-city.sqlite'),{readOnly:true});
+  assert.equal(verify.prepare('SELECT COUNT(*) AS count FROM checkpoint').get().count,0);verify.close();
+});
+
+
+test('failed durable write does not acknowledge or consume a command; retry commits once',async t=>{
+  const f=await fixture(t),a=await f.login(A);
+  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));
+  t.after(()=>db.close());
+  db.exec("CREATE TRIGGER fail_write BEFORE UPDATE ON checkpoint BEGIN SELECT RAISE(ABORT,'synthetic disk failure'); END");
+  const refused=await f.command(a.token,move(1,'east'));
+  assert.equal(refused.status,500);assert.deepEqual(refused.body,{error:'internal_error'});
+  assert.equal(f.dbRead().revision,0);assert.equal(f.dbRead().players[A].nextSeq,1);
+  db.exec('DROP TRIGGER fail_write');
+  assert.equal((await f.command(a.token,move(1,'east'))).status,200);
+  assert.equal(f.dbRead().revision,1);
+});
+
+test('semi-souls pursue finite purposeful activities and hold deterministic NPC conversations',async()=>{
+  const {purposeAt,npcConversations,introduction}=await import('./semi-souls.mjs');
+  const id='npc:demo:maya', slots=Array.from({length:48},(_,i)=>purposeAt(id,i*30));
+  assert.ok(slots.some(x=>x.activity==='work'));assert.ok(slots.some(x=>x.activity==='rest'));assert.ok(slots.some(x=>x.activity==='community'));
+  assert.equal(slots.filter(x=>x.activity.startsWith('walk')).length,2);
+  assert.match(introduction(id,540),/Maya Reed.*library assistant.*neighborhood library/);
+  const c=npcConversations(750,2);assert.equal(c.length,3);
+  assert.deepEqual(c,npcConversations(751,2));assert.equal(npcConversations(60,2).length,0);
+  assert.ok(c.every(x=>x.fictional&&x.messages.every(m=>m.from!==m.to)));
+});
+test('only a nearby authenticated visitor may meet a resident; no cross-seat contact exposure',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B),npc='npc:demo:maya';
+  const view=token=>f.request('/semi-souls',{token});
+  assert.equal((await view(undefined)).status,401);
+  assert.equal((await f.command(b.token,{seq:1,type:'npc-meet',npc})).body.error,'npc_out_of_range');
+  assert.equal((await f.command(a.token,{seq:1,type:'npc-opt-in',npc,channel:'sms'})).body.error,'meet_first');
+  assert.equal((await f.command(a.token,{seq:1,type:'npc-meet',npc})).status,200);
+  assert.equal((await view(a.token)).body.contacts.length,1);
+  assert.deepEqual((await view(b.token)).body.contacts,[]);
+  assert.equal((await f.command(a.token,{seq:2,type:'npc-opt-in',npc,channel:'sms',phone:'+12025550101'})).status,400);
+});
+test('NPC messages and calls require per-NPC consent; email/text/telephone are held, never sent',async t=>{
+  const f=await fixture(t),a=await f.login(A),npc='npc:demo:maya';
+  const cmd=(seq,type,extra={})=>f.command(a.token,{seq,type,npc,...extra});
+  await cmd(1,'npc-meet');
+  for(const [i,channel] of ['inbox','call','email','sms','telephone'].entries()){
+    const r=await cmd(i+2,'npc-opt-in',{channel});assert.equal(r.status,200);
+    assert.deepEqual(await cmd(i+2,'npc-opt-in',{channel}),r);
+  }
+  const v=(await f.request('/semi-souls',{token:a.token})).body.contacts[0];
+  assert.equal(v.messages.find(m=>m.channel==='inbox').status,'received');
+  assert.equal(v.messages.find(m=>m.channel==='call').status,'ringing');
+  for(const ch of ['email','sms','telephone'])assert.equal(v.messages.find(m=>m.channel===ch).status,'held-provider-unconfigured');
+  assert.equal((await cmd(7,'npc-call-answer',{answer:'accepted'})).status,200);
+  assert.equal((await cmd(8,'npc-call-answer',{answer:'accepted'})).body.error,'no_pending_call');
+  await f.restart();const again=await f.login(A);
+  const recovered=(await f.request('/semi-souls',{token:again.token})).body.contacts[0];
+  assert.equal(recovered.messages.find(m=>m.channel==='call').status,'accepted');
+  assert.equal((await f.command(again.token,{seq:8,type:'npc-revoke',npc,channel:'sms'})).status,200);
+  const after=(await f.request('/semi-souls',{token:again.token})).body.contacts[0];
+  assert.ok(!after.permissions.includes('sms'));assert.ok(!after.messages.some(m=>m.channel==='sms'));
+});
+test('schema 1 checkpoint migrates losslessly to private contacts',async t=>{
+  const f=await fixture(t),a=await f.login(A);await f.command(a.token,move(1,'east'));
+  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));const old=f.dbRead();delete old.contacts;delete old.roles;old.schema=1;
+  db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
+  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,3);assert.deepEqual(newer.contacts[A],{met:[],permissions:[],messages:[]});
+  delete newer.contacts;delete newer.roles;newer.schema=1;assert.deepEqual(newer,old);
+});
+
+test('phone enrollment requires verification and never returns a number or provider reference to visitor/NPC',async()=>{
+  const {createPhoneEnrollment}=await import('./phone-enrollment.mjs');
+  const unavailable=createPhoneEnrollment();
+  assert.deepEqual(await unavailable.begin(A,'+12025550101'),{status:'provider-unconfigured'});
+  let now=1000,seen;
+  const broker=createPhoneEnrollment({now:()=>now,provider:{async begin(n){seen=n;return 'challenge:demo';},async verify(c,code){assert.equal(c,'challenge:demo');return code==='123456'?{contactRef:'vault:demo-only'}:null;}}});
+  await assert.rejects(broker.begin(A,'not a number'),/E.164/);
+  assert.deepEqual(await broker.begin(A,'+12025550101'),{status:'verification-required'});assert.equal(seen,'+12025550101');
+  assert.equal(broker.deliveryReference(A),null);
+  assert.deepEqual(await broker.confirm(B,'123456'),{status:'verification-expired'});
+  assert.deepEqual(await broker.confirm(A,'000000'),{status:'verification-failed'});
+  assert.deepEqual(await broker.confirm(A,'123456'),{status:'verified'});
+  assert.deepEqual(broker.status(A),{status:'verified'});assert.equal(broker.deliveryReference(A),'vault:demo-only');
+  assert.deepEqual(broker.revoke(A),{status:'revoked'});assert.equal(broker.deliveryReference(A),null);
+  await broker.begin(A,'+12025550101');now+=300001;
+  assert.deepEqual(await broker.confirm(A,'123456'),{status:'verification-expired'});
+});
+
+test('NPC-to-NPC in-world texts reflect completed shifts and are deterministically bounded',async()=>{
+  const {npcTexts}=await import('./semi-souls.mjs');
+  const messages=npcTexts(1000,8);
+  assert.equal(messages.length,3);assert.equal(new Set(messages.map(m=>m.id)).size,3);
+  assert.deepEqual(messages,npcTexts(1001,8));assert.notDeepEqual(messages,npcTexts(1000,9));
+  assert.equal(npcTexts(600,8).length,0);
+  assert.ok(messages.every(m=>m.from!==m.to&&m.channel==='npc-inbox'&&m.body.includes('finished my shift')));
+});
+
+test('speech adapter requires user activation, local voices, and does not use cloud voice or microphone',async()=>{
+  const {createLocalSpeech}=await import('./voice-adapter.mjs');
+  let active=false,spoken,canceled=0;
+  const synth={getVoices:()=>[{lang:'en-US',localService:false},{lang:'en-US',localService:true}],speak:u=>{spoken=u;},cancel:()=>{canceled++;}};
+  const tts=createLocalSpeech({synth,Utterance:class{constructor(text){this.text=text;}},hasUserActivation:()=>active});
+  assert.equal(tts.enable(),false);assert.equal(tts.speak('Hello').status,'unavailable');
+  active=true;assert.equal(tts.enable(),true);
+  assert.equal(tts.speak('Hello, I am a fictional resident.').status,'queued-local-speech');
+  assert.equal(spoken.voice.localService,true);assert.match(spoken.text,/fictional resident/);
+  tts.disable();assert.ok(canceled>=2);assert.equal(tts.speak('Again').status,'unavailable');
+});
+
+test('role applications, orientation, on-site shift and approved task produce a durable nonfinancial badge',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  const cmd=(seq,type,extra={})=>f.command(a.token,{seq,type,...extra});
+  const view=token=>f.request('/roles',{token});
+  assert.equal((await view(undefined)).status,401);
+  assert.equal((await cmd(1,'role-shift-start')).body.error,'orientation_required');
+  assert.equal((await cmd(1,'role-apply',{role:'police-officer'})).status,400);
+  assert.equal((await cmd(1,'role-apply',{role:'library-assistant'})).status,200);
+  assert.equal((await cmd(2,'role-shift-start')).body.error,'orientation_required');
+  assert.equal((await cmd(2,'role-orient')).status,200);
+  assert.equal((await cmd(3,'role-shift-start')).body.error,'shift_window_closed');
+  f.advance(540*60000);
+  const fresh=await f.login(A);const freshB=await f.login(B);
+  const run=(seq,type,extra={})=>f.command(fresh.token,{seq,type,...extra});
+  assert.equal((await run(3,'role-shift-start')).status,200);
+  assert.equal((await run(4,'role-task',{task:'garden-check'})).body.error,'task_not_permitted');
+  assert.equal((await run(4,'role-task',{task:'shelf-check',actor:B})).status,400);
+  const receipt=await run(4,'role-task',{task:'shelf-check'});assert.equal(receipt.status,200);
+  assert.deepEqual(await run(4,'role-task',{task:'shelf-check'}),receipt);
+  assert.equal((await run(5,'role-task',{task:'shelf-check'})).body.error,'task_already_completed');
+  assert.equal((await view(fresh.token)).body.inventory.length,1);
+  assert.deepEqual((await view(freshB.token)).body.inventory,[]);
+  assert.equal((await run(5,'role-resign')).body.error,'end_shift_first');
+  await f.restart();const recovered=await f.login(A);
+  const restored=(await view(recovered.token)).body;
+  assert.equal(restored.shift.completed,true);assert.equal(restored.inventory[0].id,'badge:library-assistant');
+  assert.equal((await f.command(recovered.token,{seq:5,type:'role-shift-end'})).status,200);
+  assert.equal((await f.command(recovered.token,{seq:6,type:'role-resign'})).status,200);
+  assert.equal((await view(recovered.token)).body.application,null);
+  assert.equal((await view(recovered.token)).body.inventory.length,1);
+});
+test('role shift requires matching venue; expiry prevents late task completion and cannot mint duplicate badges',async t=>{
+  const f=await fixture(t),a=await f.login(A);
+  const run=(token,seq,type,extra={})=>f.command(token,{seq,type,...extra});
+  await run(a.token,1,'role-apply',{role:'parks-steward'});await run(a.token,2,'role-orient');
+  f.advance(540*60000);const a2=await f.login(A);
+  assert.equal((await run(a2.token,3,'role-shift-start')).body.error,'wrong_venue');
+  for(let i=3;i<=5;i++)assert.equal((await run(a2.token,i,'move',{direction:'east'})).status,200);
+  assert.equal((await run(a2.token,6,'role-shift-start')).status,200);
+  f.advance(60*60000);const a3=await f.login(A);
+  assert.equal((await run(a3.token,7,'role-task',{task:'garden-check'})).body.error,'no_active_shift');
+  assert.equal((await f.request('/roles',{token:a3.token})).body.shift.status,'expired');
+  assert.equal((await run(a3.token,7,'role-shift-start')).status,200);
+  assert.equal((await run(a3.token,8,'role-task',{task:'garden-check'})).status,200);
+  assert.equal((await run(a3.token,9,'role-shift-end')).status,200);
+  assert.equal((await run(a3.token,10,'role-shift-start')).status,200);
+  assert.equal((await run(a3.token,11,'role-task',{task:'garden-check'})).status,200);
+  assert.equal((await f.request('/roles',{token:a3.token})).body.inventory.length,1);
+});
+
+test('contact-center preview is loopback-only, protects state, accepts only reserved demo telephone and proxies real sandbox commands',async t=>{
+  const {startContactCenter}=await import('./contact-center-server.mjs');
+  const preview=await startContactCenter();t.after(()=>preview.close());
+  const request=async(path,{body,header={},authorized=true}={})=>{
+    const r=await fetch(preview.url+path,{method:body===undefined?'GET':'POST',headers:{...(authorized?{'X-Blueback-Dev':preview.capability}:{}),...(body===undefined?{}:{'Content-Type':'application/json',Origin:preview.url}),...header},...(body===undefined?{}:{body:JSON.stringify(body)})});
+    return {status:r.status,body:await r.json()};
+  };
+  const html=await fetch(preview.url+'/');assert.equal(html.status,200);assert.match(await html.text(),/Semi-Souls Contact Center/);
+  assert.equal((await request('/api/state',{authorized:false})).status,401);
+  assert.equal((await request('/api/state',{header:{Origin:'https://example.invalid'}})).status,403);
+  const state=await request('/api/state');assert.equal(state.status,200);assert.equal(state.body.fictional,true);
+  assert.equal(state.body.phone.status,'not-enrolled');assert.equal(state.body.souls.contacts.length,0);
+  assert.equal((await request('/api/phone/enroll',{body:{number:'+12025550102'}})).status,400);
+  assert.equal((await request('/api/phone/enroll',{body:{number:'+12025550101'}})).body.status,'verification-required');
+  assert.equal((await request('/api/phone/verify',{body:{code:'123456'}})).body.status,'verified');
+  const verified=await request('/api/state');
+  assert.deepEqual(verified.body.phone,{status:'verified'});assert.ok(!JSON.stringify(verified.body).includes('+12025550101'));
+  assert.equal((await request('/api/command',{body:{seq:1,type:'npc-meet',npc:'npc:demo:maya'}})).status,200);
+  assert.equal((await request('/api/command',{body:{seq:2,type:'npc-opt-in',npc:'npc:demo:maya',channel:'sms'}})).status,200);
+  const after=await request('/api/state');assert.equal(after.body.souls.contacts[0].messages[0].status,'held-provider-unconfigured');
+  assert.equal((await request('/api/phone/revoke',{body:{}})).body.status,'revoked');
+});
+
+test('schema 2 contact checkpoint migrates to roles without changing consent or command receipts',async t=>{
+  const f=await fixture(t),a=await f.login(A),npc='npc:demo:maya';
+  await f.command(a.token,{seq:1,type:'npc-meet',npc});await f.command(a.token,{seq:2,type:'npc-opt-in',npc,channel:'inbox'});
+  const old=f.dbRead();delete old.roles;old.schema=2;
+  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));
+  db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
+  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,3);
+  assert.deepEqual(newer.roles[A],{application:null,shift:null,awards:[]});
+  delete newer.roles;newer.schema=2;assert.deepEqual(newer,old);
+});
