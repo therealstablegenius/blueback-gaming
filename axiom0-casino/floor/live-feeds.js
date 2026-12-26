@@ -6,6 +6,7 @@
  */
 export const LIVE = {
   kc: [
+    ['RideKC · Bus arrival predictions and alerts (new tab)', 'https://lets.ridekc.org/'],
     ['📻 KC Regional Public Safety (incl. Missouri State Highway Patrol)', 'https://www.broadcastify.com/listen/feed/23630'],
     ['🚒 Kansas City Fire & EMS', 'https://www.broadcastify.com/listen/feed/36219'],
     ['✈️ MCI air traffic (Broadcastify)', 'https://www.broadcastify.com/listen/feed/44501'],
