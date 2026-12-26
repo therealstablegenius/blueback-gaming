@@ -1,7 +1,21 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {mountPublicSafetyFallback} from './axiom0-casino/floor/public-safety-fallback.js';
+import {mkdtemp,writeFile,copyFile,rm} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+
+// The floor's browser ESM lives below an older CommonJS package boundary.
+// Match the existing call-manager suite's disposable ESM sandbox; never change production modules.
+const moduleDir=await mkdtemp(join(tmpdir(),'blueback-kc-safety-fallback-'));
+try{
+  await writeFile(join(moduleDir,'package.json'),JSON.stringify({type:'module'}));
+  for(const name of ['public-safety-fallback','public-safety-manager','kc-living-core','kc-municipal-justice'])
+    await copyFile(new URL('./axiom0-casino/floor/'+name+'.js',import.meta.url),join(moduleDir,name+'.js'));
+}catch(err){await rm(moduleDir,{recursive:true,force:true});throw err;}
+test.after(()=>rm(moduleDir,{recursive:true,force:true}));
+const {mountPublicSafetyFallback}=await import(pathToFileURL(join(moduleDir,'public-safety-fallback.js')).href);
 
 class Element extends EventTarget {
   constructor(){super();this.dataset={};this.children=[];this.disabled=false;this.open=false;this.textContent='';this.attrs={};}
