@@ -35,7 +35,7 @@ jobs:
       - name: Build the body systems
         if: inputs.mode == 'build'
         run: |
-          npm install --no-save --no-package-lock @gltf-transform/core@4 @gltf-transform/functions@4 meshoptimizer@0.22
+          npm install --no-save --no-package-lock @gltf-transform/core@4 @gltf-transform/functions@4 @gltf-transform/extensions@4 meshoptimizer@0.22
           node tools/anatomy/build.mjs /tmp/bp3d axiom0-casino/floor/anatomy
           ls -la axiom0-casino/floor/anatomy
       - name: Commit the models

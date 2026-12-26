@@ -1,0 +1,25 @@
+// Sorts BodyParts3D structures into body systems by their name and the names
+// of the larger structures they are part of.
+export const SYSTEMS = [
+  { id: 'skeleton', name: 'Skeleton', color: [0.92, 0.89, 0.80] },
+  { id: 'muscles', name: 'Muscles', color: [0.72, 0.22, 0.20] },
+  { id: 'arteries', name: 'Arteries', color: [0.85, 0.10, 0.12] },
+  { id: 'veins', name: 'Veins', color: [0.18, 0.32, 0.85] },
+  { id: 'nerves', name: 'Nervous system', color: [0.98, 0.84, 0.30] },
+  { id: 'organs', name: 'Organs', color: [0.80, 0.52, 0.42] },
+];
+
+const RULES = [
+  ['veins', /\b(coronary sinus|vein|venous|vena|venae|sinus of dura|dural venous|sigmoid sinus|transverse sinus|sagittal sinus|cavernous sinus|portal vein)\b/i],
+  ['arteries', /\b(artery|arteries|arterial|aorta|aortic|arteriol|coronary|pulmonary trunk|brachiocephalic trunk|celiac trunk|coeliac trunk)\b/i],
+  ['nerves', /\b(nerve|nerves|plexus|ganglion|ganglia|spinal cord|brain|cerebr|cerebell|medulla oblongata|pons|midbrain|thalam|hypothalam|hippocamp|lobe of brain|ventricle of brain|lateral ventricle|corpus callosum|caudate|putamen|amygdala|optic chiasm|cauda equina)\b/i],
+  ['skeleton', /\b(bone|bones|vertebra|vertebrae|rib|ribs|sternum|sacrum|coccyx|skull|cranium|mandible|maxilla|clavicle|scapula|humerus|radius|ulna|carpal|metacarpal|phalanx|phalanges|femur|patella|tibia|fibula|tarsal|metatarsal|talus|calcaneus|ilium|ischium|pubis|hip bone|hyoid|cartilage|costal cartilage|intervertebral disc|meniscus|tooth|teeth|ossicle|malleus|incus|stapes|ligament)\b/i],
+  ['muscles', /\b(muscle|muscles|musculus|tendon|aponeurosis|fascia|diaphragm|deltoid|trapezius|pectoralis|latissimus|biceps|triceps|brachialis|brachioradialis|gluteus|gluteal|quadriceps|vastus|rectus|sartorius|gracilis|adductor|abductor|gastrocnemius|soleus|tibialis|peroneus|fibularis|hamstring|semitendinosus|semimembranosus|iliopsoas|psoas|iliacus|oblique|transversus|serratus|rhomboid|levator|scalene|sternocleidomastoid|masseter|temporalis|buccinator|orbicularis|platysma|infraspinatus|supraspinatus|subscapularis|teres|coracobrachialis|pronator|supinator|flexor|extensor|lumbrical|interosse|opponens|piriformis|obturator|gemellus|quadratus|multifidus|erector spinae|splenius|longissimus|iliocostalis|spinalis|intercostal|sphincter)\b/i],
+];
+
+export function classify(name, ancestorNames = []) {
+  for (const [system, re] of RULES) if (re.test(name)) return system;
+  // Fall back to the larger structure it belongs to.
+  for (const a of ancestorNames) for (const [system, re] of RULES) if (re.test(a)) return system;
+  return 'organs';
+}
