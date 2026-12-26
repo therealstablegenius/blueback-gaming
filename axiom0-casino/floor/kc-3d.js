@@ -22,6 +22,7 @@ import { KMKC, airportScenery } from './kmkc-airport.js';
 import { SoulsView } from './kc-souls-view.js';
 import { Drive, GARAGE } from './kc-drive.js';
 import {passed,getSchoolProgress,writeSchoolProgress} from './cdl-training-core.js';
+import {EventBus,Telemetry,downloadLog} from './simkit-core.js';
 import { ShopsView, assignShops } from './kc-shops.js';
 import { openInside, Inside } from './bb-interior.js';
 import { openDock, Dock } from './bb-fishing.js';
@@ -54,7 +55,7 @@ import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
 
 const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
-const cdlMode=params.get('cdl')==='1', cdlStore={getItem:k=>sessionStorage.getItem(k),setItem:(k,v)=>sessionStorage.setItem(k,v)}, cdlProgress=getSchoolProgress(cdlStore);let cdlReady=false,cdlDistance=0,cdlStartBusy=false;
+const cdlMode=params.get('cdl')==='1', cdlStore={getItem:k=>sessionStorage.getItem(k),setItem:(k,v)=>sessionStorage.setItem(k,v)}, cdlProgress=getSchoolProgress(cdlStore);let cdlReady=false,cdlDistance=0,cdlStartBusy=false;const schoolBus=cdlMode?new EventBus():null,schoolTelemetry=schoolBus?new Telemetry(schoolBus):null;
 const touch = matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const geo = makeGeodesic(), BASE = 225; // metres above sea level at y = 0, about the Missouri River
 // Use the existing disposable capability probe before choosing the renderer's AA and tile budget.
@@ -577,14 +578,14 @@ const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(cdlMode){go(DISTRICTS[0].lat,DISTRICTS[0].lon,'18th & Vine · school gateway');}else if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
 if(cdlMode){
-  $('cdl-city-panel').hidden=false;$('cdl-city-metrics').hidden=false;$('garage').textContent=drive.spec.name;$('garage').disabled=true;$('bike-btn').disabled=true;
+  $('cdl-city-log').onclick=()=>downloadLog(schoolTelemetry.json({module:'kc-cdl',distance:Math.round(cdlDistance),warnings:drive.trainingHits,completed:cdlProgress.city===true}),'json','blueback-city-practice');$('cdl-city-panel').hidden=false;$('cdl-city-metrics').hidden=false;$('garage').textContent=drive.spec.name;$('garage').disabled=true;$('bike-btn').disabled=true;
   const eligible=passed(cdlProgress.answers)&&cdlProgress.highway===true;
   $('cdl-city-start').disabled=!eligible;$('cdl-city-status').textContent=eligible?'Drive 60 simulated metres without contact warnings; come to a safe stop. Tour buses and pedestrians follow the existing world systems.':'Complete the pre-trip and I-70 training checkpoint first.';
   $('cdl-city-start').onclick=async()=>{if(!eligible||cdlStartBusy)return;cdlStartBusy=true;const btn=$('cdl-city-start');btn.disabled=true;try{clearInput();if(cam.mode!=='orbit')setMode('orbit');cdlReady=false;cdlDistance=0;drive.trainingHits=0;drive.wasBlocked=false;const d=DISTRICTS[0];await go(d.lat,d.lon,'18th & Vine · training gateway');let road=null;
     for(let i=0;i<50;i++){road=nearestOnStreets(city.near(cam.x,cam.z,120).flatMap(t=>t.streets.filter(s=>s.cls===3)),cam.x,cam.z);if(road&&road.d<90&&ground(road.x,road.z)!==null)break;road=null;await new Promise(r=>setTimeout(r,200));}
-    if(road){cdlReady=true;setMode('drive');$('cdl-city-status').textContent='Training truck ready. Keep distance from traffic, the tour bus and pedestrians. Stop before entering uncertain areas.';$('view').focus({preventScroll:true});}else $('cdl-city-status').textContent='Street or terrain data unavailable. Training truck withheld; try again.';
+    if(road){cdlReady=true;schoolBus?.emit('city-start',{gateway:'18th & Vine'});setMode('drive');$('cdl-city-status').textContent='Training truck ready. Keep distance from traffic, the tour bus and pedestrians. Stop before entering uncertain areas.';$('view').focus({preventScroll:true});}else $('cdl-city-status').textContent='Street or terrain data unavailable. Training truck withheld; try again.';
     }catch(e){cdlReady=false;$('cdl-city-status').textContent='Training world did not load; try again.';}finally{btn.textContent='Restart city exercise';btn.disabled=false;cdlStartBusy=false;}
   };
-  $('cdl-city-complete').onclick=()=>{if(!cdlReady||cam.mode!=='drive'||cdlDistance<60||Math.abs(drive.state.v)>=.2||drive.trainingHits!==0)return;cdlProgress.city=true;if(writeSchoolProgress(cdlStore,cdlProgress)){$('cdl-city-status').textContent='City orientation practice completed. No official credit.';location.assign('/casino-floor/cdl-school.html');}else $('cdl-city-status').textContent='Tab storage blocked; completion could not be saved.';};
+  $('cdl-city-complete').onclick=()=>{if(!cdlReady||cam.mode!=='drive'||cdlDistance<60||Math.abs(drive.state.v)>=.2||drive.trainingHits!==0)return;schoolBus?.emit('city-complete',{distance:Math.round(cdlDistance),warnings:drive.trainingHits});cdlProgress.city=true;if(writeSchoolProgress(cdlStore,cdlProgress)){$('cdl-city-status').textContent='City orientation practice completed. No official credit.';location.assign('/casino-floor/cdl-school.html');}else $('cdl-city-status').textContent='Tab storage blocked; completion could not be saved.';};
 }
 requestAnimationFrame(frame);
