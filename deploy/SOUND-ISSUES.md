@@ -167,3 +167,15 @@ The local browser regression in `deploy/check-audio.py` exercises a first pad ta
 ### Dec 24 browser probe maintenance
 
 The Studio continued exposing the Radio switch after the region name changed to Mandingo Wave Radio. The old region name in the test caused an element lookup failure before any assertion about audio. A local replay with the current name passed first-tap, mute, restore and reload. The full browser diagnostic covers the corrected selector and the widened lobby navigation checks. Physical device playback remains a separate check.
+
+## December 26, 2026 — Music controls disappeared in mobile ELI Studio
+
+The music dock release moved the shared Music button into the phone drawer even when the casino was in ELI Studio. At 390 × 844, the Studio pads and master sound still responded, but the drawer belonged to the hidden 3D walk view. A local replay of the served scripts reproduced the hidden button. Moving the button outside the drawer also exposed an overlap with the Studio sound button.
+
+The 3D walk view now adopts the dock only while its stage is visible. ELI Studio places the same Music button inside its toolbar. The dock closes when it moves between views. The browser checks explicitly open the dock, test a first pad tap with a saved master mute, confirm the radio preference survives reload, and verify the Music drawer and hallway button during a 3D transition. Table checks verify the dock starts collapsed and loads its player only when opened.
+
+The browser tests use a disposable loopback demo and block external media. Physical-device audio and external player playback remain unverified.
+
+The patched UI passed locally, including opening Music in the 3D walk drawer and reopening it in Studio after the transition. The initial release was held. The main revision used for this candidate, `a4211711`, already lacks the `HyperAerospaceCore` and `ISA` exports used by several bundled games. The deployed revision `e1307e14` still provides them.
+
+After the flight kernel repair, the combined candidate passed the full local browser audio check, including the 3D exit. Physical speakers and third-party playback remain unverified.

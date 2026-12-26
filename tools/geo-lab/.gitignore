@@ -1,0 +1,9 @@
+__pycache__/
+pack
+airports.json
+Blueback-Earth-Geo-Lab.html
+world/node_modules/
+world/public/*
+!world/public/client.js
+!world/public/index.html
+!world/public/interpolator.js

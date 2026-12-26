@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v5.3) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v5.4) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -30,6 +30,9 @@
  *          defaults (clBeta=0) preserve bit-compatible lockstep & edge cases; uses ref span for moment arm
  *  - v5.3: Zero-GC deterministic aerodynamic damping derivatives (Cl_p, Cm_q, Cn_r) for dynamic stability & higher 6DOF fidelity;
  *          defaults (clP=0, cmQ=0, cnR=0) preserve bit-compatible lockstep & edge cases; rate-normalized by Vref / refLength
+ *  - v5.4: Zero-GC proper body-frame relative velocity via quaternion conjugate rotation for accurate alpha/beta;
+ *          identity attitude yields identical alpha/beta to prior body-agnostic approx, preserving bit-compatible lockstep when coeffs nonzero & attitude identity;
+ *          non-identity attitudes yield higher-fidelity body-axis aero for 6DOF realism; defaults still preserve zero-coeff paths
  * ============================================================================
  */
 
@@ -435,10 +438,26 @@ export class HyperAerospaceCore {
     const mach = speed / Math.max(1.0, env[3]);
     const qBar = 0.5 * rho * speed * speed;
     const cd = this.atmo.computeDragCoefficient(this.cd0, mach);
-    // Approximate alpha from relative vertical component (zero-alloc, body-agnostic for kernel); Cl = cl0 + cla*alpha
-    let alpha = 0.0;
-    if (speed > 1e-5) {
-      alpha = Math.atan2(vry, Math.hypot(vrx, vrz)); // rad, positive nose-up relative to path
+    const qw = s[6], qx = s[7], qy = s[8], qz = s[9];
+    // Rotate Vrel by the inverse attitude. RK4 intermediate states can be
+    // non-unit, so divide the cross-product terms by the squared norm.
+    let alpha = 0.0, beta = 0.0;
+    if (speed > 1e-5 && (this.cla || this.cmAlpha || this.cyBeta || this.cnBeta || this.clBeta)) {
+      const norm2 = qw*qw + qx*qx + qy*qy + qz*qz;
+      let bx = vrx, by = vry, bz = vrz;
+      if (norm2 > 1e-20 && (qx || qy || qz)) {
+        const scale = 2 / norm2;
+        const tx = (qy * vrz - qz * vry) * scale;
+        const ty = (qz * vrx - qx * vrz) * scale;
+        const tz = (qx * vry - qy * vrx) * scale;
+        bx += qy * tz - qz * ty - qw * tx;
+        by += qz * tx - qx * tz - qw * ty;
+        bz += qx * ty - qy * tx - qw * tz;
+      }
+      // Retain the existing angle conventions at identity attitude.
+      const horiz = Math.hypot(bx, bz);
+      alpha = Math.atan2(by, horiz);
+      beta = Math.atan2(bx, Math.max(horiz, 1e-5));
     }
     const cl = this.cl0 + this.cla * alpha;
     const clClamped = Math.max(-2.5, Math.min(2.5, cl)); // stall-ish clamp, edge-case robust
@@ -446,12 +465,6 @@ export class HyperAerospaceCore {
     const cdInd = kIndEff * clClamped * clClamped;
     const dragMag = qBar * this.refArea * (cd + cdInd);
     const liftMag = qBar * this.refArea * clClamped; // zero-alloc lift with polar
-    // Approximate sideslip beta (rad) from horizontal relative components; zero-alloc body-agnostic
-    let beta = 0.0;
-    if (speed > 1e-5) {
-      const horiz = Math.hypot(vrx, vrz);
-      beta = Math.atan2(vrx, Math.max(horiz, 1e-5)); // positive to east relative to path plane
-    }
     const cy = this.cyBeta * beta;
     const cyClamped = Math.max(-1.5, Math.min(1.5, cy));
     const sideMag = qBar * this.refArea * cyClamped;
@@ -516,7 +529,6 @@ export class HyperAerospaceCore {
     out[5] = (this.force[2] + fdz) * invM + corZ;
 
     // Quaternion kinematics
-    const qw = s[6], qx = s[7], qy = s[8], qz = s[9];
     const wxq = s[10], wyq = s[11], wzq = s[12];
 
     out[6] = 0.5 * (-qx * wxq - qy * wyq - qz * wzq);

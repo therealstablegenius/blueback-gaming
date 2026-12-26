@@ -3,6 +3,7 @@
  * real hills (USGS 3DEP via AWS Terrain Tiles) and USGS aerial photos on the ground. Click a building for its address.
  */
 import * as THREE from './three.module.js';
+import { workZoneLayer } from './mo-work-zones.js';
 import { CivicMap } from './kc-civic.js';
 import { cropRect, loadRelief } from './nasa-regional.js';
 import { fetchToday, todayCard } from './kc-today.js';
@@ -354,7 +355,9 @@ $('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('n
 $('fish-btn').addEventListener('click', () => openDock({ title: 'Kansas City', say, onExit: (s) => say(`Back from the dock. ${s.caught} caught so far, best ${s.best.toFixed(2)} kg.`) }));
 $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or drive up to a building first, or tap a building and press Go inside.') : enterNear()));
 $('photo').addEventListener('click', () => { if(nasaMode){setNasa(false);civic.terrain.setAttribute('aria-pressed','false');photos=true;}else photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); if (!photos) looks('drawn'); });
+const workZones = workZoneLayer(THREE, scene, { geo, ground });
 const civic = new CivicMap($('civic-map'), {where:()=>geo.toLatLon(cam.x,cam.z),toggleTerrain:()=>setNasa(!nasaMode)});
+$('civic-map').querySelector('.civic-controls').append(workZones.control);
 $('civic-btn').addEventListener('click',()=>{clearInput();civic.show();});
 $('civic-map').addEventListener('close',()=>clearInput());
 $('paraglider-btn').addEventListener('click',()=>{ clearInput(); if(cam.mode==='ride'&&tour.mode==='glide'){tour.off();return;} tour.leave(true);tour.lift();tour.show(false);say('Paraglider · A/D turn, W speed bar, Space motor, C brakes.'); });
@@ -543,7 +546,9 @@ function frame(now) {
   tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); worldMap.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
-  if (now - hud > 220) { hud = now; furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
+  if (now - hud > 220) { hud = now;
+    workZones.update({ x, z, hide:real.active || cam.mode === 'fly' });
+    furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
     if (real.active) { real.mark(); googleLine.lastElementChild.textContent = real.words(); googleLine.style.bottom = innerHeight - $('tools').getBoundingClientRect().top + 8 + 'px'; } // clear of the buttons, on any screen
     const w = city.locate(x, z), g = geo.toLatLon(x, z); if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); }
   const fov = cam.mode === 'fly' && !still ? 55 + craft.speed * 0.13 : 55; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }

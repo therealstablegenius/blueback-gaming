@@ -83,6 +83,7 @@ export class Station {
     document.addEventListener('visibilitychange', () => { if (!this.live) return; if (document.hidden) this.rest(); else { this.n = -1; this.tick(); } }); setInterval(() => this.tick(), 500); this.duck(); this.draw();
     // The Music control owns its panel. Never reposition another game's HUD or auto-expand.
     addEventListener('resize', () => this.place());
+    addEventListener('blueback-room', () => this.place());
     addEventListener('keydown', e => { if (e.key === 'Escape' && this.expanded && !this.artistDialog?.open && !this.dockEl.closest('#ph')) { this.setExpanded(false); this.anchor.focus(); } });
 
   }
@@ -145,6 +146,15 @@ export class Station {
     if (!this.dockEl) return;
     const inDrawer=!!this.dockEl.closest('#ph');
     this.dockEl.classList.toggle('sx8-in-drawer',inDrawer);
+    const studioBar = document.getElementById('studioBar');
+    if (studioBar && !inDrawer) {
+      const inStudio = document.body.dataset.view === 'room' && document.body.dataset.room === 'studio';
+      const destination = inStudio ? studioBar : document.body;
+      if (this.dockEl.parentElement !== destination) {
+        this.setExpanded(false);
+        destination.append(this.dockEl);
+      }
+    }
     if (inDrawer && !this.dockEl.closest('.ph-box')?.hidden && !this.dockEl.closest('#ph-sheet')?.hidden && !this.dockEl.closest('#ph')?.hidden) {
       if (!this.expanded) this.setExpanded(true);
     }
