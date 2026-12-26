@@ -1,0 +1,13 @@
+✔ the watcher only says what happened, and never fills in a blank (12.780709ms)
+✔ it does not chatter: space between lines, silence while somebody else talks, no quick repeats (4.560734ms)
+✔ part one: the night can be held by looking, and is lost by not (6.453109ms)
+✔ part three: the mile can be learned, guessing does not get you out quickly (9.869835ms)
+✔ the words are whole, borrow nothing, and say whose faith this is not (0.85694ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 333.613445

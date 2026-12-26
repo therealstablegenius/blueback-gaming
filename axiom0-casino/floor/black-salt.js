@@ -32,15 +32,45 @@ $('eye').addEventListener('click', openPanel); $('panel-x').addEventListener('cl
 /* ---------------- the cab ---------------- */
 /** Words in the breath on the windshield. */
 const breath = (room) => { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const k = c.getContext('2d'), t = new THREE.CanvasTexture(c), m = N.put(room, new THREE.PlaneGeometry(1.5, 0.375), new THREE.MeshBasicMaterial({ map: t, transparent: true, opacity: 0, depthWrite: false }), 0.15, 2.1, -3.52, -0.2); let left = 0; return { write(text, s = 9) { k.clearRect(0, 0, 512, 128); const q = k.createRadialGradient(256, 256, 40, 256, 256, 250); q.addColorStop(0, '#c9d6dc99'); q.addColorStop(0.6, '#c9d6dc66'); q.addColorStop(1, '#c9d6dc00'); k.save(); k.scale(1, 0.25); k.fillStyle = q; k.fillRect(0, 0, 512, 512); k.restore(); k.globalCompositeOperation = 'destination-out'; k.font = '700 italic 54px Georgia, serif'; k.textAlign = 'center'; k.textBaseline = 'middle'; k.lineWidth = 5; k.fillText(text, 256, 66); k.globalCompositeOperation = 'source-over'; k.fillStyle = '#10141aee'; k.fillText(text, 257, 67); t.needsUpdate = true; left = s; }, tick(dt) { left = Math.max(0, left - dt); m.material.opacity = lerp(m.material.opacity, left > 0 ? 0.95 : 0, Math.min(1, dt * 1.6)); } }; };
+// Black Salt only: the original cab's palm centers ride the same torus as its spokes.
+// The existing sleeve aims toward the seated elbow reference; its mesh length is
+// fixed (no rubber arms). Local wheel coordinates also respect the cab's tilt.
+const gripInverse = new THREE.Quaternion(), gripAxis = new V(0, 1, 0), gripDirection = new V();
+function initSteeringGrips(u) {
+  const rim = u.wheel.children.find(o => o.geometry?.type === 'TorusGeometry');
+  const radius = rim.geometry.parameters.radius;
+  u.steeringGrips = u.hands.map((hand, i) => {
+    const side = i ? 1 : -1, sleeve = hand.children.find(o => o.geometry?.type === 'CylinderGeometry');
+    const length = sleeve.geometry.parameters.height, wrist = new V(0, -0.03, 0.02);
+    // Recover the original elbow reference from the actual authored sleeve.
+    const elbow = new V(0, length * 0.5, 0).applyQuaternion(sleeve.quaternion).add(sleeve.position).add(hand.position);
+    return { hand, sleeve, wrist, length, elbow,
+      rimPoint: new V(side * radius, 0, rim.geometry.parameters.tube + 0.039),
+      facing: new THREE.Quaternion().setFromAxisAngle(new V(0, 0, 1), side * Math.PI / 2) };
+  });
+  steerHands(u);
+}
+function steerHands(u) {
+  for (const { hand, sleeve, wrist, length, elbow, rimPoint, facing } of u.steeringGrips) {
+    hand.position.copy(rimPoint).applyQuaternion(u.wheel.quaternion).add(u.wheel.position);
+    hand.quaternion.copy(u.wheel.quaternion).multiply(facing);
+    // Keep the original cuff attached to the palm, aiming the same-length sleeve
+    // back toward the seated driver even when the wheel turns.
+    gripInverse.copy(hand.quaternion).invert();
+    gripDirection.copy(elbow).sub(hand.position).applyQuaternion(gripInverse).sub(wrist).normalize();
+    sleeve.position.copy(wrist).addScaledVector(gripDirection, length * 0.5);
+    sleeve.quaternion.setFromUnitVectors(gripAxis, gripDirection);
+  }
+}
 let gaze = null; const lookTo = (yaw, pitch) => { gaze = { yaw, pitch }; };
 /** Sit in it. seat: 'driver', 'passenger' or 'middle'. The mirror works, and it counts when you use it. */
 function sitIn(room, w, dt, { seat = 'driver', wide = 2.95 } = {}) {
   const u = room.userData, s = { driver: N.SEAT, passenger: { x: 0.55, y: 2.0, z: -2.3 }, middle: { x: 0, y: 2.0, z: -0.7 } }[seat]; at(room, w.x, 0, w.z, w.yaw); if (g.fresh) { gaze = null; g.look = 0; g.last = eye.yaw = w.yaw; eye.pitch = -0.02; g.fresh = false; } const arrows = ((keys.has('ArrowLeft') ? 1 : 0) - (keys.has('ArrowRight') ? 1 : 0)) * dt * 1.9, moved = eye.yaw - g.last - arrows; if (Math.abs(moved) > 0.002) gaze = null; g.look = Math.max(-wide, Math.min(wide, g.look + moved)); if (seat === 'middle') g.look = turnTo(0, g.look);
   if (gaze) { g.look = lerp(g.look, gaze.yaw, Math.min(1, dt * 6)); eye.pitch = lerp(eye.pitch, gaze.pitch, Math.min(1, dt * 6)); } eye.yaw = w.yaw + g.look; g.last = eye.yaw; const c = Math.cos(w.yaw), n = Math.sin(w.yaw), shake = STILL ? 0 : w.v * 0.00035; eye.x = w.x + s.x * c + s.z * n; eye.z = w.z - s.x * n + s.z * c; eye.y = s.y + Math.sin(g.t * 13) * shake + Math.sin(g.t * 5.3) * shake; eye.bob = 0;
-  const st = w.turn || 0; u.wheel.rotation.z = lerp(u.wheel.rotation.z, st * 0.7, Math.min(1, dt * 5)); u.hands.forEach((h, i) => { h.position.y = 1.71 + (i ? 1 : -1) * u.wheel.rotation.z * 0.13; }); u.dials[0].n.rotation.z = 1.9 - w.v / 21.0 * 1.9; if (seat !== 'middle') { const inGlass = Math.abs(g.look + 0.44) < 0.24 && Math.abs(eye.pitch - 0.45) < 0.26, inSeat = g.look < -1.0 && g.look > -2.2; if (inGlass && !g.inGlass) { watch.glass(); g.sawGlass = true; } if (inSeat) g.sawSeat = true; g.inGlass = inGlass; } u.dome.intensity = (g.t % 17 < 0.5 && !STILL ? 1.5 : 2.2) - debt.baron * 0.8; u.reflect(W.renderer, scene); u.fog?.tick(dt);
+  const st = w.turn || 0; u.wheel.rotation.z = lerp(u.wheel.rotation.z, st * 0.7, Math.min(1, dt * 5)); steerHands(u); u.dials[0].n.rotation.z = 1.9 - w.v / 21.0 * 1.9; if (seat !== 'middle') { const inGlass = Math.abs(g.look + 0.44) < 0.24 && Math.abs(eye.pitch - 0.45) < 0.26, inSeat = g.look < -1.0 && g.look > -2.2; if (inGlass && !g.inGlass) { watch.glass(); g.sawGlass = true; } if (inSeat) g.sawSeat = true; g.inGlass = inGlass; } u.dome.intensity = (g.t % 17 < 0.5 && !STILL ? 1.5 : 2.2) - debt.baron * 0.8; u.reflect(W.renderer, scene); u.fog?.tick(dt);
   if (u.rider) { const r = u.rider.userData.rig; animateHuman(u.rider, dt, 0, debt.baron); N.poseSeat(u.rider); r.neck.rotation.y = sight.here ? -sight.x * 0.4 - 0.7 : u.rider.userData.stare ? -1.15 : 0.9; }
 }
-const cabin = (o) => { const r = N.cab(o), l = new THREE.SpotLight(0xffe2b0, 260, 95, 0.56, 0.7, 1.3); l.position.set(0, 1.4, -4.4); l.target.position.set(0, -0.6, -30); r.add(l, l.target); r.userData.fog = breath(r); r.userData.lamp = l; g.fogged = null; return r; };
+const cabin = (o) => { const r = N.cab(o); initSteeringGrips(r.userData); const l = new THREE.SpotLight(0xffe2b0, 260, 95, 0.56, 0.7, 1.3); l.position.set(0, 1.4, -4.4); l.target.position.set(0, -0.6, -30); r.add(l, l.target); r.userData.fog = breath(r); r.userData.lamp = l; g.fogged = null; return r; };
 const SHOW = [{ label: 'Mirror', show: 'Q', key: 'KeyQ', go: () => lookTo(-0.44, 0.45) }, { label: 'The other seat', show: 'R', key: 'KeyR', go: () => lookTo(-1.55, -0.12) }, { label: 'The road', show: 'F', key: 'KeyF', go: () => lookTo(0, -0.02) }];
 const ride = (room, w, dt, { half = 5, speed = 21, pull = 0.7 } = {}) => { const d = W.held ? { steer: 0 } : drv(); w.v = lerp(w.v, W.held ? 0 : speed, Math.min(1, dt * (W.held ? 3 : 0.7))); w.turn = d.steer; w.yaw += d.steer * 0.42 * dt; w.yaw += (0 - w.yaw) * Math.min(1, dt * pull); const pz = w.z; w.x = Math.max(-half, Math.min(half, w.x - Math.sin(w.yaw) * w.v * dt * 2.4)); w.z -= Math.cos(w.yaw) * w.v * dt; snd.motor(36 + w.v * 0.9, 0.045, 0.02, 380); return pz; };
 const act = (i, sub) => { $('act').textContent = C.TITLES[PART][i]; goal(sub); }, near = (list) => { g.spots = list.map((s) => ({ ...s, act: () => { g.near = null; if (s.once !== false) g.spots = g.spots.filter((q) => q.label !== s.label); s.go(); } })); };

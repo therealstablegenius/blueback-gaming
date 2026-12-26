@@ -1,0 +1,40 @@
+{
+  "milestone": "Black Salt trilogy procedural steering contact",
+  "baseCommit": "c1bdf4d7326f404109bbac7c988d2b9ca3b8c56f",
+  "branch": "realism/black-salt-steering-grip-20261226-0147",
+  "assets": [
+    {
+      "name": "Original Blueback Noir cab, wheel, hands and sleeves",
+      "source": "axiom0-casino/floor/noir-models.js",
+      "rights": "Existing project-authored procedural geometry; reuse in existing Black Salt title only; no new license asserted",
+      "scaleUnit": "meter",
+      "rimRadiusM": 0.23,
+      "rimTubeRadiusM": 0.017,
+      "sleeveLengthM": 0.365787,
+      "meshCount": 66,
+      "triangles": 3542,
+      "textureResolution": "No new textures",
+      "materialParameters": "Existing authored materials unchanged",
+      "lod": "Existing quality tiers unchanged; no new LOD",
+      "collision": "Visual contact only; collision and vehicle rules unchanged",
+      "target": "Black Salt Parts 1–3; retained original noir style"
+    }
+  ],
+  "externalReference": {
+    "source": "https://www.dmv.ca.gov/portal/handbook/california-driver-handbook/",
+    "use": "General neutral hand position reference, no media/text copied",
+    "acquiredAssets": 0
+  },
+  "aerospaceCodeCandidate": {
+    "name": "NASA GMAT R2026a",
+    "commit": "08c2a2aae0b5fed077b2e7b4fda992ff54386c60",
+    "licenseAtCommit": "Apache-2.0",
+    "status": "Candidate only; no code imported; dependency/NOTICE/security/portability audit pending",
+    "source": "https://github.com/nasa/GMAT/releases/tag/R2026a",
+    "intendedUse": "Offline civilian orbital mechanics reference validation"
+  },
+  "newExternalModels": 0,
+  "newExternalTextures": 0,
+  "newExternalAudio": 0,
+  "newExternalCode": 0
+}

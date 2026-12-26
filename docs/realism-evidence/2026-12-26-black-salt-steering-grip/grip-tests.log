@@ -1,0 +1,11 @@
+{"baseline":{"poses":282,"failures":200,"minSignedVertexM":-0.015321,"maxSignedVertexM":0.104376,"maxRimLocalDriftM":0.246121,"maxAngleErrorRad":0.510432,"maxSleeveLengthErrorM":0,"maxWristGapM":0,"maxElbowReferenceOffsetM":0,"meshCount":66,"triangles":3542,"originalLengths":[0.365787,0.365787],"rimRadiusM":0.23,"rimTubeM":0.017},"candidate":{"poses":282,"failures":0,"minSignedVertexM":-0.006625,"maxSignedVertexM":-0.006625,"maxRimLocalDriftM":0,"maxAngleErrorRad":0,"maxSleeveLengthErrorM":0,"maxWristGapM":0,"maxElbowReferenceOffsetM":0.190297,"meshCount":66,"triangles":3542,"originalLengths":[0.365787,0.365787],"rimRadiusM":0.23,"rimTubeM":0.017}}
+✔ Black Salt actual cab: palm contact and fixed sleeves through all 141 wheel angles (137.560194ms)
+✔ only Black Salt steering visualization changes; all authored stages and story rules intact (16.117005ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1043.71544
