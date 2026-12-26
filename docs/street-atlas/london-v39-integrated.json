@@ -1,0 +1,809 @@
+{
+  "names": [
+    "Durham House Street",
+    "Gray Street",
+    "Laurence Pountney Lane",
+    "Lafone Street",
+    "Haydon Street",
+    "Holyrood Street",
+    "High Timber Street",
+    "John Carpenter Street",
+    "Kennett Wharf Lane",
+    "John Adam Street",
+    "Greet Street",
+    "Godliman Street",
+    "Harp Lane",
+    "Frazier Street",
+    "Fair Street",
+    "Duchy Street",
+    "Great Guildford Street"
+  ],
+  "ways": [
+    [
+      4254109,
+      "DURHAM HOUSE STREET",
+      [
+        [
+          -0.1232202,
+          51.5090401
+        ],
+        [
+          -0.123253,
+          51.5090663
+        ],
+        [
+          -0.1235019,
+          51.5092563
+        ],
+        [
+          -0.123492,
+          51.5092987
+        ],
+        [
+          -0.1229621,
+          51.509562
+        ],
+        [
+          -0.1229035,
+          51.5095204
+        ]
+      ],
+      9.0
+    ],
+    [
+      4255726,
+      "GRAY STREET",
+      [
+        [
+          -0.1080857,
+          51.5006214
+        ],
+        [
+          -0.1079812,
+          51.5006968
+        ],
+        [
+          -0.1077938,
+          51.5008356
+        ],
+        [
+          -0.107647,
+          51.5009454
+        ],
+        [
+          -0.1072388,
+          51.5012615
+        ],
+        [
+          -0.1072038,
+          51.5012888
+        ],
+        [
+          -0.1071622,
+          51.5013171
+        ]
+      ],
+      9.0
+    ],
+    [
+      8020673,
+      "LAURENCE POUNTNEY LANE",
+      [
+        [
+          -0.0886189,
+          51.5100781
+        ],
+        [
+          -0.0884814,
+          51.5103252
+        ],
+        [
+          -0.0883743,
+          51.5105127
+        ],
+        [
+          -0.0883576,
+          51.5105467
+        ],
+        [
+          -0.0882308,
+          51.5107609
+        ],
+        [
+          -0.0882205,
+          51.5107783
+        ],
+        [
+          -0.0882046,
+          51.5108057
+        ],
+        [
+          -0.0881874,
+          51.5108354
+        ],
+        [
+          -0.0880695,
+          51.5110051
+        ],
+        [
+          -0.088003,
+          51.5111218
+        ],
+        [
+          -0.087969,
+          51.5111775
+        ]
+      ],
+      9.0
+    ],
+    [
+      24813166,
+      "LAFONE STREET",
+      [
+        [
+          -0.0756392,
+          51.502271
+        ],
+        [
+          -0.0754823,
+          51.5024314
+        ],
+        [
+          -0.0751037,
+          51.5028285
+        ],
+        [
+          -0.0748996,
+          51.5030325
+        ],
+        [
+          -0.07471,
+          51.5032149
+        ],
+        [
+          -0.074412,
+          51.5035017
+        ]
+      ],
+      9.0
+    ],
+    [
+      25947815,
+      "HAYDON STREET",
+      [
+        [
+          -0.0753932,
+          51.5119653
+        ],
+        [
+          -0.0753054,
+          51.5119767
+        ],
+        [
+          -0.0751309,
+          51.5119992
+        ],
+        [
+          -0.0749692,
+          51.5120181
+        ],
+        [
+          -0.0748371,
+          51.5120324
+        ],
+        [
+          -0.0744783,
+          51.5120671
+        ],
+        [
+          -0.0737731,
+          51.512142
+        ],
+        [
+          -0.0737185,
+          51.5121475
+        ]
+      ],
+      9.0
+    ],
+    [
+      32738922,
+      "HOLYROOD STREET",
+      [
+        [
+          -0.0823214,
+          51.5034391
+        ],
+        [
+          -0.0826168,
+          51.5035916
+        ],
+        [
+          -0.0827865,
+          51.5036838
+        ],
+        [
+          -0.0828553,
+          51.503765
+        ]
+      ],
+      9.0
+    ],
+    [
+      46115459,
+      "HIGH TIMBER STREET",
+      [
+        [
+          -0.0967922,
+          51.511055
+        ],
+        [
+          -0.0965138,
+          51.5110588
+        ],
+        [
+          -0.0964333,
+          51.5110562
+        ],
+        [
+          -0.0962606,
+          51.5110415
+        ]
+      ],
+      9.0
+    ],
+    [
+      148672256,
+      "JOHN CARPENTER STREET",
+      [
+        [
+          -0.1062233,
+          51.5125451
+        ],
+        [
+          -0.1062245,
+          51.5125006
+        ],
+        [
+          -0.1062395,
+          51.5119205
+        ],
+        [
+          -0.1062409,
+          51.5118647
+        ],
+        [
+          -0.1062423,
+          51.5118196
+        ],
+        [
+          -0.1062461,
+          51.5116962
+        ]
+      ],
+      9.0
+    ],
+    [
+      174644952,
+      "KENNETT WHARF LANE",
+      [
+        [
+          -0.0941485,
+          51.510792
+        ],
+        [
+          -0.0943048,
+          51.5104433
+        ]
+      ],
+      9.0
+    ],
+    [
+      294010666,
+      "JOHN ADAM STREET",
+      [
+        [
+          -0.1229428,
+          51.5091657
+        ],
+        [
+          -0.1230329,
+          51.5091314
+        ],
+        [
+          -0.1232202,
+          51.5090401
+        ],
+        [
+          -0.1234423,
+          51.5089395
+        ],
+        [
+          -0.1238806,
+          51.5086827
+        ]
+      ],
+      9.0
+    ],
+    [
+      308117627,
+      "GREET STREET",
+      [
+        [
+          -0.107587,
+          51.5041489
+        ],
+        [
+          -0.1075683,
+          51.5040964
+        ],
+        [
+          -0.1075245,
+          51.5039966
+        ],
+        [
+          -0.1074657,
+          51.5038959
+        ],
+        [
+          -0.1072935,
+          51.5036754
+        ],
+        [
+          -0.1071792,
+          51.5035255
+        ],
+        [
+          -0.1071748,
+          51.5035192
+        ],
+        [
+          -0.1071551,
+          51.5034908
+        ]
+      ],
+      9.0
+    ],
+    [
+      633131007,
+      "GODLIMAN STREET",
+      [
+        [
+          -0.0991158,
+          51.512978
+        ],
+        [
+          -0.0991177,
+          51.5129322
+        ],
+        [
+          -0.0990936,
+          51.5126674
+        ],
+        [
+          -0.0990858,
+          51.5125637
+        ],
+        [
+          -0.099055,
+          51.5122635
+        ],
+        [
+          -0.0990528,
+          51.5122298
+        ],
+        [
+          -0.0990446,
+          51.5121561
+        ]
+      ],
+      9.0
+    ],
+    [
+      687633331,
+      "HARP LANE",
+      [
+        [
+          -0.0817367,
+          51.5092232
+        ],
+        [
+          -0.0817568,
+          51.5092678
+        ],
+        [
+          -0.0818301,
+          51.5093609
+        ]
+      ],
+      9.0
+    ],
+    [
+      819280046,
+      "FRAZIER STREET",
+      [
+        [
+          -0.1109883,
+          51.500227
+        ],
+        [
+          -0.1107803,
+          51.5001716
+        ],
+        [
+          -0.1100925,
+          51.4999918
+        ],
+        [
+          -0.1097649,
+          51.499912
+        ]
+      ],
+      9.0
+    ],
+    [
+      839768840,
+      "FAIR STREET",
+      [
+        [
+          -0.0764018,
+          51.5013246
+        ],
+        [
+          -0.0775102,
+          51.5020571
+        ]
+      ],
+      9.0
+    ],
+    [
+      1240090234,
+      "DUCHY STREET",
+      [
+        [
+          -0.1088253,
+          51.5066826
+        ],
+        [
+          -0.1087891,
+          51.5066438
+        ],
+        [
+          -0.1087803,
+          51.5066344
+        ],
+        [
+          -0.1084237,
+          51.5062634
+        ],
+        [
+          -0.1083341,
+          51.5061719
+        ],
+        [
+          -0.1081659,
+          51.5059998
+        ],
+        [
+          -0.1081172,
+          51.505947
+        ]
+      ],
+      9.0
+    ],
+    [
+      1320429598,
+      "GREAT GUILDFORD STREET",
+      [
+        [
+          -0.0978923,
+          51.5065956
+        ],
+        [
+          -0.097701,
+          51.506192
+        ],
+        [
+          -0.0974251,
+          51.5056259
+        ]
+      ],
+      6.0
+    ]
+  ],
+  "source": "sources/london-v39-road-review-2026-12-24.json",
+  "baseline": {
+    "DURHAM HOUSE STREET": {
+      "total": 25,
+      "exact": 0,
+      "blocked": 6,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "LONDON GRID",
+        "ROBERT STREET",
+        "YORK BUILDINGS"
+      ]
+    },
+    "GRAY STREET": {
+      "total": 30,
+      "exact": 0,
+      "blocked": 3,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "LONDON GRID"
+      ]
+    },
+    "LAURENCE POUNTNEY LANE": {
+      "total": 50,
+      "exact": 0,
+      "blocked": 9,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "ARTHUR STREET",
+        "LONDON GRID",
+        "STRAND \u00b7 FLEET ST \u00b7 CANNON ST"
+      ]
+    },
+    "LAFONE STREET": {
+      "total": 25,
+      "exact": 0,
+      "blocked": 4,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "GAINSFORD STREET",
+        "LONDON GRID"
+      ]
+    },
+    "HAYDON STREET": {
+      "total": 35,
+      "exact": 0,
+      "blocked": 10,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "CROSSWALL",
+        "LONDON GRID"
+      ]
+    },
+    "HOLYROOD STREET": {
+      "total": 15,
+      "exact": 0,
+      "blocked": 1,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "LONDON GRID"
+      ]
+    },
+    "HIGH TIMBER STREET": {
+      "total": 15,
+      "exact": 0,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "GARDNER'S LANE",
+        "STRAND \u00b7 FLEET ST \u00b7 CANNON ST"
+      ]
+    },
+    "JOHN CARPENTER STREET": {
+      "total": 25,
+      "exact": 0,
+      "blocked": 2,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "TALLIS STREET",
+        "TUDOR STREET"
+      ]
+    },
+    "KENNETT WHARF LANE": {
+      "total": 5,
+      "exact": 0,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "VINTNER'S COURT"
+      ]
+    },
+    "JOHN ADAM STREET": {
+      "total": 20,
+      "exact": 0,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "BUCKINGHAM STREET",
+        "ROBERT STREET",
+        "YORK BUILDINGS"
+      ]
+    },
+    "GREET STREET": {
+      "total": 30,
+      "exact": 0,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "CONS STREET",
+        "WOOTTON STREET"
+      ]
+    },
+    "GODLIMAN STREET": {
+      "total": 30,
+      "exact": 0,
+      "blocked": 14,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "KNIGHTRIDER STREET",
+        "LONDON GRID"
+      ]
+    },
+    "HARP LANE": {
+      "total": 10,
+      "exact": 0,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "CROSS LANE"
+      ]
+    },
+    "FRAZIER STREET": {
+      "total": 15,
+      "exact": 0,
+      "blocked": 1,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "GREENHAM CLOSE",
+        "LONDON GRID"
+      ]
+    },
+    "FAIR STREET": {
+      "total": 5,
+      "exact": 0,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "BOSS STREET",
+        "LONDON GRID",
+        "TOWER BRIDGE ROAD"
+      ]
+    },
+    "DUCHY STREET": {
+      "total": 30,
+      "exact": 0,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "AQUINAS STREET",
+        "LONDON GRID"
+      ]
+    },
+    "GREAT GUILDFORD STREET": {
+      "total": 10,
+      "exact": 0,
+      "blocked": 3,
+      "roundtripFailures": 0,
+      "otherNames": [
+        "LONDON GRID",
+        "ZOAR STREET"
+      ]
+    }
+  },
+  "candidate_hold": {},
+  "desktop_probe": {
+    "DURHAM HOUSE STREET": {
+      "total": 25,
+      "exact": 25,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "GRAY STREET": {
+      "total": 30,
+      "exact": 30,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "LAURENCE POUNTNEY LANE": {
+      "total": 50,
+      "exact": 50,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "LAFONE STREET": {
+      "total": 25,
+      "exact": 25,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "HAYDON STREET": {
+      "total": 35,
+      "exact": 35,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "HOLYROOD STREET": {
+      "total": 15,
+      "exact": 15,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "HIGH TIMBER STREET": {
+      "total": 15,
+      "exact": 15,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "JOHN CARPENTER STREET": {
+      "total": 25,
+      "exact": 25,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "KENNETT WHARF LANE": {
+      "total": 5,
+      "exact": 5,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "JOHN ADAM STREET": {
+      "total": 20,
+      "exact": 20,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "GREET STREET": {
+      "total": 30,
+      "exact": 30,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "GODLIMAN STREET": {
+      "total": 30,
+      "exact": 30,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "HARP LANE": {
+      "total": 10,
+      "exact": 10,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "FRAZIER STREET": {
+      "total": 15,
+      "exact": 15,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "FAIR STREET": {
+      "total": 5,
+      "exact": 5,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "DUCHY STREET": {
+      "total": 30,
+      "exact": 30,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    },
+    "GREAT GUILDFORD STREET": {
+      "total": 10,
+      "exact": 10,
+      "blocked": 0,
+      "roundtripFailures": 0,
+      "otherNames": []
+    }
+  }
+}

@@ -312,3 +312,29 @@ All ten rooms separately rendered and fit both viewports (20/20) with
 disposable local solo tables. The 51 nested casino tests and sandbox
 tamper-refusal demo also passed. These are browser and local demo checks,
 not confirmation of physical device playback or external media providers.
+
+## 2026-12-24 — table restart failure recovery
+
+On the public-source baseline 158d571 (healthy DEMO_ONLY, 27 stamped public route GETs and all 93 manifest hashes checked across the two builds), isolated practice roulette reproduced a false fresh-table status at 390 and 1100 CSS pixels after the next room creation was rejected before any server write with HTTP 503. The completed table ID remained in the URL, but the client discarded its current table and the retry did nothing; the actual error was hidden in the setup view.
+
+Restart now serializes leave/create, retains the prior room or confirmed ended room until a fresh creation succeeds, and reports a failed creation visibly. Repeated taps cannot start two new tables during a request. No server, account, payment, settlement, odds, or audio changes. The new check `python deploy/check-room-restart-failure.py` uses only disposable loopback data: completed and active-forfeit cases at both widths, injected pre-write 503, visible retry, exactly one replacement, practice action and reload.
+
+Sequential gates passed: 325 root + 22 mock-only Peer Pay, 175 release, five SaaS, casino build, browser audio signal diagnostic, new four-case test, existing delayed-guest/duplicate-tap and restart checks, all ten original table rooms desktop/touch, Solitaire and 51 nested checks, isolated five-settlement/tamper-refusal demo. No production games or transactions ran. Physical speaker output, the absent separate HRM floor cut and an ambiguous commit-but-response-lost create are not verified.
+
+## Dec 24 — mid-width lobby navigation
+
+After the radio link reached main, the lobby's one-row navigation extended Sign in to x=1180.4 at a 1101 px viewport in local Chromium. A read-only replay of the live HTML and CSS placed the right edge at x=1178.2. The page switched to its compact layout at 1100 px, so the narrow desktop overflow did not appear in the phone checks. The lobby navigation now wraps links within its flex space. The controls and room order use the same markup and actions.
+
+The browser diagnostic now targets the current accessible radio name, Mandingo Wave Radio. The assertions for first tap, browser signal, saved mute and reload are unchanged. The layout regression additionally checks 1180 and 1280 px and tests that the radio link can be tapped alongside the sound, host and sign-in controls. Production checks are read-only. Local signal checks do not establish speaker playback.
+
+## 2026-12-25 — recover a committed practice table after a lost response
+
+Reproduced locally against main `0180410b` in a disposable loopback demo. The browser's first solo `POST /casino/rooms` was committed by the actual server (201), but its response was deliberately dropped. Pressing the same button again created a second table rather than recovering the first (two owned rooms instead of one). This is the ambiguous-response case left open in the December 24 restart audit; it is distinct from a pre-write 503.
+
+The shared table client now retains the exact create envelope for the current account, game, mode and restart target across missing responses, 5xx and rate-limit replies. A successful create clears the page's pending create requests; definitive client errors discard the failed envelope, and a changed account clears the in-memory state. The existing server-side create idempotency returns the same room on retry. Deliberately restarting again uses a new request. No server, authentication, payment, game rules, settlement, odds, or audio changes.
+
+`python deploy/check-room-create-retry.py` reproduces the original failure and checks the repair at 390px touch and 1100px desktop: initial solo, initial friend invite, active restart and completed restart. It commits the real local create, aborts the browser response, checks owned room counts and exact request replay, confirms new intent receives a new key, and reloads the recovered seat. Existing pre-write-failure and simultaneous-tap checks remain applicable. This is same-page recovery only; abandoning the page, changing accounts, or losing the guest-session creation response is not covered. No production play or player data was changed.
+
+Release validation: the five sequential required gates passed on the initial repair and again after rebasing onto concurrent transit-link main `53473935`: 418 root tests plus 22 mock-only Peer Pay checks, 210 release tests, five SaaS tests, casino build, and browser audio diagnostics (first tap, mute persistence, recorded-clip verification, four cabinet selections, verified-result refusal/replay protection, all 16 Studio pads, menu, TV and 3D exit). All eight new lost-response cases passed on both builds. The original restart failure (four cases), stale poll, delayed guest probe, repeated-tap, and Solitaire mobile/desktop checks also passed on the repair. Browser signal was measured; physical speaker playback was not verified. The prior public build manifest matched all 93 served digests (rechecked changed stamped files after both subsequent releases).
+
+Additional loopback desktop/touch smoke (1100px and 390px): both intro controls opened the actual 10-second checked-in media, preserved mute, paused on skip, and restored lobby focus; the floor Enter control reached the hallway. All ten original table rooms returned their recorded greeting asset on first gesture, registered a browser mixer signal, created an isolated solo room, rendered the game area without horizontal page overflow, and exposed controls when applicable. The separate HRM floor cut remains unavailable in source; the checked-in fallback decoded successfully.

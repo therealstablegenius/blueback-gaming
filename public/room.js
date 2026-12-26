@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id),query=new URLSearchParams(location.searc
  dominoes:['COPPER DOMINO CLUB','Double-six draw dominoes. Match either open end.','domino-art'],
  ...(window.ParlorRoom?.desc||{})
 };
-let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false,seating=false;const seenLive=new Set(),cheered=new Set();
+let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false,seating=false;const seenLive=new Set(),cheered=new Set(),pendingCreates=new Map();
 const OPP=()=>room&&room.solo?'Ezmerelda (AI)':'Opponent';
 function message(text,error=false){$('game-status').textContent=text;$('game-status').classList.toggle('error',error)}
 function solitaireModes(){
@@ -64,9 +64,43 @@ function showRules(box=$('rules-content')){box.replaceChildren();const texts={
  const lesson=window.ParlorRoom?.lessons[game];if(lesson){const d=document.createElement('div');d.className='oracle-lesson';d.append(BB.text('span','THE ORACLE’S LESSON','eyebrow'),BB.text('p',lesson));box.prepend(d)}
  if(game==='craps'&&crapsRules.length){const t=document.createElement('table');t.className='payout-table';const head=document.createElement('tr');head.append(BB.text('th','Bet'),BB.text('th','Profit odds'));t.append(head);for(const x of crapsRules){const tr=document.createElement('tr');tr.append(BB.text('td',x.label),BB.text('td',x.odds));t.append(tr)}box.append(t)}
 }
+// Local presentation only. Inspect the publicly projected board; never
+// infer hidden tiles, alter selections, rules, scores or send an action.
+const dominoView={roomId:null,detail:false,scroll:0,anchor:'left'};
+function captureDominoScroll(chain){
+ const max=chain.scrollWidth-chain.clientWidth;
+ dominoView.scroll=chain.scrollLeft;
+ if(max>2)dominoView.anchor=chain.scrollLeft<2?'left':max-chain.scrollLeft<2?'right':null;
+}
+function rememberDominoView(area){
+ if(game!=='dominoes')return null;
+ if(dominoView.roomId!==room.id){Object.assign(dominoView,{roomId:room.id,detail:false,scroll:0,anchor:'left'});return null;}
+ const previous=area.querySelector('.domino-chain');
+ if(previous&&dominoView.detail)captureDominoScroll(previous);
+ return game==='dominoes'&&area.contains(document.activeElement)?document.activeElement.dataset.tableView:null;
+}
+function dominoInspector(chain,board){
+ const panel=document.createElement('div');panel.className='domino-inspector';
+ const summary=BB.text('p',board.length?'Left end '+board[0][0]+' · '+board.length+' placed · Right end '+board.at(-1)[1]:'Empty chain · both ends open','domino-inspector-summary');
+ const controls=document.createElement('div');controls.className='domino-view-controls';controls.setAttribute('role','group');controls.setAttribute('aria-label','Table view controls');
+ const control=(label,key,fn)=>{const b=document.createElement('button');b.type='button';b.className='outline-button';b.textContent=label;b.dataset.tableView=key;b.addEventListener('click',fn);controls.append(b);return b;};
+ const overview=control('Overview','overview',()=>setView(false));
+ const detail=control('Inspect chain','inspect',()=>setView(true));
+ const left=control('Left end','left',()=>{dominoView.anchor='left';chain.scrollLeft=0;});
+ const right=control('Right end','right',()=>{dominoView.anchor='right';chain.scrollLeft=chain.scrollWidth;});
+ summary.id='domino-chain-summary';chain.setAttribute('aria-describedby',summary.id);chain.setAttribute('role','region');chain.setAttribute('aria-label','Public domino chain, left to right');chain.dataset.tableView='chain';
+ function setView(on){
+  if(dominoView.detail&&!on)captureDominoScroll(chain);
+  dominoView.detail=on;chain.classList.toggle('domino-inspect',on);
+  overview.setAttribute('aria-pressed',String(!on));detail.setAttribute('aria-pressed',String(on));
+  left.hidden=right.hidden=!on;chain.tabIndex=on?0:-1;
+  if(on)chain.scrollLeft=dominoView.anchor==='right'?chain.scrollWidth:dominoView.anchor==='left'?0:dominoView.scroll;
+ }
+ panel.append(summary,controls);return {panel,setView};
+}
 function render(){if(!room)return;title(room.game);window.stageFrame?.({game,room,selection});$('room-setup').hidden=true;$('room-play').hidden=false;$('table-name').textContent=BB.names[room.game]+' · Table '+room.id.slice(0,8);$('table-status').textContent=room.status==='waiting'?'WAITING FOR SECOND PLAYER':room.status==='active'?(room.solo?'YOU VS THE SYSTEM':'TWO PLAYERS CONNECTED'):room.status.toUpperCase();$('invite').hidden=!!room.solo;flowState();
  const seats=$('seats');seats.replaceChildren();for(let i=0;i<2;i++){const e=document.createElement('div');e.className='seat'+(room.state?.turn===i||i===room.seat?' active':'');const av=BB.text('span',room.players[i]?.slice(0,1).toUpperCase()||'–','avatar'),txt=document.createElement('div');txt.append(BB.text('b',room.players[i]||'Open seat'),BB.text('small',i===room.seat?'You':room.solo?'AI dealer · same rules, own cards only':room.players[i]?(OPP()+''):'Share invite'));e.append(av,txt);seats.append(e)}
- const area=$('game-area'),ctrl=$('game-controls');const holdFocus=game==='video-poker'&&area.contains(document.activeElement)?document.activeElement.dataset.vpCard:null;area.replaceChildren();ctrl.replaceChildren();showRules();const s=room.state,p=room.seat;
+ const area=$('game-area'),ctrl=$('game-controls');const tableFocus=rememberDominoView(area);const holdFocus=game==='video-poker'&&area.contains(document.activeElement)?document.activeElement.dataset.vpCard:null;area.replaceChildren();ctrl.replaceChildren();showRules();const s=room.state,p=room.seat;
  if(!s){area.append(BB.text('div','Waiting for your second player…','waiting'));message('Share the invite link or ask another logged-in player to join this table.');return}
  const turn=s.turn===undefined||s.turn===p,active=room.status==='active'&&!s.finished,play=(a)=>send(a),add=(label,a,disabled=false,cls)=>ctrl.append(button(label,()=>play(a),!active||disabled,cls));
  message(s.finished?(s.winner===null?'Draw.':s.winner===p?'You won this practice table.':(OPP()+' won.'))+' '+(s.message||''):s.message||'');if(s.finished)$('table-status').textContent='SESSION COMPLETE';
@@ -137,7 +171,7 @@ function render(){if(!room)return;title(room.game);window.stageFrame?.({game,roo
  else if(game==='tunk'||game==='pitty-pat'){const deck=document.createElement('div');deck.className='deck-area';deck.append(group('Stock · '+s.stockCount,[card(null)]),group('Upcard',[card(s.upcard)]));area.append(deck,group((OPP()+' · ')+s.opponentCount+' cards',[cards(Array(s.opponentCount).fill(null))]),group('Your hand',[cards(s.hand,(i)=>toggle(i,game==='tunk'&&s.phase==='discard'))]));
  if(game==='tunk'){const melds=document.createElement('div');melds.className='tunk-melds';s.melds.forEach((m,i)=>{const g=group('Meld '+(i+1),[cards(m.cards),button('Lay selected card',()=>play({type:'layoff',meld:i,index:selected()}),!active||!turn||s.phase!=='discard'||selection.length!==1)]);g.classList.add('meld');melds.append(g)});area.append(melds);add('Draw stock',{type:'draw',source:'stock'},!turn||s.phase!=='draw');add('Take upcard',{type:'draw',source:'discard'},!turn||s.phase!=='draw');add('Drop',{type:'drop'},!turn||s.phase!=='draw');add('Meld selected',{type:'meld',cards:selection.map(i=>s.hand[i])},!turn||s.phase!=='discard'||selection.length<3);add('Discard',{type:'discard',index:selected()},!turn||s.phase!=='discard'||selection.length!==1,'gold-button')}
  else{add('Match selected rank',{type:'pair',index:selected()},!turn||s.phase==='finish-pair'||selection.length!==1,'gold-button');add('Discard second card',{type:'discard',index:selected()},!turn||s.phase!=='finish-pair'||selection.length!==1);add('Turn stock card',{type:'turn'},!turn||s.phase!=='draw')}}
- else if(game==='dominoes'){const chain=document.createElement('div');chain.className='domino-chain';const tile=(t,fn,sel=false)=>{const b=document.createElement('button');b.type='button';b.className='domino'+(sel?' selected':'');b.setAttribute('aria-label','Domino '+t[0]+' and '+t[1]);for(const n of t){const half=document.createElement('span');half.className='domino-half';half.setAttribute('aria-hidden','true');for(const position of [[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n]){const pip=document.createElement('span');pip.className='domino-pip';pip.style.gridArea=(Math.floor(position/3)+1)+' / '+(position%3+1);half.append(pip)}b.append(half)}b.disabled=!fn;if(fn){b.setAttribute('aria-pressed',String(sel));b.onclick=()=>{const focused=document.activeElement===b;const index=[...b.parentElement.children].indexOf(b);fn();if(focused)$('game-area').querySelectorAll('.cards .domino')[index]?.focus({preventScroll:true})}}return b};s.board.forEach(t=>chain.append(tile(t)));if(!s.board.length)chain.append(BB.text('span','Open table — place any tile.','muted'));area.append(score([['Stock',s.stockCount],[(OPP()+' tiles'),s.opponentCount]]),chain);const hand=document.createElement('div');hand.className='cards';s.hand.forEach((t,i)=>hand.append(tile(t,()=>toggle(i),selection.includes(i))));area.append(group('Your tiles',[hand]));const fits=(t,end)=>!s.board.length||t.includes(end==='left'?s.board[0][0]:s.board.at(-1)[1]);
+ else if(game==='dominoes'){const chain=document.createElement('div');chain.className='domino-chain';const tile=(t,fn,sel=false)=>{const b=document.createElement('button');b.type='button';b.className='domino'+(sel?' selected':'');b.setAttribute('aria-label','Domino '+t[0]+' and '+t[1]);for(const n of t){const half=document.createElement('span');half.className='domino-half';half.setAttribute('aria-hidden','true');for(const position of [[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][n]){const pip=document.createElement('span');pip.className='domino-pip';pip.style.gridArea=(Math.floor(position/3)+1)+' / '+(position%3+1);half.append(pip)}b.append(half)}b.disabled=!fn;if(fn){b.setAttribute('aria-pressed',String(sel));b.onclick=()=>{const focused=document.activeElement===b;const index=[...b.parentElement.children].indexOf(b);fn();if(focused)$('game-area').querySelectorAll('.cards .domino')[index]?.focus({preventScroll:true})}}return b};s.board.forEach(t=>chain.append(tile(t)));if(!s.board.length)chain.append(BB.text('span','Open table — place any tile.','muted'));const inspect=dominoInspector(chain,s.board);area.append(score([['Stock',s.stockCount],[(OPP()+' tiles'),s.opponentCount]]),inspect.panel,chain);inspect.setView(dominoView.detail);const hand=document.createElement('div');hand.className='cards';s.hand.forEach((t,i)=>hand.append(tile(t,()=>toggle(i),selection.includes(i))));area.append(group('Your tiles',[hand]));const fits=(t,end)=>!s.board.length||t.includes(end==='left'?s.board[0][0]:s.board.at(-1)[1]);
  const canPlay=s.hand.some(t=>fits(t,'left')||fits(t,'right'));
  for(const end of ['left','right'])add('Play '+end,{type:'play',end,index:selected()},!turn||selection.length!==1||!fits(s.hand[selected()],end),'gold-button');
  add('Draw tile',{type:'draw'},!turn||canPlay||!s.stockCount);add('Pass',{type:'pass'},!turn||canPlay||!!s.stockCount)}
@@ -152,6 +186,7 @@ function render(){if(!room)return;title(room.game);window.stageFrame?.({game,roo
  }
  if(sending)$('game-controls').querySelectorAll('button').forEach(b=>b.disabled=true);
  cheer(s,p);veil();
+ if(tableFocus&&!paused)Array.from(area.querySelectorAll('[data-table-view]')).find(e=>e.dataset.tableView===tableFocus&&!e.hidden)?.focus({preventScroll:true});
  if(holdFocus)Array.from(area.querySelectorAll('[data-vp-card]:not(:disabled)')).find(b=>b.dataset.vpCard===holdFocus)?.focus({preventScroll:true});
 }
 // Pause / Restart / Stop for every table game. Slots duel does not need them.
@@ -163,13 +198,15 @@ function veil(){const area=$('game-area');area.querySelector('.pause-veil')?.rem
  const v=document.createElement('div');v.className='pause-veil';v.append(BB.text('b','PAUSED'),BB.text('p',room?.solo?'The table is on hold. The system only moves after you do.':'Your seat is on hold. Nothing is sent from your side until you resume.'));v.append(button('Resume',()=>setPaused(false),false,'gold-button'));area.append(v)}
 function setPaused(on){if(on&&!(room?.status==='active'&&!room.state?.finished))return;paused=on;selection=[];source=null;render();message(on?'Game paused.':'Welcome back. Your move when ready.')}
 function cheer(s,p){if(!room||!s)return;if(!s.finished){seenLive.add(room.id);return}if(s.winner===p&&seenLive.has(room.id)&&!cheered.has(room.id)){cheered.add(room.id);window.EzCheckin?.win()}}
-async function quit(){if(room?.status==='active'&&!room.state?.finished)await BB.api('/rooms/'+room.id+'/leave','POST',{})}
+async function quit(){if(room?.status==='active'&&!room.state?.finished)return BB.api('/rooms/'+room.id+'/leave','POST',{})}
 $('pause-game').onclick=()=>setPaused(!paused);
-$('restart-game').onclick=async()=>{if(!room||sending||pending)return;const solo=!!room.solo,g=room.game;if(room.status==='active'&&!room.state?.finished&&!confirm('Restart this game? The current game counts as a forfeit and a fresh table opens.'))return;
- try{await quit();paused=false;game=g;room=null;roomId=null;pending=null;selection=[];source=null;await openTable(solo);message(solo?'Fresh table. New shuffle, same rules.':'Fresh table opened. Copy the invite link for your second player.')}catch(e){message(e.message,true)}};
-$('stop-game').onclick=async()=>{if(!room)return;if(room.status==='active'&&!room.state?.finished&&!confirm('Stop this game? It counts as a forfeit and you return to the table menu.'))return;
+$('restart-game').onclick=async()=>{if(!room||sending||pending||seating)return;const solo=!!room.solo;if(room.status==='active'&&!room.state?.finished&&!confirm('Restart this game? The current game counts as a forfeit and a fresh table opens.'))return;
+ // Keep the old table (or the confirmed leave result) until creation succeeds.
+ // A rejected create must not mark the table fresh or discard the retry target.
+ await withSeat(async()=>{const ended=await quit();if(ended){room=ended;paused=false;render()}await createRoom(solo,true);message(solo?'Fresh table. New shuffle, same rules.':'Fresh table opened. Copy the invite link for your second player.')},e=>message(e.message,true))};
+$('stop-game').onclick=async()=>{if(!room||seating)return;if(room.status==='active'&&!room.state?.finished&&!confirm('Stop this game? It counts as a forfeit and you return to the table menu.'))return;
  try{await quit();location.assign('/room?game='+encodeURIComponent(room.game))}catch(e){message(e.message,true)}};
-async function send(action){if(paused||sending||!room||pending)return;pending={key:BB.key(),version:room.version,action};await retry()}
+async function send(action){if(paused||sending||seating||!room||pending)return;pending={key:BB.key(),version:room.version,action};await retry()}
 async function retry(){if(!pending||sending)return;sending=true;$('retry-action').hidden=true;render();try{room=await BB.api('/rooms/'+room.id+'/action','POST',pending);pending=null;selection=[];source=null;render()}catch(e){if(e.status&&e.status<500&&e.status!==429){pending=null;sending=false;await pollRoom();message(e.message,true)}else{message('Connection interrupted. Retry the same action.',true);$('retry-action').hidden=false}}finally{sending=false;const m=$('game-status').textContent,err=$('game-status').classList.contains('error');render();message(m,err)}}
 $('retry-action').onclick=retry;window.bluebackCabinetBusy=()=>sending||!!pending||room?.status==='active';
 // Opponent-only room updates must not silently discard an in-progress video poker hold.
@@ -183,7 +220,7 @@ async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return
  try{const r=await BB.api('/rooms/'+requestedId);if(stillCurrent()&&r.id===requestedId&&!sending&&!pending&&(!room||room.version<r.version)){const keepSource=game==='solitaire'&&room?.id===r.id&&r.status==='active'&&JSON.stringify(room?.state?.board)===JSON.stringify(r.state?.board);const keepHold=keepVideoPokerHold(room,r);room=r;if(!keepHold)selection=[];if(!keepSource)source=null;if(game==='craps'||r.game==='craps'){if(!crapsRules.length)crapsRules=(await BB.api('/craps-rules')).bets}render()}}catch(e){if(!stillCurrent())return;if(!room&&e.status===403){$('room-play').hidden=true;$('room-setup').hidden=false;$('join-table').hidden=false;$('setup-message').textContent='Join the second seat at this table.'}else if(e.status!==401){$('setup-message').textContent=e.message}}finally{refreshing=false}}
 async function loadTables(){if(!user||roomId)return;const box=$('available-tables');try{const d=await BB.api('/rooms');box.replaceChildren();for(const r of d.rooms.filter(r=>!game||r.game===game)){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.players.filter(Boolean).join(' · ')+' · '+r.status));const a=BB.text('a',r.mine?'Open →':'Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!box.children.length)box.append(BB.text('p','No tables yet. Create one and invite another player.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
 let autoSolo=query.get('play')==='solo'&&!!game&&!roomId,booted=false;
-const auth=BB.auth(async u=>{user=u;if(game&&descriptions[game])showRules($('setup-rules-content'));$('setup-rules').hidden=!game||!!roomId;
+const auth=BB.auth(async u=>{if(user?.id!==u?.id)pendingCreates.clear();user=u;if(game&&descriptions[game])showRules($('setup-rules-content'));$('setup-rules').hidden=!game||!!roomId;
  solitaireModes();
  if(!u){if(document.body.classList.contains('focused'))$('focus').click();room=null;pending=null;selection=[];$('game-area').replaceChildren();window.stageFrame?.({game});$('room-play').hidden=true;$('room-setup').hidden=false;
   $('solo-table').hidden=$('create-table').hidden=!game||!!roomId;$('join-table').hidden=!roomId;$('setup-message').textContent=roomId?'Take the second seat — no account needed.':game==='solitaire'?'Choose how to play — no account needed.':game?'Play instantly — no account needed. One tap and Ezmerelda deals.':'Choose a game from the casino floor.';loadOpen();if(autoSolo&&!booted){booted=true;openTable(true)}return}
@@ -195,11 +232,25 @@ async function loadOpen(){if(roomId)return;const box=$('available-tables');try{c
 /** No sign-in wall: a guest seat is made on the first click that needs one. */
 async function ensureUser(){if(user)return user;$('setup-message').textContent='Seating you as a guest…';return await auth.guest()}
 // The first seating intent owns the guest and table requests until they finish.
-async function withSeat(work){if(seating)return;seating=true;const controls=['solo-table','create-table','join-table'].map($);
- controls.forEach(b=>b.disabled=true);$('room-setup').setAttribute('aria-busy','true');
- try{await work()}catch(e){$('setup-message').textContent=e.message}
- finally{seating=false;controls.forEach(b=>b.disabled=false);$('room-setup').removeAttribute('aria-busy')}}
-async function openTable(solo){return withSeat(async()=>{await ensureUser();const r=await BB.api('/rooms','POST',{game,key:BB.key(),solo});room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()})}
+async function withSeat(work,onError=e=>{$('setup-message').textContent=e.message}){if(seating)return;seating=true;const controls=['solo-table','create-table','join-table','restart-game','stop-game','pause-game'].map($);
+ const busy=$('room-play').hidden?$('room-setup'):$('room-play');
+ controls.forEach(b=>b.disabled=true);busy.setAttribute('aria-busy','true');
+ try{await work()}catch(e){onError(e)}
+ finally{seating=false;controls.forEach(b=>b.disabled=false);busy.removeAttribute('aria-busy')}}
+async function createRoom(solo,restarting=false){
+ const u=await ensureUser(),scope=JSON.stringify([u.id,game,solo,restarting?roomId:null]);
+ // The server already deduplicates by account and request key. Keep the
+ // exact create envelope until a definite response, including after a timeout
+ // or lost response to a committed create. Never reuse it for another intent.
+ let request=pendingCreates.get(scope);
+ if(!request){request={game,key:BB.key(),solo};pendingCreates.set(scope,request)}
+ let r;
+ try{r=await BB.api('/rooms','POST',request)}
+ catch(e){if(e.status&&e.status<500&&e.status!==429)pendingCreates.delete(scope);throw e}
+ pendingCreates.clear();
+ if(restarting){paused=false;pending=null;selection=[];source=null}room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()
+}
+async function openTable(solo){return withSeat(()=>createRoom(solo))}
 $('create-table').onclick=()=>openTable(false);$('solo-table').onclick=()=>openTable(true);
 $('join-table').onclick=()=>withSeat(async()=>{await ensureUser();const r=await BB.api('/rooms/'+roomId+'/join','POST',{});room=r;if(r.game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()});
 $('invite').onclick=async()=>{const url=location.origin+'/room?id='+room.id;try{await navigator.clipboard.writeText(url);message('Invite link copied. Share it with another Blueback player.')}catch{message('Invite: '+url)}};

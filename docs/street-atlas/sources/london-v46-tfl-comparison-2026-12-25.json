@@ -1,0 +1,453 @@
+{
+  "source": "https://gis-tfl.opendata.arcgis.com/datasets/TfL::transport-for-london-road-network-tlrn-1/explore",
+  "layer": "https://services1.arcgis.com/YswvgzOodUvqkoCN/arcgis/rest/services/Transport_for_London_Road_Network__TLRN_/FeatureServer/19",
+  "datasetId": "6a758705f48c4b6c95af28c5a828109e",
+  "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "Transport for London",
+  "layerLastEdit": "2026-12-23T17:11:17.667000+00:00",
+  "retrieved": "2026-12-25",
+  "boundsWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "featuresRetrieved": 845,
+  "method": "At each quarter, midpoint and three-quarter point on each retained OSM leg, measure horizontal distance to the nearest TfL segment with the same name. A 12 m comparison radius allows ordinary carriageway and generalization differences. The red-route dataset has partial coverage. Bridge decks, lanes, access and alignment outside the sampled surface legs remain outside this comparison.",
+  "counts": {
+    "BYWARD STREET": {
+      "checkpoints": 15,
+      "sameNameWithin12M": 15,
+      "medianM": 0.916,
+      "maxM": 2.05,
+      "matchedOsmWayCounts": {
+        "407832815": 15
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3245961,
+          "toid": "5000005308738360"
+        },
+        {
+          "objectId": 3246071,
+          "toid": "5000005308743198"
+        },
+        {
+          "objectId": 3246886,
+          "toid": "5000005308815718"
+        },
+        {
+          "objectId": 3250061,
+          "toid": "5000005308824697"
+        },
+        {
+          "objectId": 3254964,
+          "toid": "5000005257293569"
+        },
+        {
+          "objectId": 3259178,
+          "toid": "5000005308738362"
+        },
+        {
+          "objectId": 3262617,
+          "toid": "5000005333749492"
+        }
+      ]
+    },
+    "DUKE STREET HILL": {
+      "checkpoints": 18,
+      "sameNameWithin12M": 18,
+      "medianM": 1.586,
+      "maxM": 4.503,
+      "matchedOsmWayCounts": {
+        "32621229": 6,
+        "317711941": 6,
+        "317711946": 6
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3255460,
+          "toid": "4000000030419192"
+        },
+        {
+          "objectId": 3256373,
+          "toid": "4000000030147439"
+        }
+      ]
+    },
+    "GREAT DOVER STREET": {
+      "checkpoints": 12,
+      "sameNameWithin12M": 12,
+      "medianM": 0.517,
+      "maxM": 2.718,
+      "matchedOsmWayCounts": {
+        "51434496": 12
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3245011,
+          "toid": "4000000031199627"
+        },
+        {
+          "objectId": 3252304,
+          "toid": "4000000030238424"
+        }
+      ]
+    },
+    "JAMAICA ROAD": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 1.439,
+      "maxM": 3.07,
+      "matchedOsmWayCounts": {
+        "745504012": 3
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3259652,
+          "toid": "5000005273649046"
+        },
+        {
+          "objectId": 3259653,
+          "toid": "5000005273649047"
+        }
+      ]
+    },
+    "LAMBETH PALACE ROAD": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 1.589,
+      "maxM": 1.644,
+      "matchedOsmWayCounts": {
+        "165069424": 3
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3256776,
+          "toid": "5000005240447044"
+        }
+      ]
+    },
+    "MARSHALSEA ROAD": {
+      "checkpoints": 45,
+      "sameNameWithin12M": 0,
+      "medianM": 147.596,
+      "maxM": 221.668,
+      "matchedOsmWayCounts": {},
+      "tflFeatures": []
+    },
+    "MINORIES": {
+      "checkpoints": 6,
+      "sameNameWithin12M": 0,
+      "medianM": 34.964,
+      "maxM": 37.59,
+      "matchedOsmWayCounts": {},
+      "tflFeatures": []
+    },
+    "STAMFORD STREET": {
+      "checkpoints": 21,
+      "sameNameWithin12M": 21,
+      "medianM": 0.834,
+      "maxM": 1.79,
+      "matchedOsmWayCounts": {
+        "157380566": 21
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3252309,
+          "toid": "4000000030239260"
+        },
+        {
+          "objectId": 3261858,
+          "toid": "4000000030239252"
+        }
+      ]
+    },
+    "UPPER THAMES STREET": {
+      "checkpoints": 24,
+      "sameNameWithin12M": 24,
+      "medianM": 0.55,
+      "maxM": 1.311,
+      "matchedOsmWayCounts": {
+        "140267841": 15,
+        "195555969": 3,
+        "847806508": 3,
+        "1525862300": 3
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3243651,
+          "toid": "5000005180359014"
+        },
+        {
+          "objectId": 3243652,
+          "toid": "5000005180359018"
+        },
+        {
+          "objectId": 3245792,
+          "toid": "5000005308826547"
+        },
+        {
+          "objectId": 3250945,
+          "toid": "5000005308739470"
+        },
+        {
+          "objectId": 3254520,
+          "toid": "5000005180359020"
+        },
+        {
+          "objectId": 3257620,
+          "toid": "5000005180359024"
+        }
+      ]
+    },
+    "VICTORIA EMBANKMENT": {
+      "checkpoints": 234,
+      "sameNameWithin12M": 227,
+      "medianM": 1.405,
+      "maxM": 42.54,
+      "matchedOsmWayCounts": {
+        "45114498": 33,
+        "140340148": 3,
+        "140340149": 6,
+        "183238431": 3,
+        "320040501": 39,
+        "416690552": 15,
+        "419359922": 24,
+        "424889275": 24,
+        "777563012": 42,
+        "861186844": 14,
+        "963074246": 6,
+        "963074247": 3,
+        "1082811336": 3,
+        "1200990578": 3,
+        "1571289798": 9
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3243646,
+          "toid": "5000005174494827"
+        },
+        {
+          "objectId": 3243647,
+          "toid": "5000005174494838"
+        },
+        {
+          "objectId": 3244827,
+          "toid": "4000000030475416"
+        },
+        {
+          "objectId": 3245789,
+          "toid": "5000005308826406"
+        },
+        {
+          "objectId": 3245876,
+          "toid": "5000005308736894"
+        },
+        {
+          "objectId": 3246161,
+          "toid": "5000005308744491"
+        },
+        {
+          "objectId": 3246373,
+          "toid": "5000005308749957"
+        },
+        {
+          "objectId": 3246374,
+          "toid": "5000005308749959"
+        },
+        {
+          "objectId": 3246710,
+          "toid": "5000005309419352"
+        },
+        {
+          "objectId": 3246868,
+          "toid": "5000005308815193"
+        },
+        {
+          "objectId": 3246881,
+          "toid": "5000005308815557"
+        },
+        {
+          "objectId": 3247808,
+          "toid": "5000005174494833"
+        },
+        {
+          "objectId": 3247809,
+          "toid": "5000005174494836"
+        },
+        {
+          "objectId": 3247810,
+          "toid": "5000005174494840"
+        },
+        {
+          "objectId": 3247811,
+          "toid": "5000005174969467"
+        },
+        {
+          "objectId": 3248052,
+          "toid": "4000000030418761"
+        },
+        {
+          "objectId": 3248068,
+          "toid": "5000005174969468"
+        },
+        {
+          "objectId": 3251088,
+          "toid": "4000000030147016"
+        },
+        {
+          "objectId": 3251208,
+          "toid": "5000005174494839"
+        },
+        {
+          "objectId": 3251635,
+          "toid": "5000005174969471"
+        },
+        {
+          "objectId": 3254153,
+          "toid": "5000005308748406"
+        },
+        {
+          "objectId": 3254158,
+          "toid": "5000005308750581"
+        },
+        {
+          "objectId": 3254169,
+          "toid": "5000005308758236"
+        },
+        {
+          "objectId": 3254358,
+          "toid": "5000005308826814"
+        },
+        {
+          "objectId": 3254517,
+          "toid": "5000005174494830"
+        },
+        {
+          "objectId": 3255799,
+          "toid": "5000005174494837"
+        },
+        {
+          "objectId": 3255892,
+          "toid": "5000005181133236"
+        },
+        {
+          "objectId": 3256090,
+          "toid": "4000000030099850"
+        },
+        {
+          "objectId": 3256421,
+          "toid": "5000005308826811"
+        },
+        {
+          "objectId": 3256697,
+          "toid": "5000005309362436"
+        },
+        {
+          "objectId": 3257615,
+          "toid": "5000005176883701"
+        },
+        {
+          "objectId": 3257698,
+          "toid": "5000005181133243"
+        },
+        {
+          "objectId": 3257991,
+          "toid": "5000005222696375"
+        },
+        {
+          "objectId": 3258993,
+          "toid": "4000000030344374"
+        },
+        {
+          "objectId": 3259189,
+          "toid": "5000005308740072"
+        },
+        {
+          "objectId": 3259462,
+          "toid": "5000005308756171"
+        },
+        {
+          "objectId": 3260521,
+          "toid": "5000005339408425"
+        },
+        {
+          "objectId": 3260742,
+          "toid": "5000005308745859"
+        },
+        {
+          "objectId": 3261111,
+          "toid": "5000005344989249"
+        },
+        {
+          "objectId": 3261144,
+          "toid": "5000005174494831"
+        },
+        {
+          "objectId": 3261147,
+          "toid": "5000005176883702"
+        },
+        {
+          "objectId": 3261922,
+          "toid": "5000005309419350"
+        },
+        {
+          "objectId": 3262860,
+          "toid": "5000005308749565"
+        },
+        {
+          "objectId": 3263035,
+          "toid": "4000000030860653"
+        }
+      ]
+    },
+    "WATERLOO ROAD": {
+      "checkpoints": 99,
+      "sameNameWithin12M": 20,
+      "medianM": 213.109,
+      "maxM": 515.032,
+      "matchedOsmWayCounts": {
+        "107677719": 3,
+        "670353289": 6,
+        "725226529": 2,
+        "725226540": 9
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3244185,
+          "toid": "4000000030343109"
+        },
+        {
+          "objectId": 3253658,
+          "toid": "4000000031215141"
+        },
+        {
+          "objectId": 3256132,
+          "toid": "5000005308746406"
+        }
+      ]
+    },
+    "YORK ROAD": {
+      "checkpoints": 15,
+      "sameNameWithin12M": 15,
+      "medianM": 4.876,
+      "maxM": 5.125,
+      "matchedOsmWayCounts": {
+        "507934068": 15
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3256369,
+          "toid": "4000000030147142"
+        }
+      ]
+    }
+  },
+  "identityReview": {
+    "newIdentities": 0,
+    "held": {
+      "Victoria Embankment Slip Road (N)": "Three TfL features fall inside the offline rectangle. They are access slip-road links to an existing corridor. No distinct playable street is counted."
+    }
+  }
+}

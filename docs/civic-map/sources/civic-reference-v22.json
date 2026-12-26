@@ -1,0 +1,51 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "references": [
+    {
+      "name": "MARC household hazardous waste",
+      "group": "City / regional",
+      "publisher": "Mid-America Regional Council",
+      "url": "https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste",
+      "response": 200,
+      "termsUrl": "https://marc.org/privacy-policy-and-terms-use",
+      "terms": "Static publisher link. Collection locations, eligibility and dates remain on the publisher site.",
+      "datasetId": null,
+      "coverage": "Cass, Clay, Jackson, Platte and Ray counties in Missouri",
+      "sourceDate": "Checked 2026-12-25; no edition date displayed"
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "vineyard-park",
+      "name": "Vineyard Park · approximate nearby map stop",
+      "lat": 39.049665,
+      "lon": -94.529053,
+      "source": "https://kcparks.org/places/vineyard-park/",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/50/57",
+      "coverage": "Kansas City, Missouri, Council District 3",
+      "publisherTerms": "https://kcparks.org/legal-disclaimer/",
+      "officialLocation": "E. 40th Terrace and Vineyard Drive",
+      "sourceRoads": [
+        "E 40th Ter",
+        "Vineyard Dr"
+      ],
+      "tileVertex": [
+        4947,
+        1665
+      ],
+      "roadSource": "US Census TIGERweb via the existing road-only KC3D tile",
+      "sourceTerms": "https://www.census.gov/about/policies/quality/copyright.html",
+      "historicalFootprint": {
+        "dataset": "6mtg-8522",
+        "reference": "https://data.kcmo.org/d/6mtg-8522",
+        "objectId": "217",
+        "rowsUpdated": "2016-05-26",
+        "retrieved": "2026-12-25",
+        "nearestEdgeM": 8.52,
+        "use": "Spatial cross-check only. The historical layer has no license metadata; its geometry stays with the publisher."
+      },
+      "currentCouncilDistrictDataset": "5qar-bf4m",
+      "limitations": "Approximate public map stop. Entrance and route traversal remain unverified."
+    }
+  ]
+}

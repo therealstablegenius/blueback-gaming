@@ -547,3 +547,6 @@ body:has(#pause-modal:not(.hidden)) #voice-caption { visibility: hidden; } /* th
 .kc-today ul { padding-left: 20px; margin: 6px 0; }
 .kc-today li + li { margin-top: 5px; }
 .kc-today a { overflow-wrap: anywhere; }
+
+/* Gameplay dialogs own their touch/keyboard surface. Leave radio playback and preferences unchanged. */
+body:has([data-radio-priority]:not(.hidden):not([hidden])) .sx8 { visibility: hidden; pointer-events: none; }

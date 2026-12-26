@@ -1,0 +1,47 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "ff5d62153d535ad57cc99802b25d67c6933913dd",
+  "references": [
+    {
+      "name": "MARC food access",
+      "group": "City / regional",
+      "publisher": "Mid-America Regional Council",
+      "description": "Regional food assistance and meal program information; check eligibility with the publisher",
+      "coverage": "Kansas City region; individual programs vary",
+      "url": "https://marc.org/aging-health/food-access",
+      "datasetId": null,
+      "terms": "Public reference link. Publisher terms apply to further use.",
+      "checked": "2026-12-24",
+      "response": 200
+    },
+    {
+      "name": "Missouri community mental health centers",
+      "group": "Missouri",
+      "publisher": "Missouri Department of Mental Health",
+      "description": "State directory of community mental health providers by county",
+      "coverage": "Missouri",
+      "url": "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers",
+      "datasetId": null,
+      "terms": "Public reference link. Publisher terms apply to further use.",
+      "checked": "2026-12-24",
+      "response": 200
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "van-brunt-park",
+      "name": "Van Brunt Park · approximate nearby map stop",
+      "lat": 39.092334,
+      "lon": -94.52347,
+      "source": "https://kcparks.org/places/van-brunt-park/",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/52/68",
+      "check": "The publisher lists District 3 and Van Brunt Boulevard at E 16th Street. The actual game tile contains an exact shared road vertex there.",
+      "coverage": "Kansas City, Missouri, Council District 3",
+      "sourceDate": "2026-12-24",
+      "sourceDataset": "U.S. Census TIGERweb Transportation MapServer road centerlines through Blueback KC grid",
+      "sourceTerms": "U.S. government data. https://www.census.gov/about/policies/quality/copyright.html",
+      "independent": "https://kcparks.org/wp-content/uploads/flipbook/2/files/basic-html/page245.html",
+      "heldDataset": "KCMO 6mtg-8522 object 670, rows updated 2016-05-26, describes a geometry over 2 km from the parks page intersection. No boundary imported."
+    }
+  ]
+}

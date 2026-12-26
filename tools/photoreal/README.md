@@ -14,6 +14,7 @@ python3 gen_i70_light_pole.py    # 40 ft LED light pole LOD0/LOD1
 python3 gen_i70_mile_marker.py   # D10-2 mile marker (--mile N)
 python3 gen_semi_trailer.py      # 53 ft Blueback Freight dry van LOD0/LOD1 (~25 s)
 python3 gen_midwest_grass.py     # roadside grass (add --season winter for dormant turf)
+python3 gen_kc_street_kit.py     # She Devil street kit maps, 1K and phone sizes (needs the Lato and Linux Libertine fonts installed)
 python3 optimize.py              # raw GLB -> meshopt + WebP GLB; material PNG -> WebP; removes intermediates
 ```
 

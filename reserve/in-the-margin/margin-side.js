@@ -36,7 +36,7 @@ export function begin(E, g) {
   const api = { ...g, voice: V, ask(q, then) { box = page([p(q.q, 'guru-line')], q.picks, (id) => { box = null; then(id); }); }, get waiting() { return !!box; },
     finish(how) { over = true; const e = E.endings[how]; storeSide(E.id, how); V.stop(); V.say(e.text); box = page([el('h3', { textContent: e.title }), p(e.text)], [['leave', 'Back to the Library']], () => { box = null; document.getElementById('btn-quit').click(); }); } };
   const S = E.scene(api); V.say(E.blurb); V.say(E.rule);
-  box = page([el('p', { className: 'kicker', textContent: 'FROM THE BACK OF THE LEDGER' }), el('h3', { textContent: E.name }), p(E.blurb), p(E.rule), p('True: ' + E.facts.join(' ') + ' ' + E.invented, 'fine'), p('Streets ' + E.credit, 'mono fine')], [['go', 'Take the lantern']], () => { box = null; V.stop(); S.start(); });
+  box = page([el('p', { className: 'kicker', textContent: 'FROM THE BACK OF THE LEDGER' }), el('h3', { textContent: E.name }), p(E.blurb), p(E.rule), p('True: ' + E.facts.join(' ') + ' ' + E.invented, 'fine'), p('Streets ' + E.credit, 'mono fine')], [['go', E.take || 'Take the lantern']], () => { box = null; V.stop(); S.start(); });
   return { state: S, voice: V, get page() { return box; }, get over() { return over; },
     step(dt, now) {
       const P = g.player; if (box) { if (!here.pos) { here.pos = P.pos.clone(); } P.pos.copy(here.pos); P.vel.set(0, 0, 0); } else here.pos = null;

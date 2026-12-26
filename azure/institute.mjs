@@ -1,0 +1,51 @@
+// Blueback Institute registrar inside the Azure server. Requests to
+// /api/institute/* reach the registrar worker with "/api/institute" swapped
+// for "/api"; its records live in <dataDir>/institute.sqlite, separate from
+// the casino ledger, and are backed up with it (backup.mjs copies every .sqlite).
+import path from 'node:path';
+import registrar from '../institute/src/worker.mjs';
+import { openRegistrarDb } from '../institute/src/sqlite-d1.mjs';
+
+export const PREFIX = '/api/institute';
+
+export function mountInstitute({ dataDir, env = process.env, origin }) {
+  const DB = openRegistrarDb(path.join(dataDir, 'institute.sqlite'));
+  const workerEnv = {
+    DB,
+    REGISTRAR_TOKEN_SHA256: env.REGISTRAR_TOKEN_SHA256 || '',
+    STATE_CERTIFICATE_ID: env.STATE_CERTIFICATE_ID || '',
+    LOANS_ENABLED: env.LOANS_ENABLED || 'false',
+    LENDER_LICENSE_ID: env.LENDER_LICENSE_ID || '',
+    ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) },
+  };
+
+  async function handle(req, res) {
+    try {
+      const chunks = [];
+      let size = 0;
+      for await (const c of req) {
+        size += c.length;
+        if (size > 32768) { res.writeHead(413, { 'Content-Type': 'application/json' }); res.end('{"error":"Request too large."}'); return; }
+        chunks.push(c);
+      }
+      const host = req.headers.host || 'localhost';
+      const url = new URL(req.url.replace(PREFIX, '/api'), origin || `https://${host}`);
+      const headers = new Headers();
+      for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
+      const hasBody = !['GET', 'HEAD'].includes(req.method);
+      const out = await registrar.fetch(new Request(url, { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined }), workerEnv);
+      const head = {};
+      out.headers.forEach((v, k) => { head[k] = v; });
+      const cookie = out.headers.get('set-cookie');
+      if (cookie) head['set-cookie'] = cookie;
+      res.writeHead(out.status, head);
+      res.end(Buffer.from(await out.arrayBuffer()));
+    } catch (err) {
+      console.error('institute', err);
+      if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'application/json' });
+      res.end('{"error":"Something went wrong."}');
+    }
+  }
+
+  return { handle, matches: url => url === PREFIX || url.startsWith(PREFIX + '/'), close: () => DB.close() };
+}

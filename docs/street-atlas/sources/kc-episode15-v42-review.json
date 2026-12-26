@@ -1,0 +1,161 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "447f03ca73f2db8e7e2ea4a31885b98b370bcb04",
+  "episode": "truth-ave-episodes/episode-015-the-fifteenth-ring.js",
+  "archive": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+  "sha256": "2d57afe1f0bd9932a86b234ac35a87449812c6dd5aaacc7b589a627fdbfa6a02",
+  "sourceTerms": "https://www.census.gov/about/policies/quality/copyright.html",
+  "method": "Scan cached county line vertices for source road names, retain ordinal aliases and directional prefixes, and measure tangent-plane distance to the nearest shared vertex.",
+  "decision": "Timed objectives held pending a full route and arrival replay.",
+  "points": [
+    {
+      "label": "Linwood Blvd & The Paseo",
+      "existingLatLon": [
+        39.068,
+        -94.565
+      ],
+      "sourceLatLon": [
+        39.068528,
+        -94.566805
+      ],
+      "offsetM": 166.7,
+      "linearIds": [
+        "1106087325881",
+        "1108310724344"
+      ],
+      "note": "E Linwood Blvd source directional preserved.",
+      "osm": {
+        "label": "Linwood Blvd & The Paseo",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5676050,39.0677280,-94.5660050,39.0693280",
+        "shared": [],
+        "namedWays": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "label": "E 31st St & Indiana Ave",
+      "existingLatLon": [
+        39.071,
+        -94.543
+      ],
+      "sourceLatLon": [
+        39.069558,
+        -94.543626
+      ],
+      "offsetM": 169.1,
+      "linearIds": [
+        "1106087452510",
+        "110381512369"
+      ],
+      "note": "Shared vertex.",
+      "osm": {
+        "label": "E 31st St & Indiana Ave",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5444260,39.0687580,-94.5428260,39.0703580",
+        "shared": [
+          {
+            "node": 190982600,
+            "lat": 39.0695642,
+            "lon": -94.5436488,
+            "offsetFromReferenceM": 2.09,
+            "ways": [
+              {
+                "id": 506146355,
+                "sourceVersion": 17,
+                "sourceDate": "2026-09-08T04:28:01Z",
+                "name": "East 31st Street"
+              },
+              {
+                "id": 527907482,
+                "sourceVersion": 20,
+                "sourceDate": "2026-11-23T12:39:34Z",
+                "name": "Indiana Avenue"
+              }
+            ]
+          }
+        ],
+        "namedWays": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "label": "Broadway Blvd & Armour Blvd",
+      "existingLatLon": [
+        39.063,
+        -94.591
+      ],
+      "sourceLatLon": null,
+      "offsetM": null,
+      "linearIds": [],
+      "note": "Shared vertex not resolved under Broadway or Broadway Blvd and W Armour Blvd.",
+      "osm": {
+        "label": "Broadway Blvd & Armour Blvd",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5918000,39.0622000,-94.5902000,39.0638000",
+        "shared": [],
+        "namedWays": [
+          5,
+          0
+        ]
+      }
+    },
+    {
+      "label": "W 39th St & State Line Rd",
+      "existingLatLon": [
+        39.057,
+        -94.608
+      ],
+      "sourceLatLon": [
+        39.057337,
+        -94.607347
+      ],
+      "offsetM": 67.7,
+      "linearIds": [
+        "1106087318709",
+        "1106087449255",
+        "1103689694483"
+      ],
+      "note": "Shared vertex.",
+      "osm": {
+        "label": "W 39th St & State Line Rd",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.6081470,39.0565370,-94.6065470,39.0581370",
+        "shared": [],
+        "namedWays": [
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "label": "Troost Ave & E 47th St",
+      "existingLatLon": [
+        39.039,
+        -94.571
+      ],
+      "sourceLatLon": [
+        39.041669,
+        -94.572942
+      ],
+      "offsetM": 340.8,
+      "linearIds": [
+        "110381509740",
+        "1106087318718"
+      ],
+      "note": "Shared vertex.",
+      "osm": {
+        "label": "Troost Ave & E 47th St",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5737420,39.0408690,-94.5721420,39.0424690",
+        "shared": [],
+        "namedWays": [
+          2,
+          0
+        ]
+      }
+    }
+  ],
+  "osmTerms": "https://www.openstreetmap.org/copyright",
+  "osmRetrievedUtc": "2026-12-25",
+  "note": "OSM independently matched 31st and Indiana within 2.09 m. Other cross-source results need alias or continuity review."
+}

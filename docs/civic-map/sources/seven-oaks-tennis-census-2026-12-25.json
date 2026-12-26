@@ -1,0 +1,42 @@
+{
+  "result": {
+    "input": {
+      "address": {
+        "address": "3747 Jackson Ave, Kansas City, MO 64128"
+      },
+      "benchmark": {
+        "isDefault": true,
+        "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+        "id": "4",
+        "benchmarkName": "Public_AR_Current"
+      }
+    },
+    "addressMatches": [
+      {
+        "tigerLine": {
+          "side": "L",
+          "tigerLineId": "91452904"
+        },
+        "coordinates": {
+          "x": -94.534937604652,
+          "y": 39.057583678534
+        },
+        "addressComponents": {
+          "zip": "64128",
+          "streetName": "JACKSON",
+          "preType": "",
+          "city": "KANSAS CITY",
+          "preDirection": "",
+          "suffixDirection": "",
+          "fromAddress": "3701",
+          "state": "MO",
+          "suffixType": "AVE",
+          "toAddress": "3899",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        },
+        "matchedAddress": "3747 JACKSON AVE, KANSAS CITY, MO, 64128"
+      }
+    ]
+  }
+}

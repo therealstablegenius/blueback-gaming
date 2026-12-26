@@ -1,0 +1,53 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "references": [
+    {
+      "name": "RecycleSpot · MARC",
+      "group": "City / regional",
+      "publisher": "Mid-America Regional Council Solid Waste Management District",
+      "url": "https://recyclespot.org/",
+      "response": 200,
+      "coverage": "Cass, Clay, Jackson, Platte and Ray counties in Missouri; Johnson, Leavenworth, Miami and Wyandotte counties in Kansas",
+      "coverageURL": "https://recyclespot.org/oops-no-results",
+      "publisherURL": "https://recyclespot.org/about",
+      "termsURL": "https://marc.org/privacy-policy-and-terms-use",
+      "terms": "Static publisher link. RecycleSpot reserves its content rights. No search data, provider records or page content imported.",
+      "datasetId": null,
+      "sourceDate": "Verified 2026-12-25. No dataset edition or dataset ID is published for the destination."
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "troost-park",
+      "name": "Troost Park · approximate nearby map stop",
+      "lat": 39.070344,
+      "lon": -94.566733,
+      "source": "https://kcparks.org/places/troost-park/",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/43/62",
+      "coverage": "Kansas City, Missouri, Council District 3",
+      "publisherTerms": "https://kcparks.org/legal-disclaimer/",
+      "officialLocation": "The Paseo and East 31st Street",
+      "sourceRoads": [
+        "E 31 St",
+        "The Paseo"
+      ],
+      "tileVertex": [
+        2267,
+        2344
+      ],
+      "roadSource": "U.S. Census TIGERweb via the existing KC3D tile",
+      "sourceTerms": "https://www.census.gov/about/policies/quality/copyright.html",
+      "historicalFootprint": {
+        "dataset": "6mtg-8522",
+        "reference": "https://data.kcmo.org/d/6mtg-8522",
+        "objectId": "436",
+        "rowsUpdated": "2016-05-26",
+        "retrieved": "2026-12-25",
+        "nearestEdgeM": 15.75,
+        "use": "Spatial comparison. Historical park geometry remains with the publisher."
+      },
+      "currentCouncilDistrictDataset": "5qar-bf4m",
+      "limitations": "Approximate public map stop at the named intersection. Entrance and route traversal remain unverified."
+    }
+  ]
+}

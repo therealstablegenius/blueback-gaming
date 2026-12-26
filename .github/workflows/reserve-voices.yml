@@ -1,0 +1,51 @@
+# Puts every reserve recording in Azure, and records any that don't exist yet. Does nothing until azure/voices.sh has been run.
+# It never changes the repository or the live site.
+name: Reserve voices to Azure
+on:
+  push:
+    branches: [main]
+    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write   # signs in to Azure without a stored password
+concurrency:
+  group: reserve-voices
+  cancel-in-progress: false
+jobs:
+  voices:
+    if: github.ref == 'refs/heads/main' && vars.VOICE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      STORAGE: ${{ vars.VOICE_STORAGE }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - name: What every episode says
+        run: npm install --no-audit --no-fund --no-package-lock --ignore-scripts && node reserve/lines.mjs > /tmp/plan.json
+      - uses: azure/login@v2
+        with: { client-id: '${{ vars.VOICE_CLIENT_ID }}', tenant-id: '${{ vars.VOICE_TENANT_ID }}', subscription-id: '${{ vars.VOICE_SUBSCRIPTION_ID }}' }
+      - name: What Azure has
+        run: |
+          # a new sign-in can take a few minutes to be allowed in
+          for i in $(seq 12); do az storage blob list --account-name "$STORAGE" -c reserve --auth-mode login --num-results '*' --query '[].name' -o tsv > /tmp/have.txt && exit 0; sleep 30; done
+          exit 1
+      - uses: actions/cache@v4
+        with: { path: /tmp/kk, key: kokoro-v1.0 }
+      - name: Copy or record what's missing
+        run: |
+          mkdir -p /tmp/kk /tmp/out && cd /tmp/kk
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -fsSL --retry 4 -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          pip install --quiet kokoro-onnx soundfile praat-parselmouth
+          cd "$GITHUB_WORKSPACE" && python3 reserve/azure-voices.py /tmp/plan.json /tmp/have.txt /tmp/kk /tmp/out
+      - uses: azure/login@v2   # again: recording can outlast the first sign-in
+        with: { client-id: '${{ vars.VOICE_CLIENT_ID }}', tenant-id: '${{ vars.VOICE_TENANT_ID }}', subscription-id: '${{ vars.VOICE_SUBSCRIPTION_ID }}' }
+      - name: Upload, then check Azure has them all
+        run: |
+          if [ -n "$(find /tmp/out -name '*.mp3' -print -quit)" ]; then az storage blob upload-batch --account-name "$STORAGE" -d reserve -s /tmp/out --pattern '*.mp3' --content-type audio/mpeg --auth-mode login --overwrite --no-progress -o none; fi
+          az storage blob list --account-name "$STORAGE" -c reserve --auth-mode login --num-results '*' --query '[].name' -o tsv > /tmp/now.txt
+          python3 reserve/azure-voices.py /tmp/plan.json /tmp/now.txt --check | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash

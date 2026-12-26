@@ -1,0 +1,81 @@
+{
+  "version": 46,
+  "baselineCommit": "8b55a3f580db0df9da60331b0dd7b25d2608849e",
+  "city": "ldn",
+  "identified": 976,
+  "newIdentities": 0,
+  "newlyMapped": 19,
+  "additionalGeometryNames": 28,
+  "sourceWays": 76,
+  "heldWays": {
+    "24667607": "manual source review",
+    "184658156": "Conditional motor-vehicle access; the flat road layer has no time-dependent traffic rules",
+    "494897032": "Conditional motor-vehicle access; the flat road layer has no time-dependent traffic rules",
+    "773853950": "access, direction, grade or structure needs review",
+    "415673757": "manual source review",
+    "1175506544": "manual source review",
+    "1378027989": "manual source review",
+    "477392538": "manual source review",
+    "734644718": "manual source review",
+    "699097043": "manual source review",
+    "317711958": "manual source review"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "cityProfile": "axiom0-casino/floor/truth-ave-city.js",
+  "cityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "centerlinePackSha256": "1222cfe4fe2ff82d261e380aef222f8439c4208e72d3902c463ed4ec176d53ae",
+  "baselineCheckpoints": {
+    "total": 1110,
+    "exact": 33,
+    "blocked": 118,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "sourceCheckpoints": {
+        "total": 1110,
+        "exact": 1110,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "VICTORIA EMBANKMENT",
+        "walked": 15.22602433167474,
+        "walkStreet": "VICTORIA EMBANKMENT",
+        "driven": 6.803106715129526,
+        "driveStreet": "VICTORIA EMBANKMENT"
+      },
+      "isolatedContinuationFilterPassed": true
+    },
+    "touch": {
+      "sourceCheckpoints": {
+        "total": 1110,
+        "exact": 1110,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "VICTORIA EMBANKMENT",
+        "walked": 15.22602433167474,
+        "walkStreet": "VICTORIA EMBANKMENT",
+        "driven": 6.803106715129526,
+        "driveStreet": "VICTORIA EMBANKMENT"
+      },
+      "isolatedContinuationFilterPassed": true
+    }
+  },
+  "scope": "Offline source and HUD checkpoints, forward walking and driving, and nearest intersection labels. Full route continuity, grade, lane placement and modeled widths beyond the checked source legs remain unverified."
+}

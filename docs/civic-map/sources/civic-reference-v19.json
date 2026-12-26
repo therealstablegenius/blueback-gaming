@@ -1,0 +1,54 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "references": [
+    {
+      "name": "MARC Regional Hazard Mitigation Plan",
+      "group": "City / regional",
+      "publisher": "Mid-America Regional Council",
+      "url": "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan",
+      "response": 200,
+      "datasetId": null,
+      "sourceDate": "2025-12-02",
+      "coverage": "Cass, Clay, Jackson, Platte and Ray counties, Missouri",
+      "terms": "Link to publisher landing page. No document, feed or map layer imported.",
+      "description": "Regional hazard planning for five Missouri counties; use current alerts for emergencies",
+      "termsUrl": "https://marc.org/privacy-policy-and-terms-use"
+    },
+    {
+      "name": "MARC 2026 Regional Trails and Bikeways Map",
+      "group": "City / regional",
+      "publisher": "Mid-America Regional Council",
+      "url": "https://marc.org/regional-trails-bikeways-map",
+      "response": 200,
+      "datasetId": null,
+      "sourceDate": "2026 edition",
+      "coverage": "Greater Kansas City, Kansas and Missouri",
+      "terms": "Link to publisher landing page. Publisher map terms apply. No document, feed or map layer imported.",
+      "description": "Greater Kansas City trail and bikeway map and publisher download options",
+      "termsUrl": "https://marc.org/privacy-policy-and-terms-use",
+      "editionSource": "https://marc.org/news/transportation/2026-greater-kansas-city-regional-trails-bikeways-map-now-available-print"
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "blue-valley-rec-football",
+      "name": "Blue Valley Recreation Center Park Football Field · approximate map stop",
+      "lat": 39.089675551543,
+      "lon": -94.512598611126,
+      "source": "https://kcparks.org/places/blue-valley-recreation-center-park-football-field/",
+      "tigerLineId": "91458948",
+      "benchmark": "Public_AR_Current",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/54/67",
+      "coverage": "Kansas City, Missouri, Council District 3",
+      "officialPublicAddress": "1801 White Ave., Kansas City, MO 64126",
+      "officialDistrictReference": "https://kcparks.org/wp-content/uploads/flipbook/3/files/basic-html/page204.html",
+      "censusQuery": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1801+White+Ave%2C+Kansas+City%2C+MO+64126&benchmark=Public_AR_Current&format=json",
+      "censusTerms": "https://www.census.gov/about/policies/quality/copyright.html",
+      "sourceDate": "Public_AR_Current retrieved 2026-12-25",
+      "tileSource": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+      "roadName": "White Ave",
+      "offsetFromRoadM": 6.38,
+      "limits": "Address-range map stop. Facility entrance, accessibility, site hours and drivable route not validated. No personal, parcel, case or player data."
+    }
+  ]
+}

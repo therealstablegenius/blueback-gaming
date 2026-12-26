@@ -1,0 +1,82 @@
+[
+  {
+    "url": "https://health.mo.gov/about-dhss/notice-privacy-practices",
+    "status": "200",
+    "finalURL": "https://health.mo.gov/about-dhss/notice-privacy-practices",
+    "sha256": "43872b20f6e0f12eff505b1c268bd8c8203d7d4254be10da516d6691ad9900eb",
+    "bytes": 128227,
+    "checkedDate": "2026-12-25"
+  },
+  {
+    "url": "https://health.mo.gov/local/find-your-local-public-health-agency",
+    "status": "200",
+    "finalURL": "https://health.mo.gov/local/find-your-local-public-health-agency",
+    "sha256": "3af89b0e7b4eaf77d12a68083db79a77d44eb6fd6c816d2de81f47b316ff73b6",
+    "bytes": 111708,
+    "checkedDate": "2026-12-25"
+  },
+  {
+    "url": "https://marc.org/environment/natural-spaces/metrogreen",
+    "status": "200",
+    "finalURL": "https://marc.org/environment/natural-spaces/metrogreen",
+    "sha256": "27d6ff19181f646efea75882e9d9a371f90d57208d86dc6f0711ed0156591db4",
+    "bytes": 72595,
+    "checkedDate": "2026-12-25"
+  },
+  {
+    "url": "https://marc.org/privacy-policy-and-terms-use",
+    "status": "200",
+    "finalURL": "https://marc.org/privacy-policy-and-terms-use",
+    "sha256": "b76813ff2f35597504dbfdfbfb79e1fce7b4439c97bee93955b3cff265d82bea",
+    "bytes": 64986,
+    "checkedDate": "2026-12-25"
+  },
+  {
+    "url": "https://mo.gov/privacy-policy",
+    "status": "200",
+    "finalURL": "https://mo.gov/privacy-policy",
+    "sha256": "1f7b6eeba2e2bb64aacd5579d920e003a2ed89fa9897bcb8e9da75e4ebcd3da6",
+    "bytes": 38384,
+    "checkedDate": "2026-12-25"
+  },
+  {
+    "url": "https://oa.mo.gov/about-ogi",
+    "status": "200",
+    "finalURL": "https://oa.mo.gov/about-ogi",
+    "sha256": "2adf1e5e8fad4a1bc3cf0e8c3d49a89bb289c27cfd67ff59df5486108df4f4bb",
+    "bytes": 48176,
+    "checkedDate": "2026-12-25"
+  },
+  {
+    "url": "https://www.bts.gov/national-transit-map",
+    "status": "200",
+    "finalURL": "https://www.bts.gov/national-transit-map",
+    "sha256": "e7b3212c717651dbed52bd97e8ce8816700cdb16227ca1ab13e8f8bfeac9dbb3",
+    "bytes": 118994,
+    "checkedDate": "2026-12-25"
+  },
+  {
+    "url": "https://www.modot.org/privacy",
+    "status": "200",
+    "finalURL": "https://www.modot.org/privacy",
+    "sha256": "0958a8b111d0d28f6760ef39e0dae41f02c97470ec8758f658c660612fe22c6d",
+    "bytes": 165517,
+    "checkedDate": "2026-12-25"
+  },
+  {
+    "url": "https://www.modot.org/road-route-information-cyclists-pedestrians",
+    "status": "200",
+    "finalURL": "https://www.modot.org/road-route-information-cyclists-pedestrians",
+    "sha256": "9e0edb382f7ea959e21c0755366957468c5d1097fe55143a2c428dc4fbd3bd3a",
+    "bytes": 176887,
+    "checkedDate": "2026-12-25"
+  },
+  {
+    "url": "https://www.transportation.gov/dot-website-privacy-policy",
+    "status": "200",
+    "finalURL": "https://www.transportation.gov/dot-website-privacy-policy",
+    "sha256": "9302bc437ac5347fc74838cb32032121bf9abc0a31db3bcf9ee68db808f7a202",
+    "bytes": 64461,
+    "checkedDate": "2026-12-25"
+  }
+]
