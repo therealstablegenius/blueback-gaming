@@ -5,6 +5,14 @@ const FUEL_SECONDS = 30;
 const PARK_SECONDS = 10;
 const START_FUEL_FRACTION = 0.25;
 
+// Original fictional tricycle gear dimensions in metres. Fore/aft offsets
+// are relative to the existing pavement-level sample point.
+const WHEELS = [
+  {name: 'nose', forward: 2.3, right: 0, radius: 0.26},
+  {name: 'left-main', forward: -0.7, right: -1.15, radius: 0.36},
+  {name: 'right-main', forward: -0.7, right: 1.15, radius: 0.36},
+];
+
 export function createAirportServiceSim({origin, headingRadians, grade = 0}) {
   if (!origin || ![origin.x, origin.y, origin.z, headingRadians, grade].every(Number.isFinite)
       || Math.abs(grade) > 0.05) {
@@ -13,6 +21,12 @@ export function createAirportServiceSim({origin, headingRadians, grade = 0}) {
   const {x, y, z} = origin;
   const east = Math.sin(headingRadians);
   const south = -Math.cos(headingRadians);
+  const pitchRadians = Math.atan(grade);
+  const cosPitch = Math.cos(pitchRadians);
+  const sinPitch = Math.sin(pitchRadians);
+  const tangent = {x: east * cosPitch, y: sinPitch, z: south * cosPitch};
+  const normal = {x: -east * sinPitch, y: cosPitch, z: -south * sinPitch};
+  const right = {x: -south, z: east};
   const phases = [
     {name: 'TAXI_TO_FUEL', start: 0, end: 32},
     {name: 'FUELING', start: 32, end: 32, seconds: FUEL_SECONDS},
@@ -42,13 +56,33 @@ export function createAirportServiceSim({origin, headingRadians, grade = 0}) {
     const speedMps = phase ? length * 6 * progress * (1 - progress) / phase.seconds : 0;
     const fueling = phases[1];
     const fuelProgress = Math.min(1, Math.max(0, (elapsedSeconds - fueling.startSeconds) / fueling.seconds));
+    const pavement = {x: x + east * distance, y: y + grade * distance, z: z + south * distance};
+    const travelMetres = distance / cosPitch;
+    const wheels = WHEELS.map(wheel => {
+      const contact = {
+        x: pavement.x + tangent.x * wheel.forward + right.x * wheel.right,
+        y: pavement.y + tangent.y * wheel.forward,
+        z: pavement.z + tangent.z * wheel.forward + right.z * wheel.right,
+      };
+      return {
+        name: wheel.name,
+        radius: wheel.radius,
+        contact,
+        center: {
+          x: contact.x + normal.x * wheel.radius,
+          y: contact.y + normal.y * wheel.radius,
+          z: contact.z + normal.z * wheel.radius,
+        },
+        rollRadians: travelMetres / wheel.radius,
+      };
+    });
     return {
       source: 'SIM',
       phase: phase?.name ?? 'HANGARED',
-      x: x + east * distance,
-      y: y + grade * distance,
-      z: z + south * distance,
+      ...pavement,
       headingRadians,
+      pitchRadians,
+      wheels,
       speedMps,
       fuelFraction: START_FUEL_FRACTION + (1 - START_FUEL_FRACTION) * fuelProgress,
     };

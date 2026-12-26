@@ -86,3 +86,47 @@ test('existing observed aircraft buffer rejects simulated service samples', asyn
   assert.deepEqual(observed.positions(now), []);
   assert.equal(sim.sample(27).phase, 'FUELING');
 });
+
+
+test('fictional wheel contacts stay on the sloped surface across headings and phases', () => {
+  const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
+  const difference = (a, b) => ({x: a.x - b.x, y: a.y - b.y, z: a.z - b.z});
+  for (const grade of [-0.05, 0, 0.05]) {
+    for (const headingRadians of [0, Math.PI / 2, Math.PI, 3 * Math.PI / 2, 0.61]) {
+      const fixture = createAirportServiceSim({origin, headingRadians, grade});
+      const up = 1 / Math.hypot(1, grade);
+      const normal = {x: -grade * up * Math.sin(headingRadians), y: up,
+        z: grade * up * Math.cos(headingRadians)};
+      for (const time of [0, 8, ...boundaries.slice(1), 90]) {
+        const state = fixture.sample(time);
+        assert.ok(Math.abs(Math.tan(state.pitchRadians) - grade) < 1e-14);
+        assert.deepEqual(state.wheels.map(wheel => wheel.name), ['nose', 'left-main', 'right-main']);
+        for (const wheel of state.wheels) {
+          assert.ok(Math.abs(dot(difference(wheel.contact, origin), normal)) < 1e-11);
+          const offset = difference(wheel.center, wheel.contact);
+          assert.ok(Math.abs(dot(offset, normal) - wheel.radius) < 1e-11);
+          assert.ok(Math.abs(Math.hypot(offset.x, offset.y, offset.z) - wheel.radius) < 1e-11);
+        }
+        const [, left, right] = state.wheels;
+        const track = difference(right.contact, left.contact);
+        assert.ok(Math.abs(Math.hypot(track.x, track.y, track.z) - 2.3) < 1e-11);
+      }
+    }
+  }
+});
+
+test('wheel roll uses distance along the grade and stays fixed at each stop', () => {
+  const angle = (t, i) => sim.sample(t).wheels[i].rollRadians;
+  for (const [index, wheel] of sim.sample(12).wheels.entries()) {
+    assert.equal(angle(0, index), 0);
+    assert.ok(angle(8, index) > 0 && angle(8, index) < angle(12, index));
+    assert.ok(Math.abs(angle(12, index) * wheel.radius - 32 * Math.hypot(1, 0.02)) < 1e-11);
+    assert.equal(angle(12, index), angle(42, index));
+    assert.equal(angle(51, index), angle(61, index));
+    assert.equal(angle(67, index), angle(3600, index));
+  }
+  const reference = sim.sample(22);
+  const changed = sim.sample(22);
+  changed.wheels[0].contact.y -= 100;
+  assert.deepEqual(sim.sample(22), reference);
+});
