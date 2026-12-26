@@ -2630,3 +2630,73 @@ test('London v53 keeps source legs and retains prior road inventory evidence',()
  const catalog=readFileSync('docs/street-atlas/ldn.csv','utf8');
  for(const w of selected)assert.match(catalog,new RegExp('^'+w.street_key+',.*v53','m'));
 });
+
+test('London v55 keeps supplemental in-bound OSM surface centerlines and unchanged identities',()=>{
+ const review=JSON.parse(readFileSync('docs/street-atlas/sources/london-v55-road-review-2026-12-25.json','utf8'));
+ const pack=JSON.parse(readFileSync('docs/street-atlas/london-v55-integrated.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const runtime=code.split('const londonV55Ways = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ const selected=review.ways.filter(w=>!w.hold);
+ assert.equal(review.ways.length,175);
+ assert.equal(selected.length,85);
+ assert.equal(new Set(selected.map(w=>w.street_key)).size,9);
+ assert.deepEqual(runtime,pack.ways);
+ assert.deepEqual(runtime,selected.map(w=>[w.source_id,w.street.toUpperCase(),w.geometry,w.width]));
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[[^\n]+londonV55Ways/);
+ assert.match(code,/const londonWayIds = new Set\([^\n]+londonV55Ways/);
+ assert.match(code,/const londonPartialStreetKeys = new Set\([^\n]+londonV55Ways/);
+ const catalog=readFileSync('docs/street-atlas/ldn.csv','utf8');
+ for(const w of selected){
+  assert.match(catalog,new RegExp('^'+w.street_key+',.*partial v55','m'));
+  assert.ok(w.geometry.every(([x,y])=>x>=review.play_box[0]&&x<=review.play_box[2]&&y>=review.play_box[1]&&y<=review.play_box[3]));
+  assert.ok(w.baseline_samples.exact!==w.baseline_samples.total||w.baseline_samples.blocked);
+ }
+ for(const w of review.ways.filter(w=>w.hold))assert.ok(!runtime.find(x=>x[0]===w.source_id));
+});
+
+test('London v56 keeps supplemental in-bound OSM surface centerlines and unchanged identities',()=>{
+ const review=JSON.parse(readFileSync('docs/street-atlas/sources/london-v56-road-review-2026-12-25.json','utf8'));
+ const pack=JSON.parse(readFileSync('docs/street-atlas/london-v56-integrated.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const runtime=code.split('const londonV56Ways = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ const selected=review.ways.filter(w=>!w.hold);
+ assert.equal(review.ways.length,230);
+ assert.equal(selected.length,115);
+ assert.equal(new Set(selected.map(w=>w.street_key)).size,7);
+ assert.deepEqual(runtime,pack.ways);
+ assert.deepEqual(runtime,selected.map(w=>[w.source_id,w.street.toUpperCase(),w.geometry,w.width]));
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[[^\n]+londonV56Ways/);
+ assert.match(code,/const londonWayIds = new Set\([^\n]+londonV56Ways/);
+ assert.match(code,/const londonPartialStreetKeys = new Set\([^\n]+londonV56Ways/);
+ const catalog=readFileSync('docs/street-atlas/ldn.csv','utf8');
+ for(const w of selected){
+  assert.match(catalog,new RegExp('^'+w.street_key+',.*partial v56','m'));
+  assert.ok(w.geometry.every(([x,y])=>x>=review.play_box[0]&&x<=review.play_box[2]&&y>=review.play_box[1]&&y<=review.play_box[3]));
+  assert.ok(w.baseline_samples.exact!==w.baseline_samples.total||w.baseline_samples.blocked);
+ }
+ assert.ok(selected.every(w=>!w.street.toLowerCase().includes('underpass')));
+ for(const w of review.ways.filter(w=>w.hold))assert.ok(!runtime.find(x=>x[0]===w.source_id));
+});
+
+test('London v57 restores both previously correct transition carriageways without duplicating way IDs',()=>{
+ const review=JSON.parse(readFileSync('docs/street-atlas/sources/london-v57-transition-review-2026-12-25.json','utf8'));
+ const pack=JSON.parse(readFileSync('docs/street-atlas/london-v57-integrated.json','utf8'));
+ const previous=JSON.parse(readFileSync('docs/street-atlas/sources/london-v56-road-review-2026-12-25.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const runtime=code.split('const londonV57Ways = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ assert.deepEqual(runtime,pack.ways);
+ assert.deepEqual(runtime,review.ways.map(w=>[w.source_id,w.street.toUpperCase(),w.geometry,w.width]));
+ assert.deepEqual(runtime.map(w=>w[0]).sort((a,b)=>a-b),[494886934,680253229]);
+ const catalog=readFileSync('docs/street-atlas/ldn.csv','utf8');
+ for(const w of review.ways){
+  const old=previous.ways.find(p=>p.source_id===w.source_id);
+  assert.match(old.hold,/^baseline centerline samples already/);
+  assert.deepEqual(w.geometry,old.geometry);
+  assert.match(catalog,new RegExp('^'+w.street_key+',.*partial v57','m'));
+  assert.ok(w.geometry.every(([x,y])=>x>=previous.play_box[0]&&x<=previous.play_box[2]&&y>=previous.play_box[1]&&y<=previous.play_box[3]));
+  assert.equal((code.match(new RegExp('^\\s*\\['+w.source_id+',','gm'))||[]).length,1);
+ }
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[[^\n]+londonV57Ways/);
+ assert.match(code,/const londonWayIds = new Set\([^\n]+londonV57Ways/);
+ assert.match(code,/const londonPartialStreetKeys = new Set\([^\n]+londonV57Ways/);
+});
