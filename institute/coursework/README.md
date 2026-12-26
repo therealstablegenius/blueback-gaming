@@ -19,6 +19,10 @@ Each subject file below is a human-readable syllabus and assessment source. The 
 
 The 67 course plans include 603 weekly activities and 335 formative questions. Nine assignments and the five-question test are separate checks in each course. Three reviewed milestones make up each of seven track capstones. The program is educational. No accredited degree, government license, operating authority, medical training credential or clinical hours are awarded.
 
+## Open practice center
+
+The [public practice center](https://bluebackgaming.com/university-directory.html#practice) offers five distinct ungraded checks for each of the 67 course plans, with 134 original case-specific questions and 201 course-contextual metacognitive questions. Learners can search, select a track, hear choices, predict a score, review explanations and retry without sign-in. These scores are not stored. The original 154-question practice bank remains available at /practice. No graded question or student record is added to the public bundle.
+
 ### Where to start
 
 - [Simulator engineering and creator credits](SIMULATORS.md)

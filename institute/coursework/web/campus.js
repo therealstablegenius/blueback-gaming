@@ -25,7 +25,7 @@ async function api(route,data){
   if(!result.ok||!body)throw Error(body?.error||'Campus service is unavailable. Try again later.');
   return body;
 }
-const hero='<section class="hero"><div><p class="eyebrow">Kansas City · Third District &nbsp; / &nbsp; Nationwide</p><h1>Course directory</h1><p>Choose a path and spend nine weeks building a project you can explain to an employer. Pass each step at 80% or higher.</p><p><b>7 tracks &nbsp; · &nbsp; 63 courses &nbsp; · &nbsp; 4 extra-credit courses</b></p></div>'+
+const hero='<section class="hero"><div><p class="eyebrow">Kansas City · Third District &nbsp; / &nbsp; Nationwide</p><h1>Course directory</h1><p>Choose a path and spend nine weeks building a project you can explain to an employer. Pass each step at 80% or higher.</p><p><b>7 tracks &nbsp; · &nbsp; 63 courses &nbsp; · &nbsp; 4 extra-credit courses</b></p><a class="btn" href="#practice">Start free practice</a></div>'+
  '<svg class="art" viewBox="0 0 320 180" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="160" cy="85" r="78" opacity=".35"/><circle cx="160" cy="85" r="67" opacity=".35"/><path d="M38 66 160 13 282 66ZM53 73h214M47 149h226M36 158h248M26 167h268M63 83h194M72 83v57h13V83m29 0v57h13V83m66 0v57h13V83m29 0v57h13V83M143 149v-34a17 17 0 0 1 34 0v34"/><path d="m132 44 28-10 28 10-28 11zM144 49v8q16 9 32 0v-8"/></svg></section>';
 function directory(){
   view(hero+'<div class="row tools">'+field('search','Find a course','search','id="search" placeholder="Search by subject, course code or skill"')+
@@ -34,7 +34,7 @@ function directory(){
   function draw(){
     const results=catalog.directory.filter(c=>(!selected||c.track===selected)&&[c.id,c.title,c.project,...c.topics].join(' ').toLowerCase().includes(search.toLowerCase().trim()));
     $('count').textContent=results.length+' of 67 courses · '+(info?.beta===false?'Beta closed':'Free during beta only');
-    $('cards').innerHTML=results.map(c=>'<article><div class="eyebrow">'+esc(trackName(c.track))+' &nbsp; / &nbsp; '+c.id+'</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.project)+'</p><div class="row">'+link('course/'+c.id,'View course')+'<small>'+ (c.credit?'Extra credit':me&&!me.unlocked.includes(c.id)?'Locked':'Course '+c.order+' of 9')+'</small></div></article>').join('')||'<p>Try another subject or clear the track filter.</p>';
+    $('cards').innerHTML=results.map(c=>'<article><div class="eyebrow">'+esc(trackName(c.track))+' &nbsp; / &nbsp; '+c.id+'</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.project)+'</p><div class="row">'+link('course/'+c.id,'View course')+link('practice/'+c.id,'Practice test')+'<small>'+ (c.credit?'Extra credit':me&&!me.unlocked.includes(c.id)?'Locked':'Course '+c.order+' of 9')+'</small></div></article>').join('')||'<p>Try another subject or clear the track filter.</p>';
   }
   $('search').oninput=e=>{search=e.target.value;draw()};
   document.querySelector('[name=filter]').onchange=e=>{selected=e.target.value;draw()};draw();
@@ -99,7 +99,7 @@ async function lesson(c,n){
     (required.length?'<p>Prerequisites · '+required.map(id=>'<a href="#course/'+id+'">'+id+(me?.completed.includes(id)?' ✓':'')+'</a>').join(' · ')+'</p>':'')+
     '<p>'+esc(c.preview)+'</p><p>'+(isProject?'Three reviewed milestones':'Nine weekly assessments and one five-question test')+' · 80% on every step. '+(c.credit?'Extra credit never replaces a required pass.':'')+'</p>'+
     labs.filter(x=>x[2]===c.id).map(([label,url])=>'<a class="btn alt" href="'+url+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a> ').join('')+
-    (!me?link('signin','Sign in to begin'):!open?'Locked · Complete your prerequisites or contact advising.':'')+
+    (!isProject?link('practice/'+c.id,'Practice test')+' ':'')+(!me?link('signin','Sign in to begin'):!open?'Locked · Complete your prerequisites or contact advising.':'')+
     (data?'<p>'+ (admin()?'Staff sandbox · No credit recorded':passed?'All required assessments passed':(data.week-1)+' passed · Next requirement is '+esc(data.checks[data.week-1]?.label))+'</p>':'')+
     (diagnostic?link('diagnostic/'+c.id,'Request placement for applied experience'):'')+
     (data?.placement?'<p>Diagnostic '+data.placement.score+'% · '+(data.placement.approved===null?'Review pending. Beginning graded work ends placement eligibility.':data.placement.approved?'Placement approved through week '+data.placement.upto:'Standard pathway')+' '+esc(data.placement.reason)+'</p>':'')+
@@ -115,6 +115,36 @@ async function lesson(c,n){
     (examStep&&!admin()?'<section><h2>Final assessment</h2>'+statusLine(examStep)+(latest?'<p>Last result '+latest.score+'%</p>'+JSON.parse(latest.feedback).map((r,i)=>'<p>'+(i+1)+' · '+esc(r.why)+'</p>').join(''):'')+
       (data.week===10&&!examStep.blocked?(examStep.remediation?reflection(c.id,10):link('test/'+c.id,'Take test')):passed?'Passed':'Pass all nine weeks and resolve any review holds.')+'</section>':'')+
     '<div class="row">'+link('records','Gradebook')+link('goals','Capstones')+link('support','Support & appeals')+'</div>');
+}
+// Public formative exercises are independent of Azure and official grading.
+function practiceCenter(id){
+  const c=catalog.directory.find(x=>x.id===id), qs=catalog.publicPractice[id];
+  if(!c||!qs){
+    view(header('Open learning · no sign-in','Practice tests')+'<section class="focus"><p>Choose any course. Five checks combine two case questions with three metacognitive study questions. See an explanation immediately, retry as often as you want, and compare your confidence with your result. No grade, account or personal data is recorded.</p><p><a href="/practice">Original Institute practice bank (37 courses)</a></p></section><div class="row tools">'+field('practiceSearch','Find practice tests','search','id="practice-search" placeholder="Search by course or code"')+select('practice-track','Track',[['','All tracks'],...tracks])+'</div><p id="practice-count" role="status"></p><div id="practice-cards" class="grid"></div>');
+    const draw=()=>{
+      const q=$('practice-search').value.toLowerCase().trim(), t=box.querySelector('[name=practice-track]').value;
+      const visible=catalog.directory.filter(x=>(!t||x.track===t)&&[x.title,x.id,...x.topics].join(' ').toLowerCase().includes(q));
+      $('practice-count').textContent=visible.length+' of '+catalog.directory.length+' practice tests';
+      $('practice-cards').innerHTML=visible.map(x=>'<article><p class="eyebrow">'+esc(trackName(x.track))+' · '+esc(x.id)+'</p><h2>'+esc(x.title)+'</h2><p>'+esc(x.preview)+'</p><div class="row">'+link('practice/'+x.id,'Start practice')+link('course/'+x.id,'View course')+'</div></article>').join('')||'<p>No matches. Try another search.</p>';
+    };
+    $('practice-search').oninput=draw;box.querySelector('[name=practice-track]').onchange=draw;draw();return;
+  }
+  view('<a href="#practice">← All practice tests</a>'+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+
+    form('public-practice',qs.map((q,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(q.q)+'</legend>'+q.choices.map((choice,j)=>'<label><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(choice)+'</label>').join('')+action('speak','Read aloud')+'</fieldset>').join('')+
+      select('confidence','How many answers do you expect to get right?',[['','Choose a prediction'],...Array.from({length:6},(_,i)=>[String(i),i+' of 5'])],'').replace('<select','<select required'),'Check practice answers',c.id));
+}
+function practiceResult(id,data){
+  const c=catalog.directory.find(x=>x.id===id),qs=catalog.publicPractice[id];
+  if(!c||!qs)return practiceCenter('');
+  const a=qs.map((_,i)=>data['q'+i]===undefined?NaN:Number(data['q'+i]));
+  if(a.some(n=>!Number.isInteger(n)||n<0||n>3)||data.confidence==='')return message('Answer all five questions and choose a prediction.');
+  const result=qs.map((q,i)=>({q,ok:q.a===a[i],chosen:q.choices[a[i]]})), correct=result.filter(x=>x.ok).length;
+  const score=correct*20,prediction=Number(data.confidence);
+  view(header('Practice result · no official grade',score+'% · '+correct+' of 5')+
+    '<section class="focus" role="status"><p>'+ (score>=80?'Practice target met.':'Review the explanations and try again.')+'</p><p>Your prediction: '+prediction+' of 5. Actual: '+correct+' of 5. '+(prediction===correct?'Your prediction matched.':prediction>correct?'Review the questions you were most confident about.':'You did better than you expected.')+'</p></section>'+
+    result.map((x,i)=>'<section><h2>'+ (i+1)+'. '+(x.ok?'Correct':'Review')+'</h2><p>'+esc(x.q.q)+'</p><p>Your answer: '+esc(x.chosen)+'</p><p><b>Correct answer:</b> '+esc(x.q.choices[x.q.a])+'</p><p>'+esc(x.q.why)+'</p></section>').join('')+
+    '<div class="row">'+action('practice-retry','Retry practice',id)+link('course/'+id,'Review course')+link('practice','All practice tests')+'</div>');
+  window.scrollTo(0,0);$('content').focus({preventScroll:true});
 }
 async function exam(c,n,diagnostic){
   if(!c)return directory();
@@ -166,7 +196,8 @@ function resources(){
       ['American Job Centers','Look for workforce services near your ZIP code.','https://www.careeronestop.org/LocalHelp/AmericanJobCenters/american-job-centers.aspx'],
       ['Open textbooks','Read college texts in mathematics and science.','https://openstax.org/subjects'],
       ['Anatomy explorer','Review the school’s interactive 3D anatomy model.','/anatomy'],
-      ['Practice bank','Review the original practice questions. This does not award course credit.','/practice'],
+      ['Practice center','Try free formative checks for all 67 courses. No course credit is awarded.','#practice'],
+      ['Original practice bank','Review the original Institute questions.','/practice'],
       ['Commercial driving','Read the federal driver references.','https://www.fmcsa.dot.gov/registration/commercial-drivers-license/drivers'],
       ['Maritime study','Find the Coast Guard’s charter captain materials.','https://www.dco.uscg.mil/nmc/charter_boat_captain/'],
       ['Aviation','Read the FAA pilot handbook.','https://www.faa.gov/sites/faa.gov/files/pilots/pilot_handbook.pdf'],
@@ -255,7 +286,7 @@ async function render(){
   const n=++turn;
   let [page,id,sub]=(location.hash.slice(1)||'directory').split('/');
   if(['test','diagnostic','groups','records','admin'].includes(page)&&!me)page='signin';
-  const items=[['directory','Courses'],['labs','Simulation labs'],['goals','Capstones'],['records','Gradebook'],['calendar','Calendar'],['groups','Groups & chat'],['tv','Blueback TV'],['resources','Career center'],['support','Support']];
+  const items=[['directory','Courses'],['practice','Practice tests'],['labs','Simulation labs'],['goals','Capstones'],['records','Gradebook'],['calendar','Calendar'],['groups','Groups & chat'],['tv','Blueback TV'],['resources','Career center'],['support','Support']];
   if(admin())items.push(['admin','Admin desk']);
   $('nav').innerHTML=items.map(([path,name])=>'<a '+(page===path?'aria-current="page"':'')+' href="#'+path+'">'+name+'</a>').join('');
   $('auth').textContent=me?'Sign out':'Sign in';
@@ -265,6 +296,7 @@ async function render(){
   message('');view('');window.scrollTo(0,0);
   try {
     if(page==='course')await lesson(course(id),n);
+    else if(page==='practice')practiceCenter(id);
     else if(['test','diagnostic'].includes(page)&&course(id))await exam(course(id),n,page==='diagnostic');
     else if(page==='admin'&&admin()){const d=await api('admin/desk');if(n===turn)desk(d)}
     else if(page==='records')records();
@@ -298,6 +330,7 @@ box.addEventListener('click',async event=>{
     catch(e){message(e.message)}
     return;
   }
+  if(act==='practice-retry')return practiceCenter(id);
   if(act==='print')return window.print();
   if(act==='restart'){requested='';return signin()}
   if(act==='reply'){$('reply').innerHTML='Replying to #'+Number(id)+' <input type="hidden" name="reply" value="'+Number(id)+'"> '+action('clear','Cancel');box.querySelector('textarea').focus();return}
@@ -320,6 +353,7 @@ box.addEventListener('click',async event=>{
 box.addEventListener('submit',async event=>{
   event.preventDefault();
   const node=event.target,{kind,ref}=node.dataset, data=Object.fromEntries(new FormData(node)),[id,sub]=ref.split(':');
+  if(kind==='public-practice')return practiceResult(id,data);
   const button=node.querySelector('button:not([type=button])');if(button.disabled)return;
   button.disabled=true;
   try{

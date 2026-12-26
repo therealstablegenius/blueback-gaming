@@ -5,6 +5,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {courses,directory,tracks,grade,threshold} from '../catalog.mjs';
 import {buildCampus} from '../build.mjs';
+import {publicPractice,scorePractice} from '../public-practice.mjs';
 import {COURSES} from '../../src/catalog.mjs';
 
 const floor=new URL('../../../axiom0-casino/floor/',import.meta.url);
@@ -45,12 +46,35 @@ test('only public course information ships and the entry is additive and idempot
   const out=mkdtempSync(join(tmpdir(),'bu-static-'));t.after(()=>rmSync(out,{recursive:true,force:true}));
   mkdirSync(join(out,'casino-floor'));const entry=join(out,'casino-floor/institute.html');
   cpSync(new URL('institute.html',floor),entry);
+  cpSync(new URL('practice.html',floor),join(out,'casino-floor','practice.html'));
   buildCampus(out);buildCampus(out);
   const html=readFileSync(entry,'utf8');
-  assert.equal(html.split('/university-directory.html').length,2);
+  assert.equal(html.split('href="/university-directory.html"').length,2);
+  assert.equal(html.split('href="/university-directory.html#practice"').length,2);
+  assert.equal(readFileSync(join(out,'casino-floor','practice.html'),'utf8').split('/university-directory.html#practice').length,2);
   assert.ok(html.includes('institute.js'));
   const bundle=readFileSync(join(out,'bu-campus.js'),'utf8');
-  for(const c of courses)for(const q of c.questions)assert.ok(!bundle.includes(q.q));
+  for(const c of courses)for(const q of c.questions)assert.ok(!bundle.includes(JSON.stringify(q.q).slice(1,-1)),q.q);
+  for(const qs of Object.values(publicPractice))for(const q of qs)assert.ok(bundle.includes(JSON.stringify(q.q).slice(1,-1)),q.q);
   assert.doesNotMatch(bundle,/REGISTRAR_TOKEN|@gmail.com|code_digest/);
   assert.doesNotMatch(readFileSync(join(out,'university-directory.html'),'utf8'),/<script(?![^>]*src=)/);
+});
+
+test('67 public practice tests, separate from private assessments, and local scoring',()=>{
+  assert.equal(Object.keys(publicPractice).length,67);
+  const privateQuestions=new Set(courses.flatMap(c=>c.questions.map(q=>q.q)));
+  for(const c of courses){
+    const questions=publicPractice[c.id];
+    assert.equal(questions.length,5);
+    for(const q of questions){
+      assert.ok(!privateQuestions.has(q.q),q.q);
+      assert.equal(new Set(q.choices).size,4);
+      assert.ok(q.choices[q.a]&&q.why);
+    }
+    const answers=questions.map(x=>x.a);
+    assert.equal(scorePractice(c.id,answers).score,100);
+    assert.equal(scorePractice(c.id,answers.map(x=>(x+1)%4)).score,0);
+    assert.equal(scorePractice(c.id,[]),null);
+  }
+  assert.equal(scorePractice('not-a-course',[]),null);
 });
