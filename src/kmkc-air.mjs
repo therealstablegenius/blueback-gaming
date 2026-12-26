@@ -3,7 +3,25 @@ export const AIRPORT={icao:'KMKC',name:'Kansas City Downtown Airport – Wheeler
 export const MAX_AGE=45000, POLL_MS=10000, LIMIT=48;
 const finite=(n,min,max)=>typeof n==='number'&&Number.isFinite(n)&&n>=min&&n<=max;
 const status=(state,now,attribution='')=>({airport:AIRPORT.icao,source:'OBSERVED',state,attribution,at:now,tracks:[]});
-export function normalize(snapshot,now,attribution){
+// Internal matching only: registration is never part of published telemetry or model URLs.
+const TYPES=Object.freeze({C172:'C172',C182:'C182',PA28:'PA28',BE36:'BE36',BE58:'BE58',PA34:'PA34',BE20:'BE20',B350:'B350',C208:'C208',PC12:'PC12',C510:'C510',C525:'C525',C56X:'C56X',C680:'C680',LJ45:'LJ45',CL60:'CL60',GLF5:'GLF5',GLEX:'GLEX',A320:'A320',B738:'B738',E75L:'E75L',R44:'R44',B407:'B407',EC35:'EC35'});
+const CLASS=Object.freeze({prop:'LIGHT_PROP',jet:'BUSINESS_JET',helicopter:'HELICOPTER',aircraft:'GENERIC'});
+const registration=x=>typeof x==='string'&&/^N[1-9][0-9]{0,4}[A-HJ-NP-Z]{0,2}$/.test(x.trim().toUpperCase())&&x.trim().length<=6?x.trim().toUpperCase():null;
+export function readTailRegistry(raw){
+  const out=new Map();
+  try{const data=JSON.parse(raw||'{}');if(!data||Array.isArray(data)||typeof data!=='object')return out;
+    for(const [tail,type] of Object.entries(data).slice(0,10000)){const n=registration(tail);if(n&&typeof type==='string'&&Object.hasOwn(TYPES,type))out.set(n,type);}
+  }catch{}return out;
+}
+export function aircraftAsset(t,registry=new Map()){
+  const reported=typeof t.aircraft_type==='string'?t.aircraft_type.trim().toUpperCase():'';
+  const tail=t.registration_eligible===true?registration(t.registration):null;
+  const matched=tail?registry.get(tail):null;
+  if(matched&&Object.hasOwn(TYPES,matched)&&(!reported||matched===reported))return {asset_id:matched,asset_match:'TAIL_REGISTRY'};
+  if(Object.hasOwn(TYPES,reported))return {asset_id:TYPES[reported],asset_match:'REPORTED_TYPE'};
+  return {asset_id:Object.hasOwn(CLASS,t.kind)?CLASS[t.kind]:'GENERIC',asset_match:'CLASS_ONLY'};
+}
+export function normalize(snapshot,now,attribution,registry=new Map()){
   if(!snapshot||!Array.isArray(snapshot.tracks)||!finite(snapshot.at,now-MAX_AGE,now+2000))return status('STALE',now,attribution);
   const tracks=[], seen=new Set();
   for(const t of snapshot.tracks.slice(0,1000)){
@@ -14,7 +32,7 @@ export function normalize(snapshot,now,attribution){
     const d=Math.hypot((t.lat-AIRPORT.lat)*111320,(t.lon-AIRPORT.lon)*86400);
     if(d>15000)continue;
     seen.add(t.public_id);
-    tracks.push({id:t.public_id,lat:t.lat,lon:t.lon,alt_msl_m:t.alt_msl_m,heading_deg:t.heading_deg,speed_mps:t.speed_mps,ts_ms:t.ts_ms,on_ground:t.on_ground,kind:['jet','prop','helicopter'].includes(t.kind)?t.kind:'aircraft',source:'OBSERVED'});
+    tracks.push({id:t.public_id,lat:t.lat,lon:t.lon,alt_msl_m:t.alt_msl_m,heading_deg:t.heading_deg,speed_mps:t.speed_mps,ts_ms:t.ts_ms,on_ground:t.on_ground,kind:['jet','prop','helicopter'].includes(t.kind)?t.kind:'aircraft',...aircraftAsset(t,registry),airport_relation:t.destination_icao==='KMKC'&&t.origin_icao!=='KMKC'?'INBOUND':t.origin_icao==='KMKC'&&t.destination_icao!=='KMKC'?'OUTBOUND':'UNKNOWN',source:'OBSERVED'});
     if(tracks.length>=LIMIT)break;
   }
   return {...status('AVAILABLE',now,attribution),tracks};
@@ -37,7 +55,7 @@ export async function kmkcAir(request,env={},opt={}){
         const res=await (opt.fetch??fetch)(url.href,{headers:{Accept:'application/json',Authorization:'Bearer '+env.KMKC_FEED_TOKEN},redirect:'error',signal:AbortSignal.timeout(5000)});
         if(!res.ok)throw Error('provider');
         const raw=await res.text();if(raw.length>500000)throw Error('size');
-        body=normalize(JSON.parse(raw),now,attribution);
+        body=normalize(JSON.parse(raw),now,attribution,readTailRegistry(env.KMKC_TAIL_ASSET_REGISTRY));
       } catch {body=status('UNAVAILABLE',now,attribution);}
       held={key,at:now,body};return body;
     })();

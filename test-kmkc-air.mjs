@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {normalize,kmkcAir,forgetAir} from './src/kmkc-air.mjs';
-const {ObservedAirBuffer}=await import('data:text/javascript;base64,'+(await readFile(new URL('./axiom0-casino/floor/kmkc-air-core.js',import.meta.url))).toString('base64'));
+import {normalize,kmkcAir,forgetAir,readTailRegistry} from './src/kmkc-air.mjs';
+const {ObservedAirBuffer,sampleLanding,DEMO_CYCLE,SimATCRadio}=await import('data:text/javascript;base64,'+(await readFile(new URL('./axiom0-casino/floor/kmkc-air-core.js',import.meta.url))).toString('base64'));
 const now=1_800_000_000_000;
 const track={public_id:'anon_abcdefghijklmnop',public_eligible:true,civil:true,lat:39.123,lon:-94.5928,alt_msl_m:400,heading_deg:350,speed_mps:50,on_ground:false,ts_ms:now,kind:'prop',callsign:'PRIVATE',icao24:'123456'};
 const snap=(tracks,at=now)=>({at,tracks});
@@ -41,4 +41,36 @@ test('runway endpoints agree with published lengths and map anchor',async()=>{
  const {KMKC,RUNWAYS}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
  assert.equal(KMKC.lat,39.122935);assert.equal(KMKC.lon,-94.5928233);
  for(const r of RUNWAYS){const d=Math.hypot((r.b.lat-r.a.lat)*111025,(r.b.lon-r.a.lon)*86480);assert.ok(Math.abs(d-r.lengthM)<12,r.id+' length '+d);}
+});
+
+test('verified registration privately resolves an allowed aircraft model type, never emits identity',()=>{
+ const registry=readTailRegistry('{"N123AB":"C172","N555AA":"B350","N987XY":"../../bad"}');
+ const input={...track,registration:'N123AB',registration_eligible:true,aircraft_type:'C172',destination_icao:'KMKC'};
+ const [p]=normalize(snap([input]),now,'fixture',registry).tracks;
+ assert.equal(p.asset_id,'C172');assert.equal(p.asset_match,'TAIL_REGISTRY');assert.equal(p.airport_relation,'INBOUND');
+ assert.ok(!JSON.stringify(p).includes('N123AB'));assert.ok(!Object.hasOwn(p,'registration'));
+ const [contradiction]=normalize(snap([{...input,aircraft_type:'C525'}]),now,'fixture',registry).tracks;
+ assert.equal(contradiction.asset_id,'C525');assert.equal(contradiction.asset_match,'REPORTED_TYPE');
+ const [unapproved]=normalize(snap([{...input,registration_eligible:false,aircraft_type:undefined}]),now,'fixture',registry).tracks;
+ assert.equal(unapproved.asset_match,'CLASS_ONLY');assert.equal(unapproved.asset_id,'LIGHT_PROP');
+ assert.equal(registry.size,2);assert.equal(readTailRegistry('!bad').size,0);
+});
+test('SIM landing maintains runway axis, continuous descending approach and ground rollout',()=>{
+ const runway={a:{x:100,z:100,y:5},b:{x:100,z:-1980,y:6}};
+ const first=sampleLanding(runway,0),flare=sampleLanding(runway,18),touch=sampleLanding(runway,22),roll=sampleLanding(runway,30),done=sampleLanding(runway,45);
+ assert.equal(first.source,'SIM');assert.equal(first.phase,'APPROACH');assert.equal(flare.phase,'FLARE');
+ assert.equal(touch.phase,'ROLLOUT');assert.equal(done.phase,'COMPLETE');
+ assert.ok(first.y>flare.y&&flare.y>touch.y);assert.equal(touch.heading,0);
+ assert.ok(touch.z<100&&touch.z>runway.b.z);assert.ok(done.z>runway.b.z);
+ assert.ok(roll.speed<touch.speed&&done.speed===0);assert.equal(first.x,100);assert.equal(done.x,100);
+ for(const edge of [18,22,44]){const a=sampleLanding(runway,edge-1e-6),b=sampleLanding(runway,edge);assert.ok(Math.abs(a.y-b.y)<.001);assert.ok(Math.abs(a.z-b.z)<.001);}
+ assert.deepEqual(sampleLanding(runway,DEMO_CYCLE),first);
+});
+test('SIM radio requires opt-in, speaks explicitly fictional speech and stops on device failure',()=>{
+ const lines=[],reports=[];class U{constructor(text){this.text=text;}}
+ const synth={speaking:false,speak:u=>lines.push(u)};
+ const radio=new SimATCRadio({synth,Utterance:U,onStatus:s=>reports.push(s)});
+ assert.equal(radio.say('not opted in'),false);assert.equal(radio.toggle(),true);assert.match(lines[0].text,/fictional/i);
+ lines[0].onend();radio.phase('ROLLOUT');assert.match(lines[1].text,/Simulation.*wheels down/);
+ lines[1].onerror();assert.equal(radio.enabled,false);assert.match(reports.at(-1),/failed/);
 });
