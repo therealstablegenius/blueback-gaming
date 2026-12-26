@@ -17,7 +17,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x04070f);
-scene.fog = new THREE.Fog(0x04070f, 6, 14);
+scene.fog = new THREE.Fog(0x04070f, 8, 20);
 const pmrem = new THREE.PMREMGenerator(renderer);
 scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
@@ -30,15 +30,15 @@ controls.maxDistance = 6;
 scene.add(new THREE.HemisphereLight(0xcfe3ff, 0x1a0f0a, 0.55));
 const key = new THREE.DirectionalLight(0xffffff, 2.2); key.position.set(1.5, 2.5, 2.2); scene.add(key);
 const rim = new THREE.DirectionalLight(0x7fb8ff, 1.2); rim.position.set(-2, 1.6, -2.4); scene.add(rim);
-const floor = new THREE.Mesh(new THREE.CircleGeometry(1.4, 64), new THREE.MeshStandardMaterial({ color: 0x0a1428, roughness: 0.9, metalness: 0 }));
+const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x0a1428, roughness: 0.9, metalness: 0 }));
 floor.rotation.x = -Math.PI / 2; scene.add(floor);
-const ring = new THREE.Mesh(new THREE.RingGeometry(1.38, 1.4, 96), new THREE.MeshBasicMaterial({ color: 0xf5b942, transparent: true, opacity: 0.5 }));
+const ring = new THREE.Mesh(new THREE.RingGeometry(0.985, 1, 96), new THREE.MeshBasicMaterial({ color: 0xf5b942, transparent: true, opacity: 0.5 }));
 ring.rotation.x = -Math.PI / 2; ring.position.y = 0.001; scene.add(ring);
 
 const state = { manifest: null, systems: new Map(), parts: new Map(), selected: null, xray: false, flying: null, home: null };
 
 function look(target, dist) {
-  const dir = new THREE.Vector3(0.35, 0.15, 1).normalize();
+  const dir = new THREE.Vector3(0.3, 0.08, 1).normalize();
   controls.target.copy(target);
   camera.position.copy(target).addScaledVector(dir, dist);
   controls.update();
@@ -68,7 +68,7 @@ function buildPanel() {
   for (const sys of state.systems.values()) {
     const li = document.createElement('li');
     const swatch = `rgb(${sys.color.map(c => Math.round(c * 255)).join(',')})`;
-    li.innerHTML = `<label><input type="checkbox" checked> <span class="sw"></span> ${sys.name} <small>${sys.structures}</small></label><span></span><input type="range" min="0" max="1" step="0.05" value="1" aria-label="${sys.name} opacity">`;
+    li.innerHTML = `<label><input type="checkbox"${sys.on ? ' checked' : ''}> <span class="sw"></span> ${sys.name} <small>${sys.structures}</small></label><span></span><input type="range" min="0" max="1" step="0.05" value="1" aria-label="${sys.name} opacity">`;
     li.querySelector('.sw').style.background = swatch;
     li.querySelector('input[type=checkbox]').addEventListener('change', e => { sys.on = e.target.checked; setOpacity(sys, sys.opacity); });
     li.querySelector('input[type=range]').addEventListener('input', e => setOpacity(sys, Number(e.target.value)));
@@ -91,10 +91,15 @@ function select(mesh) {
   mesh.material = highlight;
   const part = state.parts.get(mesh.name);
   if (part) describe(part);
+  if (state.group && state.group.includes(mesh) && part) {
+    const q = $('#q').value.trim();
+    $('#info').innerHTML += `<small>Part of the ${q.replace(/</g, '&lt;')}: ${state.group.length} structures. Showing ${part.name}.</small>`;
+  }
 }
 
 function focusOn(mesh) {
-  const box = new THREE.Box3().setFromObject(mesh);
+  const box = new THREE.Box3();
+  for (const m of state.group && state.group.includes(mesh) ? state.group : [mesh]) box.expandByObject(m);
   const size = box.getSize(new THREE.Vector3()).length();
   look(box.getCenter(new THREE.Vector3()), Math.max(0.15, size * 2.2));
 }
@@ -102,8 +107,21 @@ function focusOn(mesh) {
 function find(name) {
   const q = name.trim().toLowerCase();
   if (!q) return null;
-  const part = state.manifest.parts.find(p => p.name.toLowerCase() === q) || state.manifest.parts.find(p => p.name.toLowerCase().includes(q));
-  return part ? scene.getObjectByName(part.id) : null;
+  const parts = state.manifest.parts;
+  const part = parts.find(p => p.name.toLowerCase() === q)
+    || parts.find(p => p.name.toLowerCase().includes(q))
+    || parts.find(p => (p.within || []).some(w => w.toLowerCase() === q))
+    || parts.find(p => (p.within || []).some(w => w.toLowerCase().includes(q)));
+  if (!part) return null;
+  // A whole organ ("heart") is several structures: frame all of them.
+  const group = parts.filter(p => p.name.toLowerCase() === q || (p.within || []).some(w => w.toLowerCase() === q));
+  if (group.length > 1) {
+    const meshes = group.map(p => scene.getObjectByName(p.id)).filter(Boolean);
+    state.group = meshes;
+    return meshes[0] || null;
+  }
+  state.group = null;
+  return scene.getObjectByName(part.id);
 }
 
 const ray = new THREE.Raycaster();
@@ -183,7 +201,9 @@ async function start() {
     const gltf = await loader.loadAsync(BASE + s.file);
     const mat = material(s);
     gltf.scene.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.material = mat; o.userData.base = mat; } });
-    const sys = { ...s, group: gltf.scene, material: mat, on: true, opacity: 1 };
+    // Skin starts hidden so the systems underneath are visible.
+    const sys = { ...s, group: gltf.scene, material: mat, on: s.id !== 'skin', opacity: 1 };
+    if (!sys.on) gltf.scene.visible = false;
     state.systems.set(s.id, sys);
     scene.add(gltf.scene);
     $('#loading').textContent = `Loading the body\u2026 ${++loaded} of ${state.manifest.systems.length}`;
@@ -194,7 +214,9 @@ async function start() {
   for (const s of state.systems.values()) box.expandByObject(s.group);
   const center = box.getCenter(new THREE.Vector3()), height = box.getSize(new THREE.Vector3()).y;
   floor.position.y = ring.position.y = box.min.y - 0.002;
-  state.home = { center, dist: height * 1.55 };
+  const fit = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
+  state.home = { center, dist: fit * 1.15 };
+  floor.scale.setScalar(height * 0.32); ring.scale.setScalar(height * 0.32);
   look(center, state.home.dist);
   buildPanel();
   $('#loading').hidden = true;
@@ -205,7 +227,7 @@ $('#xray').addEventListener('click', e => {
   state.xray = !state.xray;
   e.currentTarget.setAttribute('aria-pressed', String(state.xray));
   for (const s of state.systems.values()) {
-    const v = state.xray && (s.id === 'muscles' || s.id === 'organs') ? 0.18 : 1;
+    const v = state.xray && (s.id === 'muscles' || s.id === 'organs' || s.id === 'skin') ? 0.18 : 1;
     setOpacity(s, v); if (s.slider) s.slider.value = v;
   }
 });
