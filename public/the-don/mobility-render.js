@@ -1,5 +1,6 @@
 // Original low-poly fleet and fictional scenery; no maps or real aircraft systems.
 import * as T from '../casino-floor/three.module.js';
+import {HumanScaleCameraRig, HumanScaleHangarScene, WingmanFormationController, CaveSectorGenerator} from './DonWorldModules.js';
 const mat=(color,roughness=.7,metalness=.2,emissive=0)=>new T.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:emissive?0.7:0});
 const part=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const a=new T.Mesh(geo,m);a.position.set(x,y,z);a.rotation.set(rx,ry,rz);g.add(a);return a};
 const box=(g,m,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>part(g,new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz);
@@ -153,6 +154,7 @@ export class MobilityRenderer{
  constructor(host,quality='auto'){
   this.quality=mobilityQuality(quality,matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:700px)').matches,devicePixelRatio);this.host=host;this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.setPixelRatio(this.quality.pixelRatio);this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;host.append(this.renderer.domElement);
   this.renderer.domElement.setAttribute('aria-label','3D fictional mobility simulation');this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(66,1,.1,1100);this.scene.add(this.camera);this.root=new T.Group();this.scene.add(this.root);this.station=new T.Group();this.camera.add(this.station);
+  this.cameraRig=new HumanScaleCameraRig(this.camera,{reducedMotion:matchMedia('(prefers-reduced-motion: reduce)').matches});
   this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(host);this.resize();
  }
  resize(){const w=Math.max(this.host.clientWidth,1),h=Math.max(this.host.clientHeight,1);this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix()}
@@ -179,7 +181,24 @@ export class MobilityRenderer{
     if(!surf)for(let i=0;i<16;i++){const x=((i*47)%320)-160;oval(this.root,cloud,x,104+((i*17)%35),-i*39-35,14+(i%4)*6,4,8)}
     if(surf){const wake=mat(0x8abbbd,.55);for(let i=0;i<26;i++)box(this.root,wake,(i*23)%140-70,.01,-i*25,12,.04,.2)}
   }
-  this.player=createVehicleLOD(s.craft);this.wing=createVehicleLOD(s.craft);this.root.add(this.player,this.wing);
+  this.airborne=s.craft.kind==='air'||s.craft.kind==='personal';
+  this.player=createVehicleLOD(s.craft);
+  this.root.add(this.player);
+  const options={reduced:this.quality.tier==='reduced',reducedMotion:this.cameraRig.reducedMotion};
+  this.launchBay=this.airborne?new HumanScaleHangarScene(this.root,options):null;
+  if(this.launchBay)this.launchBay.group.position.y=s.player.y-1.6;
+  this.formation=this.airborne&&s.role==='ally'?new WingmanFormationController(this.root,options):null;
+  if(this.formation){
+    this.formation.setEnabled(true);
+    this.wing=this.formation.craftGroup;
+    this.wingBudget={...vehicleModelBudget(this.wing),level:options.reduced?'reduced':'detailed'};
+  }else{
+    this.wing=createVehicleLOD(s.craft);
+    this.root.add(this.wing);
+  }
+  this.beams=cave?CaveSectorGenerator.attachVehicleHeadlights(this.root,{height:.05}):null;
+  this.cameraRig.reset(s.view==='station'?'cockpit':'chase');
+  this.previousTime=s.time;
   const frame=mat(0x222e33,.55,.3),trim=mat(s.craft.paint,.55,.38),screen=mat(0x65bdb2,.45,.15,0x25967c);
   const open=s.craft.station==='open flight deck',remote=s.craft.station==='remote station';
   // Camera-local instrument shroud, canopy pillars and visible stick. Distinct station layouts follow the vehicle class.
@@ -193,18 +212,42 @@ export class MobilityRenderer{
   this.render(s);
  }
  render(s){
-  for(const [obj,p] of [[this.player,s.player],[this.wing,s.wing]]){obj.position.set(p.x,p.y,p.z);obj.rotation.set(s.pitch*.5,0,s.bank*.7);animateVehicleLOD(obj,s.time)}
+  const dt=Math.max(0,s.time-this.previousTime);
+  this.previousTime=s.time;
+  this.player.position.copy(s.player);
+  this.player.rotation.set(s.pitch*.5,0,s.bank*.7);
+  animateVehicleLOD(this.player,s.time);
+  if(this.formation)this.formation.update(this.player,s.gates[s.gate],dt);
+  else{
+    this.wing.position.copy(s.wing);
+    this.wing.rotation.copy(this.player.rotation);
+    animateVehicleLOD(this.wing,s.time);
+  }
+  if(this.launchBay?.group.visible){
+    // The existing game permits immediate full-axis movement. Retire the bay if
+    // the player crosses the deck, roof or a side wall before leaving normally.
+    const p=s.player,h=p.y-this.launchBay.group.position.y;
+    if(p.z < -55 || Math.abs(p.x)>5 || h<1.2 || h>7)this.launchBay.setVisible(false);
+  }
+  if(this.beams){
+    this.beams.rig.position.copy(this.player.position);
+    this.beams.rig.quaternion.copy(this.player.quaternion);
+    this.beams.setLightsOn(s.lights);
+  }
   const first=s.view==='station';this.player.visible=!first;this.station.visible=first;
-  if(first){this.camera.position.set(s.player.x,s.player.y+.45,s.player.z-.25);this.camera.rotation.set(s.pitch*.25,0,s.bank*.35)}
+  if(this.airborne){
+    this.cameraRig.update(this.player,'air',dt,s.speed/s.craft.speed);
+  }else if(first){this.camera.position.set(s.player.x,s.player.y+.45,s.player.z-.25);this.camera.rotation.set(s.pitch*.25,0,s.bank*.35)}
   else{this.camera.position.set(s.player.x,s.player.y+7,s.player.z+17);this.camera.lookAt(s.player.x,s.player.y+1,s.player.z-15)}
-  for(const obj of [this.player,this.wing])setVehicleLOD(obj,this.quality.tier,obj.position.distanceTo(this.camera.position));
+  setVehicleLOD(this.player,this.quality.tier,this.player.position.distanceTo(this.camera.position));
+  if(!this.formation)setVehicleLOD(this.wing,this.quality.tier,this.wing.position.distanceTo(this.camera.position));
   for(let i=0;i<this.gateMeshes.length;i++)this.gateMeshes[i].visible=i>=s.gate;
   this.sun.intensity=s.lights?2.3:.65;this.pulse.visible=s.auxTime>0&&s.craft.kind==='land';this.pulse.position.set(s.player.x,s.player.y+1,s.player.z-5-(.8-s.auxTime)*8);this.aux.material.color.setHex(s.auxMode==='rescue'?0xf4bc7d:0x9be9df);this.aux.visible=s.auxTime>0&&s.craft.kind!=='land';this.aux.position.set(s.player.x,s.player.y,s.player.z-8);this.aux.scale.setScalar(1+(1-s.auxTime/.8)*2);
   this.renderer.render(this.scene,this.camera);
  }
  telemetry(){
   const describe=o=>({level:o.userData.level,visible:o.visible,...o.userData.budgets[o.userData.level]});
-  return {quality:this.quality.preference,tier:this.quality.tier,pixelRatio:this.renderer.getPixelRatio(),player:describe(this.player),partner:describe(this.wing),sceneTriangles:this.renderer.info.render.triangles,drawCalls:this.renderer.info.render.calls,caveScenery:this.caveScenery?{...this.caveScenery.userData.stats}:null};
+  return {quality:this.quality.preference,tier:this.quality.tier,pixelRatio:this.renderer.getPixelRatio(),player:describe(this.player),partner:this.formation?{...this.wingBudget,visible:this.wing.visible}:describe(this.wing),hangar:!!this.launchBay?.group.visible,formation:!!this.formation,headlights:!!this.beams?.rig.visible,sceneTriangles:this.renderer.info.render.triangles,drawCalls:this.renderer.info.render.calls,caveScenery:this.caveScenery?{...this.caveScenery.userData.stats}:null};
  }
  close(){this.observer.disconnect();dispose(this.root);dispose(this.station);this.renderer.dispose();this.renderer.forceContextLoss();this.renderer.domElement.remove()}
 }
