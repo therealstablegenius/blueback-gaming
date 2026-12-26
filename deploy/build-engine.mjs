@@ -29,6 +29,7 @@ export function buildEngine(repo,target){
     writeFileSync(join(target,out),code.replace(/(\bfrom\s*|\bimport\s*)"three"/g,`$1"${three}"`));
   }
   writeFileSync(join(target,'axiom.webgpu.js'),readFileSync(join(target,'axiom.webgpu.js'),'utf8')+'export * as THREE from"./three.webgpu.js";\n');
+  cpSync(join(repo,'engine/axiom/src/quality.js'),join(target,'axiom-quality.js')); // the governor alone (no three import), for pages that need nothing else
   for(const f of ['basis_transcoder.js','basis_transcoder.wasm'])cpSync(join(basis,f),join(target,f));
   cpSync(join(basis,'README.md'),join(target,'BASIS-LICENSE.txt'));
   writeFileSync(join(target,'axiom-ktx2-worker.js'),ktx2WorkerSource(readFileSync(join(basis,'basis_transcoder.js'),'utf8')));

@@ -14,7 +14,7 @@ floorFiles.push('keeper.html','keeper.css','keeper.js','keeper-core.js','keeper-
 floorFiles.push('river-stage.js');
 const i70ExitIndex=floorFiles.indexOf('i70-exits.js');
 if(i70ExitIndex<0) throw new Error('i70-exits.js missing from casino floor build');
-floorFiles.splice(i70ExitIndex + 1, 0, 'i70-route.js', 'i70-scenery.js', 'i70-buildings.js', 'i70-car.js', 'i70-vehicle.js', 'i70-bike.js', 'i70-fleet.js', 'i70-trees.js', 'i70-towers.js', 'i70-sun.js', 'i70-light.js', 'i70-skyline.js', 'i70-downtown.js', 'i70-season.js', 'i70-snow.js', 'i70-snowfall.js');
+floorFiles.splice(i70ExitIndex + 1, 0, 'i70-route.js', 'i70-scenery.js', 'i70-buildings.js', 'i70-car.js', 'i70-vehicle.js', 'i70-bike.js', 'i70-fleet.js', 'i70-trees.js', 'i70-towers.js', 'i70-sun.js', 'i70-light.js', 'i70-skyline.js', 'i70-downtown.js', 'i70-season.js', 'i70-snow.js', 'i70-snowfall.js', 'i70-pace.js');
 // casino-floor name -> file in assets/photoreal
 export const streetKit=Object.fromEntries(['atlas-color','atlas-normal','atlas-orm','rooms','sidewalk'].flatMap(n=>['','-512'].map(q=>[`street-kit-${n}${q}.webp`,`models/kc-street-kit/${n}${q}.webp`]))); // She Devil's street
 export const i70Kit={'i70-kit-road.glb':'models/i70-road-segment-40ft/i70-road-segment-40ft.glb','i70-kit-guardrail.glb':'models/i70-guardrail-mgs/i70-guardrail-mgs_lod0.glb','i70-kit-guardrail-lod1.glb':'derived/i70/guardrail-lod1.glb','i70-kit-sign-kc.glb':'models/i70-guide-sign-kansas-city/i70-guide-sign-kansas-city_lod0.glb','i70-kit-grass-base.webp':'derived/i70/grass-base.webp','i70-kit-grass-normal.webp':'derived/i70/grass-normal.webp','i70-kit-night-env.webp':'derived/i70/night-env.webp'};
