@@ -8,7 +8,7 @@ export function normalizeRail(raw,now,attribution,mode){
   for(const p of raw.tracks.slice(0,500)){
     if(!p||p.source!==mode||p.public_eligible!==true||p.kind!=='streetcar'||typeof p.id!=='string'||!/^[a-zA-Z0-9_-]{1,80}$/.test(p.id)||seen.has(p.id))continue;
     if(!number(p.lat,38.99,39.17)||!number(p.lon,-94.66,-94.49)||!number(p.ts_ms,now-MAX_AGE,now+2000)||!number(p.heading_deg,0,359.999999))continue;
-    seen.add(p.id);tracks.push({id:p.id,kind:'streetcar',lat:p.lat,lon:p.lon,heading_deg:p.heading_deg,ts_ms:p.ts_ms,source:mode});
+    seen.add(p.id);tracks.push({id:p.id,kind:'streetcar',lat:p.lat,lon:p.lon,heading_deg:p.heading_deg,ts_ms:p.ts_ms,speed_mps:number(p.speed_mps,0,55)?p.speed_mps:null,source:mode});
     if(tracks.length>=LIMIT)break;
   }
   return {...frame('AVAILABLE',now,mode,attribution),tracks};
