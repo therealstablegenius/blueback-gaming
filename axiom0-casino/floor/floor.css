@@ -1316,3 +1316,13 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .dom-fdiv { flex: 0 0 2px; background: #8a7a52; }
 .dom-gridwrap { margin: 0 auto; position: relative; overflow: hidden; }
 .dom-grid { transform-origin: top left; }
+
+/* Blueback University band on the floor lobby */
+.uni-band { margin: 18px 0 6px; padding: 18px; border-radius: 16px; background: radial-gradient(120% 120% at 0% 0%, #1d5fb4, #0b2a5b 45%, #06152e); border: 1px solid #7cc8ff66; box-shadow: 0 0 40px #2f8cff33; }
+.uni-band-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.uni-band-head small { font: 700 11px Consolas, monospace; letter-spacing: .2em; color: #9fd6ff; }
+.uni-band-head h2 { margin: 2px 0 0; font: 900 clamp(22px, 3vw, 32px) 'Arial Black', sans-serif; letter-spacing: .06em; color: #fff; }
+.uni-band-crest { width: 48px; height: 54px; display: grid; place-items: center; font: 800 18px Georgia, serif; color: #06152e; background: linear-gradient(160deg, #fff4d6, #ecc37b 60%, #b8873a); clip-path: polygon(50% 0, 100% 12%, 100% 62%, 50% 100%, 0 62%, 0 12%); }
+.uni-band-go { margin-left: auto; padding: 10px 16px; border-radius: 10px; font-weight: 800; color: #04122b; background: linear-gradient(130deg, #e6f5ff, #5ab8ff); text-decoration: none; }
+.uni-worlds .uni-world { background: #ffffff0d; border-color: #9fd6ff40; }
+.uni-worlds .uni-world small { color: #9fd6ff; }
