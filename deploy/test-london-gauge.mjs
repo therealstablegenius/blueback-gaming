@@ -167,6 +167,8 @@ test('NOAA global Kp parses latest valid estimate only; strict age and provenanc
   const row={time_tag:'2026-12-26T02:59:00',kp_index:1,estimated_kp:1.33,kp:'1P'};
   const parse=(r,now=t)=>planetaryKp([r],now);
   const sample=parse(row);
+  const quiet=parse({...row,kp_index:0,estimated_kp:0,kp:'0Z'});
+  assert.match(planetaryKpText(quiet,t,false),/Global Kp 0\.00 \/ 9/);
   assert.deepEqual(sample,{kind:'noaa-estimated-kp',at:t,kp:1.33});
   assert.match(planetaryKpText(sample,t,false),/^Estimate .* UTC · Global Kp 1\.33 \/ 9 \(estimated\)/);
   assert.match(planetaryKpText(sample,t+900000,true),/^Cached · Delayed estimate/);

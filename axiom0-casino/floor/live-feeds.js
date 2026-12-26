@@ -249,7 +249,7 @@ function gaugePanel(el, region) {
     save();
     draw();
     controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 8000);
+    const timeout = setTimeout(() => controller.abort(), space ? 16000 : 8000);
     try {
       const response = await fetch(space ? spaceURL : gauge ? gauge.url : alaska ? anchorageURL : endpoint, { signal: controller.signal, credentials: 'omit',
         referrerPolicy: 'no-referrer', redirect: 'error' });
