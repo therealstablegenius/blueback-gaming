@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Human Body in 3D | Blueback University</title>
+<meta name="description" content="Explore the human body in 3D: skeleton, muscles, arteries, veins, nerves and organs, layer by layer. Search any structure, or fly the bloodstream. A Blueback University learning world.">
+<meta name="theme-color" content="#04070f">
+<link rel="stylesheet" href="./anatomy.css">
+<script type="module" src="./anatomy.js"></script>
+</head>
+<body>
+<canvas id="view" aria-label="3D human body"></canvas>
+<header class="bar">
+  <a class="brand" href="/institute"><span class="mark">B</span> Blueback University</a>
+  <h1>The Human Body</h1>
+  <a class="b" href="/causeway">Causeway</a>
+</header>
+
+<aside id="panel" class="panel">
+  <div class="search"><input id="q" type="search" placeholder="Find a structure: aorta, femur, liver&hellip;" aria-label="Find a structure" list="names"><datalist id="names"></datalist></div>
+  <h2>Body systems</h2>
+  <ul id="systems"></ul>
+  <div class="row">
+    <button id="xray" class="b" aria-pressed="false">X-ray</button>
+    <button id="fly" class="b">Fly the bloodstream</button>
+    <button id="reset" class="b">Reset view</button>
+  </div>
+  <div id="info" class="info" role="status"><strong>Tap any structure</strong> to learn its name.</div>
+  <p class="links"><a href="/practice">Practice tests</a> &middot; <a href="/osats">Surgical skills lab</a></p>
+  <p class="credit" id="credit">Models: BodyParts3D, &copy; The Database Center for Life Science, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>; simplified for the web.</p>
+</aside>
+<button id="toggle" class="b toggle" aria-controls="panel" aria-expanded="true">Panel</button>
+<div id="loading" class="loading">Loading the body&hellip;</div>
+<p class="fine">For learning only. Not for diagnosis or treatment.</p>
+</body>
+</html>
