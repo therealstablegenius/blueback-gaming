@@ -1,10 +1,11 @@
-// Converts BodyParts3D 4.0 (PART-OF tree, OBJ) into one compact .glb per
+// Converts BodyParts3D 4.0 (PART-OF and IS-A trees, OBJ) into one compact .glb per
 // body system plus a manifest of every named structure, for the Blueback
 // Institute anatomy explorer.
 //
 //   node tools/anatomy/build.mjs <bp3d dir> <out dir>
 //
-// <bp3d dir> holds partof_*.txt and obj/partof_BP3D_4.0_obj_99/*.obj.
+// <bp3d dir> holds partof_*.txt / isa_*.txt and folders containing
+// partof_BP3D_4.0_obj_99/ and isa_BP3D_4.0_obj_99/.
 // Source: BodyParts3D, © The Database Center for Life Science, CC BY 4.0.
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,16 +19,19 @@ const [src, out] = process.argv.slice(2);
 if (!src || !out) { console.error('usage: build.mjs <bp3d dir> <out dir>'); process.exit(2); }
 const RATIO = Number(process.env.ANATOMY_RATIO || 0.2);    // keep ~20% of triangles (the source is already reduced)
 // Thin structures lose their shape fastest, so vessels and nerves keep more.
-const RATIO_BY_SYSTEM = { arteries: 0.35, veins: 0.35, nerves: 0.35, skin: 0.3 };
+const RATIO_BY_SYSTEM = { arteries: 0.35, veins: 0.35, nerves: 0.35, skin: 0.3, muscles: 0.17 }; // muscles: 443 structures, kept under the 2 MB per-file budget
 const ERROR = Number(process.env.ANATOMY_ERROR || 0.008);  // max error, as a fraction of each structure's size
 
 const tsv = f => fs.readFileSync(path.join(src, f), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1).map(l => l.split('\t'));
 
-// Ancestor names for every concept, from the PART-OF inclusion list.
+// Ancestor names for every concept, from the PART-OF and IS-A inclusion lists.
 const parents = new Map();
-for (const [pid, pname, cid] of tsv('partof_inclusion_relation_list.txt')) {
-  if (!parents.has(cid)) parents.set(cid, []);
-  parents.get(cid).push({ id: pid, name: pname });
+for (const list of ['partof_inclusion_relation_list.txt', 'isa_inclusion_relation_list.txt']) {
+  if (!fs.existsSync(path.join(src, list))) continue;
+  for (const [pid, pname, cid] of tsv(list)) {
+    if (!parents.has(cid)) parents.set(cid, []);
+    if (!parents.get(cid).some(p => p.id === pid)) parents.get(cid).push({ id: pid, name: pname });
+  }
 }
 function ancestors(id, seen = new Set()) {
   const out = [];
@@ -60,10 +64,26 @@ function readObj(file) {
   return { meta, pos: new Float32Array(pos), idx: new Uint32Array(idx) };
 }
 
-const objDir = fs.readdirSync(src).map(d => path.join(src, d)).find(d => fs.statSync(d).isDirectory() && fs.readdirSync(d).some(f => /partof/i.test(f)));
-const objRoot = objDir ? path.join(objDir, fs.readdirSync(objDir).find(f => /partof/i.test(f))) : path.join(src, 'obj');
-const files = fs.readdirSync(objRoot).filter(f => f.endsWith('.obj')).sort();
-console.log(`Reading ${files.length} structures from ${objRoot}`);
+// Both trees ship their own OBJ folder (partof_BP3D_*, isa_BP3D_*). Many files
+// are in both; each element file is read once, PART-OF copy first.
+const objRoots = [];
+for (const d of fs.readdirSync(src).map(d => path.join(src, d)).filter(d => fs.statSync(d).isDirectory())) {
+  for (const sub of fs.readdirSync(d)) {
+    if (/^(partof|isa)_BP3D/i.test(sub) && fs.statSync(path.join(d, sub)).isDirectory()) objRoots.push(path.join(d, sub));
+  }
+}
+objRoots.sort((a, b) => /partof/i.test(path.basename(b)) - /partof/i.test(path.basename(a)));
+if (!objRoots.length) objRoots.push(path.join(src, 'obj'));
+const seenFiles = new Set();
+const files = [];
+for (const root of objRoots) {
+  for (const f of fs.readdirSync(root).filter(f => f.endsWith('.obj')).sort()) {
+    if (seenFiles.has(f)) continue;
+    seenFiles.add(f);
+    files.push(path.join(root, f));
+  }
+}
+console.log(`Reading ${files.length} structures from ${objRoots.join(', ')}`);
 
 await MeshoptSimplifier.ready;
 await MeshoptEncoder.ready;
@@ -80,9 +100,9 @@ const docs = Object.fromEntries(SYSTEMS.map(s => {
 const parts = [];
 const unclassified = [];
 for (const f of files) {
-  const { meta, pos, idx } = readObj(path.join(objRoot, f));
+  const { meta, pos, idx } = readObj(f);
   if (!pos.length || !idx.length) continue;
-  const id = meta['file id'] || f.replace('.obj', '');
+  const id = meta['file id'] || path.basename(f, '.obj');
   const name = meta['english name'] || id;
   const concept = meta['concept id'] || '';
   const within = ancestors(concept);
@@ -127,7 +147,7 @@ for (const s of SYSTEMS) {
 
 parts.sort((a, b) => a.name.localeCompare(b.name));
 fs.writeFileSync(path.join(out, 'manifest.json'), JSON.stringify({
-  source: 'BodyParts3D 4.0 (PART-OF tree, 99% reduction), further simplified for the web',
+  source: 'BodyParts3D 4.0 (PART-OF and IS-A trees, 99% reduction), further simplified for the web',
   credit: 'BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International',
   license: 'https://creativecommons.org/licenses/by/4.0/',
   builtAt: new Date().toISOString(),
