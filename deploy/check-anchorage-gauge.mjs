@@ -33,6 +33,8 @@ try {
         if (width === 844) return route.abort();
         assert.equal(req.headers().referer,undefined);
         assert.equal(req.headers().cookie,undefined);
+        // Reproduce a valid SWPC response arriving beyond the water gauges' 8 s deadline.
+        if (width === 1280) await new Promise(resolve=>setTimeout(resolve,9500));
         const time_tag = new Date(Date.now()-20*60000).toISOString().slice(0,16)+':00';
         return route.fulfill({headers:{'access-control-allow-origin':'*'},json:[{time_tag,kp_index:1,estimated_kp:1.33,kp:'1P'}]});
       }
