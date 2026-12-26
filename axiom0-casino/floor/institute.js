@@ -22,7 +22,7 @@ function render() {
       <p>${esc(t.blurb)}</p>
       <ol>${COURSES.filter(c => c.track === t.id).map(c => `
         <li><span class="level">${c.level}</span>
-          <div><strong>${esc(c.title)}</strong>${c.free ? ' <span class="price">Free</span>' : ''}
+          <div><strong>${esc(c.title)}</strong>${c.free ? ' <span class="price">Free</span>' : ''} <a class="practice-link" href="/practice?course=${c.id}">Practice test</a>
           <small>${esc(c.leadsTo)}${c.partner ? ' &middot; In person: ' + esc(c.partner) : ''}</small></div></li>`).join('')}
       </ol>
     </article>`).join('');
