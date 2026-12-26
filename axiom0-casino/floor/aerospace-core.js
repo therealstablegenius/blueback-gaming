@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v5.1) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v5.3) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -26,6 +26,10 @@
  *          defaults (cyBeta=0) preserve bit-compatible lockstep & edge-case robustness
  *  - v5.1: Zero-GC deterministic aero moments (Cm_alpha pitching + Cn_beta yawing) for static stability & higher 6DOF fidelity;
  *          defaults (cmAlpha=0, cnBeta=0) preserve bit-compatible lockstep & edge cases; ref chord/span used for moment arm
+ *  - v5.2: Zero-GC deterministic rolling moment (Cl_beta) for lateral-directional stability & higher 6DOF fidelity;
+ *          defaults (clBeta=0) preserve bit-compatible lockstep & edge cases; uses ref span for moment arm
+ *  - v5.3: Zero-GC deterministic aerodynamic damping derivatives (Cl_p, Cm_q, Cn_r) for dynamic stability & higher 6DOF fidelity;
+ *          defaults (clP=0, cmQ=0, cnR=0) preserve bit-compatible lockstep & edge cases; rate-normalized by Vref / refLength
  * ============================================================================
  */
 
@@ -273,7 +277,8 @@ export class AerospaceGNC {
  * v4.9: Zero-GC induced drag polar (Oswald/AR) + optional AOA-linear Cl for aero fidelity.
  * v5.0: Zero-GC deterministic sideslip beta + lateral Cy for higher 6DOF fidelity.
  * v5.1: Zero-GC deterministic aero moments (Cm_alpha + Cn_beta) for static stability & higher 6DOF fidelity.
- * Prior Cl0=0 & cla=0 & kInd=0 & cyBeta=0 & cmAlpha=0 & cnBeta=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
+ * v5.2: Zero-GC deterministic rolling moment (Cl_beta). v5.3: damping derivatives (Cl_p, Cm_q, Cn_r), rate-normalized.
+ * clBeta=0 & clP=0 & cmQ=0 & cnR=0 keep the v5.1 result bit for bit. Prior Cl0=0 & cla=0 & kInd=0 & cyBeta=0 & cmAlpha=0 & cnBeta=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -321,6 +326,8 @@ export class HyperAerospaceCore {
     this.cyBeta = 0.0; // side-force coefficient per rad beta; default 0 preserves lockstep
     this.cmAlpha = 0.0; // pitching moment coeff per rad alpha; default 0 preserves lockstep
     this.cnBeta = 0.0;  // yawing moment coeff per rad beta; default 0 preserves lockstep
+    this.clBeta = 0.0;  // v5.2 rolling moment coeff per rad beta; default 0 preserves lockstep
+    this.clP = 0.0; this.cmQ = 0.0; this.cnR = 0.0; // v5.3 damping per normalized rate (p b/2V, q c/2V, r b/2V); default 0 preserves lockstep
     this.refChord = 2.4; // reference chord (m) for pitching moment arm
     this.refSpan = 12.0; // reference span (m) for yawing/rolling moment arm
     this.maxThrust = 48000.0;
@@ -390,6 +397,18 @@ export class HyperAerospaceCore {
   /** Zero-alloc set of yawing-moment slope Cn/beta (per rad). Default 0 preserves lockstep. */
   setCnBeta(cnb) {
     this.cnBeta = Number.isFinite(cnb) ? cnb : 0.0;
+  }
+
+  /** v5.2 zero-alloc set of rolling-moment slope Cl/beta (per rad). Default 0 preserves lockstep. */
+  setClBeta(clb) {
+    this.clBeta = Number.isFinite(clb) ? clb : 0.0;
+  }
+
+  /** v5.3 zero-alloc set of damping derivatives Cl_p, Cm_q, Cn_r. Defaults 0 preserve lockstep. */
+  setDamping(clp, cmq, cnr) {
+    this.clP = Number.isFinite(clp) ? clp : 0.0;
+    this.cmQ = Number.isFinite(cmq) ? cmq : 0.0;
+    this.cnR = Number.isFinite(cnr) ? cnr : 0.0;
   }
 
   _evalDerivative(s, out) {
@@ -509,12 +528,17 @@ export class HyperAerospaceCore {
     // Moment = qBar * S * l * Cm/Cn ; applied in body-ish axes approximated in ENU for kernel (zero-alloc)
     let tmx = 0.0, tmy = 0.0, tmz = 0.0;
     if (speed > 1e-5 && qBar > 1e-3) {
-      const cm = this.cmAlpha * alpha;
-      const cn = this.cnBeta * beta;
+      // v5.3 rate damping, normalized by Vref / reference length (axes as below: [10] pitch, [11] yaw, [12] roll)
+      const half = 0.5 / Math.max(speed, 1.0);
+      const cm = this.cmAlpha * alpha + this.cmQ * (s[10] * this.refChord * half);
+      const cn = this.cnBeta * beta + this.cnR * (s[11] * this.refSpan * half);
+      const cr = this.clBeta * beta + this.clP * (s[12] * this.refSpan * half); // v5.2 Cl_beta + v5.3 Cl_p
       const cmClamped = Math.max(-1.0, Math.min(1.0, cm));
       const cnClamped = Math.max(-1.0, Math.min(1.0, cn));
+      const crClamped = Math.max(-1.0, Math.min(1.0, cr));
       const pitchMom = qBar * this.refArea * this.refChord * cmClamped;
       const yawMom = qBar * this.refArea * this.refSpan * cnClamped;
+      tmz = qBar * this.refArea * this.refSpan * crClamped; // rolling moment
       // Approximate body axes in ENU: pitch about lateral (east), yaw about vertical (up)
       // Sign: negative Cm_alpha typically stabilizes (nose-down for +alpha)
       tmx = pitchMom; // roll/pitch approx about east for simplicity in ENU kernel
@@ -626,6 +650,8 @@ export class HyperAerospaceCore {
     if (Math.abs(this.cyBeta) > 5.0) issues.push('cyBeta extreme');
     if (Math.abs(this.cmAlpha) > 5.0) issues.push('cmAlpha extreme');
     if (Math.abs(this.cnBeta) > 5.0) issues.push('cnBeta extreme');
+    if (Math.abs(this.clBeta) > 5.0) issues.push('clBeta extreme');
+    if (Math.abs(this.clP) > 5.0 || Math.abs(this.cmQ) > 50.0 || Math.abs(this.cnR) > 5.0) issues.push('damping derivative extreme');
     // Coriolis edge check (should be small)
     const corMag = Math.hypot(this.omegaEarth[0], this.omegaEarth[1], this.omegaEarth[2]);
     if (corMag > 1e-3) issues.push('Earth rate magnitude extreme');
