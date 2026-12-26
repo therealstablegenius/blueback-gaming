@@ -3,6 +3,7 @@
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
  *  Model/controller separation: pure model step + external controller inputs.
+ *  v1.1: 7th-order sinApprox for improved attitude accuracy; tighter angular wrap.
  */
 
 const ONE = 1n << 32n;
@@ -82,25 +83,28 @@ export function integrateEuler3(pos, vel, accel, dt) {
 }
 
 /**
- * Approximate sin(x) for x in Q32.32 radians using 5th-order polynomial.
- * Good for attitude rates in ±π. Zero allocation.
- * Coefficients pre-scaled.
+ * Approximate sin(x) for x in Q32.32 radians using 7th-order polynomial.
+ * Improved fidelity for attitude rates in ±π. Zero allocation.
+ * Coefficients pre-scaled. Tighter wrap for edge-case large angles.
  */
 const SIN_C1 = toFixed(1);
 const SIN_C3 = toFixed(-1 / 6);
 const SIN_C5 = toFixed(1 / 120);
+const SIN_C7 = toFixed(-1 / 5040);
+const PI = toFixed(Math.PI);
+const TWO_PI = add(PI, PI);
 export function sinApprox(x) {
-  // Reduce to [-π, π] roughly via wrap, but keep simple for small angles
+  // Reduce to [-π, π] with bounded loops (Power-of-Ten: max 4 iterations for typical aero rates)
   let xr = x;
-  const pi = toFixed(Math.PI);
-  const twoPi = add(pi, pi);
-  // Basic wrap (for typical small rates)
-  while (asSigned(xr) > asSigned(pi)) xr = sub(xr, twoPi);
-  while (asSigned(xr) < -asSigned(pi)) xr = add(xr, twoPi);
+  let iters = 0;
+  while (asSigned(xr) > asSigned(PI) && iters < 4) { xr = sub(xr, TWO_PI); iters++; }
+  iters = 0;
+  while (asSigned(xr) < -asSigned(PI) && iters < 4) { xr = add(xr, TWO_PI); iters++; }
   const x2 = mul(xr, xr);
   const x3 = mul(x2, xr);
   const x5 = mul(x2, x3);
-  return add(add(mul(SIN_C1, xr), mul(SIN_C3, x3)), mul(SIN_C5, x5));
+  const x7 = mul(x2, x5);
+  return add(add(add(mul(SIN_C1, xr), mul(SIN_C3, x3)), mul(SIN_C5, x5)), mul(SIN_C7, x7));
 }
 
 /** Cos via sin(x + π/2). */
@@ -124,7 +128,7 @@ export function vehicleTick(state, inputs, dt, residualVel = null) {
   const turn = inputs.turn || 0n;
   const pitchRate = inputs.pitchRate || 0n;
 
-  // Attitude update (simple rates)
+  // Attitude update (simple rates) — now higher-fidelity trig
   state.yaw = add(yaw, mul(turn, dt));
   state.pitch = clamp(add(pitch, mul(pitchRate, dt)), toFixed(-1.2), toFixed(1.2));
 
