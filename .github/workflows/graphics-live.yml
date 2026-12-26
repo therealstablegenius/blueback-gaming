@@ -6,6 +6,8 @@ on:
   pull_request:
     paths:
       - 'axiom0-casino/floor/**'
+      - 'public/cabinet.html'
+      - 'public/stage.css'
       - 'engine/axiom/**'
       - 'deploy/build-*.mjs'
       - 'deploy/basis-csp.mjs'
