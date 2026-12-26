@@ -1,0 +1,15 @@
+10 cars, 40 wheels; 1,000 exact trajectory/centres comparisons; geometry/material objects 40/40 -> 1/1
+{"samples":7196,"baselineSlipM":1909.0666666666716,"candidateSlipM":3.118089120235368e-11,"wraps":10}
+{"triangles":240,"weldedBoundaryEdges":0,"samples":720,"minGapM":4.768371586472142e-9,"maxGapM":0.004678436662686414,"spokeTriangles":20}
+✔ 40 wheels, all metric wheel centres and traffic paths remain unchanged (457.928359ms)
+✔ real scene uses distance-derived rotation in both lanes, bounded and wrap-safe (325.441059ms)
+✔ original closed metric geometry: outward winding, five spoke sectors per face, ground clearance <= 5mm (61.375223ms)
+✔ preference suppresses extra rotation, live change resumes phase, preserves traffic and camera layout (140.870774ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1484.287716

@@ -14,6 +14,57 @@ function tex(w, h, draw, rep = [1, 1]) { const c = document.createElement('canva
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.8, ...o });
 function box(g, w, h, d, m, x, y, z) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); g.add(b); return b; }
 
+// One original, two-sided wheel mesh for the distant security-camera traffic.
+// Metres; the axle points along local Z and the car's nose points along +X.
+// The five understated face spokes communicate rolling without extra draw calls.
+export const TRAFFIC_WHEEL_RADIUS = 0.38;
+export function trafficWheelGeometry() {
+  const n = 20, r = TRAFFIC_WHEEL_RADIUS, width = 0.30, rim = 0.245, hub = 0.085;
+  const p = [], normals = [], colors = [];
+  const tyre = new THREE.Color(0x111111), spoke = new THREE.Color(0x666a70);
+  const recess = new THREE.Color(0x292d32), centre = new THREE.Color(0x51555a);
+  const point = (a, radius, z) => [Math.cos(a) * radius, Math.sin(a) * radius, z];
+  const tri = (a, b, c, na, nb, nc, color) => {
+    p.push(...a, ...b, ...c); normals.push(...na, ...nb, ...nc);
+    for (let i = 0; i < 3; i++) colors.push(color.r, color.g, color.b);
+  };
+  for (let i = 0; i < n; i++) {
+    const a = i * Math.PI * 2 / n, b = (i + 1) * Math.PI * 2 / n;
+    const na = point(a, 1, 0), nb = point(b, 1, 0);
+    const loA = point(a, r, -width / 2), loB = point(b, r, -width / 2);
+    const hiA = point(a, r, width / 2), hiB = point(b, r, width / 2);
+    tri(loA, loB, hiB, na, nb, nb, tyre); tri(loA, hiB, hiA, na, nb, na, tyre);
+    for (const side of [-1, 1]) {
+      const z = side * width / 2, normal = [0, 0, side];
+      const face = (a, b, c, color) => side === 1
+        ? tri(a, b, c, normal, normal, normal, color)
+        : tri(a, c, b, normal, normal, normal, color);
+      const annulus = (inner, outer, color) => {
+        const a0 = point(a, inner, z), a1 = point(a, outer, z);
+        const b0 = point(b, inner, z), b1 = point(b, outer, z);
+        face(a0, a1, b1, color); face(a0, b1, b0, color);
+      };
+      annulus(rim, r, tyre);
+      annulus(hub, rim, i % 4 === 0 ? spoke : recess);
+      face([0, 0, z], point(a, hub, z), point(b, hub, z), centre);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.computeBoundingBox(); geometry.computeBoundingSphere();
+  return geometry;
+}
+
+// The facing transform already points every car along its own direction of
+// travel, so a negative local-Z spin rolls forward in either world lane.
+// Use travelled distance before the existing wrap, not the teleported delta.
+export function trafficWheelPhase(phase, distance) {
+  const next = phase - distance / TRAFFIC_WHEEL_RADIUS;
+  return next % (2 * Math.PI);
+}
+
 export function buildOutside() {
   const scene = new THREE.Scene();
   const sky = new THREE.Color(0x8fb6d8); scene.background = sky; scene.fog = new THREE.Fog(sky, 60, 220);
@@ -68,16 +119,19 @@ export function buildOutside() {
 
   // traffic on Prospect: both lanes, wraps around, headlights and taillights after dark
   const carColors = [0x111827, 0xe5e7eb, 0x7f1d1d, 0x1e3a8a, 0x6b7280, 0x14532d, 0xa16207, 0x0f172a];
-  const cars = []; const headM = new THREE.MeshStandardMaterial({ color: 0xfff6dc, emissive: 0xfff6dc, emissiveIntensity: 0.1 }), tailM = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, emissive: 0xff2020, emissiveIntensity: 0.2 });
+  const cars = []; const wheelGeometry = trafficWheelGeometry(), wheelMaterial = M(0xffffff, { vertexColors: true, roughness: 0.8, metalness: 0.08 });
+  const calmTraffic = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const headM = new THREE.MeshStandardMaterial({ color: 0xfff6dc, emissive: 0xfff6dc, emissiveIntensity: 0.1 }), tailM = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, emissive: 0xff2020, emissiveIntensity: 0.2 });
   for (let k = 0; k < 10; k++) {
     const g = new THREE.Group(), big = k % 5 === 4, L = big ? 11 : 4.6, Wd = big ? 2.6 : 1.85, Hc = big ? 3.0 : 1.4;
     const body = M(big ? 0xf1f5f9 : carColors[k % carColors.length], { metalness: 0.6, roughness: 0.35 });
     box(g, L, Hc * 0.55, Wd, body, 0, 0.55 + Hc * 0.27, 0); if (!big) box(g, L * 0.52, Hc * 0.42, Wd * 0.92, M(0x0b1220, { metalness: 0.4, roughness: 0.15 }), -0.2, 0.55 + Hc * 0.75, 0);
     else { box(g, L * 0.98, Hc * 0.45, Wd * 1.01, M(0x0b1220, { roughness: 0.2 }), 0, 0.55 + Hc * 0.72, 0); box(g, L, 0.25, Wd, M(0x1d4ed8), 0, 0.7, 0); }
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.3, 14), M(0x111111)); wh.rotation.x = Math.PI / 2; wh.position.set(sx * L * 0.33, 0.38, sz * Wd / 2); g.add(wh); }
+    const wheels = [];
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const wh = new THREE.Mesh(wheelGeometry, wheelMaterial); wh.position.set(sx * L * 0.33, TRAFFIC_WHEEL_RADIUS, sz * Wd / 2); g.add(wh); wheels.push(wh); }
     for (const sz of [-1, 1]) { box(g, 0.05, 0.16, 0.36, headM, L / 2, 0.85, sz * Wd * 0.34); box(g, 0.05, 0.16, 0.36, tailM, -L / 2, 0.85, sz * Wd * 0.34); }
     const dir = k % 2 ? 1 : -1, lane = dir > 0 ? 34.4 : 27.6; g.position.set(-180 + k * 37, 0, lane); g.rotation.y = dir > 0 ? Math.PI : 0;
-    scene.add(g); cars.push({ g, dir: -dir, v: (big ? 9 : 12) + (k % 3) * 2.5 });
+    scene.add(g); cars.push({ g, dir: -dir, v: (big ? 9 : 12) + (k % 3) * 2.5, wheels, wheelPhase: 0 });
   }
   // people on the sidewalk
   const walkers = []; for (const [k, ch] of [[0, 'marcus'], [1, 'marcus'], [2, 'marcus']].map(([k, c]) => [k, c])) { let m; try { m = buildRunner(ch); } catch { m = null; } if (!m) continue; const z = k === 1 ? 40.5 : 21.2; m.position.set(-40 + k * 35, 0, z); scene.add(m); walkers.push({ m, dir: k % 2 ? 1 : -1, v: 1.2 + k * 0.15 }); }
@@ -111,7 +165,17 @@ export function buildOutside() {
 
   function update(dt) {
     if ((update.t = (update.t || 0) - dt) <= 0) { update.t = 30; hours = kcHours(); const bucket = Math.round(daylight(hours) * 20); if (bucket !== lastLight) { lastLight = bucket; setLight(hours); } }
-    for (const c of cars) { c.g.position.x += c.dir * c.v * dt; if (c.g.position.x > 190) c.g.position.x = -190; if (c.g.position.x < -190) c.g.position.x = 190; }
+    for (const c of cars) {
+      const distance = c.v * dt;
+      c.g.position.x += c.dir * distance;
+      if (c.g.position.x > 190) c.g.position.x = -190;
+      if (c.g.position.x < -190) c.g.position.x = 190;
+      c.wheelPhase = trafficWheelPhase(c.wheelPhase, distance);
+      // Existing traffic still travels; suppress the additional decorative
+      // rotating pattern when the player asks for reduced motion.
+      const rotation = calmTraffic?.matches ? 0 : c.wheelPhase;
+      for (const wheel of c.wheels) wheel.rotation.z = rotation;
+    }
     for (const w of walkers) { w.m.position.x += w.dir * w.v * dt; w.m.rotation.y = w.dir > 0 ? Math.PI / 2 : -Math.PI / 2; if (Math.abs(w.m.position.x) > 90) w.m.position.x = -Math.sign(w.m.position.x) * 90; try { animateHuman(w.m, dt, w.v, 0); } catch { /* */ } }
   }
   const clock = () => { const h = kcHours(), hh = Math.floor(h), mm = Math.round((h - hh) * 60); return `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, '0')} ${hh < 12 ? 'AM' : 'PM'} CT`; };
