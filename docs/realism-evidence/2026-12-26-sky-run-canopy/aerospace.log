@@ -1,0 +1,17 @@
+✔ the 1976 standard atmosphere at sea level and 11 km (1.703636ms)
+✔ WGS-84: the origin maps to the origin, and a point east of it maps east (0.406252ms)
+✔ the same flight gives the same hash, every time (lockstep and replays) (113.810461ms)
+✔ the autopilot flies toward its waypoint and climbs; the ground stops a fall (39.666066ms)
+✔ subsystems: reaction wheels saturate, slosh settles, sensors repeat from the same seed (6.827514ms)
+✔ Blueback Estates flies on the kernel: every aircraft steps a HyperAerospaceCore, real air above the tropopause, transonic drag, autoland still lands, and the page still loads (8452.097954ms)
+✔ the floor ships the kernel, and nothing asks for headers that would break the site (7.734294ms)
+✔ Sky Run flies on the kernel: RK4 track, real air with altitude, GNC route autopilot, the HUD, and the page still loads (51.500776ms)
+✔ Kansas City in 3D flies on the kernel: the Apex 300 and the paraglider step a HyperAerospaceCore, real air with height, the HUD, and the page still loads (65.873139ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 9
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9100.575684

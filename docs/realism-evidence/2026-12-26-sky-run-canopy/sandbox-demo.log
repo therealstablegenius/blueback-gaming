@@ -1,0 +1,35 @@
+AXIOM0 CASINO — prototype core (SANDBOX: play credits, ephemeral verdict key)
+Oracle Classic · exact RTP 93.74% (enumerated, not simulated) · weights and paytable published in src/machine.js
+Ezmerelda hosts. AXIOM0 proves. The Oracle testifies.
+
+spin-1: committed seedHash=a4c521181707a273… bet=10 escrowed, balance=990
+  revealed reels=lemon · blank · cherry payout=0 net=-10 verdict=SETTLE balance=990
+  Ezmerelda: "lemon · blank · cherry. No return that spin. Each spin is independent — nothing is building up."
+spin-2: committed seedHash=773424776c44b6de… bet=10 escrowed, balance=980
+  revealed reels=bell · bar · lemon payout=0 net=-10 verdict=SETTLE balance=980
+  Ezmerelda: "bell · bar · lemon. No return that spin. Each spin is independent — nothing is building up."
+spin-3: committed seedHash=ccac92ec1b24e97a… bet=10 escrowed, balance=970
+  revealed reels=cherry · blank · bell payout=10 net=0 verdict=SETTLE balance=980
+  Ezmerelda: "cherry · blank · bell. Exactly your 10 back. Net zero, honestly reported."
+spin-4: committed seedHash=fce4ddb937abf757… bet=10 escrowed, balance=970
+  revealed reels=bell · lemon · lemon payout=0 net=-10 verdict=SETTLE balance=970
+  Ezmerelda: "bell · lemon · lemon. No return that spin. Each spin is independent — nothing is building up."
+spin-5: committed seedHash=5def5f4cee1bef66… bet=10 escrowed, balance=960
+  revealed reels=blank · bar · bar payout=0 net=-10 verdict=SETTLE balance=960
+  Ezmerelda: "blank · bar · bar. No return that spin. Each spin is independent — nothing is building up."
+
+Oriole witness over 16 exported records (5 settlements, final balance 960): SINGS
+
+Same export with one payout quietly raised by 500: Oracle is SILENT
+  - hash mismatch at seq 3 (record altered after sealing)
+  - payout 500 != published-math payout 0 at spin-1
+  - dishonest net classification at spin-1
+  - settlement balance mismatch at spin-1
+  - escrow balance mismatch at spin-2
+  - settlement balance mismatch at spin-2
+  - escrow balance mismatch at spin-3
+  - settlement balance mismatch at spin-3
+  - escrow balance mismatch at spin-4
+  - settlement balance mismatch at spin-4
+  - escrow balance mismatch at spin-5
+  - settlement balance mismatch at spin-5

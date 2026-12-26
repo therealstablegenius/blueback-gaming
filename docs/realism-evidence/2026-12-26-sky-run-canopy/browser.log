@@ -1,0 +1,8 @@
+desktop launch failed: BrowserType.launch: Target page, context or browser has been closed
+[pid=19][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=19][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=19] <process did exit: exitCode=127, signal=null>
+emulated-touch launch failed: BrowserType.launch: Target page, context or browser has been closed
+[pid=33][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=33][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=33] <process did exit: exitCode=127, signal=null>

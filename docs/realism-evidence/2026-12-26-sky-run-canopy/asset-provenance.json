@@ -1,0 +1,21 @@
+{
+  "asset": "Sky Run original procedural ram-air canopy and suspension lines",
+  "baseline": "b94cec40609e96d68541e60171d65d223a67f301",
+  "source": "axiom0-casino/floor/paraglider-asset.js",
+  "gameIntegration": "axiom0-casino/floor/paramotor.js",
+  "provenance": "Existing Blueback original authored procedure and existing Three r170 dependency; no external art, recording, CAD, texture, data or code copied into this candidate.",
+  "reference": {
+    "title": "PMA Standard: Periodical Inspection of Paragliders, V2024.12.1, definitions",
+    "url": "https://p-m-a.info/wp-content/uploads/2024/12/PMA_Standard-Periodical_Inspection_of_Paragliders-V_2024_12_1-20241210.pdf#page=5",
+    "use": "Consulted only for factual confirmation of suspension-line/lower-sail attachment via loops. No text, imagery, diagrams or engineering specifications ingested or redistributed; no reuse license asserted."
+  },
+  "units": "metres in game-local coordinate space",
+  "dimensions": {"nominalSpanM":11.8,"centreChordM":2.65,"cellCount":38,"lineLengthM":6.7,"archRadiusM":6.8,"lowerIntakeFraction":0.08},
+  "geometry": {"format":"procedural Three BufferGeometry","highVertices":8874,"highTriangles":17024,"lowVertices":2310,"lowTriangles":4256,"lineAttachmentsPerTier":112,"lineSegmentsPerTier":224,"visualObjects":3},
+  "materials": {"high":{"type":"MeshPhysicalMaterial","roughness":0.38,"metalness":0.02,"normalMapResolution":[512,512],"sheen":0.65},"low":{"type":"MeshStandardMaterial","roughness":0.48,"metalness":0.02,"normalMapResolution":null},"change":"none; original procedural texture and original color attributes preserved"},
+  "compressionStreaming": "No new texture or file format; no streaming or LOD system added. Existing high/low runtime detail selection retained; no distinct medium tier established.",
+  "collision": "Visual-only surface-line contact, no changes to gameplay collision, physics or simulation.",
+  "compatibility": "Scoped to existing Sky Run consumer; shared asset catalog and other games unchanged. No general adoption asserted.",
+  "licenseInventory": {"newThirdPartyDependencies":[],"newThirdPartyAssets":[],"existingRuntime":"Three.js r170 (MIT)","testModuleSha256":"ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"},
+  "limits":"Fictional procedural representation, not certified equipment geometry, rigging model, real-world flight guidance or physical accuracy claim."
+}

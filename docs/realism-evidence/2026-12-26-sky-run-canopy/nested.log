@@ -1,0 +1,64 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom0-casino@0.2.0 test
+> node --test test/core.test.js test/floor.test.js
+
+✔ exact RTP is enumerated and matches published figure (7.830243ms)
+✔ chain verifies clean and detects tampering at the altered record (6.824179ms)
+✔ verdict sign/verify roundtrip; altered verdict fails (15.350051ms)
+✔ live mode fails closed without a verdict key (1.371947ms)
+✔ live mode works with an env-provided key (10.73235ms)
+✔ full lifecycle settles and the Oracle sings from the export alone (25.704657ms)
+✔ cabinet payout claim mismatch is refused, escrow refunded, nothing paid (2.955101ms)
+✔ cabinet reel claim mismatch is refused (1.011533ms)
+✔ tampered evidence freezes the floor and refuses settlement (2.385624ms)
+✔ Oracle goes silent on a raised payout in the export (5.997814ms)
+✔ Oracle goes silent on a forged verdict signature (9.207853ms)
+✔ double settlement and unknown spins are refused (3.191307ms)
+✔ bet validation: integer, positive, within balance (0.543429ms)
+✔ honest net classification (0.079009ms)
+✔ Ezmerelda narrates settled records only, honestly (3.734009ms)
+✔ guardrails block the audit bypass strings and kin (1.028399ms)
+✔ rate limiter enforces 1/10s and 200/day (0.537359ms)
+✔ endpoint validation (0.353272ms)
+✔ advisory falls back locally: no endpoint, capped, unsafe, unreachable (1.7196ms)
+✔ advisory uses Ollama line when reachable and safe (1.171574ms)
+✔ checkpoint digest binds count and head (0.214844ms)
+✔ causal ring: out-of-order ops converge to identical state (2.226123ms)
+✔ causal ring: wraparound and overflow rejection, no silent drops (0.209024ms)
+✔ crypto-lite SHA-256/SHA-512/HMAC match node:crypto (22.30143ms)
+✔ Ed25519 interoperates with node:crypto in both directions (84.433885ms)
+✔ floor machine math is identical to src/machine.js (5.333673ms)
+✔ floor spin settles through the gate and the Oracle sings (189.994583ms)
+✔ floor export verifies under the Node core chain verifier (7.948362ms)
+✔ tampered floor export makes the Oracle silent with reasons (18.364021ms)
+✔ cabinet claim mismatch is refused with escrow refund (9.030882ms)
+✔ broken chain freezes the floor (29.855875ms)
+✔ Ezmerelda narrates settled records only; guardrails block bypasses (35.792426ms)
+✔ floor page: CSP, viewport, honest labels, no innerHTML (4.532567ms)
+✔ Blueback TV casino edition: verified sources, custom controls, honest pending (1.489774ms)
+✔ connected rooms: floor, TV lounge, ELI studio, walkthrough (4.24267ms)
+✔ RackSlot spec: states, transitions, virtualization window (47.929522ms)
+✔ guardrails: presence coalescer, animation gate, layout invariants (6.000127ms)
+✔ rack + signal edge page wiring (3.131907ms)
+✔ RackHighlightStore: focus, clear, TTL prune, removeUser, subscriptions (5.824593ms)
+✔ presence transport: throttle, optimistic, clear immediate, snapshot stability (1.14167ms)
+✔ RackSlotRow: primary highlight, 3-dot cap, hover/leave wiring (4.606609ms)
+✔ Unit 03 acceptance: broadcast ceiling, targeted updates, timer cleanup (1.255391ms)
+✔ opening video, first-person hallway, top room hyperlinks (14.273329ms)
+✔ 777 play mode: classic cabinet, decluttered, exit + proof menu (20.498866ms)
+✔ dominoes: double-six logic, honest AI, cast strip both visible (14.621393ms)
+✔ photoreal art layer: fail-safe loader, every referenced module exists and decodes to a WebP (335.965511ms)
+✔ photoreal art is IN the game worlds: I-70 roadside boards + estate stable/gate panels, fail-safe (4.899098ms)
+✔ sunken town mini dive page is on the floor, wired to the photo-dive plates (5.396434ms)
+✔ sunken town has a REAL 3D dive mode (three.js swim, 8 ciphers in the water) (0.555667ms)
+✔ sunken town 3D: dry cave, monsters that bite, the squeeze, mud, and the Golden Sauce (0.266552ms)
+✔ river run: helm URL redirects to the running-boat game, photoreal plates serve it (0.37193ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3900.489654
