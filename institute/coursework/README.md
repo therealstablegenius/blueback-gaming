@@ -1,6 +1,14 @@
 # Blueback University · Kansas City and nationwide
 
-Howard Rice’s school combines guided study, simulation and evidence from work or community projects. The public entry is [Course directory](https://bluebackgaming.com/university-directory.html). The [simulation labs](https://bluebackgaming.com/university-directory.html#labs) open existing Blueback experiences. Student services run on a configured Azure host. Free access is limited to beta. Closing beta preserves records and does not start billing.
+Howard Rice’s school combines guided study, simulation and evidence from work or community projects. Start at the [Course Catalog](https://bluebackgaming.com/university#catalog) or [enrollment form](https://bluebackgaming.com/university#enroll). The [simulation labs](https://bluebackgaming.com/university-directory.html#labs) open existing Blueback experiences. Student services run on a configured Azure host. Free access is limited to beta. Closing beta preserves records and does not start billing.
+
+## Free self-study
+
+The Institute home page and campus use the same 67 course IDs. Choose **Enroll** for a class, confirm adult or guardian participation and open its nine-step study guide. Each class links to its ungraded practice test. **My Courses** reopens saved classes. The extra CNA and EMT practice links use the original bank.
+
+A private pass holds a random identifier, course IDs and checked steps. It stays in the current tab unless the learner chooses **Remember my pass on this device**. Download an updated copy before closing the tab or changing devices. Open **My Courses** on another device and use **Restore pass** to read that file locally. The plain JSON file is readable by anyone with a copy. Keep it private. Removing the pass in the browser leaves downloaded copies intact.
+
+No pass is sent to the server. This checklist grants no credit, access to private materials or registrar status. Named applications are separate and require the same-origin Azure registrar. Existing rules for admission, guardian consent, payment and grading still apply.
 
 ## Course directory
 

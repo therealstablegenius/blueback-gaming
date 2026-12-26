@@ -12,17 +12,13 @@ export function buildCampus(out,host=process.env.AZURE_HOST){
   writeFileSync(join(out,'bu-campus.js'),'const catalog = '+data+';\n'+readFileSync(web('campus.js'),'utf8'));
   copyFileSync(web('campus.css'),join(out,'bu-campus.css'));
   copyFileSync(web('campus.html'),join(out,'university-directory.html'));
-  const entry=join(out,'casino-floor','institute.html');
-  const html=readFileSync(entry,'utf8');
-  const link='<a class="button" href="/university-directory.html">Course directory &amp; campus</a>';
-  if(!html.includes('/university-directory.html')){
-    if(!html.includes('<p class="actions">')) throw Error('Check the Institute entry point');
-    writeFileSync(entry,html.replace('<p class="actions">',x=>x+link+' '));
-  }
-  const updated=readFileSync(entry,'utf8');
-  if(!updated.includes('/university-directory.html#practice')){
-    writeFileSync(entry,updated.replace('<p class="actions">',x=>x+'<a class="button" href="/university-directory.html#practice">Practice all 67 courses</a> '));
-  }
+  // Both pages use the same public course IDs. Keep the main page light:
+  // practice questions and the campus application load only on the campus.
+  copyFileSync(web('study-view.js'),join(out,'bu-study-view.js'));
+  copyFileSync(web('study-pass.mjs'),join(out,'bu-study-pass.js'));
+  const listing=directory.map(({id,title,track,topics,order,project})=>({id,title,track,topics,order,project}));
+  writeFileSync(join(out,'bu-course-list.js'),
+    'export const classes = '+JSON.stringify(listing)+';\nexport const tracks = '+JSON.stringify(tracks)+';\n');
   const practice=join(out,'casino-floor','practice.html');
   const old=readFileSync(practice,'utf8');
   if(!old.includes('/university-directory.html#practice')){

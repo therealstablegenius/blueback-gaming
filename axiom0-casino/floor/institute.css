@@ -68,3 +68,98 @@ progress { width: 100%; height: 10px; accent-color: var(--accent); }
 .promo { margin: 18px 0; max-width: 760px; }
 .promo video { width: 100%; border-radius: 12px; border: 1px solid #ffffff2a; background: #000; display: block; }
 .promo figcaption { font-size: 13px; opacity: .75; margin-top: 6px; }
+
+/* School navigation, catalog and enrollment. Other Institute labs share this stylesheet. */
+.school { --blue: #8dcaff; --muted: #becde3; --line: #304b72; --gold: #f6c76b; --accent: var(--gold); }
+.school .top { display: block; border-top: 4px solid var(--gold); padding: 0; background: var(--bg); }
+.school .mast, .school .tabs, .school main { max-width: 1160px; margin: auto; padding-inline: clamp(16px, 4vw, 40px); }
+.school .mast { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 14px; }
+.school .brand { font: bold 1.45rem Georgia, serif; }
+.school .mark { color: var(--gold); background: transparent; border: 2px solid; border-radius: 3px 3px 18px 18px; width: 38px; height: 42px; font: bold 17px Georgia, serif; letter-spacing: -.05em; }
+.school nav { align-items: center; }
+.school a { text-underline-offset: 4px; }
+.school .my-courses, .school .button.ghost { border: 1px solid #6983a7; color: var(--ink); }
+.school .my-courses { padding: 8px 14px; border-radius: 8px; font-weight: 650; }
+.school .tabs { display: flex; gap: clamp(18px, 4vw, 40px); }
+.school [role=tab] { font-weight: 650; font-size: 16px; padding: 10px 0 13px; text-decoration: none; color: var(--muted); border-bottom: 3px solid transparent; }
+.school [role=tab][aria-selected=true] { color: var(--gold); border-color: currentColor; }
+.school [role=tabpanel], .school section, .school #membership-plans, .school #admissions { scroll-margin-top: 136px; }
+.school :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+.school [role=tabpanel]:focus-visible { outline-offset: 2px; }
+.school .hero { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: clamp(24px, 4vw, 52px); align-items: center; padding-block: 44px; }
+.school h1, .school h2 { font-family: Georgia, serif; letter-spacing: -.025em; }
+.school h1 { font-size: clamp(35px, 4vw, 50px); text-wrap: balance; margin-bottom: 12px; }
+.school .lead { font-size: clamp(17px, 1.6vw, 19px); margin: 0 0 22px; }
+.school .promo video { aspect-ratio: 16/9; }
+.school .eyebrow { margin: 0 0 8px; font-size: .76rem; }
+.school .actions { margin-block: 18px 12px; }
+.school .button { border: 1px solid transparent; border-radius: 7px; font-weight: 700; }
+.school .button:hover, .school .my-courses:hover { background: #ffe3a5; color: var(--bg); }
+.school .quick { padding-block: 14px; border-block: 1px solid var(--line); justify-content: space-between; }
+.school .quick a { color: var(--blue); padding: 6px 0; font-weight: 600; }
+.school .quick a:hover, .school .mast nav a:hover { text-decoration: underline; }
+.school .tracks, .school .cards { grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); }
+.school .track { display: flex; flex-direction: column; }
+.school .track p { margin: 2px 0 18px; flex: 1; }
+.school .track a, .school .cdl { font-size: 15px; font-weight: 600; }
+.school #catalog, .school #enroll { min-height: 60vh; padding-top: clamp(24px, 4vw, 44px); }
+.school .form { min-width: 0; max-width: none; }
+.school .form label, .school .form fieldset { min-width: 0; }
+.school .form input:not([type=checkbox]), .school select, .school textarea { min-width: 0; width: 100%; border-color: #587499; font-size: 16px; font-weight: 400; }
+.school .form input::placeholder { color: #b4c2d6; }
+.school .form input[type=checkbox] { flex: none; width: 19px; height: 19px; margin: 2px 0; accent-color: var(--gold); }
+.school .form label.check { cursor: pointer; }
+.school .filters { grid-template-columns: 2fr 1fr auto; align-items: end; gap: 14px 20px; }
+.school .text-action { color: var(--blue); background: transparent; text-decoration: underline; padding: 10px 0; text-underline-offset: 4px; font-size: 15px; }
+.school #count { font-size: 15px; margin: 20px 0 12px; }
+.school .class-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%,312px),1fr)); gap: 16px; margin-bottom: 24px; }
+.school .class-list article, .school #study-form, .school .enrollment aside, .school #admissions { padding: 22px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); }
+.school .class-list article { display: flex; flex-direction: column; gap: 12px; }
+.school .class-list h2, .school .enrollment h2 { font-size: 1.5rem; line-height: 1.2; margin: 0; }
+.school .class-list p, .school .enrollment p { margin: 0; }
+.school .class-list p:not(.eyebrow), .school .enrollment aside p { color: var(--muted); font-size: 16px; }
+.school .class-actions { display: flex; gap: 8px 15px; flex-wrap: wrap; align-items: center; margin-top: auto; border-top: 1px solid var(--line); padding-top: 15px; font-weight: 600; font-size: 15px; }
+.school .class-actions .button { padding: 9px 15px; }
+.school .enrollment { display: grid; grid-template-columns: minmax(0,1.4fr) minmax(0,1fr); align-items: start; gap: 24px; }
+.school #study-form { gap: 18px; }
+.school .enrollment aside { background: transparent; border-top: 3px solid var(--gold); }
+.school .enrollment aside p { margin: 15px 0; }
+.school #selection { font-size: .94rem; color: var(--gold); }
+.school .result:empty, .school #selection:empty { display: none; }
+.school #admissions { margin-top: 26px; }
+.school summary { cursor: pointer; font-weight: 650; }
+.school #admissions form { max-width: 600px; }
+.school #disclosures { padding-top: 36px; }
+/* Reserve space for the existing top-right Music control. */
+@media (max-width: 1280px) {
+  .school .mast { padding-right: calc(100px + env(safe-area-inset-right)); }
+}
+@media (max-width: 760px) {
+  .school .mast { padding-right: calc(62px + env(safe-area-inset-right)); }
+  .school .sx8-dock-tr .sx8-anchor { font-size: 0; width: 44px; padding: 0; }
+  .school .sx8-dock-tr .sx8-anchor::after { content: "♫"; font-size: 19px; }
+  .school .hero, .school .enrollment { grid-template-columns: minmax(0,1fr); gap: 18px; }
+  .school .hero { padding-block: 28px 18px; }
+  .school .promo { margin: 0; }
+  .school .filters { grid-template-columns: minmax(0,1fr) auto; }
+  .school .filters label:first-child { grid-column: 1/-1; }
+  .school .class-list article, .school #study-form, .school .enrollment aside { padding: 17px; }
+  .school .mast { padding-block: 11px 5px; gap: 5px; }
+  .school .brand { gap: 7px; font-size: 1.1rem; }
+  .school .mark { width: 30px; height: 34px; font-size: 14px; }
+  .school .tabs { justify-content: space-between; gap: 8px; }
+  .school [role=tab] { font-size: 15px; padding-block: 10px; }
+  .school .my-courses { padding: 7px 10px; font-size: 14px; }
+}
+@media (max-width: 520px) {
+  .school .mast nav a:not(.my-courses) { display: none; }
+  .school .class-actions { gap: 8px 12px; font-size: 14px; }
+  .school .hero .button { padding-inline: 12px; font-size: 15px; }
+  .school .form button[type=submit] { width: 100%; }
+}
+@media (max-width: 380px) {
+  .school .brand { font-size: 1rem; }
+  .school [role=tab] { font-size: 14px; }
+  .school .mark { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html:has(.school) { scroll-behavior: auto; } }

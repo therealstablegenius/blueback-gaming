@@ -54,6 +54,20 @@ test('only public course information ships and the entry is additive and idempot
   assert.equal(html.split('href="/university-directory.html#practice"').length,2);
   assert.equal(readFileSync(join(out,'casino-floor','practice.html'),'utf8').split('/university-directory.html#practice').length,2);
   assert.ok(html.includes('institute.js'));
+  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(match=>match[1]);
+  assert.equal(new Set(ids).size,ids.length);
+  assert.doesNotMatch(html,/Online enrollment opens soon|mailto:/i);
+  for(const id of ['catalog','enroll']){
+    assert.ok(html.includes('aria-controls="'+id+'"'));
+    assert.ok(html.includes('id="'+id+'" role="tabpanel"'));
+  }
+  const listing=readFileSync(join(out,'bu-course-list.js'),'utf8');
+  const cards=JSON.parse(listing.split('export const classes = ')[1].split(';\n')[0]);
+  assert.deepEqual(cards.map(c=>c.id),directory.map(c=>c.id));
+  assert.ok(cards.every(c=>c.topics.length===9&&!c.questions&&!c.weeks&&!c.answers));
+  for(const f of ['bu-study-pass.js','bu-study-view.js']){
+    assert.doesNotMatch(readFileSync(join(out,f),'utf8'),/fetch\(|sendBeacon|XMLHttpRequest/);
+  }
   const bundle=readFileSync(join(out,'bu-campus.js'),'utf8');
   for(const c of courses)for(const q of c.questions)assert.ok(!bundle.includes(JSON.stringify(q.q).slice(1,-1)),q.q);
   for(const qs of Object.values(publicPractice))for(const q of qs)assert.ok(bundle.includes(JSON.stringify(q.q).slice(1,-1)),q.q);

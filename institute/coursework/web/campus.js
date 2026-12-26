@@ -1,3 +1,10 @@
+import { studyPass, publicSite } from './bu-study-pass.js';
+import { studyView } from './bu-study-view.js';
+
+const passes = studyPass(catalog.directory);
+const studyLink = (id, saved = passes.read().pass?.courses) => saved?.[id]
+  ? link('study/'+id, 'Resume self-study')
+  : '<a class="btn" href="/university#enroll/'+id+'">Enroll free</a>';
 const $=id=>document.getElementById(id);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=(path,name)=>'<a class="btn" href="#'+esc(path)+'">'+esc(name)+'</a>';
@@ -32,9 +39,10 @@ function directory(){
     select('filter','Track',[['','All tracks'],...tracks],selected)+'</div><p id="count" class="muted" role="status"></p><div class="grid" id="cards"></div>');
   $('search').value=search;
   function draw(){
+    const saved=passes.read().pass?.courses || {};
     const results=catalog.directory.filter(c=>(!selected||c.track===selected)&&[c.id,c.title,c.project,...c.topics].join(' ').toLowerCase().includes(search.toLowerCase().trim()));
     $('count').textContent=results.length+' of 67 courses · '+(info?.beta===false?'Beta closed':'Free during beta only');
-    $('cards').innerHTML=results.map(c=>'<article><div class="eyebrow">'+esc(trackName(c.track))+' &nbsp; / &nbsp; '+c.id+'</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.project)+'</p><div class="row">'+link('course/'+c.id,'View course')+link('practice/'+c.id,'Practice test')+'<small>'+ (c.credit?'Extra credit':me&&!me.unlocked.includes(c.id)?'Locked':'Course '+c.order+' of 9')+'</small></div></article>').join('')||'<p>Try another subject or clear the track filter.</p>';
+    $('cards').innerHTML=results.map(c=>'<article><div class="eyebrow">'+esc(trackName(c.track))+' &nbsp; / &nbsp; '+c.id+'</div><h2>'+esc(c.title)+'</h2><p>'+esc(c.project)+'</p><div class="row">'+link('course/'+c.id,'View course')+link('practice/'+c.id,'Practice test')+(!me?studyLink(c.id,saved):'')+'<small>'+ (c.credit?'Extra credit':me&&!me.unlocked.includes(c.id)?'Locked':'Course '+c.order+' of 9')+'</small></div></article>').join('')||'<p>Try another subject or clear the track filter.</p>';
   }
   $('search').oninput=e=>{search=e.target.value;draw()};
   document.querySelector('[name=filter]').onchange=e=>{selected=e.target.value;draw()};draw();
@@ -44,7 +52,7 @@ function signin(){
     (catalog.origin?'<a class="btn" href="'+catalog.origin+'/university-directory.html#signin">Open the Azure campus</a>':link('directory','Browse courses'));
   view('<div class="narrow">'+header('Private access','Campus sign-in')+'<section>'+(!info?blocked:
     (!info.beta?'<p>Beta enrollment is closed. Records are preserved.</p>':!info.mailReady?'<p>Student sign-in is waiting for email setup. No address is collected yet.</p>':
-    '<p>Use the email on your admitted student record. <a href="/university#enroll">Apply for admission</a></p>'+
+    '<p>Use the email on your admitted student record. <a href="/university#admissions">Apply for admission</a></p>'+
     form('student',field('email','Student email','email','autocomplete="email" value="'+esc(requested)+'"')+
     (requested?field('code','One-use email code','text','autocomplete="one-time-code" maxlength="12"'):'')+
     '<label><input name="consent" type="checkbox" required> I understand that Azure stores my campus record and Blueback Gaming receives my email and sign-in time. My code, coursework and scores stay out of that notice.</label>',
@@ -99,7 +107,7 @@ async function lesson(c,n){
     (required.length?'<p>Prerequisites · '+required.map(id=>'<a href="#course/'+id+'">'+id+(me?.completed.includes(id)?' ✓':'')+'</a>').join(' · ')+'</p>':'')+
     '<p>'+esc(c.preview)+'</p><p>'+(isProject?'Three reviewed milestones':'Nine weekly assessments and one five-question test')+' · 80% on every step. '+(c.credit?'Extra credit never replaces a required pass.':'')+'</p>'+
     labs.filter(x=>x[2]===c.id).map(([label,url])=>'<a class="btn alt" href="'+url+'" target="_blank" rel="noopener">'+esc(label)+' ↗</a> ').join('')+
-    (!isProject?link('practice/'+c.id,'Practice test')+' ':'')+(!me?link('signin','Sign in to begin'):!open?'Locked · Complete your prerequisites or contact advising.':'')+
+    (!isProject?link('practice/'+c.id,'Practice test')+' ':'')+(!me?(!isProject?studyLink(c.id)+' ':'')+link('signin','Sign in for graded work'):!open?'Locked · Complete your prerequisites or contact advising.':'')+
     (data?'<p>'+ (admin()?'Staff sandbox · No credit recorded':passed?'All required assessments passed':(data.week-1)+' passed · Next requirement is '+esc(data.checks[data.week-1]?.label))+'</p>':'')+
     (diagnostic?link('diagnostic/'+c.id,'Request placement for applied experience'):'')+
     (data?.placement?'<p>Diagnostic '+data.placement.score+'% · '+(data.placement.approved===null?'Review pending. Beginning graded work ends placement eligibility.':data.placement.approved?'Placement approved through week '+data.placement.upto:'Standard pathway')+' '+esc(data.placement.reason)+'</p>':'')+
@@ -129,7 +137,7 @@ function practiceCenter(id){
     };
     $('practice-search').oninput=draw;box.querySelector('[name=practice-track]').onchange=draw;draw();return;
   }
-  view('<a href="#practice">← All practice tests</a>'+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+
+  view('<a href="#practice">← All practice tests</a> '+(passes.read().pass?.courses[id]?link('study/'+id,'Return to class'):'')+header(c.id+' · ungraded public practice',c.title)+'<section class="focus"><p>'+esc(c.preview)+'</p><p>Answer all five questions. Choose a confidence level before checking your score. This is practice only; it never affects your course grade.</p></section>'+
     form('public-practice',qs.map((q,i)=>'<fieldset><legend>'+ (i+1)+'. '+esc(q.q)+'</legend>'+q.choices.map((choice,j)=>'<label><input required type="radio" name="q'+i+'" value="'+j+'"> '+esc(choice)+'</label>').join('')+action('speak','Read aloud')+'</fieldset>').join('')+
       select('confidence','How many answers do you expect to get right?',[['','Choose a prediction'],...Array.from({length:6},(_,i)=>[String(i),i+' of 5'])],'').replace('<select','<select required'),'Check practice answers',c.id));
 }
@@ -143,7 +151,7 @@ function practiceResult(id,data){
   view(header('Practice result · no official grade',score+'% · '+correct+' of 5')+
     '<section class="focus" role="status"><p>'+ (score>=80?'Practice target met.':'Review the explanations and try again.')+'</p><p>Your prediction: '+prediction+' of 5. Actual: '+correct+' of 5. '+(prediction===correct?'Your prediction matched.':prediction>correct?'Review the questions you were most confident about.':'You did better than you expected.')+'</p></section>'+
     result.map((x,i)=>'<section><h2>'+ (i+1)+'. '+(x.ok?'Correct':'Review')+'</h2><p>'+esc(x.q.q)+'</p><p>Your answer: '+esc(x.chosen)+'</p><p><b>Correct answer:</b> '+esc(x.q.choices[x.q.a])+'</p><p>'+esc(x.q.why)+'</p></section>').join('')+
-    '<div class="row">'+action('practice-retry','Retry practice',id)+link('course/'+id,'Review course')+link('practice','All practice tests')+'</div>');
+    '<div class="row">'+action('practice-retry','Retry practice',id)+link((passes.read().pass?.courses[id]?'study/':'course/')+id,'Review course')+link('practice','All practice tests')+'</div>');
   window.scrollTo(0,0);$('content').focus({preventScroll:true});
 }
 async function exam(c,n,diagnostic){
@@ -277,7 +285,9 @@ function desk(d){
     '<h2>Student directory · '+d.roster.length+'</h2>'+d.roster.map(s=>'<section><h3>'+esc(s.alias)+' · '+esc(s.email)+'</h3><p>Last sign-in '+date(s.last_login)+'</p><p>'+esc(s.grades.map(g=>g.course+' '+g.best+'% ('+g.attempts+' attempts)').join(' · '))+'</p>'+(owner?action('admin/active',s.active?'Suspend access':'Restore access',s.student+':'+s.active):'')+'</section>').join('')+
     (owner?'<details><summary>Recent activity</summary>'+d.audit.map(x=>'<p>'+date(x.at)+' · '+esc(x.actor)+' · '+esc(x.action)+' '+esc(x.ref)+'</p>').join('')+'</details>':''));
 }
+const study = studyView({ box, directory:catalog.directory, passes, labs, trackName, esc, link, action, message, navigate });
 async function session(){
+  if (publicSite) return;
   info=await api('info').catch(()=>null);
   me=info?await api('me').catch(()=>null):null;
 }
@@ -286,16 +296,25 @@ async function render(){
   const n=++turn;
   let [page,id,sub]=(location.hash.slice(1)||'directory').split('/');
   if(['test','diagnostic','groups','records','admin'].includes(page)&&!me)page='signin';
-  const items=[['directory','Courses'],['practice','Practice tests'],['labs','Simulation labs'],['goals','Capstones'],['records','Gradebook'],['calendar','Calendar'],['groups','Groups & chat'],['tv','Blueback TV'],['resources','Career center'],['support','Support']];
+  const items=[['directory','Courses'],['study','My Courses'],['practice','Practice tests'],['labs','Simulation labs'],['goals','Capstones'],['records','Gradebook'],['calendar','Calendar'],['groups','Groups & chat'],['tv','Blueback TV'],['resources','Career center'],['support','Support']];
   if(admin())items.push(['admin','Admin desk']);
-  $('nav').innerHTML=items.map(([path,name])=>'<a '+(page===path?'aria-current="page"':'')+' href="#'+path+'">'+name+'</a>').join('');
+  $('nav').innerHTML=(!me?'<a href="/university#enroll">Enroll</a>':'')+items.map(([path,name])=>'<a '+(page===path?'aria-current="page"':'')+' href="#'+path+'">'+name+'</a>').join('');
   $('auth').textContent=me?'Sign out':'Sign in';
   $('identity').textContent=admin()?'Faculty':me?.alias||'';
   $('notice').innerHTML=(info?.notice?'<p class="alert">'+esc(info.notice)+'</p>':'')+
-    (!info?'<p class="muted">Public preview · Sign-in requires the Azure campus.</p>':'');
+    (!info&&page!=='study'?'<p class="muted">Free self-study and practice are open. Sign in on the school campus for graded work.</p>':'');
   message('');view('');window.scrollTo(0,0);
   try {
-    if(page==='course')await lesson(course(id),n);
+    if(page==='study')study.open(id);
+    else if(page==='course'){
+      await lesson(course(id),n);
+      try {
+        if (id && sessionStorage.getItem('bu.application-received') === id) {
+          sessionStorage.removeItem('bu.application-received');
+          message('Application received. Admission is pending registrar review. You can practice while you wait.');
+        }
+      } catch {}
+    }
     else if(page==='practice')practiceCenter(id);
     else if(['test','diagnostic'].includes(page)&&course(id))await exam(course(id),n,page==='diagnostic');
     else if(page==='admin'&&admin()){const d=await api('admin/desk');if(n===turn)desk(d)}
@@ -322,6 +341,8 @@ box.addEventListener('click',async event=>{
   const button=event.target.closest('[data-act]');if(!button)return;
   const {act,value}=button.dataset;
   const [id,state]=value.split(':');
+  if(act==='pass-download')return study.download();
+  if(act==='pass-clear')return study.clear();
   if(act==='channel')return television(Number(value));
   if(act==='save'){
     const data=Object.fromEntries(new FormData(button.form));

@@ -80,7 +80,17 @@ function init() {
   const sel = $('#course');
   sel.innerHTML = COURSES.map(c => `<option value="${c.id}">${c.title} (${(TESTS[c.id] || []).length} questions)</option>`).join('');
   const want = new URLSearchParams(location.search).get('course');
-  if (want && TESTS[want]) sel.value = want;
+  if (want && Object.hasOwn(TESTS, want)) {
+    sel.value = want;
+    try {
+      if (sessionStorage.getItem('bu.application-received') === want) {
+        sessionStorage.removeItem('bu.application-received');
+        const notice = $('#application-status');
+        notice.hidden = false;
+        notice.textContent = 'Application received. Admission is pending registrar review. You can practice while you wait.';
+      }
+    } catch {}
+  }
   $('#pick-form').addEventListener('submit', e => { e.preventDefault(); start(sel.value); });
   document.querySelectorAll('[data-sure]').forEach(b => b.addEventListener('click', () => reveal(b.dataset.sure)));
   document.querySelectorAll('[data-cause]').forEach(b => b.addEventListener('click', () => { run.log.push(b.dataset.cause); $('#cause').hidden = true; }));
