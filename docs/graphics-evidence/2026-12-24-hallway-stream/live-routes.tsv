@@ -1,0 +1,26 @@
+route	status	content_type	seconds	final_url	curl_exit
+/	200	text/html	3.687531	https://bluebackgaming.com/	0
+/casino-floor/	200	text/html	3.524538	https://bluebackgaming.com/casino-floor/	0
+/casino-floor/hall-v2.js	200	text/javascript	3.345845	https://bluebackgaming.com/casino-floor/hall-v2.js	0
+/casino-floor/opening.js	200	text/javascript	4.484697	https://bluebackgaming.com/casino-floor/opening.js	0
+/casino-floor/floor.css	200	text/css	4.606000	https://bluebackgaming.com/casino-floor/floor.css	0
+/casino-floor/hall/scenes.json	200	application/json	4.320729	https://bluebackgaming.com/casino-floor/hall/scenes.json	0
+/casino-floor/hall/flagship.webp	200	image/webp	4.691638	https://bluebackgaming.com/casino-floor/hall/flagship.webp	0
+/casino-floor/hall/BBH-001.webp	200	image/webp	4.368528	https://bluebackgaming.com/casino-floor/hall/BBH-001.webp	0
+/casino-floor/hall/BBH-002.webp	200	image/webp	4.454849	https://bluebackgaming.com/casino-floor/hall/BBH-002.webp	0
+/casino-floor/hall/BBH-003.webp	200	image/webp	2.997094	https://bluebackgaming.com/casino-floor/hall/BBH-003.webp	0
+/health	200	application/json; charset=utf-8	2.692526	https://bluebackgaming.com/health	0
+/build.json	200	application/json	2.623390	https://bluebackgaming.com/build.json	0
+/truth-ave	200	text/html	3.063480	https://bluebackgaming.com/casino-floor/truth-ave.html	0
+/killa-city	200	text/html	3.079748	https://bluebackgaming.com/casino-floor/killa-city.html	0
+/i-70	200	text/html	2.770698	https://bluebackgaming.com/casino-floor/i70.html	0
+/kc-3d	200	text/html	2.826186	https://bluebackgaming.com/casino-floor/kc-3d.html	0
+/london	200	text/html	3.011905	https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn	0
+/the-don/mobility.html	200	text/html	2.691060	https://bluebackgaming.com/the-don/mobility.html	0
+/slaughterhouse9/	200	text/html	3.267567	https://bluebackgaming.com/slaughterhouse9/index.html	0
+/room?game=tunk	200	text/html	2.969611	https://bluebackgaming.com/room?game=tunk	0
+/room?game=pitty-pat	200	text/html	2.739531	https://bluebackgaming.com/room?game=pitty-pat	0
+/room?game=solitaire	200	text/html	3.072202	https://bluebackgaming.com/room?game=solitaire	0
+/room?game=dominoes	200	text/html	3.101860	https://bluebackgaming.com/room?game=dominoes	0
+/cabinet?mode=classic	200	text/html	3.063703	https://bluebackgaming.com/cabinet?mode=classic	0
+/cabinet?mode=royale	200	text/html	2.581630	https://bluebackgaming.com/cabinet?mode=royale	0

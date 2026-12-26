@@ -1,0 +1,66 @@
+{
+  "liveCommit": "d7487e0be956b10901025d93872686e9ea6c31de",
+  "health": {
+    "ok": true,
+    "mode": "DEMO_ONLY",
+    "ts": 1798109497353
+  },
+  "assets": [
+    {
+      "path": "/casino-floor/index.html",
+      "live": "7b61cd86b3b22b424978fbb7aca47228e863dc1d50ca3d80535e87ad5485a891",
+      "parent": "7b61cd86b3b22b424978fbb7aca47228e863dc1d50ca3d80535e87ad5485a891",
+      "candidate": "8c7540ec2edd7c08748613e14dcabcef45fa8d045f5d5ab0258e0a974a7e768a",
+      "liveMatchesParent": true
+    },
+    {
+      "path": "/casino-floor/hall-v2.js",
+      "live": "5e98a3b1ec2e51e581b6dd8c76f95ddacdfbd968a0682ac0fc0bc333802e410b",
+      "parent": "5e98a3b1ec2e51e581b6dd8c76f95ddacdfbd968a0682ac0fc0bc333802e410b",
+      "candidate": "c25fb2e4d4bc60fbb234c9c43a08c163094ec77b440728b5323ecacc58185efc",
+      "liveMatchesParent": true
+    },
+    {
+      "path": "/casino-floor/floor.css",
+      "live": "f41215ca023ed697fff8d320bd2f9e3617c7cdc1be5db92f3d12d1823d7859bf",
+      "parent": "f41215ca023ed697fff8d320bd2f9e3617c7cdc1be5db92f3d12d1823d7859bf",
+      "candidate": "5a4fffc90453c1480d4c55dd78f7508db453cd9ea0083119cc85ebee18cf76a2",
+      "liveMatchesParent": true
+    },
+    {
+      "path": "/casino-floor/hall/scenes.json",
+      "live": "e229c8181e1e99beea1686f5ed9f8a16e8389fee7a91eb521ba43963f1573833",
+      "parent": "e229c8181e1e99beea1686f5ed9f8a16e8389fee7a91eb521ba43963f1573833",
+      "candidate": "e229c8181e1e99beea1686f5ed9f8a16e8389fee7a91eb521ba43963f1573833",
+      "liveMatchesParent": true
+    },
+    {
+      "path": "/casino-floor/hall/flagship.webp",
+      "live": "8d8b0cd7f757d6994b8524e50c5f21033ba60765fad51872434ee93aed76b4cf",
+      "parent": "8d8b0cd7f757d6994b8524e50c5f21033ba60765fad51872434ee93aed76b4cf",
+      "candidate": "8d8b0cd7f757d6994b8524e50c5f21033ba60765fad51872434ee93aed76b4cf",
+      "liveMatchesParent": true
+    },
+    {
+      "path": "/casino-floor/hall/BBH-001.webp",
+      "live": "9dda526760ca1abe5cedc5c8f5a2f1ad94fceafc57f45ca1b132745a883fc338",
+      "parent": "9dda526760ca1abe5cedc5c8f5a2f1ad94fceafc57f45ca1b132745a883fc338",
+      "candidate": "9dda526760ca1abe5cedc5c8f5a2f1ad94fceafc57f45ca1b132745a883fc338",
+      "liveMatchesParent": true
+    },
+    {
+      "path": "/casino-floor/hall/BBH-002.webp",
+      "live": "62037f08d2aa0ba0b2143365084b906d618370693c08889cd233214531d5dd90",
+      "parent": "62037f08d2aa0ba0b2143365084b906d618370693c08889cd233214531d5dd90",
+      "candidate": "62037f08d2aa0ba0b2143365084b906d618370693c08889cd233214531d5dd90",
+      "liveMatchesParent": true
+    },
+    {
+      "path": "/casino-floor/hall/BBH-003.webp",
+      "live": "4cba833cb5b66859dceb0450214b3bb4e4d43603db64176c0e1cf07ab6861d65",
+      "parent": "4cba833cb5b66859dceb0450214b3bb4e4d43603db64176c0e1cf07ab6861d65",
+      "candidate": "4cba833cb5b66859dceb0450214b3bb4e4d43603db64176c0e1cf07ab6861d65",
+      "liveMatchesParent": true
+    }
+  ]
+}

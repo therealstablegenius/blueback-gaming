@@ -1,0 +1,24 @@
+ready desktop before 1753.4910130000003
+race desktop before BBH-002 BBH-003
+failed-image case desktop before BBH-002 BBH-004
+{"profile":"desktop","variant":"before","scene":"BBH-002","saved":"BBH-003","failed":"Midnight Royale — Velvet Salon","hit":10,"requests":13,"passed":true}
+ready desktop after 339.62500199999886
+race desktop after BBH-003 BBH-003
+failed-image case desktop after BBH-003 BBH-003
+{"profile":"desktop","variant":"after","scene":"BBH-003","saved":"BBH-003","failed":"Midnight Royale — Sunburst Arcade","hit":10,"requests":11,"passed":true}
+ready phone before 252.32055899999978
+race phone before BBH-001 BBH-003
+failed-image case phone before BBH-001 BBH-004
+{"profile":"phone","variant":"before","scene":"BBH-001","saved":"BBH-003","failed":"Midnight Royale — Velvet Salon","hit":10,"requests":13,"passed":true}
+ready phone after 948.8365359999989
+race phone after BBH-003 BBH-003
+failed-image case phone after BBH-003 BBH-003
+{"profile":"phone","variant":"after","scene":"BBH-003","saved":"BBH-003","failed":"Midnight Royale — Sunburst Arcade","hit":10,"requests":11,"passed":true}
+ready compact before 691.3724500000026
+race compact before BBH-001 BBH-003
+failed-image case compact before BBH-001 BBH-004
+{"profile":"compact","variant":"before","scene":"BBH-001","saved":"BBH-003","failed":"Midnight Royale — Velvet Salon","hit":10,"requests":13,"passed":true}
+ready compact after 629.0662870000015
+race compact after BBH-003 BBH-003
+failed-image case compact after BBH-003 BBH-003
+{"profile":"compact","variant":"after","scene":"BBH-003","saved":"BBH-003","failed":"Midnight Royale — Sunburst Arcade","hit":10,"requests":11,"passed":true}
