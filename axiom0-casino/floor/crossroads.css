@@ -4,10 +4,10 @@
 #cast { padding-left: 18px; font-size: 14px; } #cast b { color: #ffd98a; } details summary { cursor: pointer; color: #f5b942; margin: 6px 0; }
 #extra { position: fixed; z-index: 4; right: 14px; bottom: calc(112px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; } #extra button { touch-action: none; }
 /* his scene headings, like a film's slug lines */
-#slug { position: fixed; z-index: 3; left: 50%; top: 22%; transform: translateX(-50%); margin: 0; font: 700 clamp(15px, 2.6vw, 24px) 'Courier New', monospace; letter-spacing: .14em; color: #f3eee2; text-shadow: 0 2px 8px #000; opacity: 0; pointer-events: none; white-space: nowrap; }
-#slug.on { animation: slug 2.6s ease forwards; } @keyframes slug { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
-#cue { position: fixed; z-index: 3; left: 50%; top: 40%; transform: translateX(-50%); margin: 0; font: 800 clamp(16px, 3vw, 28px) system-ui, sans-serif; letter-spacing: .3em; color: #f5b942; text-shadow: 0 0 18px #000; opacity: 0; pointer-events: none; white-space: nowrap; }
-#cue.on { animation: slug 1.8s ease forwards; }
+#slug { position: fixed; z-index: 3; left: 50%; top: 22%; transform: translateX(-50%); margin: 0; font: 700 clamp(15px, 2.6vw, 24px) 'Courier New', monospace; letter-spacing: .14em; color: #f3eee2; text-shadow: 0 2px 8px #000; opacity: 0; pointer-events: none; width: max-content; max-width: 90vw; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+#slug.on { animation: slug 2.4s ease forwards; } @keyframes slug { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
+#cue { position: fixed; z-index: 3; left: 50%; top: 40%; transform: translateX(-50%); margin: 0; font: 800 clamp(16px, 3vw, 28px) system-ui, sans-serif; letter-spacing: .3em; color: #f5b942; text-shadow: 0 0 18px #000; opacity: 0; pointer-events: none; width: max-content; max-width: 90vw; white-space: normal; overflow-wrap: anywhere; text-align: center; }
+#cue.on { animation: slug 1.6s ease forwards; }
 #tasks { position: fixed; z-index: 3; left: 14px; top: calc(92px + env(safe-area-inset-top)); margin: 0; padding: 8px 12px 8px 30px; background: #0c0a14c8; border-radius: 6px; max-width: 280px; font-size: 13px; } #tasks li { color: #8a8070; } #tasks li.now { color: #f3eee2; font-weight: 600; } #tasks li.done { color: #6ac46a; text-decoration: line-through; }
 #meter { position: fixed; z-index: 3; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); width: min(320px, 60vw); padding: 6px 10px; background: #0c0a14d9; border-radius: 6px; font-size: 12px; text-align: center; } #meter i { display: block; height: 8px; background: linear-gradient(90deg, #6ac46a, #f5b942, #ff4a3a); border-radius: 4px; transform-origin: left; margin-bottom: 4px; }
 #arrow { position: fixed; z-index: 3; left: 50%; top: calc(16px + env(safe-area-inset-top)); width: 44px; height: 44px; margin-left: -22px; display: grid; place-items: center; font-size: 26px; color: #f5b942; text-shadow: 0 0 8px #000; } #arrow::after { content: attr(data-d); position: absolute; top: 46px; white-space: nowrap; font-size: 12px; color: #f3eee2; transform: none; }
@@ -26,6 +26,11 @@ body.y1956 #view { filter: sepia(.85) contrast(1.05) brightness(1.05); } body.ot
 #title-card { position: fixed; inset: 0; z-index: 6; display: grid; place-content: center; text-align: center; background: #000; } #title-card h2 { font-size: clamp(40px, 9vw, 96px); letter-spacing: .24em; margin: 0; } #title-card p { color: #cfc6b4; font-style: italic; font-size: clamp(16px, 2.4vw, 24px); }
 #end { background: #07060cf5; }
 @media (pointer: coarse) { #talk { bottom: calc(190px + env(safe-area-inset-bottom)); } #talk:not([hidden]) ~ #hint { display: none; } }
-@media (max-width: 600px) { #tasks { top: calc(104px + env(safe-area-inset-top)); max-width: 62vw; font-size: 12px; } #travel { grid-template-columns: repeat(2, 1fr); } #abil { display: none; } #slug { font-size: 13px; white-space: normal; width: 90vw; text-align: center; } }
+@media (max-width: 600px) { #tasks { top: calc(104px + env(safe-area-inset-top)); max-width: 62vw; font-size: 12px; } #travel { grid-template-columns: repeat(2, 1fr); } #abil { display: none; } #slug { font-size: 13px; } #cue { letter-spacing: .12em; } }
 @media (pointer: coarse) and (max-height: 500px) { #talk { bottom: max(12px, env(safe-area-inset-bottom)); width: min(380px, calc(100vw - 24px)); max-height: calc(100dvh - 94px); padding: 12px 14px; } #tasks { display: none; } #gps { display: none; } #travel { max-height: calc(100dvh - 20px); overflow: auto; } }
-@media (prefers-reduced-motion: reduce) { #veil, body.other #view { transition: none; } #slug.on, #cue.on { animation-duration: .01s; } }
+@media (prefers-reduced-motion: reduce) { #veil, body.other #view { transition: none; } #slug.on, #cue.on { animation: none; opacity: 1; } }
+
+/* Crossroads cinematic cues own the screen briefly (as the production pause dialog does).
+   Only the overlay presentation changes; the user's station, clock, volume and sound stay intact.
+   Controls return when the authored cue/title clears. No shared player changes. */
+body:has(#slug.on, #cue.on, #title-card:not([hidden])) > .sx8 { visibility: hidden; pointer-events: none; }
