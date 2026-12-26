@@ -1,0 +1,47 @@
+name: Floor Dominoes focus paired evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/dominoes.js'
+      - 'deploy/test-floor-domino-focus.mjs'
+      - '.github/workflows/floor-domino-focus.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin exact live-source baseline
+        run: |
+          mkdir -p "$RUNNER_TEMP/floor-domino-baseline"
+          git fetch --depth=1 origin bdae3717df2d7354ae58c4e24f326c01d3d21766
+          git show bdae3717df2d7354ae58c4e24f326c01d3d21766:axiom0-casino/floor/dominoes.js > "$RUNNER_TEMP/floor-domino-baseline/dominoes.js"
+      - run: npm run build:casino
+      - run: npm test
+      - run: npm run test:portals
+      - run: npm run test:engine
+      - run: npm run test:genine
+      - run: npm run test:release
+      - run: npm run test:saas
+      - name: Compare focus and gameplay
+        run: |
+          BASELINE_ASSET_DIR="$RUNNER_TEMP/floor-domino-baseline" EVIDENCE_DIR="$RUNNER_TEMP/floor-domino-focus" node deploy/test-floor-domino-focus.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: floor-domino-focus-paired
+          path: ${{ runner.temp }}/floor-domino-focus
+          if-no-files-found: warn
