@@ -1,6 +1,9 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-25.
 export const CHECKED = '2026-12-26';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "Palmer Park", "District 3 public park information; confirm access with the publisher", "https://kcparks.org/places/palmer-park/"],
+  ["City / regional", "Skiles Park", "District 3 public park information; confirm access with the publisher", "https://kcparks.org/places/skiles-park/"],
+  ["City / regional", "MARC caregiver support", "Regional public caregiver program and referral information; confirm eligibility and availability", "https://marc.org/aging/aging-and-adult-services/caregiver-support"],
   ["City / regional", "Ashland Square Sprayground", "Official park amenity reference; check current opening and seasonal availability with KC Parks", "https://kcparks.org/places/ashland-sprayground/"],
   ["City / regional", "Kansas City Downtown Airport – Wheeler Field", "Official airport overview for visitors and aviation services; check current operating conditions and access", "https://flymkc.com/"],
   ["City / regional", "Wheeler Field aviation services", "Official directory of airport businesses, general aviation, hangar and fuel services; verify availability with the operator", "https://flymkc.com/services"],
@@ -8,6 +11,10 @@ export const RESOURCES = Object.freeze([
   ["City / regional", "MARC regional climate action plan", "Voluntary ten-county regional resilience plan and publisher documents; no official endorsement or live hazard status", "https://marc.org/environment/environment-plans/climate-action-plan"],
   ["Missouri", "Missouri school directory and map", "Official public school district and building directory; reference maps, verify district boundaries with local authorities", "https://dese.mo.gov/data-system-management/directory"],
   ["Missouri", "Missouri school district reference maps", "Official school district area and legislative-district references; not legal boundaries or eligibility determinations", "https://dese.mo.gov/financial-admin-services/school-governance/maps"],
+  ["Federal", "Census urban and rural classification", "National statistical urban-area definitions and historical delineations; not legal or service boundaries", "https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html"],
+  ["Federal", "FTA National Transit Database", "Historical US transit agency data and planning products; not a live timetable", "https://www.transit.dot.gov/ntd/ntd-data"],
+  ["Federal", "HUD Open Data Portal", "Federal housing and community development data directory; check provider terms and eligibility", "https://data.hud.gov/"],
+  ["Federal", "Census geography glossary", "Definitions of Census geographic areas; statistical units are not necessarily legal jurisdictions", "https://www.census.gov/programs-surveys/geography/about/glossary.html"],
   ["Federal", "Census 119th Congress district reference maps", "Historical 119th Congress (2025–2027) map series; check current jurisdiction with the official publisher, not voting eligibility or legal boundaries", "https://www.census.gov/geographies/reference-maps/2025/geo/cong-dist-119-wall.html"],
   ["Federal", "Census metro and micro area delineation files", "Official statistical area definitions and downloadable delineations; vintage varies, not legal boundaries or service eligibility", "https://www.census.gov/programs-surveys/metro-micro/about/delineation-files.html"],
   ["Federal", "Census 2026 Gazetteer geography files", "Public geographic codes, area measurements and representative coordinates; not entrances, service locations or legal boundaries", "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2026.html"],
