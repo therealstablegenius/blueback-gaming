@@ -49,3 +49,8 @@
 #equipment-controls button:disabled{opacity:.55;cursor:default}
 #equipment-catalog [data-equip][aria-pressed=true]{border-color:var(--green);color:var(--green);background:#203a3b}
 @media(max-width:360px){#equipment-controls{grid-template-columns:minmax(0,1fr)}#equipment-controls #equipment-results{min-height:1em}}
+
+/* Campaign equipment navigation: visible focus even if the last input was
+   a pointer, but only while a standard controller is detected in this menu. */
+.menu-pad-help{color:var(--muted,#a9bdb1);font-size:.78rem;line-height:1.45;margin:.45rem 0 .65rem}
+[data-menu-controller=true] :focus{outline:2px solid var(--gold);outline-offset:3px}

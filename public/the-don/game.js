@@ -7,6 +7,7 @@ import {createAtlas} from './atlas.js';
 import {createAssetPreview} from './arsenal-preview.js';
 import {createArsenalUI} from './arsenal-ui.js';
 import {utilityStatus} from './arsenal.js';
+import {createCampaignMenuPad} from './arsenal-menu-pad.js';
 import {readMemory,writeMemory,createCharacterSession,observeCharacter,openingLine,nextCharacterLine,recordCompletion,characterSnapshot,HISTORICAL_QUOTES} from './character-runtime.js';
 const $=id=>document.getElementById(id),save=getSave(localStorage);
 let current=0,screen='home',state=null,world=null,atlas=null,pausedByMap=false,playingBeforePause=false,raf=0,last=performance.now(),captionUntil=0;
@@ -16,6 +17,22 @@ const panels=['home','briefing','catalog','result'], hud=$('hud'),touch=$('touch
 const stage=$('stage'), radar=$('radar'), rc=radar.getContext('2d');
 const preview=createAssetPreview({panel:$('asset-preview'),host:$('preview-canvas'),title:$('preview-title'),turn:$('preview-turn'),quality:$('preview-quality'),stats:$('preview-stats'),close:$('preview-close')});
 const arsenal=createArsenalUI({select:$('utility-select'),description:$('utility-description'),catalogToggle:$('equipment-toggle'),catalog:$('equipment-catalog'),status:$('utility-status'),guide:$('utility-guide'),action:$('utility-action'),storage:localStorage,onMessage:msg=>caption(msg,3),onPreview:preview.show,onClosePreview:preview.close,previewButton:$('utility-preview')});
+// Menu controls are deliberately scoped away from live gameplay, the cave
+// iframe, and the background behind an open inspection or atlas.
+const menuPad=createCampaignMenuPad({doc:document,getPads:()=>navigator.getGamepads?.()||[],getScope:()=>{
+ const scope=(id,back)=>({root:$(id),back});
+ if(!$('map-panel').hidden)return scope('map-panel',()=>$('map-close').click());
+ if(screen==='briefing'){
+  if(!$('asset-preview').hidden)return scope('asset-preview',()=>$('preview-close').click());
+  return scope('briefing',()=>{const toggle=$('equipment-toggle');if(toggle.getAttribute('aria-expanded')==='true'){toggle.click();toggle.focus()}else $('brief-back').click()});
+ }
+ if(screen==='home')return scope('home');
+ if(screen==='catalog')return scope('catalog',()=>$('catalog-back').click());
+ if(screen==='result')return scope('result',()=>$('return-home').click());
+ return null;
+}});
+window.addEventListener('blur',menuPad.reset);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)menuPad.reset()});
 const runFor=ep=>createRun(ep,save.mode,difficulty,arsenal.selection(save.mode));
 function setupWorld(ep){world.setup(ep,state);addCaveEntrance(world,ep.id)}
 function cavePrompt(){
@@ -77,7 +94,7 @@ window.addEventListener('don-context-lost',()=>{if(screen==='playing')togglePaus
 async function adaptBlueback(){try{const m=await import('../casino-floor/game-input.js');const settings=m.loadSettings();difficulty=settings.difficulty; m.installRemap([{id:'fire',label:'Pulse',code:'Space'},{id:'interact',label:'Interact',code:'KeyE'},{id:'reload',label:'Shield',code:'KeyQ'},{id:'utility',label:'Utility',code:'KeyV'}],()=>settings); // Reuse Blueback controls where available.
  if(m.GamepadInput){pad=new m.GamepadInput({move(x,y){input.x=x;input.z=-y},look(){},fire(v){input.fire=v;input.aim=null},aim(){},press(code,down){if(!down)return;if(code==='KeyE')doInteraction();if(code==='KeyQ')doShield();if(code==='KeyV')doUtility();if(code==='Escape')togglePause()},active:()=>screen==='playing'}, {0:'KeyE',1:'KeyQ',2:'KeyV',7:'fire',9:'Escape'},()=>settings)}}catch{/* standalone fallback: keyboard and touch remain functional */}}
 let hudTime=0;
-function tick(t){raf=requestAnimationFrame(tick);const dt=Math.min(.06,(t-last)/1000||.016);last=t;if(pad?.poll)try{pad.poll(dt)}catch{pad=null}if(screen==='playing'&&state){step(state,dt,keyInput());observeCharacter(character,state);if(state.events.length){caption(state.events.splice(0).join(' · '));}else if(!captionUntil||t>captionUntil){const line=nextCharacterLine(character,state);if(line)caption(line,5);else if(captionUntil){$('caption').textContent='';captionUntil=0}}hudTime+=dt;if(hudTime>.08){refreshHUD();hudTime=0}if(state.status!=='playing'){refreshHUD();end()}}if(world&&state&&screen!=='paused'&&screen!=='cave'){world.update(state,dt)}}
+function tick(t){raf=requestAnimationFrame(tick);const dt=Math.min(.06,(t-last)/1000||.016);last=t;if(pad?.poll)try{pad.poll(dt)}catch{pad=null}menuPad.poll();if(screen==='playing'&&state){step(state,dt,keyInput());observeCharacter(character,state);if(state.events.length){caption(state.events.splice(0).join(' · '));}else if(!captionUntil||t>captionUntil){const line=nextCharacterLine(character,state);if(line)caption(line,5);else if(captionUntil){$('caption').textContent='';captionUntil=0}}hudTime+=dt;if(hudTime>.08){refreshHUD();hudTime=0}if(state.status!=='playing'){refreshHUD();end()}}if(world&&state&&screen!=='paused'&&screen!=='cave'){world.update(state,dt)}}
 try{world=new WorldRenderer(stage);state=runFor(EPISODES[0]);setupWorld(EPISODES[0]);soundLabel();showHome();loadNarration();adaptBlueback();raf=requestAnimationFrame(tick);document.body.dataset.ready='true'}catch(e){document.body.dataset.ready='error';$('continue').disabled=true;$('choose').disabled=true;const p=document.createElement('p');p.className='fiction';p.textContent='3D rendering is unavailable on this device. Try a modern WebGL-capable browser.';$('home').querySelector('.intro').append(p);console.warn('THE DON setup:',e.message)}
 // Local regression harness can inspect non-sensitive simulation state. No server, location or account data.
 window.TheDon={snapshot:()=>state?{screen,episode:current+1,mode:state.mode,player:{...state.player},ally:{...state.ally},status:state.status,progress:state.progress,score:state.score,drones:state.drones.length,character:characterSnapshot(character),utility:utilityStatus(state),ready:document.body.dataset.ready}:null};

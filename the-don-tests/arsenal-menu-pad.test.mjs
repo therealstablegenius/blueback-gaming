@@ -1,0 +1,66 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createCampaignMenuPad,menuControls,navigateMenu} from '../public/the-don/arsenal-menu-pad.js';
+
+function fixture(){
+ const doc={activeElement:null,hidden:false,focused:true,hasFocus(){return this.focused},
+  createElement(){return {setAttribute(){},textContent:'',remove(){this.removed=true}}}};
+ const element=(tag,props={})=>Object.assign(new class extends EventTarget{
+  tagName=tag;tabIndex=0;disabled=false;hidden=false;inert=false;ariaDisabled=false;clicks=0;
+  getAttribute(key){return key==='aria-disabled'&&this.ariaDisabled?'true':null}
+  closest(){return this.hidden||this.inert?this:null}
+  getClientRects(){return this.zeroSize?[]:[{}]}
+  focus(){doc.activeElement=this}
+  click(){this.clicks++}
+ },props);
+ const root=items=>({ownerDocument:doc,dataset:{},items,querySelectorAll(){return this.items},
+  querySelector(){return null},prepend(n){this.notice=n}});
+ const select=element('SELECT',{selectedIndex:1,options:[{}, {}, {}]});
+ const preview=element('BUTTON'),hidden=element('BUTTON',{hidden:true}),link=element('A'),
+  disabled=element('BUTTON',{disabled:true}),inert=element('BUTTON',{inert:true}),
+  ariaDisabled=element('BUTTON',{ariaDisabled:true}),zero=element('BUTTON',{zeroSize:true});
+ const main=root([select,hidden,disabled,ariaDisabled,inert,zero,preview,link]);
+ const close=element('BUTTON'),turn=element('BUTTON'),inspection=root([close,turn]);
+ const device={mapping:'standard',connected:true,index:0,id:'virtual',axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
+ let selectedScope={root:main,back:()=>{main.backs=(main.backs||0)+1}};
+ const pads=[device];const menu=createCampaignMenuPad({doc,getScope:()=>selectedScope,getPads:()=>pads});
+ const set=(...buttons)=>{device.buttons.forEach((b,i)=>{b.pressed=buttons.includes(i);b.value=Number(b.pressed)});menu.poll()};
+ return {doc,main,inspection,select,preview,link,close,turn,pads,device,menu,set,scope(value){selectedScope=value}};
+}
+
+test('focused menu moves only among visible enabled controls, adjusts native selects, and activates real controls',()=>{
+ const f=fixture(),{main,doc,select,preview,link}=f;
+ assert.deepEqual(menuControls(main),[select,preview,link]);
+ let changes=0;select.addEventListener('change',e=>{assert.equal(e.bubbles,true);changes++});
+ navigateMenu(main,[0]);assert.equal(doc.activeElement,select);assert.equal(select.clicks,0);
+ navigateMenu(main,[15]);assert.equal(select.selectedIndex,2);assert.equal(changes,1);
+ navigateMenu(main,[15]);assert.equal(select.selectedIndex,2);assert.equal(changes,1);
+ navigateMenu(main,[14]);assert.equal(select.selectedIndex,1);assert.equal(changes,2);
+ navigateMenu(main,[0]);assert.equal(select.clicks,0);
+ navigateMenu(main,[13]);assert.equal(doc.activeElement,preview);
+ navigateMenu(main,[0]);assert.equal(preview.clicks,1);
+ navigateMenu(main,[15]);assert.equal(doc.activeElement,link);
+ navigateMenu(main,[0]);assert.equal(link.clicks,1);
+ navigateMenu(main,[13]);assert.equal(doc.activeElement,select);
+ navigateMenu(main,[12]);assert.equal(doc.activeElement,link);
+ navigateMenu(main,[1,0,13],()=>main.backs=1);assert.equal(main.backs,1);assert.equal(link.clicks,1);
+});
+test('menu uses fresh standard controller edges, neutral on scope changes, blur, device swap and disconnect',()=>{
+ const f=fixture(),{doc,main,inspection,select,preview,close,turn,device,menu,set}=f;
+ set(0);assert.equal(doc.activeElement,null);assert.match(main.notice.textContent,/Release/);
+ set();assert.match(main.notice.textContent,/moves focus/);
+ set(13);assert.equal(doc.activeElement,select);set(13);assert.equal(doc.activeElement,select);
+ set();set(13);assert.equal(doc.activeElement,preview);set();set(0);assert.equal(preview.clicks,1);
+ let backs=0;f.scope({root:inspection,back:()=>backs++});set(0);
+ assert.equal(doc.activeElement,preview);assert.equal(close.clicks,0);assert.equal(main.dataset.menuController,undefined);
+ set();set(0);assert.equal(doc.activeElement,close);assert.equal(close.clicks,0);
+ set();set(13);assert.equal(doc.activeElement,turn);set();set(0);assert.equal(turn.clicks,1);set(0);assert.equal(turn.clicks,1);
+ set();set(1,0);assert.equal(backs,1);assert.equal(turn.clicks,1);
+ doc.focused=false;set(0);assert.equal(inspection.dataset.menuController,undefined);
+ doc.focused=true;set(0);assert.equal(turn.clicks,1);set();set(0);assert.equal(turn.clicks,2);
+ device.id='replacement';set(1);assert.equal(backs,1);set();set(1);assert.equal(backs,2);
+ device.connected=false;set();assert.equal(inspection.dataset.menuController,undefined);
+ device.connected=true;set(0);assert.equal(turn.clicks,2);set();set(0);assert.equal(turn.clicks,3);
+ device.mapping='unknown';set();assert.equal(inspection.dataset.menuController,undefined);
+ f.scope(null);set(0);assert.equal(turn.clicks,3);assert.equal(inspection.dataset.menuController,undefined);
+});
