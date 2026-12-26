@@ -16,6 +16,7 @@ import { KCAirNPCs } from './kc-air-npcs.js';
 import { ObservedAirView } from './kmkc-air-view.js';
 import { KCRailView } from './kc-rail-view.js';
 import { TransportAudio } from './transport-audio.js';
+import { connectPublicSafetyPanel } from './public-safety-manager.js';
 import { KMKC, airportScenery } from './kmkc-airport.js';
 import { SoulsView } from './kc-souls-view.js';
 import { Drive, GARAGE } from './kc-drive.js';
@@ -264,6 +265,7 @@ $('observed-air-btn').addEventListener('click',()=>{
 });
 $('observed-rail-btn').addEventListener('click',()=>{const on=!observedRail.enabled;observedRail.setEnabled(on);$('observed-rail-btn').setAttribute('aria-pressed',String(on));say(on?'Public streetcar locations · feed status on button.':'Observed rail off.');});
 $('transport-sound-btn').addEventListener('click',async()=>{const on=await transportAudio.toggle();$('transport-sound-btn').setAttribute('aria-pressed',String(on));});
+const callManager=connectPublicSafetyPanel($('public-safety'),$('public-safety-btn'),{onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
 $('kmkc-atc-btn').addEventListener('click',()=>{window.open('https://www.liveatc.net/search/?icao=KMKC','_blank','noopener,noreferrer');});
 $('kmkc-btn').addEventListener('click',()=>{if(cam.mode!=='orbit')setMode('orbit');go(KMKC.lat,KMKC.lon,'Kansas City Downtown Airport – Wheeler Field');});
 $('garage').addEventListener('click', () => { drive.choose(drive.pick + 1); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); else say(`Driving ${GARAGE[drive.pick].mine && !GARAGE[drive.pick].small ? '' : 'the '}${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); });
@@ -298,7 +300,7 @@ $('city-news-btn').addEventListener('click', async () => {
 $('city-news').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('city-news').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) {clearInput();transportAudio.stopAll();} });
@@ -376,7 +378,7 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0;
 function frame(now) {
-  if ($('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if ($('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
@@ -437,7 +439,7 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, observedAir, observedRail, airport, transportAudio, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, observedAir, observedRail, airport, transportAudio, callManager, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
