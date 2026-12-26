@@ -6,6 +6,8 @@
 import * as THREE from './three.module.js';
 import { makeVehicle } from './kc-vehicles.js';
 import { rideMesh, sitter } from './kc-rides.js';
+import {solo} from './motor-pool.js';
+import {TRUCK_TRAINING,rigCenters} from './cdl-training-core.js';
 
 export const GARAGE = [
   { name: 'Apex GT', kind: 'coupe', color: 0xc8322b, accel: 7, top: 38, steer: 0.55 },
@@ -34,32 +36,33 @@ export function rider() {
 /** One step of the car: speed from gas/brake, heading from steering, both scaled by dt. Pure, for tests. */
 export function stepCar(car, spec, dt, { ahead = 0, turn = 0, brake = false } = {}) {
   let v = car.v + ahead * spec.accel * dt;
-  if (ahead < 0 && car.v > 0) v = car.v - 14 * dt; // pressing S while rolling forward brakes first
+  if (ahead < 0 && car.v > 0) v = car.v - (spec.brake||14) * dt; // pressing S while rolling forward brakes first
   v *= Math.exp(-dt * (ahead ? 0.08 : 0.45)); if (brake) v *= Math.exp(-dt * 5);
-  v = Math.max(-8, Math.min(spec.top, v));
-  const yaw = car.yaw + Math.tan(turn * spec.steer) * v / 2.8 * dt;
+  v = Math.max(-(spec.reverse||8), Math.min(spec.top, v));
+  const yaw = car.yaw + Math.tan(turn * spec.steer) * v / (spec.wheelbase||2.8) * dt;
   return { x: car.x + Math.sin(yaw) * v * dt, z: car.z + Math.cos(yaw) * v * dt, yaw, v };
 }
 
 export class Drive {
   /** blocked(x, z, r) → true where the car can't go; cars() → [{x, z}] other vehicles. */
-  constructor(scene, { ground, blocked, cars = () => [] }) {
-    Object.assign(this, { scene, ground, blocked, cars }); this.pick = 0; this.car = null; this.state = { x: 0, z: 0, yaw: 0, v: 0 };
+  constructor(scene, { ground, blocked, cars = () => [], training=false, hazards=()=>[] }) {
+    Object.assign(this, { scene, ground, blocked, cars,training,hazards }); this.trainingHits=0;this.wasBlocked=false; this.pick = 0; this.car = null; this.state = { x: 0, z: 0, yaw: 0, v: 0 };
   }
-  get spec() { return GARAGE[this.pick]; }
-  choose(i) { this.pick = ((i % GARAGE.length) + GARAGE.length) % GARAGE.length; if (this.car) this.enter(this.state.x, this.state.z, this.state.yaw); }
+  get spec() { return this.training?TRUCK_TRAINING:GARAGE[this.pick]; }
+  choose(i) { if(this.training)return; this.pick = ((i % GARAGE.length) + GARAGE.length) % GARAGE.length; if (this.car) this.enter(this.state.x, this.state.z, this.state.yaw); }
   enter(x, z, yaw) {
     if (this.car) this.scene.remove(this.car);
-    this.car = this.spec.mine ? rideMesh(this.spec.kind, { seed: 5 }) : makeVehicle(this.spec.kind, this.spec.color); if (this.spec.mine && !this.spec.small) sitter(this.car, 'driver', 5); if (this.spec.bike) (this.car.userData.body || this.car).add(rider()); this.scene.add(this.car); Object.assign(this.state, { x, z, yaw, v: 0 }); this.place(); return this.car;
+    this.car = this.training?solo('semi',this.spec.color,{detail:true}):this.spec.mine ? rideMesh(this.spec.kind, { seed: 5 }) : makeVehicle(this.spec.kind, this.spec.color); if (this.spec.mine && !this.spec.small) sitter(this.car, 'driver', 5); if (this.spec.bike) (this.car.userData.body || this.car).add(rider()); this.scene.add(this.car); Object.assign(this.state, { x, z, yaw, v: 0 }); this.place(); return this.car;
   }
   leave() { if (this.car) this.scene.remove(this.car); this.car = null; this.state.v = 0; }
   place() { const s = this.state, g = this.ground(s.x, s.z); this.car.position.set(s.x, g ?? 0, s.z); this.car.rotation.y = s.yaw; }
   /** input: { ahead, turn, brake }. Returns the car's pose. */
   update(dt, input) {
     if (!this.car) return null; const s = this.state, n = stepCar(s, this.spec, dt, input), r = this.spec.bike || this.spec.small ? 0.7 : 1.3;
-    let hit = this.blocked(n.x, n.z, r);
-    if (!hit) for (const o of this.cars()) { const dx = o.x - n.x, dz = o.z - n.z; if (Math.hypot(dx, dz) < 4 && (dx * Math.sin(n.yaw) + dz * Math.cos(n.yaw)) * Math.sign(n.v || 1) > 0) { hit = true; break; } }
-    if (hit) { s.v = 0; s.yaw = n.yaw; } else Object.assign(s, n);
+    let hit = this.training?rigCenters(n,this.car.userData.L||21).some(p=>this.blocked(p.x,p.z,1.4)):this.blocked(n.x, n.z, r);
+    if(this.training&&!hit){const obstacles=[...this.cars(),...this.hazards()];hit=rigCenters(n,this.car.userData.L||21).some(p=>obstacles.some(o=>Number.isFinite(o.x)&&Number.isFinite(o.z)&&Math.hypot(p.x-o.x,p.z-o.z)<(o.radius||3)));}
+    if (!this.training&&!hit) for (const o of this.cars()) { const dx = o.x - n.x, dz = o.z - n.z; if (Math.hypot(dx, dz) < 4 && (dx * Math.sin(n.yaw) + dz * Math.cos(n.yaw)) * Math.sign(n.v || 1) > 0) { hit = true; break; } }
+    if (hit) { if(this.training&&!this.wasBlocked&&Math.abs(n.v)>.1)this.trainingHits++;s.v = 0; if(!this.training)s.yaw = n.yaw; } else Object.assign(s, n);this.wasBlocked=hit;if(this.training)this.car.userData.brake?.(!!input.brake||input.ahead<0||hit);
     const t = input.turn || 0; this.car.userData?.aero?.update(dt, { v: s.v, steer: t * this.spec.steer, brake: input.brake ? 1 : 0, ridden: true, turn: Math.tan(t * this.spec.steer) * s.v / 2.8 }); // the bike leans into the turn
     this.place(); return s;
   }
