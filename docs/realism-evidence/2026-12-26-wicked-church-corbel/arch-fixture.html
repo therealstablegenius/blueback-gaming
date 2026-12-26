@@ -1,0 +1,8 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0;background:#181410}canvas{display:block}</style><canvas id="view"></canvas><script type="module">
+import * as THREE from './three.module.js'; import { WickedZone } from './wicked-kit.js'; import {NIGHTS} from './wicked.js';
+const s=NIGHTS[0].stages[0], f=s.solids.find(b=>b.ground), low=new URLSearchParams(location.search).has('low'), g=new THREE.Group(), scene=new THREE.Scene(), W=f.x1-f.x0;
+const q={stage:s,world:s.world,wide:W,deep:f.z1-f.z0,mid:(f.z0+f.z1)/2,low,g,many:WickedZone.prototype.many};WickedZone.prototype.arches.call(q,9,0x3a2a20);scene.add(g);
+for(const b of s.solids.filter(b=>b.side||b.ground)){const m=new THREE.Mesh(new THREE.BoxGeometry(b.x1-b.x0,b.y1-b.y0,b.z1-b.z0),new THREE.MeshStandardMaterial({color:b.ground?0x442e23:0x7c4f3d,roughness:.92}));m.position.set((b.x1+b.x0)/2,(b.y1+b.y0)/2,(b.z1+b.z0)/2);scene.add(m);}
+scene.background=new THREE.Color(0x181410);scene.add(new THREE.HemisphereLight(0xffedcf,0x654943,2.5));const sun=new THREE.DirectionalLight(0xffe3bf,2.4);sun.position.set(-5,6,8);scene.add(sun);
+const r=new THREE.WebGLRenderer({canvas:document.getElementById('view'),antialias:!low,preserveDrawingBuffer:true});r.setSize(innerWidth,innerHeight);r.toneMapping=THREE.ACESFilmicToneMapping;const camera=new THREE.PerspectiveCamera(57,innerWidth/innerHeight,.05,100);camera.position.set(-7.4,1.65,6.5);camera.lookAt(-10.1,4.05,4);r.render(scene,camera);window.result={calls:r.info.render.calls,triangles:r.info.render.triangles,lost:r.getContext().isContextLost()};
+</script>

@@ -1,0 +1,46 @@
+{
+  "asset_id": "wicked.church.aisle.wall-corbel",
+  "status": "original procedural geometry; no imported reference assets",
+  "game": "Wicked Cricket: The Twisted One",
+  "scene": "fictional church, form A, episodes 1,2,3,4,5,8",
+  "source_file": "axiom0-casino/floor/wicked-kit.js",
+  "parent_blob": "1985bee52ee0657188ab299f71c9fe54473ab114",
+  "candidate_blob": "156222f776bf00bf04b2e545ae78b4d01a7df08a",
+  "license_or_permission": "Original code and geometry authored for Howard Rice's authorized repository; no third-party artwork or geometry incorporated. Existing Three.js r170 MIT build retained.",
+  "reference": {
+    "url": "https://www.solihull.gov.uk/sites/default/files/migrated/Planning_SPG1Historicenvironment.pdf#page=18",
+    "use": "Generic architectural corbel concept only; no text, image, geometry, design drawing, or external asset imported"
+  },
+  "metric": {
+    "lower_block_m": [
+      0.52,
+      0.32,
+      0.56
+    ],
+    "upper_block_m": [
+      0.88,
+      0.28,
+      0.76
+    ],
+    "wall_embed_m": 0.12,
+    "lower_upper_overlap_m": 0.04,
+    "clearance_floor_m": 3.55,
+    "arch_spring_center_m": 4.05
+  },
+  "geometry": {
+    "format": "Three.js procedural fused non-indexed box geometry",
+    "triangles_per_support": 24,
+    "batches_per_scene": 1,
+    "texture_resolution": null,
+    "additional_texture_bytes": 0,
+    "material": {
+      "type": "existing MeshStandardMaterial",
+      "roughness": 0.85,
+      "metalness": 0.03,
+      "color": "existing arch palette"
+    },
+    "lod": "identical bounded low/high geometry; one instance batch; no compression needed",
+    "collision": "none added; all support visual geometry overhead; existing stage solids unchanged"
+  },
+  "limitations": "Not real-world surveyed geometry, engineered structural design or photorealism claim. Exact renderer and physical device gates pending."
+}

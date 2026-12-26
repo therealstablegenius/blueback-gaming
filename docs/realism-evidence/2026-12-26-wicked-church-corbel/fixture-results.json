@@ -1,0 +1,30 @@
+[
+  {
+    "tier": "desktop",
+    "rev": "baseline",
+    "calls": 5,
+    "triangles": 4332,
+    "lost": false
+  },
+  {
+    "tier": "desktop",
+    "rev": "candidate",
+    "calls": 6,
+    "triangles": 4764,
+    "lost": false
+  },
+  {
+    "tier": "touch",
+    "rev": "baseline",
+    "calls": 5,
+    "triangles": 4332,
+    "lost": false
+  },
+  {
+    "tier": "touch",
+    "rev": "candidate",
+    "calls": 6,
+    "triangles": 4764,
+    "lost": false
+  }
+]

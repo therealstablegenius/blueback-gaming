@@ -1,0 +1,16 @@
+started baseline desktop
+rendered baseline desktop {"calls":62,"triangles":143450,"lost":false,"renderer":"WebKit WebGL"}
+motion baseline desktop 6.6973078444087495
+{"revision":"baseline","tier":"desktop","start":{"x":0,"z":4,"world":"church","form":"A","low":false},"end":{"x":0,"z":-2.697307844408749},"distance":6.6973078444087495,"visual":{"calls":62,"triangles":143450,"lost":false,"renderer":"WebKit WebGL"},"missing":["postfx.js","humans.js","dark_brick_basecolor.webp","dark_brick_normal.webp","dark_brick_orm.webp","brick_red_basecolor.webp","brick_red_normal.webp","brick_red_orm.webp","limestone_basecolor.webp","limestone_normal.webp","limestone_orm.webp","17ducvq1k0qc0i.mp3","bv427x1uff45z.mp3","1pz8gxg1wkwriq.mp3","1smygi61wvqa6w.mp3","1eup4ry12rufrq.mp3"],"errors":[]}
+started candidate desktop
+rendered candidate desktop {"calls":63,"triangles":143882,"lost":false,"renderer":"WebKit WebGL"}
+motion candidate desktop 6.6973078444087495
+{"revision":"candidate","tier":"desktop","start":{"x":0,"z":4,"world":"church","form":"A","low":false},"end":{"x":0,"z":-2.697307844408749},"distance":6.6973078444087495,"visual":{"calls":63,"triangles":143882,"lost":false,"renderer":"WebKit WebGL"},"missing":["postfx.js","dark_brick_basecolor.webp","dark_brick_normal.webp","dark_brick_orm.webp","brick_red_basecolor.webp","brick_red_normal.webp","brick_red_orm.webp","limestone_basecolor.webp","limestone_normal.webp","limestone_orm.webp","humans.js","17ducvq1k0qc0i.mp3","bv427x1uff45z.mp3","1pz8gxg1wkwriq.mp3","1smygi61wvqa6w.mp3","1eup4ry12rufrq.mp3"],"errors":[]}
+started baseline touch
+rendered baseline touch {"calls":55,"triangles":65910,"lost":false,"renderer":"WebKit WebGL"}
+motion baseline touch 5.860144363857653
+{"revision":"baseline","tier":"touch","start":{"x":0,"z":4,"world":"church","form":"A","low":true},"end":{"x":0,"z":-1.8601443638576538},"distance":5.860144363857653,"visual":{"calls":55,"triangles":65910,"lost":false,"renderer":"WebKit WebGL"},"missing":["dark_brick_basecolor.webp","dark_brick_normal.webp","dark_brick_orm.webp","brick_red_basecolor.webp","brick_red_normal.webp","brick_red_orm.webp","limestone_basecolor.webp","limestone_normal.webp","limestone_orm.webp","17ducvq1k0qc0i.mp3","bv427x1uff45z.mp3","1pz8gxg1wkwriq.mp3","1smygi61wvqa6w.mp3"],"errors":[]}
+started candidate touch
+rendered candidate touch {"calls":56,"triangles":66342,"lost":false,"renderer":"WebKit WebGL"}
+motion candidate touch 5.860144363857653
+{"revision":"candidate","tier":"touch","start":{"x":0,"z":4,"world":"church","form":"A","low":true},"end":{"x":0,"z":-1.8601443638576538},"distance":5.860144363857653,"visual":{"calls":56,"triangles":66342,"lost":false,"renderer":"WebKit WebGL"},"missing":["dark_brick_basecolor.webp","dark_brick_normal.webp","dark_brick_orm.webp","brick_red_basecolor.webp","brick_red_normal.webp","brick_red_orm.webp","limestone_basecolor.webp","limestone_normal.webp","limestone_orm.webp","17ducvq1k0qc0i.mp3","bv427x1uff45z.mp3","1pz8gxg1wkwriq.mp3","1smygi61wvqa6w.mp3"],"errors":[]}

@@ -1,0 +1,31 @@
+✔ exact RTP is enumerated and matches published figure (1.363896ms)
+✔ chain verifies clean and detects tampering at the altered record (2.600709ms)
+✔ verdict sign/verify roundtrip; altered verdict fails (9.38857ms)
+✔ live mode fails closed without a verdict key (0.551452ms)
+✔ live mode works with an env-provided key (7.208353ms)
+✔ full lifecycle settles and the Oracle sings from the export alone (12.770907ms)
+✔ cabinet payout claim mismatch is refused, escrow refunded, nothing paid (1.524988ms)
+✔ cabinet reel claim mismatch is refused (0.875529ms)
+✔ tampered evidence freezes the floor and refuses settlement (1.251807ms)
+✔ Oracle goes silent on a raised payout in the export (2.121658ms)
+✔ Oracle goes silent on a forged verdict signature (1.389164ms)
+✔ double settlement and unknown spins are refused (0.973347ms)
+✔ bet validation: integer, positive, within balance (0.416137ms)
+✔ honest net classification (0.056035ms)
+✔ Ezmerelda narrates settled records only, honestly (1.816117ms)
+✔ guardrails block the audit bypass strings and kin (0.918735ms)
+✔ rate limiter enforces 1/10s and 200/day (0.685573ms)
+✔ endpoint validation (0.309006ms)
+✔ advisory falls back locally: no endpoint, capped, unsafe, unreachable (1.741826ms)
+✔ advisory uses Ollama line when reachable and safe (1.07514ms)
+✔ checkpoint digest binds count and head (0.658913ms)
+✔ causal ring: out-of-order ops converge to identical state (1.46661ms)
+✔ causal ring: wraparound and overflow rejection, no silent drops (0.212481ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 301.411196

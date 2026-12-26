@@ -1,0 +1,12 @@
+{"endpoints":216,"detached":216,"support":216,"minGap":0.14841842651367188,"maxGap":0.14841842651367188,"triAdded":5184,"first":{"desktop":{"arches":9,"corbels":18,"archTriangles":4284,"addedTriangles":432},"touch":{"arches":9,"corbels":18,"archTriangles":4284,"addedTriangles":432}}}
+✔ source changes restricted to exact church aisle arch method; all 9-series authored stages equal (85.384815ms)
+✔ actual Three endpoint rings and wall-corbel contact, preserved arch positions, both tiers (591.052013ms)
+✔ non-aisle church and other worlds unchanged (423.267423ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2480.288983
