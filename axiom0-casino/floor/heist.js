@@ -10,7 +10,7 @@
  */
 import { place } from './bb-campaign.js';
 import * as THREE from './three.module.js';
-import { heistDoorGeometry, heistIngotGeometry } from './heist-surfaces.js';
+import { heistDoorGeometry, heistIngotGeometry, heistPalletGeometry, heistIngotCenterY } from './heist-surfaces.js';
 import { JOBS, NEED_JOBS, SAVE_KEY, newHeist, readiness, finaleSetup, share, crewCode, CREW_RE, DoorHack, GLYPHS, VAULT, walkable, GOLD_STACKS, GOLD_EACH, HOWARD_LINES } from './heist-core.js';
 import { StreetCombat, BOT_ARCHETYPES } from './truth-ave-combat.js';
 import { buildHoward, buildRunner, animateHuman } from './truth-ave-humans.js';
@@ -138,8 +138,8 @@ place(scene, camera, [{ kind: 'poster', x: -13.66, y: 2.8, z: 22, yaw: Math.PI /
 const door = new THREE.Group(); { const disc = new THREE.Mesh(heistDoorGeometry(VAULT.door.r), steel); disc.rotation.x = Math.PI / 2; disc.castShadow = true; door.add(disc); const faceRim = new THREE.Mesh(new THREE.RingGeometry(VAULT.door.r - .215, VAULT.door.r - .145, 48), brass); faceRim.position.z = -.455; faceRim.rotation.y = Math.PI; door.add(faceRim); for (let k = 0; k < 8; k++) { const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.1, 10), brass); const a = k / 8 * Math.PI * 2; bolt.position.set(Math.cos(a) * 2.6, Math.sin(a) * 2.6, 0); bolt.rotation.x = Math.PI / 2; door.add(bolt); } const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.08, 8, 32), brass); wheel.position.z = -0.5; door.add(wheel); for (let k = 0; k < 4; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 0.08), brass); sp.rotation.z = k * Math.PI / 4; sp.position.z = -0.5; door.add(sp); } }
 const doorPivot = new THREE.Group(); doorPivot.position.set(-VAULT.door.r, 2.6, VAULT.door.z); door.position.set(VAULT.door.r, 0, 0); doorPivot.add(door); scene.add(doorPivot);
 // gold: stacks of bars on pallets
-const stacks = [], ingotGeometry = heistIngotGeometry(), palletGeometry = new THREE.BoxGeometry(1.4, .15, 1), palletMaterial = M(0x4b3621);
-for (let k = 0; k < GOLD_STACKS; k++) { const g = new THREE.Group(), x = (k % 4 - 1.5) * 5, z = 60 + Math.floor(k / 4) * 6; g.add(new THREE.Mesh(palletGeometry, palletMaterial)); const bars = new THREE.InstancedMesh(ingotGeometry, goldM, 12); const transform = new THREE.Matrix4(); for (let i = 0; i < 12; i++) { transform.makeTranslation((i % 3 - 1) * 0.38, 0.14 + Math.floor(i / 6) * 0.13, (Math.floor(i / 3) % 2 - 0.5) * 0.4); bars.setMatrixAt(i, transform); } bars.instanceMatrix.needsUpdate = true; bars.computeBoundingSphere(); bars.castShadow = true; g.add(bars); g.position.set(x, 0, z); scene.add(g); stacks.push({ g, x, z, taken: false }); }
+const stacks = [], ingotGeometry = heistIngotGeometry(), palletGeometry = heistPalletGeometry(), palletMaterial = M(0x4b3621);
+for (let k = 0; k < GOLD_STACKS; k++) { const g = new THREE.Group(), x = (k % 4 - 1.5) * 5, z = 60 + Math.floor(k / 4) * 6; g.add(new THREE.Mesh(palletGeometry, palletMaterial)); const bars = new THREE.InstancedMesh(ingotGeometry, goldM, 12); const transform = new THREE.Matrix4(); for (let i = 0; i < 12; i++) { transform.makeTranslation((i % 3 - 1) * 0.38, heistIngotCenterY(Math.floor(i / 6)), (Math.floor(i / 3) % 2 - 0.5) * 0.4); bars.setMatrixAt(i, transform); } bars.instanceMatrix.needsUpdate = true; bars.computeBoundingSphere(); bars.castShadow = true; g.add(bars); g.position.set(x, 0, z); scene.add(g); stacks.push({ g, x, z, taken: false }); }
 const remotes = new Map();
 
 /* ---------------- you: first person with the Truth Ave gun ---------------- */

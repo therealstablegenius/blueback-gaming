@@ -1,0 +1,13 @@
+{"before":{"pallets":12,"submerged":12,"maxPen":0.07500000298023224,"floorGaps":[-0.07500000298023224,-0.07500000298023224,-0.07500000298023224,-0.07500000298023224,-0.07500000298023224,-0.07500000298023224,-0.07500000298023224,-0.07500000298023224,-0.07500000298023224,-0.07500000298023224,-0.07500000298023224,-0.07500000298023224],"lowerCount":72,"upperCount":72,"maxLowerGap":0.004999998956918716,"maxUpperGap":0.010000012814998627,"maxAbs":0.010000012814998627,"trianglesPerPallet":12,"bytes":840,"totalTriangles":1872},"after":{"pallets":12,"submerged":0,"maxPen":0,"floorGaps":[-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10,-3.576278717609682e-10],"lowerCount":0,"upperCount":0,"maxLowerGap":3.725290298461914e-9,"maxUpperGap":7.450580596923828e-9,"maxAbs":7.450580596923828e-9,"trianglesPerPallet":96,"bytes":6720,"totalTriangles":2880}}
+✔ existing 12 pallet bases intersect the ground and 144 bar contacts are open; candidate closes both (5.907754ms)
+✔ eight metric solids, all top boards seated on stringers; lower ingot footprints fully supported (6.128492ms)
+✔ shared original draw objects, bar dimensions, stack positions, state, materials and tier budget (1.58606ms)
+✔ only approved visual substitutions; legacy core, placement, input, rules and audio source untouched (32.498279ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 315.152626

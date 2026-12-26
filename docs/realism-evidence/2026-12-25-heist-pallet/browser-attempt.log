@@ -1,0 +1,7 @@
+Attempt: desktop
+BrowserType.launch: Target page, context or browser has been closed
+[pid=28][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=28][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+Attempt: touch
+[pid=42][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+  - [pid=42][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found

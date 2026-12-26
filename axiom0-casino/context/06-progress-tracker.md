@@ -1,5 +1,10 @@
 # 06 — Progress Tracker
 
+## 2026-12-25 — Blueback Heist pallet contact (isolated visual candidate; In Progress / HOLD)
+
+- Scope: original fictional 3D pallet geometry and decorative ingot contact only (no gameplay, state, account, economics or settlement edits). See [realism evidence](../../docs/realism-evidence/2026-12-25-heist-pallet/README.md) for the paired geometry fixture, provenance, tests and rotation.
+- Four exact-source paired CPU checks, two existing Heist groups per revision, 51 nested tests and local sandbox demo passed. Both desktop/touch browser launches blocked before startup by missing Chromium; no full build, release, device or CI claim. Unit not closed; no merge/deploy.
+
 ## 2026-12-25 — Keeper Crossroads street-name transition (tested candidate)
 
 - The original HUD retained W 19th St past Main Street. The shared 3D orientation and simulated GPS now trace the first East 19th leg, with the HUD changing names at the published TIGER/Line junction. At the sampled checkpoints, the maximum distance to the indicated centerline fell from 88.23 m to 0.80 m. OpenStreetMap independently corroborates the junction within 2.01 m. Desktop and touch inputs crossed and returned.

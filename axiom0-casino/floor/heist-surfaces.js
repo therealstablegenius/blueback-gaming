@@ -103,8 +103,11 @@ export function heistDoorGeometry(radius) {
 /** Shared tapered cast ingot, inside the original bar dimensions.
  * 12 triangles: the visual silhouette without the costly extruded bevel.
  */
+const INGOT_HEIGHT_M = .12;
+const PALLET_TOP_M = .144;
+
 export function heistIngotGeometry() {
-  const g = new THREE.BoxGeometry(.34, .12, .18);
+  const g = new THREE.BoxGeometry(.34, INGOT_HEIGHT_M, .18);
   const p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     if (p.getY(i) > 0) { p.setX(i, p.getX(i) * .8); p.setZ(i, p.getZ(i) * .8); }
@@ -113,3 +116,36 @@ export function heistIngotGeometry() {
   g.computeVertexNormals();
   return g;
 }
+
+/** Original unbranded stringer pallet; shared, indexed geometry in metre space.
+ *  The floor is local y=0. The five deck boards contact the three full-length
+ *  stringers, and both ingot rows are seated on the support surface below.
+ *  No new textures, materials, animation or physics/collision objects.
+ */
+export function heistPalletGeometry() {
+  const deck = .026, runner = PALLET_TOP_M - deck;
+  const positions = [], normals = [], uv = [], indices = [];
+  function add(w, h, d, x, y, z) {
+    const part = new THREE.BoxGeometry(w, h, d);
+    part.translate(x, y, z);
+    const offset = positions.length / 3;
+    positions.push(...part.attributes.position.array);
+    normals.push(...part.attributes.normal.array);
+    uv.push(...part.attributes.uv.array);
+    for (const i of part.index.array) indices.push(offset + i);
+    part.dispose();
+  }
+  for (const x of [-.54, 0, .54]) add(.12, runner, 1, x, runner / 2, 0);
+  for (let i = -2; i <= 2; i++) add(1.4, deck, .19, 0, runner + deck / 2, i * .2025);
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  g.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(indices);
+  g.computeBoundingBox();
+  g.computeBoundingSphere();
+  return g;
+}
+
+/** Contact height of each existing visual ingot layer. */
+export const heistIngotCenterY = layer => PALLET_TOP_M + INGOT_HEIGHT_M * (layer + .5);

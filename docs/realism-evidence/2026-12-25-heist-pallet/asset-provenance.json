@@ -1,0 +1,43 @@
+{
+  "asset": "heist-pallet-stringer-v1",
+  "origin": "Original procedural Blueback geometry; no imported asset, no brand or certification.",
+  "reference": "https://www.epal-pallets.org/eu-en/load-carriers/epal-euro-pallet (144 mm nominal height only, not an EPAL pallet replica or load rating)",
+  "coordinateSystem": "Y-up-RH-meters",
+  "dimensions": {
+    "x": 1.4,
+    "y": 0.144,
+    "z": 1.0
+  },
+  "metricParts": {
+    "stringers": 3,
+    "deckBoards": 5,
+    "deckThicknessM": 0.026,
+    "boardGapM": 0.0125
+  },
+  "geometry": "Indexed Three.js r170 BufferGeometry; one geometry/material reused by 12 mesh objects",
+  "material": {
+    "color": "#4b3621",
+    "roughness": 0.7,
+    "metalness": 0,
+    "maps": 0
+  },
+  "qualityTiers": {
+    "low": {
+      "triangles": 96,
+      "textureBytes": 0
+    },
+    "medium": {
+      "triangles": 96,
+      "textureBytes": 0
+    },
+    "high": {
+      "triangles": 96,
+      "textureBytes": 0
+    }
+  },
+  "collision": "Existing fictional scene/stack interaction unchanged. No new physical body.",
+  "geometryArraysBytes": 6720,
+  "sha256": "5da27d185752c6f4bfb9d6a3f2a311334a0386f7a92ecb35a3c8cff6419b2776",
+  "checksumScope": "canonical compact sorted JSON of exported pallet position/indices/color/translation from actual geometry diagnostic, not a GLB",
+  "intendedGame": "Blueback Heist, fictional vault visual prop only; not certified for real load or asset-library cross-game use."
+}
