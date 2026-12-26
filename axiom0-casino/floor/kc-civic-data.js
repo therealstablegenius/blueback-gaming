@@ -203,4 +203,7 @@ export const RESOURCES = Object.freeze([
   ["Federal", "USDA Food Access Research Atlas", "Census-tract food-access indicators; historical estimates, not directions or current retailer availability", "https://www.ers.usda.gov/data-products/food-access-research-atlas"],
   ["Federal", "USDA Food Environment Atlas", "County-level aggregate food access and nutrition program indicators; consult individual source years", "https://www.ers.usda.gov/data-products/food-environment-atlas"],
   ["Federal", "USDA ERS geospatial resources", "Official geospatial discovery for food access and rural communities; dataset-specific terms apply", "https://www.ers.usda.gov/geospatial-resources"],
+  ["Federal", "Census TIGERweb map viewer", "Official Census boundary and geographic reference viewer; layer vintages vary, not a live route", "https://tigerweb.geo.census.gov/tigerweb/"],
+  ["Federal", "EPA How’s My Waterway", "Official waterbody and watershed information; source observation dates vary; not a live safety or flood condition", "https://www.epa.gov/waterdata/hows-my-waterway"],
+  ["Federal", "BTS National Transportation Atlas Database", "Official nationwide transportation GIS catalog; source-specific dates and terms; not a validated game route", "https://www.bts.gov/geospatial/national-transportation-atlas-database"],
 ].map(([group,name,description,url]) => Object.freeze({ group,name,description,url })));
