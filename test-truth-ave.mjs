@@ -919,7 +919,7 @@ test('Truth Ave is Kansas City only: St. Louis, Columbia and Jefferson City are 
 
 test('Sky Run: paramotor launch, glide, fuel, tricks, GPX, the two food runs and the Air Patrol helicopter', async () => {
  const fs = await import('node:fs');
- const P = await floor('paramotor-core.js');
+ await floor('aerospace-core.js'); const P = await floor('paramotor-core.js');
  const pm = new P.Paramotor(() => 0); pm.place(0, 0, -Math.PI / 2); pm.wind.gust = 0;
  const inp = (o = {}) => ({ bl: 0, br: 0, bar: 0, ws: 0, run: false, thrUp: false, thrDown: false, ...o });
  for (let i = 0; i < 200 && pm.onGround; i++) pm.step(0.05, inp({ run: true, thrUp: true }));
@@ -1066,7 +1066,7 @@ test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the tri
 
 test('Sky Run wing upgrade: brake surge, ground effect and the flare, the two-body roll, the procedural wing ships', async () => {
  const fs = await import('node:fs');
- const P = await floor('paramotor-core.js');
+ await floor('aerospace-core.js'); const P = await floor('paramotor-core.js');
  const fly = () => { const pm = new P.Paramotor(() => 0); pm.place(0, 0, 0); pm.wind.gust = 0; pm.wind.ms = 0; pm.onGround = false; pm.inflate = 1; pm.pos.y = 300; pm.v = P.WING.vTrim; pm.motor = false; return pm; };
  const none = { bl: 0, br: 0, bar: 0, ws: 0 };
  // hold the brakes 60%+ for over a second, let go fast: the wing surges ahead and dives
