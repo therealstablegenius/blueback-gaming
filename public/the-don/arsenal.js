@@ -49,7 +49,7 @@ const baseCatalog = [
   make('lightbridge','Lightbridge','Engineering','Temporary traversal bridge for scripted fictional stages.','folding panel span'),
   active('triage','Triage Arc','Medical','Restore up to 16 simulated health to each living injured teammate in reach (including yourself). A team-support alternative to Mender Pod.','folding clinic shelter',2,24,'triage'),
   active('medsling','MedSling','Rescue','Recover a downed fictional companion to 20 game health within five arena units. Two recoveries per attempt; cannot recover yourself or advance objectives.','soft cradle frame',2,24,'companion-recovery'),
-  make('float','Float Petal','Rescue','Fictional water rescue float.','orange petal-shaped buoy')
+  active('float','Float Petal','Rescue','An eight-second fictional escort-group beacon for rescue and escort chapters. Reports contacted survivors, safe arrivals and group separation without moving or securing them.','orange petal-shaped buoy',2,16,'escort-beacon')
 ];
 // The hangar is the source of truth for craft identity. Catalog-only concepts
 // stay explicitly marked; previously unlisted playable craft are discovered
@@ -288,6 +288,32 @@ function caretakerReadiness(s){
   hint:summary+' · '+care.name+' · '+care.direction+' · '+care.range+' units'};
  return {available:true,code:'ready',reason:'',hint:summary+' · '+care.name+' in reach · +30 pts'};
 }
+// Float Petal converts the existing original buoy design into an abstract
+// escort-status beacon. Only already-contacted fictional survivors are
+// examined; no external sensors, communications, routes, or coordinates.
+const PETAL_WINDOW=8, PETAL_GROUP_RANGE=6;
+function petalGroup(s){
+ const people=s.objects.filter(o=>o.kind==='civilian');
+ const group=people.filter(o=>o.state==='following');
+ let separated=0;
+ for(const person of group)if(distance(s.player,person)>PETAL_GROUP_RANGE)separated++;
+ return {following:group.length,separated,safe:people.filter(o=>o.state==='secured').length,total:people.length};
+}
+function petalReadiness(s){
+ if(!['rescue','escort'].includes(s.episode.mode))
+  return {available:false,code:'escort-only',reason:'Float Petal is for rescue and escort chapters.',hint:'Choose Float Petal for survivor chapters.'};
+ if(!(s.player.hp>0))return {available:false,code:'player-down',reason:'Float Petal requires an active player.',hint:''};
+ const group=petalGroup(s);
+ if(group.safe===group.total)return {available:false,code:'escort-complete',reason:'All survivors are safe.',hint:'All survivors safe.'};
+ if(!group.following)return {available:false,code:'no-escort',reason:'Contact a survivor before activating Float Petal.',hint:'Contact a survivor first.'};
+ return {available:true,code:'ready',reason:'',hint:'Float Petal ready · 8s escort-group status'};
+}
+function petalGuide(s){
+ const group=petalGroup(s);
+ if(group.safe===group.total)return 'Float Petal · All '+group.total+' safe';
+ const separation=group.following?group.separated?group.separated+' separated':'Group together':'No active escort';
+ return 'Escort '+group.following+' · '+separation+' · '+group.safe+'/'+group.total+' safe';
+}
 // Shared read-only readiness contract: the HUD and activation path use the
 // same rules so a contextual restriction cannot look like an available charge.
 function healingTarget(s){
@@ -346,6 +372,7 @@ export function utilityAvailability(s){
   if(item.effect==='companion-recovery')return medslingReadiness(s);
   if(item.effect==='companion-guard')return bridgeGuardReadiness(s);
   if(item.effect==='care-checkin')return caretakerReadiness(s);
+  if(item.effect==='escort-beacon')return petalReadiness(s);
   if(item.effect==='heal'&&!healingTarget(s))return blocked('no-injury','No injured teammate in reach.','Needs an injured teammate in reach.');
   if(item.effect==='triage'){
     const targets=triageRestorations(s);
@@ -402,6 +429,9 @@ export function useUtility(s) {
     const care=caretakerStatus(s);
     inv.checkIns.push(care.target);s.score+=CARE_REWARD;
     message='Care check-in +'+CARE_REWARD+' pts';
+  }else if(item.effect==='escort-beacon'){
+    effect={kind:'escort-beacon',until:s.time+PETAL_WINDOW};
+    message='Float Petal: escort-group beacon active.';
   }else if(item.effect==='companion-guard'){
     effect={kind:'companion-guard',until:s.time+GUARD_WINDOW};
     message='Companion guard active · 4s';
@@ -476,6 +506,7 @@ export function utilityGuide(s) {
   }
   if(effect.until<=s.time)return '';
   if(effect.kind==='rendezvous')return rendezvousGuide(s);
+  if(effect.kind==='escort-beacon')return petalGuide(s);
   if(effect.kind==='companion-guard')return companionGuardActive(s)?'Companion guard · Half pulse damage · '+Math.ceil(effect.until-s.time)+'s':'';
   if(effect.kind==='survey'){
     const waiting=s.objects.filter(o=>o.state==='waiting').length,following=s.objects.filter(o=>o.state==='following').length;

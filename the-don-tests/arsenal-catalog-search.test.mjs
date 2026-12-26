@@ -7,13 +7,13 @@ test('equipment search matches case-insensitive words across name, domain and de
  assert.equal(matching('all','   ').length,58);
  assert.deepEqual(matching('vehicle','  CAIRN   land '),['cairn']);
  assert.deepEqual(matching('utility','GLYPH espionage'),['glyph']);
- assert.deepEqual(matching('concept','Float rescue'),['float']);
+ assert.deepEqual(matching('utility','Float rescue'),['float']);
  assert.deepEqual(matching('all','neverexists'),[]);
  assert.deepEqual(matching('vehicle','glyph'),[]);
- assert.equal(matching('utility','').length,17);
+ assert.equal(matching('utility','').length,18);
  assert.equal(matching('vehicle','').length,33);
  assert.equal(matching('baseline','').length,2);
- assert.equal(matching('concept','').length,6);
+ assert.equal(matching('concept','').length,5);
 });
 test('every equipment identity is searchable with its own readiness, and unknown values fail closed',()=>{
  for(const item of ARSENAL){
@@ -61,7 +61,7 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
-  const support=['veil-vest','dune-mask','float','lightbridge','trace-gloves','sable-kit'];
+  const support=['veil-vest','dune-mask','lightbridge','trace-gloves','sable-kit'];
   assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,58);
   filter.value='baseline';filter.dispatchEvent(new Event('change'));
   assert.deepEqual(visible(),['lumen-pulse','aegis-field']);
@@ -175,6 +175,21 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    assert.ok(ui.activate(medsling).ok);assert.equal(medsling.ally.hp,20);
    assert.equal(messages.at(-1),'Companion +20 HP');
    expect(medsling,true,'','Utility recharging.');assert.match(status.textContent,/1\/2 · 24s/);
+   const petal=run('float');
+   expect(petal,true,'Contact a survivor first.','Contact a survivor before activating Float Petal.');
+   assert.equal(action.textContent,'Escort beacon · V');
+   assert.equal(action.getAttribute('aria-label'),'Activate Float Petal fictional escort-group beacon');
+   const survivor=petal.objects[0];survivor.state='following';
+   Object.assign(survivor,{x:petal.player.x+7,z:petal.player.z});
+   expect(petal,false,'Float Petal ready · 8s escort-group status','');
+   assert.ok(ui.activate(petal).ok);assert.equal(petal.inventory.charges,1);
+   assert.equal(guide.textContent,'Escort 1 · 1 separated · 0/3 safe');
+   assert.match(status.textContent,/16s recharge · 8s active/);
+   expect(petal,true,'Escort 1 · 1 separated · 0/3 safe','Utility recharging.');
+   survivor.x=petal.player.x+5;ui.update(petal);assert.match(guide.textContent,/Group together/);
+   petal.time=8;expect(petal,true,'','Utility recharging.');
+   const wrongChapter=createRun(EPISODES[1],role,'runner','float');
+   expect(wrongChapter,true,'Choose Float Petal for survivor chapters.','Float Petal is for rescue and escort chapters.');
    const care=run('caretaker');
    Object.assign(care.ally,{x:care.player.x+6,z:care.player.z});
    expect(care,true,'Care 0/2 · Companion · E · 6 units','Move within 4.5 arena units of the indicated recipient.');
@@ -226,7 +241,7 @@ test('domain and inspection filters partition the catalog without inventing play
  const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
  const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
  const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
- for(const [mode,count] of [['all',58],['vehicle',33],['utility',17],['baseline',2],['concept',6],['inspectable',58],['prototype',6],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
+ for(const [mode,count] of [['all',58],['vehicle',33],['utility',18],['baseline',2],['concept',5],['inspectable',58],['prototype',5],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
  for(const d of domains)for(const m of modes){
   const expected=ARSENAL.filter(item=>item.domain===d&&(
    m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||
