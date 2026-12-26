@@ -1,0 +1,49 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "references": [
+    {
+      "name": "KC Water quality reports",
+      "group": "City / regional",
+      "publisher": "KC Water",
+      "url": "https://www.kcwater.us/about-us/reports/",
+      "response": 200,
+      "termsUrl": "https://www.kcwater.us/terms-and-conditions/",
+      "terms": "Publisher destination only. No report or data feed copied.",
+      "datasetId": null,
+      "coverage": "KC Water service area",
+      "sourceDate": "Annual reports through reporting year 2025 as checked 2026-12-25"
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "concourse-park",
+      "name": "Concourse Park · approximate nearby map stop",
+      "lat": 39.112363197659,
+      "lon": -94.544397669941,
+      "source": "https://kcparks.org/places/the-concourse/",
+      "tigerLineId": "91449243",
+      "benchmark": "Public_AR_Current",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/47/73",
+      "coverage": "Kansas City, Missouri, Council District 3",
+      "publisherTerms": "https://kcparks.org/legal-disclaimer/",
+      "officialPublicAddress": "200 Benton Blvd, Kansas City, MO 64123",
+      "censusMatchedAddress": "200 BENTON BLVD, KANSAS CITY, MO, 64124",
+      "censusQuery": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=200+Benton+Blvd%2C+Kansas+City%2C+MO+64123&benchmark=Public_AR_Current&format=json",
+      "censusTerms": "https://www.census.gov/about/policies/quality/copyright.html",
+      "historicalFootprint": {
+        "dataset": "6mtg-8522",
+        "retrieved": "2026-12-25",
+        "rowsUpdated": "2016-05-26",
+        "reference": "https://data.kcmo.org/d/6mtg-8522",
+        "objectId": "501",
+        "reportedCouncil": "1",
+        "nearestEdgeM": 6.31,
+        "use": "Spatial cross-check only. District from KC Parks and the current in-game 2023 Council polygon. The historical layer has no license metadata and its geometry is not bundled."
+      },
+      "currentCouncilDistrictDataset": "5qar-bf4m",
+      "sourceRoad": "Benton Blvd",
+      "nearestRoadOffsetM": 6.38,
+      "limitations": "Census returns a different ZIP. Both the road and historical park outline corroborate the vicinity. Entrance, services and road traversal unverified."
+    }
+  ]
+}

@@ -1,0 +1,528 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "1b8879d87fb803c08243da2ca8521839ca0fbcaa",
+  "references": [
+    {
+      "name": "Montgall Avenue green space",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public Third District green space information",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/montgall-avenue/",
+      "requestedURL": "https://kcparks.org/places/montgall-avenue/",
+      "response": "200\thttps://kcparks.org/places/montgall-avenue/",
+      "title": "Montgall Avenue - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static external link only; publisher terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "KC Water financial assistance",
+      "group": "City / regional",
+      "publisher": "KC Water",
+      "description": "Public utility assistance information; confirm eligibility",
+      "coverage": "Kansas City, MO",
+      "url": "https://www.kcwater.us/customer-support/financial-assistance-resources/",
+      "requestedURL": "https://www.kcwater.us/customer-support/financial-assistance-resources/",
+      "response": "200\thttps://www.kcwater.us/customer-support/financial-assistance-resources/",
+      "title": "Financial Assistance Resources \u2013 KC Water",
+      "datasetId": null,
+      "terms": "Static external link only; publisher terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri housing resources",
+      "group": "Missouri",
+      "publisher": "Missouri Department of Mental Health",
+      "description": "Public housing assistance directory; confirm program eligibility",
+      "coverage": "Missouri",
+      "url": "https://dmh.mo.gov/housing/unit/housing-resources",
+      "requestedURL": "https://dmh.mo.gov/housing/unit/housing-resources",
+      "response": "200\thttps://dmh.mo.gov/housing/unit/housing-resources",
+      "title": "Housing Resources | dmh.mo.gov",
+      "datasetId": null,
+      "terms": "Static external link only; publisher terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "EPA environmental maps and visualizations",
+      "group": "Federal",
+      "publisher": "U.S. Environmental Protection Agency",
+      "description": "Public environmental mapping tool directory",
+      "coverage": "United States",
+      "url": "https://www.epa.gov/enviro/maps-visualizations",
+      "requestedURL": "https://www.epa.gov/enviro/maps-visualizations",
+      "response": "200\thttps://www.epa.gov/enviro/maps-visualizations",
+      "title": "Maps & Visualizations | US EPA",
+      "datasetId": null,
+      "terms": "Static external link only; publisher terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "NASA Earthdata Search",
+      "group": "Federal",
+      "publisher": "NASA Earthdata",
+      "description": "Earth observation data discovery; dataset terms vary",
+      "coverage": "Global",
+      "url": "https://search.earthdata.nasa.gov/search",
+      "requestedURL": "https://search.earthdata.nasa.gov/search",
+      "response": "200\thttps://search.earthdata.nasa.gov/search",
+      "title": "Earthdata Search",
+      "datasetId": null,
+      "terms": "Static external link only; publisher terms govern further use. No dataset records, page content or service availability republished."
+    }
+  ],
+  "held": [
+    {
+      "name": "Municipal Court information",
+      "group": "City / regional",
+      "publisher": "KCMO Municipal Court",
+      "description": "General court information; no individual cases accessed",
+      "coverage": "Kansas City, MO",
+      "url": "https://www.kcmo.gov/city-hall/departments/municipal-court/about-municipal-court",
+      "requestedURL": "https://www.kcmo.gov/city-hall/departments/municipal-court/about-municipal-court",
+      "response": "403\thttps://www.kcmo.gov/city-hall/departments/municipal-court/about-municipal-court",
+      "title": "Access Denied",
+      "datasetId": null,
+      "terms": "Static external link only; publisher terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Bulky item pickup information",
+      "group": "City / regional",
+      "publisher": "City of Kansas City, Missouri",
+      "description": "Public collection program details; confirm arrangements with the city",
+      "coverage": "Kansas City, MO",
+      "url": "https://www.kcmo.gov/city-hall/trash/bulky",
+      "requestedURL": "https://www.kcmo.gov/city-hall/trash/bulky",
+      "response": "403\thttps://www.kcmo.gov/city-hall/trash/bulky",
+      "title": "Access Denied",
+      "datasetId": null,
+      "terms": "Static external link only; publisher terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "National flood preparedness",
+      "group": "Federal",
+      "publisher": "FEMA Ready.gov",
+      "description": "Official public flood preparedness information",
+      "coverage": "United States",
+      "url": "https://www.ready.gov/floods",
+      "requestedURL": "https://www.ready.gov/floods",
+      "response": "403\thttps://www.ready.gov/floods",
+      "title": "Access Denied",
+      "datasetId": null,
+      "terms": "Static external link only; publisher terms govern further use. No dataset records, page content or service availability republished."
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "grove-park",
+      "name": "The Grove Park \u00b7 approximate nearby map stop",
+      "lat": 39.094494301509954,
+      "lon": -94.54713627464956,
+      "source": "https://kcparks.org/places/the-grove-park/",
+      "publicAddress": "3001 E Truman Rd, Kansas City, MO 64127",
+      "boundarySource": "https://data.kcmo.org/d/6mtg-8522",
+      "boundaryObjectId": "385",
+      "boundarySourceDate": "2016-05-26",
+      "boundaryAttribution": "KCMO Parcel Viewer - Loaded by Office of Performance Management",
+      "boundaryTerms": "https://data.kcmo.org/terms",
+      "polygonOffsetMeters": 5.066081951859406,
+      "nearestGameStreet": "E Truman Rd",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/47/68",
+      "tileRoads": {
+        "v": 1,
+        "c": 47,
+        "r": 68,
+        "s": [
+          [
+            "US Hwy 40",
+            1,
+            [
+              3630,
+              4000,
+              3949,
+              3791,
+              4178,
+              3609,
+              4378,
+              3426,
+              4672,
+              3104,
+              4858,
+              2856,
+              4892,
+              2782,
+              4950,
+              2721,
+              5000,
+              2639
+            ]
+          ],
+          [
+            "I-70",
+            1,
+            [
+              3630,
+              4000,
+              3949,
+              3791,
+              4178,
+              3609,
+              4378,
+              3426,
+              4672,
+              3104,
+              4858,
+              2856,
+              4892,
+              2782,
+              4950,
+              2721,
+              5000,
+              2639
+            ]
+          ],
+          [
+            "Benton Plz",
+            3,
+            [
+              0,
+              1487,
+              575,
+              1465,
+              1452,
+              1431,
+              2678,
+              1384,
+              3364,
+              1359,
+              3981,
+              1299
+            ]
+          ],
+          [
+            "Agnes Ave",
+            3,
+            [
+              1452,
+              1431,
+              1492,
+              105,
+              1495,
+              0
+            ]
+          ],
+          [
+            "E 14th St",
+            3,
+            [
+              1858,
+              4000,
+              2848,
+              3961,
+              3225,
+              3926
+            ]
+          ],
+          [
+            "E 17 St",
+            3,
+            [
+              0,
+              120,
+              499,
+              98,
+              665,
+              89,
+              745,
+              103,
+              807,
+              131,
+              948,
+              231
+            ]
+          ],
+          [
+            "E 17 St",
+            3,
+            [
+              1851,
+              0,
+              1974,
+              50,
+              2061,
+              63,
+              2420,
+              68,
+              2538,
+              109,
+              2584,
+              155,
+              2607,
+              210,
+              2609,
+              247,
+              3920,
+              217
+            ]
+          ],
+          [
+            "Bellefontaine Ave",
+            3,
+            [
+              2847,
+              4000,
+              2848,
+              3961,
+              2780,
+              2576,
+              2774,
+              2459
+            ]
+          ],
+          [
+            "Bellefontaine Ave",
+            3,
+            [
+              2678,
+              1384,
+              2626,
+              511,
+              2609,
+              247
+            ]
+          ],
+          [
+            "Illinois Ave",
+            3,
+            [
+              3225,
+              3926,
+              3186,
+              2560,
+              3183,
+              2443
+            ]
+          ],
+          [
+            "Kansas Ave",
+            3,
+            [
+              676,
+              4000,
+              626,
+              2663,
+              621,
+              2542
+            ]
+          ],
+          [
+            "E 17th St",
+            3,
+            [
+              0,
+              120,
+              499,
+              98,
+              665,
+              89,
+              745,
+              103,
+              807,
+              131,
+              948,
+              231
+            ]
+          ],
+          [
+            "Kansas Ave",
+            3,
+            [
+              575,
+              1465,
+              499,
+              98
+            ]
+          ],
+          [
+            "E 14 St",
+            3,
+            [
+              1858,
+              4000,
+              2848,
+              3961,
+              3225,
+              3926
+            ]
+          ],
+          [
+            "E 17th St",
+            3,
+            [
+              1851,
+              0,
+              1974,
+              50,
+              2061,
+              63,
+              2420,
+              68,
+              2538,
+              109,
+              2584,
+              155,
+              2607,
+              210,
+              2609,
+              247,
+              3920,
+              217
+            ]
+          ],
+          [
+            "Agnes Ave",
+            3,
+            [
+              1756,
+              4000,
+              1696,
+              2620,
+              1691,
+              2501
+            ]
+          ],
+          [
+            "Benton Blvd",
+            3,
+            [
+              4405,
+              4000,
+              4378,
+              3426,
+              4341,
+              2520,
+              4333,
+              2399
+            ]
+          ],
+          [
+            "",
+            4,
+            [
+              4892,
+              2782,
+              5000,
+              2519
+            ]
+          ],
+          [
+            "",
+            4,
+            [
+              5000,
+              1240,
+              4926,
+              1170,
+              4754,
+              1114,
+              4571,
+              1110,
+              4398,
+              1157,
+              4259,
+              1249,
+              4193,
+              1379,
+              4169,
+              1517,
+              4188,
+              1655,
+              4262,
+              1825
+            ]
+          ],
+          [
+            "Benton Blvd",
+            3,
+            [
+              4520,
+              2396,
+              4262,
+              1825,
+              4006,
+              1595,
+              3883,
+              1519,
+              3745,
+              1455,
+              3459,
+              1377,
+              3364,
+              1359
+            ]
+          ],
+          [
+            "E Truman Rd",
+            3,
+            [
+              0,
+              2566,
+              621,
+              2542,
+              1691,
+              2501,
+              2774,
+              2459,
+              3183,
+              2443,
+              4333,
+              2399,
+              4520,
+              2396,
+              5000,
+              2380
+            ]
+          ],
+          [
+            "E Truman Rd",
+            3,
+            [
+              5000,
+              2497,
+              4341,
+              2520,
+              3186,
+              2560,
+              2780,
+              2576,
+              1696,
+              2620,
+              626,
+              2663,
+              0,
+              2688
+            ]
+          ],
+          [
+            "Walrond Ave",
+            3,
+            [
+              4006,
+              1595,
+              3981,
+              1299,
+              3955,
+              1028,
+              3920,
+              217
+            ]
+          ]
+        ],
+        "b": [],
+        "a": [],
+        "n": [],
+        "missing": []
+      },
+      "referenceMethod": "Projected historical public park polygon north edge reference onto the current named game road centerline; no Census address match, no entrance or road route asserted.",
+      "boundaryTermsReviewed": "2026-12-24",
+      "boundaryTermsNotice": "Mandatory modified-data disclaimer included in the Civic map & services dialog; historical geometry only."
+    }
+  ]
+}

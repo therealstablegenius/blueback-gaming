@@ -1,0 +1,2635 @@
+{
+  "review_date": "2026-12-24",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL-1.0",
+  "attribution": "\u00a9 OpenStreetMap contributors",
+  "source_api": "https://api.openstreetmap.org/api/0.6/",
+  "playable_bbox": [
+    -0.13,
+    51.4985,
+    -0.0725,
+    51.5145
+  ],
+  "ways": [
+    {
+      "street_key": "ldn-little_college_ln",
+      "street": "Little College Lane",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4223962,
+      "source_url": "https://www.openstreetmap.org/way/4223962",
+      "source_date": "2026-05-10T04:39:56Z",
+      "source_version": 9,
+      "reference": [
+        -0.0918315,
+        51.5108675
+      ],
+      "tags": {
+        "name": "Little College Lane",
+        "highway": "pedestrian",
+        "surface": "paving_stones",
+        "ref:GB:usrn": "8100321"
+      },
+      "geometry": [
+        [
+          -0.0920015,
+          51.5107365
+        ],
+        [
+          -0.0919867,
+          51.5107466
+        ],
+        [
+          -0.0919715,
+          51.5107571
+        ],
+        [
+          -0.0919619,
+          51.5107646
+        ],
+        [
+          -0.0916992,
+          51.5109691
+        ],
+        [
+          -0.0916861,
+          51.5109793
+        ],
+        [
+          -0.0916624,
+          51.5109979
+        ]
+      ],
+      "overlap_m": 37.366,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-isabella_st",
+      "street": "Isabella Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4254049,
+      "source_url": "https://www.openstreetmap.org/way/4254049",
+      "source_date": "2026-04-13T18:58:12Z",
+      "source_version": 5,
+      "reference": [
+        -0.105988,
+        51.504116
+      ],
+      "tags": {
+        "name": "Isabella Street",
+        "highway": "pedestrian"
+      },
+      "geometry": [
+        [
+          -0.1053733,
+          51.5041203
+        ],
+        [
+          -0.1061029,
+          51.5041131
+        ],
+        [
+          -0.1065453,
+          51.5041118
+        ],
+        [
+          -0.1066029,
+          51.5041123
+        ]
+      ],
+      "overlap_m": 85.209,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-durham_house_st",
+      "street": "Durham House Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4254109,
+      "source_url": "https://www.openstreetmap.org/way/4254109",
+      "source_date": "2026-10-24T19:59:27Z",
+      "source_version": 8,
+      "reference": [
+        -0.1233734,
+        51.5093578
+      ],
+      "tags": {
+        "name": "Durham House Street",
+        "highway": "residential",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.1232202,
+          51.5090401
+        ],
+        [
+          -0.123253,
+          51.5090663
+        ],
+        [
+          -0.1235019,
+          51.5092563
+        ],
+        [
+          -0.123492,
+          51.5092987
+        ],
+        [
+          -0.1229621,
+          51.509562
+        ],
+        [
+          -0.1229035,
+          51.5095204
+        ]
+      ],
+      "overlap_m": 88.818,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-gray_st",
+      "street": "Gray Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4255726,
+      "source_url": "https://www.openstreetmap.org/way/4255726",
+      "source_date": "2025-12-11T13:20:08Z",
+      "source_version": 15,
+      "reference": [
+        -0.107624,
+        51.500969
+      ],
+      "tags": {
+        "name": "Gray Street",
+        "highway": "residential",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.1080857,
+          51.5006214
+        ],
+        [
+          -0.1079812,
+          51.5006968
+        ],
+        [
+          -0.1077938,
+          51.5008356
+        ],
+        [
+          -0.107647,
+          51.5009454
+        ],
+        [
+          -0.1072388,
+          51.5012615
+        ],
+        [
+          -0.1072038,
+          51.5012888
+        ],
+        [
+          -0.1071622,
+          51.5013171
+        ]
+      ],
+      "overlap_m": 100.378,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-floral_st",
+      "street": "Floral Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4260266,
+      "source_url": "https://www.openstreetmap.org/way/4260266",
+      "source_date": "2025-08-17T11:18:30Z",
+      "source_version": 17,
+      "reference": [
+        -0.1249683,
+        51.5121349
+      ],
+      "tags": {
+        "name": "Floral Street",
+        "highway": "pedestrian",
+        "oneway": "yes",
+        "surface": "sett"
+      },
+      "geometry": [
+        [
+          -0.126238,
+          51.5115762
+        ],
+        [
+          -0.1262167,
+          51.5116186
+        ],
+        [
+          -0.1262065,
+          51.5116315
+        ],
+        [
+          -0.12619,
+          51.5116522
+        ],
+        [
+          -0.1260863,
+          51.5117312
+        ],
+        [
+          -0.1260551,
+          51.5117519
+        ],
+        [
+          -0.126026,
+          51.5117712
+        ],
+        [
+          -0.1259559,
+          51.5118057
+        ],
+        [
+          -0.1258692,
+          51.5118434
+        ],
+        [
+          -0.1257789,
+          51.5118737
+        ],
+        [
+          -0.1256929,
+          51.511897
+        ],
+        [
+          -0.1255588,
+          51.5119268
+        ],
+        [
+          -0.1254348,
+          51.5119565
+        ],
+        [
+          -0.125376,
+          51.5119636
+        ],
+        [
+          -0.1252552,
+          51.5119794
+        ],
+        [
+          -0.1248443,
+          51.5122042
+        ],
+        [
+          -0.124343,
+          51.5124683
+        ],
+        [
+          -0.1237186,
+          51.5128139
+        ]
+      ],
+      "overlap_m": 226.621,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review",
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-fen_ct",
+      "street": "Fen Court",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4719879,
+      "source_url": "https://www.openstreetmap.org/way/4719879",
+      "source_date": "2026-05-10T14:26:10Z",
+      "source_version": 15,
+      "reference": [
+        -0.0814869,
+        51.5121235
+      ],
+      "tags": {
+        "name": "Fen Court",
+        "highway": "pedestrian",
+        "oneway": "no",
+        "foot": "yes",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.081453,
+          51.5125379
+        ],
+        [
+          -0.0814581,
+          51.5125007
+        ],
+        [
+          -0.0814601,
+          51.5124866
+        ],
+        [
+          -0.0814782,
+          51.512309
+        ],
+        [
+          -0.0814886,
+          51.5120796
+        ],
+        [
+          -0.0814242,
+          51.5120081
+        ],
+        [
+          -0.0812873,
+          51.5118627
+        ],
+        [
+          -0.0812717,
+          51.5118386
+        ],
+        [
+          -0.0812461,
+          51.511799
+        ]
+      ],
+      "overlap_m": 86.485,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-leake_st",
+      "street": "Leake Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4796301,
+      "source_url": "https://www.openstreetmap.org/way/4796301",
+      "source_date": "2026-10-09T18:27:44Z",
+      "source_version": 17,
+      "reference": [
+        -0.1159892,
+        51.5021461
+      ],
+      "tags": {
+        "name": "Leake Street",
+        "highway": "unclassified",
+        "surface": "asphalt",
+        "lanes": "2"
+      },
+      "geometry": [
+        [
+          -0.1164407,
+          51.5023854
+        ],
+        [
+          -0.1163558,
+          51.5023414
+        ],
+        [
+          -0.1163285,
+          51.5023273
+        ],
+        [
+          -0.1161496,
+          51.5022357
+        ],
+        [
+          -0.1157996,
+          51.5020456
+        ],
+        [
+          -0.1156391,
+          51.5019499
+        ],
+        [
+          -0.115574,
+          51.5018856
+        ],
+        [
+          -0.1155611,
+          51.5018728
+        ]
+      ],
+      "overlap_m": 83.831,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "additional_access_or_grade_review"
+      ]
+    },
+    {
+      "street_key": "ldn-laurence_pountney_ln",
+      "street": "Laurence Pountney Lane",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 8020673,
+      "source_url": "https://www.openstreetmap.org/way/8020673",
+      "source_date": "2023-11-30T15:51:11Z",
+      "source_version": 9,
+      "reference": [
+        -0.0883022,
+        51.5106331
+      ],
+      "tags": {
+        "name": "Laurence Pountney Lane",
+        "highway": "residential",
+        "surface": "sett"
+      },
+      "geometry": [
+        [
+          -0.0886189,
+          51.5100781
+        ],
+        [
+          -0.0884814,
+          51.5103252
+        ],
+        [
+          -0.0883743,
+          51.5105127
+        ],
+        [
+          -0.0883576,
+          51.5105467
+        ],
+        [
+          -0.0882308,
+          51.5107609
+        ],
+        [
+          -0.0882205,
+          51.5107783
+        ],
+        [
+          -0.0882046,
+          51.5108057
+        ],
+        [
+          -0.0881874,
+          51.5108354
+        ],
+        [
+          -0.0880695,
+          51.5110051
+        ],
+        [
+          -0.088003,
+          51.5111218
+        ],
+        [
+          -0.087969,
+          51.5111775
+        ]
+      ],
+      "overlap_m": 130.257,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-lafone_st",
+      "street": "Lafone Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 24813166,
+      "source_url": "https://www.openstreetmap.org/way/24813166",
+      "source_date": "2026-09-07T10:57:37Z",
+      "source_version": 14,
+      "reference": [
+        -0.0750346,
+        51.5028956
+      ],
+      "tags": {
+        "name": "Lafone Street",
+        "highway": "residential",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0756392,
+          51.502271
+        ],
+        [
+          -0.0754823,
+          51.5024314
+        ],
+        [
+          -0.0751037,
+          51.5028285
+        ],
+        [
+          -0.0748996,
+          51.5030325
+        ],
+        [
+          -0.07471,
+          51.5032149
+        ],
+        [
+          -0.074412,
+          51.5035017
+        ]
+      ],
+      "overlap_m": 161.073,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-fountain_ct",
+      "street": "Fountain Court",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 24858866,
+      "source_url": "https://www.openstreetmap.org/way/24858866",
+      "source_date": "2024-04-03T19:55:56Z",
+      "source_version": 7,
+      "reference": [
+        -0.1116142,
+        51.5125375
+      ],
+      "tags": {
+        "name": "Fountain Court",
+        "highway": "pedestrian",
+        "access": "permissive",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.1120075,
+          51.5124484
+        ],
+        [
+          -0.1115108,
+          51.5125614
+        ],
+        [
+          -0.111367,
+          51.5125892
+        ],
+        [
+          -0.1112353,
+          51.5126121
+        ],
+        [
+          -0.1112192,
+          51.5126146
+        ]
+      ],
+      "overlap_m": 57.683,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "access_review",
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-india_pl",
+      "street": "India Place",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 25904240,
+      "source_url": "https://www.openstreetmap.org/way/25904240",
+      "source_date": "2026-05-05T17:16:02Z",
+      "source_version": 7,
+      "reference": [
+        -0.1182715,
+        51.5122945
+      ],
+      "tags": {
+        "name": "India Place",
+        "highway": "pedestrian",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.1184418,
+          51.5123559
+        ],
+        [
+          -0.1182354,
+          51.5122805
+        ],
+        [
+          -0.1181912,
+          51.5122644
+        ],
+        [
+          -0.1181776,
+          51.5122594
+        ],
+        [
+          -0.118101,
+          51.5122326
+        ]
+      ],
+      "overlap_m": 27.299,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-haydon_st",
+      "street": "Haydon Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 25947815,
+      "source_url": "https://www.openstreetmap.org/way/25947815",
+      "source_date": "2026-09-02T10:14:54Z",
+      "source_version": 14,
+      "reference": [
+        -0.074556,
+        51.5120606
+      ],
+      "tags": {
+        "name": "Haydon Street",
+        "highway": "unclassified",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0753932,
+          51.5119653
+        ],
+        [
+          -0.0753054,
+          51.5119767
+        ],
+        [
+          -0.0751309,
+          51.5119992
+        ],
+        [
+          -0.0749692,
+          51.5120181
+        ],
+        [
+          -0.0748371,
+          51.5120324
+        ],
+        [
+          -0.0744783,
+          51.5120671
+        ],
+        [
+          -0.0737731,
+          51.512142
+        ],
+        [
+          -0.0737185,
+          51.5121475
+        ]
+      ],
+      "overlap_m": 117.792,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-joiner_st",
+      "street": "Joiner Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 26718135,
+      "source_url": "https://www.openstreetmap.org/way/26718135",
+      "source_date": "2025-12-19T17:25:43Z",
+      "source_version": 9,
+      "reference": [
+        -0.0870239,
+        51.5044736
+      ],
+      "tags": {
+        "name": "Joiner Street",
+        "highway": "pedestrian",
+        "motor_vehicle": "no",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.0869272,
+          51.5046505
+        ],
+        [
+          -0.0869475,
+          51.5045914
+        ],
+        [
+          -0.0870258,
+          51.504463
+        ],
+        [
+          -0.0871011,
+          51.504353
+        ],
+        [
+          -0.0871347,
+          51.5043038
+        ]
+      ],
+      "overlap_m": 41.217,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "access_review",
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-holyrood_st",
+      "street": "Holyrood Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 32738922,
+      "source_url": "https://www.openstreetmap.org/way/32738922",
+      "source_date": "2023-11-15T09:31:17Z",
+      "source_version": 6,
+      "reference": [
+        -0.0826006,
+        51.5035863
+      ],
+      "tags": {
+        "name": "Holyrood Street",
+        "highway": "residential",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0823214,
+          51.5034391
+        ],
+        [
+          -0.0826168,
+          51.5035916
+        ],
+        [
+          -0.0827865,
+          51.5036838
+        ],
+        [
+          -0.0828553,
+          51.503765
+        ]
+      ],
+      "overlap_m": 52.377,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-fire_station_square",
+      "street": "Fire Station Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 35426069,
+      "source_url": "https://www.openstreetmap.org/way/35426069",
+      "source_date": "2024-03-04T18:26:59Z",
+      "source_version": 11,
+      "reference": [
+        -0.0805525,
+        51.5044935
+      ],
+      "tags": {
+        "name": "Fire Station Square",
+        "highway": "pedestrian",
+        "surface": "paving_stones",
+        "old_name": "Unicorn Passage"
+      },
+      "geometry": [
+        [
+          -0.0808312,
+          51.5041549
+        ],
+        [
+          -0.0802736,
+          51.5048316
+        ]
+      ],
+      "overlap_m": 84.548,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-gracechurch_st",
+      "street": "Gracechurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 44829971,
+      "source_url": "https://www.openstreetmap.org/way/44829971",
+      "source_date": "2026-10-13T08:55:32Z",
+      "source_version": 34,
+      "reference": [
+        -0.0846666,
+        51.512533
+      ],
+      "tags": {
+        "name": "Gracechurch Street",
+        "highway": "primary",
+        "surface": "asphalt",
+        "lanes": "2"
+      },
+      "geometry": [
+        [
+          -0.0843868,
+          51.5129472
+        ],
+        [
+          -0.0844539,
+          51.5128318
+        ],
+        [
+          -0.0846126,
+          51.5126039
+        ],
+        [
+          -0.0846662,
+          51.51253
+        ],
+        [
+          -0.0848438,
+          51.5123076
+        ],
+        [
+          -0.0849028,
+          51.512228
+        ],
+        [
+          -0.0849684,
+          51.5121344
+        ]
+      ],
+      "overlap_m": 98.97,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-high_timber_st",
+      "street": "High Timber Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 46115459,
+      "source_url": "https://www.openstreetmap.org/way/46115459",
+      "source_date": "2025-10-15T19:23:13Z",
+      "source_version": 17,
+      "reference": [
+        -0.0965262,
+        51.5110588
+      ],
+      "tags": {
+        "name": "High Timber Street",
+        "highway": "unclassified",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0967922,
+          51.511055
+        ],
+        [
+          -0.0965138,
+          51.5110588
+        ],
+        [
+          -0.0964333,
+          51.5110562
+        ],
+        [
+          -0.0962606,
+          51.5110415
+        ]
+      ],
+      "overlap_m": 36.953,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-friday_st",
+      "street": "Friday Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 48741701,
+      "source_url": "https://www.openstreetmap.org/way/48741701",
+      "source_date": "2025-03-28T21:51:10Z",
+      "source_version": 18,
+      "reference": [
+        -0.0957732,
+        51.5123768
+      ],
+      "tags": {
+        "name": "Friday Street",
+        "highway": "tertiary",
+        "surface": "asphalt",
+        "ref:GB:usrn": "8100222"
+      },
+      "geometry": [
+        [
+          -0.0957978,
+          51.5119765
+        ],
+        [
+          -0.0958233,
+          51.5120956
+        ],
+        [
+          -0.0958245,
+          51.5121122
+        ],
+        [
+          -0.0958216,
+          51.5121542
+        ],
+        [
+          -0.0958128,
+          51.5121991
+        ],
+        [
+          -0.0957331,
+          51.5125594
+        ],
+        [
+          -0.0957239,
+          51.5126025
+        ],
+        [
+          -0.0957133,
+          51.5126524
+        ],
+        [
+          -0.0956783,
+          51.5127731
+        ]
+      ],
+      "overlap_m": 89.375,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-henrietta_st",
+      "street": "Henrietta Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 100077167,
+      "source_url": "https://www.openstreetmap.org/way/100077167",
+      "source_date": "2026-04-22T19:38:48Z",
+      "source_version": 14,
+      "reference": [
+        -0.123756,
+        51.511072
+      ],
+      "tags": {
+        "name": "Henrietta Street",
+        "highway": "pedestrian",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.123037,
+          51.5113872
+        ],
+        [
+          -0.1236488,
+          51.5111252
+        ],
+        [
+          -0.1243912,
+          51.5107943
+        ],
+        [
+          -0.1244555,
+          51.5107655
+        ],
+        [
+          -0.1244755,
+          51.5107566
+        ]
+      ],
+      "overlap_m": 121.84,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review",
+        "additional_access_or_grade_review",
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-fenchurch_pl",
+      "street": "Fenchurch Place",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 141368177,
+      "source_url": "https://www.openstreetmap.org/way/141368177",
+      "source_date": "2026-10-31T10:55:02Z",
+      "source_version": 9,
+      "reference": [
+        -0.0792319,
+        51.5118397
+      ],
+      "tags": {
+        "name": "Fenchurch Place",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0795488,
+          51.5122904
+        ],
+        [
+          -0.0795119,
+          51.512238
+        ],
+        [
+          -0.0793799,
+          51.512051
+        ],
+        [
+          -0.079259,
+          51.5118848
+        ],
+        [
+          -0.0792067,
+          51.511798
+        ],
+        [
+          -0.0791949,
+          51.5117576
+        ],
+        [
+          -0.0791967,
+          51.5117236
+        ],
+        [
+          -0.0792362,
+          51.5116469
+        ],
+        [
+          -0.0793193,
+          51.5115092
+        ],
+        [
+          -0.0793569,
+          51.5114934
+        ],
+        [
+          -0.0794212,
+          51.5114892
+        ],
+        [
+          -0.0794953,
+          51.5114927
+        ]
+      ],
+      "overlap_m": 106.065,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review"
+      ]
+    },
+    {
+      "street_key": "ldn-john_carpenter_st",
+      "street": "John Carpenter Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 148672256,
+      "source_url": "https://www.openstreetmap.org/way/148672256",
+      "source_date": "2026-11-30T13:30:32Z",
+      "source_version": 13,
+      "reference": [
+        -0.1062345,
+        51.5121205
+      ],
+      "tags": {
+        "name": "John Carpenter Street",
+        "highway": "residential",
+        "surface": "asphalt",
+        "ref:GB:usrn": "8100298"
+      },
+      "geometry": [
+        [
+          -0.1062233,
+          51.5125451
+        ],
+        [
+          -0.1062245,
+          51.5125006
+        ],
+        [
+          -0.1062395,
+          51.5119205
+        ],
+        [
+          -0.1062409,
+          51.5118647
+        ],
+        [
+          -0.1062423,
+          51.5118196
+        ],
+        [
+          -0.1062461,
+          51.5116962
+        ]
+      ],
+      "overlap_m": 94.353,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-kennett_wharf_ln",
+      "street": "Kennett Wharf Lane",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 174644952,
+      "source_url": "https://www.openstreetmap.org/way/174644952",
+      "source_date": "2025-08-17T10:23:34Z",
+      "source_version": 6,
+      "reference": [
+        -0.0942265,
+        51.5106175
+      ],
+      "tags": {
+        "name": "Kennett Wharf Lane",
+        "highway": "residential",
+        "surface": "sett",
+        "ref:GB:usrn": "8100668"
+      },
+      "geometry": [
+        [
+          -0.0941485,
+          51.510792
+        ],
+        [
+          -0.0943048,
+          51.5104433
+        ]
+      ],
+      "overlap_m": 40.236,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-little_trinity_ln",
+      "street": "Little Trinity Lane",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 174644955,
+      "source_url": "https://www.openstreetmap.org/way/174644955",
+      "source_date": "2024-03-20T23:41:48Z",
+      "source_version": 10,
+      "reference": [
+        -0.0947115,
+        51.5116745
+      ],
+      "tags": {
+        "name": "Little Trinity Lane",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "lanes": "1"
+      },
+      "geometry": [
+        [
+          -0.0948054,
+          51.5113582
+        ],
+        [
+          -0.0947421,
+          51.5115674
+        ],
+        [
+          -0.094647,
+          51.5118929
+        ],
+        [
+          -0.0946388,
+          51.511936
+        ],
+        [
+          -0.0946426,
+          51.5119625
+        ],
+        [
+          -0.0946592,
+          51.5119905
+        ]
+      ],
+      "overlap_m": 71.525,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review"
+      ]
+    },
+    {
+      "street_key": "ldn-john_adam_st",
+      "street": "John Adam Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 294010666,
+      "source_url": "https://www.openstreetmap.org/way/294010666",
+      "source_date": "2026-10-13T08:31:19Z",
+      "source_version": 11,
+      "reference": [
+        -0.1234238,
+        51.5089473
+      ],
+      "tags": {
+        "name": "John Adam Street",
+        "highway": "residential",
+        "surface": "asphalt",
+        "old_name": "Duke Street"
+      },
+      "geometry": [
+        [
+          -0.1229428,
+          51.5091657
+        ],
+        [
+          -0.1230329,
+          51.5091314
+        ],
+        [
+          -0.1232202,
+          51.5090401
+        ],
+        [
+          -0.1234423,
+          51.5089395
+        ],
+        [
+          -0.1238806,
+          51.5086827
+        ]
+      ],
+      "overlap_m": 84.481,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-lombard_ct",
+      "street": "Lombard Court",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 301944675,
+      "source_url": "https://www.openstreetmap.org/way/301944675",
+      "source_date": "2025-09-24T17:08:43Z",
+      "source_version": 8,
+      "reference": [
+        -0.0858111,
+        51.5114932
+      ],
+      "tags": {
+        "name": "Lombard Court",
+        "highway": "pedestrian",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.0861667,
+          51.5115216
+        ],
+        [
+          -0.0861384,
+          51.5115155
+        ],
+        [
+          -0.0860868,
+          51.511548
+        ],
+        [
+          -0.0856003,
+          51.5114535
+        ],
+        [
+          -0.0855599,
+          51.5114462
+        ],
+        [
+          -0.0854468,
+          51.5114215
+        ]
+      ],
+      "overlap_m": 53.676,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-greet_st",
+      "street": "Greet Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 308117627,
+      "source_url": "https://www.openstreetmap.org/way/308117627",
+      "source_date": "2026-10-07T08:30:46Z",
+      "source_version": 12,
+      "reference": [
+        -0.1073961,
+        51.5038049
+      ],
+      "tags": {
+        "name": "Greet Street",
+        "highway": "residential",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.107587,
+          51.5041489
+        ],
+        [
+          -0.1075683,
+          51.5040964
+        ],
+        [
+          -0.1075245,
+          51.5039966
+        ],
+        [
+          -0.1074657,
+          51.5038959
+        ],
+        [
+          -0.1072935,
+          51.5036754
+        ],
+        [
+          -0.1071792,
+          51.5035255
+        ],
+        [
+          -0.1071748,
+          51.5035192
+        ],
+        [
+          -0.1071551,
+          51.5034908
+        ]
+      ],
+      "overlap_m": 79.288,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-ewer_st",
+      "street": "Ewer Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 308122356,
+      "source_url": "https://www.openstreetmap.org/way/308122356",
+      "source_date": "2026-05-18T17:37:43Z",
+      "source_version": 17,
+      "reference": [
+        -0.0987715,
+        51.5042125
+      ],
+      "tags": {
+        "name": "Ewer Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0987035,
+          51.5040132
+        ],
+        [
+          -0.09884,
+          51.5044116
+        ]
+      ],
+      "overlap_m": 45.274,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review"
+      ]
+    },
+    {
+      "street_key": "ldn-farnham_pl",
+      "street": "Farnham Place",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 380888393,
+      "source_url": "https://www.openstreetmap.org/way/380888393",
+      "source_date": "2022-07-01T08:28:19Z",
+      "source_version": 5,
+      "reference": [
+        -0.1002184,
+        51.5054539
+      ],
+      "tags": {
+        "name": "Farnham Place",
+        "highway": "pedestrian",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.1006691,
+          51.5054674
+        ],
+        [
+          -0.0998431,
+          51.5054434
+        ],
+        [
+          -0.0997783,
+          51.5054813
+        ]
+      ],
+      "overlap_m": 63.452,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-little_george_st",
+      "street": "Little George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 419357197,
+      "source_url": "https://www.openstreetmap.org/way/419357197",
+      "source_date": "2026-04-22T20:02:31Z",
+      "source_version": 12,
+      "reference": [
+        -0.1279016,
+        51.5009229
+      ],
+      "tags": {
+        "name": "Little George Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "ref:GB:usrn": "8400843"
+      },
+      "geometry": [
+        [
+          -0.1278705,
+          51.501143
+        ],
+        [
+          -0.1278745,
+          51.5011105
+        ],
+        [
+          -0.1278766,
+          51.5010997
+        ],
+        [
+          -0.1279055,
+          51.5008921
+        ],
+        [
+          -0.127898,
+          51.5007012
+        ]
+      ],
+      "overlap_m": 49.211,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review"
+      ]
+    },
+    {
+      "street_key": "ldn-holland_st",
+      "street": "Holland Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 507870430,
+      "source_url": "https://www.openstreetmap.org/way/507870430",
+      "source_date": "2026-09-04T23:24:13Z",
+      "source_version": 17,
+      "reference": [
+        -0.1008772,
+        51.5071131
+      ],
+      "tags": {
+        "name": "Holland Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.101398,
+          51.5074641
+        ],
+        [
+          -0.1012304,
+          51.5073572
+        ],
+        [
+          -0.1010877,
+          51.5072601
+        ],
+        [
+          -0.1009841,
+          51.5071864
+        ],
+        [
+          -0.1008398,
+          51.5070849
+        ],
+        [
+          -0.1007213,
+          51.5070018
+        ],
+        [
+          -0.1005021,
+          51.5068484
+        ],
+        [
+          -0.1004239,
+          51.5067909
+        ],
+        [
+          -0.1003624,
+          51.506754
+        ]
+      ],
+      "overlap_m": 106.693,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review"
+      ]
+    },
+    {
+      "street_key": "ldn-king_charles_st",
+      "street": "King Charles Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 547238377,
+      "source_url": "https://www.openstreetmap.org/way/547238377",
+      "source_date": "2026-04-22T12:29:54Z",
+      "source_version": 32,
+      "reference": [
+        -0.127842,
+        51.502221
+      ],
+      "tags": {
+        "name": "King Charles Street",
+        "highway": "residential",
+        "surface": "asphalt",
+        "ref:GB:usrn": "8400488"
+      },
+      "geometry": [
+        [
+          -0.1266096,
+          51.5021492
+        ],
+        [
+          -0.1277216,
+          51.5022124
+        ],
+        [
+          -0.1290735,
+          51.5022928
+        ]
+      ],
+      "overlap_m": 171.48,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "additional_access_or_grade_review"
+      ]
+    },
+    {
+      "street_key": "ldn-exeter_st",
+      "street": "Exeter Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 585735069,
+      "source_url": "https://www.openstreetmap.org/way/585735069",
+      "source_date": "2026-05-10T06:47:47Z",
+      "source_version": 7,
+      "reference": [
+        -0.1214387,
+        51.5111744
+      ],
+      "tags": {
+        "name": "Exeter Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.1206443,
+          51.5115248
+        ],
+        [
+          -0.1207288,
+          51.5114875
+        ],
+        [
+          -0.1216046,
+          51.5111013
+        ],
+        [
+          -0.1211321,
+          51.5106894
+        ],
+        [
+          -0.1211239,
+          51.5106804
+        ],
+        [
+          -0.1211196,
+          51.5106758
+        ],
+        [
+          -0.1210919,
+          51.5106453
+        ]
+      ],
+      "overlap_m": 143.408,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review"
+      ]
+    },
+    {
+      "street_key": "ldn-leathermarket_st",
+      "street": "Leathermarket Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 608776654,
+      "source_url": "https://www.openstreetmap.org/way/608776654",
+      "source_date": "2026-10-08T11:22:53Z",
+      "source_version": 18,
+      "reference": [
+        -0.0835714,
+        51.5003877
+      ],
+      "tags": {
+        "name": "Leathermarket Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0821537,
+          51.5004183
+        ],
+        [
+          -0.0825645,
+          51.5004003
+        ],
+        [
+          -0.0826478,
+          51.5003992
+        ],
+        [
+          -0.083479,
+          51.5003945
+        ],
+        [
+          -0.0835935,
+          51.5003869
+        ],
+        [
+          -0.0837086,
+          51.500386
+        ],
+        [
+          -0.0845114,
+          51.5004835
+        ],
+        [
+          -0.0846938,
+          51.5005039
+        ],
+        [
+          -0.0849802,
+          51.50054
+        ]
+      ],
+      "overlap_m": 197.638,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review"
+      ]
+    },
+    {
+      "street_key": "ldn-hogarth_ct",
+      "street": "Hogarth Court",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 627676756,
+      "source_url": "https://www.openstreetmap.org/way/627676756",
+      "source_date": "2025-01-23T11:48:43Z",
+      "source_version": 7,
+      "reference": [
+        -0.0809999,
+        51.5122098
+      ],
+      "tags": {
+        "name": "Hogarth Court",
+        "highway": "pedestrian",
+        "layer": "-1",
+        "covered": "yes",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.0810284,
+          51.5124767
+        ],
+        [
+          -0.0810369,
+          51.512279
+        ],
+        [
+          -0.0809401,
+          51.5121071
+        ],
+        [
+          -0.0809117,
+          51.5120394
+        ],
+        [
+          -0.0808694,
+          51.5119656
+        ]
+      ],
+      "overlap_m": 58.711,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "level_or_covered_review",
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-lime_st",
+      "street": "Lime Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 628297922,
+      "source_url": "https://www.openstreetmap.org/way/628297922",
+      "source_date": "2025-04-10T20:10:56Z",
+      "source_version": 7,
+      "reference": [
+        -0.0831267,
+        51.5121742
+      ],
+      "tags": {
+        "name": "Lime Street",
+        "highway": "unclassified",
+        "access": "yes",
+        "oneway": "yes",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.0834552,
+          51.5121023
+        ],
+        [
+          -0.0833935,
+          51.5121194
+        ],
+        [
+          -0.0832822,
+          51.5121441
+        ],
+        [
+          -0.0831139,
+          51.512177
+        ],
+        [
+          -0.0829786,
+          51.5121989
+        ],
+        [
+          -0.0828687,
+          51.5122158
+        ],
+        [
+          -0.0827953,
+          51.5122279
+        ]
+      ],
+      "overlap_m": 47.869,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review",
+        "access_review"
+      ]
+    },
+    {
+      "street_key": "ldn-godliman_st",
+      "street": "Godliman Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 633131007,
+      "source_url": "https://www.openstreetmap.org/way/633131007",
+      "source_date": "2026-09-07T16:36:10Z",
+      "source_version": 5,
+      "reference": [
+        -0.0990805,
+        51.512567
+      ],
+      "tags": {
+        "name": "Godliman Street",
+        "highway": "residential",
+        "surface": "asphalt",
+        "ref:GB:usrn": "8100231"
+      },
+      "geometry": [
+        [
+          -0.0991158,
+          51.512978
+        ],
+        [
+          -0.0991177,
+          51.5129322
+        ],
+        [
+          -0.0990936,
+          51.5126674
+        ],
+        [
+          -0.0990858,
+          51.5125637
+        ],
+        [
+          -0.099055,
+          51.5122635
+        ],
+        [
+          -0.0990528,
+          51.5122298
+        ],
+        [
+          -0.0990446,
+          51.5121561
+        ]
+      ],
+      "overlap_m": 91.492,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-king_st",
+      "street": "King Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 659410652,
+      "source_url": "https://www.openstreetmap.org/way/659410652",
+      "source_date": "2026-04-23T06:09:59Z",
+      "source_version": 8,
+      "reference": [
+        -0.124475,
+        51.5116422
+      ],
+      "tags": {
+        "name": "King Street",
+        "highway": "pedestrian",
+        "oneway": "no",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.1251224,
+          51.5113572
+        ],
+        [
+          -0.1250926,
+          51.5113717
+        ],
+        [
+          -0.1250499,
+          51.5113904
+        ],
+        [
+          -0.125008,
+          51.5114104
+        ],
+        [
+          -0.124802,
+          51.5114931
+        ],
+        [
+          -0.1243044,
+          51.5117155
+        ],
+        [
+          -0.1239038,
+          51.5118939
+        ],
+        [
+          -0.1238331,
+          51.511937
+        ]
+      ],
+      "overlap_m": 110.242,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-forum_magnum_square",
+      "street": "Forum Magnum Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 666111519,
+      "source_url": "https://www.openstreetmap.org/way/666111519",
+      "source_date": "2025-08-26T09:37:08Z",
+      "source_version": 5,
+      "reference": [
+        -0.1175565,
+        51.5017815
+      ],
+      "tags": {
+        "name": "Forum Magnum Square",
+        "highway": "pedestrian",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.1179533,
+          51.501846
+        ],
+        [
+          -0.1171602,
+          51.501717
+        ]
+      ],
+      "overlap_m": 56.797,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 666112896,
+      "source_url": "https://www.openstreetmap.org/way/666112896",
+      "source_date": "2026-10-01T09:51:53Z",
+      "source_version": 13,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "name": "Great Suffolk Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane"
+      },
+      "geometry": [
+        [
+          -0.101188,
+          51.502262
+        ],
+        [
+          -0.1010744,
+          51.5021304
+        ],
+        [
+          -0.1009932,
+          51.5020614
+        ],
+        [
+          -0.1009113,
+          51.5020011
+        ],
+        [
+          -0.100795,
+          51.5019299
+        ],
+        [
+          -0.1006763,
+          51.5018707
+        ],
+        [
+          -0.1005113,
+          51.5017972
+        ],
+        [
+          -0.1002772,
+          51.5016955
+        ],
+        [
+          -0.0999938,
+          51.501567
+        ],
+        [
+          -0.0997452,
+          51.5014455
+        ],
+        [
+          -0.0994657,
+          51.5013018
+        ],
+        [
+          -0.0992046,
+          51.5011679
+        ],
+        [
+          -0.0991716,
+          51.5011522
+        ]
+      ],
+      "overlap_m": 188.127,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review"
+      ]
+    },
+    {
+      "street_key": "ldn-hammett_st",
+      "street": "Hammett Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 669100570,
+      "source_url": "https://www.openstreetmap.org/way/669100570",
+      "source_date": "2025-01-20T13:18:23Z",
+      "source_version": 4,
+      "reference": [
+        -0.075074,
+        51.510563
+      ],
+      "tags": {
+        "name": "Hammett Street",
+        "highway": "unclassified",
+        "surface": "asphalt",
+        "maxweightrating:hgv": "7.5",
+        "maxweightrating:hgv:conditional": "none @ delivery",
+        "lanes": "2"
+      },
+      "geometry": [
+        [
+          -0.0751498,
+          51.5105562
+        ],
+        [
+          -0.0751056,
+          51.5105608
+        ],
+        [
+          -0.075072,
+          51.5105637
+        ],
+        [
+          -0.0749979,
+          51.51057
+        ]
+      ],
+      "overlap_m": 10.636,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "additional_access_or_grade_review"
+      ]
+    },
+    {
+      "street_key": "ldn-harp_ln",
+      "street": "Harp Lane",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 687633331,
+      "source_url": "https://www.openstreetmap.org/way/687633331",
+      "source_date": "2023-04-10T18:59:09Z",
+      "source_version": 3,
+      "reference": [
+        -0.0817783,
+        51.5092951
+      ],
+      "tags": {
+        "name": "Harp Lane",
+        "highway": "residential",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0817367,
+          51.5092232
+        ],
+        [
+          -0.0817568,
+          51.5092678
+        ],
+        [
+          -0.0818301,
+          51.5093609
+        ]
+      ],
+      "overlap_m": 16.674,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-gloucester_ct",
+      "street": "Gloucester Court",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 746471631,
+      "source_url": "https://www.openstreetmap.org/way/746471631",
+      "source_date": "2026-09-02T10:14:54Z",
+      "source_version": 6,
+      "reference": [
+        -0.0791401,
+        51.5091125
+      ],
+      "tags": {
+        "name": "Gloucester Court",
+        "highway": "pedestrian",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        [
+          -0.0799,
+          51.5094582
+        ],
+        [
+          -0.0796647,
+          51.5092972
+        ],
+        [
+          -0.0789573,
+          51.5090515
+        ],
+        [
+          -0.0788645,
+          51.5090152
+        ],
+        [
+          -0.0788171,
+          51.5089967
+        ],
+        [
+          -0.0786582,
+          51.5089426
+        ],
+        [
+          -0.0786266,
+          51.5089321
+        ],
+        [
+          -0.0783772,
+          51.5088631
+        ],
+        [
+          -0.0783402,
+          51.5088537
+        ]
+      ],
+      "overlap_m": 128.473,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-james_st",
+      "street": "James Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 808081404,
+      "source_url": "https://www.openstreetmap.org/way/808081404",
+      "source_date": "2026-06-28T17:19:47Z",
+      "source_version": 7,
+      "reference": [
+        -0.123465,
+        51.512587
+      ],
+      "tags": {
+        "name": "James Street",
+        "highway": "pedestrian",
+        "surface": "sett"
+      },
+      "geometry": [
+        [
+          -0.1237186,
+          51.5128139
+        ],
+        [
+          -0.1236496,
+          51.5127522
+        ],
+        [
+          -0.1232113,
+          51.5123599
+        ]
+      ],
+      "overlap_m": 61.488,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-frazier_st",
+      "street": "Frazier Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 819280046,
+      "source_url": "https://www.openstreetmap.org/way/819280046",
+      "source_date": "2026-10-09T13:58:41Z",
+      "source_version": 11,
+      "reference": [
+        -0.1103765,
+        51.5000695
+      ],
+      "tags": {
+        "name": "Frazier Street",
+        "highway": "unclassified",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.1109883,
+          51.500227
+        ],
+        [
+          -0.1107803,
+          51.5001716
+        ],
+        [
+          -0.1100925,
+          51.4999918
+        ],
+        [
+          -0.1097649,
+          51.499912
+        ]
+      ],
+      "overlap_m": 91.729,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-fair_st",
+      "street": "Fair Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 839768840,
+      "source_url": "https://www.openstreetmap.org/way/839768840",
+      "source_date": "2026-09-07T10:57:37Z",
+      "source_version": 4,
+      "reference": [
+        -0.076956,
+        51.501691
+      ],
+      "tags": {
+        "name": "Fair Street",
+        "highway": "residential",
+        "oneway": "no",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0764018,
+          51.5013246
+        ],
+        [
+          -0.0775102,
+          51.5020571
+        ]
+      ],
+      "overlap_m": 111.92,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1186057624,
+      "source_url": "https://www.openstreetmap.org/way/1186057624",
+      "source_date": "2025-01-23T11:48:43Z",
+      "source_version": 2,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "name": "Fenchurch Street",
+        "highway": "tertiary",
+        "surface": "asphalt",
+        "lanes": "2"
+      },
+      "geometry": [
+        [
+          -0.0821093,
+          51.5116116
+        ],
+        [
+          -0.0818433,
+          51.5116621
+        ],
+        [
+          -0.0815753,
+          51.5117207
+        ],
+        [
+          -0.0812461,
+          51.511799
+        ],
+        [
+          -0.0808319,
+          51.511909
+        ],
+        [
+          -0.0808109,
+          51.5119148
+        ],
+        [
+          -0.0803852,
+          51.512052
+        ]
+      ],
+      "overlap_m": 129.334,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-green_dragon_ct",
+      "street": "Green Dragon Court",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1187659355,
+      "source_url": "https://www.openstreetmap.org/way/1187659355",
+      "source_date": "2025-03-25T17:07:59Z",
+      "source_version": 4,
+      "reference": [
+        -0.0896417,
+        51.5056757
+      ],
+      "tags": {
+        "name": "Green Dragon Court",
+        "highway": "pedestrian",
+        "oneway": "yes",
+        "motor_vehicle": "private",
+        "foot": "yes",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0895363,
+          51.5055827
+        ],
+        [
+          -0.0896651,
+          51.5056964
+        ],
+        [
+          -0.0896738,
+          51.505704
+        ],
+        [
+          -0.08972,
+          51.5057247
+        ],
+        [
+          -0.0897633,
+          51.5057441
+        ]
+      ],
+      "overlap_m": 24.144,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review",
+        "access_review",
+        "road_class_or_arterial_review"
+      ]
+    },
+    {
+      "street_key": "ldn-duchy_st",
+      "street": "Duchy Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1240090234,
+      "source_url": "https://www.openstreetmap.org/way/1240090234",
+      "source_date": "2026-09-29T14:29:25Z",
+      "source_version": 5,
+      "reference": [
+        -0.108471,
+        51.506315
+      ],
+      "tags": {
+        "name": "Duchy Street",
+        "highway": "residential"
+      },
+      "geometry": [
+        [
+          -0.1088253,
+          51.5066826
+        ],
+        [
+          -0.1087891,
+          51.5066438
+        ],
+        [
+          -0.1087803,
+          51.5066344
+        ],
+        [
+          -0.1084237,
+          51.5062634
+        ],
+        [
+          -0.1083341,
+          51.5061719
+        ],
+        [
+          -0.1081659,
+          51.5059998
+        ],
+        [
+          -0.1081172,
+          51.505947
+        ]
+      ],
+      "overlap_m": 95.344,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-great_guildford_st",
+      "street": "Great Guildford Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1320429598,
+      "source_url": "https://www.openstreetmap.org/way/1320429598",
+      "source_date": "2026-09-04T23:24:13Z",
+      "source_version": 5,
+      "reference": [
+        -0.0976585,
+        51.506111
+      ],
+      "tags": {
+        "name": "Great Guildford Street",
+        "highway": "unclassified",
+        "surface": "asphalt",
+        "width": "6"
+      },
+      "geometry": [
+        [
+          -0.0978923,
+          51.5065956
+        ],
+        [
+          -0.097701,
+          51.506192
+        ],
+        [
+          -0.0974251,
+          51.5056259
+        ]
+      ],
+      "overlap_m": 112.523,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "geometry_clearance_and_gameplay_review"
+      ]
+    },
+    {
+      "street_key": "ldn-lombard_st",
+      "street": "Lombard Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1394025451,
+      "source_url": "https://www.openstreetmap.org/way/1394025451",
+      "source_date": "2026-10-13T08:55:32Z",
+      "source_version": 6,
+      "reference": [
+        -0.0859379,
+        51.5121167
+      ],
+      "tags": {
+        "name": "Lombard Street",
+        "highway": "tertiary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "width": "5.9"
+      },
+      "geometry": [
+        [
+          -0.0862621,
+          51.512248
+        ],
+        [
+          -0.0859529,
+          51.5121201
+        ],
+        [
+          -0.0855963,
+          51.5120422
+        ]
+      ],
+      "overlap_m": 51.886,
+      "mapping": "Identified only; current public source geometry reviewed, not integrated",
+      "verification": "Gameplay unverified",
+      "holds": [
+        "directionality_review",
+        "road_class_or_arterial_review"
+      ]
+    }
+  ]
+}

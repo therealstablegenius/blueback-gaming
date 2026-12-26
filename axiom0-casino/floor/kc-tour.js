@@ -15,6 +15,7 @@ import { AT, NEXT, SAY, PAID_FOR, placeLine } from './kc-tour-lines.js';
 import { buildHoward, animateHuman } from './truth-ave-humans.js';
 import { makeVehicle } from './kc-vehicles.js';
 import { buildCraft } from './aero-vehicles.js';
+import { KernelTrack } from './kc-flight.js';
 import { rideMesh, sitter, walkerMesh, buildBus, Passengers, seatAt } from './kc-rides.js';
 import { bookings, credits, icsLink, invite, keepBookings, save, saved, spend, when } from './kc-tour-book.js';
 import { findPlace } from './kc-live.js';
@@ -85,7 +86,7 @@ export class Tour {
     else if (id === 'glide') this.lift(); else { this.drive.choose(i); if (this.cam.mode !== 'drive') this.setMode('drive'); this.onCar?.(); }
     this.show(false); this.stopTalk(); this.talk(ride.car ? SAY.car : SAY[{ cycle: 'bike', recumbent: 'bike', valkyrie: 'bike' }[id] || id]); this.draw();
   }
-  lift() { const p = this.cam.mode === 'orbit' ? { x: this.cam.x, z: this.cam.z } : { x: this.cam.px, z: this.cam.pz }, y = this.ground(p.x, p.z) ?? this.cam.y; this.air = { x: p.x, z: p.z, y: y + 140, yaw: this.cam.yaw + Math.PI, v: 11, vy: 0, bank: 0 }; this.floor = y; this.wing ||= rideMesh('glide', { low: this.low, seed: 4 }); this.scene.add(this.wing); this.mode = 'glide'; this.look = 0; this.setMode('ride'); }
+  lift() { const p = this.cam.mode === 'orbit' ? { x: this.cam.x, z: this.cam.z } : { x: this.cam.px, z: this.cam.pz }, y = this.ground(p.x, p.z) ?? this.cam.y; this.air = { x: p.x, z: p.z, y: y + 140, yaw: this.cam.yaw + Math.PI, v: 11, vy: 0, bank: 0 }; this.floor = y; (this.airTrack ||= new KernelTrack({ mass: 110 })).place(p.x, y + 140, p.z, 0, 0, 0, -this.cam.yaw); this.wing ||= rideMesh('glide', { low: this.low, seed: 4 }); this.scene.add(this.wing); this.mode = 'glide'; this.look = 0; this.setMode('ride'); }
   /** One frame of whatever is carrying you. input: { ahead, turn, up, brake }. Moves the camera; returns where you are. */
   ride(dt, input) {
     const c = this.cam, V = this.camera;
@@ -99,7 +100,10 @@ export class Tour {
       const d = this.driver, y = d.g ? d.g.position.y : d.y, x = d.g ? d.g.position.x : d.x, z = d.g ? d.g.position.z : d.z, yaw = d.g ? d.g.rotation.y : d.r, a = yaw + Math.PI + c.yaw, e = Math.max(0.05, Math.min(1.2, 0.24 - c.pitch)); V.position.set(x + Math.sin(a) * 8.5 * Math.cos(e), Math.max((this.ground(x, z) ?? y) + 0.8, y + 1 + Math.sin(e) * 8.5), z + Math.cos(a) * 8.5 * Math.cos(e)); V.lookAt(x, y + 1.2, z); c.px = c.x = x; c.pz = c.z = z; c.py = y + 1.2; return { x, y, z, yaw: yaw + Math.PI + c.yaw };
     }
     if (this.mode === 'glide') {
-      const f = this.ground(this.air.x, this.air.z); if (f !== null) this.floor = f; const was = this.air, n = T.stepGlide(was, dt, input, this.floor); if (this.wall(n.x, n.y + 1, n.z)) { n.x = was.x; n.z = was.z; n.v = 0; n.y = was.y + dt * 2; n.yaw = was.yaw + dt * 1.2; } this.air = n; if (!this.onMap(n.x, n.z)) { this.air = { ...was, yaw: was.yaw + Math.PI }; this.say('That is the edge of the Kansas City map.'); }
+      const f = this.ground(this.air.x, this.air.z); if (f !== null) this.floor = f; const was = this.air, n = T.stepGlide(was, dt, input, this.floor), k = this.airTrack;
+      // the wing's numbers are what it feels (indicated); the aerospace kernel flies it at true airspeed for the air at its height, on its RK4 solver
+      if (k && dt > 0) { const tas = 1 / Math.sqrt(k.air(was.y).sigma) / dt, p = k.move(dt, was.x, was.y, was.z, (n.x - was.x) * tas, (n.y - was.y) * tas, (n.z - was.z) * tas, Math.PI - n.yaw, 0, n.bank); n.x = p[0]; n.z = p[2]; n.y = Math.max(this.floor, p[1]); }
+      if (this.wall(n.x, n.y + 1, n.z)) { n.x = was.x; n.z = was.z; n.v = 0; n.y = was.y + dt * 2; n.yaw = was.yaw + dt * 1.2; } this.air = n; if (!this.onMap(n.x, n.z)) { this.air = { ...was, yaw: was.yaw + Math.PI }; this.say('That is the edge of the Kansas City map.'); }
       const g = this.wing; g.position.set(n.x, n.y, n.z); g.rotation.y = n.yaw; g.userData.aero.update(dt, { bank: n.bank, motor: input.up }); this.look *= 1 - Math.min(1, dt * 0.8); const yaw = n.yaw + Math.PI + this.look + c.yaw, e = 0.28 - c.pitch * 0.5; V.position.set(n.x + Math.sin(yaw) * 18 * Math.cos(e), Math.max(this.floor + 1.5, n.y + 3 + Math.sin(e) * 18), n.z + Math.cos(yaw) * 18 * Math.cos(e)); V.lookAt(n.x, n.y + 2, n.z);
       c.px = c.x = n.x; c.pz = c.z = n.z; c.py = n.y + 1.7; return { x: n.x, y: n.y, z: n.z, yaw };
     }

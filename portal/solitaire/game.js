@@ -296,7 +296,11 @@ window.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
   else if (e.key === 'h') hint();
   else if (e.key === 'n') newGame();
-  else if (e.key === ' ') { e.preventDefault(); const next = R.drawStock(S); if (next) apply(next, sfx.draw); }
+  else if (e.key === ' ') {
+    // Preserve native button/link activation when a control has keyboard focus.
+    if (e.target instanceof Element && e.target.closest('button, a, input, select, textarea, [contenteditable]')) return;
+    e.preventDefault(); const next = R.drawStock(S); if (next) apply(next, sfx.draw);
+  }
 });
 window.addEventListener('resize', () => layout());
 platform.on('pause', () => { paused = true; platform.save('game', S); });

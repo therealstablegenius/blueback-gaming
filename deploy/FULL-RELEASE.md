@@ -212,3 +212,129 @@ single-player/system modes also passed. The old served club module directly
 matched the baseline SHA-256 `42ed7b29d7b98a78d838de2cb5580ceafa6d7f6a49cc0d6226fb1d98eea8d172`
 separately from the 93-file manifest. Candidate club module SHA-256:
 `07634465a29997904514a9ca7051a8be0cb2d29dc019e14ac018d8c0313cc6e7`.
+
+### December 24, 2026 — repeated first-tap table seating
+
+Baseline main/public build `1698f43db9c4d7ec902e4c1fc31ac51e9da62592`.
+Read-only production verification matched all 93 manifest assets and 27 casino
+page responses; no production accounts or table actions were exercised.
+In a disposable local store, 700-ms delays on genuine guest and room creation
+requests reproduced two guest creations and two room creations (all HTTP 201)
+from two rapid taps at 390 px and two mouse clicks at 1100 px, despite only one
+room being displayed. The client now serializes seat creation and joining
+with one in-flight guard, disabled setup buttons and an accessible busy state,
+released on completion or failure; no backend, limits, verification, odds,
+payment or financial behavior was changed. The expanded local
+`deploy/check-club-auth.py` checks repeated taps, the preexisting delayed
+anonymous probe and reload scenario, and a retry after a synthetic pre-write
+503. This is not a claim of observed production duplication or physical-device
+audio playback.
+
+Verified candidate on December 24 at 22:41 UTC: 319 root tests and 22 mocked
+Peer Pay checks; 172 release tests; five SaaS tests; casino build; browser
+audio diagnostic (including all 16 Studio pads, ten hallway doors, verified
+slot narration and refusal cases); repeated-tap and retry smoke at desktop
+and mobile sizes; Solitaire direct destination and reload at three sizes;
+51 nested tests and the tamper-refusal demo. All passed sequentially.
+
+### December 24, 2026 — late table poll after restarting
+
+Baseline main and public build `acf1e20604c90f3aae5a8593ca5135cf415c45a7`,
+demo-only health, all 93 manifest hashes and 27 public routes matched. The
+served room script matched the source after its build-stamp comment. In a
+disposable local server, a genuine completed Roulette room (version 2) was
+read with a 3-second response delay. Restart created a different table
+(version 1). The late response then replaced the fresh table display with
+the completed one while the URL stayed on the new room. Reproduced at 390
+and 1100 CSS pixels; normal subsequent new-table polls could not repair it
+because the old version was larger. No production game action was performed.
+
+The poll now captures its room ID and user when requesting state. It accepts
+a response only for that same current room and session, and disregards
+obsolete errors. No table rules, server authorization, result verification,
+odds, account data or payments changed. Run `python deploy/check-room-restart.py`
+after building to replay the delayed read on desktop and touch emulation,
+require the new table to remain displayed, and verify a new practice action
+and reload use that table. Provider requests are blocked in this local
+browser and server fixture; no physical audio playback is asserted.
+
+Candidate validation: the new delayed-read browser regression passed at 390
+and 1100 CSS pixels with touch/mouse respectively; it also settled a new
+practice pick and restored the same table after reload. The sequential
+required gates passed 319 root tests plus 22 mock Peer Pay checks, 172
+release tests, five SaaS tests, full build, and the full browser audio
+diagnostic (16 pads, welcome recording, ten doors, narration and mute).
+All ten original table rooms rendered with real local guest/solo creation
+and fit one desktop and one mobile viewport (20 checks). The nested 51
+tests and sandbox receipt-tamper refusal passed. The existing club
+duplicate-seat, transient retry and Solitaire destination/reload checks
+passed with explicit offline GIS/news-provider stubs after an unexplained
+outbound-access guard interrupted a supplemental test wait. No external
+provider playback, device speakers or real-world device behavior asserted.
+Read-only public routes returned health/open 200 and anonymous me/rooms
+401 with JSON; all 93 manifest hashes and 27 stamped page routes passed.
+
+Release hold: the base Cloudflare workflow succeeded; the separate
+[Azure check](https://github.com/therealstablegenius/blueback-gaming/actions/runs/51684680283)
+failed an unrelated traffic/headlights assertion (`test-kc-map.mjs:124`).
+The traffic test passed on this local candidate. Do not merge this
+candidate or trigger a production release until the existing failed gate
+is resolved and the latest main is reverified.
+
+### December 24, 2026 — revalidation on current aerospace/graphics main
+
+The prior tested room-restart repair was rebased without changing the fix
+onto current main `9e64459ffaa08a47b72bca51897cd9a93f751227`. Main's raw
+room.js is still byte-identical to the reproduced failing baseline
+(SHA-256 14574b3057899407488f4955f5f6204d32d4f87a16dbcfd30ca35e2d61c3eb66);
+the public room.js likewise matches that baseline after its generated
+build comment is removed. No duplicate repair was introduced.
+
+Read-only public checks: health 200 DEMO_ONLY, anonymous casino/open
+200 JSON, casino/me and casino/rooms 401 JSON; all 27 page routes 200 and
+stamped. During deployment propagation the build manifest for the same
+commit changed from 00:25:01Z to 00:25:48Z; the first observed TV hash
+mismatch resolved against the later manifest. All 11 changed stamped
+files were rechecked and all 82 unchanged hashes retained their exact
+matches: 93/93 on the later manifest. This is deployment propagation
+evidence, not a TV code or physical device audio failure. The latest
+Cloudflare and Azure runs both succeeded (51693583506, 51693583497).
+No production game actions, sessions, wagers or player records were
+created during the audit.
+
+Current-main candidate revalidation completed: npm test (319 root and 22
+mock Peer Pay), test:release (172), test:saas (5), casino build, and
+check-audio.py (12/12 browser diagnostic checks) passed in sequence.
+The restart regression passed on desktop 1100 and mobile 390 CSS pixels:
+the stale completed-table response did not replace the new table, its
+next practice action targeted the new table, and reload restored it.
+All ten rooms separately rendered and fit both viewports (20/20) with
+disposable local solo tables. The 51 nested casino tests and sandbox
+tamper-refusal demo also passed. These are browser and local demo checks,
+not confirmation of physical device playback or external media providers.
+
+## 2026-12-24 — table restart failure recovery
+
+On the public-source baseline 158d571 (healthy DEMO_ONLY, 27 stamped public route GETs and all 93 manifest hashes checked across the two builds), isolated practice roulette reproduced a false fresh-table status at 390 and 1100 CSS pixels after the next room creation was rejected before any server write with HTTP 503. The completed table ID remained in the URL, but the client discarded its current table and the retry did nothing; the actual error was hidden in the setup view.
+
+Restart now serializes leave/create, retains the prior room or confirmed ended room until a fresh creation succeeds, and reports a failed creation visibly. Repeated taps cannot start two new tables during a request. No server, account, payment, settlement, odds, or audio changes. The new check `python deploy/check-room-restart-failure.py` uses only disposable loopback data: completed and active-forfeit cases at both widths, injected pre-write 503, visible retry, exactly one replacement, practice action and reload.
+
+Sequential gates passed: 325 root + 22 mock-only Peer Pay, 175 release, five SaaS, casino build, browser audio signal diagnostic, new four-case test, existing delayed-guest/duplicate-tap and restart checks, all ten original table rooms desktop/touch, Solitaire and 51 nested checks, isolated five-settlement/tamper-refusal demo. No production games or transactions ran. Physical speaker output, the absent separate HRM floor cut and an ambiguous commit-but-response-lost create are not verified.
+
+## Dec 24 — mid-width lobby navigation
+
+After the radio link reached main, the lobby's one-row navigation extended Sign in to x=1180.4 at a 1101 px viewport in local Chromium. A read-only replay of the live HTML and CSS placed the right edge at x=1178.2. The page switched to its compact layout at 1100 px, so the narrow desktop overflow did not appear in the phone checks. The lobby navigation now wraps links within its flex space. The controls and room order use the same markup and actions.
+
+The browser diagnostic now targets the current accessible radio name, Mandingo Wave Radio. The assertions for first tap, browser signal, saved mute and reload are unchanged. The layout regression additionally checks 1180 and 1280 px and tests that the radio link can be tapped alongside the sound, host and sign-in controls. Production checks are read-only. Local signal checks do not establish speaker playback.
+
+## 2026-12-25 — recover a committed practice table after a lost response
+
+Reproduced locally against main `0180410b` in a disposable loopback demo. The browser's first solo `POST /casino/rooms` was committed by the actual server (201), but its response was deliberately dropped. Pressing the same button again created a second table rather than recovering the first (two owned rooms instead of one). This is the ambiguous-response case left open in the December 24 restart audit; it is distinct from a pre-write 503.
+
+The shared table client now retains the exact create envelope for the current account, game, mode and restart target across missing responses, 5xx and rate-limit replies. A successful create clears the page's pending create requests; definitive client errors discard the failed envelope, and a changed account clears the in-memory state. The existing server-side create idempotency returns the same room on retry. Deliberately restarting again uses a new request. No server, authentication, payment, game rules, settlement, odds, or audio changes.
+
+`python deploy/check-room-create-retry.py` reproduces the original failure and checks the repair at 390px touch and 1100px desktop: initial solo, initial friend invite, active restart and completed restart. It commits the real local create, aborts the browser response, checks owned room counts and exact request replay, confirms new intent receives a new key, and reloads the recovered seat. Existing pre-write-failure and simultaneous-tap checks remain applicable. This is same-page recovery only; abandoning the page, changing accounts, or losing the guest-session creation response is not covered. No production play or player data was changed.
+
+Release validation: the five sequential required gates passed on the initial repair and again after rebasing onto concurrent transit-link main `53473935`: 418 root tests plus 22 mock-only Peer Pay checks, 210 release tests, five SaaS tests, casino build, and browser audio diagnostics (first tap, mute persistence, recorded-clip verification, four cabinet selections, verified-result refusal/replay protection, all 16 Studio pads, menu, TV and 3D exit). All eight new lost-response cases passed on both builds. The original restart failure (four cases), stale poll, delayed guest probe, repeated-tap, and Solitaire mobile/desktop checks also passed on the repair. Browser signal was measured; physical speaker playback was not verified. The prior public build manifest matched all 93 served digests (rechecked changed stamped files after both subsequent releases).
+
+Additional loopback desktop/touch smoke (1100px and 390px): both intro controls opened the actual 10-second checked-in media, preserved mute, paused on skip, and restored lobby focus; the floor Enter control reached the hallway. All ten original table rooms returned their recorded greeting asset on first gesture, registered a browser mixer signal, created an isolated solo room, rendered the game area without horizontal page overflow, and exposed controls when applicable. The separate HRM floor cut remains unavailable in source; the checked-in fallback decoded successfully.

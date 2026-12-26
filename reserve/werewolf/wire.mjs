@@ -18,9 +18,9 @@ function engine(o) {
   o.city = swap(o.city, 'export const CITY = pick();', `/** Released nights beyond the first: ?city=ldn&night=2. Only somebody who asks for one downloads it; anything else is night 1. */\nexport const NIGHT_FILES = Object.freeze({});\nasync function nightOf(c) {\n  try { const n = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('night') : null, f = n && NIGHT_FILES[c.id + '-' + n]; return f ? nightCity(makeCity, overseasLinks, await import(f)) : c; }\n  catch (err) { console.warn('[night] ', err.message); return c; }\n}\nexport const CITY = await nightOf(pick());`, 'pick');
   o.atlas = swap(o.atlas, 'else if (localCityWays[CITY.id]) this._buildLocalSurfaceStreets(localCityWays[CITY.id]);', 'else if (CITY.ways || localCityWays[CITY.id]) this._buildLocalSurfaceStreets(CITY.ways || localCityWays[CITY.id]);', 'streets');
   let g = swap(o.game, "anc: 'werewolf-in-anchorage' }[CITY.id];", "anc: 'werewolf-in-anchorage' }[CITY.base || CITY.id];", 'policy');
-  g = swap(g, "if (atlas.localStreetCount && CITY.id !== 'ldn') {", "if (CITY.ways) $('kc-credit').textContent = CITY.credit;\n  else if (atlas.localStreetCount && CITY.id !== 'ldn') {", 'credit');
-  g = swap(g, "if (atlas.osmStatus === 'live' || atlas.londonStreetCount) $('osm-credit')", "if (atlas.osmStatus === 'live' || atlas.londonStreetCount || CITY.ways) $('osm-credit')", 'map credit');
-  g = swap(g, "(CITY.id === 'ldn' ? 'locally bundled OpenStreetMap streets'", "(CITY.id === 'ldn' || CITY.ways ? 'locally bundled OpenStreetMap streets'", 'source line');
+  g = swap(g, "  if (capeTownLocal) {\n", "  if (CITY.ways) $('kc-credit').textContent = CITY.credit;\n  else if (capeTownLocal) {\n", 'credit');
+  g = swap(g, "if (atlas.osmStatus === 'live' || atlas.londonStreetCount || capeTownLocal) $('osm-credit')", "if (atlas.osmStatus === 'live' || atlas.londonStreetCount || capeTownLocal || CITY.ways) $('osm-credit')", 'map credit');
+  g = swap(g, "((CITY.id === 'ldn' || capeTownLocal) ? 'locally bundled OpenStreetMap streets'", "((CITY.id === 'ldn' || capeTownLocal || CITY.ways) ? 'locally bundled OpenStreetMap streets'", 'source line');
   g = swap(g, '/** One frame of the nightmares. Howard, the police and the crews wait outside while one is open. */', `/** The toll (a night's own rule): eight seconds of humming, then the bell. A man is passed over; a wolf is heard. */
 function tollBell(dt, driving) {
   const T = nightmare.toll, L = nightmare.lycan; if (!T || state.mode === 'howard') return;
@@ -47,7 +47,7 @@ function nightRule(dt) {
 const wolf = async (f) => { const load = (x) => import('data:text/javascript;base64,' + Buffer.from(read(x)).toString('base64')), m = await load(f), t = await load('werewolf-tour.js'); return m.lines(t.nightCity((d) => ({...d, transit: [{lane: 0}, {lane: 0}]}), () => null, m).story.scripts).map((text) => [text, f]); };
 const WOLF_NIGHTS = [];
 /** Everything the narrator can say: name`, 'narrator');
-  o.voices = swap(v, "\n  return all;\n}\n/** How it's written", "\n  for (const [text, f] of WOLF_NIGHTS.flat()) put(text, 'HOWARD', f);\n  return all;\n}\n/** How it's written", 'said()');
+  o.voices = swap(v, "return all;\n}\n/** How it's written", "for (const [text, f] of WOLF_NIGHTS.flat()) put(text, 'HOWARD', f);\n  return all;\n}\n/** How it's written", 'said()');
   return o;
 }
 /** The live sources, with this night in them. */
@@ -58,6 +58,8 @@ export function wire(src, city, n) {
   o.build = swap(o.build, "'werewolf-tour.js',", `'werewolf-tour.js','${f}',`, 'build list');
   if (city === 'ldn') o.hub = swap(o.hub, '      <a class="ww-cta" href="/london">PLAY LONDON</a>', `      <a class="ww-cta" href="/london">PLAY LONDON</a>\n      <a class="ww-ghost" href="/casino-floor/truth-ave.html?city=ldn&amp;night=${n}">NIGHT ${n}</a>`, 'hub link');
   if (city === 'dxb') o.hub = swap(o.hub, '      <a class="ww-cta" href="/dubai">PLAY DUBAI</a>', `      <a class="ww-cta" href="/dubai">PLAY DUBAI</a>\n      <a class="ww-ghost" href="/casino-floor/truth-ave.html?city=dxb&amp;night=${n}">NIGHT ${n}</a>`, 'hub link');
+  if (city === 'cpt') o.hub = swap(o.hub, '<a class="ww-cta" href="/cape-town">AFRICA · CAPE TOWN</a>', `<a class="ww-cta" href="/cape-town">AFRICA · CAPE TOWN</a><a class="ww-ghost" href="/casino-floor/truth-ave.html?city=cpt&amp;night=${n}">CAPE TOWN NIGHT ${n}</a>`, 'hub link');
+  if (city === 'tyo') o.hub = swap(o.hub, '<a class="ww-cta" href="/tokyo">JAPAN · TOKYO</a>', `<a class="ww-cta" href="/tokyo">JAPAN · TOKYO</a><a class="ww-ghost" href="/casino-floor/truth-ave.html?city=tyo&amp;night=${n}">TOKYO NIGHT ${n}</a>`, 'hub link');
   return o;
 }
 export const read = (root) => Object.fromEntries(Object.entries(FILES).map(([k, f]) => [k, readFileSync(new URL(f, root), 'utf8')]));

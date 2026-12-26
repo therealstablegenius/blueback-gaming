@@ -1,0 +1,549 @@
+{
+  "sources": [
+    {
+      "county": "29095",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_29095_roads.zip",
+      "year": 2025,
+      "sha256": "2d57afe1f0bd9932a86b234ac35a87449812c6dd5aaacc7b589a627fdbfa6a02"
+    },
+    {
+      "county": "29047",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_29047_roads.zip",
+      "year": 2025,
+      "sha256": "7586fbbf8de2ac87367b2c350e9560b0959b1509e61be18d1852d55b68402531"
+    }
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "place": {
+        "name": "I-70 at Prospect",
+        "lat": 39.09595,
+        "lon": -94.555304,
+        "street": "I-70",
+        "dir": [
+          1,
+          -0.0086
+        ]
+      },
+      "tileCount": 9,
+      "tileSha256": "2b04fb205f1955bf5ca7144d5b0ef56a3c46303a6e8e442975fd995432dda812",
+      "maximumOffsetMeters": 1.685,
+      "maximumCachedOffsetMeters": 1.685,
+      "samples": 799,
+      "spawnOffsetMeters": 0.018,
+      "sources": [
+        {
+          "county": "29095",
+          "linearId": "1108311991015",
+          "name": "I- 70",
+          "streetKey": "i70-is_70",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 1",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        }
+      ],
+      "worst": {
+        "series": 9,
+        "distanceAlongDeckMeters": 87.935,
+        "inGameWgs84": {
+          "lat": 39.095943188042995,
+          "lon": -94.55428751391231
+        },
+        "sourceLinearId": "1108311991015",
+        "sourceSegment": [
+          [
+            -94.554287,
+            39.095928
+          ],
+          [
+            -94.553695,
+            39.09597
+          ]
+        ]
+      }
+    },
+    {
+      "stage": 2,
+      "place": {
+        "name": "Prospect Avenue and East 31st Street",
+        "lat": 39.070591,
+        "lon": -94.552807,
+        "street": "Prospect Ave",
+        "dir": [
+          0.0406,
+          0.9992
+        ]
+      },
+      "tileCount": 9,
+      "tileSha256": "9981972c626a5dbcf41c392ea799328dbef80c47e00e9294ec0effc5f1fa70f9",
+      "maximumOffsetMeters": 0.01,
+      "maximumCachedOffsetMeters": 0.01,
+      "samples": 666,
+      "spawnOffsetMeters": 0.01,
+      "sources": [
+        {
+          "county": "29095",
+          "linearId": "1106087449270",
+          "name": "Prospect Ave",
+          "streetKey": "kc-prospect_ave",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 2",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        }
+      ],
+      "worst": {
+        "series": 9,
+        "distanceAlongDeckMeters": 1.935,
+        "inGameWgs84": {
+          "lat": 39.07060842020116,
+          "lon": -94.55280609197588
+        },
+        "sourceLinearId": "1106087449270",
+        "sourceSegment": [
+          [
+            -94.552751,
+            39.071665
+          ],
+          [
+            -94.552845,
+            39.069866
+          ]
+        ]
+      }
+    },
+    {
+      "stage": 3,
+      "place": {
+        "name": "Troost Avenue near East 31st Street",
+        "lat": 39.071205,
+        "lon": -94.571279,
+        "street": "Troost Ave",
+        "dir": [
+          0.0374,
+          0.9993
+        ]
+      },
+      "tileCount": 9,
+      "tileSha256": "e739e285ebd6a4beedd86f6abe67890c65728bac57723826ca010b1e706c1945",
+      "maximumOffsetMeters": 0.058,
+      "maximumCachedOffsetMeters": 0.037,
+      "samples": 798,
+      "spawnOffsetMeters": 0.038,
+      "sources": [
+        {
+          "county": "29095",
+          "linearId": "110381509740",
+          "name": "Troost Ave",
+          "streetKey": "kc-troost_ave",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 3",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        }
+      ],
+      "worst": {
+        "series": 9,
+        "distanceAlongDeckMeters": 104.129,
+        "inGameWgs84": {
+          "lat": 39.07214230051911,
+          "lon": -94.57123399829256
+        },
+        "sourceLinearId": "110381509740",
+        "sourceSegment": [
+          [
+            -94.571227,
+            39.072303
+          ],
+          [
+            -94.571313,
+            39.070502
+          ]
+        ]
+      }
+    },
+    {
+      "stage": 4,
+      "place": {
+        "name": "Brush Creek at Cleaver II Boulevard",
+        "lat": 39.040026,
+        "lon": -94.568081,
+        "street": "Swope Pkwy",
+        "dir": [
+          0.6916,
+          0.7223
+        ]
+      },
+      "tileCount": 9,
+      "tileSha256": "8ef53e783e8c00febb0953fae347251db1eae90025a63caf2eff1d4f8391aa0c",
+      "maximumOffsetMeters": 1.664,
+      "maximumCachedOffsetMeters": 1.664,
+      "samples": 874,
+      "spawnOffsetMeters": 0.001,
+      "sources": [
+        {
+          "county": "29095",
+          "linearId": "110381505547",
+          "name": "Swope Pkwy",
+          "streetKey": "kc-swope_pkwy",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 4",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        }
+      ],
+      "worst": {
+        "series": 9,
+        "distanceAlongDeckMeters": 114.968,
+        "inGameWgs84": {
+          "lat": 39.04077400944687,
+          "lon": -94.56716261335151
+        },
+        "sourceLinearId": "110381505547",
+        "sourceSegment": [
+          [
+            -94.567259,
+            39.040698
+          ],
+          [
+            -94.566991,
+            39.040857
+          ]
+        ]
+      }
+    },
+    {
+      "stage": 5,
+      "place": {
+        "name": "East 12th Street and Oak Street",
+        "lat": 39.099734,
+        "lon": -94.57771,
+        "street": "E 12th St",
+        "dir": [
+          0.9989,
+          -0.0478
+        ]
+      },
+      "tileCount": 9,
+      "tileSha256": "a802fc8750559e6278b4bdac118717c3ada5977debe7cc4638c265462f231572",
+      "maximumOffsetMeters": 0.229,
+      "maximumCachedOffsetMeters": 0.229,
+      "samples": 516,
+      "spawnOffsetMeters": 0.036,
+      "sources": [
+        {
+          "county": "29095",
+          "linearId": "1106087320078",
+          "name": "E 12th St",
+          "streetKey": "kc-e_12th_st",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 5",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        }
+      ],
+      "worst": {
+        "series": 9,
+        "distanceAlongDeckMeters": 59.29,
+        "inGameWgs84": {
+          "lat": 39.09970847176925,
+          "lon": -94.57702535361237
+        },
+        "sourceLinearId": "1106087320078",
+        "sourceSegment": [
+          [
+            -94.577406,
+            39.099723
+          ],
+          [
+            -94.576215,
+            39.099684
+          ]
+        ]
+      }
+    },
+    {
+      "stage": 6,
+      "place": {
+        "name": "The Crossroads, near 19th and Main",
+        "lat": 39.090419,
+        "lon": -94.583806,
+        "street": "W 19th St",
+        "dir": [
+          0.9988910839409787,
+          -0.04708080737643187
+        ]
+      },
+      "tileCount": 9,
+      "tileSha256": "828c44812821b4acbb2e34a2d8a4b0f7d9f28af7e0d2d00cd631e2d4d093d50e",
+      "maximumOffsetMeters": 0.8,
+      "maximumCachedOffsetMeters": 0.8,
+      "samples": 831,
+      "spawnOffsetMeters": 0.117,
+      "sources": [
+        {
+          "county": "29095",
+          "linearId": "110381497391",
+          "name": "W 19th St",
+          "streetKey": "kc-w_19th_st",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 6",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        },
+        {
+          "county": "29095",
+          "linearId": "1106087325778",
+          "name": "E 19th St",
+          "streetKey": "kc-e_19th_st",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 6",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        }
+      ],
+      "worst": {
+        "series": 9,
+        "distanceAlongDeckMeters": 17.935,
+        "inGameWgs84": {
+          "lat": 39.09041139381818,
+          "lon": -94.5835989217001
+        },
+        "sourceLinearId": "1106087325778",
+        "sourceSegment": [
+          [
+            -94.583637,
+            39.09042
+          ],
+          [
+            -94.582548,
+            39.09038
+          ]
+        ]
+      }
+    },
+    {
+      "stage": 7,
+      "place": {
+        "name": "Union Station, Pershing Road",
+        "lat": 39.083622,
+        "lon": -94.585755,
+        "street": "W Pershing Rd",
+        "dir": [
+          0.9496,
+          0.3133
+        ]
+      },
+      "tileCount": 9,
+      "tileSha256": "05698d56f7ca6b03beef1250ed0a1bdb1663939ba2be71d06a9ea6c2a29d5905",
+      "maximumOffsetMeters": 0.069,
+      "maximumCachedOffsetMeters": 0.069,
+      "samples": 801,
+      "spawnOffsetMeters": 0.005,
+      "sources": [
+        {
+          "county": "29095",
+          "linearId": "110381517488",
+          "name": "W Pershing Rd",
+          "streetKey": "kc-w_pershing_rd",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 7",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        }
+      ],
+      "worst": {
+        "series": 9,
+        "distanceAlongDeckMeters": 93.968,
+        "inGameWgs84": {
+          "lat": 39.083887185269454,
+          "lon": -94.58472370913164
+        },
+        "sourceLinearId": "110381517488",
+        "sourceSegment": [
+          [
+            -94.584449,
+            39.083957
+          ],
+          [
+            -94.585864,
+            39.083594
+          ]
+        ]
+      }
+    },
+    {
+      "stage": 8,
+      "place": {
+        "name": "SubTropolis, Northeast Underground Drive",
+        "lat": 39.157601,
+        "lon": -94.475901,
+        "street": "NE Underground Dr",
+        "dir": [
+          0.9617,
+          0.274
+        ]
+      },
+      "tileCount": 9,
+      "tileSha256": "ef9cde2b35de605e76582441bcada847b16d2c4035ae9469508ca9dc1b7036f2",
+      "maximumOffsetMeters": 1.691,
+      "maximumCachedOffsetMeters": 1.691,
+      "samples": 731,
+      "spawnOffsetMeters": 0.001,
+      "sources": [
+        {
+          "county": "29047",
+          "linearId": "11051047417",
+          "name": "NE Underground Dr",
+          "streetKey": "kc-ne_underground_dr",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 8",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        }
+      ],
+      "worst": {
+        "series": 9,
+        "distanceAlongDeckMeters": 86.839,
+        "inGameWgs84": {
+          "lat": 39.157815322915084,
+          "lon": -94.47493479594446
+        },
+        "sourceLinearId": "11051047417",
+        "sourceSegment": [
+          [
+            -94.47531,
+            39.157735
+          ],
+          [
+            -94.474757,
+            39.157877
+          ]
+        ]
+      }
+    },
+    {
+      "stage": 9,
+      "place": {
+        "name": "City Hall, East 12th Street",
+        "lat": 39.099765,
+        "lon": -94.578534,
+        "street": "E 12th St",
+        "dir": [
+          0.9989,
+          -0.0469
+        ]
+      },
+      "tileCount": 9,
+      "tileSha256": "a802fc8750559e6278b4bdac118717c3ada5977debe7cc4638c265462f231572",
+      "maximumOffsetMeters": 0.062,
+      "maximumCachedOffsetMeters": 0.062,
+      "samples": 666,
+      "spawnOffsetMeters": 0.002,
+      "sources": [
+        {
+          "county": "29095",
+          "linearId": "1106087320078",
+          "name": "E 12th St",
+          "streetKey": "kc-e_12th_st",
+          "municipality": "Kansas City, Missouri",
+          "gameSpace": "Keeper of the Rage stage 9",
+          "verification": "Offline scene coordinate sample against TIGER/Line and saved tiles"
+        }
+      ],
+      "worst": {
+        "series": 9,
+        "distanceAlongDeckMeters": 74.774,
+        "inGameWgs84": {
+          "lat": 39.09973341116676,
+          "lon": -94.57767055548342
+        },
+        "sourceLinearId": "1106087320078",
+        "sourceSegment": [
+          [
+            -94.578534,
+            39.099765
+          ],
+          [
+            -94.577406,
+            39.099723
+          ]
+        ]
+      }
+    }
+  ],
+  "reviewedLocalDate": "2026-12-25",
+  "publishedSourceParent": "e8ff028717c7287f7b73ceb6dd8ed90b86c0a3d4",
+  "censusTerms": "https://www.census.gov/about/policies/quality/copyright.html",
+  "coverage": "Kansas City, Missouri. Jackson and Clay counties. Nine story stages and all nine series in each stage.",
+  "scope": "Simulated WGS84 coordinates on the fictional player deck and exact-name matches to source roads below. These are scene associations; they add zero street identities, zero additional playable road geometry and zero road-gameplay verifications.",
+  "method": "Used the existing locally cached 2025 TIGER/Line county archives and the nine production-version road tile bundles. Compared the game position at 1 m intervals plus the start and end checkpoint, across the 81 combinations. Measured shortest horizontal distance to the matching road centerline in a local metric frame. Source road name transition at Main Street is the shared vertex of E and W 19th Street.",
+  "baselineCrossroads": {
+    "stage": 6,
+    "place": {
+      "name": "The Crossroads, near 19th and Main",
+      "lat": 39.090419,
+      "lon": -94.583806,
+      "street": "W 19th St",
+      "dir": [
+        1,
+        0.0071
+      ]
+    },
+    "tileCount": 9,
+    "tileSha256": "828c44812821b4acbb2e34a2d8a4b0f7d9f28af7e0d2d00cd631e2d4d093d50e",
+    "maximumOffsetMeters": 88.231,
+    "maximumCachedOffsetMeters": 88.231,
+    "samples": 831,
+    "spawnOffsetMeters": 0.013,
+    "sources": [
+      {
+        "county": "29095",
+        "linearId": "110381497391",
+        "name": "W 19th St"
+      }
+    ],
+    "worst": {
+      "series": 9,
+      "distanceAlongDeckMeters": 102.968,
+      "inGameWgs84": {
+        "lat": 39.0904255852041,
+        "lon": -94.5826158422054
+      },
+      "sourceLinearId": "110381497391",
+      "sourceSegment": [
+        [
+          -94.583637,
+          39.09042
+        ],
+        [
+          -94.584789,
+          39.090414
+        ]
+      ]
+    }
+  },
+  "mainStreetJunction": {
+    "lat": 39.09042,
+    "lon": -94.583637,
+    "linearId": "110381501014",
+    "crossCheck": {
+      "publisher": "OpenStreetMap contributors",
+      "terms": "https://www.openstreetmap.org/copyright",
+      "nodeURL": "https://www.openstreetmap.org/node/190977002",
+      "longitude": -94.5836587,
+      "latitude": 39.0904134,
+      "offsetFromTigerMeters": 2.013,
+      "confirmedWays": [
+        {
+          "url": "https://www.openstreetmap.org/way/18536530",
+          "sourceDate": "2026-04-30T07:19:54Z",
+          "version": 10
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/18511430",
+          "sourceDate": "2026-04-30T07:20:01Z",
+          "version": 26
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/495111990",
+          "sourceDate": "2026-06-19T01:18:13Z",
+          "version": 24
+        }
+      ]
+    }
+  }
+}

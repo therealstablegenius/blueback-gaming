@@ -22,12 +22,16 @@ export class CivicMap {
     this.map.append(this.img,this.radar,this.marker);
     this.mapStatus=el('p','');this.mapStatus.setAttribute('role','status');this.weatherStatus=el('p','');this.weatherStatus.setAttribute('role','status');
     this.report=el('div','','civic-report');this.report.hidden=true;
+    // Required KCMO Open Data derivative-use notice, published at https://data.kcmo.org/terms.
+    const sourceTerms=el('details');sourceTerms.append(el('summary','City open-data source terms'),
+      el('p','This site provides applications using data that has been modified for use from its original source, www.data.kcmo.gov, the official open data website of the City of Kansas City. The City of Kansas City makes no claims as to the content, accuracy, timeliness, or completeness of any of the data provided at this site. The data provided at this site is subject to change at any time. It is understood that the data provided at this site is being used at one’s own risk.'),
+      link('KCMO Open Data terms of use','https://data.kcmo.org/terms'));
     const heading=el('h3','Official public services');
     const filter=el('input');filter.type='search';filter.placeholder='Find a service, map or agency';filter.setAttribute('aria-label','Search public resources');
     this.results=el('div','','civic-links');filter.addEventListener('input',()=>this.list(filter.value));this.list('');
     host.append(head,controls,this.map,this.mapStatus,el('small','Regional historical imagery: NASA EOSDIS GIBS, MODIS and VIIRS teams. Not live, not street-level. Streets, addresses and terrain elevation use their own mapped sources.'),
-      this.weatherStatus,this.report,heading,el('p','Links open official public sites. Blueback does not file requests, apply for benefits or send your position. Check eligibility, hours and service conditions with each agency.'),
-      filter,this.results,el('small','Source pages checked '+CHECKED+'.'),link('Official NWS radar and warnings','https://radar.weather.gov/'));
+      this.weatherStatus,this.report,sourceTerms,heading,el('p','Links open official public sites. Blueback does not file requests, apply for benefits or send your position. Check eligibility, hours and service conditions with each agency.'),
+      filter,this.results,el('small','Latest source review '+CHECKED+'.'),link('Official NWS radar and warnings','https://radar.weather.gov/'));
     this.img.onerror=()=>{this.mapStatus.textContent='NASA regional imagery unavailable.';};
     host.addEventListener('close',()=>{this.weather(false);});
     this.base('relief');

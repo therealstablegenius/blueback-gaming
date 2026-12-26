@@ -1,0 +1,304 @@
+{
+  "reviewDate": "2026-12-24",
+  "episode": "truth-ave-episodes/episode-014-the-unallocated.js",
+  "base": "ff5d62153d535ad57cc99802b25d67c6933913dd",
+  "archive": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+  "sha256": "2d57afe1f0bd9932a86b234ac35a87449812c6dd5aaacc7b589a627fdbfa6a02",
+  "terms": "https://www.census.gov/about/policies/quality/copyright.html",
+  "method": "Intersect vertices rounded to seven decimal places for the named roads. Normalize ordinal numerals. The offset is approximate WGS84 tangent-plane distance from the mission coordinate, not an in-game route length.",
+  "held": "Three shared junctions independently match OSM within 3.97 m of TIGER. Moving the existing timed objectives by up to 2.13 km requires local route, arrival and mission clock verification. Prospect and Swope remains a TIGER and game-tile candidate with unresolved independent naming. The Swope/47th labeled junction remains unresolved.",
+  "points": [
+    {
+      "label": "Independence Ave & Van Brunt Blvd",
+      "existingLatLon": [
+        39.0895,
+        -94.512
+      ],
+      "sourceLatLon": [
+        39.105443,
+        -94.525745
+      ],
+      "offsetM": 2133.0,
+      "linearIds": [
+        "110381524857",
+        "110381521278"
+      ],
+      "note": "Divided junction; nearest of two matching vertices.",
+      "gameTile": "https://bluebackgaming.com/api/kc/tile/51/71",
+      "gameTileNameOffsetsM": {
+        "Independence Ave": 1.227573649732679e-09,
+        "Van Brunt Blvd": 1.227573649732679e-09
+      },
+      "osm": {
+        "label": "Independence Ave & Van Brunt Blvd",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5265450,39.1046430,-94.5249450,39.1062430",
+        "shared": [
+          {
+            "node": 191010396,
+            "lat": 39.1054144,
+            "lon": -94.5257175,
+            "offsetFromReferenceM": 3.97,
+            "ways": [
+              {
+                "id": 719515822,
+                "sourceVersion": 14,
+                "sourceDate": "2025-12-28T20:50:11Z",
+                "name": "Independence Avenue"
+              },
+              {
+                "id": 1462422587,
+                "sourceVersion": 1,
+                "sourceDate": "2025-12-28T20:50:11Z",
+                "name": "Independence Avenue"
+              },
+              {
+                "id": 18516858,
+                "sourceVersion": 12,
+                "sourceDate": "2026-03-17T22:46:37Z",
+                "name": "Van Brunt Boulevard"
+              }
+            ]
+          },
+          {
+            "node": 191010435,
+            "lat": 39.1054271,
+            "lon": -94.5261136,
+            "offsetFromReferenceM": 31.89,
+            "ways": [
+              {
+                "id": 719515822,
+                "sourceVersion": 14,
+                "sourceDate": "2025-12-28T20:50:11Z",
+                "name": "Independence Avenue"
+              },
+              {
+                "id": 1462422586,
+                "sourceVersion": 1,
+                "sourceDate": "2025-12-28T20:50:11Z",
+                "name": "Independence Avenue"
+              },
+              {
+                "id": 1423809677,
+                "sourceVersion": 4,
+                "sourceDate": "2026-09-28T21:15:44Z",
+                "name": "Van Brunt Boulevard"
+              },
+              {
+                "id": 1462422593,
+                "sourceVersion": 2,
+                "sourceDate": "2026-03-17T22:46:37Z",
+                "name": "Van Brunt Boulevard"
+              }
+            ]
+          },
+          {
+            "node": 13414312863,
+            "lat": 39.1055061,
+            "lon": -94.526108,
+            "offsetFromReferenceM": 32.13,
+            "ways": [
+              {
+                "id": 1462422589,
+                "sourceVersion": 1,
+                "sourceDate": "2025-12-28T20:50:11Z",
+                "name": "Independence Avenue"
+              },
+              {
+                "id": 1462422590,
+                "sourceVersion": 1,
+                "sourceDate": "2025-12-28T20:50:11Z",
+                "name": "Independence Avenue"
+              },
+              {
+                "id": 18516860,
+                "sourceVersion": 19,
+                "sourceDate": "2026-05-06T18:00:17Z",
+                "name": "Van Brunt Boulevard"
+              },
+              {
+                "id": 1462422593,
+                "sourceVersion": 2,
+                "sourceDate": "2026-03-17T22:46:37Z",
+                "name": "Van Brunt Boulevard"
+              }
+            ]
+          }
+        ],
+        "namedWays": [
+          7,
+          5
+        ]
+      }
+    },
+    {
+      "label": "E 23rd St & Hardesty Ave",
+      "existingLatLon": [
+        39.085,
+        -94.53
+      ],
+      "sourceLatLon": [
+        39.08326,
+        -94.519895
+      ],
+      "offsetM": 894.3,
+      "linearIds": [
+        "1106087318663",
+        "1106087330921",
+        "1105301347120"
+      ],
+      "note": "Shared road vertex.",
+      "gameTile": "https://bluebackgaming.com/api/kc/tile/52/65",
+      "gameTileNameOffsetsM": {
+        "E 23rd St": 7.896403531049145e-10,
+        "Hardesty Ave": 7.896403531049145e-10
+      },
+      "osm": {
+        "label": "E 23rd St & Hardesty Ave",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5206950,39.0824600,-94.5190950,39.0840600",
+        "shared": [
+          {
+            "node": 191018048,
+            "lat": 39.083285,
+            "lon": -94.519899,
+            "offsetFromReferenceM": 2.8,
+            "ways": [
+              {
+                "id": 1426344684,
+                "sourceVersion": 3,
+                "sourceDate": "2026-03-17T22:46:37Z",
+                "name": "East 23rd Street"
+              },
+              {
+                "id": 1485632950,
+                "sourceVersion": 2,
+                "sourceDate": "2026-03-17T22:46:37Z",
+                "name": "East 23rd Street"
+              },
+              {
+                "id": 100219116,
+                "sourceVersion": 22,
+                "sourceDate": "2026-10-03T00:10:01Z",
+                "name": "Hardesty Avenue"
+              },
+              {
+                "id": 1485632949,
+                "sourceVersion": 3,
+                "sourceDate": "2026-07-21T12:20:27Z",
+                "name": "Hardesty Avenue"
+              }
+            ]
+          }
+        ],
+        "namedWays": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "label": "E 31st St & Cleveland Ave",
+      "existingLatLon": [
+        39.0705,
+        -94.536
+      ],
+      "sourceLatLon": [
+        39.069409,
+        -94.539052
+      ],
+      "offsetM": 290.3,
+      "linearIds": [
+        "1106087452510",
+        "1106087328414"
+      ],
+      "note": "Shared road vertex.",
+      "gameTile": "https://bluebackgaming.com/api/kc/tile/48/62",
+      "gameTileNameOffsetsM": {
+        "Cleveland Ave": 1.2282009451275969e-09
+      },
+      "osm": {
+        "label": "E 31st St & Cleveland Ave",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5398520,39.0686090,-94.5382520,39.0702090",
+        "shared": [
+          {
+            "node": 190927140,
+            "lat": 39.069409,
+            "lon": -94.539052,
+            "offsetFromReferenceM": 0.0,
+            "ways": [
+              {
+                "id": 506146355,
+                "sourceVersion": 17,
+                "sourceDate": "2026-09-08T04:28:01Z",
+                "name": "East 31st Street"
+              },
+              {
+                "id": 509744538,
+                "sourceVersion": 8,
+                "sourceDate": "2022-11-06T06:45:29Z",
+                "name": "Cleveland Avenue"
+              }
+            ]
+          }
+        ],
+        "namedWays": [
+          1,
+          1
+        ]
+      }
+    },
+    {
+      "label": "Swope Pkwy & E 47th St",
+      "existingLatLon": [
+        39.0385,
+        -94.545
+      ],
+      "sourceLatLon": null,
+      "offsetM": null,
+      "linearIds": [],
+      "note": "No shared exact vertex in county extract under literal street names after ordinal normalization.",
+      "osm": {
+        "label": "Swope Pkwy & E 47th St",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5458000,39.0377000,-94.5442000,39.0393000",
+        "shared": [],
+        "namedWays": [
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "label": "Prospect Ave & Swope Pkwy",
+      "existingLatLon": [
+        39.032,
+        -94.556
+      ],
+      "sourceLatLon": [
+        39.038871,
+        -94.554467
+      ],
+      "offsetM": 775.0,
+      "linearIds": [
+        "1106087449270",
+        "110381505557"
+      ],
+      "note": "Divided junction; nearest of two matching vertices.",
+      "gameTile": "https://bluebackgaming.com/api/kc/tile/45/54",
+      "gameTileNameOffsetsM": {
+        "Swope Pkwy": 1.2287321834967689e-09,
+        "Prospect Ave": 1.2287321834967689e-09
+      },
+      "osm": {
+        "label": "Prospect Ave & Swope Pkwy",
+        "api": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5552670,39.0380710,-94.5536670,39.0396710",
+        "shared": [],
+        "namedWays": [
+          2,
+          0
+        ]
+      }
+    }
+  ],
+  "gameTileCaveat": "Read-only live tile confirmation uses the same Census data family. The E 31st St raw tile spelling was not independently matched. No in-game episode playthrough was run.",
+  "osmTerms": "https://www.openstreetmap.org/copyright",
+  "osmRetrievedUtc": "2026-12-25"
+}

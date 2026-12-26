@@ -164,3 +164,21 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
 #city-news li + li { margin-top: 8px; }
 #city-news a { color: #9fd0ff; overflow-wrap: anywhere; }
 #city-news .warn { color: #ffd28a; font-weight: 700; }
+
+/* Mounted inline media source; the picture is rendered on one 3D screen. */
+.kc-city-hall-source { position: fixed; width: 1px; height: 1px; left: 0; top: 0; opacity: 0; pointer-events: none; }
+/* The district strip's stronger background selector must not hide pressed-state text. */
+#places #city-hall-play[aria-pressed="true"], #places #city-hall-sound[aria-pressed="true"], #places #world-map-play[aria-pressed="true"] { background: #f5b942; border-color: #f5b942; color: #14100a; }
+#places a { flex: none; display: inline-flex; align-items: center; min-height: 40px; padding: 9px 13px; border: 1px solid #f5b942; border-radius: 8px; background: rgba(22, 29, 43, .94); color: #f5b942; text-decoration: none; white-space: nowrap; }
+@media (max-width: 720px) { #places a { min-height: 36px; padding: 6px 10px; font-size: 13px; } }
+
+#public-safety { width:min(680px,calc(100% - 24px));max-height:85dvh;overflow:auto;box-sizing:border-box;padding:20px;background:#131d2b;color:#edf2f9;border:1px solid #62778c;border-radius:14px; }
+#public-safety::backdrop{background:#0009} #public-safety h2{margin:0 0 12px;font-size:1.4rem} #public-safety h3{font-size:1.15rem} #public-safety a{color:#99dafa;font-weight:650} #public-safety p,#public-safety small{line-height:1.45} #public-safety .safety-links{list-style:none;padding:0;margin:12px 0} #public-safety .safety-links li{border-bottom:1px solid #33435a;padding:9px 0} #public-safety small{display:block;color:#c1cddc;margin-top:3px} #public-safety .safety-controls{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0} #public-safety button{min-height:40px} #public-safety [data-safety-queue]{padding-left:20px} #public-safety [data-safety-queue] li{margin:5px 0}
+
+/* Google's name and data credits, whole and unobscured, whenever its photographs are on screen. */
+#google { position: fixed; right: 12px; bottom: 170px; margin: 0; max-width: min(60vw, 720px); padding: 5px 9px; border-radius: 6px; background: rgba(11, 15, 24, .78); color: #fff; font: 400 12px/1.4 Roboto, Arial, sans-serif; pointer-events: none; z-index: 2; }
+#google b { font-weight: 400; font-size: 14px; letter-spacing: 0; white-space: nowrap; } #google small { font-size: 11px; }
+@media (max-width: 720px) { #google { left: 12px; right: auto; max-width: 200px; } }
+/* Real photos: an extra choice on a building's card. */
+.card-photos-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; } #card .card-photos button { font: inherit; font-weight: 600; min-height: 44px; padding: 9px 12px; border-radius: 6px; border: 1px solid var(--green); background: transparent; color: var(--green); }
+#card .card-photos button:disabled { opacity: .55; } .card-photos figure { margin: 10px 0 0; } .card-photos canvas { display: block; width: 100%; height: auto; border-radius: 6px; } .card-photos figcaption { margin-top: 5px; font-size: 12px; line-height: 1.4; color: var(--soft); } .card-photos [aria-live] { font-size: 14px; color: var(--soft); }

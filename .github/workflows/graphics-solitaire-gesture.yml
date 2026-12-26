@@ -1,0 +1,58 @@
+name: Solitaire gesture recovery and visual regression
+on:
+  pull_request:
+    paths:
+      - 'portal/solitaire/**'
+      - 'deploy/check-solitaire-pointer-browser.mjs'
+      - '.github/workflows/graphics-solitaire-gesture.yml'
+permissions:
+  contents: read
+concurrency:
+  group: solitaire-gesture-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/2026-12-24-solitaire-pointer-recovery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Build and unit/integration gates
+        run: |
+          npm run test:portals
+          npm run build:casino
+          npm test
+          npm run test:release
+          npm run test:saas
+          npm run test:engine
+      - name: Pin paired baseline from exact audited main 
+        run: |
+          git fetch --no-tags --depth=1 origin c1bdf4d7326f404109bbac7c988d2b9ca3b8c56f
+          mkdir -p /tmp/solitaire-before
+          cp dist-casino/casino-floor/solitaire/* /tmp/solitaire-before/
+          git show c1bdf4d7326f404109bbac7c988d2b9ca3b8c56f:portal/solitaire/game.js > /tmp/solitaire-before/game.js
+          git show c1bdf4d7326f404109bbac7c988d2b9ca3b8c56f:portal/solitaire/style.css > /tmp/solitaire-source-before.css
+          node --input-type=module -e 'import fs from "node:fs";const source=fs.readFileSync("portal/solitaire/style.css","utf8"),built=fs.readFileSync("dist-casino/casino-floor/solitaire/style.css","utf8");if(!built.startsWith(source))throw Error("unexpected CSS build");fs.writeFileSync("/tmp/solitaire-before/style.css",fs.readFileSync("/tmp/solitaire-source-before.css","utf8")+built.slice(source.length));'
+          echo "BASELINE_ASSET_DIR=/tmp/solitaire-before" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_MODULE=$GITHUB_WORKSPACE/engine/axiom/node_modules/playwright/index.mjs" >> "$GITHUB_ENV"
+          echo "EVIDENCE_DIR=$GITHUB_WORKSPACE/engine/axiom/visual-output/solitaire-gesture" >> "$GITHUB_ENV"
+          lscpu
+      - name: Paired exact built pages and keyboard/pointer regressions 
+        run: node deploy/check-solitaire-pointer-browser.mjs
+      - name: Existing modes and neighboring casino integration
+        run: EVIDENCE_DIR="$EVIDENCE_DIR/modes" node deploy/test-solitaire-modes.mjs
+      - name: Existing visual gate
+        if: always()
+        run: npm --prefix engine/axiom run visual:live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: solitaire-gesture
+          path: engine/axiom/visual-output
+          if-no-files-found: ignore

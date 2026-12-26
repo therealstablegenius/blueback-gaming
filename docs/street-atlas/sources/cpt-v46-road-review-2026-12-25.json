@@ -1,0 +1,1620 @@
+{
+  "cachedSource": "cpt-v22.json",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "reviewed": "2026-12-25",
+  "play_box": [
+    18.409,
+    -33.93,
+    18.431,
+    -33.905
+  ],
+  "ways": [
+    {
+      "street_key": "cpt-pepper_st",
+      "street": "Pepper Street",
+      "source_id": 447032158,
+      "source_url": "https://www.openstreetmap.org/way/447032158",
+      "source_date": "2019-11-06T21:55:02Z",
+      "source_version": 5,
+      "longitude": 18.4115357,
+      "latitude": -33.9211112,
+      "geometry": [
+        [
+          18.4131096,
+          -33.9226605
+        ],
+        [
+          18.4133125,
+          -33.9228136
+        ],
+        [
+          18.4137129,
+          -33.9231058
+        ],
+        [
+          18.4141194,
+          -33.9233911
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Pepper Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "10.5"
+      },
+      "width": 10.5,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-upper_leeuwen_st",
+      "street": "Upper Leeuwen Street",
+      "source_id": 6013101,
+      "source_url": "https://www.openstreetmap.org/way/6013101",
+      "source_date": "2024-03-29T05:34:56Z",
+      "source_version": 8,
+      "longitude": 18.4122819,
+      "latitude": -33.9210392,
+      "geometry": [
+        [
+          18.4118486,
+          -33.9207184
+        ],
+        [
+          18.4127152,
+          -33.92136
+        ],
+        [
+          18.4134077,
+          -33.921885
+        ],
+        [
+          18.4134962,
+          -33.9219521
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Upper Leeuwen Street",
+        "name:etymology:wikidata": "Q140",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "5.5"
+      },
+      "width": 5.5,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-pentz_st",
+      "street": "Pentz Street",
+      "source_id": 6013110,
+      "source_url": "https://www.openstreetmap.org/way/6013110",
+      "source_date": "2021-02-27T20:48:58Z",
+      "source_version": 11,
+      "longitude": 18.4125113,
+      "latitude": -33.9206294,
+      "geometry": [
+        [
+          18.4138963,
+          -33.9204436
+        ],
+        [
+          18.4139922,
+          -33.9204163
+        ],
+        [
+          18.4141038,
+          -33.9203484
+        ],
+        [
+          18.4142743,
+          -33.9201872
+        ],
+        [
+          18.4143151,
+          -33.9201618
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Pentz Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "7.2"
+      },
+      "width": 7.2,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-almonda_st",
+      "street": "Almonda Street",
+      "source_id": 8056671,
+      "source_url": "https://www.openstreetmap.org/way/8056671",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 3,
+      "longitude": 18.4132741,
+      "latitude": -33.9207846,
+      "geometry": [
+        [
+          18.4131741,
+          -33.9205405
+        ],
+        [
+          18.4133741,
+          -33.9210287
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Almonda Street",
+        "source": "City of Cape Town",
+        "surface": "paving_stones",
+        "width": "4.5"
+      },
+      "width": 4.5,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-bryant_st",
+      "street": "Bryant Street",
+      "source_id": 8056662,
+      "source_url": "https://www.openstreetmap.org/way/8056662",
+      "source_date": "2026-05-15T20:03:57Z",
+      "source_version": 8,
+      "longitude": 18.4110672,
+      "latitude": -33.9249772,
+      "geometry": [
+        [
+          18.4109525,
+          -33.9257297
+        ],
+        [
+          18.4106018,
+          -33.9254657
+        ],
+        [
+          18.4105897,
+          -33.9254502
+        ],
+        [
+          18.4105885,
+          -33.9254318
+        ],
+        [
+          18.4105985,
+          -33.9254153
+        ],
+        [
+          18.4115358,
+          -33.9245392
+        ],
+        [
+          18.4115605,
+          -33.9245097
+        ],
+        [
+          18.411576,
+          -33.9244763
+        ],
+        [
+          18.4115878,
+          -33.9244435
+        ],
+        [
+          18.4115956,
+          -33.9244131
+        ],
+        [
+          18.4116066,
+          -33.9243895
+        ],
+        [
+          18.4116242,
+          -33.9243684
+        ],
+        [
+          18.4121279,
+          -33.923896
+        ],
+        [
+          18.4127005,
+          -33.9233589
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Bryant Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "9"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-van_der_meulen_st",
+      "street": "Van der Meulen Street",
+      "source_id": 8056655,
+      "source_url": "https://www.openstreetmap.org/way/8056655",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 4,
+      "longitude": 18.4143498,
+      "latitude": -33.9212483,
+      "geometry": [
+        [
+          18.4140804,
+          -33.9214921
+        ],
+        [
+          18.4146192,
+          -33.9210044
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Van der Meulen Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "5"
+      },
+      "width": 5.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-buitengracht_st",
+      "street": "Buitengracht Street",
+      "source_id": 6075339,
+      "source_url": "https://www.openstreetmap.org/way/6075339",
+      "source_date": "2026-05-15T20:03:57Z",
+      "source_version": 10,
+      "longitude": 18.4124478,
+      "latitude": -33.9251297,
+      "geometry": [
+        [
+          18.4105574,
+          -33.9267114
+        ],
+        [
+          18.4105892,
+          -33.9267035
+        ],
+        [
+          18.4106161,
+          -33.9266874
+        ],
+        [
+          18.4106304,
+          -33.9266754
+        ],
+        [
+          18.4110227,
+          -33.9263006
+        ],
+        [
+          18.4117313,
+          -33.9256381
+        ],
+        [
+          18.4123718,
+          -33.9250352
+        ],
+        [
+          18.4129504,
+          -33.924498
+        ],
+        [
+          18.413451,
+          -33.9240225
+        ],
+        [
+          18.4135189,
+          -33.9239581
+        ],
+        [
+          18.4135768,
+          -33.9239034
+        ],
+        [
+          18.4141194,
+          -33.9233911
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "name": "Buitengracht Street",
+        "source:name": "City of Cape Town",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-jordaan_st",
+      "street": "Jordaan Street",
+      "source_id": 6013107,
+      "source_url": "https://www.openstreetmap.org/way/6013107",
+      "source_date": "2022-02-17T16:19:27Z",
+      "source_version": 6,
+      "longitude": 18.4114745,
+      "latitude": -33.9252408,
+      "geometry": [
+        [
+          18.4119764,
+          -33.9247368
+        ],
+        [
+          18.4125409,
+          -33.9241983
+        ],
+        [
+          18.4131137,
+          -33.9236629
+        ],
+        [
+          18.4137129,
+          -33.9231058
+        ],
+        [
+          18.4140522,
+          -33.9227844
+        ],
+        [
+          18.414083,
+          -33.9227553
+        ],
+        [
+          18.4143009,
+          -33.9225528
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "name": "Jordaan Street",
+        "name:etymology:wikidata": "Q1401387",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-lion_st",
+      "street": "Lion Street",
+      "source_id": 8056652,
+      "source_url": "https://www.openstreetmap.org/way/8056652",
+      "source_date": "2026-05-15T20:03:57Z",
+      "source_version": 11,
+      "longitude": 18.4104647,
+      "latitude": -33.9248974,
+      "geometry": [
+        [
+          18.4095806,
+          -33.9257519
+        ],
+        [
+          18.4095878,
+          -33.9257228
+        ],
+        [
+          18.4096068,
+          -33.9256976
+        ],
+        [
+          18.409864,
+          -33.9254584
+        ],
+        [
+          18.4110653,
+          -33.9243364
+        ],
+        [
+          18.4111782,
+          -33.9242367
+        ],
+        [
+          18.4111943,
+          -33.9242166
+        ],
+        [
+          18.4112009,
+          -33.9241927
+        ],
+        [
+          18.4111997,
+          -33.9241799
+        ],
+        [
+          18.4111948,
+          -33.9241644
+        ],
+        [
+          18.4111896,
+          -33.9241437
+        ],
+        [
+          18.411193,
+          -33.9241204
+        ],
+        [
+          18.411199,
+          -33.9241015
+        ],
+        [
+          18.4112184,
+          -33.9240781
+        ],
+        [
+          18.4115728,
+          -33.9237559
+        ],
+        [
+          18.4117332,
+          -33.9236072
+        ],
+        [
+          18.4122538,
+          -33.923115
+        ],
+        [
+          18.4123019,
+          -33.9230686
+        ],
+        [
+          18.4129166,
+          -33.9224991
+        ],
+        [
+          18.4129681,
+          -33.922449
+        ],
+        [
+          18.4134962,
+          -33.9219521
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "name": "Lion Street",
+        "name:etymology:wikidata": "Q140",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-astana_st",
+      "street": "Astana Street",
+      "source_id": 8056659,
+      "source_url": "https://www.openstreetmap.org/way/8056659",
+      "source_date": "2021-02-27T14:42:39Z",
+      "source_version": 8,
+      "longitude": 18.4113721,
+      "latitude": -33.9196094,
+      "geometry": [
+        [
+          18.411128,
+          -33.9208151
+        ],
+        [
+          18.4110384,
+          -33.9207468
+        ],
+        [
+          18.4109576,
+          -33.9206589
+        ],
+        [
+          18.4109245,
+          -33.9206099
+        ],
+        [
+          18.4109013,
+          -33.9205637
+        ],
+        [
+          18.4108869,
+          -33.9205159
+        ],
+        [
+          18.4108771,
+          -33.9204803
+        ],
+        [
+          18.4108721,
+          -33.9204391
+        ],
+        [
+          18.4108715,
+          -33.9203779
+        ],
+        [
+          18.4108805,
+          -33.9203245
+        ],
+        [
+          18.4108963,
+          -33.9202644
+        ],
+        [
+          18.4109432,
+          -33.9201676
+        ],
+        [
+          18.4109942,
+          -33.9200696
+        ],
+        [
+          18.4110289,
+          -33.9200037
+        ],
+        [
+          18.4110752,
+          -33.9199237
+        ],
+        [
+          18.4110979,
+          -33.9198948
+        ],
+        [
+          18.4111283,
+          -33.919856
+        ],
+        [
+          18.4112181,
+          -33.919758
+        ],
+        [
+          18.4115261,
+          -33.9194609
+        ],
+        [
+          18.4115676,
+          -33.9194261
+        ],
+        [
+          18.411617,
+          -33.9194034
+        ],
+        [
+          18.4116645,
+          -33.9193988
+        ],
+        [
+          18.4117649,
+          -33.9194039
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "name": "Astana Street",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-bantam_st",
+      "street": "Bantam Street",
+      "source_id": 8056658,
+      "source_url": "https://www.openstreetmap.org/way/8056658",
+      "source_date": "2026-11-08T07:16:00Z",
+      "source_version": 8,
+      "longitude": 18.4130051,
+      "latitude": -33.9196151,
+      "geometry": [
+        [
+          18.4124443,
+          -33.9193532
+        ],
+        [
+          18.4125059,
+          -33.9193251
+        ],
+        [
+          18.4126777,
+          -33.9192105
+        ],
+        [
+          18.4127518,
+          -33.9191509
+        ],
+        [
+          18.4127909,
+          -33.9191326
+        ],
+        [
+          18.4128238,
+          -33.919122
+        ],
+        [
+          18.4128573,
+          -33.9191183
+        ],
+        [
+          18.4129045,
+          -33.9191167
+        ],
+        [
+          18.4129515,
+          -33.9191209
+        ],
+        [
+          18.4130058,
+          -33.9191295
+        ],
+        [
+          18.4130578,
+          -33.9191582
+        ],
+        [
+          18.4130891,
+          -33.9191821
+        ],
+        [
+          18.4131215,
+          -33.919216
+        ],
+        [
+          18.4131471,
+          -33.9192696
+        ],
+        [
+          18.413157,
+          -33.919304
+        ],
+        [
+          18.4131598,
+          -33.9193323
+        ],
+        [
+          18.4131585,
+          -33.919362
+        ],
+        [
+          18.4131483,
+          -33.9194041
+        ],
+        [
+          18.4131248,
+          -33.919448
+        ],
+        [
+          18.4130779,
+          -33.9195148
+        ],
+        [
+          18.4129322,
+          -33.9197154
+        ],
+        [
+          18.4129074,
+          -33.9197567
+        ],
+        [
+          18.4128957,
+          -33.9198055
+        ],
+        [
+          18.4128998,
+          -33.9198656
+        ],
+        [
+          18.4129671,
+          -33.9200857
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Bantam Street",
+        "name:etymology:wikidata": "Q3540",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "5.1"
+      },
+      "width": 5.1,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-new_church_st",
+      "street": "New Church Street",
+      "source_id": 15873892,
+      "source_url": "https://www.openstreetmap.org/way/15873892",
+      "source_date": "2021-11-29T13:38:20Z",
+      "source_version": 8,
+      "longitude": 18.4125662,
+      "latitude": -33.9256738,
+      "geometry": [
+        [
+          18.412207,
+          -33.9260032
+        ],
+        [
+          18.4122668,
+          -33.9259483
+        ],
+        [
+          18.4128656,
+          -33.9253992
+        ],
+        [
+          18.4134431,
+          -33.9248695
+        ],
+        [
+          18.4140223,
+          -33.9243383
+        ],
+        [
+          18.4146048,
+          -33.923804
+        ],
+        [
+          18.4146402,
+          -33.9237716
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "name": "New Church Street",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-bree_st",
+      "street": "Bree Street",
+      "source_id": 5172556,
+      "source_url": "https://www.openstreetmap.org/way/5172556",
+      "source_date": "2026-11-07T10:14:33Z",
+      "source_version": 11,
+      "longitude": 18.4152412,
+      "latitude": -33.9237414,
+      "geometry": [
+        [
+          18.4114043,
+          -33.9273136
+        ],
+        [
+          18.4119579,
+          -33.9268054
+        ],
+        [
+          18.4121043,
+          -33.9266743
+        ],
+        [
+          18.4124889,
+          -33.9263196
+        ],
+        [
+          18.4125528,
+          -33.9262607
+        ],
+        [
+          18.4126073,
+          -33.92621
+        ],
+        [
+          18.4128893,
+          -33.9259479
+        ],
+        [
+          18.4132087,
+          -33.9256577
+        ],
+        [
+          18.4134962,
+          -33.9253973
+        ],
+        [
+          18.4137902,
+          -33.925131
+        ],
+        [
+          18.4142857,
+          -33.9246736
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Bree Street",
+        "sidewalk:both": "yes",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "8.8"
+      },
+      "width": 8.8,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-almond_ter",
+      "street": "Almond Terrace",
+      "source_id": 24522717,
+      "source_url": "https://www.openstreetmap.org/way/24522717",
+      "source_date": "2019-10-31T21:42:27Z",
+      "source_version": 3,
+      "longitude": 18.4136568,
+      "latitude": -33.9193339,
+      "geometry": [
+        [
+          18.4135049,
+          -33.919373
+        ],
+        [
+          18.4138086,
+          -33.9192949
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "name": "Almond Terrace",
+        "oneway": "no",
+        "source": "City of Cape Town",
+        "surface": "asphalt"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-buiten_st",
+      "street": "Buiten Street",
+      "source_id": 5170203,
+      "source_url": "https://www.openstreetmap.org/way/5170203",
+      "source_date": "2023-12-28T02:18:46Z",
+      "source_version": 8,
+      "longitude": 18.414125,
+      "latitude": -33.9253969,
+      "geometry": [
+        [
+          18.4131237,
+          -33.9246334
+        ],
+        [
+          18.4132686,
+          -33.9247386
+        ],
+        [
+          18.4134431,
+          -33.9248695
+        ],
+        [
+          18.4137902,
+          -33.925131
+        ],
+        [
+          18.4144598,
+          -33.9256629
+        ],
+        [
+          18.4151055,
+          -33.9261449
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Buiten Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "8.5"
+      },
+      "width": 8.5,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-bloem_st",
+      "street": "Bloem Street",
+      "source_id": 5170204,
+      "source_url": "https://www.openstreetmap.org/way/5170204",
+      "source_date": "2025-05-01T13:19:49Z",
+      "source_version": 11,
+      "longitude": 18.4147357,
+      "latitude": -33.9248749,
+      "geometry": [
+        [
+          18.4136174,
+          -33.9240334
+        ],
+        [
+          18.4136964,
+          -33.9240947
+        ],
+        [
+          18.4137763,
+          -33.9241544
+        ],
+        [
+          18.4140223,
+          -33.9243383
+        ],
+        [
+          18.4143264,
+          -33.9245659
+        ],
+        [
+          18.4144152,
+          -33.9246308
+        ],
+        [
+          18.4150561,
+          -33.9251189
+        ],
+        [
+          18.4156184,
+          -33.9255521
+        ],
+        [
+          18.4156733,
+          -33.9256222
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Bloem Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "12.7"
+      },
+      "width": null,
+      "hold": "width needs review"
+    },
+    {
+      "street_key": "cpt-whitford_st",
+      "street": "Whitford Street",
+      "source_id": 8056635,
+      "source_url": "https://www.openstreetmap.org/way/8056635",
+      "source_date": "2019-11-06T20:13:50Z",
+      "source_version": 8,
+      "longitude": 18.4104403,
+      "latitude": -33.9258806,
+      "geometry": [
+        [
+          18.409864,
+          -33.9254584
+        ],
+        [
+          18.4102441,
+          -33.9257384
+        ],
+        [
+          18.4106364,
+          -33.9260227
+        ],
+        [
+          18.4110227,
+          -33.9263006
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Whitford Street",
+        "source": "City of Cape Town",
+        "surface": "cobblestone",
+        "width": "6"
+      },
+      "width": 6.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-dorp_st",
+      "street": "Dorp Street",
+      "source_id": 8056654,
+      "source_url": "https://www.openstreetmap.org/way/8056654",
+      "source_date": "2026-01-10T11:52:26Z",
+      "source_version": 7,
+      "longitude": 18.4157332,
+      "latitude": -33.9227475,
+      "geometry": [
+        [
+          18.4134479,
+          -33.9205038
+        ],
+        [
+          18.4136525,
+          -33.9209616
+        ],
+        [
+          18.4137668,
+          -33.9212266
+        ],
+        [
+          18.4137806,
+          -33.9212587
+        ],
+        [
+          18.4138014,
+          -33.921291
+        ],
+        [
+          18.413826,
+          -33.9213123
+        ],
+        [
+          18.4140804,
+          -33.9214921
+        ],
+        [
+          18.4144707,
+          -33.9217935
+        ],
+        [
+          18.4147347,
+          -33.9219871
+        ],
+        [
+          18.4152302,
+          -33.9223504
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "60",
+        "name": "Dorp Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "9.1"
+      },
+      "width": 9.1,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-orphan_st",
+      "street": "Orphan Street",
+      "source_id": 5170202,
+      "source_url": "https://www.openstreetmap.org/way/5170202",
+      "source_date": "2025-12-28T13:04:56Z",
+      "source_version": 7,
+      "longitude": 18.4135541,
+      "latitude": -33.9259159,
+      "geometry": [
+        [
+          18.4125396,
+          -33.9251654
+        ],
+        [
+          18.4128656,
+          -33.9253992
+        ],
+        [
+          18.4132087,
+          -33.9256577
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Orphan Street",
+        "sidewalk": "both",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "7.6"
+      },
+      "width": 7.6,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-dawes_st",
+      "street": "Dawes Street",
+      "source_id": 8056657,
+      "source_url": "https://www.openstreetmap.org/way/8056657",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 4,
+      "longitude": 18.4141954,
+      "latitude": -33.9193932,
+      "geometry": [
+        [
+          18.4141008,
+          -33.9195494
+        ],
+        [
+          18.41429,
+          -33.9192371
+        ],
+        [
+          18.414474,
+          -33.9189454
+        ],
+        [
+          18.4145924,
+          -33.918846
+        ],
+        [
+          18.4147667,
+          -33.918713
+        ],
+        [
+          18.4149283,
+          -33.918604
+        ],
+        [
+          18.4150356,
+          -33.9185444
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Dawes Street",
+        "source": "City of Cape Town",
+        "surface": "paving_stones",
+        "width": "7"
+      },
+      "width": 7.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-peace_st",
+      "street": "Peace Street",
+      "source_id": 8056649,
+      "source_url": "https://www.openstreetmap.org/way/8056649",
+      "source_date": "2026-05-15T20:03:57Z",
+      "source_version": 7,
+      "longitude": 18.4101296,
+      "latitude": -33.9258473,
+      "geometry": [
+        [
+          18.4098689,
+          -33.9260756
+        ],
+        [
+          18.4098971,
+          -33.9260583
+        ],
+        [
+          18.409923,
+          -33.9260405
+        ],
+        [
+          18.4099465,
+          -33.9260206
+        ],
+        [
+          18.410015,
+          -33.9259561
+        ],
+        [
+          18.4102441,
+          -33.9257384
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Peace Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "6.4"
+      },
+      "width": 6.4,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-pepper_st",
+      "street": "Pepper Street",
+      "source_id": 8056653,
+      "source_url": "https://www.openstreetmap.org/way/8056653",
+      "source_date": "2020-06-23T23:02:44Z",
+      "source_version": 7,
+      "longitude": 18.4115357,
+      "latitude": -33.9211112,
+      "geometry": [
+        [
+          18.411128,
+          -33.9208151
+        ],
+        [
+          18.4119434,
+          -33.9214072
+        ],
+        [
+          18.412,
+          -33.9214474
+        ],
+        [
+          18.4120237,
+          -33.9214708
+        ],
+        [
+          18.4120456,
+          -33.9215063
+        ],
+        [
+          18.4123184,
+          -33.9220168
+        ],
+        [
+          18.412338,
+          -33.9220429
+        ],
+        [
+          18.4123742,
+          -33.9220817
+        ],
+        [
+          18.4125408,
+          -33.9222273
+        ],
+        [
+          18.4129166,
+          -33.9224991
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Pepper Street",
+        "source": "City of Cape Town",
+        "surface": "paving_stones",
+        "width": "5.7"
+      },
+      "width": 5.7,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-pentz_st",
+      "street": "Pentz Street",
+      "source_id": 8056631,
+      "source_url": "https://www.openstreetmap.org/way/8056631",
+      "source_date": "2019-11-06T21:55:02Z",
+      "source_version": 5,
+      "longitude": 18.4125113,
+      "latitude": -33.9206294,
+      "geometry": [
+        [
+          18.4138963,
+          -33.9204436
+        ],
+        [
+          18.4134479,
+          -33.9205038
+        ],
+        [
+          18.4131741,
+          -33.9205405
+        ],
+        [
+          18.4118486,
+          -33.9207184
+        ],
+        [
+          18.411128,
+          -33.9208151
+        ],
+        [
+          18.4106241,
+          -33.9208827
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Pentz Street",
+        "source": "City of Cape Town",
+        "surface": "concrete",
+        "width": "5.3"
+      },
+      "width": 5.3,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-bryant_st",
+      "street": "Bryant Street",
+      "source_id": 829419840,
+      "source_url": "https://www.openstreetmap.org/way/829419840",
+      "source_date": "2020-07-23T20:17:50Z",
+      "source_version": 1,
+      "longitude": 18.4110672,
+      "latitude": -33.9249772,
+      "geometry": [
+        [
+          18.4127005,
+          -33.9233589
+        ],
+        [
+          18.413188,
+          -33.9229024
+        ],
+        [
+          18.4133125,
+          -33.9228136
+        ],
+        [
+          18.4134574,
+          -33.9227004
+        ],
+        [
+          18.4137138,
+          -33.9224684
+        ],
+        [
+          18.4139206,
+          -33.9222754
+        ],
+        [
+          18.4144707,
+          -33.9217935
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Bryant Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "9"
+      },
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-jordaan_st",
+      "street": "Jordaan Street",
+      "source_id": 8056669,
+      "source_url": "https://www.openstreetmap.org/way/8056669",
+      "source_date": "2022-02-17T16:19:27Z",
+      "source_version": 6,
+      "longitude": 18.4114745,
+      "latitude": -33.9252408,
+      "geometry": [
+        [
+          18.4102127,
+          -33.9264233
+        ],
+        [
+          18.4106364,
+          -33.9260227
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Jordaan Street",
+        "name:etymology:wikidata": "Q1401387",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "5.8"
+      },
+      "width": 5.8,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-buiten_st",
+      "street": "Buiten Street",
+      "source_id": 8056664,
+      "source_url": "https://www.openstreetmap.org/way/8056664",
+      "source_date": "2019-11-06T20:13:50Z",
+      "source_version": 5,
+      "longitude": 18.414125,
+      "latitude": -33.9253969,
+      "geometry": [
+        [
+          18.4117332,
+          -33.9236072
+        ],
+        [
+          18.4121279,
+          -33.923896
+        ],
+        [
+          18.4125409,
+          -33.9241983
+        ],
+        [
+          18.4129504,
+          -33.924498
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Buiten Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "8.800000000000001"
+      },
+      "width": 8.8,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-bloem_st",
+      "street": "Bloem Street",
+      "source_id": 678030692,
+      "source_url": "https://www.openstreetmap.org/way/678030692",
+      "source_date": "2019-08-08T14:31:03Z",
+      "source_version": 4,
+      "longitude": 18.4147357,
+      "latitude": -33.9248749,
+      "geometry": [
+        [
+          18.4162363,
+          -33.9260515
+        ],
+        [
+          18.4167935,
+          -33.9264457
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Bloem Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "5.1"
+      },
+      "width": 5.1,
+      "hold": null
+    },
+    {
+      "street_key": "cpt-bloem_st",
+      "street": "Bloem Street",
+      "source_id": 740526709,
+      "source_url": "https://www.openstreetmap.org/way/740526709",
+      "source_date": "2026-01-10T11:51:09Z",
+      "source_version": 6,
+      "longitude": 18.4147357,
+      "latitude": -33.9248749,
+      "geometry": [
+        [
+          18.4131137,
+          -33.9236629
+        ],
+        [
+          18.4134803,
+          -33.92393
+        ],
+        [
+          18.4135189,
+          -33.9239581
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "60",
+        "name": "Bloem Street",
+        "source": "City of Cape Town",
+        "surface": "unhewn_cobblestone",
+        "width": "12.8"
+      },
+      "width": null,
+      "hold": "width needs review"
+    },
+    {
+      "street_key": "cpt-bloem_st",
+      "street": "Bloem Street",
+      "source_id": 740526710,
+      "source_url": "https://www.openstreetmap.org/way/740526710",
+      "source_date": "2026-08-31T09:47:08Z",
+      "source_version": 3,
+      "longitude": 18.4147357,
+      "latitude": -33.9248749,
+      "geometry": [
+        [
+          18.4135189,
+          -33.9239581
+        ],
+        [
+          18.4136174,
+          -33.9240334
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Bloem Street",
+        "sidewalk:both": "yes",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "12.8"
+      },
+      "width": null,
+      "hold": "width needs review"
+    },
+    {
+      "street_key": "cpt-bloem_st",
+      "street": "Bloem Street",
+      "source_id": 829419841,
+      "source_url": "https://www.openstreetmap.org/way/829419841",
+      "source_date": "2020-07-23T20:17:50Z",
+      "source_version": 1,
+      "longitude": 18.4147357,
+      "latitude": -33.9248749,
+      "geometry": [
+        [
+          18.4127005,
+          -33.9233589
+        ],
+        [
+          18.4131137,
+          -33.9236629
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Bloem Street",
+        "source": "City of Cape Town",
+        "surface": "cobblestone",
+        "width": "12.8"
+      },
+      "width": null,
+      "hold": "width needs review"
+    },
+    {
+      "street_key": "cpt-orphan_st",
+      "street": "Orphan Street",
+      "source_id": 8056663,
+      "source_url": "https://www.openstreetmap.org/way/8056663",
+      "source_date": "2020-06-23T17:54:48Z",
+      "source_version": 5,
+      "longitude": 18.4135541,
+      "latitude": -33.9259159,
+      "geometry": [
+        [
+          18.4115878,
+          -33.9244435
+        ],
+        [
+          18.4119764,
+          -33.9247368
+        ],
+        [
+          18.4119964,
+          -33.9247519
+        ],
+        [
+          18.4123718,
+          -33.9250352
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Orphan Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "8.800000000000001"
+      },
+      "width": 8.8,
+      "hold": null
+    }
+  ]
+}

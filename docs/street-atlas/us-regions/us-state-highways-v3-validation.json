@@ -1,0 +1,270 @@
+{
+  "additional_vs_primary_ids": 245380,
+  "endpoint_only_components_by_state_sum": 48427,
+  "exact_endpoint_nodes_by_state_sum": 251233,
+  "line_parts": 270151,
+  "new_vs_ten_state_ids": 198740,
+  "prior_ten_state_chunks_byte_identical": 10,
+  "source_length_km": 1689311.556,
+  "state_associations": 262982,
+  "state_count": 51,
+  "topology": {
+    "AK": {
+      "endpoint_only_components": 61,
+      "exact_endpoint_nodes": 294,
+      "parts": 297
+    },
+    "AL": {
+      "endpoint_only_components": 1511,
+      "exact_endpoint_nodes": 6135,
+      "parts": 6849
+    },
+    "AR": {
+      "endpoint_only_components": 1609,
+      "exact_endpoint_nodes": 6977,
+      "parts": 7227
+    },
+    "AZ": {
+      "endpoint_only_components": 319,
+      "exact_endpoint_nodes": 1318,
+      "parts": 1320
+    },
+    "CA": {
+      "endpoint_only_components": 1079,
+      "exact_endpoint_nodes": 6312,
+      "parts": 7389
+    },
+    "CO": {
+      "endpoint_only_components": 512,
+      "exact_endpoint_nodes": 2730,
+      "parts": 2938
+    },
+    "CT": {
+      "endpoint_only_components": 308,
+      "exact_endpoint_nodes": 2738,
+      "parts": 3262
+    },
+    "DC": {
+      "endpoint_only_components": 23,
+      "exact_endpoint_nodes": 144,
+      "parts": 171
+    },
+    "DE": {
+      "endpoint_only_components": 124,
+      "exact_endpoint_nodes": 1101,
+      "parts": 1513
+    },
+    "FL": {
+      "endpoint_only_components": 1450,
+      "exact_endpoint_nodes": 7645,
+      "parts": 9040
+    },
+    "GA": {
+      "endpoint_only_components": 2020,
+      "exact_endpoint_nodes": 10601,
+      "parts": 11857
+    },
+    "HI": {
+      "endpoint_only_components": 175,
+      "exact_endpoint_nodes": 779,
+      "parts": 824
+    },
+    "IA": {
+      "endpoint_only_components": 828,
+      "exact_endpoint_nodes": 4414,
+      "parts": 4409
+    },
+    "ID": {
+      "endpoint_only_components": 290,
+      "exact_endpoint_nodes": 1620,
+      "parts": 1741
+    },
+    "IL": {
+      "endpoint_only_components": 1411,
+      "exact_endpoint_nodes": 8697,
+      "parts": 9097
+    },
+    "IN": {
+      "endpoint_only_components": 1178,
+      "exact_endpoint_nodes": 6766,
+      "parts": 6957
+    },
+    "KS": {
+      "endpoint_only_components": 947,
+      "exact_endpoint_nodes": 4288,
+      "parts": 4040
+    },
+    "KY": {
+      "endpoint_only_components": 2982,
+      "exact_endpoint_nodes": 12891,
+      "parts": 13642
+    },
+    "LA": {
+      "endpoint_only_components": 2066,
+      "exact_endpoint_nodes": 9128,
+      "parts": 9098
+    },
+    "MA": {
+      "endpoint_only_components": 340,
+      "exact_endpoint_nodes": 4404,
+      "parts": 5990
+    },
+    "MD": {
+      "endpoint_only_components": 592,
+      "exact_endpoint_nodes": 4019,
+      "parts": 5723
+    },
+    "ME": {
+      "endpoint_only_components": 888,
+      "exact_endpoint_nodes": 4614,
+      "parts": 5086
+    },
+    "MI": {
+      "endpoint_only_components": 937,
+      "exact_endpoint_nodes": 4969,
+      "parts": 4932
+    },
+    "MN": {
+      "endpoint_only_components": 1000,
+      "exact_endpoint_nodes": 4651,
+      "parts": 4468
+    },
+    "MO": {
+      "endpoint_only_components": 1769,
+      "exact_endpoint_nodes": 6821,
+      "parts": 6047
+    },
+    "MS": {
+      "endpoint_only_components": 1205,
+      "exact_endpoint_nodes": 5063,
+      "parts": 4612
+    },
+    "MT": {
+      "endpoint_only_components": 326,
+      "exact_endpoint_nodes": 1404,
+      "parts": 1260
+    },
+    "NC": {
+      "endpoint_only_components": 1092,
+      "exact_endpoint_nodes": 7295,
+      "parts": 8160
+    },
+    "ND": {
+      "endpoint_only_components": 624,
+      "exact_endpoint_nodes": 2380,
+      "parts": 2024
+    },
+    "NE": {
+      "endpoint_only_components": 793,
+      "exact_endpoint_nodes": 3363,
+      "parts": 3174
+    },
+    "NH": {
+      "endpoint_only_components": 402,
+      "exact_endpoint_nodes": 2351,
+      "parts": 2810
+    },
+    "NJ": {
+      "endpoint_only_components": 498,
+      "exact_endpoint_nodes": 2912,
+      "parts": 3126
+    },
+    "NM": {
+      "endpoint_only_components": 729,
+      "exact_endpoint_nodes": 2923,
+      "parts": 2873
+    },
+    "NV": {
+      "endpoint_only_components": 283,
+      "exact_endpoint_nodes": 1093,
+      "parts": 1059
+    },
+    "NY": {
+      "endpoint_only_components": 1581,
+      "exact_endpoint_nodes": 8678,
+      "parts": 9006
+    },
+    "OH": {
+      "endpoint_only_components": 1468,
+      "exact_endpoint_nodes": 9569,
+      "parts": 10387
+    },
+    "OK": {
+      "endpoint_only_components": 1216,
+      "exact_endpoint_nodes": 5822,
+      "parts": 5865
+    },
+    "OR": {
+      "endpoint_only_components": 546,
+      "exact_endpoint_nodes": 2923,
+      "parts": 3177
+    },
+    "PA": {
+      "endpoint_only_components": 2429,
+      "exact_endpoint_nodes": 13260,
+      "parts": 13699
+    },
+    "RI": {
+      "endpoint_only_components": 90,
+      "exact_endpoint_nodes": 883,
+      "parts": 1270
+    },
+    "SC": {
+      "endpoint_only_components": 763,
+      "exact_endpoint_nodes": 5181,
+      "parts": 6209
+    },
+    "SD": {
+      "endpoint_only_components": 492,
+      "exact_endpoint_nodes": 2233,
+      "parts": 2170
+    },
+    "TN": {
+      "endpoint_only_components": 823,
+      "exact_endpoint_nodes": 6712,
+      "parts": 9900
+    },
+    "TX": {
+      "endpoint_only_components": 3017,
+      "exact_endpoint_nodes": 15816,
+      "parts": 16981
+    },
+    "UT": {
+      "endpoint_only_components": 466,
+      "exact_endpoint_nodes": 2143,
+      "parts": 2016
+    },
+    "VA": {
+      "endpoint_only_components": 923,
+      "exact_endpoint_nodes": 7168,
+      "parts": 9656
+    },
+    "VT": {
+      "endpoint_only_components": 280,
+      "exact_endpoint_nodes": 1391,
+      "parts": 1434
+    },
+    "WA": {
+      "endpoint_only_components": 685,
+      "exact_endpoint_nodes": 3177,
+      "parts": 3078
+    },
+    "WI": {
+      "endpoint_only_components": 1274,
+      "exact_endpoint_nodes": 6440,
+      "parts": 6351
+    },
+    "WV": {
+      "endpoint_only_components": 1624,
+      "exact_endpoint_nodes": 5474,
+      "parts": 4420
+    },
+    "WY": {
+      "endpoint_only_components": 379,
+      "exact_endpoint_nodes": 1523,
+      "parts": 1517
+    }
+  },
+  "topology_limit": "Exact endpoints connected only within each state. No midpoint splitting, cross-state joins, grade, lane, direction, or turn permissions; counts are diagnostics rather than routing completeness.",
+  "unique_source_ids": 262814
+}

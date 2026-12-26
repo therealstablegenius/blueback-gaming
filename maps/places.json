@@ -115,5 +115,13 @@
 ["ao-g2240449","Luanda","Angola",-8.83682,13.23432],
 ["so-g53654","Mogadishu","Somalia",2.03711,45.34375],
 ["bf-g2357048","Ouagadougou","Burkina Faso",12.36566,-1.53388],
-["dz-g2507480","Algiers","Algeria",36.73225,3.08746]
+["dz-g2507480","Algiers","Algeria",36.73225,3.08746],
+["az-g587084","Baku","Azerbaijan",40.37767,49.89201],
+["zm-g909137","Lusaka","Zambia",-15.40669,28.28713],
+["do-g3492908","Santo Domingo","Dominican Republic",18.47186,-69.89232],
+["tg-g2365267","Lomé","Togo",6.12874,1.22154],
+["sy-g170063","Aleppo","Syria",36.20124,37.16117],
+["bo-g3911925","La Paz","Bolivia",-16.5,-68.15],
+["cg-g2260535","Brazzaville","Congo - Brazzaville",-4.26613,15.28318],
+["uz-g1512569","Tashkent","Uzbekistan",41.26465,69.21627]
 ]

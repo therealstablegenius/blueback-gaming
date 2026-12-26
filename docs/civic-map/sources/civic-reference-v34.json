@@ -1,0 +1,343 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "baseCommit": "95e9fb08753f7ff089760b92879af218065d7092",
+  "candidateTotals": {
+    "staticLinks": 205,
+    "tourStops": 44,
+    "newLinks": 3,
+    "newTourStops": 0
+  },
+  "references": [
+    {
+      "group": "Federal",
+      "name": "Census TIGERweb map viewer",
+      "description": "Official Census boundary and geographic reference viewer; layer vintages vary, not a live route",
+      "url": "https://tigerweb.geo.census.gov/tigerweb/",
+      "finalURL": "https://tigerweb.geo.census.gov/tigerweb/",
+      "publisher": "U.S. Census Bureau",
+      "coverage": "All 50 states and DC, plus territories as provided",
+      "response": 200,
+      "sha256AtReview": "6a72aceebbb1a3c3e7b6f0345d9bf78ab549ef54e3dd61136e3d294f41af0df3",
+      "termsURL": "https://www.census.gov/about/policies/citation.html",
+      "termsResponse": 200,
+      "termsSHA256": "360c55bbbfe71d5322af4c9d662c75b7da485896b27e0a8ac21d6b1a95a94d1a",
+      "termsScope": "Static public destination only; source-specific terms, dates and redistribution rights must be checked before importing. No copied site content, service availability claim, location submission or official endorsement.",
+      "datasetId": "TIGERweb GeoServices REST API; multiple geography layers",
+      "sourceDate": "Rolling catalog; checked 2026-12-25; no single published vintage for all layers",
+      "crs": "Layer-specific; no geometry imported",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "documentationURL": "https://www.census.gov/data/developers/data-sets/TIGERweb-map-service.html",
+      "documentationSHA256": "078230f98f040d227acabf35f19f0b00fbf1013d64ca44402b118836e32a67c7"
+    },
+    {
+      "group": "Federal",
+      "name": "EPA How’s My Waterway",
+      "description": "Official waterbody and watershed information; source observation dates vary; not a live safety or flood condition",
+      "url": "https://www.epa.gov/waterdata/hows-my-waterway",
+      "finalURL": "https://www.epa.gov/waterdata/hows-my-waterway",
+      "publisher": "U.S. Environmental Protection Agency",
+      "coverage": "U.S. waterways and watersheds; coverage varies by source",
+      "response": 200,
+      "sha256AtReview": "d459daecedaed22c224014907e4b2932eca03d0d2e1ee46ea474b5883c52b742",
+      "termsURL": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+      "termsResponse": 200,
+      "termsSHA256": "acaf4be8cd278067f16c65df8cd4eacf7c038f472e47a2ce0636fe29ab5e232b",
+      "termsScope": "Static public destination only; source-specific terms, dates and redistribution rights must be checked before importing. No copied site content, service availability claim, location submission or official endorsement. EPA disclaimers identify EPA-produced data as public domain by default; referenced non-EPA data require separate review.",
+      "datasetId": "How’s My Waterway public map and data tool; multi-dataset",
+      "sourceDate": "Publisher page updated 2026-11-02",
+      "crs": "Layer-specific; no geometry imported",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "termsPageDate": "2026-09-21"
+    },
+    {
+      "group": "Federal",
+      "name": "BTS National Transportation Atlas Database",
+      "description": "Official nationwide transportation GIS catalog; source-specific dates and terms; not a validated game route",
+      "url": "https://www.bts.gov/geospatial/national-transportation-atlas-database",
+      "finalURL": "https://www.bts.gov/ntad",
+      "publisher": "Bureau of Transportation Statistics / U.S. DOT",
+      "coverage": "United States national transportation networks and facilities, coverage varies by layer",
+      "response": 200,
+      "sha256AtReview": "d7a9142f96c9fdb1b95e7fcd41ce9b6aaf99fac95980f71da227b93fbf6f816b",
+      "termsURL": "https://www.transportation.gov/web-policies",
+      "termsResponse": 200,
+      "termsSHA256": "d7c80ec64a14251926f13539336f144a897d808e11ccc14623eb359ef8e0a687",
+      "termsScope": "Static public destination only; source-specific terms, dates and redistribution rights must be checked before importing. No copied site content, service availability claim, location submission or official endorsement. Reviewed USDOT Web Policies and Notices. The catalog links out to separate datasets; no terms inferred for individual layers.",
+      "datasetId": "NTAD; multiple datasets",
+      "sourceDate": "Rolling national data catalog; verified 2026-12-25; dataset-specific vintages",
+      "crs": "Layer-specific; no geometry imported",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "termsPageDate": "2024-02-12"
+    }
+  ],
+  "otherReviewed": {
+    "BTS National Transportation Atlas Database": {
+      "name": "BTS National Transportation Atlas Database",
+      "page": {
+        "url": "https://www.bts.gov/geospatial/national-transportation-atlas-database",
+        "finalURL": "https://www.bts.gov/ntad",
+        "response": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "d7a9142f96c9fdb1b95e7fcd41ce9b6aaf99fac95980f71da227b93fbf6f816b",
+        "title": "National Transportation Atlas Database | Bureau of Transportation Statistics",
+        "bytes": 88531
+      },
+      "policy": {
+        "url": "https://www.bts.gov/bts-policies",
+        "response": null,
+        "error": "curl: (22) The requested URL returned error: 404\n"
+      }
+    },
+    "Census TIGERweb map service": {
+      "name": "Census TIGERweb map service",
+      "page": {
+        "url": "https://tigerweb.geo.census.gov/tigerweb/",
+        "finalURL": "https://tigerweb.geo.census.gov/tigerweb/",
+        "response": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "sha256": "6a72aceebbb1a3c3e7b6f0345d9bf78ab549ef54e3dd61136e3d294f41af0df3",
+        "title": "TigerWEB",
+        "bytes": 13010
+      },
+      "policy": {
+        "url": "https://www.census.gov/about/policies/citation.html",
+        "finalURL": "https://www.census.gov/about/policies/citation.html",
+        "response": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "sha256": "360c55bbbfe71d5322af4c9d662c75b7da485896b27e0a8ac21d6b1a95a94d1a",
+        "title": "Citing our Data, Tools, Technical Documents and Research",
+        "bytes": 367893
+      }
+    },
+    "National Park Service public GIS data": {
+      "name": "National Park Service public GIS data",
+      "page": {
+        "url": "https://public-nps.opendata.arcgis.com/",
+        "finalURL": "https://public-nps.opendata.arcgis.com/",
+        "response": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "e8652453628dc323d5129fdf6640f1e1a31bb4beafb40a6098789bf66bee2b60",
+        "title": "National Park Service",
+        "bytes": 81759
+      },
+      "policy": {
+        "url": "https://www.nps.gov/aboutus/website-policies.htm",
+        "finalURL": "https://www.nps.gov/aboutus/website-policies.htm",
+        "response": 200,
+        "contentType": "text/html;charset=UTF-8",
+        "sha256": "63ee5b5d505ec7eeb3b6c3d6685425190192b5710c8afee5ae71d40e2b54fb74",
+        "title": "NPS - Page In-Progress",
+        "bytes": 2138
+      }
+    },
+    "HUD geospatial open data": {
+      "name": "HUD geospatial open data",
+      "page": {
+        "url": "https://hudgis-hud.opendata.arcgis.com/",
+        "finalURL": "https://hudgis-hud.opendata.arcgis.com/",
+        "response": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "d4d93dfa930bbae9673c6cc02afe6a787d0edada3fbc4619bc748ca71d89cbde",
+        "title": "HUD Open Data Site",
+        "bytes": 90287
+      },
+      "policy": {
+        "url": "https://www.hud.gov/about/privacy-policy",
+        "response": null,
+        "error": "curl: (22) The requested URL returned error: 404\n"
+      }
+    },
+    "Department of Transportation National Transportation Library": {
+      "name": "Department of Transportation National Transportation Library",
+      "page": {
+        "url": "https://ntl.bts.gov/",
+        "finalURL": "https://ntl.bts.gov/ntl",
+        "response": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "22593f6e0720ca6705d12e925f2101eabed736b1cef4a7f978e1feeced7c1984",
+        "title": "National Transportation Library | Bureau of Transportation Statistics",
+        "bytes": 92480
+      },
+      "policy": {
+        "url": "https://www.bts.gov/bts-policies",
+        "response": null,
+        "error": "curl: (22) The requested URL returned error: 404\n"
+      }
+    },
+    "Missouri Spatial Data Information Service": {
+      "name": "Missouri Spatial Data Information Service",
+      "page": {
+        "url": "https://msdis.missouri.edu/",
+        "finalURL": "https://msdis.missouri.edu/",
+        "response": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "sha256": "6dd6c24d05b7fa10457528a6523fd176b4fea4ed3e502e152309b654851b6f17",
+        "title": "Missouri Spatial Data Information Service",
+        "bytes": 150878
+      },
+      "policy": {
+        "url": "https://msdis.missouri.edu/",
+        "finalURL": "https://msdis.missouri.edu/",
+        "response": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "sha256": "6dd6c24d05b7fa10457528a6523fd176b4fea4ed3e502e152309b654851b6f17",
+        "title": "Missouri Spatial Data Information Service",
+        "bytes": 150878
+      }
+    },
+    "USGS National Hydrography": {
+      "name": "USGS National Hydrography",
+      "page": {
+        "url": "https://www.usgs.gov/national-hydrography",
+        "response": null,
+        "error": "curl: (22) The requested URL returned error: 403\n"
+      },
+      "policy": {
+        "url": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+        "response": null,
+        "error": "curl: (22) The requested URL returned error: 403\n"
+      }
+    },
+    "National Park Service Find a Park": {
+      "name": "National Park Service Find a Park",
+      "page": {
+        "url": "https://www.nps.gov/findapark/index.htm",
+        "finalURL": "https://www.nps.gov/findapark/index.htm",
+        "response": 200,
+        "contentType": "text/html;charset=UTF-8",
+        "sha256": "340b36ca3f22dc5f8015b58e0febaee3707232e806993473e8f9ce8f3af8e3e2",
+        "title": "Find a Park (U.S. National Park Service)",
+        "bytes": 30102
+      },
+      "policy": {
+        "url": "https://www.nps.gov/aboutus/website-policies.htm",
+        "finalURL": "https://www.nps.gov/aboutus/website-policies.htm",
+        "response": 200,
+        "contentType": "text/html;charset=UTF-8",
+        "sha256": "63ee5b5d505ec7eeb3b6c3d6685425190192b5710c8afee5ae71d40e2b54fb74",
+        "title": "NPS - Page In-Progress",
+        "bytes": 2138
+      }
+    },
+    "EPA watershed information": {
+      "name": "EPA watershed information",
+      "page": {
+        "url": "https://www.epa.gov/waterdata/hows-my-waterway",
+        "finalURL": "https://www.epa.gov/waterdata/hows-my-waterway",
+        "response": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "sha256": "d459daecedaed22c224014907e4b2932eca03d0d2e1ee46ea474b5883c52b742",
+        "title": "How&#039;s My Waterway | US EPA",
+        "bytes": 57834
+      },
+      "policy": {
+        "url": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+        "finalURL": "https://www.epa.gov/web-policies-and-procedures/epa-disclaimers",
+        "response": 200,
+        "contentType": "text/html; charset=UTF-8",
+        "sha256": "acaf4be8cd278067f16c65df8cd4eacf7c038f472e47a2ce0636fe29ab5e232b",
+        "title": "EPA Disclaimers | US EPA",
+        "bytes": 62565
+      }
+    },
+    "National Interagency Fire Center open data": {
+      "name": "National Interagency Fire Center open data",
+      "page": {
+        "url": "https://data-nifc.opendata.arcgis.com/",
+        "finalURL": "https://data-nifc.opendata.arcgis.com/",
+        "response": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "ae40ec5fa88f906f18cdeed7a37e75d63463df45a7801b7fdd94a0936cde9d9d",
+        "title": "National Interagency Fire Center",
+        "bytes": 45849
+      },
+      "policy": {
+        "url": "https://www.nifc.gov/about-us",
+        "finalURL": "https://www.nifc.gov/about-us",
+        "response": 200,
+        "contentType": "text/html; charset=utf-8",
+        "sha256": "0c1c1eaae63569c5f28226e6639f636a3d0aaeaaff7816c5cec57f0a74fd6f92",
+        "title": "About Us",
+        "bytes": 217692
+      }
+    }
+  },
+  "additionalPolicyChecks": {
+    "https://www.transportation.gov/web-policies": {
+      "url": "https://www.transportation.gov/web-policies",
+      "response": "200",
+      "finalURL": "https://www.transportation.gov/web-policies",
+      "title": "Web Policies and Notices | US Department of Transportation",
+      "sha256": "d7c80ec64a14251926f13539336f144a897d808e11ccc14623eb359ef8e0a687",
+      "bytes": 58764
+    },
+    "https://www.bts.gov/about-bts": {
+      "url": "https://www.bts.gov/about-bts",
+      "response": "200",
+      "finalURL": "https://www.bts.gov/about-BTS",
+      "title": "About the Bureau of Transportation Statistics | Bureau of Transportation Statistics",
+      "sha256": "1ed123241dd969d845b1ab1b7171a1f0bf86f6bbfb77b9c358070d5775d08d42",
+      "bytes": 95404
+    },
+    "https://www.nps.gov/aboutus/disclaimer.htm": {
+      "url": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "response": "200",
+      "finalURL": "https://www.nps.gov/aboutus/disclaimer.htm",
+      "title": "Temporary Server Error - CMSB",
+      "sha256": "13c41ca9766cfcac3efd176160ae7198a5788ebd2281099250eac4efdb9ddcd5",
+      "bytes": 35263
+    },
+    "https://www.nps.gov/aboutus/privacy.htm": {
+      "url": "https://www.nps.gov/aboutus/privacy.htm",
+      "response": "200",
+      "finalURL": "https://www.nps.gov/aboutus/privacy.htm",
+      "title": "Privacy Policy (U.S. National Park Service)",
+      "sha256": "93d71ba4cdb7be635f6f37619249d438be957c0acad70d14fc1844b32d2ab65d",
+      "bytes": 38426
+    },
+    "https://www.hud.gov/privacy-policy": {
+      "url": "https://www.hud.gov/privacy-policy",
+      "response": "404",
+      "finalURL": "https://www.hud.gov/privacy-policy",
+      "title": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "https://www.census.gov/data/developers/data-sets/TIGERweb-map-service.html": {
+      "url": "https://www.census.gov/data/developers/data-sets/TIGERweb-map-service.html",
+      "response": "200",
+      "finalURL": "https://www.census.gov/data/developers/data-sets/TIGERweb-map-service.html",
+      "title": "Census TIGERweb GeoServices REST API",
+      "sha256": "078230f98f040d227acabf35f19f0b00fbf1013d64ca44402b118836e32a67c7",
+      "bytes": 285441
+    },
+    "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-web.html": {
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-web.html",
+      "response": "404",
+      "finalURL": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-web.html",
+      "title": null,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "https://msdis.missouri.edu/about/": {
+      "url": "https://msdis.missouri.edu/about/",
+      "response": "200",
+      "finalURL": "https://msdis.missouri.edu/about/",
+      "title": "About - Missouri Spatial Data Information Service",
+      "sha256": "229bb148c54db9239e2299d0b6892b896df96fc0da90f122ee2fa3772abf70d9",
+      "bytes": 130394
+    }
+  },
+  "nationalCoverage": {
+    "newRuntimeMaps": 0,
+    "newGeometryRecords": 0,
+    "allStatesNationalReferenceDiscovery": true
+  },
+  "limits": "URLs only. Do not count other reviewed/held records or infer service availability. Policy pages for NPS, HUD, USGS and other candidates were either error pages, incomplete or not applicable; not integrated. No actual public coordinates, route or player location access."
+}

@@ -1,0 +1,3 @@
+street_key,street,municipality,latitude,longitude,tile_url,viewport,walk_m,drive_m,verification
+metro-2953102-e_28_ave,E 28th Ave,"North Kansas City, MO",39.1492615,-94.5756745,https://bluebackgaming.com/api/kc/tile/41/82,desktop 1100x720,1.56,1.67,Local road-only fixture HUD and changing WGS84 walk/drive sample passed; flat terrain; not whole-street verification
+metro-2956288-w_11_st,W 11th St,"Parkville, MO",39.1949205,-94.684249,https://bluebackgaming.com/api/kc/tile/19/93,touch 390x844 keyboard movement fixture,1.56,1.59,Local road-only fixture HUD and changing WGS84 walk/drive sample passed; flat terrain; not whole-street verification

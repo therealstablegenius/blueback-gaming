@@ -90,6 +90,7 @@ test('I-70 road kit ships only its own small files, keeps the lines where the ga
  const {i70Kit}=await import('./deploy/build-casino.mjs'),K=await import('data:text/javascript;base64,'+readFileSync('axiom0-casino/floor/i70-kit.js').toString('base64'));
  assert.deepEqual(Object.values(K.KIT_FILES).sort(),Object.keys(i70Kit).sort());
  let total=0;for(const [name,src] of Object.entries(i70Kit)){const b=readFileSync(join(out,'casino-floor',name));assert.deepEqual(b,readFileSync(join('assets/photoreal',src)));assert.ok(b.length<1.5e6,name);total+=b.length;}
+ {const {streetKit}=await import('./deploy/build-casino.mjs');let full=0,phone=0;for(const [name,src] of Object.entries(streetKit)){const b=readFileSync(join(out,'casino-floor',name));assert.deepEqual(b,readFileSync(join('assets/photoreal',src)));if(name.includes('-512'))phone+=b.length;else full+=b.length;}assert.ok(full<8e5&&phone<1.6e5,`${full} ${phone}`);}
  for(const f of ['i70-kit.js','i70-kit-loaders.js'])total+=readFileSync(join(out,'casino-floor',f)).length;
  assert.ok(total<3e6,'kit download '+total);assert.ok(!existsSync(join(out,'assets/photoreal')));
  // same paint and pavement edges as the original road texture

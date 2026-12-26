@@ -1,0 +1,806 @@
+{
+  "profiles": [
+    {
+      "name": "desktop",
+      "width": 1280,
+      "height": 720,
+      "mobile": false,
+      "reduce": false
+    },
+    {
+      "name": "portrait",
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "reduce": true
+    },
+    {
+      "name": "compact",
+      "width": 320,
+      "height": 568,
+      "mobile": true,
+      "reduce": true
+    },
+    {
+      "name": "landscape",
+      "width": 568,
+      "height": 320,
+      "mobile": true,
+      "reduce": true
+    }
+  ],
+  "rows": [
+    {
+      "side": "before",
+      "profile": "desktop",
+      "name": "normal tap and undo",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "desktop",
+      "name": "normal legal drag",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "desktop",
+      "name": "cancelled drag restores classes and layout",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "desktop",
+      "name": "native capture loss restores without move",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n      drag: false,\n      id: '0',\n+     transform: 'translate(577.707px, 16.2792px)',\n-     transform: 'translate(155.112px, 215.118px)',\n      z: '25'\n    },\n    {\n      drag: false,\n      id: '1',\n"
+    },
+    {
+      "side": "before",
+      "profile": "desktop",
+      "name": "stock tap and local reload recovery",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "desktop",
+      "name": "stock release off board does not draw",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "desktop",
+      "name": "focused button Space activates Hint without drawing",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "desktop",
+      "name": "screen bounds and default board controls",
+      "pass": true,
+      "details": {
+        "width": 1280,
+        "inner": 1280,
+        "board": 646,
+        "cards": 52,
+        "controls": [
+          {
+            "name": "New",
+            "width": 55.265625,
+            "height": 34
+          },
+          {
+            "name": "Undo",
+            "width": 61.96875,
+            "height": 34
+          },
+          {
+            "name": "Hint",
+            "width": 53.703125,
+            "height": 34
+          },
+          {
+            "name": "Draw 1",
+            "width": 72.234375,
+            "height": 34
+          },
+          {
+            "name": "Sound",
+            "width": 68.078125,
+            "height": 34
+          }
+        ],
+        "motion": "0.18s"
+      }
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "normal tap and undo",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "normal legal drag",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "cancelled drag restores classes and layout",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "native capture loss restores without move",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n      drag: false,\n      id: '0',\n+     transform: 'translate(170.571px, 6px)',\n-     transform: 'translate(6px, 83.4px)',\n      z: '25'\n    },\n    {\n      drag: false,\n      id: '1',\n"
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "secondary touch cannot replace first drag",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "stock tap and local reload recovery",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "stock release off board does not draw",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "focused button Space activates Hint without drawing",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "reduced-motion hint remains visible",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: {\"animation\":\"none\",\"outline\":\"none\",\"width\":3,\"motion\":true}"
+    },
+    {
+      "side": "before",
+      "profile": "portrait",
+      "name": "screen bounds and default board controls",
+      "pass": true,
+      "details": {
+        "width": 390,
+        "inner": 390,
+        "board": 734,
+        "cards": 52,
+        "controls": [
+          {
+            "name": "New",
+            "width": 45.171875,
+            "height": 34
+          },
+          {
+            "name": "Undo",
+            "width": 51.40625,
+            "height": 34
+          },
+          {
+            "name": "Hint",
+            "width": 43.71875,
+            "height": 34
+          },
+          {
+            "name": "Draw 1",
+            "width": 60.9375,
+            "height": 34
+          },
+          {
+            "name": "Sound",
+            "width": 57.078125,
+            "height": 34
+          }
+        ],
+        "motion": "0s"
+      }
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "normal tap and undo",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "normal legal drag",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "cancelled drag restores classes and layout",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "native capture loss restores without move",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n      drag: false,\n      id: '0',\n+     transform: 'translate(140.571px, 6px)',\n-     transform: 'translate(6px, 69.4px)',\n      z: '25'\n    },\n    {\n      drag: false,\n      id: '1',\n"
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "secondary touch cannot replace first drag",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "stock tap and local reload recovery",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "stock release off board does not draw",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "focused button Space activates Hint without drawing",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "reduced-motion hint remains visible",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: {\"animation\":\"none\",\"outline\":\"none\",\"width\":3,\"motion\":true}"
+    },
+    {
+      "side": "before",
+      "profile": "compact",
+      "name": "screen bounds and default board controls",
+      "pass": true,
+      "details": {
+        "width": 320,
+        "inner": 320,
+        "board": 441,
+        "cards": 52,
+        "controls": [
+          {
+            "name": "New",
+            "width": 45.171875,
+            "height": 34
+          },
+          {
+            "name": "Undo",
+            "width": 51.40625,
+            "height": 34
+          },
+          {
+            "name": "Hint",
+            "width": 43.71875,
+            "height": 34
+          },
+          {
+            "name": "Draw 1",
+            "width": 60.9375,
+            "height": 34
+          },
+          {
+            "name": "Sound",
+            "width": 57.078125,
+            "height": 34
+          }
+        ],
+        "motion": "0s"
+      }
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "normal tap and undo",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "normal legal drag",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "cancelled drag restores classes and layout",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "native capture loss restores without move",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n    {\n      drag: false,\n      id: '0',\n+     transform: 'translate(259.893px, 6.3px)',\n-     transform: 'translate(96.35px, 83.25px)',\n      z: '25'\n    },\n    {\n      drag: false,\n      id: '1',\n"
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "secondary touch cannot replace first drag",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "stock tap and local reload recovery",
+      "pass": true
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "stock release off board does not draw",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "focused button Space activates Hint without drawing",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "reduced-motion hint remains visible",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: {\"animation\":\"none\",\"outline\":\"none\",\"width\":3,\"motion\":true}"
+    },
+    {
+      "side": "before",
+      "profile": "landscape",
+      "name": "screen bounds and default board controls",
+      "pass": true,
+      "details": {
+        "width": 568,
+        "inner": 568,
+        "board": 250,
+        "cards": 52,
+        "controls": [
+          {
+            "name": "New",
+            "width": 45.171875,
+            "height": 34
+          },
+          {
+            "name": "Undo",
+            "width": 51.40625,
+            "height": 34
+          },
+          {
+            "name": "Hint",
+            "width": 43.71875,
+            "height": 34
+          },
+          {
+            "name": "Draw 1",
+            "width": 60.9375,
+            "height": 34
+          },
+          {
+            "name": "Sound",
+            "width": 57.078125,
+            "height": 34
+          }
+        ],
+        "motion": "0s"
+      }
+    },
+    {
+      "side": "after",
+      "profile": "desktop",
+      "name": "normal tap and undo",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "desktop",
+      "name": "normal legal drag",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "desktop",
+      "name": "cancelled drag restores classes and layout",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "desktop",
+      "name": "native capture loss restores without move",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "desktop",
+      "name": "stock tap and local reload recovery",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "desktop",
+      "name": "stock release off board does not draw",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "desktop",
+      "name": "focused button Space activates Hint without drawing",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(await page.locator('.hint').count()>0)\n"
+    },
+    {
+      "side": "after",
+      "profile": "desktop",
+      "name": "screen bounds and default board controls",
+      "pass": true,
+      "details": {
+        "width": 1280,
+        "inner": 1280,
+        "board": 646,
+        "cards": 52,
+        "controls": [
+          {
+            "name": "New",
+            "width": 55.265625,
+            "height": 34
+          },
+          {
+            "name": "Undo",
+            "width": 61.96875,
+            "height": 34
+          },
+          {
+            "name": "Hint",
+            "width": 53.703125,
+            "height": 34
+          },
+          {
+            "name": "Draw 1",
+            "width": 72.234375,
+            "height": 34
+          },
+          {
+            "name": "Sound",
+            "width": 68.078125,
+            "height": 34
+          }
+        ],
+        "motion": "0.18s"
+      }
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "normal tap and undo",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "normal legal drag",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "cancelled drag restores classes and layout",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "native capture loss restores without move",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "secondary touch cannot replace first drag",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "stock tap and local reload recovery",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "stock release off board does not draw",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "focused button Space activates Hint without drawing",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "reduced-motion hint remains visible",
+      "pass": true,
+      "details": {
+        "animation": "none",
+        "outline": "solid",
+        "width": 3,
+        "motion": true
+      }
+    },
+    {
+      "side": "after",
+      "profile": "portrait",
+      "name": "screen bounds and default board controls",
+      "pass": true,
+      "details": {
+        "width": 390,
+        "inner": 390,
+        "board": 734,
+        "cards": 52,
+        "controls": [
+          {
+            "name": "New",
+            "width": 45.171875,
+            "height": 34
+          },
+          {
+            "name": "Undo",
+            "width": 51.40625,
+            "height": 34
+          },
+          {
+            "name": "Hint",
+            "width": 43.71875,
+            "height": 34
+          },
+          {
+            "name": "Draw 1",
+            "width": 60.9375,
+            "height": 34
+          },
+          {
+            "name": "Sound",
+            "width": 57.078125,
+            "height": 34
+          }
+        ],
+        "motion": "0s"
+      }
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "normal tap and undo",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "normal legal drag",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "cancelled drag restores classes and layout",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "native capture loss restores without move",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "secondary touch cannot replace first drag",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "stock tap and local reload recovery",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "stock release off board does not draw",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "focused button Space activates Hint without drawing",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "reduced-motion hint remains visible",
+      "pass": true,
+      "details": {
+        "animation": "none",
+        "outline": "solid",
+        "width": 3,
+        "motion": true
+      }
+    },
+    {
+      "side": "after",
+      "profile": "compact",
+      "name": "screen bounds and default board controls",
+      "pass": true,
+      "details": {
+        "width": 320,
+        "inner": 320,
+        "board": 441,
+        "cards": 52,
+        "controls": [
+          {
+            "name": "New",
+            "width": 45.171875,
+            "height": 34
+          },
+          {
+            "name": "Undo",
+            "width": 51.40625,
+            "height": 34
+          },
+          {
+            "name": "Hint",
+            "width": 43.71875,
+            "height": 34
+          },
+          {
+            "name": "Draw 1",
+            "width": 60.9375,
+            "height": 34
+          },
+          {
+            "name": "Sound",
+            "width": 57.078125,
+            "height": 34
+          }
+        ],
+        "motion": "0s"
+      }
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "normal tap and undo",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "normal legal drag",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "cancelled drag restores classes and layout",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "native capture loss restores without move",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "secondary touch cannot replace first drag",
+      "pass": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n"
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "stock tap and local reload recovery",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "stock release off board does not draw",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "focused button Space activates Hint without drawing",
+      "pass": true
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "reduced-motion hint remains visible",
+      "pass": true,
+      "details": {
+        "animation": "none",
+        "outline": "solid",
+        "width": 3,
+        "motion": true
+      }
+    },
+    {
+      "side": "after",
+      "profile": "landscape",
+      "name": "screen bounds and default board controls",
+      "pass": true,
+      "details": {
+        "width": 568,
+        "inner": 568,
+        "board": 250,
+        "cards": 52,
+        "controls": [
+          {
+            "name": "New",
+            "width": 45.171875,
+            "height": 34
+          },
+          {
+            "name": "Undo",
+            "width": 51.40625,
+            "height": 34
+          },
+          {
+            "name": "Hint",
+            "width": 43.71875,
+            "height": 34
+          },
+          {
+            "name": "Draw 1",
+            "width": 60.9375,
+            "height": 34
+          },
+          {
+            "name": "Sound",
+            "width": 57.078125,
+            "height": 34
+          }
+        ],
+        "motion": "0s"
+      }
+    }
+  ]
+}

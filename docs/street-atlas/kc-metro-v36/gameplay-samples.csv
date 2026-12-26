@@ -1,0 +1,3 @@
+street_key,street,municipality,latitude,longitude,tile_url,viewport,walk_m,drive_m,verification
+metro-2941348-sw_hook_farm_dr,SW Hook Farm Dr,"Lee's Summit, MO",38.873264,-94.4230565,https://bluebackgaming.com/api/kc/tile/72/13,touch 390x844 keyboard movement fixture,1.56,1.75,Local road-only fixture HUD and changing WGS84 walk/drive sample passed; flat terrain; not whole-street verification
+metro-2942032-progress_st,Progress St,"Liberty, MO",39.2311955,-94.4358355,https://bluebackgaming.com/api/kc/tile/69/102,desktop 1100x720,1.56,1.66,Local road-only fixture HUD and changing WGS84 walk/drive sample passed; flat terrain; not whole-street verification

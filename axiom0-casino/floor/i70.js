@@ -71,13 +71,43 @@ const sunShadow = createSunShadow({ THREE, renderer, sun }); // off until the hi
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000, 48, 48), new THREE.MeshStandardMaterial({ color: SEASON.ground[NIGHT ? 1 : 0], roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
 function roadTexture() {
+  // 11 m across and 24 m along each repeated original road tile. Keep the
+  // same RGBA footprint, UVs, marking widths and material for the low tier.
   const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
   g.fillStyle = '#2b2d31'; g.fillRect(0, 0, 256, 512);
-  for (let i = 0; i < 9000; i++) { const v = 34 + Math.random() * 26; g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(Math.random() * 256, Math.random() * 512, 2, 2); }
+  // Preserve the original number and order of Math.random calls: no new
+  // dependencies on the random stream used elsewhere in the game.
+  for (let i = 0; i < 9000; i++) {
+    const v = 34 + Math.random() * 26, x = Math.random() * 256, y = Math.random() * 512;
+    g.fillStyle = `rgb(${v},${v},${v + 3})`; g.fillRect(x, y, i % 3 ? 1 : 2, i % 3 ? 1 : 2);
+  }
   const u = (d) => ((d - MED) / (EDGE - MED)) * 256;
-  g.fillStyle = '#e8c547'; g.fillRect(u(7.5) - 3, 0, 5, 512);                 // inside edge (yellow)
-  g.fillStyle = '#f2f2f2'; g.fillRect(u(14.9) - 3, 0, 5, 512);                // outside edge (white)
-  for (let y = 0; y < 512; y += 256) g.fillRect(u(11.2) - 3, y, 5, 96);        // lane dashes
+  // Polish and darker rubber residue in the four wheel paths. Broad feathered
+  // cross-section, continuous at both ends of the repeat; no baked shadows.
+  for (const lane of [LANE_IN, LANE_OUT]) for (const side of [-1, 1]) {
+    const x = u(lane + side * 0.76), radius = u(MED + 0.42);
+    const band = g.createLinearGradient(x - radius, 0, x + radius, 0);
+    band.addColorStop(0, 'rgba(20,21,23,0)'); band.addColorStop(.5, 'rgba(20,21,23,.20)'); band.addColorStop(1, 'rgba(20,21,23,0)');
+    g.fillStyle = band; g.fillRect(x - radius, 0, 2 * radius, 512);
+  }
+  // Longitudinal paving joints out on the shoulders, away from the paint.
+  for (const d of [7.05, 16.1]) {
+    const x = Math.round(u(d));
+    g.fillStyle = 'rgba(15,16,18,.27)'; g.fillRect(x, 0, 1, 512);
+    g.fillStyle = 'rgba(82,83,85,.21)'; g.fillRect(x + 1, 0, 1, 512);
+  }
+  // Keep the original markings' positions and dimensions, with tiny surface
+  // defects limited to their interiors. Local PRNG used solely for paint wear.
+  let seed = 0x70a5fa11;
+  const rand = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+  function marking(d, y, h, color) {
+    const x = u(d) - 3;
+    g.fillStyle = color; g.fillRect(x, y, 5, h);
+    g.fillStyle = 'rgba(53,54,56,.13)';
+    for (let i = 0; i < h / 3; i++) g.fillRect(x + .6 + rand() * 3, y + rand() * (h - 1), .7, 1);
+  }
+  marking(7.5, 0, 512, '#e8c547'); marking(14.9, 0, 512, '#f2f2f2');
+  for (let y = 0; y < 512; y += 256) marking(11.2, y, 96, '#f2f2f2');
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 const asphalt = new THREE.MeshStandardMaterial({ map: roadTexture(), roughness: NIGHT ? 0.55 : 0.85, side: THREE.DoubleSide });
@@ -298,9 +328,14 @@ const st = { phase: 'menu', mode: 'castle', veh: 'car', dir: 1, s: 0, r: LANE_OU
 try { st.best = JSON.parse(localStorage.getItem('bb-i70-best') || '{}'); } catch { /* storage blocked */ }
 let player = null;
 const keys = new Set();
-addEventListener('keydown', (e) => { keys.add(e.code); if (e.code === 'KeyE' || e.code === 'Enter') tryExit(); if (e.code === 'KeyP' || e.code === 'Escape') togglePause(); });
+addEventListener('keydown', (e) => { if (e.repeat || document.hidden) return; keys.add(e.code); if (e.code === 'KeyE' || e.code === 'Enter') tryExit(); if (e.code === 'KeyP' || e.code === 'Escape') togglePause(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const touch = { gas: false, brake: false, left: false, right: false };
+// A tab switch, interrupted touch gesture or lost window focus can swallow keyup/pointerup.
+// Release only transient input; leave vehicle state and the active gamepad path alone.
+function releaseDriveInput() { keys.clear(); for (const k of Object.keys(touch)) touch[k] = false; }
+addEventListener('blur', releaseDriveInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseDriveInput(); });
 for (const [id, k] of [['t-gas', 'gas'], ['t-brake', 'brake'], ['t-left', 'left'], ['t-right', 'right']]) {
   const el = $(id); if (!el) continue;
   const on = (e) => { e.preventDefault(); touch[k] = true; }, off = (e) => { e.preventDefault(); touch[k] = false; };

@@ -1,0 +1,77 @@
+{
+  "version": 45,
+  "city": "cpt",
+  "base": "91ba501f869ad3e615541a05702962fdc4bd6b13",
+  "catalogSha256": "482d47764055288b82158b89de877f93f14a16f54d9230b90b9bc406a5c73a0a",
+  "centerlineSource": "sources/cpt-v22.json",
+  "independentNameAndLineWitness": "sources/cpt-v44-street-names-2026-12-25.json",
+  "newlyIdentified": 0,
+  "bundledIdentities": 2,
+  "baseline": {
+    "checkpoints": 60,
+    "exactLabels": 0,
+    "blocked": 20
+  },
+  "layouts": {
+    "desktop": {
+      "checkpoints": 60,
+      "exactLabels": 60,
+      "blocked": 0,
+      "movement": {
+        "before": {
+          "street": "SACHS STREET",
+          "cross": "UPPER BLOEM STREET \u00b7 3 m",
+          "lat": "-33.922719",
+          "lon": "18.411990",
+          "friction": 11.5
+        },
+        "walk": {
+          "street": "UPPER BLOEM STREET",
+          "cross": "",
+          "lat": "-33.922756",
+          "lon": "18.411904",
+          "friction": 11.5
+        },
+        "drive": {
+          "street": "UPPER BLOEM STREET",
+          "cross": "SACHS STREET \u00b7 4 m",
+          "lat": "-33.922750",
+          "lon": "18.411926",
+          "friction": 11.5
+        },
+        "walked": 8.986024331687403,
+        "driven": 6.806199448755435
+      }
+    },
+    "touch": {
+      "checkpoints": 60,
+      "exactLabels": 60,
+      "blocked": 0,
+      "movement": {
+        "before": {
+          "street": "SACHS STREET",
+          "cross": "UPPER BLOEM STREET \u00b7 3 m",
+          "lat": "-33.922719",
+          "lon": "18.411990",
+          "friction": 11.5
+        },
+        "walk": {
+          "street": "UPPER BLOEM STREET",
+          "cross": "",
+          "lat": "-33.922756",
+          "lon": "18.411904",
+          "friction": 11.5
+        },
+        "drive": {
+          "street": "UPPER BLOEM STREET",
+          "cross": "SACHS STREET \u00b7 4 m",
+          "lat": "-33.922750",
+          "lon": "18.411926",
+          "friction": 11.5
+        },
+        "walked": 8.986024331687403,
+        "driven": 6.806199448755435
+      }
+    }
+  }
+}

@@ -1,0 +1,3 @@
+street_key,street,layout,latitude,longitude,walked_m,driven_m,evidence
+metro-2052575-s_carriage_rd,S Carriage Rd,desktop,38.915231,-94.7475385,1.56,1.84,Canonical HUD name on the source misspelling checkpoint in tile 7/23
+metro-2956288-eagle_ln,Eagle Ln,touch,39.210951,-94.7549115,1.74,1.74,Exact local HUD name and simulated WGS84 in tile 5/97

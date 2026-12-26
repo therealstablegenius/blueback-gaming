@@ -1,0 +1,25 @@
+# Blueback Institute registrar. Not deployed yet: the public page lives at
+# bluebackgaming.com/institute (axiom0-casino/floor/institute.html).
+name = "blueback-institute"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-13"
+workers_dev = false
+preview_urls = false
+assets = { directory = "./public", binding = "ASSETS", run_worker_first = true }
+
+[vars]
+LOANS_ENABLED = "false"
+# STATE_CERTIFICATE_ID = ""   # Missouri MDHEWD certificate of approval; paid enrollment stays closed until set
+# LENDER_LICENSE_ID = ""      # only with a licensed lender and legal review
+
+# Secrets (set with `wrangler secret put`, never in this file):
+#   REGISTRAR_TOKEN_SHA256  sha256 hex of the registrar's bearer token
+
+# Create the database, then put its id here and apply migrations:
+#   wrangler d1 create blueback-institute
+#   wrangler d1 migrations apply blueback-institute
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "blueback-institute"
+# database_id = ""
+# migrations_dir = "migrations"

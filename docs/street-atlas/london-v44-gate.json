@@ -1,0 +1,63 @@
+{
+  "version": 44,
+  "baselineCommit": "3689671d9758ae2f44314a8d7288e075b90608b1",
+  "city": "ldn",
+  "londonIdentities": 976,
+  "newlyIdentified": 0,
+  "bundledInThisBatch": 15,
+  "sourceWaysInThisBatch": 29,
+  "heldSourceWays": {
+    "1069976316": "manual source review",
+    "437141999": "manual source review",
+    "1069976317": "manual source review",
+    "94576669": "Local HUD or clearance conflict"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "unchangedCityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "centerlinePackSha256": "b0c6bec6f7271d70a8e490a7493748b304bf960b644f309507b8155825817b76",
+  "baselineCheckpoints": {
+    "total": 405,
+    "exact": 0,
+    "blocked": 46,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "centerlineCheckpoints": {
+        "total": 405,
+        "exact": 405,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "movement": {
+        "name": "WATLING STREET",
+        "walked": 15.226024331681591,
+        "walkStreet": "WATLING STREET",
+        "driven": 6.808866986518418,
+        "driveStreet": "WATLING STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    },
+    "touch": {
+      "centerlineCheckpoints": {
+        "total": 405,
+        "exact": 405,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "movement": {
+        "name": "WATLING STREET",
+        "walked": 15.226024331681591,
+        "walkStreet": "WATLING STREET",
+        "driven": 6.808866986518418,
+        "driveStreet": "WATLING STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    }
+  }
+}
