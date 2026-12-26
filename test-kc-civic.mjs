@@ -37,7 +37,7 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,210);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,222);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -543,10 +543,48 @@ test('civic v34 retains three reviewed static nationwide links with no data impo
 
 test('civic v35 retains five verified official static links and does not import records',()=>{
  const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v35.json'));
- assert.equal(d.references.length,5);assert.equal(d.candidateTotals.staticLinks,RESOURCES.length);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ assert.equal(d.references.length,5);assert.equal(d.candidateTotals.staticLinks,210);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
  for(const r of d.references){
   assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);
   assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');
   assert.ok(RESOURCES.some(q=>q.name===r.name&&q.url===r.url&&q.description===r.description));
  }
+});
+
+
+test('civic v36 five official link-only resources are accessible without inferred data or new waypoints',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v36.json'));
+ assert.equal(d.references.length,5);assert.equal(d.candidateTotals.staticLinks,215);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ assert.equal(d.nationalCoverage.newRuntimeMaps,0);assert.equal(d.nationalCoverage.importedRecords,0);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);
+  assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.ok(r.datasetId&&r.sourceDate&&r.coverage&&r.crs);
+  assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);
+ }
+});
+
+ test('civic v37 includes 3 official link-only sources and keeps the national thematic boundaries offline',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v37.json'));
+ assert.equal(d.references.length,3);assert.equal(d.candidateTotals.staticLinks,218);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.ok(r.datasetId&&r.sourceDate&&r.coverage&&r.crs);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
+ const p=JSON.parse(readFileSync('docs/civic-map/sources/civic-places-v1-manifest.json'));
+ assert.equal(p.observed,32629);assert.equal(p.geometryReady,p.observed);assert.equal(p.regions.length,56);assert.equal(p.kcSourcePlaceGEOID,'2938000');assert.equal(p.runtimeMapped,0);assert.equal(p.gameplayVerified,0);assert.equal(p.newCivicResources,0);assert.equal(p.newPlayableStreetIdentities,0);assert.equal(p.regions.reduce((n,r)=>n+r.geometryReady,0),p.observed);
+ });
+
+test('civic v38 retains verified public education, regional resilience and Census resource links without new stops',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v38.json'));
+ assert.equal(d.references.length,4);assert.equal(d.candidateTotals.staticLinks,RESOURCES.length);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ assert.equal(d.nationalCoverage.newRuntimeMaps,0);assert.equal(d.nationalCoverage.importedRecords,0);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.ok(r.datasetId&&r.sourceDate&&r.coverage&&r.crs);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
+});
+
+test('2026 national Gazetteer cache is source reference only and keeps the wrong-vintage lower chamber file held',()=>{
+ const p=JSON.parse(readFileSync('docs/civic-map/sources/civic-gazetteer-v1-manifest.json'));
+ assert.equal(p.archives,16);assert.equal(p.referenceRecords,212110);assert.equal(p.uniqueFullyQualifiedGeographicIDs,p.referenceRecords);
+ assert.equal(p.schoolDistrictRecords,13351);assert.equal(p.unifiedSchoolDistrictPostalJurisdictions,52);
+ assert.equal(p.kcPlaceReference.GEOID,'2938000');
+ assert.equal(p.files.reduce((n,f)=>n+f.rows,0),p.referenceRecords);
+ for(const f of p.files){assert.equal(f.rows,f.uniqueGEOIDFQ);assert.equal(f.referenceOnly,true);assert.match(f.sha256,/^[a-f0-9]{64}$/);assert.match(f.sourceURL,/2026_Gazetteer/);}
+ assert.match(p.sourceDiscrepancy.actualLinkedFile,/2025_Gazetteer/);assert.match(p.sourceDiscrepancy.status,/held/);
+ assert.equal(p.runtimeMapped,0);assert.equal(p.gameplayVerified,0);assert.equal(p.newCivicResources,0);assert.equal(p.newPlayableStreetIdentities,0);
 });

@@ -1,6 +1,19 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-25.
 export const CHECKED = '2026-12-25';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "MARC regional climate action plan", "Voluntary ten-county regional resilience plan and publisher documents; no official endorsement or live hazard status", "https://marc.org/environment/environment-plans/climate-action-plan"],
+  ["Missouri", "Missouri school directory and map", "Official public school district and building directory; reference maps, verify district boundaries with local authorities", "https://dese.mo.gov/data-system-management/directory"],
+  ["Missouri", "Missouri school district reference maps", "Official school district area and legislative-district references; not legal boundaries or eligibility determinations", "https://dese.mo.gov/financial-admin-services/school-governance/maps"],
+  ["Federal", "Census 2026 Gazetteer geography files", "Public geographic codes, area measurements and representative coordinates; not entrances, service locations or legal boundaries", "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2026.html"],
+  ["City / regional", "MARC downloadable regional maps", "Regional boundary, Census, digital equity and housing map downloads; check each dataset’s vintage and terms", "https://marc.org/data-maps/download-data-and-maps"],
+  ["Missouri", "Missouri environmental public health tracking", "Official aggregate environmental health maps and data; source dates vary; not individual records or current clinical information", "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system/environmental-tracking"],
+  ["Federal", "Census 2025 cartographic boundaries", "Official simplified boundaries for thematic maps; not survey, legal parcel or road navigation geometry", "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html"],
+  ["Federal", "CDC PLACES community health data", "Aggregate small-area health estimates and maps; not individual health records or clinical services", "https://www.cdc.gov/places/"],
+  ["City / regional", "MARC GIS and data services", "Publisher directory of regional research services and public developer data sources; no service fee or availability claim", "https://marc.org/data-maps/data-services-and-resources"],
+  ["Missouri", "Missouri public health information system", "State community health profiles and aggregate data tools; not personal health records or current clinical services", "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system"],
+  ["Missouri", "Missouri community assessment data", "Official aggregate public health statistics and downloadable tables and maps; consult source vintage and suppression", "https://health.mo.gov/data-dashboards-tools/data-micas"],
+  ["Federal", "Census disaster response resilience data", "2024 aggregate socioeconomic and housing indicators for disaster planning; not current alerts or individual risk scores", "https://www.census.gov/programs-surveys/community-resilience-estimates/data/cre-response.html"],
+
   ["City / regional", "MARC MetroGreen plan", "Regional greenway planning across seven counties; not a live route or current trail-access report", "https://marc.org/environment/natural-spaces/metrogreen"],
   ["City / regional", "KCATA historical bus stop map", "Public November 2024 stop inventory; not live routes, accessibility or service status", "https://data.kcmo.org/d/ydqf-pvmx"],
   ["City / regional", "Kansas City Central Library", "Central Library public resources and venue information; check current hours", "https://kclibrary.org/locations/central"],
