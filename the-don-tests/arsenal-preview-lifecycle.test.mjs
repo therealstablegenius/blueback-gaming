@@ -271,3 +271,48 @@ test('cancel, lost capture, model replacement, context loss and close terminate 
  h.preview.show('iris',h.trigger());assert.equal(p.dataset.rotation,'0');
  h.preview.close();
 });
+
+test('each selected model fits at most eight headings; repeated turns skip both LOD vertex sweeps',()=>{
+ const h=harness();
+ let coldFits=0,revisits=0,skippedSweeps=0;
+ for(const {id} of ARSENAL){
+  h.preview.show(id);
+  const r=h.renderers[0],root=r.scene.children.at(-1),cameras=[r.camera];coldFits++;
+  // Instrument the actual model root. Each cold heading traverses both
+  // LODs for framing plus one visible traversal in the fake render sink.
+  const original=root.traverseVisible.bind(root);let traversals=0;
+  root.traverseVisible=callback=>{traversals++;return original(callback)};
+  for(let i=1;i<8;i++){
+   traversals=0;h.view.turn.click();
+   assert.equal(traversals,3,id+' cold heading '+i);
+   cameras.push(r.camera);coldFits++;
+  }
+  assert.equal(new Set(cameras).size,8,id);
+  // Switch quality, go around twice, and check exactly one sink traversal
+  // and the exact original camera object for every revisited pose.
+  const before=r.draws;
+  for(let lap=0;lap<2;lap++){
+   h.view.quality.click();
+   for(let i=0;i<8;i++){
+    traversals=0;h.view.turn.click();
+    assert.equal(h.view.panel.dataset.rotation,String(i*45),id);
+    assert.equal(r.camera,cameras[i],id+' cached camera '+i);
+    assert.equal(traversals,1,id+' warm heading must not scan model vertices');
+    revisits++;skippedSweeps+=2;
+   }
+  }
+  assert.equal(r.draws-before,18,id+' unchanged draw count');
+  // A recovered context can use the cached CPU camera; changing model
+  // invalidates every heading, even when the new model has the same id.
+  const last=r.camera;r.lose();traversals=0;r.restore();
+  assert.equal(r.camera,last);assert.equal(traversals,1);
+  h.preview.show(id);
+  assert.notEqual(r.camera,cameras[0],id+' new session camera');
+  assert.equal(h.renderers.length,1);
+ }
+ h.preview.close();
+ assert.equal(coldFits,464);
+ assert.equal(revisits,928);
+ assert.equal(skippedSweeps,1856);
+ console.log('turntable cache:',JSON.stringify({models:ARSENAL.length,coldFits,revisits,skippedSweeps}));
+});

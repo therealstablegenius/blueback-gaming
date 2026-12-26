@@ -11,7 +11,11 @@ import {frameDisplayModel} from './arsenal-preview-frame.js';
 const DRAG_STEP=36,TURN_STEP=Math.PI/4;
 const defaultRenderer=()=>new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
 export function createAssetPreview({panel,host,title,turn,quality,stats,close},{rendererFactory=defaultRenderer}={}){
-  let renderer=null,scene=null,camera=null,model=null,heading=0,low=false,lost=false,framedAngle=null,opener=null,drag=null;
+  let renderer=null,scene=null,model=null,heading=0,low=false,lost=false,opener=null,drag=null;
+  // A selected model has exactly eight deterministic poses at fixed aspect.
+  // Cache CPU-only cameras lazily by detent: a revisit avoids traversing both
+  // tiers of geometry again. Never share a camera between model selections.
+  const frames=new Array(8).fill(null);
   const controls=enabled=>{turn.disabled=!enabled;quality.disabled=!enabled};
   const clearMetrics=()=>{for(const key of ['modelId','triangles','draws','lod','rotation','previewState'])delete panel.dataset[key]};
   stats.setAttribute('aria-live','polite');
@@ -59,7 +63,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     ['pointerup',endDrag],['pointercancel',endDrag],['lostpointercapture',endDrag]
   ];
   function releaseModel(){
-    endDrag();model?.dispose();model=null;scene=null;camera=null;framedAngle=null;
+    endDrag();model?.dispose();model=null;scene=null;frames.fill(null);
   }
   function resetGraphics(){
     releaseModel();
@@ -105,7 +109,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     try{
       if(renderer.getContext().isContextLost()){contextLost();return;}
       const angle=heading*TURN_STEP;
-      if(framedAngle!==angle||!camera){camera=frameDisplayModel(model,angle);framedAngle=angle;}
+      const camera=frames[heading]??(frames[heading]=frameDisplayModel(model,angle));
       model.pose(angle,low);
       renderer.render(scene,camera);
       if(renderer.getContext().isContextLost()){contextLost();return;}
