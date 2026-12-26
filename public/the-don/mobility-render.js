@@ -43,12 +43,58 @@ export function aircraft(c,detail='standard'){
    if(detailed){box(g,dark,x,.13,.55,.28,.05,.85);box(g,light,Math.sign(x)*(cargo?3.3:uncrewed?1.6:2.1),.17,1.3,.18,.055,.42)}
   }
   break;
- case 'rotor':case 'tandem':
+ case 'rotor':case 'tandem': {
+  // Original relief-aircraft art, shared by both operation and locker LODs.
+  // Wren is a compact rescue cabin; Orchid is a high-volume tandem carrier.
+  // These are decorative scene shapes, not airframe or mechanical designs.
+  if(variant){
+   const named=(name,node)=>{node.name=name;return node};
+   if(c.id==='wren'){
+    named('wren-cabin',ellipsoid(g,shell,0,.02,-.48,1.12,.90,1.85));
+    named('wren-canopy',ellipsoid(g,glass,0,.21,-1.57,.82,.55,.79));
+    named('wren-tail',box(g,shell,0,.05,1.83,.43,.46,2.55));
+    named('wren-fin',box(g,shell,0,.47,3.14,.19,.95,.71,0,0,-.08));
+    named('wren-roof',box(g,dark,0,.85,-.17,.70,.30,.81));
+    named('wren-lift-emblem',spinner(0,1.12,-.17,2.65));
+    for(const [side,sign] of [['left',-1],['right',1]]){
+     named('wren-'+side+'-runner',box(g,dark,sign*.89,-.94,-.39,.18,.15,2.94));
+     named('wren-'+side+'-rescue-stripe',box(g,light,sign*.99,-.20,-.33,.10,.16,.92));
+     if(detailed){
+      box(g,dark,sign*.76,-.66,-.80,.12,.57,.16,0,0,sign*.24);
+      box(g,dark,sign*.76,-.66,.50,.12,.57,.16,0,0,sign*.24);
+      box(g,glass,sign*.91,.22,-.15,.09,.46,.76);
+      box(g,shell,sign*1.04,.07,.65,.14,.47,.25);
+      box(g,light,sign*.83,-.86,-1.80,.18,.10,.12);
+     }
+    }
+    if(detailed){box(g,light,0,.95,.32,.39,.09,.13);box(g,dark,0,.18,2.96,.32,.15,.46);}
+   }else{
+    named('orchid-cargo-cabin',ellipsoid(g,shell,0,.04,.11,1.41,1.07,2.87));
+    named('orchid-canopy',ellipsoid(g,glass,0,.30,-2.21,.99,.51,.80));
+    named('orchid-aft-loading-panel',box(g,dark,0,-.19,2.80,1.63,1.05,.18,.16));
+    named('orchid-front-crown',box(g,shell,0,.99,-1.52,.85,.45,.93));
+    named('orchid-aft-crown',box(g,shell,0,1.08,1.94,1.08,.54,.98));
+    named('orchid-front-lift-emblem',spinner(0,1.31,-1.52,2.72));
+    named('orchid-aft-lift-emblem',spinner(0,1.45,1.94,2.72));
+    for(const [side,sign] of [['left',-1],['right',1]]){
+     named('orchid-'+side+'-sponson',box(g,dark,sign*1.26,-.51,.38,.40,.47,2.85));
+     named('orchid-'+side+'-cargo-stripe',box(g,light,sign*1.22,.03,.35,.10,.16,2.25));
+     if(detailed){
+      for(const z of [-.83,.15,1.13])box(g,glass,sign*1.26,.37,z,.08,.39,.62);
+      box(g,shell,sign*1.29,-.20,.35,.19,.27,1.72);
+      box(g,light,sign*.94,-.66,2.66,.16,.12,.12);
+     }
+    }
+    if(detailed){box(g,light,0,.47,2.91,.67,.10,.08);box(g,dark,0,-.74,.50,1.04,.13,1.65);}
+   }
+   break;
+  }
   ellipsoid(g,shell,0,0,-.2,1.25,.95,2.3);ellipsoid(g,glass,0,.2,-1.3,.95,.58,.85);box(g,shell,0,0,2.4,.45,.45,3.1);
   for(const x of [-.95,.95])box(g,dark,x,-1,0,.14,.14,3.2);
   spinner(0,1.05,c.style==='tandem'?-1:0,3);if(c.style==='tandem')spinner(0,1.1,1.6,2.7);else box(g,shell,0,.6,3.6,.18,1.1,.7);
   if(detailed){for(const x of [-1.14,1.14]){box(g,glass,x,.25,.05,.07,.44,.94);box(g,dark,x,-.28,.05,.09,.11,1.3);box(g,light,x,-.49,.25,.09,.13,.45)}}
   break;
+ }
  case 'wing':case 'glider':case 'canopy': {
   // Original personal-flyer art only: three deliberately different wing
   // profiles. Both inspection/operation LODs preserve the silhouettes;
