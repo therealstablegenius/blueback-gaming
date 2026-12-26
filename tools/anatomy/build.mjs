@@ -16,8 +16,8 @@ import { classify, SYSTEMS } from './classify.mjs';
 
 const [src, out] = process.argv.slice(2);
 if (!src || !out) { console.error('usage: build.mjs <bp3d dir> <out dir>'); process.exit(2); }
-const RATIO = Number(process.env.ANATOMY_RATIO || 0.18);   // keep ~18% of triangles
-const ERROR = Number(process.env.ANATOMY_ERROR || 0.002);
+const RATIO = Number(process.env.ANATOMY_RATIO || 0.08);   // keep ~8% of triangles (the source is already reduced)
+const ERROR = Number(process.env.ANATOMY_ERROR || 0.02);   // max error, as a fraction of each structure's size
 
 const tsv = f => fs.readFileSync(path.join(src, f), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1).map(l => l.split('\t'));
 
@@ -104,6 +104,7 @@ const manifestSystems = [];
 for (const s of SYSTEMS) {
   const d = docs[s.id];
   if (!d.count) continue;
+  const before = d.doc.getRoot().listMeshes().reduce((n, m) => n + m.listPrimitives().reduce((k, p) => k + (p.getIndices()?.getCount() || 0) / 3, 0), 0);
   await d.doc.transform(
     dedup(),
     normals({ overwrite: true }),   // smooth normals (leaves the mesh unwelded)
@@ -113,13 +114,13 @@ for (const s of SYSTEMS) {
     quantize(),
     prune(),
   );
-  d.doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.QUANTIZE });
+  d.doc.createExtension(EXTMeshoptCompression).setRequired(true).setEncoderOptions({ method: EXTMeshoptCompression.EncoderMethod.FILTER });
   const file = `${s.id}.glb`;
   await io.write(path.join(out, file), d.doc);
   const tris = d.doc.getRoot().listMeshes().reduce((n, m) => n + m.listPrimitives().reduce((k, p) => k + (p.getIndices()?.getCount() || 0) / 3, 0), 0);
   const bytes = fs.statSync(path.join(out, file)).size;
   manifestSystems.push({ id: s.id, name: s.name, file, color: s.color, structures: d.count, triangles: Math.round(tris), bytes });
-  console.log(`${s.name}: ${d.count} structures, ${Math.round(tris)} triangles, ${(bytes / 1048576).toFixed(2)} MB`);
+  console.log(`${s.name}: ${d.count} structures, ${Math.round(before)} -> ${Math.round(tris)} triangles, ${(bytes / 1048576).toFixed(2)} MB`);
 }
 
 parts.sort((a, b) => a.name.localeCompare(b.name));
