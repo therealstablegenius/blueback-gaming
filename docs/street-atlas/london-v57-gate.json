@@ -1,0 +1,131 @@
+{
+  "atlasVersion": 57,
+  "sourceReviewSha256": "ea08262044c8e1889dfd94cd5acf431460527b9aa8d84c9fac06e149f67245d9",
+  "centerlinePackSha256": "0f043bc79950a354d84e13f80d4793efdf05e369aa6b027bc281af647fa89e60",
+  "priorHoldEvidence": "london-v56-gate.json",
+  "correctedWays": [
+    494886934,
+    680253229
+  ],
+  "referenceWayCount": 2,
+  "extendedExistingIdentities": 2,
+  "newIdentities": 0,
+  "newlyMappedIdentities": 0,
+  "v56PriorControlFailures": {
+    "494886934": 4,
+    "680253229": 4
+  },
+  "baseCommit": "ba0303bed3d6c72e69ed10cbfdfbe726d23be2ca",
+  "layouts": {
+    "desktop": {
+      "retainedControlCheckpoints": {
+        "total": 1075,
+        "exact": 1075,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v56NewWayCheckpoints": {
+        "total": 1595,
+        "exact": 1595,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "correctedHUDWays": [
+        494886934,
+        680253229
+      ],
+      "priorJunctionMovementAndContinuationPassed": true
+    },
+    "touch": {
+      "retainedControlCheckpoints": {
+        "total": 1075,
+        "exact": 1075,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "v56NewWayCheckpoints": {
+        "total": 1595,
+        "exact": 1595,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "correctedHUDWays": [
+        494886934,
+        680253229
+      ],
+      "priorJunctionMovementAndContinuationPassed": true
+    }
+  },
+  "sourceReview": "docs/street-atlas/sources/london-v57-transition-review-2026-12-25.json",
+  "candidateOnly": true,
+  "note": "Existing 12-second HUD junction wait timed out in one desktop run; same assertions passed at 45 seconds in clean retry. Full-street access, widths, grade, direction and safe spawns are not established.",
+  "retainedOlderRegressions": {
+    "v55-new": {
+      "desktop": {
+        "total": 1120,
+        "exact": 1120,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "touch": {
+        "total": 1120,
+        "exact": 1120,
+        "blocked": 0,
+        "roundtripFailures": 0
+      }
+    },
+    "v55-control": {
+      "desktop": {
+        "total": 390,
+        "exact": 390,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "touch": {
+        "total": 390,
+        "exact": 390,
+        "blocked": 0,
+        "roundtripFailures": 0
+      }
+    },
+    "v53-new": {
+      "desktop": {
+        "total": 1270,
+        "exact": 1270,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "touch": {
+        "total": 1270,
+        "exact": 1270,
+        "blocked": 0,
+        "roundtripFailures": 0
+      }
+    },
+    "v53-control": {
+      "desktop": {
+        "total": 815,
+        "exact": 815,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "touch": {
+        "total": 815,
+        "exact": 815,
+        "blocked": 0,
+        "roundtripFailures": 0
+      }
+    }
+  },
+  "repositoryGates": {
+    "npmTest": 420,
+    "mockPeerPay": 22,
+    "testRelease": 213,
+    "testSaaS": 5,
+    "buildCasino": "passed",
+    "browserAudio": "passed; signal only",
+    "nestedCasino": 51,
+    "demo": "tampered settlement rejected",
+    "genine": 20
+  }
+}

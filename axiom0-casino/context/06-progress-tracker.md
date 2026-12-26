@@ -823,3 +823,10 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Census 2026 Gazetteer cache contains 16 CRC-valid source archives and 212,110 distinct fully qualified public geographic IDs across geography layers; 13,351 school district records. Lower chamber link points to a 2025 archive and is held. No coordinates treated as entrances or new stops, no runtime or playable identity credit.
 - Live build 7ce50ae KC3D and exact civic/tour hashes checked read-only; isolated candidate not live.
 - Sequential gates on 7ce50ae: 436 root + 22 mock-only adapter, 210 release, five SaaS, build, browser signal, 51 nested, sandbox tamper refusal; local restart/retry and Solitaire passed. No production player interactions. Both base workflows completed successfully at release review.
+## 2026-12-25 — street atlas v57 (isolated candidate; release held)
+- Two pinned London source ways at Cannon Street and Queen Victoria Street restore the eight previously mislabeled v56 control checkpoints; no new identities or playable boundaries.
+- Both layouts pass all 1,075 retained and 1,595 added control samples with zero blocked or WGS84 round-trip errors. Names and coordinates on the restored ways, source junction, simulated walking and driving, and mocked online filtering pass. The first HUD junction wait timed out; retry retained exact assertions with a bounded wait.
+- Read-only public/source audit at ba0303b matched 21 modules and 20 route shells with DEMO_ONLY health. Current main advanced and overlapping Azure/Cloudflare releases were observed. No production push or player data changes.
+
+## 2026-12-25 — v57 publication checkpoint (release branch, not live)
+- Reconciled v57 with civic build 382f626 and then flight build 246edc4. Full sequential root (437 + 22 mock), release (213), SaaS (5), build, browser audio, both London control/new layouts, 51 nested and 20 Genine tests passed on the latest tested base. Main advanced to 6b6e664 and Azure workflow 51898974401 is pending. Hold main and preserve verified source on an isolated branch. No force push or player-data change.
