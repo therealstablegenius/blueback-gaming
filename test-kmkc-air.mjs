@@ -42,3 +42,25 @@ test('runway endpoints agree with published lengths and map anchor',async()=>{
  assert.equal(KMKC.lat,39.122935);assert.equal(KMKC.lon,-94.5928233);
  for(const r of RUNWAYS){const d=Math.hypot((r.b.lat-r.a.lat)*111025,(r.b.lon-r.a.lon)*86480);assert.ok(Math.abs(d-r.lengthM)<12,r.id+' length '+d);}
 });
+
+
+const {sampleAirportTraffic,SIM_CYCLE_SECONDS}=await import('data:text/javascript;base64,'+(await readFile(new URL('./axiom0-casino/floor/kmkc-air-core.js',import.meta.url))).toString('base64'));
+const runway={a:{x:0,y:2,z:0},b:{x:425,y:5,z:-2037}};
+test('fictional KMKC cycle lands within 18 seconds, rolls out, takes off, and climbs on the runway axis',()=>{
+  const sample=t=>sampleAirportTraffic(runway,t);
+  for(const [t,phase] of [[0,'APPROACH'],[14,'FLARE'],[18,'ROLLOUT'],[38,'STOPPED'],[43,'TAKEOFF_ROLL'],[63,'CLIMB'],[83,'RESET']]){
+    const p=sample(t);assert.equal(p.phase,phase);assert.equal(p.source,'SIM');assert.ok(Math.abs(p.x*(-2037)-p.z*425)<1e-8);assert.ok(p.height>=0);
+  }
+  assert.ok(sample(0).height>sample(14).height);assert.ok(sample(14).height>sample(18).height);
+  assert.equal(sample(18).height,0);assert.equal(sample(38).speed,0);assert.equal(sample(43).height,0);
+  assert.ok(sample(62).speed>sample(44).speed);assert.ok(sample(80).height>sample(65).height);
+  assert.equal(sample(83).visible,false);assert.deepEqual(sample(SIM_CYCLE_SECONDS),sample(0));
+  for(const t of [14,18,38,43,63]){const p=sample(t-1e-5),q=sample(t);assert.ok(Math.hypot(p.x-q.x,p.y-q.y,p.z-q.z)<.002);}
+});
+test('airport controls retain separate SIM and observed modes, with an external FlightAware window',async()=>{
+  const html=await readFile(new URL('./axiom0-casino/floor/kc-3d.html',import.meta.url),'utf8');
+  const js=await readFile(new URL('./axiom0-casino/floor/kc-3d.js',import.meta.url),'utf8');
+  assert.match(html,/id="kmkc-demo-btn" aria-pressed="false"/);assert.match(html,/id="kmkc-flightaware-btn"/);
+  assert.ok(js.includes("window.open('https://www.flightaware.com/live/airport/KMKC','_blank','noopener,noreferrer,width=950,height=760')"));
+  assert.ok(js.includes('else startAirportTraffic();'));assert.ok(js.includes('setAirportTraffic(false);'));assert.ok(js.includes('airportTraffic.update(dt'));
+});

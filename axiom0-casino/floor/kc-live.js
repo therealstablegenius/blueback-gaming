@@ -72,7 +72,7 @@ export class LiveCity {
       const built = buildGeometry(tile, { height: tile.height, triangulate, detail: this.detail, step: this.step, lift: this.lift, omit: this.omit, mapFoliage: this.mapFoliage, ...this.options(tile) });
       tile.colliders = built.colliders; tile.corners = streetCorners(tile.streets);
       e.group = new THREE.Group(); e.group.position.set(tile.origin.x, 0, tile.origin.z);
-      for (const [k, l] of Object.entries(built.layers)) { const m = mesh(l, this.materials[k], this.surfaceUV?.(l, k, tile.origin)); const flat = k === 'road' || k === 'walk' || k === 'line' || k === 'white'; m.receiveShadow = this.shadows; m.castShadow = this.shadows && !flat; if (tile.height && flat) m.renderOrder = 1; e.group.add(m); }
+      for (const [k, l] of Object.entries(built.layers)) { const m = mesh(l, this.materials[k], this.surfaceUV?.(l, k, tile.origin)); const flat = k === 'road' || k === 'walk' || k === 'line' || k === 'white'; m.receiveShadow = this.shadows; m.castShadow = this.shadows && !flat; if (tile.height && flat) m.renderOrder = 1; m.userData.layer = k; e.group.add(m); }
       if (tile.ground) e.group.add(tile.ground);
       this.group.add(e.group); this.onTile?.(tile);
     }

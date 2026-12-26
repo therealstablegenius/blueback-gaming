@@ -7,15 +7,20 @@ A drop is the whole market: a home missing from the newest one is taken down. Us
 """
 import argparse
 import base64
+import concurrent.futures
 import csv
 import datetime
 import hashlib
 import io
+import ipaddress
 import json
 import math
 import re
+import socket
 import sqlite3
 import sys
+import urllib.parse
+import urllib.request
 import zipfile
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
@@ -273,6 +278,25 @@ def _to_int(val: Any) -> Optional[int]:
     return int(f) if f is not None else None
 
 
+# An MLS export uses the RESO standard names. Ours come first when a file has both.
+RESO = {
+    "listing_key": ("ListingKey",), "mls_number": ("ListingId",), "status": ("StandardStatus", "MlsStatus"), "price": ("ListPrice",), "beds": ("BedroomsTotal",),
+    "baths": ("BathroomsTotalDecimal", "BathroomsTotalInteger"), "sqft": ("LivingArea", "BuildingAreaTotal"), "address": ("UnparsedAddress",), "postal_code": ("PostalCode",),
+    "parcel_id": ("ParcelNumber",), "lat": ("Latitude",), "lng": ("Longitude",), "updated_at": ("ModificationTimestamp",), "listing_office": ("ListOfficeName",), "unit": ("UnitNumber",), "zip4": ("PostalCodePlus4",),
+}
+NO = {"n", "no", "false", "0"}
+
+
+def our_names(r: Dict[str, Any]) -> Dict[str, Any]:
+    out = dict(r)
+    for ours, theirs in RESO.items():
+        if not str(r.get(ours) or "").strip():
+            out[ours] = next((r[t] for t in theirs if str(r.get(t) or "").strip()), r.get(ours))
+    if not str(out.get("address") or "").strip():
+        out["address"] = " ".join(str(r.get(k) or "").strip() for k in ("StreetNumber", "StreetDirPrefix", "StreetName", "StreetSuffix", "StreetDirSuffix")).replace("  ", " ").strip()
+    return out
+
+
 def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool = False) -> Tuple[int, int, int]:
     if "listings.csv" not in zf.namelist():
         raise FileNotFoundError("listings.csv is required inside the zip bundle.")
@@ -282,7 +306,7 @@ def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool =
 
     valid_rows: List[Tuple[Any, ...]] = []
     skipped = 0
-    for r in reader:
+    for r in map(our_names, reader):
         listing_key = (r.get("listing_key") or r.get("mls_number") or "").strip()
         lat = _to_float(r.get("lat"))
         lng = _to_float(r.get("lng"))
@@ -290,6 +314,7 @@ def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool =
             "no listing_key or mls_number" if not listing_key
             else "no lat/lng" if lat is None or lng is None
             else "lat/lng is not a place on Earth" if not (-90 <= lat <= 90 and -180 <= lng <= 180) or (lat == 0 and lng == 0)
+            else "the seller said not to show it online" if any(str(r.get(k) or "").strip().lower() in NO for k in ("InternetEntireListingDisplayYN", "InternetAddressDisplayYN"))
             else "a mail drop, not a building" if MAIL_DROP.match(r.get("address") or "") or (r.get("rdi_type") or "").strip().upper() in {"CMRA", "PO BOX"}
             else ""
         )
@@ -559,14 +584,91 @@ def house_colors(img: Any) -> Tuple[Optional[str], Optional[str]]:
     return common((26, 34, 94, 60), False), common((34, 12, 86, 32), True)
 
 
-def load_photos(conn: sqlite3.Connection, zf: zipfile.ZipFile, folder: Path) -> int:
-    """photos/<listing_key>/1.jpg, 2.jpg...: the listing's own pictures, front of the house first. Each is turned upright, shrunk, and
-    saved fresh as WebP, which leaves behind camera data such as GPS and serial numbers."""
-    found: Dict[str, List[str]] = {}
-    for name in zf.namelist():
+class PublicOnly(urllib.request.HTTPRedirectHandler):
+    """Photo links come from a file somebody else wrote, so they may only lead to public https addresses, however they redirect."""
+
+    @staticmethod
+    def check(url: str) -> None:
+        u = urllib.parse.urlsplit(url)
+        if u.scheme != "https" or not u.hostname or u.username or u.port not in (None, 443):
+            raise ValueError("not a plain https link")
+        for info in socket.getaddrinfo(u.hostname, 443, type=socket.SOCK_STREAM):
+            if not ipaddress.ip_address(info[4][0]).is_global:
+                raise ValueError("not a public address")
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        self.check(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def download_photo(url: str) -> bytes:
+    PublicOnly.check(url)
+    with urllib.request.build_opener(PublicOnly).open(urllib.request.Request(url, headers={"User-Agent": "BluebackHomes/1.0"}), timeout=30) as r:
+        data = r.read(40_000_001)
+    if len(data) > 40_000_000:
+        raise ValueError("over 40 MB")
+    return data
+
+
+def photo_links(zf: zipfile.ZipFile) -> Dict[str, List[Tuple[str, str]]]:
+    """The pictures an MLS export attaches to each address: {listing: [(what it shows, link)]}, in the MLS's own order.
+    Read from media.csv (RESO Media: ResourceRecordKey, MediaURL, Order, ShortDescription), or from listings.csv itself: a Media column of
+    JSON, a photos or PhotoURL column with several links, or numbered columns such as photo_1, photo_2."""
+    out: Dict[str, List[Tuple[float, str, str]]] = {}
+    keys: Dict[str, str] = {}
+
+    def add(key: str, order: Any, words: Any, url: Any, kind: Any = "") -> None:
+        url, words = str(url or "").strip(), re.sub(r"[^\w ,&'-]", " ", str(words or ""))[:60]
+        if url.startswith("https://") and not re.search(r"video|document|virtual|pdf", str(kind or ""), re.I):
+            rows = out.setdefault(key, [])
+            n = _to_float(order)
+            rows.append((n if n is not None else len(rows), words, url))
+
+    for r in csv.DictReader(io.StringIO(zf.read("listings.csv").decode("utf-8-sig"), newline="")):
+        o = our_names(r)
+        key = (o.get("listing_key") or o.get("mls_number") or "").strip()
+        if not key:
+            continue
+        keys[key] = key
+        if (o.get("mls_number") or "").strip():
+            keys.setdefault(o["mls_number"].strip(), key)
+        if (r.get("Media") or "").strip().startswith("["):
+            try:
+                for m in json.loads(r["Media"]):
+                    add(key, m.get("Order"), m.get("ShortDescription") or m.get("LongDescription"), m.get("MediaURL"), m.get("MediaCategory"))
+            except (ValueError, AttributeError):
+                print("[info] A Media column could not be read.")
+        for col in ("photos", "photo_urls", "PhotoURL", "PhotoURLs", "MediaURL", "MediaURLs"):
+            for url in re.findall(r"https://[^\s|;\"']+?(?=[\s|;\"']|,\s*https://|,?$)", r.get(col) or ""):
+                add(key, None, "", url)
+        for col, v in r.items():
+            m = re.match(r"^(?:photo|image|picture|media)[ _]?(?:url)?[ _]?(\d+)$", col or "", re.I)
+            if m and v:
+                add(key, m[1], "", v)
+    if "media.csv" in zf.namelist():
+        for r in csv.DictReader(io.StringIO(zf.read("media.csv").decode("utf-8-sig"), newline="")):
+            key = keys.get((r.get("listing_key") or r.get("ResourceRecordKey") or r.get("ResourceRecordID") or r.get("ListingId") or "").strip())
+            if key:
+                add(key, r.get("Order") or r.get("order"), r.get("ShortDescription") or r.get("label"), r.get("MediaURL") or r.get("url"), r.get("MediaCategory"))
+    return {k: list(dict.fromkeys((w, u) for _, w, u in sorted(v, key=lambda x: x[0]))) for k, v in out.items()}
+
+
+def load_photos(conn: sqlite3.Connection, zf: zipfile.ZipFile, folder: Path, allowed: bool = True) -> int:
+    """photos/<listing_key>/1.jpg, 2.jpg...: the listing's own pictures, front of the house first, or the links an MLS export carries for
+    each address. Each is turned upright, shrunk, and saved fresh as WebP, which leaves behind camera data such as GPS and serial numbers."""
+    found: Dict[str, List[Tuple[str, Any]]] = {}
+    natural = lambda s: [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s)]
+    for name in sorted(zf.namelist(), key=natural):
         m = re.match(r"^photos/([^/]+)/([^/]+)\.(jpe?g|png|webp)$", name, re.I)
         if m:
-            found.setdefault(m[1], []).append(name)
+            found.setdefault(m[1], []).append((name, None))
+    for_sale = {k for (k, st) in conn.execute("SELECT listing_key, status FROM listings") if st in FOR_SALE}
+    links = {k: v for k, v in photo_links(zf).items() if k in for_sale and k not in found}
+    if links and not allowed:
+        print(f"[info] Photos for {len(links)} homes were not fetched: manifest.json does not permit photos.")
+        links = {}
+    for key, pics in links.items():
+        found[key] = [(f"{i}-{words}.jpg", url) for i, (words, url) in enumerate(pics[:MAX_PHOTOS + 4], 1)]
     if not found:
         return 0
     try:
@@ -574,22 +676,32 @@ def load_photos(conn: sqlite3.Connection, zf: zipfile.ZipFile, folder: Path) -> 
     except ImportError:
         raise ValueError("The zip has photos. Install Pillow first: pip install pillow")
     folder.mkdir(parents=True, exist_ok=True)
-    natural = lambda s: [int(t) if t.isdigit() else t.lower() for t in re.split(r"(\d+)", s)]
+
+    def fetch(pic: Tuple[str, Any]) -> Any:
+        try:
+            if pic[1]:
+                return download_photo(pic[1])
+            return zf.read(pic[0]) if zf.getinfo(pic[0]).file_size <= 40_000_000 else ValueError("over 40 MB")
+        except Exception as e:
+            return ValueError(f"did not download ({type(e).__name__})")
+
+    pool = concurrent.futures.ThreadPoolExecutor(6)
     known, n = {k for (k,) in conn.execute("SELECT listing_key FROM listings")}, 0
     for key, names in found.items():
         if key not in known:
             print(f"[skip] photos/{key}: no such listing")
             continue
+        got = pool.map(fetch, names) if names[0][1] else map(fetch, names)
         ids: List[str] = []
         rows: List[Tuple[Any, ...]] = []
         look: Tuple[Optional[str], Optional[str]] = (None, None)
-        for name in sorted(names, key=natural):
+        for (name, _), data in zip(names, got):
             if len(ids) == MAX_PHOTOS:
                 break
             try:
-                if zf.getinfo(name).file_size > 40_000_000:
-                    raise ValueError("over 40 MB")
-                with Image.open(io.BytesIO(zf.read(name))) as raw:
+                if isinstance(data, Exception):
+                    raise data
+                with Image.open(io.BytesIO(data)) as raw:
                     if raw.width * raw.height > 80_000_000:
                         raise ValueError("over 80 megapixels")
                     img = ImageOps.exif_transpose(raw).convert("RGB")
@@ -612,6 +724,7 @@ def load_photos(conn: sqlite3.Connection, zf: zipfile.ZipFile, folder: Path) -> 
         conn.executemany("INSERT INTO photos VALUES (?, ?, ?, ?, ?)", rows)
         conn.execute("INSERT OR REPLACE INTO looks VALUES (?, ?, ?)", (key, *look))
         n += len(ids)
+    pool.shutdown()
     return n
 
 
@@ -779,7 +892,7 @@ def main() -> None:
                 n_records = load_records(conn, zf)
                 n_overlays = load_overlays(conn, zf)
                 folder = a.db_path.parent / "photos"
-                n_photos = load_photos(conn, zf, folder)
+                n_photos = load_photos(conn, zf, folder, (manifest.get("display") or {}).get("photos_permitted") is True)
                 places = load_places(zf, a.db_path.parent / "places.json")
 
         features = export_geojson(conn, a.out_geojson)
