@@ -82,3 +82,17 @@ test('backups are copied to storage as the server, and a refusal is reported',as
   allow=false;await assert.rejects(upload(file,'x.sqlite',{base:at+'/backups',imds:at+'/token'}),/403/);
  }finally{cloud.close();}
 });
+test('the Blueback Institute registrar answers under /api/institute and keeps its own database',async()=>{
+ const crypto=await import('node:crypto');const token='t'.repeat(48);
+ const app=createAzureApp({registry:JSON.stringify({[host]:'blueback'}),dataDir,assetsDir:out,instituteEnv:{REGISTRAR_TOKEN_SHA256:crypto.createHash('sha256').update(token).digest('hex')}});
+ await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
+ const req=(url,{method='GET',body,auth}={})=>new Promise((ok,no)=>{const data=body&&JSON.stringify(body);const q=http.request({host:'127.0.0.1',port:app.server.address().port,path:url,method,headers:{Host:host,...(data?{'Content-Type':'application/json'}:{}),...(auth?{Authorization:'Bearer '+auth}:{})}},r=>{let b='';r.on('data',c=>b+=c);r.on('end',()=>ok({status:r.statusCode,json:JSON.parse(b||'null')}));});q.on('error',no);q.end(data);});
+ try{
+  const cat=await req('/api/institute/catalog');assert.equal(cat.status,200);assert.ok(cat.json.courses.length>=26);assert.equal(cat.json.advisor.name,"Ezmerelda");assert.equal(cat.json.paidEnrollmentOpen,false);
+  const a=await req('/api/institute/apply',{method:'POST',body:{name:'Azure Test',email:'azure@example.com',ageBand:'18+',courseId:'CDL-101'}});assert.equal(a.status,201);
+  assert.equal((await req('/api/institute/registrar/applications')).status,401);
+  const list=await req('/api/institute/registrar/applications',{auth:token});assert.equal(list.json.length,1);
+  const admit=await req('/api/institute/registrar/admit',{method:'POST',body:{applicationId:a.json.id},auth:token});assert.equal(admit.status,201);
+  assert.ok(fs.existsSync(path.join(dataDir,'institute.sqlite')));
+ }finally{await app.close();}
+});

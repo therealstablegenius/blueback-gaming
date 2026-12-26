@@ -1,0 +1,54 @@
+name: Domino chain paired evidence
+on:
+  pull_request:
+    paths:
+      - 'public/room.js'
+      - 'public/room.css'
+      - 'deploy/domino-inspect-pair.mjs'
+      - '.github/workflows/graphics-domino-inspect.yml'
+permissions:
+  contents: read
+concurrency:
+  group: domino-inspect-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/domino-chain-inspect-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin scope and baseline
+        run: |
+          git fetch --no-tags --depth=1 origin 199865331888adcf02165445c4141b9f203d32b2
+          mkdir -p /tmp/blueback-before/public
+          for f in room.js room.css; do
+            git show 199865331888adcf02165445c4141b9f203d32b2:public/$f > /tmp/blueback-before/public/$f
+          done
+          test "$(git hash-object /tmp/blueback-before/public/room.js)" = cadcca079c3513ece9cb3ce3647122e7dc790c48
+          test "$(git hash-object /tmp/blueback-before/public/room.css)" = e54933e41f9f2a9c9e486499f0a4f83042d449ef
+          echo "EXCEED_BASE=/tmp/blueback-before" >> "$GITHUB_ENV"
+          lscpu
+          node --check public/room.js
+          node --check deploy/domino-inspect-pair.mjs
+      - run: npm run build:casino
+      - run: npm run test:release
+      - run: npm run test:saas
+      - run: node deploy/domino-inspect-pair.mjs
+      # Match the existing live-games gate because public/room.* is outside its path filter.
+      - run: npm run test:engine
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: domino-inspect-paired
+          path: engine/axiom/visual-output/domino-inspect
+          if-no-files-found: ignore

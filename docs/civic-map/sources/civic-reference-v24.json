@@ -1,0 +1,40 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "references": [
+    {
+      "name": "KC Water wastewater",
+      "group": "City / regional",
+      "publisher": "KC Water, City of Kansas City, Missouri",
+      "url": "https://www.kcwater.us/about-us/wastewater/",
+      "description": "Public overview of sewer collection and treatment services",
+      "response": 200,
+      "coverage": "Kansas City, Missouri, and surrounding communities served by agreement",
+      "termsURL": "https://www.kcwater.us/terms-and-conditions/",
+      "termsResponse": 200,
+      "datasetId": null,
+      "sourceDate": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "sha256AtReview": "7ddb43b9d47abae4e86e1681158b72324ed3a8293e4dff5fe512e00fa962be9d"
+    },
+    {
+      "name": "KC Water stormwater",
+      "group": "City / regional",
+      "publisher": "KC Water, City of Kansas City, Missouri",
+      "url": "https://www.kcwater.us/about-us/stormwater/",
+      "description": "City stormwater management, drainage and floodplain resources",
+      "response": 200,
+      "coverage": "Kansas City, Missouri",
+      "termsURL": "https://www.kcwater.us/terms-and-conditions/",
+      "termsResponse": 200,
+      "datasetId": null,
+      "sourceDate": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "sha256AtReview": "cdb8cde82ac7a3eac6c9c3b147e615ab9211104fbed982b5434b1033e310aaf9"
+    }
+  ],
+  "waypoints": []
+}

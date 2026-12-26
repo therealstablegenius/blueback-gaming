@@ -1,0 +1,63 @@
+{
+  "version": 42,
+  "baselineCommit": "447f03ca73f2db8e7e2ea4a31885b98b370bcb04",
+  "city": "ldn",
+  "londonIdentities": 976,
+  "newlyIdentified": 0,
+  "bundledInThisBatch": 33,
+  "sourceWaysInThisBatch": 56,
+  "heldSourceWays": {
+    "691006183": "manual source review",
+    "1426051756": "manual source review",
+    "3978932": "local HUD or clearance conflict",
+    "3978952": "manual source review",
+    "1157275649": "manual source review",
+    "83096816": "manual source review",
+    "1185517884": "manual source review",
+    "60908712": "manual source review",
+    "4373942": "manual source review",
+    "437877474": "local HUD or clearance conflict"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "unchangedCityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "centerlinePackSha256": "ed04107dd4bb6496693b7aaf7b07bcc3ae2bbad72738e3222668b35f476effea",
+  "layouts": {
+    "desktop": {
+      "centerlineCheckpoints": {
+        "total": 915,
+        "exact": 915,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "movement": {
+        "name": "SAVOY PLACE",
+        "walked": 15.226024331673191,
+        "walkStreet": "SAVOY PLACE",
+        "driven": 6.801765081384324,
+        "driveStreet": "SAVOY PLACE"
+      },
+      "isolatedContinuationFilterPassed": true
+    },
+    "touch": {
+      "centerlineCheckpoints": {
+        "total": 915,
+        "exact": 915,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "movement": {
+        "name": "SAVOY PLACE",
+        "walked": 15.226024331673191,
+        "walkStreet": "SAVOY PLACE",
+        "driven": 6.801765081384324,
+        "driveStreet": "SAVOY PLACE"
+      },
+      "isolatedContinuationFilterPassed": true
+    }
+  }
+}

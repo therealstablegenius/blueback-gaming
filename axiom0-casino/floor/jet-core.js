@@ -15,10 +15,17 @@
  *    correction on lift; the dorsal engine's nose-down pitch coupling on throttle bursts; asymmetric wing drop
  *    in a stall with roll or yaw (an incipient spin — nose down and opposite rudder to recover); 120 Hz physics.
  *
+ *  - Aerospace kernel (opt-in, `new JetCore(type, { kernel: true })`; Blueback Estates flies it): Howard's
+ *    HyperAerospaceCore integrates the translation on its RK4 solver with its own 1/r² gravity and Earth-rate
+ *    Coriolis, the 1976 standard atmosphere gives density, temperature and the speed of sound above and below the
+ *    tropopause, and its transonic curve adds drag rise past Mach 0.75. Built on public aerospace models; a game,
+ *    not flight training.
+ *
  * Frame: Three.js world, Y up. The jet's nose is -Z in body axes; heading 0 = north = -Z world.
  * Units SI. No DOM: the page, the tests and the autopilot all drive the same core.
  */
 import * as THREE from './three.module.js';
+import { HyperAerospaceCore, ISA } from './aerospace-core.js';
 
 export const KT = 1.94384, FT = 3.28084, G = 9.80665;
 /**
@@ -47,8 +54,13 @@ const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = THREE.MathUtils.clamp;
 
 export class JetCore {
-  constructor(type = 'sj50') {
+  constructor(type = 'sj50', { kernel = false } = {}) {
     this.ac = AIRCRAFT[type] || AIRCRAFT.sj50;
+    if (kernel) { // kept off the run record's walk (its scratch arrays would crowd it); its Q32.32 hash goes in instead
+      const aero = new HyperAerospaceCore(1 / 120); aero.mass = this.ac.mass; aero.refArea = this.ac.wingArea; aero.maxThrust = this.ac.maxThrust; aero.cd0 = 0; // the polar below carries the drag
+      Object.defineProperty(this, 'aero', { value: aero, enumerable: false });
+      this.aeroHash = 0; this.rho = ISA.RHO0; this.sos = 340.29; this.tempK = ISA.T0; this.machTrue = 0;
+    }
     this.pos = new THREE.Vector3(); this.vel = new THREE.Vector3();
     this.heading = 0; this.pitch = 0; this.roll = 0;   // radians; heading clockwise from north (-Z)
     this.q = new THREE.Quaternion();
@@ -80,6 +92,13 @@ export class JetCore {
     this.pos.set(x, this.ground(x, z) + this.ac.gearHeight, z); this.vel.set(0, 0, 0); this.heading = heading; this.pitch = 0; this.roll = 0;
     this.rates.set(0, 0, 0); this.onGround = true; this.crashed = false; this.caps = false; this.gear = true; this.touchdown = null; this.n1 = 0.22; this.throttle = 0; this.updateQuat();
   }
+  /** Air at the jet's height above sea level from the kernel's 1976 standard atmosphere: temperature, density, speed of sound. */
+  airData() { const e = this.aero.atmo.sampleAtmosphere(this.pos.y + this.msl0); this.tempK = e[0]; this.rho = e[2]; this.sos = e[3]; return this; }
+  /** Puts the jet's position, velocity and attitude into the kernel's state (x east, y above sea level, z south; quaternion w, x, y, z). */
+  syncAero() {
+    const s = this.aero.state; s[0] = this.pos.x; s[1] = this.pos.y + this.msl0; s[2] = this.pos.z; s[3] = this.vel.x; s[4] = this.vel.y; s[5] = this.vel.z;
+    s[6] = this.q.w; s[7] = this.q.x; s[8] = this.q.y; s[9] = this.q.z; s[10] = s[11] = s[12] = 0; // the stick's rate command turns the jet; the kernel carries the attitude, not its own spin
+  }
   updateQuat() { this._e.set(this.pitch, -this.heading, -this.roll, 'YXZ'); this.q.setFromEuler(this._e); }
   get ias() { return this.air().length(); }          // airspeed (through the air)
   get gs() { return Math.hypot(this.vel.x, this.vel.z); } // ground speed
@@ -104,20 +123,21 @@ export class JetCore {
 
   /** World acceleration at a given velocity (the RK4 stage function). */
   accel(pos, vel, out) {
-    const rho = airDensity(pos.y + this.msl0), m = this.ac.mass, T0 = 288.15 - 0.0065 * clamp(pos.y + this.msl0, 0, 11000);
+    const k = this.aero, rho = k ? this.rho : airDensity(pos.y + this.msl0), m = this.ac.mass, T0 = 288.15 - 0.0065 * clamp(pos.y + this.msl0, 0, 11000);
     const air = this.onGround ? this._va.copy(vel).sub(this.windAt(pos, this.t)).setY(0) : this._va.copy(vel).sub(this.windAt(pos, this.t));
     this._qi.copy(this.q).invert(); const vb = this._vb.copy(air).applyQuaternion(this._qi);
     const V = vb.length(), u = Math.max(0.1, -vb.z), w = vb.y;
     const alpha = V < 1 ? 0 : Math.atan2(-w, u), beta = V < 1 ? 0 : Math.asin(clamp(vb.x / V, -1, 1));
     const stall = !this.onGround && Math.abs(alpha) > this.ac.stallAlpha;
-    const mach = Math.min(0.85, V / Math.sqrt(1.4 * 287.05 * T0)), pg = 1 / Math.sqrt(1 - mach * mach); // Prandtl-Glauert
+    const machT = V / (k ? this.sos : Math.sqrt(1.4 * 287.05 * T0)), mach = Math.min(0.85, machT), pg = 1 / Math.sqrt(1 - mach * mach); // Prandtl-Glauert
     const agl = pos.y - this.ground(pos.x, pos.z) - this.ac.gearHeight, hb = Math.max(0.05, agl / this.ac.span);
     const phi = hb < 1 ? (16 * hb) ** 2 / (1 + (16 * hb) ** 2) : 1;                                      // Wieselsberger ground effect
     const clLin = (0.24 + 4.95 * alpha + this.flaps * this.ac.flapCL * 0.5) * pg, clPost = 0.45 * Math.sin(2 * alpha);
     const blend = THREE.MathUtils.smoothstep(Math.abs(alpha), this.ac.stallAlpha - 0.03, this.ac.stallAlpha + 0.05);
     const cl = this.onGround ? clLin : THREE.MathUtils.lerp(clLin, clPost, blend);
-    const cd = this.ac.cd0 + this.ac.k * cl * cl * phi + this.flaps * this.ac.flapCD * 0.5 + (this.gear ? this.ac.gearCD : 0) + (stall ? 0.4 * Math.sin(alpha) ** 2 : 0);
-    this.mach = mach; this.groundEffect = phi < 0.85;
+    const cd = this.ac.cd0 + this.ac.k * cl * cl * phi + this.flaps * this.ac.flapCD * 0.5 + (this.gear ? this.ac.gearCD : 0) + (stall ? 0.4 * Math.sin(alpha) ** 2 : 0)
+      + (k && machT > 0.75 ? k.atmo.computeDragCoefficient(this.ac.cd0, machT) - k.atmo.computeDragCoefficient(this.ac.cd0, 0.75) : 0); // the kernel's transonic drag rise
+    this.mach = mach; if (k) this.machTrue = machT; this.groundEffect = phi < 0.85;
     const qS = 0.5 * rho * V * V * this.ac.wingArea;
     const L = qS * cl, D = qS * cd, Y = qS * -0.85 * beta, T = this.ac.power ? this.n1 * Math.min(this.ac.maxThrust, 0.8 * this.ac.power / Math.max(V, 5)) * (rho / 1.225) ** 0.8 : this.n1 * this.n1 * this.ac.maxThrust * (rho / 1.225) ** 0.7;
     const fb = this._fb.set(Y, L * Math.cos(alpha) + D * Math.sin(alpha) + T * 0.052, -T + D * Math.cos(alpha) - L * Math.sin(alpha));
@@ -151,6 +171,7 @@ export class JetCore {
       this.groundContact(dt); return;
     }
 
+    if (this.aero) this.airData();
     // rotation: rate command
     const V = this.ias, auth = clamp(V / (this.ac.vr * 0.9), 0.15, 1);
     const want = this._want.set(cmd.pitch * this.ac.pitchRate * auth, cmd.roll * this.ac.rollRate * auth, 0);
@@ -187,9 +208,12 @@ export class JetCore {
     this._v4.copy(this.vel).addScaledVector(a3, dt);
     const a4 = this.accel(this.pos, this._v4, this._a4);
     this._dv.copy(a1).add(this._a2.multiplyScalar(2)).add(this._a3.multiplyScalar(2)).add(a4).multiplyScalar(dt / 6);
-    this._vOld.copy(this.vel);
-    this.vel.add(this._dv);
-    this.pos.addScaledVector(this._vOld.add(this.vel).multiplyScalar(0.5), dt);
+    if (this.aero) this.integrate(dt, this._dv);
+    else {
+      this._vOld.copy(this.vel);
+      this.vel.add(this._dv);
+      this.pos.addScaledVector(this._vOld.add(this.vel).multiplyScalar(0.5), dt);
+    }
     if (this.onGround) this.groundRoll(dt);
     this.groundContact(dt);
     // Edge-case robustness: clamp / recover from non-finite states (NaN, Inf) without allocation
@@ -203,6 +227,19 @@ export class JetCore {
       this.heading = wrapPi(this.heading) || 0;
       if (!Number.isFinite(this.pos.y)) this.pos.y = this.ground(this.pos.x || 0, this.pos.z || 0) + this.ac.gearHeight;
     }
+  }
+
+  /**
+   * The kernel moves the jet: lift, drag, side force and thrust (the RK4-averaged aerodynamic acceleration above, less
+   * standard gravity) go in as a force; the kernel's RK4 adds its own gravity for the height and the Coriolis of the
+   * turning Earth, then the jet takes the kernel's position and velocity. The ground and the tyres still act after it.
+   */
+  integrate(dt, dv) {
+    const c = this.aero, m = this.ac.mass, inv = 1 / dt;
+    this.syncAero();
+    c.force[0] = m * dv.x * inv; c.force[1] = m * (dv.y * inv + G); c.force[2] = m * dv.z * inv;
+    c.torque[0] = c.torque[1] = c.torque[2] = 0; c.dt = dt; c.step();
+    const s = c.state; this.pos.set(s[0], s[1] - this.msl0, s[2]); this.vel.set(s[3], s[4], s[5]); this.aeroHash = c.telemetry[5];
   }
 
   groundRoll(dt) {

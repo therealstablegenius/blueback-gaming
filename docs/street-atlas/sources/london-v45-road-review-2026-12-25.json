@@ -1,0 +1,1767 @@
+{
+  "source_extract": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "source_terms": "https://www.openstreetmap.org/copyright",
+  "reviewed": "2026-12-25",
+  "play_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "ways": [
+    {
+      "street_key": "ldn-eastcheap",
+      "street": "Eastcheap",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4260235,
+      "source_url": "https://www.openstreetmap.org/way/4260235",
+      "source_date": "2025-09-02T18:03:07Z",
+      "source_version": 22,
+      "reference": [
+        -0.0837627,
+        51.510636
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Eastcheap",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1790942",
+        "wikipedia": "en:Eastcheap"
+      },
+      "geometry": [
+        [
+          -0.0853116,
+          51.5107226
+        ],
+        [
+          -0.0851753,
+          51.5107254
+        ],
+        [
+          -0.0849078,
+          51.5107329
+        ],
+        [
+          -0.0848503,
+          51.5107347
+        ],
+        [
+          -0.0846513,
+          51.5107324
+        ],
+        [
+          -0.0844621,
+          51.510715
+        ],
+        [
+          -0.0843638,
+          51.5107017
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-great_george_st",
+      "street": "Great George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4255600,
+      "source_url": "https://www.openstreetmap.org/way/4255600",
+      "source_date": "2026-04-22T20:02:08Z",
+      "source_version": 46,
+      "reference": [
+        -0.128707,
+        51.5011943
+      ],
+      "tags": {
+        "cycleway:right": "separate",
+        "cycleway:right:oneway": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Great George Street",
+        "name:be": "Парламентская пл.",
+        "name:en": "Great George Street",
+        "name:etymology:wikidata": "Q131981",
+        "name:ru": "Парламентская пл.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "parking:both:restriction": "no_stopping",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401372;8401632",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q106432222"
+      },
+      "geometry": [
+        [
+          -0.1277518,
+          51.501134
+        ],
+        [
+          -0.1278705,
+          51.501143
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 554526,
+      "source_url": "https://www.openstreetmap.org/way/554526",
+      "source_date": "2026-09-02T15:04:14Z",
+      "source_version": 43,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "cycleway": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "paving_stones",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q3068338"
+      },
+      "geometry": [
+        [
+          -0.0838564,
+          51.5116853
+        ],
+        [
+          -0.0837741,
+          51.5116705
+        ],
+        [
+          -0.0836666,
+          51.5116525
+        ],
+        [
+          -0.0836201,
+          51.5116447
+        ],
+        [
+          -0.0835627,
+          51.5116384
+        ],
+        [
+          -0.0830001,
+          51.5115763
+        ],
+        [
+          -0.0826785,
+          51.5115706
+        ],
+        [
+          -0.0825064,
+          51.5115725
+        ],
+        [
+          -0.0823156,
+          51.5115852
+        ],
+        [
+          -0.0821093,
+          51.5116116
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-lombard_st",
+      "street": "Lombard Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 560997136,
+      "source_url": "https://www.openstreetmap.org/way/560997136",
+      "source_date": "2026-10-13T08:55:32Z",
+      "source_version": 11,
+      "reference": [
+        -0.0859379,
+        51.5121167
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Lombard Street",
+        "name:etymology:wikidata": "Q1210",
+        "oneway": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "source:name": "local knowledge",
+        "surface": "asphalt",
+        "width": "5.8",
+        "wikidata": "Q1432321",
+        "wikipedia": "en:Lombard Street, London"
+      },
+      "geometry": [
+        [
+          -0.0872556,
+          51.5126829
+        ],
+        [
+          -0.0871054,
+          51.5126282
+        ],
+        [
+          -0.0868042,
+          51.5124941
+        ]
+      ],
+      "width": 5.8,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-lime_st",
+      "street": "Lime Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 155434160,
+      "source_url": "https://www.openstreetmap.org/way/155434160",
+      "source_date": "2026-09-02T10:14:54Z",
+      "source_version": 13,
+      "reference": [
+        -0.0831267,
+        51.5121742
+      ],
+      "tags": {
+        "highway": "unclassified",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Lime Street",
+        "oneway": "no",
+        "postal_code": "EC3",
+        "source": "Bing;photographic_survey",
+        "surface": "paving_stones",
+        "wikidata": "Q4253168",
+        "wikipedia": "en:Lime Street, London"
+      },
+      "geometry": [
+        [
+          -0.0816949,
+          51.5135071
+        ],
+        [
+          -0.0816873,
+          51.513464
+        ],
+        [
+          -0.0816837,
+          51.5134355
+        ],
+        [
+          -0.0816874,
+          51.5134034
+        ],
+        [
+          -0.0816919,
+          51.5133672
+        ],
+        [
+          -0.0817006,
+          51.5133353
+        ],
+        [
+          -0.0817046,
+          51.5133271
+        ],
+        [
+          -0.0817565,
+          51.5132357
+        ],
+        [
+          -0.0817812,
+          51.51319
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-minories",
+      "street": "Minories",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 5030941,
+      "source_url": "https://www.openstreetmap.org/way/5030941",
+      "source_date": "2026-09-02T10:14:54Z",
+      "source_version": 33,
+      "reference": [
+        -0.075489,
+        51.5123265
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Minories",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0756907,
+          51.5131217
+        ],
+        [
+          -0.07568,
+          51.5130876
+        ],
+        [
+          -0.0756509,
+          51.5129801
+        ],
+        [
+          -0.0756265,
+          51.5128707
+        ],
+        [
+          -0.0756046,
+          51.5127771
+        ],
+        [
+          -0.0755849,
+          51.5126879
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-upper_st_martins_ln",
+      "street": "Upper St Martin's Lane",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 288506485,
+      "source_url": "https://www.openstreetmap.org/way/288506485",
+      "source_date": "2026-10-13T08:31:19Z",
+      "source_version": 18,
+      "reference": [
+        -0.1271185,
+        51.512406
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "secondary",
+        "lanes": "3",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Upper St Martin's Lane",
+        "name:etymology:wikidata": "Q1335201",
+        "parking:both": "no",
+        "postal_code": "WC2",
+        "ref": "B404",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.1271113,
+          51.5118671
+        ],
+        [
+          -0.1271164,
+          51.5118523
+        ],
+        [
+          -0.1271167,
+          51.5118252
+        ],
+        [
+          -0.1271131,
+          51.5117919
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-upper_marsh",
+      "street": "Upper Marsh",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1233592469,
+      "source_url": "https://www.openstreetmap.org/way/1233592469",
+      "source_date": "2026-10-09T17:44:20Z",
+      "source_version": 4,
+      "reference": [
+        -0.115842,
+        51.4994462
+      ],
+      "tags": {
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Upper Marsh",
+        "oneway": "no",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.1163215,
+          51.4991415
+        ],
+        [
+          -0.1163157,
+          51.499157
+        ],
+        [
+          -0.1162983,
+          51.499201
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-harper_rd",
+      "street": "Harper Road",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 2700324,
+      "source_url": "https://www.openstreetmap.org/way/2700324",
+      "source_date": "2026-10-08T17:46:22Z",
+      "source_version": 21,
+      "reference": [
+        -0.0962817,
+        51.4987439
+      ],
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Harper Road",
+        "postal_code": "SE1",
+        "rcn": "proposed",
+        "ref": "B240",
+        "ref:GB:usrn": "22501201;22503299",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q114431296"
+      },
+      "geometry": [
+        [
+          -0.0969485,
+          51.499111
+        ],
+        [
+          -0.0968119,
+          51.4990333
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-leadenhall_st",
+      "street": "Leadenhall Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 3959459,
+      "source_url": "https://www.openstreetmap.org/way/3959459",
+      "source_date": "2026-05-11T17:44:55Z",
+      "source_version": 36,
+      "reference": [
+        -0.0789655,
+        51.513296
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "old_ref": "A11",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q866797",
+        "wikipedia": "en:Leadenhall Street"
+      },
+      "geometry": [
+        [
+          -0.0776916,
+          51.5132524
+        ],
+        [
+          -0.0777694,
+          51.51325
+        ],
+        [
+          -0.0778622,
+          51.5132486
+        ],
+        [
+          -0.0779081,
+          51.5132462
+        ],
+        [
+          -0.0779906,
+          51.5132443
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldgate",
+      "street": "Aldgate",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4254069,
+      "source_url": "https://www.openstreetmap.org/way/4254069",
+      "source_date": "2025-10-07T17:25:54Z",
+      "source_version": 17,
+      "reference": [
+        -0.0770852,
+        51.5134173
+      ],
+      "tags": {
+        "cycleway:right": "lane",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Aldgate",
+        "oneway": "no",
+        "postal_code": "EC3",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "surface": "asphalt",
+        "wikidata": "Q63986026"
+      },
+      "geometry": [
+        [
+          -0.0776916,
+          51.5132524
+        ],
+        [
+          -0.0777352,
+          51.5131894
+        ],
+        [
+          -0.0778052,
+          51.5131336
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-poultry",
+      "street": "Poultry",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 3709266,
+      "source_url": "https://www.openstreetmap.org/way/3709266",
+      "source_date": "2025-10-16T23:03:10Z",
+      "source_version": 28,
+      "reference": [
+        -0.0908385,
+        51.5135965
+      ],
+      "tags": {
+        "bus": "yes",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "motor_vehicle:conditional": "private @ (Mo-Fr 07:00-19:00)",
+        "name": "Poultry",
+        "note": "Signed as bicycles, buses and authorised vehicles only Mon-Fri 7am-7pm",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "taxi": "yes",
+        "wikidata": "Q7235592"
+      },
+      "geometry": [
+        [
+          -0.0911542,
+          51.5136522
+        ],
+        [
+          -0.0910481,
+          51.513635
+        ],
+        [
+          -0.0908041,
+          51.5135866
+        ],
+        [
+          -0.0906718,
+          51.5135658
+        ],
+        [
+          -0.0905227,
+          51.5135408
+        ]
+      ],
+      "width": 9.0,
+      "hold": "manual source review"
+    },
+    {
+      "street_key": "ldn-ludgate_hill",
+      "street": "Ludgate Hill",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 2424001,
+      "source_url": "https://www.openstreetmap.org/way/2424001",
+      "source_date": "2026-11-01T20:24:13Z",
+      "source_version": 54,
+      "reference": [
+        -0.1012966,
+        51.5138168
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:right": "lane",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Ludgate Hill",
+        "name:etymology:wikidata": "Q2339242",
+        "postal_code": "EC4",
+        "sidewalk:both": "separate",
+        "source:name": "OS_OpenData_StreetView",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.1007102,
+          51.5137861
+        ],
+        [
+          -0.1010095,
+          51.5137936
+        ],
+        [
+          -0.1011724,
+          51.5138039
+        ],
+        [
+          -0.101438,
+          51.5138282
+        ],
+        [
+          -0.1015252,
+          51.5138388
+        ],
+        [
+          -0.1018788,
+          51.5138932
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-aldgate_high_st",
+      "street": "Aldgate High Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 217408671,
+      "source_url": "https://www.openstreetmap.org/way/217408671",
+      "source_date": "2026-07-23T16:23:55Z",
+      "source_version": 19,
+      "reference": [
+        -0.07577,
+        51.513872
+      ],
+      "tags": {
+        "cycleway:both": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:right:lane": "exclusive",
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:psv": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Aldgate High Street",
+        "operator": "City of London Corporation",
+        "operator:wikidata": "Q1094147",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q63986011"
+      },
+      "geometry": [
+        [
+          -0.0754062,
+          51.5139944
+        ],
+        [
+          -0.075463,
+          51.5139761
+        ],
+        [
+          -0.0755277,
+          51.513954
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-new_change",
+      "street": "New Change",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1065099806,
+      "source_url": "https://www.openstreetmap.org/way/1065099806",
+      "source_date": "2026-08-30T09:16:24Z",
+      "source_version": 9,
+      "reference": [
+        -0.0964742,
+        51.5138833
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "disused:oneway": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "New Change",
+        "oneway": "no",
+        "postal_code": "EC4",
+        "ref:GB:usrn": "8100374",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "paving_stones",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0963416,
+          51.513391
+        ],
+        [
+          -0.0963461,
+          51.5133619
+        ],
+        [
+          -0.0963661,
+          51.5132316
+        ],
+        [
+          -0.0963985,
+          51.5130809
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-st_pauls_churchyard",
+      "street": "St Paul's Churchyard",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 49780450,
+      "source_url": "https://www.openstreetmap.org/way/49780450",
+      "source_date": "2026-11-01T20:16:20Z",
+      "source_version": 31,
+      "reference": [
+        -0.0990547,
+        51.5141352
+      ],
+      "tags": {
+        "cycleway:both": "lane",
+        "cycleway:both:lane": "exclusive",
+        "cycleway:left": "share_busway",
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:bus:forward:conditional": "1 @ (Mo-Su 07:00-19:00)",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St Paul's Churchyard",
+        "name:etymology:wikidata": "Q173882",
+        "not:name": "Cannon Street",
+        "sidewalk:both": "separate",
+        "sidewalk:both:surface": "paving_stones",
+        "surface": "asphalt",
+        "wikidata": "Q64026160"
+      },
+      "geometry": [
+        [
+          -0.0977722,
+          51.5131657
+        ],
+        [
+          -0.0976619,
+          51.51314
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-princes_st",
+      "street": "Princes Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 183555218,
+      "source_url": "https://www.openstreetmap.org/way/183555218",
+      "source_date": "2026-06-11T19:32:02Z",
+      "source_version": 18,
+      "reference": [
+        -0.089503,
+        51.5142215
+      ],
+      "tags": {
+        "bicycle:backward": "designated",
+        "bus:backward": "designated",
+        "highway": "tertiary",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "motor_vehicle:conditional": "no @ (Mo-Fr 07:00-19:00)",
+        "name": "Princes Street",
+        "not:name": "Prince's Street",
+        "sidewalk:both": "separate",
+        "source:name": "local knowledge, street sign, web",
+        "surface": "asphalt",
+        "vehicle:backward": "no"
+      },
+      "geometry": [
+        [
+          -0.0890089,
+          51.5135263
+        ],
+        [
+          -0.0889729,
+          51.5134577
+        ],
+        [
+          -0.0889457,
+          51.5134058
+        ]
+      ],
+      "width": 9.0,
+      "hold": "access, direction, grade or structure needs review"
+    },
+    {
+      "street_key": "ldn-cheapside",
+      "street": "Cheapside",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 112697637,
+      "source_url": "https://www.openstreetmap.org/way/112697637",
+      "source_date": "2025-07-23T12:55:57Z",
+      "source_version": 20,
+      "reference": [
+        -0.0954892,
+        51.5143431
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "geometry": [
+        [
+          -0.0923294,
+          51.513823
+        ],
+        [
+          -0.0921497,
+          51.5138016
+        ],
+        [
+          -0.0921106,
+          51.5137955
+        ],
+        [
+          -0.092088,
+          51.5137922
+        ],
+        [
+          -0.0920253,
+          51.5137836
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-eastcheap",
+      "street": "Eastcheap",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 939580169,
+      "source_url": "https://www.openstreetmap.org/way/939580169",
+      "source_date": "2025-09-02T18:03:06Z",
+      "source_version": 8,
+      "reference": [
+        -0.0837627,
+        51.510636
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Eastcheap",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "smoothness": "excellent",
+        "surface": "asphalt",
+        "wikidata": "Q1790942",
+        "wikipedia": "en:Eastcheap"
+      },
+      "geometry": [
+        [
+          -0.0843115,
+          51.5106944
+        ],
+        [
+          -0.0841647,
+          51.5106754
+        ],
+        [
+          -0.0839158,
+          51.5106484
+        ],
+        [
+          -0.0833519,
+          51.5106078
+        ],
+        [
+          -0.0832127,
+          51.5105935
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-eastcheap",
+      "street": "Eastcheap",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 939580170,
+      "source_url": "https://www.openstreetmap.org/way/939580170",
+      "source_date": "2025-09-02T18:03:11Z",
+      "source_version": 6,
+      "reference": [
+        -0.0837627,
+        51.510636
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Eastcheap",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1790942",
+        "wikipedia": "en:Eastcheap"
+      },
+      "geometry": [
+        [
+          -0.0843638,
+          51.5107017
+        ],
+        [
+          -0.0843115,
+          51.5106944
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-eastcheap",
+      "street": "Eastcheap",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1131266900,
+      "source_url": "https://www.openstreetmap.org/way/1131266900",
+      "source_date": "2026-07-08T17:50:31Z",
+      "source_version": 11,
+      "reference": [
+        -0.0837627,
+        51.510636
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Eastcheap",
+        "parking:both": "lane",
+        "parking:both:orientation": "parallel",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "smoothness": "excellent",
+        "surface": "asphalt",
+        "wikidata": "Q5600093"
+      },
+      "geometry": [
+        [
+          -0.0832127,
+          51.5105935
+        ],
+        [
+          -0.0830821,
+          51.5105779
+        ],
+        [
+          -0.082965,
+          51.5105491
+        ],
+        [
+          -0.0827904,
+          51.5104872
+        ],
+        [
+          -0.0825901,
+          51.5104162
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 615035502,
+      "source_url": "https://www.openstreetmap.org/way/615035502",
+      "source_date": "2026-09-02T15:04:14Z",
+      "source_version": 10,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q3068338",
+        "wikipedia": "en:Fenchurch Street"
+      },
+      "geometry": [
+        [
+          -0.0784579,
+          51.5127877
+        ],
+        [
+          -0.0783421,
+          51.512843
+        ],
+        [
+          -0.0781307,
+          51.5129573
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 686373529,
+      "source_url": "https://www.openstreetmap.org/way/686373529",
+      "source_date": "2025-12-15T20:55:20Z",
+      "source_version": 10,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk": "both",
+        "smoothness": "intermediate",
+        "surface": "asphalt",
+        "wikidata": "Q3068338",
+        "wikipedia": "en:Fenchurch Street"
+      },
+      "geometry": [
+        [
+          -0.0801887,
+          51.5120987
+        ],
+        [
+          -0.0801295,
+          51.5121127
+        ],
+        [
+          -0.0800514,
+          51.5121316
+        ],
+        [
+          -0.0799799,
+          51.5121522
+        ],
+        [
+          -0.0799195,
+          51.51217
+        ],
+        [
+          -0.0796894,
+          51.512242
+        ],
+        [
+          -0.0795488,
+          51.5122904
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 686373530,
+      "source_url": "https://www.openstreetmap.org/way/686373530",
+      "source_date": "2025-01-23T11:48:43Z",
+      "source_version": 6,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk": "both",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q3068338",
+        "wikipedia": "en:Fenchurch Street"
+      },
+      "geometry": [
+        [
+          -0.0803852,
+          51.512052
+        ],
+        [
+          -0.0801887,
+          51.5120987
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1069542819,
+      "source_url": "https://www.openstreetmap.org/way/1069542819",
+      "source_date": "2026-09-02T15:04:14Z",
+      "source_version": 4,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q3068338",
+        "wikipedia": "en:Fenchurch Street"
+      },
+      "geometry": [
+        [
+          -0.0781307,
+          51.5129573
+        ],
+        [
+          -0.0779241,
+          51.5130618
+        ],
+        [
+          -0.077838,
+          51.5131098
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1069542820,
+      "source_url": "https://www.openstreetmap.org/way/1069542820",
+      "source_date": "2026-09-02T15:04:14Z",
+      "source_version": 4,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q3068338",
+        "wikipedia": "en:Fenchurch Street"
+      },
+      "geometry": [
+        [
+          -0.077838,
+          51.5131098
+        ],
+        [
+          -0.0778052,
+          51.5131336
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1458837938,
+      "source_url": "https://www.openstreetmap.org/way/1458837938",
+      "source_date": "2026-09-02T15:04:14Z",
+      "source_version": 2,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk": "both",
+        "smoothness": "intermediate",
+        "surface": "asphalt",
+        "wikidata": "Q3068338",
+        "wikipedia": "en:Fenchurch Street"
+      },
+      "geometry": [
+        [
+          -0.0795488,
+          51.5122904
+        ],
+        [
+          -0.0793661,
+          51.5123701
+        ],
+        [
+          -0.0792279,
+          51.5124327
+        ],
+        [
+          -0.0791423,
+          51.5124678
+        ],
+        [
+          -0.0786779,
+          51.5126757
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1554533513,
+      "source_url": "https://www.openstreetmap.org/way/1554533513",
+      "source_date": "2026-09-02T15:04:14Z",
+      "source_version": 1,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q3068338",
+        "wikipedia": "en:Fenchurch Street"
+      },
+      "geometry": [
+        [
+          -0.0786779,
+          51.5126757
+        ],
+        [
+          -0.0784579,
+          51.5127877
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1554533521,
+      "source_url": "https://www.openstreetmap.org/way/1554533521",
+      "source_date": "2026-12-01T08:15:52Z",
+      "source_version": 3,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "cycleway": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk:left": "yes",
+        "sidewalk:left:surface": "paving_stones",
+        "sidewalk:right": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q3068338"
+      },
+      "geometry": [
+        [
+          -0.0849213,
+          51.5118595
+        ],
+        [
+          -0.0849079,
+          51.511857
+        ],
+        [
+          -0.0848811,
+          51.5118519
+        ],
+        [
+          -0.0838564,
+          51.5116853
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-fenchurch_st",
+      "street": "Fenchurch Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1554689568,
+      "source_url": "https://www.openstreetmap.org/way/1554689568",
+      "source_date": "2026-12-01T08:15:52Z",
+      "source_version": 2,
+      "reference": [
+        -0.081239,
+        51.5118009
+      ],
+      "tags": {
+        "cycleway": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Fenchurch Street",
+        "old_ref": "A1212",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q3068338"
+      },
+      "geometry": [
+        [
+          -0.0851131,
+          51.5119252
+        ],
+        [
+          -0.0849213,
+          51.5118595
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-lombard_st",
+      "street": "Lombard Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 929084062,
+      "source_url": "https://www.openstreetmap.org/way/929084062",
+      "source_date": "2026-10-13T08:55:32Z",
+      "source_version": 7,
+      "reference": [
+        -0.0859379,
+        51.5121167
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "lane",
+        "cycleway:right:lane": "exclusive",
+        "highway": "tertiary",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Lombard Street",
+        "name:etymology:wikidata": "Q1210",
+        "oneway": "no",
+        "sidewalk:both": "separate",
+        "source:name": "local knowledge",
+        "source:width": "ARCore",
+        "surface": "asphalt",
+        "width": "5.8",
+        "wikidata": "Q1432321",
+        "wikipedia": "en:Lombard Street, London"
+      },
+      "geometry": [
+        [
+          -0.0867037,
+          51.5124383
+        ],
+        [
+          -0.0863367,
+          51.5122792
+        ],
+        [
+          -0.0862621,
+          51.512248
+        ]
+      ],
+      "width": 5.8,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-lombard_st",
+      "street": "Lombard Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1554533509,
+      "source_url": "https://www.openstreetmap.org/way/1554533509",
+      "source_date": "2026-10-13T08:55:32Z",
+      "source_version": 2,
+      "reference": [
+        -0.0859379,
+        51.5121167
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Lombard Street",
+        "name:etymology:wikidata": "Q1210",
+        "oneway": "no",
+        "sidewalk:both": "separate",
+        "source:name": "local knowledge",
+        "surface": "asphalt",
+        "width": "5.8",
+        "wikidata": "Q1432321",
+        "wikipedia": "en:Lombard Street, London"
+      },
+      "geometry": [
+        [
+          -0.0868042,
+          51.5124941
+        ],
+        [
+          -0.0867037,
+          51.5124383
+        ]
+      ],
+      "width": 5.8,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-minories",
+      "street": "Minories",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 299659748,
+      "source_url": "https://www.openstreetmap.org/way/299659748",
+      "source_date": "2026-09-02T10:14:54Z",
+      "source_version": 15,
+      "reference": [
+        -0.075489,
+        51.5123265
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lane_markings": "yes",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Minories",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "source:name": "Travelodge address",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0753932,
+          51.5119653
+        ],
+        [
+          -0.0753415,
+          51.5117685
+        ],
+        [
+          -0.0753307,
+          51.5117258
+        ],
+        [
+          -0.0753239,
+          51.5117019
+        ],
+        [
+          -0.0753004,
+          51.5116147
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-minories",
+      "street": "Minories",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 326268780,
+      "source_url": "https://www.openstreetmap.org/way/326268780",
+      "source_date": "2026-09-02T10:14:54Z",
+      "source_version": 9,
+      "reference": [
+        -0.075489,
+        51.5123265
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lane_markings": "yes",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Minories",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "source:name": "Travelodge address",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0755849,
+          51.5126879
+        ],
+        [
+          -0.0755516,
+          51.5125853
+        ],
+        [
+          -0.0754177,
+          51.5120606
+        ],
+        [
+          -0.0753932,
+          51.5119653
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-minories",
+      "street": "Minories",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 478293162,
+      "source_url": "https://www.openstreetmap.org/way/478293162",
+      "source_date": "2026-09-02T10:14:54Z",
+      "source_version": 12,
+      "reference": [
+        -0.075489,
+        51.5123265
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Minories",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0759687,
+          51.5136665
+        ],
+        [
+          -0.0759401,
+          51.5136337
+        ],
+        [
+          -0.0758398,
+          51.513484
+        ],
+        [
+          -0.075811,
+          51.5134213
+        ],
+        [
+          -0.0757346,
+          51.5132388
+        ],
+        [
+          -0.0757005,
+          51.5131524
+        ],
+        [
+          -0.0756907,
+          51.5131217
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-minories",
+      "street": "Minories",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 628621598,
+      "source_url": "https://www.openstreetmap.org/way/628621598",
+      "source_date": "2026-09-02T10:14:54Z",
+      "source_version": 6,
+      "reference": [
+        -0.075489,
+        51.5123265
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Minories",
+        "postal_code": "EC3",
+        "sidewalk:both": "separate",
+        "source:name": "Travelodge address",
+        "surface": "asphalt"
+      },
+      "geometry": [
+        [
+          -0.0753004,
+          51.5116147
+        ],
+        [
+          -0.0752916,
+          51.5115849
+        ],
+        [
+          -0.0752677,
+          51.5115041
+        ],
+        [
+          -0.0752628,
+          51.5114883
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    }
+  ]
+}

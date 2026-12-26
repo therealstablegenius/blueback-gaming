@@ -1,0 +1,192 @@
+{
+  "version": 38,
+  "date": "2026-12-25",
+  "references": [
+    {
+      "group": "City / regional",
+      "name": "MARC regional climate action plan",
+      "description": "Voluntary ten-county regional resilience plan and publisher documents; no official endorsement or live hazard status",
+      "url": "https://marc.org/environment/environment-plans/climate-action-plan",
+      "finalURL": "https://marc.org/environment/environment-plans/climate-action-plan",
+      "publisher": "Mid-America Regional Council",
+      "coverage": "Ten-county Kansas City metropolitan region",
+      "response": 200,
+      "sha256AtReview": "55a125d9a3b08172e575bc5a8500225ce6c3c482650889630dbc932913cf1425",
+      "termsURL": "https://www.marc.org/privacy-policy-and-terms-use",
+      "termsResponse": 200,
+      "termsSHA256": "e599c91e7c5a66a77c045abf75c318f480580b86943ff9166d6994192aea4f42",
+      "termsScope": "Outbound link only; no copied publisher records or map imagery. Dataset-specific rights and scope apply to any later acquisition.",
+      "datasetId": "Kansas City Regional Climate Action Plan (CAP)",
+      "sourceDate": "2022 executive summary; publisher checked 2026-12-25",
+      "crs": "Not applicable to static link; use source metadata for actual coordinate datasets.",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "title": "Climate Action Plan | MARC"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri school directory and map",
+      "description": "Official public school district and building directory; reference maps, verify district boundaries with local authorities",
+      "url": "https://dese.mo.gov/data-system-management/directory",
+      "finalURL": "https://dese.mo.gov/data-system-management/directory",
+      "publisher": "Missouri Department of Elementary and Secondary Education",
+      "coverage": "Missouri statewide",
+      "response": 200,
+      "sha256AtReview": "38e95a32eaed0cfe9fae58ad1e1006cdfd91b11b4cdfb2359058b2be17a421ea",
+      "termsURL": "https://dese.mo.gov/online-privacysecurity-policy",
+      "termsResponse": 200,
+      "termsSHA256": "535b6fd39081d6ccce8d547d27811c5ca841e3a5ec3ad1568704c7df77d6f6d1",
+      "termsScope": "Outbound link only; no copied publisher records or map imagery. Dataset-specific rights and scope apply to any later acquisition.",
+      "datasetId": "Missouri Comprehensive Data System School Directory",
+      "sourceDate": "Publisher states refreshed weekly; checked 2026-12-25",
+      "crs": "Not applicable to static link; use source metadata for actual coordinate datasets.",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "title": "School Directory | Missouri Department of Elementary and Secondary Education"
+    },
+    {
+      "group": "Missouri",
+      "name": "Missouri school district reference maps",
+      "description": "Official school district area and legislative-district references; not legal boundaries or eligibility determinations",
+      "url": "https://dese.mo.gov/financial-admin-services/school-governance/maps",
+      "finalURL": "https://dese.mo.gov/financial-admin-services/school-governance/maps",
+      "publisher": "Missouri Department of Elementary and Secondary Education",
+      "coverage": "Missouri statewide",
+      "response": 200,
+      "sha256AtReview": "4274ed71d23f0cd2add40cc17cfe3f960c7a86fe810d7652ca074f76b9c312c6",
+      "termsURL": "https://dese.mo.gov/online-privacysecurity-policy",
+      "termsResponse": 200,
+      "termsSHA256": "535b6fd39081d6ccce8d547d27811c5ca841e3a5ec3ad1568704c7df77d6f6d1",
+      "termsScope": "Outbound link only; no copied publisher records or map imagery. Dataset-specific rights and scope apply to any later acquisition.",
+      "datasetId": "School Governance Maps; district area and legislative district references",
+      "sourceDate": "Publisher checked 2026-12-25; individual report vintages vary",
+      "crs": "Not applicable to static link; use source metadata for actual coordinate datasets.",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "title": "Maps | Missouri Department of Elementary and Secondary Education"
+    },
+    {
+      "group": "Federal",
+      "name": "Census 2026 Gazetteer geography files",
+      "description": "Public geographic codes, area measurements and representative coordinates; not entrances, service locations or legal boundaries",
+      "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2026.html",
+      "finalURL": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2026.html",
+      "publisher": "U.S. Census Bureau",
+      "coverage": "United States, DC and Puerto Rico for applicable geography types",
+      "response": 200,
+      "sha256AtReview": "dac4a2156d0b2a2721a7ebf3b3f74048ccf1972eb216feebdc44701bd598af1d",
+      "termsURL": "https://www.census.gov/about/policies/citation.html",
+      "termsResponse": 200,
+      "termsSHA256": "c59e69a60ea26f7e6e389a210b21eb7a4a2b9d890597f98c0d89a6527233990e",
+      "termsScope": "Outbound link only; no copied publisher records or map imagery. Dataset-specific rights and scope apply to any later acquisition.",
+      "datasetId": "2026 U.S. Gazetteer Files",
+      "sourceDate": "Publisher page revised 2026-09-04; individual geographic vintages vary",
+      "crs": "Not applicable to static link; use source metadata for actual coordinate datasets.",
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0,
+      "title": "Gazetteer Files"
+    }
+  ],
+  "candidateTotals": {
+    "staticLinks": 222,
+    "tourStops": 44
+  },
+  "nationalCoverage": {
+    "newRuntimeMaps": 0,
+    "importedRecords": 0,
+    "referenceCache": "civic-gazetteer-v1-manifest.json",
+    "manifestSha256": "d04794a4676217591834c4b24af2b0b1d511f35dc69f72076e1a3c60791f5e7d",
+    "sourceCachedGeographyRecords": 212110,
+    "sourceCachedSchoolDistrictRecords": 13351,
+    "referenceArchiveSha256": "3b2b812a73abea6a662e9617ecb7a56a443332753f779d86c652909a5bf7a576",
+    "libraryFileId": "libfile_fde3_f-4ad081ee9370819188180f938a038541_5b02d22908b48191bfdd13f99fffdb44",
+    "geometryReadyPolygonsAdded": 0,
+    "newMapStops": 0,
+    "newPlayableStreetIdentities": 0
+  },
+  "additionalCensusPolicy": {
+    "requested": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+    "status": 200,
+    "finalURL": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+    "contentType": "text/html; charset=UTF-8",
+    "sha256": "b685a3216f894865404eb65587641315a572b9ca5ee52d0ef6b459b5ddda6ea7",
+    "bytes": 333973,
+    "title": "Open Data"
+  },
+  "liveSourceCheck": {
+    "baseCommit": "7ce50ae092b88a96b15d7d1fe688b1d65897f528",
+    "publicBuild": "7ce50ae092b88a96b15d7d1fe688b1d65897f528",
+    "kc3dHTTP": 200,
+    "civicSourceMatches": true,
+    "thirdTourSourceMatches": true,
+    "civicSha256": "cdb5a6187afc3a182633087a8d9cfc6218f3b519808d3d8cc227ab0a25a4ace6",
+    "tourSha256": "3c9f36cc016850b0669fb8aaa7eda2899f29e9727b58e34ad3a7c499744f34f9",
+    "note": "An initial incorrectly named test URL returned 404; exact current kc-third-tour.js returned 200 and matched source. Not a production asset defect."
+  },
+  "priorCandidateURLRechecks": [
+    {
+      "url": "https://health.mo.gov/about-dhss/notice-privacy-practices",
+      "result": "200 https://health.mo.gov/about-dhss/notice-privacy-practices",
+      "ok": true
+    },
+    {
+      "url": "https://health.mo.gov/data-dashboards-tools/data-micas",
+      "result": "200 https://health.mo.gov/data-dashboards-tools/data-micas",
+      "ok": true
+    },
+    {
+      "url": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system",
+      "result": "200 https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system",
+      "ok": true
+    },
+    {
+      "url": "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system/environmental-tracking",
+      "result": "200 https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system/environmental-tracking",
+      "ok": true
+    },
+    {
+      "url": "https://marc.org/data-maps/data-services-and-resources",
+      "result": "200 https://marc.org/data-maps/data-services-and-resources",
+      "ok": true
+    },
+    {
+      "url": "https://marc.org/data-maps/download-data-and-maps",
+      "result": "200 https://marc.org/data-maps/download-data-and-maps",
+      "ok": true
+    },
+    {
+      "url": "https://marc.org/privacy-policy-and-terms-use",
+      "result": "200 https://marc.org/privacy-policy-and-terms-use",
+      "ok": true
+    },
+    {
+      "url": "https://www.cdc.gov/other/agencymaterials.html",
+      "result": "200 https://www.cdc.gov/other/agencymaterials.html",
+      "ok": true
+    },
+    {
+      "url": "https://www.cdc.gov/places/",
+      "result": "200 https://www.cdc.gov/places/",
+      "ok": true
+    },
+    {
+      "url": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+      "result": "200 https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+      "ok": true
+    },
+    {
+      "url": "https://www.census.gov/programs-surveys/community-resilience-estimates/data/cre-response.html",
+      "result": "200 https://www.census.gov/programs-surveys/community-resilience-estimates/data/cre-response.html",
+      "ok": true
+    },
+    {
+      "url": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "result": "200 https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "ok": true
+    }
+  ]
+}

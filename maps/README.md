@@ -1,6 +1,6 @@
 # Real streets, everywhere
 
-104 of 108 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. When its list runs out it adds the biggest city of whichever country has the fewest places, from [GeoNames](https://www.geonames.org/) (CC BY 4.0). To add a place yourself, add a line to `places.json`.
+121 of 125 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. When its list runs out it adds the biggest city of whichever country has the fewest places, from [GeoNames](https://www.geonames.org/) (CC BY 4.0). To add a place yourself, add a line to `places.json`.
 
 Street data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright). The files in `streets/` are a selection of it and are under the same license. Any game that uses one must show that credit where players can see it.
 
@@ -9,23 +9,31 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Plateau (`af-abidjan`) | Abidjan, Ivory Coast | 75 | 2026-12-23 |
 | Jamestown (`af-accra`) | Accra, Ghana | 74 | 2026-12-23 |
 | Kabul (`af-g1138958`) | Afghanistan | 61 | 2026-12-23 |
+| Algiers (`dz-g2507480`) | Algeria | 135 | 2026-12-24 |
+| Luanda (`ao-g2240449`) | Angola | 66 | 2026-12-24 |
 | Plaka (`eu-athens`) | Athens, Greece | 384 | 2026-12-23 |
 | Sweet Auburn (`na-atlanta`) | Atlanta, Georgia, USA | 105 | 2026-12-23 |
 | Central Auckland (`oc-auckland`) | Auckland, New Zealand | 151 | 2026-12-23 |
+| Baku (`az-g587084`) | Azerbaijan | 20 | 2026-12-25 |
 | Old Town (`as-bangkok`) | Bangkok, Thailand | 142 | 2026-12-23 |
 | Dhaka (`bd-g1185241`) | Bangladesh | 123 | 2026-12-23 |
 | Mitte (`eu-berlin`) | Berlin, Germany | 147 | 2026-12-23 |
 | La Candelaria (`sa-bogota`) | Bogota, Colombia | 126 | 2026-12-23 |
+| La Paz (`bo-g3911925`) | Bolivia | 212 | 2026-12-25 |
 | Jewish Quarter (`eu-budapest`) | Budapest, Hungary | 182 | 2026-12-23 |
 | San Telmo (`sa-buenos-aires`) | Buenos Aires, Argentina | 69 | 2026-12-23 |
+| Ouagadougou (`bf-g2357048`) | Burkina Faso | 59 | 2026-12-24 |
 | Downtown Cairo (`af-cairo`) | Cairo, Egypt | 476 | 2026-12-23 |
 | City Bowl (`af-cape-town`) | Cape Town, South Africa | 155 | 2026-12-23 |
 | Walled City (`sa-cartagena`) | Cartagena, Colombia | 136 | 2026-12-23 |
 | The Loop (`na-chicago`) | Chicago, Illinois, USA | 87 | 2026-12-23 |
 | Shanghai (`cn-g1796236`) | China | 47 | 2026-12-23 |
 | Fort and Pettah (`as-colombo`) | Colombo, Sri Lanka | 91 | 2026-12-23 |
+| Brazzaville (`cg-g2260535`) | Congo - Brazzaville | 50 | 2026-12-25 |
 | Plateau (`af-dakar`) | Dakar, Senegal | 117 | 2026-12-23 |
 | Downtown Detroit (`na-detroit`) | Detroit, Michigan, USA | 93 | 2026-12-23 |
+| Santo Domingo (`do-g3492908`) | Dominican Republic | 140 | 2026-12-25 |
+| Deira and the souks (`as-dubai-deira`) | Dubai, United Arab Emirates | 115 | 2026-12-24 |
 | Temple Bar (`eu-dublin`) | Dublin, Ireland | 348 | 2026-12-23 |
 | East St. Louis (`stl-east-st-louis`) | East St. Louis, Illinois, USA | 57 | 2026-12-23 |
 | Old Town (`eu-edinburgh`) | Edinburgh, United Kingdom | 235 | 2026-12-23 |
@@ -67,6 +75,7 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Spanish Quarter (`eu-naples`) | Naples, Italy | 280 | 2026-12-23 |
 | French Quarter (`na-new-orleans`) | New Orleans, Louisiana, USA | 75 | 2026-12-23 |
 | Harlem (`na-harlem`) | New York City, New York, USA | 69 | 2026-12-23 |
+| Pyongyang (`kp-g1871859`) | North Korea | 13 | 2026-12-24 |
 | Nuuk (`na-nuuk`) | Nuuk, Greenland | 70 | 2026-12-23 |
 | Montmartre (`eu-paris`) | Paris, France | 299 | 2026-12-23 |
 | Town (`oc-port-moresby`) | Port Moresby, Papua New Guinea | 36 | 2026-12-23 |
@@ -82,6 +91,8 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Jeddah (`sa-g105343`) | Saudi Arabia | 27 | 2026-12-23 |
 | Jongno (`as-seoul`) | Seoul, South Korea | 149 | 2026-12-23 |
 | Chinatown (`as-singapore`) | Singapore | 149 | 2026-12-23 |
+| Mogadishu (`so-g53654`) | Somalia | 75 | 2026-12-24 |
+| Madrid (`es-g3117735`) | Spain | 463 | 2026-12-24 |
 | Baden (`stl-baden`) | St. Louis, Missouri, USA | 55 | 2026-12-23 |
 | Bevo (`stl-bevo`) | St. Louis, Missouri, USA | 68 | 2026-12-23 |
 | Carondelet (`stl-carondelet`) | St. Louis, Missouri, USA | 53 | 2026-12-23 |
@@ -102,11 +113,17 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Gamla Stan (`eu-stockholm`) | Stockholm, Sweden | 252 | 2026-12-23 |
 | Central Suva (`oc-suva`) | Suva, Fiji | 69 | 2026-12-23 |
 | The Rocks (`oc-sydney`) | Sydney, Australia | 100 | 2026-12-23 |
+| Aleppo (`sy-g170063`) | Syria | 92 | 2026-12-25 |
 | Wanhua (`as-taipei`) | Taipei, Taiwan | 165 | 2026-12-23 |
 | Dar es Salaam (`tz-g160263`) | Tanzania | 87 | 2026-12-23 |
+| Lomé (`tg-g2365267`) | Togo | 87 | 2026-12-25 |
 | Shinjuku (`as-tokyo`) | Tokyo, Japan | 85 | 2026-12-23 |
 | Downtown Toronto (`na-toronto`) | Toronto, Canada | 97 | 2026-12-23 |
 | Medina (`af-tunis`) | Tunis, Tunisia | 372 | 2026-12-23 |
+| Kyiv (`ua-g703448`) | Ukraine | 67 | 2026-12-24 |
 | Dubai (`ae-g292223`) | United Arab Emirates | 4 | 2026-12-23 |
 | University City (`stl-university-city`) | University City, Missouri, USA | 76 | 2026-12-23 |
+| Tashkent (`uz-g1512569`) | Uzbekistan | 82 | 2026-12-25 |
+| Caracas (`ve-g3646738`) | Venezuela | 109 | 2026-12-24 |
 | Srodmiescie (`eu-warsaw`) | Warsaw, Poland | 110 | 2026-12-23 |
+| Lusaka (`zm-g909137`) | Zambia | 57 | 2026-12-25 |

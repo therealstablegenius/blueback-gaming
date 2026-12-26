@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Things We Keep | Blueback Gaming</title>
+<meta name="description" content="The Things We Keep — 13 Tales of Disaster, Death, and Unnatural Appetites. Chestnut Morris cleans up after the dead on the East Side of Kansas City. Walk every house, find the truth, face the thing. Some things should never have been brought home.">
+<meta name="theme-color" content="#07060a">
+<link rel="stylesheet" href="./the-things-we-keep.css">
+</head>
+<body>
+<main id="game">
+  <div id="stage"><canvas id="view" aria-label="Chestnut working through the house"></canvas></div>
+  <p id="nogl" hidden>This device can't draw the 3D house. The tales, the choices and the voice still work.</p>
+  <p id="line" aria-live="polite"></p>
+  <p id="roomcard" aria-hidden="true"></p>
+
+  <section id="home" class="panel" aria-labelledby="t-title">
+    <p class="kick">BLUEBACK GAMING · BLUEBACK MEDIA</p>
+    <h1 id="t-title">THE THINGS WE KEEP</h1>
+    <p class="tag">13 Tales of Disaster, Death, and Unnatural Appetites</p>
+    <p class="lede">East Side, Kansas City. When the fire is out, when the family is gone, when the landlord gives up — they call <strong>Chestnut Morris</strong>. Janitor. Disaster-cleanup specialist. Working-class philosopher.</p>
+    <p>Walk every house room by room. Find the three truths. Clean it to 100%. Then face <em>the thing</em> at its heart and decide: <strong>KEEP IT</strong>, <strong>LEAVE IT</strong>, or <strong>DESTROY IT</strong>. What you keep goes home with you — and in Tale 13 everything you brought home comes due.</p>
+    <p id="stats"></p>
+    <p class="bagline">Chestnut's bag: <span id="bag"></span></p>
+    <div class="row"><button id="go" class="btn main" type="button">Go in</button><button id="shop-open" class="btn" type="button">Supply shop</button></div>
+    <details><summary>The thirteen houses</summary><ol id="houses"></ol></details>
+    <details><summary>How to play</summary>
+      <p><b>Walk</b> ◀ ▶ or A/D · <b>Jump</b> Space/W · <b>Work</b> hold F — scrub, document, take · <b>Hold steady</b> hold Shift/H — stand still and breathe.</p>
+      <p>The thing in the house is watching. Running and noise raise its <b>Attention</b>. When it strikes, <b>hold steady</b> and it misses. What you see costs <b>Nerve</b>; at zero, Chestnut runs. The flashlight drains — dark work is half-speed work. 1 battery · 2 coffee · 3 sedative.</p>
+    </details>
+    <div class="row small"><button id="mute" class="btn" type="button">Sound and voice: on</button><button id="reset" class="btn" type="button">Start over</button><a class="btn" href="/">Lobby</a></div>
+    <p class="fine">A game. No real money, no gambling — cleanup fees are in-game only. Progress saves on this device. Story by Howard Rice.</p>
+  </section>
+
+  <section id="warn" class="panel" role="alertdialog" aria-labelledby="w-title" hidden>
+    <p class="kick warnkick">⚠ WARNING — BEFORE YOU GO IN</p>
+    <h2 id="w-title">This game is seriously disturbing.</h2>
+    <p><strong>People. Animals. Gore.</strong> The dead in these houses are shown as the thing in the house left them — <strong>mauled and eaten</strong>, faces half eaten, bodies fed on completely, in some houses digested. The damage is specific to each creature and it is <strong>not looked away from</strong>.</p>
+    <p>In some houses the killing <strong>replays in real time</strong> inside Chestnut's head — striking, feeding, bone-crunching sound, blood as it was. The things in the rooms are aware. They watch back.</p>
+    <p>Sound is part of it: crunches, impacts, a room that breathes. There is no comedy in here and nothing jumps out for fun. Death in these rooms has weight.</p>
+    <p class="fine">Fiction. The people are invented; the streets are real Kansas City and St. Louis. If you go in, you go in knowing.</p>
+    <div class="row"><button id="enter" class="btn main" type="button">I understand — let me in</button><button id="notnow" class="btn" type="button">Not tonight</button></div>
+  </section>
+
+  <section id="card" class="panel" aria-live="polite" hidden>
+    <p id="c-top" class="kick"></p>
+    <h2 id="c-head"></h2>
+    <div id="c-body"></div>
+    <p id="c-line" class="chest"></p>
+    <p id="c-hint" class="fine"></p>
+    <div id="c-row" class="row stack"></div>
+  </section>
+
+  <section id="hud" hidden aria-label="Status">
+    <div class="meters">
+      <label>Nerve<b><i id="m-nerve"></i></b><span id="n-nerve"></span></label>
+      <label class="att">Attention<b><i id="m-attention"></i></b><span id="n-attention"></span></label>
+      <label>Light<b><i id="m-light"></i></b><span id="n-light"></span></label>
+      <label>Clean<b><i id="m-clean"></i></b><span id="n-clean"></span></label>
+    </div>
+    <p id="room"></p><p id="count"></p><p id="act"></p>
+    <div id="items"></div>
+    <button id="pause" type="button" aria-label="Pause">II</button>
+  </section>
+
+  <div id="pad" hidden>
+    <div class="side"><button data-k="l" type="button" aria-label="Walk left">◀</button><button data-k="r" type="button" aria-label="Walk right">▶</button></div>
+    <div class="side"><button data-k="h" type="button">HOLD</button><button data-k="f" type="button">WORK</button><button data-k="j" type="button">JUMP</button></div>
+  </div>
+</main>
+<script type="module" src="./keep-game.js"></script>
+</body>
+</html>

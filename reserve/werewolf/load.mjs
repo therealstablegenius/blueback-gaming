@@ -12,7 +12,9 @@ function put(f) {
 }
 export const floor = (f, q = '') => { put(f); return import(pathToFileURL(join(dir, f.replace(/\.js$/, '.mjs'))).href + q); };
 /** The city the page would get at this address. */
-export async function cityAt(search) { const was = globalThis.location; globalThis.location = {search}; try { return (await floor('truth-ave-city.js', '?at=' + encodeURIComponent(search))).CITY; } finally { if (was === undefined) delete globalThis.location; else globalThis.location = was; } }
+let turn = Promise.resolve(); // one at a time: they share one globalThis.location
+export const cityAt = (search) => (turn = turn.catch(() => {}).then(() => cityNow(search)));
+async function cityNow(search) { const was = globalThis.location; globalThis.location = {search}; try { return (await floor('truth-ave-city.js', '?at=' + encodeURIComponent(search))).CITY; } finally { if (was === undefined) delete globalThis.location; else globalThis.location = was; } }
 /** What each night says: { 'ldn-2': { file name: { text, voice, speed, fire } } }. */
 export async function lines() {
   const {name, aloud, castOf} = await import('../../deploy/narrate-lines.mjs'), out = {}; for (const [k, m] of Object.entries(MODS)) { const [c, n] = k.split('-'), made = await cityAt(`?city=${c}&night=${n}`); out[k] = Object.fromEntries(m.lines(made.story.scripts).map((t) => [name(t), {text: aloud(t), ...castOf('HOWARD'), kbps: 40}])); } return out;

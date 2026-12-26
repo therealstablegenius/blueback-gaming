@@ -1,0 +1,678 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "4a0881a74a68d781d468329e17313d99bd1f3bf1",
+  "references": [
+    {
+      "name": "Ashland Square Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public Third District park and recreation information",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/ashland-square/",
+      "requestedURL": "https://kcparks.org/places/ashland-square/",
+      "response": "200\thttps://kcparks.org/places/ashland-square/",
+      "title": "Ashland Square Park - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Nelson C. Crews Square",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public Third District park and recreation information",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/crews-nelson-c-square/",
+      "requestedURL": "https://kcparks.org/places/crews-nelson-c-square/",
+      "response": "200\thttps://kcparks.org/places/crews-nelson-c-square/",
+      "title": "Nelson C. Crews Square - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Van Brunt Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/van-brunt-park/",
+      "requestedURL": "https://kcparks.org/places/van-brunt-park/",
+      "response": "200\thttps://kcparks.org/places/van-brunt-park/",
+      "title": "Van Brunt Park - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Kansas City Housing Authority",
+      "group": "City / regional",
+      "publisher": "Housing Authority of Kansas City, Missouri",
+      "description": "Public housing information and application guidance; confirm availability and eligibility",
+      "coverage": "Kansas City, MO",
+      "url": "https://www.hakc.org/portfolio/how-to-apply-for-public-housing/",
+      "requestedURL": "https://www.hakc.org/how-to-apply-for-public-housing",
+      "response": "200\thttps://www.hakc.org/portfolio/how-to-apply-for-public-housing/",
+      "title": "How to Apply for Public Housing \u2013 Housing Authority of Kansas City",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri SNAP",
+      "group": "Missouri",
+      "publisher": "Missouri Department of Social Services",
+      "description": "Official food assistance program information; confirm eligibility",
+      "coverage": "Missouri",
+      "url": "https://dss.mo.gov/food-assistance/apply-for-snap",
+      "requestedURL": "https://dss.mo.gov/food-assistance/apply-for-snap",
+      "response": "200\thttps://dss.mo.gov/food-assistance/apply-for-snap",
+      "title": "Apply for SNAP | Missouri Department of Social Services",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri child care assistance",
+      "group": "Missouri",
+      "publisher": "Missouri Department of Elementary and Secondary Education",
+      "description": "Public child care assistance information; confirm eligibility",
+      "coverage": "Missouri",
+      "url": "https://dese.mo.gov/childhood/child-care-subsidy",
+      "requestedURL": "https://dese.mo.gov/childhood/child-care-subsidy",
+      "response": "200\thttps://dese.mo.gov/childhood/child-care-subsidy",
+      "title": "Child Care Subsidy | Missouri Department of Elementary and Secondary Education",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "AirNow air quality",
+      "group": "Federal",
+      "publisher": "US Environmental Protection Agency",
+      "description": "Official public air quality map and forecasts; not a game sensor",
+      "coverage": "United States",
+      "url": "https://www.airnow.gov/",
+      "requestedURL": "https://www.airnow.gov/",
+      "response": "200\thttps://www.airnow.gov/",
+      "title": "AirNow.gov",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "USGS EarthExplorer",
+      "group": "Federal",
+      "publisher": "US Geological Survey",
+      "description": "Public geospatial imagery catalog; imagery terms vary by dataset",
+      "coverage": "United States",
+      "url": "https://earthexplorer.usgs.gov/",
+      "requestedURL": "https://earthexplorer.usgs.gov/",
+      "response": "200\thttps://earthexplorer.usgs.gov/",
+      "title": "EarthExplorer",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "ashland-square-park",
+      "source": "https://kcparks.org/places/ashland-square/",
+      "address": "2200 Elmwood Ave, Kansas City, MO 64127",
+      "gameReference": {
+        "lat": 39.085337554247,
+        "lon": -94.529552160309
+      },
+      "tigerLineId": "656480256",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": "4",
+      "sourceTerms": "US Census Bureau public address-range reference; approximate map stop, not surveyed entrance or validated road route.",
+      "sourceTermsURL": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "432",
+        "parkName": "Ashland Square Park",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D432",
+        "termsURL": "https://data.kcmo.org/terms",
+        "polygonOffsetMeters": 3.256638,
+        "note": "Historical city geometry consulted only; current district separately tested. Public address-range reference, not surveyed entrance."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/50/66",
+      "tileRoads": {
+        "v": 1,
+        "c": 50,
+        "r": 66,
+        "s": [
+          [
+            "Jackson Ave",
+            3,
+            [
+              487,
+              4000,
+              442,
+              3317,
+              386,
+              2434,
+              328,
+              1529,
+              274,
+              0
+            ]
+          ],
+          [
+            "Cypress Ave",
+            3,
+            [
+              3676,
+              4000,
+              3612,
+              3211,
+              3490,
+              1424
+            ]
+          ],
+          [
+            "E 20 St",
+            3,
+            [
+              442,
+              3317,
+              1516,
+              3280,
+              2567,
+              3245,
+              3612,
+              3211,
+              4719,
+              3179,
+              5000,
+              3170
+            ]
+          ],
+          [
+            "E 22 St",
+            3,
+            [
+              328,
+              1529,
+              1412,
+              1497,
+              2459,
+              1458,
+              3490,
+              1424,
+              4524,
+              1393,
+              5000,
+              1379
+            ]
+          ],
+          [
+            "Elmwood Ave",
+            3,
+            [
+              4774,
+              4000,
+              4719,
+              3179,
+              4689,
+              2625,
+              4524,
+              1393,
+              4485,
+              442,
+              4467,
+              0
+            ]
+          ],
+          [
+            "E 20th St",
+            3,
+            [
+              442,
+              3317,
+              1516,
+              3280,
+              2567,
+              3245,
+              3612,
+              3211,
+              4719,
+              3179,
+              5000,
+              3170
+            ]
+          ],
+          [
+            "E 22nd St",
+            3,
+            [
+              328,
+              1529,
+              1412,
+              1497,
+              2459,
+              1458,
+              3490,
+              1424,
+              4524,
+              1393,
+              5000,
+              1379
+            ]
+          ],
+          [
+            "Spruce Ave",
+            3,
+            [
+              1557,
+              4000,
+              1516,
+              3280,
+              1467,
+              2437,
+              1463,
+              2369,
+              1412,
+              1497,
+              1335,
+              0
+            ]
+          ],
+          [
+            "Kensington Ave",
+            3,
+            [
+              2618,
+              4000,
+              2567,
+              3245,
+              2459,
+              1458,
+              2409,
+              529,
+              2380,
+              0
+            ]
+          ],
+          [
+            "E 20th Ter",
+            3,
+            [
+              386,
+              2434,
+              978,
+              2430
+            ]
+          ],
+          [
+            "E 20 Ter",
+            3,
+            [
+              386,
+              2434,
+              978,
+              2430
+            ]
+          ]
+        ],
+        "missing": [],
+        "b": [],
+        "a": [],
+        "n": []
+      },
+      "nearestGameStreet": "Elmwood Ave",
+      "offsetMeters": 6.387629588957667
+    },
+    {
+      "id": "nelson-crews-square",
+      "source": "https://kcparks.org/places/crews-nelson-c-square/",
+      "address": "2601 Woodland Ave, Kansas City, MO 64127",
+      "gameReference": {
+        "lat": 39.07915229881,
+        "lon": -94.561536416834
+      },
+      "tigerLineId": "91449656",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": "4",
+      "sourceTerms": "US Census Bureau public address-range reference; approximate map stop, not surveyed entrance or validated road route.",
+      "sourceTermsURL": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "454",
+        "parkName": "Nelson C. Crews Square",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D454",
+        "termsURL": "https://data.kcmo.org/terms",
+        "polygonOffsetMeters": 0.140423,
+        "note": "Historical city geometry consulted only; current district separately tested. Public address-range reference, not surveyed entrance."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/44/64",
+      "tileRoads": {
+        "v": 1,
+        "c": 44,
+        "r": 64,
+        "s": [
+          [
+            "US Hwy 71",
+            1,
+            [
+              466,
+              4000,
+              497,
+              3946,
+              696,
+              3547,
+              812,
+              3270,
+              837,
+              3211,
+              1159,
+              2223,
+              1417,
+              1432,
+              1438,
+              1368,
+              1876,
+              0
+            ]
+          ],
+          [
+            "US Hwy 71",
+            1,
+            [
+              2177,
+              0,
+              1893,
+              876,
+              1807,
+              1133,
+              1725,
+              1379,
+              1711,
+              1422,
+              1593,
+              1797,
+              1427,
+              2367,
+              1218,
+              3034,
+              1201,
+              3076,
+              1126,
+              3260,
+              952,
+              3684,
+              808,
+              4000
+            ]
+          ],
+          [
+            "Michigan Ave",
+            3,
+            [
+              3523,
+              4000,
+              3481,
+              3168
+            ]
+          ],
+          [
+            "Euclid Ave",
+            3,
+            [
+              4676,
+              3145,
+              4589,
+              1332
+            ]
+          ],
+          [
+            "Highland Ave",
+            3,
+            [
+              1121,
+              1442,
+              1046,
+              0
+            ]
+          ],
+          [
+            "E 26th St",
+            3,
+            [
+              1451,
+              3467,
+              1592,
+              3306,
+              1727,
+              3253,
+              2393,
+              3212,
+              3481,
+              3168,
+              4585,
+              3146,
+              4676,
+              3145,
+              5000,
+              3136
+            ]
+          ],
+          [
+            "Bruce Watkins Access Road Pkwy N",
+            3,
+            [
+              2646,
+              0,
+              2404,
+              757,
+              2312,
+              1068,
+              2304,
+              1203,
+              2294,
+              1367,
+              2292,
+              1401
+            ]
+          ],
+          [
+            "E 26th St",
+            3,
+            [
+              0,
+              3297,
+              81,
+              3294
+            ]
+          ],
+          [
+            "Bruce Watkins Access Road Pkwy S",
+            3,
+            [
+              1121,
+              1442,
+              1164,
+              894,
+              1201,
+              744,
+              1381,
+              172,
+              1439,
+              0
+            ]
+          ],
+          [
+            "",
+            3,
+            [
+              3069,
+              1378,
+              3085,
+              1202,
+              3141,
+              1090,
+              3413,
+              914,
+              3901,
+              643,
+              4397,
+              235,
+              4670,
+              0
+            ]
+          ],
+          [
+            "E 27th St",
+            3,
+            [
+              0,
+              1488,
+              1121,
+              1442,
+              1417,
+              1432,
+              1711,
+              1422,
+              2292,
+              1401,
+              2465,
+              1396,
+              3069,
+              1378,
+              4589,
+              1332,
+              5000,
+              1319
+            ]
+          ],
+          [
+            "Vine St",
+            3,
+            [
+              114,
+              4000,
+              81,
+              3294,
+              28,
+              2160,
+              0,
+              1782
+            ]
+          ],
+          [
+            "Euclid Ave",
+            3,
+            [
+              4642,
+              4000,
+              4632,
+              3846,
+              4585,
+              3146
+            ]
+          ],
+          [
+            "E 26 St",
+            3,
+            [
+              0,
+              3297,
+              81,
+              3294
+            ]
+          ],
+          [
+            "Highland Ave",
+            3,
+            [
+              1269,
+              4000,
+              1267,
+              3941,
+              1282,
+              3776,
+              1451,
+              3467
+            ]
+          ],
+          [
+            "Woodland Ave",
+            3,
+            [
+              1438,
+              1368,
+              1535,
+              502,
+              1636,
+              0
+            ]
+          ],
+          [
+            "E 26 St",
+            3,
+            [
+              1451,
+              3467,
+              1592,
+              3306,
+              1727,
+              3253,
+              2393,
+              3212,
+              3481,
+              3168,
+              4585,
+              3146,
+              4676,
+              3145,
+              5000,
+              3136
+            ]
+          ],
+          [
+            "",
+            4,
+            [
+              2375,
+              0,
+              2232,
+              314,
+              1807,
+              1133
+            ]
+          ],
+          [
+            "Woodland Ave",
+            3,
+            [
+              2429,
+              4000,
+              2393,
+              3212,
+              2292,
+              1401
+            ]
+          ]
+        ],
+        "missing": [],
+        "b": [],
+        "a": [],
+        "n": []
+      },
+      "nearestGameStreet": "E 26th St",
+      "offsetMeters": 6.302497731077792
+    }
+  ],
+  "heldWaypoints": [
+    {
+      "name": "Van Brunt Park",
+      "reason": "Publisher location not independently matched to a public address-range point; link only."
+    }
+  ],
+  "municipalSurvey": {
+    "datasetId": "6mtg-8522",
+    "publisher": "City of Kansas City, MO",
+    "sourceDate": "2016-05-26",
+    "metadataURL": "https://data.kcmo.org/api/views/6mtg-8522.json",
+    "termsURL": "https://data.kcmo.org/terms",
+    "coverage": "Historical public park polygons for two facilities; current simplified district membership separately tested."
+  }
+}

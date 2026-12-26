@@ -1,0 +1,110 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "references": [
+    {
+      "name": "Seven Oaks Park tennis courts",
+      "group": "City / regional",
+      "description": "Public recreation facility information and published Jackson Avenue address; confirm access",
+      "url": "https://kcparks.org/places/seven-oaks-park-tennis-courts/",
+      "publisher": "Kansas City Parks and Recreation",
+      "coverage": "Kansas City, Missouri, Seven Oaks Park vicinity",
+      "termsURL": "https://kcparks.org/legal-disclaimer/",
+      "termsResponse": 200,
+      "termsSHA256": "57c19d426d380b680e43dfc00a7dfe7c633e3b449eaafa5b7d4ec0f36d9b7913",
+      "response": 200,
+      "sha256AtReview": "97fc98273b058305866a2f635771025db78c0c8d84dae7ddc0c1d645d4fa5093",
+      "datasetId": null,
+      "sourceDate": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "name": "MARC interactive data tools",
+      "group": "City / regional",
+      "description": "Regional maps and aggregate community, housing and transportation information",
+      "url": "https://marc.org/data-maps/data-tools-and-interactive-maps",
+      "publisher": "Mid-America Regional Council",
+      "coverage": "Greater Kansas City region, nine-county planning region; individual tools may use different extents",
+      "termsURL": "https://marc.org/privacy-policy-and-terms-use",
+      "termsResponse": 200,
+      "termsSHA256": "7885e0036af5da70a07f424dbd48cf55007f9f56b2aa33c1f0641847adf78f33",
+      "response": 200,
+      "sha256AtReview": "e593c1ce19417fe1954d1155e967685bec3bcff46f67610d25efaa1a89cc04dd",
+      "datasetId": null,
+      "sourceDate": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "name": "MARC Population Explorer",
+      "group": "City / regional",
+      "description": "Regional demographic, household, economic and health aggregate maps; consult data vintage",
+      "url": "https://data.marc.org/populationexplorer/",
+      "publisher": "Mid-America Regional Council",
+      "coverage": "Greater Kansas City region; geographic and temporal coverage vary by dataset",
+      "termsURL": "https://marc.org/privacy-policy-and-terms-use",
+      "termsResponse": 200,
+      "termsSHA256": "7885e0036af5da70a07f424dbd48cf55007f9f56b2aa33c1f0641847adf78f33",
+      "response": 200,
+      "sha256AtReview": "2bf07aeebc4223b4616855b0afa982b8d7006d02f82045c9d9e9c9a390dda179",
+      "datasetId": null,
+      "sourceDate": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "seven-oaks-tennis-reference",
+      "name": "Seven Oaks tennis courts · approximate Jackson Avenue map stop",
+      "lat": 39.057583678534,
+      "lon": -94.534937604652,
+      "source": "https://kcparks.org/places/seven-oaks-park-tennis-courts/",
+      "tigerLineId": "91452904",
+      "benchmark": "Public_AR_Current",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/49/59",
+      "coverage": "Kansas City 3D current District 3 polygon and playable grid",
+      "officialAddress": "3747 Jackson Ave, Kansas City, MO 64128",
+      "officialParkPage": "https://kcparks.org/places/seven-oaks-park/",
+      "termsURL": "https://kcparks.org/legal-disclaimer/",
+      "benchmarkId": 4,
+      "sourceDate": "2026-12-25 (current address-range benchmark retrieved)",
+      "crs": "EPSG:4326",
+      "nearestGameStreet": "Jackson Ave",
+      "offsetMeters": 6.392493436127195,
+      "independentRoad": {
+        "sourceId": "tl_2026_29095_roads",
+        "sourceURL": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+        "sourceRelease": "2026-10-14",
+        "sourceSHA256": "2d57afe1f0bd9932a86b234ac35a87449812c6dd5aaacc7b589a627fdbfa6a02",
+        "sourceCRS": "EPSG:4269",
+        "comparisonCRS": "EPSG:26915",
+        "linearId": "110381512410",
+        "offsetMeters": 6.3859122918898175,
+        "termsURL": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "termsResponse": 200,
+        "citationURL": "https://www.census.gov/about/policies/citation.html"
+      },
+      "historicalFootprint": {
+        "datasetId": "6mtg-8522",
+        "objectId": "352",
+        "url": "https://data.kcmo.org/d/6mtg-8522",
+        "rowsUpdated": "2016-05-26",
+        "offsetMeters": 105.42135175974269,
+        "comparisonCRS": "EPSG:26915",
+        "use": "Comparison only; no polygon redistribution"
+      },
+      "limitations": "Approximate address-range reference along Jackson Avenue, not court geometry, surveyed entrance, road route or service availability. Parent park address 4300 E 38th St has no returned Census match; parent park stop remains held. Historical park footprint is 105.42 m away; coordinates do not establish where the courts or entrance are. No private or player data."
+    }
+  ],
+  "nationalCoverage": {
+    "sharedLedger": "docs/street-atlas/us-regions/coverage-v2.json",
+    "regionsIndexed": 51,
+    "newStateGeometry": 0,
+    "newRuntimeMaps": 0,
+    "notes": "MARC references are linked Kansas City regional tools; no national geometry or provider dataset imported. Street geometry remains owned by the street worker."
+  }
+}

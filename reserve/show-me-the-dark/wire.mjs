@@ -2,7 +2,7 @@
 //   the reserve test wires a copy in memory and plays it;  a preview wires a copy of the repository;  the weekly release worker runs
 //     node reserve/show-me-the-dark/wire.mjs 8 --write
 // which edits axiom0-casino/floor/ and deploy/build-casino.mjs, and copies the night, its look and its recordings into place.
-// After that the worker runs every test and the build. Nights have to go in in order. Running it twice changes nothing.
+// After that the worker runs every test and the build. Nights have to go in in order, and from night 9 on each one also adds its name to the menu. Running it twice changes nothing.
 import {copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 const HERE = new URL('./', import.meta.url), two = (n) => String(n).padStart(2, '0');
@@ -13,7 +13,8 @@ export function wire(src, n) {
   const N = two(n), out = {...src}, mod = `./stl-night-${N}.js`; if (src.nights.includes(mod)) return out;
   let s = swap(out.nights, "import { TOLLS, KNIT, LIT, SPARED } from './heavell-core.js';\n", `import { TOLLS, KNIT, LIT, SPARED } from './heavell-core.js';\nimport * as night${N} from '${mod}';\n`, 'nights import');
   s = swap(s, '\n]);\nexport const NAMES = [', `\n  night${N}.NIGHT,\n]);\nexport const NAMES = [`, 'end of NIGHTS'); s = swap(s, 'export const CAST = Object.freeze({ ', `export const CAST = Object.freeze({ ...night${N}.CAST, `, 'CAST'); s = swap(s, 'export const SHOUTS = Object.freeze([', `export const SHOUTS = Object.freeze([...night${N}.SHOUTS, `, 'SHOUTS');
-  s = /export const EVENTS = Object\.freeze\(\{ /.test(s) ? swap(s, 'export const EVENTS = Object.freeze({ ', `export const EVENTS = Object.freeze({ ...night${N}.EVENTS, `, 'EVENTS') : swap(s, 'export const PROLOGUE = ', `export const EVENTS = Object.freeze({ ...night${N}.EVENTS });\nexport const PROLOGUE = `, 'PROLOGUE'); out.nights = s;
+  s = /export const EVENTS = Object\.freeze\(\{ /.test(s) ? swap(s, 'export const EVENTS = Object.freeze({ ', `export const EVENTS = Object.freeze({ ...night${N}.EVENTS, `, 'EVENTS') : swap(s, 'export const PROLOGUE = ', `export const EVENTS = Object.freeze({ ...night${N}.EVENTS });\nexport const PROLOGUE = `, 'PROLOGUE');
+  /* after season one the menu needs each new name too; the first eight were there from the start */ if (n > 8) s = swap(s, "], KEY = 'stl-nights-v1'", `, night${N}.NIGHT.name], KEY = 'stl-nights-v1'`, 'NAMES'); out.nights = s;
   out.kit = swap(out.kit, "import { archGeometry } from './stl-landmarks.js';\n", `import { archGeometry } from './stl-landmarks.js';\nimport { look as look${N} } from './stl-look-${N}.js';\n`, 'kit import').trimEnd() + `\nlook${N}(StlZone, SETS, { THREE, M, O, lit, Bx, paint, words, rand, facade, tower, fuse, at4, wax, worldPBR });\n`;
   const hook = 'for (const [n, e] of Object.entries(STL?.EVENTS || {}))'; if (!out.page.includes(hook)) out.page = swap(out.page, '\nconst bump = (n) => {', `\n${hook} { EV[n] = () => { if (e.cue) cue(e.cue, 2.4); if (e.bump) bump(e.bump); if (e.sting) sting = e.sting; }; SOUND[n] = () => e.sound?.(snd); }\nconst bump = (n) => {`, 'page events');
   out.build = swap(out.build, "'stl-nights.js',", `'stl-nights.js','stl-night-${N}.js','stl-look-${N}.js',`, 'build list');

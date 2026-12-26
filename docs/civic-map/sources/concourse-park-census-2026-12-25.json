@@ -1,0 +1,42 @@
+{
+  "result": {
+    "input": {
+      "address": {
+        "address": "200 Benton Blvd, Kansas City, MO 64123"
+      },
+      "benchmark": {
+        "isDefault": true,
+        "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+        "id": "4",
+        "benchmarkName": "Public_AR_Current"
+      }
+    },
+    "addressMatches": [
+      {
+        "tigerLine": {
+          "side": "R",
+          "tigerLineId": "91449243"
+        },
+        "coordinates": {
+          "x": -94.544397669941,
+          "y": 39.112363197659
+        },
+        "addressComponents": {
+          "zip": "64124",
+          "streetName": "BENTON",
+          "preType": "",
+          "city": "KANSAS CITY",
+          "preDirection": "",
+          "suffixDirection": "",
+          "fromAddress": "200",
+          "state": "MO",
+          "suffixType": "BLVD",
+          "toAddress": "298",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        },
+        "matchedAddress": "200 BENTON BLVD, KANSAS CITY, MO, 64124"
+      }
+    ]
+  }
+}

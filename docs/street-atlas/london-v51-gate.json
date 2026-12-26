@@ -1,0 +1,80 @@
+{
+  "version": 51,
+  "baselineCommit": "01d60d576fe50aa67b3551fb7f67b0fa6efa7884",
+  "city": "ldn",
+  "identified": 976,
+  "newIdentities": 0,
+  "newlyMapped": 5,
+  "sourceWays": 15,
+  "heldWays": {
+    "3978940": "desktop candidate 1/20 blocked centerline samples; needs collision review",
+    "4253877": "single-lane geometry requires independent width and clearance verification",
+    "27112789": "conditional access/direction",
+    "32728729": "desktop candidate 1/10 blocked centerline samples; needs collision review",
+    "405787811": "desktop candidate 5/10 blocked centerline samples; needs collision review",
+    "697252314": "desktop candidate 5/15 blocked centerline samples; needs collision review",
+    "773853949": "proposed road attributes not yet resolved",
+    "975104461": "desktop candidate 9/10 blocked centerline samples; needs collision review",
+    "976825076": "desktop candidate 2/5 blocked centerline samples; needs collision review",
+    "1258910351": "single-lane geometry requires independent width and clearance verification",
+    "1377485897": "conditional access/direction"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "cityProfile": "axiom0-casino/floor/truth-ave-city.js",
+  "centerlinePackSha256": "fe87653b1ea087a2a089d550797848ace31c509d81dab33ea3062dda27981498",
+  "scope": "Selected source legs only. Legal directions, lanes, width, deck elevations, full continuity and adjacent streets not certified.",
+  "cityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "baselineCheckpoints": {
+    "total": 345,
+    "exact": 0,
+    "blocked": 81,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "sourceCheckpoints": {
+        "total": 345,
+        "exact": 345,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "WELLINGTON STREET",
+        "walked": 15.226024331679081,
+        "walkStreet": "WELLINGTON STREET",
+        "driven": 6.803929249045262,
+        "driveStreet": "WELLINGTON STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    },
+    "touch": {
+      "sourceCheckpoints": {
+        "total": 345,
+        "exact": 345,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "WELLINGTON STREET",
+        "walked": 15.226024331679081,
+        "walkStreet": "WELLINGTON STREET",
+        "driven": 6.803929249045262,
+        "driveStreet": "WELLINGTON STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    }
+  }
+}

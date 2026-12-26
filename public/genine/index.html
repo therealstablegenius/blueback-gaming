@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#060a0c">
+<title>GENINE · Blueback Gaming</title>
+<meta name="description" content="A psychological horror game for mature audiences. A possessed 1965 Impala, 81 chapters and 100 real streets in Kansas City and St. Louis.">
+<link rel="stylesheet" href="./genine.css">
+<script type="module" src="./entry.js"></script>
+</head>
+<body data-phase="warning">
+<div id="cover" aria-hidden="true"><img src="./impala.webp" alt="" fetchpriority="high"></div>
+<section id="warning" aria-labelledby="warningTitle">
+  <div class="mast"><span class="brand">BLUEBACK <span>GAMING</span></span><a id="exitGame" href="/#universe">← Back to gallery</a></div>
+  <div class="warningBody">
+    <h1>GENINE</h1>
+    <div class="warningCopy">
+      <h2 id="warningTitle">Content warning</h2>
+      <p>For mature audiences. This game contains intense psychological horror, possession, death, grief, children in danger and disturbing changes to bodies and memories.</p>
+      <p>The story starts moving as soon as you continue. Scenes include driving and visual distortions.</p>
+      <div class="options"><label class="option"><input type="checkbox" id="withVoice"> Play with sound</label><label class="option"><input type="checkbox" id="reduced"> Reduce visual effects</label></div>
+      <button id="enterGame" class="primary" disabled>Continue to Genine <span aria-hidden="true">→</span></button>
+      <a id="preview" href="./the-auction.mp4"><span aria-hidden="true">▷</span> Watch The Auction · 23 seconds</a>
+      <div id="loading" role="status" hidden>Opening the scene…</div>
+      <div id="entryError" role="alert"></div>
+      <noscript>Enable JavaScript to play Genine.</noscript>
+    </div>
+  </div>
+  <div class="credit">HOWARD RICE MEDIA</div>
+</section>
+<div id="experience" hidden>
+<a class="skip" href="#story">Skip to story and controls</a>
+<div id="world"><canvas id="view" aria-label="Genine’s fictional nighttime road"></canvas></div>
+<div class="shade" aria-hidden="true"></div>
+<header><a href="/#universe" class="brand" aria-label="Exit to Blueback Gaming gallery">BLUEBACK <span>GAMING</span></a><span class="status" id="renderStatus">Loading world</span><button id="sound" aria-pressed="false">Sound off</button><button id="pause" disabled>Pause</button></header>
+<main>
+<section id="performance" tabindex="-1" aria-label="Story scene. Use the arrows to move or press S to drive." hidden>
+ <div class="shotTitle"><span id="sequenceLabel"></span><h2 id="shotName"></h2></div>
+ <div class="subtitles" aria-live="polite" aria-atomic="true"><span id="speaker"></span><p id="dialogue"></p></div>
+ <div class="sceneButtons">
+   <button id="stepLeft" aria-label="Move left">‹</button><button id="stepRight" aria-label="Move right">›</button>
+   <button id="skipScene" aria-label="Skip scene and drive">Drive now&nbsp; →</button>
+ </div>
+ <progress id="sceneClock" aria-label="Story progress" max="1" value="0"></progress>
+</section>
+<section class="story" id="story" tabindex="-1">
+<div class="kicker" id="seriesTag"></div>
+<h1>GENINE</h1>
+<h2 id="chapterTitle"></h2>
+<p id="premise"></p><p id="routeLabel" class="routeLabel"></p>
+<div id="intro">
+  <p id="echo" class="whisper" hidden></p>
+  <div id="routeChoices" hidden><label for="routeChoice">Change route and restart chapter</label><select id="routeChoice"></select></div>
+  <div class="actions"><button class="primary" id="start" disabled>Resume</button><button id="select">Chapter archive</button><button id="restartScene">Replay scene</button></div>
+  <div class="actions"><button id="inspect" class="link" hidden>View the 1965 Impala SS</button><label class="option"><input type="checkbox" id="soft"> Reduce effects</label></div>
+</div>
+<div id="outcome" hidden>
+  <p class="whisper" id="recalled"></p>
+  <p id="result" role="status"></p>
+  <div id="testimony" class="actions" hidden><button id="answerA"></button><button id="answerB"></button></div>
+  <div id="choice" class="actions" hidden><button id="remember" class="primary">Keep the truth</button><button id="release">Release the grief</button></div>
+  <div id="finish" class="actions" hidden><button id="replay">Replay</button><button id="next" class="primary">Next chapter</button><button id="archive">Archive</button></div>
+</div>
+</section>
+<section id="hud" tabindex="-1" aria-label="Driving progress" hidden>
+  <div class="readouts"><div><small>ROAD</small><strong id="distance">0 m</strong></div><div><small>CONTROL</small><strong id="health">100%</strong></div><div><small>EVIDENCE</small><strong id="evidence">0 / 3</strong></div></div>
+  <progress id="miles" max="100" value="0" aria-label="Chapter distance"></progress>
+  <div><span id="streetReadout"></span> · <a id="streetSource"></a></div><div id="objective" role="status"></div><p id="collected"></p>
+</section>
+<div id="reflection" hidden><canvas id="mirror" width="540" height="126" aria-hidden="true"></canvas><div id="omen" role="status"></div></div>
+<section id="showroom" hidden aria-label="Inspect the Impala">
+  <h2>1965 Chevrolet Impala SS</h2>
+  <label for="angle">Rotate car</label><input id="angle" type="range" min="-180" max="180" value="34">
+  <button id="backToStory">Back to chapter</button>
+</section>
+<section class="archive" id="library" hidden><div class="archiveHead"><div><h2>Nine series · 81 chapters · 100 streets</h2><p id="completion"></p></div><button id="close">Close</button></div><label for="series">Series or street archive</label><select id="series"></select><div id="chapterList"></div></section>
+</main>
+<nav id="controls" hidden aria-label="Drive controls"><button id="left">‹<small>LEFT</small></button><button id="brake">II<small>BRAKE</small></button><button id="right">›<small>RIGHT</small></button></nav>
+<footer><span>HOWARD RICE MEDIA · FICTION · <a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">US Census TIGER/Line</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></span><span id="chapterCounter"></span></footer>
+</div>
+</body></html>

@@ -1,0 +1,78 @@
+# Missouri county road reference v1
+
+All 115 Missouri county-equivalent 2026 TIGER/Line All Roads archives were acquired with CRC and SHA-256 provenance. 432,499 geometry-ready source LINEARIDs after explicit class exclusions, 415,558 additional vs the prior Missouri state highway and I-70 corridor packs, 435,577 county associations and 586,879 line parts. 3,078 IDs overlap multiple counties. [Coverage v7](coverage-v7.json) · [manifest](mo-county-roads-v1-manifest.json) · [validation](mo-county-roads-v1-validation.json). Data is county-chunked, WGS84, reference-only, with no game activation or confirmed legal public access. Endpoint diagnostic is not a navigable graph. Source files, replay scripts and checksums are in the saved package; county data excludes private-service and unsupported classes.
+
+# National primary and secondary highways v3
+
+All 50 states and DC now have geometry-ready reference chunks from the [2026 TIGER/Line PRISECROADS bulk directory](https://www2.census.gov/geo/tiger/TIGER2026/PRISECROADS/). See [coverage v6](coverage-v6.json), [manifest](us-state-highways-v3-manifest.json), [validation](us-state-highways-v3-validation.json). This is reference geometry only; no in-game activation or navigable routes. All 262,814 source IDs are separate from playable identities. The archive checksum and Library file ID are in the ledger. Reproduce using the v3 builder and validator in tools/street-atlas.
+
+# United States 3D GIS coverage ledger
+
+The [current coverage ledger](coverage-v5.json), building on [v4](coverage-v4.json), [v2](coverage-v2.json) and [v1](coverage-v1.json), indexes all 50 states and Washington, DC using the Census Bureau's 2026 TIGER/Line state file. It links existing atlas regions in Alaska, Kansas and Missouri. Coverage for those states is limited to the listed local regions. The Kansas City metro spans two states, so use the parent atlas for its deduplicated counts.
+
+The [Lawrence pilot](ks-lawrence-road-pilot-v1.geojson) contains 94 named TIGER/Line road features clipped to a 0.021° × 0.022° rectangle in Douglas County, Kansas. Its source is EPSG:4269 and the output is WGS84 in GeoJSON longitude/latitude order. The pilot keeps original Census feature IDs, classes and names so later verification can group or disambiguate them without losing source evidence. It is a reference pack with zero runtime-mapped or gameplay-verified features. It contributes zero identities to the playable atlas.
+
+The initial terrain reference is the USGS 3DEP 1/3 arc-second DEM. Select and verify the header and vertical datum of each actual tile before layering elevations. Alaska needs a separate product check where that DEM lacks coverage. No terrain tiles, building models, lanes, connectivity or road elevations have been generated for the pilot. [Census release](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) · [Census terms](https://www.census.gov/about/policies/open-gov/open-data.html) · [USGS 3DEP terrain catalog](https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3)
+
+To audit the jurisdiction index from the hashed state ZIP, extract its identifiers with GDAL. Exclude AS, GU, MP, PR and VI for the 50-state-plus-DC scope.
+
+```sh
+ogr2ogr -f CSV /vsistdout/ /vsizip/"$(realpath tl_2026_us_state.zip)" -select STATEFP,STUSPS,NAME
+```
+
+To reproduce the clipped centerlines with GDAL 3.10.3 using the local county ZIP and the hash in the ledger:
+
+```sh
+python tools/street-atlas/build-us-road-pilot.py tl_2026_20045_roads.zip /tmp/lawrence-roads.geojson -95.245 38.958 -95.224 38.980
+cmp /tmp/lawrence-roads.geojson docs/street-atlas/us-regions/ks-lawrence-road-pilot-v1.geojson
+```
+
+
+## Missouri I-70 corridor reference pack
+
+The [v1 manifest](mo-i70-corridor-v1/gate.json) indexes 12 compressed county chunks from the Census Bureau’s 2026 TIGER/Line All Roads shapefiles. Blueback clipped eligible source classes to a 1 km buffer on either side of the existing MoDOT-based Kansas City–St. Louis game route, miles 0–250.06. The chunks use WGS84 longitude/latitude. The clip and offsets use NAD83 / UTM zone 15N. Intersection with the Census county boundaries selected the 12 Missouri county-equivalent areas. Coverage excludes Kansas and Illinois.
+
+The chunks retain 11,213 Census LINEARIDs in 11,272 clipped line parts, including 782 ramp parts and 59 highway service-drive parts. The compiler removed 12 identical same-ID duplicates and retains source name aliases. The 10,464 exact coordinate shapes total 5,161.932 km, including parallel carriageways and partially overlapping records. The endpoint-only diagnostic finds 15,927 nodes and 5,902 components. It does not split mid-line junctions, merge nearby endpoints, or infer grade, one-way travel, turn permission or public access. Source class alone does not establish access.
+
+The Dec. 25 MoDOT query returned travelway 19 eastbound and 3506 westbound. Rebuilding with these paths reproduced the current game module byte-for-byte. The Census comparison found a like-named I-70 mainline within 25 m of 976 of 1,002 game GPS samples and within 50 m of 1,001. The 69.03 m outlier at game mile 238.75 is near the I-170 interchange. Its nearer records are I-170 (14.94 m, Census LINEARID 1107277040270) and an unnamed ramp (18.19 m, 1105072857663). Neither qualified as an I-70 match. The nearest eligible I-70 line was 1105072881513. This location is held for grade, direction and lane review. The comparison measures an averaged GPS spine against either Census carriageway. [MoDOT route layer](https://mapping.modot.org/arcgis/rest/services/BaseMap/RoadsDynamic/MapServer/1)
+
+Blueback does not load these chunks during gameplay. They add zero playable identities, runtime-mapped streets or gameplay-verified coverage. The road geometry provides a reference for I-70 and Genine. Bridge decks, tunnels, turns, spawn suitability, terrain and other layers still require source evidence and local simulation.
+
+Processed from Census TIGER/Line data. Archive URLs, release date, license, SHA-256 hashes and per-county IDs appear in the manifest. The reproducible build uses a bounded local cache for the 12 road archives and the national county ZIP (about 100 MiB together). The output excludes original ZIPs and address ranges. GDAL 3.10.3 reproduced the 12 gzip chunks and manifest byte-for-byte in the same environment. The checker verifies both compressed and decoded contents, count integrity, and route and ledger references.
+
+```sh
+/usr/bin/python3 tools/street-atlas/build-i70-corridor-pack.py /path/to/census-cache axiom0-casino/floor/i70-route.js /tmp/mo-i70-corridor-v1-replay
+diff -rq docs/street-atlas/us-regions/mo-i70-corridor-v1 /tmp/mo-i70-corridor-v1-replay
+python tools/street-atlas/check-i70-corridor-pack.py
+```
+
+## Missouri I-70 bare-earth terrain reference
+
+The [v1 terrain gate](mo-i70-terrain-v1/gate.json) indexes 19 independent gzip chunks along existing game miles 0–250.06. The 40 m NAD83 / UTM zone 15N grid contains 503,898 valid cell centers in the 1 km-per-side buffer, with elevations from 72.1 m to 323.4 m. Outside-mask cells use a no-data sentinel. The independently compressed grids total 706,628 bytes. The compiler stores signed, little-endian 16-bit decimetres, in north-to-south rows with west-to-east columns. Quantization contributes at most 0.05 m relative to the downloaded raster sample. The 40 m grid spacing and encoding precision are separate from the source's vertical accuracy.
+
+The U.S. Geological Survey's [3DEP Bare Earth DEM Dynamic service](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer?f=pjson) reported publication through Dec. 21, 2026. Blueback fetched 19 bounded Float32 exports on Dec. 25, limiting the downloader to two concurrent requests and at most 2.5 MB per tile. Each export has a source URL and SHA-256. The reprojected exports specify the horizontal CRS. Their vertical datum remains unestablished. The published assets sample bare earth. A source-specific vertical datum and verified road-deck elevations are required before setting bridge heights, vehicle contact surfaces or Genine spawn poses. [USGS terms and attribution guidance](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)
+
+The offline validator regenerates the corridor mask and checks each payload, grid origin and source URL. It confirms a valid terrain cell at all 1,002 existing game-spine checkpoints. For a byte-for-byte replay use the cached exports and service metadata identified in the manifest. Re-downloading later can return newer inputs from this dynamic service. GDAL 3.10.3 and the same gzip implementation reproduce the current pack.
+
+```sh
+/usr/bin/python3 tools/street-atlas/build-i70-terrain-pack.py /path/to/pinned-cache axiom0-casino/floor/i70-route.js /tmp/i70-terrain-replay --retrieved 2026-12-25
+diff -rq docs/street-atlas/us-regions/mo-i70-terrain-v1 /tmp/i70-terrain-replay
+/usr/bin/python3 tools/street-atlas/check-i70-terrain-pack.py
+```
+
+### Direction and grade follow-up
+
+At game mile 238.75, separately length-normalized MoDOT eastbound and westbound checkpoints were 153.13 m apart. Their nearest like-named Census I-70 centerlines were 1.42 m and 0.19 m away, respectively. The existing averaged game marker measured 69.03 m from the nearest eligible line. The separate checkpoints corroborate direction-specific source geometry in this area. Their spacing reflects independent distance normalization and can include along-road displacement. The interchange remains held for a direction-aware route, grade, lane and collision check. [Five-checkpoint evidence](mo-i70-i170-direction-check-2026-12-25.json)
+
+### National source acquisition
+
+The cached 2026 Census Primary Roads archive contains 17,678 source features, including 5,645 interstate-coded features. The ledger records its extent, source URL, release, bytes and hash. These are source feature counts. The archive remains source-cached pending regional clipping, topology and runtime verification. [2026 TIGER/Line source release](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html)
+
+
+## Missouri I-70 areal hydrography reference
+
+The [v1 water reference manifest](mo-i70-hydrography-v1-manifest.json) records 12 official TIGER/Line 2026 AREAWATER county archives and clipped geometry in the existing 1 km corridor from Kansas City to St Louis. All requested archives passed ZIP integrity and the GDAL replay matched the original chunks byte-for-byte. There are 926 source HYDROID IDs, 936 polygon parts and 15 distinct nonempty source name labels. The area sum is 9.789 km² (not union area). November/seasonal water levels, every waterbody, linear streams, road-deck elevation, navigation and bridge clearance are not verified. NAD83 source, NAD83 UTM Zone 15N clipping, WGS84 GeoJSON output. No live runtime mapped geometry, verified spawns or playable street identities are added. The separate source/cache ZIP is retained in the private Library, referenced in [coverage-v4](coverage-v4.json). Credit U.S. Census Bureau, TIGER/Line 2026. Source-specific terms are in the manifest.
+
+## Ten I-70 states primary/secondary highway geometry reference (v2)
+
+The [2026 TIGER/Line manifest](ten-i70-states-highways-v2-manifest.json) covers ten I-70 states (UT, CO, KS, MO, IL, IN, OH, WV, PA and MD), 64,074 distinct Census LINEARIDs, including 59,585 IDs not present in the previous national primary-roads archive. There are 64,110 state associations, 65,324 line parts and 369,933.677 km summed clipped source geometry, not unique network length. Missouri: 5,990 feature associations, 5,490 IDs additional to the national primary layer, 6,047 line parts. This is reference geometry for the states, not validated full I-70 route topology, lane direction, grade, legal access, safe spawn or activated gameplay. No playable street count changes. The per-state geometry was validated in full and reproduced byte-for-byte from the 10 pinned archives and existing national state/road source ZIPs; the 42 MiB reference archive is kept separately in Howard’s saved files (Library ID in coverage-v5). Reproduce using tools/street-atlas/build-i70-states-highways-v2.py and check-i70-states-highways-v2.py.

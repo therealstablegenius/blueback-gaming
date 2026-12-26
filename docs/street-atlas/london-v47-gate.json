@@ -1,0 +1,76 @@
+{
+  "version": 47,
+  "baselineCommit": "0396f01937de7296e8692d35bdbef64f9ccfb0ba",
+  "city": "ldn",
+  "identified": 976,
+  "newIdentities": 0,
+  "newlyMapped": 0,
+  "additionalGeometryNames": 18,
+  "sourceWays": 51,
+  "heldWays": {
+    "975841622": "restricted user access or direction; manual source review",
+    "210112374": "manual source review",
+    "958716472": "restricted user access or direction",
+    "1069331415": "manual source review",
+    "1069331416": "manual source review",
+    "1164042493": "manual source review"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "cityProfile": "axiom0-casino/floor/truth-ave-city.js",
+  "cityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "centerlinePackSha256": "49cb33d6dff13622c35f39148c3727047569cb276352296968d9e25fe80b016e",
+  "baselineCheckpoints": {
+    "total": 580,
+    "exact": 110,
+    "blocked": 58,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "sourceCheckpoints": {
+        "total": 580,
+        "exact": 580,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "STAMFORD STREET",
+        "walked": 15.226024331658838,
+        "walkStreet": "STAMFORD STREET",
+        "driven": 6.80469645921302,
+        "driveStreet": "STAMFORD STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    },
+    "touch": {
+      "sourceCheckpoints": {
+        "total": 580,
+        "exact": 580,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "STAMFORD STREET",
+        "walked": 15.226024331658838,
+        "walkStreet": "STAMFORD STREET",
+        "driven": 6.80469645921302,
+        "driveStreet": "STAMFORD STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    }
+  },
+  "scope": "Offline source and HUD checkpoints, forward walking and driving, and nearest intersection labels. Full route continuity, grade, lane placement and modeled widths beyond the checked source legs remain unverified."
+}

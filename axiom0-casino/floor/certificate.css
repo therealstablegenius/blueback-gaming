@@ -1,0 +1,29 @@
+:root { --navy: #07142a; --gold: #c9962c; --ink: #13213a; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b1730; font-family: Georgia, 'Times New Roman', serif; color: var(--ink); }
+.tools { display: flex; gap: 16px; justify-content: center; align-items: center; padding: 14px; font: 15px system-ui, sans-serif; }
+.tools a { color: #f5b942; }
+.tools button { font: inherit; padding: 8px 14px; border-radius: 8px; border: 0; background: #f5b942; color: var(--navy); font-weight: 700; cursor: pointer; }
+.cert { width: min(1056px, 100%); aspect-ratio: 11 / 8.5; margin: 0 auto 32px; background: #fffdf6; padding: 2.2%; }
+.frame { height: 100%; border: 6px double var(--gold); outline: 2px solid var(--navy); outline-offset: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 3% 6%; }
+.org { letter-spacing: .18em; font-size: clamp(11px, 1.6vw, 17px); font-weight: 700; color: var(--navy); margin: 0; }
+.univ { font-style: italic; font-size: clamp(10px, 1.3vw, 14px); color: #5a6478; margin: 4px 0 2.5%; }
+.kicker, .has { font-style: italic; font-size: clamp(12px, 1.7vw, 19px); margin: 0; }
+h1 { font-size: clamp(26px, 5vw, 56px); margin: 1.5% 0; color: var(--navy); border-bottom: 1px solid var(--gold); padding: 0 4% 1%; }
+h2 { font-size: clamp(18px, 3.2vw, 36px); margin: 1.5% 0 .5%; color: var(--gold); }
+.blurb { font-size: clamp(11px, 1.5vw, 16px); margin: 0 0 2%; max-width: 70%; }
+.foot { display: flex; width: 100%; justify-content: space-between; align-items: flex-end; margin-top: auto; }
+.sig { display: flex; flex-direction: column; gap: 4px; width: 30%; font-size: clamp(10px, 1.3vw, 14px); }
+.line { border-bottom: 1px solid var(--ink); height: 2.2em; }
+.seal { width: clamp(56px, 10vw, 110px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #f5c75c 0 55%, var(--gold) 56% 100%); display: grid; place-items: center; box-shadow: 0 0 0 4px #fffdf6, 0 0 0 6px var(--gold); }
+.seal span { font: 700 clamp(22px, 4vw, 46px) system-ui, sans-serif; color: var(--navy); }
+.meta { font: clamp(9px, 1.1vw, 12px) ui-monospace, monospace; color: #5a6478; margin: 2% 0 0; word-break: break-all; }
+.fine { font-size: clamp(8px, 1vw, 11px); color: #7a8294; margin: 4px 0 0; }
+.sample .frame::after { content: 'SAMPLE'; position: absolute; font: 700 120px system-ui; color: rgba(201,150,44,.15); transform: rotate(-20deg); pointer-events: none; }
+.sample .frame { position: relative; }
+@media print {
+  @page { size: letter landscape; margin: 0; }
+  body { background: #fff; }
+  .tools { display: none; }
+  .cert { width: 100%; height: 100vh; aspect-ratio: auto; margin: 0; }
+}

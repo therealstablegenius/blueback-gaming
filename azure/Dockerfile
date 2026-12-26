@@ -22,7 +22,9 @@ COPY --from=build /app/node_modules ./node_modules
 COPY package.json local.mjs ./
 COPY src ./src
 COPY aws/server.mjs ./aws/server.mjs
-COPY azure/server.mjs azure/realtime.mjs azure/backup.mjs ./azure/
+COPY azure/server.mjs azure/realtime.mjs azure/backup.mjs azure/institute.mjs ./azure/
+COPY institute/src ./institute/src
+COPY institute/migrations ./institute/migrations
 RUN mkdir -p /data && chown node:node /data
 USER node
 EXPOSE 3000

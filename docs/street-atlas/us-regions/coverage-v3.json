@@ -1,0 +1,428 @@
+{
+  "nationalSourceReferences": {
+    "census-primary-roads-2026": {
+      "archiveBytes": 38486503,
+      "contributesToPlayableInventory": false,
+      "crs": "EPSG:4269",
+      "gameplayVerified": 0,
+      "id": "tl_2026_us_primaryroads",
+      "interstateSourceFeatures": 5645,
+      "retrievedDate": "2026-12-25",
+      "runtimeMapped": 0,
+      "sha256": "ed7c8e47344d45ecf73694e92d5d105fe6955983733e3a57317c318f80a159ef",
+      "sourceExtent": [
+        -158.104182,
+        -65.648659,
+        17.974171,
+        61.571228
+      ],
+      "sourceFeatures": 17678,
+      "sourceReleaseDate": "2026-10-14",
+      "status": "source-cached",
+      "termsURL": "https://www.census.gov/about/policies/open-gov/open-data.html",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/PRIMARYROADS/tl_2026_us_primaryroads.zip"
+    }
+  },
+  "pilotPacks": {
+    "ks-lawrence-road-pilot-v1": {
+      "bbox": [
+        -95.245,
+        38.958,
+        -95.224,
+        38.98
+      ],
+      "city": "Lawrence",
+      "contributesToPlayableInventory": false,
+      "crs": "EPSG:4326",
+      "features": 94,
+      "gameplayVerified": 0,
+      "geometryFile": "ks-lawrence-road-pilot-v1.geojson",
+      "geometrySha256": "3523f09b3a838458af277a5816cf4467da6cdae2f55895b50e64748df19f8bb7",
+      "grade": "unknown",
+      "runtimeMapped": 0,
+      "sourceCrs": "EPSG:4269",
+      "sourceId": "tl_2026_20045_roads",
+      "sourceReleaseDate": "2026-10-14",
+      "sourceSha256": "d1264539d602fbb0f72ddcf4a312643c5b67c9b2102ce84581a706d41613203e",
+      "sourceUrl": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_20045_roads.zip",
+      "state": "KS"
+    },
+    "mo-i70-corridor-v1": {
+      "contributesToPlayableInventory": false,
+      "countyAreas": 12,
+      "exactDistinctShapes": 10464,
+      "features": 11272,
+      "gameplayVerified": 0,
+      "manifest": "mo-i70-corridor-v1/gate.json",
+      "manifestSHA256": "a9333433e53af11580bf524a427c6da13b62d0c14677fb5ea9471a05e084ba39",
+      "runtimeMapped": 0,
+      "sourceReleaseDate": "2026-10-14",
+      "state": "MO",
+      "status": "geometry-ready-reference"
+    },
+    "mo-i70-terrain-v1": {
+      "cellMetres": 40,
+      "chunks": 19,
+      "contributesToPlayableInventory": false,
+      "crs": "EPSG:26915",
+      "gameplayVerified": 0,
+      "manifest": "mo-i70-terrain-v1/gate.json",
+      "manifestSHA256": "cab07aa3cdf2d85a3a38dec2fcffc2c6c045a4c7083e04db5c8c4feaeb1a99f0",
+      "runtimeMapped": 0,
+      "sourceId": "3DEPElevation/ImageServer",
+      "sourcePublishedThrough": "2026-12-21",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+      "state": "MO",
+      "status": "geometry-ready-bare-earth-reference",
+      "validCells": 503898,
+      "verticalDatum": "unspecified by these reprojected exports"
+    }
+  },
+  "stateIndex": {
+    "attribution": "U.S. Census Bureau, TIGER/Line",
+    "boundaryDate": "2026-01-01",
+    "crs": "EPSG:4269",
+    "id": "tl_2026_us_state",
+    "releaseDate": "2026-10-14",
+    "sha256": "2e17ea40dff3e00163eec87a26efa0b0ff7e8fe364a191bf1a7754dcb49ea326",
+    "terms": "https://www.census.gov/about/policies/open-gov/open-data.html",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/STATE/tl_2026_us_state.zip",
+    "verifiedDate": "2026-12-25"
+  },
+  "states": {
+    "AK": {
+      "fips": "02",
+      "liveAtlasRegions": [
+        "Kansas City Werewolf in Anchorage"
+      ],
+      "name": "Alaska",
+      "pilotPacks": []
+    },
+    "AL": {
+      "fips": "01",
+      "liveAtlasRegions": [],
+      "name": "Alabama",
+      "pilotPacks": []
+    },
+    "AR": {
+      "fips": "05",
+      "liveAtlasRegions": [],
+      "name": "Arkansas",
+      "pilotPacks": []
+    },
+    "AZ": {
+      "fips": "04",
+      "liveAtlasRegions": [],
+      "name": "Arizona",
+      "pilotPacks": []
+    },
+    "CA": {
+      "fips": "06",
+      "liveAtlasRegions": [],
+      "name": "California",
+      "pilotPacks": []
+    },
+    "CO": {
+      "fips": "08",
+      "liveAtlasRegions": [],
+      "name": "Colorado",
+      "pilotPacks": []
+    },
+    "CT": {
+      "fips": "09",
+      "liveAtlasRegions": [],
+      "name": "Connecticut",
+      "pilotPacks": []
+    },
+    "DC": {
+      "fips": "11",
+      "liveAtlasRegions": [],
+      "name": "District of Columbia",
+      "pilotPacks": []
+    },
+    "DE": {
+      "fips": "10",
+      "liveAtlasRegions": [],
+      "name": "Delaware",
+      "pilotPacks": []
+    },
+    "FL": {
+      "fips": "12",
+      "liveAtlasRegions": [],
+      "name": "Florida",
+      "pilotPacks": []
+    },
+    "GA": {
+      "fips": "13",
+      "liveAtlasRegions": [],
+      "name": "Georgia",
+      "pilotPacks": []
+    },
+    "HI": {
+      "fips": "15",
+      "liveAtlasRegions": [],
+      "name": "Hawaii",
+      "pilotPacks": []
+    },
+    "IA": {
+      "fips": "19",
+      "liveAtlasRegions": [],
+      "name": "Iowa",
+      "pilotPacks": []
+    },
+    "ID": {
+      "fips": "16",
+      "liveAtlasRegions": [],
+      "name": "Idaho",
+      "pilotPacks": []
+    },
+    "IL": {
+      "fips": "17",
+      "liveAtlasRegions": [],
+      "name": "Illinois",
+      "pilotPacks": []
+    },
+    "IN": {
+      "fips": "18",
+      "liveAtlasRegions": [],
+      "name": "Indiana",
+      "pilotPacks": []
+    },
+    "KS": {
+      "fips": "20",
+      "liveAtlasRegions": [
+        "KC metro (shared with MO)"
+      ],
+      "name": "Kansas",
+      "pilotPacks": [
+        "ks-lawrence-road-pilot-v1"
+      ]
+    },
+    "KY": {
+      "fips": "21",
+      "liveAtlasRegions": [],
+      "name": "Kentucky",
+      "pilotPacks": []
+    },
+    "LA": {
+      "fips": "22",
+      "liveAtlasRegions": [],
+      "name": "Louisiana",
+      "pilotPacks": []
+    },
+    "MA": {
+      "fips": "25",
+      "liveAtlasRegions": [],
+      "name": "Massachusetts",
+      "pilotPacks": []
+    },
+    "MD": {
+      "fips": "24",
+      "liveAtlasRegions": [],
+      "name": "Maryland",
+      "pilotPacks": []
+    },
+    "ME": {
+      "fips": "23",
+      "liveAtlasRegions": [],
+      "name": "Maine",
+      "pilotPacks": []
+    },
+    "MI": {
+      "fips": "26",
+      "liveAtlasRegions": [],
+      "name": "Michigan",
+      "pilotPacks": []
+    },
+    "MN": {
+      "fips": "27",
+      "liveAtlasRegions": [],
+      "name": "Minnesota",
+      "pilotPacks": []
+    },
+    "MO": {
+      "fips": "29",
+      "liveAtlasRegions": [
+        "KC metro (shared with KS)",
+        "St. Louis",
+        "Columbia",
+        "Jefferson City",
+        "I-70 Across Missouri"
+      ],
+      "name": "Missouri",
+      "pilotPacks": [
+        "mo-i70-corridor-v1"
+      ],
+      "terrainReferencePacks": [
+        "mo-i70-terrain-v1"
+      ]
+    },
+    "MS": {
+      "fips": "28",
+      "liveAtlasRegions": [],
+      "name": "Mississippi",
+      "pilotPacks": []
+    },
+    "MT": {
+      "fips": "30",
+      "liveAtlasRegions": [],
+      "name": "Montana",
+      "pilotPacks": []
+    },
+    "NC": {
+      "fips": "37",
+      "liveAtlasRegions": [],
+      "name": "North Carolina",
+      "pilotPacks": []
+    },
+    "ND": {
+      "fips": "38",
+      "liveAtlasRegions": [],
+      "name": "North Dakota",
+      "pilotPacks": []
+    },
+    "NE": {
+      "fips": "31",
+      "liveAtlasRegions": [],
+      "name": "Nebraska",
+      "pilotPacks": []
+    },
+    "NH": {
+      "fips": "33",
+      "liveAtlasRegions": [],
+      "name": "New Hampshire",
+      "pilotPacks": []
+    },
+    "NJ": {
+      "fips": "34",
+      "liveAtlasRegions": [],
+      "name": "New Jersey",
+      "pilotPacks": []
+    },
+    "NM": {
+      "fips": "35",
+      "liveAtlasRegions": [],
+      "name": "New Mexico",
+      "pilotPacks": []
+    },
+    "NV": {
+      "fips": "32",
+      "liveAtlasRegions": [],
+      "name": "Nevada",
+      "pilotPacks": []
+    },
+    "NY": {
+      "fips": "36",
+      "liveAtlasRegions": [],
+      "name": "New York",
+      "pilotPacks": []
+    },
+    "OH": {
+      "fips": "39",
+      "liveAtlasRegions": [],
+      "name": "Ohio",
+      "pilotPacks": []
+    },
+    "OK": {
+      "fips": "40",
+      "liveAtlasRegions": [],
+      "name": "Oklahoma",
+      "pilotPacks": []
+    },
+    "OR": {
+      "fips": "41",
+      "liveAtlasRegions": [],
+      "name": "Oregon",
+      "pilotPacks": []
+    },
+    "PA": {
+      "fips": "42",
+      "liveAtlasRegions": [],
+      "name": "Pennsylvania",
+      "pilotPacks": []
+    },
+    "RI": {
+      "fips": "44",
+      "liveAtlasRegions": [],
+      "name": "Rhode Island",
+      "pilotPacks": []
+    },
+    "SC": {
+      "fips": "45",
+      "liveAtlasRegions": [],
+      "name": "South Carolina",
+      "pilotPacks": []
+    },
+    "SD": {
+      "fips": "46",
+      "liveAtlasRegions": [],
+      "name": "South Dakota",
+      "pilotPacks": []
+    },
+    "TN": {
+      "fips": "47",
+      "liveAtlasRegions": [],
+      "name": "Tennessee",
+      "pilotPacks": []
+    },
+    "TX": {
+      "fips": "48",
+      "liveAtlasRegions": [],
+      "name": "Texas",
+      "pilotPacks": []
+    },
+    "UT": {
+      "fips": "49",
+      "liveAtlasRegions": [],
+      "name": "Utah",
+      "pilotPacks": []
+    },
+    "VA": {
+      "fips": "51",
+      "liveAtlasRegions": [],
+      "name": "Virginia",
+      "pilotPacks": []
+    },
+    "VT": {
+      "fips": "50",
+      "liveAtlasRegions": [],
+      "name": "Vermont",
+      "pilotPacks": []
+    },
+    "WA": {
+      "fips": "53",
+      "liveAtlasRegions": [],
+      "name": "Washington",
+      "pilotPacks": []
+    },
+    "WI": {
+      "fips": "55",
+      "liveAtlasRegions": [],
+      "name": "Wisconsin",
+      "pilotPacks": []
+    },
+    "WV": {
+      "fips": "54",
+      "liveAtlasRegions": [],
+      "name": "West Virginia",
+      "pilotPacks": []
+    },
+    "WY": {
+      "fips": "56",
+      "liveAtlasRegions": [],
+      "name": "Wyoming",
+      "pilotPacks": []
+    }
+  },
+  "terrainReference": {
+    "coverage": "Conterminous U.S., Hawaii, other listed areas and limited parts of Alaska.",
+    "horizontalCrs": "EPSG:4269",
+    "id": "USGS:3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+    "loadedTileCount": 0,
+    "terms": "https://www.usgs.gov/3dep-product-news",
+    "url": "https://data.usgs.gov/datacatalog/data/USGS%3A3a81321b-c153-416f-98b7-cc8e5f0e17c3",
+    "verifiedDate": "2026-12-25",
+    "verticalDatum": "Read per tile. NAVD88 in the conterminous United States."
+  },
+  "version": 3
+}
