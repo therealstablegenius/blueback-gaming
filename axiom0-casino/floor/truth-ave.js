@@ -79,7 +79,7 @@ const coarse = window.matchMedia('(pointer: coarse)').matches;
 const LOW = QUALITY_LOW;
 const params = new URLSearchParams(location.search);
 const LONDON_ASSET_PREVIEW = CITY.id === 'ldn' && params.get('london-assets') !== '0' && kitOn('london-env');
-renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase());
+renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase(), document.getElementById('btn-resume'));
 
 /* ---------- THE HIGHWAY: I-70 connects every Truth Ave city ---------- */
 const arrival = takeArrival(CITY.id); // you drove in from I-70: same ride, same health, same heat
