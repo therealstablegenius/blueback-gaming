@@ -182,7 +182,7 @@ async function start() {
   await Promise.all(state.manifest.systems.map(async s => {
     const gltf = await loader.loadAsync(BASE + s.file);
     const mat = material(s);
-    gltf.scene.traverse(o => { if (o.isMesh) { o.material = mat; o.userData.base = mat; } });
+    gltf.scene.traverse(o => { if (o.isMesh) { if (!o.geometry.attributes.normal) o.geometry.computeVertexNormals(); o.material = mat; o.userData.base = mat; } });
     const sys = { ...s, group: gltf.scene, material: mat, on: true, opacity: 1 };
     state.systems.set(s.id, sys);
     scene.add(gltf.scene);

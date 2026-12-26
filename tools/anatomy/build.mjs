@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { Document, NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS, EXTMeshoptCompression } from '@gltf-transform/extensions';
-import { weld, simplify, reorder, quantize, normals, dedup, prune } from '@gltf-transform/functions';
+import { weld, simplify, reorder, quantize, dedup, prune } from '@gltf-transform/functions';
 import { MeshoptSimplifier, MeshoptEncoder } from 'meshoptimizer';
 import { classify, SYSTEMS } from './classify.mjs';
 
@@ -107,8 +107,7 @@ for (const s of SYSTEMS) {
   const before = d.doc.getRoot().listMeshes().reduce((n, m) => n + m.listPrimitives().reduce((k, p) => k + (p.getIndices()?.getCount() || 0) / 3, 0), 0);
   await d.doc.transform(
     dedup(),
-    normals({ overwrite: true }),   // smooth normals (leaves the mesh unwelded)
-    weld(),
+    weld(),                          // normals are computed in the browser, so vertices stay shared
     simplify({ simplifier: MeshoptSimplifier, ratio: RATIO, error: ERROR, lockBorder: false }),
     reorder({ encoder: MeshoptEncoder }),
     quantize(),
