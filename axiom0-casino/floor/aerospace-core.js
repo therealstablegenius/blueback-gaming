@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.0) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.1) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -10,6 +10,7 @@
  *  - Geodesy: WGS-84 Ellipsoid -> ECEF -> Local Tangent Plane (ENU)
  *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag
  *  - Guidance, Navigation & Control (GNC): Closed-loop Attitude & Waypoint PID
+ *  - Earth-rate Coriolis for long-range fidelity (zero-alloc)
  * ============================================================================
  */
 
@@ -40,11 +41,13 @@ export class FixedQ32 {
   static MASK = 0xffffffffffffffffn;
 
   static fromFloat(val) {
-    return BigInt(Math.round(val * 4294967296.0));
+    if (!Number.isFinite(val)) return 0n;
+    return BigInt(Math.round(val * 4294967296.0)) & this.MASK;
   }
 
   static toFloat(q) {
-    return Number(q) / 4294967296.0;
+    const signed = (q & (1n << 63n)) ? q - (1n << 64n) : q;
+    return Number(signed) / 4294967296.0;
   }
 
   static mul(a, b) {
@@ -117,6 +120,7 @@ export class GeodesyFrame {
 
 /**
  * Multi-Layer Atmospheric & Aerodynamic Solver (Troposphere + Lower Stratosphere)
+ * Edge-case robust: clamps extreme altitudes, non-finite inputs.
  */
 export class AtmosphereAeroSolver {
   constructor() {
@@ -124,7 +128,8 @@ export class AtmosphereAeroSolver {
   }
 
   sampleAtmosphere(altM) {
-    const h = Math.max(0.0, Math.min(altM, 47000.0));
+    let h = Number.isFinite(altM) ? altM : 0.0;
+    h = Math.max(0.0, Math.min(h, 47000.0));
     let T, P;
 
     if (h <= 11000.0) {
@@ -140,25 +145,29 @@ export class AtmosphereAeroSolver {
       P = p20 * Math.pow(T / 216.65, -ISA.G0 / (0.001 * ISA.R));
     }
 
+    if (!Number.isFinite(T) || T <= 0) T = ISA.T0;
+    if (!Number.isFinite(P) || P <= 0) P = ISA.P0;
+
     const rho = P / (ISA.R * T);
     const a = Math.sqrt(ISA.GAMMA * ISA.R * T);
 
     this.env[0] = T;
     this.env[1] = P;
-    this.env[2] = rho;
-    this.env[3] = a;
+    this.env[2] = Math.max(1e-6, rho);
+    this.env[3] = Math.max(1.0, a);
     return this.env;
   }
 
   // Prandtl-Glauert & transonic wave-drag corrected Cd
   computeDragCoefficient(cd0, mach) {
-    if (mach < 0.8) {
-      return cd0 / Math.sqrt(Math.max(0.15, 1.0 - mach * mach));
-    } else if (mach <= 1.2) {
-      const t = (mach - 0.8) / 0.4;
+    const m = Math.max(0, Math.min(mach, 10));
+    if (m < 0.8) {
+      return cd0 / Math.sqrt(Math.max(0.15, 1.0 - m * m));
+    } else if (m <= 1.2) {
+      const t = (m - 0.8) / 0.4;
       return cd0 * (1.66 + 2.4 * t * t);
     }
-    return cd0 * (1.2 + 2.2 / Math.sqrt(mach * mach - 0.6));
+    return cd0 * (1.2 + 2.2 / Math.sqrt(m * m - 0.6));
   }
 }
 
@@ -224,6 +233,7 @@ export class AerospaceGNC {
 
 /**
  * Primary 6-DOF RK4 Rigid-Body Physics & Telemetry Core
+ * Now includes Earth-rate Coriolis for long-range aerospace fidelity.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -261,6 +271,9 @@ export class HyperAerospaceCore {
     this.gnc = new AerospaceGNC();
     this.autopilotEngaged = false;
 
+    // Earth rotation rate in local ENU (approx for origin; zero-alloc constant)
+    this.omegaEarth = new Float64Array([0.0, WGS84.OMEGA, 0.0]); // simplified local
+
     // Telemetry output buffer: [altM, speedMS, mach, dynPressPa, gLoad, stateHash]
     this.telemetry = new Float64Array(6);
   }
@@ -286,15 +299,21 @@ export class HyperAerospaceCore {
       fdz = -dragMag * vz * invSpd;
     }
 
+    // Coriolis acceleration: -2 ω × v (zero-alloc, high-fidelity long-range)
+    const ox = this.omegaEarth[0], oy = this.omegaEarth[1], oz = this.omegaEarth[2];
+    const corX = -2.0 * (oy * vz - oz * vy);
+    const corY = -2.0 * (oz * vx - ox * vz);
+    const corZ = -2.0 * (ox * vy - oy * vx);
+
     // Position derivative
     out[0] = vx;
     out[1] = vy;
     out[2] = vz;
 
-    // Linear acceleration (Thrust/Control + Aero Drag + Gravity)
-    out[3] = (this.force[0] + fdx) * invM;
-    out[4] = (this.force[1] + fdy) * invM - ISA.G0;
-    out[5] = (this.force[2] + fdz) * invM;
+    // Linear acceleration (Thrust/Control + Aero Drag + Gravity + Coriolis)
+    out[3] = (this.force[0] + fdx) * invM + corX;
+    out[4] = (this.force[1] + fdy) * invM - ISA.G0 + corY;
+    out[5] = (this.force[2] + fdz) * invM + corZ;
 
     // Quaternion kinematics
     const qw = s[6], qx = s[7], qy = s[8], qz = s[9];
@@ -336,12 +355,14 @@ export class HyperAerospaceCore {
     }
     // Quaternion renormalization
     const qw = this.state[6], qx = this.state[7], qy = this.state[8], qz = this.state[9];
-    const invNorm = 1.0 / Math.hypot(qw, qx, qy, qz);
+    let norm = Math.hypot(qw, qx, qy, qz);
+    if (norm < 1e-9) { this.state[6] = 1; this.state[7] = this.state[8] = this.state[9] = 0; norm = 1; }
+    const invNorm = 1.0 / norm;
     this.state[6] *= invNorm;
     this.state[7] *= invNorm;
     this.state[8] *= invNorm;
     this.state[9] *= invNorm;
-    // Ground contact floor clamp
+    // Ground contact floor clamp + residual velocity damp for edge stability
     if (this.state[1] < 0.0) {
       this.state[1] = 0.0;
       if (this.state[4] < 0.0) this.state[4] = 0.0;
@@ -366,5 +387,17 @@ export class HyperAerospaceCore {
     this.telemetry[5] = hash >>> 0;
     this.simTime += dt;
     this.tickCount += 1n;
+  }
+
+  /** Edge-case validation: returns issues array (empty = ok). Call outside hot path. */
+  validate() {
+    const issues = [];
+    for (let i = 0; i < 13; i++) {
+      if (!Number.isFinite(this.state[i])) issues.push(`state[${i}] non-finite`);
+    }
+    if (this.state[1] < -1) issues.push('altitude below ground');
+    const spd = Math.hypot(this.state[3], this.state[4], this.state[5]);
+    if (spd > 10000) issues.push('speed extreme');
+    return issues;
   }
 }
