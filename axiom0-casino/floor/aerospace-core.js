@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.3) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.4) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -8,11 +8,12 @@
  *  - Hybrid Precision: Q32.32 BigInt fixed-point authoritative network/ledger
  *    state + Float64Array double-precision RK4 6-DOF solver
  *  - Geodesy: WGS-84 Ellipsoid -> ECEF -> Local Tangent Plane (ENU)
- *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind
+ *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind + lift
  *  - Guidance, Navigation & Control (GNC): Closed-loop Attitude & Waypoint PID
  *  - Accurate local ENU Earth-rate Coriolis + altitude-dependent gravity (zero-alloc)
  *  - Residual fractional carry on fixed-point latch for long-run determinism
- *  - v4.3: Deterministic zero-alloc ENU wind for relative airspeed/drag (edge-case shear)
+ *  - v4.4: Deterministic zero-alloc lift force (qBar * S * Cl0 ⟂ Vrel) for winged fidelity;
+ *          default Cl0=0 preserves prior lockstep/replay behavior & edge cases
  * ============================================================================
  */
 
@@ -245,8 +246,8 @@ export class AerospaceGNC {
 
 /**
  * Primary 6-DOF RK4 Rigid-Body Physics & Telemetry Core
- * v4.3: Deterministic zero-alloc ENU wind model for relative airspeed & drag (edge-case wind shear realism).
- * Default wind = 0 preserves prior lockstep/replay behavior.
+ * v4.4: Deterministic zero-alloc lift force for higher-fidelity aero on winged vehicles.
+ * Default Cl0 = 0 preserves prior lockstep/replay behavior.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -280,6 +281,7 @@ export class HyperAerospaceCore {
     this.mass = 2400.0;
     this.refArea = 14.5;
     this.cd0 = 0.028;
+    this.cl0 = 0.0; // reference lift coefficient; default 0 for lockstep compatibility
     this.maxThrust = 48000.0;
     this.invInertia = new Float64Array([1.0 / 3200.0, 1.0 / 5400.0, 1.0 / 4800.0]);
 
@@ -305,6 +307,11 @@ export class HyperAerospaceCore {
     this.wind[2] = Number.isFinite(wz) ? wz : 0.0;
   }
 
+  /** Zero-alloc set of reference lift coefficient. Default 0. */
+  setCl0(cl) {
+    this.cl0 = Number.isFinite(cl) ? cl : 0.0;
+  }
+
   _evalDerivative(s, out) {
     const invM = 1.0 / this.mass;
     const vx = s[3], vy = s[4], vz = s[5];
@@ -314,20 +321,35 @@ export class HyperAerospaceCore {
     const vrz = vz - this.wind[2];
     const speed = Math.hypot(vrx, vry, vrz); // true airspeed magnitude
 
-    // Atmospheric & aerodynamic drag force (based on relative airspeed)
+    // Atmospheric & aerodynamic forces (based on relative airspeed)
     const env = this.atmo.sampleAtmosphere(s[1]);
     const rho = env[2];
     const mach = speed / Math.max(1.0, env[3]);
     const qBar = 0.5 * rho * speed * speed;
     const cd = this.atmo.computeDragCoefficient(this.cd0, mach);
     const dragMag = qBar * this.refArea * cd;
+    const liftMag = qBar * this.refArea * this.cl0; // zero-alloc lift
 
     let fdx = 0.0, fdy = 0.0, fdz = 0.0;
     if (speed > 1e-5) {
       const invSpd = 1.0 / speed;
+      // Drag opposite relative velocity
       fdx = -dragMag * vrx * invSpd;
       fdy = -dragMag * vry * invSpd;
       fdz = -dragMag * vrz * invSpd;
+      // Lift perpendicular to relative velocity (prefer up; simple cross with world up for zero-alloc)
+      // Lift dir ~ cross(Vrel, cross(Vrel, Up)) normalized, but simplified: project and bias to Up
+      if (Math.abs(this.cl0) > 1e-6) {
+        // Approximate lift direction: upward component orthogonal to Vrel
+        const upDot = vry * invSpd; // component along up
+        const liftDirY = Math.sqrt(Math.max(0.0, 1.0 - upDot * upDot)); // orthogonal magnitude
+        // Prefer positive lift (upward)
+        fdy += liftMag * (liftDirY > 0.1 ? liftDirY : 0.0);
+        // Horizontal lift component for balance (zero-alloc approx)
+        const horizScale = liftMag * upDot * invSpd * 0.5;
+        fdx += horizScale * vrx;
+        fdz += horizScale * vrz;
+      }
     }
 
     // Accurate local ENU Coriolis acceleration: -2 ω × v (zero-alloc, high-fidelity long-range)
@@ -346,7 +368,7 @@ export class HyperAerospaceCore {
     out[1] = vy;
     out[2] = vz;
 
-    // Linear acceleration (Thrust/Control + Aero Drag + Gravity + Coriolis)
+    // Linear acceleration (Thrust/Control + Aero Drag/Lift + Gravity + Coriolis)
     out[3] = (this.force[0] + fdx) * invM + corX;
     out[4] = (this.force[1] + fdy) * invM - gLocal + corY;
     out[5] = (this.force[2] + fdz) * invM + corZ;
@@ -449,6 +471,7 @@ export class HyperAerospaceCore {
     if (spd > 10000) issues.push('speed extreme');
     const windSpd = Math.hypot(this.wind[0], this.wind[1], this.wind[2]);
     if (windSpd > 200) issues.push('wind extreme');
+    if (Math.abs(this.cl0) > 5.0) issues.push('Cl0 extreme');
     // Coriolis edge check (should be small)
     const corMag = Math.hypot(this.omegaEarth[0], this.omegaEarth[1], this.omegaEarth[2]);
     if (corMag > 1e-3) issues.push('Earth rate magnitude extreme');
