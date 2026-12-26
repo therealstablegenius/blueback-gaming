@@ -427,3 +427,58 @@ test('simulated polar replay preserves float state, fixed state and telemetry at
   }
   assert.notDeepEqual(first.fixedState, reference.fixedState, 'custom polar affects the trajectory');
 });
+
+// These checks exercise the fictional world-axis side-force approximation.
+// A body-relative sideslip model would also need to use aircraft attitude.
+test('v5.0 simulated side force is horizontal, normal to flow and bounded', () => {
+  const flight = windScenario();
+  const baseline = new Float64Array(13);
+  const response = new Float64Array(13);
+  const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
+
+  for (const [east, up, north] of [[80, 20, -40], [-80, 20, -40], [0, 20, -40], [0, 20, 0], [0, 0, 0]]) {
+    flight.state.set([east + 5, up - 1, north + 4], 3);
+    flight.setCyBeta(0);
+    flight._evalDerivative(flight.state, baseline);
+    const horiz = Math.hypot(east, north);
+    for (const slope of [2, -2, 100, Infinity]) {
+      flight.setCyBeta(slope);
+      flight._evalDerivative(flight.state, response);
+      const force = [3, 4, 5].map(i => (response[i] - baseline[i]) * flight.mass);
+      const beta = horiz > 0 ? Math.atan2(east, horiz) : 0;
+      const cy = Number.isFinite(slope) ? Math.max(-1.5, Math.min(1.5, slope * beta)) : 0;
+      const side = 0.5 * density * (east ** 2 + up ** 2 + north ** 2) * flight.refArea * cy;
+      assert.ok(force.every(Number.isFinite));
+      assert.ok(Math.abs(force[1]) < 1e-8, 'no vertical force');
+      assert.ok(Math.abs(force[0] * east + force[2] * north) < 1e-6, 'normal to airflow');
+      assert.ok(Math.abs(force[0] - (horiz ? -north / horiz * side : 0)) < 1e-8);
+      assert.ok(Math.abs(force[2] - (horiz ? east / horiz * side : 0)) < 1e-8);
+    }
+  }
+  flight.setCyBeta(5.1);
+  assert.ok(flight.validate().includes('cyBeta extreme'));
+});
+
+test('v5.0 simulated side force responds to wind and repeats at every tick', () => {
+  const configured = (slope) => {
+    const flight = windScenario();
+    flight.setCyBeta(slope);
+    flight.setWindShear(0.006, 0.002, -0.004);
+    flight.setGust(3, Math.PI / 60, 3);
+    flight.setCl0(0.3);
+    return flight;
+  };
+  const first = configured(2);
+  const replay = configured(2);
+  const disabled = configured(0);
+  const invalid = configured(NaN);
+  for (let tick = 1; tick <= 1200; tick++) {
+    for (const flight of [first, replay, disabled, invalid]) flight.step();
+    for (const key of ['state', 'fixedState', 'telemetry']) {
+      assert.deepEqual(first[key], replay[key], key + ' at ' + tick);
+      assert.deepEqual(disabled[key], invalid[key], key + ' at ' + tick);
+    }
+    assert.ok(first.state.every(Number.isFinite));
+  }
+  assert.notDeepEqual(first.fixedState, disabled.fixedState);
+});

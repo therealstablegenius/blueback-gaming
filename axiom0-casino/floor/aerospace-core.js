@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.9) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v5.0) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -22,6 +22,8 @@
  *          defaults (cl0=0, gust=0) preserve bit-compatible lockstep & edge-case robustness
  *  - v4.9: Zero-GC induced drag polar (Oswald efficiency / AR) + optional AOA-linear Cl alpha term for higher aero fidelity;
  *          defaults (kInd=0 or cl0=0, cla=0) preserve bit-compatible lockstep & edge cases
+ *  - v5.0: Zero-GC deterministic sideslip beta approximation + lateral side-force (Cy) for higher 6DOF fidelity;
+ *          defaults (cyBeta=0) preserve bit-compatible lockstep & edge-case robustness
  * ============================================================================
  */
 
@@ -267,7 +269,8 @@ export class AerospaceGNC {
  * v4.7: Zero-GC deterministic vertical gust (tick-locked sinusoid) for turbulence fidelity.
  * v4.8: Zero-GC proper perpendicular lift (cross-product) + lateral gust component (phase-offset, tick-locked).
  * v4.9: Zero-GC induced drag polar (Oswald/AR) + optional AOA-linear Cl for aero fidelity.
- * Prior Cl0=0 & cla=0 & kInd=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
+ * v5.0: Zero-GC deterministic sideslip beta + lateral Cy for higher 6DOF fidelity.
+ * Prior Cl0=0 & cla=0 & kInd=0 & cyBeta=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -312,6 +315,7 @@ export class HyperAerospaceCore {
     this.aspectRatio = 8.0; // wing AR for induced drag
     this.oswaldE = 0.8; // Oswald efficiency; used only when cl nonzero
     this.kInd = 0.0; // induced drag factor Cl^2 / (pi AR e); default 0 for lockstep (set >0 for polar)
+    this.cyBeta = 0.0; // side-force coefficient per rad beta; default 0 preserves lockstep
     this.maxThrust = 48000.0;
     this.invInertia = new Float64Array([1.0 / 3200.0, 1.0 / 5400.0, 1.0 / 4800.0]);
 
@@ -366,6 +370,11 @@ export class HyperAerospaceCore {
     this.kInd = Number.isFinite(k) && k >= 0 ? k : 0.0;
   }
 
+  /** Zero-alloc set of side-force slope Cy/beta (per rad). Default 0 preserves lockstep. */
+  setCyBeta(cyb) {
+    this.cyBeta = Number.isFinite(cyb) ? cyb : 0.0;
+  }
+
   _evalDerivative(s, out) {
     const invM = 1.0 / this.mass;
     const vx = s[3], vy = s[4], vz = s[5];
@@ -401,6 +410,15 @@ export class HyperAerospaceCore {
     const cdInd = kIndEff * clClamped * clClamped;
     const dragMag = qBar * this.refArea * (cd + cdInd);
     const liftMag = qBar * this.refArea * clClamped; // zero-alloc lift with polar
+    // Approximate sideslip beta (rad) from horizontal relative components; zero-alloc body-agnostic
+    let beta = 0.0;
+    if (speed > 1e-5) {
+      const horiz = Math.hypot(vrx, vrz);
+      beta = Math.atan2(vrx, Math.max(horiz, 1e-5)); // positive to east relative to path plane
+    }
+    const cy = this.cyBeta * beta;
+    const cyClamped = Math.max(-1.5, Math.min(1.5, cy));
+    const sideMag = qBar * this.refArea * cyClamped;
 
     let fdx = 0.0, fdy = 0.0, fdz = 0.0;
     if (speed > 1e-5) {
@@ -425,6 +443,17 @@ export class HyperAerospaceCore {
           fdx += lx * invL;
           fdy += ly * invL; // positive bias to up naturally
           fdz += lz * invL;
+        }
+      }
+      // Zero-alloc lateral side-force: perpendicular to Vrel in horizontal plane (right-handed, toward positive beta)
+      if (Math.abs(cyClamped) > 1e-6 && speed > 1e-5) {
+        const horiz = Math.hypot(vrx, vrz);
+        if (horiz > 1e-5) {
+          // sideDir ≈ (-vrz, 0, vrx) / horiz  (perpendicular in ENU horizontal)
+          const sx = -vrz / horiz;
+          const sz = vrx / horiz;
+          fdx += sideMag * sx;
+          fdz += sideMag * sz;
         }
       }
     }
@@ -562,9 +591,11 @@ export class HyperAerospaceCore {
     if (Math.abs(this.cl0) > 5.0) issues.push('Cl0 extreme');
     if (Math.abs(this.cla) > 10.0) issues.push('Cla extreme');
     if (this.kInd < 0 || this.kInd > 1.0) issues.push('kInd extreme');
+    if (Math.abs(this.cyBeta) > 5.0) issues.push('cyBeta extreme');
     // Coriolis edge check (should be small)
     const corMag = Math.hypot(this.omegaEarth[0], this.omegaEarth[1], this.omegaEarth[2]);
     if (corMag > 1e-3) issues.push('Earth rate magnitude extreme');
     return issues;
   }
 }
+

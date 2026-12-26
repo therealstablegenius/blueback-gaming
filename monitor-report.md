@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-26T10:06Z · live verification (Incident #83 dedicated response)
+2026-12-26T13:13Z · live re-verification (Incident #83 dedicated response)
 
 ### Status
 Incident #83 remains resolved. Live checks confirm:
@@ -11,6 +11,7 @@ Incident #83 remains resolved. Live checks confirm:
 - /world/ws → 426 (Expected a WebSocket — route + DO reachable)
 - /truth-ave/ws → 426
 - /arena/ws → 426
+- Arena handshake (deep): WebSocket connects and receives WELCOME (wave, players, leaderboard)
 
 All listed endpoints return expected 200 (pages after redirect or APIs) or 426 (WebSocket hubs on plain GET). Games remain up and responsive. No auth, routing, 500, or 1101 issues observed on these paths.
 
