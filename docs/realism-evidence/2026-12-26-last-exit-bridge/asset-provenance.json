@@ -1,0 +1,38 @@
+{
+  "asset": "The Last Exit original fictional schematic river bridge rail and shoulder deck",
+  "baselineCommit": "b15a4ca9d784cc772e479f6e5b146bfc7702b6ef",
+  "source": "axiom0-casino/floor/gate70.js",
+  "units": "game metres, not surveyed dimensions",
+  "original": true,
+  "reference": {
+    "title": "FHWA PDDM Chapter 8, section 8.5.3.4 Bridge Railings",
+    "url": "https://highways.dot.gov/sites/fhwa.dot.gov/files/Chapter_08.pdf#page=41",
+    "use": "General factual design principle: railing belongs on a bridge deck. No text, drawing, actual engineering profile, agency branding or numeric standard copied."
+  },
+  "dimensions": {
+    "roadWidthM": 14.8, "lengthM": 70, "shoulderEachM": 0.9,
+    "deckWidthM": 16.6, "deckTopM": -0.012, "deckBottomM": -0.45,
+    "railWidthM": 0.35, "railTopM": 1.1, "postWidthM": 0.5,
+    "postTopM": 1.6, "postCount": 14, "postSpacingM": 11,
+    "roadGridM": 6
+  },
+  "geometry": {
+    "format": "non-indexed procedural Three BufferGeometry with flat geometric normals",
+    "beforeMeshes": 16, "afterMeshes": 2,
+    "beforeTriangles": 192, "afterTrianglesInTest": [484,508],
+    "quality": "same small static geometry for high and mobile; existing renderer pixel ratio tiers unchanged",
+    "lifecycle": "replace and dispose both buffers only when crossing anchor or curvature changes",
+    "textureResolution": null, "newTextures": 0, "compression": "not added"
+  },
+  "material": {
+    "rail": {"color":"#6a707a","roughness":0.6,"metalness":0,"change":"unchanged"},
+    "deck": {"color":"#67686a","roughness":0.94,"metalness":0,"type":"MeshStandardMaterial"}
+  },
+  "collision": "visual-only, no collision, driving lane, physics or route modifications",
+  "licenses": {
+    "newExternalAssets": [], "newExternalDependencies": [],
+    "existingThree":"r170 MIT",
+    "testedThreeModuleSha256":"ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+  },
+  "limitations":"No structural/engineering certification, surveyed footprint, actual bridge profile, water terrain reconstruction, crash behavior or hardware FPS claim."
+}

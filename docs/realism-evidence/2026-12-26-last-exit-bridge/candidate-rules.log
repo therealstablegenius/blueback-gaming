@@ -1,0 +1,28 @@
+✔ nine missions, each with an intro, an outro, a twist and a goal (1.955287ms)
+✔ no copied text: story lines are short original sentences (0.490219ms)
+✔ driving moves you forward and steering stays on the road (17.073171ms)
+✔ the stake kills a thrall in the lane and spends ammo; empty means no shot (1.337756ms)
+✔ horn clears bats and the holy slick destroys a chaser (0.826105ms)
+✔ hitting civilians costs conscience; three ends the run (10.252522ms)
+✔ ram a faster-than-them thrall kills it and hurts you a little (0.384529ms)
+✔ mission 1 is won by six kills; mission 9 by the Count; boss gate fills and can fail (10.211896ms)
+✔ the ally escort fails when the ally dies and wins on arrival (1.152362ms)
+✔ hold mission (Breezewood) wins by surviving the clock (97.832047ms)
+✔ fuzz: every mission runs 4 minutes of random driving with no NaN, no leaks and sane stats (747.119444ms)
+✔ a sensible driver (picks a free lane, stakes what is ahead) wins mission 1 on several seeds (488.919631ms)
+✔ GPS mapper: origin is zero, east/north signs are right, distances are plausible (8.609135ms)
+✔ both routes: nine missions, eight real-highway legs, nine coordinates, highlights inside each leg (0.973257ms)
+✔ Europe missions and every leg play without NaN, and a leg can be driven to its end (335.172052ms)
+✔ Britain: London, then the cities of its orbit, finishing at Coventry; GPS legs are sane (0.893146ms)
+✔ all 24 highway legs use schematic destination bearings, not device GPS or vehicle heading (3.84163ms)
+✔ fourteen seals: seven sins, seven virtues, one per city, each with a lesson, hell and heaven (0.828318ms)
+✔ every side quest runs 90 seconds without NaN and can end (138.970298ms)
+✔ howard's nine houses: nine, each a different beat and a playable mission with a machine line and a seed (226.560808ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2368.290478

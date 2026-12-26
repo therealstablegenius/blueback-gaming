@@ -65,8 +65,64 @@ const RIVERS = { us: ['MISSOURI', 'MISSISSIPPI', 'WABASH', 'OHIO', 'MONONGAHELA'
 const hillMat = new THREE.MeshStandardMaterial({ color: 0x24301f, roughness: 1, flatShading: true }), hills = [];
 for (let i = 0; i < 26; i++) { const h = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 7), hillMat); h.userData.i = i; scene.add(h); hills.push(h); }
 const waterMat = new THREE.MeshStandardMaterial({ color: 0x1a4a7a, emissive: 0x0b2a4a, emissiveIntensity: 0.9, roughness: 0.15, metalness: 0.3, transparent: true, opacity: 0.92 }), railMat = new THREE.MeshStandardMaterial({ color: 0x6a707a, roughness: 0.6 });
+// The river and its label retain their original tangent-aligned layout. The bridge
+// deck and rail share layRoad's globally snapped 6 m centreline, including bends.
+// All coordinates are original fictional scenery in game metres, not surveyed bridge design.
+const BRIDGE_HALF_LENGTH = 35, BRIDGE_SHOULDER = 0.9, BRIDGE_DECK_TOP = -0.012;
+const deckMat = new THREE.MeshStandardMaterial({ color: 0x67686a, roughness: 0.94, metalness: 0 });
+function bridgeRoadCentre(s, k) {
+  const a = Math.floor(s / SEG_LEN) * SEG_LEN;
+  return bend(a, k) + (bend(a + SEG_LEN, k) - bend(a, k)) * (s - a) / SEG_LEN;
+}
+function bridgePrism(out, sc, k, from, to, left, right, bottom, top) {
+  const samples = [from];
+  for (let t = (Math.floor(from / SEG_LEN) + 1) * SEG_LEN; t < to; t += SEG_LEN) samples.push(t);
+  samples.push(to);
+  const ring = (s) => {
+    const x = bridgeRoadCentre(s, k) - bend(sc, k), z = sc - s;
+    return [[x + left, bottom, z], [x + right, bottom, z], [x + right, top, z], [x + left, top, z]];
+  };
+  const quad = (a, b, c, d) => out.push(...a, ...b, ...c, ...a, ...c, ...d);
+  let previous = ring(samples[0]);
+  quad(...previous); // near end, +Z
+  for (let i = 1; i < samples.length; i++) {
+    const next = ring(samples[i]);
+    for (let j = 0; j < 4; j++) { const n = (j + 1) % 4; quad(previous[j], next[j], next[n], previous[n]); }
+    previous = next;
+  }
+  quad(previous[3], previous[2], previous[1], previous[0]); // far end, -Z
+}
+function bridgeGeometry(sc, k) {
+  const steel = [], deck = [], from = sc - BRIDGE_HALF_LENGTH, to = sc + BRIDGE_HALF_LENGTH;
+  bridgePrism(deck, sc, k, from, to, -HALF - BRIDGE_SHOULDER, HALF + BRIDGE_SHOULDER, -0.45, BRIDGE_DECK_TOP);
+  for (const side of [-1, 1]) {
+    const x = side * (HALF + 0.4);
+    bridgePrism(steel, sc, k, from, to, x - 0.175, x + 0.175, BRIDGE_DECK_TOP, 1.1);
+    for (let j = -3; j <= 3; j++) {
+      const at = sc + j * 11;
+      bridgePrism(steel, sc, k, at - 0.25, at + 0.25, x - 0.25, x + 0.25, BRIDGE_DECK_TOP, 1.6);
+    }
+  }
+  const meshGeometry = (data) => {
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(data, 3));
+    geo.computeVertexNormals(); geo.computeBoundingSphere(); return geo;
+  };
+  return { steel: meshGeometry(steel), deck: meshGeometry(deck) };
+}
+function updateBridge(c, sc, k) {
+  const { bridge, steel, deck } = c.userData;
+  // Counter-rotate the child so its coordinates track the actual world road ribbon.
+  bridge.rotation.y = -c.rotation.y;
+  if (c.userData.bridgeS === sc && c.userData.bridgeK === k) return;
+  const next = bridgeGeometry(sc, k);
+  steel.geometry.dispose(); deck.geometry.dispose();
+  steel.geometry = next.steel; deck.geometry = next.deck;
+  c.userData.bridgeS = sc; c.userData.bridgeK = k;
+}
 const crossings = [0, 1].map(() => { const g = new THREE.Group(); const w = new THREE.Mesh(new THREE.PlaneGeometry(700, 70), waterMat); w.rotation.x = -Math.PI / 2; w.position.y = -0.03; g.add(w);
-  for (const sx of [-1, 1]) { const r = new THREE.Mesh(new THREE.BoxGeometry(0.35, 1.1, 70), railMat); r.position.set(sx * (HALF + 0.4), 0.55, 0); g.add(r); for (let k = -3; k <= 3; k++) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.5, 1.6, 0.5), railMat); p.position.set(sx * (HALF + 0.4), 0.8, k * 11); g.add(p); } }
+  const bridge = new THREE.Group(), steel = new THREE.Mesh(new THREE.BufferGeometry(), railMat), deck = new THREE.Mesh(new THREE.BufferGeometry(), deckMat);
+  bridge.add(deck, steel); g.add(bridge); Object.assign(g.userData, { bridge, steel, deck });
   const spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: signTex('', 'RIVER'), fog: true })); spr.scale.set(12, 3, 1); spr.position.set(-(HALF + 6), 5, 0); g.add(spr); g.userData.spr = spr; g.userData.name = ''; scene.add(g); return g; });
 const RIVER_PERIOD = 1600, RIVER_AT = 700; let riverName = 'RIVER', hillCol = 0x24301f, terrainOn = true;
 const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -76,7 +132,7 @@ function terrainTick(s) {
   hills.forEach((h, i) => { const hs = base + i * sp / 2 * 1, k = Math.round(hs / (sp / 2)), side = hash(k) < 0.5 ? -1 : 1, off = 70 + hash(k + 7) * 170, ht = 22 + hash(k + 3) * 70, rad = 38 + hash(k + 5) * 55;
     h.position.set(wx(hs, side * off), ht / 2 - 1, wz(hs)); h.scale.set(rad, ht, rad); h.rotation.y = hash(k + 9) * 6; });
   const kk = Math.floor((s - RIVER_AT + 120) / RIVER_PERIOD);
-  crossings.forEach((c, n) => { const sc = (kk + n) * RIVER_PERIOD + RIVER_AT; c.position.set(wx(sc, 0), 0, wz(sc)); c.rotation.y = -Math.atan(bendD(sc, K));
+  crossings.forEach((c, n) => { const sc = (kk + n) * RIVER_PERIOD + RIVER_AT; c.position.set(wx(sc, 0), 0, wz(sc)); c.rotation.y = -Math.atan(bendD(sc, K)); updateBridge(c, sc, K);
     const nm = RIVERS_NAME(kk + n); if (c.userData.name !== nm) { c.userData.name = nm; c.userData.spr.material.map = signTex(nm, 'RIVER'); c.userData.spr.material.needsUpdate = true; } });
 }
 function RIVERS_NAME(k) { const L = G && G.m && G.m.river ? [G.m.river, G.m.river] : (RIVERS[route] || RIVERS.us); const i = G && G.m && !G.m.river ? (((G.m.id | 0) || 1) - 1) : k; return L[((i % L.length) + L.length) % L.length]; }

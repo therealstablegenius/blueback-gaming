@@ -1,0 +1,39 @@
+{
+  "before": {
+    "count": 12768,
+    "outsideClearance": 10620,
+    "minClearanceM": 0.0500274464096826,
+    "maxClearanceM": 0.6757478331916449,
+    "missedRail": 12,
+    "deckSupport": 0,
+    "supportSamples": 12756,
+    "minTri": 192,
+    "maxTri": 192,
+    "meshCount": 16,
+    "minFaceArea": null
+  },
+  "after": {
+    "count": 12768,
+    "outsideClearance": 0,
+    "minClearanceM": 0.149999304507217,
+    "maxClearanceM": 0.22500068478236912,
+    "missedRail": 0,
+    "deckSupport": 12768,
+    "supportSamples": 12768,
+    "minTri": 484,
+    "maxTri": 508,
+    "meshCount": 2,
+    "minFaceArea": 0.062499940395355225
+  }
+}
+✔ actual curved rail hits preserve positive clearance and supported deck at all sampled crossing phases (753.944178ms)
+✔ bridge meshes update only for changing river anchor/curvature; replaced meshes are disposed; terrain visibility retained (3.65569ms)
+✔ unchanged terrain water, sign, road positions and all code outside visual bridge section (2.44194ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1386.347328

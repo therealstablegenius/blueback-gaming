@@ -1,0 +1,28 @@
+{
+  "before": {
+    "count": 12768,
+    "outsideClearance": 10620,
+    "minClearanceM": 0.0500274464096826,
+    "maxClearanceM": 0.6757478331916449,
+    "missedRail": 12,
+    "deckSupport": 0,
+    "supportSamples": 12756,
+    "minTri": 192,
+    "maxTri": 192,
+    "meshCount": 16,
+    "minFaceArea": null
+  },
+  "after": {
+    "count": 12768,
+    "outsideClearance": 0,
+    "minClearanceM": 0.149999304507217,
+    "maxClearanceM": 0.22500068478236912,
+    "missedRail": 0,
+    "deckSupport": 12768,
+    "supportSamples": 12768,
+    "minTri": 484,
+    "maxTri": 508,
+    "meshCount": 2,
+    "minFaceArea": 0.062499940395355225
+  }
+}
