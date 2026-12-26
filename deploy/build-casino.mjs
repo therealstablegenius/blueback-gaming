@@ -1,4 +1,5 @@
 import {stamp} from './stamp.mjs';
+import {buildCampus} from '../institute/coursework/build.mjs';
 import {orDelete,refuseBrokenBuild} from './check-modules.mjs';
 import {writePolicies} from './policies.mjs';
 import {buildEngine} from './build-engine.mjs';
@@ -170,6 +171,7 @@ function assemble(out) {
   writeStorePages(target); // app-store editions of Truth Ave and the werewolf
   addNarrator(out); addRadio(out); // after the store editions, which carry no YouTube
   writePolicies(repo,out); // /privacy/<game>: one privacy policy per game
+  buildCampus(out);
   stamp(repo,out);
   refuseBrokenBuild(repo,out); // last: throws if any game code in it cannot load
   return {out,preservedOpening};

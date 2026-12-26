@@ -29,6 +29,7 @@ export function localServer(core,options={}){
   // Every built subfolder (hall, kc3d, london3d/models, ...), so a new 3D asset folder is never left out.
   for(const e of fs.readdirSync(path.join(root,'casino-floor'),{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   assets['/casino-floor/']='casino-floor/index.html';
+  for(const f of ['university-directory.html','bu-campus.css','bu-campus.js'])if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
   const nasa=path.join(root,'nasa-maps');if(fs.existsSync(nasa))for(const e of fs.readdirSync(nasa,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   const donDir=path.join(root,'the-don');if(fs.existsSync(donDir))for(const e of fs.readdirSync(donDir,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   const geninedir=path.join(root,'genine');

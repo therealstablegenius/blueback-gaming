@@ -58,6 +58,7 @@ export function siteFrameOptions(path:string): string | undefined {
   return path==='/the-don/mobility.html'?'SAMEORIGIN':undefined;
 }
 export function sitePagePolicy(path: string): string | undefined {
+  if(path==='/university-directory.html')return "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
   if(path==='/genine/index.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/the-don/index.html')return DON.replace("frame-src 'none'","frame-src 'self'");
   if(path==='/the-don/mobility.html')return DON.replace("frame-ancestors 'none'","frame-ancestors 'self'");
