@@ -1,0 +1,41 @@
+{"baseline":8,"candidate":0,"triangles":[3724,3724],"batches":[3,4],"worstGap":1.9300000953674317}
+✔ unchanged game source outside the strip block and unchanged non-terrace geometry (5.108792ms)
+✔ all eight closed terrace boxes reach grade, same tread extents and 20 mm embed (0.668417ms)
+✔ 150 desktop and 40 compact crowd placement anchors remain exactly on their tread (2.026955ms)
+✔ same terrace triangle count; one static PBR instance batch, no maps/lights/dependencies (1.374763ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 228.156902
+✔ a run is its presses: late news replays to exactly the same car (36.857799ms)
+✔ two strangers are paired, race, and hear the same verdict from both sides (21.460034ms)
+✔ a red light loses to a slow clean run, and quick reactions beat quick cars (13.782739ms)
+✔ cheating: no made-up times, no presses from the future or worked out afterwards, no swapping cars (12.529391ms)
+✔ walking away: no-shows lose, leavers lose, stalled cars lose, sleepers lose their place (3.490693ms)
+✔ a friend’s invite works once, for that friend, and names are cleaned (1.530697ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 394.762026
+✔ a run is its presses: late news replays to exactly the same car (43.303247ms)
+✔ two strangers are paired, race, and hear the same verdict from both sides (27.106807ms)
+✔ a red light loses to a slow clean run, and quick reactions beat quick cars (5.780745ms)
+✔ cheating: no made-up times, no presses from the future or worked out afterwards, no swapping cars (5.053018ms)
+✔ walking away: no-shows lose, leavers lose, stalled cars lose, sleepers lose their place (8.210539ms)
+✔ a friend’s invite works once, for that friend, and names are cleaned (1.618079ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 540.948911

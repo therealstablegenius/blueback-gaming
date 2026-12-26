@@ -15,9 +15,19 @@ const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(56, 1, 0.1, 9
 const hemi = new THREE.HemisphereLight(0xf1eaff, 0x6a5b66, 2.3), key = new THREE.DirectionalLight(0xfff0d8, 2.2); key.castShadow = !LOW; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 12, bottom: -12, far: 60 }); scene.add(hemi, key, key.target);
 const std = (color, roughness = 0.9, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...more });
 { const g = new THREE.Mesh(new THREE.PlaneGeometry(700, 1500), std(0x4a4650)); g.rotation.x = -Math.PI / 2; g.position.set(0, -0.03, 400); g.receiveShadow = true; const r = new THREE.Mesh(new THREE.PlaneGeometry(13, 1100), std(0x33343a, 0.75)); r.rotation.x = -Math.PI / 2; r.position.set(0, 0, 420); r.receiveShadow = true; scene.add(g, r);
-  const lines = [], posts = [], glow = []; for (let z = 0; z < 800; z += 12) { lines.push([0, 0.012, z, 0.14, 0.01, 5], [-6.3, 0.012, z, 0.12, 0.01, 12], [6.3, 0.012, z, 0.12, 0.01, 12]); if (z % 48 === 0) for (const e of [-1, 1]) { posts.push([e * 9, 4, z, 0.16, 8, 0.16]); glow.push([e * 8.4, 8, z, 1.5, 0.14, 0.4]); } } for (const z of [0, D.QUARTER]) for (let i = 0; i < 14; i++) lines.push([-6.1 + i * 0.94, 0.016, z + (i % 2) * 0.5, 0.47, 0.01, 0.5]);
-  for (const e of [-1, 1]) { posts.push([e * 7.2, 0.45, 380, 0.3, 0.9, 780]); for (let k = 0; k < 4; k++) posts.push([e * (12 + k * 1.1), 0.5 + k * 0.55, 60, 1.1, 0.5, 150]); posts.push([e * 7, 4, D.QUARTER, 0.4, 8, 0.4]); } posts.push([0, 7.8, D.QUARTER, 14.4, 0.7, 0.4]);
-  scene.add(boxes(lines, new THREE.MeshBasicMaterial({ color: 0xe9e4d8 })), boxes(posts, std(0x4a4456, 0.6)), boxes(glow, new THREE.MeshBasicMaterial({ color: 0xffe9bd }))); }
+  const lines = [], posts = [], glow = [], terraces = []; for (let z = 0; z < 800; z += 12) { lines.push([0, 0.012, z, 0.14, 0.01, 5], [-6.3, 0.012, z, 0.12, 0.01, 12], [6.3, 0.012, z, 0.12, 0.01, 12]); if (z % 48 === 0) for (const e of [-1, 1]) { posts.push([e * 9, 4, z, 0.16, 8, 0.16]); glow.push([e * 8.4, 8, z, 1.5, 0.14, 0.4]); } } for (const z of [0, D.QUARTER]) for (let i = 0; i < 14; i++) lines.push([-6.1 + i * 0.94, 0.016, z + (i % 2) * 0.5, 0.47, 0.01, 0.5]);
+  for (const e of [-1, 1]) { posts.push([e * 7.2, 0.45, 380, 0.3, 0.9, 780]); // Original fictional concrete terraces: keep every crowd tread at its existing elevation.
+    // Seat the solid riser 20 mm below the visible grade (-0.03 m), not in mid-air.
+    for (let k = 0; k < 4; k++) {
+      const top = 0.75 + k * 0.55, base = -0.05;
+      terraces.push([e * (12 + k * 1.1), (top + base) / 2, 60, 1.1, top - base, 150, k % 2 ? 0xb3aaa0 : 0xbcb4aa]);
+    } posts.push([e * 7, 4, D.QUARTER, 0.4, 8, 0.4]); } posts.push([0, 7.8, D.QUARTER, 14.4, 0.7, 0.4]);
+  scene.add(boxes(lines, new THREE.MeshBasicMaterial({ color: 0xe9e4d8 })), boxes(posts, std(0x4a4456, 0.6)), boxes(glow, new THREE.MeshBasicMaterial({ color: 0xffe9bd })));
+  const stand = boxes(terraces, std(0xffffff, 0.92, { metalness: 0 }));
+  stand.name = 'drag-concrete-terraces';
+  stand.receiveShadow = true;
+  scene.add(stand);
+}
 const town = boxes(Array.from({ length: 150 }, (_, i) => { const h = 12 + (i * 53 % 60) * (i % 5 ? 1 : 2); return [(i % 2 ? 1 : -1) * (46 + i * 37 % 120), h / 2, -60 + i * 6.4, 14 + i % 9, h, 13 + i % 7, 0xffffff]; }), std(0x5b5470, 0.8, { emissive: 0x2a2036 })); scene.add(town);
 const bill = board(1024, 200), sign = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 2.65), new THREE.MeshBasicMaterial({ map: bill.t })); sign.position.set(0, 9.6, D.QUARTER - 0.3); sign.rotation.y = Math.PI; scene.add(sign);
 place(scene, cam, [[1, 160], [-1, 215], [1, 285], [-1, 350]].map(([e, z], k) => ({ x: e * 13.5, z, yaw: Math.PI + e * 0.4, w: 8, up: 3.2, k, kind: k % 2 ? 'screen' : 'board', reach: 260 }))); // campaign boards beside the strip

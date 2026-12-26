@@ -1,0 +1,14 @@
+desktop ladder {"meTime":8.219118533761163,"meDistance":694.514599097545,"gear":4,"trap":184.04270906882854,"left":0.14999999999999417,"foeTime":10.500565278396067,"result":"You win.","stats":"8.219 s at 184 mph, 0.150 s off the light. Big Tuesday: 10.501 s.","saved":{"rung":1,"car":"orbiter","best":{"orbiter":8.219118533761163},"name":""}}
+compact touch ladder {"meTime":8.219118533761163,"meDistance":694.514599097545,"gear":4,"trap":184.04270906882854,"left":0.14999999999999417,"foeTime":10.500565278396067,"result":"You win.","stats":"8.219 s at 184 mph, 0.150 s off the light. Big Tuesday: 10.501 s.","saved":{"rung":1,"car":"orbiter","best":{"orbiter":8.219118533761163},"name":""}}
+desktop two-player keyboard {"meTime":8.219118533761163,"meDistance":524.4407092531845,"gear":4,"trap":184.04270906882854,"left":0.14999999999999417,"foeTime":8.59747686429898,"result":"You win.","stats":"8.219 s at 184 mph, 0.150 s off the light. Player two: 8.597 s.","saved":{"rung":0,"car":"orbiter","best":{"orbiter":8.219118533761163},"name":""}}
+✔ desktop ladder source-handler replay: paired baseline and candidate (43.293101ms)
+✔ compact touch ladder source-handler replay: paired baseline and candidate (14.619804ms)
+✔ desktop two-player keyboard source-handler replay: paired baseline and candidate (9.608239ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 257.710248

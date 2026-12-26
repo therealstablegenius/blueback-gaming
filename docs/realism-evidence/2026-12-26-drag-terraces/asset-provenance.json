@@ -1,0 +1,18 @@
+{
+  "assetId":"drag-fictional-concrete-terraces-v1",
+  "status":"original source geometry; isolated CPU-verified, release hold",
+  "game":"Drag Howard Against the World",
+  "source":"axiom0-casino/floor/drag.js; original procedural derivative of existing Howard Rice game geometry",
+  "referenceOnly":"https://www.seattle.gov/documents/departments/neighborhoods/historicpreservation/landmarks/landmarkspreservationboard/meetingdocuments/2023/lpb081623memorialstdmnom.pdf#page=122",
+  "rights":"No third-party imagery/model/texture imported. Original in-repository code and geometry; external reference not redistributed.",
+  "units":"meters",
+  "dimensions":{"count":8,"widthEach":1.1,"lengthEach":150,"tops":[0.75,1.3,1.85,2.4],"base":-0.05,"ground":-0.03},
+  "material":{"class":"MeshStandardMaterial","perRowTints":["#bcb4aa","#b3aaa0"],"roughness":0.92,"metalness":0,"normalMap":null,"textureResolution":null,"occlusionMap":null},
+  "tiers":{"high":{"triangles":96,"instances":8},"medium":{"triangles":96,"instances":8},"mobile":{"triangles":96,"instances":8}},
+  "collision":"visual scenery only; no collider change",
+  "compression":"not applicable; box instancing, no imported mesh or textures",
+  "crossGame":"not integrated; fictional scale and material specific to Drag",
+  "newExternalAssets":0,
+  "newRuntimeDependencies":0,
+  "spdxDependencies":{"three":"existing MIT r170; exact blob 6bc781491ae24ffd29ee22c8f019cdb67c2c61b7","TimeCraftJS":"NOASSERTION; rejected pending license clarification, not imported"}
+}
