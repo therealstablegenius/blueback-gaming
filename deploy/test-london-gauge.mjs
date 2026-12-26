@@ -33,7 +33,7 @@ test('unsupported regions never fall back to Missouri, I-70 mappings intact',()=
   }
   assert.deepEqual([34,35,205,206].map(regionForMile),['kc','mid','mid','stl']);
   assert.equal(LIVE.como,LIVE.mid); assert.equal(LIVE.jc,LIVE.mid);
-  assert.deepEqual(['kc','mid','stl'].map(id=>LIVE[id].length),[10,3,6]);
+  assert.deepEqual(['kc','mid','stl'].map(id=>LIVE[id].length),[11,3,6]);
 });
 
 const tide = { t:'2026-12-25 18:48', v:'8.095', f:'0,0,0,0', q:'p' };
@@ -143,6 +143,7 @@ test('Enter on the Riders Hub link stays local without cancelling native navigat
 });
 
 for (const [title, board, label] of [
+  ['KDOT road map', 'https://www.kandrive.gov/', /KDOT.*Kansas road conditions and work zones.*new tab/],
   ['MCI board', 'https://flykc.com/flight-information', /MCI.*arrivals and departures.*new tab/],
   ['KC Streetcar boards', 'https://kcstreetcar.org/how-to-ride/arrival-times/', /KC Streetcar.*arrival predictions.*new tab/],
 ]) test(title + ' is a KC-only native external link', () => {
@@ -186,3 +187,4 @@ test('NOAA global Kp parses latest valid estimate only; strict age and provenanc
   assert.match(planetaryKpText({at:t,kp:1.33},t,true),/unavailable/);
   assert.match(planetaryKpText({kind:'noaa-estimated-kp',at:t,metres:2},t,true),/unavailable/);
 });
+

@@ -4,6 +4,7 @@
  * another app, so the games link to them instead of playing them. Traffic cameras: MoDOT's Traveler
  * Information Map (statewide), KC Scout (Kansas City), Gateway Guide (St. Louis).
  */
+const kansasRoads = 'https://www.kandrive.gov/';
 const streetcarArrivals = 'https://kcstreetcar.org/how-to-ride/arrival-times/';
 export const LIVE = {
   kc: [
@@ -17,6 +18,7 @@ export const LIVE = {
     ['🚑 PulsePoint live 911 incidents', 'https://web.pulsepoint.org/'],
     ['📷 KC Scout traffic cameras', 'https://www.kcscout.net/'],
     ['🗺️ MoDOT Traveler Information Map (cameras, crashes, work zones)', 'https://traveler.modot.org/map/'],
+    ['KDOT · Kansas road conditions and work zones (new tab)', kansasRoads],
   ],
   mid: [
     ['🗺️ MoDOT Traveler Information Map (I-70 cameras, crashes, work zones)', 'https://traveler.modot.org/map/'],
@@ -320,7 +322,7 @@ export function renderLive(el, region, note = '', resumeAnchor = null) {
   for (const [label, url] of LIVE[region]) {
     const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'live-link'; a.textContent = label;
     // Preserve native keyboard activation without triggering chat or the highway exit shortcut.
-    if (url === 'https://lets.ridekc.org/' || url === streetcarArrivals || url === 'https://flykc.com/flight-information') a.addEventListener('keydown', event => {
+    if (url === 'https://lets.ridekc.org/' || url === streetcarArrivals || url === kansasRoads || url === 'https://flykc.com/flight-information') a.addEventListener('keydown', event => {
       if (event.key === 'Enter') event.stopPropagation();
     });
     el.append(a);
@@ -329,3 +331,4 @@ export function renderLive(el, region, note = '', resumeAnchor = null) {
   if (region === 'stl' || region === 'jc' || region === 'como') gaugePanel(el, region);
 }
 export const regionForMile = (m) => (m < 35 ? 'kc' : m > 205 ? 'stl' : 'mid');
+
