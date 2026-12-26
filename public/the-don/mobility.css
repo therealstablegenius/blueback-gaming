@@ -68,7 +68,7 @@
 .vehicle-preview-header h3{margin:0;font-size:1rem;color:#e3fff5;overflow-wrap:anywhere}
 .vehicle-preview-body{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);align-items:center;gap:12px;margin-top:10px}
 #vehicle-preview-canvas{display:grid;place-items:center;min-width:0;background:#263637;border-radius:5px;overflow:hidden}
-#vehicle-preview-canvas canvas{display:block;width:min(320px,100%);height:auto}
+#vehicle-preview-canvas canvas{display:block;width:min(320px,100%);height:auto;touch-action:pan-y pinch-zoom;cursor:grab}#vehicle-preview-canvas canvas:active{cursor:grabbing}
 .vehicle-preview-controls{display:flex;flex-wrap:wrap;gap:8px;min-width:0}
 #vehicle-preview-stats{flex-basis:100%;margin:0;color:#c2d8d2;font-size:.8rem;line-height:1.4;overflow-wrap:anywhere}
 .vehicle-preview-controls button:disabled{opacity:.6;cursor:default}

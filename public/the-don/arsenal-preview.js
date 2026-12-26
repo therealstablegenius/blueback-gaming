@@ -5,11 +5,15 @@ import {itemFor} from './arsenal.js';
 import {createDisplayModel} from './arsenal-display-model.js';
 import {frameDisplayModel} from './arsenal-preview-frame.js';
 
+// One discrete rotation per 36 CSS pixels, independent of device pixel ratio.
+// Dragging keeps the existing static render and eight pose detents; no RAF,
+// extra geometry, texture, or graphics context is needed.
+const DRAG_STEP=36,TURN_STEP=Math.PI/4;
 const defaultRenderer=()=>new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
 export function createAssetPreview({panel,host,title,turn,quality,stats,close},{rendererFactory=defaultRenderer}={}){
-  let renderer=null,scene=null,camera=null,model=null,angle=0,low=false,lost=false,framedAngle=null,opener=null;
+  let renderer=null,scene=null,camera=null,model=null,heading=0,low=false,lost=false,framedAngle=null,opener=null,drag=null;
   const controls=enabled=>{turn.disabled=!enabled;quality.disabled=!enabled};
-  const clearMetrics=()=>{for(const key of ['modelId','triangles','draws','lod','previewState'])delete panel.dataset[key]};
+  const clearMetrics=()=>{for(const key of ['modelId','triangles','draws','lod','rotation','previewState'])delete panel.dataset[key]};
   stats.setAttribute('aria-live','polite');
   // Nonmodal inspection region: name the target, enter it on an explicit
   // open, and give the player a direct keyboard route back to the source.
@@ -24,13 +28,44 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     opener?.setAttribute('aria-expanded','true');
   }
   controls(false);
+  function endDrag(event){
+    if(!drag||(event&&event.pointerId!==drag.id))return;
+    const {canvas,id}=drag;drag=null;
+    // Clearing first also makes lostpointercapture reentrancy harmless.
+    try{if(canvas.hasPointerCapture?.(id))canvas.releasePointerCapture(id);}catch{/* pointer may already have ended */}
+  }
+  function rotate(steps){
+    if(!model||lost||!steps)return;
+    const next=((heading+steps)%8+8)%8;
+    if(next===heading)return;
+    heading=next;render();
+  }
+  function pointerDown(event){
+    if(!model||lost||drag||event.isPrimary===false||event.button!==0||!Number.isFinite(event.clientX))return;
+    const canvas=renderer?.domElement;
+    if(!canvas)return;
+    try{canvas.setPointerCapture(event.pointerId);}catch{return;}
+    drag={canvas,id:event.pointerId,x:event.clientX};
+  }
+  function pointerMove(event){
+    if(!drag||drag.id!==event.pointerId||!Number.isFinite(event.clientX))return;
+    const steps=Math.trunc((event.clientX-drag.x)/DRAG_STEP);
+    if(!steps)return;
+    drag.x+=steps*DRAG_STEP;
+    rotate(steps);
+  }
+  const pointerEvents=[
+    ['pointerdown',pointerDown],['pointermove',pointerMove],
+    ['pointerup',endDrag],['pointercancel',endDrag],['lostpointercapture',endDrag]
+  ];
   function releaseModel(){
-    model?.dispose();model=null;scene=null;camera=null;framedAngle=null;
+    endDrag();model?.dispose();model=null;scene=null;camera=null;framedAngle=null;
   }
   function resetGraphics(){
     releaseModel();
     if(renderer){
       const canvas=renderer.domElement;
+      for(const [type,handler] of pointerEvents)canvas.removeEventListener(type,handler);
       canvas.removeEventListener('webglcontextlost',contextLost);
       canvas.removeEventListener('webglcontextrestored',contextRestored);
       renderer.dispose();renderer.forceContextLoss();canvas.remove();renderer=null;
@@ -57,7 +92,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     event?.preventDefault();
     if(!renderer||!model)return;
     if(focusedControls())focusTitle();
-    lost=true;controls(false);clearMetrics();
+    endDrag();lost=true;controls(false);clearMetrics();
     panel.dataset.previewState='context-lost';
     stats.textContent='Graphics context interrupted. Waiting for recovery. You can close and reopen the preview.';
   }
@@ -69,14 +104,15 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     if(!model||!renderer||lost)return;
     try{
       if(renderer.getContext().isContextLost()){contextLost();return;}
+      const angle=heading*TURN_STEP;
       if(framedAngle!==angle||!camera){camera=frameDisplayModel(model,angle);framedAngle=angle;}
       model.pose(angle,low);
       renderer.render(scene,camera);
       if(renderer.getContext().isContextLost()){contextLost();return;}
       const b=model.budget(low);
-      stats.textContent=(low?'Reduced':'Detailed')+' · '+b.triangles+' model triangles · '+renderer.info.render.calls+' rendered draws';
+      stats.textContent=(low?'Reduced':'Detailed')+' · '+b.triangles+' model triangles · '+renderer.info.render.calls+' rendered draws · View '+(heading*45)+'° · Drag sideways to turn.';
       panel.dataset.modelId=model.id;panel.dataset.triangles=String(renderer.info.render.triangles);
-      panel.dataset.draws=String(renderer.info.render.calls);panel.dataset.lod=low?'low':'high';panel.dataset.previewState='ready';
+      panel.dataset.draws=String(renderer.info.render.calls);panel.dataset.lod=low?'low':'high';panel.dataset.rotation=String(heading*45);panel.dataset.previewState='ready';
       quality.textContent=low?'Detailed model':'Reduced model';
       controls(true);
     }catch(e){unavailable();}
@@ -86,7 +122,8 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     renderer.setPixelRatio(1);renderer.setSize(320,190,false);renderer.outputColorSpace=T.SRGBColorSpace;
     renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.4;
     const canvas=renderer.domElement;
-    canvas.setAttribute('aria-label','3D equipment model');
+    canvas.setAttribute('aria-label','3D equipment model. Drag sideways or use the turn button to change the view.');
+    for(const [type,handler] of pointerEvents)canvas.addEventListener(type,handler);
     // Three.js registers its own handlers during construction. Restore our
     // static draw only after the renderer has re-created its internal state.
     canvas.addEventListener('webglcontextlost',contextLost);
@@ -103,7 +140,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
       const sun=new T.DirectionalLight(0xffefd6,3.9);sun.position.set(6,9,7);
       const rim=new T.DirectionalLight(0x79d3ec,2.5);rim.position.set(-4,2,-5);
       scene.add(hemi,sun,rim,model.root);
-      angle=0;low=false;quality.textContent='Reduced model';title.textContent=itemFor(id).name;panel.hidden=false;
+      heading=0;low=false;quality.textContent='Reduced model';title.textContent=itemFor(id).name;panel.hidden=false;
       if(lost)contextLost();else render();
     }catch(e){unavailable();}
     if(!panel.hidden){
@@ -111,8 +148,8 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
       panel.scrollIntoView({block:'nearest'});
     }
   }
-  turn.addEventListener('click',()=>{if(!model||lost)return;angle=(angle+Math.PI/4)%(Math.PI*2);render()});
-  quality.addEventListener('click',()=>{if(!model||lost)return;low=!low;render()});
+  turn.addEventListener('click',()=>{endDrag();rotate(1)});
+  quality.addEventListener('click',()=>{endDrag();if(!model||lost)return;low=!low;render()});
   close.addEventListener('click',dismiss);
   panel.addEventListener('keydown',event=>{
     if(event.key==='Escape'&&!panel.hidden){

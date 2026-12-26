@@ -14,6 +14,9 @@ class Element extends EventTarget{
   append(el){this.children.push(el);el.parent=this}
   remove(){if(this.parent){const list=this.parent.children;list.splice(list.indexOf(this),1);this.parent=null}}
   scrollIntoView(){}
+  setPointerCapture(id){this.captured=id}
+  hasPointerCapture(id){return this.captured===id}
+  releasePointerCapture(id){if(this.captured===id){this.captured=null;this.dispatchEvent(pointer('lostpointercapture',id,0))}}
   click(){if(!this.disabled)this.dispatchEvent(new Event('click'))}
 }
 function harness(){
@@ -197,4 +200,74 @@ test('lost context and rendering errors move focus off disabled preview controls
   assert.equal(doc.activeElement,view.title);
   assert.equal(a.attrs['aria-expanded'],'true');view.close.click();
   assert.equal(doc.activeElement,a);
+});
+
+// The preview uses real model and camera construction; this fixture delivers
+// synthetic pointer events, not browser/device input or GPU readback.
+function pointer(type,pointerId,clientX,extras={}){
+ const event=new Event(type,{cancelable:true});
+ for(const [key,value] of Object.entries({pointerId,clientX,button:0,isPrimary:true,...extras}))
+   Object.defineProperty(event,key,{value});
+ return event;
+}
+const send=(canvas,type,id,x,extra)=>canvas.dispatchEvent(pointer(type,id,x,extra));
+
+test('direct horizontal drag shares the existing eight turntable detents without redraws for taps, jitter or a second pointer',()=>{
+ const h=harness();
+ for(const {id} of ARSENAL){
+  h.preview.show(id,h.trigger());
+  const r=h.renderers.at(-1),c=r.domElement,p=h.view.panel;
+  const first=r.camera,draws=r.draws;
+  send(c,'pointerdown',7,100,{button:2});send(c,'pointermove',7,160);
+  assert.equal(r.draws,draws);
+  send(c,'pointerdown',7,100);assert.ok(c.hasPointerCapture(7));
+  assert.equal(p.dataset.rotation,'0');
+  send(c,'pointermove',7,121);assert.equal(r.draws,draws);
+  send(c,'pointerdown',8,100,{isPrimary:false});send(c,'pointermove',8,200);
+  assert.equal(r.draws,draws);
+  send(c,'pointermove',7,136);
+  assert.equal(p.dataset.rotation,'45');assert.equal(r.draws,draws+1);
+  assert.notEqual(r.camera,first);
+  const rotated=r.camera;
+  send(c,'pointermove',7,137);assert.equal(r.camera,rotated);assert.equal(r.draws,draws+1);
+  send(c,'pointermove',7,208);
+  assert.equal(p.dataset.rotation,'135');assert.equal(r.draws,draws+2);
+  send(c,'pointermove',7,100);
+  assert.equal(p.dataset.rotation,'0');assert.equal(r.draws,draws+3);
+  send(c,'pointermove',7,64);
+  assert.equal(p.dataset.rotation,'315');
+  const detent=r.draws;send(c,'pointermove',7,64-8*36);
+  assert.equal(p.dataset.rotation,'315');assert.equal(r.draws,detent);
+  send(c,'pointerup',7,64);assert.equal(c.hasPointerCapture(7),false);
+  const stopped=r.draws;send(c,'pointermove',7,160);assert.equal(r.draws,stopped);
+  h.view.turn.click();assert.equal(p.dataset.rotation,'0');
+  const framing=r.camera;h.view.quality.click();assert.equal(p.dataset.rotation,'0');assert.equal(r.camera,framing);
+  assert.equal(p.dataset.lod,'low');assert.equal(h.view.host.children.length,1);
+  h.preview.close();
+ }
+});
+
+test('cancel, lost capture, model replacement, context loss and close terminate a drag before any further draw',()=>{
+ const h=harness();
+ h.preview.show('glyph',h.trigger());const r=h.renderers[0],c=r.domElement,p=h.view.panel;
+ for(const type of ['pointercancel','lostpointercapture']){
+  send(c,'pointerdown',1,100);send(c,'pointermove',1,136);
+  if(type==='lostpointercapture')c.releasePointerCapture(1);else send(c,type,1,136);
+  const draws=r.draws;
+  assert.equal(c.hasPointerCapture(1),false);
+  send(c,'pointermove',1,200);assert.equal(r.draws,draws);
+ }
+ send(c,'pointerdown',1,100);h.preview.show('cairn',h.trigger());
+ assert.equal(c.hasPointerCapture(1),false);assert.equal(p.dataset.rotation,'0');
+ const replacement=r.draws;send(c,'pointermove',1,200);assert.equal(r.draws,replacement);
+ send(c,'pointerdown',1,100);send(c,'pointermove',1,136);r.lose();
+ assert.equal(c.hasPointerCapture(1),false);assert.equal(p.dataset.rotation,undefined);
+ const lost=r.draws;send(c,'pointerdown',1,100);send(c,'pointermove',1,200);assert.equal(r.draws,lost);
+ r.restore();assert.equal(p.dataset.rotation,'45');
+ send(c,'pointermove',1,200);assert.equal(r.draws,lost+1);
+ send(c,'pointerdown',1,100);h.preview.close();assert.equal(c.hasPointerCapture(1),false);
+ const closed=r.draws;send(c,'pointermove',1,300);assert.equal(r.draws,closed);
+ assert.equal(h.view.host.children.length,0);assert.equal(p.dataset.rotation,undefined);
+ h.preview.show('iris',h.trigger());assert.equal(p.dataset.rotation,'0');
+ h.preview.close();
 });
