@@ -17,7 +17,7 @@ test('catalog separates agency links, static station GIS, historical police call
  for(const source of PUBLIC_SAFETY_SOURCES){
   assert.equal(source.access,'LINK_ONLY');assert.equal(source.sourceVintage,null);assert.ok(source.license);
   assert.notEqual(source.sourceTag,'AUTHORIZED_LIVE');
-  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:'2026-12-25');
+  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:'2026-12-26');
  }
 });
 test('SIM calls progress deterministically, reject arbitrary service and do not expose GPS',()=>{
@@ -25,4 +25,15 @@ test('SIM calls progress deterministically, reject arbitrary service and do not 
  for(const service of ['POLICE','FIRE','EMS']){const c=q.add(service);assert.equal(c.source,'SIM');assert.equal(c.status,'QUEUED');assert.ok(!Object.hasOwn(c,'lat')&&!Object.hasOwn(c,'address'));}
  assert.equal(q.advance().status,'ASSIGNED_SIM');assert.equal(q.advance().status,'COMPLETE_SIM');assert.equal(q.advance().service,'FIRE');
  q.reset();assert.deepEqual(q.snapshot(),[]);assert.equal(q.advance(),null);
+});
+
+test('direct EMS oversight link is separate from fire and city data terms remain link-only',()=>{
+ const ems=PUBLIC_SAFETY_SOURCES.find(x=>x.service==='EMS'&&x.kind==='OFFICIAL_RESOURCE');
+ const fire=PUBLIC_SAFETY_SOURCES.find(x=>x.service==='FIRE'&&x.kind==='OFFICIAL_RESOURCE');
+ assert.notEqual(ems.url,fire.url);assert.match(ems.url,/emergency-medical-services-ems$/);
+ for(const s of PUBLIC_SAFETY_SOURCES){
+  if(s.kind==='STATIC_GIS'||s.kind==='HISTORICAL'){
+   assert.equal(s.termsUrl,'https://data.kcmo.org/terms');assert.equal(s.termsReviewedAt,'2026-12-26');assert.match(s.license,/dataset-specific terms and vintage not verified/);assert.equal(s.access,'LINK_ONLY');
+  }else{assert.ok(!s.termsUrl);assert.ok(!s.termsReviewedAt);}
+ }
 });
