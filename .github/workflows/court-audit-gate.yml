@@ -1,0 +1,29 @@
+name: Fictional Court Audit Gate
+on:
+  pull_request:
+    paths:
+      - "sim/court/**"
+      - ".github/workflows/court-audit-gate.yml"
+      - "package-lock.json"
+      - "package.json"
+  push:
+    branches: [main]
+    paths:
+      - "sim/court/**"
+      - ".github/workflows/court-audit-gate.yml"
+      - "package-lock.json"
+      - "package.json"
+permissions:
+  contents: read
+jobs:
+  audit-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci
+      - run: bash sim/court/capstone.sh --court-only
