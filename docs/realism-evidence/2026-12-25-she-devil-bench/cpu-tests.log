@@ -1,0 +1,40 @@
+{
+  plain: false,
+  totalBefore: 116,
+  totalAfter: 172,
+  benchBounds: [ [ -0.88, 0.88 ], [ 0, 0.88 ], [ -0.27, 0.24 ] ],
+  boardTrianglesBefore: 28,
+  boardTrianglesAfter: 84
+}
+{
+  plain: true,
+  totalBefore: 108,
+  totalAfter: 164,
+  benchBounds: [ [ -0.88, 0.88 ], [ 0, 0.88 ], [ -0.27, 0.24 ] ],
+  boardTrianglesBefore: 28,
+  boardTrianglesAfter: 84
+}
+{
+  low: false,
+  pools: 11,
+  activeBench: [ [ 'sd-kit-bench', 1 ], [ 'sd-kit-bench-far', 4 ] ],
+  triangleDelta: 280
+}
+{
+  low: true,
+  pools: 11,
+  activeBench: [ [ 'sd-kit-bench', 1 ], [ 'sd-kit-bench-far', 0 ] ],
+  triangleDelta: 56
+}
+✔ same envelope, unchanged steel frame, all seven solid timber slats (27.30744ms)
+✔ all other furniture and storefronts exactly same in both tiers (79.800321ms)
+✔ street placements remain identical on both roadway modes (50.036709ms)
+✔ actual street kit pools hold identical placements, materials and draw budget (87.991052ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 610.912034

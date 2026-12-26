@@ -1,0 +1,227 @@
+{
+  "parent": "62fdaedf7fbc22892fc27ec8e1772f0540bab620",
+  "files": [
+    {
+      "path": "axiom0-casino/floor/she-devil.html",
+      "sha": "bc05f2d296b68b853b26d236bd57d24062f4e866"
+    },
+    {
+      "path": "axiom0-casino/floor/she-devil.js",
+      "sha": "6dade0edd79ef3beb61f914e5a40369f3210b98d"
+    },
+    {
+      "path": "axiom0-casino/floor/she-devil.css",
+      "sha": "452b3f6302685e58e06863467b9f450d052985b0"
+    },
+    {
+      "path": "axiom0-casino/floor/phone-hud.js",
+      "sha": "8636a744752171aa8ac6f18502a3f65338b55e76"
+    },
+    {
+      "path": "axiom0-casino/floor/phone-hud.css",
+      "sha": "65b473ca65fd8e6ad5fb23632e308ddaceaf52bf"
+    },
+    {
+      "path": "axiom0-casino/floor/bb-campaign.js",
+      "sha": "df3cd9c2c0bd28ea2fdcaef8da3eae90da90c8d8"
+    },
+    {
+      "path": "axiom0-casino/floor/she-devil-core.js",
+      "sha": "8518ff31d2fc6e85198483c4e43b001c2402a9b4"
+    },
+    {
+      "path": "axiom0-casino/floor/paseo-core.js",
+      "sha": "7f3830a33192202a0697d07209ed9e179a3f5c5b"
+    },
+    {
+      "path": "axiom0-casino/floor/truth-ave-humans.js",
+      "sha": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f"
+    },
+    {
+      "path": "axiom0-casino/floor/she-devil-men.js",
+      "sha": "8ceaf6c9b186a044f5bc5ba810e5833d35adebbd"
+    },
+    {
+      "path": "axiom0-casino/floor/she-devil-light.js",
+      "sha": "a1d03152e68fe31be3ecf582f20af64e407a808d"
+    },
+    {
+      "path": "axiom0-casino/floor/she-devil-sky.js",
+      "sha": "84175d753d061753cf390c92c010c62a79de360c"
+    },
+    {
+      "path": "axiom0-casino/floor/she-devil-street-kit.js",
+      "sha": "e3417119e51e9331c16952a4514c044762032d20"
+    },
+    {
+      "path": "axiom0-casino/floor/kc-vehicles.js",
+      "sha": "4c9351472c3b0ed091a75047d5554781a5783d6c"
+    },
+    {
+      "path": "axiom0-casino/floor/kc-sky.js",
+      "sha": "b58c1d5b8a8b9a18088fa9c3fd2e596c5f9465b5"
+    },
+    {
+      "path": "axiom0-casino/floor/deep-funk.js",
+      "sha": "48438d020465e0649123fe19849bb9d1628bb44d"
+    },
+    {
+      "path": "axiom0-casino/floor/prospect-core.js",
+      "sha": "fc492f08ada3d05a95d0a046517b880a6e550b7e"
+    },
+    {
+      "path": "axiom0-casino/floor/voices.js",
+      "sha": "cb276fdeeff044a1ae2e9e76f966600c9e9bd5cc"
+    },
+    {
+      "path": "axiom0-casino/floor/she-devil-story.js",
+      "sha": "d0bacca50156b322ee2a077120e0d30794ae11e1"
+    },
+    {
+      "path": "axiom0-casino/floor/run-record.js",
+      "sha": "ee8b552e8ea569af2b5f476ff61f3d7100df5aba"
+    },
+    {
+      "path": "axiom0-casino/floor/aero-models.js",
+      "sha": "5ee7a159a609db96b44b1b1a7d7f73b30cd82b99"
+    },
+    {
+      "path": "axiom0-casino/floor/kc3d/humans.js",
+      "sha": "666ca51e47e1da28195227c3203f1f3fcfa7fe01"
+    },
+    {
+      "path": "axiom0-casino/floor/kc3d/human-hands.js",
+      "sha": "666e3a479af30cb0825c65b0bef57a9ff1f307e2"
+    },
+    {
+      "path": "axiom0-casino/floor/kc3d/human-motion.js",
+      "sha": "0bc8a66a2079477aee3cc045f94576f85e53eabf"
+    },
+    {
+      "path": "axiom0-casino/floor/aero-vehicles.js",
+      "sha": "1372891d8018d7463b0bc31236c6a309c6e24fde"
+    },
+    {
+      "path": "axiom0-casino/floor/motor-pool.js",
+      "sha": "1ccf52151d3c2ad0f9b59886e985e42b3989e116"
+    },
+    {
+      "path": "axiom0-casino/floor/kc-ground.js",
+      "sha": "6df6cc6c4df0d5eb0dab880fb0c66b084bc9a444"
+    },
+    {
+      "path": "truth-ave-episodes/episode-001-the-last-intake.js",
+      "sha": "e3de9375c59046e257f256814ebb2ae8d0c12378"
+    },
+    {
+      "path": "truth-ave-episodes/episode-002-the-closed-loop.js",
+      "sha": "71e28f3889480594e9fe49146de93383f91c0ed5"
+    },
+    {
+      "path": "truth-ave-episodes/episode-003-the-dead-wire.js",
+      "sha": "af9fbe61201e5e751f33a7496cc30c4d02fd279e"
+    },
+    {
+      "path": "truth-ave-episodes/episode-004-the-unlit-mile.js",
+      "sha": "e2fb97accfdba41e0e3d3ce557db7f60e992bf04"
+    },
+    {
+      "path": "truth-ave-episodes/episode-005-the-uncollected.js",
+      "sha": "4d18aa3e127675825ae202235c60ee2dc710f183"
+    },
+    {
+      "path": "truth-ave-episodes/episode-006-the-uncovered.js",
+      "sha": "e7a1f378a9debd86c050c1f25e3cad1ffa195ace"
+    },
+    {
+      "path": "truth-ave-episodes/episode-007-the-undelivered.js",
+      "sha": "e33a2d91d27a0998fbc5982351248d42d7663ec9"
+    },
+    {
+      "path": "axiom0-casino/floor/truth-ave-seal.js",
+      "sha": "6ec299427caa89bb7ddeb32b38063d5273d470e7"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-fleet.js",
+      "sha": "085372ec0f841055499e7d022f4af438afc6b60a"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-bike.js",
+      "sha": "b6a32046591ab5168ff3f509421875ac6ea974fa"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-vehicle.js",
+      "sha": "10b978d0328bde035ce31d9b6c713b7b755920d0"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-snow.js",
+      "sha": "597b59c15c34686b47a83eb48c0a46a90963fa68"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-car.js",
+      "sha": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-light.js",
+      "sha": "106176cbae4e43fd6f0f5ef58e958403e82189d6"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/atlas-color-512.webp",
+      "local": "axiom0-casino/floor/street-kit-atlas-color-512.webp",
+      "sha": "aef93a32a27e23136f0a35c82c964653aa6e5887"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/atlas-color.webp",
+      "local": "axiom0-casino/floor/street-kit-atlas-color.webp",
+      "sha": "ba1d763388c796109ad0fed75e8f939b89dc8f0d"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/atlas-normal-512.webp",
+      "local": "axiom0-casino/floor/street-kit-atlas-normal-512.webp",
+      "sha": "c953292d193f1fb5dbeae9c243d1e44f6afc6fe6"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/atlas-normal.webp",
+      "local": "axiom0-casino/floor/street-kit-atlas-normal.webp",
+      "sha": "2593179aa9dbce4b6ccdadc13d6c5eaec2a42ac8"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/atlas-orm-512.webp",
+      "local": "axiom0-casino/floor/street-kit-atlas-orm-512.webp",
+      "sha": "864f172b716105d8abb1ed039462e2f0fe5cb729"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/atlas-orm.webp",
+      "local": "axiom0-casino/floor/street-kit-atlas-orm.webp",
+      "sha": "4358dfb5a9a725d5058e62c477ee38ed76a20d83"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/rooms-512.webp",
+      "local": "axiom0-casino/floor/street-kit-rooms-512.webp",
+      "sha": "743a4b40aa718ca569462538b41b3f46942b647c"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/rooms.webp",
+      "local": "axiom0-casino/floor/street-kit-rooms.webp",
+      "sha": "2ffa9155458c62a2a6a0b58df6f0a46fe9c041f6"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/sidewalk-512.webp",
+      "local": "axiom0-casino/floor/street-kit-sidewalk-512.webp",
+      "sha": "993fe33eb719ef1b6e7cf1db09ce1c4daacc1524"
+    },
+    {
+      "path": "assets/photoreal/models/kc-street-kit/sidewalk.webp",
+      "local": "axiom0-casino/floor/street-kit-sidewalk.webp",
+      "sha": "4a4e91a6d0822c3bd019bb9a1208204fac851532"
+    }
+  ],
+  "three": {
+    "path": "in-the-margin/game/js/three.module.js",
+    "mode": "100644",
+    "type": "blob",
+    "sha": "6bc781491ae24ffd29ee22c8f019cdb67c2c61b7",
+    "size": 1314681,
+    "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/git/blobs/6bc781491ae24ffd29ee22c8f019cdb67c2c61b7"
+  }
+}
