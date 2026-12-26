@@ -1,8 +1,22 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
-import {PUBLIC_SAFETY_SOURCES,PublicSafetyCallManager} from './axiom0-casino/floor/public-safety-manager.js';
-import {POPULATION,ageFor,occupation,staff,units,onDuty,onSafetyDuty,congregation,populationStats,churchEvent,PLACES,isOpen,PlayWallet} from './axiom0-casino/floor/kc-living-core.js';
+import { mkdtemp, writeFile, copyFile, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+// Browser ES modules live under an older CommonJS package. Use a disposable
+// ESM boundary without changing production module format or dropping tests.
+const moduleDir=await mkdtemp(join(tmpdir(),'blueback-kc-safety-'));
+const names=['public-safety-manager','kc-living-core','kc-community-core','kc-municipal-justice','underground-store','underground-core','kc-souls','kc-mind','kc-grid','kc-society','kc-home'];
+try {
+ await writeFile(join(moduleDir,'package.json'),JSON.stringify({type:'module'}));
+ for(const name of names)await copyFile(new URL('./axiom0-casino/floor/'+name+'.js',import.meta.url),join(moduleDir,name+'.js'));
+} catch(err){await rm(moduleDir,{recursive:true,force:true});throw err;}
+test.after(async()=>{await rm(moduleDir,{recursive:true,force:true});});
+const floor=name=>import(pathToFileURL(join(moduleDir,name+'.js')).href);
+
+const {PUBLIC_SAFETY_SOURCES,PublicSafetyCallManager}=await floor('public-safety-manager');
+const {POPULATION,ageFor,occupation,staff,units,onDuty,onSafetyDuty,congregation,populationStats,churchEvent,PLACES,isOpen,PlayWallet}=await floor('kc-living-core');
 test('police fire and EMS all have external listening sources, not live incident feeds',()=>{
  for(const service of ['POLICE','FIRE','EMS']){
   const row=PUBLIC_SAFETY_SOURCES.find(x=>x.service===service&&x.kind==='EXTERNAL_AUDIO');assert.ok(row);assert.match(row.url,/^https:\/\/status\.broadcastify\.com\/listen\/feed\//);
@@ -21,17 +35,17 @@ test('rotating crews provide day and night coverage; calls have appropriate asse
 test('church capacity, shifts, and simulated purchases respect hours',()=>{assert.equal(churchEvent(6*1440+600),'Sunday service');assert.equal(churchEvent(1440+1140),'Tuesday Bible study');assert.equal(churchEvent(0),null);const attendance=congregation(6*1440+630,()=>100);assert.equal(attendance.length,399);assert.equal(new Set(attendance).size,399);assert.ok(attendance.every(id=>!onDuty(id,6*1440+630)));const wallet=new PlayWallet();assert.equal(wallet.buy('market',0,0),null);assert.ok(wallet.buy('market',0,600));assert.equal(wallet.balance,88);assert.equal(wallet.buy('bank',0,600),null);assert.equal(isOpen(PLACES.find(p=>p.id==='bank'),5*1440+750),false);});
 test('opt-in auto exercises complete and clear',()=>{const q=new PublicSafetyCallManager(()=>480);q.auto=true;q.add('FIRE');q.tick(4);assert.equal(q.activeVehicles().length,1);q.tick(26);assert.equal(q.snapshot()[0].status,'COMPLETE_SIM');q.tick(9);assert.ok(q.snapshot().every(c=>c.status!=='COMPLETE_SIM'));});
 
-import {STATIONS,stationRoster,buildDirectory,TEAMS,SportsMatch,HowardLeague} from './axiom0-casino/floor/kc-community-core.js';
+const {STATIONS,stationRoster,buildDirectory,TEAMS,SportsMatch,HowardLeague}=await floor('kc-community-core');
 test('all 50,000 residents have one searchable employer and occupation; every SIM responder has a station',()=>{const d=buildDirectory(480);assert.equal(d.residents.length,50000);assert.equal(d.employers.reduce((sum,e)=>sum+e.employeeIds.length,0),50000);assert.equal(d.jobs.reduce((sum,e)=>sum+e.count,0),50000);const ids=d.employers.flatMap(e=>e.employeeIds);assert.equal(new Set(ids).size,50000);assert.equal(STATIONS.length,8);for(const m of [480,1200,1920,2640]){const rosters=STATIONS.map(s=>stationRoster(s.id,m));assert.equal(rosters.reduce((sum,s)=>sum+s.personnel.length,0),408);assert.ok(rosters.every(s=>s.working.length>0&&s.working.every(p=>onDuty(p.id,m))));}});
 test('Howard League uses 6 original teams, playable seeded challenges and separate one-on-one/team stats',()=>{assert.equal(TEAMS.length,6);const league=new HowardLeague();for(const sport of ['basketball','soccer'])for(const mode of ['solo','team']){const m=new SportsMatch({sport,mode,seed:25});for(let i=0;i<5;i++){const t=m.target();assert.ok(m.shoot(t.power,t.aim));}assert.equal(m.made,5);assert.equal(m.shoot(.5,.5),null);assert.ok(league.record(m));assert.equal(league.record(m),false);}assert.equal(league.solo('basketball').played,1);assert.equal(league.standings('basketball').find(t=>t.id==='team-5').played,1);const copy=new HowardLeague(league.snapshot());assert.deepEqual(copy.standings('soccer'),league.standings('soccer'));});
 
 test('source catalog keeps official stations and monthly police records separate, with no authorized live claims',()=>{const police=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='HISTORICAL');const fire=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='STATIC_GIS');assert.equal(police.service,'POLICE');assert.equal(fire.service,'FIRE');assert.ok(PUBLIC_SAFETY_SOURCES.every(s=>s.access==='LINK_ONLY'&&s.sourceVintage===null&&s.sourceTag!=='AUTHORIZED_LIVE'));for(const service of ['POLICE','FIRE','EMS'])assert.ok(PUBLIC_SAFETY_SOURCES.some(s=>s.kind==='OFFICIAL_RESOURCE'&&s.service===service));});
 
 
-import {MunicipalDocket,municipalDocket,municipalCustody,isMunicipalHeld} from './axiom0-casino/floor/kc-municipal-justice.js';
-import {admitMunicipalCase,cells} from './axiom0-casino/floor/underground-store.js';
-import {soul,whereNow} from './axiom0-casino/floor/kc-souls.js';
-import {CitizenWorld} from './axiom0-casino/floor/kc-mind.js';
+const {MunicipalDocket,municipalDocket,municipalCustody,isMunicipalHeld}=await floor('kc-municipal-justice');
+const {admitMunicipalCase,cells}=await floor('underground-store');
+const {soul,whereNow}=await floor('kc-souls');
+const {CitizenWorld}=await floor('kc-mind');
 function completedPolice(q){q.add('POLICE');q.advance();return q.advance();}
 test('fictional municipal referral uses the current call manager, rejects live/EMS/uncompleted and duplicate referrals',()=>{
  let data;const d=new MunicipalDocket({load:()=>data,save:s=>data=s,eligibleResident:id=>!staff.has(id)}),q=new PublicSafetyCallManager(()=>480);
