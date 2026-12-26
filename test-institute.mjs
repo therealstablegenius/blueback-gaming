@@ -19,3 +19,19 @@ test('every Institute course has a practice test, and every question is well for
   }
   assert.deepEqual(Object.keys(TESTS).sort(), COURSES.map(c => c.id).sort(), 'no banks for unknown courses');
 });
+
+test('the human body explorer ships every system model it lists, with the BodyParts3D credit', () => {
+  const dir = new URL('./axiom0-casino/floor/anatomy/', import.meta.url);
+  const m = JSON.parse(readFileSync(new URL('manifest.json', dir), 'utf8'));
+  assert.match(m.credit, /BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4\.0 International/);
+  assert.ok(m.systems.length >= 6);
+  for (const s of m.systems) {
+    const glb = readFileSync(new URL(s.file, dir));
+    assert.equal(glb.toString('ascii', 0, 4), 'glTF', s.file);
+    assert.ok(glb.length < 2_000_000, s.file + ' stays under 2 MB');
+  }
+  assert.ok(m.parts.length > 1000);
+  assert.ok(m.parts.every(p => m.systems.some(s => s.id === p.system)), 'every structure belongs to a shipped system');
+  const page = readFileSync(new URL('./axiom0-casino/floor/anatomy.html', import.meta.url), 'utf8');
+  assert.match(page, /BodyParts3D/);
+});
