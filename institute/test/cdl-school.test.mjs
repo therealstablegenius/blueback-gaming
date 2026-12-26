@@ -45,6 +45,6 @@ test('static entrypoints, assets, accessible controls, and conditional route gat
  assert.match(highway,/params.get\('cdl'\)==='1'/);assert.match(highway,/allowExit\(/);assert.match(highway,/CITY_URL/);
  assert.match(city,/params.get\('cdl'\)==='1'/);assert.match(city,/cdlProgress.highway===true/);assert.match(city,/tour.buses.values/);
  assert.match(read(root+'institute.html'),/cdl-school.html/);assert.match(read(root+'universe.js'),/cdl-school.html/);
- assert.match(read('deploy/build-casino.mjs'),/floorFiles.push\('cdl-school.html','cdl-school.js','cdl-school.css','cdl-training-core.js'\)/);
+ assert.match(read('deploy/build-casino.mjs'),/floorFiles.push\('cdl-school.html','cdl-school.js','cdl-school.css','cdl-training-core.js'/);
  assert.match(read('src/site-assets.ts'),/\/truck-driving-school/);
 });
