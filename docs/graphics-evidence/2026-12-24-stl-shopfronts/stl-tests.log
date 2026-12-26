@@ -1,0 +1,30 @@
+✔ every night can be played to the end, whatever you choose (22095.097943ms)
+✔ what you choose goes in the ledger (2726.986607ms)
+✔ seasons: eight nights each, and the count starts over (0.588979ms)
+✔ the streets are the real ones, and as long as they really are (5.787219ms)
+✔ the trains: they come when they come, they hit hard, and they hit everybody (5.434727ms)
+✔ the picture: it does what he did, and it only hurts him if he waits for it (3.631509ms)
+✔ the cold: it climbs, orange takes it off, blue puts it on, and only a shadow step goes through ice (10.043786ms)
+✔ the water: it warns you, it takes you if you stay down, it leaves you if you climb, and it takes them too (27.193753ms)
+✔ the roots: only a lit sword, and on this night it isn’t a debt (5.513105ms)
+✔ Night 5: North Broadway’s corners, Howard Street among them, are where the map says (5.598133ms)
+✔ the cranes: they swing on their own time, they hurt, they take anybody, and a dodge goes under (1.029294ms)
+✔ Night 7, the lights: they find him in the open, they lose him under a porch or down by a car, and a shot puts one out and turns the rest (220.924197ms)
+✔ Night 7, the coat: a closet hides him, a hall does not, a sword does nothing, a bullet does (95.627955ms)
+✔ Night 7: Osage Street’s corners are where the map says (1.930445ms)
+✔ Night 6: Virginia Avenue’s corners are where the map says (1.732997ms)
+✔ Night 4: Cherokee Street’s corners are where the map says (2.978622ms)
+✔ Night 1 cross streets use retained TIGER distances and inventory associations (7.115174ms)
+✔ the wax: still while you look, on you when you don’t, and the sword only buys time (4.174935ms)
+✔ every line has its recording (8.011878ms)
+✔ Compton and Carter street markers match connected OSM source stations (4.750924ms)
+✔ Nights 4 and 5 use shared source corner nodes and distinguish closed background streets (0.833839ms)
+✔ Nights 6 and 7: independent source nodes, stage bounds and unique street associations (3.764404ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 25586.844466

@@ -12,6 +12,75 @@ const words = (text, w, h, { font = '700 84px Arial, sans-serif', fg = '#fff', b
 const rand = (n) => { let s = n * 9301 + 49297; return () => (s = (s * 9301 + 49297) % 233280) / 233280; };
 /** Four bays by eight floors of an old downtown wall: piers, sills, sash windows, a few of them lit. */
 function facade(stone, dark, seed, chance) { const r = rand(seed), glow = []; const map = paint(512, 1024, (c) => { c.fillStyle = stone; c.fillRect(0, 0, 512, 1024); for (let i = 0; i < 5000; i++) { c.fillStyle = `rgba(${r() < 0.5 ? '0,0,0' : '255,245,230'},${r() * 0.07})`; c.fillRect(r() * 512, r() * 1024, 2 + r() * 14, 1 + r() * 4); } for (let y = 0; y < 8; y++) { c.fillStyle = 'rgba(0,0,0,.28)'; c.fillRect(0, y * 128 + 122, 512, 6); c.fillStyle = 'rgba(255,255,255,.10)'; c.fillRect(0, y * 128, 512, 4); for (let x = 0; x < 4; x++) for (let k = 0; k < 2; k++) { const X = x * 128 + 20 + k * 47, Y = y * 128 + 22, on = r() < chance; c.fillStyle = dark; c.fillRect(X - 3, Y - 3, 47, 90); c.fillStyle = on ? '#caa66a' : ['#10141c', '#161b25', '#0c0f15'][Math.floor(r() * 3)]; c.fillRect(X, Y, 41, 84); if (!on && r() < 0.3) { c.fillStyle = '#5a4a38'; c.fillRect(X, Y, 41, 84); } if (on) glow.push([X, Y]); c.fillStyle = dark; c.fillRect(X, Y + 40, 41, 4); c.fillStyle = 'rgba(0,0,0,.35)'; c.fillRect(X - 6, Y + 88, 53, 5); c.fillStyle = 'rgba(230,240,255,.55)'; c.fillRect(X - 5, Y + 84, 51, 4); } c.fillStyle = 'rgba(0,0,0,.16)'; } for (let x = 0; x < 4; x++) { c.fillStyle = 'rgba(255,255,255,.07)'; c.fillRect(x * 128, 0, 5, 1024); c.fillStyle = 'rgba(0,0,0,.2)'; c.fillRect(x * 128 + 123, 0, 5, 1024); } }), em = paint(512, 1024, (c) => { c.fillStyle = '#000'; c.fillRect(0, 0, 512, 1024); for (const [x, y] of glow) { c.fillStyle = r() < 0.75 ? '#ffc070' : '#a8c8ff'; c.fillRect(x, y, 41, 84); } }); return new THREE.MeshStandardMaterial({ map, emissiveMap: em, emissive: 0xffffff, emissiveIntensity: 0.9, roughness: 0.86 }); }
+/**
+ * Sixth Street's blank ground-floor panels become recessed shopfronts with
+ * masonry surrounds, structural mullions and weathered boarding. No geometry
+ * extends into the playable lane beyond the existing character clearance.
+ * The far view keeps the exact old panels; one batch per material/block.
+ * Every resource belongs to this zone and is disposed with it.
+ */
+function sixthShopfronts(zone, blocks, boards, dark) {
+  const unit = new THREE.BoxGeometry(1, 1, 1);
+  const frame = M(0xffffff, 0.83, 0.1);
+  const glass = M(0x090d14, 0.24, 0.04);
+  const instanceBatch = (parent, mat, list, name, tinted = false) => {
+    if (!list.length) return;
+    const mesh = new THREE.InstancedMesh(unit, mat, list.length);
+    mesh.name = name;
+    const color = new THREE.Color();
+    list.forEach(([x,y,z,w,h,d,c],i) => {
+      O.position.set(x,y,z); O.rotation.set(0,0,0); O.scale.set(w,h,d); O.updateMatrix();
+      mesh.setMatrixAt(i,O.matrix);
+      if (tinted) mesh.setColorAt(i,color.setHex(c));
+    });
+    mesh.instanceMatrix.needsUpdate = true;
+    if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+    mesh.computeBoundingBox(); mesh.computeBoundingSphere();
+    mesh.receiveShadow = !name.startsWith('sixth-old-');
+    parent.add(mesh);
+  };
+  for (const [e,a,b] of blocks) {
+    // Use the original panel centers and old material decisions verbatim.
+    const centers = [];
+    for (let z=a-3; z>b+3; z-=6) centers.push(z);
+    // Limit a culling/LOD region to three panels (18 m along the facade).
+    for (let i=0;i<centers.length;i+=3) {
+      const section=centers.slice(i,i+3), mid=(section[0]+section.at(-1))/2;
+      const lod=new THREE.LOD(), near=new THREE.Group(), far=new THREE.Group();
+      lod.name='sixth-shopfront'; lod.position.set(e*9,0,mid);
+      near.name='sixth-shopfront-near'; far.name='sixth-shopfront-far';
+      lod.addLevel(near,0); lod.addLevel(far,28,.12);
+      const oldBoards=[],oldGlass=[],newGlass=[],detail=[];
+      const part=(y,z,w,h,d,c,x=.12)=>detail.push([-e*x,y,z,w,h,d,c]);
+      for (const Z of section) {
+        const z=Z-mid, boarded=!(Math.round(Z)*7%3);
+        (boarded?oldBoards:oldGlass).push([-e*.04,1.7,z,.1,3,4.6]);
+        if (!boarded) {
+          newGlass.push([-e*.022,1.72,z,.06,2.84,4.35]);
+          // Dark metal framing and kick plate; retain a dark abandoned interior.
+          for (const dz of [-1.45,0,1.45]) part(1.72,z+dz,.11,2.84,.075,0x42423f);
+          part(2.54,z,.12,.075,4.35,0x45443e);
+          part(.49,z,.14,.30,4.35,0x484238);
+        } else {
+          // Four battered plywood sections with visible joints and cross battens.
+          const shades=[0x67533a,0x79634a,0x58472f,0x6e5840];
+          for (let k=0;k<4;k++) part(1.72,z-1.63+k*1.087,.09,2.84,1.065,shades[(k+Math.abs(Math.round(Z)))%4],.065);
+          part(1.1,z,.105,.105,4.35,0x51412f,.14);
+          part(2.45,z,.105,.105,4.35,0x51412f,.14);
+        }
+        // The surround is within 0.22 m of the wall (the old plane was 0.09 m).
+        for (const dz of [-2.24,2.24]) part(1.72,z+dz,.18,3.04,.14,0x827869);
+        part(3.22,z,.18,.17,4.64,0x928776);
+        part(.21,z,.20,.15,4.64,0x716c63);
+      }
+      instanceBatch(far,boards,oldBoards,'sixth-old-boards');
+      instanceBatch(far,dark,oldGlass,'sixth-old-glass');
+      instanceBatch(near,glass,newGlass,'sixth-recessed-glass');
+      instanceBatch(near,frame,detail,'sixth-masonry-and-joinery',true);
+      zone.g.add(lod);
+    }
+  }
+}
 /** A box whose walls keep the windows true to size: a bay is 4 m, a floor 3.9 m. */
 function tower(x0, x1, y0, h, z0, z1) { const g = Bx(x1 - x0, h, z1 - z0), uv = g.attributes.uv, n = g.attributes.normal; for (let i = 0; i < uv.count; i++) { const wide = Math.abs(n.getX(i)) > 0.5 ? z1 - z0 : x1 - x0; if (Math.abs(n.getY(i)) > 0.5) uv.setXY(i, 0.01, 0.985); else uv.setXY(i, uv.getX(i) * wide / 16, uv.getY(i) * h / 31.2); } g.translate((x0 + x1) / 2, y0 + h / 2, (z0 + z1) / 2); return g; }
 /** Many shapes into one mesh, each with its own colour, so a crowd stays cheap. */
@@ -52,7 +121,7 @@ export class StlZone extends VeilZone {
     for (const e of [-1, 1]) for (const [a, b] of [[14, LO + 8], [LO - 8, OL + 8], [OL - 8, -212]]) { const o = this.mesh(Bx(3, 0.13, a - b), walk, e * 7.5, 0.02, (a + b) / 2); o.receiveShadow = true; } const line = M(0xc8c2a8, 0.8); for (let z = 6; z > -210; z -= 8) if (Math.abs(z - LO) > 9 && Math.abs(z - OL) > 9) R(0.14, 3, 0, z, line, 0.012); for (const c of [LO, OL]) for (const e of [-1, 1]) for (let i = -3; i <= 3; i++) R(0.5, 2.6, i * 1.5, c + e * 8.6, line, 0.012);
     const drift = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 8), M(0xdfe8f5, 0.95), 90), r = rand(3); for (let i = 0; i < 90; i++) { const e = i % 2 ? 1 : -1; O.position.set(e * (5.7 + r() * 0.7), -0.05, 8 - r() * 216); O.rotation.set(0, r() * 6, 0); O.scale.set(0.5 + r() * 0.8, 0.16 + r() * 0.34, 0.8 + r() * 1.7); O.updateMatrix(); drift.setMatrixAt(i, O.matrix); } drift.receiveShadow = true; drift.frustumCulled = false; g.add(drift);
     const lime = facade('#8d8778', '#3a352c', 1, 0.05), brick = facade('#6a3a2c', '#241612', 2, 0.07), buff = facade('#9a8462', '#3a2e1e', 5, 0.04), white = facade('#c9c4b4', '#4a463c', 8, 0.012), box = (m, ...a) => { const o = new THREE.Mesh(tower(...a), m); o.receiveShadow = true; g.add(o); }; const mid = storeZ, blocks = [[-1, 17, -20, brick, 34], [-1, -20, -56, lime, 58], [-1, -56, LO + 7, buff, 40], [-1, storeN, mid, lime, 74], [-1, mid, storeS, brick, 31], [-1, OL - 7, -240, buff, 66], [1, 17, -30, lime, 46], [1, -30, -66, brick, 28], [1, -66, LO + 7, buff, 62], [1, OL - 7, -240, brick, 48]]; for (const [e, a, b, m, h] of blocks) box(m, e > 0 ? 9 : -33, e > 0 ? 33 : -9, 0, h, b, a); for (const e of [-1, 1]) for (const c of [LO, OL]) box(e > 0 ? buff : lime, e > 0 ? 58 : -90, e > 0 ? 90 : -58, 0, 60, c - 30, c + 30); box(lime, -40, 40, 0, 70, -290, -258); box(brick, -30, 30, 0, 44, 40, 60);
-    const boards = M(0x4a3a28, 0.95), dark = M(0x07090d, 0.12, 0.6); for (const [e, a, b] of blocks) for (let z = a - 3; z > b + 3; z -= 6) { const x = e * 8.96; this.mesh(Bx(0.1, 3, 4.6), (Math.round(z) * 7) % 3 ? dark : boards, x, 1.7, z); } for (const e of [-1, 1]) for (const c of [LO, OL]) { for (let i = 0; i < 5; i++) this.mesh(Bx(0.5, 1, 2.4), M(i % 2 ? 0xd8d8d0 : 0xc85a18, 0.8), e * 30.8, 0.5, c - 6 + i * 3); }
+    const boards = M(0x4a3a28, 0.95), dark = M(0x07090d, 0.12, 0.6); if (this.low) { for (const [e, a, b] of blocks) for (let z = a - 3; z > b + 3; z -= 6) { const x = e * 8.96; this.mesh(Bx(0.1, 3, 4.6), (Math.round(z) * 7) % 3 ? dark : boards, x, 1.7, z); } } else sixthShopfronts(this, blocks, boards, dark); for (const e of [-1, 1]) for (const c of [LO, OL]) { for (let i = 0; i < 5; i++) this.mesh(Bx(0.5, 1, 2.4), M(i % 2 ? 0xd8d8d0 : 0xc85a18, 0.8), e * 30.8, 0.5, c - 6 + i * 3); }
     /* the old store: pale terra cotta, twenty-one floors, the ground floor all windows */
     box(white, 9, 40, 4.8, 79.2, storeS, storeN); const stone = M(0xb8b2a0, 0.8), back = M(0x1a1210, 0.95); this.mesh(Bx(0.5, 0.7, storeLen), stone, 9.05, 4.75, storeZ); this.mesh(Bx(0.4, 0.5, storeLen), stone, 8.95, 12.6, storeZ); this.mesh(Bx(1.2, 1.4, storeLen + 1.4), stone, 8.8, 83.6, storeZ); this.mesh(Bx(30, 4.8, 0.4), stone, 25, 2.4, storeN - 0.2); this.mesh(Bx(0.3, 4.8, storeLen - 2), back, 12.4, 2.4, storeZ); for (let i = 0; i <= 8; i++) this.mesh(Bx(1.6, 4.8, 1.5), stone, 9.7, 2.4, storeN - 1 - i * storeLen / 8);
     const wood = M(0x5a3320, 0.5), cloth = M(0xe8e0d0, 0.8), green = M(0x1f4a2a, 0.9); for (let i = 0; i < 8; i++) { const z = storeN - 5.6 - i * (storeLen - 11.2) / 7, on = i % 2 === 1 || i === 2; this.mesh(Bx(3, 0.5, 7.6), wood, 10.9, 0.25, z); if (!on) { this.mesh(Bx(0.06, 4, 7.6), i % 3 ? boards : dark, 9.25, 2.6, z); continue; } const gl = this.mesh(new THREE.PlaneGeometry(7.7, 4.1), new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.09, roughness: 0.05, metalness: 0.5 }), 9.12, 2.55, z, -Math.PI / 2); void gl; const l = new THREE.PointLight(i === 1 ? 0xffb060 : i === 3 ? 0xff4a30 : 0xffa050, 22, 11, 1.7); l.position.set(10.6, 4, z); if (!this.low || i === 1) g.add(l); this.mesh(Bx(2.6, 0.06, 7.4), lit(0xffc27a, 0.5), 11, 4.55, z);

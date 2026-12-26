@@ -1,0 +1,20 @@
+route	status	content_type	seconds	final_url
+/	200	text/html	4.364105	https://bluebackgaming.com/
+/casino-floor/	200	text/html	5.934728	https://bluebackgaming.com/casino-floor/
+/stl-nights	200	text/html	3.028373	https://bluebackgaming.com/casino-floor/stl-nights.html
+/truth-ave	200	text/html	3.418733	https://bluebackgaming.com/casino-floor/truth-ave.html
+/truthave	200	text/html	3.031851	https://bluebackgaming.com/casino-floor/truthave.html
+/killa-city	200	text/html	3.231635	https://bluebackgaming.com/casino-floor/killa-city.html
+/i-70	200	text/html	3.988471	https://bluebackgaming.com/casino-floor/i70.html
+/kc-3d	200	text/html	5.132287	https://bluebackgaming.com/casino-floor/kc-3d.html
+/london	200	text/html	2.896593	https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn
+/the-don/	200	text/html	3.671426	https://bluebackgaming.com/the-don/index.html
+/the-don/mobility.html	200	text/html	3.689189	https://bluebackgaming.com/the-don/mobility.html
+/slaughterhouse9/	200	text/html	3.333900	https://bluebackgaming.com/slaughterhouse9/index.html
+/she-devil	200	text/html	3.029100	https://bluebackgaming.com/casino-floor/she-devil.html
+/room?game=solitaire	200	text/html	3.096622	https://bluebackgaming.com/room?game=solitaire
+/room?game=dominoes	200	text/html	3.180193	https://bluebackgaming.com/room?game=dominoes
+/cabinet?mode=classic	200	text/html	3.877824	https://bluebackgaming.com/cabinet?mode=classic
+/cabinet?mode=royale	200	text/html	3.472388	https://bluebackgaming.com/cabinet?mode=royale
+/build.json	200	application/json	2.867722	https://bluebackgaming.com/build.json
+/health	200	application/json; charset=utf-8	2.937146	https://bluebackgaming.com/health
