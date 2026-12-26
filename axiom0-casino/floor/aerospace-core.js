@@ -1,0 +1,370 @@
+/**
+ * ============================================================================
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.0) · Howard Rice
+ * ============================================================================
+ * Architecture Standards:
+ *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
+ *    strictly bounded loops, deterministic execution)
+ *  - Hybrid Precision: Q32.32 BigInt fixed-point authoritative network/ledger
+ *    state + Float64Array double-precision RK4 6-DOF solver
+ *  - Geodesy: WGS-84 Ellipsoid -> ECEF -> Local Tangent Plane (ENU)
+ *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag
+ *  - Guidance, Navigation & Control (GNC): Closed-loop Attitude & Waypoint PID
+ * ============================================================================
+ */
+
+export const WGS84 = Object.freeze({
+  A: 6378137.0,                 // Semi-major axis (m)
+  F: 1.0 / 298.257223563,       // Flattening
+  E2: 0.0066943799901413165,    // First eccentricity squared
+  GM: 3.986004418e14,           // Earth gravitational parameter (m^3/s^2)
+  OMEGA: 7.292115e-5,           // Earth rotation rate (rad/s)
+});
+
+export const ISA = Object.freeze({
+  G0: 9.80665,                  // Standard gravity (m/s^2)
+  R: 287.05287,                 // Specific gas constant for dry air (J/(kg·K))
+  GAMMA: 1.4,                   // Adiabatic index
+  T0: 288.15,                   // Sea-level temperature (K)
+  P0: 101325.0,                 // Sea-level pressure (Pa)
+  RHO0: 1.225,                  // Sea-level density (kg/m^3)
+  LAPSE: 0.0065,                // Troposphere lapse rate (K/m)
+});
+
+/**
+ * Q32.32 Fixed-Point Deterministic Math for lockstep state & replay verification
+ */
+export class FixedQ32 {
+  static SHIFT = 32n;
+  static ONE = 1n << 32n;
+  static MASK = 0xffffffffffffffffn;
+
+  static fromFloat(val) {
+    return BigInt(Math.round(val * 4294967296.0));
+  }
+
+  static toFloat(q) {
+    return Number(q) / 4294967296.0;
+  }
+
+  static mul(a, b) {
+    return (a * b) >> 32n;
+  }
+
+  static div(a, b) {
+    if (b === 0n) return 0n;
+    return (a << 32n) / b;
+  }
+}
+
+/**
+ * WGS-84 Geodetic <-> ECEF <-> Local ENU Coordinate Transformer
+ */
+export class GeodesyFrame {
+  constructor(originLatDeg = 39.0997, originLonDeg = -94.5786, originAltM = 270.0) {
+    this.originECEF = new Float64Array(3);
+    this.enuMatrix = new Float64Array(9);
+    this._scratch = new Float64Array(3);
+    this.setOrigin(originLatDeg, originLonDeg, originAltM);
+  }
+
+  setOrigin(latDeg, lonDeg, altM) {
+    const lat = (latDeg * Math.PI) / 180.0;
+    const lon = (lonDeg * Math.PI) / 180.0;
+    this.geodeticToECEF(latDeg, lonDeg, altM, this.originECEF);
+
+    const sLat = Math.sin(lat), cLat = Math.cos(lat);
+    const sLon = Math.sin(lon), cLon = Math.cos(lon);
+
+    // Row-major ECEF -> ENU rotation matrix
+    this.enuMatrix[0] = -sLon;
+    this.enuMatrix[1] = cLon;
+    this.enuMatrix[2] = 0.0;
+
+    this.enuMatrix[3] = -sLat * cLon;
+    this.enuMatrix[4] = -sLat * sLon;
+    this.enuMatrix[5] = cLat;
+
+    this.enuMatrix[6] = cLat * cLon;
+    this.enuMatrix[7] = cLat * sLon;
+    this.enuMatrix[8] = sLat;
+  }
+
+  geodeticToECEF(latDeg, lonDeg, altM, outVec3) {
+    const lat = (latDeg * Math.PI) / 180.0;
+    const lon = (lonDeg * Math.PI) / 180.0;
+    const sLat = Math.sin(lat), cLat = Math.cos(lat);
+    const sLon = Math.sin(lon), cLon = Math.cos(lon);
+
+    const N = WGS84.A / Math.sqrt(1.0 - WGS84.E2 * sLat * sLat);
+    outVec3[0] = (N + altM) * cLat * cLon;
+    outVec3[1] = (N + altM) * cLat * sLon;
+    outVec3[2] = (N * (1.0 - WGS84.E2) + altM) * sLat;
+  }
+
+  geodeticToLocalENU(latDeg, lonDeg, altM, outENU) {
+    this.geodeticToECEF(latDeg, lonDeg, altM, this._scratch);
+    const dx = this._scratch[0] - this.originECEF[0];
+    const dy = this._scratch[1] - this.originECEF[1];
+    const dz = this._scratch[2] - this.originECEF[2];
+
+    const m = this.enuMatrix;
+    outENU[0] = m[0] * dx + m[1] * dy + m[2] * dz; // East (X)
+    outENU[1] = m[6] * dx + m[7] * dy + m[8] * dz; // Up (Y for Three.js)
+    outENU[2] = -(m[3] * dx + m[4] * dy + m[5] * dz); // South/North (-Z for Three.js)
+  }
+}
+
+/**
+ * Multi-Layer Atmospheric & Aerodynamic Solver (Troposphere + Lower Stratosphere)
+ */
+export class AtmosphereAeroSolver {
+  constructor() {
+    this.env = new Float64Array(4); // [temperatureK, pressurePa, densityKgM3, speedOfSoundMS]
+  }
+
+  sampleAtmosphere(altM) {
+    const h = Math.max(0.0, Math.min(altM, 47000.0));
+    let T, P;
+
+    if (h <= 11000.0) {
+      T = ISA.T0 - ISA.LAPSE * h;
+      P = ISA.P0 * Math.pow(T / ISA.T0, ISA.G0 / (ISA.LAPSE * ISA.R));
+    } else if (h <= 20000.0) {
+      T = 216.65;
+      const p11 = 22632.1;
+      P = p11 * Math.exp((-ISA.G0 * (h - 11000.0)) / (ISA.R * T));
+    } else {
+      T = 216.65 + 0.001 * (h - 20000.0);
+      const p20 = 5474.89;
+      P = p20 * Math.pow(T / 216.65, -ISA.G0 / (0.001 * ISA.R));
+    }
+
+    const rho = P / (ISA.R * T);
+    const a = Math.sqrt(ISA.GAMMA * ISA.R * T);
+
+    this.env[0] = T;
+    this.env[1] = P;
+    this.env[2] = rho;
+    this.env[3] = a;
+    return this.env;
+  }
+
+  // Prandtl-Glauert & transonic wave-drag corrected Cd
+  computeDragCoefficient(cd0, mach) {
+    if (mach < 0.8) {
+      return cd0 / Math.sqrt(Math.max(0.15, 1.0 - mach * mach));
+    } else if (mach <= 1.2) {
+      const t = (mach - 0.8) / 0.4;
+      return cd0 * (1.66 + 2.4 * t * t);
+    }
+    return cd0 * (1.2 + 2.2 / Math.sqrt(mach * mach - 0.6));
+  }
+}
+
+/**
+ * Closed-Loop GNC Flight Director & Attitude Controller
+ */
+export class AerospaceGNC {
+  constructor() {
+    this.kpAtt = 14.0;
+    this.kdAtt = 4.2;
+    this.targetPos = new Float64Array(3);
+    this.targetQuat = new Float64Array([1.0, 0.0, 0.0, 0.0]);
+    this.cmdForce = new Float64Array(3);
+    this.cmdTorque = new Float64Array(3);
+  }
+
+  setTargetWaypoint(x, y, z) {
+    this.targetPos[0] = x;
+    this.targetPos[1] = y;
+    this.targetPos[2] = z;
+  }
+
+  computeGuidance(state, mass, maxThrust) {
+    // Position & velocity error
+    const ex = this.targetPos[0] - state[0];
+    const ey = this.targetPos[1] - state[1];
+    const ez = this.targetPos[2] - state[2];
+
+    const evx = -state[3];
+    const evy = -state[4];
+    const evz = -state[5];
+
+    // PD guidance law with gravity compensation
+    let fx = mass * (1.8 * ex + 2.4 * evx);
+    let fy = mass * (2.2 * ey + 2.8 * evy + ISA.G0);
+    let fz = mass * (1.8 * ez + 2.4 * evz);
+
+    const mag = Math.hypot(fx, fy, fz);
+    if (mag > maxThrust && mag > 1e-6) {
+      const scale = maxThrust / mag;
+      fx *= scale;
+      fy *= scale;
+      fz *= scale;
+    }
+
+    this.cmdForce[0] = fx;
+    this.cmdForce[1] = fy;
+    this.cmdForce[2] = fz;
+
+    // Quaternion attitude error q_err = q_target * q_current^-1
+    const qw = state[6], qx = state[7], qy = state[8], qz = state[9];
+    const tw = this.targetQuat[0], tx = this.targetQuat[1], ty = this.targetQuat[2], tz = this.targetQuat[3];
+
+    const eqx = -tw * qx + tx * qw - ty * qz + tz * qy;
+    const eqy = -tw * qy + tx * qz + ty * qw - tz * qx;
+    const eqz = -tw * qz - tx * qy + ty * qx + tz * qw;
+
+    this.cmdTorque[0] = this.kpAtt * eqx - this.kdAtt * state[10];
+    this.cmdTorque[1] = this.kpAtt * eqy - this.kdAtt * state[11];
+    this.cmdTorque[2] = this.kpAtt * eqz - this.kdAtt * state[12];
+  }
+}
+
+/**
+ * Primary 6-DOF RK4 Rigid-Body Physics & Telemetry Core
+ */
+export class HyperAerospaceCore {
+  constructor(dt = 1.0 / 120.0) {
+    this.dt = dt;
+    this.simTime = 0.0;
+    this.tickCount = 0n;
+
+    // State vector: [x, y, z, vx, vy, vz, qw, qx, qy, qz, wx, wy, wz]
+    this.state = new Float64Array(13);
+    this.state[6] = 1.0;
+
+    // Authoritative Q32.32 deterministic state snapshot
+    this.fixedState = new BigInt64Array(13);
+
+    // Pre-allocated RK4 scratch arrays
+    this._k1 = new Float64Array(13);
+    this._k2 = new Float64Array(13);
+    this._k3 = new Float64Array(13);
+    this._k4 = new Float64Array(13);
+    this._tmp = new Float64Array(13);
+
+    this.force = new Float64Array(3);
+    this.torque = new Float64Array(3);
+
+    // Vehicle physical parameters
+    this.mass = 2400.0;
+    this.refArea = 14.5;
+    this.cd0 = 0.028;
+    this.maxThrust = 48000.0;
+    this.invInertia = new Float64Array([1.0 / 3200.0, 1.0 / 5400.0, 1.0 / 4800.0]);
+
+    // Subsystems
+    this.geodesy = new GeodesyFrame();
+    this.atmo = new AtmosphereAeroSolver();
+    this.gnc = new AerospaceGNC();
+    this.autopilotEngaged = false;
+
+    // Telemetry output buffer: [altM, speedMS, mach, dynPressPa, gLoad, stateHash]
+    this.telemetry = new Float64Array(6);
+  }
+
+  _evalDerivative(s, out) {
+    const invM = 1.0 / this.mass;
+    const vx = s[3], vy = s[4], vz = s[5];
+    const speed = Math.hypot(vx, vy, vz);
+
+    // Atmospheric & aerodynamic drag force
+    const env = this.atmo.sampleAtmosphere(s[1]);
+    const rho = env[2];
+    const mach = speed / Math.max(1.0, env[3]);
+    const qBar = 0.5 * rho * speed * speed;
+    const cd = this.atmo.computeDragCoefficient(this.cd0, mach);
+    const dragMag = qBar * this.refArea * cd;
+
+    let fdx = 0.0, fdy = 0.0, fdz = 0.0;
+    if (speed > 1e-5) {
+      const invSpd = 1.0 / speed;
+      fdx = -dragMag * vx * invSpd;
+      fdy = -dragMag * vy * invSpd;
+      fdz = -dragMag * vz * invSpd;
+    }
+
+    // Position derivative
+    out[0] = vx;
+    out[1] = vy;
+    out[2] = vz;
+
+    // Linear acceleration (Thrust/Control + Aero Drag + Gravity)
+    out[3] = (this.force[0] + fdx) * invM;
+    out[4] = (this.force[1] + fdy) * invM - ISA.G0;
+    out[5] = (this.force[2] + fdz) * invM;
+
+    // Quaternion kinematics
+    const qw = s[6], qx = s[7], qy = s[8], qz = s[9];
+    const wx = s[10], wy = s[11], wz = s[12];
+
+    out[6] = 0.5 * (-qx * wx - qy * wy - qz * wz);
+    out[7] = 0.5 * (qw * wx + qy * wz - qz * wy);
+    out[8] = 0.5 * (qw * wy - qx * wz + qz * wx);
+    out[9] = 0.5 * (qw * wz + qx * wy - qy * wx);
+
+    // Angular acceleration
+    out[10] = this.torque[0] * this.invInertia[0];
+    out[11] = this.torque[1] * this.invInertia[1];
+    out[12] = this.torque[2] * this.invInertia[2];
+  }
+
+  step() {
+    if (this.autopilotEngaged) {
+      this.gnc.computeGuidance(this.state, this.mass, this.maxThrust);
+      this.force[0] = this.gnc.cmdForce[0];
+      this.force[1] = this.gnc.cmdForce[1];
+      this.force[2] = this.gnc.cmdForce[2];
+      this.torque[0] = this.gnc.cmdTorque[0];
+      this.torque[1] = this.gnc.cmdTorque[1];
+      this.torque[2] = this.gnc.cmdTorque[2];
+    }
+    const dt = this.dt;
+    const hDt = 0.5 * dt;
+    const sDt = dt / 6.0;
+    this._evalDerivative(this.state, this._k1);
+    for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + hDt * this._k1[i];
+    this._evalDerivative(this._tmp, this._k2);
+    for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + hDt * this._k2[i];
+    this._evalDerivative(this._tmp, this._k3);
+    for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + dt * this._k3[i];
+    this._evalDerivative(this._tmp, this._k4);
+    for (let i = 0; i < 13; i++) {
+      this.state[i] += sDt * (this._k1[i] + 2.0 * this._k2[i] + 2.0 * this._k3[i] + this._k4[i]);
+    }
+    // Quaternion renormalization
+    const qw = this.state[6], qx = this.state[7], qy = this.state[8], qz = this.state[9];
+    const invNorm = 1.0 / Math.hypot(qw, qx, qy, qz);
+    this.state[6] *= invNorm;
+    this.state[7] *= invNorm;
+    this.state[8] *= invNorm;
+    this.state[9] *= invNorm;
+    // Ground contact floor clamp
+    if (this.state[1] < 0.0) {
+      this.state[1] = 0.0;
+      if (this.state[4] < 0.0) this.state[4] = 0.0;
+    }
+    // Latch deterministic Q32.32 state & compute FNV-1a verification hash
+    let hash = 0x811c9dc5;
+    for (let i = 0; i < 13; i++) {
+      const qVal = FixedQ32.fromFloat(this.state[i]);
+      this.fixedState[i] = qVal;
+      const low32 = Number(qVal & 0xffffffffn);
+      hash ^= low32;
+      hash = Math.imul(hash, 0x01000193);
+    }
+    // Update live flight telemetry
+    const speed = Math.hypot(this.state[3], this.state[4], this.state[5]);
+    const env = this.atmo.sampleAtmosphere(this.state[1]);
+    this.telemetry[0] = this.state[1];
+    this.telemetry[1] = speed;
+    this.telemetry[2] = speed / Math.max(1.0, env[3]);
+    this.telemetry[3] = 0.5 * env[2] * speed * speed;
+    this.telemetry[4] = (this.force[1] / this.mass) / ISA.G0;
+    this.telemetry[5] = hash >>> 0;
+    this.simTime += dt;
+    this.tickCount += 1n;
+  }
+}

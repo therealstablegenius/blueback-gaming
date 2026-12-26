@@ -1,0 +1,35 @@
+# Aerospace simulated reality — rollout plan
+
+Howard's hyper-aerospace kernel (Dec 25, 2026) lives in `axiom0-casino/floor/`:
+
+| File | What it is |
+|---|---|
+| `aerospace-core.js` | HyperAerospaceCore: RK4 6-DOF solver, WGS-84 → ENU geodesy, 1976 standard atmosphere, Mach drag, GNC autopilot, Q32.32 deterministic hash |
+| `aerospace-subsystems.js` | Reaction wheels, propellant slosh, IMU and star-tracker sensors |
+| `aerospace-rig.js` | Binds a .glb (NASA 3D Resources) or procedural mesh to the core, with thruster plumes (uses the repo's `gltf.js`) |
+| `aerospace-starship.js` | Procedural 50 m steel orbital vehicle with flaps and engine bells (original shape, no real markings) |
+| `aerospace-bridge.js`, `aerospace-worker.js`, `aerospace-bridge-slots.js` | 240 Hz physics worker; lock-free shared memory when the page is cross-origin isolated, posted snapshots otherwise |
+
+Tests: `test-aerospace.mjs` (in `npm test`).
+
+## Rules for every update
+
+1. One game per run, in the order below. Mark it done here with the date and what changed.
+2. Fit the kernel where it makes the game more real: flight, falling, drag, wind, altitude, speed of sound, attitude. A game that has no flight or speed gets the atmosphere and geodesy layer only (real air density and temperature for its height, positions from real latitude and longitude), or is skipped with a note.
+3. Never change a game's story, words, characters or the way it is won. Never remove a feature. Keep phone play (sideways too) working.
+4. Never add Cross-Origin-Opener-Policy or Cross-Origin-Embedder-Policy headers: they break the site's video embeds. Use the posted-snapshot path.
+5. Never claim NASA certification, endorsement or flight-readiness in the games or the site. "Built on public aerospace models" is fine. NASA 3D Resources models are used only when downloaded from NASA's own repository and credited.
+6. Before pushing: `npm test`, `npm run build:casino`, `npm run test:release`, `npm run test:saas`, and in `axiom0-casino/`: `npm test && node src/demo.js`. Open the changed game in a headless browser and look at it. If anything fails, do not push; write what failed here.
+7. Commit as Howard Rice <therealstablegenius@users.noreply.github.com> and push to `main` (it deploys to bluebackgaming.com).
+
+## Order
+
+- [ ] Sky Run (`paramotor.js`): paramotor flight on the core: real air density with altitude, drag, wind, autopilot waypoints for the routes
+- [ ] Blueback Estates (`estates.js`): the STRATUS SJ50 jet and helicopters on the core; airstrip takeoff and landing
+- [ ] Kansas City in 3D (`kc-3d.js`): fly and paraglider modes on the core, with the telemetry readout (altitude, speed, Mach)
+- [ ] Truth Ave (`truth-ave.js`): helicopter and anything airborne on the core
+- [ ] Cave World (`cave-world.js`): flying mode on the core (drag and attitude)
+- [ ] Show-Me Bullet (`bullet-train.js`): 600 mph aero drag and speed of sound from the standard atmosphere
+- [ ] I-70 (`i70.js`): the Highway Patrol helicopter
+- [ ] A launch showcase: the procedural orbital vehicle on the estate's private airstrip (a new scene in Estates, not a new game)
+- [ ] Every other game: atmosphere and geodesy layer, or skip with a reason
