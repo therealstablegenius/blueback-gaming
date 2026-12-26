@@ -88,3 +88,20 @@ test('relief category selects exactly the eleven support-course craft across dom
   if(info)assert.equal(label.textContent,info[2]);else assert.equal(label,undefined);
  }
 });
+
+// Search is presentation-only and intersects the category, not the other
+// way around: no query can admit a non-cave craft to an embedded operation.
+test('fleet search intersects domain, sort and fictional support metadata',()=>{
+ const ids=items=>items.map(c=>c.id);
+ const profile=normalizeGarden({courses:{bastion:4}});
+ for(const c of FLEET)assert.ok(ids(orderedFleet({query:c.id})).includes(c.id),c.id);
+ assert.deepEqual(ids(orderedFleet({query:'  REMOTE   survey  '})),['kite','mosaic','puffer']);
+ assert.deepEqual(ids(orderedFleet({query:'SUPPLY deliveries',kind:'relief'})),['bastion','albatross']);
+ assert.deepEqual(ids(orderedFleet({query:'supply deliveries',kind:'relief',order:'untried',profile})),['albatross','bastion']);
+ assert.deepEqual(ids(orderedFleet({query:'water surveys',kind:'surface'})),['puffer']);
+ assert.deepEqual(ids(orderedFleet({query:'water surveys',kind:'ground'})),[]);
+ assert.deepEqual(ids(orderedFleet({query:'submarine',embedded:true})),[]);
+ assert.deepEqual(ids(orderedFleet({query:'shieldrunner',kind:'sub',embedded:true})),['shieldkart']);
+ assert.deepEqual(ids(orderedFleet({query:'  '})),ids(FLEET));
+ assert.deepEqual(ids(orderedFleet({query:'nonexistent vehicle 999'})),[]);
+});

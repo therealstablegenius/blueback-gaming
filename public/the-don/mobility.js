@@ -9,14 +9,14 @@ const $=id=>document.getElementById(id),query=new URLSearchParams(location.searc
 const embedded=query.get('embedded')==='1'&&window.parent!==window;
 if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-return').onclick=e=>{e.preventDefault();window.parent.postMessage('the-don-return-to-mission',location.origin)}}
 const groups=[['all','All '+FLEET.length],['air','Aircraft'],['personal','Personal flyers'],['surface','Surface fleet'],['ground','Ground relief'],['relief','Support courses'],['land','Cave karts'],['sub','Submarine']];
-let chosen=embedded?'dustkart':'zephyr',category=embedded?'land':'all',state=null,renderer=null,last=performance.now(),raf=0;
+let chosen=embedded?'dustkart':'zephyr',category=embedded?'land':'all',selectionAvailable=false,state=null,renderer=null,last=performance.now(),raf=0;
 const held=new MobilityMotion(), padInput=new MobilityInput();
 const records=createMobilityRecords(()=>window.localStorage);
 // The same PBR/LOD turntable used by the equipment catalog. A separate
 // graphics context is created only on explicit inspection, and is disposed
 // before acquiring the live operation renderer.
 const inspection=createAssetPreview({panel:$('vehicle-inspection'),host:$('vehicle-preview-canvas'),title:$('vehicle-preview-title'),turn:$('vehicle-preview-turn'),quality:$('vehicle-preview-quality'),stats:$('vehicle-preview-stats'),close:$('vehicle-preview-close')});
-$('inspect-vehicle').onclick=()=>inspection.show(chosen,$('inspect-vehicle'));
+$('inspect-vehicle').onclick=()=>{if(!state&&selectionAvailable)inspection.show(chosen,$('inspect-vehicle'))};
 
 let padStatus='',visible=!document.hidden,previousAttempt=null,staticRedraw=false;
 let savedRole='ally';
@@ -28,14 +28,23 @@ if(embedded){$('episode').disabled=true;$('role').disabled=true}
 function hangarProfile(){return records.read()}
 function select(id,record=hangarProfile()){if(chosen!==id)inspection.close();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
 function list(){
- const record=hangarProfile(),crafts=orderedFleet({kind:category,order:$('fleet-order').value,embedded,profile:record.profile});
- if(!crafts.some(c=>c.id===chosen)){inspection.close();chosen=crafts[0].id;}
+ const record=hangarProfile(),query=$('fleet-search').value,crafts=orderedFleet({kind:category,order:$('fleet-order').value,embedded,profile:record.profile,query});
+ selectionAvailable=crafts.length>0;
+ if(!selectionAvailable)inspection.close();
+ else if(!crafts.some(c=>c.id===chosen)){inspection.close();chosen=crafts[0].id;}
  renderFleetList($('fleet'),crafts,chosen,id=>select(id));
  $('fleet-count').textContent=crafts.length+' craft';
- select(chosen,record);
+ $('fleet-empty').hidden=selectionAvailable;
+ $('selected-craft').hidden=!selectionAvailable;
+ $('start').disabled=$('inspect-vehicle').disabled=!selectionAvailable;
+ $('fleet-clear').disabled=!query;
+ if(selectionAvailable)select(chosen,record);
+
 }
 for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
 $('fleet-order').addEventListener('change',list);
+$('fleet-search').addEventListener('input',list);
+$('fleet-clear').onclick=()=>{$('fleet-search').value='';list();$('fleet-search').focus()};
 list();
 function clearGraphicsNotice(){
  staticRedraw=false;
@@ -119,8 +128,7 @@ function menuPad(edges){
   controls[0].focus();
   // A heading, disabled button or outside focus can be left by a mouse,
   // keyboard or context interruption. Re-enter without activating anything.
-  if(inspectionOpen())return;
-  index=0;
+  return;
  }
  const target=controls[index],back=edges.includes(12)||edges.includes(14),forward=edges.includes(13)||edges.includes(15);
  if(target.tagName==='SELECT'&&(edges.includes(14)||edges.includes(15))){
@@ -202,7 +210,7 @@ function launch(next,previous=null){
   hangar();$('error').hidden=false;$('error').textContent='The 3D renderer could not start on this device.';console.warn(e);
  }
 }
-function start(){launch(createMobility(chosen,$('role').value,Number($('episode').value)))}
+function start(){if(!state&&selectionAvailable)launch(createMobility(chosen,$('role').value,Number($('episode').value)))}
 function retry(){if(!renderer?.canRender())return;const replay=replayMobility(state);if(replay)launch(replay.state,replay.previous)}
 function hangar(){
  inspection.close();

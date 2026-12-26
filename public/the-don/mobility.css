@@ -77,3 +77,12 @@
 
 /* Support labels use text rather than relying on the accent color. */
 .fleet button .fleet-support{color:#ffe29b;font-weight:650;overflow-wrap:anywhere}
+
+/* Responsive hangar search: the native input is also operable by keyboard and touch. */
+.fleet-search{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;margin:0 0 8px;color:#c6d3cf;font-size:.8rem}
+#fleet-search{font:inherit;width:100%;min-width:0;min-height:44px;padding:9px 10px;color:#edf4ec;background:#192f33;border:1px solid #6e8b88;border-radius:6px}
+#fleet-search::placeholder{color:#a5bbb6}
+#fleet-search:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+#fleet-clear{font-size:.8rem}#fleet-clear:disabled{opacity:.55;cursor:default}
+#fleet-empty{font-size:.85rem;color:#c2d0cc;padding:10px 0;margin:0}
+@media(max-width:480px){.fleet-search{grid-template-columns:minmax(0,1fr) auto}.fleet-search label{grid-column:1/-1}#fleet-search{font-size:16px}#fleet-clear{padding:8px}}

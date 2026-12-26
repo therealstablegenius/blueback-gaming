@@ -3,8 +3,17 @@ import {FLEET,reliefInfo} from './mobility-core.js';
 
 const catalogIndex=new Map(FLEET.map((craft,index)=>[craft.id,index]));
 const tried=(profile,id)=>Object.hasOwn(profile?.courses??{},id);
-export function orderedFleet({kind='all',order='catalog',embedded=false,profile}={}){
- const pool=FLEET.filter(c=>embedded?c.kind==='land':kind==='relief'?Boolean(reliefInfo(c.id)):kind==='all'||c.kind===kind);
+// Use existing fictional names, course descriptions and station labels. Alias
+// only broad domains so a player can find a craft without knowing its name.
+const domainWords=Object.freeze({air:'air aircraft flight',personal:'air personal flyer flight',surface:'sea marine water surface',ground:'land ground relief',land:'land ground cave',sub:'sea marine water underwater submarine'});
+export function orderedFleet({kind='all',order='catalog',embedded=false,profile,query=''}={}){
+ const terms=String(query??'').trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const pool=FLEET.filter(c=>{
+  if(!(embedded?c.kind==='land':kind==='relief'?Boolean(reliefInfo(c.id)):kind==='all'||c.kind===kind))return false;
+  if(!terms.length)return true;
+  const text=[c.id,c.name,c.kind,c.style,c.station,domainWords[c.kind],...(reliefInfo(c.id)??[])].join(' ').toLowerCase();
+  return terms.every(term=>text.includes(term));
+ });
  const compare={
   pace:(a,b)=>b.speed-a.speed,
   steering:(a,b)=>b.handling-a.handling,

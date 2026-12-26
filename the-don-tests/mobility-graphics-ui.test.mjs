@@ -107,6 +107,23 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   // Pagehide releases the preview even without a live course.
   win.dispatchEvent(new Event('pagehide'));assert.ok(panel.hidden);assert.equal(canvas.children.length,0);win.dispatchEvent(new Event('pageshow'));
   trigger.click();assert.equal(panel.dataset.modelId,'deepwatch');
+  // Search with a retained selection must keep the real preview context;
+  // a zero-result search closes it and cannot launch the hidden craft, even
+  // through a directly invoked handler. Clearing restores the last choice.
+  const beforeSearch=inspections.at(-1),search=$('fleet-search');
+  search.value='  DEEPWATCH  ';search.dispatchEvent(new Event('input'));
+  assert.equal($('fleet').children.length,1);assert.equal(inspections.at(-1),beforeSearch);
+  assert.equal(panel.dataset.modelId,'deepwatch');assert.equal(beforeSearch.closed,false);
+  search.value='no matching imaginary craft';search.dispatchEvent(new Event('input'));
+  assert.equal($('fleet').children.length,0);assert.equal($('fleet-count').textContent,'0 craft');
+  assert.equal($('fleet-empty').hidden,false);assert.equal($('selected-craft').hidden,true);
+  assert.equal($('start').disabled,true);assert.equal(trigger.disabled,true);
+  assert.ok(beforeSearch.closed&&panel.hidden&&canvas.children.length===0);
+  $('start').onclick();trigger.onclick();assert.equal(snap(),null);assert.equal(renders.length,0);
+  $('fleet-clear').click();assert.equal(search.value,'');assert.equal($('fleet').children.length,32);
+  assert.equal($('fleet-empty').hidden,true);assert.equal($('selected-craft').hidden,false);
+  assert.equal($('start').disabled,false);assert.equal(trigger.disabled,false);
+  assert.equal($('fleet').children.find(e=>e.attrs['aria-pressed']==='true').dataset.craft,'deepwatch');
   assert.equal(writes,0);assert.equal(renders.length,0);
   $('start').click();assert.ok(panel.hidden);assert.equal(canvas.children.length,0);tick(3);assert.equal(snap().status,'playing');assert.equal(snap().id,'deepwatch');assert.equal(snap().role,'don');assert.equal(snap().episode,9);
   const renderer=renders[0];assert.equal(renders.length,1);
