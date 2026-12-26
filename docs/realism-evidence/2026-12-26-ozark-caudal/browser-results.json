@@ -1,0 +1,166 @@
+[
+  {
+    "version": "before",
+    "profile": "desktop",
+    "start": [
+      37,
+      0.2,
+      241
+    ],
+    "end": {
+      "phase": "dive",
+      "p": [
+        37,
+        -0.2012868532686276,
+        241
+      ],
+      "light": true,
+      "depth": "1",
+      "fish": 105,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "calls": 742,
+      "triangles": 394388,
+      "buffer": [
+        748,
+        421
+      ]
+    },
+    "diag": {
+      "calls": 25,
+      "triangles": 1324,
+      "geometries": 17,
+      "textures": 4,
+      "camera": [
+        0,
+        1.4,
+        7
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "version": "before",
+    "profile": "touch",
+    "start": [
+      37,
+      0.2,
+      241
+    ],
+    "end": {
+      "phase": "dive",
+      "p": [
+        37,
+        -0.20128685326862736,
+        241
+      ],
+      "light": true,
+      "depth": "1",
+      "fish": 105,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "calls": 605,
+      "triangles": 380044,
+      "buffer": [
+        304,
+        658
+      ]
+    },
+    "diag": {
+      "calls": 25,
+      "triangles": 1324,
+      "geometries": 17,
+      "textures": 4,
+      "camera": [
+        0,
+        1.4,
+        7
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "version": "after",
+    "profile": "desktop",
+    "start": [
+      37,
+      0.2,
+      241
+    ],
+    "end": {
+      "phase": "dive",
+      "p": [
+        37,
+        -0.20128685326861856,
+        241
+      ],
+      "light": true,
+      "depth": "0",
+      "fish": 105,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "calls": 747,
+      "triangles": 399188,
+      "buffer": [
+        748,
+        421
+      ]
+    },
+    "diag": {
+      "calls": 25,
+      "triangles": 1596,
+      "geometries": 17,
+      "textures": 4,
+      "camera": [
+        0,
+        1.4,
+        7
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "version": "after",
+    "profile": "touch",
+    "start": [
+      37,
+      0.2,
+      241
+    ],
+    "end": {
+      "phase": "dive",
+      "p": [
+        37,
+        -0.20128685326862583,
+        241
+      ],
+      "light": true,
+      "depth": "0",
+      "fish": 105,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "calls": 600,
+      "triangles": 383024,
+      "buffer": [
+        304,
+        658
+      ]
+    },
+    "diag": {
+      "calls": 25,
+      "triangles": 1596,
+      "geometries": 17,
+      "textures": 4,
+      "camera": [
+        0,
+        1.4,
+        7
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  }
+]

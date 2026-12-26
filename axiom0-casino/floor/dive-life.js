@@ -36,6 +36,43 @@ function skin(back, belly, pattern) {
   if (pattern === 'sturgeon') for (let i = 6; i < 128; i += 10) { x.fillRect(i, 10, 4, 4); x.fillRect(i + 5, 30, 4, 4); }
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
 }
+// Original caudal silhouettes, in body-length units, not scanned fish.
+// A hinged fin is built in the fish's Y/Z plane. Local +Z trails the head;
+// rotation.y then sweeps the trailing edge laterally around the peduncle.
+// These are broad visual types, not biological measurements or CFD.
+const CAUDAL_PROFILES = Object.freeze({
+  bluegill: 'shallow', largemouth: 'shallow', smallmouth: 'shallow',
+  crappie: 'rounded', walleye: 'forked', channelcat: 'deep-fork',
+  flathead: 'square', paddlefish: 'asymmetric', gar: 'rounded',
+  sturgeon: 'asymmetric', cavefish: 'rounded',
+});
+const FIN_OUTLINES = {
+  // [axial distance, half-height fraction], traced around the perimeter.
+  shallow: [[.052,-.10],[.21,-.51],[.30,-.48],[.27,-.22],[.235,0],[.27,.22],[.30,.48],[.21,.51],[.052,.10]],
+  forked: [[.052,-.10],[.21,-.50],[.30,-.55],[.25,-.25],[.175,0],[.25,.25],[.30,.55],[.21,.50],[.052,.10]],
+  'deep-fork': [[.052,-.10],[.20,-.47],[.30,-.55],[.23,-.27],[.125,0],[.23,.27],[.30,.55],[.20,.47],[.052,.10]],
+  square: [[.052,-.10],[.21,-.48],[.28,-.45],[.30,-.24],[.285,0],[.30,.24],[.28,.45],[.21,.48],[.052,.10]],
+  rounded: [[.052,-.10],[.20,-.47],[.26,-.43],[.29,-.24],[.30,0],[.29,.24],[.26,.43],[.20,.47],[.052,.10]],
+  asymmetric: [[.052,-.10],[.16,-.38],[.23,-.40],[.20,-.19],[.145,0],[.24,.25],[.30,.61],[.19,.48],[.052,.10]],
+};
+const caudalGeometries = new Map();
+function caudalGeometry(id, len, deep) {
+  const type = CAUDAL_PROFILES[id] || 'shallow';
+  const key = type + ':' + len + ':' + deep;
+  if (caudalGeometries.has(key)) return caudalGeometries.get(key);
+  // The leading fin root stays embedded in the tapered body at every stroke.
+  // A thin closed extrusion, centered on its hinge, has 40 triangles.
+  const outline = [[-.004,-.06], ...FIN_OUTLINES[type], [-.004,.06]];
+  const thickness = len * .004;
+  const shape = new THREE.Shape(outline.map(([z,y]) => new THREE.Vector2(z * len, y * len * deep)));
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: thickness, bevelEnabled: false, steps: 1, curveSegments: 1 });
+  geo.rotateY(-Math.PI / 2);
+  geo.translate(thickness / 2, 0, 0);
+  // Known size/species combinations share their immutable fin geometry.
+  // Arbitrary custom callers are allowed without an unbounded lifetime cache.
+  if (caudalGeometries.size < 24) caudalGeometries.set(key, geo);
+  return geo;
+}
 /** A fish: tapered body, tail, dorsal fin; long snout for paddlefish and gar, whiskers for catfish. */
 export function buildFish(sp) {
   const [id, , len, back, belly, , , deep] = sp, g = new THREE.Group();
@@ -43,7 +80,7 @@ export function buildFish(sp) {
   const body = new THREE.Mesh(new THREE.LatheGeometry(prof, 12), M(0xffffff, { map: skin(back, belly, id) }));
   body.rotation.x = Math.PI / 2; body.scale.set(id === 'flathead' || id === 'sturgeon' ? 1.2 : 0.55, 1, 1); g.add(body);
   const finM = M(back, { side: THREE.DoubleSide, transparent: true, opacity: 0.85 });
-  const tail = new THREE.Mesh(new THREE.ConeGeometry(len * deep * 0.55, len * 0.28, 3), finM); tail.rotation.x = -Math.PI / 2; tail.scale.set(0.12, 1, 1); tail.position.z = len * 0.58; g.add(tail);
+  const tail = new THREE.Mesh(caudalGeometry(id, len, deep), finM); tail.position.z = len * 0.42; g.add(tail);
   const dorsal = new THREE.Mesh(new THREE.ConeGeometry(len * 0.12, len * deep * 0.5, 3), finM); dorsal.scale.set(0.1, 1, 2); dorsal.position.set(0, len * deep * 0.45, -len * 0.02); g.add(dorsal);
   if (id === 'paddlefish') { const p = new THREE.Mesh(new THREE.BoxGeometry(len * 0.12, len * 0.012, len * 0.45), M(back)); p.position.z = -len * 0.7; g.add(p); }
   if (id === 'gar') { const p = new THREE.Mesh(new THREE.ConeGeometry(len * 0.025, len * 0.3, 6), M(back)); p.rotation.x = -Math.PI / 2; p.position.z = -len * 0.62; g.add(p); }

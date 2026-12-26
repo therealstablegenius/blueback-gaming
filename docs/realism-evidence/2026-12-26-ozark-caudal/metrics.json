@@ -1,0 +1,276 @@
+{
+  "before": {
+    "species": [
+      {
+        "id": "bluegill",
+        "len": 0.18,
+        "rootZ": 0.07919999996721744,
+        "farZ": 0.12960000003278255,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.006789376783082422,
+        "sweepBodyLengths": 0.037718759906013456,
+        "triangles": 6,
+        "meshes": 3
+      },
+      {
+        "id": "largemouth",
+        "len": 0.45,
+        "rootZ": 0.19799999898672105,
+        "farZ": 0.32400000101327897,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.0098754568012058,
+        "sweepBodyLengths": 0.02194545955823511,
+        "triangles": 6,
+        "meshes": 3
+      },
+      {
+        "id": "smallmouth",
+        "len": 0.4,
+        "rootZ": 0.17599999827146529,
+        "farZ": 0.2880000017285347,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.008229547334338172,
+        "sweepBodyLengths": 0.02057386833584543,
+        "triangles": 6,
+        "meshes": 3
+      },
+      {
+        "id": "crappie",
+        "len": 0.25,
+        "rootZ": 0.10999999985098838,
+        "farZ": 0.18000000014901163,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.008572445372189026,
+        "sweepBodyLengths": 0.0342897814887561,
+        "triangles": 6,
+        "meshes": 3
+      },
+      {
+        "id": "walleye",
+        "len": 0.5,
+        "rootZ": 0.21999999970197676,
+        "farZ": 0.3600000002980232,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.00754375172314332,
+        "sweepBodyLengths": 0.01508750344628664,
+        "triangles": 6,
+        "meshes": 3
+      },
+      {
+        "id": "channelcat",
+        "len": 0.6,
+        "rootZ": 0.2640000011324882,
+        "farZ": 0.4319999988675117,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.009052502067771985,
+        "sweepBodyLengths": 0.015087503446286642,
+        "triangles": 6,
+        "meshes": 5
+      },
+      {
+        "id": "flathead",
+        "len": 1.1,
+        "rootZ": 0.48400000083446504,
+        "farZ": 0.791999999165535,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.01810500413554397,
+        "sweepBodyLengths": 0.016459094668676334,
+        "triangles": 6,
+        "meshes": 5
+      },
+      {
+        "id": "paddlefish",
+        "len": 1.5,
+        "rootZ": 0.6600000065565108,
+        "farZ": 1.079999993443489,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.018516481037754013,
+        "sweepBodyLengths": 0.01234432069183601,
+        "triangles": 6,
+        "meshes": 4
+      },
+      {
+        "id": "gar",
+        "len": 1,
+        "rootZ": 0.4399999994039535,
+        "farZ": 0.7200000005960464,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.008229547334338165,
+        "sweepBodyLengths": 0.008229547334338165,
+        "triangles": 6,
+        "meshes": 4
+      },
+      {
+        "id": "sturgeon",
+        "len": 1.4,
+        "rootZ": 0.6160000051259994,
+        "farZ": 1.0079999948740006,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.015361821690764575,
+        "sweepBodyLengths": 0.010972729779117554,
+        "triangles": 6,
+        "meshes": 3
+      },
+      {
+        "id": "cavefish",
+        "len": 0.09,
+        "rootZ": 0.03959999998360872,
+        "farZ": 0.06480000001639127,
+        "rootProbeCount": 60,
+        "rootMiss": 0,
+        "sweepMeters": 0.001357875263715111,
+        "sweepBodyLengths": 0.015087502930167902,
+        "triangles": 6,
+        "meshes": 3
+      }
+    ],
+    "wildlifeStateSha256": "498a21e46c707e17dc12a4ef4311e5d6edc7b4e9f4bcd4e80a61ee5d87e812a8"
+  },
+  "after": {
+    "species": [
+      {
+        "id": "bluegill",
+        "len": 0.18,
+        "rootZ": 0.0748799999890849,
+        "farZ": 0.12960000140070915,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.03703296416578894,
+        "sweepBodyLengths": 0.20573868980993856,
+        "triangles": 40,
+        "meshes": 3
+      },
+      {
+        "id": "largemouth",
+        "len": 0.45,
+        "rootZ": 0.1872000000309199,
+        "farZ": 0.32400000536441803,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.09258241169186619,
+        "sweepBodyLengths": 0.20573869264859154,
+        "triangles": 40,
+        "meshes": 3
+      },
+      {
+        "id": "smallmouth",
+        "len": 0.4,
+        "rootZ": 0.1664000000404194,
+        "farZ": 0.287999997317791,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.08229547194986112,
+        "sweepBodyLengths": 0.20573867987465277,
+        "triangles": 40,
+        "meshes": 3
+      },
+      {
+        "id": "crappie",
+        "len": 0.25,
+        "rootZ": 0.10399999995250254,
+        "farZ": 0.18000000298023222,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.05057742690625361,
+        "sweepBodyLengths": 0.20230970762501443,
+        "triangles": 40,
+        "meshes": 3
+      },
+      {
+        "id": "walleye",
+        "len": 0.5,
+        "rootZ": 0.2079999999050051,
+        "farZ": 0.36000000596046444,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.10286934632429581,
+        "sweepBodyLengths": 0.20573869264859163,
+        "triangles": 40,
+        "meshes": 3
+      },
+      {
+        "id": "channelcat",
+        "len": 0.6,
+        "rootZ": 0.24959999988600612,
+        "farZ": 0.4320000071525574,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.12344321558915497,
+        "sweepBodyLengths": 0.20573869264859163,
+        "triangles": 40,
+        "meshes": 5
+      },
+      {
+        "id": "flathead",
+        "len": 1.1,
+        "rootZ": 0.4576000000238419,
+        "farZ": 0.7920000131130218,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.22631256191345084,
+        "sweepBodyLengths": 0.20573869264859165,
+        "triangles": 40,
+        "meshes": 5
+      },
+      {
+        "id": "paddlefish",
+        "len": 1.5,
+        "rootZ": 0.6239999999478459,
+        "farZ": 1.079999988079071,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.3086080185345854,
+        "sweepBodyLengths": 0.20573867902305695,
+        "triangles": 40,
+        "meshes": 4
+      },
+      {
+        "id": "gar",
+        "len": 1,
+        "rootZ": 0.4159999998100102,
+        "farZ": 0.7200000119209289,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.20230970762501443,
+        "sweepBodyLengths": 0.20230970762501443,
+        "triangles": 40,
+        "meshes": 4
+      },
+      {
+        "id": "sturgeon",
+        "len": 1.4,
+        "rootZ": 0.5824000001996755,
+        "farZ": 1.0079999868869782,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.28803414926972626,
+        "sweepBodyLengths": 0.20573867804980447,
+        "triangles": 40,
+        "meshes": 3
+      },
+      {
+        "id": "cavefish",
+        "len": 0.09,
+        "rootZ": 0.03743999999454245,
+        "farZ": 0.06480000070035458,
+        "rootProbeCount": 270,
+        "rootMiss": 0,
+        "sweepMeters": 0.01820787394173007,
+        "sweepBodyLengths": 0.20230971046366744,
+        "triangles": 40,
+        "meshes": 3
+      }
+    ],
+    "wildlifeStateSha256": "498a21e46c707e17dc12a4ef4311e5d6edc7b4e9f4bcd4e80a61ee5d87e812a8"
+  }
+}
