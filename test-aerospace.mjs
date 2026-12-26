@@ -276,3 +276,72 @@ test('simulated gust stays isolated per aircraft and never defeats the kernel fl
     assert.deepEqual(plain.telemetry, control.telemetry);
   }
 });
+
+test('quadrature lateral gust affects simulated airspeed, Mach and pressure at fixed phases', () => {
+  const flight = windScenario();
+  const lateralAmplitude = 6;
+  const verticalAmplitude = 3;
+  const omega = Math.PI / 60;
+  flight.setGust(verticalAmplitude, omega, lateralAmplitude);
+
+  for (let tick = 0; tick <= 120; tick++) {
+    flight.step();
+    if (tick % 30 !== 0) continue;
+    const [, altitude, , vx, vy, vz] = flight.state;
+    const horizontal = lateralAmplitude * Math.cos(tick * omega) / Math.sqrt(2);
+    const vertical = verticalAmplitude * Math.sin(tick * omega);
+    const expectedSpeed = Math.hypot(vx - (5 + horizontal), vy - (-1 + vertical), vz - (4 + horizontal));
+    const [, , density, soundSpeed] = flight.atmo.sampleAtmosphere(altitude);
+    assert.ok(Math.abs(flight.telemetry[1] - expectedSpeed) < 1e-9, 'airspeed at tick ' + tick);
+    assert.ok(Math.abs(flight.telemetry[2] - expectedSpeed / soundSpeed) < 1e-12);
+    assert.ok(Math.abs(flight.telemetry[3] - 0.5 * density * expectedSpeed ** 2) < 1e-8);
+  }
+});
+
+test('lateral gust changes simulated motion and reproduces the same flight at fixed ticks', () => {
+  const replay = (amplitude) => {
+    const flight = windScenario();
+    flight.setGust(3, Math.PI / 60, amplitude);
+    const checkpoints = [];
+    for (let tick = 1; tick <= 1200; tick++) {
+      flight.step();
+      if (tick % 120 === 0) {
+        checkpoints.push({ state: [...flight.state], fixed: [...flight.fixedState], telemetry: [...flight.telemetry] });
+      }
+    }
+    return checkpoints;
+  };
+  const withGust = replay(6);
+  const control = replay(0);
+  assert.deepEqual(withGust, replay(6));
+  assert.deepEqual(control, replay(Infinity), 'nonfinite lateral input is disabled');
+  assert.ok(Math.abs(withGust[0].state[3] - control[0].state[3]) > 1e-5, 'east velocity responds');
+  assert.ok(Math.abs(withGust[0].state[5] - control[0].state[5]) > 1e-5, 'north-plane velocity responds');
+});
+
+test('modeled lift is perpendicular to air-relative velocity with the expected magnitude', () => {
+  const flight = windScenario();
+  const withoutLift = new Float64Array(13);
+  const withLift = new Float64Array(13);
+  const coefficient = 0.4;
+
+  for (const relativeVelocity of [[125, 16, -35], [80, -21, 45], [0, 45, 0]]) {
+    const [east, up, northPlane] = relativeVelocity;
+    flight.state.set([east + 5, up - 1, northPlane + 4], 3);
+    flight.setCl0(0);
+    flight._evalDerivative(flight.state, withoutLift);
+    flight.setCl0(coefficient);
+    flight._evalDerivative(flight.state, withLift);
+    const lift = [3, 4, 5].map(i => (withLift[i] - withoutLift[i]) * flight.mass);
+    const magnitude = Math.hypot(...lift);
+    if (east === 0 && northPlane === 0) {
+      assert.equal(magnitude, 0, 'vertical flow has no preferred up-projected lift axis');
+      continue;
+    }
+    const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
+    const speed = Math.hypot(...relativeVelocity);
+    assert.ok(Math.abs(lift[0] * east + lift[1] * up + lift[2] * northPlane) < 1e-6);
+    assert.ok(lift[1] > 0, 'positive lift coefficient biases upward');
+    assert.ok(Math.abs(magnitude - 0.5 * density * speed ** 2 * flight.refArea * coefficient) < 1e-8);
+  }
+});
