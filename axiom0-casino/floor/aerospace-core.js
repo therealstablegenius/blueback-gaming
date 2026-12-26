@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.4) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.5) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -8,12 +8,12 @@
  *  - Hybrid Precision: Q32.32 BigInt fixed-point authoritative network/ledger
  *    state + Float64Array double-precision RK4 6-DOF solver
  *  - Geodesy: WGS-84 Ellipsoid -> ECEF -> Local Tangent Plane (ENU)
- *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind + lift
+ *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind + lift + explicit densityRatio
  *  - Guidance, Navigation & Control (GNC): Closed-loop Attitude & Waypoint PID
  *  - Accurate local ENU Earth-rate Coriolis + altitude-dependent gravity (zero-alloc)
  *  - Residual fractional carry on fixed-point latch for long-run determinism
- *  - v4.4: Deterministic zero-alloc lift force (qBar * S * Cl0 ⟂ Vrel) for winged fidelity;
- *          default Cl0=0 preserves prior lockstep/replay behavior & edge cases
+ *  - v4.5: Deterministic zero-alloc ISA densityRatio() for explicit altitude-scaled qBar;
+ *          default path preserves prior lockstep/replay behavior & edge cases
  * ============================================================================
  */
 
@@ -134,6 +134,7 @@ export class GeodesyFrame {
 /**
  * Multi-Layer Atmospheric & Aerodynamic Solver (Troposphere + Lower Stratosphere)
  * Edge-case robust: clamps extreme altitudes, non-finite inputs.
+ * v4.5: explicit zero-GC densityRatio for altitude-scaled aero.
  */
 export class AtmosphereAeroSolver {
   constructor() {
@@ -169,6 +170,12 @@ export class AtmosphereAeroSolver {
     this.env[2] = Math.max(1e-6, rho);
     this.env[3] = Math.max(1.0, a);
     return this.env;
+  }
+
+  /** Zero-alloc ISA density ratio σ = ρ / ρ0 (explicit altitude scaling for qBar). */
+  densityRatio(altM) {
+    const env = this.sampleAtmosphere(altM);
+    return env[2] / ISA.RHO0;
   }
 
   // Prandtl-Glauert & transonic wave-drag corrected Cd
@@ -246,8 +253,8 @@ export class AerospaceGNC {
 
 /**
  * Primary 6-DOF RK4 Rigid-Body Physics & Telemetry Core
- * v4.4: Deterministic zero-alloc lift force for higher-fidelity aero on winged vehicles.
- * Default Cl0 = 0 preserves prior lockstep/replay behavior.
+ * v4.5: Explicit zero-alloc ISA densityRatio for altitude-scaled qBar (higher fidelity aero).
+ * Prior Cl0=0 & wind=0 paths remain bit-compatible for lockstep.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -321,9 +328,10 @@ export class HyperAerospaceCore {
     const vrz = vz - this.wind[2];
     const speed = Math.hypot(vrx, vry, vrz); // true airspeed magnitude
 
-    // Atmospheric & aerodynamic forces (based on relative airspeed)
+    // Atmospheric & aerodynamic forces (based on relative airspeed + explicit densityRatio)
     const env = this.atmo.sampleAtmosphere(s[1]);
-    const rho = env[2];
+    const sigma = this.atmo.densityRatio(s[1]); // zero-GC altitude scale factor
+    const rho = ISA.RHO0 * sigma;
     const mach = speed / Math.max(1.0, env[3]);
     const qBar = 0.5 * rho * speed * speed;
     const cd = this.atmo.computeDragCoefficient(this.cd0, mach);
