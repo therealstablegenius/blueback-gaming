@@ -37,6 +37,31 @@ export const FLEET=Object.freeze([
 ]);
 export const CAVES=Object.freeze(Array.from({length:9},(_,i)=>Object.freeze({id:i+1,name:['Ember Vault','Cedar Hollow','Silver Atrium','Echo Nexus','Amber Grotto','Jade Hall','Meridian Cavern','Lantern Citadel','Garden Core'][i],color:[0x94694d,0x617b60,0x7a8796,0x6e7399,0xa78c58,0x537f75,0x8d7694,0x9a7458,0x61918b][i]})));
 export const fleetFor=id=>FLEET.find(v=>v.id===id)||FLEET[0];
+// Vehicle handoffs carry an explicit, validated role and chapter. A stale
+// shared browser preference must not change an already selected campaign role.
+const contextRole=role=>role==='don'?'don':'ally';
+const contextEpisode=value=>{
+ const chapter=Number(value);
+ return Number.isInteger(chapter)&&chapter>=1&&chapter<=CAVES.length?chapter:1;
+};
+export function mobilityOperationHref({vehicle=null,role='ally',episode=1,embedded=false}={}){
+ if(vehicle!==null&&!FLEET.some(c=>c.id===vehicle&&(!embedded||c.kind==='land')))return null;
+ const params=new URLSearchParams();
+ if(vehicle!==null)params.set('vehicle',vehicle);
+ params.set('role',contextRole(role));
+ params.set('episode',String(contextEpisode(episode)));
+ if(embedded)params.set('embedded','1');
+ return './mobility.html?'+params;
+}
+// The caller determines whether the document is actually embedded; the URL
+// alone must not switch a standalone operation into a restricted cave menu.
+export function resolveMobilityEntry(query,{embedded=false,savedRole='ally'}={}){
+ const requested=query.get('vehicle'),role=query.get('role');
+ const vehicle=FLEET.find(c=>c.id===requested&&(!embedded||c.kind==='land'));
+ return {vehicle:vehicle?.id??(embedded?'dustkart':'zephyr'),
+  role:['ally','don'].includes(role)?role:contextRole(savedRole),
+  episode:contextEpisode(query.get('episode'))};
+}
 const relief=Object.freeze({
  cairn:['Escort signal','Protected relief transport with animated six-wheel running gear.','Escort check-ins'],
  bastion:['Supply relay','Heavy relief carrier with a modular cargo deck.','Supply deliveries'],

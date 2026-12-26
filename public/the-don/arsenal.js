@@ -1,6 +1,6 @@
 // Blueback original fictional catalog. Quantities are game units, not field specifications.
 // Planned entries are explicitly non-playable; no models or operational data are downloaded.
-import {FLEET,reliefInfo} from './mobility-core.js';
+import {FLEET,reliefInfo,mobilityOperationHref} from './mobility-core.js';
 const fleetById=new Map(FLEET.map(c=>[c.id,c]));
 const fleetIds=new Set(fleetById.keys());
 const make = (id,name,domain,description,silhouette,ready='concept',extra={}) =>
@@ -108,9 +108,7 @@ export function catalogMatches(item,readiness='all',query='',domain='all',modelI
 
 export function vehicleOperationHref(id,role,episode){
  if(!fleetIds.has(id))return null;
- const chapter=Number(episode);
- const context=Number.isInteger(chapter)&&chapter>=1&&chapter<=9?chapter:1;
- return './mobility.html?'+new URLSearchParams({vehicle:id,role:role==='don'?'don':'ally',episode:String(context)});
+ return mobilityOperationHref({vehicle:id,role,episode});
 }
 export const STORE_KEY = 'bb-the-don-loadout-v1';
 export const defaultUtility = mode => mode==='don'?'harbor':'mender';

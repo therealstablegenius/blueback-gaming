@@ -1,4 +1,4 @@
-import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,checkpointGuidance,mobilityDebrief,replayMobility,previousAttemptLabel,partnerName,mobilitySnapshot} from './mobility-core.js';
+import {FLEET,CAVES,fleetFor,resolveMobilityEntry,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,checkpointGuidance,mobilityDebrief,replayMobility,previousAttemptLabel,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {suspendMobilityForGraphics} from './mobility-graphics.js';
@@ -19,11 +19,11 @@ const inspection=createAssetPreview({panel:$('vehicle-inspection'),host:$('vehic
 $('inspect-vehicle').onclick=()=>inspection.show(chosen,$('inspect-vehicle'));
 
 let padStatus='',visible=!document.hidden,previousAttempt=null,staticRedraw=false;
-try{$('role').value=JSON.parse(localStorage.getItem('bb-the-don-v1')||'{}').mode==='don'?'don':'ally'}catch{}
+let savedRole='ally';
+try{savedRole=JSON.parse(localStorage.getItem('bb-the-don-v1')||'{}').mode}catch{}
+const entry=resolveMobilityEntry(query,{embedded,savedRole});
 for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;opt.textContent='Episode '+c.id+' · '+c.name;$('episode').append(opt)}
-$('episode').value=String(Math.min(9,Math.max(1,Number(query.get('episode'))||1)));
-if(FLEET.some(c=>c.id===query.get('vehicle')&&(!embedded||c.kind==='land')))chosen=query.get('vehicle');
-if(!embedded&&['ally','don'].includes(query.get('role')))$('role').value=query.get('role');
+chosen=entry.vehicle;$('episode').value=String(entry.episode);$('role').value=entry.role;
 if(embedded){$('episode').disabled=true;$('role').disabled=true}
 function hangarProfile(){return records.read()}
 function select(id,record=hangarProfile()){if(chosen!==id)inspection.close();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}

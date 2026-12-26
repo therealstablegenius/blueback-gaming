@@ -8,6 +8,7 @@ import {createAssetPreview} from './arsenal-preview.js';
 import {createArsenalUI} from './arsenal-ui.js';
 import {utilityStatus} from './arsenal.js';
 import {createCampaignMenuPad} from './arsenal-menu-pad.js';
+import {mobilityOperationHref} from './mobility-core.js';
 import {readMemory,writeMemory,createCharacterSession,observeCharacter,openingLine,nextCharacterLine,recordCompletion,characterSnapshot,HISTORICAL_QUOTES} from './character-runtime.js';
 const $=id=>document.getElementById(id),save=getSave(localStorage);
 let current=0,screen='home',state=null,world=null,atlas=null,pausedByMap=false,playingBeforePause=false,raf=0,last=performance.now(),captionUntil=0;
@@ -44,7 +45,7 @@ function enterCave(){
  if(screen!=='playing'||!state||!nearCave(state.player,caveEntrance(state.episode.id)))return false;
  screen='cave';keys.clear();input={x:0,z:0,fire:false,aim:null};hud.hidden=true;touch.hidden=true;$('pause').hidden=true;
  const e=caveEntrance(state.episode.id),frame=document.createElement('iframe');
- frame.title=e.sector.name+' vehicle operation';frame.id='cave-frame';frame.src='./mobility.html?embedded=1&episode='+state.episode.id+'&vehicle=dustkart';
+ frame.title=e.sector.name+' vehicle operation';frame.id='cave-frame';frame.src=mobilityOperationHref({vehicle:'dustkart',role:state.mode,episode:state.episode.id,embedded:true});
  $('cave-title').textContent=e.sector.name;$('cave-content').replaceChildren(frame);$('cave-overlay').hidden=false;
  return true;
 }
@@ -62,10 +63,10 @@ function stopAudio(){if(narration){narration.pause();narration.currentTime=0;nar
 function narrate(id,force=false){if(!force&&!narrationEnabled)return;stopAudio();const file=id===0?'opening.mp3':'episode-'+id+'.mp3';if(!availableNarration.has(file)){if(force){alert('Recorded narration is not installed in this development build. The complete narration script is shown in the briefing.')}return}narration=new Audio(new URL('./narration/'+file,import.meta.url));narration.play().catch(()=>{if(force)alert('Narration playback could not start. The story remains available as text.')})}
 async function loadNarration(){try{const r=await fetch(new URL('./narration/manifest.json',import.meta.url));if(r.ok){const j=await r.json();availableNarration=new Set(j.files||[])}}catch{}}
 function openPanel(id){if(id!=='briefing')preview.close();screen=id;for(const x of panels)$(x).hidden=x!==id;const play=id==='playing';hud.hidden=!play;touch.hidden=!play;$('pause').hidden=!play;document.body.toggleAttribute('playing',play);keys.clear();input.fire=false}
-function setMode(mode){save.mode=mode;putSave(localStorage,save);$('play-don').setAttribute('aria-pressed',String(mode==='don'));$('play-ally').setAttribute('aria-pressed',String(mode==='ally'));if(screen==='home'&&world){state=runFor(EPISODES[0]);setupWorld(EPISODES[0])}}
+function setMode(mode){save.mode=mode;putSave(localStorage,save);$('mobility-home').href=mobilityOperationHref({role:mode});$('play-don').setAttribute('aria-pressed',String(mode==='don'));$('play-ally').setAttribute('aria-pressed',String(mode==='ally'));if(screen==='home'&&world){state=runFor(EPISODES[0]);setupWorld(EPISODES[0])}}
 function updateContinue(){$('continue').textContent=save.completed.length?'Continue campaign':'Start campaign';if(save.completed.length===9)$('continue').textContent='Replay campaign'}
 function showHome(){stopAudio();character=null;openPanel('home');updateContinue();setMode(save.mode)}
-function showBrief(i){character=null;current=i;const ep=EPISODES[i];$('mobility-brief').href='./mobility.html?episode='+ep.id;$('cave-brief').href='./mobility.html?episode='+ep.id+'&vehicle=dustkart';arsenal.setRole(save.mode,ep.id);$('episode-num').textContent='EPISODE '+ep.id+' / 9';$('ep-title').textContent=ep.name;$('region').textContent=ep.region;$('narrative').textContent=ep.narrative;$('objective').textContent=ep.brief;$('historical').textContent='Historical record: '+ep.history+' All gameplay and dialogue are fictional.';openPanel('briefing');if(world){state=runFor(ep);setupWorld(ep)}narrate(ep.id)}
+function showBrief(i){character=null;current=i;const ep=EPISODES[i];$('mobility-brief').href=mobilityOperationHref({role:save.mode,episode:ep.id});$('cave-brief').href=mobilityOperationHref({vehicle:'dustkart',role:save.mode,episode:ep.id});arsenal.setRole(save.mode,ep.id);$('episode-num').textContent='EPISODE '+ep.id+' / 9';$('ep-title').textContent=ep.name;$('region').textContent=ep.region;$('narrative').textContent=ep.narrative;$('objective').textContent=ep.brief;$('historical').textContent='Historical record: '+ep.history+' All gameplay and dialogue are fictional.';openPanel('briefing');if(world){state=runFor(ep);setupWorld(ep)}narrate(ep.id)}
 function menu(){openPanel('catalog');$('episode-grid').replaceChildren();for(const [i,ep] of EPISODES.entries()){const b=document.createElement('button'),s=document.createElement('span'),n=document.createElement('b'),d=document.createElement('small');s.textContent='EPISODE '+ep.id+(save.completed.includes(ep.id)?' · COMPLETED':'');n.textContent=ep.name;d.textContent=ep.region;b.append(s,n,d);b.addEventListener('click',()=>showBrief(i));$('episode-grid').append(b)}}
 function caption(msg,dur=4){$('caption').textContent=msg;captionUntil=performance.now()+dur*1000}
 function launch(){if(!world)return;stopAudio();const ep=EPISODES[current];state=runFor(ep);character=createCharacterSession(ep,save.mode,memory,save.completed);setupWorld(ep);openPanel('playing');$('ally-name').textContent=save.mode==='ally'?'THE DON':'ALLY';$('mission-label').textContent='EPISODE '+ep.id+' · '+ep.name;caption(openingLine(character,ep),6);last=performance.now();refreshHUD()}
