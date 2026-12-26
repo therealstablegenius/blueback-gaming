@@ -1,11 +1,12 @@
 /**
- * Fixed regional public feeds. Jefferson City, St. Louis, London and Anchorage offer station observations on request.
+ * Fixed regional public feeds. Columbia, Jefferson City, St. Louis, London and Anchorage offer station observations on request.
  * Scanner audio stays on Broadcastify / LiveATC / PulsePoint: their terms don't allow re-streaming it inside
  * another app, so the games link to them instead of playing them. Traffic cameras: MoDOT's Traveler
  * Information Map (statewide), KC Scout (Kansas City), Gateway Guide (St. Louis).
  */
 export const LIVE = {
   kc: [
+    ['RideKC · Bus arrival predictions and alerts (new tab)', 'https://lets.ridekc.org/'],
     ['📻 KC Regional Public Safety (incl. Missouri State Highway Patrol)', 'https://www.broadcastify.com/listen/feed/23630'],
     ['🚒 Kansas City Fire & EMS', 'https://www.broadcastify.com/listen/feed/36219'],
     ['✈️ MCI air traffic (Broadcastify)', 'https://www.broadcastify.com/listen/feed/44501'],
@@ -129,26 +130,28 @@ function riverGauge(id, river, city, region) {
   }
   return Object.freeze({id, river, city, url, valid, parse, describe, key: 'bb-' + region + '-' + id + '-stage-ft-v1'});
 }
-const stLouis = riverGauge('07010000', 'Mississippi', 'St. Louis', 'stl');
-const jefferson = riverGauge('06910450', 'Missouri', 'Jefferson City', 'jc');
+const stLouis = riverGauge('07010000', 'Mississippi River', 'St. Louis', 'stl');
+const jefferson = riverGauge('06910450', 'Missouri River', 'Jefferson City', 'jc');
+const columbia = riverGauge('06910230', 'Hinkson Creek', 'Columbia', 'como');
+export const {parse: comoStage, describe: comoStageText} = columbia;
 export const {parse: stlStage, describe: stlStageText} = stLouis;
 export const {parse: jcStage, describe: jcStageText} = jefferson;
 
 const gaugeMemory = new Map(), gaugeCleanup = new WeakMap();
 function gaugePanel(el, region) {
   const alaska = region === 'anc';
-  const gauge = region === 'jc' ? jefferson : region === 'stl' ? stLouis : null;
+  const gauge = region === 'jc' ? jefferson : region === 'stl' ? stLouis : region === 'como' ? columbia : null;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'live-link';
-  button.textContent = gauge ? 'Check ' + gauge.river + ' River level · USGS' : alaska ? 'Check Anchorage water level · NOAA' : 'Check Thames level at Kingston · Environment Agency';
+  button.textContent = gauge ? 'Check ' + gauge.river + ' level · USGS' : alaska ? 'Check Anchorage water level · NOAA' : 'Check Thames level at Kingston · Environment Agency';
   const status = document.createElement('p');
   status.className = 'mono';
   status.setAttribute('role', 'status');
   const info = document.createElement('p');
   info.className = 'live-fine';
   if (gauge) {
-    info.textContent = 'USGS · ' + gauge.river + ' River at ' + gauge.city + ' · Station ' + gauge.id +
+    info.textContent = 'USGS · ' + gauge.river + ' at ' + gauge.city + ' · Station ' + gauge.id +
       '. Local gauge stage only. Do not use as water depth or navigation guidance. ';
     const source=document.createElement('a');source.className='live-link';source.href='https://waterdata.usgs.gov/monitoring-location/USGS-' + gauge.id + '/';source.textContent='USGS station (new tab)';source.target='_blank';source.rel='noopener noreferrer';info.append(source);
   } else if (alaska) {
@@ -238,9 +241,14 @@ export function renderLive(el, region, note = '') {
   if (!Object.hasOwn(LIVE, region)) return;
   const h = document.createElement('div'); h.className = 'live-head'; h.textContent = 'LIVE NEAR YOU' + (note ? ' · ' + note : ''); el.append(h);
   for (const [label, url] of LIVE[region]) {
-    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'live-link'; a.textContent = label; el.append(a);
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'live-link'; a.textContent = label;
+    // Preserve native keyboard activation without triggering chat or the highway exit shortcut.
+    if (url === 'https://lets.ridekc.org/') a.addEventListener('keydown', event => {
+      if (event.key === 'Enter') event.stopPropagation();
+    });
+    el.append(a);
   }
   const f = document.createElement('p'); f.className = 'live-fine'; f.textContent = 'Opens the official page in a new tab. Scanner audio is public-safety radio — listen, don\'t interfere.'; el.append(f);
-  if (region === 'stl' || region === 'jc') gaugePanel(el, region);
+  if (region === 'stl' || region === 'jc' || region === 'como') gaugePanel(el, region);
 }
 export const regionForMile = (m) => (m < 35 ? 'kc' : m > 205 ? 'stl' : 'mid');

@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id),query=new URLSearchParams(location.searc
  dominoes:['COPPER DOMINO CLUB','Double-six draw dominoes. Match either open end.','domino-art'],
  ...(window.ParlorRoom?.desc||{})
 };
-let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false,seating=false;const seenLive=new Set(),cheered=new Set();
+let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false,seating=false;const seenLive=new Set(),cheered=new Set(),pendingCreates=new Map();
 const OPP=()=>room&&room.solo?'Ezmerelda (AI)':'Opponent';
 function message(text,error=false){$('game-status').textContent=text;$('game-status').classList.toggle('error',error)}
 function solitaireModes(){
@@ -220,7 +220,7 @@ async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return
  try{const r=await BB.api('/rooms/'+requestedId);if(stillCurrent()&&r.id===requestedId&&!sending&&!pending&&(!room||room.version<r.version)){const keepSource=game==='solitaire'&&room?.id===r.id&&r.status==='active'&&JSON.stringify(room?.state?.board)===JSON.stringify(r.state?.board);const keepHold=keepVideoPokerHold(room,r);room=r;if(!keepHold)selection=[];if(!keepSource)source=null;if(game==='craps'||r.game==='craps'){if(!crapsRules.length)crapsRules=(await BB.api('/craps-rules')).bets}render()}}catch(e){if(!stillCurrent())return;if(!room&&e.status===403){$('room-play').hidden=true;$('room-setup').hidden=false;$('join-table').hidden=false;$('setup-message').textContent='Join the second seat at this table.'}else if(e.status!==401){$('setup-message').textContent=e.message}}finally{refreshing=false}}
 async function loadTables(){if(!user||roomId)return;const box=$('available-tables');try{const d=await BB.api('/rooms');box.replaceChildren();for(const r of d.rooms.filter(r=>!game||r.game===game)){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.players.filter(Boolean).join(' · ')+' · '+r.status));const a=BB.text('a',r.mine?'Open →':'Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!box.children.length)box.append(BB.text('p','No tables yet. Create one and invite another player.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
 let autoSolo=query.get('play')==='solo'&&!!game&&!roomId,booted=false;
-const auth=BB.auth(async u=>{user=u;if(game&&descriptions[game])showRules($('setup-rules-content'));$('setup-rules').hidden=!game||!!roomId;
+const auth=BB.auth(async u=>{if(user?.id!==u?.id)pendingCreates.clear();user=u;if(game&&descriptions[game])showRules($('setup-rules-content'));$('setup-rules').hidden=!game||!!roomId;
  solitaireModes();
  if(!u){if(document.body.classList.contains('focused'))$('focus').click();room=null;pending=null;selection=[];$('game-area').replaceChildren();window.stageFrame?.({game});$('room-play').hidden=true;$('room-setup').hidden=false;
   $('solo-table').hidden=$('create-table').hidden=!game||!!roomId;$('join-table').hidden=!roomId;$('setup-message').textContent=roomId?'Take the second seat — no account needed.':game==='solitaire'?'Choose how to play — no account needed.':game?'Play instantly — no account needed. One tap and Ezmerelda deals.':'Choose a game from the casino floor.';loadOpen();if(autoSolo&&!booted){booted=true;openTable(true)}return}
@@ -237,7 +237,19 @@ async function withSeat(work,onError=e=>{$('setup-message').textContent=e.messag
  controls.forEach(b=>b.disabled=true);busy.setAttribute('aria-busy','true');
  try{await work()}catch(e){onError(e)}
  finally{seating=false;controls.forEach(b=>b.disabled=false);busy.removeAttribute('aria-busy')}}
-async function createRoom(solo,restarting=false){await ensureUser();const r=await BB.api('/rooms','POST',{game,key:BB.key(),solo});if(restarting){paused=false;pending=null;selection=[];source=null}room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()}
+async function createRoom(solo,restarting=false){
+ const u=await ensureUser(),scope=JSON.stringify([u.id,game,solo,restarting?roomId:null]);
+ // The server already deduplicates by account and request key. Keep the
+ // exact create envelope until a definite response, including after a timeout
+ // or lost response to a committed create. Never reuse it for another intent.
+ let request=pendingCreates.get(scope);
+ if(!request){request={game,key:BB.key(),solo};pendingCreates.set(scope,request)}
+ let r;
+ try{r=await BB.api('/rooms','POST',request)}
+ catch(e){if(e.status&&e.status<500&&e.status!==429)pendingCreates.delete(scope);throw e}
+ pendingCreates.clear();
+ if(restarting){paused=false;pending=null;selection=[];source=null}room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()
+}
 async function openTable(solo){return withSeat(()=>createRoom(solo))}
 $('create-table').onclick=()=>openTable(false);$('solo-table').onclick=()=>openTable(true);
 $('join-table').onclick=()=>withSeat(async()=>{await ensureUser();const r=await BB.api('/rooms/'+roomId+'/join','POST',{});room=r;if(r.game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()});

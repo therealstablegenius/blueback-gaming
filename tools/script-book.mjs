@@ -29,7 +29,7 @@ export function parse(md, csvText = '') {
     if ((m = /^\*\*CAMERA:\*\* ?(.*)$/.exec(s))) { to.push({ k: 'camera', text: m[1] }); continue; }
     if (/^\*\*NARRATOR:\*\*\s*$/.test(s)) { const q = []; let j = i + 1; while (j < L.length && !L[j].trim()) j++; while (j < L.length && L[j].trim().startsWith('>')) { q.push(L[j].trim().replace(/^>\s?/, '')); j++; } i = j - 1; to.push({ k: 'line', who: 'NARRATOR', text: q.join(' ') }); continue; }
     if ((m = /^\*\*([^*:]+)\*\*$/.exec(s)) && m[1] === m[1].toUpperCase()) { to.push({ k: 'cue', text: m[1] }); list = null; continue; }
-    if ((m = /^\*\*([A-Z][A-Z0-9 .,'"’()\-&]+(?:, [A-Z ]+)?):\*\* (.+)$/.exec(s))) { to.push({ k: 'line', who: m[1], text: m[2] }); continue; }
+    if ((m = /^\*\*([A-Z][A-Z0-9 .,'"’()\-&]*(?:, [A-Z ]+)?):\*\* (.+)$/.exec(s))) { to.push({ k: 'line', who: m[1], text: m[2] }); continue; }
     if ((m = /^- \*\*([^*]+?):?\*\*:? ?(.*)$/.exec(s))) { to.push({ k: 'choice', name: m[1].replace(/:$/, ''), text: m[2] }); list = null; continue; }
     if ((m = /^(?:- |\d+\. )(.+)$/.exec(s))) { if (!list) { list = { k: 'list', items: [] }; to.push(list); } list.items.push(m[1]); continue; }
     list = null; to.push({ k: 'stage', text: s });

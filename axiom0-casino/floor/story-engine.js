@@ -79,7 +79,7 @@ function buildSet(s) {
   if (P === 'home' || P === 'basement') { box(2.4, 0.6, 0.9, std(0x5a2e2e, 0.95), -3, 0.3, back + 0.6, g0); box(1.4, 0.75, 0.9, wood, 2.5, 0.37, -0.5, g0); box(0.8, 1.6, 0.6, std(0xd8d4c8), 4.5, 0.8, back, g0); }
   if (P === 'clinic' || P === 'facility') { box(2, 0.6, 0.9, std(0xe8e8e8), -3, 0.5, back + 0.5, g0); box(1.2, 1.8, 0.5, std(0x9ab0b8), 3, 0.9, back, g0); box(s.w - 2, 0.05, 0.05, std(0x3a8a6a), 0, 1.0, back - 0.45, g0); }
   if (P === 'office') { box(3, 0.8, 1.2, wood, 0, 0.4, -2, g0); for (let i = 0; i < 6; i++) box(0.5, 0.5, 0.5, std(0x3a3a4a), -3 + i * 1.2, 0.25, 1.5, g0); box(1.6, 1, 0.05, std(0x2a4a8a), 0, 2.2, back - 0.45, g0); }
-  if (P === 'cave') { for (let i = 0; i < 30; i++) box(0.5, 0.32, 0.25, std([0x5a3a22, 0x3a3a3a, 0x7a5a3a][i % 3], 0.6, 0.3), (i % 2 ? 1 : -1) * (s.w / 2 - 0.4), 0.6 + (i % 5) * 0.5, -s.d / 2 + 2 + Math.floor(i / 2) * 2, g0); L.intensity = 6; }
+  if (P === 'cave') { for (let i = 0; i < 30; i++) box(0.5, 0.32, 0.25, std([0x5a3a22, 0x3a3a3a, 0x7a5a3a][i % 3], 0.6, 0.3), (i % 2 ? 1 : -1) * (s.w / 2 - 0.4), 0.6 + (i % 5) * 0.5, -s.d / 2 + 2 + Math.floor(i / 2) * 2, g0); L.intensity = 12; g0.add(new THREE.AmbientLight(0x6a6250, 0.6)); }
   if (P === 'estate') { box(3, 0.8, 1.4, wood, 0, 0.4, -1.5, g0); box(1.8, 2.6, 0.5, wood, -5, 1.3, back, g0); const f = new THREE.PointLight(0xff8a40, 4, 8); f.position.set(5, 0.8, back); g0.add(f); }
   if (P === 'theater') { box(s.w - 2, 0.8, 6, std(0x3a2a1e), 0, 0.4, back + 3, g0); const sp = new THREE.SpotLight(0xffe8c0, 60, 20, 0.4, 0.5); sp.position.set(0, h - 0.2, 2); sp.target.position.set(0, 0.8, back + 3); g0.add(sp, sp.target); L.intensity = 3; }
   if (P === 'church') for (let r = 0; r < 6; r++) for (const sd of [-1, 1]) box(5, 0.9, 0.6, wood, sd * 4, 0.45, -5 + r * 2.4, g0);
@@ -107,7 +107,7 @@ const hash = (s) => { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c
 const SKIN = [0x3f281c, 0x4a2e22, 0x5a3727, 0x6b4430, 0x7a5038, 0x8a5b40], CLOTH = [0x2e3440, 0x5a3a5a, 0x3a4a3a, 0x7a2a3a, 0x2a4a6a, 0x6a5a3a, 0x3a3a3a, 0x8a6a4a, 0x1c1c22, 0x4a6a5a];
 const crowd = []; always((dt) => { for (const h of crowd) if (h.parent) animateHuman(h, dt, h.userData.speed || 0, h.userData.stress || 0); });
 function personFor(name, over = {}) {
-  if (/^HOWARD\b/i.test(name)) { const h = buildHoward(); h.userData.speed = 0; crowd.push(h); return h; } // his mole stays on the right side of his face
+  if (/^HOWARD\b/i.test(name)) { const h = buildHuman({ height: 1.9, build: 'strong', skin: 0x7a4a30, top: 0x14161f, jacket: 0x14161f, legs: 0x101014, shoes: 0x0b0b0e, hair: 0x0c0c0c, face: true, ...over }); const r = h.userData.rig, add = () => { if (!r?.head || r.head.getObjectByName('howard-mole')) return; const mole = new THREE.Mesh(new THREE.SphereGeometry(0.0038 * r.s, 10, 8), new THREE.MeshStandardMaterial({ color: 0x2a170d, roughness: 0.95 })); mole.scale.z = 0.5; mole.position.set(-0.046 * r.s, 0.072 * r.s, 0.0985 * r.s); mole.name = 'howard-mole'; r.head.add(mole); }; add(); h.userData.humanReady?.then?.(add); h.userData.speed = 0; crowd.push(h); return h; } // his mole stays on the right side of his face, always
   const k = hash(name.toUpperCase().replace(/,.*$/, '')), kid = /CHILD|STUDENT|KID|BOY|GIRL|SON|DAUGHTER|LARRY|THIRD/i.test(name) && !/MR\./.test(name);
   const h = buildHuman({ height: kid ? 1.25 : 1.6 + (k % 30) / 100, build: ['lean', 'sturdy', 'lanky', 'strong'][k % 4], skin: SKIN[k % SKIN.length], top: CLOTH[k % CLOTH.length], jacket: CLOTH[(k >> 3) % CLOTH.length], legs: 0x22222a, shoes: 0x161616, hair: (k >> 5) % 6 ? 0x0c0c0c : 0x9a9a9a, ...over }); h.userData.speed = 0; crowd.push(h); return h;
 }
@@ -142,19 +142,19 @@ const meter = (v, txt = '') => { const m = $('meter'); m.hidden = v == null; if 
 const aim = (x, z) => { globalThis.misfits.target = x == null ? null : { x, z }; };
 
 /* ---------------- the scene now playing ---------------- */
-let cast = [], here = null, sceneOk = () => true;
+let cast = [], here = null, sceneOk = () => true; const castGroup = new THREE.Group(); scene.add(castGroup);
 async function setScene(heading) {
   const H = heading.toUpperCase(), ext = /^EXT/.test(H), key = Object.keys(KC).find((k) => H.includes(k.toUpperCase())), out = OUTSETS.find(([re]) => re.test(H));
-  cast = []; tilt = 0; weather(TIME(H)); rain.visible = ext && (/RAIN/.test(H) || !!today?.rain); night.value = /NIGHT|EVENING|DAWN|DUSK/.test(H) ? 1 : 0;
-  if (ext && key && !/FICTIONAL/.test(H)) { const s = await arrive(KC[key], { quiet: /MIDNIGHT|DESERTED|EMPTY/.test(H) }); here = { outside: true, x: s.x, z: s.z }; sceneOk = (x, z) => !solid(x, z); stage(); }
-  else if (ext && !out) { const anchor = config.home || KC.downtown; const s = await arrive(anchor); here = { outside: true, x: s.x, z: s.z }; sceneOk = (x, z) => !solid(x, z); stage(); }
+  cast = []; castGroup.clear(); tilt = 0; weather(TIME(H)); rain.visible = ext && (/RAIN/.test(H) || !!today?.rain); night.value = /NIGHT|EVENING|DAWN|DUSK/.test(H) ? 1 : 0;
+  if (ext && key && !/FICTIONAL/.test(H)) { const s = await arrive(KC[key], { quiet: /MIDNIGHT|DESERTED|EMPTY/.test(H) }); here = { outside: true, x: s.x, z: s.z }; sceneOk = (x, z) => !solid(x, z); stage(new THREE.Group()); }
+  else if (ext && !out) { const anchor = config.home || KC.downtown; const s = await arrive(anchor); here = { outside: true, x: s.x, z: s.z }; sceneOk = (x, z) => !solid(x, z); stage(new THREE.Group()); }
   else { inside(); const b = ext ? buildOutset(out[1]) : buildSet(setFor(H)); stage(b.group); here = { outside: false, x: 0, z: 0, set: b }; sceneOk = b.ok; stand(0, Math.min(b.d / 2 - 1.2, 3.5), 0); if (ext) weather(TIME(H)); }
   g.mode = walkable(sceneOk);
 }
 /** A speaker steps into the scene the first time they speak in it, facing the player. */
 function bring(name) {
   if (name === 'NARRATOR' || /OVER RADIO|RECORDING|V\.O\.|VOICE|PHONE|ON SCREEN/i.test(name)) return; const base = name.replace(/[,(].*$/, '').trim();
-  let h = cast.find((q) => q.userData.who === base); if (!h) { h = personFor(base); h.userData.who = base; const i = cast.length, a = eye.yaw + (i % 2 ? 0.5 : -0.5) * (1 + Math.floor(i / 2) * 0.4); at(h, eye.x - Math.sin(a) * 3, 0, eye.z - Math.cos(a) * 3); (scene.getObjectByName?.('misfits-cast') || scene).add(h); cast.push(h); }
+  let h = cast.find((q) => q.userData.who === base); if (!h) { h = personFor(base); h.userData.who = base; const i = cast.length, a = eye.yaw + (i % 2 ? 0.5 : -0.5) * (1 + Math.floor(i / 2) * 0.4); at(h, eye.x - Math.sin(a) * 3, 0, eye.z - Math.cos(a) * 3); castGroup.add(h); cast.push(h); }
   face(h, eye.x, eye.z);
 }
 

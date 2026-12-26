@@ -919,7 +919,7 @@ test('Truth Ave is Kansas City only: St. Louis, Columbia and Jefferson City are 
 
 test('Sky Run: paramotor launch, glide, fuel, tricks, GPX, the two food runs and the Air Patrol helicopter', async () => {
  const fs = await import('node:fs');
- const P = await floor('paramotor-core.js');
+ await floor('aerospace-core.js'); const P = await floor('paramotor-core.js');
  const pm = new P.Paramotor(() => 0); pm.place(0, 0, -Math.PI / 2); pm.wind.gust = 0;
  const inp = (o = {}) => ({ bl: 0, br: 0, bar: 0, ws: 0, run: false, thrUp: false, thrDown: false, ...o });
  for (let i = 0; i < 200 && pm.onGround; i++) pm.step(0.05, inp({ run: true, thrUp: true }));
@@ -1066,7 +1066,7 @@ test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the tri
 
 test('Sky Run wing upgrade: brake surge, ground effect and the flare, the two-body roll, the procedural wing ships', async () => {
  const fs = await import('node:fs');
- const P = await floor('paramotor-core.js');
+ await floor('aerospace-core.js'); const P = await floor('paramotor-core.js');
  const fly = () => { const pm = new P.Paramotor(() => 0); pm.place(0, 0, 0); pm.wind.gust = 0; pm.wind.ms = 0; pm.onGround = false; pm.inflate = 1; pm.pos.y = 300; pm.v = P.WING.vTrim; pm.motor = false; return pm; };
  const none = { bl: 0, br: 0, bar: 0, ws: 0 };
  // hold the brakes 60%+ for over a second, let go fast: the wing surges ahead and dives
@@ -2589,4 +2589,43 @@ test('London v51 keeps partial centerline identities tied to reviewed OSM ways',
   assert.equal(ways.filter(r=>r[0]===w.source_id).length,w.hold?0:1);
   if(!w.hold)assert.match(catalog,new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
  }
+});
+
+test('London v52 keeps partial centerline identities tied to reviewed OSM ways',()=>{
+ const review=JSON.parse(readFileSync('docs/street-atlas/sources/london-v52-road-review-2026-12-25.json','utf8'));
+ const integrated=JSON.parse(readFileSync('docs/street-atlas/london-v52-integrated.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const ways=code.split('const londonV52Ways = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ const expected=review.ways.filter(w=>!w.hold);
+ assert.equal(review.ways.length,194);
+ assert.equal(expected.length,148);
+ assert.equal(new Set(expected.map(w=>w.street_key)).size,49);
+ assert.deepEqual(ways,integrated.ways);
+ assert.deepEqual(ways,expected.map(w=>[w.source_id,w.street.toUpperCase(),w.geometry,w.width]));
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[[^\n]+londonV52Ways/);
+ assert.match(code,/const londonWayIds = new Set\([^\n]+londonV52Ways/);
+ assert.match(code,/const londonPartialStreetKeys = new Set\([^\n]+londonV52Ways/);
+ const catalog=readFileSync('docs/street-atlas/ldn.csv','utf8');
+ for(const w of review.ways){
+  assert.equal(ways.filter(r=>r[0]===w.source_id).length,w.hold?0:1);
+  if(!w.hold)assert.match(catalog,new RegExp('^'+w.street_key+',.*additional v52 segments','m'));
+ }
+});
+
+test('London v53 keeps source legs and retains prior road inventory evidence',()=>{
+ const review=JSON.parse(readFileSync('docs/street-atlas/sources/london-v53-road-review-2026-12-25.json','utf8'));
+ const pack=JSON.parse(readFileSync('docs/street-atlas/london-v53-integrated.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const runtime=code.split('const londonV53Ways = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ const selected=review.ways.filter(w=>!w.hold);
+ assert.equal(review.ways.length,152);
+ assert.equal(selected.length,98);
+ assert.equal(new Set(selected.map(w=>w.street_key)).size,11);
+ assert.deepEqual(runtime,pack.ways);
+ assert.deepEqual(runtime,selected.map(w=>[w.source_id,w.street.toUpperCase(),w.geometry,w.width]));
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[[^\n]+londonV53Ways/);
+ assert.match(code,/const londonWayIds = new Set\([^\n]+londonV53Ways/);
+ assert.match(code,/const londonPartialStreetKeys = new Set\([^\n]+londonV53Ways/);
+ const catalog=readFileSync('docs/street-atlas/ldn.csv','utf8');
+ for(const w of selected)assert.match(catalog,new RegExp('^'+w.street_key+',.*v53','m'));
 });

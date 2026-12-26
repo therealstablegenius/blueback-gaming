@@ -22,6 +22,8 @@ import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor } from './bb-music.js';
 import { createKCSky } from './kc-sky.js';
 import { createRecord } from './run-record.js';
+import { AerospaceTelemetryHUD } from './aerospace-hud.js';
+import { BRIDGE_SLOTS } from './aerospace-bridge-slots.js';
 const record = createRecord({ game: 'Sky Run', state: () => [pm, { phase: st.phase, mission: st.mission && st.mission.id, rate: st.rate, dist: st.dist }], playing: () => st.phase === 'fly' }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
@@ -226,7 +228,7 @@ plant(CASTLE, `🍔 ${CASTLE.food}`, 0xf5b942); plant(BBQ, `🔥 ${BBQ.food}`, 0
 for (const f of FUEL) plant(f, `⛽ ${f.name}`, 0x22c55e);
 
 /* ---------------- state ---------------- */
-let pm = new Paramotor(ground);
+let pm = new Paramotor(ground, { msl0: MSL0 });
 const st = { phase: 'menu', mission: null, view: 'chase', rate: 1, t: 0, track: [], trackT: 0, dist: 0, startT: 0, hot: false, cityT: 0, patrolDone: false, dragT: 0, look: { yaw: 0, pitch: 0 }, said: {}, musicAt: null, lastLand: null, trail: null };
 const keys = new Set();
 const sfx = new SFX(); let engine = null;
@@ -265,7 +267,7 @@ function startMission(id) {
   releaseInputs(); rig.userData.seatBlend = 0;
   const m = MISSIONS[id], from = m.from();
   sfx.unlock(); varioOn(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp();
-  pm = new Paramotor(ground); terrain.load(toLonLat(from.x, from.z).lon, toLonLat(from.x, from.z).lat, 12);
+  pm = new Paramotor(ground, { msl0: MSL0 }); terrain.load(toLonLat(from.x, from.z).lon, toLonLat(from.x, from.z).lat, 12);
   pm.place(from.x, from.z, from.hdg); pm.throttle = 0; pm.wind.dir = Math.PI * 1.5 + (Math.random() - 0.5) * 0.6; pm.wind.ms = 2 + Math.random() * 4;
   Object.assign(st, { phase: 'fly', mission: m, rate: 1, track: [], dist: 0, startT: 0, cityT: 0, patrolDone: false, said: {}, musicAt: null, lastLand: null });
   patrol.stop(); engine?.stop(); engine = sfx.engine('prop', { rpm: 7200, blades: 2 });
@@ -295,6 +297,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'BracketRight' || e.code === 'Equal') simRate(2);
   if (e.code === 'BracketLeft' || e.code === 'Minus') simRate(0.5);
   if (e.code === 'KeyH') document.body.classList.toggle('pm-help');
+  if (e.code === 'KeyN') routeAutopilot();
   if (e.code === 'Enter' && pm.landed && !pm.crashed) relaunch();
 });
 addEventListener('keyup', (e) => keys.delete(e.code));
@@ -340,6 +343,7 @@ function flyFrame(dt) {
   if (st.rate > 1 && (pm.agl < 120 || pm.trick || patrol.on || nearTarget() < 4000)) { st.rate = 1; toast('Sim rate back to 1×.', 1500); }
   // foot drag: skim under 4 ft
   if (held('Digit9') && !pm.onGround && pm.agl < 1.25 && pm.agl > 0.05) { st.dragT += dt; if (st.dragT > 2) { st.dragT = -99; pm.score += 100 * pm.combo; toast('FOOT DRAG! +100', 1800); pm.lastTrickEnd = pm.t; } } else if (st.dragT > 0) st.dragT = 0;
+  if (pm.autopilot && pm.route && Math.hypot(pm.route.x - pm.pos.x, pm.route.z - pm.pos.z) < 800) { pm.autopilot = false; toast('Autopilot off: you are there. Set it up and land it.', 3200); }
   if (pm.lastTrick) { toast(`${pm.lastTrick.name} +${pm.lastTrick.pts}${pm.lastTrick.combo > 1 ? ` (combo ×${pm.lastTrick.combo})` : ''}`, 1800); if (pm.score > 600 && !st.said.show) { st.said.show = true; say(`${ez.name}, that's a show. Somebody's filming this from the interstate.`); } pm.lastTrick = null; }
   if (pm.collapse > 3.9) { toast('COLLAPSE! Throw your reserve (R) or pump the brakes and pray.', 3500); say('Collapse! Reserve, reserve!'); }
   // GPS track
@@ -350,6 +354,13 @@ function flyFrame(dt) {
   musicFrame();
   engine?.update({ n1: pm.rpm / 8400, ias: pm.v * 1.94, gs: pm.gs, onGround: pm.onGround, inside: st.view === 'pilot', vol: st.phase === 'fly' ? 0.8 : 0 });
   varioTick(pm.vy);
+}
+/* Route autopilot: the aerospace kernel's GNC steers for the next food stop (or the nearest fuel); brakes or weight shift take it back. */
+function routeAutopilot() {
+  if (pm.autopilot) { pm.autopilot = false; toast('Autopilot off. Your wing.', 1600); return; }
+  if (pm.onGround || pm.landed || pm.reserve) { toast('The route autopilot flies once you are in the air.', 2200); return; }
+  const near = FUEL.slice().sort((a, b) => Math.hypot(a.x - pm.pos.x, a.z - pm.pos.z) - Math.hypot(b.x - pm.pos.x, b.z - pm.pos.z))[0], to = st.mission?.to || near;
+  pm.setRoute(to.x, to.z); pm.autopilot = true; toast(`Autopilot on for ${to.food || to.name}. You keep the throttle and the landing. N or any brake to take it back.`, 3600);
 }
 function nearTarget() { const t = st.mission?.to; return t ? Math.hypot(t.x - pm.pos.x, t.z - pm.pos.z) : Infinity; }
 function relaunch() { pm.relaunch(); toast('Back on your feet. W to run, Shift for power.', 3000); }
@@ -465,7 +476,7 @@ function loop(now) {
   ud.wingG.rotation.set(-(1 - wingUp) * 1.4, 0, pm.onGround ? 0 : ((pm.wingRoll || 0) - pm.bank) * 0.9);
   st.defT = (st.defT || 0) + dt;
   if (st.inp && st.defT >= (low ? .085 : .045)) {
-    const q = .5 * 1.225 * pm.v * pm.v, elapsed = st.defT;st.defT=0;
+    const q = .5 * pm.rho * pm.v * pm.v, elapsed = st.defT;st.defT=0;
     ud.asset.updateAeroelasticDeformation(st.inp.bl,st.inp.br,st.inp.bar,q,elapsed,motion.matches || st.phase !== 'fly');
   }
   rig.rotation.order = 'YXZ'; rig.rotation.x = (pm.swing || 0) + (pm.pitch2 || 0); rig.rotation.z = (pm.bank) * 0.9 + (pm.roll2 || 0); rig.rotation.y = Math.PI - pm.hdg + (pm.yaw2 || 0);
@@ -508,7 +519,20 @@ function loop(now) {
   sun.position.set(camera.position.x + 200, camera.position.y + 500, camera.position.z + 150); sun.target.position.set(p.x, p.y, p.z);
   for (const b of Object.values(estates)) { const d = Math.hypot(camera.position.x - b.e.x, camera.position.z - b.e.z); b.root.visible = d < 9000; b.root.position.y = b.pad.h ?? 0; if (d < 1500) b.tick(dt, st.t); }
   if (st.phase === 'fly' || st.phase === 'paused') { st.hudT = (st.hudT || 0) - dt; if (st.hudT <= 0) { st.hudT = 0.15; hud(); drawMap(); } }
+  aeroHud();
   renderer.render(scene, camera);
+}
+/* Glass-cockpit telemetry from the aerospace kernel: attitude, true airspeed and Mach, altitude above sea level, heading, the state hash. */
+const telemetry = { hud: null, snap: new Float64Array(BRIDGE_SLOTS) };
+function aeroHud() {
+  const on = st.phase === 'fly' || st.phase === 'paused';
+  if (!on) { if (telemetry.hud) telemetry.hud.canvas.style.display = 'none'; return; }
+  if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = '15'; } // under Sky Run's own panels, buttons and toasts
+  const c = pm.aero, s = telemetry.snap, gv = pm.vel;
+  pm.airData(); s.set(c.state, 0); s[3] = gv.x; s[4] = gv.y; s[5] = gv.z;
+  s[13] = pm.pos.y + MSL0; s[14] = pm.v; s[15] = pm.mach; s[16] = pm.qBar; s[17] = pm.gLoad; s[18] = pm.aeroHash;
+  s[19] = c.force[0]; s[20] = c.force[1]; s[21] = c.force[2]; s[32] = pm.autopilot ? 1 : 0; s[40] = pm.t; s[41] = Number(c.tickCount);
+  telemetry.hud.canvas.style.display = ''; telemetry.hud.render(s);
 }
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;

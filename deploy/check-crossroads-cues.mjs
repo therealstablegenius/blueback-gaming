@@ -47,7 +47,8 @@ try{
      const cue=functionLine(source,/^const cueCard = async \(text\).*$/m);
      const css=await readFile(resolve(version==='before'?beforeDir:floor,'crossroads.css'),'utf8');
      const walk=await readFile(resolve(floor,'walk-kit.css'),'utf8');
-     await page.setContent('<meta name="viewport" content="width=device-width,initial-scale=1"><style>'+walk+'\n'+css+'</style><canvas id="view"></canvas><p id="slug"></p><p id="cue"></p>');
+     const radio=await readFile(resolve(floor,'sexchun8.css'),'utf8');
+     await page.setContent('<meta name="viewport" content="width=device-width,initial-scale=1"><style>'+walk+'\n'+css+'\n'+radio+'</style><canvas id="view"></canvas><p id="slug"></p><p id="cue"></p><aside class="sx8 sx8-tr on tv"><div class="sx8-h"><span>Radio fixture</span><button>On</button></div><div class="sx8-v"><div style="width:200px;height:200px;background:#171717"></div></div><div class="sx8-c"><button>Move</button></div></aside>');
      // Exact source handlers + styles; only clock/squelch replaced with an isolated wall-clock/silent spy.
      await page.addScriptTag({content:`const $=id=>document.getElementById(id), STILL=matchMedia('(prefers-reduced-motion: reduce)').matches; let hits=0; const snd={hit(){hits++}}, pause=s=>new Promise(r=>setTimeout(r,s*1000)); ${slug}\n${cue}\nwindow.testCue={slug,cueCard,hits:()=>hits};`});
      const fit = await page.evaluate(heads=>{
@@ -59,11 +60,15 @@ try{
        await page.evaluate(({id,t})=>{document.getElementById('slug').textContent='';document.getElementById('cue').textContent='';window.started=performance.now();window.finished=null;const f=id==='slug'?testCue.slug:testCue.cueCard;window.pending=f(t).then(()=>{window.finished=performance.now();});},{id,t});
        await page.waitForTimeout(450);
        const at450=await opacity(id);
+       const radioDuring=await page.$eval('.sx8',e=>getComputedStyle(e).visibility);
        await page.screenshot({path:resolve(out,p.name+'-'+version+'-'+id+'.png')});
        const delay=await page.evaluate(async()=>{await window.pending;return window.finished-window.started;});
        await page.waitForTimeout(300);
        const final=await opacity(id);
-       durations.push({id,at450,delayMs:Math.round(delay),final});
+       const radioAfter=await page.$eval('.sx8',e=>getComputedStyle(e).visibility);
+       durations.push({id,at450,delayMs:Math.round(delay),final,radioDuring,radioAfter});
+       assert.equal(radioAfter,'visible','radio not restored after cue');
+       assert.equal(radioDuring,version==='after'?'hidden':'visible','cue/radio priority mismatch');
        if(version==='after'){
          assert.ok(at450>=0.95,`${p.name} ${id} hidden: ${at450}`);
          assert.ok(final<=.01,`${p.name} ${id} did not clear`);
@@ -85,7 +90,15 @@ try{
    page.on('pageerror',e=>errors.push(e.message));
    try{
      await page.goto('https://blueback.test/casino-floor/crossroads.html?quality=low',{waitUntil:'domcontentloaded'});
-     await page.waitForFunction(()=>!!globalThis.crossroads);
+     await page.waitForFunction(()=>!!globalThis.crossroads&&!!globalThis.BBStation);
+     await page.evaluate(()=>{
+       const st=BBStation, cues=['slug','cue'];
+       window.radioCueChecks=[];
+       const record=e=>window.radioCueChecks.push({id:e.id,active:e.classList.contains('on'),visibility:getComputedStyle(st.box).visibility,power:st.on,volume:st.set.vol});
+       const observer=new MutationObserver(records=>{for(const e of new Set(records.map(r=>r.target))) record(e);});
+       for(const id of cues)observer.observe(document.getElementById(id),{attributes:true,attributeFilter:['class']});
+       window.radioInitial={power:st.on,volume:st.set.vol};
+     });
      const enter=page.locator('#enter'); if(p.touch)await enter.tap();else await enter.press('Enter');
      // Keep the renderer active but use provided accelerated clock to reach first playable studio task.
      await page.evaluate(()=>{crossroads.g.fast=8;});
@@ -99,14 +112,21 @@ try{
      const initial=await page.evaluate(()=>({act:document.getElementById('act').textContent, task:crossroads.g.spots?.[0]?.label, cue:document.getElementById('cue').textContent, on:document.getElementById('cue').classList.contains('on'),x:crossroads.eye.x,z:crossroads.eye.z,renderer:crossroads.W.renderer.getContext().getParameter(crossroads.W.renderer.getContext().RENDERER), canvas:[crossroads.W.renderer.domElement.width,crossroads.W.renderer.domElement.height]}));
      assert.match(initial.act,/Dead Air/);assert.match(initial.task,/Search the soundboard/i);assert.equal(initial.cue,'PLAYER CONTROL ENABLED');assert.equal(initial.on,false);
      await page.evaluate(()=>{crossroads.g.fast=1;});
+     const radioChecks=await page.evaluate(()=>({initial:window.radioInitial,checks:window.radioCueChecks,visible:getComputedStyle(BBStation.box).visibility,power:BBStation.on,volume:BBStation.set.vol}));
+     assert.ok(radioChecks.checks.some(r=>r.active&&r.id==='cue'),'real control cue not observed');
+     assert.ok(radioChecks.checks.filter(r=>r.active).every(r=>r.visibility==='hidden'),'radio obscured actual cinematic cue');
+     assert.equal(radioChecks.visible,'visible');
+     assert.equal(radioChecks.power,radioChecks.initial.power);assert.equal(radioChecks.volume,radioChecks.initial.volume);
      // Keyboard and touch-pad input at the same initial scene, no forced player position.
      const b=page.locator('#pad [data-k=KeyW]');
+     const hitTargets=p.touch?await page.evaluate(()=>['#pad [data-k=KeyW]','#use'].map(sel=>{const e=document.querySelector(sel),r=e.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);return {sel,accessible:!!hit&&e.contains(hit),hit:hit?.id||hit?.className||hit?.tagName};})):[];
+     assert.ok(hitTargets.every(r=>r.accessible),JSON.stringify(hitTargets));
      if(p.touch)await b.dispatchEvent('pointerdown',{pointerType:'touch',pointerId:1});else await page.keyboard.down('KeyW');
      await page.waitForFunction(({x,z})=>Math.hypot(crossroads.eye.x-x,crossroads.eye.z-z)>.04,initial,{timeout:15000});
      if(p.touch)await b.dispatchEvent('pointerup',{pointerType:'touch',pointerId:1});else await page.keyboard.up('KeyW');
      await page.screenshot({path:resolve(out,p.name+'-after-studio.png')});
      assert.deepEqual(errors,[]);
-     app.push({profile:p.name,...initial,moved:true,errors});
+     app.push({profile:p.name,...initial,moved:true,radioChecks,hitTargets,errors});
    }catch(e){await page.screenshot({path:resolve(out,p.name+'-app-failed.png')}).catch(()=>{});throw e;}
    finally{await page.close();}
  }
