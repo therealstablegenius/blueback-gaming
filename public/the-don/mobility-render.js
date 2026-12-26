@@ -441,14 +441,22 @@ export function createOpenScenery(kind){
 
 function dispose(root){const gs=new Set(),ms=new Set();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)gs.add(o.geometry);if(o.material)for(const m of (Array.isArray(o.material)?o.material:[o.material]))ms.add(m)});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());root.clear()}
 export class MobilityRenderer{
- constructor(host,quality='auto',onGraphicsChange){
+ constructor(host,quality='auto',onGraphicsChange,onViewportChange){
   this.quality=mobilityQuality(quality,matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:700px)').matches,devicePixelRatio);this.host=host;this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.setPixelRatio(this.quality.pixelRatio);this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;host.append(this.renderer.domElement);
   this.renderer.domElement.setAttribute('aria-label','3D fictional mobility simulation');this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(66,1,.1,1100);this.scene.add(this.camera);this.root=new T.Group();this.scene.add(this.root);this.station=new T.Group();this.camera.add(this.station);
+  this.onViewportChange=onViewportChange;
   this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(host);this.resize();
   // Three.js installs its restoration handlers first. Observe only after it.
   this.graphics=watchMobilityGraphics(this.renderer.domElement,()=>this.renderer.getContext(),onGraphicsChange);
  }
- resize(){const w=Math.max(this.host.clientWidth,1),h=Math.max(this.host.clientHeight,1);this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix()}
+ resize(){
+  const w=Math.max(this.host.clientWidth,1),h=Math.max(this.host.clientHeight,1);
+  // setSize clears the drawing buffer even at the same dimensions. Avoid
+  // redundant work, particularly while a completed course remains static.
+  if(w===this.viewportWidth&&h===this.viewportHeight)return;
+  this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();
+  this.viewportWidth=w;this.viewportHeight=h;this.onViewportChange?.();
+ }
  setup(s){
   dispose(this.root);dispose(this.station);
   const cave=s.craft.kind==='land',groundRoute=s.craft.kind==='ground',sub=s.craft.kind==='sub',surf=s.craft.kind==='surface';

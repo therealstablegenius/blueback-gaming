@@ -54,10 +54,22 @@ with sync_playwright() as p:
         assert page.evaluate("document.querySelector('#scene canvas')===originalCanvas")
         assert page.evaluate('TheDonMobility.snapshot()')==frozen and page.evaluate('courseWrites')==writes
         assert page.locator('#result-checkpoints').inner_text()==debrief and not page.locator('#retry').is_disabled()
+        # A real resize clears the drawing buffer even though the context remains
+        # healthy. Rotate the emulated mobile viewport while the debrief is open.
+        old_size=page.evaluate("[originalCanvas.width,originalCanvas.height]")
+        page.set_viewport_size({'width':844,'height':390} if label=='touch' else {'width':1200,'height':740})
+        page.wait_for_function("size=>originalCanvas.width!==size[0] || originalCanvas.height!==size[1]",arg=old_size)
+        page.wait_for_function("prior=>finalSceneDraws>prior && TheDonMobility.graphics()?.drawCalls>0",arg=restored,timeout=5000)
+        resized=page.evaluate('finalSceneDraws')
+        page.wait_for_timeout(400)
+        assert page.evaluate('finalSceneDraws')==resized,'resize must not start continuous rendering'
+        assert page.evaluate('TheDonMobility.snapshot()')==frozen and page.evaluate('courseWrites')==writes
+        assert page.locator('#result-checkpoints').inner_text()==debrief
+        assert page.evaluate("document.querySelector('#scene canvas')===originalCanvas")
         page.locator('#retry').click()
         page.wait_for_function("TheDonMobility.snapshot()?.status==='playing' && TheDonMobility.graphics()?.drawCalls>0")
         assert page.evaluate('courseWrites')==writes
         assert not errors,errors
-        print(json.dumps({'viewport':label,'role':role,'episode':episode,'completed_rings':5,'actual_context_restored':True,'new_draws':restored-before,'static_after_redraw':True,'record_writes':writes,'replay':True}),flush=True)
+        print(json.dumps({'viewport':label,'role':role,'episode':episode,'completed_rings':5,'actual_context_restored':True,'new_draws':restored-before,'static_after_redraw':True,'resize_draws':resized-restored,'static_after_resize':True,'record_writes':writes,'replay':True}),flush=True)
         ctx.close()
     browser.close()

@@ -6,6 +6,7 @@ import {readFileSync} from 'node:fs';
 import {registerHooks} from 'node:module';
 import {watchMobilityGraphics} from '../public/the-don/mobility-graphics.js';
 import {createAssetPreview} from '../public/the-don/arsenal-preview.js';
+import {MobilityRenderer} from '../public/the-don/mobility-render.js';
 
 test('hangar preview uses the actual PBR adapter and releases it before live graphics; course loss stays recoverable',async()=>{
  class Element extends EventTarget{
@@ -62,9 +63,9 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
  const watch=asset=>{let n=0;asset.addEventListener('dispose',()=>n++);return ()=>assert.equal(n,1)};
 
  class Renderer {
-  constructor(host,quality,onChange){
+  constructor(host,quality,onChange,onViewportChange){
    assert.ok(inspections.every(r=>r.closed),'preview context must close before live graphics allocation');
-   this.canvas=new EventTarget();this.host=host;this.lost=false;this.frames=0;
+   this.canvas=new EventTarget();this.host=host;this.lost=false;this.frames=0;this.onViewportChange=onViewportChange;
    this.gate=watchMobilityGraphics(this.canvas,()=>({isContextLost:()=>this.lost}),onChange);
    host.append(this.canvas);renders.push(this);
   }
@@ -74,6 +75,7 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   telemetry(){return this.canRender()?{drawCalls:1}:null}
   lossEvent(){return this.canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))}
   restore(){this.lost=false;this.canvas.dispatchEvent(new Event('webglcontextrestored'))}
+  resize(){this.onViewportChange?.()}
   close(){this.gate.close();this.closed=true}
  }
  globalThis.__donGraphicsTestRenderer=Renderer;
@@ -154,6 +156,25 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   doc.hidden=false;doc.dispatchEvent(new Event('visibilitychange'));tick(3);
   assert.equal(finalRenderer.frames,lastFrame+2,'visible page redraws only once');
   assert.deepEqual(snap(),result);assert.equal(writes,afterWrites);
+  // Multiple viewport notifications in one frame coalesce to one completed
+  // draw; the result and record are still immutable.
+  finalRenderer.resize();finalRenderer.resize();tick(3);
+  assert.equal(finalRenderer.frames,lastFrame+3,'viewport resize redraws the final scene once');
+  assert.deepEqual(snap(),result);assert.equal(writes,afterWrites);
   $('retry').click();assert.equal(snap().status,'playing');assert.equal(renders.length,2);assert.equal(writes,afterWrites);
  }finally{hook.deregister();delete globalThis.__donGraphicsTestRenderer;delete globalThis.__donPreviewFactory}
+});
+
+test('actual mobility resize updates canvas and projection only when viewport dimensions change',()=>{
+ const sizes=[],aspects=[],notifications=[];
+ const r={host:{clientWidth:390,clientHeight:844},renderer:{setSize(w,h,style){sizes.push([w,h,style])}},
+  camera:{aspect:0,updateProjectionMatrix(){aspects.push(this.aspect)}},onViewportChange(){notifications.push(this.camera.aspect)}};
+ const resize=()=>MobilityRenderer.prototype.resize.call(r);
+ resize();resize();assert.deepEqual(sizes,[[390,844,false]]);
+ assert.deepEqual(aspects,[390/844]);assert.deepEqual(notifications,aspects);
+ r.host.clientWidth=844;r.host.clientHeight=390;
+ resize();resize();assert.deepEqual(sizes,[[390,844,false],[844,390,false]]);
+ assert.deepEqual(notifications,[390/844,844/390]);
+ r.host.clientWidth=0;r.host.clientHeight=0;resize();resize();
+ assert.deepEqual(sizes.at(-1),[1,1,false]);assert.equal(notifications.length,3);
 });

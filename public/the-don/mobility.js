@@ -168,7 +168,11 @@ function launch(next,previous=null){
  held.clear();padInput.reset();clearGraphicsNotice();$('error').hidden=true;
  state=begin(next);previousAttempt=previous;
  try{
-  renderer ||= new MobilityRenderer($('scene'),$('quality').value,graphicsChanged);
+  renderer ||= new MobilityRenderer($('scene'),$('quality').value,graphicsChanged,()=>{
+   // A viewport change (including emulated portrait/landscape rotation)
+   // clears the prior frame without a context loss. Coalesce redraw requests.
+   if(state?.status==='complete')finalRedraw=true;
+  });
   renderer.setup(state);
   clearDebrief();$('hangar').hidden=true;$('result').hidden=true;$('hud').hidden=false;$('pause').hidden=false;
   last=performance.now();hud();document.activeElement?.blur?.();
