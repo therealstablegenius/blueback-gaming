@@ -13,7 +13,7 @@ import { StreetPeople } from './kc-people.js';
 import { Dash } from './kc-dash.js';
 import { Traffic } from './kc-traffic.js';
 import { KCAirNPCs } from './kc-air-npcs.js';
-import { ObservedAirView } from './kmkc-air-view.js';
+import { ObservedAirView, AirportTrafficView } from './kmkc-air-view.js';
 import { KCRailView } from './kc-rail-view.js';
 import { TransportAudio } from './transport-audio.js';
 import { connectPublicSafetyPanel } from './public-safety-manager.js';
@@ -171,6 +171,14 @@ const people = new StreetPeople(scene, city, { max: LOW ? 70 : 260, reach: LOW ?
 const dash = new Dash(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t) });
 const airNPC = new KCAirNPCs(scene, geo.toMeters(DISTRICTS[0].lat, DISTRICTS[0].lon), {low: LOW});
 const airport = airportScenery(scene, geo, BASE);
+const airportTraffic = new AirportTrafficView(scene,geo,BASE,{onPhase:phase=>{
+  const b=$('kmkc-demo-btn');b.textContent='SIM airport · '+phase.toLowerCase().replaceAll('_',' ');
+  b.title='Fictional airport traffic: '+phase;
+}});
+function setAirportTraffic(on){
+  airportTraffic.setEnabled(on);
+  const b=$('kmkc-demo-btn');b.setAttribute('aria-pressed',String(on));b.textContent=on?'SIM airport · ready':'SIM airport traffic';
+}
 const transportAudio=new TransportAudio({onStatus:t=>{$('transport-sound-btn').title=t;$('transport-sound-btn').textContent=t;}});
 const statusButton=(id,base)=>(t)=>{const b=$(id);b.title=t;b.textContent=t==='Observed traffic off'||t==='Rail off'?base:t;b.setAttribute('aria-label',base+' — '+t);};
 const observedAir = new ObservedAirView(scene,geo,BASE,{low:LOW,onStatus:statusButton('observed-air-btn','Observed aircraft')});
@@ -292,13 +300,13 @@ $('music-btn').addEventListener('click', () => { player.show(); if (!$('player')
 player.onShow = (on) => $('music-btn').setAttribute('aria-pressed', on); player.onState = (p) => { $('music-btn').textContent = p.on ? '\u266a Music' : 'Music'; }; third.onShow = (on) => $('third-btn').setAttribute('aria-pressed', on);
 for (const id of ['dash-btn', 'souls-btn']) $(id).addEventListener('click', () => { third.show(false); player.show(false); tour.show(false); });
 $('sim-air-btn').addEventListener('click', () => {
-  if(!airNPC.enabled){observedAir.setEnabled(false);$('observed-air-btn').setAttribute('aria-pressed','false');}
+  if(!airNPC.enabled){observedAir.setEnabled(false);setAirportTraffic(false);$('observed-air-btn').setAttribute('aria-pressed','false');}
   airNPC.setEnabled(!airNPC.enabled);
   $('sim-air-btn').setAttribute('aria-pressed', String(airNPC.enabled));
   say(airNPC.enabled ? 'Fictional aircraft simulation · Map and Fly modes only · not real flight tracking.' : 'Fictional aircraft simulation off.');
 });
 $('observed-air-btn').addEventListener('click',()=>{
-  const on=!observedAir.enabled;if(on){airNPC.setEnabled(false);$('sim-air-btn').setAttribute('aria-pressed','false');}
+  const on=!observedAir.enabled;if(on){airNPC.setEnabled(false);setAirportTraffic(false);$('sim-air-btn').setAttribute('aria-pressed','false');}
   observedAir.setEnabled(on);$('observed-air-btn').setAttribute('aria-pressed',String(on));
   say(on?'Observed civil aircraft · requires a licensed feed · Map and Fly only.':'Observed air traffic off.');
 });
@@ -306,7 +314,25 @@ $('observed-rail-btn').addEventListener('click',()=>{const on=!observedRail.enab
 $('transport-sound-btn').addEventListener('click',async()=>{const on=await transportAudio.toggle();$('transport-sound-btn').setAttribute('aria-pressed',String(on));});
 const callManager=connectPublicSafetyPanel($('public-safety'),$('public-safety-btn'),{onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
 $('kmkc-atc-btn').addEventListener('click',()=>{window.open('https://www.liveatc.net/search/?icao=KMKC','_blank','noopener,noreferrer');});
-$('kmkc-btn').addEventListener('click',()=>{if(cam.mode!=='orbit')setMode('orbit');go(KMKC.lat,KMKC.lon,'Kansas City Downtown Airport – Wheeler Field');});
+function focusAirportTraffic(){
+  if(cam.mode!=='orbit')setMode('orbit');
+  const {a,b}=airportTraffic.runway,spot=geo.toLatLon(a.x+(b.x-a.x)*.20,a.z+(b.z-a.z)*.20);
+  go(spot.lat,spot.lon,'Wheeler Field · fictional SIM airport traffic');
+  cam.dist=580;cam.pitch=.57;cam.yaw=Math.atan2(b.x-a.x,-(b.z-a.z))+Math.PI/2;
+}
+function startAirportTraffic(){
+  observedAir.setEnabled(false);$('observed-air-btn').setAttribute('aria-pressed','false');
+  airNPC.setEnabled(false);$('sim-air-btn').setAttribute('aria-pressed','false');
+  setAirportTraffic(true);focusAirportTraffic();
+}
+$('kmkc-btn').addEventListener('click',()=>{
+  if(observedAir.enabled){if(cam.mode!=='orbit')setMode('orbit');go(KMKC.lat,KMKC.lon,'Wheeler Field · observed aircraft');}
+  else startAirportTraffic();
+});
+$('kmkc-demo-btn').addEventListener('click',()=>{if(airportTraffic.enabled){setAirportTraffic(false);say('Fictional airport traffic off.');}else startAirportTraffic();});
+// Public FlightAware page stays on the provider's site, not embedded, proxied or scraped.
+// Desktop browsers may open a separate window for side-by-side viewing; mobile may open a tab.
+$('kmkc-flightaware-btn').addEventListener('click',()=>{window.open('https://www.flightaware.com/live/airport/KMKC','_blank','noopener,noreferrer,width=950,height=760');});
 $('garage').addEventListener('click', () => { drive.choose(drive.pick + 1); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); else say(`Driving ${GARAGE[drive.pick].mine && !GARAGE[drive.pick].small ? '' : 'the '}${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); });
 $('bike-btn').addEventListener('click', () => { const bikes = GARAGE.map((c, i) => (c.bike ? i : -1)).filter((i) => i >= 0), on = cam.mode === 'drive' ? bikes.indexOf(drive.pick) : -1; drive.choose(bikes[(on + 1) % bikes.length]); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); else say(`Riding the ${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); });
 $('souls-btn').addEventListener('click', () => { souls.toggle(); if (souls.open) dash.toggle(false); });
@@ -505,6 +531,7 @@ function frame(now) {
 
   const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
   airNPC.update(dt, cam.mode === 'orbit' || cam.mode === 'fly');
+  airportTraffic.update(dt,cam.mode==='orbit'||cam.mode==='fly',camera);
   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
   dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
@@ -531,7 +558,7 @@ function aeroHud(off) {
   if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = 'auto'; V.after(telemetry.hud.canvas); } // right over the 3D view, under every panel, button and toast
   telemetry.hud.canvas.style.display = ''; telemetry.hud.render(track.snapshot(telemetry.snap));
 }
-window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, observedAir, observedRail, airport, transportAudio, callManager, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
