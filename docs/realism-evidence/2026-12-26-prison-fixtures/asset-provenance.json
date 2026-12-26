@@ -1,0 +1,25 @@
+{
+  "asset_id": "prison-breakout-wash-station-v1",
+  "game": "PRISON BREAKOUT",
+  "source": "Original procedural Blueback geometry, built on the existing fictional room / authored prop dimensions",
+  "external_reference": {
+    "url": "https://www.delabie.com/our-products/stainless-steel-sanitary-ware/washbasins-countertop-basins-wc-hand-washbasins/wt600c-m-anima-wall-hung-washbasin",
+    "accessed": "2026-12-26",
+    "purpose": "General commercial wall-mounted stainless basin proportions and material category; source lists 600 mm width, 480 mm depth and 150 mm height for the variant table. No images, drawings, CAD, model or brand copied.",
+    "license": "No external protected media imported; dimensional facts only. This is not the manufacturer's exact product or an actual detention-facility fixture."
+  },
+  "source_units": "metres",
+  "bowl_footprint_m": [0.68, 0.78],
+  "rim_above_floor_m": 0.945,
+  "recess_m": 0.19,
+  "wall_contact": {"basin_backing_overlap_m": 0.011, "shelf_support_overlap_m": 0.01},
+  "materials": {
+    "high": "existing wall/steel/trim/dark batches; steel MeshStandardMaterial with metalness 0.65, existing sRGB 512px albedo and existing linear bump/roughness maps",
+    "default": "existing 512px procedural albedo, vertex-lit MeshBasicMaterial fallback",
+    "mobile_low": "existing 256px procedural albedo, vertex-lit MeshBasicMaterial fallback"
+  },
+  "new_texture_count": 0,
+  "geometry": {"format": "procedural box/cylinder Three.js r170 buffers", "high_cylinder_segments": 16, "mobile_default_cylinder_segments": 8, "compression": "not applicable: no new binary asset", "instancing_or_batching": "existing 24 static architecture batches in all tested tiers"},
+  "collision": "visual-only; no new or modified collider, physics, plumbing or security behavior",
+  "scope": "title-specific; shared library adoption not assessed; no copied or real-world facility asset."
+}

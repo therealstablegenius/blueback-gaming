@@ -201,9 +201,24 @@ function buildCell(id, side, zc) {
   box(bedding,bx,.758,bz+.42,1.27,.055,1.38,zone);box(fabric,bx,.80,bz-.86,.95,.17,.42,zone);
   box(dark,bx,.91,bz-1.20,1.35,.58,.08,zone);contact(bx,bz,1.9,3.0);
   const wx=cx-sign*2.05,wz=zc+2.15;
-  box(steel,wx,.83,wz,.68,.23,.78,zone);box(dark,wx,.955,wz,.50,.04,.57,zone);
-  tube(trim,wx-sign*.27,1.11,wz,.025,.26,0,0,zone);tube(trim,wx-sign*.18,1.23,wz,.022,.20,0,Math.PI/2,zone);
+  // Original fictional wash station. Keep the authored 0.68 x 0.78 m
+  // basin footprint and rim height, but recess the bowl instead of painting
+  // a raised dark rectangle on a solid block. All pieces use existing
+  // metre-projected batches and materials on every quality tier.
+  box(steel,wx,.735,wz,.68,.04,.78,zone);
+  box(steel,wx-sign*.26,.85,wz,.16,.19,.78,zone); // tap ledge
+  box(steel,wx+sign*.305,.85,wz,.07,.19,.78,zone);
+  for(const z of [wz-.345,wz+.345])box(steel,wx+sign*.045,.85,z,.45,.19,.09,zone);
+  // Recessed visual drain (not simulated plumbing).
+  tube(trim,wx+sign*.045,.758,wz,.042,.006,0,0,zone);
+  tube(dark,wx+sign*.045,.763,wz,.023,.004,0,0,zone);
+  // Backing meets the existing room wall/finish and the rear of the bowl.
+  box(steel,wx-sign*.4525,.83,wz,.245,.23,.72,zone);
+  tube(trim,wx-sign*.27,1.095,wz,.025,.30,0,0,zone);
+  tube(trim,wx-sign*.18,1.23,wz,.022,.20,0,Math.PI/2,zone);
+  tube(trim,wx-sign*.085,1.20,wz,.022,.065,0,0,zone);
   box(steel,wx,1.42,zc+.95,.60,.09,1.25,zone);
+  for(const z of [zc+.51,zc+1.39])box(steel,wx-sign*.475,1.38,z,.37,.09,.075,zone);
   cellPlaque(id,fx+sign*.20,zc-1.75,left);
   box(black,fx+sign*.30,4.07,zc+1.6,.24,.28,.40,zone);
   const door = new THREE.Group(), closedZ = zc + 1.6, openZ = zc - 1.5;

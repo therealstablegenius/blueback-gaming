@@ -1,0 +1,30 @@
+[
+  {
+    "version": "baseline",
+    "profile": "desktop",
+    "checks": [],
+    "status": "BLOCKED_OR_FAILED",
+    "error": "BrowserType.launch: Target page, context or browser has been closed"
+  },
+  {
+    "version": "baseline",
+    "profile": "touch",
+    "checks": [],
+    "status": "BLOCKED_OR_FAILED",
+    "error": "BrowserType.launch: Target page, context or browser has been closed"
+  },
+  {
+    "version": "candidate",
+    "profile": "desktop",
+    "checks": [],
+    "status": "BLOCKED_OR_FAILED",
+    "error": "BrowserType.launch: Target page, context or browser has been closed"
+  },
+  {
+    "version": "candidate",
+    "profile": "touch",
+    "checks": [],
+    "status": "BLOCKED_OR_FAILED",
+    "error": "BrowserType.launch: Target page, context or browser has been closed"
+  }
+]

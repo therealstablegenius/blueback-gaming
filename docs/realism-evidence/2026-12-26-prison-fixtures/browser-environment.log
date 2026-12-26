@@ -1,0 +1,3 @@
+/usr/bin/chromium: 9: [: 5222424576: unexpected operator
+/usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+Playwright managed headless-shell install attempted (151.0.7922.34 / v1234); download returned HTTP 403 Site Unavailable and no browser installed. Four local source-page launch attempts were blocked before navigation.

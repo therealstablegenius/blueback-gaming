@@ -1,0 +1,13 @@
+✔ source scope: only the sanitary fixture block changes, all code outside it byte-identical (1.156193ms)
+✔ all six basins per tier: raised insert replaced with 190 mm recessed bowl and retained 945 mm rim (0.4512ms)
+✔ all six mirrored wash stations per tier: wall backing, two shelf supports and faucet contact (0.19221ms)
+✔ quality and geometry budgets: same static batch counts, existing materials, bounded new triangles (1.827165ms)
+✔ paired actual source CPU gameplay: keyboard, emulated pointer events, forms, jump, cancel, reset (166.0797ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3507.390541

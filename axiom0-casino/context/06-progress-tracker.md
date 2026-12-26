@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## 2026-12-26 — Prison Breakout sanitary fixture contact (CPU-verified isolated candidate; browser/release HOLD)
+
+- Scope: original six-cell visual basin/shelf geometry only. Preserve every simulation rule, existing control and source material tier. 18 station observations per revision: basin/shelf gaps 224/350 mm → 11/10 mm wall overlap, faucet gap 35 → 0 mm, 190 mm bowl recess, 24 unchanged static batches. Five paired source CPU groups; nested 51/51 and sandbox tamper refusal. Matched CPU geometry views; Chromium missing (four browser launches blocked), full build/CI/device and release held. No production change. See docs/realism-evidence/2026-12-26-prison-fixtures.
+
 ## 2026-12-25 — Keeper Crossroads street-name transition (tested candidate)
 
 - The original HUD retained W 19th St past Main Street. The shared 3D orientation and simulated GPS now trace the first East 19th leg, with the HUD changing names at the published TIGER/Line junction. At the sampled checkpoints, the maximum distance to the indicated centerline fell from 88.23 m to 0.80 m. OpenStreetMap independently corroborates the junction within 2.01 m. Desktop and touch inputs crossed and returned.
