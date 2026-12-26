@@ -1,4 +1,6 @@
-# Blueback portfolio coverage — 2026-12-26 09:55 CST
+# Blueback portfolio coverage — 2026-12-26 15:53 CST
+
+**Latest addendum:** main 328bd0c99f74, deployed e1307e145e1e. Five Truth Ave episode files added on main, not verified playable live routes. Cabinet assets rechecked, all other per-route rows below remain historical, not fresh measurements. Local keyboard focus fixture 112/117 → 117/117; fresh full gate unavailable due to #260; no release. See [cabinet keyboard scorecard](../2026-12-26-cabinet-keyboard/README.md). Next rotation prioritize dormant world rather than repeating cabinet if no release conditions change.
 
 Main and live build manifest inspected at b94cec40609e96d68541e60171d65d223a67f301 (CST 2026-12-26). Five commits since prior matrix: aerospace, civic references/parks, reserve narrative and audio, monitor. No canonical route changes in comparison; reserve additions are staged content, not discovered live routes. Current live casino-floor index and chess-arena source matched. All older observations are historical unless specifically noted. Rubric: [graphics-quality-baseline.md](../../graphics-quality-baseline.md).
 

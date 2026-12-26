@@ -4,6 +4,7 @@ on:
     paths:
       - 'public/cabinet.html'
       - 'public/stage.css'
+      - 'public/stage.js'
       - 'deploy/test-cabinet-landscape*.mjs'
       - '.github/workflows/cabinet-demo-paired.yml'
   workflow_dispatch:
@@ -42,14 +43,16 @@ jobs:
       - name: Pin exact baseline and record runner
         run: |
           mkdir -p "$RUNNER_TEMP/cabinet-paired"
-          git fetch --depth=1 origin a4211711b8121dba8484ff7468dea0013f137a59
-          git show a4211711b8121dba8484ff7468dea0013f137a59:public/cabinet.html > public/cabinet.html
-          git show a4211711b8121dba8484ff7468dea0013f137a59:public/stage.css > public/stage.css
+          git fetch --depth=1 origin 328bd0c99f74f2af645b2398b2fe8f80528cdeb6
+          git show 328bd0c99f74f2af645b2398b2fe8f80528cdeb6:public/cabinet.html > public/cabinet.html
+          git show 328bd0c99f74f2af645b2398b2fe8f80528cdeb6:public/stage.css > public/stage.css
+          git show 328bd0c99f74f2af645b2398b2fe8f80528cdeb6:public/stage.js > public/stage.js
           npm run build:casino
           cp dist-casino/cabinet.html "$RUNNER_TEMP/cabinet-paired/baseline-built.html"
           cp dist-casino/stage.css "$RUNNER_TEMP/cabinet-paired/baseline-stage.css"
-          git restore --source=HEAD -- public/cabinet.html public/stage.css
-          test -z "$(git diff --name-only -- public/cabinet.html public/stage.css)"
+          cp dist-casino/stage.js "$RUNNER_TEMP/cabinet-paired/baseline-stage.js"
+          git restore --source=HEAD -- public/cabinet.html public/stage.css public/stage.js
+          test -z "$(git diff --name-only -- public/cabinet.html public/stage.css public/stage.js)"
           { git rev-parse HEAD; node -v; lscpu; free -h; npx --prefix engine/axiom playwright --version; } > "$RUNNER_TEMP/cabinet-paired/runner.txt"
       - run: npm run build:casino
       - name: Paired layout and receipts

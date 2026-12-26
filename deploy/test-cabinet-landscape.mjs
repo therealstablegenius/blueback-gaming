@@ -1,4 +1,4 @@
-// Local-only demo layout regression. Baseline HTML/CSS are the unchanged production-format build; candidate served from immutable build.
+// Local-only demo layout regression. Baseline HTML/CSS/JS are the unchanged production-format build; candidate served from immutable build.
 import assert from 'node:assert/strict';
 import {resolve} from 'node:path';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -18,10 +18,10 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
  const [width,height,mobile,dpr,motion]=profiles[name];
  const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,isMobile:mobile,hasTouch:mobile,reducedMotion:motion,serviceWorkers:'block'});
- const page=await ctx.newPage();page.setDefaultTimeout(25000);const errors=[],missing=[],requests=[],modes={};
+ const page=await ctx.newPage();page.setDefaultTimeout(25000);const errors=[],missing=[],requests=[],modes={},focusTrace=[];
  const saveTrace=async(outcome)=>{
   const trace=await page.evaluate(()=>({events:window.__bbCabTrace||[],snapshot:window.__bbCabSnapshot?.()})).catch(()=>null);
-  await writeFile(out+'/'+version+'-'+name+'-input.json',JSON.stringify({name,version,outcome,modes,requests,errors,missing,trace},null,2));
+  await writeFile(out+'/'+version+'-'+name+'-input.json',JSON.stringify({name,version,outcome,modes,requests,errors,missing,trace,focusTrace},null,2));
  };
  try{
  // Observe actual trusted browser events, never inject or force an activation.
@@ -36,7 +36,7 @@ const origin='http://127.0.0.1:'+server.address().port;
  page.on('response',r=>{const u=new URL(r.url());if(u.origin===origin&&!/\\.(js|css|html|png|jpg|webp|mp3|woff2?|ico)$/.test(u.pathname)&&requests.length<160)requests.push({phase:'response',t:performance.now(),method:r.request().method(),path:u.pathname,status:r.status()})});
  page.on('pageerror',e=>errors.push(e.message));
  page.on('response',r=>{if(r.url().startsWith(origin)&&r.status()>=400&&/\.(js|css|html|png|jpg|webp)$/.test(new URL(r.url()).pathname))missing.push(r.status()+' '+new URL(r.url()).pathname)});
- await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin)return r.abort();if(version==='before'&&(u.pathname==='/cabinet'||u.pathname==='/cabinet.html'))return r.fulfill({path:resolve(out,'baseline-built.html'),contentType:'text/html'});if(version==='before'&&u.pathname==='/stage.css')return r.fulfill({path:resolve(out,'baseline-stage.css'),contentType:'text/css'});return r.continue()});
+ await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin)return r.abort();if(version==='before'&&(u.pathname==='/cabinet'||u.pathname==='/cabinet.html'))return r.fulfill({path:resolve(out,'baseline-built.html'),contentType:'text/html'});if(version==='before'&&u.pathname==='/stage.css')return r.fulfill({path:resolve(out,'baseline-stage.css'),contentType:'text/css'});if(version==='before'&&u.pathname==='/stage.js')return r.fulfill({path:resolve(out,'baseline-stage.js'),contentType:'application/javascript'});return r.continue()});
  const start=performance.now();await page.goto(origin+'/cabinet?mode=classic',{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.body.classList.contains('rendered')&&!document.querySelector('#spin-button').disabled);
  const readyMs=performance.now()-start;
  const observe=()=>page.evaluate(()=>{
@@ -69,10 +69,22 @@ const origin='http://127.0.0.1:'+server.address().port;
   assert.ok(Math.abs(down.deck.rect[3]-click.deck.rect[3])<=1,'toolbar height shifted during activation');
  }
  await page.waitForFunction(()=>!document.querySelector('#spin-button').disabled&&document.querySelector('#receipt-kind').textContent!=='No spin recorded');
- if(version==='after'&&mobile&&width>=440&&width<=600&&height<=560){
-  // Verify all seven controls remain reachable by keyboard focus even when the deck scrolls.
-  const reachable=await page.locator('nav.deck > :is(a,button,select)').evaluateAll(els=>els.map(el=>{el.focus();const r=el.getBoundingClientRect(),d=el.parentElement.getBoundingClientRect();return {id:el.id||el.tagName,focused:document.activeElement===el,inView:r.left>=d.left-1&&r.right<=d.right+1}}));
-  assert.ok(reachable.length===7&&reachable.every(x=>x.focused&&x.inView),JSON.stringify(reachable));
+ if(mobile&&width>=440&&width<=600&&height<=560){
+  // Native Tab/Shift+Tab through the seven controls. The initial focus sets the
+  // traversal start only; no scroll or click is forced for individual targets.
+  const order=await page.locator('nav.deck > :is(a,button,select)').evaluateAll(els=>els.map(el=>el.id||el.tagName));
+  assert.equal(order.length,7);
+  await page.locator('nav.deck > a').focus();
+  const measure=()=>page.evaluate(()=>{const e=document.activeElement,r=e.getBoundingClientRect(),nav=document.querySelector('nav.deck'),d=nav.getBoundingClientRect();return {id:e.id||e.tagName,keyboard:e.matches(':focus-visible'),inView:r.left>=Math.max(0,d.left)-1&&r.right<=Math.min(innerWidth,d.right)+1&&r.top>=0&&r.bottom<=innerHeight,scroll:nav.scrollLeft,deckHeight:d.height,spinY:document.querySelector('#spin-button').getBoundingClientRect().y}});
+  for(const [key,expected] of [['Tab',order.slice(1)],['Shift+Tab',order.slice(0,-1).reverse()]]){
+   for(const id of expected){
+    await page.keyboard.press(key);
+    const state=await measure();focusTrace.push({...state,key,expected:id});
+    if(id==='cab-host'&&key==='Tab')await page.screenshot({path:out+'/'+version+'-'+name+'-voice-focus.jpg',type:'jpeg',quality:85});
+   }
+  }
+  if(version==='after')assert.ok(focusTrace.every(x=>x.id===x.expected&&x.keyboard&&x.inView),JSON.stringify(focusTrace));
+  if(version==='after')assert.ok(focusTrace.every(x=>Math.abs(x.deckHeight-focusTrace[0].deckHeight)<=1&&Math.abs(x.spinY-focusTrace[0].spinY)<=1),'keyboard focus caused vertical shift');
  }
  await page.locator('#focus').click();await page.waitForFunction(()=>!document.body.classList.contains('focused'));
  const restoredOverflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);
