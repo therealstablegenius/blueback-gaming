@@ -1,11 +1,21 @@
 import {SERVICES,eligibleUnit,onSafetyDuty,units} from './kc-living-core.js';
 // Read-only public listening links. No scanner ingestion, scraping, audio proxy, or live incident geocoding.
+// "reviewedAt" records a catalog-link review, not a data-as-of timestamp.
+const radio=(service,label,id,note)=>Object.freeze({service,label,url:'https://status.broadcastify.com/listen/feed/'+id,kind:'EXTERNAL_AUDIO',sourceTag:null,sourceVintage:null,reviewedAt:null,access:'LINK_ONLY',license:'Commercial/programmatic use not authorized',note});
+const CITY_DATA_TERMS='https://data.kcmo.org/terms';
+const resource=(entry)=>{
+ const cityDataset=entry.kind==='STATIC_GIS'||entry.kind==='HISTORICAL';
+ return Object.freeze({...entry,access:'LINK_ONLY',license:cityDataset?'Open Data KC general terms reviewed; dataset-specific terms and vintage not verified':'Public resource link only; no data reuse authorized here',reviewedAt:'2026-12-26',sourceVintage:null,termsUrl:cityDataset?CITY_DATA_TERMS:null,termsReviewedAt:cityDataset?'2026-12-26':null});
+};
 export const PUBLIC_SAFETY_SOURCES=Object.freeze([
- {service:'POLICE',label:'Regional law enforcement radio',url:'https://status.broadcastify.com/listen/feed/23630',kind:'EXTERNAL_AUDIO',note:'Regional agencies; KCPD dispatch coverage not verified.'},
- {service:'FIRE',label:'Kansas City Fire radio',url:'https://status.broadcastify.com/listen/feed/36219',kind:'EXTERNAL_AUDIO',note:'Shared KCFD fire/EMS audio; source may be offline.'},
- {service:'EMS',label:'Kansas City EMS / ambulance radio',url:'https://status.broadcastify.com/listen/feed/36219',kind:'EXTERNAL_AUDIO',note:'Same KCFD fire/EMS feed, not a vehicle-position API.'},
- {service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'HISTORICAL',note:'Official GIS facilities, not live incidents.'},
- {service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',note:'Monthly KCPD-dispatched records, not EMS demand or live calls.'}
+ resource({service:'POLICE',label:'KCPD official services',url:'https://www.kcpolice.org/',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Police department services and public information.'}),
+ resource({service:'FIRE',label:'KCFD official services',url:'https://www.kcmo.gov/city-hall/departments/fire',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Fire prevention, department information and public resources.'}),
+ resource({service:'EMS',label:'KCMO EMS Medical Director',url:'https://www.kcmo.gov/city-hall/departments/city-manager-s-office/emergency-medical-services-ems',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Official clinical oversight, public education and EMS information; not a patient or dispatch feed.'}),
+ radio('POLICE','Regional law enforcement radio','23630','Regional agencies; KCPD dispatch coverage and live status not verified.'),
+ radio('FIRE','Kansas City Fire radio','36219','Shared KCFD fire/EMS audio; live status not verified.'),
+ radio('EMS','Kansas City EMS / ambulance radio','36219','Same KCFD fire/EMS feed, not a vehicle-position API.'),
+ resource({service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'STATIC_GIS',sourceTag:'HISTORICAL',note:'Official GIS facilities, not live incidents. Dataset vintage not verified.'}),
+ resource({service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',sourceTag:'HISTORICAL',note:'Monthly KCPD-dispatched records, not EMS demand or live calls. Dataset vintage not verified.'})
 ]);
 const TYPES=Object.freeze({POLICE:'Community assistance exercise',FIRE:'Fire-service readiness exercise',EMS:'Medical-service readiness exercise'});
 const STAGES=Object.freeze(['QUEUED','ASSIGNED_SIM','COMPLETE_SIM']);
@@ -33,7 +43,9 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
  for(const source of PUBLIC_SAFETY_SOURCES){
   const item=document.createElement('li'),a=document.createElement('a'),note=document.createElement('small');
   a.textContent=source.label;a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';note.textContent=source.note;
-  item.append(a,note);links.append(item);
+  item.append(a,note);
+  if(source.termsUrl){const terms=document.createElement('a');terms.href=source.termsUrl;terms.target='_blank';terms.rel='noopener noreferrer';terms.textContent='Open Data KC terms (link only)';const meta=document.createElement('small');meta.textContent='General portal terms reviewed; dataset-specific terms and vintage not verified. No records imported. ';meta.append(terms);item.append(meta);}
+  links.append(item);
  }
  const status=dialog.querySelector('[data-safety-status]'),read=dialog.querySelector('[data-safety-read]');
  let recent=null;

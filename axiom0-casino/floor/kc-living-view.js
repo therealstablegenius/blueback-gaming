@@ -1,6 +1,9 @@
 import * as THREE from './three.module.js';
 import {PLACES,DAYS,staff,units,occupation,onDuty,rosterDay,populationStats,congregation,churchEvent,isOpen,PlayWallet} from './kc-living-core.js';
 import {soul,ties} from './kc-souls.js';
+import {STATIONS} from './kc-community-core.js';
+import {mountStation} from './kc-station-view.js';
+import {mountDirectory,mountLeague} from './kc-community-view.js';
 const key='blueback-living-sim-wallet-v1',read=()=>{try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
 const save=w=>{try{localStorage.setItem(key,JSON.stringify(w.snapshot()));}catch{}};
 const add=(p,tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;p.append(n);return n;};
@@ -36,12 +39,14 @@ function model(id,attendance,exterior=false){
  return scene;
 }
 function videoId(raw){try{const u=new URL(raw);if(u.protocol!=='https:')return null;const h=u.hostname.toLowerCase(),id=h==='youtu.be'?u.pathname.slice(1):['youtube.com','www.youtube.com','m.youtube.com'].includes(h)?(u.searchParams.get('v')||u.pathname.match(/^\/(?:live|embed|shorts)\/([^/]+)/)?.[1]):null;return /^[A-Za-z0-9_-]{11}$/.test(id||'')?id:null;}catch{return null;}}
-export function connectLivingCity(dialog,launch,{clock,onOpen,onClose}){
- const body=dialog.querySelector('[data-living-body]'),wallet=new PlayWallet(read());const sermons=['lYKbS9a8OIQ','HxQZbKnSIpo'];let sermonIndex=0;let selection='church',page=0,exterior=false,renderer=null,scene=null,media=null;
- function dispose(){if(media){media.remove();media=null;}if(scene){const geometries=new Set(),materials=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)materials.add(o.material);});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());scene=null;}if(renderer){renderer.dispose();renderer.forceContextLoss();renderer=null;}}
+export function connectLivingCity(dialog,launch,{clock,onOpen,onClose,storefronts=()=>[]}){
+ const body=dialog.querySelector('[data-living-body]'),wallet=new PlayWallet(read());const sermons=['lYKbS9a8OIQ','HxQZbKnSIpo'];let sermonIndex=0;let selection='church',page=0,exterior=false,renderer=null,scene=null,media=null,mounted=null;
+ function dispose(){if(mounted){mounted();mounted=null;}if(media){media.remove();media=null;}if(scene){const geometries=new Set(),materials=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);if(o.material)materials.add(o.material);});geometries.forEach(g=>g.dispose());materials.forEach(m=>m.dispose());scene=null;}if(renderer){renderer.dispose();renderer.forceContextLoss();renderer=null;}}
  function render(){dispose();body.replaceChildren();const minute=clock(),day=Math.floor(minute/1440),stats=populationStats(minute),p=PLACES.find(x=>x.id===selection);
  add(body,'p',`${DAYS[day%7]} · simulation day ${day+1} · ${Math.floor(minute%1440/60).toString().padStart(2,'0')}:${Math.floor(minute%60).toString().padStart(2,'0')} · ${stats.total.toLocaleString()} residents · ${stats.working.toLocaleString()} on duty · ${stats.off.toLocaleString()} off duty`);
  const nav=add(body,'div');nav.className='safety-controls';for(const q of PLACES)button(nav,q.name,()=>{selection=q.id;page=0;exterior=false;render();});for(const svc of ['EMS','POLICE','FIRE'])button(nav,svc+' roster',()=>{selection=svc;page=0;render();});
+ const extra=add(body,'div');extra.className='safety-controls';button(extra,'Business & job directory',()=>{selection='directory';render();});button(extra,'Howard League Sports',()=>{selection='league';render();});for(const station of STATIONS)button(extra,station.name,()=>{selection=station.id;render();});
+ if(selection==='directory'){mounted=mountDirectory(body,minute,{storefronts,visitStation:id=>{selection=id;render();}});return;}if(selection==='league'){mounted=mountLeague(body);return;}if(STATIONS.some(s=>s.id===selection)){mounted=mountStation(body,selection,minute);return;}
  const controls=add(body,'div');controls.className='safety-controls';
  if(!p){const rows=[...staff].filter(([,x])=>x.service===selection);add(body,'h3',selection+' fictional workforce · '+rows.length+' staff');add(body,'p',units.filter(u=>u.service===selection&&u.crew.every(id=>onDuty(id,minute))).length+' scheduled units on duty. All personnel are fictional.');const list=add(body,'ul');for(const [id,o] of rows.slice(page*12,page*12+12)){const s=soul(id),family=ties(id).filter(t=>t.kind.includes('sibling')).map(t=>soul(t.id).name).join(', ');add(list,'li',s.name+' · '+o.job+' · '+o.unit+' · '+(onDuty(id,minute)?'On duty':'Off duty')+' · Family: '+(family||'not listed')+' · '+Array.from({length:7},(_,n)=>DAYS[(day+n)%7]+' '+rosterDay(id,day+n)).join(' | '));}if(page>0)button(controls,'Previous',()=>{page--;render();});if((page+1)*12<rows.length)button(controls,'Next',()=>{page++;render();});return;}
  add(body,'h3',p.name);add(body,'p',p.hours+' · '+(isOpen(p,minute)?'Open':'Closed')+' · '+(stats.counts[p.id]||0).toLocaleString()+' assigned residents');
