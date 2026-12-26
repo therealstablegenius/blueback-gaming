@@ -390,12 +390,12 @@ life.cave(['H', 'A', 'C'].map((k) => CAVE_NODES[k]));
 
 /* ---------------- particles: marine snow, bubbles, silt ---------------- */
 const SNOW = 1600, snowGeo = new THREE.BufferGeometry(), snowPos = new Float32Array(SNOW * 3);
-for (let i = 0; i < SNOW * 3; i++) snowPos[i] = rnd(-15, 15); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3));
-const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xd8e0d0, size: 0.04, transparent: true, opacity: 0.6, depthWrite: false })); scene.add(snow);
-const BUB = 240, bubGeo = new THREE.BufferGeometry(), bubPos = new Float32Array(BUB * 3).fill(9999), bubV = new Float32Array(BUB); bubGeo.setAttribute('position', new THREE.BufferAttribute(bubPos, 3));
-const bubbles = new THREE.Points(bubGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.06, transparent: true, opacity: 0.75, depthWrite: false })); scene.add(bubbles); let bubI = 0;
-const SILT = 400, siltGeo = new THREE.BufferGeometry(), siltPos = new Float32Array(SILT * 3).fill(9999), siltLife = new Float32Array(SILT); siltGeo.setAttribute('position', new THREE.BufferAttribute(siltPos, 3));
-const siltCloud = new THREE.Points(siltGeo, new THREE.PointsMaterial({ color: 0x6a5a40, size: 0.9, transparent: true, opacity: 0.22, depthWrite: false })); scene.add(siltCloud); let siltI = 0;
+for (let i = 0; i < SNOW * 3; i++) snowPos[i] = rnd(-15, 15); snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos, 3).setUsage(THREE.DynamicDrawUsage));
+const snow = new THREE.Points(snowGeo, new THREE.PointsMaterial({ color: 0xd8e0d0, size: 0.04, transparent: true, opacity: 0.6, depthWrite: false })); snow.frustumCulled = false; scene.add(snow);
+const BUB = 240, bubGeo = new THREE.BufferGeometry(), bubPos = new Float32Array(BUB * 3).fill(9999), bubV = new Float32Array(BUB); bubGeo.setAttribute('position', new THREE.BufferAttribute(bubPos, 3).setUsage(THREE.DynamicDrawUsage));
+const bubbles = new THREE.Points(bubGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.06, transparent: true, opacity: 0.75, depthWrite: false })); bubbles.frustumCulled = false; bubbles.visible = false; scene.add(bubbles); let bubI = 0;
+const SILT = 400, siltGeo = new THREE.BufferGeometry(), siltPos = new Float32Array(SILT * 3).fill(9999), siltLife = new Float32Array(SILT); siltGeo.setAttribute('position', new THREE.BufferAttribute(siltPos, 3).setUsage(THREE.DynamicDrawUsage));
+const siltCloud = new THREE.Points(siltGeo, new THREE.PointsMaterial({ color: 0x6a5a40, size: 0.9, transparent: true, opacity: 0.22, depthWrite: false })); siltCloud.frustumCulled = false; siltCloud.visible = false; scene.add(siltCloud); let siltI = 0;
 
 /* ---------------- post-processing (bloom on the ciphers and the beam) ---------------- */
 let composer = null;
@@ -648,13 +648,46 @@ function loop(now) {
   sun.position.set(camera.position.x + 80, 300, camera.position.z + 140); sun.target.position.set(camera.position.x, camera.position.y - 20, camera.position.z);
   rays.position.set(camera.position.x, 0, camera.position.z); rays.visible = under && depth < 40 && !caveIn; shaftMat.uniforms.uOpacity.value=.022*Math.exp(-depth/16);
   skyDome.position.copy(camera.position); skyDome.visible = !under; ridgeGroup.visible=!under||depth<1;
-  // particles follow you
-  for (let i = 0; i < SNOW; i++) { const k = i * 3; snowPos[k + 1] -= dt * 0.02; for (let a = 0; a < 3; a++) { const c = camera.position.getComponent(a); if (snowPos[k + a] < c - 15) snowPos[k + a] += 30; if (snowPos[k + a] > c + 15) snowPos[k + a] -= 30; } }
-  snowGeo.attributes.position.needsUpdate = true; snow.visible = under;
-  for (let i = 0; i < BUB; i++) { const k = i * 3; if (bubPos[k] > 9000) continue; bubPos[k + 1] += bubV[i] * dt; bubPos[k] += Math.sin(st.t * 3 + i) * dt * 0.1; const top = inCave([bubPos[k], bubPos[k + 1], bubPos[k + 2]]) && caveSDF([bubPos[k], bubPos[k + 1] + 0.2, bubPos[k + 2]]) > 0; if (bubPos[k + 1] > 0 || top) bubPos[k] = 9999; }
-  bubGeo.attributes.position.needsUpdate = true;
-  for (let i = 0; i < SILT; i++) { if (siltLife[i] <= 0) continue; siltLife[i] -= dt; siltPos[i * 3 + 1] += dt * 0.05; if (siltLife[i] <= 0) siltPos[i * 3] = 9999; }
-  siltGeo.attributes.position.needsUpdate = true;
+  // The pools move in world space, so a static geometry sphere is not a valid
+  // culling bound (initially the inactive slots are far away). Keep their small
+  // fixed capacities, draw only live pools, and skip unchanged buffer uploads.
+  snow.visible = under;
+  if (under) {
+    let snowDirty = false;
+    for (let i = 0; i < SNOW; i++) {
+      const k = i * 3, oldY = snowPos[k + 1];
+      if (!motion.matches) snowPos[k + 1] -= dt * .02;
+      snowDirty ||= oldY !== snowPos[k + 1];
+      for (let a = 0; a < 3; a++) {
+        const c = camera.position.getComponent(a), x = snowPos[k + a];
+        // Wrap multiple cells in one step after restart/checkpoint or a long move.
+        if (x < c - 15 || x > c + 15) {
+          snowPos[k + a] = c + (((x - c + 15) % 30 + 30) % 30 - 15);
+          snowDirty = true;
+        }
+      }
+    }
+    if (snowDirty) snowGeo.attributes.position.needsUpdate = true;
+  }
+  let bubblesDirty = false, bubblesActive = false;
+  for (let i = 0; i < BUB; i++) {
+    const k = i * 3; if (bubPos[k] > 9000) continue;
+    bubblesDirty = true;
+    bubPos[k + 1] += bubV[i] * dt; bubPos[k] += Math.sin(st.t * 3 + i) * dt * 0.1;
+    const top = inCave([bubPos[k], bubPos[k + 1], bubPos[k + 2]]) && caveSDF([bubPos[k], bubPos[k + 1] + 0.2, bubPos[k + 2]]) > 0;
+    if (bubPos[k + 1] > 0 || top) bubPos[k] = 9999; else bubblesActive = true;
+  }
+  bubbles.visible = bubblesActive;
+  if (bubblesDirty) bubGeo.attributes.position.needsUpdate = true;
+  let siltDirty = false, siltActive = false;
+  for (let i = 0; i < SILT; i++) {
+    if (siltLife[i] <= 0) continue;
+    siltDirty = true;
+    siltLife[i] -= dt; siltPos[i * 3 + 1] += dt * 0.05;
+    if (siltLife[i] <= 0) siltPos[i * 3] = 9999; else siltActive = true;
+  }
+  siltCloud.visible = siltActive;
+  if (siltDirty) siltGeo.attributes.position.needsUpdate = true;
   life.update(dt, pos);
   for (const c of chests) if (!c.taken) c.gold.material.emissiveIntensity = 0.6+(motion.matches?0:Math.sin(st.t*2+c.i)*.25);
   $('dv-narc').style.opacity = String(narcFx * 0.55);
