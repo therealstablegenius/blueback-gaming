@@ -4,9 +4,11 @@
  * another app, so the games link to them instead of playing them. Traffic cameras: MoDOT's Traveler
  * Information Map (statewide), KC Scout (Kansas City), Gateway Guide (St. Louis).
  */
+const streetcarArrivals = 'https://kcstreetcar.org/how-to-ride/arrival-times/';
 export const LIVE = {
   kc: [
     ['RideKC · Bus arrival predictions and alerts (new tab)', 'https://lets.ridekc.org/'],
+    ['KC Streetcar · Stop arrival predictions (new tab)', streetcarArrivals],
     ['MCI · Airport arrivals and departures (new tab)', 'https://flykc.com/flight-information'],
     ['📻 KC Regional Public Safety (incl. Missouri State Highway Patrol)', 'https://www.broadcastify.com/listen/feed/23630'],
     ['🚒 Kansas City Fire & EMS', 'https://www.broadcastify.com/listen/feed/36219'],
@@ -298,7 +300,7 @@ export function renderLive(el, region, note = '', resumeAnchor = null) {
   for (const [label, url] of LIVE[region]) {
     const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'live-link'; a.textContent = label;
     // Preserve native keyboard activation without triggering chat or the highway exit shortcut.
-    if (url === 'https://lets.ridekc.org/' || url === 'https://flykc.com/flight-information') a.addEventListener('keydown', event => {
+    if (url === 'https://lets.ridekc.org/' || url === streetcarArrivals || url === 'https://flykc.com/flight-information') a.addEventListener('keydown', event => {
       if (event.key === 'Enter') event.stopPropagation();
     });
     el.append(a);
