@@ -470,3 +470,10 @@ export function tourCities(makeCity, overseasLinks) {
   }
   return out;
 }
+
+/** One more night in a city that already has one (werewolf-<city>-night-NN.js): the same shape, its own streets, and its own rule. */
+export function nightCity(makeCity, overseasLinks, m) {
+  const c = m.NIGHT, made = city(makeCity, overseasLinks, c);
+  if (made.leftHand) { const [a, b] = made.transit; [a.lane, b.lane] = [b.lane, a.lane]; for (const t of made.transit.slice(2)) t.lane -= 8; }
+  return { ...made, base: c.base, night: c.night, ways: c.ways, credit: c.credit, Toll: m.Toll || null, TOLL: m.TOLL || null, Rule: m.Rule || null, SAY: m.SAY || null };
+}

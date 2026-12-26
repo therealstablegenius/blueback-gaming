@@ -4,8 +4,9 @@
  * again: node deploy/badly-lines.mjs > lines.json && python3 deploy/tour-voice.py lines.json <models> badly-voice am_onyx
  */
 import { SCRIPT, FLAGSHIP, BOOKS, ENDINGS, CHAPTERS, cue } from './badly-core.js';
+import { JOBS } from './badly-jobs.js';
 /** Kokoro voices. '' is the narrator. radio: heard over a scanner. */
-export const CAST = Object.freeze({ '': { voice: 'am_onyx+am_fenrir:0.4', speed: 0.98, fire: 1.55 }, Ray: { voice: 'am_michael', speed: 0.96, fire: 1.55 }, Cody: { voice: 'am_puck', speed: 1.06, fire: 1.6 }, Lena: { voice: 'af_sarah', speed: 1, fire: 1.55 }, Derrick: { voice: 'am_adam', speed: 0.98, fire: 1.5 }, Marco: { voice: 'am_fenrir', speed: 0.94, fire: 1.55 }, Scanner: { voice: 'af_alloy', speed: 1.05, radio: true, fire: 1.4 } });
+export const CAST = Object.freeze({ ...Object.assign({}, ...JOBS.map((j) => j.cast)), '': { voice: 'am_onyx+am_fenrir:0.4', speed: 0.98, fire: 1.55 }, Ray: { voice: 'am_michael', speed: 0.96, fire: 1.55 }, Cody: { voice: 'am_puck', speed: 1.06, fire: 1.6 }, Lena: { voice: 'af_sarah', speed: 1, fire: 1.55 }, Derrick: { voice: 'am_adam', speed: 0.98, fire: 1.5 }, Marco: { voice: 'am_fenrir', speed: 0.94, fire: 1.55 }, Scanner: { voice: 'af_alloy', speed: 1.05, radio: true, fire: 1.4 } });
 const SCANNER = ['HEAT_108', 'HEAT_112', 'TURF_203', 'WRLD_901'], N = (...t) => t.map((q) => ['', q]), R = (...t) => t.map((q) => ['Ray', q]), NUM = ['one', 'two', 'three', 'four', 'five', 'six'];
 /** Every question you're asked: who asks, the words, the choices. */
 export const ASKS = Object.freeze([
@@ -24,6 +25,7 @@ const NOTES = [
 export const LINES = Object.freeze([
   ...Array.from({ length: 1000 }, (_, i) => ['', cue(i + 1).text, null, true]), ...NOTES, ...Object.values(SCRIPT).flat(), ...Object.entries(FLAGSHIP).map(([id, f]) => [SCANNER.includes(id) ? 'Scanner' : '', f[0]]),
   ...ASKS.flatMap(([who, text, picks]) => [[who, text], ['', choiceLine(picks)]]), ...BOOKS.flatMap((b) => b.picks.map((p) => ['', p[2]])), ...CHAPTERS.map((_, i) => ['', chapterLine(i)]), ...Object.values(ENDINGS).map((e) => ['', endLine(e)]),
+  ...JOBS.flatMap((j) => [...j.lines, ...j.asks.flatMap(([who, text, picks]) => [[who, text], ['', choiceLine(picks)]]), ...j.titles.map((t) => ['', t + '.']), ...Object.values(j.endings).map((e) => ['', endLine(e)])]),
 ]);
 /** words on the screen → who says them. */
 export const VOICED = new Map(LINES.map(([who, text]) => [text, who]));

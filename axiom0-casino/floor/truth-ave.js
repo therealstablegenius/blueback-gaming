@@ -275,7 +275,7 @@ if (CITY.story) {
 }
 
 // Each city edition is its own game with its own privacy policy (deploy/policies.mjs); the Terms page is Truth Ave's.
-const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london', dxb: 'werewolf-in-dubai', cpt: 'werewolf-in-cape-town', tyo: 'werewolf-in-tokyo', anc: 'werewolf-in-anchorage' }[CITY.id];
+const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london', dxb: 'werewolf-in-dubai', cpt: 'werewolf-in-cape-town', tyo: 'werewolf-in-tokyo', anc: 'werewolf-in-anchorage' }[CITY.base || CITY.id];
 if (CITY_POLICY) { const line = document.getElementById('legal-line'), a = document.createElement('a'), t = document.createElement('a'); a.href = '/privacy/' + CITY_POLICY; a.textContent = 'Privacy Policy'; t.href = '/casino-floor/truth-ave-terms.html'; t.textContent = 'Terms of Service'; if (line) line.replaceChildren(CITY.game + ' ', t, ' · ', a); }
 const SAVE_KEY = 'bb-truth-ave-v1';
 function loadSave() {
@@ -906,11 +906,30 @@ function howl() {
   if (howard.active && near(howard)) howard.stun = Math.max(howard.stun, 1.9);
   if (nightmare.run.active) for (const f of nightmare.run.active.foes) if (f.alive && f.kind !== 'beast' && near(f)) push(f);
 }
+/** The toll (a night's own rule): eight seconds of humming, then the bell. A man is passed over; a wolf is heard. */
+function tollBell(dt, driving) {
+  const T = nightmare.toll, L = nightmare.lycan; if (!T || state.mode === 'howard') return;
+  const what = T.update(dt, { stage: state.taskIndex, wolf: L.on && !driving, quiet: !!nightmare.run.active || state.inTruth }); if (!what) return;
+  audio.speak(CITY.SAY[what]); logEvent('TOLL', { what });
+  if (what === 'hum') { audio.playTone(41, CITY.TOLL.hum, 'sine', 0.22); audio.playTone(61.5, CITY.TOLL.hum, 'triangle', 0.06); toast('THE BELL · ' + CITY.TOLL.hum + ' SECONDS' + (L.on ? ' · ' + (touchInput.active ? 'WOLF' : 'F') + ' TO TURN BACK' : ' · STAY A MAN')); return; }
+  audio.playTone(82.4, 3.4, 'sine', 0.36); audio.playTone(164.8, 2.6, 'sine', 0.18); audio.playTone(233, 2.2, 'triangle', 0.09); nightmare.howlFx(core.x, core.z);
+  if (what === 'spared') { L.gain(CITY.TOLL.feed); toast('THE BELL PASSED OVER YOU · +' + CITY.TOLL.feed + '% LUNAR RAGE'); if (howard.active) howard.stun = Math.max(howard.stun, 3); return; }
+  L.on = false; L.rage = Math.max(0, L.rage - CITY.TOLL.rage); wolfShape(false); flash(0.6); hurt(CITY.TOLL.hurt, null); toast('THE BELL HEARD THE WOLF'); if (howard.active && state.phase === 'running') { placeHowardAt(CITY.TOLL.near); howard.stun = Math.max(howard.stun, 1.5); }
+}
+/** Any other rule a night brings (its own Rule class). It says what happened; this does it: words, sounds, health, rage, and where Howard is. */
+let ruleAt = null;
+function nightRule(dt) {
+  const R = nightmare.rule, L = nightmare.lycan, was = ruleAt; if (!R || state.mode === 'howard') return; ruleAt = { x: core.x, z: core.z };
+  const e = R.update(dt, { stage: state.taskIndex, wolf: L.on, quiet: !!nightmare.run.active || state.inTruth, speed: was ? Math.hypot(core.x - was.x, core.z - was.z) / Math.max(dt, 0.001) : 0 }); if (!e) return;
+  audio.speak(CITY.SAY[e.say]); logEvent('RULE', { what: e.name }); toast(e.toast); for (const t of e.tones || []) audio.playTone(...t);
+  if (e.gain) L.gain(e.gain); if (e.rage) L.rage = Math.max(0, L.rage - e.rage); if (e.flash) flash(e.flash);
+  if (howard.active && state.phase === 'running') { if (e.near) placeHowardAt(e.near); if (e.stun) howard.stun = Math.max(howard.stun, e.stun); } if (e.hurt) hurt(e.hurt, null);
+}
 /** One frame of the nightmares. Howard, the police and the crews wait outside while one is open. */
 function updateNightmare(dt, driving) {
   const run = nightmare.run, L = nightmare.lycan, swipe = state.nmSwipe || ((!!keys.KeyE || touchInput.interact) && !state.nmPrev);
   state.nmPrev = !!keys.KeyE || touchInput.interact; state.nmSwipe = false; nightmare.settle(dt);
-  nightmare.tickMoon(dt, state.taskIndex, state.progress); nightmare.tickFx(dt);
+  nightmare.tickMoon(dt, state.taskIndex, state.progress); nightmare.tickFx(dt); if (nightmare.toll) { tollBell(dt, driving); if (state.phase !== 'running') return; } if (nightmare.rule) { nightRule(dt); if (state.phase !== 'running') return; }
   if (nightmare.moonFull && !nightmare.moonTurned && !driving && state.mode !== 'howard') { // Stage 5: the full moon turns you, once a run
     nightmare.moonTurned = true;
     if (!L.on) { if (L.rage < LDN.LYCAN.need) L.gain(LDN.LYCAN.need - L.rage); L.toggle(); wolfShape(true); }
@@ -2539,8 +2558,9 @@ async function boot() {
   if (live) atlas.loadBusinesses(LOW ? 90 : 240).then((n) => { if (n) { $('osm-credit').hidden = false; toast(`${n} real Kansas City businesses on the map (OpenStreetMap).`); } }).catch(() => {});
   state.phase = 'intro';
   const capeTownLocal = CITY.id === 'cpt' && atlas.localStreetCount;
-  if (atlas.osmStatus === 'live' || atlas.londonStreetCount || capeTownLocal) $('osm-credit').hidden = false;
-  if (capeTownLocal) {
+  if (atlas.osmStatus === 'live' || atlas.londonStreetCount || capeTownLocal || CITY.ways) $('osm-credit').hidden = false;
+  if (CITY.ways) $('kc-credit').textContent = CITY.credit;
+  else if (capeTownLocal) {
     $('kc-credit').textContent = 'Local streets · © OpenStreetMap contributors. Simplified arterials remain approximate. Weather · Open-Meteo.';
   } else if (atlas.localStreetCount && CITY.id !== 'ldn') {
     const year = CITY.id === 'anc' ? 2026 : 2025;
@@ -2549,7 +2569,7 @@ async function boot() {
   }
   const src = atlas.kcMap
     ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'houses' ? 'FEMA/ORNL houses at DOT addresses' : atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : atlas.osmStatus === 'federal' ? 'FEMA/ORNL buildings' : 'simulated buildings')
-    : atlas.localStreetCount ? ((CITY.id === 'ldn' || capeTownLocal) ? 'locally bundled OpenStreetMap streets' : CITY.id === 'stl' ? 'local TIGER/Line and OpenStreetMap streets' : 'local US Census TIGER/Line streets') + ' · approximate arterials · ' + (atlas.osmStatus === 'houses' ? 'FEMA/ORNL houses at DOT addresses' : atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
+    : atlas.localStreetCount ? ((CITY.id === 'ldn' || capeTownLocal || CITY.ways) ? 'locally bundled OpenStreetMap streets' : CITY.id === 'stl' ? 'local TIGER/Line and OpenStreetMap streets' : 'local US Census TIGER/Line streets') + ' · approximate arterials · ' + (atlas.osmStatus === 'houses' ? 'FEMA/ORNL houses at DOT addresses' : atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
     : atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
   const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';
   const lying = CITY.id === 'kc' && kcSky.state.weather?.ok && kcSky.state.ground.kind;

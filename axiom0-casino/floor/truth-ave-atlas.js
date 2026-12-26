@@ -1443,7 +1443,7 @@ export class KCMOStreetAtlasEngine {
       }
     } else this._buildCoreKCMOArterials();
     if (CITY.id === 'ldn') this._buildLondonStreets();
-    else if (localCityWays[CITY.id]) this._buildLocalSurfaceStreets(localCityWays[CITY.id]);
+    else if (CITY.ways || localCityWays[CITY.id]) this._buildLocalSurfaceStreets(CITY.ways || localCityWays[CITY.id]);
     this._buildLandmarks();
     this._buildTruthAveCorridor();
     for (const w of this._waypoints) this.keepClear.push({ x: w.worldPos.x, z: w.worldPos.z, r: 10 });

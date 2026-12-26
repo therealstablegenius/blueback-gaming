@@ -38,11 +38,12 @@ import { FreewayRun, loadFreewayRecords } from "./freewayrun.js";
 import { MandingoSkillsPlus } from "./skills-plus.js";
 import { MandingoQueen } from "./queen.js";
 import { Minds } from "./minds.js";
+import { begin } from "./margin-side.js";
 
 const SECTOR_NAMES = { 1: "MT TRUTH", 2: "MT PROSPECT", 3: "MT INDEPENDENCE" };
 const PEAK_NO = { FOUTA: 1, NIMBA: 2, LOMA: 3 };
 
-export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
+export function startExpedition({ audio, startSector = 1, onExit, onSummit, side = null }) {
   const canvas = document.getElementById("gl");
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -69,7 +70,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
   scene.add(new THREE.Mesh(geo, terrainMat));
 
   // Lights for the standard-material systems (ecosystem, wildlife, rigs)
-  scene.add(new THREE.AmbientLight(0x8899bb, 0.55));
+  const ambient = new THREE.AmbientLight(0x8899bb, 0.55); scene.add(ambient);
   const sun = new THREE.DirectionalLight(0xffe0b0, 1.4);
   sun.position.set(300, 400, -260);
   scene.add(sun);
@@ -505,7 +506,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     // Beacon capture = summit completion = Ledger margin stamp + trial split
     for (const p of beaconsModule.peaks) {
       const no = PEAK_NO[p.id];
-      if (p.captured && !thisRun.has(no)) {
+      if (!side && p.captured && !thisRun.has(no)) {
         thisRun.add(no); stamped.add(no);
         const save = loadSave(); markClimbed(save, no); storeSave(save);
         audio.stamp();
@@ -626,16 +627,18 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     audio.setAtmosphere(Math.min(1, t.windKmh / 110), whisperLevel * 0.8);
     if (player.heartRate > 128) audio.heartbeat(player.heartRate); else audio.stopHeartbeat();
 
+    if (sideRun) sideRun.step(dt, { input, foot: !vehicles.driving && !paraglider.deployed && !traversal.isClimbing && traversal.grappleState === "IDLE" && !rappel.isRappelling });
     if (draw) renderer.render(scene, camera);
     if (draw && !window.__marginLive) window.__marginLive = true; // boot watchdog: first real frame rendered
     return t;
   }
   const hook = window.InTheMargin = { paused: false, tick, player, field, keys, touch, camera, renderer, traversal, rappel, paraglider, vehicles, roads, skills, queen, trial, ecosystem, serpents, watershed, freewayRun, peaks: beaconsModule.peaks, minds, warp: (n) => warpToSector(player, field, n) };
+  const sideRun = side ? begin(side, { THREE, scene, camera, field, player, audio, sun, ambient, terrain: terrainMat, weather, beacons: beaconsModule, ecosystem }) : null; hook.side = sideRun;
   frame();
 
   return {
     dispose() {
-      disposed = true; window.InTheMargin = null; minds.save();
+      disposed = true; window.InTheMargin = null; minds.save(); if (sideRun) sideRun.dispose();
       if (document.pointerLockElement === canvas) document.exitPointerLock();
       for (const [n, f, o] of bound) window.removeEventListener(n, f, o);
       flyBtn.removeEventListener("pointerdown", onFly); rapBtn.removeEventListener("pointerdown", onRap);

@@ -5,6 +5,8 @@ import { loadSave, storeSave } from "./save.js";
 import { startExpedition } from "./expedition.js";
 import { narrate } from "./narration.js";
 import { initMusic } from "./music.js";
+import { EXPEDITIONS } from "./expeditions.js";
+import { sideBoard } from "./margin-side.js";
 
 const audio = new AudioEngine();
 audio.muted = !!loadSave().muted;
@@ -25,6 +27,11 @@ function refreshLibrary() {
         onSummit: () => { /* board refreshes on return to Library */ },
       });
     },
+  });
+  sideBoard(EXPEDITIONS, (side) => {
+    showScreen("game"); audio.ensure(); if (window.__stopNarrate) window.__stopNarrate();
+    if (mission) mission.dispose();
+    mission = startExpedition({ audio, startSector: side.sector, side });
   });
   const mb = document.getElementById("btn-mute");
   if (mb) mb.textContent = audio.muted ? "🔇" : "🔊";

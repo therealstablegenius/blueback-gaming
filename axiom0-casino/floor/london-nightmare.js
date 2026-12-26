@@ -76,7 +76,7 @@ export class NightmareWorld {
   constructor({ scene, camera, atlas, still = false }) {
     this.scene = scene; this.camera = camera; this.still = still; this.t = 0;
     this.run = new NightmareRun((la, lo) => atlas.latLonToMeters(la, lo), atlas.truthAve, Math.random, CITY.nightmares || null);
-    this.lycan = new LycanForm();
+    this.lycan = new LycanForm(); this.toll = CITY.Toll ? new CITY.Toll() : null; this.rule = CITY.Rule ? new CITY.Rule() : null;
     this.light = new THREE.PointLight(0xc084fc, 0, 60, 1.4); scene.add(this.light);
     this.mark = new THREE.Group(); this.mark.visible = false; scene.add(this.mark);
     part(this.mark, new THREE.RingGeometry(6.4, 7, 48), new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.85, side: THREE.DoubleSide }), 0, 0.42, 0, 1, 1, 1, -Math.PI / 2);
@@ -123,13 +123,13 @@ export class NightmareWorld {
     const g = new THREE.Group(); Object.values(M).forEach((m) => part(g, G.box, m, 0, 0, 0)); part(g, G.ring, M.shock, 0, 0, 0);
     try { if (renderer.compileAsync) await renderer.compileAsync(g, this.camera, this.scene); else renderer.compile(g, this.camera, this.scene); } catch { /* the scene compiles on first use instead */ }
   }
-  reset() { this.run.reset(); this.lycan.reset(); this.clear(); this.shape(); this.moonTurned = false; this.moonRise = 0; this.moonEl = MOON.low; this.howlT = -1; if (this.howlRing) this.howlRing.visible = false; }
+  reset() { this.run.reset(); this.lycan.reset(); this.toll?.reset(); this.rule?.reset(); this.clear(); this.shape(); this.moonTurned = false; this.moonRise = 0; this.moonEl = MOON.low; this.howlT = -1; if (this.howlRing) this.howlRing.visible = false; }
   shape() { this.claws.visible = this.lycan.on; document.body.classList.toggle('wolf', this.lycan.on); }
   clear() { if (this.stage) { this.scene.remove(this.stage); this.stage.traverse((o) => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } }); } this.stage = null; this.light.intensity = 0; }
   build() {
     this.clear(); const a = this.run.active, s = a.s, root = this.stage = new THREE.Group(); this.scene.add(root);
     const prop = new THREE.Group(); prop.position.set(s.x, 0, s.z); PROP[s.kind](prop); root.add(prop); this.prop = prop;
-    const sg = labelSprite(SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
+    const sg = labelSprite(s.sign || SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
     this.nodes = a.nodes.map((n) => { const g = new THREE.Group(); NODE[n.kind](g); root.add(g); return g; }); this.foes = [];
     if (s.kind === 'dishes') { const f = new THREE.Mesh(new THREE.CircleGeometry(17, 20, -0.3, 0.6), M.gaze); f.rotation.x = -Math.PI / 2; this.gaze = new THREE.Group(); this.gaze.position.set(s.x, 0.45, s.z); this.gaze.add(f); root.add(this.gaze); }
     if (s.kind === 'gallery') { this.ring = new THREE.Mesh(G.ring, M.shock); this.ring.rotation.x = -Math.PI / 2; this.ring.position.set(s.x, 0.5, s.z); root.add(this.ring); }

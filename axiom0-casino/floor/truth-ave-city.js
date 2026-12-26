@@ -9,7 +9,7 @@
 import { STORE_CITY } from './bb-store.js';
 import { makeGeodesic, KCMO_GEODESIC_ANCHOR } from './truth-ave-core.js';
 import { overseasLinks } from './bb-music.js';
-import { tourCities } from './werewolf-tour.js';
+import { tourCities, nightCity } from './werewolf-tour.js';
 
 // Keep the original local origin (lat: 39.1068, lon: -94.5558) for saves and peers.
 // KC street junctions use TIGER/Line 2025. The safe house, Fold and mission props are fictional.
@@ -720,7 +720,13 @@ function pick() {
     return CITIES[id] || KC;
   } catch { return KC; }
 }
-export const CITY = pick();
+/** Released nights beyond the first: ?city=ldn&night=2. Only somebody who asks for one downloads it; anything else is night 1. */
+export const NIGHT_FILES = Object.freeze({ 'ldn-2': './werewolf-ldn-night-02.js', 'dxb-2': './werewolf-dxb-night-02.js', 'cpt-2': './werewolf-cpt-night-02.js' });
+async function nightOf(c) {
+  try { const n = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('night') : null, f = n && NIGHT_FILES[c.id + '-' + n]; return f ? nightCity(makeCity, overseasLinks, await import(f)) : c; }
+  catch (err) { console.warn('[night] ', err.message); return c; }
+}
+export const CITY = await nightOf(pick());
 
 /** City-specific wording for on-screen text and voice lines (identity in Kansas City). */
 export function cityText(s) {

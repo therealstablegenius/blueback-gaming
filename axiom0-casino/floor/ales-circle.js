@@ -3,6 +3,7 @@ import { THREE, LOW, STILL, $, W, eye, keys, g, rnd, reseed, lerp, U, ground, wa
 import { animateHuman } from './truth-ave-humans.js';
 import * as C from './ales-core.js';
 import * as O from './ales-models.js';
+import { TAPES } from './ales-tapes.js';
 const S = C.SCRIPT;
 // Only select the costly bump/probe path by default on an identifiable non-software
 // renderer; an explicit high preset remains available for comparison on desktop.
@@ -18,7 +19,8 @@ const wetDetail = (() => {
 
 /* ---------------- the chapters ---------------- */
 const people = []; const cast = (who, x, z, yaw, over) => { const h = O.person(who, over); at(h, x, 0, z, yaw + Math.PI); people.push(h); return h; }, faceYou = (h) => { h.rotation.y = Math.atan2(eye.x - h.position.x, eye.z - h.position.z); };
-const act = (i, sub) => { $('act').textContent = `${['Act I', 'Act II', 'Act II', 'Act III', 'Act III', 'Act III', 'Act IV', 'Act IV'][i]} \u00b7 ${C.CHAPTERS[i]}`; goal(sub); };
+const TAPE = TAPES.find((t) => t.id === +new URLSearchParams(location.search).get('tape')) || null;
+const act = (i, sub) => { if (TAPE) { $('act').textContent = TAPE.titles[i]; return goal(sub); } $('act').textContent = `${['Act I', 'Act II', 'Act II', 'Act III', 'Act III', 'Act III', 'Act IV', 'Act IV'][i]} \u00b7 ${C.CHAPTERS[i]}`; goal(sub); };
 const CH = [];
 
 // Split the existing roadside scatter into 60m cells, preserving every transform and
@@ -127,5 +129,8 @@ CH[7] = async () => { // all of them at once
 };
 function finish(k) { const e = C.ENDINGS[k]; ending({ title: '\u201c' + e.title + '\u201d', text: e.text }, G.memo, k === 'brother' && g.june === 0 ? ' She is looking up for both of you.' : ''); }
 
-const G = start({ key: 'ales.chapter', chapters: CH, names: C.CHAPTERS, each: () => { people.length = 0; rain.visible = false; }, preview() { const t = O.panelTruck(undefined, {wet: wetDetail}); at(t, 1.2, 0, -7, 0.5); stage(O.wetRoad(80, -500, 8, wetDetail), woods(110, beside(40, -260, 9, 50)), grass(1600, beside(20, -90, 4.6, 14)), t); stand(-1.6, 1, 0.02, 1.7); weather(NIGHT, true); rain.visible = !STILL; } });
+const PLAYS = TAPE ? TAPE.scenes({ THREE, LOW, STILL, O, C, W, eye, keys, g, rnd, lerp, NIGHT, DAWN, RIVER, UNDER, ROAD, HIGH, PLAY, weather, snd, say, goal, until, pause, extra, fade, drv, stage, at, road, woods, grass, beside, posts, chase, stand, walkable, touch, ground, water, rain, animateHuman, talk, ask, act, hint: (t) => { $('hint').textContent = t; }, end: (k) => { g.how = k; ending(TAPE.endings[k], G.memo); } }) : CH;
+if (TAPE) { $('intro').querySelector('h1').textContent = TAPE.name; const p = $('intro').querySelectorAll('p'); p[0].textContent = TAPE.blurb; p[1].textContent = TAPE.series + '. It has its own ending and its own save, and it changes nothing in the eight chapters.'; p[2].textContent = p[2].textContent.replace('20 minutes', '10 minutes'); $('enter').textContent = 'Play the tape'; document.title = TAPE.name + ' | Ales Circle | Blueback Gaming'; }
+$('intro').querySelector('.row').append(...(TAPE ? [Object.assign(document.createElement('a'), { className: 'b', href: '/ales-circle', textContent: 'The eight chapters' })] : []), ...TAPES.filter((t) => t !== TAPE).map((t) => Object.assign(document.createElement('a'), { className: 'b', href: '/casino-floor/ales-circle.html?tape=' + t.id, textContent: 'Special release \u00b7 A tape: ' + t.name })));
+const G = start({ key: TAPE ? 'ales.tape' + TAPE.id : 'ales.chapter', chapters: PLAYS, names: TAPE?.titles || C.CHAPTERS, each: () => { people.length = 0; rain.visible = false; }, preview() { const t = O.panelTruck(undefined, {wet: wetDetail}); at(t, 1.2, 0, -7, 0.5); stage(O.wetRoad(80, -500, 8, wetDetail), woods(110, beside(40, -260, 9, 50)), grass(1600, beside(20, -90, 4.6, 14)), t); stand(-1.6, 1, 0.02, 1.7); weather(NIGHT, true); rain.visible = !STILL; } });
 window.Ales = { g, W, C, eye, keys, play: G.play, finish };

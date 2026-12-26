@@ -166,7 +166,7 @@ export class Lane {
 /* ------------------------------------------------ the challenges ------------------------------------------------ */
 const roof = (w, d, h) => [B(0, -h, 0, w, h, d, 'roof'), B(0, 0, -d / 2 + 0.3, w, 0.9, 0.6, 'ledge'), B(-w / 2 + 0.3, 0, 0, 0.6, 0.9, d, 'ledge'), B(w / 2 - 0.3, 0, 0, 0.6, 0.9, d, 'ledge')];
 export const EPISODE = Object.freeze({ id: 1, name: 'Beneath the Limestone' });
-export const LEVELS = Object.freeze([
+export const LEVELS = [
   { id: 1, name: 'The Power & Light Drop', place: 'Downtown, 11:40 PM', set: 'sky', intro: 'They call him Malakor. He bought this town one block at a time, and what he couldn\u2019t buy, he buried. I\u2019m Arrion. East Side raised me, and I\u2019m taking it back from the top down.', outro: 'Everybody watches the door. Nobody ever looks up.', stages: [{ mode: 'drop', start: [70, 520, 90], yaw: 0.66, pad: [0, 146, 0, 10], fire: 2.3, auto: 62 }] },
   { id: 2, name: 'Vaults of 18th & Vine', place: 'Rooftops, then under the district', set: 'club', intro: 'My granny used to say there was a club under the club. No sign, no address. You go in off the roofs, and the door only opens for people who can really hear.', outro: 'Granny was right. She was always right.', stages: [
     { mode: 'foot', set: 'roofs', start: [0, 0, 4], floor: -11, seed: 2, solids: [B(0, -12, 0, 13, 12, 16, 'brick'), B(3.5, 0, -3, 3, 1.3, 3, 'vent'), B(-1, -12, -20, 12, 12.8, 13, 'brick'), B(-4, 0.8, -22, 2.6, 2.4, 2.6, 'vent'), B(1, -12, -37, 11, 14.6, 12, 'brick'), B(-2, 2.6, -39, 3, 1.4, 3, 'vent'), B(0, -12, -62, 13, 13, 14, 'brick'), B(4, 1, -58, 2.4, 1.2, 2.4, 'vent'), B(-3, -12, -80, 11, 11.4, 12, 'brick')], anchors: [[0, 11, -50]], foes: [['gun', 1, 2.6, -40, { sight: 20 }], ['gun', 2, 1, -66, { sight: 18 }], ['knife', -3, 1, -65, { sight: 18 }]], secrets: [[-4, 3.2, -22]], exit: [-3, -0.6, -82, 2.6], goalText: 'Run the roofs to the skylight', path: [[0, 0, -6], [0, 0.8, -16, 'jump'], [0, 0.8, -25], [1, 2.6, -33, 'jump'], [0, 2.6, -42], [0, 1, -57, 'hook'], [0, 1, -67], [-3, -0.6, -76, 'jump'], [-3, -0.6, -82]] },
@@ -186,14 +186,16 @@ export const LEVELS = Object.freeze([
     { mode: 'foot', set: 'tower', start: [0, 0, 6], floor: -12, seed: 8, solids: [B(0, -4, 4, 12, 4, 10, 'deco'), B(0, -4, -8.5, 12, 44, 9, 'deco', { slick: true }), B(0, 0, -2.8, 5, 1.7, 2.4, 'deco'), B(5, 1.7, -2.8, 4, 1.7, 2.4, 'deco'), B(9.5, 3.4, -5, 3, 1.6, 4, 'deco'), B(9.5, 3.4, -11, 3, 3.2, 4, 'deco'), B(9.5, 5, -18, 5, 3.2, 5, 'deco'), B(0, 5, -17, 6, 3.6, 5, 'deco'), B(-9.5, 5, -17, 5, 5.2, 5, 'deco'), B(-9.5, 5, -9, 4, 6.8, 4, 'deco'), B(-9.5, 5, 7, 6, 12, 6, 'deco')], anchors: [[-9.5, 24, 1.5]], foes: [['gun', 0, 8.6, -17, { still: true, sight: 16 }], ['knife', -9.5, 10.2, -17.5, { still: true, sight: 13 }]], traps: [{ x: 14, y: 9.2, z: -15, dx: -1, dz: 0, every: 2.4, len: 9 }], secrets: [[11, 8.2, -19.6]], exit: [-9.5, 17, 7.5, 2.6], goalText: 'Climb the tower', path: [[0, 0, 0], [0, 1.7, -2.6, 'jump'], [5, 3.4, -2.6, 'jump'], [9.5, 5, -4.8, 'jump'], [9.5, 6.6, -11, 'jump'], [9.5, 8.2, -17.5, 'jump'], [0, 8.6, -17, 'jump'], [-9.5, 10.2, -17, 'jump'], [-9.5, 11.8, -9, 'jump'], [-9.5, 17, 6.5, 'hook'], [-9.5, 17, 7.5]] },
     { mode: 'foot', set: 'crown', start: [0, 0, 11], floor: -30, solids: [...roof(34, 34, 40), B(-8, 0, -2, 3, 2.2, 3, 'vent'), B(8, 0, -2, 3, 2.2, 3, 'vent'), B(0, 0, -10, 5, 1.2, 3, 'vent')], area: [-15, -15, 15, 15], foes: [['herald', 0, 0, -6, { awake: true, name: 'The Herald of Ash' }]], kennel: [[-12, 0, -12], [12, 0, -12], [0, 0, 13]], boss: true, bossText: 'Bring down the Herald', path: [] },
     { mode: 'drop', set: 'sky', start: [0, 146, -22], yaw: 0, pad: [0, 0, -175, 13], auto: 130 }] },
-]);
+];
+/** A challenge released later (queen-level-NN.js): it gets the parts it builds with, and may bring its own way to play a stage (stage.Play). */
+export const addLevel = ({ level }) => { const l = level({ Foot, Drop, Lane, B, clear, seeded }); if (l.id !== LEVELS.length + 1) throw Error('Challenge ' + l.id + ' is out of order'); LEVELS.push(l); return l; };
 const MODES = { foot: Foot, drop: Drop, lane: Lane };
 /** One challenge from its first stage to its last. on(name, data) hears everything worth drawing or playing. */
 export class Game {
   constructor(id, on = () => {}, { hard = false } = {}) { this.hard = hard; this.level = LEVELS.find((l) => l.id === id); this.on = on; this.stage = -1; this.hp = 100; this.quiet = 0; this.t = 0; this.falls = 0; this.secrets = 0; this.done = false; this.next(); }
   emit(n, d) { this.on(n, d); }
-  next() { this.stage++; const s = this.level.stages[this.stage]; if (!s) { this.done = true; this.emit('won', { t: this.t }); return; } this.play = new MODES[s.mode](s, this); this.emit('stage', s); }
-  retry(why) { this.falls++; const s = this.level.stages[this.stage]; this.hp = 100; this.quiet = 0; this.play = new MODES[s.mode](s, this); this.emit('retry', { why }); this.emit('stage', s); }
+  next() { this.stage++; const s = this.level.stages[this.stage]; if (!s) { this.done = true; this.emit('won', { t: this.t }); return; } this.play = new (s.Play || MODES[s.mode])(s, this); this.emit('stage', s); }
+  retry(why) { this.falls++; const s = this.level.stages[this.stage]; this.hp = 100; this.quiet = 0; this.play = new (s.Play || MODES[s.mode])(s, this); this.emit('retry', { why }); this.emit('stage', s); }
   hurt(n, why) { this.hp -= this.hard ? n * 1.5 : n; this.quiet = 0; this.emit('hurt', { n, why }); if (this.hp <= 0) this.retry('Down, not out. Take it again.'); }
   step(dt, i) { if (this.done) return; this.t += dt; if ((this.quiet += dt) > (this.hard ? 7 : 4) && this.hp < 100) this.hp = Math.min(100, this.hp + dt * (this.hard ? 3 : 9)); this.play.step(dt, i); }
 }

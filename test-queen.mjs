@@ -63,5 +63,5 @@ test('vault, slide and guards: over a table in one move, under a blade, and a pa
 });
 
 test('every line she speaks has its recording', async () => {
-  const { execFileSync } = await import('node:child_process'), { existsSync } = await import('node:fs'); const lines = JSON.parse(execFileSync('node', ['deploy/queen-lines.mjs'])); assert.equal(Object.keys(lines).length, 18); for (const n of Object.keys(lines)) assert.ok(existsSync(`axiom0-casino/floor/queen-voice/${n}.mp3`), n);
+  const { execFileSync } = await import('node:child_process'), { existsSync } = await import('node:fs'); const lines = JSON.parse(execFileSync('node', ['deploy/queen-lines.mjs'])); assert.equal(Object.keys(lines).length, 24); for (const n of Object.keys(lines)) assert.ok(existsSync(`axiom0-casino/floor/queen-voice/${n}.mp3`), n);
 });
