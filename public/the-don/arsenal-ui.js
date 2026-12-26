@@ -127,11 +127,20 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     // Caretaker's capacity depends on whether the episode has escorted
     // survivors. Do not advertise a remaining charge or recharge after
     // every eligible check-in has already been recorded.
-    const count=u.care?(u.care.limit-u.care.checked)+' check-in'+(u.care.limit-u.care.checked===1?'':'s')+' left':u.charges+'/'+item.charges;
-    const recharging=cool&&(!u.care||u.care.checked<u.care.limit);
-    const label=item.name+' · '+count+(recharging?' · '+cool+'s recharge':'')+(active?' · '+active+'s active':'');
+    const fit=utilityChapterFit(item,s.episode);
+    const remaining=u.care?Math.max(0,u.care.limit-u.care.checked):u.charges;
+    const count=u.care?remaining+' check-in'+(remaining===1?'':'s')+' left':u.charges+'/'+item.charges;
+    // An incompatible selection is still saved for later episodes, but it
+    // has no usable charges here. Once the last charge is spent, an active
+    // guide or glyph sequence can finish; no new activation will recharge.
+    const depleted=remaining===0&&!u.care;
+    const recharging=fit.compatible&&cool&&remaining>0;
+    const label=item.name+' · '+(!fit.compatible?'Not usable in this episode':count+
+      (depleted?(u.glyph?' · Final sequence':' · Depleted'):'')+
+      (recharging?' · '+cool+'s recharge':'')+(active?' · '+active+'s active':''));
     if(status.textContent!==label)status.textContent=label;
-    const text=utilityGuide(s)||readiness.hint;if(guide.textContent!==text)guide.textContent=text;
+    const text=utilityGuide(s)||readiness.hint||(readiness.code==='empty'?readiness.reason:'');
+    if(guide.textContent!==text)guide.textContent=text;
     const matching=!!u.glyph;
     const rendezvous=item.effect==='rendezvous',reserve=item.effect==='reserve',shelter=item.effect==='shelter',archive=item.effect==='archive',medsling=item.effect==='companion-recovery',care=item.effect==='care-checkin',bridgeGuard=item.effect==='companion-guard',petal=item.effect==='escort-beacon';
     const actionLabel=matching?'Match glyph · V':u.supply?'Deliver supplies · V':rendezvous?'Locate companion · V':reserve?'Restore shield · V':shelter?'Rest at shelter · V':archive?'Record milestone · V':medsling?'Recover companion · V':care?'Care check-in · V':bridgeGuard?'Guard companion · V':petal?'Escort beacon · V':'Utility · V';

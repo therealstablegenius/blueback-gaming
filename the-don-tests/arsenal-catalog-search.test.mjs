@@ -525,3 +525,34 @@ test('briefing and locker warn of a chapter-incompatible utility, retain role pr
   assert.equal(ui.selection('don'),'caretaker');assert.equal(ui.selection('ally'),'caretaker');
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+
+test('HUD never promises incompatible or exhausted charges; a final active effect and glyph challenge may finish',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:null,onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  for(const ep of EPISODES)for(const role of ['don','ally']){
+   const escort=['rescue','escort'].includes(ep.mode);
+   const petal=createRun(ep,role,'runner','float'),before=JSON.stringify(petal);
+   ui.update(petal);
+   assert.equal(status.textContent,escort?'Float Petal · 2/2':'Float Petal · Not usable in this episode');
+   assert.equal(JSON.stringify(petal),before);
+   if(!escort){assert.equal(action.getAttribute('aria-disabled'),'true');assert.match(guide.textContent,/survivor chapters/);assert.equal(ui.activate(petal).ok,false);assert.equal(JSON.stringify(petal),before);}
+   const iris=createRun(ep,role,'runner','iris');
+   for(let i=0;i<3;i++){iris.time=i*8;assert.ok(ui.activate(iris).ok);}
+   assert.equal(status.textContent,'Iris Compass · 0/3 · Depleted · 6s active');
+   assert.match(guide.textContent,/Objective/);assert.equal(action.getAttribute('aria-disabled'),'true');
+   iris.time+=6;ui.update(iris);
+   assert.equal(status.textContent,'Iris Compass · 0/3 · Depleted');assert.equal(guide.textContent,'No charges remaining.');
+   assert.equal(ui.activate(iris).ok,false);
+   const glyph=createRun(ep,role,'runner','glyph');
+   assert.ok(ui.activate(glyph).ok);glyph.time=24;assert.ok(ui.activate(glyph).ok);
+   assert.equal(status.textContent,'Glyph Key · 0/2 · Final sequence');assert.match(guide.textContent,/Target:/);
+   assert.equal(action.getAttribute('aria-disabled'),'false');
+   glyph.time=45;ui.update(glyph);assert.equal(status.textContent,'Glyph Key · 0/2 · Depleted');
+   assert.equal(action.getAttribute('aria-disabled'),'true');assert.equal(ui.activate(glyph).ok,false);
+  }
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});

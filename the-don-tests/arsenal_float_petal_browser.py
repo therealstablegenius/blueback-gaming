@@ -18,6 +18,7 @@ window.__petalFixture=(mode)=>{
  if(mode==='contact')Object.assign(o,{x:state.player.x+1,z:state.player.z});
  if(mode==='separate')Object.assign(o,{x:state.player.x+18,z:state.player.z});
  if(mode==='together')Object.assign(o,{x:state.player.x+2,z:state.player.z});
+ if(mode==='recharge')state.time=state.inventory.nextAt;
 };
 """
 CASES = [
@@ -68,6 +69,8 @@ with sync_playwright() as p:
         assert action.inner_text()=='Escort beacon · V'
         assert action.get_attribute('aria-label')=='Activate Float Petal fictional escort-group beacon'
         assert action.get_attribute('aria-disabled')=='true'
+        status=page.locator('#utility-status')
+        assert status.inner_text()==('Float Petal · Not usable in this episode' if control=='gated' else 'Float Petal · 2/2')
         page.keyboard.press('v')
         assert page.evaluate('TheDon.snapshot().utility.charges')==2
         if control=='gated':
@@ -94,6 +97,16 @@ with sync_playwright() as p:
             frozen=page.evaluate('TheDon.snapshot().utility')
             page.wait_for_timeout(350);assert page.evaluate('TheDon.snapshot().utility')==frozen
             press('#pause')
+            page.evaluate("__petalFixture('recharge')")
+            page.wait_for_function("document.querySelector('#utility-action').getAttribute('aria-disabled')==='false'")
+            if control=='gamepad':page.evaluate("testPad.buttons[2]={pressed:true,value:1}")
+            elif control=='touch':press('#utility-action')
+            else:page.keyboard.press('v')
+            page.wait_for_function("TheDon.snapshot().utility.charges===0")
+            if control=='gamepad':page.evaluate("testPad.buttons[2]={pressed:false,value:0}")
+            assert '0/2 · Depleted · ' in status.inner_text() and 'active' in status.inner_text()
+            assert 'recharge' not in status.inner_text()
+            assert action.get_attribute('aria-disabled')=='true'
         assert not errors,errors
         print(json.dumps({'control':control,'role':role,'chapter':chapter,'preview_triangles':[high,low],'gated':control=='gated','errors':errors}),flush=True)
         browser.close()
