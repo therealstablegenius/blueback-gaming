@@ -1,23 +1,33 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10191c"><title>THE DON — Vehicle Operations</title><link rel="stylesheet" href="./mobility.css"></head>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#10191c"><title>THE DON — Vehicle Operations</title><link rel="stylesheet" href="./mobility.css"><link rel="stylesheet" href="./don-hud-extensions.css"></head>
 <body>
 <header><a id="campaign-return" href="./index.html">‹ Campaign</a><strong>THE DON <span> / VEHICLE OPERATIONS</span></strong><button id="pause" hidden>Pause</button></header>
 <main>
 <section id="scene" aria-label="Vehicle simulation world"></section>
 <section id="hangar" class="overlay"><div class="hangar-panel">
-<div class="eyebrow">BLUEBACK GAMING</div><h1>Vehicle operations</h1><p class="intro">Fly, dive or drive alongside the fictional Don. Select a craft and explore an original checkpoint course.</p>
-<div class="configure"><label for="role">Role<select id="role"><option value="ally">Fly with The Don</option><option value="don">Play as The Don</option></select></label><label for="episode">Cave sector<select id="episode"></select></label></div>
+<div class="eyebrow">BLUEBACK GAMING</div><h1>THE DON — Vehicle Operations</h1><p class="intro">Command the skies, depths, and terrain in a high-stakes, fictional arcade simulation. Fly wingman alongside The Don or take the controls yourself across treacherous checkpoint sectors.</p>
+<div class="configure"><label for="role">Role<select id="role" aria-describedby="role-description"><option value="ally">Fly with The Don</option><option value="don">Play as The Don</option></select><span id="role-description" class="role-description">Hold formation, follow the lead craft, and survive the course.</span></label><label for="episode">Cave sector<select id="episode"></select></label></div>
 <label class="quality-label" for="quality">Render detail<select id="quality"><option value="auto">Auto (device-aware)</option><option value="detailed">Detailed</option><option value="reduced">Reduced (lower geometry)</option></select></label>
-<div id="categories" class="categories" role="group" aria-label="Vehicle categories"></div>
+<label class="radio-option"><input id="radio-sound" type="checkbox" checked> Radio squelch sound</label><div id="categories" class="categories" role="group" aria-label="Vehicle categories"></div>
 <div id="fleet" class="fleet" aria-label="Vehicle selection"></div>
 <div class="selected"><div><span id="selected-type" class="eyebrow"></span><h2 id="selected-name"></h2><div id="selected-info"></div></div><button id="start" class="primary">Start operation</button></div>
 <p class="controller-guide"><span id="controller-status" role="status">No standard controller detected</span><span> · D-pad navigates; left/right changes selection fields; A / × selects.</span></p><p id="error" role="alert" hidden></p></div></section>
 <section id="hud" hidden>
 <div class="top-hud"><div class="panel"><div class="eyebrow" id="type"></div><strong id="vehicle"></strong><span id="partner"></span></div><div class="panel route"><div class="eyebrow" id="sector"></div><strong id="route"></strong><span id="guide"></span></div></div>
+<div id="cockpit-comms" class="comms-banner" aria-live="polite" hidden><div class="comms-meta"><span class="comms-dot" aria-hidden="true"></span><span id="comms-sender">COMMAND COMMS</span><span id="comms-voice-tag" class="comms-voice-tag">VOICE ON</span></div><p id="comms-text" class="comms-msg"></p></div>
 <div id="view-label">COCKPIT</div>
 <div class="console"><div class="meter"><small>PACE</small><b id="speed">0</b><span>game units</span></div><div class="meter"><small id="height-label">ELEVATION</small><b id="height">0</b><span>game units</span></div><div class="meter"><small>POWER</small><b id="power">55%</b><progress id="power-bar" max="100" value="55"></progress></div><div class="meter"><small>SYSTEM RESERVE</small><b id="reserve">100%</b><progress id="reserve-bar" max="100" value="100"></progress></div></div>
-<div class="commands"><button id="camera">Chase view</button><button id="aux">Signal beacon</button><button id="lights">Lights on</button><button id="rescue" hidden>Rescue beacon</button><button id="reset">Hangar</button></div>
+<div class="commands"><button id="camera">Chase view</button><button id="aux">Signal beacon</button><button id="lights">Lights on</button><button id="rescue" hidden>Rescue beacon</button><button id="btn-toggle-voice" type="button" class="cockpit-btn active" aria-pressed="true">Voice comms on</button><button id="reset">Hangar</button></div>
 <div class="touch-controls"><div class="pad"><button data-motion="up" aria-label="Climb or ascend">▲</button><button data-motion="left" aria-label="Steer left">◀</button><button data-motion="down" aria-label="Descend">▼</button><button data-motion="right" aria-label="Steer right">▶</button></div><div class="power-pad"><button data-motion="more" aria-label="Increase power">+</button><button data-motion="less" aria-label="Decrease power">−</button></div></div>
 <div class="help">WASD / arrows · + / − power · C change view · Space auxiliary · Esc pause</div><div id="pad-help" class="pad-help" hidden>Stick steer / elevation · LB/RB power · A/× auxiliary · Y/△ camera · X/□ lights · Menu pause · B/○ rescue (sub) or hangar (paused)</div>
 </section>
-<section id="result" class="overlay" hidden><div class="hangar-panel result"><div class="eyebrow">OPERATION COMPLETE</div><h2 id="result-title"></h2><p id="result-score"></p><button id="again" class="primary">Return to hangar</button></div></section>
-</main><footer>Fictional arcade simulation · Not actual vehicle training or military history</footer><script type="module" src="./mobility.js"></script></body></html>
+<section id="result" class="overlay" hidden><div class="hangar-panel result"><div class="eyebrow">OPERATION COMPLETE</div><h2 id="result-title"></h2><p id="result-score"></p><p id="result-comms" aria-live="polite" hidden></p><div id="op-complete-card" class="rank-card" hidden>
+<div class="rank-header"><div><span class="rank-tag">BLUEBACK GAMING // AFTER-ACTION REPORT</span><span id="rc-pb-badge" class="pb-badge" hidden>NEW RECORD</span></div><span id="rc-grade" class="rank-badge"></span></div>
+<h2 id="rc-title" class="rank-headline"></h2><div class="rank-grid">
+<div class="rank-stat"><span class="stat-label">ROLE &amp; CRAFT</span><span id="rc-role" class="stat-val"></span></div>
+<div class="rank-stat"><span class="stat-label">SECTOR</span><span id="rc-sector" class="stat-val"></span></div>
+<div class="rank-stat"><span class="stat-label">TIME</span><span id="rc-time" class="stat-val"></span></div>
+<div class="rank-stat"><span class="stat-label">RESERVE LEFT</span><span id="rc-reserve" class="stat-val"></span></div>
+<div class="rank-stat"><span class="stat-label">CHECKPOINTS</span><span id="rc-gates" class="stat-val"></span></div></div>
+<div class="rank-actions"><button id="btn-share-x" type="button" class="btn-tactical primary">Post to X</button><button id="btn-copy-score" type="button" class="btn-tactical">Copy Score</button><button id="btn-download-card" type="button" class="btn-tactical">Save Card PNG</button></div>
+<p id="rc-feedback" class="rank-feedback" aria-live="polite"></p><textarea readonly rows="5" id="rc-copy-fallback" class="rank-copy" aria-label="Score text for manual copying" hidden></textarea></div><button id="again" class="primary">Return to hangar</button></div></section>
+</main><footer>Fictional political parody and arcade vehicle simulation created for entertainment purposes only. Not affiliated with, endorsed by, or representative of any real-world person, campaign, government agency, or actual military/vehicle training.</footer><audio id="radio-chirp" preload="auto" src="./radio/chirp.mp3"></audio><script type="module" src="./mobility.js"></script></body></html>
