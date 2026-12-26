@@ -51,8 +51,8 @@ Twenty episodes across eight games. Each one is labelled "Special release" in it
 - The Infinite Queen reserve test that checks a challenge's event names are new now only runs while that challenge is unreleased.
 
 **Commit and tests**
-- Release commit: RELEASE_COMMIT (on origin/main as MAIN_COMMIT).
-- `npm run build:casino` built; `npm test` 398 of 398; `npm run test:release` 209 of 209; `npm run test:saas` 5 of 5; `node --test reserve/test/` 164 of 164.
+- Release commit: d2cf333c, merged with main in 1f5db49f.
+- `npm run build:casino` built; `npm test` 398 of 398 (412 of 412 after merging main); `npm run test:release` 209 of 209; `npm run test:saas` 5 of 5; `node --test reserve/test/` 164 of 164.
 - In the Margin: its rules tests pass, and `in-the-margin/tests/play.mjs` passed all 19 checks (three mountains climbed, phone layout, no errors). Expeditions 1 and 2 played start to finish with `reserve/in-the-margin/play.mjs`.
 - Play scripts: werewolf London, Dubai and Cape Town night 2 open, draw their streets and play their rules; Ales Circle tape 2 plays to its end. The other play scripts only carry poses for each game's newest built episode, so they were run there with this week's episodes installed alongside: Show Me the Dark night 11, Infinite Queen 13, HEAVELL side 4, Black Salt night 3, Badly Broken job 3 and Ales Circle tape 3 all play to the end.
 - Headless Chrome (SwiftShader WebGL) on the built site: started Show Me the Dark night 8, Infinite Queen 10, HEAVELL side chapter 1, Black Salt night 1, Badly Broken job 1, Ales Circle tape 1 and Werewolf Dubai night 2, and looked at the pictures. Only errors were the local server's missing /api routes and outside hosts this test machine can't reach.
