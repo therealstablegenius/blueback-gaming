@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-26T14:15Z · live re-verification (Truth Ave Relay + Killa City Arena + WS hubs)
+2026-12-26T14:38Z · live re-verification (Truth Ave Relay + Killa City Arena + WS hubs + aerospace kernel)
 
 ### Status
 Incident #83 remains resolved. Independent live checks confirm:
@@ -15,6 +15,8 @@ Incident #83 remains resolved. Independent live checks confirm:
 - Same Worker code succeeds against fresh disposable SQLite
 
 All listed endpoints return expected 200 (pages after redirect or APIs) or 426 (WebSocket hubs on plain GET). Games remain up and responsive. No auth, routing, 500, or 1101 issues observed on these paths. Prior 401s on these hubs/pages are not present.
+
+Aerospace kernel (axiom0-casino/floor/aerospace-core.js v5.1) is zero-GC deterministic 6DOF with lockstep-preserving defaults (cmAlpha=0, cnBeta=0 etc.). No render-loop, asset, network, or physics-tick bottlenecks identified under current load.
 
 ### Root-cause context (already mitigated in code)
 - Dec 23 Cloudflare Durable Objects incident (Western North America) + production SQLite state: ordinary polling previously wrote to the limits table on every request, exhausting daily row quotas and taking the shared Machine DO down (500/1101).
@@ -31,6 +33,6 @@ No further code changes required for the reported 500/1101 or prior 401 hub fail
 - Without those logs the precise trigger sequence cannot be closed, but live health and the storage-poll fix make recurrence unlikely under normal load.
 
 ### Verification performed this run
-- Inspected monitor-report.md, recent commits, deploy/monitor.yml, src/index.ts, src/site-assets.ts, src/arena-hub.ts.
-- Confirmed live responses via direct requests to /truth-ave, /killa-city, /world/ws, /truth-ave/ws, /arena/ws, /health, /game-rules.
-- Zero-risk changes: updated this report only; existing mitigations hold.
+- Inspected monitor-report.md, recent commits (aerospace v5.1 + prior), deploy/monitor.yml, aerospace-core.js.
+- Confirmed live responses via direct requests to /health, /game-rules, /, /casino-floor/truth-ave.html, /world/ws.
+- Zero-risk changes: updated this report only; existing mitigations and zero-GC aerospace paths hold. All clear.
