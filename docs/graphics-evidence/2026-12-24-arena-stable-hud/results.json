@@ -1,0 +1,1542 @@
+{
+  "sourceSHA256": {
+    "before": "154359c09e4f0e22e61ecc9ff132faa8fa85473734058942f165edb835ae9aa0",
+    "after": "7d16dbaae26bc0a1aaa4b42bcd743cbf7979ec458c8238b329fe418bbe158a3b"
+  },
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "method": "local build; SwiftShader; virtual frames; mutation records from synchronous 120 updateHud calls, not real FPS",
+  "desktop": {
+    "before": {
+      "count": {
+        "total": 2040,
+        "text": 1800,
+        "tacticalAdded": 600,
+        "tacticalRemoved": 600
+      },
+      "stable": false,
+      "samples": {
+        "steady": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">100 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 100%;\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">0 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">0</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">0</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">30 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac\">[G] Frag \u00d72</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">1200</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">1200</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "damaged": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">3</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">1 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac empty\">[G] Frag \u00d70</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (3 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 37.5%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">1200</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">1200</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "holding": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">8</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">RELOADING\u2026</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac empty\">[G] Frag \u00d70</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"on\">HOLDING THE FOLD\u2026 12.7 s</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 15.3333%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "finished": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">8</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">RELOADING\u2026</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"done\">EXTRACTED \u2014 PAYOUT BANKED</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 15.3333%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">CO-OP ONLINE \u00b7 1 RUNNER \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "empty": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">0</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">1 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ]
+      },
+      "creditsUnchanged": true,
+      "phaseUnchanged": true,
+      "online": false,
+      "canvas": [
+        1280,
+        720
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "reduced": true,
+      "screenshot": "4be43bf12073656df925d967eef7e89c4f108bba6291b97e252fc7fb91056f2d",
+      "moduleReadyMs": 4800,
+      "firstDrawMs": 4871,
+      "moved": 1.5831388307283305,
+      "errors": [],
+      "failed": []
+    },
+    "after": {
+      "count": {
+        "total": 0,
+        "text": 0,
+        "tacticalAdded": 0,
+        "tacticalRemoved": 0
+      },
+      "stable": true,
+      "samples": {
+        "steady": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">100 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 100%;\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">0 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">0</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">0</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">30 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac\">[G] Frag \u00d72</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">1200</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">1200</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "damaged": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">3</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">1 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac empty\">[G] Frag \u00d70</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (3 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 37.5%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">1200</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">1200</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "holding": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">8</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">RELOADING\u2026</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac empty\">[G] Frag \u00d70</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"on\">HOLDING THE FOLD\u2026 12.7 s</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 15.3333%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "finished": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">8</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">RELOADING\u2026</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"done\">EXTRACTED \u2014 PAYOUT BANKED</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 15.3333%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">CO-OP ONLINE \u00b7 1 RUNNER \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "empty": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">0</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">1 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ]
+      },
+      "creditsUnchanged": true,
+      "phaseUnchanged": true,
+      "online": false,
+      "canvas": [
+        1280,
+        720
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "reduced": true,
+      "screenshot": "4be43bf12073656df925d967eef7e89c4f108bba6291b97e252fc7fb91056f2d",
+      "moduleReadyMs": 2209,
+      "firstDrawMs": 3542,
+      "moved": 1.5831388307283332,
+      "errors": [],
+      "failed": []
+    }
+  },
+  "portrait": {
+    "before": {
+      "count": {
+        "total": 2040,
+        "text": 1800,
+        "tacticalAdded": 600,
+        "tacticalRemoved": 600
+      },
+      "stable": false,
+      "samples": {
+        "steady": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">100 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 100%;\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">0 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">0</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">0</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">30 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac\">[G] Frag \u00d72</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">1200</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">1200</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "damaged": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">3</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">1 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac empty\">[G] Frag \u00d70</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (3 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 37.5%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">1200</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">1200</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "holding": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">8</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">RELOADING\u2026</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac empty\">[G] Frag \u00d70</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"on\">HOLDING THE FOLD\u2026 12.7 s</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 15.3333%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "finished": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">8</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">RELOADING\u2026</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"done\">EXTRACTED \u2014 PAYOUT BANKED</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 15.3333%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">CO-OP ONLINE \u00b7 1 RUNNER \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "empty": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">0</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">1 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ]
+      },
+      "creditsUnchanged": true,
+      "phaseUnchanged": true,
+      "online": false,
+      "canvas": [
+        682,
+        1477
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "reduced": true,
+      "phoneDrawer": "gear and health open/close passed",
+      "screenshot": "328e07088feb2347f4b1d1d93f5afe6fbeca81f10268d67503c85468157a3b1e",
+      "moduleReadyMs": 3525,
+      "firstDrawMs": 5401,
+      "moved": 1.5831388307283305,
+      "errors": [],
+      "failed": []
+    },
+    "after": {
+      "count": {
+        "total": 0,
+        "text": 0,
+        "tacticalAdded": 0,
+        "tacticalRemoved": 0
+      },
+      "stable": true,
+      "samples": {
+        "steady": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">100 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 100%;\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">0 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">0</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">0</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">30 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac\">[G] Frag \u00d72</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">1200</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">1200</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "damaged": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">3</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">1 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac empty\">[G] Frag \u00d70</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (3 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 37.5%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">1200</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">1200</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "holding": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">8</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">RELOADING\u2026</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac empty\">[G] Frag \u00d70</span><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[X] Stim \u00d72</span><span class=\"tac\">[V] Barricade \u00d71</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"on\">HOLDING THE FOLD\u2026 12.7 s</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 15.3333%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "finished": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">8</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">RELOADING\u2026</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"><span class=\"tac\">[Q] Overloader \u00d72</span><span class=\"tac\">[F] Dart \u00d72</span></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"done\">EXTRACTED \u2014 PAYOUT BANKED</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 15.3333%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">CO-OP ONLINE \u00b7 1 RUNNER \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ],
+        "empty": [
+          [
+            "txt-hp",
+            "<span id=\"txt-hp\">28 / 100</span>"
+          ],
+          [
+            "bar-hp",
+            "<i id=\"bar-hp\" style=\"width: 28%;\" class=\"low\"></i>"
+          ],
+          [
+            "txt-armor",
+            "<span id=\"txt-armor\">36 / 100</span>"
+          ],
+          [
+            "bar-armor",
+            "<i id=\"bar-armor\" style=\"width: 36%;\"></i>"
+          ],
+          [
+            "hud-wave",
+            "<b id=\"hud-wave\">2</b>"
+          ],
+          [
+            "hud-kills",
+            "<b id=\"hud-kills\">0</b>"
+          ],
+          [
+            "hud-afk2",
+            "<b id=\"hud-afk2\">250</b>"
+          ],
+          [
+            "wp-name",
+            "<div id=\"wp-name\">VX-9 Pulse Carbine</div>"
+          ],
+          [
+            "wp-ammo",
+            "<div id=\"wp-ammo\">1 / 180</div>"
+          ],
+          [
+            "wp-atts",
+            "<div id=\"wp-atts\"></div>"
+          ],
+          [
+            "tac-belt",
+            "<div id=\"tac-belt\" class=\"mono\"></div>"
+          ],
+          [
+            "kc-extract-title",
+            "<div id=\"kc-extract-title\" class=\"\">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div>"
+          ],
+          [
+            "kc-extract-bar",
+            "<i id=\"kc-extract-bar\" style=\"width: 0%;\"></i>"
+          ],
+          [
+            "kc-boss",
+            "<div id=\"kc-boss\" hidden=\"\">BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER \u2014 <span id=\"kc-boss-hp\">321</span> HP</div>"
+          ],
+          [
+            "kc-boss-hp",
+            "<span id=\"kc-boss-hp\">321</span>"
+          ],
+          [
+            "kc-net",
+            "<div class=\"fine\" id=\"kc-net\">SOLO \u00b7 [IND] Runner</div>"
+          ],
+          [
+            "crosshair",
+            "<div id=\"crosshair\" aria-hidden=\"true\" style=\"--gap: 11px;\"><i class=\"ch-t\"></i><i class=\"ch-b\"></i><i class=\"ch-l\"></i><i class=\"ch-r\"></i><i class=\"ch-dot\"></i></div>"
+          ]
+        ]
+      },
+      "creditsUnchanged": true,
+      "phaseUnchanged": true,
+      "online": false,
+      "canvas": [
+        682,
+        1477
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "reduced": true,
+      "phoneDrawer": "gear and health open/close passed",
+      "screenshot": "328e07088feb2347f4b1d1d93f5afe6fbeca81f10268d67503c85468157a3b1e",
+      "moduleReadyMs": 2078,
+      "firstDrawMs": 4205,
+      "moved": 1.5831388307283305,
+      "errors": [],
+      "failed": []
+    }
+  },
+  "screenshotProof": {
+    "desktop": {
+      "differentPixels": 0,
+      "pixelCount": 921600,
+      "sha256": "4be43bf12073656df925d967eef7e89c4f108bba6291b97e252fc7fb91056f2d"
+    },
+    "portraitClosed": {
+      "differentPixels": 0,
+      "pixelCount": 329160,
+      "sha256": "328e07088feb2347f4b1d1d93f5afe6fbeca81f10268d67503c85468157a3b1e"
+    },
+    "portraitGear": {
+      "differentPixels": 0,
+      "pixelCount": 329160,
+      "sha256": "221d2ee0caf4f8677f206e31ab926a42a917148edd1378d683e4aaf4395f9dad"
+    }
+  },
+  "rawBaselineCommit": "8d00b930d96e8d864369d3aefcc1af2a287704c8",
+  "sourceBlobBaseline": "f9a71cd97b3af2a7470c6aa43387a4e4af377e68",
+  "sourceBlobCandidate": "8cff3c3dc73a1de60be672d6a56f114a6cd85c80"
+}
