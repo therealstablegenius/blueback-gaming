@@ -5,14 +5,16 @@ button,a,summary{font:inherit;touch-action:manipulation}
 button,a{border:1px solid #567073;background:#142124;color:#f0f6f5;border-radius:6px;text-decoration:none;padding:7px 10px;cursor:pointer}
 button:hover,button[aria-pressed=true],a:hover{background:#283c3d;border-color:#b4d7ce}
 :focus-visible{outline:3px solid #f5d789;outline-offset:2px}
-#hud,#tele{position:fixed;top:max(12px,env(safe-area-inset-top));z-index:10;background:rgba(9,15,17,.91);border:1px solid #405653;border-radius:9px;color:#e2e8e6}
-#hud{left:max(12px,env(safe-area-inset-left));padding:10px 12px;max-width:min(320px,calc(100vw - 24px));font-size:12px;line-height:1.4}
+#cave-ui{position:fixed;inset:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(64px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));z-index:10;display:grid;grid-template-columns:minmax(0,320px) minmax(0,180px);grid-template-rows:minmax(0,1fr);justify-content:space-between;align-items:start;gap:8px;pointer-events:none}
+#hud,#tele{position:relative;pointer-events:auto;background:rgba(9,15,17,.91);border:1px solid #405653;border-radius:9px;color:#e2e8e6}
+#hud{padding:10px 12px;max-width:100%;font-size:12px;line-height:1.4}
 #hud h1{font-size:15px;color:#e8eee9;letter-spacing:.01em}
 #place{margin:6px 0;color:#e9d2a1;font-size:12px;font-weight:700}
 .hud-line{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
 #mode{font-size:11px;padding-right:2px;color:#acf2d7;font-weight:700}
 #hud p{color:#c2d1d0;margin-top:7px}
-#tele{right:max(12px,env(safe-area-inset-right));font-size:12px;max-width:180px;padding:6px}
+#tele{justify-self:end;font-size:12px;max-width:100%;max-height:100%;padding:6px;overflow:auto;overscroll-behavior:contain}
+#tele[open] summary{position:sticky;top:0;z-index:1;background:#101a1c}
 #tele summary{padding:5px 7px;cursor:pointer;font-weight:650}
 #stops{display:grid;gap:4px;margin-top:4px}
 #tele button{width:100%;text-align:left;font-size:12px}
@@ -29,11 +31,21 @@ button:hover,button[aria-pressed=true],a:hover{background:#283c3d;border-color:#
 .touch .desktop-help{display:none}
 .touch .touch-help{display:block}
 .touch #tele button,.touch #tele summary,.touch #hud button,.touch #hud a{min-height:44px;display:flex;align-items:center}
-@media(max-width:650px){
- #hud{top:max(8px,env(safe-area-inset-top));left:8px;right:8px;max-width:none;padding:8px 10px}
- #tele{top:calc(max(8px,env(safe-area-inset-top)) + 132px);right:8px;max-width:calc(100vw - 16px);max-height:calc(100dvh - 284px);overflow-y:auto}
- #tele[open]{background:#101a1c}
+/* Work with the real HUD height rather than guessing a 132px offset.
+   Keep the chamber list scrollable independently of the underlying cave. */
+.touch #cave-ui{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 159px)}
+body:not(.touch) .sx8-dock-tr{top:auto;bottom:max(8px,env(safe-area-inset-bottom));flex-direction:column-reverse}
+@media(max-width:650px) and (orientation:portrait){
+ #cave-ui{inset:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(64px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:6px}
+ #hud{padding:8px 10px}
+ .touch #hud h1,.touch #place{padding-right:82px}
+ #tele{max-width:100%}
  #hud p{margin-top:4px}
 }
-
+@media (orientation:landscape){
+ .touch .sx8-dock-tr{left:50%;right:auto;top:auto;bottom:max(8px,env(safe-area-inset-bottom));transform:translateX(-50%);align-items:center;flex-direction:column-reverse}
+}
+@media(min-width:651px) and (orientation:portrait){
+ .touch #tele{margin-top:50px;max-height:calc(100% - 50px)}
+}
 #lock-look{padding:3px 6px;margin-top:4px;font-size:11px}
