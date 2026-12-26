@@ -7,10 +7,12 @@
 <link rel="stylesheet" href="cave-world.css">
 </head>
 <body>
+<div id="cave-ui">
 <div id="hud"><h1>The Cathedral Cave</h1><div id="place" aria-live="polite">ENTRY PASSAGE</div>
 <div class="hud-line"><span id="mode">FLYING</span><button id="walk-toggle" type="button" aria-pressed="false">Walk / fly</button><a href="/underground">Exit cave</a></div>
 <p class="desktop-help">Drag or use arrows to look · W A S D move · Space up · C down · Shift fast · G walk / fly · 1–6 chambers. <button type="button" id="lock-look">Lock mouse</button> (Esc to release).</p><p class="touch-help">Drag to look. Hold controls to move.</p></div>
 <details id="tele" open><summary>Chambers</summary><div id="stops"></div></details>
+</div>
 <button id="click" type="button">Enter the cave</button>
 <div id="touch-controls" aria-label="Cave movement controls">
  <div class="pad"><button data-key="KeyW" aria-label="Forward">↑</button><button data-key="KeyA" aria-label="Move left">←</button><button data-key="KeyS" aria-label="Back">↓</button><button data-key="KeyD" aria-label="Move right">→</button></div>
