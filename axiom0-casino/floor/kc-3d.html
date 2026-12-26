@@ -13,7 +13,7 @@
   <h1>Kansas City in 3D</h1>
   <form id="find" role="search"><input name="q" maxlength="100" autocomplete="off" placeholder="2701 Prospect Ave, or 39th &amp; Main" aria-label="Address or corner"><button>Go</button></form>
   <div id="found" hidden></div>
-  <p id="say" role="status">Loading 18th &amp; Vine…</p>
+  <p id="say" role="status">Loading 18th &amp; Vine…</p><div id="cdl-city-panel" hidden><strong>CDL city practice · 18th &amp; Vine</strong><p id="cdl-city-status" role="status">Loading training handoff…</p><button id="cdl-city-start" disabled>Enter training truck</button><button id="cdl-city-complete" disabled>Finish city exercise</button> <a href="/casino-floor/cdl-school.html">Truck school</a></div>
 </header>
 <aside id="where" aria-live="off">
   <canvas id="radar" width="320" height="320" aria-hidden="true"></canvas>
@@ -21,7 +21,7 @@
   <strong id="street">—</strong>
   <span id="cross"></span>
   <span id="address"></span>
-  <span id="gps"></span>
+  <span id="gps"></span><span id="cdl-city-metrics" hidden></span>
 </aside>
 <section id="card" hidden aria-label="Selected building">
   <button id="card-x" aria-label="Close">×</button>
