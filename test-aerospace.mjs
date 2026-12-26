@@ -93,3 +93,32 @@ test('Sky Run flies on the kernel: RK4 track, real air with altitude, GNC route 
   assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /from '\.\/aerospace-hud\.js'/); assert.match(G, /new AerospaceTelemetryHUD\(/); assert.match(G, /new Paramotor\(ground, \{ msl0: MSL0 \}\)/);
   assert.doesNotMatch(G + C, /from 'three'/); assert.match(read(F + 'paramotor.html'), /N route autopilot/); assert.doesNotMatch(G + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
 });
+test('Kansas City in 3D flies on the kernel: the Apex 300 and the paraglider step a HyperAerospaceCore, real air with height, the HUD, and the page still loads', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path'), { pathToFileURL } = await import('node:url');
+  const dir = mkdtempSync(join(tmpdir(), 'kc-aero-')); for (const f of ['aerospace-core', 'aero-models', 'kc-flight']) writeFileSync(join(dir, f + '.mjs'), read(F + f + '.js').replace(/from '\.\/([\w-]+)\.js'/g, "from './$1.mjs'"));
+  const M = await import(pathToFileURL(join(dir, 'aero-models.mjs')).href), K = await import(pathToFileURL(join(dir, 'kc-flight.mjs')).href);
+  const flat = () => 0, open = () => false;
+  const ship = (y = 100) => { const c = new M.DuctedCraft(0, y, 0, 0).withTrack(new K.KernelTrack({ mass: 1450, msl0: 225 })); c.landed = false; return c; };
+  // every move is the kernel's: its tick count advances and its state is the craft
+  const a = ship(); for (let i = 0; i < 300; i++) a.step(1 / 60, { ahead: 1 }, flat, open);
+  assert.ok(a.track.core.tickCount >= 300n && a.track && !Object.keys(a).includes('track') && !Object.keys(a.track).includes('core'), 'kernel ticks, kept off object walks');
+  const s = a.track.core.state; assert.ok(Math.abs(s[0] - a.x) < 1e-9 && Math.abs(s[1] - (a.y + 225)) < 1e-9 && Math.abs(s[2] - a.z) < 1e-9 && a.z > 50, 'the kernel state is the craft');
+  assert.ok(Math.abs(Math.hypot(s[6], s[7], s[8], s[9]) - 1) < 1e-9 && a.track.hash > 0);
+  // same inputs, same flight, same hash
+  const b = ship(); for (let i = 0; i < 300; i++) b.step(1 / 60, { ahead: 1 }, flat, open); assert.equal(a.track.hash, b.track.hash);
+  // jets still reach 300 mph down low; the fans lift less in thinner air higher up; it still lands
+  const j = ship(50); for (let i = 0; i < 60 * 40; i++) j.step(1 / 60, { ahead: 1, jets: true }, flat, open); assert.ok(Math.abs(j.speed * 2.237 - 300) < 6, `top ${j.speed * 2.237} mph`);
+  assert.ok(Math.abs(j.track.sos - 339.4) < 1 && j.track.mach > 0.38 && j.track.mach < 0.41, `Mach ${j.track.mach}`);
+  const climb = (y) => { const c = ship(y); for (let i = 0; i < 30; i++) c.step(1 / 60, { up: 1 }, flat, open); return c.vy; };
+  assert.ok(climb(4000) < climb(0) * 0.8, `climb ${climb(0)} → ${climb(4000)}`);
+  const l = ship(20); for (let i = 0; i < 60 * 20 && !l.landed; i++) l.step(1 / 60, { up: -1 }, flat, open); assert.ok(l.landed && l.y === 0);
+  // without a track the craft is unchanged (the old straight-line move)
+  const o = new M.DuctedCraft(0, 100, 0, 0); o.landed = false; o.step(1 / 60, { ahead: 1 }, flat, open); assert.ok(Math.abs(o.z - o.vz / 60) < 1e-12 && o.track === undefined);
+  // the paraglider's track: true airspeed over the ground grows with height for the same move
+  const g = (y) => { const t = new K.KernelTrack({ mass: 110 }); t.place(0, y, 0); let z = 0; for (let i = 0; i < 60; i++) { const tas = 1 / Math.sqrt(t.air(y).sigma) / (1 / 60); z = t.move(1 / 60, 0, y, z, 0, 0, (11 / 60) * tas, Math.PI, 0, 0)[2]; } return z; };
+  assert.ok(g(3000) > g(0) * 1.12 && Math.abs(g(0) - 11 / Math.sqrt(new K.KernelTrack().air(0).sigma)) < 0.15, `${g(0)} → ${g(3000)}`);
+  // the page: kernel imports by relative path, the HUD, the module shipped, no bare three import, no claims
+  const G = read(F + 'kc-3d.js'), T = read(F + 'kc-tour.js'), C = read(F + 'kc-flight.js');
+  assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /from '\.\/kc-flight\.js'/); assert.match(G, /\.withTrack\(new KernelTrack\(/); assert.match(G, /new AerospaceTelemetryHUD\(/); assert.match(T, /this\.airTrack \|\|= new KernelTrack\(/);
+  assert.ok(read('deploy/build-casino.mjs').includes("'kc-flight.js'")); assert.doesNotMatch(G + T + C, /from 'three'/); assert.doesNotMatch(G + T + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
+});
