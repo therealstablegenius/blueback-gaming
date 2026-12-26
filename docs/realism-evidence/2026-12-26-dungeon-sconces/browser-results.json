@@ -1,0 +1,230 @@
+[
+  {
+    "calls": 17,
+    "triangles": 2168,
+    "textures": 12,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "buffer": [
+      960,
+      479
+    ],
+    "camera": [
+      5.78,
+      3.05,
+      4.7
+    ],
+    "lampPositions": [
+      [
+        -8,
+        3.1,
+        -13.4
+      ],
+      [
+        8,
+        3.1,
+        -13.4
+      ],
+      [
+        -8,
+        3.1,
+        -5.4
+      ],
+      [
+        8,
+        3.1,
+        -5.4
+      ],
+      [
+        -8,
+        3.1,
+        2.6
+      ],
+      [
+        8,
+        3.1,
+        2.6
+      ]
+    ],
+    "profile": "desktop-high",
+    "version": "before",
+    "movement": [
+      5.25,
+      0,
+      -8.5
+    ],
+    "quest_claimed": true,
+    "exit_fixture": true,
+    "page_errors": []
+  },
+  {
+    "calls": 18,
+    "triangles": 3848,
+    "textures": 12,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "buffer": [
+      960,
+      479
+    ],
+    "camera": [
+      5.78,
+      3.05,
+      4.7
+    ],
+    "lampPositions": [
+      [
+        -8,
+        3.1,
+        -13.4
+      ],
+      [
+        8,
+        3.1,
+        -13.4
+      ],
+      [
+        -8,
+        3.1,
+        -5.4
+      ],
+      [
+        8,
+        3.1,
+        -5.4
+      ],
+      [
+        -8,
+        3.1,
+        2.6
+      ],
+      [
+        8,
+        3.1,
+        2.6
+      ]
+    ],
+    "profile": "desktop-high",
+    "version": "after",
+    "movement": [
+      5.25,
+      0,
+      -8.5
+    ],
+    "quest_claimed": true,
+    "exit_fixture": true,
+    "page_errors": []
+  },
+  {
+    "calls": 7,
+    "triangles": 1480,
+    "textures": 5,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "buffer": [
+      390,
+      592
+    ],
+    "camera": [
+      5.78,
+      3.05,
+      4.7
+    ],
+    "lampPositions": [
+      [
+        -8,
+        3.1,
+        -13.4
+      ],
+      [
+        8,
+        3.1,
+        -13.4
+      ],
+      [
+        -8,
+        3.1,
+        -5.4
+      ],
+      [
+        8,
+        3.1,
+        -5.4
+      ],
+      [
+        -8,
+        3.1,
+        2.6
+      ],
+      [
+        8,
+        3.1,
+        2.6
+      ]
+    ],
+    "profile": "touch-low",
+    "version": "before",
+    "movement": [
+      5.25,
+      0,
+      -8.5
+    ],
+    "quest_claimed": true,
+    "exit_fixture": true,
+    "page_errors": []
+  },
+  {
+    "calls": 8,
+    "triangles": 2488,
+    "textures": 5,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "buffer": [
+      390,
+      592
+    ],
+    "camera": [
+      5.78,
+      3.05,
+      4.7
+    ],
+    "lampPositions": [
+      [
+        -8,
+        3.1,
+        -13.4
+      ],
+      [
+        8,
+        3.1,
+        -13.4
+      ],
+      [
+        -8,
+        3.1,
+        -5.4
+      ],
+      [
+        8,
+        3.1,
+        -5.4
+      ],
+      [
+        -8,
+        3.1,
+        2.6
+      ],
+      [
+        8,
+        3.1,
+        2.6
+      ]
+    ],
+    "profile": "touch-low",
+    "version": "after",
+    "movement": [
+      5.25,
+      0,
+      -8.5
+    ],
+    "quest_claimed": true,
+    "exit_fixture": true,
+    "page_errors": []
+  }
+]

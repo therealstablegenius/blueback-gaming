@@ -1,0 +1,21 @@
+{
+  "asset": "Dungeon Chamber wall torch support",
+  "source": "Original procedural geometry authored for Howard Rice's existing fictional chamber; no external geometry, photographs, logos, or music acquired",
+  "repository": "therealstablegenius/blueback-gaming",
+  "sourceModule": "axiom0-casino/floor/dungeon-chamber.js",
+  "units": "meters, Y up",
+  "intendedTitle": "Dungeon Chamber only, original fictional stylized stone interior",
+  "reference": {
+    "museum": "The Metropolitan Museum of Art",
+    "object": "Torch Holder, 55.61.59; 15th–16th century",
+    "url": "https://www.metmuseum.org/art/collection/search/471625",
+    "status": "Public-domain reference displayed by museum. Historical iron support concept only; no image or geometry copied. Original game standoff is preserved rather than historical replication."
+  },
+  "dimensionsMeters": {"plate":[0.08,0.24,0.20],"arm":[0.454,0.064,0.064],"collarMajorRadius":0.047,"collarTubeRadius":0.014,"stemOffset":0.18},
+  "quality": {
+    "high":{"torusMajorSegments":16,"torusRadialSegments":8,"allSixTriangles":1680,"addedAttributeBytes":161280,"material":"existing procedural MeshStandard iron; metalness 0.67, existing roughness map and bump 0.012; 512 textures reused"},
+    "default_low":{"torusMajorSegments":12,"torusRadialSegments":6,"allSixTriangles":1008,"addedAttributeBytes":96768,"material":"existing Lambert iron color texture; 512 default / 256 low reused"}
+  },
+  "collision": "Presentation only, remains beyond +/-7.8 m existing movement limit; no collider added",
+  "batch": "One existing-material merged static mesh; no new texture or downloaded asset, no shared-engine change; no cross-title reuse claim"
+}

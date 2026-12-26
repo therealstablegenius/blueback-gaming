@@ -78,6 +78,21 @@ for(const x of [-3.15,3.15])box(.32,4.05,.33,trimMat,x,2.01,-19.46);
 box(6.65,.30,.45,trimMat,0,4.15,-19.45);
 // Continuous path beyond gate prevents a blank void on the existing exit.
 box(6,.35,3.4,floorMat,0,-.175,-21.7);for(const x of [-3.4,3.4])box(.72,4.4,3.6,stoneMat,x,2.2,-21.8);
+// Six original wall sconces. Grounded visual support only: the existing flame,
+// point light, stem, collision bounds and interactions do not change.
+const torchRows=[-14,-6,2],torchSides=[-8,8],torchAngle=x=>x<0?-.35:.35;
+const collarGeo=new THREE.TorusGeometry(.047,.014,high?8:6,high?16:12);
+for(const z of torchRows)for(const x of torchSides){
+ const side=Math.sign(x),angle=torchAngle(x),cz=z+.6;
+ // Collar follows the existing tapered stem's axis, 180 mm below its pivot.
+ const cx=x+Math.sin(angle)*.18, cy=3.1-Math.cos(angle)*.18;
+ // The wall face is at ±8.60 m. Bury plate back 20 mm and arm end 20 mm.
+ box(.08,.24,.20,ironMat,side*8.58,cy,cz);
+ const wallEnd=8.56,collarEnd=Math.abs(cx)+.044;
+ box(wallEnd-collarEnd,.064,.064,ironMat,side*(wallEnd+collarEnd)/2,cy,cz);
+ batch(collarGeo,ironMat,cx,cy,cz,1,1,1,Math.PI/2,angle,0);
+}
+collarGeo.dispose();
 for(const [m,b] of staticBatches){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(b.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(b.n,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(b.uv,2));g.computeBoundingSphere();scene.add(new THREE.Mesh(g,m));}
 staticBatches.clear();
 const portcullis = new THREE.Group(); portcullis.position.set(0, 0, -20);
@@ -87,9 +102,9 @@ scene.add(portcullis);
 
 
 const torches = [], flameMat = new THREE.MeshBasicMaterial({ color: 0xffa333, toneMapped:false });
-[-14, -6, 2].forEach((z) => [-8, 8].forEach((x) => {
+torchRows.forEach((z) => torchSides.forEach((x) => {
   const s = new THREE.Group(); s.position.set(x, 3.1, z + 0.6);
-  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.65, 6), darkWoodMat); st.rotation.z = x < 0 ? -0.35 : 0.35; s.add(st);
+  const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.65, 6), darkWoodMat); st.rotation.z = torchAngle(x); s.add(st);
   const fl = new THREE.Mesh(new THREE.SphereGeometry(0.15,8,7), flameMat); fl.scale.y=1.65; const core=new THREE.Mesh(new THREE.SphereGeometry(.082,8,6),new THREE.MeshBasicMaterial({color:0xfff4c0,toneMapped:false}));core.position.set(0,-.055,.08); fl.add(core); fl.position.set(x < 0 ? 0.14 : -0.14, 0.38, 0); s.add(fl);
   const li = new THREE.PointLight(0xffb36f, high?65:27, 17, 2); li.position.set(x < 0 ? 0.45 : -0.45, 0.45, 0); s.add(li);
   scene.add(s); torches.push({ flame: fl, light: li, phase: Math.random() * 10 });
