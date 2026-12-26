@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "validated_historical_rows": 4235,
+  "canonical_identities": 4234,
+  "known_alias_rows": 1,
+  "county_source_associations": 6342,
+  "line_parts": 6352,
+  "source_association_length_km": 2079.787171,
+  "max_conservative_primary_offset_m": 0.007721,
+  "jurisdiction_containment_checked": true,
+  "original_grid_checked": true,
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

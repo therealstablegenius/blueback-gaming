@@ -1,3 +1,33 @@
+# Coverage v20 — Arizona, Nevada, New Mexico and South Dakota
+
+[Coverage ledger v20](coverage-v20.json) supersedes v19; 130 of 131 county archives independently validated (Douglas County NV 32005 returned rejected HTML on repeated requests; Oklahoma 40067 previously held). 974,951 eligible distinct source LINEARIDs, 967,380 additional against all prior references, 976,606 county associations, 1,225,455 line parts, 1,005,546.894818 km summed source-association length. 9,411,236 deduplicated eligible county LINEARIDs across 2,141 distinct county archives, 37 states plus DC, 35 states plus DC complete at archive level, 24 duplicate archive associations retained without double credit. [Manifest](az-nv-nm-sd-county-roads-v1-manifest.json) · [validation](az-nv-nm-sd-county-roads-v1-validation.json) · [cross-pack validation](coverage-v20-validation.json). No playable, runtime or gameplay credit. Outer London alias-review reference and 25 Missouri I-70 centerline start references recorded separately; none activated in Genine.
+
+---
+
+# Coverage v19 — Florida and South Carolina county roads, London tiles and I-70 rail reference
+
+[Coverage ledger v19](coverage-v19.json) supersedes v18 without dropping evidence. All 113 county ZIPs (67 FL, 46 SC) validated, with 923,410 eligible source LINEARIDs (FL 656,724; SC 266,686), 908,114 new versus prior reference sources, 924,393 county associations, 975,239 line parts and 603,847.9945 km summed source lengths. County-local endpoint diagnostics 1,388,391 nodes and 522,810 components are not an access-verified or merged navigation graph. Thirteen packs cover 2,011 distinct county ZIPs and 2,035 pack associations (24 identical Maryland revalidations), 33 states plus DC (32 states plus DC complete at archive level), 8,436,672 deduplicated eligible county LINEARIDs. Oklahoma 40067 remains held.
+
+[FL/SC manifest](fl-sc-county-roads-v1-manifest.json) · [validation](fl-sc-county-roads-v1-validation.json) · [Missouri corridor public rail manifest](mo-i70-rail-v1-manifest.json) · [London outer reference tiles](../sources/london-v66-tiles-manifest.json). All new assets are reference-only, not playable or gameplay verified.
+
+---
+
+# Coverage v18 — Atlantic county road reference and Missouri I-70 linear water
+
+[Coverage ledger v18](coverage-v18.json) supersedes [v17](coverage-v17.json), preserving v16 and prior records. All 54 county archives in Delaware, District of Columbia, Maine, Maryland and New Hampshire independently validated. 442,661 eligible source LINEARIDs, 220,036 not in prior reference sources, 442,875 county associations, 455,544 line parts and 265,751.751045 km summed association length. County-local endpoint diagnostics: 662,687 nodes / 247,299 components; not a merged or grade-aware navigation graph. Twelve county packs now cover 1,898 distinct county archives, 31 states plus DC (30 states plus DC complete); 1,922 archive-pack associations including 24 checksum-identical Maryland revalidations, and 7,513,312 deduplicated eligible county LINEARIDs. Oklahoma 40067 remains held. [Manifest](atlantic-five-jurisdiction-roads-v1-manifest.json) · [validation](atlantic-five-jurisdiction-roads-v1-validation.json).
+
+Complementary I-70 hydrography: 12 official TIGER/Line 2026 linear water archives, 1,007 source IDs and 1,046 line parts. 175 planar crossings with the pinned game spine are review candidates only; not verified bridges, access, routes or terrain. [Manifest](mo-i70-linearwater-v1-manifest.json) · [validation](mo-i70-linearwater-v1-validation.json).
+
+v17 preserved: 125 county archives in CT, MA, NJ, NY, RI, VT; 899,396 eligible source IDs, 875,287 additions versus all prior references. [Manifest](northeast-six-state-roads-v1-manifest.json) · [validation](northeast-six-state-roads-v1-validation.json). London's outer topology evidence and the shared civic statistical/urban area packages are recorded as reference-only. All new sections contribute zero playable identities, runtime-mapped geometry or gameplay-verified coverage.
+
+---
+
+# Coverage v16 — Michigan and North Dakota county road references
+
+[Coverage ledger v16](coverage-v16.json) supersedes v15. All 83 Michigan and 53 North Dakota archives independently validated (136 total). 505,292 eligible source LINEARIDs; 498,258 additional versus all older reference packs, 509,037 county associations, 644,678 source line parts and 560,607.570036 km summed association length. County-local endpoint diagnostics: 807,290 nodes / 257,354 components; not a routable graph. Ten packs now cover 1,743 county archives, 22 states (21 complete), with 6,384,837 deduplicated eligible county LINEARIDs. Jefferson County, Oklahoma (FIPS 40067) remains held; no new named playable identity. [Manifest](mi-nd-county-roads-v1-manifest.json) · [validation](mi-nd-county-roads-v1-validation.json). KC v63 replay adds no national road integration or new playable identities; its existing identity geometry crosswalk is separate.
+
+---
+
 # Coverage v14 — Alabama and Mississippi county road references
 
 [Coverage ledger v14](coverage-v14.json) supersedes v13, preserving earlier evidence. All 67 Alabama and 82 Mississippi county TIGER/Line 2026 All Roads archives acquired and independently validated. 611,466 observed distinct source LINEARIDs, 553,775 eligible geometry IDs (AL 312,384; MS 241,425; 34 shared), 542,356 new vs all prior reference IDs, 555,054 county associations, 611,353 line parts, 460,115.524895 km summed source association length. 859,047 exact endpoint nodes and 314,018 components summed by county, not a merged navigation graph. Eight county packs now cover 1,448 archives across 18 states (17 complete at source archive level), 5,337,659 deduplicated eligible county LINEARIDs. Oklahoma Jefferson County 40067 remains held. No new playable identities, runtime or gameplay verification. [Manifest](al-ms-county-roads-v1-manifest.json) · [validation](al-ms-county-roads-v1-validation.json).
