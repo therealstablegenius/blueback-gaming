@@ -16,7 +16,7 @@ for(const [w,h,dpr] of [[568,320,1],[844,390,2]])for(const version of ['before',
  const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:dpr,isMobile:true,hasTouch:true,reducedMotion:'reduce',serviceWorkers:'block'});
  const p=await ctx.newPage();p.setDefaultTimeout(20000);const errors=[];
  try{
- p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin)return r.abort();if(version==='before'&&(u.pathname==='/cabinet'||u.pathname==='/cabinet.html'))return r.fulfill({path:resolve(out,'baseline-built.html'),contentType:'text/html'});if(version==='before'&&u.pathname==='/stage.css')return r.fulfill({path:resolve(out,'baseline-stage.css'),contentType:'text/css'});return r.continue()});
+ p.on('pageerror',e=>errors.push(e.message));await p.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin!==origin)return r.abort();if(version==='before'&&(u.pathname==='/cabinet'||u.pathname==='/cabinet.html'))return r.fulfill({path:resolve(out,'baseline-built.html'),contentType:'text/html'});if(version==='before'&&u.pathname==='/stage.css')return r.fulfill({path:resolve(out,'baseline-stage.css'),contentType:'text/css'});if(version==='before'&&u.pathname==='/stage.js')return r.fulfill({path:resolve(out,'baseline-stage.js'),contentType:'application/javascript'});return r.continue()});
  await p.goto(origin+'/cabinet?mode=classic');await p.waitForFunction(()=>document.body.classList.contains('rendered')&&!document.querySelector('#spin-button').disabled);
  // Same stage fixture, compare actual active layout render sizes; synchronous
  // stageFrame + GPU finish + one-pixel readback. Not continuous FPS.
