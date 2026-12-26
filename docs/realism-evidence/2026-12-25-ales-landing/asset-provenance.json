@@ -1,0 +1,16 @@
+{
+  "asset": "ALES CIRCLE timber river landing & lantern bracket",
+  "owner_context": "Original Blueback Gaming geometry authored specifically for Howard Rice's fictional world; no third-party asset incorporated",
+  "source_path": "axiom0-casino/floor/ales-models.js#landing",
+  "reference": {
+    "title": "USDA Forest Service, Wetland Trail Design and Construction, 2007 edition, p. 33–34",
+    "url": "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232804/pdf07232804dpi72.pdf#page=39",
+    "use": "Factual visual relationship of transverse decking, longitudinal beams and supporting ledgers only; no reference art, text, diagrams, CAD, or construction specifications copied. Not a real structure or structural certification."
+  },
+  "units": "metres",
+  "deck": {"width": 3, "length": 13, "top_y": 0.42, "plank_count": 65, "plank_thickness": 0.06, "nominal_pitch": 0.2, "joint_gap": 0.008, "stringers": 3, "cross_ledgers": 5, "original_pilings": 10},
+  "lantern": {"existing_globe_position": [1.4,2.6,-5.7], "bracket_radius": 0.025, "bracket_length": 0.3, "existing_point_light_position": [1.4,2.7,-5.6], "existing_intensity": 22, "distance": 26, "decay": 1.5},
+  "material": {"base_color_srgb": "#4a3524", "roughness": 0.85, "metalness": 0, "plank_instance_color_linear_range": [0.85,1.122], "original_bracket_color_srgb": "#14151a", "bracket_roughness": 0.6, "textures": 0, "texture_resolution": null, "normal_displacement_occlusion": "not added"},
+  "quality": {"assets": "static Three r170 indexed box instances + one native 8-sided cylinder bracket", "high_medium_mobile": "same 73-instance deck batch and one added bracket (no new shaders or shared engine dependency); current native renderer and cap remain", "triangles_per_landing_before": 484, "triangles_per_landing_after": 1380, "mesh_objects_before": 13, "mesh_objects_after": 14, "new_attribute_and_instance_bytes": 7404, "maximum_factory_calls_in_source": 3, "max_simultaneously_in_ferry_chapter": 2, "collision": "no new collider; authored ferry/home conditions and coordinates unchanged", "compression": "no external geometry/texture transfer; generated on demand"},
+  "release": "HOLD: CPU verified, browser launch blocked, no full release or hardware validation"
+}

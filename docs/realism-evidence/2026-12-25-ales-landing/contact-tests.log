@@ -1,0 +1,12 @@
+✔ desktop paired actual Three geometry: plank, ledger, pile, light and budget (5.984353ms)
+✔ mobile paired actual Three geometry: plank, ledger, pile, light and budget (5.486252ms)
+✔ only landing visual allocation changed; existing game loop, controls, story & source routes unchanged (31.625071ms)
+✔ export matched native geometry for external CPU camera diagnostic (17.453402ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 378.580752

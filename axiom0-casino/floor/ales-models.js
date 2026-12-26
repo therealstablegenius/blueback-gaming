@@ -171,4 +171,32 @@ export function billboard(lines, wrong) {
 export function garage() { const g = new THREE.Group(), w = std(0x57534c, 0.95), f = std(0x26262a, 0.55); put(g, new THREE.PlaneGeometry(30, 22), f, 0, 0.02, -4, -Math.PI / 2); put(g, box(30, 6, 0.3), w, 0, 3, -15); for (const s of [-1, 1]) put(g, box(0.3, 6, 22), w, s * 15, 3, -4); put(g, box(30.4, 0.3, 22), std(0x2c2b2d, 0.95), 0, 6.1, -4); for (const s of [-1, 1]) put(g, box(10, 6, 0.3), w, s * 10, 3, 7); put(g, box(10, 1.6, 0.3), w, 0, 5.2, 7); for (let i = 0; i < 4; i++) { put(g, box(0.18, 0.06, 2.2), new THREE.MeshBasicMaterial({ color: 0xfff0cf }), -9 + i * 6, 5.9, -5); } for (let i = 0; i < 14; i++) put(g, box(0.5 + (i % 3) * 0.2, 0.3 + (i % 4) * 0.16, 0.45), [M.rust, M.black, M.wood][i % 3], -14.2 + (i % 2) * 0.3, 0.2 + Math.floor(i / 5) * 0.8, -12 + (i % 5) * 1.3); const s = sigil(); s.position.set(0, 3.1, -14.8); g.add(s); const l = new THREE.PointLight(0xffdcae, 60, 34, 1.4); l.position.set(0, 5.2, -5); g.add(l); return g; }
 export function steeple() { const g = new THREE.Group(), w = std(0x8b8d88, 0.9); put(g, box(3.4, 9, 3.4), w, 0, 2.5, 0); put(g, box(3.8, 0.3, 3.8), w, 0, 7.1, 0); put(g, new THREE.ConeGeometry(2.6, 7, 4), std(0x30343a, 0.8), 0, 10.7, 0, 0, Math.PI / 4); for (const a of [0, 1, 2, 3]) { const q = put(g, box(1.2, 2, 0.1), M.black, Math.sin(a * Math.PI / 2) * 1.72, 5.1, Math.cos(a * Math.PI / 2) * 1.72); q.rotation.y = a * Math.PI / 2; } put(g, box(0.1, 1.5, 0.1), M.black, 0, 14.8, 0); put(g, box(0.8, 0.1, 0.1), M.black, 0, 15, 0); g.rotation.z = 0.07; put(g, new THREE.CircleGeometry(15, 40), std(0x10161c, 0.1, { metalness: 0.5 }), 0, 0.07, 0, -Math.PI / 2, 0, 0); return g; }
 export function marker() { const g = new THREE.Group(), k = board(128, 200); k.g.fillStyle = '#c9c4b4'; k.g.fillRect(0, 0, 128, 200); k.g.fillStyle = '#2a2925'; k.g.font = '700 34px Georgia, serif'; k.g.textAlign = 'center'; k.g.fillText('MILE', 64, 60); k.t.needsUpdate = true; put(g, box(0.7, 1.7, 0.22), std(0xc9c4b4, 0.95), 0, 0.8, 0); put(g, new THREE.PlaneGeometry(0.64, 1.0), new THREE.MeshStandardMaterial({ map: k.t, roughness: 0.95 }), 0, 1.05, 0.12); g.rotation.z = 0.24; return g; }
-export function landing() { const g = new THREE.Group(); put(g, box(3, 0.14, 13), M.wood, 0, 0.35, 0); for (let i = 0; i < 5; i++) for (const s of [-1, 1]) rod(g, [s * 1.4, -1.6, -6 + i * 3], [s * 1.4, 1.1, -6 + i * 3], 0.11, M.wood); const l = new THREE.PointLight(0xffc98a, 22, 26, 1.5); l.position.set(1.4, 2.7, -5.6); rod(g, [1.4, 1, -6], [1.4, 2.6, -6], 0.05, M.black); put(g, ball(0.12, 10), lampMat, 1.4, 2.6, -5.7); g.add(l); return g; }
+export function landing() {
+  const g = new THREE.Group();
+  // Original fictional timber landing, in metres. Keep the 3 x 13 m footprint
+  // and .42 m deck top; transverse planks bear on ledgers and stringers.
+  // One static instanced batch in every tier, with no textures or gameplay RNG.
+  const deck = new THREE.InstancedMesh(box(1, 1, 1), M.wood, 65 + 3 + 5);
+  const matrix = new THREE.Matrix4(), color = new THREE.Color();
+  let k = 0;
+  const timber = (x, y, z, w, h, d, tone) => {
+    matrix.makeScale(w, h, d); matrix.setPosition(x, y, z);
+    deck.setMatrixAt(k, matrix); deck.setColorAt(k++, color.setScalar(tone));
+  };
+  for (let i = 0; i < 65; i++) {
+    const start = -6.5 + i * 0.2 + (i ? 0.004 : 0);
+    const end = -6.5 + (i + 1) * 0.2 - (i === 64 ? 0 : 0.004);
+    timber(0, 0.39, (start + end) / 2, 3, 0.06, end - start, 0.85 + ((i * 37) % 17) * 0.017);
+  }
+  // 5 mm of overlap avoids floating-point cracks at the bearing faces.
+  for (const x of [-1.30, 0, 1.30]) timber(x, 0.30, 0, 0.23, 0.13, 13, 0.83);
+  for (let i = 0; i < 5; i++) timber(0, 0.18, -6 + i * 3, 3, 0.12, 0.24, 0.77);
+  deck.instanceMatrix.needsUpdate = true; deck.instanceColor.needsUpdate = true;
+  deck.computeBoundingBox(); deck.computeBoundingSphere(); g.add(deck);
+  // Existing pilings, lamp and illumination stay at the authored positions.
+  for (let i = 0; i < 5; i++) for (const s of [-1, 1]) rod(g, [s * 1.4, -1.6, -6 + i * 3], [s * 1.4, 1.1, -6 + i * 3], 0.11, M.wood);
+  const l = new THREE.PointLight(0xffc98a, 22, 26, 1.5); l.position.set(1.4, 2.7, -5.6);
+  rod(g, [1.4, 1, -6], [1.4, 2.6, -6], 0.05, M.black);
+  rod(g, [1.4, 2.6, -6], [1.4, 2.6, -5.7], 0.025, M.black);
+  put(g, ball(0.12, 10), lampMat, 1.4, 2.6, -5.7); g.add(l); return g;
+}

@@ -1,0 +1,70 @@
+{
+  "desktop": {
+    "before": {
+      "deckSolids": 1,
+      "planks": 0,
+      "plankToStringerContacts": 0,
+      "stringerToLedgerContacts": 0,
+      "ledgerToPileContacts": 0,
+      "lanternPoleGapM": 0.13873461559414846,
+      "triangles": 484,
+      "meshes": 13,
+      "indexBytes": 24792,
+      "instanceBytes": 0
+    },
+    "after": {
+      "deckSolids": 73,
+      "planks": 65,
+      "plankToStringerContacts": 195,
+      "stringerToLedgerContacts": 15,
+      "ledgerToPileContacts": 10,
+      "lanternPoleGapM": 0,
+      "triangles": 1380,
+      "meshes": 14,
+      "indexBytes": 26648,
+      "instanceBytes": 5548
+    },
+    "deck": {
+      "footprintM": [
+        3,
+        12.999999895691872
+      ],
+      "topM": 0.419999985024333,
+      "plankGapM": 0.008000284433364868
+    }
+  },
+  "mobile": {
+    "before": {
+      "deckSolids": 1,
+      "planks": 0,
+      "plankToStringerContacts": 0,
+      "stringerToLedgerContacts": 0,
+      "ledgerToPileContacts": 0,
+      "lanternPoleGapM": 0.13873461559414846,
+      "triangles": 484,
+      "meshes": 13,
+      "indexBytes": 24792,
+      "instanceBytes": 0
+    },
+    "after": {
+      "deckSolids": 73,
+      "planks": 65,
+      "plankToStringerContacts": 195,
+      "stringerToLedgerContacts": 15,
+      "ledgerToPileContacts": 10,
+      "lanternPoleGapM": 0,
+      "triangles": 1380,
+      "meshes": 14,
+      "indexBytes": 26648,
+      "instanceBytes": 5548
+    },
+    "deck": {
+      "footprintM": [
+        3,
+        12.999999895691872
+      ],
+      "topM": 0.419999985024333,
+      "plankGapM": 0.008000284433364868
+    }
+  }
+}

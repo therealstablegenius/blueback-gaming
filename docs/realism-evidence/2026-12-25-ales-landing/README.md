@@ -1,0 +1,49 @@
+# ALES CIRCLE — timber landing and supported lantern
+
+**Status: isolated CPU-verified candidate, HOLD for playable browser and release.** Checked the actual game `/ales-circle` → `/casino-floor/ales-circle.html`, original model and narrative modules, main `481f8c60e9caf95131fd0b176059cc7382b2921b`. Main subsequently advanced to `dbf85deb301f15b98967b19bedc1ba0e3a823234` (seven files: DooBeFlunkin classroom, workflow, story engine/CSS, evidence; no Ales files). Dedicated THE DON unchanged at `3c733e5f91278e55f8f64594b7575380b902d237`. Current branch `realism/ales-circle-contact-20261225-2147` from exact pinned main. Prior Ales graphics commit `f6ebbc5fde4de96e6f1c8f5fa63706bf75f943a3` covers truck, wet road, layout and culling; none of those functions changed. Current Ales route uses its native Three/walk/story kit, not the AXIOM manifest. No unsupported engine migration.
+
+## Matched geometry and metric contact
+
+The destination landing is a story-critical landmark in Act II horse clips and Act III ferry navigation. It previously had a uniform single box for decking and a detached glowing lamp. This original fictional design retains the silhouette, 3×13 m footprint, 0.42 m deck top, exact authored post and light positions, piling visual context, visibility rules and navigation mechanics. A visual arrangement of transverse deck boards, lengthwise beams and cross supports is informed by [USDA Forest Service, Wetland Trail Design and Construction, 2007, pp. 33–34](https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf07232804/pdf07232804dpi72.pdf#page=39). All dimensions are original in-game approximations, not a real location, public infrastructure blueprint, code-compliant design or load-capacity claim. No downloaded images, meshes, reference art or copied geometry.
+
+| CPU metric per landing (native Three r170, both LOW states) | Baseline | Candidate |
+|---|---:|---:|
+| Distinct transverse planks | 0 | 65 |
+| Longitudinal stringers / cross ledgers | 0/0 | 3/5 |
+| Plank-stringer bearing contacts | 0 | 195/195 |
+| Stringer-ledger bearing contacts | 0 | 15/15 |
+| Ledger-piling overlap contacts | 0 | 10/10 |
+| Unbridged visual lantern-to-pole z gap | 138.735 mm | 0 (native bracket endpoints meet pole and globe) |
+| Deck top / footprint | .42 m / 3×13 m | unchanged, float tolerance <1e-5 m |
+| Visible mesh objects (all visible) | 13 | 14 |
+| Total source triangles | 484 | 1,380 |
+| Geometry attribute/index bytes | 24,792 | 26,648 |
+| Instance transform/color bytes | 0 | 5,548 |
+| New textures, external models or runtime dependencies | 0 | 0 |
+
+65 closed planks of nominal 200 mm pitch, 60 mm thick with 8 mm joint lines; 5 mm modeled overlap on bearing faces avoids cracks. Original ten piles remain exactly unchanged. One static instanced timber batch replaces the slab (one mesh batch before and after); one new original short steel bracket is seated in the existing post at one end and in the globe at the other. Existing wood PBR base color, roughness 0.85 and nonmetallic behavior are kept; deterministic slight instance tint variation for readable board differences, not actual physical grain texture. Exact old point light color, intensity, position, falloff and decay are preserved; lighting/shadow pipeline unchanged. No new collider or change in authored world, scenes, mission, controls, audio, camera, saves, accessibility, rendering DPR or unrelated code. Existing story-kit stage disposes instanced meshes and geometry. At most two of these landing groups exist at once in the ferry chapter; same geometry in desktop and low: +896 triangles, +7,404 array bytes and +1 mesh per landing. Actual GPU draw count/frame pacing, water reflections, fog, reduced motion and touch interaction not measured. No new albedo/normal/roughness maps, or hardware performance claim; visual contact and silhouette are the measured improvement. [Inventory and material provenance](asset-provenance.json), [exact measurements](metrics.json).
+
+## Evidence and tests
+
+The isolated fixture executes the exact full old/new model source with native vendored Three 0.170; unused DOM/human/vehicle imports stubbed to throw. It tests actual mesh transforms, AABBs, overlap and actual cylinder endpoints at both quality flags; style, pilings, light and other functions preserved; exact Ales game loop and route/build source equality checked against the pinned parent.
+
+- **4/4** [paired geometry regressions](contact-tests.log). CPU diagnostic export only; no browser involved.
+- **7/7 baseline** ([log](baseline-ales.log)) and **7/7 candidate** ([log](candidate-ales.log)) original Ales rule groups, including 180/180 deterministic convoy completions each, horse clips, ferry look-away, vehicle mechanics, checkpoint compatibility and words. `node --check` changed JS and `git diff --check` clean.
+- Identical geometry-only camera pairs: [before overview](before-overview-geometry.jpg), [after overview](after-overview-geometry.jpg); [before near](before-landing-eye-geometry.jpg), [after near](after-landing-eye-geometry.jpg). Inspected both pairs. These are deterministic CPU depth-buffer previews using actual native Three transform/index data, same fixed cameras/diffuse diagnostic illumination on neutral background. They are **not** player screenshots, game-renderer lighting, water appearance, frame-time or photorealism evidence.
+- Desktop **and** touch Playwright launch failed before creating a page: [launch log](browser-attempt.log), Chromium wrapper cannot find `/usr/lib/chromium/chromium`. **0** playable browser sessions; **0** actual candidate WebGL frames. Full build, root/nested suites, CI, hardware, audio output, dense-scene frame times, and the actual Act II/III render/continuous game path not run. Unchanged controls and narration are source/regression findings only. No live traffic or account actions. Keep release held; rerun real-page horse travel and ferry mode in both viewport/pointer types, check near/distant dock while correctly hidden/revealed, and run established release suite before any promotion.
+
+Reproduce on an equipped source checkout (with pinned baseline accessible):
+```sh
+node --check axiom0-casino/floor/ales-models.js
+node --test test-ales.mjs
+ALES_EXPORT=/tmp/ales-landing-geometry.json ALES_METRICS=/tmp/ales-landing-metrics.json node --test docs/realism-evidence/2026-12-25-ales-landing/landing.test.mjs
+python docs/realism-evidence/2026-12-25-ales-landing/preview.py /tmp/ales-landing-geometry.json /tmp/ales-preview
+```
+
+## Aerospace — pinned review, no runtime import
+
+**Astronomy Engine v2.1.19**, Donald Cross, [exact commit](https://github.com/cosinekitty/astronomy/tree/61dc07020aaa6885d2c7f688a4d82beaf6edb9ef) (official 2023-12-14 tag, annotated tag object `03084ee684bdcc490273fe85f9df4f1c8fb66199`), upstream master observed `865d3da7d8112bbc7911238052c6af4aaf877181`. Exact code obtained in an external review-only checkout, package metadata and actual file header MIT (SPDX MIT), copyright 2019–2023 Don Cross. Commercial redistribution and modifications permitted if copyright and permission notice accompany substantial copies; no warranty/endorsement. Package lists no runtime dependencies and offers CommonJS/ESM/browser bundles, source JS tested was 421,280 bytes; inspected imports/network/eval pattern (no active matches detected, not a security audit). File SHA-256 `729c0ce37cc1a8096034a689039a5f04585ee8184177c638e8c74dec4fa3185a`, license SHA-256 `690dd98cb13ba4db77c6327deea852a816892bb9debbad5943405c66972f8023`, package SHA-256 `d035702763839ae11f41600cf4b8210005672658dcb19cea4a09591078af4931`. 2,000 independent Sun/Moon ephemeris + horizon evaluation samples within broad physical bounds in an approximate KC-region observer case, actual Node v24.24 local timing in [review log](ephemeris-review.log), **not** game FPS, scientific accuracy validation or a full upstream test/security audit. [Reproducible review-only script](ephemeris-review.cjs); pass the pinned external JS path. Candidate for civil spaceflight sky orientation and educational astronomic scenes, not a replacement for Blueback's WGS84/ENU flight dynamics. Before integrating: check current version and advisories, exact ESM/minified artifact with licensing, independent JPL ephemeris fixtures, UTC vs TT/frame/units mapping, pinned dependency inventory, load/worker budget, browser and runtime adapter tests. **Imported Blueback code: 0 bytes.** No library dependency added.
+
+**NASA visual candidate:** NASA's [official 3D resources](https://science.nasa.gov/3d-resources/) and [repository @ 11ebb4e](https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7) exposes low-size [ISS (A) GLB](https://github.com/nasa/NASA-3D-Resources/tree/11ebb4ee043715aefbba6aeec8a61746fad67fa7/3D%20Models/International%20Space%20Station%20%28ISS%29%20%28A%29), 39,708 bytes, Git blob `ff970bb2056230fdf180590dd5ca59544f92d18e` (directory metadata only). Namespace is official; root README says the resources are freely reusable with usage guidelines but lists both NASA and contractor/third-party contributors; root `meta.json` gives NASA Open Source Agreement v1.3. [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) set general educational/simulation use, source acknowledgment, third-party and marks/endorsement limitations. Resolve asset-level authorship/rights and metadata ambiguity, exact GLB contents/marks/materials/scale, checksum, LOD and runtime compatibility before ingestion in the commercial portfolio. No model downloaded, cleared or acquired. No SpaceX-specific model/code permissions established: no proprietary materials downloaded or incorporated. No spending or brand use.
+
+[Portfolio rotation](coverage.md). Next BADLY BROKEN original RV/contact scene, then oldest unreviewed titles. Preserve THE DON's dedicated 29/230 original recorded-cue work; 201 cues still pending verified reconciliation.
