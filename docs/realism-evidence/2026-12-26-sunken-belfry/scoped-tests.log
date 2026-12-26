@@ -1,0 +1,15 @@
+{"tier":"high","baselineTriangles":56,"candidateTriangles":1484,"roofGapBefore":0.4,"roofOverlapAfter":0.019999999403964352,"mouthRayBefore":-108.8,"mouthRayAfter":-108.01}
+{"tier":"compact","baselineTriangles":56,"candidateTriangles":720,"roofGapBefore":0.4,"roofOverlapAfter":0.019999999403964352,"mouthRayBefore":-108.8,"mouthRayAfter":-108.01}
+✔ high original shell has a genuine open mouth, continuous wall and crown (34.24467ms)
+✔ high crown, overhead structure and internal clapper contact (2.410203ms)
+✔ compact original shell has a genuine open mouth, continuous wall and crown (11.028791ms)
+✔ compact crown, overhead structure and internal clapper contact (0.706866ms)
+✔ integration keeps the existing church and cipher in place (0.611652ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 292.984386
