@@ -122,3 +122,421 @@ test('Kansas City in 3D flies on the kernel: the Apex 300 and the paraglider ste
   assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /from '\.\/kc-flight\.js'/); assert.match(G, /\.withTrack\(new KernelTrack\(/); assert.match(G, /new AerospaceTelemetryHUD\(/); assert.match(T, /this\.airTrack \|\|= new KernelTrack\(/);
   assert.ok(read('deploy/build-casino.mjs').includes("'kc-flight.js'")); assert.doesNotMatch(G + T + C, /from 'three'/); assert.doesNotMatch(G + T + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
 });
+
+
+function windScenario(altitude = 2000) {
+  const flight = new A.HyperAerospaceCore();
+  flight.state.set([0, altitude, 0, 125, 3, -35], 0);
+  flight.setWind(5, -1, 4);
+  return flight;
+}
+
+test('altitude wind shear changes airspeed, Mach and dynamic pressure at the same simulated flight state', () => {
+  const shear = [0.006, 0.002, -0.004];
+  const flight = windScenario();
+  flight.setWindShear(...shear);
+  flight.step();
+
+  const [, altitude, , vx, vy, vz] = flight.state;
+  const trueAirspeed = Math.hypot(vx - (5 + shear[0] * altitude),
+    vy - (-1 + shear[1] * altitude), vz - (4 + shear[2] * altitude));
+  const [, , density, soundSpeed] = flight.atmo.sampleAtmosphere(altitude);
+  assert.equal(flight.telemetry[0], altitude);
+  assert.ok(Math.abs(flight.telemetry[1] - trueAirspeed) < 1e-9);
+  assert.ok(Math.abs(flight.telemetry[2] - trueAirspeed / soundSpeed) < 1e-12);
+  assert.ok(Math.abs(flight.telemetry[3] - 0.5 * density * trueAirspeed ** 2) < 1e-8);
+});
+
+test('a simulated altitude headwind slows the craft more than a tailwind', () => {
+  const speedAfterShear = (eastShear) => {
+    const flight = windScenario(3000);
+    flight.setWindShear(eastShear, 0, 0);
+    for (let i = 0; i < 360; i++) flight.step();
+    assert.ok(flight.state[1] > 2900);
+    return flight.state[3];
+  };
+  const headwind = speedAfterShear(-0.008);
+  const constant = speedAfterShear(0);
+  const tailwind = speedAfterShear(0.008);
+  assert.ok(headwind < constant && constant < tailwind, [headwind, constant, tailwind].join(' < '));
+});
+
+test('altitude-shear scenarios repeat with identical state and telemetry', () => {
+  const replay = () => {
+    const flight = windScenario();
+    flight.setWindShear(0.008, 0, -0.002);
+    const checkpoints = [];
+    for (let i = 1; i <= 1200; i++) {
+      flight.step();
+      if (i % 120 === 0) {
+        checkpoints.push({
+          tick: flight.tickCount,
+          state: [...flight.state],
+          fixedState: [...flight.fixedState],
+          telemetry: [...flight.telemetry],
+        });
+      }
+    }
+    return checkpoints;
+  };
+  assert.deepEqual(replay(), replay());
+});
+
+test('nonfinite shear components become zero and sea-level contact excludes shear', () => {
+  const plain = windScenario();
+  const invalid = windScenario();
+  invalid.setWindShear(NaN, Infinity, -Infinity);
+  for (let i = 0; i < 120; i++) {
+    plain.step();
+    invalid.step();
+  }
+  assert.deepEqual(invalid.state, plain.state);
+  assert.deepEqual(invalid.telemetry, plain.telemetry);
+
+  // Negative initial altitude exercises the floor clamp at every RK4 stage.
+  const atFloor = windScenario(-1);
+  const withShear = windScenario(-1);
+  withShear.setWindShear(0.008, 0.002, -0.004);
+  atFloor.step();
+  withShear.step();
+  assert.equal(withShear.state[1], 0);
+  assert.deepEqual(withShear.state, atFloor.state);
+  assert.deepEqual(withShear.telemetry, atFloor.telemetry);
+});
+
+test('tick-locked vertical gust contributes to forecast-free simulated airspeed with mean wind and altitude shear', () => {
+  const flight = windScenario();
+  const amp = 8, omega = Math.PI / 60, shear = [0.006, 0.002, -0.004];
+  flight.setWindShear(...shear);
+  flight.setGust(amp, omega);
+  for (let tick = 0; tick < 121; tick++) {
+    assert.equal(flight.tickCount, BigInt(tick));
+    flight.step();
+    if (tick % 30 !== 0) continue;
+    const [, altitude, , vx, vy, vz] = flight.state;
+    const gust = amp * Math.sin(tick * omega);
+    const speed = Math.hypot(vx - (5 + shear[0] * altitude),
+      vy - (-1 + shear[1] * altitude + gust), vz - (4 + shear[2] * altitude));
+    const [, , density, soundSpeed] = flight.atmo.sampleAtmosphere(altitude);
+    assert.ok(Math.abs(flight.telemetry[1] - speed) < 1e-9, 'airspeed at tick ' + tick);
+    assert.ok(Math.abs(flight.telemetry[2] - speed / soundSpeed) < 1e-12, 'Mach at tick ' + tick);
+    assert.ok(Math.abs(flight.telemetry[3] - 0.5 * density * speed ** 2) < 1e-8, 'dynamic pressure at tick ' + tick);
+  }
+});
+
+test('a vertical gust changes the simulated flight trajectory and repeats at fixed tick checkpoints', () => {
+  const run = (amp) => {
+    const flight = windScenario();
+    flight.setWindShear(0.006, 0.002, -0.004);
+    flight.setGust(amp, Math.PI / 60);
+    const checkpoints = [];
+    for (let i = 1; i <= 1200; i++) {
+      flight.step();
+      if (i % 120 === 0) checkpoints.push([flight.tickCount, [...flight.state], [...flight.fixedState], [...flight.telemetry]]);
+    }
+    return checkpoints;
+  };
+  const gust = run(8);
+  assert.deepEqual(gust, run(8));
+  assert.notDeepEqual(gust, run(0));
+  assert.ok(Math.abs(gust[0][1][4] - run(0)[0][1][4]) > 1e-5, 'vertical motion responds to gust');
+});
+
+test('zero or invalid gust settings are inert and extreme settings are flagged', () => {
+  const reference = windScenario();
+  const variants = [windScenario(), windScenario(), windScenario(), windScenario()];
+  variants[0].setGust(0, 0.1);
+  variants[1].setGust(8, 0);
+  variants[2].setGust(NaN, Infinity);
+  variants[3].setGust(8, -Infinity);
+  for (let i = 0; i < 120; i++) {
+    reference.step();
+    for (const f of variants) {
+      f.step();
+      assert.deepEqual(f.state, reference.state);
+      assert.deepEqual(f.fixedState, reference.fixedState);
+      assert.deepEqual(f.telemetry, reference.telemetry);
+    }
+  }
+  const extreme = windScenario();
+  extreme.setGust(31, 1.01);
+  assert.ok(extreme.validate().includes('gust amplitude extreme'));
+  assert.ok(extreme.validate().includes('gust frequency extreme'));
+});
+
+test('simulated gust stays isolated per aircraft and never defeats the kernel floor clamp', () => {
+  const plain = windScenario(-1), windy = windScenario(-1), control = windScenario(-1);
+  windy.setGust(8, Math.PI / 60);
+  for (let i = 0; i < 240; i++) {
+    plain.step();
+    windy.step();
+    control.step();
+    assert.ok(windy.state[1] >= 0 && windy.state.every(Number.isFinite));
+    assert.deepEqual(plain.state, control.state);
+    assert.deepEqual(plain.telemetry, control.telemetry);
+  }
+});
+
+test('quadrature lateral gust affects simulated airspeed, Mach and pressure at fixed phases', () => {
+  const flight = windScenario();
+  const lateralAmplitude = 6;
+  const verticalAmplitude = 3;
+  const omega = Math.PI / 60;
+  flight.setGust(verticalAmplitude, omega, lateralAmplitude);
+
+  for (let tick = 0; tick <= 120; tick++) {
+    flight.step();
+    if (tick % 30 !== 0) continue;
+    const [, altitude, , vx, vy, vz] = flight.state;
+    const horizontal = lateralAmplitude * Math.cos(tick * omega) / Math.sqrt(2);
+    const vertical = verticalAmplitude * Math.sin(tick * omega);
+    const expectedSpeed = Math.hypot(vx - (5 + horizontal), vy - (-1 + vertical), vz - (4 + horizontal));
+    const [, , density, soundSpeed] = flight.atmo.sampleAtmosphere(altitude);
+    assert.ok(Math.abs(flight.telemetry[1] - expectedSpeed) < 1e-9, 'airspeed at tick ' + tick);
+    assert.ok(Math.abs(flight.telemetry[2] - expectedSpeed / soundSpeed) < 1e-12);
+    assert.ok(Math.abs(flight.telemetry[3] - 0.5 * density * expectedSpeed ** 2) < 1e-8);
+  }
+});
+
+test('lateral gust changes simulated motion and reproduces the same flight at fixed ticks', () => {
+  const replay = (amplitude) => {
+    const flight = windScenario();
+    flight.setGust(3, Math.PI / 60, amplitude);
+    const checkpoints = [];
+    for (let tick = 1; tick <= 1200; tick++) {
+      flight.step();
+      if (tick % 120 === 0) {
+        checkpoints.push({ state: [...flight.state], fixed: [...flight.fixedState], telemetry: [...flight.telemetry] });
+      }
+    }
+    return checkpoints;
+  };
+  const withGust = replay(6);
+  const control = replay(0);
+  assert.deepEqual(withGust, replay(6));
+  assert.deepEqual(control, replay(Infinity), 'nonfinite lateral input is disabled');
+  assert.ok(Math.abs(withGust[0].state[3] - control[0].state[3]) > 1e-5, 'east velocity responds');
+  assert.ok(Math.abs(withGust[0].state[5] - control[0].state[5]) > 1e-5, 'north-plane velocity responds');
+});
+
+test('modeled lift is perpendicular to air-relative velocity with the expected magnitude', () => {
+  const flight = windScenario();
+  const withoutLift = new Float64Array(13);
+  const withLift = new Float64Array(13);
+  const coefficient = 0.4;
+
+  for (const relativeVelocity of [[125, 16, -35], [80, -21, 45], [0, 45, 0]]) {
+    const [east, up, northPlane] = relativeVelocity;
+    flight.state.set([east + 5, up - 1, northPlane + 4], 3);
+    flight.setCl0(0);
+    flight._evalDerivative(flight.state, withoutLift);
+    flight.setCl0(coefficient);
+    flight._evalDerivative(flight.state, withLift);
+    const forceDelta = [3, 4, 5].map(i => (withLift[i] - withoutLift[i]) * flight.mass);
+    const speed = Math.hypot(...relativeVelocity);
+    const flow = relativeVelocity.map(component => component / speed);
+    // Lift is the component normal to the flow. Changing Cl also changes induced drag.
+    const parallelForce = forceDelta.reduce((sum, component, i) => sum + component * flow[i], 0);
+    const lift = forceDelta.map((component, i) => component - parallelForce * flow[i]);
+    const magnitude = Math.hypot(...lift);
+    if (east === 0 && northPlane === 0) {
+      assert.ok(magnitude < 1e-8, 'vertical flow has no preferred up-projected lift axis');
+      continue;
+    }
+    const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
+    assert.ok(lift[1] > 0, 'positive lift coefficient biases upward');
+    assert.ok(Math.abs(magnitude - 0.5 * density * speed ** 2 * flight.refArea * coefficient) < 1e-8);
+  }
+});
+test('induced drag opposes flight and follows the square of the signed lift coefficient', () => {
+  const flight = windScenario();
+  const velocity = [80, 20, -40];
+  flight.state.set([85, 19, -36], 3);
+  const derivative = new Float64Array(13);
+  flight._evalDerivative(flight.state, derivative);
+  const reference = derivative.slice(3, 6);
+  const speed = Math.hypot(...velocity);
+  const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
+  const pressureArea = 0.5 * density * speed ** 2 * flight.refArea;
+  const airfoilFactor = 1 / (Math.PI * flight.aspectRatio * flight.oswaldE);
+
+  function measuredDrag(coefficient) {
+    flight.setCl0(coefficient);
+    flight._evalDerivative(flight.state, derivative);
+    return -velocity.reduce((sum, component, i) =>
+      sum + component * (derivative[i + 3] - reference[i]), 0) * flight.mass / speed;
+  }
+
+  for (const coefficient of [0.25, -0.25, 0.5, -0.5]) {
+    const expected = pressureArea * airfoilFactor * coefficient ** 2;
+    assert.ok(Math.abs(measuredDrag(coefficient) - expected) < 1e-8, 'default polar, Cl=' + coefficient);
+  }
+
+  flight.setInducedDrag(0.1);
+  assert.ok(Math.abs(measuredDrag(0.5) - pressureArea * 0.1 * 0.5 ** 2) < 1e-8);
+  for (const invalid of [-0.1, NaN, Infinity]) {
+    flight.setInducedDrag(invalid);
+    assert.ok(Math.abs(measuredDrag(0.5) - pressureArea * airfoilFactor * 0.5 ** 2) < 1e-8);
+  }
+});
+
+test('flight-path slope changes signed lift and clips the coefficient in the fictional model', () => {
+  const flight = windScenario();
+  const reference = new Float64Array(13);
+  const response = new Float64Array(13);
+  const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
+  for (const vertical of [-30, 0, 30]) {
+    flight.state.set([105, vertical - 1, 4], 3);
+    const speed = Math.hypot(100, vertical);
+    const liftNormal = [-vertical / speed, 100 / speed];
+    for (const slope of [2, 100, Infinity]) {
+      flight.setCla(0);
+      flight._evalDerivative(flight.state, reference);
+      flight.setCla(slope);
+      flight._evalDerivative(flight.state, response);
+      const lift = ((response[3] - reference[3]) * liftNormal[0]
+        + (response[4] - reference[4]) * liftNormal[1]) * flight.mass;
+      const raw = Number.isFinite(slope) ? slope * Math.atan2(vertical, 100) : 0;
+      const expected = 0.5 * density * speed ** 2 * flight.refArea * Math.max(-2.5, Math.min(2.5, raw));
+      assert.ok(Math.abs(lift - expected) < 1e-8, 'vertical=' + vertical + ', slope=' + slope);
+    }
+  }
+});
+
+test('simulated polar replay preserves float state, fixed state and telemetry at every tick', () => {
+  const configured = () => {
+    const flight = windScenario();
+    flight.setCl0(0.3);
+    flight.setCla(1.25);
+    flight.setInducedDrag(0.09);
+    flight.setGust(2, Math.PI / 60, 3);
+    return flight;
+  };
+  const first = configured();
+  const replay = configured();
+  const reference = configured();
+  reference.setInducedDrag(0);
+  for (let tick = 0; tick < 1200; tick++) {
+    first.step();
+    replay.step();
+    reference.step();
+    assert.deepEqual(first.state, replay.state, 'float state at tick ' + tick);
+    assert.deepEqual(first.fixedState, replay.fixedState, 'fixed state at tick ' + tick);
+    assert.deepEqual(first.telemetry, replay.telemetry, 'telemetry at tick ' + tick);
+    assert.ok(first.state.every(Number.isFinite));
+  }
+  assert.notDeepEqual(first.fixedState, reference.fixedState, 'custom polar affects the trajectory');
+});
+
+// These checks exercise the fictional world-axis side-force approximation.
+// A body-relative sideslip model would also need to use aircraft attitude.
+test('v5.0 simulated side force is horizontal, normal to flow and bounded', () => {
+  const flight = windScenario();
+  const baseline = new Float64Array(13);
+  const response = new Float64Array(13);
+  const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
+
+  for (const [east, up, north] of [[80, 20, -40], [-80, 20, -40], [0, 20, -40], [0, 20, 0], [0, 0, 0]]) {
+    flight.state.set([east + 5, up - 1, north + 4], 3);
+    flight.setCyBeta(0);
+    flight._evalDerivative(flight.state, baseline);
+    const horiz = Math.hypot(east, north);
+    for (const slope of [2, -2, 100, Infinity]) {
+      flight.setCyBeta(slope);
+      flight._evalDerivative(flight.state, response);
+      const force = [3, 4, 5].map(i => (response[i] - baseline[i]) * flight.mass);
+      const beta = horiz > 0 ? Math.atan2(east, horiz) : 0;
+      const cy = Number.isFinite(slope) ? Math.max(-1.5, Math.min(1.5, slope * beta)) : 0;
+      const side = 0.5 * density * (east ** 2 + up ** 2 + north ** 2) * flight.refArea * cy;
+      assert.ok(force.every(Number.isFinite));
+      assert.ok(Math.abs(force[1]) < 1e-8, 'no vertical force');
+      assert.ok(Math.abs(force[0] * east + force[2] * north) < 1e-6, 'normal to airflow');
+      assert.ok(Math.abs(force[0] - (horiz ? -north / horiz * side : 0)) < 1e-8);
+      assert.ok(Math.abs(force[2] - (horiz ? east / horiz * side : 0)) < 1e-8);
+    }
+  }
+  flight.setCyBeta(5.1);
+  assert.ok(flight.validate().includes('cyBeta extreme'));
+});
+
+test('v5.0 simulated side force responds to wind and repeats at every tick', () => {
+  const configured = (slope) => {
+    const flight = windScenario();
+    flight.setCyBeta(slope);
+    flight.setWindShear(0.006, 0.002, -0.004);
+    flight.setGust(3, Math.PI / 60, 3);
+    flight.setCl0(0.3);
+    return flight;
+  };
+  const first = configured(2);
+  const replay = configured(2);
+  const disabled = configured(0);
+  const invalid = configured(NaN);
+  for (let tick = 1; tick <= 1200; tick++) {
+    for (const flight of [first, replay, disabled, invalid]) flight.step();
+    for (const key of ['state', 'fixedState', 'telemetry']) {
+      assert.deepEqual(first[key], replay[key], key + ' at ' + tick);
+      assert.deepEqual(disabled[key], invalid[key], key + ' at ' + tick);
+    }
+    assert.ok(first.state.every(Number.isFinite));
+  }
+  assert.notDeepEqual(first.fixedState, disabled.fixedState);
+});
+
+// v5.1 fictional Euler-like moment approximation. This is not a calibrated
+// aircraft stability model: alpha and beta use world-relative flow, not attitude.
+test('v5.1 simulated pitch and yaw moment response is bounded and isolated', () => {
+  const flight = windScenario();
+  assert.equal(flight.cmAlpha, 0);
+  assert.equal(flight.cnBeta, 0);
+  const baseline = new Float64Array(13), changed = new Float64Array(13);
+  const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
+  const clamp = x => Math.max(-1, Math.min(1, x));
+  for (const relative of [[100, 20, -50], [-100, -20, -50], [0, 25, 0], [0, 0, 0]]) {
+    const [east, up, north] = relative;
+    flight.state.set([east + 5, up - 1, north + 4], 3);
+    flight.setCmAlpha(0); flight.setCnBeta(0);
+    flight._evalDerivative(flight.state, baseline);
+    const speed = Math.hypot(...relative), horizontal = Math.hypot(east, north);
+    const alpha = speed > 1e-5 ? Math.atan2(up, horizontal) : 0;
+    const beta = speed > 1e-5 ? Math.atan2(east, Math.max(horizontal, 1e-5)) : 0;
+    const q = 0.5 * density * speed ** 2;
+    for (const [pitch, yaw] of [[-1, 0], [0, 1], [-3, 3], [100, -100], [Infinity, NaN]]) {
+      flight.setCmAlpha(pitch); flight.setCnBeta(yaw);
+      flight._evalDerivative(flight.state, changed);
+      assert.deepEqual(changed.slice(0, 10), baseline.slice(0, 10), 'moment does not directly change linear force or initial quaternion derivative');
+      const expectedPitch = q > 1e-3 ? q * flight.refArea * flight.refChord * clamp((Number.isFinite(pitch) ? pitch : 0) * alpha) * flight.invInertia[0] : 0;
+      const expectedYaw = q > 1e-3 ? q * flight.refArea * flight.refSpan * clamp((Number.isFinite(yaw) ? yaw : 0) * beta) * flight.invInertia[1] : 0;
+      assert.ok(Math.abs(changed[10] - baseline[10] - expectedPitch) < 1e-9, 'pitch response');
+      assert.ok(Math.abs(changed[11] - baseline[11] - expectedYaw) < 1e-9, 'yaw response');
+      assert.equal(changed[12], baseline[12]);
+      assert.ok(changed.every(Number.isFinite));
+    }
+  }
+  flight.setCmAlpha(5.1); flight.setCnBeta(-5.1);
+  assert.ok(flight.validate().includes('cmAlpha extreme'));
+  assert.ok(flight.validate().includes('cnBeta extreme'));
+});
+
+test('v5.1 simulated opt-in moment replay preserves normalized attitude and disabled defaults', () => {
+  const configured = (pitch, yaw) => {
+    const flight = windScenario();
+    flight.setCmAlpha(pitch); flight.setCnBeta(yaw);
+    flight.setWindShear(0.006, 0.002, -0.004);
+    flight.setGust(3, Math.PI / 60, 3);
+    flight.setCl0(0.3);
+    return flight;
+  };
+  const first = configured(-0.12, 0.09), replay = configured(-0.12, 0.09);
+  const disabled = configured(0, 0), invalid = configured(NaN, Infinity);
+  for (let tick = 1; tick <= 1200; tick++) {
+    for (const flight of [first, replay, disabled, invalid]) flight.step();
+    for (const key of ['state', 'fixedState', 'telemetry']) {
+      assert.deepEqual(first[key], replay[key], key + ' at ' + tick);
+      assert.deepEqual(disabled[key], invalid[key], key + ' at ' + tick);
+    }
+    assert.ok(first.state.every(Number.isFinite));
+    assert.ok(Math.abs(Math.hypot(...first.state.slice(6, 10)) - 1) < 1e-9);
+  }
+  assert.notDeepEqual(first.state.slice(6, 13), disabled.state.slice(6, 13));
+});
