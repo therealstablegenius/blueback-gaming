@@ -54,3 +54,8 @@
 @media (orientation: landscape) { #ph:has(#ph-sheet:not([hidden])) + #ph-msgs { left: auto; right: 8px; transform: none; width: min(calc(100vw - 408px), 460px); } #ph:is([data-page="i70"], [data-page="index"], [data-page="estates"]):has(#ph-sheet:not([hidden])) + #ph-msgs { width: min(calc(100vw - 592px), 460px); } }
 @media (orientation: portrait) { #ph:has(#ph-sheet:not([hidden])) + #ph-msgs { left: 8px; top: calc(42dvh + 64px); } }
 @media (prefers-reduced-motion: reduce) { #ph-menu.warn { animation: none; } }
+
+/* The radio is adopted by the existing Music tab; no independent fixed radio is shown on a phone. */
+#ph-sheet:has(.sx8-dock) {width:min(286px,calc(100vw - 16px));max-width:calc(100vw - 16px);}
+#ph-sheet .sx8-dock {padding:0;display:block;max-width:100%;}
+#ph-sheet .sx8-dock .sx8-anchor,#ph-sheet .sx8-dock .sx8-close{display:none;}

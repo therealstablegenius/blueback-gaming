@@ -1,40 +1,25 @@
-.sx8 { position: fixed; z-index: 41; width: 218px; box-sizing: border-box; padding: 8px 9px; color: #f4efe6; background: rgba(12, 10, 16, .92); border: 1px solid rgba(255, 176, 66, .55); border-radius: 10px; font: 13px/1.35 system-ui, sans-serif; text-align: left; letter-spacing: 0; text-transform: none; pointer-events: auto; cursor: default; }
-.sx8-bl { left: 12px; bottom: 12px; } .sx8-tl { left: 12px; top: 12px; } .sx8-tr { right: 12px; top: 12px; } .sx8-br { right: 12px; bottom: 12px; }
-.sx8-mr { right: 12px; top: 232px; }
-.sx8-h { display: flex; gap: 8px; align-items: center; } .sx8-t { flex: 1; min-width: 0; } .sx8-t b { display: block; font-size: 13px; color: #ffb042; } .sx8-now { display: block; overflow: hidden; max-height: 2.7em; }
-.sx8 button { width: auto; margin: 0; min-height: 32px; min-width: 44px; padding: 4px 9px; font: 600 13px system-ui, sans-serif; color: #f4efe6; background: #2b2433; border: 1px solid rgba(255, 255, 255, .25); border-radius: 7px; cursor: pointer; }
-.sx8 .sx8-sw[aria-checked="true"] { color: #1a1206; background: #ffb042; border-color: #ffb042; } .sx8 button:focus-visible, .sx8 input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-.sx8-v, .sx8-c { display: none; } .sx8.tv .sx8-v { display: block; margin-top: 8px; } .sx8-v iframe { display: block; width: 200px; height: 200px; border: 0; border-radius: 6px; background: #000; }
-.sx8.on .sx8-c { display: flex; gap: 8px; align-items: center; margin-top: 8px; } .sx8-c input { flex: 1; min-width: 0; accent-color: #ffb042; }
-@media (max-width: 700px) { .sx8:not(.on) .sx8-now { display: none; } .sx8:not(.on) { width: auto; } }
-@media (pointer: coarse) { .sx8 button { min-height: 44px; } }
-.sx8 .sx8-say { width: 100%; margin-top: 7px; } .sx8 .sx8-say[aria-pressed="false"] { opacity: .75; } @media (max-width: 700px) { .sx8:not(.on) .sx8-say { font-size: 12px; } }
-/* Phones and short windows: tighter padding and one line of text, so the box has room to stay off the game's buttons. The
-   YouTube player stays 200×200 (YouTube's published minimum for an embed), so while a song plays the box is 210px wide. */
-.sx8 { transition: transform .2s ease; } @media (prefers-reduced-motion: reduce) { .sx8 { transition: none; } }
-@media (max-width: 700px), (max-height: 500px) {
-  .sx8 { width: auto; max-width: 210px; padding: 4px 4px 4px 8px; font-size: 12px; }
-  .sx8.on, .sx8.tv { width: 210px; } .sx8.tv { padding: 4px; }
-  .sx8-h { min-width: 0; max-width: 100%; } .sx8-t { flex: 1 1 0; min-width: 0; overflow: hidden; } .sx8-sw { flex: none; }
-  .sx8-t b { font-size: 12px; } .sx8.on .sx8-now { white-space: nowrap; text-overflow: ellipsis; max-height: 1.4em; }
-  .sx8.tv .sx8-t { padding-left: 4px; } .sx8.tv .sx8-v { margin-top: 4px; } .sx8.on .sx8-c { margin-top: 4px; } .sx8 .sx8-say { margin-top: 4px; }
-  /* The narrator switch shares the volume row, so it doesn't add a fourth row to the box. */
-  .sx8.on { display: flex; flex-wrap: wrap; column-gap: 4px; } .sx8.on > :not(.sx8-c):not(.sx8-say) { flex: 0 0 100%; }
-  .sx8.on > .sx8-c { flex: 1 1 0; min-width: 0; } .sx8.on > .sx8-say { width: auto; flex: none; padding: 0 8px; font-size: 12px; }
-}
-/* A phone on its side: the player sits beside its controls instead of between them, so the box is half as tall. */
-@media (max-height: 500px) {
-  .sx8.tv { display: grid; grid-template-columns: 200px 112px; grid-template-rows: auto 1fr auto; column-gap: 6px; width: 326px; max-width: none; }
-  .sx8.tv .sx8-v { grid-column: 1; grid-row: 1 / 4; margin: 0; } .sx8.tv .sx8-say { grid-column: 2; grid-row: 3; } .sx8.tv .sx8-h { grid-column: 2; flex-wrap: wrap; gap: 4px; }
-  .sx8.tv .sx8-c { grid-column: 2; flex-direction: column; align-items: stretch; justify-content: flex-end; margin: 0; } .sx8.tv .sx8-c input { flex: none; width: 100%; }
-  .sx8.tv .sx8-now { white-space: normal; max-height: 4.2em; }
-}
-/* A phone held upright, docked as a band (see place() in sexchun8.js): the 200×200 player on the left, controls beside it. */
-.sx8.band { transform: none !important; transition: none; left: 0; right: 0; width: auto; max-width: none; border-radius: 0; border-width: 0 0 1px; padding: 4px; display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 8px; align-content: start; }
-.sx8.band:not(.tv) { grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; padding-left: 8px; }
-.sx8.band-t { top: 0; bottom: auto; } .sx8.band-b { top: auto; bottom: 0; border-width: 1px 0 0; }
-.sx8.band .sx8-v { grid-column: 1; grid-row: 1 / 5; margin: 0; } .sx8.band > :not(.sx8-v) { grid-column: 2; min-width: 0; }
-.sx8.band .sx8-c { margin-top: 4px; } .sx8.band .sx8-say { width: 100%; margin-top: 4px; padding: 0 8px; } .sx8.band .sx8-now { white-space: normal; max-height: 4.2em; }
+/* Shared music control: the boombox opens only from its Music button, never as a floating player. */
+.sx8-dock{position:fixed;z-index:41;display:flex;flex-direction:column;align-items:flex-end;gap:6px;max-width:calc(100vw - 16px);pointer-events:none;font:13px/1.35 system-ui,sans-serif;}
+.sx8-dock-bl{left:max(8px,env(safe-area-inset-left));bottom:max(8px,env(safe-area-inset-bottom));flex-direction:column-reverse;align-items:flex-start;}
+.sx8-dock-br{right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));flex-direction:column-reverse;}
+.sx8-dock-tl{left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));align-items:flex-start;}
+.sx8-dock-tr,.sx8-dock-mr{right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));}
+.sx8-dock-mr{top:min(232px,25vh);}
+.sx8-anchor,.sx8 button{pointer-events:auto;min-height:44px;margin:0;border:1px solid #ffbf6f88;border-radius:10px;background:rgba(11,15,24,.78);color:#ffdcaa;font:700 13px/1.2 system-ui,sans-serif;padding:8px 12px;cursor:pointer;}
+.sx8-anchor.playing{border-color:#70e2bd;color:#bfffe8;box-shadow:0 0 0 1px #70e2bd55 inset;}
+.sx8[hidden]{display:none!important;}
+.sx8{pointer-events:auto;width:238px;max-width:100%;max-height:min(60dvh,400px);overflow:auto;box-sizing:border-box;padding:10px;color:#f4efe6;background:rgba(12,10,16,.72);backdrop-filter:blur(10px);border:1px solid #ffb04288;border-radius:13px;font:13px/1.35 system-ui,sans-serif;text-align:left;letter-spacing:0;text-transform:none;}
+.sx8-h{display:flex;gap:8px;align-items:center}.sx8-t{flex:1;min-width:0}.sx8-now{display:block;overflow-wrap:anywhere;color:#fff;margin-top:5px;}
+.sx8 .sx8-sw[aria-checked="true"]{color:#1a1206;background:#ffb042;border-color:#ffb042;}
+.sx8 button:focus-visible,.sx8-anchor:focus-visible,.sx8 input:focus-visible{outline:2px solid white;outline-offset:2px;}
+.sx8-v{display:none}.sx8.tv .sx8-v{display:block;margin:8px 0}.sx8-v iframe{display:block;width:200px;height:200px;border:0;border-radius:6px;background:#000;}
+.sx8-c{display:flex;gap:8px;align-items:center;margin:8px 0}.sx8-c input{flex:1;min-width:0;accent-color:#ffb042;}
+.sx8-close{width:100%}
+.sx8-in-drawer{position:static!important;display:block;max-width:100%;pointer-events:auto;}
+.sx8-in-drawer .sx8-anchor,.sx8-in-drawer .sx8-close{display:none;}
+.sx8-in-drawer .sx8{max-height:none;margin:0;background:rgba(12,10,16,.45);border:0;padding:4px;}
+@media (max-height:500px){.sx8{max-height:calc(100dvh - 70px)}}
+@media (prefers-reduced-motion:reduce){.sx8{backdrop-filter:none}}
 /* The title opens a shared roster without adding an extra radio row. */
 .sx8 .sx8-artists-title {display:block;width:100%;min-width:0;min-height:24px;margin:0;padding:0;border:0;background:transparent;color:#ffb042;font:700 13px/1.2 system-ui,sans-serif;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
 .sx8-artists-dialog {color:#f4efe6;background:#17121e;border:1px solid #ffb042;border-radius:12px;width:min(500px,calc(100% - 32px));max-width:calc(100% - 32px);max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:20px;font:16px/1.45 system-ui,sans-serif;text-align:left;margin:auto;}
@@ -51,11 +36,10 @@
 .sx8-artists-dialog button {float:right;min-width:48px;min-height:44px;padding:8px 12px;color:#1a1206;background:#ffb042;border:0;border-radius:8px;font:700 15px system-ui,sans-serif;cursor:pointer;}
 .sx8-artists-dialog a:focus-visible,.sx8-artists-dialog button:focus-visible {outline:2px solid white;outline-offset:3px;}
 @media (max-width:350px) {.sx8-artists-dialog {padding:12px;} .sx8-artists-dialog .sx8-roster {grid-template-columns:1fr;} .sx8-artists-dialog h2 {font-size:19px;}}
-/* A phone on its side has no room to spare: until a song plays, the box is one short row (name, switch, narrator) so it sits in a corner without covering the game's controls. */
-@media (orientation: landscape) and (max-height: 500px) {
-  .sx8:not(.on):not(.band) { display: flex; align-items: center; gap: 4px; width: auto; max-width: 260px; padding: 2px 3px 2px 7px; }
-  .sx8:not(.on):not(.band) .sx8-h { flex: 1 1 auto; gap: 4px; } .sx8:not(.on):not(.band) .sx8-now { display: none; }
-  .sx8:not(.on):not(.band) .sx8-t b, .sx8:not(.on):not(.band) .sx8-artists-title { font-size: 11px; white-space: nowrap; }
-  .sx8:not(.on):not(.band) .sx8-sw { min-height: 28px; min-width: 34px; padding: 0 6px; font-size: 11px; }
-  .sx8:not(.on):not(.band) .sx8-say { width: auto; flex: none; margin: 0; min-height: 28px; padding: 0 6px; font-size: 11px; }
-}
+
+/* Existing location-based jukebox is part of the same drawer, not a separate overlay. */
+#sx8-boombox .bbj-docked{position:relative!important;inset:auto!important;transform:none!important;max-width:100%;margin:8px 0 0;padding:5px;box-sizing:border-box;background:rgba(8,11,18,.46);}
+#sx8-boombox .bbj-docked .bb-jukebox-frame{width:200px;height:200px;max-width:100%;}
+#sx8-boombox .bbj-docked .bbj-label{max-width:calc(100% - 25px);}
+
+.sx8-h::before{content:"";display:block;flex:0 0 30px;height:30px;border-radius:50%;border:1px solid #ffb04266;background:radial-gradient(circle at center,#ffb04255 0 12%,transparent 14% 25%,#ffffff22 27% 29%,transparent 32% 48%,#ffffff1a 50% 52%,transparent 54%),radial-gradient(circle,#ffffff22 1px,transparent 1.5px) 0 0/5px 5px;box-shadow:inset 0 0 5px #0009;}

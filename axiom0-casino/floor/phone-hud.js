@@ -25,7 +25,7 @@ export const SCREENS = Object.freeze({
   index: { host: '#walkStage', live: ['#walkStage'], panels: [['DO', '.ow-actions'], ['GO TO', '.walk-jumps'], ['TALK', '.ow-ask,.ow-emotes'], ['HUNT', '.ow-hunt'], ['MENU', '.ow-leave,.ow-tools,.ow-online']], msgs: '#walkHint,#owReading', alerts: '' },
 });
 // On every game page that has them.
-const SHARED = [['EZ', '#ez-nav'], ['MUSIC', '#car-radio,.bb-jukebox'], ['WEATHER', '.bb-kcsky'], ['COMMS', null, '#bb-chat-btn']];
+const SHARED = [['EZ', '#ez-nav'], ['MUSIC', '#car-radio,.bb-jukebox,.sx8-dock'], ['WEATHER', '.bb-kcsky'], ['COMMS', null, '#bb-chat-btn']];
 // The controller on each page: messages keep above these.
 const CONTROLS = '#touch .touch-buttons,#touch .stick,.walk-controls,[class$="-touch"] button,.t-btns,.t-stick,.stick';
 // Menus, stores, endings: the drawer steps aside while one of these is open.
@@ -47,12 +47,13 @@ export function mountPhoneHud(cfg, page = '') {
   const slots = [];
   let open = null;
 
-  const music = (fn) => { for (const f of sheet.querySelectorAll('iframe')) f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: fn, args: [], id: f.parentElement.id === 'car-radio' ? 'car-radio' : 'bb-jukebox', channel: 'widget' }), YT); };
+  const music = (fn) => { for (const f of sheet.querySelectorAll('#car-radio iframe,.bb-jukebox iframe')) f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: fn, args: [], id: f.parentElement.id === 'car-radio' ? 'car-radio' : 'bb-jukebox', channel: 'widget' }), YT); };
   function showTabs(on) { tabs.hidden = !on; menuBtn.setAttribute('aria-expanded', String(on)); if (on) refresh(); }
   function pull(s) {
     if (open && open.label === 'MUSIC') music('pauseVideo');
+    if (open?.label==='MUSIC'&&s?.label!=='MUSIC') globalThis.BBStation?.setExpanded(false);
     open = s; sheet.hidden = !s; for (const o of slots) { if (o.box) o.box.hidden = o !== s; o.tab.setAttribute('aria-pressed', String(o === s)); }
-    if (s && s.label === 'MUSIC') { music('unMute'); music('playVideo'); }
+    if (s && s.label === 'MUSIC') { globalThis.BBStation?.setExpanded(true); music('unMute'); music('playVideo'); }
   }
   for (const [label, sel, press] of all) {
     const tab = make('button', '', 'ph-tab'); tab.type = 'button'; tab.textContent = label; tab.hidden = true; tab.setAttribute('aria-pressed', 'false'); tabs.append(tab);
@@ -81,7 +82,7 @@ export function mountPhoneHud(cfg, page = '') {
   function tick() {
     const covered = document.body.classList.contains('oc-playing') || [...document.querySelectorAll(COVERS)].some((e) => !root.contains(e) && shown(e));
     const live = !covered && cfg.live.some((q) => shown(document.querySelector(q)));
-    if (root.hidden === live) { root.hidden = !live; if (!live) showTabs(false); }
+    if (root.hidden === live) { root.hidden = !live; if (!live) { showTabs(false); if(open?.label==='MUSIC')pull(null); } }
     msgs.hidden = !live && !cfg.live.some((q) => shown(document.querySelector(q)));
     // Messages stop above the controller, never on it: a long one steps its type down, then scrolls out of sight.
     if (!msgs.hidden) {

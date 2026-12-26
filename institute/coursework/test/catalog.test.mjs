@@ -18,6 +18,7 @@ test('nine courses per track plus four extras and no catalog changes',()=>{
   assert.deepEqual(COURSES.filter(c=>!directory.some(x=>x.id===c.id)).map(c=>c.id),['MED-201','MED-210']);
   assert.equal(source('institute-catalog.js'),readFileSync(new URL('../../src/catalog.mjs',import.meta.url),'utf8'));
   assert.equal(new Set(directory.map(c=>c.title)).size,67);
+  assert.ok(directory.every(c=>!c.preview.includes('proposed semester**')));
 });
 test('603 weekly tasks, 335 distinct practice questions, correct keys, traceable sources',async()=>{
   const {TESTS}=await import('data:text/javascript;base64,'+Buffer.from(source('institute-tests.js')).toString('base64'));

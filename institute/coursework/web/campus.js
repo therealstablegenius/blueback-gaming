@@ -330,7 +330,7 @@ box.addEventListener('click',async event=>{
     catch(e){message(e.message)}
     return;
   }
-  if(act==='practice-retry')return practiceCenter(id);
+  if(act==='practice-retry'){practiceCenter(id);$('content').focus({preventScroll:true});return;}
   if(act==='print')return window.print();
   if(act==='restart'){requested='';return signin()}
   if(act==='reply'){$('reply').innerHTML='Replying to #'+Number(id)+' <input type="hidden" name="reply" value="'+Number(id)+'"> '+action('clear','Cancel');box.querySelector('textarea').focus();return}

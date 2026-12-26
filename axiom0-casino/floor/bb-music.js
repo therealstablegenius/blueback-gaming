@@ -113,9 +113,24 @@ export function createJukebox() {
   const box = document.createElement('div'); box.className = 'bb-jukebox'; box.dataset.real = '';
   const label = document.createElement('span'); label.className = 'bbj-label';
   const off = document.createElement('button'); off.type = 'button'; off.className = 'bbj-off'; off.title = 'Stop the music'; off.textContent = '✕';
-  box.append(label, off); document.body.append(box);
+  box.append(label, off);
+  const dock = document.getElementById('sx8-boombox');
+  if(dock){box.classList.add('bbj-docked');dock.append(box);}
+  else document.body.append(box);
   const jb = new Jukebox(box, { onState: (j) => { box.classList.toggle('on', !!j.artist); label.textContent = j.artist ? `♪ EZ PICK · ${j.label}` : ''; } });
   off.addEventListener('click', () => { jb.stop(); jb.off = true; });
+  if(dock) addEventListener('blueback-radio-power',e=>{if(e.detail.on){if(!jb.ready)jb.queue=[];jb.cmd('mute');jb.cmd('pauseVideo');jb.playing=false;}});
+  if(dock) addEventListener('blueback-music-panel', e => {
+    if(e.detail.expanded){
+      if(!jb.off&&!globalThis.BBStation?.on&&(jb.pending||jb.artist)){
+        if(jb.frame&&!jb.pending){jb.cmd('unMute');jb.cmd('playVideo');}
+        else jb.play(jb.pending||jb.artist,jb.lastVol);
+      }
+    }else{
+      if(!jb.ready)jb.queue=[];
+      jb.cmd('mute');jb.cmd('pauseVideo');jb.playing=false;
+    }
+  });
   return jb;
 }
 
@@ -128,7 +143,7 @@ export class Jukebox {
       if (d.event === 'onReady' || d.event === 'initialDelivery') { this.ready = true; for (const [f, a] of this.queue.splice(0)) this.cmd(f, a); }
       if (d.event === 'onError') { this.blocked = true; this.playing = false; this.onState?.(this); }
       if (d.event === 'onStateChange' || (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number')) {
-        const s = d.event === 'onStateChange' ? d.info : d.info.playerState; const was = this.playing; this.playing = s === 1; if (this.playing) this.blocked = false; if (was !== this.playing) this.onState?.(this);
+        const s = d.event === 'onStateChange' ? d.info : d.info.playerState; const was = this.playing; this.playing = s === 1; if (this.playing && this.host.classList.contains('bbj-docked') && !globalThis.BBStation?.expanded) { this.cmd('pauseVideo'); this.playing=false; } if (this.playing) this.blocked = false; if (was !== this.playing) this.onState?.(this);
       }
     };
     if (typeof window !== 'undefined') window.addEventListener('message', this.onMsg);
@@ -136,6 +151,7 @@ export class Jukebox {
   /** Make the player (call from a click / key press). */
   warmUp() {
     if (this.frame || !this.host || typeof document === 'undefined') return;
+    if(this.host.classList.contains('bbj-docked') && (!globalThis.BBStation?.expanded || globalThis.BBStation?.on))return;
     const f = document.createElement('iframe'); f.title = 'Music'; f.allow = 'autoplay; encrypted-media'; f.className = 'bb-jukebox-frame';
     f.referrerPolicy = 'strict-origin-when-cross-origin';
     f.src = `${YT}/embed/${ARTISTS.amy.ids[0]}?autoplay=0&mute=1&playsinline=1&enablejsapi=1&controls=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
@@ -155,6 +171,9 @@ export class Jukebox {
   play(key, volume = 55) {
     const a = ARTISTS[key]; if (!a) return null;
     if (globalThis.BBStation?.on) { this.artist = null; return a; } // Sexchun 8 Radio is on every station (sexchun8.js)
+    this.lastVol=volume;
+    if(this.host.classList.contains('bbj-docked')&&!globalThis.BBStation?.expanded){this.pending=key;this.artist=key;this.onState?.(this);return a;}
+    this.pending=null;
     if (!this.frame) this.warmUp();
     if (this.artist === key && this.playing) return a;
     this.artist = key;
@@ -164,6 +183,6 @@ export class Jukebox {
     return a;
   }
   volume(v) { this.cmd('setVolume', [Math.max(0, Math.min(100, Math.round(v)))]); }
-  stop() { this.artist = null; this.cmd('pauseVideo'); this.playing = false; this.onState?.(this); }
+  stop() { this.pending=null; this.artist = null; this.cmd('pauseVideo'); this.playing = false; this.onState?.(this); }
   get label() { const a = this.artist && ARTISTS[this.artist]; return a ? (this.blocked ? `${a.name} — YouTube won't play here` : a.name) : ''; }
 }

@@ -39,7 +39,7 @@ export const courses = tracks.flatMap(t=>readTrack(t.id));
 export const byID = new Map(courses.map(c=>[c.id,c]));
 if (byID.size!==courses.length || threshold!==80) throw Error('Review catalog contract');
 export const directory = courses.map(({questions,weeks,brief,...rest})=>({
-  ...rest,preview:brief,sample:rest.order===1||rest.credit?weeks[0].task:null,topics:weeks.map(w=>w.focus),project:weeks.at(-1).task,
+  ...rest,preview:brief.replace(/^proposed semester\*\* · /,''),sample:rest.order===1||rest.credit?weeks[0].task:null,topics:weeks.map(w=>w.focus),project:weeks.at(-1).task,
   prerequisite:rest.order===1||rest.credit?null:courses.find(c=>c.track===rest.track && c.order===rest.order-1).id
 }));
 export function grade(items,answers) {
