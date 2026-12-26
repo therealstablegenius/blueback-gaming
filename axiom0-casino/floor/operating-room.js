@@ -7,9 +7,26 @@ import { OrbitControls } from './anatomy-kit.js';
 import { PROCEDURES, TissueField, MotionMeter, vitals, MM_PER_UNIT, MAX_VERTICES } from './operating-room-core.js';
 
 const $ = s => document.querySelector(s);
-const narrow = matchMedia('(max-width: 900px)').matches;
-if (narrow) document.body.classList.add('closed');
-$('#panelToggle').onclick = () => document.body.classList.toggle('closed');
+const menuMedia = matchMedia('(max-width: 900px)');
+const menuToggle = $('#panelToggle'), menuPanels = $('#menuPanels');
+function setMenu(open, restoreFocus = false) {
+  const expanded = menuMedia.matches && open;
+  document.body.classList.toggle('or-menu-open', expanded);
+  menuPanels.classList.toggle('hidden', !expanded);
+  menuToggle.setAttribute('aria-expanded', String(expanded));
+  if (!expanded && restoreFocus && menuMedia.matches) menuToggle.focus();
+}
+menuToggle.onclick = () => setMenu(menuToggle.getAttribute('aria-expanded') !== 'true');
+menuMedia.addEventListener('change', () => setMenu(false, menuPanels.contains(document.activeElement)));
+menuPanels.addEventListener('keydown', e => {
+  if (menuMedia.matches && e.key === 'Escape') { e.preventDefault(); setMenu(false, true); }
+});
+menuToggle.addEventListener('keydown', e => {
+  if (menuMedia.matches && e.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    e.preventDefault(); setMenu(false, true);
+  }
+});
+setMenu(false);
 
 // ---------- scene ----------
 const canvas = $('#view');
@@ -62,7 +79,7 @@ for (const p of PROCEDURES) {
   if (p.group !== group) { group = p.group; procBox.insertAdjacentHTML('beforeend', `<div class="grp">${group}</div>`); }
   const b = document.createElement('button');
   b.className = 'proc'; b.textContent = p.name; b.dataset.id = p.id;
-  b.onclick = () => { load(p); if (narrow) document.body.classList.add('closed'); };
+  b.onclick = () => { load(p); if (menuMedia.matches) setMenu(false, true); };
   procBox.append(b);
 }
 
