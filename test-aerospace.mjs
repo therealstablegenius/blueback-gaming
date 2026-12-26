@@ -332,16 +332,98 @@ test('modeled lift is perpendicular to air-relative velocity with the expected m
     flight._evalDerivative(flight.state, withoutLift);
     flight.setCl0(coefficient);
     flight._evalDerivative(flight.state, withLift);
-    const lift = [3, 4, 5].map(i => (withLift[i] - withoutLift[i]) * flight.mass);
+    const forceDelta = [3, 4, 5].map(i => (withLift[i] - withoutLift[i]) * flight.mass);
+    const speed = Math.hypot(...relativeVelocity);
+    const flow = relativeVelocity.map(component => component / speed);
+    // Lift is the component normal to the flow. Changing Cl also changes induced drag.
+    const parallelForce = forceDelta.reduce((sum, component, i) => sum + component * flow[i], 0);
+    const lift = forceDelta.map((component, i) => component - parallelForce * flow[i]);
     const magnitude = Math.hypot(...lift);
     if (east === 0 && northPlane === 0) {
-      assert.equal(magnitude, 0, 'vertical flow has no preferred up-projected lift axis');
+      assert.ok(magnitude < 1e-8, 'vertical flow has no preferred up-projected lift axis');
       continue;
     }
     const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
-    const speed = Math.hypot(...relativeVelocity);
-    assert.ok(Math.abs(lift[0] * east + lift[1] * up + lift[2] * northPlane) < 1e-6);
     assert.ok(lift[1] > 0, 'positive lift coefficient biases upward');
     assert.ok(Math.abs(magnitude - 0.5 * density * speed ** 2 * flight.refArea * coefficient) < 1e-8);
   }
+});
+test('induced drag opposes flight and follows the square of the signed lift coefficient', () => {
+  const flight = windScenario();
+  const velocity = [80, 20, -40];
+  flight.state.set([85, 19, -36], 3);
+  const derivative = new Float64Array(13);
+  flight._evalDerivative(flight.state, derivative);
+  const reference = derivative.slice(3, 6);
+  const speed = Math.hypot(...velocity);
+  const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
+  const pressureArea = 0.5 * density * speed ** 2 * flight.refArea;
+  const airfoilFactor = 1 / (Math.PI * flight.aspectRatio * flight.oswaldE);
+
+  function measuredDrag(coefficient) {
+    flight.setCl0(coefficient);
+    flight._evalDerivative(flight.state, derivative);
+    return -velocity.reduce((sum, component, i) =>
+      sum + component * (derivative[i + 3] - reference[i]), 0) * flight.mass / speed;
+  }
+
+  for (const coefficient of [0.25, -0.25, 0.5, -0.5]) {
+    const expected = pressureArea * airfoilFactor * coefficient ** 2;
+    assert.ok(Math.abs(measuredDrag(coefficient) - expected) < 1e-8, 'default polar, Cl=' + coefficient);
+  }
+
+  flight.setInducedDrag(0.1);
+  assert.ok(Math.abs(measuredDrag(0.5) - pressureArea * 0.1 * 0.5 ** 2) < 1e-8);
+  for (const invalid of [-0.1, NaN, Infinity]) {
+    flight.setInducedDrag(invalid);
+    assert.ok(Math.abs(measuredDrag(0.5) - pressureArea * airfoilFactor * 0.5 ** 2) < 1e-8);
+  }
+});
+
+test('flight-path slope changes signed lift and clips the coefficient in the fictional model', () => {
+  const flight = windScenario();
+  const reference = new Float64Array(13);
+  const response = new Float64Array(13);
+  const [, , density] = flight.atmo.sampleAtmosphere(flight.state[1]);
+  for (const vertical of [-30, 0, 30]) {
+    flight.state.set([105, vertical - 1, 4], 3);
+    const speed = Math.hypot(100, vertical);
+    const liftNormal = [-vertical / speed, 100 / speed];
+    for (const slope of [2, 100, Infinity]) {
+      flight.setCla(0);
+      flight._evalDerivative(flight.state, reference);
+      flight.setCla(slope);
+      flight._evalDerivative(flight.state, response);
+      const lift = ((response[3] - reference[3]) * liftNormal[0]
+        + (response[4] - reference[4]) * liftNormal[1]) * flight.mass;
+      const raw = Number.isFinite(slope) ? slope * Math.atan2(vertical, 100) : 0;
+      const expected = 0.5 * density * speed ** 2 * flight.refArea * Math.max(-2.5, Math.min(2.5, raw));
+      assert.ok(Math.abs(lift - expected) < 1e-8, 'vertical=' + vertical + ', slope=' + slope);
+    }
+  }
+});
+
+test('simulated polar replay preserves float state, fixed state and telemetry at every tick', () => {
+  const configured = () => {
+    const flight = windScenario();
+    flight.setCl0(0.3);
+    flight.setCla(1.25);
+    flight.setInducedDrag(0.09);
+    flight.setGust(2, Math.PI / 60, 3);
+    return flight;
+  };
+  const first = configured();
+  const replay = configured();
+  const reference = configured();
+  reference.setInducedDrag(0);
+  for (let tick = 0; tick < 1200; tick++) {
+    first.step();
+    replay.step();
+    reference.step();
+    assert.deepEqual(first.state, replay.state, 'float state at tick ' + tick);
+    assert.deepEqual(first.fixedState, replay.fixedState, 'fixed state at tick ' + tick);
+    assert.deepEqual(first.telemetry, replay.telemetry, 'telemetry at tick ' + tick);
+    assert.ok(first.state.every(Number.isFinite));
+  }
+  assert.notDeepEqual(first.fixedState, reference.fixedState, 'custom polar affects the trajectory');
 });

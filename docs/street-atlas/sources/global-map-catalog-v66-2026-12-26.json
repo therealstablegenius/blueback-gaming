@@ -1,0 +1,3168 @@
+{
+  "checked_main": "e5c10ac367602c7ffee3bfab128fa4d84643be96",
+  "previous_main": "1fb12160686760c6ed08b0a0676b004ebb87b276",
+  "declared_places": 133,
+  "mapped_place_files": 129,
+  "place_name_group_associations": 15587,
+  "source_segment_rows": 63424,
+  "new_places": [
+    {
+      "place_id": "at-g2761369",
+      "place": "Vienna",
+      "municipality_label": "Austria",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        16.37208,
+        48.20849
+      ],
+      "half_m": 900,
+      "source_segment_rows": 968,
+      "normalized_place_name_groups": 321,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 968
+      },
+      "source_file": "maps/streets/at-g2761369.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "by-g625144",
+      "place": "Minsk",
+      "municipality_label": "Belarus",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        27.56653,
+        53.90019
+      ],
+      "half_m": 900,
+      "source_segment_rows": 197,
+      "normalized_place_name_groups": 39,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 197
+      },
+      "source_file": "maps/streets/by-g625144.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "gn-g2422465",
+      "place": "Conakry",
+      "municipality_label": "Guinea",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -13.67729,
+        9.53795
+      ],
+      "half_m": 900,
+      "source_segment_rows": 190,
+      "normalized_place_name_groups": 56,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 190
+      },
+      "source_file": "maps/streets/gn-g2422465.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "kz-g1526384",
+      "place": "Almaty",
+      "municipality_label": "Kazakhstan",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        76.9115,
+        43.25249
+      ],
+      "half_m": 900,
+      "source_segment_rows": 264,
+      "normalized_place_name_groups": 29,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 264
+      },
+      "source_file": "maps/streets/kz-g1526384.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "lb-g276781",
+      "place": "Beirut",
+      "municipality_label": "Lebanon",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        35.50157,
+        33.89332
+      ],
+      "half_m": 900,
+      "source_segment_rows": 1132,
+      "normalized_place_name_groups": 331,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 1132
+      },
+      "source_file": "maps/streets/lb-g276781.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ro-g683506",
+      "place": "Bucharest",
+      "municipality_label": "Romania",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        26.10626,
+        44.43225
+      ],
+      "half_m": 900,
+      "source_segment_rows": 750,
+      "normalized_place_name_groups": 230,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 750
+      },
+      "source_file": "maps/streets/ro-g683506.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sd-g379252",
+      "place": "Khartoum",
+      "municipality_label": "Sudan",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        32.53241,
+        15.55177
+      ],
+      "half_m": 900,
+      "source_segment_rows": 156,
+      "normalized_place_name_groups": 8,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 156
+      },
+      "source_file": "maps/streets/sd-g379252.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ye-g71137",
+      "place": "Sanaa",
+      "municipality_label": "Yemen",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        44.20646,
+        15.35452
+      ],
+      "half_m": 900,
+      "source_segment_rows": 163,
+      "normalized_place_name_groups": 16,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 163
+      },
+      "source_file": "maps/streets/ye-g71137.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    }
+  ],
+  "new_playable_ledger_credit": 0,
+  "limitations": "These are per-place associations, not distinct global identities. Repeated places and aliases may overlap. UUID segment IDs do not establish exact OSM way IDs. No additional runtime activation checked. Existing active map associations remain carried in playable inventory.",
+  "places": [
+    {
+      "place_id": "ae-g292223",
+      "place": "Dubai",
+      "municipality_label": "United Arab Emirates",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        55.30927,
+        25.07725
+      ],
+      "half_m": 900,
+      "source_segment_rows": 12,
+      "normalized_place_name_groups": 4,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 12
+      },
+      "source_file": "maps/streets/ae-g292223.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-abidjan",
+      "place": "Plateau",
+      "municipality_label": "Abidjan, Ivory Coast",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -4.02,
+        5.323
+      ],
+      "half_m": 900,
+      "source_segment_rows": 301,
+      "normalized_place_name_groups": 75,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 301
+      },
+      "source_file": "maps/streets/af-abidjan.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-accra",
+      "place": "Jamestown",
+      "municipality_label": "Accra, Ghana",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -0.211,
+        5.536
+      ],
+      "half_m": 900,
+      "source_segment_rows": 302,
+      "normalized_place_name_groups": 74,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 302
+      },
+      "source_file": "maps/streets/af-accra.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-cairo",
+      "place": "Downtown Cairo",
+      "municipality_label": "Cairo, Egypt",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        31.242,
+        30.048
+      ],
+      "half_m": 900,
+      "source_segment_rows": 1500,
+      "normalized_place_name_groups": 476,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 1500
+      },
+      "source_file": "maps/streets/af-cairo.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-cape-town",
+      "place": "City Bowl",
+      "municipality_label": "Cape Town, South Africa",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        18.422,
+        -33.924
+      ],
+      "half_m": 900,
+      "source_segment_rows": 929,
+      "normalized_place_name_groups": 155,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 929
+      },
+      "source_file": "maps/streets/af-cape-town.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-dakar",
+      "place": "Plateau",
+      "municipality_label": "Dakar, Senegal",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -17.436,
+        14.67
+      ],
+      "half_m": 900,
+      "source_segment_rows": 648,
+      "normalized_place_name_groups": 117,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 648
+      },
+      "source_file": "maps/streets/af-dakar.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-g1138958",
+      "place": "Kabul",
+      "municipality_label": "Afghanistan",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        69.17233,
+        34.52813
+      ],
+      "half_m": 900,
+      "source_segment_rows": 175,
+      "normalized_place_name_groups": 61,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 175
+      },
+      "source_file": "maps/streets/af-g1138958.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-harare",
+      "place": "Central Harare",
+      "municipality_label": "Harare, Zimbabwe",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        31.05,
+        -17.829
+      ],
+      "half_m": 900,
+      "source_segment_rows": 421,
+      "normalized_place_name_groups": 48,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 421
+      },
+      "source_file": "maps/streets/af-harare.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-johannesburg",
+      "place": "Central Johannesburg",
+      "municipality_label": "Johannesburg, South Africa",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        28.044,
+        -26.204
+      ],
+      "half_m": 900,
+      "source_segment_rows": 728,
+      "normalized_place_name_groups": 87,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 728
+      },
+      "source_file": "maps/streets/af-johannesburg.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-kigali",
+      "place": "Central Kigali",
+      "municipality_label": "Kigali, Rwanda",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        30.06,
+        -1.947
+      ],
+      "half_m": 900,
+      "source_segment_rows": 337,
+      "normalized_place_name_groups": 84,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 337
+      },
+      "source_file": "maps/streets/af-kigali.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-kinshasa",
+      "place": "Gombe",
+      "municipality_label": "Kinshasa, DR Congo",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        15.308,
+        -4.304
+      ],
+      "half_m": 900,
+      "source_segment_rows": 341,
+      "normalized_place_name_groups": 57,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 341
+      },
+      "source_file": "maps/streets/af-kinshasa.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-lagos",
+      "place": "Lagos Island",
+      "municipality_label": "Lagos, Nigeria",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        3.395,
+        6.454
+      ],
+      "half_m": 900,
+      "source_segment_rows": 415,
+      "normalized_place_name_groups": 97,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 415
+      },
+      "source_file": "maps/streets/af-lagos.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-marrakesh",
+      "place": "Medina",
+      "municipality_label": "Marrakesh, Morocco",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -7.987,
+        31.629
+      ],
+      "half_m": 900,
+      "source_segment_rows": 385,
+      "normalized_place_name_groups": 144,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 385
+      },
+      "source_file": "maps/streets/af-marrakesh.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-nairobi",
+      "place": "Central Nairobi",
+      "municipality_label": "Nairobi, Kenya",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        36.823,
+        -1.284
+      ],
+      "half_m": 900,
+      "source_segment_rows": 456,
+      "normalized_place_name_groups": 108,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 456
+      },
+      "source_file": "maps/streets/af-nairobi.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "af-tunis",
+      "place": "Medina",
+      "municipality_label": "Tunis, Tunisia",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        10.171,
+        36.799
+      ],
+      "half_m": 900,
+      "source_segment_rows": 828,
+      "normalized_place_name_groups": 372,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 828
+      },
+      "source_file": "maps/streets/af-tunis.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ao-g2240449",
+      "place": "Luanda",
+      "municipality_label": "Angola",
+      "source_date": "2026-12-24",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        13.23432,
+        -8.83682
+      ],
+      "half_m": 900,
+      "source_segment_rows": 380,
+      "normalized_place_name_groups": 66,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 380
+      },
+      "source_file": "maps/streets/ao-g2240449.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-bangkok",
+      "place": "Old Town",
+      "municipality_label": "Bangkok, Thailand",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        100.498,
+        13.752
+      ],
+      "half_m": 900,
+      "source_segment_rows": 380,
+      "normalized_place_name_groups": 142,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 380
+      },
+      "source_file": "maps/streets/as-bangkok.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-colombo",
+      "place": "Fort and Pettah",
+      "municipality_label": "Colombo, Sri Lanka",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        79.85,
+        6.936
+      ],
+      "half_m": 900,
+      "source_segment_rows": 356,
+      "normalized_place_name_groups": 91,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 356
+      },
+      "source_file": "maps/streets/as-colombo.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-dubai-deira",
+      "place": "Deira and the souks",
+      "municipality_label": "Dubai, United Arab Emirates",
+      "source_date": "2026-12-24",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        55.303,
+        25.269
+      ],
+      "half_m": 900,
+      "source_segment_rows": 604,
+      "normalized_place_name_groups": 115,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 604
+      },
+      "source_file": "maps/streets/as-dubai-deira.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-hanoi",
+      "place": "Old Quarter",
+      "municipality_label": "Hanoi, Vietnam",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        105.851,
+        21.034
+      ],
+      "half_m": 900,
+      "source_segment_rows": 586,
+      "normalized_place_name_groups": 185,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 586
+      },
+      "source_file": "maps/streets/as-hanoi.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-hong-kong",
+      "place": "Central",
+      "municipality_label": "Hong Kong",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        114.156,
+        22.282
+      ],
+      "half_m": 900,
+      "source_segment_rows": 700,
+      "normalized_place_name_groups": 147,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 700
+      },
+      "source_file": "maps/streets/as-hong-kong.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-jakarta",
+      "place": "Kota Tua",
+      "municipality_label": "Jakarta, Indonesia",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        106.813,
+        -6.135
+      ],
+      "half_m": 900,
+      "source_segment_rows": 597,
+      "normalized_place_name_groups": 170,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 597
+      },
+      "source_file": "maps/streets/as-jakarta.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-kolkata",
+      "place": "Central Kolkata",
+      "municipality_label": "Kolkata, India",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        88.352,
+        22.564
+      ],
+      "half_m": 900,
+      "source_segment_rows": 358,
+      "normalized_place_name_groups": 87,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 358
+      },
+      "source_file": "maps/streets/as-kolkata.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-kyoto",
+      "place": "Gion",
+      "municipality_label": "Kyoto, Japan",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        135.775,
+        35.004
+      ],
+      "half_m": 900,
+      "source_segment_rows": 440,
+      "normalized_place_name_groups": 93,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 440
+      },
+      "source_file": "maps/streets/as-kyoto.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-manila",
+      "place": "Intramuros",
+      "municipality_label": "Manila, Philippines",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        120.975,
+        14.59
+      ],
+      "half_m": 900,
+      "source_segment_rows": 452,
+      "normalized_place_name_groups": 98,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 452
+      },
+      "source_file": "maps/streets/as-manila.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-mumbai",
+      "place": "Fort",
+      "municipality_label": "Mumbai, India",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        72.835,
+        18.933
+      ],
+      "half_m": 900,
+      "source_segment_rows": 571,
+      "normalized_place_name_groups": 129,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 571
+      },
+      "source_file": "maps/streets/as-mumbai.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-seoul",
+      "place": "Jongno",
+      "municipality_label": "Seoul, South Korea",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        126.989,
+        37.571
+      ],
+      "half_m": 900,
+      "source_segment_rows": 905,
+      "normalized_place_name_groups": 149,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 905
+      },
+      "source_file": "maps/streets/as-seoul.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-singapore",
+      "place": "Chinatown",
+      "municipality_label": "Singapore",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        103.844,
+        1.283
+      ],
+      "half_m": 900,
+      "source_segment_rows": 650,
+      "normalized_place_name_groups": 149,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 650
+      },
+      "source_file": "maps/streets/as-singapore.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-taipei",
+      "place": "Wanhua",
+      "municipality_label": "Taipei, Taiwan",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        121.5,
+        25.037
+      ],
+      "half_m": 900,
+      "source_segment_rows": 760,
+      "normalized_place_name_groups": 165,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 760
+      },
+      "source_file": "maps/streets/as-taipei.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "as-tokyo",
+      "place": "Shinjuku",
+      "municipality_label": "Tokyo, Japan",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        139.703,
+        35.693
+      ],
+      "half_m": 900,
+      "source_segment_rows": 576,
+      "normalized_place_name_groups": 85,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 576
+      },
+      "source_file": "maps/streets/as-tokyo.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "at-g2761369",
+      "place": "Vienna",
+      "municipality_label": "Austria",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        16.37208,
+        48.20849
+      ],
+      "half_m": 900,
+      "source_segment_rows": 968,
+      "normalized_place_name_groups": 321,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 968
+      },
+      "source_file": "maps/streets/at-g2761369.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "az-g587084",
+      "place": "Baku",
+      "municipality_label": "Azerbaijan",
+      "source_date": "2026-12-25",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        49.89201,
+        40.37767
+      ],
+      "half_m": 900,
+      "source_segment_rows": 147,
+      "normalized_place_name_groups": 20,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 147
+      },
+      "source_file": "maps/streets/az-g587084.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "bd-g1185241",
+      "place": "Dhaka",
+      "municipality_label": "Bangladesh",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        90.40744,
+        23.7104
+      ],
+      "half_m": 900,
+      "source_segment_rows": 779,
+      "normalized_place_name_groups": 123,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 779
+      },
+      "source_file": "maps/streets/bd-g1185241.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "bf-g2357048",
+      "place": "Ouagadougou",
+      "municipality_label": "Burkina Faso",
+      "source_date": "2026-12-24",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -1.53388,
+        12.36566
+      ],
+      "half_m": 900,
+      "source_segment_rows": 289,
+      "normalized_place_name_groups": 59,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 289
+      },
+      "source_file": "maps/streets/bf-g2357048.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "bo-g3911925",
+      "place": "La Paz",
+      "municipality_label": "Bolivia",
+      "source_date": "2026-12-25",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -68.15,
+        -16.5
+      ],
+      "half_m": 900,
+      "source_segment_rows": 806,
+      "normalized_place_name_groups": 211,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 806
+      },
+      "source_file": "maps/streets/bo-g3911925.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "by-g625144",
+      "place": "Minsk",
+      "municipality_label": "Belarus",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        27.56653,
+        53.90019
+      ],
+      "half_m": 900,
+      "source_segment_rows": 197,
+      "normalized_place_name_groups": 39,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 197
+      },
+      "source_file": "maps/streets/by-g625144.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "cg-g2260535",
+      "place": "Brazzaville",
+      "municipality_label": "Congo - Brazzaville",
+      "source_date": "2026-12-25",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        15.28318,
+        -4.26613
+      ],
+      "half_m": 900,
+      "source_segment_rows": 439,
+      "normalized_place_name_groups": 50,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 439
+      },
+      "source_file": "maps/streets/cg-g2260535.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "cn-g1796236",
+      "place": "Shanghai",
+      "municipality_label": "China",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        121.45806,
+        31.22222
+      ],
+      "half_m": 900,
+      "source_segment_rows": 229,
+      "normalized_place_name_groups": 47,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 229
+      },
+      "source_file": "maps/streets/cn-g1796236.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "do-g3492908",
+      "place": "Santo Domingo",
+      "municipality_label": "Dominican Republic",
+      "source_date": "2026-12-25",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -69.89232,
+        18.47186
+      ],
+      "half_m": 900,
+      "source_segment_rows": 701,
+      "normalized_place_name_groups": 140,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 701
+      },
+      "source_file": "maps/streets/do-g3492908.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "dz-g2507480",
+      "place": "Algiers",
+      "municipality_label": "Algeria",
+      "source_date": "2026-12-24",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        3.08746,
+        36.73225
+      ],
+      "half_m": 900,
+      "source_segment_rows": 427,
+      "normalized_place_name_groups": 135,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 427
+      },
+      "source_file": "maps/streets/dz-g2507480.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "es-g3117735",
+      "place": "Madrid",
+      "municipality_label": "Spain",
+      "source_date": "2026-12-24",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -3.70256,
+        40.4165
+      ],
+      "half_m": 900,
+      "source_segment_rows": 1203,
+      "normalized_place_name_groups": 463,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 1203
+      },
+      "source_file": "maps/streets/es-g3117735.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-athens",
+      "place": "Plaka",
+      "municipality_label": "Athens, Greece",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        23.729,
+        37.973
+      ],
+      "half_m": 900,
+      "source_segment_rows": 979,
+      "normalized_place_name_groups": 384,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 979
+      },
+      "source_file": "maps/streets/eu-athens.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-berlin",
+      "place": "Mitte",
+      "municipality_label": "Berlin, Germany",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        13.402,
+        52.523
+      ],
+      "half_m": 900,
+      "source_segment_rows": 1082,
+      "normalized_place_name_groups": 147,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 1082
+      },
+      "source_file": "maps/streets/eu-berlin.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-budapest",
+      "place": "Jewish Quarter",
+      "municipality_label": "Budapest, Hungary",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        19.063,
+        47.499
+      ],
+      "half_m": 900,
+      "source_segment_rows": 642,
+      "normalized_place_name_groups": 182,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 642
+      },
+      "source_file": "maps/streets/eu-budapest.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-dublin",
+      "place": "Temple Bar",
+      "municipality_label": "Dublin, Ireland",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -6.264,
+        53.345
+      ],
+      "half_m": 900,
+      "source_segment_rows": 820,
+      "normalized_place_name_groups": 348,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 820
+      },
+      "source_file": "maps/streets/eu-dublin.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-edinburgh",
+      "place": "Old Town",
+      "municipality_label": "Edinburgh, United Kingdom",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -3.191,
+        55.949
+      ],
+      "half_m": 900,
+      "source_segment_rows": 585,
+      "normalized_place_name_groups": 235,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 585
+      },
+      "source_file": "maps/streets/eu-edinburgh.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-lisbon",
+      "place": "Alfama",
+      "municipality_label": "Lisbon, Portugal",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -9.13,
+        38.712
+      ],
+      "half_m": 900,
+      "source_segment_rows": 750,
+      "normalized_place_name_groups": 381,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 750
+      },
+      "source_file": "maps/streets/eu-lisbon.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-london",
+      "place": "Whitechapel",
+      "municipality_label": "London, United Kingdom",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -0.065,
+        51.517
+      ],
+      "half_m": 900,
+      "source_segment_rows": 1098,
+      "normalized_place_name_groups": 374,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 1098
+      },
+      "source_file": "maps/streets/eu-london.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-naples",
+      "place": "Spanish Quarter",
+      "municipality_label": "Naples, Italy",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        14.244,
+        40.842
+      ],
+      "half_m": 900,
+      "source_segment_rows": 554,
+      "normalized_place_name_groups": 280,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 554
+      },
+      "source_file": "maps/streets/eu-naples.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-paris",
+      "place": "Montmartre",
+      "municipality_label": "Paris, France",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        2.34,
+        48.885
+      ],
+      "half_m": 900,
+      "source_segment_rows": 855,
+      "normalized_place_name_groups": 299,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 855
+      },
+      "source_file": "maps/streets/eu-paris.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-prague",
+      "place": "Old Town",
+      "municipality_label": "Prague, Czechia",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        14.421,
+        50.087
+      ],
+      "half_m": 900,
+      "source_segment_rows": 687,
+      "normalized_place_name_groups": 203,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 687
+      },
+      "source_file": "maps/streets/eu-prague.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-reykjavik",
+      "place": "Midborg",
+      "municipality_label": "Reykjavik, Iceland",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -21.933,
+        64.146
+      ],
+      "half_m": 900,
+      "source_segment_rows": 632,
+      "normalized_place_name_groups": 161,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 632
+      },
+      "source_file": "maps/streets/eu-reykjavik.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-rome",
+      "place": "Centro Storico",
+      "municipality_label": "Rome, Italy",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        12.476,
+        41.898
+      ],
+      "half_m": 900,
+      "source_segment_rows": 817,
+      "normalized_place_name_groups": 419,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 817
+      },
+      "source_file": "maps/streets/eu-rome.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-stockholm",
+      "place": "Gamla Stan",
+      "municipality_label": "Stockholm, Sweden",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        18.071,
+        59.325
+      ],
+      "half_m": 900,
+      "source_segment_rows": 745,
+      "normalized_place_name_groups": 251,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 745
+      },
+      "source_file": "maps/streets/eu-stockholm.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "eu-warsaw",
+      "place": "Srodmiescie",
+      "municipality_label": "Warsaw, Poland",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        21.012,
+        52.232
+      ],
+      "half_m": 900,
+      "source_segment_rows": 455,
+      "normalized_place_name_groups": 110,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 455
+      },
+      "source_file": "maps/streets/eu-warsaw.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "gn-g2422465",
+      "place": "Conakry",
+      "municipality_label": "Guinea",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -13.67729,
+        9.53795
+      ],
+      "half_m": 900,
+      "source_segment_rows": 190,
+      "normalized_place_name_groups": 56,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 190
+      },
+      "source_file": "maps/streets/gn-g2422465.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "iq-g98182",
+      "place": "Baghdad",
+      "municipality_label": "Iraq",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        44.40088,
+        33.34058
+      ],
+      "half_m": 900,
+      "source_segment_rows": 223,
+      "normalized_place_name_groups": 65,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 223
+      },
+      "source_file": "maps/streets/iq-g98182.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ir-g112931",
+      "place": "Tehran",
+      "municipality_label": "Iran",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        51.42151,
+        35.69439
+      ],
+      "half_m": 900,
+      "source_segment_rows": 524,
+      "normalized_place_name_groups": 324,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 524
+      },
+      "source_file": "maps/streets/ir-g112931.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "kc-18th-and-vine",
+      "place": "18th and Vine",
+      "municipality_label": "Kansas City, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -94.5625,
+        39.0915
+      ],
+      "half_m": 900,
+      "source_segment_rows": 397,
+      "normalized_place_name_groups": 41,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 397
+      },
+      "source_file": "maps/streets/kc-18th-and-vine.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "kc-35th-and-prospect",
+      "place": "35th and Prospect",
+      "municipality_label": "Kansas City, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -94.5555,
+        39.064
+      ],
+      "half_m": 900,
+      "source_segment_rows": 391,
+      "normalized_place_name_groups": 38,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 391
+      },
+      "source_file": "maps/streets/kc-35th-and-prospect.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "kc-crossroads",
+      "place": "Crossroads",
+      "municipality_label": "Kansas City, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -94.584,
+        39.089
+      ],
+      "half_m": 900,
+      "source_segment_rows": 404,
+      "normalized_place_name_groups": 61,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 404
+      },
+      "source_file": "maps/streets/kc-crossroads.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "kc-west-bottoms",
+      "place": "West Bottoms",
+      "municipality_label": "Kansas City, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -94.602,
+        39.104
+      ],
+      "half_m": 900,
+      "source_segment_rows": 209,
+      "normalized_place_name_groups": 47,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 209
+      },
+      "source_file": "maps/streets/kc-west-bottoms.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "kc-westport",
+      "place": "Westport",
+      "municipality_label": "Kansas City, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -94.5905,
+        39.0525
+      ],
+      "half_m": 900,
+      "source_segment_rows": 455,
+      "normalized_place_name_groups": 70,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 455
+      },
+      "source_file": "maps/streets/kc-westport.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "kp-g1871859",
+      "place": "Pyongyang",
+      "municipality_label": "North Korea",
+      "source_date": "2026-12-24",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        125.75432,
+        39.03385
+      ],
+      "half_m": 900,
+      "source_segment_rows": 48,
+      "normalized_place_name_groups": 13,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 48
+      },
+      "source_file": "maps/streets/kp-g1871859.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "kz-g1526384",
+      "place": "Almaty",
+      "municipality_label": "Kazakhstan",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        76.9115,
+        43.25249
+      ],
+      "half_m": 900,
+      "source_segment_rows": 264,
+      "normalized_place_name_groups": 29,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 264
+      },
+      "source_file": "maps/streets/kz-g1526384.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "lb-g276781",
+      "place": "Beirut",
+      "municipality_label": "Lebanon",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        35.50157,
+        33.89332
+      ],
+      "half_m": 900,
+      "source_segment_rows": 1132,
+      "normalized_place_name_groups": 331,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 1132
+      },
+      "source_file": "maps/streets/lb-g276781.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ml-g2460596",
+      "place": "Bamako",
+      "municipality_label": "Mali",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -7.97522,
+        12.60915
+      ],
+      "half_m": 900,
+      "source_segment_rows": 43,
+      "normalized_place_name_groups": 13,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 43
+      },
+      "source_file": "maps/streets/ml-g2460596.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "mm-g1298824",
+      "place": "Yangon",
+      "municipality_label": "Myanmar (Burma)",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        96.15611,
+        16.80528
+      ],
+      "half_m": 900,
+      "source_segment_rows": 136,
+      "normalized_place_name_groups": 36,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 136
+      },
+      "source_file": "maps/streets/mm-g1298824.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-atlanta",
+      "place": "Sweet Auburn",
+      "municipality_label": "Atlanta, Georgia, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -84.375,
+        33.756
+      ],
+      "half_m": 900,
+      "source_segment_rows": 424,
+      "normalized_place_name_groups": 105,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 424
+      },
+      "source_file": "maps/streets/na-atlanta.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-chicago",
+      "place": "The Loop",
+      "municipality_label": "Chicago, Illinois, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -87.63,
+        41.88
+      ],
+      "half_m": 900,
+      "source_segment_rows": 580,
+      "normalized_place_name_groups": 87,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 580
+      },
+      "source_file": "maps/streets/na-chicago.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-detroit",
+      "place": "Downtown Detroit",
+      "municipality_label": "Detroit, Michigan, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -83.047,
+        42.332
+      ],
+      "half_m": 900,
+      "source_segment_rows": 762,
+      "normalized_place_name_groups": 93,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 762
+      },
+      "source_file": "maps/streets/na-detroit.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-harlem",
+      "place": "Harlem",
+      "municipality_label": "New York City, New York, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -73.949,
+        40.81
+      ],
+      "half_m": 900,
+      "source_segment_rows": 485,
+      "normalized_place_name_groups": 69,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 485
+      },
+      "source_file": "maps/streets/na-harlem.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-havana",
+      "place": "Old Havana",
+      "municipality_label": "Havana, Cuba",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -82.353,
+        23.138
+      ],
+      "half_m": 900,
+      "source_segment_rows": 799,
+      "normalized_place_name_groups": 120,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 799
+      },
+      "source_file": "maps/streets/na-havana.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-kingston",
+      "place": "Downtown Kingston",
+      "municipality_label": "Kingston, Jamaica",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -76.793,
+        17.968
+      ],
+      "half_m": 900,
+      "source_segment_rows": 584,
+      "normalized_place_name_groups": 81,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 584
+      },
+      "source_file": "maps/streets/na-kingston.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-los-angeles",
+      "place": "Leimert Park",
+      "municipality_label": "Los Angeles, California, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -118.331,
+        34.008
+      ],
+      "half_m": 900,
+      "source_segment_rows": 430,
+      "normalized_place_name_groups": 69,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 430
+      },
+      "source_file": "maps/streets/na-los-angeles.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-memphis",
+      "place": "Beale Street",
+      "municipality_label": "Memphis, Tennessee, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.051,
+        35.139
+      ],
+      "half_m": 900,
+      "source_segment_rows": 420,
+      "normalized_place_name_groups": 66,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 420
+      },
+      "source_file": "maps/streets/na-memphis.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-mexico-city",
+      "place": "Centro Historico",
+      "municipality_label": "Mexico City, Mexico",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -99.134,
+        19.433
+      ],
+      "half_m": 900,
+      "source_segment_rows": 552,
+      "normalized_place_name_groups": 159,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 552
+      },
+      "source_file": "maps/streets/na-mexico-city.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-montreal",
+      "place": "Old Montreal",
+      "municipality_label": "Montreal, Canada",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -73.555,
+        45.505
+      ],
+      "half_m": 900,
+      "source_segment_rows": 520,
+      "normalized_place_name_groups": 125,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 520
+      },
+      "source_file": "maps/streets/na-montreal.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-new-orleans",
+      "place": "French Quarter",
+      "municipality_label": "New Orleans, Louisiana, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.065,
+        29.9585
+      ],
+      "half_m": 900,
+      "source_segment_rows": 659,
+      "normalized_place_name_groups": 75,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 659
+      },
+      "source_file": "maps/streets/na-new-orleans.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-nuuk",
+      "place": "Nuuk",
+      "municipality_label": "Nuuk, Greenland",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -51.739,
+        64.177
+      ],
+      "half_m": 900,
+      "source_segment_rows": 191,
+      "normalized_place_name_groups": 70,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 191
+      },
+      "source_file": "maps/streets/na-nuuk.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-port-au-prince",
+      "place": "Pacot",
+      "municipality_label": "Port-au-Prince, Haiti",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -72.331,
+        18.533
+      ],
+      "half_m": 900,
+      "source_segment_rows": 244,
+      "normalized_place_name_groups": 158,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "numeric OSM candidate ID": 244
+      },
+      "source_file": "maps/streets/na-port-au-prince.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-san-francisco",
+      "place": "Fillmore",
+      "municipality_label": "San Francisco, California, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -122.433,
+        37.783
+      ],
+      "half_m": 900,
+      "source_segment_rows": 619,
+      "normalized_place_name_groups": 65,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 619
+      },
+      "source_file": "maps/streets/na-san-francisco.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "na-toronto",
+      "place": "Downtown Toronto",
+      "municipality_label": "Toronto, Canada",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -79.379,
+        43.651
+      ],
+      "half_m": 900,
+      "source_segment_rows": 506,
+      "normalized_place_name_groups": 97,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 506
+      },
+      "source_file": "maps/streets/na-toronto.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "oc-auckland",
+      "place": "Central Auckland",
+      "municipality_label": "Auckland, New Zealand",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        174.764,
+        -36.848
+      ],
+      "half_m": 900,
+      "source_segment_rows": 591,
+      "normalized_place_name_groups": 151,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 591
+      },
+      "source_file": "maps/streets/oc-auckland.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "oc-honolulu",
+      "place": "Chinatown",
+      "municipality_label": "Honolulu, Hawaii, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -157.862,
+        21.311
+      ],
+      "half_m": 900,
+      "source_segment_rows": 363,
+      "normalized_place_name_groups": 81,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 363
+      },
+      "source_file": "maps/streets/oc-honolulu.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "oc-melbourne",
+      "place": "Central Melbourne",
+      "municipality_label": "Melbourne, Australia",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        144.963,
+        -37.814
+      ],
+      "half_m": 900,
+      "source_segment_rows": 1030,
+      "normalized_place_name_groups": 152,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 1030
+      },
+      "source_file": "maps/streets/oc-melbourne.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "oc-port-moresby",
+      "place": "Town",
+      "municipality_label": "Port Moresby, Papua New Guinea",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        147.15,
+        -9.477
+      ],
+      "half_m": 900,
+      "source_segment_rows": 110,
+      "normalized_place_name_groups": 36,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 110
+      },
+      "source_file": "maps/streets/oc-port-moresby.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "oc-suva",
+      "place": "Central Suva",
+      "municipality_label": "Suva, Fiji",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        178.423,
+        -18.141
+      ],
+      "half_m": 900,
+      "source_segment_rows": 193,
+      "normalized_place_name_groups": 69,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 193
+      },
+      "source_file": "maps/streets/oc-suva.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "oc-sydney",
+      "place": "The Rocks",
+      "municipality_label": "Sydney, Australia",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        151.208,
+        -33.86
+      ],
+      "half_m": 900,
+      "source_segment_rows": 343,
+      "normalized_place_name_groups": 100,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 343
+      },
+      "source_file": "maps/streets/oc-sydney.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ro-g683506",
+      "place": "Bucharest",
+      "municipality_label": "Romania",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        26.10626,
+        44.43225
+      ],
+      "half_m": 900,
+      "source_segment_rows": 750,
+      "normalized_place_name_groups": 230,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 750
+      },
+      "source_file": "maps/streets/ro-g683506.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ru-g524901",
+      "place": "Moscow",
+      "municipality_label": "Russia",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        37.61781,
+        55.75204
+      ],
+      "half_m": 900,
+      "source_segment_rows": 255,
+      "normalized_place_name_groups": 95,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 255
+      },
+      "source_file": "maps/streets/ru-g524901.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sa-bogota",
+      "place": "La Candelaria",
+      "municipality_label": "Bogota, Colombia",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -74.073,
+        4.597
+      ],
+      "half_m": 900,
+      "source_segment_rows": 660,
+      "normalized_place_name_groups": 126,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 660
+      },
+      "source_file": "maps/streets/sa-bogota.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sa-buenos-aires",
+      "place": "San Telmo",
+      "municipality_label": "Buenos Aires, Argentina",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -58.372,
+        -34.621
+      ],
+      "half_m": 900,
+      "source_segment_rows": 525,
+      "normalized_place_name_groups": 69,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 525
+      },
+      "source_file": "maps/streets/sa-buenos-aires.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sa-cartagena",
+      "place": "Walled City",
+      "municipality_label": "Cartagena, Colombia",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -75.55,
+        10.424
+      ],
+      "half_m": 900,
+      "source_segment_rows": 282,
+      "normalized_place_name_groups": 136,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 282
+      },
+      "source_file": "maps/streets/sa-cartagena.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sa-g105343",
+      "place": "Jeddah",
+      "municipality_label": "Saudi Arabia",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        39.18624,
+        21.49012
+      ],
+      "half_m": 900,
+      "source_segment_rows": 153,
+      "normalized_place_name_groups": 27,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 153
+      },
+      "source_file": "maps/streets/sa-g105343.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sa-lima",
+      "place": "Historic Center",
+      "municipality_label": "Lima, Peru",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -77.031,
+        -12.046
+      ],
+      "half_m": 900,
+      "source_segment_rows": 538,
+      "normalized_place_name_groups": 104,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 538
+      },
+      "source_file": "maps/streets/sa-lima.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sa-montevideo",
+      "place": "Ciudad Vieja",
+      "municipality_label": "Montevideo, Uruguay",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -56.205,
+        -34.907
+      ],
+      "half_m": 900,
+      "source_segment_rows": 457,
+      "normalized_place_name_groups": 69,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 457
+      },
+      "source_file": "maps/streets/sa-montevideo.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sa-quito",
+      "place": "Centro Historico",
+      "municipality_label": "Quito, Ecuador",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -78.512,
+        -0.22
+      ],
+      "half_m": 900,
+      "source_segment_rows": 639,
+      "normalized_place_name_groups": 159,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 639
+      },
+      "source_file": "maps/streets/sa-quito.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sa-salvador",
+      "place": "Pelourinho",
+      "municipality_label": "Salvador, Brazil",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -38.509,
+        -12.972
+      ],
+      "half_m": 900,
+      "source_segment_rows": 615,
+      "normalized_place_name_groups": 228,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 615
+      },
+      "source_file": "maps/streets/sa-salvador.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sa-santiago",
+      "place": "Barrio Lastarria",
+      "municipality_label": "Santiago, Chile",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -70.641,
+        -33.438
+      ],
+      "half_m": 900,
+      "source_segment_rows": 634,
+      "normalized_place_name_groups": 169,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 634
+      },
+      "source_file": "maps/streets/sa-santiago.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sd-g379252",
+      "place": "Khartoum",
+      "municipality_label": "Sudan",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        32.53241,
+        15.55177
+      ],
+      "half_m": 900,
+      "source_segment_rows": 156,
+      "normalized_place_name_groups": 8,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 156
+      },
+      "source_file": "maps/streets/sd-g379252.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "so-g53654",
+      "place": "Mogadishu",
+      "municipality_label": "Somalia",
+      "source_date": "2026-12-24",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        45.34375,
+        2.03711
+      ],
+      "half_m": 900,
+      "source_segment_rows": 433,
+      "normalized_place_name_groups": 75,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 433
+      },
+      "source_file": "maps/streets/so-g53654.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-baden",
+      "place": "Baden",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.233,
+        38.713
+      ],
+      "half_m": 900,
+      "source_segment_rows": 247,
+      "normalized_place_name_groups": 55,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 247
+      },
+      "source_file": "maps/streets/stl-baden.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-bevo",
+      "place": "Bevo",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.268,
+        38.582
+      ],
+      "half_m": 900,
+      "source_segment_rows": 334,
+      "normalized_place_name_groups": 68,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 334
+      },
+      "source_file": "maps/streets/stl-bevo.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-carondelet",
+      "place": "Carondelet",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.252,
+        38.556
+      ],
+      "half_m": 900,
+      "source_segment_rows": 352,
+      "normalized_place_name_groups": 53,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 352
+      },
+      "source_file": "maps/streets/stl-carondelet.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-central-west-end",
+      "place": "Central West End",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.261,
+        38.644
+      ],
+      "half_m": 900,
+      "source_segment_rows": 240,
+      "normalized_place_name_groups": 46,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 240
+      },
+      "source_file": "maps/streets/stl-central-west-end.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-cherokee-street",
+      "place": "Cherokee Street",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.225,
+        38.5935
+      ],
+      "half_m": 900,
+      "source_segment_rows": 393,
+      "normalized_place_name_groups": 47,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 393
+      },
+      "source_file": "maps/streets/stl-cherokee-street.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-delmar-loop",
+      "place": "The Delmar Loop",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.305,
+        38.656
+      ],
+      "half_m": 900,
+      "source_segment_rows": 349,
+      "normalized_place_name_groups": 65,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 349
+      },
+      "source_file": "maps/streets/stl-delmar-loop.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-dogtown",
+      "place": "Dogtown",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.301,
+        38.627
+      ],
+      "half_m": 900,
+      "source_segment_rows": 377,
+      "normalized_place_name_groups": 76,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 377
+      },
+      "source_file": "maps/streets/stl-dogtown.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-dutchtown",
+      "place": "Dutchtown",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.245,
+        38.579
+      ],
+      "half_m": 900,
+      "source_segment_rows": 372,
+      "normalized_place_name_groups": 56,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 372
+      },
+      "source_file": "maps/streets/stl-dutchtown.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-east-st-louis",
+      "place": "East St. Louis",
+      "municipality_label": "East St. Louis, Illinois, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.151,
+        38.6245
+      ],
+      "half_m": 900,
+      "source_segment_rows": 374,
+      "normalized_place_name_groups": 57,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 374
+      },
+      "source_file": "maps/streets/stl-east-st-louis.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-grand-center",
+      "place": "Grand Center",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.231,
+        38.64
+      ],
+      "half_m": 900,
+      "source_segment_rows": 292,
+      "normalized_place_name_groups": 58,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 292
+      },
+      "source_file": "maps/streets/stl-grand-center.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-hyde-park",
+      "place": "Hyde Park",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.208,
+        38.664
+      ],
+      "half_m": 900,
+      "source_segment_rows": 519,
+      "normalized_place_name_groups": 79,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 519
+      },
+      "source_file": "maps/streets/stl-hyde-park.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-lafayette-square",
+      "place": "Lafayette Square",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.216,
+        38.6165
+      ],
+      "half_m": 900,
+      "source_segment_rows": 457,
+      "normalized_place_name_groups": 76,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 457
+      },
+      "source_file": "maps/streets/stl-lafayette-square.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-midtown-compton",
+      "place": "Midtown and the Compton Bridge",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.23,
+        38.629
+      ],
+      "half_m": 900,
+      "source_segment_rows": 226,
+      "normalized_place_name_groups": 45,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 226
+      },
+      "source_file": "maps/streets/stl-midtown-compton.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-old-north",
+      "place": "Old North St. Louis",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.195,
+        38.648
+      ],
+      "half_m": 900,
+      "source_segment_rows": 580,
+      "normalized_place_name_groups": 68,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 580
+      },
+      "source_file": "maps/streets/stl-old-north.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-soulard",
+      "place": "Soulard",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.209,
+        38.6045
+      ],
+      "half_m": 900,
+      "source_segment_rows": 409,
+      "normalized_place_name_groups": 53,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 409
+      },
+      "source_file": "maps/streets/stl-soulard.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-the-hill",
+      "place": "The Hill",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.278,
+        38.6165
+      ],
+      "half_m": 900,
+      "source_segment_rows": 315,
+      "normalized_place_name_groups": 54,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 315
+      },
+      "source_file": "maps/streets/stl-the-hill.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-the-ville",
+      "place": "The Ville",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.243,
+        38.661
+      ],
+      "half_m": 900,
+      "source_segment_rows": 314,
+      "normalized_place_name_groups": 58,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 314
+      },
+      "source_file": "maps/streets/stl-the-ville.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-tower-grove",
+      "place": "Tower Grove",
+      "municipality_label": "St. Louis, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.255,
+        38.606
+      ],
+      "half_m": 900,
+      "source_segment_rows": 258,
+      "normalized_place_name_groups": 43,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 258
+      },
+      "source_file": "maps/streets/stl-tower-grove.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "stl-university-city",
+      "place": "University City",
+      "municipality_label": "University City, Missouri, USA",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -90.33,
+        38.665
+      ],
+      "half_m": 900,
+      "source_segment_rows": 426,
+      "normalized_place_name_groups": 76,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 426
+      },
+      "source_file": "maps/streets/stl-university-city.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "sy-g170063",
+      "place": "Aleppo",
+      "municipality_label": "Syria",
+      "source_date": "2026-12-25",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        37.16117,
+        36.20124
+      ],
+      "half_m": 900,
+      "source_segment_rows": 336,
+      "normalized_place_name_groups": 92,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 336
+      },
+      "source_file": "maps/streets/sy-g170063.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "tg-g2365267",
+      "place": "Lom\u00e9",
+      "municipality_label": "Togo",
+      "source_date": "2026-12-25",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        1.22154,
+        6.12874
+      ],
+      "half_m": 900,
+      "source_segment_rows": 464,
+      "normalized_place_name_groups": 86,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 464
+      },
+      "source_file": "maps/streets/tg-g2365267.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "tz-g160263",
+      "place": "Dar es Salaam",
+      "municipality_label": "Tanzania",
+      "source_date": "2026-12-23",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        39.26951,
+        -6.82349
+      ],
+      "half_m": 900,
+      "source_segment_rows": 520,
+      "normalized_place_name_groups": 86,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 520
+      },
+      "source_file": "maps/streets/tz-g160263.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ua-g703448",
+      "place": "Kyiv",
+      "municipality_label": "Ukraine",
+      "source_date": "2026-12-24",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        30.5238,
+        50.45466
+      ],
+      "half_m": 900,
+      "source_segment_rows": 185,
+      "normalized_place_name_groups": 67,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 185
+      },
+      "source_file": "maps/streets/ua-g703448.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "uz-g1512569",
+      "place": "Tashkent",
+      "municipality_label": "Uzbekistan",
+      "source_date": "2026-12-25",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        69.21627,
+        41.26465
+      ],
+      "half_m": 900,
+      "source_segment_rows": 390,
+      "normalized_place_name_groups": 82,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 390
+      },
+      "source_file": "maps/streets/uz-g1512569.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ve-g3646738",
+      "place": "Caracas",
+      "municipality_label": "Venezuela",
+      "source_date": "2026-12-24",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        -66.87919,
+        10.48801
+      ],
+      "half_m": 900,
+      "source_segment_rows": 427,
+      "normalized_place_name_groups": 109,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 427
+      },
+      "source_file": "maps/streets/ve-g3646738.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "ye-g71137",
+      "place": "Sanaa",
+      "municipality_label": "Yemen",
+      "source_date": "2026-12-26",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        44.20646,
+        15.35452
+      ],
+      "half_m": 900,
+      "source_segment_rows": 163,
+      "normalized_place_name_groups": 16,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 163
+      },
+      "source_file": "maps/streets/ye-g71137.json",
+      "new_since_previous_main": true,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    },
+    {
+      "place_id": "zm-g909137",
+      "place": "Lusaka",
+      "municipality_label": "Zambia",
+      "source_date": "2026-12-25",
+      "source_label": "OpenStreetMap, by way of the Overture Maps Foundation or Overpass",
+      "source_terms": "ODbL 1.0, https://www.openstreetmap.org/copyright",
+      "center": [
+        28.28713,
+        -15.40669
+      ],
+      "half_m": 900,
+      "source_segment_rows": 208,
+      "normalized_place_name_groups": 57,
+      "duplicate_source_id_rows_within_place": 0,
+      "identifier_types": {
+        "segment identifier; direct OSM way unresolved": 208
+      },
+      "source_file": "maps/streets/zm-g909137.json",
+      "new_since_previous_main": false,
+      "playable_ledger_credit": 0,
+      "verification": "reference catalog geometry sanity only; per-space overlap, source identity and game integration not established"
+    }
+  ],
+  "new_place_literal_runtime_refs": [],
+  "new_place_name_group_associations": 1030,
+  "new_place_segment_rows": 3820
+}

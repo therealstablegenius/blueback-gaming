@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "source_archives": 12,
+  "distinct_source_ids": 1007,
+  "exact_distinct_shapes": 1046,
+  "line_parts": 1046,
+  "planar_crossing_candidates": 175,
+  "max_source_vertex_offset_metres": 0.006778,
+  "max_crossing_spine_offset_metres": 0.005616,
+  "max_crossing_water_offset_metres": 0.005681,
+  "all_source_clips_recomputed": true,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "new_playable_streets": 0,
+  "limitations": "Source replay precision and planar geometry intersection only. No independent survey, bridge/grade or safe spawn assertion."
+}

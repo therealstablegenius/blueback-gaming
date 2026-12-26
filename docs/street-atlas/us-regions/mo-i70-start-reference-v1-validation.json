@@ -1,0 +1,164 @@
+{
+  "passed": true,
+  "candidate_count": 25,
+  "source_and_game_route_hashes_matched": true,
+  "metric_crs": "EPSG:26915",
+  "max_source_centerline_offset_m": 13.30861,
+  "max_distance_method_delta_m": 0.02309,
+  "genine_runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "new_playable_identities": 0,
+  "rows": [
+    {
+      "id": "mo-i70-reference-00875",
+      "mile": 8.75,
+      "metric_offset_m": 4.12372,
+      "offset_delta_m": 0.00458
+    },
+    {
+      "id": "mo-i70-reference-01575",
+      "mile": 15.75,
+      "metric_offset_m": 7.45487,
+      "offset_delta_m": 0.01163
+    },
+    {
+      "id": "mo-i70-reference-02500",
+      "mile": 25.0,
+      "metric_offset_m": 6.31229,
+      "offset_delta_m": 0.01381
+    },
+    {
+      "id": "mo-i70-reference-03500",
+      "mile": 35.0,
+      "metric_offset_m": 13.30861,
+      "offset_delta_m": 0.02309
+    },
+    {
+      "id": "mo-i70-reference-04475",
+      "mile": 44.75,
+      "metric_offset_m": 5.20013,
+      "offset_delta_m": 0.01037
+    },
+    {
+      "id": "mo-i70-reference-05500",
+      "mile": 55.0,
+      "metric_offset_m": 9.18006,
+      "offset_delta_m": 0.01814
+    },
+    {
+      "id": "mo-i70-reference-06500",
+      "mile": 65.0,
+      "metric_offset_m": 8.55947,
+      "offset_delta_m": 0.01703
+    },
+    {
+      "id": "mo-i70-reference-07525",
+      "mile": 75.25,
+      "metric_offset_m": 8.83436,
+      "offset_delta_m": 0.01794
+    },
+    {
+      "id": "mo-i70-reference-08525",
+      "mile": 85.25,
+      "metric_offset_m": 9.97625,
+      "offset_delta_m": 0.01985
+    },
+    {
+      "id": "mo-i70-reference-09500",
+      "mile": 95.0,
+      "metric_offset_m": 5.91065,
+      "offset_delta_m": 0.01025
+    },
+    {
+      "id": "mo-i70-reference-10500",
+      "mile": 105.0,
+      "metric_offset_m": 7.95611,
+      "offset_delta_m": 0.00299
+    },
+    {
+      "id": "mo-i70-reference-11475",
+      "mile": 114.75,
+      "metric_offset_m": 0.42346,
+      "offset_delta_m": 0.00054
+    },
+    {
+      "id": "mo-i70-reference-12375",
+      "mile": 123.75,
+      "metric_offset_m": 7.59268,
+      "offset_delta_m": 0.01482
+    },
+    {
+      "id": "mo-i70-reference-13500",
+      "mile": 135.0,
+      "metric_offset_m": 8.79963,
+      "offset_delta_m": 0.01387
+    },
+    {
+      "id": "mo-i70-reference-14500",
+      "mile": 145.0,
+      "metric_offset_m": 10.0694,
+      "offset_delta_m": 0.0207
+    },
+    {
+      "id": "mo-i70-reference-15475",
+      "mile": 154.75,
+      "metric_offset_m": 8.44107,
+      "offset_delta_m": 0.01323
+    },
+    {
+      "id": "mo-i70-reference-16500",
+      "mile": 165.0,
+      "metric_offset_m": 8.9423,
+      "offset_delta_m": 0.0066
+    },
+    {
+      "id": "mo-i70-reference-17575",
+      "mile": 175.75,
+      "metric_offset_m": 10.11369,
+      "offset_delta_m": 0.01311
+    },
+    {
+      "id": "mo-i70-reference-18500",
+      "mile": 185.0,
+      "metric_offset_m": 10.02437,
+      "offset_delta_m": 0.01273
+    },
+    {
+      "id": "mo-i70-reference-19500",
+      "mile": 195.0,
+      "metric_offset_m": 10.26896,
+      "offset_delta_m": 0.01864
+    },
+    {
+      "id": "mo-i70-reference-20500",
+      "mile": 205.0,
+      "metric_offset_m": 8.85823,
+      "offset_delta_m": 0.01127
+    },
+    {
+      "id": "mo-i70-reference-21500",
+      "mile": 215.0,
+      "metric_offset_m": 6.65352,
+      "offset_delta_m": 0.01048
+    },
+    {
+      "id": "mo-i70-reference-22450",
+      "mile": 224.5,
+      "metric_offset_m": 8.57351,
+      "offset_delta_m": 0.01089
+    },
+    {
+      "id": "mo-i70-reference-23350",
+      "mile": 233.5,
+      "metric_offset_m": 7.7835,
+      "offset_delta_m": 0.01
+    },
+    {
+      "id": "mo-i70-reference-24500",
+      "mile": 245.0,
+      "metric_offset_m": 4.49628,
+      "offset_delta_m": 0.00342
+    }
+  ],
+  "limitations": "Same TIGER source reprojected independently; no road access or grade validation, no safe spawn or live route certification."
+}
