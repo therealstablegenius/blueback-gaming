@@ -195,7 +195,18 @@ async function camera(note) {
   else await pause(STILL ? 0.3 : 1.2);
   Object.assign(eye, { x, z, yaw, y: 1.62, pitch: 0 });
 }
-async function slug(text) { const s = $('slug'); s.textContent = text; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); await pause(STILL ? 0.5 : 2.2); }
+async function slug(text, opening = false) {
+  const s = $('slug'); s.textContent = text; s.classList.remove('on');
+  // The prepared opening is a readable, steady card for the authored wait.
+  // In reduced motion the ordinary animation ends transparent after .01s.
+  if (opening) {
+    s.classList.add('doobe-opening');
+    try { await pause(STILL ? 0.5 : 2.2); }
+    finally { s.classList.remove('doobe-opening'); }
+    return;
+  }
+  void s.offsetWidth; s.classList.add('on'); await pause(STILL ? 0.5 : 2.2);
+}
 async function cueCard(text) { const c = $('cue'); c.textContent = text; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); snd.hit(70, 0.2, 1.2); await pause(STILL ? 0.4 : 1.6); }
 const VOICE = { NARRATOR: [0.9, 0.88] }; let who = 'NARRATOR';
 function speak(text, w = 'NARRATOR') { const s = globalThis.speechSynthesis; if (!s || !snd.on) return Promise.resolve(false); return new Promise((ok) => { const u = new SpeechSynthesisUtterance(text); const k = hash(w); [u.rate, u.pitch] = VOICE[w] || [0.88 + (k % 15) / 100, 0.75 + (k % 40) / 100]; u.onend = () => ok(true); u.onerror = () => ok(false); s.speak(u); }); }
@@ -261,11 +272,29 @@ function branch(text) { // "If the Crossroads save carried Remember, ... If Forg
 }
 async function chapter(c, i) {
   $('act').textContent = (c.level ? 'Level ' + c.level + ' \u2014 ' : 'Act ' + c.act + ' \u2014 ') + c.title; goal(''); meter(null); $('tasks').hidden = true; tilt = 0;
-  if (c.level && (c.level - 1) % 3 === 0 && c.actTitle) await slug('ACT ' + c.act + ' \u2014 ' + c.actTitle);
+  // DooBeFlunkin opens on an authored indoor classroom, not a streaming city.
+  // Prepare that exact first set before the act card: avoid an opaque curtain
+  // while waiting on the capped simulation clock, especially on slow renderers.
+  // No other story or later scene changes its choreography.
+  let openingMode = null;
+  if (config.id === 'doobeflunkin' && i === 0 && c.beats[0]?.k === 'place' && /^INT\./i.test(c.beats[0].text)) {
+    try {
+      await setScene(c.beats[0].text);
+      openingMode = g.mode;
+      g.mode = null; // movement still starts at the originally scripted place beat
+    } catch (e) {
+      console.error('classroom opening preparation failed; using normal scene transition:', e);
+    }
+  }
+  if (c.level && (c.level - 1) % 3 === 0 && c.actTitle) await slug('ACT ' + c.act + ' \u2014 ' + c.actTitle, !!openingMode);
   if (!c.beats.some((b) => b.k === 'place')) await setScene(i ? 'EXT. KANSAS CITY' : 'EXT. KANSAS CITY — NIGHT');
   const B = c.beats; for (let k = 0; k < B.length; k++) {
     const b = B[k];
-    if (b.k === 'place') { await fade(() => setScene(b.text)); await slug(b.text); }
+    if (b.k === 'place') {
+      if (k === 0 && openingMode) { g.mode = openingMode; openingMode = null; }
+      else await fade(() => setScene(b.text));
+      await slug(b.text);
+    }
     else if (b.k === 'title') await slug(b.text);
     else if (b.k === 'camera') await camera(b.text);
     else if (b.k === 'line') { bring(b.who); who = b.who; await talk([[b.who === 'NARRATOR' ? '' : b.who, b.text]]); }
