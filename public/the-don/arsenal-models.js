@@ -368,16 +368,16 @@ function utility(id,high,m){
  }else if(id==='caretaker'){
    // White/orange relief pack with soft straps, pouches and an animated
    // decorative wayfinding marker. Not medical equipment or instructions.
-   plate(g,shell,[[-.44,.13],[-.5,.38],[-.5,1.02],[-.35,1.18],[.35,1.18],[.5,1.02],[.5,.38],[.44,.13]],.58);
+   plate(g,shell,[[-.44,.13],[-.5,.38],[-.5,1.02],[-.35,1.18],[.35,1.18],[.5,1.02],[.5,.38],[.44,.13]],.58).name='caretaker-shell';
    b(g,dark,.76,.12,.63,0,.19);
    b(g,edge,.79,.42,.14,0,.55,.34);
-   b(g,light,.34,.075,.045,0,.87,.32);
+   b(g,light,.34,.075,.045,0,.87,.32).name='caretaker-status';
    for(const x of [-.29,.29]){
      b(g,dark,.115,.75,.1,x,.68,-.35,0,0,-x*.3);
      b(g,edge,.18,.32,.47,x*1.8,.44);
    }
-   const marker=new T.Group();marker.position.set(0,1.27,0);g.add(marker);g.userData.caretakerMarker=marker;
-   mesh(marker,new T.OctahedronGeometry(.12,0),light);
+   const marker=new T.Group();marker.name='caretaker-marker';marker.position.set(0,1.27,0);g.add(marker);g.userData.caretakerMarker=marker;
+   mesh(marker,new T.OctahedronGeometry(.12,0),light).name='caretaker-marker-light';
    if(high){ring(marker,edge,.19,.022,12);
      for(const x of [-.21,.21])b(g,dark,.24,.13,.055,x,.42,.42);
      b(g,edge,.37,.07,.2,0,1.2);}

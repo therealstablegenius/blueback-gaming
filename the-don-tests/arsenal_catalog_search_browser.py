@@ -27,7 +27,7 @@ with sync_playwright() as p:
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==58
     visible=page.locator('#equipment-catalog [data-asset-id]:visible')
     assert domain.input_value()=='all' and page.locator('#equipment-clear').is_disabled()
-    for choice,count in [('inspectable',58),('prototype',9),('unmodeled',0)]:
+    for choice,count in [('inspectable',58),('prototype',8),('unmodeled',0)]:
       readiness.select_option(choice)
       assert visible.count()==count
       if choice=='unmodeled':

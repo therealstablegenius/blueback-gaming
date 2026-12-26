@@ -1,0 +1,34 @@
+# THE DON — Caretaker playable care check-ins (2026-12-26)
+
+Feature parent: `e977328499342b607d2e4674151725c9b063a9ba` on `the-don-arsenal`.
+Inspected main `bdae3717df2d7354ae58c4e24f326c01d3d21766` (older equipment and mobility registries, shared game-input contract) and production `3c733e5f91278e55f8f64594b7575380b902d237` (current campaign and narration/realism state). The feature was 78 commits ahead and 33 behind production before this work; a coordinated integration of the workers' independent changes remains a release blocker. This development checkpoint neither merges nor deploys those branches.
+
+## Creative change
+
+The existing original **Caretaker** relief kit is now a selectable optional support utility in either role, in all nine chapters. It recognizes a living companion or a civilian the player has already contacted using the ordinary interaction. Within 4.5 fictional arena units, a successful check-in earns 30 optional score points and records that recipient once per attempt. The nearest eligible actor is indicated by a readable arena-direction/range cue; waiting or secured civilians, data modules, downed companions, and the player are not eligible. Up to two distinct recipients per attempt, with 12 simulation seconds between successful actions. In chapters without civilians the actual cap is one companion check-in; the HUD shows the chapter-specific remaining opportunity count and does not advertise a recharge when complete. Failing a range, status, duplicate, or cooldown check spends no charge. Paused simulation time does not recharge. New attempts reset check-ins. Choices persist separately for Don and ally, using the existing local loadout preference only.
+
+The action changes optional score and utility inventory only. It cannot contact or evacuate a survivor automatically, heal, revive, move, track real persons, skip objectives, modify companion dialogue/AI or change the core mission. The existing utility key (V), touch/click button, and standard controller X/square path handle the action. No real medical or military procedure, surveillance, external assets, binary download, runtime dependency or new render context. No unrelated game or service changed.
+
+## Verified asset budget
+
+| Class | Parent | Candidate |
+| --- | ---: | ---: |
+| Playable vehicle operations | 32 | 32 |
+| Selectable utilities | 15 | 16 |
+| Standard-issue items | 2 | 2 |
+| Inspection-only prototypes | 9 | 8 |
+| **Total inspectable items / domains** | **58 / 12** | **58 / 12** |
+
+The original white/orange PBR relief pack is reused, including the two geometry tiers and rotating decorative marker. Shell, status light and marker light now have stable named mesh identities in both tiers. Native geometry: **300 triangles / 13 meshes** detailed, **120 triangles / 9 meshes** reduced (60% fewer triangles, about 31% fewer meshes). Existing preview and brief activation animation display the same geometry. This is stylized game art, not photorealistic tactical equipment. Net runtime source growth about 3.7 KB (three equipment modules), with no additional mesh, material, texture, animation loop or dependency. Model counts are not a physical-device FPS or memory benchmark.
+
+## Executed verification
+
+- Reconstructed the parent fixture: 142 of 144 listed scoped source/test/document files matched the exact feature branch Git blob hashes; the other two were absent Markdown documents, not executable dependencies. Existing shared input blob `4b86115c18a3ec456b8ac33fc3445f1d6ce1d881` matched main and feature; locally bundled Three.js reports revision 170 (blob `6bc781491ae24ffd29ee22c8f019cdb67c2c61b7`).
+- Node 24.24.0: **166/166** parent scoped test groups; **169/169** final candidate groups. All three new native Caretaker groups fail against the unchanged parent and pass with the candidate. Covers all 18 chapter/role contexts, nearest eligible recipient, exact distance threshold, ordinary contact required, no unintended state mutation, denied calls, duplicates, paused/recharge time, score caps, role-separated persistence and both original PBR/LOD tiers. Updated actual DOM handler tests verify action text, readiness title, status and guide including the single-recipient chapter cap. All modified JS syntax and Python browser-test compilation passed.
+- Isolated candidate-utility state contract against exact production core blob `73a6b7e9b2aad3d015aae6e2db53483ce4d4e336`: **18/18** chapter/role cases. With a separate inventory attached to the production state, the normal contact path and optional score behaved as expected; mission progress, health and actor state were preserved. This is not a merged campaign or a character/narration integration test.
+- Final Chromium 158 software-WebGL runs: **3/3** (desktop keyboard/Don chapter 1, touch-emulated portrait/ally chapter 4, synthetic standard controller/ally chapter 9). Each used the real equipment search/equip/preview, both LODs (actual 300 triangles / 13 draws and 120 / 9), disposal, denied out-of-range action, contact/activation, point cap, frozen pause and role-specific choice after reload. The two civilian episodes recorded two distinct recipients for 60 points and no objective credit; the boss episode recorded one for 30 points and displayed the completed state without advertising another charge. Used a Playwright-only fixture to remove machine pressure, reposition existing actors and advance the clock to the next ready time after confirming actual cooldown/pause behavior. Ordinary contact used the existing keyboard/touch interaction and no utility action was replaced. Zero uncaught page errors in the final three cases. Desktop and mobile activation and model screenshot evidence was reviewed; the compact caption passed the mobile non-overlap assertion against the radar. An earlier multi-case software browser run stopped at preview-close in its controller case due to a target crash; the final fresh-browser rerun completed all three. A system Chromium wrapper was unavailable, so the existing compatible Chromium 158 executable was used. Isolated fixture did not contain recorded narration.
+- Physical phones, physical gamepads, real GPU frame times, full nine browser mission completions, broader fleet-model browser sweeps, full-repository build/CI and combined production realism/narration integration remain unverified. Existing stylized visuals and separate mobility operations are unchanged.
+
+## Next priorities
+
+At the coordinated release gate, reconcile the feature and production histories without overwriting character, dialogue or narration work, and validate optional care score alongside existing campaign scoring in both modes. Continue promoting the remaining eight inspection-only designs only when their gameplay has a distinct, bounded purpose and reuses the existing art and controls. Full release and deployment still require Howard's explicit authorization.

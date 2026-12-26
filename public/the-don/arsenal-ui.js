@@ -110,14 +110,19 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     // effect. Both are measured in simulation time (and freeze on pause).
     // Glyph already displays its own countdown alongside its target.
     const active=u.effect!=='glyph'?Math.ceil(u.effectRemaining):0;
-    const label=item.name+' · '+u.charges+'/'+item.charges+(cool?' · '+cool+'s recharge':'')+(active?' · '+active+'s active':'');
+    // Caretaker's capacity depends on whether the episode has escorted
+    // survivors. Do not advertise a remaining charge or recharge after
+    // every eligible check-in has already been recorded.
+    const count=u.care?(u.care.limit-u.care.checked)+' check-in'+(u.care.limit-u.care.checked===1?'':'s')+' left':u.charges+'/'+item.charges;
+    const recharging=cool&&(!u.care||u.care.checked<u.care.limit);
+    const label=item.name+' · '+count+(recharging?' · '+cool+'s recharge':'')+(active?' · '+active+'s active':'');
     if(status.textContent!==label)status.textContent=label;
     const text=utilityGuide(s)||readiness.hint;if(guide.textContent!==text)guide.textContent=text;
     const matching=!!u.glyph;
-    const rendezvous=item.effect==='rendezvous',reserve=item.effect==='reserve',shelter=item.effect==='shelter',archive=item.effect==='archive',medsling=item.effect==='companion-recovery';
-    const actionLabel=matching?'Match glyph · V':u.supply?'Deliver supplies · V':rendezvous?'Locate companion · V':reserve?'Restore shield · V':shelter?'Rest at shelter · V':archive?'Record milestone · V':medsling?'Recover companion · V':'Utility · V';
+    const rendezvous=item.effect==='rendezvous',reserve=item.effect==='reserve',shelter=item.effect==='shelter',archive=item.effect==='archive',medsling=item.effect==='companion-recovery',care=item.effect==='care-checkin';
+    const actionLabel=matching?'Match glyph · V':u.supply?'Deliver supplies · V':rendezvous?'Locate companion · V':reserve?'Restore shield · V':shelter?'Rest at shelter · V':archive?'Record milestone · V':medsling?'Recover companion · V':care?'Care check-in · V':'Utility · V';
     if(action.textContent!==actionLabel)action.textContent=actionLabel;
-    const accessibleLabel=matching?'Match the displayed symbol when it equals the target':u.supply?'Deliver relief supplies at the guided arena landmark':rendezvous?'Activate Relay Crown companion guide':reserve?'Activate Field Grid emergency shield reserve':shelter?'Activate Shelter Arc restorative aid':archive?'Record a completed fictional mission milestone with Storybox':medsling?'Recover downed fictional companion with MedSling':'Activate selected utility';
+    const accessibleLabel=matching?'Match the displayed symbol when it equals the target':u.supply?'Deliver relief supplies at the guided arena landmark':rendezvous?'Activate Relay Crown companion guide':reserve?'Activate Field Grid emergency shield reserve':shelter?'Activate Shelter Arc restorative aid':archive?'Record a completed fictional mission milestone with Storybox':medsling?'Recover downed fictional companion with MedSling':care?'Check in with nearby fictional teammate or escorted survivor':'Activate selected utility';
     if(action.getAttribute('aria-label')!==accessibleLabel)action.setAttribute('aria-label',accessibleLabel);
     const disabled=String(!readiness.available);
     if(action.getAttribute('aria-disabled')!==disabled)action.setAttribute('aria-disabled',disabled);

@@ -8,7 +8,7 @@ test('catalog covers all twelve domains; identities unique, playable utilities h
   assert.equal(ARSENAL.length,58);
   assert.equal(new Set(ARSENAL.map(a=>a.id)).size,ARSENAL.length);
   for(const domain of ['Infantry','Protection','Reconnaissance','Espionage','Communications','Medical','Rescue','Land','Air','Sea','Engineering','Logistics'])assert.ok(ARSENAL.some(a=>a.domain===domain),domain);
-  assert.equal(UTILITY.length,15);
+  assert.equal(UTILITY.length,16);
   for(const a of UTILITY){assert.ok(a.charges>0&&a.charges<=3);assert.ok(a.cooldown>=8&&a.cooldown<=24);assert.equal(itemFor(a.id),a)}
   assert.equal(ARSENAL.filter(a=>a.ready==='baseline').length,2);
 });
@@ -129,7 +129,7 @@ test('catalog is a one-to-one projection of all playable fleet IDs and preserves
  for(const ep of [0,10,null,NaN,2.5,'bad']){
   assert.equal(vehicleOperationHref('deepwatch','invalid',ep),'./mobility.html?vehicle=deepwatch&role=ally&episode=1');
  }
- assert.equal(ARSENAL.filter(item=>item.ready==='concept').length,9);
+ assert.equal(ARSENAL.filter(item=>item.ready==='concept').length,8);
 });
 
 test('shared utility readiness is read-only, agrees with blocked activation, and changes with mission context',()=>{

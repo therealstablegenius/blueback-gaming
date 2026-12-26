@@ -23,7 +23,7 @@ const baseCatalog = [
   make('trace-gloves','Trace Gloves','Protection','Engineer grip and inspection class.','graphite gloves'),
   make('sable-kit','Sable Kit','Infantry','Compact support load for machine-only encounters.','short pulse pack'),
   make('bridge-guard','Bridge Guard','Infantry','Heavy escort support class.','large protective panel'),
-  make('caretaker','Caretaker','Infantry','Rescue-oriented utility class.','white utility pack'),
+  active('caretaker','Caretaker','Infantry','Check in with your living companion or a survivor already following you for 30 optional points each. Two distinct recipients per attempt (one in chapters without survivors); no healing or mission progress.','white utility pack',2,12,'care-checkin'),
   make('cairn','Cairn 6','Land','Armored transport for coalition evacuation.','six-wheel angular hull'),
   make('bastion','Bastion Carrier','Land','Heavy protected relief carrier.','tracked rectangular hull'),
   make('roadrunner','Roadrunner','Land','Light reconnaissance transport.','open-wheel rover'),
@@ -157,7 +157,7 @@ export function createLoadoutSession(storage) {
 }
 export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
-  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {})};
+  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {}),...(item.effect==='care-checkin'?{checkIns:[]}: {})};
 }
 // Two existing fictional arena landmarks, never geographic coordinates.
 const SUPPLY_SITES=Object.freeze([
@@ -238,7 +238,7 @@ function glyphState(s) {
 export function utilityStatus(s) {
   const inv=s.inventory;if(!inv)return null;
   const effectRemaining=Math.max(0,(inv.effect?.until??s.time)-s.time);
-  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s),archive:archiveStatus(s)};
+  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s),archive:archiveStatus(s),care:caretakerStatus(s)};
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function objectivePoint(s) {
@@ -260,6 +260,35 @@ function rendezvousGuide(s){
   const down=s.ally.hp<=0, label=down?'Companion down':'Companion';
   if(companionNearby(s))return label+' · Nearby'+(down?' · Stay close to assist':'');
   return label+' · '+boundedDirection(s.player,s.ally)+' · '+Math.ceil(distance(s.player,s.ally))+' arena units';
+}
+// Caretaker records optional check-ins with existing fictional actors only.
+// It neither contacts waiting survivors nor changes their AI, health, location
+// or objective state. A recipient may be checked in exactly once per attempt.
+const CARE_RANGE=4.5, CARE_REWARD=30;
+function caretakerStatus(s){
+ if(s.inventory?.id!=='caretaker')return null;
+ const inv=s.inventory,checked=inv.checkIns;
+ const survivors=s.objects.filter(o=>o.kind==='civilian');
+ const recipients=[
+  ...(s.ally.hp>0?[{id:'companion',name:'Companion',actor:s.ally}]:[]),
+  ...survivors.filter(o=>o.state==='following').map(o=>({id:'civilian:'+o.id,name:'Escorted survivor',actor:o}))
+ ].filter(o=>!checked.includes(o.id));
+ const nearest=recipients.reduce((best,p)=>!best||distance(s.player,p.actor)<distance(s.player,best.actor)?p:best,null);
+ const range=nearest?distance(s.player,nearest.actor):null;
+ return {checked:checked.length,limit:Math.min(itemFor(inv.id).charges,1+survivors.length),
+  target:nearest?.id??null,name:nearest?.name??null,inRange:range!==null&&range<=CARE_RANGE,
+  range:range===null?null:Math.ceil(range),direction:nearest?boundedDirection(s.player,nearest.actor):null,
+  waiting:survivors.some(o=>o.state==='waiting')};
+}
+function caretakerReadiness(s){
+ const care=caretakerStatus(s),summary='Care '+care.checked+'/'+care.limit;
+ if(!(s.player.hp>0))return {available:false,code:'player-down',reason:'Caretaker requires an active player.',hint:summary};
+ if(care.checked>=care.limit)return {available:false,code:'care-complete',reason:'All available Caretaker check-ins recorded.',hint:summary+' · Complete'};
+ if(!care.target)return {available:false,code:'care-awaiting',reason:'No unchecked living teammate or contacted survivor is available.',
+  hint:summary+' · '+(care.waiting?'Contact a survivor first':'No unchecked recipient')};
+ if(!care.inRange)return {available:false,code:'care-range',reason:'Move within 4.5 arena units of the indicated recipient.',
+  hint:summary+' · '+care.name+' · '+care.direction+' · '+care.range+' units'};
+ return {available:true,code:'ready',reason:'',hint:summary+' · '+care.name+' in reach · +30 pts'};
 }
 // Shared read-only readiness contract: the HUD and activation path use the
 // same rules so a contextual restriction cannot look like an available charge.
@@ -297,9 +326,11 @@ export function utilityAvailability(s){
   if(s?.status!=='playing'||!item||item.ready!=='utility')return blocked('inactive','Utility unavailable.');
   // Starting a puzzle consumes a charge; matching its symbols does not.
   if(item.effect==='glyph'&&glyphState(s))return {available:true,code:'matching',reason:'',hint:''};
+  if(item.effect==='care-checkin'){const care=caretakerStatus(s);if(care.checked>=care.limit)return caretakerReadiness(s);}
   if(inv.charges<=0)return blocked('empty','No charges remaining.');
   if(s.time<inv.nextAt)return blocked('cooldown','Utility recharging.');
   if(item.effect==='companion-recovery')return medslingReadiness(s);
+  if(item.effect==='care-checkin')return caretakerReadiness(s);
   if(item.effect==='heal'&&!healingTarget(s))return blocked('no-injury','No injured teammate in reach.','Needs an injured teammate in reach.');
   if(item.effect==='triage'){
     const targets=triageRestorations(s);
@@ -352,7 +383,11 @@ export function useUtility(s) {
     return {ok:true,reason:'Glyph Key: '+inv.effect.matched+'/3 symbols matched.'};
   }
   let message='',effect=null;
-  if(item.effect==='companion-recovery'){
+  if(item.effect==='care-checkin'){
+    const care=caretakerStatus(s);
+    inv.checkIns.push(care.target);s.score+=CARE_REWARD;
+    message='Care check-in +'+CARE_REWARD+' pts';
+  }else if(item.effect==='companion-recovery'){
     s.ally.hp=MEDSLING_HEALTH;
     // Newer campaign recovery builds track a separate progress meter.
     // Reset that existing field without adding it to older save/state shapes.
@@ -404,6 +439,12 @@ export function useUtility(s) {
 }
 export function utilityGuide(s) {
   if(s.inventory?.id==='storybox')return archiveGuide(s);
+  if(s.inventory?.id==='caretaker'){
+    const care=caretakerStatus(s),summary='Care '+care.checked+'/'+care.limit;
+    if(care.checked>=care.limit)return summary+' · Complete';
+    if(s.time<s.inventory.nextAt)return summary+' · Recharging';
+    return caretakerReadiness(s).hint;
+  }
   const supply=nextSupply(s);
   if(supply){
     const progress='Relief deliveries '+supply.delivered+'/'+supply.total;

@@ -8,7 +8,7 @@ import {createAssetModel,modelTriangleBudget,animateAsset,disposeAsset} from '..
 test('Shelter Arc trades mobility for bounded personal restoration at either existing arena landmark in both roles and all nine episodes',()=>{
  const item=itemFor('shelter');
  assert.deepEqual([item.ready,item.effect,item.charges,item.cooldown],['utility','shelter',2,24]);
- assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,15);
+ assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,16);
  assert.ok(catalogMatches(item,'utility','shelter arc','Engineering'));
  assert.equal(catalogMatches(item,'concept','shelter arc'),false);
  for(const ep of EPISODES)for(const role of ['don','ally']){
