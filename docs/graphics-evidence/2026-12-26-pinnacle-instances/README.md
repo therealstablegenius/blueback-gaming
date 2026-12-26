@@ -1,0 +1,38 @@
+# Pinnacle Chess / Oracle arena — instance lifecycle scorecard
+2026-12-26 CST. Draft only. Selected the in-world Pinnacle chess arena for this rotation. Live route /casino-floor/ delivered HTTP 200, manifest commit b94cec40609e96d68541e60171d65d223a67f301, same as main; index SHA-256 matched manifest. Live chess-arena.js Git blob 5b9a348eaf69fef10bbfbb15b4e1eb2f88a903ee matches the exact main source; Three.js SHA-256 ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb matches built copy. Live walk.js, sanctum.js, chess-game.js and floor.css also matched the local built copies. Existing draft #145 changes Sanctum, not this module. No assets added, no backend, rule, receipt, betting, wallet, auth, RNG, network, audio or other scene changes. Existing original stone models, marks, shadows, camera, motion and audio remain.
+
+## Evidence and method
+Actual Chromium 158.0.8127.0, Node 24.24.0, Linux VM AMD EPYC 9V74 host reported, ANGLE Vulkan SwiftShader software WebGL2 (not physical GPU). 1× device scale, desktop 960×640, portrait touch emulation 390×844, low landscape touch emulation 568×320, reduced-motion low portrait 390×844. Isolated component harness loads live-matched modules, fixed camera and synthetic ambient light; *not* the full game or a genuine phone. 120 fixed 1/60-second updates after settling; buffer version counters measure invalidations, not measured GPU transfers. Two deterministic capture bursts at different lifetimes after a previously completed capture, then stress 12 bursts to exercise ring wrap. Each frame steps the actual arena logic; renders selected frames only. No input-to-photon or frame pacing measurement. CPU tick median below clock granularity (0 ms), p95 varied 0.1–0.3 ms across reruns and profiles, not comparable GPU performance. 64 vertical world-space pick rays per profile and three local chess moves verified against chess.js board; no actual touch latency claim. Three.js renderer.info counts submitted instance triangles including stale slots.
+
+| Profile | Contact-shadow invalidations/120 | Shard invalidations/120 | Partial submitted slots (live slots 48 except reduced) | Partial triangles | Ray centers |
+|---|---:|---:|---:|---:|---:|
+| Desktop |120→0|120→0|144→48|33,144→32,760|64/64→64/64|
+| Portrait |120→0|120→0|144→48|33,144→32,760|64/64→64/64|
+| Low landscape |120→0|120→0|144→48|23,096→22,712|64/64→64/64|
+| Reduced low portrait |120→0|120→0|0→0|22,520→22,520|64/64→64/64|
+
+Candidate confirms matching contact shadow positions, selected lift, colour mapping of packed live shards, wrap capacity (400 normal/160 low), zero expired instances after settling and zero JS/console errors in isolated renderer. 12/12 chess move position checks on both. Captures do not alter chess rules. Four resting screenshots are byte-identical; one pair included, other profiles/raw counters in JSON; design intentionally unchanged. No performance uplift claim beyond matched counters. Direct comparison source: [Three.js InstancedMesh](https://threejs.org/docs/pages/InstancedMesh.html), [update guide](https://threejs.org/manual/pages/how-to-update-things.html).
+
+Reproduce with checkout and npm run build:casino, install Playwright in engine/axiom as CI does, set NODE_PATH to that node_modules, run MODE=before ASSET_ROOT=baseline-folder EVIDENCE=output node deploy/check-chess-instance.cjs; baseline directory contains main chess-arena.js and same built three.module.js/chess-rules.js. Run MODE=after ASSET_ROOT=dist-casino/casino-floor EVIDENCE=output node deploy/check-chess-instance.cjs. Exact workflow also builds head, runs full existing suites, checks actual built route desktop/touch with reduced motion and runs visual gate. Verify baseline/candidate route screenshot separately; local storage and network are isolated, no public session or purchases.
+
+## Industry benchmark
+[Chess Ultra publisher](https://ripstone.com/chess-ultra/) documents 4K presentation, antique wood and felt close-up craftsmanship, VR direct manipulation, GM-approved AI. [Official PlayStation listing](https://store.playstation.com/en-us/product/UP2070-CUSA06580_00-PURECHESSULTRAAA/) lists 10 levels, >80 puzzles, tutorial, local/online time controls and tournaments. [Lichess browser features](https://lichess.org/features) document analysis, puzzles, studies, variants and practice. No peer execution or hardware-matched performance samples; no copyrighted models/content copied. 
+| Metric | Status against peers and Blueback evidence |
+|---|---|
+| Photorealism/materials | Below documented Chess Ultra material detail target qualitatively: original stone PBR, procedural seams, baked board field, no demonstrated calibrated scanned materials/close-up detail. No like-for-like visual comparison. |
+| Geometry/scale/environment | Stylized authored set in fictional floating arena; recognisable silhouettes, local rest captures. U for peer-comparable fidelity. |
+| Lighting, reflections, atmosphere | Local fixture lights, contact shadow planes, standard material; GI/reflection/shadow quality U. |
+| Character anatomy/animation | N/A isolated board; Oracle Howard scene U; remaining hand contact/rigging and expression priority. |
+| Camera/VFX | Comparable only authored 3D chess presentation; local deterministic capture cleanup. Peer fidelity/animation U. |
+| Gameplay depth | Both support chess practice/analysis features in documentation/source; Lichess documented variants/studies/tournaments not verified in Blueback; U overall. |
+| Game feel/input latency | 64/64 rays per profile; local position and lift correctness only. No physical input response or peer latency benchmark. U. |
+| UI/onboarding/navigation/accessibility | Actual route tests pending; local desktop reached Oracle reading, analysis board, top view and move input, then browser screenshot crashed and exit not verified; synthetic profiles use reduced motion correctly; keyboard/screen-reader board access not verified. U. |
+| Frame times/load/memory/scaling | Same-profile invalidation reduction and fewer submitted triangles; no comparable peer FPS or latency, no actual GPU/phone. U. |
+| Audio | Muted synthetic harness, no listening. U. |
+| Save/recovery, network & multiplayer | No online play, no private account, isolated offline component. U; current source unchanged. |
+| Casino demo/receipt flow, map fidelity | Not applicable to selected fictional board; still unverified as held in portfolio. |
+| Polish | Identical rest visuals, dense shard indices and 12 move checks; candidate remains held. U peer. |
+
+Comparable measured wins vs peers: none. Above industry leaders: none. Score criteria: 0 broken, 1 prototype, 2 coherent stylized/preproduction, 3 convincing production, 4 demonstrated industry-leading by comparable measurement. U unknown, N/A not applicable; no aggregation of U/N/A. Unchanged material 2→2, geometry 2→2, lighting 2→2, character N/A, camera/effects 2→2 (same visuals; cleanup), game-feel 2→2 (local moves only), UI U, performance U (proxy only), polish 1→2 for tested instance lifecycle; production overall remains U. 
+## Backlog and release gate
+P0 exact current-head full build, visual/interaction/regression and physical mobile/GPU, screen reader and keyboard board interaction. P1 photoreal cabinet/board material microsurfaces, independently authored realistic indoor lighting, calibrated environment reflections, true contact/surface response, rig reach and human motion. P1 offline recovery, audio review and multiplayer stability via owners. Keep #145 separate. No deployment. Local workspace disk pressure prevents safe full checkout/build; CI is mandatory. No production changes or cost.
