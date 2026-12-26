@@ -1,120 +1,143 @@
-# Portfolio coverage refresh — 2026-12-24 15:51 CST
+# Blueback portfolio coverage — 2026-12-26 (CST)
 
-Observed live build 3b11befbd8e1b37f50a292f2cee79b744e9644c8; isolated branch base 34b347e407ad06b03db51e7574b686030443a3f4. Live public Arena shell/JS successfully retrieved; no direct live gameplay. Independent monitor at 15:33–36: 142/142 service and 15/15 browser sampled checks across four reports. https://github.com/therealstablegenius/blueback-gaming/issues/84#issuecomment-8047049729. U = unverified; historical scores [portfolio baseline](../../graphics-quality-baseline.md). Carry forward 92 route/alias/component rows, not 92 unique games; no fresh full navigation crawl.
+Main and live build manifest inspected at b94cec40609e96d68541e60171d65d223a67f301 (CST 2026-12-26). Five commits since prior matrix: aerospace, civic references/parks, reserve narrative and audio, monitor. No canonical route changes in comparison; reserve additions are staged content, not discovered live routes. Current live casino-floor index and chess-arena source matched. All older observations are historical unless specifically noted. Rubric: [graphics-quality-baseline.md](../../graphics-quality-baseline.md).
 
-| Canonical experience/route | Public route | Dec 24 evidence | Next |
+| Canonical route or component | Public entry | Current evidence | Next test |
 |---|---|---|---|
-| `/` | `/` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/cabinet?mode=classic` | `/cabinet?mode=classic` | Source-only 07:47 demo-readout and receipt clarity candidate; gameplay and current device visuals U | P0 browser validation of default Focus and Restore (all four modes); P1 physical GPU/device, animation/audio |
-| `/cabinet?mode=royale` | `/cabinet?mode=royale` | Source-only 07:47 demo-readout and receipt clarity candidate; gameplay and current device visuals U | P0 browser validation of default Focus and Restore (all four modes); P1 physical GPU/device, animation/audio |
-| `/cabinet?mode=single` | `/cabinet?mode=single` | Source-only 07:47 demo-readout and receipt clarity candidate; gameplay and current device visuals U | P0 browser validation of default Focus and Restore (all four modes); P1 physical GPU/device, animation/audio |
-| `/cabinet?mode=five` | `/cabinet?mode=five` | Source-only 07:47 demo-readout and receipt clarity candidate; gameplay and current device visuals U | P0 browser validation of default Focus and Restore (all four modes); P1 physical GPU/device, animation/audio |
-| `/casino-floor/#/chess` | `/casino-floor/#/chess` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/#/hallway` | `/casino-floor/#/hallway` | HTTP 200 parent HTML; isolated corridor test (see scorecard); full live gameplay, audio and real devices U | P0 real-device integration, scene choice/error recovery, true 3D geometry; preserve active doors |
-| `/casino-floor/#/walk` | `/casino-floor/#/walk` | Source/built navigation only; gameplay U | P1 Oracle whole-scene/composer and real GPU; previous draft remains held |
-| `/casino-floor/ales-circle.html` | `/ales-circle` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/badly-broken.html` | `/badly-broken` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/black-salt.html` | `/casino-floor/black-salt.html` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/black-salt.html?part=1` | `/black-salt` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/black-salt.html?part=2` | `/black-salt-2` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/black-salt.html?part=3` | `/black-salt-3` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/book-tour.html` | `/book-tour` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/bullet-train.html` | `/train` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/causeway.html` | `/causeway` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/cave-kit.html` | `/cave-kit` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/cave-world.html` | `/cave-world` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/courtroom.html` | `/courtroom` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/crossing.html` | `/crossing` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/diesel.html` | `/diesel` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/drag.html` | `/drag` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/dungeon-chamber.html` | `/dungeon` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/estates.html` | `/estates` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/fleet.html` | `/fleet` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/gate70.html` | `/last-exit` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/heavell.html` | `/heavell` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/heist.html` | `/heist` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/howard-mall.html` | `/mall` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/i70.html` | `/i-70` | Current live HTML and JS/CSS hashes verified; radar source-only candidate, see README; current browser, audio, map fidelity and device performance U | P0 candidate integration and physical mobile before release; P1 map and real GPU checks |
-| `/casino-floor/index.html` | `/casino-floor/` | Current 05:53 HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/kc-3d.html` | `/kc-3d` | Current 05:53 HTTP 200 HTML shell only; gameplay U | P1 coordinate civic map worker; map feature/accuracy and device test |
-| `/casino-floor/kc-3d.html?tab=3rd-district` | `/3rd-district` | Source/built navigation only; gameplay U | P1 coordinate civic map worker; map feature/accuracy and device test |
-| `/casino-floor/kc-3d.html?tab=tour` | `/tour` | Source/built navigation only; gameplay U | P1 coordinate civic map worker; map feature/accuracy and device test |
-| `/casino-floor/killa-city.html` | `/killa-city` | Paired local SwiftShader desktop/portrait: 2040→0 stable HUD mutations, zero RGB difference across 3 views, keyboard/touch parity, 172 release tests + 2 engine + 5 SaaS passed. Historic scores retained; live gameplay/device/audio/competitive U | P0 exact-head CI, split startup phases; P1 physical devices, character illumination/geometry/cover |
-| `/casino-floor/npc-reactions.html` | `/npc-reactions` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/ozark-dive.html` | `/dive` | Source reviewed 10:49; existing render budget/adaptation; public retrieval unavailable; gameplay U | P1 profile and validate adaptation on real devices, do not add a competing policy |
-| `/casino-floor/paramotor.html` | `/paramotor` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/paseo.html` | `/paseo` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/prison-sim.html` | `/prison-sim` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/prison-werewolf.html` | `/prison-werewolf` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/prospect.html` | `/prospect` | #136 exact head both CI gates passed: native scene desktop/portrait screenshots identical, 21→0 invalidations, 18→0/6→0 texture updates; historic score retained | P0 rebase and exact-head rerun, physical devices/audio/network U; hold |
-| `/casino-floor/queen.html` | `/infinite-queen` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/riverboat.html` | `/casino-floor/river-run.html` | Source-only 10:49 pixel budget candidate; 10 synthetic profiles + 12 mocked resizes passed; actual visual quality/performance/gameplay U; prior captain score historical 2/2/2/2/2/U/2/U/U | P0 full runtime gate, high/auto/low screenshots and actual GPU/device performance; P1 water/vessel and geo fidelity |
-| `/casino-floor/she-devil.html` | `/she-devil` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/stl-nights.html` | `/stl-nights` | Source/built navigation only; gameplay U | P0 full scene launch, control/animation and physical GPU test before release |
-| `/casino-floor/sunken-town.html` | `/casino-floor/sunken-town.html` | Source reviewed 10:49; actual gameplay and scene selection U | P1 distinguish 2D story from 3D route, rotate runtime checks |
-| `/casino-floor/truth-ave.html` | `/truth-ave` | Current 05:53 HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/truth-ave.html?city=anc` | `/anchorage` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/truth-ave.html?city=como` | `/columbia` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/truth-ave.html?city=cpt` | `/cape-town` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/truth-ave.html?city=dxb` | `/dubai` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/truth-ave.html?city=jc` | `/jefferson-city` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/truth-ave.html?city=ldn` | `/london` | HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/truth-ave.html?city=stl` | `/st-louis` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/truth-ave.html?city=tyo` | `/tokyo` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/truthave.html` | `/truthave` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/underground.html` | `/underground` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/casino-floor/werewolf.html` | `/world-tour` | Source/built navigation only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/room?game=baccarat` | `/room?game=baccarat` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=bid-whist` | `/room?game=bid-whist` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=bingo` | `/room?game=bingo` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=blackjack` | `/room?game=blackjack` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=craps` | `/room?game=craps` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=dominoes` | `/room?game=dominoes` | Current 05:53 HTTP 200 HTML shell only; gameplay U | P1 full turn/round, physical mobile and multiplayer check |
-| `/room?game=holdem` | `/room?game=holdem` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=pai-gow` | `/room?game=pai-gow` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=pitty-pat` | `/room?game=pitty-pat` | HTTP 200 HTML shell only; gameplay U | P0 real-device full practice lifecycle, screen reader and shared-bundle release gate |
-| `/room?game=poker` | `/room?game=poker` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=roulette` | `/room?game=roulette` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=slots` | `/room?game=slots` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=solitaire` | `/room?game=solitaire` | Source confirms existing choice of standalone, system (Ezmerelda AI), or friend race; historical shell 200, current games U | P1 keyboard selection/focus continuity and mobile layout in race; separate source and no logic changes |
-| `portal/solitaire/index.html` (build mapping) | `/casino-floor/solitaire/index.html` | Standalone classic Klondike; source-only pointer cancellation and ownership: 7/17 → 17/17 in stubbed exact fragment, full browser U | P0 candidate real-device and integrated build verification; P1 full keyboard play, low-motion static hint, zoom/reflow |
-| `/room?game=spades` | `/room?game=spades` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=three-card` | `/room?game=three-card` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=trucker-bingo` | `/room?game=trucker-bingo` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/room?game=tunk` | `/room?game=tunk` | HTTP 200 HTML shell only; gameplay U | P0 real-device full practice lifecycle, screen reader and shared-bundle release gate |
-| `/room?game=video-poker` | `/room?game=video-poker` | Source/built navigation only; gameplay U | P1 demo UX, tables/seat/receipt clarity only; rules/wallet untouched |
-| `/slaughterhouse9/index.html` | `/slaughterhouse9/` | Current 05:53 HTTP 200 HTML shell only; gameplay U | P1 rotate visual, input, accessibility and real-device coverage |
-| `/the-don/director-cam.html` | `/the-don/director-cam.html` | Source/built navigation only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
-| `/the-don/garden.html` | `/the-don/garden.html` | Source/built navigation only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
-| `/the-don/index.html` | `/the-don/` | Source/built navigation only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
-| `/the-don/mobility.html` | `/the-don/mobility.html` | Current 05:53 HTTP 200 HTML shell only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
-| `/the-don/skyshield.html` | `/the-don/skyshield.html` | Source/built navigation only; gameplay U | P1 coordinate dedicated Don workers; no overlapping edits |
-| `/slots.html` | `/slots.html` | Source/built navigation only; gameplay U | P1 walk-up, reel visibility and responsive controls |
-| `/orbital.html` | `/orbital.html` | Source/built navigation only; gameplay U | P1 reel layout, motion, controls and audio |
-| `/casino-floor/#/floor` | `/casino-floor/#/floor` | Source/built navigation only; gameplay U | P1 standalone floor/cabinets |
-| `/casino-floor/#/dominoes` — Classic floor mode | `/casino-floor/#/dominoes` | Source-only pip geometry: 49/49 oriented faces match canonical layout in candidate mock, previously 0/49; gameplay U | P0 test visual fit and actions on physical/desktop clients; P1 keyboard selection, 3D tile contact and board layout |
-| `/casino-floor/#/dominoes` — All Fives floor mode | Same URL, in-room mode switch | Shared hand faces fixed by candidate; All Fives spinner board already canonical (7/7 halves unchanged); gameplay U | P0 test board/hand consistency, round/arm choice, responsive sizing |
-| `/casino-floor/#/studio` | `/casino-floor/#/studio` | Source/built navigation only; gameplay U | P2 preserve existing audio and controls |
-| `/casino-floor/#/tv` | `/casino-floor/#/tv` | Source/built navigation only; gameplay U | P2 preserve media control and accessibility |
+| `/` | `/` | Current live HTTP 200; manifest SHA-256 match; gameplay U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/cabinet?mode=classic` | `/cabinet?mode=classic` | 9 paired profile observations per mode; revised draft fit and disclosure. Royale receipt only. See current scorecard. | P0 physical GPU, iOS/Android, screen reader, receipt while focused |
+| `/cabinet?mode=five` | `/cabinet?mode=five` | 9 paired profile observations per mode; revised draft fit and disclosure. Royale receipt only. See current scorecard. | P0 physical GPU, iOS/Android, screen reader, receipt while focused |
+| `/cabinet?mode=royale` | `/cabinet?mode=royale` | 9 paired profile observations per mode; revised draft fit and disclosure. Royale receipt only. See current scorecard. | P0 physical GPU, iOS/Android, screen reader, receipt while focused |
+| `/cabinet?mode=single` | `/cabinet?mode=single` | 9 paired profile observations per mode; revised draft fit and disclosure. Royale receipt only. See current scorecard. | P0 physical GPU, iOS/Android, screen reader, receipt while focused |
+| `/casino-floor/#/chess` | `/casino-floor/#/chess` | Chess module source-matched; paired component rendering and ray/position checks. Exact f906f5b6 paired and general Graphics passed; current-main rerun pending. | P0 exact-head build/visual gate and actual device; P1 material realism, controls and physical GPU |
+| `/casino-floor/#/dominoes` | `/casino-floor/#/dominoes` | Historical #196 merged; live compiled dominoes.js matches current manifest and contains canonical pip positions; runtime U. | P1 practice runtime, mobile legibility and network |
+| `/casino-floor/#/floor` | `/casino-floor/#/floor` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/#/hallway` | `/casino-floor/#/hallway` | Historical prior-pass #120 hold; compact hit failures. Current runtime U. | P0 mobile picker/doors and radio overlay |
+| `/casino-floor/#/studio` | `/casino-floor/#/studio` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/#/tv` | `/casino-floor/#/tv` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/#/walk` | `/casino-floor/#/walk` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/ales-circle.html` | `/ales-circle` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/alone.html` | `/alone` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/operating-room.html` | `/operating-room`, `/or`, `/surgery`, `/surgery-sim` | Prior software-renderer local checks 47/75→75/75; 3/3 existing CPU tests. Exact-head CI candidate compact debrief failed (74/75); three focused local repeat runs 20/20 each, did not reproduce; #235 held. | P0 actual touch devices, audio/HUD focus, physical performance; P1 camera fit, authored materials, educational review |
+| `/casino-floor/anatomy.html` | `/anatomy` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/ekg.html` | `/ekg` | Historical HTTP 200/source match. Paired emulated browser input 37/54→52/54; exact-head paired CI reproduced compact and landscape post-drag Reset failures; general graphics/build and existing tests passed. #237 held. | P0 physical compact/landscape touch recovery, radio overlap; P1 educator review, broader documented curriculum, no clinical validation |
+| `/casino-floor/badly-broken.html` | `/badly-broken` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/black-salt.html` | `/casino-floor/black-salt.html` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/black-salt.html?part=1` | `/black-salt` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/black-salt.html?part=2` | `/black-salt-2` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/black-salt.html?part=3` | `/black-salt-3` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/book-tour.html` | `/book-tour` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/bullet-train.html` | `/train` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/causeway.html` | `/causeway` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/cave-kit.html` | `/cave-kit` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/cave-world.html` | `/cave-world` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/certificate.html` | `/certificate` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/courtroom.html` | `/courtroom` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/crossing.html` | `/crossing` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/crossroads.html` | `/crossroads` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/diesel.html` | `/diesel` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/doobeflunkin.html` | `/doobeflunkin` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/drag.html` | `/drag` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/dungeon-chamber.html` | `/dungeon` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/estates.html` | `/estates` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/fleet.html` | `/fleet` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/gate70.html` | `/last-exit` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/heavell.html` | `/heavell` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/heist.html` | `/heist` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/homes.html` | `/homes` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/howard-mall.html` | `/mall` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/i70.html` | `/i-70` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/index.html` | `/casino-floor/` | Current live HTTP 200; manifest SHA-256 match; gameplay U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/institute.html` | `/institute` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/kc-3d.html` | `/kc-3d` | Source changed in #221; airport operations owned by separate worker; graphics U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/kc-3d.html?tab=3rd-district` | `/3rd-district` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/kc-3d.html?tab=tour` | `/tour` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/keeper.html` | `/keeper-of-the-rage` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/killa-city.html` | `/killa-city` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/magic-girl-black.html` | `/magic-girl-black` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/npc-reactions.html` | `/npc-reactions` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/osats.html` | `/osats` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/ozark-dive.html` | `/dive` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/paramotor.html` | `/paramotor` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/paseo.html` | `/paseo` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/practice.html` | `/practice` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/prison-sim.html` | `/prison-sim` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/prison-werewolf.html` | `/prison-werewolf` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/prospect.html` | `/prospect` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/queen.html` | `/infinite-queen` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/registrar.html` | `/registrar` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/riverboat.html` | `/casino-floor/river-run.html` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/she-devil.html` | `/she-devil` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/slaughterhaus-8.html` | `/slaughterhaus-8` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/solitaire/index.html` | `/casino-floor/solitaire/index.html` | Prior paired gesture/keyboard/animation evidence 38/38; exact prior-head workflow passed [51918913747](https://github.com/therealstablegenius/blueback-gaming/actions/runs/51918913747), still draft #131, not deployed. | P0 current main resync and physical/accessibility gates |
+| `/casino-floor/stl-nights.html` | `/stl-nights` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/sunken-town.html` | `/casino-floor/sunken-town.html` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/the-things-we-keep.html` | `/the-things-we-keep` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/truth-ave.html` | `/truth-ave` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/truth-ave.html?city=anc` | `/anchorage` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/truth-ave.html?city=como` | `/columbia` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/truth-ave.html?city=cpt` | `/cape-town` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/truth-ave.html?city=dxb` | `/dubai` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/truth-ave.html?city=jc` | `/jefferson-city` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/truth-ave.html?city=ldn` | `/london` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/truth-ave.html?city=stl` | `/st-louis` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/truth-ave.html?city=tyo` | `/tokyo` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/casino-floor/truthave.html` | `/truthave` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/underground.html` | `/underground` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/werewolf.html` | `/world-tour` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/casino-floor/wicked.html` | `/wicked-cricket` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/genine/index.html` | `/genine` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/mandingo-wave-radio` | `/mandingo-wave-radio` | Prior inventory; current runtime U. | P0 handoff overlay; no audio changes |
+| `/nasa-maps/index.html` | `/nasa-maps/index.html` | Prior inventory; current runtime U. | P1 map accuracy, motion, streaming and actual GPU; coordinate mapping/feed workers |
+| `/orbital.html` | `/orbital.html` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/room?game=baccarat` | `/room?game=baccarat` | Live public mode menu markup verified, no system/friend session created. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=bid-whist` | `/room?game=bid-whist` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=bingo` | `/room?game=bingo` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=blackjack` | `/room?game=blackjack` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=craps` | `/room?game=craps` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=dominoes` | `/room?game=dominoes` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=holdem` | `/room?game=holdem` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=pai-gow` | `/room?game=pai-gow` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=pitty-pat` | `/room?game=pitty-pat` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=poker` | `/room?game=poker` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=roulette` | `/room?game=roulette` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=slots` | `/room?game=slots` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=solitaire` | `/room?game=solitaire` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=spades` | `/room?game=spades` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=three-card` | `/room?game=three-card` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=trucker-bingo` | `/room?game=trucker-bingo` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=tunk` | `/room?game=tunk` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/room?game=video-poker` | `/room?game=video-poker` | Prior inventory; current runtime U. | P1 practice-only legibility and table lifecycle; coordinate multiplayer |
+| `/slaughterhouse9/index.html` | `/slaughterhouse9/` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/slots.html` | `/slots.html` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `/the-don/director-cam.html` | `/the-don/director-cam.html` | Prior inventory; current runtime U. | P1 coordinate dedicated worker; original staged visuals and device test |
+| `/the-don/garden.html` | `/the-don/garden.html` | Prior inventory; current runtime U. | P1 coordinate dedicated worker; original staged visuals and device test |
+| `/the-don/index.html` | `/the-don/` | Prior inventory; current runtime U. | P1 coordinate dedicated worker; original staged visuals and device test |
+| `/the-don/mobility.html` | `/the-don/mobility.html` | Prior inventory; current runtime U. | P1 coordinate dedicated worker; original staged visuals and device test |
+| `/the-don/skyshield.html` | `/the-don/skyshield.html` | Prior inventory; current runtime U. | P1 coordinate dedicated worker; original staged visuals and device test |
+| `https://eliworkstation.com` | `https://eliworkstation.com` | Prior inventory; current runtime U. | P0 handoff overlay; no audio changes |
+| `https://inthemargin.bluebackgaming.com/` | `https://inthemargin.bluebackgaming.com/` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
+| `https://truckitup.io/` | `https://truckitup.io/` | Prior inventory; current runtime U. | P1 rotate visual, controls, accessibility, device and reliability baseline |
 
-92 route/experience/component rows (one floor dominoes row split into Classic and All Fives; same URL), not 92 distinct games. Oracle Sanctum, hall/cabinet props, amphitheater, portals/doors, chess, stage and city are individual components for rotation under the baseline. Slaughterhouse 9 has nine source acts, not nine verified live releases; THE DON has separate series, mobility, garden, skyshield and director-cam routes. All component/game scoring not specifically updated here retains historical evidence or U.
+## Explicit scene/component coverage (not additional games)
+
+| Core component | Public entry | Current coverage | Next test |
+|---|---|---|---|
+| Casino floor / Oracle Classic | `/casino-floor/#/floor` | U, source inventory only this pass | P1 original cabinet materials, receipts, touch; no wagers |
+| Casino floor / active doors and decor | `/casino-floor/#/hallway` | U, source inventory only this pass | P0 compact hit-testing and ambient interference, #120/#143 |
+| Oracle Sanctum / reading and character movement | `/casino-floor/#/walk` | Historical #145 exact-head general graphics gate passed; still draft and current-main integration and device verification U. | P1 #145 reduced-motion and texture lifetime; character reach and PBR |
+| Oracle chess arena | `/casino-floor/#/walk` | Current paired component scene: 4 profiles idle matrix invalidations 120→0 each buffer; 64/64 ray hits per profile; capture 144→48 submitted instances in 3 moving profiles; screenshots identical at rest. Current local portrait touch 11/11 both, drawer fixture 9/9 targets; desktop candidate incomplete. Draft held. | P0 full route, actual touch/GPU; P1 material/lighting, input accessibility and broader game depth |
+| Oracle Sankofa amphitheater | `/casino-floor/#/walk` | U, source inventory only this pass | P1 stage visibility and safe audio check |
+| Shared card table geometry / card backs and faces | `/room?game=blackjack` | U, source inventory only this pass | P1 card contrast, orientation, accessibility; practice only |
+| KC 3D / airport | `/kc-3d` | U, source inventory only this pass | P1 civil simulation staging and original aircraft, coordinate #221 owner |
+| KC 3D / rail and transit | `/kc-3d` | U, source inventory only this pass | P1 track scale, arrival display, no location data |
+| Truth Ave / streetcar stops and pedestrian scene | `/truth-ave` | U, source inventory only this pass | P1 map/animation/lighting, coordinate feed worker |
+| I-70 / truck cab and environmental corridor | `/i-70` | U, source inventory only this pass | P1 environmental detail, input and cab personalization; coordinate #177/#174 |
+
+114 route/component/adjacent portal rows plus 10 explicit nested component rows. Aliases may share engines, not 114 distinct games. No purchases, accounts or public play transactions. Sound, multiplayer, full recovery, assistive technology, real GPU/device and map fidelity remain unknown unless explicitly verified. Next rotation: Killa City #137, I-70/Diesel #177/#174, Floor Dominoes runtime, then longest-unverified; return Oracle Sanctum character reach/lighting and Broadway stage, test #145 separately. Keep drafts held until exact current-main and release gates; do not merge overlapping patches independently.
 
 
-Current shell checks also include /health and /build.json (200), four I-70 HUD assets (200, exact source hash). All other rows retain prior evidence, not new checks. Main #122 and #123 other worker fixes not independently exercised. This pass is not a full-game portfolio certification.
 
-06:47 CST: No new independent live check. Main comparison since f015173 includes reserve scene/audio and engine/monitor changes; no public route HTML among reported changed files. Reserve content not counted as verified public title. All historical status rows dated earlier remain past observations. Current focus Killa City; other workers' changes not independently revalidated.
+05:56 CST update: main/live `b15a4ca9d784cc772e479f6e5b146bfc7702b6ef`; live arena unchanged. No route inventory changes identified in source compare, so 114 + 10 coverage rows remain. Follow-up limited to held chess mobile path and evidence, no new scene audit. See updated [scorecard](README.md). Next rotation remains as above.
 
-07:47 CST: source-only cabinet pass. The prior Arena, I-70, and hallway candidates' historical evidence is not new verification; do not promote their scores from this pass. No site or backend changes deployed.
-
-08:44 CST: current source lobby featured navigation includes Truth Ave (`/casino-floor/truthave.html`), The Don (`/the-don`), and separate Kansas City in 3D (`/kc-3d`). A separate worker changed public/index.html and lobby.css after prior audit; no overlap or independent live layout checks. No new route visual score for either city or Don; all cabinet/hallway/arena/highway and other prior holds retain prior evidence. 
-09:51 CST update: separate networked Copper Club `/room?game=dominoes` untouched; previous Dec 21 visual evidence remains historical. No new production verification, no live wagers, no merge/deploy. Prior holds #120/#125/#127/#130/#131 remain unresolved with missing integrated runtime evidence; do not accumulate or batch without separate verification. 
-10:49 CST: maintained 92 route/alias/component entries, not 92 independently tested games. River Run [scorecard](README.md) is synthetic-only; no new live screenshot, actual frame-times or industry rankings. Previous drafts #120/#125/#127/#130/#131/#132 remain held; do not batch them into main. Billboard/radio work #133/#134 by other workers untouched. No merge/deploy.
-
-11:47 CST: [existing graphics gate #50](https://github.com/therealstablegenius/blueback-gaming/actions/runs/51628705241) for River Run draft's original head passed engine 2/2, full static casino build and 10/10 deterministic software-rendered baseline checks (I-70, Killa City, Ozark Dive, She Devil and engine smoke, desktop/portrait). River Run was not part of that check. Added targeted probe to same draft only, pending. Public live retrieval remains unavailable. No score changes; release held. No new production route claimed.
-
-
-13:52 CST: baseline parent 9e40656c. Separate stability report #84 13:36 matches main/live build, monitored 106/106 service and 15/15 browser samples across three reports; not continuous uptime or per-title visual validation. River Run #135 exact-head passed prior graphics and AXIOM gates; held for physical/mobile and current release evidence. Billboard #133 known packaging defect (graphics gate failure; worker advised, no overlapping edits). No new route count. Prospect current source reviewed; exact static card candidate only, see README. Authoring shell remains unavailable and public web retrieval did not return site; no current direct gameplay or live deployment. Portfolio rows remain historical or U except expressly updated.
-14:57 CST: Prospect root cause confirmed, isolated Chromium texture fixture and Node tests pass; full scene and production remain unverified. All other experience scores retain prior evidence or U. Civic expansion has a separate owner, as do Don and reliability. Next rotation after Prospect gate: prioritize untested arena load/pacing (independent boot sample 34.3 s), then London character/environment realism, without duplicating other workers. No merge into main/deploy.
-
-
-15:51 CST: Arena targeted full local scene benchmark documented in this directory. No live release and no score upgrades. Prospect [#136](https://github.com/therealstablegenius/blueback-gaming/pull/136#issuecomment-8047303135) CI green at tested head; branch stale; no release. Arena 37.3s independent measurement includes first-wave activation and is not pure boot. Next fair rotation: London environment/character quality, followed by casino demo/receipt and mobile accessibility; coordinate dedicated Civic/Don/reliability tasks. Full competitive comparisons remain U.
+06:53 CST: current live/main 431c794f44fe5ab4d6d27e8305659617b5eae9fe. Killa City public entry and module matched; #137 candidate same original module, dedicated current-head paired gate pending. No route changes or score promotions. The prior December 24 matrix was superseded by this carried-forward portfolio matrix; prior Killa evidence remains in README and results.json.

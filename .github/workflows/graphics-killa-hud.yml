@@ -1,0 +1,64 @@
+name: Killa City stable HUD gate
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/killa-city.js'
+      - 'deploy/test-killa-city-hud.mjs'
+      - '.github/workflows/graphics-killa-hud.yml'
+permissions:
+  contents: read
+concurrency:
+  group: graphics-killa-hud-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/2026-12-24-arena-stable-hud'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Exact-head build and existing full suites
+        run: |
+          npm run build:casino
+          npm test
+          npm run test:release
+          npm run test:portals
+          npm run test:engine
+          npm run test:saas
+          npm run test:genine
+      - name: Confirm direct-copy candidate and source-matched public baseline
+        run: |
+          set -euo pipefail
+          BASE=431c794f44fe5ab4d6d27e8305659617b5eae9fe
+          git fetch --depth=1 --no-tags origin "$BASE"
+          mkdir -p /tmp/killa-baseline
+          git show "$BASE:axiom0-casino/floor/killa-city.js" > /tmp/killa-baseline/killa-city.js
+          test "$(git hash-object /tmp/killa-baseline/killa-city.js)" = f9a71cd97b3af2a7470c6aa43387a4e4af377e68
+          cmp axiom0-casino/floor/killa-city.js dist-casino/casino-floor/killa-city.js
+          test "$(git hash-object dist-casino/casino-floor/killa-city.js)" = 8cff3c3dc73a1de60be672d6a56f114a6cd85c80
+          # ESM resolves playwright from the test's root, unlike NODE_PATH.
+          if [ ! -e node_modules/playwright ]; then ln -s ../engine/axiom/node_modules/playwright node_modules/playwright; fi
+      - name: Paired HUD interaction, states and idle mutations
+        env:
+          BASELINE_ASSET_DIR: /tmp/killa-baseline
+          EVIDENCE_DIR: engine/axiom/visual-output/killa-hud
+        run: |
+          lscpu
+          node deploy/test-killa-city-hud.mjs
+      - name: Existing visual gate
+        if: always()
+        run: npm --prefix engine/axiom run visual:live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: killa-hud
+          path: engine/axiom/visual-output
+          if-no-files-found: ignore

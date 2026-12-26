@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>EKG Lab | Blueback University</title>
+<meta name="description" content="Learn to read EKGs: 14 rhythms on real-scale paper, calipers, rhythm quizzes, a live monitor with code scenarios, and 12-lead electrode placement. A Blueback University course lab.">
+<meta name="theme-color" content="#05090f">
+<link rel="stylesheet" href="./ekg.css">
+<script type="module" src="./ekg.js"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/institute"><span class="mark">B</span> Blueback University</a>
+  <h1>EKG Lab</h1>
+  <a class="b small" href="/practice?course=MED-140">Practice test</a>
+</header>
+<nav class="tabs" role="tablist">
+  <button class="tab on" data-tab="learn" role="tab">Learn</button>
+  <button class="tab" data-tab="read" role="tab">Read a strip</button>
+  <button class="tab" data-tab="monitor" role="tab">Monitor</button>
+  <button class="tab" data-tab="leads" role="tab">12-lead placement</button>
+</nav>
+<main>
+  <section id="learn" class="pane">
+    <div class="row"><label>Rhythm <select id="lsel"></select></label><button id="lcal" class="b small" aria-pressed="false">Calipers</button><span id="lmeas" class="meas"></span></div>
+    <div class="paper"><canvas id="lstrip" aria-label="Rhythm strip"></canvas></div>
+    <p id="lnotes" class="notes"></p>
+    <p class="fine">Paper: 25 mm a second, 10 mm a millivolt. One small box = 0.04 s; one big box = 0.20 s. Rate = 300 &divide; big boxes between R waves, or count the QRS complexes in 6 seconds and multiply by 10.</p>
+  </section>
+
+  <section id="read" class="pane" hidden>
+    <div class="row"><strong id="qnum">Strip 1</strong><span>Score <b id="qscore">0</b> / <b id="qtotal">0</b></span><button id="qcal" class="b small" aria-pressed="false">Calipers</button><span id="qmeas" class="meas"></span></div>
+    <div class="paper"><canvas id="qstrip" aria-label="Quiz strip"></canvas></div>
+    <div class="quiz">
+      <label>Heart rate <input id="qrate" type="number" min="0" max="300" inputmode="numeric" placeholder="per minute"></label>
+      <div id="qchoices" class="choices"></div>
+    </div>
+    <p id="qfeedback" class="notes" role="status"></p>
+    <div class="row"><button id="qnext" class="b gold">Next strip</button></div>
+  </section>
+
+  <section id="monitor" class="pane" hidden>
+    <div class="mon">
+      <canvas id="mstrip" aria-label="Live monitor"></canvas>
+      <div class="mnum"><span>HR</span><b id="mhr">--</b></div>
+    </div>
+    <div class="row"><button id="mstart" class="b gold">Start scenario</button><button id="msound" class="b small" aria-pressed="false">Beep</button><span id="mstate" class="notes"></span></div>
+    <div id="mactions" class="choices" hidden>
+      <button class="b" data-act="observe">Keep watching</button>
+      <button class="b" data-act="cpr">Start CPR</button>
+      <button class="b" data-act="shock">Defibrillate</button>
+      <button class="b" data-act="call">Call it in: possible heart attack</button>
+    </div>
+    <p id="mfeedback" class="notes" role="status"></p>
+    <p class="fine">Training scenarios only. In a real emergency call 911 and follow your training and protocols.</p>
+  </section>
+
+  <section id="leads" class="pane" hidden>
+    <p class="notes">Drag each electrode to its place on the chest. <span id="lscore"></span></p>
+    <div class="leadwrap">
+      <div id="tray" class="tray"></div>
+      <svg id="torso" viewBox="0 0 100 100" aria-label="Torso for electrode placement"></svg>
+    </div>
+    <p id="lfeedback" class="notes" role="status"></p>
+    <div class="row"><button id="lreset" class="b">Start over</button><button id="lshow" class="b small">Show answers</button></div>
+  </section>
+</main>
+</body>
+</html>

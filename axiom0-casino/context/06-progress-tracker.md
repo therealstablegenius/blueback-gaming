@@ -1,5 +1,30 @@
 # 06 — Progress Tracker
 
+## 2026-12-25 — Keeper Crossroads street-name transition (tested candidate)
+
+- The original HUD retained W 19th St past Main Street. The shared 3D orientation and simulated GPS now trace the first East 19th leg, with the HUD changing names at the published TIGER/Line junction. At the sampled checkpoints, the maximum distance to the indicated centerline fell from 88.23 m to 0.80 m. OpenStreetMap independently corroborates the junction within 2.01 m. Desktop and touch inputs crossed and returned.
+- Reconciled London v43 and civic v18 with main and preserved nine existing Keeper scene associations. This does not raise the street identity count. The root suite passed 367 tests and 22 mock adapter checks, release 201, SaaS 5, the full build and the browser audio diagnostic. No physical audio measurement was run.
+
+## 2026-12-25 — London v43, Kansas City tile evidence and civic v18 (tested candidate)
+
+- Bundled 62 source-reviewed London ways covering 50 existing identities. Both layouts passed 1,135 label and coordinate probes. Kansas City confirmed 54 exact source-to-tile matches and two local gameplay samples. Civic v18 adds MoDOT Improve I-70 Kansas City and the Mary Williams-Neal Community Center map stop.
+- Candidate on `a74d887` passed 359 root checks plus 22 mock adapter checks, 197 release tests, five SaaS tests, the full casino build, 20 Genine tests, 51 nested casino tests and both civic layouts. The complete browser audio suite passed in isolation after one zero-peak result on Studio pad 7 during concurrent browser checks. Physical speaker playback remains unverified.
+- Read-only casino checks on `a74d887` matched 93 asset hashes and 27 published routes. All ten room types rendered at desktop and touch widths in the disposable demo. The demo accepted five local settlements, refused the altered export, and recovered from both the failed restart and delayed restart fixtures. No reproducible casino defect required a code change.
+
+## 2026-12-24 — London v42, civic v17 and Genine route coordinates (tested candidate)
+
+- Bundled 56 reviewed London ways for 33 existing streets. Both layouts passed 915 centerline checkpoints and the same-name filter fixture. Existing bridge, approach, six-city and I-70 regressions passed on the earlier unchanged map build.
+- Added the MARC Smart Moves KC link and the approximate 9th & Van Brunt Athletic Fields stop. Desktop and touch smoke passed on the rebased candidate. Genine now projects the rendered lane into the GPS readout and credits two OSM ways correctly. Its 100 routes are recorded as existing street associations.
+- Candidate on `f795cf3` passed 355 root checks plus 22 mock adapter checks, 196 release tests, 5 SaaS tests, the casino build, browser audio, 16 Genine tests, 51 nested checks and the local demo. The read-only casino audit on that parent passed 93 served hashes and 27 routes. Browser audio verifies a signal. Device speakers and the separate unprovided HRM floor cut remain open.
+
+## 2026-12-24 — London v41, civic v16 and lobby navigation (tested candidate)
+
+- Bundled 19 already identified London centerlines, 490/490 sample labels and zero collisions on each layout. Existing bridge and approach replays passed. KC3D adds two publisher links and the Van Brunt Park nearby map stop. The lobby now wraps navigation at its actual available width. The audio probe uses the current radio region name. Sequential root 347/347 plus 22 mock adapter checks, release 195/195, SaaS 5/5, build and browser audio checks passed. Browser checks covered both map layouts and I-70. Episode 14 marker corrections are held for timed route validation. No physical speaker verification.
+
+## 2026-12-24 — casino practice restart recovery (tested candidate)
+
+- Scope: keep the existing completed/left practice table visible until a replacement is confirmed, report a failed creation in its visible status area, and allow a retry. No server, settlement, odds, auth, account or audio changes. Gate: disposable failed-create replay at mobile and desktop widths; successful retry, action and reload; prior delayed-poll regression; all sequential casino checks. All four failed-create replays passed, including active-forfeit and completed-table cases on 390 and 1100 CSS pixels. 325 root + 22 mock-only payment adapter, 175 release, five SaaS, full build, browser audio signals, ten rooms on both viewports, prior restart, delayed guest/duplicate tap, Solitaire, 51 nested and sandbox tamper-refusal checks passed. Scope is pre-write 503 recovery, not an ambiguous commit-and-lost-response retry.
+
 ## 2026-12-24 — Civic map v9 (verified isolated candidate)
 
 - [Civic expansion](../../docs/kc-civic-map.md) reconciles the held v8 references, adds nine further distinct destinations and a Truth Ave Kansas City-only civic link. Compared with current main, 15 new static links (77 total) and two approximate district map stops (18 total), with both current public road-only tiles checked. No road geometry, boundary, permissions, player data, odds, or financial changes.
@@ -727,3 +752,74 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - City Hall dedicated screen: 414 E 12th geocoded anchor, clearance from loaded mapped roads/buildings, portrait aspect preserved, muted autoplay with local play/pause and sound controls, distance and modal suspension, no app-store activation. The two Mayor screen recordings show the same clip; one dedicated copy, not a campaign ad. Link: /kc-3d?tab=city-hall-video.
 - Campaign: howard-clip-01, howard-welcome-01, howard-final-cut-01 added through the existing paid-disclosure 640×480 silent video pipeline; previous clips stay in the pack. Existing low/reduced-motion and store behavior is unchanged.
 - Verification: focused campaign tests 8/8 (included in root 318/318), Peer Pay mocked adapter 22/22, nested 51/51 and demo exit 0, release 172/172, SaaS 5/5, full build succeeded, four MP4s decoded end-to-end with ffmpeg. The concurrent repeat build/SaaS collided in dist-casino; serialized repeat both passed. Browser test added but not executed: missing Chromium binary in executor; actual map placement and iPhone playback are unverified.
+
+## 2026-12-24 — Wicked Cricket: The Twisted One, nine series of nine
+- Howard's character bible as the third book of the HEAVELL engine, at `/wicked-cricket` (`data-saga="wicked"`). Words: `wicked-book.js`. Levels: `wicked-levels.js`. Rules: `wicked-core.js`. Look: `wicked-kit.js`. Page: `wicked-page.js`.
+- Released one series at a time, as he asked: raise `OPEN` in `wicked.js`, and set `HELL_OPEN` last. A series needs its recordings first; `test-wicked.mjs` checks the open ones. `/wicked-cricket?preview=cricket` opens everything.
+- Outdoor episodes stand on 20 real blocks (12 Kansas City, 8 St. Louis) cut from the repository's own maps by `tools/wicked-streets.mjs`. What happens on them is made up.
+- Take Me to Hell: nine circles with his `hell-sim.js`, `satan-ledger.js`, `blueback-sigils.js` and `validate-hell-pack.js`. The Sovereign is a fictional boss with written lines, not a live model. Pack 1.1.0's circles, beat lock, contradiction lines and scars were written here to meet his validator.
+- Theme: SoundCloud's own player, loaded only when the player presses it. Campaign signs are left out of this game. The blood moon swells and never flashes.
+- Not tested: real phones, frame rate on real graphics cards, SoundCloud playback, how the voices sound to a listener.
+- Same night: his merged `hell-sim.js` (ARC_LOCK, two beating oscillators) and `blueback-capstone.js`, which runs the Sovereign's panel and draws the verdict picture. Putting out an Usher shatters a rift.
+- He asked for it to be highly disturbing and to carry a warning: `#warn` stands in front of the page each visit, each episode says what its series contains, and `wicked-dread.js` puts company behind the player. No flashing, no jump-outs, no gore added.
+
+## 2026-12-25 — Keeper of the Rage, nine series of nine
+- Howard's pack (`assets/packs/blueback_keeper_rage_pack.json`, kept as sent) as a side-on 3D game at `/keeper-of-the-rage`. Rules: `keeper-core.js`. Corridors: `keeper-levels.js`. Words: `keeper-book.js`. Picture: `keeper-view.js`, with `keeper-art.js` (drawn) when 3D can't run. Page: `keeper.js`.
+- Each corridor is a real street found by GPS. `tools/keeper-map.mjs` saves the nine squares of city around each from our own tile service to `keeper-map/`; `tools/keeper-city.mjs` saves the main roads for the map on the front. The city engine, cars, people, City Hall and surfaces are the ones the other games use. The stores, rooms, people and events are invented.
+- "How far am I?" uses the player's location on their device only. The privacy page says so (`near` in `deploy/policies.mjs`).
+- `tools/keeper-solve.mjs` finds a way through every run from the worst state a player can arrive in; `keeper-tapes.json` holds the buttons and `test-keeper.mjs` replays them. Run it again after any change to the rules or the corridors.
+- Released a step at a time: raise `OPEN` in `keeper.js`. No campaign signs and no city staff: the Collector is a supernatural villain.
+- The opening is real footage, supplied for the game, behind a content warning with a skip.
+- Not tested: real phones, frame rate on real graphics cards, how the voices sound to a listener.
+
+## 2026-12-25 — street atlas v44 and civic map v19 (tested candidate)
+- London first: 29 current OSM ways across 15 existing identities, four ways held. The previous offline build missed all 405 retained source labels with 46 blocked samples. Candidate desktop and touch each match 405/405 with zero blocked and pass walking/driving on Watling Street.
+- KC road-only fixture: 46 exact decoder matches from 51 references, with two desktop/touch walk and drive samples. Cape Town adds Sachs Street after the separate municipal and OSM name check. Total 9,582, gap 418. No change to city boundaries. Existing evidence retained in docs/street-atlas.
+- Civic: two static MARC links and a sourced Blue Valley Recreation Center Park Football Field map stop. 136 publisher destinations and 32 District 3 stops. The map stop and both search links passed desktop/touch offline fixtures.
+- Gates: 368 root, 22 mock-only Peer Pay, 203 release, five SaaS, build, 51 nested tests and sandbox tamper-refusal demo; the retained bridges, six-city geometry and I-70 local checks passed. See the separate inventory and civic evidence for scope limits.
+
+## 2026-12-25 — street atlas v45 and civic map v20 (verified release candidate)
+- London first: 34 verified surface ways across 16 existing identities. Cape Town: two adjacent OSM legs expose the Sachs Street / Upper Bloem Street handoff offline. Olathe: reconcile one verified spelling alias across two tiles, preserving its source feature and existing geometry. Atlas count 9,581, gap 419.
+- KC civic: MARC Emergency Preparedness and a sourced approximate Maple Park map stop. Candidate tally 137 publisher links and 33 District 3 stops. Keep the existing grid, providers and controls.
+- Verified: desktop/touch passes for London, Cape Town, KC road fixtures, Maple Park and civic search. Repository tests 370/370, mocked Peer Pay 22/22, release 205/205, SaaS 5/5, full build, browser audio, retained bridges, six-city geometry, I-70, nested core 51/51 and sandbox tamper-refusal demo passed. The public casino audit on the pre-release build checked 93 served hashes and 27 routes. The fresh local demo covered ten rooms, reconnect and recovery. Browser audio is a signal check.
+
+## 2026-12-25 — street atlas v46 and civic map v21
+- London and Cape Town receive source-backed offline segments on 40 previously identification-only streets and longer coverage on nine established London names. The live atlas skips conditional access and direction tags on both profiles. Holds include Blackfriars Underpass and the timed access on two London ways. The TfL red-route comparison and offline gates are in docs/street-atlas.
+- KC captures 48 more exact source-to-decoder matches and two local movement checks. The reconciled count is 9,581 with 419 to reach 10,000. Existing playable bounds remain in use.
+- KC Civic adds one KC Water publisher link and the Concourse Park approximate District 3 map stop. Current totals are 138 links and 34 stops. The 2016 park layer is used only as a geometry cross-check.
+- Sequential gates passed 371 repository tests, 22 mock-only Peer Pay checks, 206 release tests, five SaaS tests, the casino build and the browser audio gate. Nested core passed 51 tests and the sandbox demo rejected the altered result. Civic desktop and touch previews passed. Audio evidence is a browser signal check.
+
+## 2026-12-25 — street atlas v47
+- Extend surface coverage by Waterloo and the Thames in London. Add source-backed Cape Town centerlines in the existing offline area. Keep the grade-separated Blackfriars underpass and restricted ways held.
+- Sample 48 more KC metro road references. Preserve the published identity count and earlier source evidence. See docs/street-atlas for playable bounds and checkpoints.
+- Civic v22 adds the official MARC household hazardous waste reference and a Vineyard Park map stop at the verified public intersection. The catalog totals 139 links and 35 District 3 stops.
+- Local sequential gates passed 372 repository tests plus 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, a full build, and browser audio. Nested core passed 51 tests and the demo rejected the altered result.
+
+## 2026-12-25 — street atlas v48 (verified London candidate)
+- Add source-backed offline London legs to nine existing street identities and retain conditional access, clearance and grade holds.
+- Add the U.S. coverage ledger and a reproducible road reference pack clipped to part of Lawrence, Kansas. The candidate adds no playable boundaries or identities.
+- Both local layouts matched all 425 retained source checkpoints and WGS84 round trips with zero blocked probes. Old Palace Yard and St. Margaret Street resolved each other as nearest cross streets. Both layouts walked 15.23 m and drove 6.79 m on Leadenhall Street.
+- Sequential gates passed 372 npm tests, 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, the casino build and the browser audio gate. Nested core passed 51 tests, and the sandbox demo refused the tampered result.
+
+## 2026-12-25 — civic map v23 (verified release candidate)
+- Stage one regional publisher link and a Troost Park map stop. Keep the verified existing district and road geometry.
+- Local desktop and touch menus passed, including RecycleSpot search and the Troost Park map stop. Gates passed 373 repository tests, 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, the full build, browser audio and 51 nested tests. The standalone casino recheck matched 93 public hashes and 27 read-only routes; all ten disposable room layouts and the restart recovery passed.
+
+## 2026-12-25 — civic map v25 (verified isolated candidate; production held)
+- Three verified static municipal/regional resource links and one approximate Jackson Avenue public facility address-reference stop. 145 destinations and 37 stops in the candidate. No changes to roads, boundaries, physics, player data or casino systems. See the civic map provenance and release gates.
+- Gates: focused 31/31, root 375/375 + 22 mock adapter, release 207/207, SaaS 5/5, full build, browser audio, nested 51/51 and isolated tamper refusal. Desktop and full touch tests passed on separate runs; transient Chromium target crashes were retried. Main advanced and an Azure workflow was active, so no overlapping civic deployment. Physical device playback and verified road routes are not claimed.
+
+## 2026-12-25 — world map screen near the Central Library (Kansas City in 3D)
+- One 8 × 4.5 m screen on a clear Main Street spot near 14 W 10th St: an original silent 20 s animation, Mercator turning into Equal Earth (Natural Earth data, public domain). No CBS footage: the supplied clip was a broadcast recording, so the city links to CBS's own page instead. Link: /kc-3d?tab=world-map
+- `/admin` → City screen sets the button's link and text and turns the screen on or off (`src/city-screen.ts`, public read, admin-only write, https only). Off in app-store editions, and outside the campaign rotation. Facts shown: U.N. General Assembly vote 164–1 with six abstentions, Sept 4, 2026.
+
+## 2026-12-25 — civic map v37 (isolated candidate, release held)
+- Carry five held v36 static references plus three new source-reviewed public links, 218 unique destinations total and 44 unchanged District 3 approximate map stops. One duplicate MARC link rechecked, not counted; USGS PAD-US held on 403. No gameplay/road/camera/payment changes.
+- Independent 2025 Census thematic places cache: 32,629 official GEOIDs, 56 regional chunks, source checksums and WGS84 validation, no runtime activation. See docs/kc-civic-map.md and civic source manifest. Separate from road and casino work; release only after gates and current deployment coordination.
+- Gates verified on dcf0c55: 422 root + 22 mock, 210 release, 5 SaaS, build, browser signal, 51 nested, tamper refusal; focused desktop/mobile 218 links, 58 searches, 44 stops and two actual local jumps. Prep/browser-environment retries resolved. New main and active Azure release prevent verified deployment; no force push.
+
+## 2026-12-25 — civic map v38 (isolated candidate)
+- Four official public outbound links; 222 candidate static links and 44 unchanged approximate map stops. Both disposable layouts passed 62 searches and six actual local jumps. Prior v37 link evidence preserved.
+- Census 2026 Gazetteer cache contains 16 CRC-valid source archives and 212,110 distinct fully qualified public geographic IDs across geography layers; 13,351 school district records. Lower chamber link points to a 2025 archive and is held. No coordinates treated as entrances or new stops, no runtime or playable identity credit.
+- Live build 7ce50ae KC3D and exact civic/tour hashes checked read-only; isolated candidate not live.
+- Sequential gates on 7ce50ae: 436 root + 22 mock-only adapter, 210 release, five SaaS, build, browser signal, 51 nested, sandbox tamper refusal; local restart/retry and Solitaire passed. No production player interactions. Both base workflows completed successfully at release review.

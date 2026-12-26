@@ -52,14 +52,30 @@ def check_approach_readout(page):
           core.setPosition(x, z);
         }""", [lat, lon])
         expected_gps = f"{lat:.6f}°N, {-lon:.6f}°W"
-        wait_for_probe(page, """([names, gps]) => {
-          const street = document.querySelector('#hud-street').textContent;
-          const other = names.find(name => name !== street);
-          return names.includes(street)
-            && document.querySelector('#hud-gps').textContent === gps
-            && document.querySelector('#kc-cross').textContent
-               === 'NEAREST CROSS ST · ' + other + ' · 0 m';
-        }""", arg=[names, expected_gps], timeout=10_000)
+        # Software-rendered CI can spend more than ten seconds between HUD frames.
+        # Keep the exact street/GPS/zero-distance assertion; allow time for a fresh frame.
+        try:
+            wait_for_probe(page, """([names, gps]) => {
+              const street = document.querySelector('#hud-street').textContent;
+              const other = names.find(name => name !== street);
+              return names.includes(street)
+                && document.querySelector('#hud-gps').textContent === gps
+                && document.querySelector('#kc-cross').textContent
+                   === 'NEAREST CROSS ST · ' + other + ' · 0 m';
+            }""", arg=[names, expected_gps], timeout=45_000)
+        except TimeoutError as exc:
+            observed = page.evaluate("""([lat, lon]) => {
+              const {atlas,core} = TruthAve;
+              const p = atlas.latLonToMeters(lat,lon);
+              return {street:document.querySelector('#hud-street').textContent,
+                gps:document.querySelector('#hud-gps').textContent,
+                cross:document.querySelector('#kc-cross').textContent,
+                core:{x:core.x,z:core.z},reference:p,
+                referenceTelemetry:atlas.getPlayerLocationTelemetry(p.x,p.z),
+                currentTelemetry:atlas.getPlayerLocationTelemetry(core.x,core.z)};
+            }""", [lat, lon])
+            raise AssertionError((names, expected_gps, observed)) from exc
+
 
 
 def check(browser, origin, mobile):

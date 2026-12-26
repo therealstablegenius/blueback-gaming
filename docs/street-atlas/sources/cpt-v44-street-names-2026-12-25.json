@@ -1,0 +1,164 @@
+{
+  "reviewDate": "2026-12-25",
+  "gameSpace": "Kansas City Werewolf in Cape Town",
+  "playableBboxWgs84": [
+    18.408,
+    -33.931,
+    18.432,
+    -33.904
+  ],
+  "offlineBboxWgs84": [
+    18.409,
+    -33.93,
+    18.431,
+    -33.905
+  ],
+  "osmCachedGeometry": "cpt-v22.json",
+  "osmTerms": "https://www.openstreetmap.org/copyright",
+  "osmVersionRecheck": "https://api.openstreetmap.org/api/0.6/ways.json?ways=8056632,8056633,23106881,423505858",
+  "osmWays": [
+    {
+      "id": 8056632,
+      "version": 4,
+      "timestamp": "2019-08-08T14:31:03Z",
+      "nodes": [
+        60238195,
+        60238194,
+        4460375016,
+        60238193
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "60",
+        "name": "Sachs Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "5.5"
+      }
+    },
+    {
+      "id": 8056633,
+      "version": 6,
+      "timestamp": "2019-11-06T21:55:02Z",
+      "nodes": [
+        60238193,
+        4460375017,
+        60238192,
+        6542910082,
+        4460375015,
+        4460375013,
+        6542997590,
+        60238191,
+        60238190,
+        60238185
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "60",
+        "name": "Upper Bloem Street",
+        "source": "City of Cape Town",
+        "surface": "asphalt",
+        "width": "6.7"
+      }
+    },
+    {
+      "id": 23106881,
+      "version": 9,
+      "timestamp": "2019-11-01T16:51:33Z",
+      "nodes": [
+        249460639,
+        6937749374,
+        4231038421,
+        4232631946,
+        1833463639,
+        249460640,
+        1833463635
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "60",
+        "name": "Lower Street",
+        "oneway": "no",
+        "sidewalk": "both",
+        "source": "City of Cape Town",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "id": 423505858,
+      "version": 3,
+      "timestamp": "2019-11-01T19:34:17Z",
+      "nodes": [
+        1833463635,
+        4231038496,
+        4231038489,
+        4231036686,
+        6938081340,
+        31603774
+      ],
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "60",
+        "name": "Cullinan Street",
+        "oneway": "no",
+        "sidewalk": "both",
+        "source": "City of Cape Town",
+        "surface": "asphalt"
+      }
+    }
+  ],
+  "municipalLayer": {
+    "url": "https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_6/FeatureServer/8",
+    "itemId": "571ad60d80f64c1cb7e0fa58db562094",
+    "layerId": 8,
+    "retrieved": "2026-12-25",
+    "licenseStatus": "Read-only comparison. Layer-specific reuse terms not established. Municipal linework is not redistributed.",
+    "queriedNames": [
+      "SACHS",
+      "UPPER BLOEM",
+      "LOWER",
+      "CULLINAN"
+    ],
+    "comparison": [
+      {
+        "recordId": 9445,
+        "name": "SACHS",
+        "osmWay": 8056632,
+        "samples": 15,
+        "maxOffsetM": 2.74
+      },
+      {
+        "recordId": 9324,
+        "name": "UPPER BLOEM",
+        "osmWay": 8056633,
+        "samples": 45,
+        "maxOffsetM": 3.87
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "key": "cpt-sachs_st",
+      "previous": {
+        "mapping": "Identity hold",
+        "verification": "Clipped geometry coincides with Upper Bloem Street. Separate identity pending",
+        "added": "v22"
+      },
+      "mapping": "Identified only",
+      "sharedOsmNode": 60238193,
+      "sourceLengthM": 77.91,
+      "reason": "Sachs and Upper Bloem have separately named, adjacent municipal and current OSM centerlines. An older cached combined Upper Bloem line subsumed Sachs."
+    },
+    {
+      "key": "cpt-lower_st",
+      "mapping": "Identity hold",
+      "sharedOsmNode": 1833463635,
+      "reason": "The bounded municipal name query found Cullinan and yielded no Lower Street record. The older combined Cullinan line holds the candidate in collision review."
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import {Casino} from './casino.ts';
 import {StageQueue,StageFault,readStageBody} from './stage.ts';
+import {CityScreen} from './city-screen.ts';
+import {RadioQueue,RadioFault} from './radio-queue.ts';
 import {RELEASE,NODE_SCHEMA,telemetryValid} from './fleet.ts';
 import {DEFAULT_SETTINGS,validateSettings} from './settings.ts';
 import {RULES,MATH,spin,rulesHash,sha256,freshSeed,fromHex,PROGRESSIVE_POLICY,hex} from './slot-engine.ts';
@@ -41,7 +43,9 @@ export const SECURITY={'Cache-Control':'no-store','X-Content-Type-Options':'nosn
 function reply(data:any,status=200,headers:Record<string,string>={}){return new Response(JSON.stringify(data),{status,headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8',...headers}});}
 
 export class MachineCore{
- db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino; stage:StageQueue;
+ private radioInbox?:RadioQueue;
+ radio(){return this.radioInbox??=new RadioQueue(this.db);}
+ db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino; stage:StageQueue; cityScreen:CityScreen;
  constructor(db:Store,adminKey?:string,oracle:OracleConfig={}){
   this.db=db;this.adminKey=typeof adminKey==='string'&&adminKey.length>=32?adminKey:undefined;
   this.oracleAccount=oracle.account||ORACLE_ACCOUNT;
@@ -81,6 +85,7 @@ export class MachineCore{
   this.db.exec('INSERT OR IGNORE INTO machine_funds VALUES(1,0,?,0,0,0)',INITIAL_RESERVE);
   this.casino=new Casino(this.db,(bucket,max)=>this.limit(bucket,max));
   this.stage=new StageQueue(this.db);
+  this.cityScreen=new CityScreen(this.db);
   this.db.tx(()=>{const initial=JSON.stringify(DEFAULT_SETTINGS),t=NOW();
    this.db.exec('INSERT OR IGNORE INTO cabinet_settings VALUES(1,1,?,?)',initial,t);
    this.db.exec('INSERT OR IGNORE INTO settings_journal SELECT revision,?,settings_json,changed FROM cabinet_settings WHERE revision=1','initial-settings');
@@ -251,8 +256,11 @@ export class MachineCore{
  }
  async pairNode(req:Request){
   const data=await readBody(req);keys(data,['code','kind']);ensure(data.kind==='browser'||data.kind==='agent',400,'Invalid node kind');
+  // Browser pairing is same-origin only, enforced here in the handler as well as at the router. The Pi agent kind authenticates with its Bearer token server-to-server and is not origin-gated.
+  if(data.kind==='browser')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
   ensure(typeof data.code==='string'&&SEED.test(data.code),400,'Invalid pairing code');
-  this.limit('fleet-pair',30);
+  // Pairing attempts are limited per source, so a junk burst from one address cannot lock out legitimate pairing; the global bucket remains only as a high backstop.
+  const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('fleet-pair:'+await sha256(ip),30);this.limit('fleet-pair:global',300);
   const hash=await sha256(data.code),raw=freshSeed(),hashed=await sha256(raw),kind=data.kind as 'browser'|'agent',col=kind==='browser'?'browser_pair':'agent_pair',token=kind==='browser'?'browser_token':'agent_token';
   const found=this.db.tx(()=>{const n=this.one('SELECT * FROM fleet_nodes WHERE '+col+'=? AND revoked=0 AND pair_expires>=?',hash,NOW());ensure(n,401,'Pairing code invalid or expired');this.db.exec('UPDATE fleet_nodes SET '+col+'=NULL,'+token+'=? WHERE id=?',hashed,n.id);return n;});
   return kind==='agent'?reply({nodeId:found.id,label:found.label,token:raw}):reply({nodeId:found.id,label:found.label},200,{'Set-Cookie':'axiom_node='+raw+'; Path=/; HttpOnly; SameSite=Strict; Max-Age=31536000'+(new URL(req.url).protocol==='https:'?'; Secure':'')});
@@ -334,8 +342,12 @@ export class MachineCore{
   const expected=await sha256(this.adminKey!),received=await sha256(raw);let mismatch=0;for(let i=0;i<expected.length;i++)mismatch|=expected.charCodeAt(i)^received.charCodeAt(i);ensure(mismatch===0,401,'Unauthorized');
   this.limit('admin',60);
   if(req.method==='POST'||req.method==='PUT')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
+  if(req.method==='GET'&&path==='/api/admin/radio/queue')return reply(this.radio().adminView(NOW()));
+  if(req.method==='POST'&&path==='/api/admin/radio/queue')return reply(this.radio().review(await readBody(req),NOW()));
   if(req.method==='GET'&&path==='/api/admin/stage/queue')return reply(this.stage.read());
   if(req.method==='PUT'&&path==='/api/admin/stage/queue'){try{return reply(this.stage.write(await readStageBody(req),NOW()));}catch(e){if(e instanceof StageFault)return reply({error:e.message},(e as any).status||400);throw e;}}
+  if(req.method==='GET'&&path==='/api/admin/city-screen')return reply(this.cityScreen.read());
+  if(req.method==='PUT'&&path==='/api/admin/city-screen'){try{return reply(this.cityScreen.write(await readStageBody(req),NOW()));}catch(e){if(e instanceof StageFault)return reply({error:e.message},(e as any).status||400);throw e;}}
   if(req.method==='GET'&&path==='/api/admin/fleet')return reply(this.fleet(new URL(req.url).searchParams.get('after')||''));
   if(req.method==='POST'&&path==='/api/admin/fleet/enroll')return await this.newNode(req);
   if(req.method==='POST'&&path==='/api/admin/fleet/command')return reply(this.fleetCommand(idem(req),await readBody(req)));
@@ -378,6 +390,18 @@ export class MachineCore{
     const pick=this.casino.opening?await this.casino.opening(n,mood):-1;
     return reply({pick,source:pick>=0?'ezmerelda':'shuffle'});
    }
+   if(path==='/api/radio/queue'){
+    const ip=req.headers.get('CF-Connecting-IP')||'local';
+    if(req.method==='GET'){this.limit('stage:radio:'+await sha256(ip),30);return reply(this.radio().publicView(NOW()));}
+    if(req.method==='POST'){
+     ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
+     this.limit('stage:radio-submit:'+await sha256(ip),12);
+     const data=await readBody(req);
+     return reply(this.radio().submit(data,await sha256('sx8:'+ip),NOW()),201);
+    }
+    return reply({error:'Method not allowed'},405);
+   }
+   if(req.method==='GET'&&path==='/api/city-screen'){const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('stage:screen:'+await sha256(ip),60);return reply(this.cityScreen.read());}
    if(req.method==='GET'&&path==='/api/stage/queue'){const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('stage:'+await sha256(ip),90);return reply({...this.stage.read(),serverTime:NOW()});}
    if(req.method==='POST')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
    if(req.method==='POST'&&path==='/fleet/pair')return await this.pairNode(req);
@@ -399,6 +423,6 @@ export class MachineCore{
    if(req.method==='POST'&&path==='/demo/deposit'){const data=await readBody(req);keys(data,['amountCredits']);return reply(this.add(id!,idem(req),integer(data.amountCredits,MIN_ADD,MAX_ADD)));}
    if(req.method==='POST'&&path==='/request-payout'){const data=await readBody(req);keys(data,['amountCredits']);return reply(this.payout(id!,idem(req),integer(data.amountCredits,MIN_CASHOUT,MAX)),202);}
    return reply({error:'Not found'},404);
-  }catch(error){if(error instanceof Fault)return reply({error:error.message},error.status);console.error('Machine request failed',error instanceof Error?error.name:'unknown');return reply({error:'Internal error; retry with the same request key'},500);}
+  }catch(error){if(error instanceof Fault||error instanceof RadioFault)return reply({error:error.message},error.status);console.error('Machine request failed',error instanceof Error?error.name:'unknown');return reply({error:'Internal error; retry with the same request key'},500);}
  }
 }

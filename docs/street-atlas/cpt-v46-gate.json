@@ -1,0 +1,74 @@
+{
+  "version": 46,
+  "baselineCommit": "8b55a3f580db0df9da60331b0dd7b25d2608849e",
+  "city": "cpt",
+  "identified": 224,
+  "newIdentities": 0,
+  "newlyMapped": 21,
+  "additionalGeometryNames": 21,
+  "sourceWays": 27,
+  "heldWays": {
+    "5170204": "width needs review",
+    "740526709": "width needs review",
+    "740526710": "width needs review",
+    "829419841": "width needs review"
+  },
+  "playableBboxWgs84": [
+    18.409,
+    -33.93,
+    18.431,
+    -33.905
+  ],
+  "cityProfile": "axiom0-casino/floor/werewolf-tour.js",
+  "cityProfileSha256": "b731771523f410a067d4bdebc2598c8b7c62d82395c3011904bc579272e88720",
+  "centerlinePackSha256": "8fbde347c8720b2f6d25ac616d6fecd92e3c1a35b7d8650190e1fa6f47fb84b9",
+  "baselineCheckpoints": {
+    "total": 915,
+    "exact": 0,
+    "blocked": 300,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "sourceCheckpoints": {
+        "total": 915,
+        "exact": 915,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "PENTZ STREET",
+        "UPPER LEEUWEN STREET"
+      ],
+      "movement": {
+        "name": "LION STREET",
+        "walked": 15.226024331673038,
+        "walkStreet": "LION STREET",
+        "driven": 6.801956364422984,
+        "driveStreet": "LION STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    },
+    "touch": {
+      "sourceCheckpoints": {
+        "total": 915,
+        "exact": 915,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "PENTZ STREET",
+        "UPPER LEEUWEN STREET"
+      ],
+      "movement": {
+        "name": "LION STREET",
+        "walked": 15.226024331673038,
+        "walkStreet": "LION STREET",
+        "driven": 6.801956364422984,
+        "driveStreet": "LION STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    }
+  },
+  "scope": "Offline source and HUD checkpoints, forward walking and driving, and nearest intersection labels. Full route continuity, grade, lane placement and modeled widths beyond the checked source legs remain unverified."
+}

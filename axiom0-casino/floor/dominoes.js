@@ -68,15 +68,21 @@
     lose: 'House wins, honey. The Oracle saw it all — no hard feelings.',
     blocked: 'Blocked board. Even I cannot charm a tile into fitting.',
   };
+  const PIPS = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   function tileEl(tile, cls, onClick) {
-    const b = document.createElement('button');
-    b.type = 'button'; b.className = 'dom-tile ' + (cls || '');
+    const b = document.createElement(onClick ? 'button' : 'span');
+    if (onClick) b.type = 'button'; else b.setAttribute('role', 'img');
+    b.className = 'dom-tile ' + (cls || '');
     b.setAttribute('aria-label', 'domino ' + tile[0] + ' ' + tile[1]);
     [tile[0], tile[1]].forEach((n, i) => {
       if (i) { const d = document.createElement('span'); d.className = 'dom-div'; b.appendChild(d); }
       const half = document.createElement('span'); half.className = 'dom-half';
-      for (let p = 0; p < n; p++) { const dot = document.createElement('span'); dot.className = 'dom-pip'; half.appendChild(dot); }
-      if (!n) half.textContent = '·';
+      half.setAttribute('aria-hidden', 'true');
+      for (const cell of PIPS[n]) {
+        const dot = document.createElement('span'); dot.className = 'dom-pip';
+        dot.style.gridArea = (Math.floor(cell / 3) + 1) + ' / ' + (cell % 3 + 1);
+        half.appendChild(dot);
+      }
       b.appendChild(half);
     });
     if (onClick) b.addEventListener('click', onClick);
@@ -185,14 +191,14 @@
 
   // ---------- All Fives · 4-way spinner (engine: dominoes-allfives.js) ----------
   const UNIT = 26;
-  const PIPS = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   function halfEl(n) {
-    const h = document.createElement('span'); h.className = 'dom-fhalf';
+    const h = document.createElement('span'); h.className = 'dom-fhalf'; h.setAttribute('aria-hidden', 'true');
     for (let i = 0; i < 9; i++) { const c = document.createElement('i'); if ((PIPS[n] || []).includes(i)) c.className = 'on'; h.appendChild(c); }
     return h;
   }
   function boardTileEl(t) {
     const e = document.createElement('span'); e.className = 'dom-ftile' + (t.rot === 90 ? ' vert' : '') + (t.dbl ? ' double' : '');
+    e.setAttribute('role', 'img');
     e.setAttribute('aria-label', 'domino ' + t.a + ' ' + t.b);
     e.appendChild(halfEl(t.a)); const dv = document.createElement('span'); dv.className = 'dom-fdiv'; e.appendChild(dv); e.appendChild(halfEl(t.b));
     const w = (t.rot === 90 ? 1 : 2) * UNIT, hgt = (t.rot === 90 ? 2 : 1) * UNIT;

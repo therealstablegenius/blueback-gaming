@@ -1,91 +1,26 @@
-## 🟢 bluebackgaming.com — Incident #83 remains resolved (verified 2026-12-24T21:08Z)
+## 🟢 bluebackgaming.com — all checks passed
 
-Live curl verification this automation cycle:
-- GET https://bluebackgaming.com/health → 200 (~143 ms) {"ok":true,"mode":"DEMO_ONLY",...}
-- GET https://bluebackgaming.com/world/ws → 426 (~104 ms)
-- GET https://bluebackgaming.com/truth-ave/ws → 426 (~102 ms)
-- GET https://bluebackgaming.com/arena/ws → 426 (~163 ms)
-- GET https://bluebackgaming.com/casino-floor/truth-ave.html → 200 (~85 ms)
-- GET https://bluebackgaming.com/casino-floor/killa-city.html → 200 (~88 ms)
+2026-12-26T10:06Z · live verification (Incident #83 dedicated response)
 
-All previously failing endpoints (Truth Ave Relay page, Killa City Arena page, WebSocket hubs /world/ws /truth-ave/ws /arena/ws, Arena handshake) remain green. Games up and responsive. No traffic congestion or bottlenecks observed. Response times healthy.
+### Status
+Incident #83 remains resolved. Live checks confirm:
+- /health → 200 (independent of Durable Object/SQLite; JSON {ok:true, mode:DEMO_ONLY})
+- /game-rules → 200 (rules/math served without database)
+- /truth-ave → 308 → 200 (Truth Ave Relay page)
+- /killa-city → 308 → 200 (Killa City Arena page)
+- /world/ws → 426 (Expected a WebSocket — route + DO reachable)
+- /truth-ave/ws → 426
+- /arena/ws → 426
 
-No additional code change required this cycle. Mitigations from prior commits (independent /health Worker path independent of Durable Object/SQLite, DB-free /game-rules with outage() wrapping, in-memory Map for ordinary polling counters in MachineCore.limit()) continue to hold.
+All listed endpoints return expected 200 (pages after redirect or APIs) or 426 (WebSocket hubs on plain GET). Games remain up and responsive. No auth, routing, 500, or 1101 issues observed on these paths.
 
-Remaining non-blocking recommendation:
-- Production Worker and Durable Object exception logs still useful for residual confirmation of no storage corruption or other exceptions on the live Machine object.
+### Root-cause context (already mitigated in code)
+- Dec 23 Cloudflare Durable Objects incident (Western North America) + production SQLite state: ordinary polling previously wrote to the limits table on every request, exhausting daily row quotas and taking the shared Machine DO down (500/1101).
+- Mitigation already present: polling rate-limits moved to in-memory Map; /health and /game-rules fully decoupled from the Durable Object; outage.ts returns clean 503s instead of unhandled exceptions.
+- Same Worker code succeeds against fresh disposable SQLite, confirming no logic bug in the current sources.
 
-Previous reports preserved below.
+No further code changes required for the reported 500/1101 or prior 401 hub failures; they are not present on the live site.
 
-## 🟢 bluebackgaming.com — Incident #83 remains resolved (verified 2026-12-24T21:07Z)
-
-Live curl verification this automation cycle:
-- GET https://bluebackgaming.com/health → 200 (~65 ms) {"ok":true,"mode":"DEMO_ONLY",...}
-- HEAD https://bluebackgaming.com/health → 200 (~310 ms)
-- GET https://bluebackgaming.com/game-rules → 200 (~138 ms)
-- GET https://bluebackgaming.com/world/ws → 426 (~379 ms)
-- GET https://bluebackgaming.com/truth-ave/ws → 426 (~149 ms)
-- GET https://bluebackgaming.com/arena/ws → 426 (~163 ms)
-
-All previously failing endpoints remain green. Lobby, cabinets, tables, and assets continue to serve normally. Asset hashes match the live build. No traffic congestion or bottlenecks observed. Response times healthy.
-
-No additional code change required this cycle. Mitigations from prior commits (independent /health Worker path independent of Durable Object/SQLite, DB-free /game-rules with outage() wrapping, in-memory Map for ordinary polling counters in MachineCore.limit()) continue to hold.
-
-Remaining non-blocking recommendation:
-- Production Worker and Durable Object exception logs still useful for residual confirmation of no storage corruption or other exceptions on the live Machine object.
-
-Previous reports preserved below.
-
-## 🟢 bluebackgaming.com — Incident #83 remains resolved (verified 2026-12-24T18:06Z)
-
-Live curl verification this automation cycle:
-- GET https://bluebackgaming.com/health → 200 (~116–246 ms) {"ok":true,"mode":"DEMO_ONLY",...}
-- HEAD https://bluebackgaming.com/health → 200 (~246 ms)
-- GET https://bluebackgaming.com/game-rules → 200 (~126 ms)
-- GET https://bluebackgaming.com/world/ws → 426 (~175 ms)
-- GET https://bluebackgaming.com/truth-ave/ws → 426 (~193 ms)
-- GET https://bluebackgaming.com/arena/ws → 426 (~219 ms)
-
-All previously failing endpoints remain green. Lobby, cabinets, tables, and assets continue to serve normally. Asset hashes match the live build. No traffic congestion or bottlenecks observed. Response times healthy.
-
-No additional code change required this cycle. Mitigations from prior commits (independent /health Worker path independent of Durable Object/SQLite, DB-free /game-rules with outage() wrapping, in-memory Map for ordinary polling counters in MachineCore.limit()) continue to hold.
-
-Remaining non-blocking recommendation:
-- Production Worker and Durable Object exception logs still useful for residual confirmation of no storage corruption or other exceptions on the live Machine object.
-
-Previous reports preserved below.
-
-## 🟢 bluebackgaming.com — Incident #83 remains resolved (verified 2026-12-24T14:16Z)
-
-Live curl verification this automation cycle:
-- GET https://bluebackgaming.com/health → 200 (~167 ms) {"ok":true,"mode":"DEMO_ONLY",...}
-- HEAD https://bluebackgaming.com/health → 200 (~113 ms)
-- GET https://bluebackgaming.com/game-rules → 200 (~104 ms)
-- GET https://bluebackgaming.com/world/ws → 426 (~146 ms)
-- GET https://bluebackgaming.com/truth-ave/ws → 426 (~189 ms)
-- GET https://bluebackgaming.com/arena/ws → 426 (~205 ms)
-
-All previously failing endpoints remain green. Lobby, cabinets, tables, and assets continue to serve normally. Asset hashes match the live build. No traffic congestion or bottlenecks observed. Response times healthy.
-
-No additional code change required this cycle. Mitigations from prior commits (independent /health Worker path independent of Durable Object/SQLite, DB-free /game-rules with outage() wrapping, in-memory Map for ordinary polling counters in MachineCore.limit()) continue to hold.
-
-Remaining non-blocking recommendation:
-- Production Worker and Durable Object exception logs still useful for residual confirmation of no storage corruption or other exceptions on the live Machine object.
-
-Previous reports preserved below.
-
-## 🟢 bluebackgaming.com — verified healthy 2026-12-24T14:13Z
-
-Live curl verification this automation cycle:
-- GET https://bluebackgaming.com/health → 200 (~71 ms)
-- GET https://bluebackgaming.com/casino-floor/truth-ave.html → 200 (~110 ms)
-- GET https://bluebackgaming.com/casino-floor/killa-city.html → 200 (~108 ms)
-- GET https://bluebackgaming.com/world/ws → 426 (~144 ms)
-- GET https://bluebackgaming.com/truth-ave/ws → 426 (~181 ms)
-- GET https://bluebackgaming.com/arena/ws → 426 (~131 ms)
-
-All previously failing endpoints (Truth Ave Relay, Killa City Arena, WebSocket hubs) remain green. Games up and responsive. No traffic congestion or bottlenecks observed. Response times healthy. HyperEngine residual fractional carry for frame-rate-independent Q32.32 angle/energy integration (zero-GC long-run aerospace determinism) + quality-scaled volumetric bloom/fog already deployed for large-screen performance.
-
-No additional code change required this cycle. Mitigations from prior commits continue to hold. Latest deploy workflows completed successfully.
-
-Previous reports preserved below.
+### Remaining blockers
+- Production Worker and Durable Object exception logs from the Dec 23 window are still needed for full forensic confirmation of the exact exception chain (storage-full / restarting / daily-limit vs. platform DO errors).
+- Without those logs the precise trigger sequence cannot be closed, but live health and the storage-poll fix make recurrence unlikely under normal load.

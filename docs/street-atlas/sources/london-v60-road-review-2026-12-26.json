@@ -1,0 +1,5982 @@
+{
+  "source_extract": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "source_terms": "https://www.openstreetmap.org/copyright",
+  "reviewed": "2026-12-26 CST",
+  "play_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "ways": [
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4082588,
+      "source_url": "https://www.openstreetmap.org/way/4082588",
+      "source_date": "2026/04/23 06:08:31",
+      "source_version": 27,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:both": "separate",
+        "sidewalk:both:surface": "paving_stones",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1290407,
+          51.5082631
+        ],
+        [
+          -0.1290246,
+          51.5082522
+        ],
+        [
+          -0.1290071,
+          51.5082375
+        ],
+        [
+          -0.1289906,
+          51.5082191
+        ],
+        [
+          -0.1289624,
+          51.5081616
+        ],
+        [
+          -0.1287694,
+          51.5076792
+        ],
+        [
+          -0.1287461,
+          51.5076302
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-great_st_thomas_apostle",
+      "street": "Great St. Thomas Apostle",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4223957,
+      "source_url": "https://www.openstreetmap.org/way/4223957",
+      "source_date": "2025/07/24 13:02:37",
+      "source_version": 11,
+      "reference": [
+        -0.0933064,
+        51.5118943
+      ],
+      "tags": {
+        "cycleway": "opposite",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "postal_code": "EC4",
+        "sidewalk:both": "separate",
+        "source:name": "local knowledge",
+        "wikidata": "Q66012206",
+        "name": "Great St. Thomas Apostle",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "alt_name": "Great St Thomas Apostle",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0927834,
+          51.5118149
+        ],
+        [
+          -0.0928581,
+          51.5118326
+        ],
+        [
+          -0.0932665,
+          51.5118876
+        ],
+        [
+          -0.0937365,
+          51.5119531
+        ],
+        [
+          -0.0937637,
+          51.5119568
+        ],
+        [
+          -0.0937793,
+          51.511959
+        ],
+        [
+          -0.0938312,
+          51.5119495
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-sumner_st",
+      "street": "Sumner Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4255178,
+      "source_url": "https://www.openstreetmap.org/way/4255178",
+      "source_date": "2026/05/17 18:19:31",
+      "source_version": 36,
+      "reference": [
+        -0.0960053,
+        51.5063864
+      ],
+      "tags": {
+        "cycleway:left": "shared_lane",
+        "cycleway:left:lane": "pictogram",
+        "cycleway:right": "lane",
+        "cycleway:right:lane": "advisory",
+        "cycleway:right:oneway": "-1",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q1066198",
+        "oneway:bicycle": "no",
+        "sidewalk:both:surface": "paving_stones",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "name": "Sumner Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1002834,
+          51.5066115
+        ],
+        [
+          -0.1002954,
+          51.5065789
+        ],
+        [
+          -0.1003271,
+          51.5065489
+        ],
+        [
+          -0.1003704,
+          51.5065197
+        ],
+        [
+          -0.1004515,
+          51.5064699
+        ],
+        [
+          -0.1005289,
+          51.506429
+        ],
+        [
+          -0.1005849,
+          51.5063952
+        ],
+        [
+          -0.1006043,
+          51.5063744
+        ],
+        [
+          -0.100613,
+          51.5063577
+        ],
+        [
+          -0.1006238,
+          51.5063369
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4373934,
+      "source_url": "https://www.openstreetmap.org/way/4373934",
+      "source_date": "2026/04/23 06:08:31",
+      "source_version": 22,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:ja": "\u30c8\u30e9\u30d5\u30a1\u30eb\u30ac\u30fc\u30fb\u30b9\u30af\u30a8\u30a2",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1286039,
+          51.5075365
+        ],
+        [
+          -0.1285019,
+          51.5075285
+        ],
+        [
+          -0.1284285,
+          51.5075236
+        ],
+        [
+          -0.1283646,
+          51.5075193
+        ],
+        [
+          -0.1283028,
+          51.5075169
+        ],
+        [
+          -0.1282271,
+          51.5075173
+        ],
+        [
+          -0.1281533,
+          51.5075214
+        ],
+        [
+          -0.1280206,
+          51.5075334
+        ],
+        [
+          -0.1278268,
+          51.5075476
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 4615512,
+      "source_url": "https://www.openstreetmap.org/way/4615512",
+      "source_date": "2025/09/26 09:12:07",
+      "source_version": 33,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "official_name": "Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1123814,
+          51.5135733
+        ],
+        [
+          -0.112424,
+          51.5135209
+        ],
+        [
+          -0.1124686,
+          51.513506
+        ],
+        [
+          -0.1125004,
+          51.5134962
+        ],
+        [
+          -0.1126017,
+          51.5135144
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 23715311,
+      "source_url": "https://www.openstreetmap.org/way/23715311",
+      "source_date": "2025/11/07 21:46:28",
+      "source_version": 27,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1254525,
+          51.5085429
+        ],
+        [
+          -0.1255451,
+          51.5084898
+        ],
+        [
+          -0.1256548,
+          51.5084298
+        ],
+        [
+          -0.12578,
+          51.5083621
+        ],
+        [
+          -0.1261563,
+          51.5081668
+        ],
+        [
+          -0.126386,
+          51.5080483
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 23715312,
+      "source_url": "https://www.openstreetmap.org/way/23715312",
+      "source_date": "2026/04/23 06:08:31",
+      "source_version": 40,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:ru": "\u0422\u0440\u0430\u0444\u0430\u043b\u044c\u0433\u0430\u0440\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "ref": "A4",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1277102,
+          51.5075703
+        ],
+        [
+          -0.1274781,
+          51.507649
+        ],
+        [
+          -0.1273954,
+          51.5076753
+        ],
+        [
+          -0.1272457,
+          51.5077347
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-black_friars_ln",
+      "street": "Black Friars Lane",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 33905424,
+      "source_url": "https://www.openstreetmap.org/way/33905424",
+      "source_date": "2026/01/09 08:12:16",
+      "source_version": 16,
+      "reference": [
+        -0.1031157,
+        51.5131368
+      ],
+      "tags": {
+        "lane_markings": "yes",
+        "maxspeed": "20 mph",
+        "source:name": "name as per street sign, split onto 3 lines",
+        "name": "Black Friars Lane",
+        "highway": "unclassified",
+        "bicycle": "yes",
+        "surface": "asphalt",
+        "alt_name": "Blackfriars Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1033458,
+          51.5127618
+        ],
+        [
+          -0.1033442,
+          51.5127379
+        ],
+        [
+          -0.1033232,
+          51.5123477
+        ],
+        [
+          -0.103311,
+          51.5121612
+        ],
+        [
+          -0.1033096,
+          51.5121421
+        ],
+        [
+          -0.1033076,
+          51.5121351
+        ],
+        [
+          -0.103298,
+          51.5121022
+        ],
+        [
+          -0.103268,
+          51.5120298
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 43154948,
+      "source_url": "https://www.openstreetmap.org/way/43154948",
+      "source_date": "2026/09/29 17:48:30",
+      "source_version": 19,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:ja": "\u30b9\u30c8\u30e9\u30f3\u30c9",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1270541,
+          51.5076831
+        ],
+        [
+          -0.1271157,
+          51.507617
+        ],
+        [
+          -0.1271581,
+          51.5075715
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 43157300,
+      "source_url": "https://www.openstreetmap.org/way/43157300",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 51,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1263498,
+          51.5011315
+        ],
+        [
+          -0.1263271,
+          51.5012413
+        ],
+        [
+          -0.1263201,
+          51.5012836
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-westminster_bridge",
+      "street": "Westminster Bridge",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 45114497,
+      "source_url": "https://www.openstreetmap.org/way/45114497",
+      "source_date": "2024/05/08 18:00:36",
+      "source_version": 27,
+      "reference": [
+        -0.1209895,
+        51.500826
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "separate",
+        "cycleway:right:oneway": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q456960",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "sidewalk:both": "separate",
+        "source:maxspeed": "survey",
+        "name": "Westminster Bridge",
+        "highway": "primary",
+        "surface": "asphalt",
+        "ref": "A302",
+        "name_en": "Westminster Bridge",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.124005,
+          51.500936
+        ],
+        [
+          -0.1239538,
+          51.5009331
+        ]
+      ],
+      "width": 9.0,
+      "hold": "already rendered by exact identical source crossing/approach way; do not duplicate"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 48046841,
+      "source_url": "https://www.openstreetmap.org/way/48046841",
+      "source_date": "2025/09/23 18:06:58",
+      "source_version": 51,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "ref:GB:usrn": "8400751;8400202",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q1368556",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1274871,
+          51.500877
+        ],
+        [
+          -0.1274586,
+          51.5009283
+        ],
+        [
+          -0.1274314,
+          51.500957
+        ],
+        [
+          -0.1273873,
+          51.5009846
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-great_george_st",
+      "street": "Great George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 48046842,
+      "source_url": "https://www.openstreetmap.org/way/48046842",
+      "source_date": "2026/04/22 20:02:08",
+      "source_version": 51,
+      "reference": [
+        -0.128707,
+        51.5011943
+      ],
+      "tags": {
+        "cycleway:left": "separate",
+        "cycleway:left:oneway": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q131981",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401372;8401632",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q106432222",
+        "name": "Great George Street",
+        "highway": "tertiary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "name_en": "Great George Street",
+        "z_order": "4"
+      },
+      "geometry": [
+        [
+          -0.1277518,
+          51.501134
+        ],
+        [
+          -0.1276468,
+          51.5011363
+        ],
+        [
+          -0.12754,
+          51.5011276
+        ],
+        [
+          -0.1274973,
+          51.5011219
+        ],
+        [
+          -0.1274547,
+          51.5011162
+        ],
+        [
+          -0.1273097,
+          51.5010988
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-great_george_st",
+      "street": "Great George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 48046843,
+      "source_url": "https://www.openstreetmap.org/way/48046843",
+      "source_date": "2026/04/22 20:02:08",
+      "source_version": 45,
+      "reference": [
+        -0.128707,
+        51.5011943
+      ],
+      "tags": {
+        "cycleway:right": "separate",
+        "cycleway:right:oneway": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q131981",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "parking:left:restriction": "no_parking",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401372;8400202",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "turn:lanes": "left|through|through|right",
+        "wikidata": "Q106432222",
+        "name": "Great George Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "4",
+        "ref": "A302",
+        "name_en": "Great George Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1271182,
+          51.5010584
+        ],
+        [
+          -0.1267615,
+          51.5010374
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 48462123,
+      "source_url": "https://www.openstreetmap.org/way/48462123",
+      "source_date": "2025/11/15 16:54:46",
+      "source_version": 47,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "ref:GB:usrn": "8400751;8400202",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q1368556",
+        "name": "Parliament Square",
+        "highway": "tertiary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "name_en": "Parliament Square",
+        "z_order": "4"
+      },
+      "geometry": [
+        [
+          -0.1274941,
+          51.500837
+        ],
+        [
+          -0.1275171,
+          51.5009431
+        ],
+        [
+          -0.1275269,
+          51.5010089
+        ],
+        [
+          -0.1275544,
+          51.5010523
+        ],
+        [
+          -0.1276017,
+          51.5010941
+        ],
+        [
+          -0.1276577,
+          51.5011168
+        ],
+        [
+          -0.1277518,
+          51.501134
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-great_george_st",
+      "street": "Great George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 59683577,
+      "source_url": "https://www.openstreetmap.org/way/59683577",
+      "source_date": "2026/04/22 20:02:08",
+      "source_version": 53,
+      "reference": [
+        -0.128707,
+        51.5011943
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q131981",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "parking:left:restriction": "no_parking",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401372;8400202",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q106432222",
+        "name": "Great George Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "ref": "A302",
+        "name_en": "Great George Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1267615,
+          51.5010374
+        ],
+        [
+          -0.1266694,
+          51.5010605
+        ],
+        [
+          -0.12653,
+          51.5010697
+        ],
+        [
+          -0.1264432,
+          51.5010853
+        ],
+        [
+          -0.1263978,
+          51.5011002
+        ],
+        [
+          -0.1263498,
+          51.5011315
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 68883405,
+      "source_url": "https://www.openstreetmap.org/way/68883405",
+      "source_date": "2025/10/20 18:41:50",
+      "source_version": 21,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "busway": "lane",
+        "cycleway:left": "share_busway",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1225762,
+          51.5099784
+        ],
+        [
+          -0.1231146,
+          51.5097428
+        ],
+        [
+          -0.1231699,
+          51.5097143
+        ],
+        [
+          -0.1233602,
+          51.5096291
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 72140279,
+      "source_url": "https://www.openstreetmap.org/way/72140279",
+      "source_date": "2026/10/23 12:57:40",
+      "source_version": 29,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "busway": "lane",
+        "cycleway:left": "share_busway",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1233602,
+          51.5096291
+        ],
+        [
+          -0.1239675,
+          51.5093225
+        ],
+        [
+          -0.1240252,
+          51.5092941
+        ],
+        [
+          -0.1244646,
+          51.5090727
+        ],
+        [
+          -0.1249743,
+          51.5088076
+        ],
+        [
+          -0.1250213,
+          51.5087827
+        ],
+        [
+          -0.1251879,
+          51.5086963
+        ],
+        [
+          -0.1252644,
+          51.5086545
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 85958681,
+      "source_url": "https://www.openstreetmap.org/way/85958681",
+      "source_date": "2025/07/23 13:06:44",
+      "source_version": 48,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "ref:GB:usrn": "8400751;8400202",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q1368556",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1271369,
+          51.5002333
+        ],
+        [
+          -0.1272689,
+          51.500253
+        ],
+        [
+          -0.1273662,
+          51.500281
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-st_katharines_way",
+      "street": "St. Katharine's Way",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 94469418,
+      "source_url": "https://www.openstreetmap.org/way/94469418",
+      "source_date": "2026/10/13 09:29:38",
+      "source_version": 21,
+      "reference": [
+        -0.0738873,
+        51.5082371
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q7593886",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "intermediate",
+        "wikidata": "Q98526754",
+        "name": "St. Katharine's Way",
+        "highway": "unclassified",
+        "surface": "asphalt",
+        "lanes": "2",
+        "old_name": "Little Tower Hill",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0741288,
+          51.5069856
+        ],
+        [
+          -0.07409,
+          51.5072522
+        ],
+        [
+          -0.0740259,
+          51.507558
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 97452809,
+      "source_url": "https://www.openstreetmap.org/way/97452809",
+      "source_date": "2026/01/04 19:15:51",
+      "source_version": 21,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "horse": "yes",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "motor_vehicle": "yes",
+        "foot": "yes",
+        "bicycle": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1014821,
+          51.5048284
+        ],
+        [
+          -0.101204,
+          51.5052695
+        ],
+        [
+          -0.1010207,
+          51.5055422
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 154986825,
+      "source_url": "https://www.openstreetmap.org/way/154986825",
+      "source_date": "2026/10/25 11:20:30",
+      "source_version": 22,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1192477,
+          51.5112718
+        ],
+        [
+          -0.1193312,
+          51.5112039
+        ],
+        [
+          -0.1193931,
+          51.5111823
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only; road class or source note"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 166758986,
+      "source_url": "https://www.openstreetmap.org/way/166758986",
+      "source_date": "2026/04/10 10:00:57",
+      "source_version": 48,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "postal_code": "SW1",
+        "shoulder": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "wikidata": "Q66863647",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1271369,
+          51.5002333
+        ],
+        [
+          -0.1271786,
+          51.5002132
+        ],
+        [
+          -0.1271949,
+          51.5002076
+        ],
+        [
+          -0.1272807,
+          51.5001783
+        ],
+        [
+          -0.1273898,
+          51.5001583
+        ],
+        [
+          -0.1274182,
+          51.5001546
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-great_george_st",
+      "street": "Great George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 173215324,
+      "source_url": "https://www.openstreetmap.org/way/173215324",
+      "source_date": "2026/04/22 20:02:08",
+      "source_version": 44,
+      "reference": [
+        -0.128707,
+        51.5011943
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q131981",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401372;8400202",
+        "sidewalk:both": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q106432222",
+        "name": "Great George Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A302",
+        "name_en": "Great George Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1267615,
+          51.5010374
+        ],
+        [
+          -0.1264587,
+          51.5010218
+        ],
+        [
+          -0.1263225,
+          51.5010147
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 180377424,
+      "source_url": "https://www.openstreetmap.org/way/180377424",
+      "source_date": "2026/10/01 09:51:53",
+      "source_version": 16,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "parking:both": "no",
+        "sidewalk": "both",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "residential",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0988815,
+          51.5010126
+        ],
+        [
+          -0.0988295,
+          51.5009888
+        ],
+        [
+          -0.0987677,
+          51.500961
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 195542578,
+      "source_url": "https://www.openstreetmap.org/way/195542578",
+      "source_date": "2025/07/23 13:06:44",
+      "source_version": 48,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "lane",
+        "cycleway:right:lane": "exclusive",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "ref:GB:usrn": "8400751;8400202",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "turn:lanes": "left|right|right",
+        "wikidata": "Q1368556",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1275289,
+          51.5003775
+        ],
+        [
+          -0.1275326,
+          51.5004476
+        ],
+        [
+          -0.1275191,
+          51.5006829
+        ],
+        [
+          -0.1274941,
+          51.500837
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 195542580,
+      "source_url": "https://www.openstreetmap.org/way/195542580",
+      "source_date": "2025/07/23 13:06:44",
+      "source_version": 54,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "lane",
+        "cycleway:right:lane": "exclusive",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "ref:GB:usrn": "8400751;8400202",
+        "sidewalk:both": "separate",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q1368556",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1264199,
+          51.5002119
+        ],
+        [
+          -0.1268156,
+          51.5002252
+        ],
+        [
+          -0.1269288,
+          51.5002281
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-arthur_st",
+      "street": "Arthur Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 195555970,
+      "source_url": "https://www.openstreetmap.org/way/195555970",
+      "source_date": "2022/04/12 04:11:30",
+      "source_version": 8,
+      "reference": [
+        -0.0881635,
+        51.5100674
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Arthur Street",
+        "highway": "unclassified",
+        "surface": "asphalt",
+        "old_name": "Arthur Street West",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0882415,
+          51.5099186
+        ],
+        [
+          -0.0882669,
+          51.5098383
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 196120748,
+      "source_url": "https://www.openstreetmap.org/way/196120748",
+      "source_date": "2026/09/30 23:59:02",
+      "source_version": 16,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:left": "no",
+        "parking:right": "street_side",
+        "parking:right:orientation": "parallel",
+        "sidewalk:both": "separate",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1013713,
+          51.5033734
+        ],
+        [
+          -0.1013317,
+          51.5032066
+        ],
+        [
+          -0.1013154,
+          51.5030806
+        ],
+        [
+          -0.1012982,
+          51.5028961
+        ],
+        [
+          -0.1012862,
+          51.5028001
+        ],
+        [
+          -0.1012957,
+          51.502584
+        ],
+        [
+          -0.1012852,
+          51.5024818
+        ],
+        [
+          -0.1012594,
+          51.5023925
+        ],
+        [
+          -0.101188,
+          51.502262
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 200596105,
+      "source_url": "https://www.openstreetmap.org/way/200596105",
+      "source_date": "2025/08/11 08:12:59",
+      "source_version": 12,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "busway": "lane",
+        "cycleway:left": "share_busway",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1203144,
+          51.5108736
+        ],
+        [
+          -0.1205912,
+          51.5107672
+        ],
+        [
+          -0.1209469,
+          51.5106306
+        ],
+        [
+          -0.1210689,
+          51.5105787
+        ],
+        [
+          -0.1213792,
+          51.5104611
+        ],
+        [
+          -0.1214473,
+          51.5104323
+        ],
+        [
+          -0.121963,
+          51.5102303
+        ],
+        [
+          -0.1225762,
+          51.5099784
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 200596450,
+      "source_url": "https://www.openstreetmap.org/way/200596450",
+      "source_date": "2025/08/11 08:12:59",
+      "source_version": 17,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "busway": "lane",
+        "cycleway:left": "share_busway",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1246758,
+          51.5090425
+        ],
+        [
+          -0.1241382,
+          51.5093166
+        ],
+        [
+          -0.124087,
+          51.5093419
+        ],
+        [
+          -0.1239508,
+          51.5094059
+        ],
+        [
+          -0.1233705,
+          51.5096933
+        ],
+        [
+          -0.1230959,
+          51.5098144
+        ],
+        [
+          -0.1229866,
+          51.5098632
+        ],
+        [
+          -0.1226653,
+          51.510013
+        ],
+        [
+          -0.1221404,
+          51.5102319
+        ],
+        [
+          -0.1219193,
+          51.5103189
+        ],
+        [
+          -0.1217815,
+          51.5103773
+        ],
+        [
+          -0.1215798,
+          51.5104584
+        ],
+        [
+          -0.1215012,
+          51.5104881
+        ],
+        [
+          -0.1211895,
+          51.5106078
+        ],
+        [
+          -0.1210919,
+          51.5106453
+        ],
+        [
+          -0.1205906,
+          51.5108331
+        ],
+        [
+          -0.1201147,
+          51.5110098
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 200596451,
+      "source_url": "https://www.openstreetmap.org/way/200596451",
+      "source_date": "2026/10/31 10:55:20",
+      "source_version": 18,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1201147,
+          51.5110098
+        ],
+        [
+          -0.1198927,
+          51.5110961
+        ],
+        [
+          -0.1198308,
+          51.5111183
+        ],
+        [
+          -0.1197337,
+          51.5111529
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 208169795,
+      "source_url": "https://www.openstreetmap.org/way/208169795",
+      "source_date": "2026/10/25 11:20:01",
+      "source_version": 15,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1193931,
+          51.5111823
+        ],
+        [
+          -0.1196481,
+          51.5110986
+        ],
+        [
+          -0.1197175,
+          51.5110773
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only; road class or source note"
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 230500143,
+      "source_url": "https://www.openstreetmap.org/way/230500143",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 49,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1259861,
+          51.5024067
+        ],
+        [
+          -0.1259906,
+          51.5023264
+        ],
+        [
+          -0.1259917,
+          51.5022902
+        ],
+        [
+          -0.1259934,
+          51.5022371
+        ],
+        [
+          -0.1260009,
+          51.5021046
+        ],
+        [
+          -0.1260186,
+          51.5020133
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 230500144,
+      "source_url": "https://www.openstreetmap.org/way/230500144",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 41,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "busway:left": "lane",
+        "cycleway:left": "share_busway",
+        "dual_carriageway": "yes",
+        "lanes:psv": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1263083,
+          51.5013628
+        ],
+        [
+          -0.1262793,
+          51.5015583
+        ],
+        [
+          -0.1262393,
+          51.5018272
+        ],
+        [
+          -0.1262041,
+          51.5020226
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-king_charles_st",
+      "street": "King Charles Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 230500562,
+      "source_url": "https://www.openstreetmap.org/way/230500562",
+      "source_date": "2026/04/22 12:29:54",
+      "source_version": 38,
+      "reference": [
+        -0.127842,
+        51.502221
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u0432\u0443\u043b. \u041a\u0430\u0440\u0430\u043b\u044f \u0427\u0430\u0440\u043b\u044c\u0437\u0430",
+        "name:etymology:wikidata": "Q122553",
+        "name:ru": "\u0443\u043b. \u041a\u043e\u0440\u043e\u043b\u044f \u0427\u0430\u0440\u043b\u044c\u0437\u0430",
+        "ref:GB:usrn": "8400488",
+        "sidewalk:both": "separate",
+        "wikidata": "Q65684915",
+        "name": "King Charles Street",
+        "highway": "residential",
+        "surface": "asphalt",
+        "name_en": "King Charles Street",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1262032,
+          51.5021076
+        ],
+        [
+          -0.1263468,
+          51.5021194
+        ],
+        [
+          -0.1265485,
+          51.5021456
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 230503556,
+      "source_url": "https://www.openstreetmap.org/way/230503556",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 43,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "busway:left": "lane",
+        "cycleway:left": "share_busway",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1262032,
+          51.5021076
+        ],
+        [
+          -0.1261936,
+          51.5021865
+        ],
+        [
+          -0.1261899,
+          51.5022406
+        ],
+        [
+          -0.1261899,
+          51.5023247
+        ],
+        [
+          -0.1261966,
+          51.5026584
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 230503557,
+      "source_url": "https://www.openstreetmap.org/way/230503557",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 46,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "cycleway:left": "shared_lane",
+        "cycleway:left:lane": "pictogram",
+        "cycleway:right": "lane",
+        "cycleway:right:lane": "exclusive",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "turn:lanes": "left|through|through",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1260186,
+          51.5020133
+        ],
+        [
+          -0.126088,
+          51.5015633
+        ],
+        [
+          -0.1260998,
+          51.5014343
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 230506725,
+      "source_url": "https://www.openstreetmap.org/way/230506725",
+      "source_date": "2026/04/23 06:08:31",
+      "source_version": 37,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:ru": "\u0422\u0440\u0430\u0444\u0430\u043b\u044c\u0433\u0430\u0440\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A400",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1270122,
+          51.5078037
+        ],
+        [
+          -0.1270286,
+          51.5077491
+        ],
+        [
+          -0.1270414,
+          51.50771
+        ],
+        [
+          -0.1270541,
+          51.5076831
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 230506728,
+      "source_url": "https://www.openstreetmap.org/way/230506728",
+      "source_date": "2026/09/29 17:48:30",
+      "source_version": 16,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:ja": "\u30b9\u30c8\u30e9\u30f3\u30c9",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1271581,
+          51.5075715
+        ],
+        [
+          -0.1272218,
+          51.5075085
+        ],
+        [
+          -0.1272837,
+          51.5074625
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 239318974,
+      "source_url": "https://www.openstreetmap.org/way/239318974",
+      "source_date": "2026/10/23 12:57:33",
+      "source_version": 11,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1254902,
+          51.5086259
+        ],
+        [
+          -0.1254481,
+          51.5086493
+        ],
+        [
+          -0.1253909,
+          51.508679
+        ],
+        [
+          -0.1253286,
+          51.5087114
+        ],
+        [
+          -0.125137,
+          51.5088126
+        ],
+        [
+          -0.1250955,
+          51.5088355
+        ],
+        [
+          -0.1246758,
+          51.5090425
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-upper_ground",
+      "street": "Upper Ground",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 243937860,
+      "source_url": "https://www.openstreetmap.org/way/243937860",
+      "source_date": "2026/09/29 14:29:25",
+      "source_version": 14,
+      "reference": [
+        -0.1108855,
+        51.5071159
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "sidewalk": "both",
+        "wikidata": "Q66783378",
+        "name": "Upper Ground",
+        "highway": "unclassified",
+        "bicycle": "yes",
+        "surface": "paving_stones",
+        "old_name": "Commercial Street",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1126207,
+          51.5065976
+        ],
+        [
+          -0.1126756,
+          51.506583
+        ],
+        [
+          -0.1127652,
+          51.5065594
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 245379012,
+      "source_url": "https://www.openstreetmap.org/way/245379012",
+      "source_date": "2025/09/23 18:06:58",
+      "source_version": 40,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "ref:GB:usrn": "8400751;8400202",
+        "sidewalk:both": "separate",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q1368556",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1273662,
+          51.500281
+        ],
+        [
+          -0.1274482,
+          51.5003241
+        ],
+        [
+          -0.127492,
+          51.5003509
+        ],
+        [
+          -0.1275289,
+          51.5003775
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-great_george_st",
+      "street": "Great George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 245380686,
+      "source_url": "https://www.openstreetmap.org/way/245380686",
+      "source_date": "2026/04/22 20:02:08",
+      "source_version": 40,
+      "reference": [
+        -0.128707,
+        51.5011943
+      ],
+      "tags": {
+        "cycleway:right": "separate",
+        "cycleway:right:oneway": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q131981",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401372;8400202",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "source:maxspeed": "survey",
+        "wikidata": "Q106432222",
+        "name": "Great George Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "1",
+        "ref": "A302",
+        "alt_name": "Parliament Square",
+        "name_en": "Great George Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1264627,
+          51.5009726
+        ],
+        [
+          -0.1263271,
+          51.500964
+        ],
+        [
+          -0.1261511,
+          51.5009582
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only; road class or source note"
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 245384250,
+      "source_url": "https://www.openstreetmap.org/way/245384250",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 39,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:both": "no",
+        "source:maxspeed": "survey",
+        "turn:lanes": "through|through",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1261597,
+          51.5011295
+        ],
+        [
+          -0.1261537,
+          51.5010077
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 245384251,
+      "source_url": "https://www.openstreetmap.org/way/245384251",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 37,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "cycleway:left": "share_busway",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1263201,
+          51.5012836
+        ],
+        [
+          -0.1263083,
+          51.5013628
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 252614807,
+      "source_url": "https://www.openstreetmap.org/way/252614807",
+      "source_date": "2026/10/28 07:38:23",
+      "source_version": 19,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "bus": "yes",
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "WC2",
+        "sidewalk:both": "separate",
+        "turn:lanes:forward": "through;right|right",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "official_name": "Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1137605,
+          51.5129142
+        ],
+        [
+          -0.1139521,
+          51.5128833
+        ],
+        [
+          -0.1140429,
+          51.5128763
+        ],
+        [
+          -0.11414,
+          51.5128604
+        ],
+        [
+          -0.1142371,
+          51.5128445
+        ],
+        [
+          -0.1142901,
+          51.5128327
+        ],
+        [
+          -0.1143485,
+          51.5128152
+        ],
+        [
+          -0.1145202,
+          51.5127745
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_george_st",
+      "street": "Great George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 260763236,
+      "source_url": "https://www.openstreetmap.org/way/260763236",
+      "source_date": "2026/04/22 20:02:08",
+      "source_version": 38,
+      "reference": [
+        -0.128707,
+        51.5011943
+      ],
+      "tags": {
+        "bus": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q131981",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "oneway:bus": "no",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401372;8400202",
+        "sidewalk:both": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q106432222",
+        "name": "Great George Street",
+        "highway": "primary",
+        "oneway": "no",
+        "bicycle": "yes",
+        "service": "bus",
+        "surface": "asphalt",
+        "ref": "A302",
+        "name_en": "Great George Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1263225,
+          51.5010147
+        ],
+        [
+          -0.1261537,
+          51.5010077
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 267213247,
+      "source_url": "https://www.openstreetmap.org/way/267213247",
+      "source_date": "2026/04/23 06:08:31",
+      "source_version": 15,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A400",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1272457,
+          51.5077347
+        ],
+        [
+          -0.1272004,
+          51.5077616
+        ],
+        [
+          -0.1271657,
+          51.5077926
+        ],
+        [
+          -0.1271496,
+          51.5078235
+        ],
+        [
+          -0.1271425,
+          51.5078588
+        ],
+        [
+          -0.1271447,
+          51.5079132
+        ],
+        [
+          -0.1271506,
+          51.5079586
+        ],
+        [
+          -0.1272353,
+          51.508256
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 267213404,
+      "source_url": "https://www.openstreetmap.org/way/267213404",
+      "source_date": "2026/04/23 06:08:31",
+      "source_version": 35,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:ru": "\u0422\u0440\u0430\u0444\u0430\u043b\u044c\u0433\u0430\u0440\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A400",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1271796,
+          51.5085736
+        ],
+        [
+          -0.1271782,
+          51.5085383
+        ],
+        [
+          -0.1271743,
+          51.5084768
+        ],
+        [
+          -0.1271615,
+          51.5083942
+        ],
+        [
+          -0.1270964,
+          51.508147
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 267213537,
+      "source_url": "https://www.openstreetmap.org/way/267213537",
+      "source_date": "2026/08/03 15:52:49",
+      "source_version": 14,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "ref": "A400",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1273271,
+          51.5085071
+        ],
+        [
+          -0.1273536,
+          51.5085526
+        ],
+        [
+          -0.1273444,
+          51.508604
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-omeara_st",
+      "street": "O'Meara Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 308122362,
+      "source_url": "https://www.openstreetmap.org/way/308122362",
+      "source_date": "2025/12/22 20:29:03",
+      "source_version": 11,
+      "reference": [
+        -0.0940803,
+        51.5045968
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "not:name": "O'Mearn Street",
+        "ref:GB:usrn": "22501827",
+        "sidewalk:both": "separate",
+        "sidewalk:right:surface": "paving_stones",
+        "name": "O'Meara Street",
+        "highway": "unclassified",
+        "surface": "asphalt",
+        "lanes": "2",
+        "old_name": "Worcester Street",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0941997,
+          51.5044293
+        ],
+        [
+          -0.0941811,
+          51.5044546
+        ],
+        [
+          -0.0941324,
+          51.504521
+        ],
+        [
+          -0.0941144,
+          51.5045456
+        ],
+        [
+          -0.0940108,
+          51.5046943
+        ],
+        [
+          -0.0939892,
+          51.5047285
+        ],
+        [
+          -0.093971,
+          51.5047713
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 370829929,
+      "source_url": "https://www.openstreetmap.org/way/370829929",
+      "source_date": "2026/09/30 23:59:02",
+      "source_version": 20,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:left": "shared_lane",
+        "cycleway:left:lane": "pictogram",
+        "cycleway:right": "no",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxheight": "16'3\"",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1014147,
+          51.5037701
+        ],
+        [
+          -0.1014185,
+          51.5037925
+        ],
+        [
+          -0.1014578,
+          51.5039636
+        ],
+        [
+          -0.1014653,
+          51.5040633
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only; restriction"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 370829930,
+      "source_url": "https://www.openstreetmap.org/way/370829930",
+      "source_date": "2026/09/30 23:59:02",
+      "source_version": 15,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:left": "shared_lane",
+        "cycleway:left:lane": "pictogram",
+        "cycleway:right": "no",
+        "horse": "yes",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "access": "yes",
+        "foot": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1014742,
+          51.504183
+        ],
+        [
+          -0.1014988,
+          51.5043861
+        ],
+        [
+          -0.1015417,
+          51.5045647
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only; restriction"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 384764142,
+      "source_url": "https://www.openstreetmap.org/way/384764142",
+      "source_date": "2026/09/30 23:59:02",
+      "source_version": 16,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:left": "shared_lane",
+        "cycleway:left:lane": "pictogram",
+        "cycleway:right": "no",
+        "horse": "yes",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "access": "yes",
+        "foot": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1015417,
+          51.5045647
+        ],
+        [
+          -0.1015443,
+          51.5046465
+        ],
+        [
+          -0.1015391,
+          51.5046725
+        ],
+        [
+          -0.1015363,
+          51.5046865
+        ],
+        [
+          -0.1015236,
+          51.5047312
+        ],
+        [
+          -0.1014821,
+          51.5048284
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_george_st",
+      "street": "Great George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 416441990,
+      "source_url": "https://www.openstreetmap.org/way/416441990",
+      "source_date": "2026/04/22 20:02:08",
+      "source_version": 32,
+      "reference": [
+        -0.128707,
+        51.5011943
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q131981",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "parking:left:restriction": "no_parking",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401372;8400202",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q106432222",
+        "name": "Great George Street",
+        "highway": "tertiary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "name_en": "Great George Street",
+        "z_order": "4"
+      },
+      "geometry": [
+        [
+          -0.1273097,
+          51.5010988
+        ],
+        [
+          -0.1271182,
+          51.5010584
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 419357196,
+      "source_url": "https://www.openstreetmap.org/way/419357196",
+      "source_date": "2025/09/23 18:06:58",
+      "source_version": 34,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "ref:GB:usrn": "8400751;8400202",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q1368556",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1273873,
+          51.5009846
+        ],
+        [
+          -0.1273303,
+          51.501014
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-westminster_bridge",
+      "street": "Westminster Bridge",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 431794367,
+      "source_url": "https://www.openstreetmap.org/way/431794367",
+      "source_date": "2025/07/23 13:06:44",
+      "source_version": 17,
+      "reference": [
+        -0.1209895,
+        51.500826
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "separate",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q456960",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "sidewalk:both": "separate",
+        "source:maxspeed": "survey",
+        "name": "Westminster Bridge",
+        "highway": "primary",
+        "surface": "asphalt",
+        "ref": "A302",
+        "name_en": "Westminster Bridge",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1239538,
+          51.5009331
+        ],
+        [
+          -0.1237008,
+          51.5009199
+        ],
+        [
+          -0.123613,
+          51.500915
+        ],
+        [
+          -0.1235988,
+          51.5009142
+        ],
+        [
+          -0.123577,
+          51.5009134
+        ]
+      ],
+      "width": 9.0,
+      "hold": "already rendered by exact identical source crossing/approach way; do not duplicate"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 431893905,
+      "source_url": "https://www.openstreetmap.org/way/431893905",
+      "source_date": "2025/08/11 08:12:59",
+      "source_version": 4,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1252644,
+          51.5086545
+        ],
+        [
+          -0.1254525,
+          51.5085429
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_george_st",
+      "street": "Great George Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 470131194,
+      "source_url": "https://www.openstreetmap.org/way/470131194",
+      "source_date": "2026/04/22 20:02:08",
+      "source_version": 39,
+      "reference": [
+        -0.128707,
+        51.5011943
+      ],
+      "tags": {
+        "cycleway:right": "separate",
+        "cycleway:right:oneway": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q131981",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8401372;8400202",
+        "sidewalk:both": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q106432222",
+        "name": "Great George Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "1",
+        "ref": "A302",
+        "alt_name": "Parliament Square",
+        "name_en": "Great George Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1267615,
+          51.5010374
+        ],
+        [
+          -0.1266788,
+          51.5009864
+        ],
+        [
+          -0.1264627,
+          51.5009726
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only; road class or source note"
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 480094742,
+      "source_url": "https://www.openstreetmap.org/way/480094742",
+      "source_date": "2026/08/03 20:50:17",
+      "source_version": 8,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A400",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1272353,
+          51.508256
+        ],
+        [
+          -0.1272947,
+          51.5083929
+        ],
+        [
+          -0.1273077,
+          51.5084297
+        ],
+        [
+          -0.1273208,
+          51.5084669
+        ],
+        [
+          -0.1273271,
+          51.5085071
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 480094743,
+      "source_url": "https://www.openstreetmap.org/way/480094743",
+      "source_date": "2026/04/23 06:08:31",
+      "source_version": 30,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:ru": "\u0422\u0440\u0430\u0444\u0430\u043b\u044c\u0433\u0430\u0440\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A400",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1270964,
+          51.508147
+        ],
+        [
+          -0.1270721,
+          51.5080613
+        ],
+        [
+          -0.127052,
+          51.5079965
+        ],
+        [
+          -0.1270414,
+          51.5079603
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 498185199,
+      "source_url": "https://www.openstreetmap.org/way/498185199",
+      "source_date": "2025/10/20 17:52:07",
+      "source_version": 6,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.126386,
+          51.5080483
+        ],
+        [
+          -0.126498,
+          51.5079897
+        ],
+        [
+          -0.1267293,
+          51.5078715
+        ],
+        [
+          -0.1267714,
+          51.5078454
+        ],
+        [
+          -0.1268363,
+          51.5078038
+        ],
+        [
+          -0.126936,
+          51.5077421
+        ],
+        [
+          -0.1270541,
+          51.5076831
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 498958816,
+      "source_url": "https://www.openstreetmap.org/way/498958816",
+      "source_date": "2026/04/23 06:08:31",
+      "source_version": 6,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1287461,
+          51.5076302
+        ],
+        [
+          -0.1287188,
+          51.5075934
+        ],
+        [
+          -0.1286907,
+          51.5075716
+        ],
+        [
+          -0.1286464,
+          51.5075514
+        ],
+        [
+          -0.1286039,
+          51.5075365
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-sumner_st",
+      "street": "Sumner Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 507870431,
+      "source_url": "https://www.openstreetmap.org/way/507870431",
+      "source_date": "2026/05/17 18:19:31",
+      "source_version": 12,
+      "reference": [
+        -0.0960053,
+        51.5063864
+      ],
+      "tags": {
+        "cycleway:both": "separate",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q1066198",
+        "sidewalk:both": "separate",
+        "name": "Sumner Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1006238,
+          51.5063369
+        ],
+        [
+          -0.1006499,
+          51.5062592
+        ],
+        [
+          -0.100698,
+          51.5060947
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-upper_ground",
+      "street": "Upper Ground",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 545538484,
+      "source_url": "https://www.openstreetmap.org/way/545538484",
+      "source_date": "2026/09/29 14:29:25",
+      "source_version": 11,
+      "reference": [
+        -0.1108855,
+        51.5071159
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "sidewalk": "both",
+        "wikidata": "Q66783378",
+        "name": "Upper Ground",
+        "highway": "unclassified",
+        "bicycle": "yes",
+        "surface": "asphalt",
+        "old_name": "Commercial Street",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1127652,
+          51.5065594
+        ],
+        [
+          -0.1129577,
+          51.5065091
+        ],
+        [
+          -0.1132876,
+          51.5064435
+        ],
+        [
+          -0.1135137,
+          51.5063986
+        ],
+        [
+          -0.113894,
+          51.5063098
+        ],
+        [
+          -0.1142083,
+          51.5062308
+        ],
+        [
+          -0.1143415,
+          51.5061858
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 675668364,
+      "source_url": "https://www.openstreetmap.org/way/675668364",
+      "source_date": "2025/11/15 16:54:46",
+      "source_version": 36,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "ref:GB:usrn": "8400751;8400202",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "wikidata": "Q1368556",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1273303,
+          51.501014
+        ],
+        [
+          -0.1272278,
+          51.5010506
+        ],
+        [
+          -0.1271861,
+          51.5010578
+        ],
+        [
+          -0.1271182,
+          51.5010584
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 732964440,
+      "source_url": "https://www.openstreetmap.org/way/732964440",
+      "source_date": "2025/12/05 14:47:31",
+      "source_version": 13,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "bus": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "WC2",
+        "sidewalk:both": "separate",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "official_name": "Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.112994,
+          51.5133472
+        ],
+        [
+          -0.1131678,
+          51.5132777
+        ],
+        [
+          -0.1132352,
+          51.5132359
+        ],
+        [
+          -0.1132718,
+          51.5132053
+        ],
+        [
+          -0.1133561,
+          51.5131246
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 732964441,
+      "source_url": "https://www.openstreetmap.org/way/732964441",
+      "source_date": "2025/09/26 09:12:07",
+      "source_version": 7,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "note": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2;EC4",
+        "sidewalk:both": "separate",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "no",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1126017,
+          51.5135144
+        ],
+        [
+          -0.1126158,
+          51.5135095
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only; road class or source note"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 732964442,
+      "source_url": "https://www.openstreetmap.org/way/732964442",
+      "source_date": "2025/09/26 09:12:07",
+      "source_version": 9,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "official_name": "Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1126017,
+          51.5135144
+        ],
+        [
+          -0.112542,
+          51.5135684
+        ],
+        [
+          -0.1125137,
+          51.513576
+        ],
+        [
+          -0.1124781,
+          51.5135819
+        ],
+        [
+          -0.1123814,
+          51.5135733
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-upper_ground",
+      "street": "Upper Ground",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 753458071,
+      "source_url": "https://www.openstreetmap.org/way/753458071",
+      "source_date": "2026/09/29 14:29:25",
+      "source_version": 10,
+      "reference": [
+        -0.1108855,
+        51.5071159
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "sidewalk": "both",
+        "wikidata": "Q66783378",
+        "name": "Upper Ground",
+        "highway": "unclassified",
+        "bicycle": "yes",
+        "surface": "paving_stones",
+        "old_name": "Commercial Street",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1121149,
+          51.5067458
+        ],
+        [
+          -0.1124132,
+          51.5066547
+        ],
+        [
+          -0.1126207,
+          51.5065976
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-upper_ground",
+      "street": "Upper Ground",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 753458072,
+      "source_url": "https://www.openstreetmap.org/way/753458072",
+      "source_date": "2026/09/29 14:29:25",
+      "source_version": 14,
+      "reference": [
+        -0.1108855,
+        51.5071159
+      ],
+      "tags": {
+        "cycleway:right": "track",
+        "cycleway:right:oneway": "-1",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "sidewalk": "both",
+        "wikidata": "Q66783378",
+        "name": "Upper Ground",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "paving_stones",
+        "old_name": "Commercial Street",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1095898,
+          51.5074953
+        ],
+        [
+          -0.1094872,
+          51.507525
+        ],
+        [
+          -0.1092486,
+          51.5075938
+        ],
+        [
+          -0.1089769,
+          51.507678
+        ],
+        [
+          -0.1087836,
+          51.5077434
+        ],
+        [
+          -0.1087272,
+          51.5077588
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-sumner_st",
+      "street": "Sumner Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 772272402,
+      "source_url": "https://www.openstreetmap.org/way/772272402",
+      "source_date": "2026/05/17 18:19:31",
+      "source_version": 6,
+      "reference": [
+        -0.0960053,
+        51.5063864
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:right": "lane",
+        "cycleway:right:oneway": "-1",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q1066198",
+        "oneway:bicycle": "no",
+        "sidewalk": "both",
+        "name": "Sumner Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.100698,
+          51.5060947
+        ],
+        [
+          -0.1007008,
+          51.5060822
+        ],
+        [
+          -0.1007075,
+          51.5060626
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-sumner_st",
+      "street": "Sumner Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 772272404,
+      "source_url": "https://www.openstreetmap.org/way/772272404",
+      "source_date": "2026/05/17 18:19:31",
+      "source_version": 6,
+      "reference": [
+        -0.0960053,
+        51.5063864
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:right": "lane",
+        "cycleway:right:oneway": "-1",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q1066198",
+        "oneway:bicycle": "no",
+        "sidewalk": "both",
+        "name": "Sumner Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1007075,
+          51.5060626
+        ],
+        [
+          -0.1007132,
+          51.5060468
+        ],
+        [
+          -0.1007329,
+          51.5060096
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-sumner_st",
+      "street": "Sumner Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 772272405,
+      "source_url": "https://www.openstreetmap.org/way/772272405",
+      "source_date": "2026/09/30 23:59:02",
+      "source_version": 7,
+      "reference": [
+        -0.0960053,
+        51.5063864
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q1066198",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "name": "Sumner Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1007329,
+          51.5060096
+        ],
+        [
+          -0.1007247,
+          51.5059698
+        ],
+        [
+          -0.1007333,
+          51.505954
+        ],
+        [
+          -0.1007974,
+          51.5059052
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 825296941,
+      "source_url": "https://www.openstreetmap.org/way/825296941",
+      "source_date": "2026/10/25 11:19:29",
+      "source_version": 8,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1197175,
+          51.5110773
+        ],
+        [
+          -0.119768,
+          51.5110599
+        ],
+        [
+          -0.1203144,
+          51.5108736
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 828837335,
+      "source_url": "https://www.openstreetmap.org/way/828837335",
+      "source_date": "2026/10/31 10:55:20",
+      "source_version": 8,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1197337,
+          51.5111529
+        ],
+        [
+          -0.1195975,
+          51.511205
+        ],
+        [
+          -0.1195388,
+          51.5112247
+        ],
+        [
+          -0.1194569,
+          51.5112578
+        ],
+        [
+          -0.1194149,
+          51.5112742
+        ],
+        [
+          -0.1192477,
+          51.5112718
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only; road class or source note"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 888775348,
+      "source_url": "https://www.openstreetmap.org/way/888775348",
+      "source_date": "2026/01/04 19:15:51",
+      "source_version": 6,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "horse": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "access": "yes",
+        "motor_vehicle": "yes",
+        "foot": "yes",
+        "bicycle": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1008687,
+          51.5057869
+        ],
+        [
+          -0.1008448,
+          51.5058251
+        ],
+        [
+          -0.1007974,
+          51.5059052
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 888775349,
+      "source_url": "https://www.openstreetmap.org/way/888775349",
+      "source_date": "2026/01/04 19:15:51",
+      "source_version": 8,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "track",
+        "cycleway:right:oneway": "-1",
+        "horse": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "access": "yes",
+        "motor_vehicle": "yes",
+        "foot": "yes",
+        "bicycle": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.100982,
+          51.5056047
+        ],
+        [
+          -0.1008687,
+          51.5057869
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 901000131,
+      "source_url": "https://www.openstreetmap.org/way/901000131",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 31,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1259753,
+          51.502665
+        ],
+        [
+          -0.125983,
+          51.502474
+        ],
+        [
+          -0.1259861,
+          51.5024067
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-st_katharines_way",
+      "street": "St. Katharine's Way",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 971616059,
+      "source_url": "https://www.openstreetmap.org/way/971616059",
+      "source_date": "2026/10/13 09:29:38",
+      "source_version": 12,
+      "reference": [
+        -0.0738873,
+        51.5082371
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q7593886",
+        "parking:both": "no",
+        "parking:both:restriction": "no_parking",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "good",
+        "wikidata": "Q98526754",
+        "name": "St. Katharine's Way",
+        "highway": "unclassified",
+        "surface": "asphalt",
+        "lanes": "2",
+        "old_name": "Little Tower Hill",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0739909,
+          51.507729
+        ],
+        [
+          -0.0738838,
+          51.5082529
+        ],
+        [
+          -0.0737655,
+          51.5087408
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-st_katharines_way",
+      "street": "St. Katharine's Way",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 971616060,
+      "source_url": "https://www.openstreetmap.org/way/971616060",
+      "source_date": "2026/10/13 09:29:38",
+      "source_version": 12,
+      "reference": [
+        -0.0738873,
+        51.5082371
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:etymology:wikidata": "Q7593886",
+        "parking:both": "no",
+        "parking:both:restriction": "no_parking",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "good",
+        "traffic_calming": "table",
+        "wikidata": "Q98526754",
+        "name": "St. Katharine's Way",
+        "highway": "unclassified",
+        "surface": "asphalt",
+        "lanes": "2",
+        "old_name": "Little Tower Hill",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0740259,
+          51.507558
+        ],
+        [
+          -0.0739909,
+          51.507729
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 974868994,
+      "source_url": "https://www.openstreetmap.org/way/974868994",
+      "source_date": "2026/10/12 11:58:45",
+      "source_version": 13,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "lane",
+        "cycleway:right:lane": "advisory",
+        "lane_markings": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "sidewalk": "left",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "surface": "asphalt",
+        "lanes": "4",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1191355,
+          51.5113324
+        ],
+        [
+          -0.1190683,
+          51.5113789
+        ],
+        [
+          -0.1190433,
+          51.5113981
+        ],
+        [
+          -0.1190159,
+          51.5114247
+        ],
+        [
+          -0.1190055,
+          51.5114407
+        ],
+        [
+          -0.1189863,
+          51.5114702
+        ],
+        [
+          -0.1189767,
+          51.5114855
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 974868995,
+      "source_url": "https://www.openstreetmap.org/way/974868995",
+      "source_date": "2025/09/26 09:12:07",
+      "source_version": 6,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "bus": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "WC2",
+        "sidewalk:both": "separate",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "official_name": "Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1133561,
+          51.5131246
+        ],
+        [
+          -0.1135009,
+          51.5130182
+        ],
+        [
+          -0.1135788,
+          51.512975
+        ],
+        [
+          -0.1136374,
+          51.5129468
+        ],
+        [
+          -0.1137605,
+          51.5129142
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 974889686,
+      "source_url": "https://www.openstreetmap.org/way/974889686",
+      "source_date": "2025/10/22 15:03:15",
+      "source_version": 9,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "bicycle:lanes:forward": "yes|yes",
+        "bus:lanes:forward": "yes|designated",
+        "cycleway:left": "share_busway",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "turn:lanes:forward": "none|right",
+        "vehicle:lanes:forward": "yes|no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1191812,
+          51.5113053
+        ],
+        [
+          -0.1191355,
+          51.5113324
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 974889688,
+      "source_url": "https://www.openstreetmap.org/way/974889688",
+      "source_date": "2025/10/22 15:03:15",
+      "source_version": 9,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "bicycle:lanes:forward": "yes|yes",
+        "bus:lanes:forward": "yes|designated",
+        "cycleway:left": "share_busway",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "smoothness": "excellent",
+        "turn:lanes:forward": "none|right",
+        "vehicle:lanes:forward": "yes|no",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1192477,
+          51.5112718
+        ],
+        [
+          -0.1191812,
+          51.5113053
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1058328014,
+      "source_url": "https://www.openstreetmap.org/way/1058328014",
+      "source_date": "2025/07/23 13:06:44",
+      "source_version": 33,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "ref:GB:usrn": "8400751;8400202",
+        "sidewalk:both": "separate",
+        "smoothness": "excellent",
+        "source:maxspeed": "survey",
+        "turn:lanes": "left|right|right",
+        "wikidata": "Q1368556",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1269288,
+          51.5002281
+        ],
+        [
+          -0.1271369,
+          51.5002333
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-parliament_square",
+      "street": "Parliament Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1058328016,
+      "source_url": "https://www.openstreetmap.org/way/1058328016",
+      "source_date": "2025/09/23 18:06:58",
+      "source_version": 29,
+      "reference": [
+        -0.1266745,
+        51.50022
+      ],
+      "tags": {
+        "cycleway:right": "lane",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:etymology:wikidata": "Q1368556",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "source:maxspeed": "survey",
+        "name": "Parliament Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "junction": "circular",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A302",
+        "name_en": "Parliament Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1274941,
+          51.500837
+        ],
+        [
+          -0.1274871,
+          51.500877
+        ]
+      ],
+      "width": 9.0,
+      "hold": "road class or source note"
+    },
+    {
+      "street_key": "ldn-trafalgar_square",
+      "street": "Trafalgar Square",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1065112863,
+      "source_url": "https://www.openstreetmap.org/way/1065112863",
+      "source_date": "2026/04/23 06:08:31",
+      "source_version": 28,
+      "reference": [
+        -0.128121,
+        51.5082215
+      ],
+      "tags": {
+        "alt_name:zh": "\u7279\u62c9\u6cd5\u5c14\u52a0\u5e7f\u573a;\u7279\u62c9\u6cd5\u723e\u52a0\u5ee3\u5834",
+        "cycleway:left": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q171416",
+        "name:ru": "\u0422\u0440\u0430\u0444\u0430\u043b\u044c\u0433\u0430\u0440\u0441\u043a\u0430\u044f \u043f\u043b.",
+        "name:zh": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hans": "\u7279\u62c9\u6cd5\u52a0\u5e7f\u573a",
+        "name:zh-Hant": "\u7279\u62c9\u6cd5\u52a0\u5ee3\u5834",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:left:surface": "paving_stones",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "name": "Trafalgar Square",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A400",
+        "name_en": "Trafalgar Square",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1270414,
+          51.5079603
+        ],
+        [
+          -0.1270329,
+          51.5079185
+        ],
+        [
+          -0.1270122,
+          51.5078037
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1067864773,
+      "source_url": "https://www.openstreetmap.org/way/1067864773",
+      "source_date": "2026/10/01 09:51:53",
+      "source_version": 9,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:both": "lane",
+        "cycleway:both:lane": "exclusive",
+        "cycleway:right:oneway": "-1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk": "both",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0991716,
+          51.5011522
+        ],
+        [
+          -0.0989657,
+          51.5010538
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1067864774,
+      "source_url": "https://www.openstreetmap.org/way/1067864774",
+      "source_date": "2026/10/01 09:51:53",
+      "source_version": 7,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "parking:both": "no",
+        "sidewalk": "both",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "residential",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0987677,
+          51.500961
+        ],
+        [
+          -0.0987153,
+          51.5009395
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1070252768,
+      "source_url": "https://www.openstreetmap.org/way/1070252768",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 29,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "busway:left": "lane",
+        "cycleway:left": "share_busway",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1262041,
+          51.5020226
+        ],
+        [
+          -0.1262032,
+          51.5021076
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1080152431,
+      "source_url": "https://www.openstreetmap.org/way/1080152431",
+      "source_date": "2026/10/01 09:51:53",
+      "source_version": 9,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "separate",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "parking:both": "no",
+        "sidewalk": "left",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0989657,
+          51.5010538
+        ],
+        [
+          -0.0988815,
+          51.5010126
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1080155809,
+      "source_url": "https://www.openstreetmap.org/way/1080155809",
+      "source_date": "2026/09/30 23:59:02",
+      "source_version": 7,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:left": "no",
+        "parking:right": "street_side",
+        "parking:right:orientation": "parallel",
+        "sidewalk:both": "separate",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "source:width": "ARCore",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "width": "6.5",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.10139,
+          51.5035295
+        ],
+        [
+          -0.1013713,
+          51.5033734
+        ]
+      ],
+      "width": 6.5,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1080155810,
+      "source_url": "https://www.openstreetmap.org/way/1080155810",
+      "source_date": "2026/09/30 23:59:02",
+      "source_version": 7,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:both": "separate",
+        "sidewalk:left": "yes",
+        "sidewalk:right": "separate",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.101416,
+          51.5036849
+        ],
+        [
+          -0.1013975,
+          51.5035741
+        ],
+        [
+          -0.10139,
+          51.5035295
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1080155811,
+      "source_url": "https://www.openstreetmap.org/way/1080155811",
+      "source_date": "2026/09/30 23:59:02",
+      "source_version": 7,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.101416,
+          51.5036849
+        ],
+        [
+          -0.1014147,
+          51.5037701
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1080155812,
+      "source_url": "https://www.openstreetmap.org/way/1080155812",
+      "source_date": "2026/09/30 23:59:02",
+      "source_version": 8,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:left": "shared_lane",
+        "cycleway:left:lane": "pictogram",
+        "cycleway:right": "no",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxheight": "16'3\"",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1014653,
+          51.5040633
+        ],
+        [
+          -0.1014742,
+          51.504183
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only; restriction"
+    },
+    {
+      "street_key": "ldn-park_st",
+      "street": "Park Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1098414264,
+      "source_url": "https://www.openstreetmap.org/way/1098414264",
+      "source_date": "2026/10/01 00:07:39",
+      "source_version": 10,
+      "reference": [
+        -0.092806,
+        51.5059724
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "parking:both": "no",
+        "postal_code": "SE1",
+        "ref:GB:usrn": "22501899",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "paving_stones",
+        "traffic_calming": "cushion",
+        "wikidata": "Q23041988",
+        "name": "Park Street",
+        "highway": "unclassified",
+        "surface": "asphalt",
+        "old_name": "Maiden Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0965054,
+          51.507294
+        ],
+        [
+          -0.0964195,
+          51.5072757
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-park_st",
+      "street": "Park Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1098414265,
+      "source_url": "https://www.openstreetmap.org/way/1098414265",
+      "source_date": "2025/08/30 15:33:38",
+      "source_version": 8,
+      "reference": [
+        -0.092806,
+        51.5059724
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "parking:left": "no",
+        "parking:right": "lane",
+        "parking:right:orientation": "parallel",
+        "postal_code": "SE1",
+        "ref:GB:usrn": "22501899",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "paving_stones",
+        "traffic_calming": "table",
+        "wikidata": "Q23041988",
+        "name": "Park Street",
+        "highway": "unclassified",
+        "surface": "paving_stones",
+        "lanes": "2",
+        "old_name": "Maiden Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0964195,
+          51.5072757
+        ],
+        [
+          -0.0961595,
+          51.5072204
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1128951597,
+      "source_url": "https://www.openstreetmap.org/way/1128951597",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 29,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "cycleway:left": "shared_lane",
+        "cycleway:left:lane": "pictogram",
+        "cycleway:right": "lane",
+        "cycleway:right:lane": "exclusive",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "mapillary": "1345705379663705",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8400208",
+        "sidewalk": "both",
+        "sidewalk:both": "no",
+        "survey:date": "2023-08-06",
+        "turn:lanes": "through|through",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "2",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1260998,
+          51.5014343
+        ],
+        [
+          -0.1261366,
+          51.501371
+        ],
+        [
+          -0.1261533,
+          51.5011968
+        ],
+        [
+          -0.1261578,
+          51.5011497
+        ],
+        [
+          -0.1261597,
+          51.5011295
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1128951598,
+      "source_url": "https://www.openstreetmap.org/way/1128951598",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 28,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "turn:lanes": "left|through|through",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1260546,
+          51.5011251
+        ],
+        [
+          -0.1260564,
+          51.5010505
+        ],
+        [
+          -0.1260583,
+          51.5010038
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-parliament_st",
+      "street": "Parliament Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1128951600,
+      "source_url": "https://www.openstreetmap.org/way/1128951600",
+      "source_date": "2026/10/13 08:31:19",
+      "source_version": 28,
+      "reference": [
+        -0.126256,
+        51.501693
+      ],
+      "tags": {
+        "cycleway:left": "shared_lane",
+        "cycleway:left:lane": "pictogram",
+        "dual_carriageway": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name:be": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0432\u0443\u043b.",
+        "name:etymology:wikidata": "Q62408",
+        "name:ru": "\u041f\u0430\u0440\u043b\u0430\u043c\u0435\u043d\u0442\u0441\u043a\u0430\u044f \u0443\u043b.",
+        "postal_code": "SW1",
+        "ref:GB:usrn": "8400208",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "turn:lanes": "left|through|through",
+        "wikidata": "Q63986036",
+        "name": "Parliament Street",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "ref": "A3212",
+        "name_en": "Parliament Street",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1260998,
+          51.5014343
+        ],
+        [
+          -0.1260392,
+          51.501364
+        ],
+        [
+          -0.1260502,
+          51.5011941
+        ],
+        [
+          -0.1260532,
+          51.5011469
+        ],
+        [
+          -0.1260546,
+          51.5011251
+        ]
+      ],
+      "width": 9.0,
+      "hold": null
+    },
+    {
+      "street_key": "ldn-upper_ground",
+      "street": "Upper Ground",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1227904531,
+      "source_url": "https://www.openstreetmap.org/way/1227904531",
+      "source_date": "2026/09/29 14:29:25",
+      "source_version": 7,
+      "reference": [
+        -0.1108855,
+        51.5071159
+      ],
+      "tags": {
+        "cycleway": "opposite",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "sidewalk": "both",
+        "wikidata": "Q66783378",
+        "name": "Upper Ground",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "old_name": "Commercial Street",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1096533,
+          51.5074764
+        ],
+        [
+          -0.1095898,
+          51.5074953
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1229960688,
+      "source_url": "https://www.openstreetmap.org/way/1229960688",
+      "source_date": "2026/10/23 21:00:36",
+      "source_version": 4,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "note:name": "Westminster council's street signs say just 'Strand', however 'The Strand' is by far the more common form, including on Westminster council's own website. If you want to change it back, at least change all parts of the road consistently.",
+        "operator": "City of Westminster",
+        "postal_code": "WC2",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "source:maxspeed": "survey",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1257197,
+          51.5085005
+        ],
+        [
+          -0.1255779,
+          51.5085772
+        ],
+        [
+          -0.1254902,
+          51.5086259
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1262043834,
+      "source_url": "https://www.openstreetmap.org/way/1262043834",
+      "source_date": "2026/01/04 19:15:51",
+      "source_version": 3,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "lane",
+        "cycleway:right:oneway": "-1",
+        "horse": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "access": "yes",
+        "motor_vehicle": "yes",
+        "foot": "yes",
+        "bicycle": "yes",
+        "surface": "asphalt",
+        "lanes": "1",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1010207,
+          51.5055422
+        ],
+        [
+          -0.100982,
+          51.5056047
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-upper_ground",
+      "street": "Upper Ground",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1265035605,
+      "source_url": "https://www.openstreetmap.org/way/1265035605",
+      "source_date": "2026/09/29 14:29:25",
+      "source_version": 6,
+      "reference": [
+        -0.1108855,
+        51.5071159
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "oneway:bicycle": "no",
+        "sidewalk": "both",
+        "wikidata": "Q66783378",
+        "name": "Upper Ground",
+        "highway": "unclassified",
+        "oneway": "yes",
+        "surface": "paving_stones",
+        "old_name": "Commercial Street",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1087272,
+          51.5077588
+        ],
+        [
+          -0.108656,
+          51.507778
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-strand",
+      "street": "Strand",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1456278171,
+      "source_url": "https://www.openstreetmap.org/way/1456278171",
+      "source_date": "2025/12/05 14:47:31",
+      "source_version": 1,
+      "reference": [
+        -0.1224315,
+        51.5101088
+      ],
+      "tags": {
+        "bus": "yes",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "operator": "City of Westminster",
+        "operator:wikidata": "Q7989145",
+        "postal_code": "WC2",
+        "sidewalk:both": "separate",
+        "wikidata": "Q756819",
+        "name": "Strand",
+        "highway": "primary",
+        "surface": "asphalt",
+        "lanes": "3",
+        "ref": "A4",
+        "alt_name": "The Strand",
+        "official_name": "Strand",
+        "z_order": "7"
+      },
+      "geometry": [
+        [
+          -0.1126158,
+          51.5135095
+        ],
+        [
+          -0.1127574,
+          51.5134257
+        ],
+        [
+          -0.112994,
+          51.5133472
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-great_suffolk_st",
+      "street": "Great Suffolk Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1564039554,
+      "source_url": "https://www.openstreetmap.org/way/1564039554",
+      "source_date": "2026/10/01 09:51:53",
+      "source_version": 1,
+      "reference": [
+        -0.1002112,
+        51.5016654
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "parking:both": "no",
+        "sidewalk:both": "separate",
+        "wikidata": "Q65965558",
+        "name": "Great Suffolk Street",
+        "highway": "residential",
+        "surface": "asphalt",
+        "old_name": "Gravel Lane",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.0987153,
+          51.5009395
+        ],
+        [
+          -0.0985977,
+          51.5008903
+        ]
+      ],
+      "width": 9.0,
+      "hold": "alternate/historic name differs; reference only"
+    },
+    {
+      "street_key": "ldn-john_adam_st",
+      "street": "John Adam Street",
+      "municipality": "London",
+      "game_spaces": "Kansas City Werewolf in London",
+      "source_id": 1571655215,
+      "source_url": "https://www.openstreetmap.org/way/1571655215",
+      "source_date": "2026/10/25 17:05:39",
+      "source_version": 1,
+      "reference": [
+        -0.1234238,
+        51.5089473
+      ],
+      "tags": {
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name:etymology:wikidata": "Q6218149",
+        "operator": "City of Westminster",
+        "sidewalk:both": "separate",
+        "source:width": "ARCore",
+        "wikidata": "Q65668385",
+        "name": "John Adam Street",
+        "highway": "residential",
+        "oneway": "yes",
+        "width": "4.3",
+        "surface": "asphalt",
+        "old_name": "Duke Street",
+        "z_order": "3"
+      },
+      "geometry": [
+        [
+          -0.1242605,
+          51.5084401
+        ],
+        [
+          -0.1239205,
+          51.5086575
+        ],
+        [
+          -0.1238806,
+          51.5086827
+        ]
+      ],
+      "width": 4.3,
+      "hold": "alternate/historic name differs; reference only"
+    }
+  ]
+}

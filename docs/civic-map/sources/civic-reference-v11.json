@@ -1,0 +1,1303 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "34b347e407ad06b03db51e7574b686030443a3f4",
+  "references": [
+    {
+      "name": "Central Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/central-park-2-2/",
+      "requestedURL": "https://kcparks.org/places/central-park/",
+      "response": "200\thttps://kcparks.org/places/central-park-2-2/",
+      "title": "Central Park - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "KC Library digital resources",
+      "group": "City / regional",
+      "publisher": "Kansas City Public Library",
+      "description": "Public library online resources and services",
+      "coverage": "Kansas City, MO",
+      "url": "https://kclibrary.org/digital",
+      "requestedURL": "https://kclibrary.org/digital",
+      "response": "200\thttps://kclibrary.org/digital",
+      "title": "Digital Resources | Kansas City Public Library",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri vocational rehabilitation",
+      "group": "Missouri",
+      "publisher": "Missouri DESE",
+      "description": "Public employment rehabilitation services and eligibility information",
+      "coverage": "Missouri",
+      "url": "https://dese.mo.gov/adult-learning-rehabilitation-services/vocational-rehabilitation",
+      "requestedURL": "https://dese.mo.gov/adult-learning-rehabilitation-services/vocational-rehabilitation",
+      "response": "200\thttps://dese.mo.gov/adult-learning-rehabilitation-services/vocational-rehabilitation",
+      "title": "Vocational Rehabilitation | Missouri Department of Elementary and Secondary Education",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "U.S. Census TIGER/Line maps",
+      "group": "Federal",
+      "publisher": "U.S. Census Bureau",
+      "description": "Official geographic data and boundary files",
+      "coverage": "United States",
+      "url": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "requestedURL": "https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "response": "200\thttps://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html",
+      "title": "TIGER/Line Shapefiles",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "National Weather Service safety resources",
+      "group": "Federal",
+      "publisher": "NOAA/NWS",
+      "description": "Public weather safety information",
+      "coverage": "United States",
+      "url": "https://www.weather.gov/safety/",
+      "requestedURL": "https://www.weather.gov/safety/",
+      "response": "200\thttps://www.weather.gov/safety/",
+      "title": "Safety",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "National Park Service historic places",
+      "group": "Federal",
+      "publisher": "National Park Service",
+      "description": "National Register of Historic Places reference directory",
+      "coverage": "United States",
+      "url": "https://www.nps.gov/subjects/nationalregister/index.htm",
+      "requestedURL": "https://www.nps.gov/subjects/nationalregister/index.htm",
+      "response": "200\thttps://www.nps.gov/subjects/nationalregister/index.htm",
+      "title": "National Register of Historic Places (U.S. National Park Service)",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Sheffield Park",
+      "url": "https://kcparks.org/places/sheffield-park/",
+      "requestedURL": "https://kcparks.org/places/sheffield-park/",
+      "response": "200\thttps://kcparks.org/places/sheffield-park/",
+      "title": "Sheffield Park - Kansas City Parks & Recreation",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Fairview Park",
+      "url": "https://kcparks.org/places/fairview-park/",
+      "requestedURL": "https://kcparks.org/places/fairview-park/",
+      "response": "200\thttps://kcparks.org/places/fairview-park/",
+      "title": "Fairview Park - Kansas City Parks & Recreation",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "The Grove Park",
+      "url": "https://kcparks.org/places/the-grove-park/",
+      "requestedURL": "https://kcparks.org/places/the-grove-park/",
+      "response": "200\thttps://kcparks.org/places/the-grove-park/",
+      "title": "Grove Park - Kansas City Parks & Recreation",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Montgall Park",
+      "url": "https://kcparks.org/places/montgall-park/",
+      "requestedURL": "https://kcparks.org/places/montgall-park/",
+      "response": "200\thttps://kcparks.org/places/montgall-park/",
+      "title": "Montgall Park - Kansas City Parks & Recreation",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Harmony Park",
+      "url": "https://kcparks.org/places/harmony-park/",
+      "requestedURL": "https://kcparks.org/places/harmony-park/",
+      "response": "200\thttps://kcparks.org/places/harmony-park/",
+      "title": "Harmony Park - Kansas City Parks & Recreation",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Chelsea Park",
+      "url": "https://kcparks.org/places/chelsea-park/",
+      "requestedURL": "https://kcparks.org/places/chelsea-park/",
+      "response": "200\thttps://kcparks.org/places/chelsea-park/",
+      "title": "Chelsea Park - Kansas City Parks & Recreation",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "central-park",
+      "source": "https://kcparks.org/places/central-park-2-2/",
+      "address": "3409 E 31st St, Kansas City, MO 64128",
+      "gameReference": {
+        "lat": 39.069495600637,
+        "lon": -94.5434740128
+      },
+      "tigerLineId": "91450288",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": "4",
+      "sourceTerms": "Public U.S. Census address-range reference for a public park, retained unchanged; Census API terms permit retrieval and display subject to their limits, with no endorsement or certification. Approximate map stop, not surveyed entrance or validated road route. No survey respondents, private addresses or device coordinates.",
+      "sourceTermsURL": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "362",
+        "parkName": "Central Park",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D362",
+        "termsURL": "https://data.kcmo.org/terms",
+        "polygonOffsetMeters": 4.848995419858807,
+        "note": "City geometry consulted only, not republished; local tangent-plane nearest polygon edge distance, not field survey."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/48/62",
+      "tileRoads": {
+        "v": 1,
+        "c": 48,
+        "r": 62,
+        "s": [
+          [
+            "E 30 St",
+            3,
+            [
+              0,
+              3380,
+              460,
+              3364,
+              1624,
+              3327,
+              2755,
+              3294,
+              3873,
+              3261,
+              5000,
+              3232
+            ]
+          ],
+          [
+            "E 32nd St",
+            3,
+            [
+              0,
+              691,
+              328,
+              681
+            ]
+          ],
+          [
+            "E 31 St",
+            3,
+            [
+              0,
+              1570,
+              374,
+              1558,
+              1519,
+              1520,
+              2640,
+              1483,
+              3788,
+              1445,
+              4948,
+              1409,
+              5000,
+              1407
+            ]
+          ],
+          [
+            "E 30th St",
+            3,
+            [
+              0,
+              3380,
+              460,
+              3364,
+              1624,
+              3327,
+              2755,
+              3294,
+              3873,
+              3261,
+              5000,
+              3232
+            ]
+          ],
+          [
+            "E 31st St S",
+            3,
+            [
+              0,
+              1570,
+              374,
+              1558,
+              1519,
+              1520,
+              2640,
+              1483,
+              3788,
+              1445,
+              4948,
+              1409,
+              5000,
+              1407
+            ]
+          ],
+          [
+            "E 32 St",
+            3,
+            [
+              0,
+              691,
+              328,
+              681
+            ]
+          ],
+          [
+            "Indiana Ave",
+            3,
+            [
+              489,
+              4000,
+              460,
+              3364,
+              374,
+              1558,
+              328,
+              681,
+              293,
+              0
+            ]
+          ],
+          [
+            "Bales Ave",
+            3,
+            [
+              1655,
+              4000,
+              1624,
+              3327,
+              1519,
+              1520
+            ]
+          ],
+          [
+            "Cleveland Ave",
+            3,
+            [
+              5000,
+              2450,
+              4948,
+              1409,
+              4875,
+              0
+            ]
+          ],
+          [
+            "Askew Ave",
+            3,
+            [
+              2800,
+              4000,
+              2755,
+              3294,
+              2640,
+              1483
+            ]
+          ],
+          [
+            "Monroe Ave",
+            3,
+            [
+              3916,
+              4000,
+              3873,
+              3261,
+              3788,
+              1445
+            ]
+          ]
+        ],
+        "missing": [],
+        "b": [],
+        "a": [],
+        "n": []
+      },
+      "nearestGameStreet": "E 31 St",
+      "offsetMeters": 6.361668322867669,
+      "geocoderDocumentationURL": "https://www.census.gov/data/developers/data-sets/Geocoding-services.html"
+    },
+    {
+      "id": "montgall-park",
+      "source": "https://kcparks.org/places/montgall-park/",
+      "address": "2100 Walrond Ave, Kansas City, MO 64127",
+      "gameReference": {
+        "lat": 39.086418875474,
+        "lon": -94.545751475438
+      },
+      "tigerLineId": "91450039",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": "4",
+      "sourceTerms": "Public U.S. Census address-range reference for a public park, retained unchanged; Census API terms permit retrieval and display subject to their limits, with no endorsement or certification. Approximate map stop, not surveyed entrance or validated road route. No survey respondents, private addresses or device coordinates.",
+      "sourceTermsURL": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "459",
+        "parkName": "Montgall Park",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D459",
+        "termsURL": "https://data.kcmo.org/terms",
+        "polygonOffsetMeters": 1.7987045883154116,
+        "note": "City geometry consulted only, not republished; local tangent-plane nearest polygon edge distance, not field survey."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/47/66",
+      "tileRoads": {
+        "v": 1,
+        "c": 47,
+        "r": 66,
+        "s": [
+          [
+            "Benton Blvd",
+            3,
+            [
+              347,
+              460,
+              330,
+              0
+            ]
+          ],
+          [
+            "E 21st St",
+            3,
+            [
+              0,
+              2574,
+              465,
+              2557,
+              1642,
+              2523,
+              3325,
+              2474,
+              4490,
+              2429,
+              5000,
+              2409
+            ]
+          ],
+          [
+            "Agnes Ave",
+            3,
+            [
+              1576,
+              1468,
+              1528,
+              405,
+              1507,
+              0
+            ]
+          ],
+          [
+            "Walrond Ave",
+            3,
+            [
+              3393,
+              354,
+              3376,
+              0
+            ]
+          ],
+          [
+            "Walrond Ave",
+            3,
+            [
+              3407,
+              4000,
+              3367,
+              3257,
+              3325,
+              2474,
+              3275,
+              1424,
+              3229,
+              359
+            ]
+          ],
+          [
+            "E 22nd St",
+            3,
+            [
+              0,
+              1444,
+              400,
+              1432,
+              1370,
+              1400,
+              1451,
+              1415,
+              1576,
+              1468,
+              1672,
+              1480,
+              3275,
+              1424,
+              4447,
+              1382,
+              5000,
+              1361
+            ]
+          ],
+          [
+            "E 23 St",
+            3,
+            [
+              0,
+              511,
+              64,
+              509,
+              347,
+              460,
+              687,
+              422,
+              1528,
+              405,
+              2603,
+              377,
+              3229,
+              359,
+              3393,
+              354,
+              4403,
+              322,
+              4772,
+              310,
+              5000,
+              303
+            ]
+          ],
+          [
+            "E 23rd St",
+            3,
+            [
+              0,
+              511,
+              64,
+              509,
+              347,
+              460,
+              687,
+              422,
+              1528,
+              405,
+              2603,
+              377,
+              3229,
+              359,
+              3393,
+              354,
+              4403,
+              322,
+              4772,
+              310,
+              5000,
+              303
+            ]
+          ],
+          [
+            "E 20 Ter",
+            3,
+            [
+              1674,
+              3301,
+              3367,
+              3257,
+              4523,
+              3227
+            ]
+          ],
+          [
+            "E 20th Ter",
+            3,
+            [
+              1674,
+              3301,
+              3367,
+              3257,
+              4523,
+              3227
+            ]
+          ],
+          [
+            "Kansas Ave",
+            3,
+            [
+              542,
+              4000,
+              465,
+              2557,
+              400,
+              1432,
+              347,
+              460
+            ]
+          ],
+          [
+            "Agnes Ave",
+            3,
+            [
+              1702,
+              4000,
+              1674,
+              3301,
+              1642,
+              2523
+            ]
+          ],
+          [
+            "E 21 St",
+            3,
+            [
+              0,
+              2574,
+              465,
+              2557,
+              1642,
+              2523,
+              3325,
+              2474,
+              4490,
+              2429,
+              5000,
+              2409
+            ]
+          ],
+          [
+            "Bellefontaine Ave",
+            3,
+            [
+              2603,
+              377,
+              2590,
+              0
+            ]
+          ],
+          [
+            "E 20 Ter",
+            3,
+            [
+              4514,
+              3012,
+              5000,
+              3001
+            ]
+          ],
+          [
+            "College Ave",
+            3,
+            [
+              4562,
+              4000,
+              4561,
+              3980,
+              4523,
+              3227,
+              4514,
+              3012,
+              4490,
+              2429,
+              4447,
+              1382,
+              4403,
+              322
+            ]
+          ],
+          [
+            "E 20th St",
+            3,
+            [
+              4037,
+              4000,
+              4561,
+              3980,
+              5000,
+              3963
+            ]
+          ],
+          [
+            "E 20 St",
+            3,
+            [
+              4037,
+              4000,
+              4561,
+              3980,
+              5000,
+              3963
+            ]
+          ],
+          [
+            "College Ave",
+            3,
+            [
+              4772,
+              310,
+              4753,
+              0
+            ]
+          ],
+          [
+            "E 20th Ter",
+            3,
+            [
+              4514,
+              3012,
+              5000,
+              3001
+            ]
+          ]
+        ],
+        "missing": [],
+        "b": [],
+        "a": [],
+        "n": []
+      },
+      "nearestGameStreet": "E 21st St",
+      "offsetMeters": 6.3625342431208205,
+      "geocoderDocumentationURL": "https://www.census.gov/data/developers/data-sets/Geocoding-services.html"
+    },
+    {
+      "id": "harmony-park",
+      "source": "https://kcparks.org/places/harmony-park/",
+      "address": "1015 Agnes Ave, Kansas City, MO 64127",
+      "gameReference": {
+        "lat": 39.101240481297,
+        "lon": -94.546889640888
+      },
+      "tigerLineId": "91449431",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": "4",
+      "sourceTerms": "Public U.S. Census address-range reference for a public park, retained unchanged; Census API terms permit retrieval and display subject to their limits, with no endorsement or certification. Approximate map stop, not surveyed entrance or validated road route. No survey respondents, private addresses or device coordinates.",
+      "sourceTermsURL": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "622",
+        "parkName": "Harmony Park",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D622",
+        "termsURL": "https://data.kcmo.org/terms",
+        "polygonOffsetMeters": 1.252885931365845,
+        "note": "City geometry consulted only, not republished; local tangent-plane nearest polygon edge distance, not field survey."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/47/70",
+      "tileRoads": {
+        "v": 1,
+        "c": 47,
+        "r": 70,
+        "s": [
+          [
+            "E 10th St",
+            3,
+            [
+              0,
+              1476,
+              2046,
+              1412,
+              3095,
+              1380,
+              4098,
+              1324,
+              4693,
+              1305,
+              5000,
+              1300
+            ]
+          ],
+          [
+            "E 11 St",
+            3,
+            [
+              0,
+              558,
+              880,
+              524,
+              1996,
+              515,
+              2160,
+              513,
+              3040,
+              453,
+              4635,
+              391,
+              5000,
+              376
+            ]
+          ],
+          [
+            "Agnes Ave",
+            3,
+            [
+              2099,
+              2347,
+              2071,
+              1851,
+              2046,
+              1412,
+              1996,
+              515,
+              1967,
+              0
+            ]
+          ],
+          [
+            "E 11th St",
+            3,
+            [
+              0,
+              558,
+              880,
+              524,
+              1996,
+              515,
+              2160,
+              513,
+              3040,
+              453,
+              4635,
+              391,
+              5000,
+              376
+            ]
+          ],
+          [
+            "Bellefontaine Ave",
+            3,
+            [
+              3021,
+              4000,
+              2989,
+              3314,
+              2908,
+              2321
+            ]
+          ],
+          [
+            "Gladstone Ave",
+            3,
+            [
+              3021,
+              4000,
+              2989,
+              3314,
+              2908,
+              2321
+            ]
+          ],
+          [
+            "E 10 St",
+            3,
+            [
+              0,
+              1476,
+              2046,
+              1412,
+              3095,
+              1380,
+              4098,
+              1324,
+              4693,
+              1305,
+              5000,
+              1300
+            ]
+          ],
+          [
+            "Bellefontaine Ave",
+            3,
+            [
+              3134,
+              2312,
+              3114,
+              1828,
+              3095,
+              1380,
+              3040,
+              453,
+              3017,
+              0
+            ]
+          ],
+          [
+            "Chestnut Ave",
+            3,
+            [
+              644,
+              4000,
+              609,
+              3403,
+              549,
+              2398
+            ]
+          ],
+          [
+            "E 9 St",
+            3,
+            [
+              0,
+              2418,
+              549,
+              2398,
+              2099,
+              2347,
+              2908,
+              2321,
+              3134,
+              2312,
+              4759,
+              2255,
+              5000,
+              2244
+            ]
+          ],
+          [
+            "Benton Blvd",
+            3,
+            [
+              4857,
+              4000,
+              4828,
+              3247,
+              4759,
+              2255,
+              4728,
+              1795,
+              4693,
+              1305,
+              4635,
+              391,
+              4612,
+              0
+            ]
+          ],
+          [
+            "E 9th St S",
+            3,
+            [
+              0,
+              2418,
+              549,
+              2398,
+              2099,
+              2347,
+              2908,
+              2321,
+              3134,
+              2312,
+              4759,
+              2255,
+              5000,
+              2244
+            ]
+          ],
+          [
+            "E 8 St",
+            3,
+            [
+              0,
+              3417,
+              609,
+              3403,
+              2989,
+              3314,
+              4828,
+              3247,
+              5000,
+              3241
+            ]
+          ],
+          [
+            "E 8th St",
+            3,
+            [
+              0,
+              3417,
+              609,
+              3403,
+              2989,
+              3314,
+              4828,
+              3247,
+              5000,
+              3241
+            ]
+          ]
+        ],
+        "missing": [],
+        "b": [],
+        "a": [],
+        "n": []
+      },
+      "nearestGameStreet": "Agnes Ave",
+      "offsetMeters": 6.387747556695326,
+      "geocoderDocumentationURL": "https://www.census.gov/data/developers/data-sets/Geocoding-services.html"
+    },
+    {
+      "id": "chelsea-park",
+      "source": "https://kcparks.org/places/chelsea-park/",
+      "address": "2601 Chelsea Ave, Kansas City, MO 64127",
+      "gameReference": {
+        "lat": 39.078001940618,
+        "lon": -94.526677941267
+      },
+      "tigerLineId": "91451503",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": "4",
+      "sourceTerms": "Public U.S. Census address-range reference for a public park, retained unchanged; Census API terms permit retrieval and display subject to their limits, with no endorsement or certification. Approximate map stop, not surveyed entrance or validated road route. No survey respondents, private addresses or device coordinates.",
+      "sourceTermsURL": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "542",
+        "parkName": "Chelsea Park",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D542",
+        "termsURL": "https://data.kcmo.org/terms",
+        "polygonOffsetMeters": 5.385275754855273,
+        "note": "City geometry consulted only, not republished; local tangent-plane nearest polygon edge distance, not field survey."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/51/64",
+      "tileRoads": {
+        "v": 1,
+        "c": 51,
+        "r": 64,
+        "s": [
+          [
+            "E 27th St",
+            3,
+            [
+              0,
+              326,
+              151,
+              320,
+              695,
+              299,
+              1192,
+              284,
+              1622,
+              272,
+              2136,
+              257,
+              3150,
+              227,
+              4048,
+              203,
+              4129,
+              200,
+              5000,
+              176
+            ]
+          ],
+          [
+            "E 25th St",
+            3,
+            [
+              0,
+              3950,
+              310,
+              3941
+            ]
+          ],
+          [
+            "Lawn Ave",
+            3,
+            [
+              312,
+              4000,
+              310,
+              3941,
+              223,
+              2136,
+              151,
+              320
+            ]
+          ],
+          [
+            "E 26 St",
+            3,
+            [
+              0,
+              2143,
+              223,
+              2136,
+              1273,
+              2097,
+              2252,
+              2062,
+              3244,
+              2030,
+              4233,
+              1998,
+              5000,
+              1973
+            ]
+          ],
+          [
+            "E 26th St",
+            3,
+            [
+              0,
+              2143,
+              223,
+              2136,
+              1273,
+              2097,
+              2252,
+              2062,
+              3244,
+              2030,
+              4233,
+              1998,
+              5000,
+              1973
+            ]
+          ],
+          [
+            "Chelsea Ave",
+            3,
+            [
+              2363,
+              4000,
+              2252,
+              2062,
+              2136,
+              257
+            ]
+          ],
+          [
+            "E 25 St",
+            3,
+            [
+              0,
+              3950,
+              310,
+              3941
+            ]
+          ],
+          [
+            "Poplar Ave",
+            3,
+            [
+              3326,
+              4000,
+              3266,
+              2947,
+              3244,
+              2030,
+              3150,
+              227
+            ]
+          ],
+          [
+            "Chelsea Ave",
+            3,
+            [
+              1754,
+              154,
+              1742,
+              0
+            ]
+          ],
+          [
+            "Lister Ave",
+            3,
+            [
+              695,
+              299,
+              675,
+              0
+            ]
+          ],
+          [
+            "Raytown Rd",
+            3,
+            [
+              1622,
+              272,
+              1754,
+              154,
+              1872,
+              60,
+              1922,
+              0
+            ]
+          ],
+          [
+            "Brighton Ave",
+            3,
+            [
+              4048,
+              203,
+              4038,
+              0
+            ]
+          ],
+          [
+            "Lister Ave",
+            3,
+            [
+              1367,
+              4000,
+              1273,
+              2097,
+              1192,
+              284
+            ]
+          ],
+          [
+            "Brighton Ave",
+            3,
+            [
+              4327,
+              4000,
+              4233,
+              1998,
+              4129,
+              200
+            ]
+          ]
+        ],
+        "missing": [],
+        "b": [],
+        "a": [],
+        "n": []
+      },
+      "nearestGameStreet": "Chelsea Ave",
+      "offsetMeters": 6.385657138525357,
+      "geocoderDocumentationURL": "https://www.census.gov/data/developers/data-sets/Geocoding-services.html"
+    }
+  ],
+  "heldWaypoints": [
+    {
+      "name": "Fairview Park",
+      "reason": "Census point 35.82 m from historical municipal park polygon; reference discrepancy held."
+    },
+    {
+      "name": "The Grove Park",
+      "reason": "No Census address match."
+    },
+    {
+      "name": "Sheffield Park",
+      "reason": "Publisher lists intersection, no independently geocoded address-range stop."
+    }
+  ],
+  "heldLinks": [
+    {
+      "name": "Brush Creek Community Center",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public recreation programs; confirm hours and availability",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/brush-creek-community-center/",
+      "requestedURL": "https://kcparks.org/places/brush-creek-community-center/",
+      "response": "404\thttps://kcparks.org/places/brush-creek-community-center/",
+      "title": "Page not found - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Santa Fe Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/santa-fe-park/",
+      "requestedURL": "https://kcparks.org/places/santa-fe-park/",
+      "response": "404\thttps://kcparks.org/places/santa-fe-park/",
+      "title": "Page not found - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri disaster preparedness",
+      "group": "Missouri",
+      "publisher": "Missouri SEMA",
+      "description": "Official emergency preparedness guidance",
+      "coverage": "Missouri",
+      "url": "https://sema.dps.mo.gov/plan-and-prepare/",
+      "requestedURL": "https://sema.dps.mo.gov/plan-and-prepare/",
+      "response": "404\thttps://sema.dps.mo.gov/plan-and-prepare/",
+      "title": "SEMA - 404 - Page Not Found",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "DisasterAssistance.gov",
+      "group": "Federal",
+      "publisher": "FEMA",
+      "description": "Federal disaster assistance information and eligibility",
+      "coverage": "United States",
+      "url": "https://www.disasterassistance.gov/",
+      "requestedURL": "https://www.disasterassistance.gov/",
+      "response": "403\thttps://www.disasterassistance.gov/",
+      "title": "Access Denied",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Ashland Square Park",
+      "error": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    },
+    {
+      "name": "Linwood Green Park",
+      "error": "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+    }
+  ],
+  "duplicateExcluded": {
+    "name": "Missouri public assistance portal",
+    "url": "https://dss.mo.gov/",
+    "reason": "redirects to existing Social Services link"
+  },
+  "municipalSurvey": {
+    "datasetId": "6mtg-8522",
+    "publisher": "City of Kansas City, MO",
+    "sourceDate": "2016-05-26",
+    "metadataURL": "https://data.kcmo.org/api/views/6mtg-8522.json",
+    "termsURL": "https://data.kcmo.org/terms",
+    "coverage": "62 records attributed to council district 3 in historical layer; 32 named records, not integrated as a layer; only four corroborated public map reference points bundled",
+    "note": "Historical district field is not the authoritative 2023 boundary; each point separately passed actual current simplified game district predicate.",
+    "termsResponse": "200; public catalog consulted, no city geometry republished."
+  }
+}

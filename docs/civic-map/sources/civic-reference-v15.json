@@ -1,0 +1,65 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "67b00a4e67342cd25ac698813f50ac3e199f094e",
+  "references": [
+    {
+      "name": "Kansas City legislation search",
+      "group": "City / regional",
+      "publisher": "Kansas City Clerk",
+      "description": "Public ordinance and resolution search; no submissions or case data imported",
+      "coverage": "Kansas City, MO",
+      "url": "https://clerk.kcmo.gov/Legislation.aspx",
+      "title": "Kansas City - Search Agenda Items",
+      "datasetId": null,
+      "terms": "Static public link only; publisher terms govern further use. No records republished or requests submitted.",
+      "observation": "Official agenda calendar link followed to the rendered public legislation search on 2026-12-24.",
+      "response": "200\thttps://clerk.kcmo.gov/Legislation.aspx",
+      "directTitle": "Kansas City - Search Agenda Items"
+    },
+    {
+      "name": "Jackson County assessment mapping",
+      "group": "City / regional",
+      "publisher": "Jackson County, Missouri",
+      "description": "County assessment map information; not legal property boundaries; no parcel data imported",
+      "coverage": "Jackson County, MO",
+      "url": "https://www.jacksongov.org/Government/Departments/Assessment/Assessment-Mapping",
+      "title": "Assessment Mapping - Jackson County MO",
+      "datasetId": null,
+      "terms": "Publisher states assessment maps are for tax information, not conveyance or establishing property boundaries. No mapped parcel, personal data, or paid products imported.",
+      "observation": "Official county assessment mapping page rendered on 2026-12-24.",
+      "response": "200\thttps://www.jacksongov.org/Government/Departments/Assessment/Assessment-Mapping",
+      "directTitle": "Assessment Mapping - Jackson County MO"
+    },
+    {
+      "name": "Census Kansas City QuickFacts",
+      "group": "Federal",
+      "publisher": "U.S. Census Bureau",
+      "description": "City-level aggregate statistics on housing, economy and population; consult source dates",
+      "coverage": "Kansas City city, Missouri (FIPS 2938000)",
+      "url": "https://www.census.gov/quickfacts/kansascitycitymissouri",
+      "title": "U.S. Census Bureau QuickFacts: Kansas City city, Missouri",
+      "datasetId": null,
+      "geographicId": "2938000",
+      "terms": "Official public statistical reference link only; source-specific Census terms govern further use. No figures or data records republished.",
+      "observation": "Official city QuickFacts rendered, including 2020 Census and 2025 estimates; checked 2026-12-24.",
+      "response": "403\thttps://www.census.gov/quickfacts/kansascitycitymissouri",
+      "directTitle": "Attention Required! | Cloudflare"
+    }
+  ],
+  "verificationMethod": "Official publisher pages returned rendered content in research browser. Bounded direct shell retry returned HTTP 200 for the Clerk and Jackson County pages; Census returned HTTP 403 (Cloudflare challenge) despite rendered official content. Links only, no API or dataset import.",
+  "held": [
+    {
+      "url": "https://health.mo.gov/local/find-your-local-public-health-agency",
+      "reason": "Indexed official page, direct open unavailable"
+    },
+    {
+      "url": "https://dnr.mo.gov/water/hows-water/monitoring-data/drinking-water",
+      "reason": "Indexed official page, direct open unavailable"
+    },
+    {
+      "url": "https://www.modot.org/winter-driving-tips",
+      "reason": "Browser bot challenge"
+    }
+  ],
+  "waypoints": []
+}

@@ -1,0 +1,52 @@
+{
+  "reviewDate": "2026-12-24 CST",
+  "sourceMain": "447f03ca73f2db8e7e2ea4a31885b98b370bcb04",
+  "references": [
+    {
+      "name": "MARC Smart Moves KC transit planning",
+      "description": "Regional transit planning maps for 2024, 2034 and 2044; use RideKC for current service",
+      "group": "City / regional",
+      "publisher": "Mid-America Regional Council",
+      "url": "https://marc.org/transportation/transportation-plans-and-studies/smart-moves",
+      "coverage": "Bistate Kansas City region",
+      "datasetId": null,
+      "terms": "Static reference. Publisher terms govern reuse.",
+      "checked": "2026-12-24 CST",
+      "response": 200,
+      "horizons": [
+        2024,
+        2034,
+        2044
+      ]
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "van-brunt-athletic-fields",
+      "name": "9th & Van Brunt Athletic Fields · approximate nearby map stop",
+      "lat": 39.101383,
+      "lon": -94.525977,
+      "source": "https://kcparks.org/places/9th-van-brunt-athletic-fields/",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/51/70",
+      "coverage": "Kansas City, Missouri, District 3",
+      "sourceDate": "2026-12-24 CST",
+      "sourceDataset": "US Census TIGERweb Transportation MapServer street source via KC3D tile 51/70",
+      "sourceTerms": "https://www.census.gov/about/policies/quality/copyright.html",
+      "addressMatch": {
+        "lat": 39.101648734138,
+        "lon": -94.525897392172,
+        "tigerLineId": "652556741",
+        "source": "Census Public_AR_Current",
+        "benchmarkId": 4,
+        "publisherZip": "64127",
+        "matchedZip": "64124",
+        "check": "The address range corroborates the vicinity, while the stop uses a mapped Van Brunt Boulevard vertex."
+      },
+      "junction": {
+        "lat": 39.101707,
+        "lon": -94.52597
+      },
+      "placement": "The E 9th junction falls about half a metre outside the game’s simplified district filter. The stop uses the next mapped Van Brunt Boulevard vertex, approximately 36 m south, within that filter. This is a nearby map stop."
+    }
+  ]
+}

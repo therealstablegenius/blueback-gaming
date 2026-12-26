@@ -1,0 +1,49 @@
+name: Show-Me Bullet cab display regression
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/bullet-cab.js'
+      - 'deploy/bullet-cab-paired.mjs'
+      - '.github/workflows/graphics-bullet-cab.yml'
+permissions:
+  contents: read
+jobs:
+  train:
+    if: github.head_ref == 'graphics/bullet-cab-display-20261225-refresh'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: npm run build:casino
+      - run: npm run test:release
+      - run: npm run test:saas
+      - name: Compare cab display and input at the same simulation steps
+        env:
+          BULLET_BASE_SHA: 403f1f2d16cba1fdfeb46145eecdfc2241d24573
+          BULLET_ROOT: .
+          BULLET_BASE: /tmp/bullet-baseline
+          BULLET_CANDIDATE: axiom0-casino/floor
+          BULLET_PLAYWRIGHT_ROOT: engine/axiom
+          BULLET_EVIDENCE: /tmp/bullet-evidence
+        run: |
+          mkdir -p "$BULLET_BASE"
+          for file in bullet-cab.js bullet-train.js; do
+            git show "$BULLET_BASE_SHA:axiom0-casino/floor/$file" > "$BULLET_BASE/$file"
+          done
+          node deploy/bullet-cab-paired.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bullet-cab-paired
+          path: /tmp/bullet-evidence
+          if-no-files-found: ignore
