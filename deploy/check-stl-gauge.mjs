@@ -8,21 +8,31 @@ await mkdir(out, {recursive:true});
 const browser = await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const types = {'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
 try {
-  for (const world of ['truth','highway','jefferson','columbia']) for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
+  for (const world of ['kc','kc-highway','truth','highway','jefferson','columbia']) for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
     const touch = width < 1000;
     const jc = world === 'jefferson', como = world === 'columbia';
-    const city = jc ? 'jc' : como ? 'como' : 'stl';
+    const riders = world === 'kc' || world === 'kc-highway';
+    const city = riders ? 'kc' : jc ? 'jc' : como ? 'como' : 'stl';
     const station = jc ? 'USGS-06910450' : como ? 'USGS-06910230' : 'USGS-07010000';
     const page = await browser.newPage({viewport:{width,height}, deviceScaleFactor:1, hasTouch:touch, isMobile:touch,
-      reducedMotion:jc && !touch ? 'no-preference' : 'reduce', serviceWorkers:'block'});
+      reducedMotion:(jc || riders) && !touch ? 'no-preference' : 'reduce', serviceWorkers:'block'});
     page.setDefaultTimeout(90000);
     const errors = [];
     if(world==='highway')await page.addInitScript(()=>{const get=Storage.prototype.getItem,set=Storage.prototype.setItem;Storage.prototype.getItem=function(k){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return get.call(this,k)};Storage.prototype.setItem=function(k,v){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return set.call(this,k,v)}});
-    let calls = 0;
+    let calls = 0, hubRequests = 0;
+    const hub = 'https://lets.ridekc.org/';
+    // Stub the first external navigation too. A popup's first request bypasses page.route().
+    await page.context().route('**/*', async r => {
+      if (r.request().url() !== hub) return r.abort();
+      hubRequests++;
+      assert.equal(r.request().headers().referer, undefined);
+      return r.fulfill({contentType:'text/html', body:'<title>Test transit destination</title>'});
+    });
     page.on('pageerror',e=>{errors.push(e.message); console.error(e.message)});
     await page.routeWebSocket(/.*/, ws=>ws.close());
     await page.route('**/*',async route=>{
       const req = route.request(), url = new URL(req.url());
+      if (url.hostname === 'lets.ridekc.org') {hubRequests++; return route.abort();}
       if (url.href === 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_id=' + station + '&parameter_code=00065&limit=2&f=json') {
         calls++;
         if (width === 844) return route.abort();
@@ -47,7 +57,7 @@ try {
           await activate(page.locator('#ph-tabs').getByRole('button',{name:'LIVE',exact:true}));
         } else await activate(page.locator('#i70-live-btn'));
       };
-      const truth=world!=='highway', list=truth?'#live-feeds':'#i70-live-list', panel=truth?'#pause-modal':'#i70-live', resume=truth?'#btn-resume':'#i70-live-close';
+      const truth=!world.endsWith('highway'), list=truth?'#live-feeds':'#i70-live-list', panel=truth?'#pause-modal':'#i70-live', resume=truth?'#btn-resume':'#i70-live-close';
       if(truth){
         await page.goto('https://blueback.test/casino-floor/truth-ave.html?city='+city+'&quality=low',{waitUntil:'domcontentloaded'});
         await page.waitForFunction(id=>window.TruthAve?.city===id && !document.querySelector('#btn-start').disabled,city);
@@ -55,10 +65,37 @@ try {
       }else{
         await page.goto('https://blueback.test/casino-floor/i70.html?quality=low',{waitUntil:'domcontentloaded'});
         await page.waitForFunction(()=>window.I70?.start);
-        await activate(page.locator('[data-mode="gates"]'));await activate(page.locator('#i70-go'));
+        await activate(page.locator(riders ? '[data-mode="castle"]' : '[data-mode="gates"]'));await activate(page.locator('#i70-go'));
         await page.waitForFunction(()=>I70.st.phase==='drive');await openHighwayLive();
       }
       await page.locator(panel).waitFor({state:'visible'});
+      const link=page.locator(list+' a[href="https://lets.ridekc.org/"]');
+      assert.equal(await link.count(),riders?1:0);
+      if (riders) {
+        assert.equal(hubRequests,0);
+        assert.equal(calls,0);
+        assert.equal(await link.getAttribute('target'),'_blank');
+        assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+        assert.match(await link.innerText(),/ridekc.*predictions.*new tab/i);
+        await link.scrollIntoViewIfNeeded();
+        assert.ok(await page.locator(panel).evaluate(el=>el.scrollWidth<=el.clientWidth+1));
+        await page.screenshot({path:out+'/'+world+'-'+width+'.jpg',quality:75});
+        const popupEvent=page.context().waitForEvent('page',{timeout:30000});
+        if(touch) await link.tap(); else {await link.focus(); await page.keyboard.press('Enter');}
+        const popup=await popupEvent;
+        await popup.waitForLoadState('domcontentloaded');
+        assert.equal(popup.url(),hub);
+        assert.equal(await popup.evaluate(()=>window.opener===null),true);
+        assert.equal(hubRequests,1);
+        await popup.close();
+        await activate(page.locator(resume));
+        await page.locator(panel).waitFor({state:'hidden'});
+        if(truth)assert.equal(await page.locator('body').getAttribute('data-phase'),'running');
+        else assert.equal(await page.evaluate(()=>I70.st.phase),'drive');
+        assert.deepEqual(errors,[]);
+        console.log({world,width,height,hubRequests,resumed:true});
+        continue;
+      }
       const button=page.locator(list+' button'), status=page.locator(list+' [role=status]');
       assert.equal(calls,0);assert.match(await button.innerText(),jc ? /Missouri River level/ : como ? /Hinkson Creek level/ : /Mississippi River level/);
       assert.equal(await page.locator(list+' a[href*="monitoring-location"]').getAttribute('href'),

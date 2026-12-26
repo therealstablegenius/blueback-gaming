@@ -33,7 +33,7 @@ test('unsupported regions never fall back to Missouri, I-70 mappings intact',()=
   }
   assert.deepEqual([34,35,205,206].map(regionForMile),['kc','mid','mid','stl']);
   assert.equal(LIVE.como,LIVE.mid); assert.equal(LIVE.jc,LIVE.mid);
-  assert.deepEqual(['kc','mid','stl'].map(id=>LIVE[id].length),[7,3,6]);
+  assert.deepEqual(['kc','mid','stl'].map(id=>LIVE[id].length),[8,3,6]);
 });
 
 const tide = { t:'2026-12-25 18:48', v:'8.095', f:'0,0,0,0', q:'p' };
@@ -111,4 +111,33 @@ test('Columbia uses Hinkson Creek only; rejects cross-station data, stale and fu
  assert.match(comoStageText(sample,sample.at+21600000,true),/unavailable/);
  assert.equal(comoStage(stlCollection({...props,time:'2026-12-25T23:05:00Z'}),now),null);
  for(const bad of [{qualifier:'estimated'},{approval_status:'Unknown'},{unit_of_measure:'m'},{parameter_code:'00060'},{value:'NaN'}]) assert.equal(comoStage(stlCollection({...props,...bad}),now),null);
+});
+
+test('Riders Hub is an external KC action only, with no game coordinates or tracking parameters', () => {
+  const hub = 'https://lets.ridekc.org/';
+  const links = id => LIVE[id].filter(([,url]) => new URL(url).hostname === 'lets.ridekc.org');
+  for (const region of Object.keys(LIVE)) assert.equal(links(region).length, region==='kc'?1:0);
+  const [[label,href]] = links(regionForMile(2));
+  assert.match(label, /RideKC.*predictions.*new tab/);
+  assert.equal(href, hub);
+  assert.deepEqual(links(regionForMile(35)), []);
+  assert.deepEqual(links(regionForMile(249)), []);
+});
+
+test('Enter on the Riders Hub link stays local without cancelling native navigation', () => {
+  const previous=globalThis.document;
+  try {
+    const actions=[];
+    globalThis.document={createElement:tag=>({tag,addEventListener(type,fn){this[type]=fn;}})};
+    renderLive({append(node){actions.push(node);}},'kc');
+    const anchor=actions.find(n=>n.href==='https://lets.ridekc.org/');
+    assert.equal(anchor.target,'_blank');
+    assert.equal(anchor.rel,'noopener noreferrer');
+    let stopped=0;
+    for(const key of ['Escape','Tab','Enter']) {
+      const e={key,stopPropagation(){stopped++;},preventDefault(){assert.fail('native link action cancelled');}};
+      anchor.keydown(e);
+      assert.equal(stopped,key==='Enter'?1:0);
+    }
+  } finally { if(previous===undefined) delete globalThis.document; else globalThis.document=previous; }
 });
