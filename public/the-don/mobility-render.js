@@ -325,11 +325,52 @@ export function aircraft(c,detail='standard'){
   else for(const x of [-1.2,1.2]){duct(g,shell,x,.1,0,.65,.17,Math.PI/2);spinner(x,.12,0,.55)}
   if(detailed){for(const x of [-.38,.38])box(g,light,x,.46,.58,.12,.07,.34);box(g,dark,0,-.35,.35,.64,.14,.45)}
   break;
- case 'hover':
+ case 'hover': {
+  // Original fictional surface-rescue display art. The twin ceremonial
+  // rotors retain their established animation clock in both tiers. Garden's
+  // standard artwork below is deliberately unchanged.
+  if(variant&&c.id==='tideglide'){
+   const named=(suffix,node)=>{node.name='tideglide-'+suffix;return node};
+   const amber=mat(0xdfaa67,.58,.23),ivory=mat(0xe2e1cb,.64,.19);
+   const deck=(suffix,material,points,y,depth)=>{
+    const outline=new T.Shape();
+    points.forEach(([x,z],i)=>i?outline.lineTo(x,-z):outline.moveTo(x,-z));outline.closePath();
+    const geo=new T.ExtrudeGeometry(outline,{depth,steps:1,bevelEnabled:false});geo.rotateX(-Math.PI/2);
+    return named(suffix,part(g,geo,material,0,y,0));
+   };
+   const hull=[[-.74,-2.50],[.74,-2.50],[1.63,-1.50],[1.63,1.82],[1.24,2.42],[-1.24,2.42],[-1.63,1.82],[-1.63,-1.50]];
+   deck('bow-stripe',amber,[[-.66,-2.37],[.66,-2.37],[1.19,-1.81],[-1.19,-1.81]],.395,.05);
+   deck('skirt',dark,hull,-.67,.55);
+   deck('deck',shell,hull.map(([x,z])=>[x*.92,z*.97]),-.12,.52);
+   // Sculpted bridge and tinted panoramic face; original rescue livery.
+   const cabin=new T.Shape();
+   [[-1.56,.38],[-1.25,1.07],[-.30,1.24],[.32,.90],[.32,.38]].forEach(([z,y],i)=>i?cabin.lineTo(z,y):cabin.moveTo(z,y));
+   cabin.closePath();
+   const cabinMesh=new T.ExtrudeGeometry(cabin,{depth:1.78,steps:1,bevelEnabled:false});cabinMesh.rotateY(-Math.PI/2);cabinMesh.translate(.89,0,0);
+   named('bridge',part(g,cabinMesh,ivory));
+   named('windscreen',box(g,glass,0,.77,-1.40,1.67,.63,.095,.43));
+   named('rescue-band',box(g,amber,0,.55,.34,1.58,.12,.10));
+   for(const [side,sign] of [['left',-1],['right',1]]){
+    const x=sign*.86;
+    named(side+'-rotor-mount',box(g,shell,x,.51,1.38,.36,.30,.62));
+    const ringGeo=new T.TorusGeometry(.57,.12,detailed?6:3,detailed?24:10);
+    named(side+'-rotor-halo',part(g,ringGeo,amber,x,.99,1.49));
+    named(side+'-rotor-emblem',ringSpinner(x,.99,1.49,.43));
+    if(detailed){
+     named(side+'-window',box(g,glass,sign*.90,.87,-.80,.07,.33,.66));
+     named(side+'-deck-marker',box(g,light,sign*1.42,.42,-.50,.085,.085,2.11));
+     named(side+'-aid-panel',box(g,ivory,sign*1.47,.20,.79,.075,.22,.64));
+     named(side+'-halo-trim',part(g,new T.TorusGeometry(.57,.035,3,16),dark,x,.99,1.60));
+    }
+   }
+   if(detailed){named('bridge-lantern',box(g,light,0,1.20,-.40,.53,.10,.22));named('rear-relief-pad',box(g,ivory,0,.43,1.83,.83,.08,.62));}
+   break;
+  }
   ellipsoid(g,dark,0,-.23,0,1.7,.45,2.5);box(g,shell,0,.24,.1,2.7,.45,3.9);box(g,glass,0,.8,-.65,1.7,.65,1.2);
   for(const x of [-.85,.85]){duct(g,shell,x,1.05,1.4,.64,.17);if(variant)ringSpinner(x,1.05,1.43,.50);else box(g,light,x,1.05,1.43,.13,1.05,.12)}
   if(detailed){for(const x of [-1.25,1.25]){box(g,light,x,.53,-.32,.10,.10,2.05);box(g,dark,x,.72,.83,.12,.44,1.2)}}
   break;
+ }
  case 'kart':
   // Two original cave transport silhouettes share the arcade motion clock.
   // All features are ornamental game art, not real mechanical designs.
@@ -588,13 +629,45 @@ export function aircraft(c,detail='standard'){
   if(detailed){for(const x of [-width*.58,width*.58])box(g,light,x,.45,-length*.61,.12,.12,.34)}
   break;
  }
- case 'sub':
+ case 'sub': {
+  // Original compact exploration craft. A rounded observation jewel and
+  // contrasting rescue markings distinguish the Deepwatch from surface craft.
+  // These are imaginary scene shapes, not functional marine components.
+  if(variant&&c.id==='deepwatch'){
+   const named=(suffix,node)=>{node.name='deepwatch-'+suffix;return node};
+   const ivory=mat(0xd9e1d3,.63,.16),amber=mat(0xeaa761,.60,.20);
+   const dome=(suffix,material,x,y,z,sx,sy,sz,segments,rings)=>{
+    const node=part(g,new T.SphereGeometry(1,segments,rings),material,x,y,z);node.scale.set(sx,sy,sz);return named(suffix,node);
+   };
+   dome('hull',shell,0,0,0,1.14,.98,3.21,detailed?20:8,detailed?10:4);
+   dome('observation-jewel',glass,0,.04,-2.44,.72,.68,.83,detailed?16:8,detailed?8:4);
+   named('bridge-crest',box(g,ivory,0,.90,.24,.64,.55,.96,.02));
+   named('rescue-lantern',box(g,light,0,1.20,.24,.40,.14,.38));
+   for(const [side,sign] of [['left',-1],['right',1]]){
+    const shape=new T.Shape();
+    [[.65,.88],[1.66,1.48],[1.60,2.02],[.50,1.80]].forEach(([x,z],i)=>i?shape.lineTo(sign*x,-z):shape.moveTo(sign*x,-z));shape.closePath();
+    const geo=new T.ExtrudeGeometry(shape,{depth:.16,steps:1,bevelEnabled:false});geo.rotateX(-Math.PI/2);
+    named(side+'-relief-fin',part(g,geo,ivory,0,-.08,0));
+    named(side+'-rescue-stripe',box(g,amber,sign*1.045,.13,-.22,.12,.22,1.70));
+    if(detailed){
+     named(side+'-vision-panel',box(g,glass,sign*.94,.30,-.84,.10,.21,.51));
+     named(side+'-lantern',box(g,light,sign*1.24,.10,1.62,.24,.085,.20));
+     named(side+'-inlay',box(g,dark,sign*.96,-.29,.21,.11,.095,.97));
+    }
+   }
+   dome('stern-collar',dark,0,0,2.64,.60,.60,.64,detailed?12:8,detailed?6:3);
+   named('stern-halo',part(g,new T.TorusGeometry(.55,.10,detailed?6:3,detailed?24:10),ivory,0,0,3.19));
+   named('stern-emblem',ringSpinner(0,0,3.24,.42));
+   if(detailed){named('bow-emblem',box(g,light,0,.34,-3.01,.26,.07,.12));named('stern-trim',part(g,new T.TorusGeometry(.55,.035,3,16),amber,0,0,3.29));}
+   break;
+  }
   ellipsoid(g,shell,0,0,0,1.1,1,3.5);box(g,shell,0,1.05,.1,.75,.9,1.0);box(g,dark,0,1.7,.1,.14,.65,.14);
   for(const x of [-1.2,1.2]){box(g,shell,x,0,1.85,.85,.14,1.2);ellipsoid(g,light,x*.6,-.1,-2.05,.17,.17,.12)}
   if(variant){duct(g,dark,0,0,3.52,.62,.12);ringSpinner(0,0,3.55,.47)}
   else duct(g,dark,0,0,2.95,.62,.12);
   if(detailed){for(const x of [-.94,.94]){box(g,light,x,.31,-.25,.09,.13,2.15);box(g,dark,x,.36,1.25,.1,.35,.85)}box(g,glass,0,1.33,-.43,.50,.24,.07)}
   break;
+ }
  }
  return g;
 }
