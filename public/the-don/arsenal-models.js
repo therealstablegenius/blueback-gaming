@@ -454,18 +454,36 @@ function vehicle(id,high,m){
    mesh(marker,new T.OctahedronGeometry(.18,0),light,0,.07,0,0,0,Math.PI/12);
    g.userData.survey.push(marker);
  }else if(id==='tideway'){
-   // Fictional amphibious transport concept, inspect-only (not a simulator).
-   shape(g,dark,[[0,-1.9],[.95,-1.48],[1.04,.9],[.68,1.72],[-.68,1.72],[-1.04,.9],[-.95,-1.48]],.5,0,.46);
-   shape(g,shell,[[0,-1.72],[.83,-1.31],[.94,.85],[.6,1.58],[-.6,1.58],[-.94,.85],[-.83,-1.31]],.47,0,.93);
-   b(g,shell,1.38,.61,1.69,0,1.48,-.15);
-   b(g,glass,1.13,.33,.075,0,1.61,.74,Math.PI*.12);
-   b(g,edge,1.48,.11,1.8,0,1.83,-.15);
-   for(const x of [-1.02,1.02]){
-     b(g,dark,.25,.38,2.34,x,.49,-.02);
-     b(g,light,.055,.11,1.08,x*1.06,1.05,-.3);
-     if(high)for(const z of [-.76,.32])b(g,edge,.15,.15,.35,x,.77,z);
+   // Preserve the prototype's sealed teal hull and amber edge accents.
+   // A surface-course-only fantasy relief carrier: all details are decorative.
+   shape(g,dark,high?[[0,-1.9],[.95,-1.48],[1.04,.9],[.68,1.72],[-.68,1.72],[-1.04,.9],[-.95,-1.48]]:[[0,-1.9],[1.04,-.8],[.68,1.72],[-.68,1.72],[-1.04,-.8]],.5,0,.46).name='tideway-keel';
+   shape(g,shell,high?[[0,-1.72],[.83,-1.31],[.94,.85],[.6,1.58],[-.6,1.58],[-.94,.85],[-.83,-1.31]]:[[0,-1.72],[.94,-.7],[.6,1.58],[-.6,1.58],[-.94,-.7]],.47,0,.93).name='tideway-hull';
+   b(g,shell,1.38,.61,1.69,0,1.47,-.15).name='tideway-cabin';
+   b(g,glass,1.13,.33,.075,0,1.61,.71,Math.PI*.12).name='tideway-forward-glass';
+   b(g,edge,1.48,.11,1.8,0,1.83,-.15).name='tideway-roof';
+   for(const [side,x] of [['left',-1.02],['right',1.02]]){
+     b(g,dark,.25,.38,2.34,x,.49,-.02).name='tideway-'+side+'-float';
+     (high?b(g,light,.055,.11,1.08,Math.sign(x)*1.16,.57,-.3):mesh(g,new T.PlaneGeometry(1.08,.11),light,Math.sign(x)*1.146,.57,-.3,0,Math.sign(x)*Math.PI/2)).name='tideway-'+side+'-band';
+     if(high){
+       for(const z of [-.76,.32])b(g,edge,.15,.15,.35,x,.77,z);
+       b(g,glass,.075,.29,1.10,x*.69,1.57,-.19).name='tideway-'+side+'-window';
+       b(g,edge,.075,.08,1.82,x*.91,.97,-.07);
+       b(g,shell,.075,.23,.32,x*.91,.89,0);
+     }
    }
-   if(high){b(g,edge,.85,.07,.48,0,1.93,-.52);b(g,light,.39,.045,.11,0,1.12,1.61);}
+   (high?b(g,shell,1.05,.22,.48,0,1.23,-1.19):mesh(g,new T.PlaneGeometry(1.05,.48),shell,0,1.166,-1.19,-Math.PI/2)).name='tideway-relief-deck';
+   if(high){
+     b(g,light,.39,.045,.11,0,1.12,1.61);
+     for(const x of [-.28,.28]){
+       b(g,edge,.45,.27,.35,x,1.46,-1.19).name='tideway-relief-case';
+     }
+   }
+   const lantern=new T.Group();lantern.name='tideway-shoreline-beacon';lantern.position.set(0,1.87,.34);g.add(lantern);
+   mesh(lantern,new T.OctahedronGeometry(.16,0),light,0,.12,.08,0,0,Math.PI/12);
+   if(high)c(lantern,edge,.10,.13,.14,12,0,.03);
+   g.userData.spin=[];g.userData.wheels=[];g.userData.survey=[lantern];
+   // Rotate the prototype's +Z bow toward the operation's -Z heading.
+   g.rotation.y=Math.PI;g.scale.setScalar(1.35);g.position.y=-.60;
  }else if(id==='breakwater'){
    // Original slate/cyan harbor relief ship: retain the broad deck and
    // forward cabin, with stylized cargo bays and a sweeping game lantern.
@@ -543,6 +561,7 @@ function assetMaterials(id){
 }
 // Build one actual tier; the mobility renderer owns its resources and clock.
 // No duplicate geometry registry or extra LOD/context is allocated.
+export function createTidewayTier(detail){return vehicle('tideway',detail!=='reduced',assetMaterials('tideway'));}
 export function createBreakwaterTier(detail){return vehicle('breakwater',detail!=='reduced',assetMaterials('breakwater'));}
 export function createRoadrunnerTier(detail){return vehicle('roadrunner',detail!=='reduced',assetMaterials('roadrunner'));}
 export function createBluehavenTier(detail){
@@ -566,7 +585,7 @@ export function animateAsset(model,time){
    if(level.userData.bridgeGuardCore)level.userData.bridgeGuardCore.scale.y=1+.10*Math.sin(time*3);
    if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
    if(level.userData.wheels)for(const wheel of level.userData.wheels)wheel.rotation.x=-time*2.2;
-   if(level.userData.survey&&['roadrunner','breakwater'].includes(model.userData.id))for(const marker of level.userData.survey)marker.rotation.y=Math.sin(time*1.4)*.55;
+   if(level.userData.survey&&['roadrunner','breakwater','tideway'].includes(model.userData.id))for(const marker of level.userData.survey)marker.rotation.y=Math.sin(time*1.4)*.55;
    if(level.userData.havenFlag)level.userData.havenFlag.rotation.y=time*1.1;
    if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
    if(level.userData.echoOrbit)level.userData.echoOrbit.rotation.y=time*1.25;

@@ -149,7 +149,7 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   assert.equal($('comparison-rows').children.length,0);assert.equal(doc.activeElement,search);
   assert.ok(beforeSearch.closed&&panel.hidden&&canvas.children.length===0);
   $('start').onclick();trigger.onclick();assert.equal(snap(),null);assert.equal(renders.length,0);
-  $('fleet-clear').click();assert.equal(search.value,'');assert.equal($('fleet').children.length,32);
+  $('fleet-clear').click();assert.equal(search.value,'');assert.equal($('fleet').children.length,33);
   assert.equal($('fleet-empty').hidden,true);assert.equal($('selected-craft').hidden,false);
   assert.equal($('start').disabled,false);assert.equal(trigger.disabled,false);
   assert.equal($('fleet').children.find(e=>e.attrs['aria-pressed']==='true').dataset.craft,'deepwatch');

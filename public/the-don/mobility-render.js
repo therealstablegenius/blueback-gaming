@@ -1,7 +1,7 @@
 // Original low-poly fleet and fictional scenery; no maps or real aircraft systems.
 import * as T from '../casino-floor/three.module.js';
 import {supportStatus} from './mobility-core.js';
-import {createBluehavenTier,createRoadrunnerTier,createBreakwaterTier} from './arsenal-models.js';
+import {createBluehavenTier,createRoadrunnerTier,createBreakwaterTier,createTidewayTier} from './arsenal-models.js';
 import {watchMobilityGraphics} from './mobility-graphics.js';
 import {createMobilityStation,updateMobilityStation} from './mobility-station.js';
 const mat=(color,roughness=.7,metalness=.2,emissive=0)=>new T.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:emissive?0.7:0});
@@ -18,6 +18,7 @@ export function aircraft(c,detail='standard'){
  if(c.id==='bluehaven')return createBluehavenTier(detail);
  if(c.id==='roadrunner')return createRoadrunnerTier(detail);
  if(c.id==='breakwater')return createBreakwaterTier(detail);
+ if(c.id==='tideway')return createTidewayTier(detail);
  const detailed=detail==='detailed',reduced=detail==='reduced';
  const ellipsoid=(...args)=>{const [g,m,x,y,z,w,h,d]=args;
   const a=part(g,new T.SphereGeometry(1,detailed?24:reduced?8:12,detailed?14:reduced?5:8),m,x,y,z);a.scale.set(w,h,d);return a};
@@ -866,7 +867,7 @@ export class MobilityRenderer{
   if(!this.canRender())return false;
   for(const [obj,p] of [[this.player,s.player],[this.wing,s.wing]]){obj.position.set(p.x,p.y,p.z);obj.rotation.set(s.pitch*.5,0,s.bank*.7);animateVehicleLOD(obj,s.time,-p.z)}
   const first=s.view==='station';this.player.visible=!first;this.station.visible=first;if(first)updateMobilityStation(this.stationModel,s);
-  if(first){this.camera.position.set(s.player.x,s.player.y+(s.craft.kind==='ground'?1.7:['offshore','harbor-relief'].includes(s.craft.style)?2.6:['skiff','catamaran','reliefship'].includes(s.craft.style)?1.55:.45),s.player.z-.25);this.camera.rotation.set(s.pitch*.25,0,s.bank*.35)}
+  if(first){this.camera.position.set(s.player.x,s.player.y+(s.craft.kind==='ground'?1.7:['offshore','harbor-relief','shoreline-carrier'].includes(s.craft.style)?2.6:['skiff','catamaran','reliefship'].includes(s.craft.style)?1.55:.45),s.player.z-.25);this.camera.rotation.set(s.pitch*.25,0,s.bank*.35)}
   else{const support=Boolean(s.support);
    this.camera.position.set(s.player.x,s.player.y+(support?5.8:7),s.player.z+(support?12:17));
    this.camera.lookAt(s.player.x,s.player.y+(support ? .5 : 1),s.player.z+(support ? .5 : -15))}

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {FLEET,begin,createMobility,stepMobility,useAux,replayMobility,previousAttemptLabel} from '../public/the-don/mobility-core.js';
 import {recordMobility,readGarden} from '../public/the-don/garden-profile.js';
 
-test('replay resets each of the 576 craft/episode/role courses, retaining only the preceding summary',()=>{
+test('replay resets each of the 594 craft/episode/role courses, retaining only the preceding summary',()=>{
  for(const craft of FLEET)for(const role of ['ally','don'])for(let episode=1;episode<=9;episode++){
   const s=begin(createMobility(craft.id,role,episode));
   assert.equal(replayMobility(s),null);

@@ -17,8 +17,8 @@ with sync_playwright() as p:
         page.locator('#equipment-toggle').click()
         assert page.locator('#equipment-catalog [data-asset-id]').count()==58
         assert page.locator('#equipment-catalog [data-readiness=utility]').count()==17
-        assert page.locator('#equipment-catalog [data-readiness=concept]').count()==7
-        assert page.locator('#equipment-catalog [data-readiness=vehicle]').count()==32
+        assert page.locator('#equipment-catalog [data-readiness=concept]').count()==6
+        assert page.locator('#equipment-catalog [data-readiness=vehicle]').count()==33
         assert page.locator('[data-vehicle=cairn]').get_attribute('href').endswith('vehicle=cairn&role='+role+'&episode=1')
         page.locator('#equipment-toggle').click()
         page.locator('#utility-select').select_option(utility)

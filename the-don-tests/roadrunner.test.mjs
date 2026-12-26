@@ -15,7 +15,7 @@ test('Roadrunner promotes exactly one original Land entry to an environmental su
  const id='roadrunner',item=itemFor(id),craft=FLEET.find(c=>c.id===id);
  assert.deepEqual([item.ready,item.domain,item.name],['vehicle','Land','Roadrunner Survey Rover']);
  assert.deepEqual([craft.kind,craft.station],['ground','driver station']);
- assert.equal(FLEET.length,32);assert.equal(CAVES.length,9);assert.equal(ARSENAL.length,58);
+ assert.equal(FLEET.length,33);assert.equal(CAVES.length,9);assert.equal(ARSENAL.length,58);
  assert.equal(ARSENAL.filter(a=>a.id===id).length,1);
  assert.equal(validUtility(id),false);assert.ok(catalogMatches(item,'vehicle','roadrunner','Land'));
  assert.equal(catalogMatches(item,'prototype','','Land'),false);

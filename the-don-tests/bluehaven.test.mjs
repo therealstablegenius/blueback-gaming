@@ -15,7 +15,7 @@ test('Bluehaven is a genuine original maritime relief operation, not a second ca
  const item=itemFor('bluehaven'),craft=FLEET.find(c=>c.id==='bluehaven');
  assert.deepEqual([item.ready,item.domain,item.name],['vehicle','Sea','Bluehaven Offshore Support']);
  assert.deepEqual([craft.kind,craft.style,craft.station],['surface','offshore','bridge']);
- assert.equal(FLEET.length,32);assert.equal(CAVES.length,9);assert.equal(ARSENAL.length,58);
+ assert.equal(FLEET.length,33);assert.equal(CAVES.length,9);assert.equal(ARSENAL.length,58);
  assert.ok(catalogMatches(item,'vehicle','bluehaven','Sea'));assert.equal(validUtility(item.id),false);
  assert.equal(catalogMatches(item,'prototype','','Sea'),false);
  for (const group of ['surface','relief'])assert.equal(orderedFleet({kind:group}).filter(c=>c.id===item.id).length,1);

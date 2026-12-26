@@ -16,7 +16,7 @@ test('Breakwater offers the existing original Sea asset as one playable harbor s
  const item=itemFor(id),craft=FLEET.find(c=>c.id===id);
  assert.deepEqual([item.name,item.domain,item.ready],['Breakwater Harbor Relief','Sea','vehicle']);
  assert.deepEqual([craft.kind,craft.style,craft.station],['surface','harbor-relief','bridge']);
- assert.equal(FLEET.length,32);assert.equal(CAVES.length,9);assert.equal(ARSENAL.length,58);
+ assert.equal(FLEET.length,33);assert.equal(CAVES.length,9);assert.equal(ARSENAL.length,58);
  assert.equal(ARSENAL.filter(a=>a.id===id).length,1);
  assert.equal(validUtility(id),false);assert.ok(catalogMatches(item,'vehicle','breakwater harbor','Sea'));
  assert.equal(catalogMatches(item,'prototype','','Sea'),false);

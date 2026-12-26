@@ -28,7 +28,7 @@ const baseCatalog = [
   make('bastion','Bastion Carrier','Land','Heavy protected relief carrier.','tracked rectangular hull'),
   make('roadrunner','Roadrunner','Land','Light reconnaissance transport.','open-wheel rover'),
   make('stoneback','Stoneback','Engineering','Tracked debris-clearance and recovery vehicle.','wide blade and lift arm'),
-  make('tideway','Tideway','Land','Amphibious transport concept.','sealed rounded hull'),
+  make('tideway','Tideway','Sea','Amphibious-design relief carrier for fictional surface-water courses.','sealed rounded hull'),
   make('apricot','Apricot','Land','Mobile field-clinic vehicle.','high white cabin'),
   make('wren','Wren Lift','Air','Rotary-wing rescue aircraft.','twin-fin utility rotorcraft'),
   make('orchid','Orchid','Air','Heavy humanitarian lift rotorcraft.','tandem rotor silhouette'),

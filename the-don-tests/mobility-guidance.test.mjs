@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {FLEET,createMobility,begin,stepMobility,toggleMobilityPause,checkpointGuidance} from '../public/the-don/mobility-core.js';
 
-test('all 576 vehicle, episode and role combinations expose five read-only checkpoint views',()=>{
+test('all 594 vehicle, episode and role combinations expose five read-only checkpoint views',()=>{
  for(const c of FLEET)for(const role of ['ally','don'])for(let ep=1;ep<=9;ep++){
   const s=begin(createMobility(c.id,role,ep));
   for(let i=0;i<s.gates.length;i++){

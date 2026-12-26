@@ -28,7 +28,7 @@ def run(target, embedded, role, touch):
     expected='shieldkart' if embedded else 'puffer'
     assert target.locator('#role').input_value()==role
     assert target.locator('#episode').input_value()=='9'
-    assert len(ids(target))==(2 if embedded else 32)
+    assert len(ids(target))==(2 if embedded else 33)
     trigger.click();target.wait_for_function("document.querySelector('#vehicle-inspection').dataset.previewState==='ready'")
     assert target.locator('#vehicle-preview-canvas canvas').count()==1
     search.fill('SHIELDRUNNER' if embedded else 'REMOTE   SURVEY')
