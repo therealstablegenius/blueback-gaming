@@ -1,0 +1,20 @@
+{
+  "checks": [
+    "parent: original 0.3s infinite animation present",
+    "candidate CSS parses without warnings",
+    "candidate CSS excludes radar animation/keyframes",
+    "no changes outside one radar HTML node",
+    "clear and alert text are actual DOM content",
+    "active class shows alert and hides clear",
+    "existing game toggles the radar class and beeps unchanged",
+    "phone HUD panel still selects the existing dashboard",
+    "candidate solid background text contrast exceeds 4.5:1 in both states",
+    "source-only change excludes route, inputs, physics, audio, and renderer JS"
+  ],
+  "passed": 10,
+  "contrastRatios": {
+    "clear": 11.948333368856327,
+    "ahead": 9.700238200984778
+  },
+  "warning": "Source assertions and CSS parser only. No browser rendering, integration, physical device or screen reader tested."
+}

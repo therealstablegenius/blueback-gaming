@@ -31,9 +31,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #05070c; col
 .i70-bars { display: grid; gap: 6px; font-size: 11px; letter-spacing: .12em; color: #94a3b8; }
 .bar { --v: 100%; display: block; width: 120px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #22c55e var(--v), rgba(255,255,255,.12) var(--v)); }
 .bar.red { background: linear-gradient(90deg, #ef4444 var(--v), rgba(255,255,255,.12) var(--v)); }
-.i70-radar { padding: 6px 10px; border-radius: 6px; font: 800 12px Consolas, monospace; letter-spacing: .16em; color: #334155; border: 1px solid #334155; }
-.i70-radar.on { color: #111; background: #ff3b3b; border-color: #ff3b3b; animation: radar .3s steps(2) infinite; }
-@keyframes radar { 50% { background: #ffb020; border-color: #ffb020; } }
+/* Keep the detector readable without an ongoing color flash; the existing on class remains the source of truth. */
+.i70-radar { display: grid; justify-items: center; gap: 2px; padding: 5px 10px; border-radius: 6px; font: 800 12px Consolas, monospace; letter-spacing: .12em; color: #cbd5e1; background: #111827; border: 1px solid #64748b; }
+.i70-radar-clear, .i70-radar-alert { font-size: 10px; line-height: 1.2; letter-spacing: .08em; }
+.i70-radar-alert, .i70-radar.on .i70-radar-clear { display: none; }
+.i70-radar.on .i70-radar-alert { display: block; }
+.i70-radar.on { color: #111827; background: #ffb020; border-color: #ffb020; }
 .i70-toast { position: fixed; z-index: 8; left: 50%; top: 92px; transform: translateX(-50%); max-width: min(720px, 92vw); padding: 10px 16px; border-radius: 10px; background: rgba(76, 29, 149, .82); text-align: center; font-weight: 600; text-shadow: 0 1px 3px #000; }
 .i70-pulled { position: fixed; z-index: 9; left: 50%; top: 40%; transform: translate(-50%, -50%); display: grid; gap: 6px; text-align: center; padding: 18px 24px; border-radius: 12px;
   background: rgba(20, 8, 12, .9); border: 2px solid #ff3b3b; box-shadow: 0 0 40px rgba(255, 59, 59, .5); max-width: 90vw; }
