@@ -35,6 +35,8 @@ import { createJukebox, pickFor, placeForMile } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky, kcClock } from './kc-sky.js';
 import { createRecord } from './run-record.js';
+import { solo } from './motor-pool.js';
+import {passed,getSchoolProgress,writeSchoolProgress,trainingRoute,allowExit,CDL_EXIT,CITY_URL,SCHOOL_URL} from './cdl-training-core.js';
 const record = createRecord({ game: 'I-70', state: () => [st], playing: () => st.phase === 'drive' || st.phase === 'stop' }); // counted time, full-state hash, SHA-256 seals
 let jukebox = null;
 const ez = createCopilot({ name: () => { try { return JSON.parse(localStorage.getItem('bb-truth-ave-v1') || '{}').callsign || null; } catch { return null; } } });
@@ -44,6 +46,7 @@ let RADAR = 35.76 /* 80 mph; 75 if a city's police radioed ahead */;
 const MPH = (v) => v * 2.23694;
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const cdlMode = params.get('cdl')==='1', cdlStore={getItem:k=>sessionStorage.getItem(k),setItem:(k,v)=>sessionStorage.setItem(k,v)}; const cdlProgress=getSchoolProgress(cdlStore); const cdlRoute=trainingRoute(cdlProgress.route);
 const coarse = matchMedia('(pointer: coarse)').matches;
 
 /* ---------------- road geometry: s = compressed route metres from the Kansas line; d = metres right of the MoDOT centerline */
@@ -321,9 +324,10 @@ const MODES = {
     intro: 'Your aunt\'s birthday dinner is at 18th & Vine. Pick her up off US 63, run I-70 west to Exit 4B, then get her home to Jefferson City.',
     lines: { out: ['"Baby, you drive like your daddy did. Ease up."', '"Is that a trooper? That\'s a trooper."', '"I haven\'t been to 18th & Vine since the jazz festival."'], back: ['"That was the best birthday in years."', '"Take your time. I\'m in no rush."'] } },
   open: { label: 'OPEN ROAD', dir: 1, startMile: 2.0, goal: null },
+  cdl: {label:'CDL PRACTICE · EXIT 4B',dir:-1,startMile:cdlRoute.mile,goal:CDL_EXIT,intro:'CDL exercise: steer, brake and plan your exit. Follow the simulator training limit.'},
 };
 
-const VEH = { car: { accel: 9.5, top: 66, brake: 20, grip: 0.24, crashKeep: 0.45, dmg: 18 }, bike: { accel: 12.5, top: 72, brake: 17, grip: 0.3, crashKeep: 0.18, dmg: 34 } };
+const VEH = { semi: {accel:3.8,top:33,brake:7,grip:.13,crashKeep:.15,dmg:30}, car: { accel: 9.5, top: 66, brake: 20, grip: 0.24, crashKeep: 0.45, dmg: 18 }, bike: { accel: 12.5, top: 72, brake: 17, grip: 0.3, crashKeep: 0.18, dmg: 34 } };
 const st = { phase: 'menu', mode: 'castle', veh: 'car', dir: 1, s: 0, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0,
   leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0, msgT: 0, best: {} };
 try { st.best = JSON.parse(localStorage.getItem('bb-i70-best') || '{}'); } catch { /* storage blocked */ }
@@ -365,7 +369,7 @@ function spawn(c, ps, far) {
 const TROOPER_MILES = [9.5, 23, 41.5, 56, 72.5, 90.5, 108, 121.5, 137.5, 152, 168.5, 186, 201.5, 215.5, 233.5, 243.5];
 const troopers = TROOPER_MILES.map((m, i) => { const mesh = makeTrooper(); scene.add(mesh); return { mesh, home: m * S, s: m * S, r: 3.6, dir: i % 2 ? 1 : -1, v: 0, state: 'parked' }; });
 const nightLight = NIGHT ? createNightLight({ THREE, scene, max: traffic.length + troopers.length, small: coarse || params.has('touch') }) : null; nightLight?.towns(sites, towns.map((t) => t.g));
-const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS, sun: sunShadow, glow: nightLight && { light: nightLight, time: () => st.time, own(light) { if (player && !kit) light.ahead(player.matrixWorld, st.veh === 'bike' ? 1.05 : 2.31); if (player && !st.model) { const bike = st.veh === 'bike'; light.own(player.matrixWorld, bike ? -1 : -2.35, (bike ? playerBike : playerCar).braking, bike); } } } }); // what they look like (i70-fleet.js)
+const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS, sun: sunShadow, glow: nightLight && { light: nightLight, time: () => st.time, own(light) { if (player && !kit) light.ahead(player.matrixWorld, st.veh === 'bike' ? 1.05 : 2.31); if (player && !st.model && st.veh!=='semi') { const bike = st.veh === 'bike'; light.own(player.matrixWorld, bike ? -1 : -2.35, (bike ? playerBike : playerCar).braking, bike); } } } }); // what they look like (i70-fleet.js)
 scene.onBeforeRender = (_r, _s, cam) => fleet.update(cam); // whatever camera draws, just before it draws
 
 /* ---------------- audio: engine, radar detector, siren */
@@ -409,12 +413,14 @@ function startTrip(from, to, ride = {}) {
   if (ride.heat > 0) setTimeout(() => toast(`Police radioed the Highway Patrol from ${GATEWAYS[from].name} — radar trips at 75 today.`, 4500), 6800);
 }
 function start(mode, veh) {
-  audioInit(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); st.musicPlace = null; st.mode = mode; st.model = aeroModel(veh) ? veh : null; veh = st.veh = st.model ? AERO[veh].family : veh; const M = MODES[mode];
+  if(cdlMode&&(!passed(cdlProgress.answers)||mode!=='cdl'||veh!=='semi'))return;
+  audioInit(); if(mode!=='cdl'){ if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); } st.musicPlace = null; st.mode = mode; st.model = aeroModel(veh) ? veh : null; veh = st.veh = st.model ? AERO[veh].family : veh; const M = MODES[mode];
   if (mode !== 'trip') { RADAR = 35.76; playerColor = 0xf5b942; rideIn = null; }
   st.fled = false; st.fledAny = false;
   Object.assign(st, { phase: 'drive', dir: M.dir, s: M.startMile * S, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0, leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0 });
+  if(mode==='cdl'){st.cdlOffroad=0;st.cdlSpeed=0;st.crashCd=0;cdlProgress.highway=false;cdlProgress.city=false;writeSchoolProgress(cdlStore,cdlProgress);$('cdl-highway-start').hidden=true;$('cdl-highway-status').hidden=false;$('cdl-highway-return').hidden=false;}
   if (player) scene.remove(player);
-  player = st.model ? buildAero(st.model, rideIn ? playerColor : undefined) : veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
+  player = st.model ? buildAero(st.model, rideIn ? playerColor : undefined) : veh === 'semi' ? solo('semi',0x1b4778,{detail:true}) : veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
   // The block car is still made first: every three.js object takes numbers from Math.random, so skipping it would deal different traffic.
   if (!st.model && veh === 'car') playerCar.dress(player, playerColor);
   if (!st.model && veh === 'bike') playerBike.dress(player, playerColor); // the block bike likewise
@@ -430,9 +436,17 @@ function tryExit() {
   if (st.phase !== 'drive') return;
   const n = nextStop(); if (!n || n.ahead > 0.45 || n.ahead < -0.05) return toast('No town stop here — watch for the ★ STOP signs.');
   if (st.r < 11) return toast('Get in the right lane to take the exit.');
+  if(st.mode==='cdl'&&n.t.exit!==CDL_EXIT)return toast('Training destination is Exit 4B, 18th Street.');
+  if(st.mode==='cdl'&&(st.v>2.24||st.r>EDGE-1.3))return toast('Slow in the designated simulated exit zone and stay within the right lane before taking the training exit.');
   openStop(n.t);
 }
 function openStop(t) {
+  if(st.mode==='cdl'){
+    const met=allowExit({exit:t.exit,speed:st.v,rightLane:st.r>=11&&st.r<=EDGE-1.3,collisions:st.crashes,offroadSeconds:st.cdlOffroad,speedSeconds:st.cdlSpeed});
+    st.v=0;st.stops++;st.phase='end';
+    if(met){cdlProgress.highway=true;if(writeSchoolProgress(cdlStore,cdlProgress)){showEnd('Highway practice completed','Transfer to the existing Kansas City street scene at the 18th Street training gateway. This is a scene handoff, not a driven ramp.',false);const b=document.createElement('a');b.id='cdl-city-transfer';b.className='i70-btn primary';b.href=CITY_URL;b.textContent='Continue into Kansas City in the training truck';$('i70-again').before(b);return;}}
+    showEnd('Review highway exercise','Training release withheld: collision, lane departure, speeding, wrong exit or progress storage failed. Retry after reviewing the route.',false);return;
+  }
   st.phase = 'stop'; st.v = 0; st.stops++;
   if (st.chase) { st.time += 10; st.fled = true; st.fledAny = true; toast(`You ducked off at ${t.town}. The trooper rolls on by.`); endChase(); } else st.fled = false;
   const M = MODES[st.mode], goal = M.goal && stopAt(st.leg === 'out' ? M.goal : M.back);
@@ -485,7 +499,7 @@ $('i70-live-btn')?.addEventListener('click', () => {
   $('i70-live').hidden = false;
 });
 $('i70-live-close')?.addEventListener('click', () => { $('i70-live').hidden = true; if (livePaused) { st.phase = 'drive'; livePaused = false; } });
-$('i70-again')?.addEventListener('click', () => { $('i70-end').hidden = true; $('i70-menu').hidden = false; $('i70-hud').hidden = true; st.phase = 'menu'; });
+$('i70-again')?.addEventListener('click', () => { $('i70-end').hidden = true; $('i70-menu').hidden = cdlMode; $('i70-hud').hidden = true; st.phase = 'menu'; if(cdlMode){$('cdl-city-transfer')?.remove();$('cdl-highway-start').hidden=false;} });
 let pickedMode = 'castle', pickedVeh = 'car';
 document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { pickedMode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach((x) => x.classList.toggle('on', x === b)); }));
 document.querySelectorAll('[data-veh]').forEach((b) => b.addEventListener('click', () => { pickedVeh = b.dataset.veh; document.querySelectorAll('[data-veh]').forEach((x) => x.classList.toggle('on', x === b)); }));
@@ -497,7 +511,8 @@ if (tripTo) tripTo.value = 'stl';
 $('trip-go')?.addEventListener('click', () => { if (tripFrom.value === tripTo.value) return toast('Pick two different cities.'); startTrip(tripFrom.value, tripTo.value, { veh: pickedVeh }); });
 // sent here from a Truth Ave city's pause menu: skip the menu, you're already rolling
 const departure = pendingDeparture();
-if (departure) startTrip(departure.from, departure.to, departure);
+if (!cdlMode&&departure) startTrip(departure.from, departure.to, departure); 
+if(cdlMode){$('i70-menu').hidden=true;$('cdl-highway-start').hidden=false;$('cdl-highway-intro').textContent=passed(cdlProgress.answers)?cdlRoute.name+' westbound to Exit 4B · 18th Street.':'Complete the 38 pre-trip decisions at Blueback Truck Driving School first.';$('cdl-highway-go').disabled=!passed(cdlProgress.answers);$('cdl-highway-go').onclick=()=>start('cdl','semi');}
 addEventListener('pointerdown', () => { try { ac && ac.state === 'suspended' && ac.resume(); } catch { /* */ } }, { once: false });
 addEventListener('keydown', () => { try { ac && ac.state === 'suspended' && ac.resume(); } catch { /* */ } });
 function togglePause() { if (st.phase === 'drive') { st.phase = 'paused'; toast('Paused — P to resume.', 99999); } else if (st.phase === 'paused') { st.phase = 'drive'; $('i70-toast').hidden = true; } }
@@ -522,6 +537,7 @@ function step(dt) {
   st.r = THREE.MathUtils.clamp(st.r + st.lv * dt, 3.4, 21);
   if (st.r <= 3.4 || st.r >= 21) { st.v *= 1 - 1.5 * dt; st.lv *= -0.3; }
   const ds = st.v * dt; st.s += st.dir * ds; st.time += dt;
+  if(st.mode==='cdl'){if(MPH(st.v)>65.1)st.cdlSpeed+=dt;if(st.r<MED+1.3||st.r>EDGE-1.3)st.cdlOffroad+=dt;if(st.s/S<stopAt(CDL_EXIT).mile-.15){st.v=0;showEnd('Missed the training exit','Review the exit approach. Restart the practice instead of reversing on the highway.',false);return;}}
   st.fuel = Math.max(0, st.fuel - ds * (0.0075 + st.v * 0.00006));
   if (st.fuel <= 0 && st.msgT <= 0) toast('Out of gas — coast to the next ★ STOP exit (E).');
   if (st.leg === 'back') { st.warm -= dt; }
@@ -536,7 +552,7 @@ function step(dt) {
     if (c.dir === st.dir && Math.abs(c.r - st.r) < 2.2) { const gap = (st.s - c.s) * c.dir; if (gap > 0 && gap < 18) v = Math.min(v, st.v); }
     c.s += c.dir * v * dt;
     pos(c.s, c.dir * c.r, 0, c.mesh.position); orient(c.mesh, c.s, c.dir);
-    if (st.pulled <= 0 && c.dir === st.dir && Math.abs(c.r - st.r) < (st.veh === 'bike' ? 1.5 : 1.95) && Math.abs(c.s - st.s) < c.len / 2 + 2.3) crash(c);
+    if (st.pulled <= 0 && c.dir === st.dir && Math.abs(c.r - st.r) < (st.veh === 'semi' ? 2.3 : st.veh === 'bike' ? 1.5 : 1.95) && Math.abs(c.s - st.s) < c.len / 2 + (st.veh==='semi'?(player?.userData.L||21)/2:2.3)) crash(c);
   }
   // troopers
   for (const t of troopers) {
@@ -579,6 +595,7 @@ function step(dt) {
   else player.rotation.set(0, yaw, st.veh === 'bike' ? -st.lv * 0.09 : 0);
   if (!st.model && st.veh === 'car') playerCar.update(dt, st.v, -st.lv * 0.06);
   if (!st.model && st.veh === 'bike') playerBike.update(dt, st.v);
+  if(st.veh==='semi')player.userData.brake?.(!!inp.brake);
   if (st.msgT > 0 && (st.msgT -= dt) <= 0) $('i70-toast').hidden = true;
 }
 function crash(c) {
@@ -606,7 +623,8 @@ function hud() {
   $('i70-stopnext').textContent = stop ? `★ ${stop.t.town} · EXIT ${stop.t.exit} · ${Math.max(0, stop.ahead).toFixed(1)} MI${stop.ahead < 0.45 ? ' — PRESS E / TAP EXIT' : ''}` : '';
   $('i70-speed').textContent = Math.round(MPH(st.v)); $('i70-speed').classList.toggle('fast', st.v > RADAR);
   $('i70-fuel').style.setProperty('--v', st.fuel + '%'); $('i70-dmg').style.setProperty('--v', Math.min(100, st.dmg) + '%');
-  $('i70-time').textContent = fmtT(st.time);
+  $('i70-time').textContent = st.mode==='cdl'?'PRACTICE':fmtT(st.time);
+  if(st.mode==='cdl')$('cdl-highway-status').textContent='65 MPH training target · impacts '+st.crashes+' · overspeed '+st.cdlSpeed.toFixed(1)+'s · lane departure '+st.cdlOffroad.toFixed(1)+'s';
   const M = MODES[st.mode];
   $('i70-goal').textContent = M.goal ? (st.leg === 'out' ? `${M.label} · EXIT ${M.goal}` : `${M.carry.toUpperCase()} → EXIT ${M.back} · ${st.warm > 0 ? M.timer[0] + ' ' + fmtT(st.warm) : 'LATE'}`) : 'OPEN ROAD';
   $('i70-heat').textContent = st.chase ? '🚨 STATE TROOPER BEHIND YOU' : (st.tickets ? `TICKETS: ${st.tickets}` : '');
@@ -624,7 +642,7 @@ function updateWorld() {
 }
 function cameraFollow(dt) {
   const f = frame(st.s).t.clone().multiplyScalar(st.dir), bike = st.veh === 'bike';
-  const back = bike ? 6.2 : 8.5, up = bike ? 2.3 : 3.3, fov = 68 + Math.min(14, Math.max(0, st.v - 30) * 0.35);
+  const back = st.veh==='semi'?21:bike ? 6.2 : 8.5, up = st.veh==='semi'?8:bike ? 2.3 : 3.3, fov = 68 + Math.min(14, Math.max(0, st.v - 30) * 0.35);
   tmp.copy(player.position).addScaledVector(f, -back).setY(up);
   camPos.lerp(tmp, Math.min(1, dt * 6)); camera.position.copy(camPos);
   camLook.copy(player.position).addScaledVector(f, 14).setY(1.2); camera.lookAt(camLook);
