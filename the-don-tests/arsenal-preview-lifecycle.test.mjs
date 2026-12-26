@@ -206,7 +206,7 @@ test('lost context and rendering errors move focus off disabled preview controls
 // synthetic pointer events, not browser/device input or GPU readback.
 function pointer(type,pointerId,clientX,extras={}){
  const event=new Event(type,{cancelable:true});
- for(const [key,value] of Object.entries({pointerId,clientX,button:0,isPrimary:true,...extras}))
+ for(const [key,value] of Object.entries({pointerId,clientX,clientY:0,button:0,isPrimary:true,...extras}))
    Object.defineProperty(event,key,{value});
  return event;
 }
@@ -315,4 +315,46 @@ test('each selected model fits at most eight headings; repeated turns skip both 
  assert.equal(revisits,928);
  assert.equal(skippedSweeps,1856);
  console.log('turntable cache:',JSON.stringify({models:ARSENAL.length,coldFits,revisits,skippedSweeps}));
+});
+
+test('vertical and ambiguous diagonal gestures never turn the model, while horizontal intent keeps control until release',()=>{
+ const h=harness();h.preview.show('iris',h.trigger());const r=h.renderers[0],c=r.domElement,p=h.view.panel;
+ const at=(type,x,y)=>send(c,type,11,x,{clientY:y});
+ const first=r.draws;
+ at('pointerdown',100,100);at('pointermove',142,160);
+ assert.equal(r.draws,first,'a scroll with horizontal drift must not turn');
+ assert.equal(c.hasPointerCapture(11),false);
+ at('pointermove',220,164);assert.equal(r.draws,first,'scroll intent cannot turn later');
+ // Near-diagonal movement waits until horizontal intent is clear.
+ at('pointerdown',100,100);at('pointermove',142,138);
+ assert.equal(r.draws,first);assert.equal(c.hasPointerCapture(11),true);
+ at('pointermove',172,140);assert.equal(p.dataset.rotation,'90');
+ // Once horizontal intent is established, vertical drift cannot reverse it.
+ at('pointermove',208,240);assert.equal(p.dataset.rotation,'135');at('pointerup',208,240);
+ assert.equal(c.hasPointerCapture(11),false);
+ at('pointerdown',100,100);at('pointermove',64,104);assert.equal(p.dataset.rotation,'90');
+ at('pointercancel',64,104);assert.equal(c.hasPointerCapture(11),false);h.preview.close();
+});
+
+test('focused preview offers reversible keyboard turns and a reset without disturbing LOD, gameplay or opener focus',()=>{
+ const h=harness(),{view,doc}=h,trigger=h.trigger();
+ h.preview.show('deepwatch',trigger);const r=h.renderers[0],first=r.camera;
+ const key=(key,extras={})=>{const event=new Event('keydown',{cancelable:true});
+  for(const [k,v] of Object.entries({key,...extras}))Object.defineProperty(event,k,{value:v});
+  view.panel.dispatchEvent(event);return event.defaultPrevented;};
+ assert.equal(doc.activeElement,view.title);
+ assert.equal(key('ArrowLeft'),true);assert.equal(view.panel.dataset.rotation,'315');
+ const reverse=r.camera,draws=r.draws;
+ assert.equal(key('ArrowLeft',{repeat:true}),true);assert.equal(r.draws,draws);
+ assert.equal(key('ArrowRight',{altKey:true}),false);assert.equal(r.draws,draws);
+ assert.equal(key('ArrowRight'),true);assert.equal(view.panel.dataset.rotation,'0');assert.equal(r.camera,first);
+ view.quality.click();assert.equal(view.panel.dataset.lod,'low');
+ assert.equal(key('ArrowLeft'),true);assert.equal(r.camera,reverse);
+ assert.equal(key('Home'),true);assert.equal(r.camera,first);
+ assert.equal(view.panel.dataset.lod,'low');
+ const reset=r.draws;assert.equal(key('Home'),true);assert.equal(r.draws,reset);
+ r.lose();assert.equal(key('ArrowRight'),false);assert.equal(r.draws,reset);
+ r.restore();assert.equal(view.panel.dataset.rotation,'0');
+ assert.equal(key('Escape'),true);assert.equal(view.panel.hidden,true);assert.equal(doc.activeElement,trigger);
+ assert.equal(key('ArrowRight'),false);
 });

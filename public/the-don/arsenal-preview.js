@@ -8,7 +8,7 @@ import {frameDisplayModel} from './arsenal-preview-frame.js';
 // One discrete rotation per 36 CSS pixels, independent of device pixel ratio.
 // Dragging keeps the existing static render and eight pose detents; no RAF,
 // extra geometry, texture, or graphics context is needed.
-const DRAG_STEP=36,TURN_STEP=Math.PI/4;
+const DRAG_STEP=36,TURN_STEP=Math.PI/4,INTENT_SLOP=8,TURN_DOMINANCE=1.25;
 const defaultRenderer=()=>new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
 export function createAssetPreview({panel,host,title,turn,quality,stats,close},{rendererFactory=defaultRenderer}={}){
   let renderer=null,scene=null,model=null,heading=0,low=false,lost=false,opener=null,drag=null;
@@ -45,14 +45,23 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     heading=next;render();
   }
   function pointerDown(event){
-    if(!model||lost||drag||event.isPrimary===false||event.button!==0||!Number.isFinite(event.clientX))return;
+    if(!model||lost||drag||event.isPrimary===false||event.button!==0||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
     const canvas=renderer?.domElement;
     if(!canvas)return;
     try{canvas.setPointerCapture(event.pointerId);}catch{return;}
-    drag={canvas,id:event.pointerId,x:event.clientX};
+    drag={canvas,id:event.pointerId,x:event.clientX,y:event.clientY,horizontal:false};
   }
   function pointerMove(event){
-    if(!drag||drag.id!==event.pointerId||!Number.isFinite(event.clientX))return;
+    if(!drag||drag.id!==event.pointerId||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
+    // Distinguish a deliberate horizontal turn from a vertical page scroll.
+    // A vertical gesture releases capture; an ambiguous diagonal waits.
+    // Once horizontal intent locks, preserve the exact detent behavior.
+    if(!drag.horizontal){
+      const dx=Math.abs(event.clientX-drag.x),dy=Math.abs(event.clientY-drag.y);
+      if(dy>=INTENT_SLOP&&dy>=dx){endDrag(event);return;}
+      if(dx<INTENT_SLOP||dx<dy*TURN_DOMINANCE)return;
+      drag.horizontal=true;
+    }
     const steps=Math.trunc((event.clientX-drag.x)/DRAG_STEP);
     if(!steps)return;
     drag.x+=steps*DRAG_STEP;
@@ -114,7 +123,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
       renderer.render(scene,camera);
       if(renderer.getContext().isContextLost()){contextLost();return;}
       const b=model.budget(low);
-      stats.textContent=(low?'Reduced':'Detailed')+' · '+b.triangles+' model triangles · '+renderer.info.render.calls+' rendered draws · View '+(heading*45)+'° · Drag sideways to turn.';
+      stats.textContent=(low?'Reduced':'Detailed')+' · '+b.triangles+' model triangles · '+renderer.info.render.calls+' rendered draws · View '+(heading*45)+'° · Drag sideways or use left/right arrows. Home resets view.';
       panel.dataset.modelId=model.id;panel.dataset.triangles=String(renderer.info.render.triangles);
       panel.dataset.draws=String(renderer.info.render.calls);panel.dataset.lod=low?'low':'high';panel.dataset.rotation=String(heading*45);panel.dataset.previewState='ready';
       quality.textContent=low?'Detailed model':'Reduced model';
@@ -126,7 +135,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     renderer.setPixelRatio(1);renderer.setSize(320,190,false);renderer.outputColorSpace=T.SRGBColorSpace;
     renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.4;
     const canvas=renderer.domElement;
-    canvas.setAttribute('aria-label','3D equipment model. Drag sideways or use the turn button to change the view.');
+    canvas.setAttribute('aria-label','3D equipment model. Drag sideways, use the turn button or left/right arrow keys. Home resets the view.');
     for(const [type,handler] of pointerEvents)canvas.addEventListener(type,handler);
     // Three.js registers its own handlers during construction. Restore our
     // static draw only after the renderer has re-created its internal state.
@@ -156,9 +165,18 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
   quality.addEventListener('click',()=>{endDrag();if(!model||lost)return;low=!low;render()});
   close.addEventListener('click',dismiss);
   panel.addEventListener('keydown',event=>{
-    if(event.key==='Escape'&&!panel.hidden){
-      event.preventDefault();event.stopPropagation();dismiss();
+    if(panel.hidden)return;
+    if(event.key==='Escape'){
+      event.preventDefault();event.stopPropagation();dismiss();return;
     }
+    if(!model||lost||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    const steps=event.key==='ArrowLeft'?-1:event.key==='ArrowRight'?1:event.key==='Home'?-heading:null;
+    if(steps===null)return;
+    // Only a focused inspection handles these keys, not the campaign or
+    // vehicle controls. Repeats do not trigger extra static draws.
+    event.preventDefault();event.stopPropagation();
+    if(!event.repeat){endDrag();rotate(steps);}
+
   });
   return {show,close:release};
 }

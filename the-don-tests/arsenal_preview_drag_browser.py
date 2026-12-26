@@ -69,6 +69,16 @@ with sync_playwright() as p:
             assert 'pan-y' in canvas.evaluate('(el)=>getComputedStyle(el).touchAction')
             high=int(panel.get_attribute('data-triangles'))
             assert high>0
+            if viewport=='desktop':
+                # Focus entered the preview heading by explicit inspection.
+                page.keyboard.press('ArrowLeft')
+                assert panel.get_attribute('data-rotation')=='315'
+                page.keyboard.press('ArrowRight')
+                assert panel.get_attribute('data-rotation')=='0'
+                page.keyboard.press('ArrowRight')
+                assert panel.get_attribute('data-rotation')=='45'
+                page.keyboard.press('Home')
+                assert panel.get_attribute('data-rotation')=='0'
             swipe(page,session,canvas,79)
             assert panel.get_attribute('data-rotation')=='90'
             assert int(panel.get_attribute('data-triangles'))==high
@@ -84,6 +94,9 @@ with sync_playwright() as p:
             assert 0<low<high
             swipe(page,session,canvas,0,44)
             assert panel.get_attribute('data-rotation')=='90'
+            # A vertical scroll may drift sideways past one turn detent.
+            swipe(page,session,canvas,45,76)
+            assert panel.get_attribute('data-rotation')=='90'
             assert canvas.count()==1
             close.click()
             assert panel.is_hidden() and canvas.count()==0
@@ -97,6 +110,6 @@ with sync_playwright() as p:
             else:
                 snap=page.evaluate('TheDon.snapshot()')
                 assert (snap['mode'],snap['episode'],snap['screen'])==(role,9,'briefing')
-            print(json.dumps({'viewport':viewport,'role':role,'route':route,'model':expected,'triangles':[high,low],'pointer_turns':True,'cleanup':True}),flush=True)
+            print(json.dumps({'viewport':viewport,'role':role,'route':route,'model':expected,'triangles':[high,low],'pointer_turns':True,'scroll_intent':True,'keyboard_turns':viewport=='desktop','cleanup':True}),flush=True)
             ctx.close()
     browser.close()
