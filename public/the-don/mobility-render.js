@@ -32,6 +32,78 @@ export function aircraft(c,detail='standard'){
  const wings=(w,d,y=0)=>{wing(g,shell,0,y,.4,w,d,1);wing(g,shell,0,y,.4,w,d,-1)};
  switch(c.style){
  case 'jet':case 'delta':case 'cargo':
+  // Original fixed-wing relief/escort display art. These are stylized scene
+  // shapes only; use the legacy standard tier in Garden and one canonical
+  // detailed/reduced pair in the locker and arcade operations.
+  if(variant&&['zephyr','aster','solstice','cloudline','kite'].includes(c.id)){
+   const named=(suffix,node)=>{node.name=c.id+'-'+suffix;return node};
+   const panel=(suffix,material,points,sign,y,depth)=>{
+    const shape=new T.Shape();
+    points.forEach(([x,z],i)=>i?shape.lineTo(sign*x,-z):shape.moveTo(sign*x,-z));
+    shape.closePath();
+    const geo=new T.ExtrudeGeometry(shape,{depth,bevelEnabled:false,steps:1});geo.rotateX(-Math.PI/2);
+    return named(suffix,part(g,geo,material,0,y,0));
+   };
+   const sides=[['left',-1],['right',1]],amber=mat(0xe8ae68,.59,.26),ivory=mat(0xe6dfcc,.63,.18);
+   if(c.id==='zephyr'){
+    named('hull',ellipsoid(g,shell,0,0,0,.60,.48,3.02));
+    named('canopy',ellipsoid(g,glass,0,.43,-1.04,.38,.29,.94));
+    for(const [side,sign] of sides){
+     panel(side+'-wing',shell,[[.34,-1.16],[1.48,-.61],[3.16,.49],[3.02,.91],[1.08,1.11],[.34,.81]],sign,-.04,.13);
+     panel(side+'-tip',light,[[2.77,.29],[3.16,.49],[3.02,.91],[2.65,.95]],sign,.10,.035);
+     panel(side+'-tail',dark,[[.24,1.83],[1.26,2.18],[1.36,2.62],[.24,2.54]],sign,.01,.10);
+     named(side+'-crest',box(g,shell,sign*.47,.40,2.12,.15,.87,.64,0,0,-sign*.27));
+     if(detailed){box(g,dark,sign*.95,.11,.39,.78,.04,.12,0,sign*.17);box(g,light,sign*.47,.48,2.31,.12,.15,.14);}
+    }
+   }else if(c.id==='aster'){
+    named('hull',ellipsoid(g,shell,0,0,.08,.82,.51,2.68));
+    named('canopy',ellipsoid(g,glass,0,.45,-.87,.45,.30,.73));
+    for(const [side,sign] of sides){
+     panel(side+'-wing',shell,[[.45,-1.23],[1.57,-.89],[3.46,-.08],[2.84,1.16],[1.94,.82],[1.40,1.47],[.45,1.42]],sign,-.07,.16);
+     panel(side+'-inlay',amber,[[1.39,-.76],[2.66,-.24],[2.51,.07],[1.38,-.30]],sign,.100,.035);
+     named(side+'-crest',box(g,dark,sign*.82,.56,1.74,.20,1.17,.82,0,0,-sign*.24));
+     if(detailed){box(g,ivory,sign*1.92,.12,.44,.44,.04,.10,0,sign*.33);box(g,shell,sign*.52,.28,1.41,.52,.11,.69);box(g,amber,sign*.88,.98,1.80,.14,.14,.29);}
+    }
+   }else if(c.id==='solstice'){
+    named('hull',ellipsoid(g,shell,0,-.04,-.16,.47,.43,3.20));
+    named('canopy',ellipsoid(g,glass,0,.31,-1.43,.31,.23,.78));
+    for(const [side,sign] of sides){
+     panel(side+'-wing',shell,[[.18,-2.08],[3.44,1.49],[2.86,1.81],[.24,1.75]],sign,-.08,.105);
+     panel(side+'-inlay',light,[[.83,-1.39],[2.89,.85],[2.67,1.04],[.64,-1.13]],sign,.04,.035);
+     if(detailed){box(g,dark,sign*.82,.08,.96,.86,.045,.12,0,-sign*.25);box(g,amber,sign*2.58,.06,1.61,.30,.04,.12);}
+    }
+    named('center-crest',box(g,dark,0,.53,1.86,.17,1.23,.80,0,0,0));
+    if(detailed)box(g,light,0,1.05,2.07,.18,.09,.26);
+   }else if(c.id==='cloudline'){
+    named('hull',ellipsoid(g,shell,0,0,0,1.17,.88,3.52));
+    named('canopy',ellipsoid(g,glass,0,.45,-2.29,.75,.39,.64));
+    for(const [side,sign] of sides){
+     panel(side+'-wing',shell,[[.77,-.74],[2.18,-.51],[4.77,.21],[4.66,.72],[2.16,1.00],[.77,.77]],sign,.37,.17);
+     panel(side+'-tip',amber,[[4.01,.00],[4.77,.21],[4.66,.72],[3.94,.81]],sign,.55,.04);
+     panel(side+'-tail',shell,[[.40,2.13],[1.92,2.58],[1.72,3.11],[.40,2.97]],sign,.49,.13);
+     named(side+'-relief-band',box(g,ivory,sign*1.02,.07,.14,.17,.23,1.65));
+     if(detailed){box(g,amber,sign*1.02,.28,.23,.13,.12,1.48);box(g,dark,sign*2.31,.32,.45,.73,.19,.90);box(g,glass,sign*.90,.48,-2.03,.12,.23,.41);}
+    }
+    named('center-crest',box(g,shell,0,.88,2.56,.22,1.36,.91));
+    named('cargo-inlay',box(g,ivory,0,.27,3.13,.70,.43,.14));
+    if(detailed)box(g,amber,0,1.43,2.68,.23,.13,.32);
+   }else if(c.id==='kite'){
+    // Uncrewed fictional survey craft: no pilot glass, original animated
+    // optical jewel driven by the same decorative survey clock in both tiers.
+    named('hull',ellipsoid(g,shell,0,0,-.07,.48,.36,1.65));
+    for(const [side,sign] of sides){
+     panel(side+'-wing',shell,[[.25,-.90],[1.32,-.38],[2.51,.26],[2.15,1.02],[.89,.73],[.25,1.16]],sign,-.07,.12);
+     panel(side+'-inlay',amber,[[1.11,-.35],[2.05,.09],[1.82,.33],[.99,-.08]],sign,.06,.035);
+     named(side+'-tip',box(g,light,sign*2.16,.10,.68,.22,.09,.34,0,sign*.4));
+     if(detailed){box(g,dark,sign*.65,.10,.40,.65,.04,.10,0,sign*.15);box(g,shell,sign*.52,.16,.80,.30,.18,.40);}
+    }
+    const survey=new T.Group();survey.position.set(0,.29,-.46);named('survey-jewel',survey);g.add(survey);g.userData.survey.push(survey);
+    named('survey-housing',box(survey,dark,0,.16,0,.47,.34,.43));
+    named('survey-face',part(survey,new T.OctahedronGeometry(.19,detailed?1:0),glass,0,.21,-.25));
+    if(detailed){box(g,ivory,0,.34,.67,.23,.05,.48);box(survey,light,0,.37,.02,.24,.05,.12);}
+   }
+   break;
+  }
   const cargo=c.style==='cargo',uncrewed=variant&&c.id==='kite',wide=variant&&c.id==='aster';
   ellipsoid(g,shell,0,0,0,cargo?1.1:wide?.85:uncrewed?.44:.65,uncrewed?.38:.6,cargo?3.7:uncrewed?1.95:3.1);
   ellipsoid(g,glass,0,uncrewed?.28:.48,uncrewed?-.6:-1.1,uncrewed?.24:.45,uncrewed?.15:.38,uncrewed?.36:.8);
