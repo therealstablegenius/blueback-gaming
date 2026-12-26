@@ -6,6 +6,7 @@ import assert from 'node:assert/strict';
 const root = resolve('dist-casino'), out = 'engine/axiom/visual-output/london-panel';
 await mkdir(out, {recursive:true});
 const browser = await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const boardURL = 'https://www.nationalrail.co.uk/live-trains/departures/london-waterloo/';
 const types = {'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
 try {
   for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
@@ -14,7 +15,12 @@ try {
       reducedMotion:'reduce', serviceWorkers:'block'});
     page.setDefaultTimeout(90000);
     const errors = [];
-    let calls = 0;
+    let calls = 0, boardVisits = 0;
+    await page.context().route(boardURL, route => {
+      boardVisits++;
+      assert.equal(route.request().headers().referer, undefined);
+      return route.fulfill({contentType:'text/html', body:'<title>Waterloo fixture</title>'});
+    });
     page.on('pageerror',e=>{errors.push(e.message); console.error(e.message)});
     await page.routeWebSocket(/.*/, ws=>ws.close());
     await page.route('**/*',async route=>{
@@ -44,6 +50,31 @@ try {
       await page.locator('#pause-modal').waitFor({state:'visible'});
       const button = page.locator('#live-feeds button');
       assert.equal(calls,0);
+      assert.equal(boardVisits,0);
+      const board = page.getByRole('link', {name:'National Rail · Waterloo departures (new tab)'});
+      assert.equal(await board.count(), 1);
+      assert.ok(await board.evaluate(link => {
+        const bounds = link.getBoundingClientRect();
+        const gaugeLink = document.querySelector('#live-feeds a.live-link');
+        return bounds.height >= 24 && getComputedStyle(link).color === getComputedStyle(gaugeLink).color;
+      }));
+      assert.equal(await board.getAttribute('href'), boardURL);
+      assert.equal(await board.getAttribute('target'), '_blank');
+      assert.equal(await board.getAttribute('rel'), 'noopener noreferrer');
+      assert.ok(await page.locator('#btn-resume').evaluate((resume, target) => {
+        const link = document.querySelector('a[href="' + target + '"]');
+        return !!(resume.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING);
+      }, boardURL));
+      const [boardPage] = await Promise.all([
+        page.waitForEvent('popup'),
+        touch ? board.tap() : board.press('Enter'),
+      ]);
+      await boardPage.waitForLoadState('domcontentloaded');
+      assert.equal(await boardPage.title(), 'Waterloo fixture');
+      assert.equal(await boardPage.evaluate(() => window.opener), null);
+      await boardPage.close();
+      assert.equal(boardVisits,1);
+      assert.equal(calls,0);
       assert.equal(await page.locator('#live-feeds a[href*="modot"]').count(),0);
       if (touch) await button.tap(); else {await button.focus(); await page.keyboard.press('Enter');}
       await page.waitForFunction(()=>/Delayed observation|Reading unavailable/.test(document.querySelector('#live-feeds [role=status]').textContent));
@@ -57,7 +88,13 @@ try {
       await page.locator('#pause-modal').waitFor({state:'hidden'});
       assert.equal(await page.locator('body').getAttribute('data-phase'),'running');
       assert.deepEqual(errors,[]);
-      console.log({width,height,calls,label,resumed:true});
+      await page.keyboard.press('p');
+      await page.locator('#pause-modal').waitFor({state:'visible'});
+      assert.equal(await board.count(),1);
+      assert.equal(boardVisits,1);
+      await activate(page.locator('#btn-resume'));
+      await page.locator('#pause-modal').waitFor({state:'hidden'});
+      console.log({width,height,calls,boardVisits,label,resumed:true});
     } catch (e) {
       await page.screenshot({path:out+'/'+width+'-failed.jpg',timeout:10000}).catch(()=>{});
       throw e;

@@ -275,7 +275,27 @@ export function renderLive(el, region, note = '', resumeAnchor = null) {
   if (!el) return;
   gaugeCleanup.get(el)?.();gaugeCleanup.delete(el);
   el.textContent = '';
-  if (region === 'ldn') return gaugePanel(el, region);
+  if (region === 'ldn') {
+    gaugePanel(el, region);
+    const closeGauge = gaugeCleanup.get(el);
+    const boardGroup = document.createElement('div');
+    boardGroup.className = 'live-feeds';
+    const board = document.createElement('a');
+    board.className = 'live-link';
+    board.textContent = 'National Rail · Waterloo departures (new tab)';
+    board.href = 'https://www.nationalrail.co.uk/live-trains/departures/london-waterloo/';
+    board.target = '_blank';
+    board.rel = 'noopener noreferrer';
+    board.addEventListener('keydown', event => {
+      if (event.key === 'Enter') event.stopPropagation();
+    });
+    // Keep Resume ahead of the outbound link in the London pause panel.
+    boardGroup.append(board);
+    if (resumeAnchor?.isConnected) resumeAnchor.after(boardGroup);
+    else el.append(boardGroup);
+    gaugeCleanup.set(el, () => { closeGauge?.(); boardGroup.remove(); });
+    return;
+  }
   if (region === 'anc') {
     // Leave the existing tide and primary Resume control in their original locations.
     gaugePanel(el, region);
