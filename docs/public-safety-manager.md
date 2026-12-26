@@ -9,11 +9,17 @@ PR #210 was merged at bef91857218c1c837e79558fc0734674fbad8d0d; its descendant p
 | Resource | Scope | Source status and constraints |
 | --- | --- | --- |
 | [KCPD official services](https://www.kcpolice.org/) | Police | Public external link, reviewed 2026-12-25; not telemetry |
-| [KCFD official services](https://www.kcmo.gov/city-hall/departments/fire) | Fire and EMS | Public external link, reviewed 2026-12-25; not telemetry |
-| [KCFD fire station dataset](https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4) | Static facility GIS | HISTORICAL on import; record vintage and reuse terms not verified; no import |
-| [KCPD calls for service](https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti) | Monthly police-dispatched records | HISTORICAL on import; record vintage and reuse terms not verified; never use as EMS demand |
+| [KCFD official services](https://www.kcmo.gov/city-hall/departments/fire) | Fire and EMS | Public external link; not telemetry |
+| [KCMO EMS Medical Director](https://www.kcmo.gov/city-hall/departments/city-manager-s-office/emergency-medical-services-ems) | EMS oversight and public information | Official public resource; not patient or incident telemetry |
+| [KCFD fire station dataset](https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4) | Static facility GIS | HISTORICAL on import; record vintage and dataset-specific reuse terms not verified; no import |
+| [KCPD calls for service](https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti) | Monthly police-dispatched records | HISTORICAL on import; record vintage and dataset-specific reuse terms not verified; never use as EMS demand |
 | Existing regional law enforcement and shared KCFD fire/EMS Broadcastify links | External listening only | Live availability and KCPD coverage unverified; no programmatic audio, metadata or archive access without separate license |
 | Authorized city-level aggregates | Police/fire/EMS | No feed authorization or credentials configured; no AUTHORIZED_LIVE records |
 | Fictional call exercises and coverage estimates | Police/fire/EMS | SIM only; scenario assumptions, not actual dispatch or response times |
 
 Catalog review date is separate from source vintage. A null source vintage means the underlying dataset's publication or as-of date is unknown, not that a current record was imported. The historical GIS and police datasets must remain distinct. Before any data ingestion, confirm reuse rights, source snapshot date and appropriate aggregate disclosure controls. Never infer an individual call, patient or responder position from audio or published statistics.
+
+## Source review — 2026-12-26 (Central time)
+The [Open Data KC general terms](https://data.kcmo.org/terms) and [program description](https://data.kcmo.org/stories/s/r6fc-iv6d) were reviewed. The portal permits machine-readable public data use subject to its terms, including a prescribed application disclaimer for derivative use, any supplying department's additional citations/disclaimers or terms, and indemnity provisions. Do not characterize this as an unrestricted license. Before any import, obtain the authoritative dataset metadata/snapshot date, verify any department-specific conditions, and implement the required disclaimer and approved privacy controls. The panel links to these terms without importing records. Dataset landing-page titles resolved, but metadata API responses were unavailable in this review; sourceVintage remains null. No incident-level records, counts, responder data, patient data or scanner audio were requested.
+
+The separate KCMO EMS Medical Director public information page was found in the city website search index; the page describes EMS oversight and public education. Direct page retrieval was not verified in this review. This link is not an EMS demand dataset or feed. No Broadcastify source was programmatically accessed. The new main descendant normal worker publishing run 51913601445 completed successfully; the public-safety manager and existing tests are unchanged on main. This is a draft catalog-only revision and requires new CI and Howard's release approval before any publishing.
