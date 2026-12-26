@@ -1,6 +1,7 @@
 // Sorts BodyParts3D structures into body systems by their name and the names
 // of the larger structures they are part of.
 export const SYSTEMS = [
+  { id: 'skin', name: 'Skin', color: [0.86, 0.66, 0.54] },
   { id: 'skeleton', name: 'Skeleton', color: [0.92, 0.89, 0.80] },
   { id: 'muscles', name: 'Muscles', color: [0.72, 0.22, 0.20] },
   { id: 'arteries', name: 'Arteries', color: [0.85, 0.10, 0.12] },
@@ -19,6 +20,7 @@ const RULES = [
 
 // Muscles come before bones: many muscle names contain a bone's name (tibialis, levator scapulae).
 export function classify(name, ancestorNames = []) {
+  if (/^skin$/i.test(name.trim())) return 'skin';
   for (const [system, re] of RULES) if (re.test(name)) return system;
   // Fall back to the larger structure it belongs to.
   for (const a of ancestorNames) for (const [system, re] of RULES) if (re.test(a)) return system;

@@ -83,7 +83,8 @@ for (const f of files) {
   const id = meta['file id'] || f.replace('.obj', '');
   const name = meta['english name'] || id;
   const concept = meta['concept id'] || '';
-  const system = classify(name, ancestors(concept));
+  const within = ancestors(concept);
+  const system = classify(name, within);
   if (system === 'organs' && !/\b(heart|lung|liver|kidney|stomach|intestin|colon|spleen|pancrea|bladder|esophag|oesophag|trachea|bronch|gall|eye|thyroid|laryn|brain|tongue|uterus|ovary|testis|prostate|rectum|duoden|jejun|ileum|cecum|caecum|appendix|pharyn|adrenal|ureter|urethra)/i.test(name)) unclassified.push(name);
   const d = docs[system];
   const buffer = d.doc.getRoot().listBuffers()[0];
@@ -96,7 +97,7 @@ for (const f of files) {
   d.count++;
   const b = (meta['bounds(mm)'] || '').match(/-?[\d.]+/g)?.map(Number);
   const center = b && b.length === 6 ? [(b[0] + b[3]) / 2000, (b[2] + b[5]) / 2000, -(b[1] + b[4]) / 2000].map(v => +v.toFixed(4)) : null;
-  parts.push({ id, name, concept, system, center, volumeCm3: meta['volume(cm3)'] ? +(+meta['volume(cm3)']).toFixed(2) : null });
+  parts.push({ id, name, concept, system, within: [...new Set(within)].slice(0, 6), center, volumeCm3: meta['volume(cm3)'] ? +(+meta['volume(cm3)']).toFixed(2) : null });
 }
 
 const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
