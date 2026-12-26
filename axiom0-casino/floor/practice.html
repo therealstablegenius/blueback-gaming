@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Practice Tests | Blueback Institute</title>
+<meta name="description" content="Free practice tests for every Blueback Institute course, with read-aloud questions, confidence checks and an error log.">
+<meta name="theme-color" content="#07142a">
+<link rel="stylesheet" href="./institute.css">
+<script type="module" src="./practice.js"></script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/institute"><span class="mark">B</span> Blueback Institute</a>
+  <nav aria-label="Sections"><a href="/institute#programs">Programs</a><a href="/institute#enroll" class="cta">Enroll</a><a href="/causeway">Causeway</a></nav>
+</header>
+<main>
+<section id="pick">
+  <h1>Practice tests</h1>
+  <p class="lead">Every course has one. Rate how sure you are before you see the answer, and log why each miss happened. 80% is mastery.</p>
+  <form id="pick-form" class="form narrow">
+    <label>Course <select name="course" id="course"></select></label>
+    <label class="check"><input type="checkbox" id="aloud"> Read questions aloud</label>
+    <button class="button">Start</button>
+  </form>
+</section>
+
+<section id="quiz" hidden>
+  <p class="eyebrow" id="where"></p>
+  <h2 id="question"></h2>
+  <ol id="choices" class="choices"></ol>
+  <div id="sure" class="row" hidden>
+    <p>How sure are you?</p>
+    <button class="button ghost" data-sure="guess">Guessing</button>
+    <button class="button ghost" data-sure="think">Think so</button>
+    <button class="button ghost" data-sure="sure">Sure</button>
+  </div>
+  <div id="after" hidden>
+    <p id="verdict" class="result" role="status"></p>
+    <p id="why"></p>
+    <p class="muted" id="src"></p>
+    <div id="cause" class="row" hidden>
+      <p>Why did you miss it?</p>
+      <button class="button ghost" data-cause="didnt-know">Didn&rsquo;t know it</button>
+      <button class="button ghost" data-cause="misread">Misread it</button>
+      <button class="button ghost" data-cause="rushed">Rushed</button>
+      <button class="button ghost" data-cause="changed">Changed my answer</button>
+    </div>
+    <button class="button" id="next">Next</button>
+  </div>
+</section>
+
+<section id="done" hidden>
+  <h2 id="score"></h2>
+  <p id="mastery"></p>
+  <h3>Your error log</h3>
+  <ul id="log"></ul>
+  <h3>Sure but wrong</h3>
+  <ul id="confident"></ul>
+  <p class="actions"><button class="button" id="again">Try again</button> <a class="button ghost" href="/institute">Back to the Institute</a></p>
+</section>
+
+<section class="fine"><p>Practice only. Real exams are given by the state DMV, the FAA, the Coast Guard, FMCSA-registered schools or CBP. Nothing here is saved.</p></section>
+</main>
+</body>
+</html>

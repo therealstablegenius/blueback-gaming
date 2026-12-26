@@ -1,0 +1,74 @@
+{
+  "schema_version": "2.0.0",
+  "mode": "SIMULATION_AND_EDUCATION_ONLY",
+  "specialties_covered": [
+    "general_surgery_open_and_laparoscopic",
+    "robotic_assisted_surgery",
+    "gi_endoscopy_ercp_eus",
+    "endovascular_and_interventional_radiology",
+    "microsurgery_ent_plastic_neuro",
+    "orthopedics_arthroscopy",
+    "obgyn_and_urology",
+    "airway_trauma_and_vascular_control"
+  ],
+  "universal_gates": {
+    "1_power_of_10_preop_gate": {
+      "required_assertions": [
+        "sharps_count_verified == true",
+        "camera_calibrated == true",
+        "force_sensor_zeroed == true",
+        "tissue_or_flow_model_mounted == true",
+        "emergency_recovery_plan_confirmed == true"
+      ],
+      "hard_fail_on_missing": true
+    },
+    "2_idempotent_step_ledger": {
+      "hash_chain": "SHA256(prev_hash|phase_id|timestamp_ms|event_code)",
+      "dedup_window_ms": 250
+    },
+    "3_hardened_frame_parser": {
+      "sync_byte": "0xAA",
+      "max_payload_bytes": 64,
+      "checksum": "MOD_256_SUM",
+      "max_dropped_frame_ratio": 0.02
+    },
+    "4_watchdog_bounded_failover": {
+      "escalation_action": "FREEZE_AND_PROMPT_RECOVERY_RESET",
+      "stall_heartbeat_sec": 10
+    },
+    "5_graceful_load_shedder": {
+      "priority_tiers": {
+        "CRITICAL": [
+          "TISSUE_FORCE_LIMIT",
+          "NEEDLE_OR_TIP_VISIBILITY",
+          "VESSEL_INTEGRITY",
+          "AIRWAY_PATENCY"
+        ],
+        "STANDARD": [
+          "PATH_LENGTH",
+          "BITE_OR_CUT_SYMMETRY",
+          "TIME_TO_COMPLETE"
+        ],
+        "TELEMETRY": [
+          "SECONDARY_CAM_OVERLAY",
+          "AUDIO_DISTRACTOR_CUES"
+        ]
+      },
+      "force_limit_newtons": 3.5,
+      "max_offscreen_tip_sec": 2.0
+    }
+  },
+  "scoring_rubric": {
+    "osats_global_rating_max": 35,
+    "pass_threshold_osats": 28,
+    "domains": [
+      "respect_for_tissue",
+      "time_and_motion",
+      "instrument_handling",
+      "knowledge_of_instruments",
+      "flow_of_operation",
+      "use_of_assistants_or_environment",
+      "knowledge_of_specific_procedure"
+    ]
+  }
+}

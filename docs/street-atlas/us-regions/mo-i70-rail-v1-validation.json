@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "national_source_records": 111781,
+  "corridor_source_ids": 193,
+  "line_parts": 197,
+  "held_degenerate_parts": 5,
+  "max_projected_source_vertex_offset_m": 0.00639701,
+  "max_projected_length_error_m": 0.00698642,
+  "all_source_clips_recomputed": true,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "new_playable_identities": 0
+}

@@ -9,15 +9,18 @@ import {TruthAveHub} from './truth-ave-hub.ts';
 import {streetTalk} from './street-talk.ts';
 import {RULES,MATH,rulesHash,PROGRESSIVE_POLICY} from './slot-engine.ts';
 import {kcMap} from './kc-tiles.ts';
+import {homesFeed} from './homes.ts';
 import {outage} from './outage.ts';
 import {kcToday} from './kc-today.ts';
+import {kmkcAir} from './kmkc-air.mjs';
+import {kcRail} from './kc-rail.mjs';
 import {ArenaHub} from './arena-hub.ts';
 import {Sh9Hub} from './sh9-hub.ts';
 import {DragHub} from './drag-hub.ts';
 import {TourHub} from './tour-hub.ts';
 import {ChessHall} from './chess.ts';
-type Env={AI?:{run:(m:string,o:any)=>Promise<any>},OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
-const ROUTES=new Set(['/api/radio/queue','/api/admin/radio/queue','/slaughterhouse9/ws','/drag/ws','/tour/ws','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws','/arena/ws','/truth-ave/opening','/limits','/reality-check']);
+type Env={GOOGLE_TILES_KEY?:string,HOMES?:{get:(key:string,type?:any)=>Promise<any>},KMKC_FEED_ENABLED?:string,KMKC_FEED_URL?:string,KMKC_FEED_TOKEN?:string,KMKC_FEED_ATTRIBUTION?:string,KC_RAIL_MODE?:string,KC_RAIL_URL?:string,KC_RAIL_TOKEN?:string,KC_RAIL_ATTRIBUTION?:string,AI?:{run:(m:string,o:any)=>Promise<any>},OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
+const ROUTES=new Set(['/api/radio/queue','/api/admin/radio/queue','/slaughterhouse9/ws','/drag/ws','/tour/ws','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/api/city-screen','/api/admin/city-screen','/world/ws','/truth-ave/ws','/arena/ws','/truth-ave/opening','/limits','/reality-check']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
  store:{exec:(sql:string,...a:any[])=>any[],tx:<T>(fn:()=>T)=>T};
@@ -105,8 +108,11 @@ export default {
       return new Response(body,{headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8'}});
     }catch(e){return outage(e);}
   }
+  if(path==='/api/kmkc-air')return kmkcAir(request,env);
+  if(path==='/api/kc-rail')return kcRail(request,env);
   if(path==='/api/kc-today')return kcToday(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))});
-  if(path.startsWith('/api/kc/'))return (await kcMap(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))}))!;
+  if(path==='/api/homes'||path.startsWith('/api/homes/'))return homesFeed(request,env.HOMES,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))});
+  if(path.startsWith('/api/kc/'))return (await kcMap(request,{realKey:env.GOOGLE_TILES_KEY,cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))}))!;
   if(ROUTES.has(path)||path.startsWith('/casino/')){try{return await env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);}catch(e){return outage(e);}}
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Not found',{status:404});
   if(path==='/casino-floor')return Response.redirect(new URL('/casino-floor/',request.url),308);

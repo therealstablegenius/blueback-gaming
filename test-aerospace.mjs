@@ -1,0 +1,124 @@
+// Howard's hyper-aerospace kernel: deterministic, physically sane, allocation-free in step(), and shipped to the floor.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+const F = 'axiom0-casino/floor/', read = (f) => readFileSync(f, 'utf8'), inline = (c) => 'data:text/javascript;base64,' + Buffer.from(c).toString('base64');
+const A = await import(inline(read(F + 'aerospace-core.js'))), S = await import(inline(read(F + 'aerospace-subsystems.js')));
+
+test('the 1976 standard atmosphere at sea level and 11 km', () => {
+  const at = new A.AtmosphereAeroSolver(); const e0 = [...at.sampleAtmosphere(0)]; assert.ok(Math.abs(e0[0] - 288.15) < 1e-9 && Math.abs(e0[1] - 101325) < 1 && Math.abs(e0[2] - 1.225) < 0.001 && Math.abs(e0[3] - 340.3) < 0.2);
+  const e11 = [...at.sampleAtmosphere(11000)]; assert.ok(Math.abs(e11[0] - 216.65) < 0.01 && Math.abs(e11[1] - 22632) < 30);
+  assert.ok(at.computeDragCoefficient(0.028, 1.0) > at.computeDragCoefficient(0.028, 0.3), 'transonic drag rise');
+});
+test('WGS-84: the origin maps to the origin, and a point east of it maps east', () => {
+  const g = new A.GeodesyFrame(39.0997, -94.5786, 270), o = new Float64Array(3); g.geodeticToLocalENU(39.0997, -94.5786, 270, o); assert.ok(Math.hypot(...o) < 1e-6);
+  g.geodeticToLocalENU(39.0997, -94.5686, 270, o); assert.ok(o[0] > 800 && o[0] < 900 && Math.abs(o[2]) < 5);
+});
+test('the same flight gives the same hash, every time (lockstep and replays)', () => {
+  const fly = () => { const c = new A.HyperAerospaceCore(1 / 120); c.autopilotEngaged = true; c.gnc.setTargetWaypoint(200, 120, -300); for (let i = 0; i < 1200; i++) c.step(); return [c.telemetry[5], [...c.state]]; };
+  const [h1, s1] = fly(), [h2, s2] = fly(); assert.equal(h1, h2); assert.deepEqual(s1, s2);
+  assert.ok(Math.abs(Math.hypot(s1[6], s1[7], s1[8], s1[9]) - 1) < 1e-9, 'attitude stays a unit quaternion');
+});
+test('the autopilot flies toward its waypoint and climbs; the ground stops a fall', () => {
+  const c = new A.HyperAerospaceCore(1 / 120); c.autopilotEngaged = true; c.gnc.setTargetWaypoint(150, 100, -150); const d0 = Math.hypot(150, 100, 150);
+  for (let i = 0; i < 120 * 20; i++) c.step(); const d = Math.hypot(150 - c.state[0], 100 - c.state[1], -150 - c.state[2]); assert.ok(d < d0 * 0.25, 'closer: ' + d.toFixed(1)); assert.ok(c.state[1] > 50);
+  const f = new A.HyperAerospaceCore(1 / 120); f.state[1] = 30; for (let i = 0; i < 120 * 6; i++) f.step(); assert.equal(f.state[1], 0);
+});
+test('subsystems: reaction wheels saturate, slosh settles, sensors repeat from the same seed', () => {
+  const w = new S.ReactionWheelArray(2.5, 5); for (let i = 0; i < 1000; i++) w.step(10, 0, 0, 0.01); assert.equal(w.momentum[0], 5); assert.equal(w.bodyTorque[0], -0);
+  const s = new S.PropellantSloshModel(); for (let i = 0; i < 400; i++) s.step(i < 50 ? 3 : 0, 0, 0, 0.01); const a = Math.abs(s.state[1]); for (let i = 0; i < 4000; i++) s.step(0, 0, 0, 0.01); assert.ok(Math.abs(s.state[1]) < a);
+  const k1 = new S.AerospaceSensorSuite(7), k2 = new S.AerospaceSensorSuite(7), st = new Float64Array(13); st[6] = 1; k1.sampleSensors(st); k2.sampleSensors(st); assert.deepEqual([...k1.measuredOmega], [...k2.measuredOmega]);
+});
+test('Blueback Estates flies on the kernel: every aircraft steps a HyperAerospaceCore, real air above the tropopause, transonic drag, autoland still lands, and the page still loads', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join, resolve } = await import('node:path'), { pathToFileURL } = await import('node:url');
+  const dir = mkdtempSync(join(tmpdir(), 'jet-aero-')), three = pathToFileURL(resolve('node_modules/three/build/three.module.js')).href;
+  for (const f of ['aerospace-core', 'jet-core']) writeFileSync(join(dir, f + '.mjs'), read(F + f + '.js').replaceAll("'./three.module.js'", `'${three}'`).replace(/from '\.\/([\w-]+)\.js'/g, "from './$1.mjs'"));
+  const J = await import(pathToFileURL(join(dir, 'jet-core.mjs')).href);
+  // without the option the core is unchanged for the other games; with it the kernel moves the jet
+  assert.equal(new J.JetCore('sj50').aero, undefined);
+  const j = new J.JetCore('sj50', { kernel: true }); j.msl0 = 244; j.place(0, 0, 0); assert.ok(j.aero instanceof Object && !Object.keys(j).includes('aero'), 'kept off the run record walk');
+  j.onGround = false; j.gear = false; j.pos.y = 3000; j.vel.set(0, 0, -150); j.throttle = 0.7; j.n1 = 0.7;
+  for (let i = 0; i < 120; i++) j.step(1 / 60, {});
+  assert.equal(j.aero.tickCount, 240n, 'two kernel ticks per frame at 120 Hz');
+  assert.ok(Math.abs(j.aero.state[0] - j.pos.x) < 1e-9 && Math.abs(j.aero.state[1] - (j.pos.y + 244)) < 1e-9 && Math.abs(j.aero.state[2] - j.pos.z) < 1e-9, 'the kernel state is the jet');
+  assert.ok(j.aeroHash > 0 && j.aeroHash === j.aero.telemetry[5]);
+  // same inputs, same flight, same hash
+  const fly = () => { const k = new J.JetCore('longbow', { kernel: true }); k.msl0 = 244; k.place(-560, 0, Math.PI / 2); k.flaps = 1; k.setAutopilot({ mode: 'hold', hdg: Math.PI / 2, alt: 2000, spd: 250 / J.KT }); for (let i = 0; i < 60 * 40; i++) k.step(1 / 60, {}); return [k.aeroHash, k.pos.toArray()]; };
+  assert.deepEqual(fly(), fly());
+  // air from the 1976 standard atmosphere: above the tropopause it keeps thinning (the old fit held 11 km's density)
+  const hi = new J.JetCore('longbow', { kernel: true }); hi.pos.y = 13500; hi.airData(); assert.ok(hi.rho < J.airDensity(13500) * 0.85 && Math.abs(hi.tempK - 216.65) < 0.01 && Math.abs(hi.sos - 295.07) < 0.1, `rho ${hi.rho}`);
+  // drag rise past Mach 0.75: the same dive at Mach 0.9 pulls harder with the kernel
+  const dragAt = (kernel) => { const d = new J.JetCore('longbow', { kernel }); d.onGround = false; d.gear = false; d.pos.set(0, 9000, 0); d.vel.set(0, 0, -0.9 * 303.8); d.n1 = 0; d.updateQuat(); if (kernel) d.airData(); const a = new (d.pos.constructor)(); d.accel(d.pos, d.vel, a); return a.z; };
+  assert.ok(dragAt(true) > dragAt(false) + 0.2, `transonic drag rise ${dragAt(true)} vs ${dragAt(false)}`);
+  // every aircraft still takes off, cruises and autolands on the 1,200 m strip
+  for (const type of Object.keys(J.AIRCRAFT)) {
+    const k = new J.JetCore(type, { kernel: true }); k.place(-560, 0, Math.PI / 2); k.flaps = 1; k.msl0 = 244;
+    const dest = { x: 50000, z: 6000, heading: Math.PI / 2, length: 1200 };
+    k.setAutopilot({ mode: 'nav', to: dest, alt: Math.min(9000, k.ac.ceiling - 2000) / J.FT - 244, spd: k.ac.vcruise }); let phase = 'nav';
+    for (let i = 0; i < 60 * 1800 && !k.crashed; i++) { k.step(1 / 60, {}); if (phase === 'nav' && Math.hypot(dest.x - k.pos.x, dest.z - k.pos.z) < 22000) { phase = 'land'; k.setAutopilot({ mode: 'land', rwy: dest }); } if (phase === 'land' && k.onGround && !k.ap) break; }
+    assert.ok(!k.crashed && k.touchdown?.ok && Math.abs(k.pos.x - dest.x) < 600 && Math.abs(k.pos.z - dest.z) < 15, type + ' landed on the strip: ' + JSON.stringify(k.touchdown));
+  }
+  const G = read(F + 'estates.js'), C = read(F + 'jet-core.js');
+  assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /new JetCore\(type, \{ kernel: true \}\)/); assert.match(G, /from '\.\/aerospace-hud\.js'/); assert.match(G, /new AerospaceTelemetryHUD\(/);
+  assert.doesNotMatch(G + C, /from 'three'/); assert.doesNotMatch(G + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
+});
+test('the floor ships the kernel, and nothing asks for headers that would break the site', () => {
+  const build = read('deploy/build-casino.mjs'); for (const f of ['aerospace-core.js', 'aerospace-subsystems.js', 'aerospace-rig.js', 'aerospace-starship.js', 'aerospace-bridge.js', 'aerospace-bridge-slots.js', 'aerospace-worker.js', 'aerospace-hud.js']) assert.ok(build.includes(`'${f}'`), f);
+  for (const f of ['aerospace-rig.js', 'aerospace-starship.js']) assert.doesNotMatch(read(F + f), /from 'three/); assert.doesNotMatch(read('src/site-assets.ts'), /require-corp/); assert.doesNotMatch(read(F + 'aerospace-hud.js'), /fillText\('[^']*(NASA|SpaceX|G3000)/, 'no maker or agency named on screen');
+});
+test('Sky Run flies on the kernel: RK4 track, real air with altitude, GNC route autopilot, the HUD, and the page still loads', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path'), { pathToFileURL } = await import('node:url');
+  const dir = mkdtempSync(join(tmpdir(), 'sky-aero-')); for (const f of ['aerospace-core', 'paramotor-core']) writeFileSync(join(dir, f + '.mjs'), read(F + f + '.js').replace(/from '\.\/([\w-]+)\.js'/g, "from './$1.mjs'"));
+  const P = await import(pathToFileURL(join(dir, 'paramotor-core.mjs')).href);
+  const inp = (o = {}) => ({ bl: 0, br: 0, bar: 0, ws: 0, run: false, thrUp: false, thrDown: false, ...o });
+  const fly = (y) => { const p = new P.Paramotor(() => 0, { msl0: 244 }); p.onGround = false; p.inflate = 1; p.pos.y = y; p.v = P.WING.vTrim; p.motor = false; p.wind.ms = 0; p.wind.gust = 0; p.syncAero(); return p; };
+  // the airborne track is the kernel's: its tick count advances and its state is the pilot's position
+  const a = fly(300); const t0 = a.aero.tickCount; for (let i = 0; i < 100; i++) a.step(0.05, inp());
+  assert.ok(a.aero.tickCount - t0 === 100n, 'one HyperAerospaceCore step per flight step'); assert.ok(a.aero instanceof Object && !Object.keys(a).includes('aero'), 'the core stays off the run-record walk');
+  assert.ok(Math.abs(a.aero.state[0] - a.pos.x) < 1e-9 && Math.abs(a.aero.state[1] - (a.pos.y + 244)) < 1e-9 && Math.abs(a.aero.state[2] - a.pos.z) < 1e-9);
+  assert.ok(Math.abs(Math.hypot(a.aero.state[6], a.aero.state[7], a.aero.state[8], a.aero.state[9]) - 1) < 1e-9 && a.aeroHash > 0);
+  // the same flight gives the same kernel hash
+  const b = fly(300); for (let i = 0; i < 100; i++) b.step(0.05, inp()); assert.equal(a.aeroHash, b.aeroHash);
+  // thin air: higher up the wing flies faster through the air at the same indicated speed and sinks faster; the glide stays ~9:1
+  const lo = fly(50), hi = fly(3000); for (const p of [lo, hi]) for (let i = 0; i < 400; i++) p.step(0.05, inp());
+  assert.ok(hi.sigma < lo.sigma && hi.v > lo.v * 1.1 && hi.vy < lo.vy, `TAS ${lo.v.toFixed(2)} → ${hi.v.toFixed(2)}`);
+  assert.ok(Math.abs(hi.ias - lo.ias) < 0.05, 'indicated airspeed is the same'); assert.ok(hi.v / -hi.vy > 7 && hi.v / -hi.vy < 11);
+  assert.ok(Math.abs(lo.sos - 339.9) < 1 && hi.mach > 0 && hi.mach < 0.05 && hi.qBar > 50 && hi.qBar < 90, 'speed of sound and dynamic pressure from the 1976 atmosphere');
+  // the route autopilot turns a northbound wing toward a waypoint 3 km east, and a brake input takes it back
+  const r = fly(500); r.hdg = 0; r.syncAero(); r.setRoute(3000, 0); r.autopilot = true; for (let i = 0; i < 600; i++) r.step(0.05, inp());
+  assert.ok(Math.abs(r.hdg - Math.PI / 2) < 0.25 && r.pos.x > 300, 'heads east: ' + r.hdg.toFixed(2));
+  const h = r.hdg; for (let i = 0; i < 40; i++) r.step(0.05, inp({ bl: 1 })); assert.ok(r.hdg < h - 0.3, 'the pilot can always take it back');
+  // the page: kernel imports by relative path, the HUD, the controls line, and no bare three import
+  const G = read(F + 'paramotor.js'), C = read(F + 'paramotor-core.js');
+  assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /from '\.\/aerospace-hud\.js'/); assert.match(G, /new AerospaceTelemetryHUD\(/); assert.match(G, /new Paramotor\(ground, \{ msl0: MSL0 \}\)/);
+  assert.doesNotMatch(G + C, /from 'three'/); assert.match(read(F + 'paramotor.html'), /N route autopilot/); assert.doesNotMatch(G + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
+});
+test('Kansas City in 3D flies on the kernel: the Apex 300 and the paraglider step a HyperAerospaceCore, real air with height, the HUD, and the page still loads', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path'), { pathToFileURL } = await import('node:url');
+  const dir = mkdtempSync(join(tmpdir(), 'kc-aero-')); for (const f of ['aerospace-core', 'aero-models', 'kc-flight']) writeFileSync(join(dir, f + '.mjs'), read(F + f + '.js').replace(/from '\.\/([\w-]+)\.js'/g, "from './$1.mjs'"));
+  const M = await import(pathToFileURL(join(dir, 'aero-models.mjs')).href), K = await import(pathToFileURL(join(dir, 'kc-flight.mjs')).href);
+  const flat = () => 0, open = () => false;
+  const ship = (y = 100) => { const c = new M.DuctedCraft(0, y, 0, 0).withTrack(new K.KernelTrack({ mass: 1450, msl0: 225 })); c.landed = false; return c; };
+  // every move is the kernel's: its tick count advances and its state is the craft
+  const a = ship(); for (let i = 0; i < 300; i++) a.step(1 / 60, { ahead: 1 }, flat, open);
+  assert.ok(a.track.core.tickCount >= 300n && a.track && !Object.keys(a).includes('track') && !Object.keys(a.track).includes('core'), 'kernel ticks, kept off object walks');
+  const s = a.track.core.state; assert.ok(Math.abs(s[0] - a.x) < 1e-9 && Math.abs(s[1] - (a.y + 225)) < 1e-9 && Math.abs(s[2] - a.z) < 1e-9 && a.z > 50, 'the kernel state is the craft');
+  assert.ok(Math.abs(Math.hypot(s[6], s[7], s[8], s[9]) - 1) < 1e-9 && a.track.hash > 0);
+  // same inputs, same flight, same hash
+  const b = ship(); for (let i = 0; i < 300; i++) b.step(1 / 60, { ahead: 1 }, flat, open); assert.equal(a.track.hash, b.track.hash);
+  // jets still reach 300 mph down low; the fans lift less in thinner air higher up; it still lands
+  const j = ship(50); for (let i = 0; i < 60 * 40; i++) j.step(1 / 60, { ahead: 1, jets: true }, flat, open); assert.ok(Math.abs(j.speed * 2.237 - 300) < 6, `top ${j.speed * 2.237} mph`);
+  assert.ok(Math.abs(j.track.sos - 339.4) < 1 && j.track.mach > 0.38 && j.track.mach < 0.41, `Mach ${j.track.mach}`);
+  const climb = (y) => { const c = ship(y); for (let i = 0; i < 30; i++) c.step(1 / 60, { up: 1 }, flat, open); return c.vy; };
+  assert.ok(climb(4000) < climb(0) * 0.8, `climb ${climb(0)} → ${climb(4000)}`);
+  const l = ship(20); for (let i = 0; i < 60 * 20 && !l.landed; i++) l.step(1 / 60, { up: -1 }, flat, open); assert.ok(l.landed && l.y === 0);
+  // without a track the craft is unchanged (the old straight-line move)
+  const o = new M.DuctedCraft(0, 100, 0, 0); o.landed = false; o.step(1 / 60, { ahead: 1 }, flat, open); assert.ok(Math.abs(o.z - o.vz / 60) < 1e-12 && o.track === undefined);
+  // the paraglider's track: true airspeed over the ground grows with height for the same move
+  const g = (y) => { const t = new K.KernelTrack({ mass: 110 }); t.place(0, y, 0); let z = 0; for (let i = 0; i < 60; i++) { const tas = 1 / Math.sqrt(t.air(y).sigma) / (1 / 60); z = t.move(1 / 60, 0, y, z, 0, 0, (11 / 60) * tas, Math.PI, 0, 0)[2]; } return z; };
+  assert.ok(g(3000) > g(0) * 1.12 && Math.abs(g(0) - 11 / Math.sqrt(new K.KernelTrack().air(0).sigma)) < 0.15, `${g(0)} → ${g(3000)}`);
+  // the page: kernel imports by relative path, the HUD, the module shipped, no bare three import, no claims
+  const G = read(F + 'kc-3d.js'), T = read(F + 'kc-tour.js'), C = read(F + 'kc-flight.js');
+  assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /from '\.\/kc-flight\.js'/); assert.match(G, /\.withTrack\(new KernelTrack\(/); assert.match(G, /new AerospaceTelemetryHUD\(/); assert.match(T, /this\.airTrack \|\|= new KernelTrack\(/);
+  assert.ok(read('deploy/build-casino.mjs').includes("'kc-flight.js'")); assert.doesNotMatch(G + T + C, /from 'three'/); assert.doesNotMatch(G + T + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
+});

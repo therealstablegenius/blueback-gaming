@@ -29,11 +29,20 @@ export const GAMES=[
  g('she-devil','She Devil','/she-devil','weather'),
  g('ozark-deep','Ozark Deep','/dive','member'),
  g('sunken-town','The Sunken Town','/casino-floor/sunken-town.html',''),
- g('kansas-city-3d','Kansas City in 3D','/kc-3d','find tour usgs youtube osm'),
+ g('kansas-city-3d','Kansas City in 3D','/kc-3d','find tour usgs google3d youtube osm'),
  g('howard-mall','The Howard Mall','/mall',''),
  g('causeway','The Chroma Toxic Causeway','/causeway',''),
  g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
  g('ales-circle','Ales Circle','/ales-circle','saves'),
+ g('crossroads','Crossroads: The Ninth Frequency','/crossroads','saves'),
+ g('slaughterhaus-8','Slaughterhaus 8: The Eighth Door','/slaughterhaus-8','saves'),
+ g('alone','ALONE','/alone','saves'),
+ g('magic-girl-black','Magic Girl Black','/magic-girl-black','saves'),
+ g('doobeflunkin','Mr. Doobeflunkin','/doobeflunkin','saves'),
+ g('institute','Blueback Institute','/institute',''),
+ g('anatomy','The Human Body','/anatomy',''),
+ g('operating-room','Operating Room','/operating-room',''),
+ g('ekg','EKG Lab','/ekg',''),
  g('heavell','HEAVELL','/heavell','saves'),
  g('wicked-cricket','Wicked Cricket: The Twisted One','/wicked-cricket','saves soundcloud'),
  g('stl-nights','Show Me the Dark','/stl-nights','saves'),
@@ -81,7 +90,7 @@ const RECEIVES={
  cloud:'<strong>Cloud save:</strong> a random player code, your saved game progress (play credits, unlocks, best times) and game events such as runs won, with no name, email or location. We save this so your progress can come back on another device. Best times go on public leaderboards under your callsign.',
  member:'<strong>Blueback Gaming sign-in:</strong> if you are already signed in to Blueback Gaming on the same device, the game reads your username so it can greet you.',
 };
-RECEIVES.find='<strong>Address search:</strong> when you search for an address or corner, our server passes the words you typed to the U.S. Census Bureau\'s address finder to get a map position. We don\'t save your searches.';
+RECEIVES.find='<strong>Address search:</strong> when you search for an address or corner, our server passes the words you typed to the U.S. Census Bureau\'s address finder to get a map position. We don\'t save your searches. If you use the drive-to-work calculator, the address you pick is kept only on your device, and you can clear it there.';
 RECEIVES.tour='<strong>Live city and history tour:</strong> while the game is open, the display name you type (or a random guest name), how you\'re getting around, where you are in the game (never your real location), your seat, waves and chat are passed to other guests. Chat is filtered for blocked words, links, email addresses and phone numbers. You can turn off "Let other guests see me" while you drive, fly or walk. We don\'t save any of this.</li>\n<li><strong>Tour reservations:</strong> we save the departure, the seat and a random code that only your browser holds, with no name, and delete them after the tour. Your play credits stay in your browser.';
 RECEIVES.duel='<strong>Live races:</strong> the name you type, your car and the moments you press go, shift and nitrous. The person you race sees them. We don\'t save races.';
 RECEIVES.link='<strong>Race links:</strong> a link you choose to share holds only the car, your reaction time and your run time.';
@@ -91,7 +100,8 @@ const COMPANIES={
  voice:"<strong>Google</strong> connection servers help players' devices find each other when voice chat is on.",
  weather:'<strong>Open-Meteo</strong> supplies local weather for the place the game is set, not for where you are.',
  osm:"<strong>OpenStreetMap's Overpass services</strong> supply map data for the game's streets.",
- usgs:'<strong>The U.S. Geological Survey and Amazon Web Services</strong> supply aerial images and terrain for the game map.',
+ usgs:'<strong>The U.S. Geological Survey and Amazon Web Services</strong> supply aerial images and terrain for the game map. Close-up aerial photos come from the State of Missouri through our own server.',
+ google3d:'<strong>Google Maps Platform</strong> streams the photographed 3D city, only after you choose that view. Google receives your IP address and the part of the city you are looking at, under <a href="https://policies.google.com/privacy">Google\'s Privacy Policy</a>. <a href="https://maps.google.com/help/terms_maps/">Google Maps terms</a> apply to that view.',
  lichess:'<strong>Lichess</strong> supplies puzzles, opening and endgame data, and live broadcasts. It may receive the chess position on your board.',
  playfab:'<strong>Microsoft Azure PlayFab</strong> stores cloud saves, leaderboards and game events for us.',
  stage:"<strong>Kansas City's public meeting video service (Granicus)</strong> and other video hosts supply some of the programs on the casino's screens.",

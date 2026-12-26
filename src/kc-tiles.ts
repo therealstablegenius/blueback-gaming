@@ -127,8 +127,34 @@ function busy(ip: string, now = Date.now()) { // searches only: 30 a minute each
 }
 const json = (body: any, status = 200, cache = 'no-store') => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff'}});
 
+// Missouri's 2023-2024 six-inch aerial survey (MSDIS, for the Missouri Hazard Information Center): free to the public.
+const SURVEY = 'https://stateimagery.msdis.missouri.edu/arcgis/rest/services/Missouri_6inch_Statewide_2023_2024_Dynamic/ImageServer/exportImage';
+const MONTH = 2592000;
+/** GET /api/kc/photo/:col/:row?w=1000|2000. One square's picture, asked of the state once a month at most and kept here. The size has the
+ * square's own proportions (5 by 4), because the service widens the area it shows when they differ. */
+async function roofPhoto(request: Request, url: URL, f: Fetch, opt: {cache?: any, waitUntil?: (p: Promise<any>) => void}): Promise<Response> {
+  const m = /^\/api\/kc\/photo\/(\d{1,3})\/(\d{1,3})$/.exec(url.pathname), w = url.searchParams.get('w') === '2000' ? 2000 : 1000;
+  if (!m || +m[1] >= GRID.cols || +m[2] >= GRID.rows) return json({error: 'outside the Kansas City grid'}, 404);
+  if (request.method !== 'GET') return json({error: 'method'}, 405);
+  const key = `${url.origin}/api/kc/photo/${+m[1]}/${+m[2]}?w=${w}&v=1`, saved = await opt.cache?.match(key); if (saved) return saved;
+  let job = pending.get(key);
+  if (!job) {
+    job = (async () => {
+      const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 25000);
+      try {
+        const res = await f(SURVEY + '?' + new URLSearchParams({bbox: tileBox(+m[1], +m[2]).map((n) => n.toFixed(6)).join(','), bboxSR: '4326', imageSR: '4326', size: `${w},${w * 4 / 5}`, format: 'jpg', compressionQuality: '80', interpolation: 'RSP_BilinearInterpolation', f: 'image'}), {signal: ctl.signal, headers: {Accept: 'image/jpeg'}});
+        const bytes = new Uint8Array(await res.arrayBuffer()); if (!res.ok || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes.length < 2000 || bytes.length > 8e6) throw Error('no picture'); return bytes; // errors come back as text with status 200
+      } finally { clearTimeout(t); }
+    })().finally(() => pending.delete(key)); pending.set(key, job);
+  }
+  try {
+    const res = new Response(await job, {headers: {'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=' + MONTH, 'X-Content-Type-Options': 'nosniff'}});
+    if (opt.cache) { const put = opt.cache.put(key, res.clone()).catch(() => {}); opt.waitUntil ? opt.waitUntil(put) : await put; } return res;
+  } catch { return json({error: 'picture unavailable'}, 502); }
+}
+
 /** GET /api/kc/tile/:col/:row and POST /api/kc/find {q}. Returns null for any other path. */
-export async function kcMap(request: Request, opt: {fetch?: Fetch, cache?: any, waitUntil?: (p: Promise<any>) => void} = {}): Promise<Response | null> {
+export async function kcMap(request: Request, opt: {fetch?: Fetch, cache?: any, waitUntil?: (p: Promise<any>) => void, realKey?: string} = {}): Promise<Response | null> {
   const url = new URL(request.url), f: Fetch = opt.fetch || ((u, i) => fetch(u, i));
   if (!url.pathname.startsWith('/api/kc/')) return null;
   if (url.pathname === '/api/kc/find') {
@@ -138,6 +164,9 @@ export async function kcMap(request: Request, opt: {fetch?: Fetch, cache?: any, 
     let q = ''; try { q = JSON.parse(text).q; } catch { return json({error: 'bad request'}, 400); }
     try { return json({places: await findPlace(q, f)}); } catch { return json({error: 'search source unavailable'}, 502); }
   }
+  // The browser key for Google's photo tiles. Google's own design puts it in the page; it is locked to this site and capped per day in Google Cloud.
+  if (url.pathname === '/api/kc/real') return request.method === 'GET' ? json({key: /^AIza[\w-]{35}$/.test(opt.realKey || '') ? opt.realKey : null}) : json({error: 'method'}, 405);
+  if (url.pathname.startsWith('/api/kc/photo/')) return roofPhoto(request, url, f, opt);
   const m = /^\/api\/kc\/tile\/(\d{1,3})\/(\d{1,3})$/.exec(url.pathname);
   if (!m || +m[1] >= GRID.cols || +m[2] >= GRID.rows) return json({error: 'outside the Kansas City grid'}, 404);
   if (request.method !== 'GET') return json({error: 'method'}, 405);

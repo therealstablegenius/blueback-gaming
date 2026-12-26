@@ -12,3 +12,5 @@ select{display:block;width:100%;font:inherit;color:var(--ink);background:#16131c
 .artist-tools{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}.artist-tools>div{flex:1;min-width:180px}.artists li{display:flex;align-items:center;justify-content:space-between;gap:5px}.artists li span{min-width:0;overflow-wrap:anywhere}.favorite-star{min-width:44px;padding:5px;color:var(--gold);font-size:1.15rem}.favorite-star[aria-pressed=true]{background:#5e462a;border-color:var(--gold)}
 
 #submission-result{margin:0;color:var(--mint);overflow-wrap:anywhere}#submission-result:not(:empty){margin-top:.65rem}
+
+.bb-video{margin-top:16px;background:#0b0a10;border:2px solid #867882;border-radius:14px;padding:10px;box-shadow:inset 0 0 16px #000}.bb-video video{display:block;margin:0 auto;height:430px;width:auto;max-width:100%;background:#000;border-radius:8px}.bb-video-cap{margin:8px 2px 0;font-size:.72rem;letter-spacing:.14em;color:var(--gold);font-weight:800;text-align:center}@media(max-width:720px){.bb-video video{height:320px}}

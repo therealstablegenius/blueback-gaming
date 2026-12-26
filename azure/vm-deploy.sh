@@ -17,6 +17,14 @@ if [ ! -s app.env ]; then
     "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" "$(openssl rand -hex 32)" > app.env.new
   mv app.env.new app.env
 fi
+# Registrar sign-in for Blueback Institute, created once. Only its hash goes
+# to the app; the token itself stays in registrar-token.txt (root only).
+if [ ! -s institute.env ]; then
+  umask 077; tok=$(openssl rand -hex 32)
+  printf '%s\n' "$tok" > registrar-token.txt
+  printf 'REGISTRAR_TOKEN_SHA256=%s\nLOANS_ENABLED=false\n' "$(printf '%s' "$tok" | sha256sum | cut -d' ' -f1)" > institute.env.new
+  mv institute.env.new institute.env
+fi
 if [ ! -s radio.env ]; then
   umask 077; pw=$(openssl rand -hex 24)
   printf 'SOURCE_PASSWORD=%s\nADMIN_PASSWORD=%s\nBLUEBACK_ICECAST_URL=icecast://source:%s@icecast:8000/live.mp3\n' "$pw" "$(openssl rand -hex 24)" "$pw" > radio.env.new
@@ -41,7 +49,7 @@ name: blueback
 services:
   app:
     image: ${IMAGE}
-    env_file: [app.env]
+    env_file: [app.env, institute.env]
     environment:
       TENANT_HOSTS: '{"${PUBLIC_HOST}":"blueback"}'
       STORAGE_ACCOUNT: ${STORAGE}

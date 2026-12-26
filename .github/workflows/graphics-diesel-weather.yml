@@ -19,6 +19,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
       - uses: actions/setup-node@v4
         with:
           node-version: 24
@@ -29,13 +31,17 @@ jobs:
         working-directory: engine/axiom
       - name: Pin exact baseline
         run: |
-          git fetch --no-tags --depth=1 origin 74e4858a22fc4f252660e34ca0bd88d994a559bf
-          git show 74e4858a22fc4f252660e34ca0bd88d994a559bf:axiom0-casino/floor/diesel.js > /tmp/diesel-board-before.js
+          git fetch --no-tags --depth=1 origin ecb8bfef7f3c5a297b4aba57a58c1f541297a39a
+          git show ecb8bfef7f3c5a297b4aba57a58c1f541297a39a:axiom0-casino/floor/diesel.js > /tmp/diesel-board-before.js
           test "$(git hash-object /tmp/diesel-board-before.js)" = c7f1a2247f1a647aaf55e7b446acbb6a58b5989f
           echo "DIESEL_BASELINE_FILE=/tmp/diesel-board-before.js" >> "$GITHUB_ENV"
           lscpu
       - run: node --test deploy/test-diesel-board-weather.mjs
       - run: npm run build:casino
+      - run: npm test
+      - run: npm run test:portals
+      - run: npm run test:engine
+      - run: npm run test:genine
       - run: npm run test:release
       - run: npm run test:saas
       - run: node deploy/diesel-board-weather-pair.mjs

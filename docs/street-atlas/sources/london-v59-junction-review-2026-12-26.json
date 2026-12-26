@@ -1,0 +1,199 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "https://www.openstreetmap.org/copyright",
+  "junction_lon_lat": [
+    -0.1045713,
+    51.5022339
+  ],
+  "ways": [
+    {
+      "source_way_id": 406750219,
+      "url": "https://www.openstreetmap.org/way/406750219",
+      "name": "Blackfriars Road",
+      "tags": {
+        "osm_id": "406750219",
+        "osm_version": 21,
+        "osm_timestamp": "2026/10/07 08:30:46",
+        "name": "Blackfriars Road",
+        "highway": "primary",
+        "bridge": null,
+        "layer": null,
+        "tunnel": null,
+        "covered": null,
+        "oneway": null,
+        "access": null,
+        "motor_vehicle": null,
+        "vehicle": null,
+        "junction": null,
+        "foot": null,
+        "bicycle": null,
+        "service": null,
+        "width": null,
+        "surface": "asphalt",
+        "lanes": "2",
+        "area": null,
+        "indoor": null,
+        "ford": null,
+        "ref": "A201",
+        "alt_name": null,
+        "official_name": null,
+        "old_name": null,
+        "name_en": null,
+        "motorcar": null,
+        "access_conditional": null,
+        "motor_vehicle_conditional": null,
+        "vehicle_conditional": null,
+        "oneway_conditional": null,
+        "motorcar_conditional": null,
+        "z_order": 7,
+        "other_tags": "\"cycleway:left\"=>\"separate\",\"cycleway:right\"=>\"no\",\"lit\"=>\"yes\",\"maxspeed\"=>\"20 mph\",\"name:etymology:wikidata\"=>\"Q880843\",\"operator\"=>\"Transport for London\",\"operator:wikidata\"=>\"Q682520\",\"sidewalk:left\"=>\"no\",\"sidewalk:right\"=>\"separate\",\"wikidata\"=>\"Q15030879\""
+      },
+      "geometry": [
+        [
+          -0.1045822,
+          51.5019066
+        ],
+        [
+          -0.1045778,
+          51.5020406
+        ],
+        [
+          -0.1045713,
+          51.5022339
+        ],
+        [
+          -0.1045552,
+          51.5027477
+        ],
+        [
+          -0.1045495,
+          51.5029581
+        ],
+        [
+          -0.1045334,
+          51.5032285
+        ],
+        [
+          -0.1045174,
+          51.5035527
+        ],
+        [
+          -0.1045157,
+          51.5036027
+        ],
+        [
+          -0.1045125,
+          51.5036927
+        ]
+      ]
+    },
+    {
+      "source_way_id": 982369058,
+      "url": "https://www.openstreetmap.org/way/982369058",
+      "name": "Surrey Row",
+      "tags": {
+        "osm_id": "982369058",
+        "osm_version": 4,
+        "osm_timestamp": "2026/10/09 11:37:29",
+        "name": "Surrey Row",
+        "highway": "residential",
+        "bridge": null,
+        "layer": null,
+        "tunnel": null,
+        "covered": null,
+        "oneway": "yes",
+        "access": null,
+        "motor_vehicle": null,
+        "vehicle": null,
+        "junction": null,
+        "foot": null,
+        "bicycle": null,
+        "service": null,
+        "width": null,
+        "surface": "asphalt",
+        "lanes": null,
+        "area": null,
+        "indoor": null,
+        "ford": null,
+        "ref": null,
+        "alt_name": null,
+        "official_name": null,
+        "old_name": null,
+        "name_en": null,
+        "motorcar": null,
+        "access_conditional": null,
+        "motor_vehicle_conditional": null,
+        "vehicle_conditional": null,
+        "oneway_conditional": null,
+        "motorcar_conditional": null,
+        "z_order": 3,
+        "other_tags": "\"cycleway\"=>\"opposite\",\"lit\"=>\"yes\",\"maxspeed\"=>\"20 mph\",\"oneway:bicycle\"=>\"no\",\"sidewalk\"=>\"both\""
+      },
+      "geometry": [
+        [
+          -0.1044842,
+          51.5022385
+        ],
+        [
+          -0.1045713,
+          51.5022339
+        ]
+      ]
+    },
+    {
+      "source_way_id": 982369059,
+      "url": "https://www.openstreetmap.org/way/982369059",
+      "name": "Boundary Row",
+      "tags": {
+        "osm_id": "982369059",
+        "osm_version": 5,
+        "osm_timestamp": "2025/01/23 17:13:58",
+        "name": "Boundary Row",
+        "highway": "residential",
+        "bridge": null,
+        "layer": null,
+        "tunnel": null,
+        "covered": null,
+        "oneway": "yes",
+        "access": null,
+        "motor_vehicle": "destination",
+        "vehicle": null,
+        "junction": null,
+        "foot": null,
+        "bicycle": null,
+        "service": null,
+        "width": null,
+        "surface": "asphalt",
+        "lanes": null,
+        "area": null,
+        "indoor": null,
+        "ford": null,
+        "ref": null,
+        "alt_name": null,
+        "official_name": null,
+        "old_name": null,
+        "name_en": null,
+        "motorcar": null,
+        "access_conditional": null,
+        "motor_vehicle_conditional": null,
+        "vehicle_conditional": null,
+        "oneway_conditional": null,
+        "motorcar_conditional": null,
+        "z_order": 3,
+        "other_tags": "\"cycleway\"=>\"opposite\",\"lit\"=>\"yes\",\"mapillary\"=>\"172544802480360\",\"maxspeed\"=>\"20 mph\",\"oneway:bicycle\"=>\"no\",\"sidewalk:both\"=>\"separate\",\"survey:date\"=>\"2023-07-05\""
+      },
+      "geometry": [
+        [
+          -0.1046217,
+          51.5022321
+        ],
+        [
+          -0.1045713,
+          51.5022339
+        ]
+      ]
+    }
+  ],
+  "verification": "shared exact source vertex; no inferred projected line crossing; grade and legal turns not validated"
+}

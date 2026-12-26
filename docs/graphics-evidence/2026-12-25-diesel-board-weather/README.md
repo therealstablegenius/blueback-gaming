@@ -1,8 +1,8 @@
-# Start Yo Diesel — winter board readability, 2026-12-25 07:50 CST
+# Start Yo Diesel — winter board readability, 2026-12-25 / evidence refresh 2026-12-26 07:54 CST
 
 **Hold / draft, not a live change.** Exact base main 74e4858a22fc4f252660e34ca0bd88d994a559bf; source Diesel JS blob c7f1a2247f1a647aaf55e7b446acbb6a58b5989f; shared ground shader blob 6df6cc6c4df0d5eb0dab880fb0c66b084bc9a444. This check complements, not replaces, the historical [Diesel scorecard](../2026-12-22-diesel/README.md).
 
-## Current live observation
+## Historical live observation, Dec 25 (source-confirmed Dec 26)
 Public [Start Yo Diesel](https://bluebackgaming.com/start-yo-diesel) redirected to /casino-floor/diesel.html. Cloud browser 1363×936 CSS pixels, GPU/device/DPR not established; no physical hardware FPS claims. Setup showed 2–6 drivers, default one human and three AI, play-only/no cash value. Started, observed roll 4+5 and three broker choices (St. Paul, Milwaukee, Cleveland), chose St. Paul, entered actual chase scene; W held about 2.4s, HUD increased 0→1 mph and 650→845 rpm. No delivery/award/settlement or network manipulation. Clear/snow on ground/21°F HUD observed. Board artwork in world was severely washed out while side text remained readable; truck and lanes recognizable; terrain cone trees/box buildings stylized. Audio disabled/not listened. No physical device, latency or load/memory measurement.
 
 ## Fix and scope
@@ -14,13 +14,13 @@ The printed board (2700 × 2700 world units, dedicated texture/material) gets sn
 |---|---:|---|
 | Photorealism/material fidelity | 2 | Detailed truck, simplified terrain; P1 original PBR ground/depot assets and validated lighting. |
 | Geometry, scale & detail | 2 | 24 stops at 600m intervals, abstract board, not true geography. Preserve original design; do not label it georeferenced. |
-| Light/indirect/reflection/shadow/atmosphere | 1 | Snow obscures board; opt-out CPU-proven. No measured GI/reflections. |
+| Light/indirect/reflection/shadow/atmosphere | 1 | Snow obscures board; opt-out CPU and historical paired-render proven. No measured GI/reflections. |
 | Character/rig/motion | U | Truck movement visible, human character rig unreviewed. |
-| Camera and staging | 2 | Board and chase observed; V cab/dock source controls, paired interaction pending. |
+| Camera and staging | 2 | Board and chase observed; V cab/dock source controls, historical exact paired interaction passed. |
 | Game feel / input | 2 | Roll/selection/W response observed; real input latency, wheel control, docking and long-run handling unverified. |
-| UI / accessibility | 1 | Board art washed out; side panel readable. Pending snow/dry paired evidence, mobile/touch/reduced motion. |
+| UI / accessibility | 1 | Board art washed out; side panel readable. Historical paired dry/snow desktop & mobile emulation passed; candidate component provisional 2/4 (navigation diagram visible again); portrait crop and physical touch remain gaps. |
 | Performance/scalability | U | No current hardware FPS/frame time/load/memory; target 16.67 ms at 60 Hz only. |
-| Polish/regression | 2 | Live initial flow worked; 4 CPU tests passed, exact build/browser gate pending. |
+| Polish/regression | 2 | Live initial flow worked; Historical exact build, 4 CPU + 207 release + 5 SaaS tests passed; current-base rerun pending. |
 | Onboarding/navigation | 2 | Setup, broker, controls and cash-value disclosure visible. Full tutorial and keyboard-only journey U. |
 | Audio | U | No real listening; voice/music off in live check. |
 | Save/recovery/network | U | Local turns/AI verified in setup; recovery, online and checks of receipts/recording not audited. |
@@ -38,3 +38,16 @@ CPU actual shader scan (Node 24.24.0, locally installed Three): `DIESEL_BASELINE
 Draft workflow pins baseline and runs full build, release and SaaS suites, plus local-server-only paired screenshots on desktop 960×640 and mobile emulation 390×844, DPR1, low quality + reduced motion, dry and snow, version before/after. The generic existing graphics gate runs separately. Browser test uses forced clear daylight and ground override, seeded randomness, blocked external/API/media/WS, real setup, roll, freight option, V/touch camera, W or touch gas, short synthetic drive and release. No delivery cash or real settlement. Report logs actual canvas buffer dimensions/software renderer, synthetic render+full-buffer readback timing (not actual FPS), draw/triangle counts and sampled printed-board pixel delta, screenshots of canvas and HUD/cab. No before/after screenshot result until artifact review. A failed or unexecuted gate means hold. Remove or generalize the temporary exact-base workflow before merge, re-sync main, rerun tests, verify real desktop and mobile readability and live asset/route following existing authorized release process. No merge/deploy on this pass.
 
 Next priority: P0 paired evidence and physical desktop/mobile; P1 original depot/site detail, validated cab posture/gauges, touch/readability and full delivery flow; P2 tune texture/compression and LOD using measurements. Coordinate actual game rules, recording, receipt and shared radio with existing respective workers; do not change them here. Next fairness pass separate new independent title or previously untested series, not overlapping civic/GIS or voice work.
+
+
+## 2026-12-26 current-main revalidation
+Main `ecb8bfef7f3c5a297b4aba57a58c1f541297a39a`; public build manifest matches it (built 13:30:44 UTC), compiled Diesel HTTP 200, exact original JS blob `c7f1a2247f1a647aaf55e7b446acbb6a58b5989f`; common ground shader unchanged at `6df6cc6c4df0d5eb0dab880fb0c66b084bc9a444`. Candidate JS blob remains `9279a3e3e2ff5e5c052ebf942accc9b7085f9dc8`. No new runtime code changed this pass, only current main sync and stricter CI. Draft #174 historical head `3952d7f272c97c07c7e2649de4ec81f5a4e4d105` full build, 216 tests (4 focused + 207 release + 5 SaaS), general Graphics and 8 paired cases passed. [Exact historical CI artifact, 20 PNGs and JSON](https://github.com/therealstablegenius/blueback-gaming/actions/runs/51795370109/artifacts/17852731006). Downloaded report and four snowy canvas screenshots inspected visually this pass: letters and diagram fade almost entirely under baseline snow and restored on candidate, terrain and road still snowy. Portrait framing crops the board's edges even though legibility restored, so component UI rating provisionally **1→2**, not full mobile accessibility or title score.
+
+| Software profile (same low quality, DPR1, reduced motion, clear daylight, forced snow) | Canvas | Sample board pixels | Mean absolute RGB channel difference dry vs snow, before→after | Dry before/after sample difference | Snowed terrain/road | Draws / triangles unchanged |
+|---|---|---:|---:|---:|---|---:|
+| Desktop CSS 960×640 | 720×480 | 441 | 141.6455→0 | 0 | yes/yes | 952 / 106510 |
+| Portrait CSS 390×844 | 292×633 | 387 | 149.6693→0 | 0 | yes/yes | 185 / 68212 |
+
+Metric is mean absolute 8-bit RGB-channel difference (0–255), sampled ROI, not WCAG contrast or a hardware FPS result. Calculated directly from JSON board arrays. GitHub Ubuntu 24.04 runner, 4 vCPUs AMD EPYC 9V45; headless Chromium ANGLE Vulkan SwiftShader software rendering. Snow cover fixed at 0.85; same camera, seeded simulation, no live calls, audio off and no physical device. Before/after rolling, option selection, desktop V/mobile touch camera and short virtual W/touch driving matched. Full synthetic readback timings/boot samples in JSON, too few/traced samples for comparative speed/load claims. No peer matched metrics.
+
+Primary updated genre references: [Euro Truck Simulator 2](https://eurotrucksimulator2.com/) publisher site documents broad vehicle personalization, cargo and transport network; [Tabletopia controls](https://help.tabletopia.com/knowledge-base/game-controls/) documents broad camera and component manipulation. Qualitatively below documented driving-world/vehicle and online tabletop scope; no matched measurements or externally run licensed product. Consider original PBR cab control surfaces, suspension and depot environmental detail; saved views, discoverable camera/input help, touch drag/zoom and precise component affordances. No copying of reference assets. #177 historical cab/depot candidate overlaps Diesel JS, so coordinate integration and not independently merge. Fresh workflow pins exact current main source, checks exact PR head instead of merge ref and adds root, portal, engine, Genine suites to prior release/SaaS. All release holds continue. No live change, real wager, purchase or backend/rules change.

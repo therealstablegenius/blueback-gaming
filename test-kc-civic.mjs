@@ -37,13 +37,13 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,142);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,247);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
 });
-test('district tour contains thirty-six distinct map waypoints inside playable grid and district',()=>{
- assert.equal(THIRD_TOUR.length,36);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,36);
+test('district tour contains fifty-five distinct map waypoints inside playable grid and district',()=>{
+ assert.equal(THIRD_TOUR.length,55);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,55);
  for(const id of ['parade-park','blue-valley-park','bluford-library','black-archives']){const s=THIRD_TOUR.find(q=>q.id===id);assert.ok(s.tigerLineId&&s.benchmark==='Public_AR_Current'&&s.source);}
  for(const s of THIRD_TOUR){assert.ok(inThird(s.lat,s.lon),s.name);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r),s.name);}
 });
@@ -155,6 +155,7 @@ test('v11 public park and resource references match official links, Census and c
  }
  for(const r of d.heldWaypoints){
   if(r.name==='The Grove Park'){const resolved=THIRD_TOUR.find(q=>q.id==='grove-park');assert.match(r.reason,/No Census address match/);assert.ok(resolved&&!resolved.tigerLineId);assert.match(resolved.name,/approximate nearby map stop/);}
+  else if(r.name==='Fairview Park'){const resolved=THIRD_TOUR.find(q=>q.id==='fairview-park-reference');assert.match(r.reason,/35.82 m/);assert.equal(resolved?.boundaryObjectId,'384');assert.equal(resolved.tigerLineId,undefined);}
   else assert.ok(!THIRD_TOUR.some(q=>q.name.startsWith(r.name)));
  }
 });
@@ -175,6 +176,8 @@ test('v12 public park and resource references match official links, Census and c
   const stop=THIRD_TOUR.find(q=>q.name.startsWith(r.name));
   if(r.name==='Vineyard Park')assert.equal(stop?.id,'vineyard-park');
   else if(r.name==='Troost Park')assert.equal(stop?.id,'troost-park');
+  else if(r.name==='Cypress Park'){assert.match(r.reason,/no match/);assert.equal(stop?.boundaryObjectId,'481');assert.equal(stop.tigerLineId,undefined);}
+  else if(r.name==='West Rock Creek Park'||r.name==='Freeway Park'){assert.match(r.reason,/intersection/);assert.equal(stop?.boundaryObjectId,r.name==='West Rock Creek Park'?'272':'551');assert.equal(stop.tigerLineId,undefined);}
   else assert.equal(stop,undefined);
  }
 });
@@ -234,7 +237,13 @@ test('v15 three publisher-rendered public references are unique, static and reta
   assert.equal(q.name,r.name);assert.equal(q.group,r.group);assert.equal(q.description,r.description);
   assert.ok(r.coverage&&r.terms&&r.observation);assert.equal(r.datasetId,null);
  }
- for(const r of d.held)assert.ok(!RESOURCES.some(q=>q.url===r.url));
+ // v35 independently verified the previously held LPHA directory with a 200 response and dated policy evidence.
+ const rechecked=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v35.json')).references.find(r=>r.url==='https://health.mo.gov/local/find-your-local-public-health-agency');
+ assert.equal(rechecked.response,200);assert.equal(rechecked.termsResponse,200);
+ for(const r of d.held){
+  if(r.url===rechecked.url){assert.equal(RESOURCES.filter(q=>q.url===r.url).length,1);}
+  else assert.ok(!RESOURCES.some(q=>q.url===r.url));
+ }
 });
 
 test('v16 directory additions and Van Brunt Park map stop match retained public evidence',async()=>{
@@ -391,4 +400,248 @@ test('KC Water service pages are distinct civic references with dated provenance
   assert.equal(record.datasetId,null);
   assert.equal(RESOURCES.filter(resource=>resource.url===record.url&&resource.name===record.name).length,1);
  }
+});
+
+test('v25 regional resources and Seven Oaks tennis address-reference stop match dated source and road evidence',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v25.json'));
+ assert.equal(d.references.length,3);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.integration,'static-link');assert.equal(r.importedRecords,0);assert.equal(r.datasetId,null);
+  assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url).length,1);
+ }
+ const [w]=d.waypoints,s=THIRD_TOUR.find(q=>q.id===w.id);
+ const m=JSON.parse(readFileSync('docs/civic-map/sources/seven-oaks-tennis-census-2026-12-25.json')).result.addressMatches;
+ assert.equal(m.length,1);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);assert.deepEqual([s.lat,s.lon],[m[0].coordinates.y,m[0].coordinates.x]);
+ assert.ok(inThird(s.lat,s.lon));assert.match(s.name,/approximate Jackson Avenue map stop/);
+ assert.ok(!THIRD_TOUR.some(q=>q.name.startsWith('Seven Oaks Park')));
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile,nearestOnStreets}=await floor('kc-grid');
+ const geo=makeGeodesic(),p=geo.toMeters(s.lat,s.lon),tile=JSON.parse(readFileSync('docs/civic-map/sources/seven-oaks-tennis-road-reference-2026-12-25.json'));
+ assert.deepEqual(tileAt(s.lat,s.lon),{c:tile.c,r:tile.r});assert.deepEqual(tile.a,[]);assert.deepEqual(tile.b,[]);
+ const near=nearestOnStreets(decodeTile(tile,geo.toMeters).streets,p.x,p.z);
+ assert.equal(near.street.name,w.nearestGameStreet);assert.ok(Math.abs(near.d-w.offsetMeters)<.01&&near.d<10);
+ assert.ok(w.historicalFootprint.offsetMeters>100);
+ assert.equal(d.nationalCoverage.newRuntimeMaps,0);
+});
+
+test('v26 regional links and Blues Park shared address-reference stop match dated source and road evidence',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v26.json'));
+ assert.equal(d.references.length,3);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.integration,'static-link');assert.equal(r.importedRecords,0);assert.equal(r.datasetId,null);
+  assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url).length,1);
+ }
+ const [w]=d.waypoints,s=THIRD_TOUR.find(q=>q.id===w.id);
+ const m=JSON.parse(readFileSync('docs/civic-map/sources/blues-park-census-2026-12-25.json')).result.addressMatches;
+ assert.equal(m.length,1);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);assert.deepEqual([s.lat,s.lon],[m[0].coordinates.y,m[0].coordinates.x]);
+ assert.ok(inThird(s.lat,s.lon));assert.match(s.name,/approximate E 20th Street map stop/);
+ assert.equal(THIRD_TOUR.filter(q=>q.name.startsWith('Blues Park')).length,1);
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile,nearestOnStreets}=await floor('kc-grid');
+ const geo=makeGeodesic(),p=geo.toMeters(s.lat,s.lon),tile=JSON.parse(readFileSync('docs/civic-map/sources/blues-park-road-reference-2026-12-25.json'));
+ assert.deepEqual(tileAt(s.lat,s.lon),{c:tile.c,r:tile.r});assert.deepEqual(tile.a,[]);assert.deepEqual(tile.b,[]);assert.deepEqual(tile.n,[]);
+ const near=nearestOnStreets(decodeTile(tile,geo.toMeters).streets,p.x,p.z);
+ assert.equal(near.street.name,w.nearestGameStreet);assert.ok(Math.abs(near.d-w.offsetMeters)<.01&&near.d<10);
+ assert.equal(d.nationalCoverage.newRuntimeMaps,0);
+});
+
+test('v27 seven public links and three District 3 map stops match source and geometry evidence',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v27.json'));
+ assert.equal(d.references.length,7);assert.equal(d.waypoints.length,3);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.integration,'static-link');assert.equal(r.importedRecords,0);assert.equal(r.datasetId,null);
+  assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url).length,1);
+  if(r.group==='Federal'){assert.equal(new Set(r.statesAndDC).size,51);assert.ok(r.statesAndDC.includes('DC'));}
+ }
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile,nearestOnStreets}=await floor('kc-grid'),geo=makeGeodesic();
+ for(const w of d.waypoints){
+  const s=THIRD_TOUR.find(q=>q.id===w.id), m=JSON.parse(readFileSync('docs/civic-map/sources/'+w.censusEvidence)).result.addressMatches;
+  assert.equal(m.length,1);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);
+  assert.deepEqual([s.lat,s.lon],[m[0].coordinates.y,m[0].coordinates.x]);assert.ok(inThird(s.lat,s.lon));assert.match(s.name,/approximate .* map stop/);
+  const tile=JSON.parse(readFileSync('docs/civic-map/sources/'+w.roadEvidence)),p=geo.toMeters(s.lat,s.lon);
+  assert.deepEqual(tileAt(s.lat,s.lon),{c:tile.c,r:tile.r});assert.deepEqual([tile.a,tile.b,tile.n],[[],[],[]]);
+  const near=nearestOnStreets(decodeTile(tile,geo.toMeters).streets,p.x,p.z);
+  assert.equal(near.street.name,w.nearestGameStreet);assert.ok(Math.abs(near.d-w.offsetMeters)<.01&&near.d<10);
+  assert.ok(Math.abs(w.independentRoad.offsetMeters-near.d)<.1);
+ }
+ assert.equal(d.nationalCoverage.newCrossStateDirectoryLinks,3);assert.equal(d.nationalCoverage.newRuntimeMaps,0);
+});
+
+test('v28 nine verified civic references, four nationwide directories and Eastwood public map stop retain dated evidence',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v28.json'));
+ assert.equal(d.references.length,9);assert.equal(d.waypoints.length,1);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.integration,'static-link');assert.equal(r.importedRecords,0);
+  assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url).length,1);
+  if(r.group==='Federal'){assert.equal(new Set(r.statesAndDC).size,51);assert.ok(r.statesAndDC.includes('DC'));}
+ }
+ const [w]=d.waypoints,s=THIRD_TOUR.find(q=>q.id===w.id),m=JSON.parse(readFileSync('docs/civic-map/sources/'+w.censusEvidence)).result.addressMatches;
+ assert.equal(m.length,1);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);assert.deepEqual([s.lat,s.lon],[m[0].coordinates.y,m[0].coordinates.x]);assert.ok(inThird(s.lat,s.lon));assert.match(s.name,/approximate .* map stop/);
+ const park=JSON.parse(readFileSync('docs/civic-map/sources/'+w.parkEvidence));assert.equal(park.objectid,'516');assert.equal(park.council,'5');assert.equal(w.currentDistrict.fullGeometryContainsPoint,true);assert.equal(w.currentDistrict.datasetId,'5qar-bf4m');
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile,nearestOnStreets}=await floor('kc-grid'),geo=makeGeodesic(),tile=JSON.parse(readFileSync('docs/civic-map/sources/'+w.roadEvidence)),p=geo.toMeters(s.lat,s.lon);
+ assert.deepEqual(tileAt(s.lat,s.lon),{c:tile.c,r:tile.r});assert.deepEqual([tile.a,tile.b,tile.n],[[],[],[]]);const near=nearestOnStreets(decodeTile(tile,geo.toMeters).streets,p.x,p.z);
+ assert.equal(near.street.name,w.nearestGameStreet);assert.ok(Math.abs(near.d-w.offsetMeters)<.01&&near.d<10);
+ assert.ok(Math.abs(w.independentRoad.offsetMeters-near.d)<.1);assert.ok(w.parkGeometry.offsetMeters<10);
+ assert.equal(d.nationalCoverage.newCrossStateDirectoryLinks,4);assert.equal(d.nationalCoverage.newRuntimeMaps,0);
+});
+
+test('v29 ten verified civic resources and Santa Fe Trail Park map stop preserve source evidence',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v29.json'));
+ assert.equal(d.references.length,10);assert.equal(d.waypoints.length,1);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url).length,1);}
+ for(const key of ['state-gov','state-attorney'])assert.equal(new Set(d.references.find(x=>x.key===key).statesAndDC).size,51);
+ const local=d.references.find(x=>x.key==='local-gov');assert.equal(new Set(local.statesAndDC).size,50);assert.deepEqual(local.missingJurisdictions,['NM']);
+ const [w]=d.waypoints,stop=THIRD_TOUR.find(x=>x.id===w.id);
+ assert.deepEqual([stop.lat,stop.lon,stop.source,stop.tileURL],[w.lat,w.lon,w.source,w.tileURL]);assert.ok(inThird(stop.lat,stop.lon));assert.match(stop.name,/approximate nearby map stop/);
+ const p=JSON.parse(readFileSync('docs/civic-map/sources/'+w.parkEvidence));assert.equal(p.objectid,'181');assert.equal(p.parkname,'Santa Fe Trail Park');assert.ok(w.parkGeometry.offsetMeters<12);
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile}=await floor('kc-grid'),geo=makeGeodesic(),pt=geo.toMeters(stop.lat,stop.lon);
+ const tile=JSON.parse(readFileSync('docs/civic-map/sources/'+w.roadEvidence));assert.deepEqual([tile.a,tile.b,tile.n],[[],[],[]]);assert.deepEqual(tileAt(stop.lat,stop.lon),{c:tile.c,r:tile.r});
+ const lines=decodeTile(tile,geo.toMeters).streets;assert.deepEqual(lines.map(s=>s.name).sort(),w.sourceRoads.slice().sort());
+ for(const line of lines)assert.ok(line.pts.some(p=>Math.hypot(p.x-pt.x,p.z-pt.z)<.01),line.name);
+ assert.deepEqual(w.independentRoadSource.intersection,[stop.lon,stop.lat]);assert.equal(d.nationalCoverage.newRuntimeMaps,0);
+});
+
+test('v30 nine new civic links and Bales Lake reference use verified evidence',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v30.json'));
+ assert.equal(d.references.length,9);assert.equal(d.waypoints.length,1);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url).length,1);}
+ assert.equal(new Set(d.references.find(r=>r.key==='labor').statesAndDC).size,51);
+ const [w]=d.waypoints,stop=THIRD_TOUR.find(x=>x.id===w.id);
+ assert.deepEqual([stop.lat,stop.lon,stop.source,stop.tileURL],[w.lat,w.lon,w.source,w.tileURL]);assert.ok(inThird(stop.lat,stop.lon));assert.match(stop.name,/approximate nearby map stop/);
+ const p=JSON.parse(readFileSync('docs/civic-map/sources/'+w.parkEvidence));assert.equal(p.objectid,'54');assert.equal(p.parkname,'Blue Valley Park');assert.ok(w.parkGeometry.offsetMeters<8);
+ const district=JSON.parse(readFileSync('docs/civic-map/sources/'+w.districtEvidence));assert.equal(district.dist_id,'3');
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile}=await floor('kc-grid'),geo=makeGeodesic(),pt=geo.toMeters(stop.lat,stop.lon);
+ const tile=JSON.parse(readFileSync('docs/civic-map/sources/'+w.roadEvidence));assert.deepEqual([tile.a,tile.b,tile.n],[[],[],[]]);assert.deepEqual(tileAt(stop.lat,stop.lon),{c:tile.c,r:tile.r});
+ const lines=decodeTile(tile,geo.toMeters).streets;assert.deepEqual(lines.map(s=>s.name).sort(),w.sourceRoads.slice().sort());
+ for(const line of lines)assert.ok(line.pts.some(p=>Math.hypot(p.x-pt.x,p.z-pt.z)<.01),line.name);
+ for(const vertices of Object.values(w.independentRoadSource.roadVertices))assert.ok(vertices.some(p=>p[0]===stop.lon&&p[1]===stop.lat));
+ assert.deepEqual(w.independentRoadSource.intersection,[stop.lon,stop.lat]);assert.equal(d.nationalCoverage.newRuntimeMaps,0);
+});
+
+ test('v31 public library sources remain static links with source evidence and no routing claims',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v31.json'));
+ assert.equal(d.references.length,15);assert.equal(d.candidateTotals.staticLinks,198);assert.equal(d.candidateTotals.tourStops,44);
+ for(const r of d.references){assert.ok(RESOURCES.some(q=>q.url===r.url&&q.name===r.name));assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link-candidate-only');if(r.sourceId)assert.equal(r.sourcePoint.type,'Point');}
+ assert.equal(d.referencePack.runtimeIntegrated,0);assert.equal(d.blufordMapStopReview.insideOfficialDistrict3,true);assert.ok(d.blufordMapStopReview.approxOffsetM>50&&d.blufordMapStopReview.approxOffsetM<65);
+ const b=THIRD_TOUR.find(q=>q.id==='bluford-library');assert.deepEqual([b.lon,b.lat],d.blufordMapStopReview.existingMapStop);
+ });
+
+test('civic v33 source-reviewed public links are integrated with no imported records or service claims',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v33.json'));
+ assert.equal(d.references.length,4);assert.equal(d.candidateTotals.staticLinks,202);assert.equal(d.candidateTotals.tourStops,44);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);
+  assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');
+  assert.ok(RESOURCES.some(q=>q.name===r.name&&q.url===r.url&&q.description===r.description));
+ }
+});
+
+test('civic v34 retains three reviewed static nationwide links with no data imports',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v34.json'));
+ assert.equal(d.references.length,3);assert.equal(d.candidateTotals.staticLinks,205);assert.equal(d.candidateTotals.tourStops,44);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);
+  assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');
+  assert.ok(RESOURCES.some(q=>q.name===r.name&&q.url===r.url&&q.description===r.description));
+ }
+});
+
+test('civic v35 retains five verified official static links and does not import records',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v35.json'));
+ assert.equal(d.references.length,5);assert.equal(d.candidateTotals.staticLinks,210);assert.equal(d.candidateTotals.tourStops,44);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);
+  assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');
+  assert.ok(RESOURCES.some(q=>q.name===r.name&&q.url===r.url&&q.description===r.description));
+ }
+});
+
+
+test('civic v36 five official link-only resources are accessible without inferred data or new waypoints',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v36.json'));
+ assert.equal(d.references.length,5);assert.equal(d.candidateTotals.staticLinks,215);assert.equal(d.candidateTotals.tourStops,44);
+ assert.equal(d.nationalCoverage.newRuntimeMaps,0);assert.equal(d.nationalCoverage.importedRecords,0);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);
+  assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.ok(r.datasetId&&r.sourceDate&&r.coverage&&r.crs);
+  assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);
+ }
+});
+
+ test('civic v37 includes 3 official link-only sources and keeps the national thematic boundaries offline',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v37.json'));
+ assert.equal(d.references.length,3);assert.equal(d.candidateTotals.staticLinks,218);assert.equal(d.candidateTotals.tourStops,44);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.ok(r.datasetId&&r.sourceDate&&r.coverage&&r.crs);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
+ const p=JSON.parse(readFileSync('docs/civic-map/sources/civic-places-v1-manifest.json'));
+ assert.equal(p.observed,32629);assert.equal(p.geometryReady,p.observed);assert.equal(p.regions.length,56);assert.equal(p.kcSourcePlaceGEOID,'2938000');assert.equal(p.runtimeMapped,0);assert.equal(p.gameplayVerified,0);assert.equal(p.newCivicResources,0);assert.equal(p.newPlayableStreetIdentities,0);assert.equal(p.regions.reduce((n,r)=>n+r.geometryReady,0),p.observed);
+ });
+
+test('civic v38 retains verified public education, regional resilience and Census resource links without new stops',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v38.json'));
+ assert.equal(d.references.length,4);assert.equal(d.candidateTotals.staticLinks,222);assert.equal(d.candidateTotals.tourStops,44);
+ assert.equal(d.nationalCoverage.newRuntimeMaps,0);assert.equal(d.nationalCoverage.importedRecords,0);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.ok(r.datasetId&&r.sourceDate&&r.coverage&&r.crs);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
+});
+
+test('2026 national Gazetteer cache is source reference only and keeps the wrong-vintage lower chamber file held',()=>{
+ const p=JSON.parse(readFileSync('docs/civic-map/sources/civic-gazetteer-v1-manifest.json'));
+ assert.equal(p.archives,16);assert.equal(p.referenceRecords,212110);assert.equal(p.uniqueFullyQualifiedGeographicIDs,p.referenceRecords);
+ assert.equal(p.schoolDistrictRecords,13351);assert.equal(p.unifiedSchoolDistrictPostalJurisdictions,52);
+ assert.equal(p.kcPlaceReference.GEOID,'2938000');
+ assert.equal(p.files.reduce((n,f)=>n+f.rows,0),p.referenceRecords);
+ for(const f of p.files){assert.equal(f.rows,f.uniqueGEOIDFQ);assert.equal(f.referenceOnly,true);assert.match(f.sha256,/^[a-f0-9]{64}$/);assert.match(f.sourceURL,/2026_Gazetteer/);}
+ assert.match(p.sourceDiscrepancy.actualLinkedFile,/2025_Gazetteer/);assert.match(p.sourceDiscrepancy.status,/held/);
+ assert.equal(p.runtimeMapped,0);assert.equal(p.gameplayVerified,0);assert.equal(p.newCivicResources,0);assert.equal(p.newPlayableStreetIdentities,0);
+});
+
+test('civic v40 preserves existing tour and adds four confirmed official directory links only',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v40.json'));
+ assert.equal(d.references.length,4);assert.equal(d.candidateTotals.staticLinks,226);assert.equal(d.candidateTotals.tourStops,44);
+ assert.equal(d.nationalCoverage.newRuntimeMaps,0);assert.equal(d.nationalCoverage.importedRecords,0);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.ok(r.datasetId&&r.sourceDate&&r.coverage&&r.crs);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
+});
+test('national legislative boundaries are 2025 generalized reference only; no runtime or playable count credit',()=>{
+ const p=JSON.parse(readFileSync('docs/civic-map/sources/civic-legislative-boundaries-v1-manifest.json'));
+ const v=JSON.parse(readFileSync('docs/civic-map/sources/civic-legislative-boundaries-v1-validation.json'));
+ assert.equal(p.source_vintage,'2025');assert.equal(p.observed,7277);assert.equal(p.geometry_ready,7277);assert.equal(p.regions.length,56);assert.equal(p.quarantine.length,0);
+ assert.equal(p.regions.reduce((n,r)=>n+r.geometry_ready,0),p.geometry_ready);assert.equal(p.regions.find(r=>r.stateFIPS==='29').geometry_ready,205);
+ assert.equal(p.runtime_mapped,0);assert.equal(p.gameplay_verified,0);assert.equal(p.new_civic_resources,0);assert.equal(p.new_playable_streets,0);
+ assert.equal(v.passed,true);assert.equal(v.unique_geometry_ids,p.geometry_ready);assert.deepEqual(v.by_type,{'congress-119':441,'state-upper':1961,'state-lower':4875});
+});
+
+test('civic v41 integrates exactly two additional verified publisher links and no new stops',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v41.json'));
+ assert.equal(d.references.length,2);assert.equal(d.candidateTotals.staticLinks,228);assert.equal(d.candidateTotals.tourStops,44);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
+ const v=JSON.parse(readFileSync('docs/civic-map/sources/civic-statistical-areas-v1-validation.json'));
+ assert.equal(v.passed,true);assert.deepEqual(v.counts,{cbsa:935,csa:184,metdiv:37});assert.equal(v.unique_layer_feature_ids,1156);assert.equal(v.states_50_and_dc,true);assert.equal(v.runtime_integrated,0);assert.equal(v.gameplay_verified,0);
+});
+
+test('civic v42 and v43 links match retained source checks; two polygon-derived map stops stay inside district and grid',()=>{
+ const prior=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v42.json')),d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v43.json'));
+ assert.equal(prior.references.length,3);assert.equal(d.references.length,4);
+ for(const r of [...prior.references,...d.references]){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.importedRecords,0);assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.name&&q.description===r.description).length,1);}
+ assert.equal(d.candidateTotals.staticLinks,235);assert.equal(d.candidateTotals.tourStops,46);
+ for(const p of d.newStops){const s=THIRD_TOUR.find(x=>x.id===p.id);assert.equal(s.lat,p.lat);assert.equal(s.lon,p.lon);assert.equal(s.boundaryObjectId,p.boundaryObjectId);assert.match(s.name,/approximate park map stop/);assert.ok(inThird(s.lat,s.lon)&&p.pointInsideFullDistrict&&p.pointWithinHistoricalPark);assert.equal(p.pointIntersectedMappedBuildingCount,0);assert.ok(p.tileRoadFeatures>0);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r));assert.equal(s.tileURL,`https://bluebackgaming.com/api/kc/tile/${c}/${r}`);}
+ assert.equal(d.nationalCoverage.newRuntimeMaps,0);assert.equal(d.nationalCoverage.importedRecords,0);
+ const m=JSON.parse(readFileSync('docs/civic-map/sources/civic-urban-areas-v1-manifest.json')),v=JSON.parse(readFileSync('docs/civic-map/sources/civic-urban-areas-v1-validation.json'));assert.equal(m.feature_count,2644);assert.equal(v.unique_geometry_ids,2644);assert.equal(v.passed,true);assert.equal(v.states_50_and_dc,true);assert.equal(v.missouri,81);assert.equal(v.kansas_city,'43912');assert.equal(v.runtime_integrated,0);assert.equal(v.gameplay_verified,0);
+});
+
+test('civic v44 adds five verified source links and three approximate park map stops; closed and unverified sites remain held',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v44.json'));
+ assert.equal(d.references.length,5);assert.equal(d.newStops.length,3);assert.equal(d.candidateTotals.staticLinks,240);assert.equal(d.candidateTotals.tourStops,49);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.equal(r.integration,'static-link');assert.equal(r.importedRecords,0);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(RESOURCES.filter(x=>x.url===r.url&&x.name===r.name&&x.description===r.description).length,1);}
+ for(const p of d.newStops){const s=THIRD_TOUR.find(x=>x.id===p.id);assert.equal(s.lat,p.lat);assert.equal(s.lon,p.lon);assert.equal(s.boundaryObjectId,p.boundaryObjectId);assert.match(s.name,/approximate park map stop/);assert.ok(inThird(s.lat,s.lon)&&p.pointInsideFullDistrict&&p.pointWithinHistoricalPark);assert.equal(p.pointIntersectedMappedBuildingCount,0);assert.ok(p.tileRoadFeatures>0);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r));assert.equal(s.tileURL,`https://bluebackgaming.com/api/kc/tile/${c}/${r}`);}
+ assert.ok(!THIRD_TOUR.some(s=>/Belvidere|Corrington/i.test(s.name)));assert.equal(d.nationalCoverage.importedRecords,0);assert.equal(d.nationalCoverage.newRuntimeMaps,0);
+ const m=JSON.parse(readFileSync('docs/civic-map/sources/civic-tract-reference-v1-manifest.json')),v=JSON.parse(readFileSync('docs/civic-map/sources/civic-tract-reference-v1-validation.json'));
+ assert.equal(m.features,85184);assert.equal(v.validated_features,85184);assert.equal(v.passed,true);assert.equal(v.jurisdictions,56);assert.equal(v.district3_overlaps,61);assert.equal(v.held,0);assert.equal(v.runtime_integrated,0);assert.equal(v.gameplay_verified,0);
+});
+
+test('civic v45 retains source-backed park points and verified new direct links without activating national geometry',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v45.json'));
+ assert.equal(d.references.length,7);assert.equal(d.newStops.length,6);
+ assert.equal(d.candidateTotals.staticLinks,RESOURCES.length);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.integration,'static-link');assert.equal(r.importedRecords,0);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
+ for(const p of d.newStops){const s=THIRD_TOUR.find(x=>x.id===p.id);assert.equal(s.lat,p.lat);assert.equal(s.lon,p.lon);assert.equal(s.boundaryObjectId,p.boundaryObjectId);assert.equal(s.source,p.source);assert.match(s.name,/approximate park map stop/);assert.equal(p.publisherEvidence.status,200);assert.equal(p.publisherCouncilDistrict,3);assert.ok(p.pointInsideFullDistrict&&p.pointWithinHistoricalPark&&inThird(s.lat,s.lon));assert.ok(p.districtAreaOverlapFraction>0.999999);assert.ok(p.tileRoadFeatures>0);assert.equal(p.pointIntersectedMappedBuildingCount,0);assert.deepEqual(p.tileMissing,[]);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r));assert.equal(s.tileURL,`https://bluebackgaming.com/api/kc/tile/${c}/${r}`);}
+ for(const r of d.held)assert.ok(!RESOURCES.some(q=>q.url===r.url));
+ const m=JSON.parse(readFileSync('docs/civic-map/sources/civic-admin-reference-v1-manifest.json')),v=JSON.parse(readFileSync('docs/civic-map/sources/civic-admin-reference-v1-validation.json'));
+ assert.equal(m.total_geometry_ready,3304);assert.equal(v.status,'pass');assert.equal(v.unique_reference_ids,3304);assert.equal(v.layers.county.geometry_ready,3235);assert.equal(v.layers.state.geometry_ready,56);assert.equal(v.layers.division.geometry_ready,9);assert.equal(v.layers.region.geometry_ready,4);assert.equal(v.runtime_integrated,0);assert.equal(v.gameplay_verified,0);assert.equal(d.nationalCoverage.integratedResources,0);
 });

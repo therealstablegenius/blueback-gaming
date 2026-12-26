@@ -1,0 +1,102 @@
+{
+  "reviewDate": "2026-12-25 CST",
+  "references": [
+    {
+      "name": "Blues Park",
+      "group": "City / regional",
+      "description": "Public park information and published E 20th Street address; confirm access with publisher",
+      "url": "https://kcparks.org/places/blues-park/",
+      "publisher": "Kansas City Parks and Recreation",
+      "coverage": "Kansas City, Missouri, Council District 3",
+      "termsURL": "https://kcparks.org/legal-disclaimer/",
+      "termsResponse": 200,
+      "termsSHA256": "00867106a5d3161f56957ceb8c68a332dcd573e234bdd3afd559f46577baa067",
+      "response": 200,
+      "sha256AtReview": "9b5338a0456cd0c4cca459f8d8c3118282b3150e01ad993416b35552794daa03",
+      "datasetId": null,
+      "sourceDate": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "name": "Blues Park playground",
+      "group": "City / regional",
+      "description": "Public playground information at the same published park address; confirm access",
+      "url": "https://kcparks.org/places/blues-park-playground/",
+      "publisher": "Kansas City Parks and Recreation",
+      "coverage": "Kansas City, Missouri, Council District 3",
+      "termsURL": "https://kcparks.org/legal-disclaimer/",
+      "termsResponse": 200,
+      "termsSHA256": "00867106a5d3161f56957ceb8c68a332dcd573e234bdd3afd559f46577baa067",
+      "response": 200,
+      "sha256AtReview": "7f48b0f17f679945654553134ce08b02e083430ee74ceaf53dda26911aeabc4c",
+      "datasetId": null,
+      "sourceDate": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "name": "MARC regional housing partnership",
+      "group": "City / regional",
+      "description": "Regional housing policy, planning and partnership information; not an availability directory",
+      "url": "https://marc.org/economy-housing/housing",
+      "publisher": "Mid-America Regional Council",
+      "coverage": "Greater Kansas City region; individual programs may use different extents",
+      "termsURL": "https://marc.org/privacy-policy-and-terms-use",
+      "termsResponse": 200,
+      "termsSHA256": "bbeb9fbbfb0c829b8807058ec1ee95542e0b617eb7e8ac526a966147ee81bd2b",
+      "response": 200,
+      "sha256AtReview": "24869431e20b09f9c39be70ff96e85fa7ba05ccefaf6e8bda018e851be91b2b3",
+      "datasetId": null,
+      "sourceDate": null,
+      "reviewDate": "2026-12-25",
+      "integration": "static-link",
+      "importedRecords": 0
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "blues-park-reference",
+      "name": "Blues Park · approximate E 20th Street map stop",
+      "lat": 39.088188443627,
+      "lon": -94.554174685089,
+      "source": "https://kcparks.org/places/blues-park/",
+      "tigerLineId": "91449686",
+      "benchmark": "Public_AR_Current",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/45/67",
+      "coverage": "Kansas City 3D current District 3 polygon and playable grid",
+      "officialAddress": "2400 E 20th St, Kansas City, MO 64127",
+      "officialPlaygroundPage": "https://kcparks.org/places/blues-park-playground/",
+      "termsURL": "https://kcparks.org/legal-disclaimer/",
+      "benchmarkId": 4,
+      "sourceDate": "2026-12-25 (current address-range benchmark retrieved)",
+      "crs": "EPSG:4326",
+      "nearestGameStreet": "E 20th St",
+      "offsetMeters": 6.376538579287087,
+      "independentRoad": {
+        "sourceId": "tl_2026_29095_roads",
+        "sourceURL": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+        "sourceRelease": "2026-10-14",
+        "sourceSHA256": "2d57afe1f0bd9932a86b234ac35a87449812c6dd5aaacc7b589a627fdbfa6a02",
+        "sourceCRS": "EPSG:4269",
+        "comparisonCRS": "EPSG:26915",
+        "linearId": "1106087323980",
+        "coincidentAliasLinearId": "110381488559",
+        "offsetMeters": 6.360516883503055,
+        "termsURL": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "termsResponse": 200,
+        "citationURL": "https://www.census.gov/about/policies/citation.html"
+      },
+      "limitations": "Approximate public address-range reference along E 20th Street, not playground geometry, surveyed entrance, road route or service availability. No current park footprint verification. Both official pages give the same address, so there is only one map stop. No private or player data."
+    }
+  ],
+  "nationalCoverage": {
+    "sharedLedger": "docs/street-atlas/us-regions/coverage-v3.json",
+    "regionsIndexed": 51,
+    "newStateGeometry": 0,
+    "newRuntimeMaps": 0,
+    "notes": "Regional publisher references only, no GIS layer or provider dataset imported. Street geometry remains owned by the street worker."
+  }
+}
