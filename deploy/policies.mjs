@@ -39,6 +39,7 @@ export const GAMES=[
  g('alone','ALONE','/alone','saves'),
  g('magic-girl-black','Magic Girl Black','/magic-girl-black','saves'),
  g('doobeflunkin','Mr. Doobeflunkin','/doobeflunkin','saves'),
+ g('institute','Blueback Institute','/institute',''),
  g('heavell','HEAVELL','/heavell','saves'),
  g('wicked-cricket','Wicked Cricket: The Twisted One','/wicked-cricket','saves soundcloud'),
  g('stl-nights','Show Me the Dark','/stl-nights','saves'),

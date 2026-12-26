@@ -1,0 +1,10 @@
+{
+  "name": "blueback-institute-registrar",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/registrar.test.mjs",
+    "dev": "wrangler dev",
+    "check": "wrangler deploy --dry-run"
+  }
+}
