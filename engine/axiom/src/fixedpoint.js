@@ -3,8 +3,8 @@
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
  *  Model/controller separation: pure model step + external controller inputs.
- *  v1.2: zero-GC Newton sqrtApprox + quadratic drag in vehicleTick for realistic aero forces;
- *        retains 7th-order sinApprox, residual velocity carry, tighter validation.
+ *  v1.3: zero-GC ISA troposphere density ratio + altitude-scaled quadratic drag for higher-fidelity aero;
+ *        retains Newton sqrtApprox, 7th-order sinApprox, residual velocity carry, tighter validation.
  */
 
 const ONE = 1n << 32n;
@@ -87,6 +87,26 @@ export function sqrtApprox(x) {
 }
 
 /**
+ * Approximate ISA troposphere density ratio (ρ/ρ0) for altitude (Q32.32 meters).
+ * Exponential approximation exp(-h / 8500) via 4th-order series; clamps for edge cases.
+ * Zero allocation, deterministic. Sea-level = 1.0; useful for density-scaled drag/lift.
+ */
+export function isaDensityRatio(altitude) {
+  const hSigned = asSigned(altitude);
+  if (hSigned <= 0n) return FIXED_ONE;
+  const H = toFixed(8500);
+  const x = div(sub(0n, altitude), H); // -h/H
+  const x2 = mul(x, x);
+  const x3 = mul(x2, x);
+  const x4 = mul(x2, x2);
+  let ratio = add(FIXED_ONE, x);
+  ratio = add(ratio, mul(x2, toFixed(0.5)));
+  ratio = add(ratio, mul(x3, toFixed(1 / 6)));
+  ratio = add(ratio, mul(x4, toFixed(1 / 24)));
+  return clamp(ratio, toFixed(0.15), FIXED_ONE);
+}
+
+/**
  * Fixed-point Euler integration step for 3D position/velocity.
  * pos and vel are length-3 arrays of BigInt (Q32.32).
  * accel is length-3 array of Q32.32 accelerations (m/s^2).
@@ -143,7 +163,7 @@ export function cosApprox(x) {
  * dt: Q32.32
  * Mutates state in place. No GC — accelerations computed inline, no temporary arrays.
  * Optional residualVel: length-3 BigInt array for fractional carry (long-run frame-rate independence).
- * v1.2: quadratic drag using sqrtApprox(speed) for higher-fidelity aerodynamic forces (still zero-GC).
+ * v1.3: density-scaled quadratic drag via ISA ratio for altitude-dependent aero fidelity (still zero-GC).
  */
 export function vehicleTick(state, inputs, dt, residualVel = null) {
   const { pos, vel, yaw, pitch } = state;
@@ -166,14 +186,15 @@ export function vehicleTick(state, inputs, dt, residualVel = null) {
   let az = mul(mul(thrust, cy), cp);
 
   // Quadratic drag approx for aero realism: -k * |v| * v  (k ~ 0.002 for light vehicles; scales with speed)
-  // speed^2 = vx^2 + vy^2 + vz^2 , then speed = sqrt, drag_i = -k * speed * vel_i
+  // speed^2 = vx^2 + vy^2 + vz^2 , then speed = sqrt, drag_i = -k * speed * vel_i * density
   const vx2 = mul(vel[0], vel[0]);
   const vy2 = mul(vel[1], vel[1]);
   const vz2 = mul(vel[2], vel[2]);
   const speed2 = add(add(vx2, vy2), vz2);
   const speed = sqrtApprox(speed2);
   const kDrag = toFixed(0.002); // tunable quadratic coefficient (zero-GC)
-  const dragScale = mul(kDrag, speed);
+  const dens = isaDensityRatio(pos[1]);
+  const dragScale = mul(mul(kDrag, speed), dens);
   ax = sub(ax, mul(dragScale, vel[0]));
   ay = sub(ay, mul(dragScale, vel[1]));
   az = sub(az, mul(dragScale, vel[2]));
@@ -219,7 +240,7 @@ export function telemetry3(pos, vel, buffer) {
  * Validation: check state for NaN/Inf equivalents, extreme values, NaN inputs.
  * Returns { ok: boolean, issues: string[] }. Use in tests or edge-case guards.
  * Stricter: also flags residual overflow candidates and non-finite dt equivalents.
- * v1.2: also checks speed for extreme aero cases.
+ * v1.3: also checks speed for extreme aero cases.
  */
 export function validateState(pos, vel, maxSpeed = 1000, residualVel = null) {
   const issues = [];
