@@ -27,6 +27,7 @@ import { cameraPanel, reply as camReply } from './bb-camera.js';
 import { npcVision } from './bb-npc-vision.js';
 import { ROUTINES } from './kc-home.js';
 import { soul, whereNow } from './kc-souls.js';
+import {connectLivingCity} from './kc-living-view.js';
 import { buildCraft, DuctedCraft } from './aero-vehicles.js';
 import { KernelTrack } from './kc-flight.js';
 import { AerospaceTelemetryHUD } from './aerospace-hud.js';
@@ -312,7 +313,8 @@ $('observed-air-btn').addEventListener('click',()=>{
 });
 $('observed-rail-btn').addEventListener('click',()=>{const on=!observedRail.enabled;observedRail.setEnabled(on);$('observed-rail-btn').setAttribute('aria-pressed',String(on));say(on?'Public streetcar locations · feed status on button.':'Observed rail off.');});
 $('transport-sound-btn').addEventListener('click',async()=>{const on=await transportAudio.toggle();$('transport-sound-btn').setAttribute('aria-pressed',String(on));});
-const callManager=connectPublicSafetyPanel($('public-safety'),$('public-safety-btn'),{onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
+const callManager=connectPublicSafetyPanel($('public-safety'),$('public-safety-btn'),{clock:()=>souls.world.minute,onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
+const livingCity=connectLivingCity($('living-city'),$('living-city-btn'),{clock:()=>souls.world.minute,storefronts:()=>shops.all(),onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
 $('kmkc-atc-btn').addEventListener('click',()=>{window.open('https://www.liveatc.net/search/?icao=KMKC','_blank','noopener,noreferrer');});
 function focusAirportTraffic(){
   if(cam.mode!=='orbit')setMode('orbit');
@@ -365,7 +367,7 @@ $('city-news-btn').addEventListener('click', async () => {
 $('city-news').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('living-city').open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) {clearInput();transportAudio.stopAll();} });
@@ -414,7 +416,7 @@ function enter(b) {
     const p = souls.people(c.x, c.z, 60).map((q) => ({ q, d: Math.hypot(q.home.x - c.x, q.home.z - c.z) })).filter((v) => v.d < 30).sort((a, v) => a.d - v.d)[0]?.q;
     const label = where ? where.street.replace(/^\d+\s*/, '') : 'this block', W = souls.world;
     if (!p) return openInside({ kind: 'home', name: 'A house on ' + label, sub: 'nobody from the 50,000 lives here' }, { onExit: () => say('Back outside.') });
-    const s = soul(p.id), info = () => { const h = W.home(p.id), now = whereNow(s, W.hour), here = now === 'home' || now === 'asleep'; return { here, doing: here ? (ROUTINES[h.routine]?.label || 'home').toLowerCase() : now, at: ROUTINES[h.routine]?.at || 'sofa' }; };
+    const s = soul(p.id), info = () => { const h = W.home(p.id), now = whereNow(s, W.hour, W.day), here = now === 'home' || now === 'asleep'; return { here, doing: here ? (ROUTINES[h.routine]?.label || 'home').toLowerCase() : now, at: ROUTINES[h.routine]?.at || 'sofa' }; };
     const b0 = { kind: 'home', name: `${s.name}\u2019s home`, sub: p.home.block, resident: { name: s.name, look: s.look, ...info() } };
     return openInside(b0, { use: (st) => {
       if (!ROUTINES[st.do]) return null; const r = st.do === 'budget' && souls.world.home(p.id) && Math.random() < 0.5 ? 'hobby' : st.do, out = W.suggest(p.id, r);
@@ -533,7 +535,7 @@ function frame(now) {
   airNPC.update(dt, cam.mode === 'orbit' || cam.mode === 'fly');
   airportTraffic.update(dt,cam.mode==='orbit'||cam.mode==='fly',camera);
   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
-  dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+  dash.update(dt, me); souls.update(dt, me); callManager.tick(dt); traffic.setSafetyAssignments(callManager.activeVehicles()); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
   if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
@@ -558,7 +560,7 @@ function aeroHud(off) {
   if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = 'auto'; V.after(telemetry.hud.canvas); } // right over the 3D view, under every panel, button and toast
   telemetry.hud.canvas.style.display = ''; telemetry.hud.render(track.snapshot(telemetry.snap));
 }
-window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();

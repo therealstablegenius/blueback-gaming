@@ -1,0 +1,33 @@
+name: KC municipal release verification
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/kc-*.js'
+      - 'axiom0-casino/floor/kc-*.html'
+      - 'axiom0-casino/floor/kc-*.css'
+      - 'axiom0-casino/floor/public-safety-manager.js'
+      - 'axiom0-casino/floor/courtroom.js'
+      - 'axiom0-casino/floor/underground-store.js'
+      - 'axiom0-casino/floor/prison-sim.js'
+      - 'test-kc-map.mjs'
+      - 'test-public-safety-manager.mjs'
+      - 'deploy/build-casino.mjs'
+      - '.github/workflows/kc-municipal-release.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run build:casino
+      - run: npm run test:genine
+      - run: npm run test:release
+      - run: npm run test:saas

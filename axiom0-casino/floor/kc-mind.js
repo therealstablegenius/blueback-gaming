@@ -1,3 +1,5 @@
+import {isMunicipalHeld} from './kc-municipal-justice.js';
+import {onDuty} from './kc-living-core.js';
 /**
  * Citizen Mind and the housing market for the 50,000.
  *
@@ -138,7 +140,7 @@ export class CitizenWorld {
   }
   /** You suggest a routine. If they're out, it waits for them to get home. */
   suggest(id, r) {
-    if (!ROUTINES[r]) return { ok: false, why: 'not something people do at home' }; const h = this.home(id), now = whereNow(soul(id), this.hour), there = now === 'home' || now === 'asleep';
+    if (!ROUTINES[r]) return { ok: false, why: 'not something people do at home' }; const h = this.home(id), now = whereNow(soul(id), this.hour, this.day), there = now === 'home' || now === 'asleep';
     if (h.queue.length >= 3) return { ok: false, why: 'they already have three things you asked' }; h.queue.push(r); this.save();
     return { ok: true, now: there, text: there ? `${soul(id).name} will get to it next.` : `${soul(id).name} is ${now}. It'll wait until they're home.` };
   }
@@ -167,8 +169,8 @@ export class CitizenWorld {
   plan(id) {
     const s = soul(id), m = this.minds[id], home = this.tileOf(id), work = workTile(s), d = km(home, work), line = lineOf(home), rel = m.belief[line] ?? 0.75;
     const walk = Math.round(6 + d * 12), ride = Math.round(6 + d * 3), bus = 10 + ride + Math.round((1 - rel) * 30), avoid = m.avoid && m.avoid.line === line && m.avoid.until > this.minute;
-    const mode = s.job === 'retired' ? 'none' : avoid || walk <= bus ? 'walk' : 'bus', start = (roll(id, 40) < 0.5 ? 7 : 9) * 60, travel = mode === 'walk' ? walk : bus;
-    return { mode, line, walk, ride, bus, rel, start, leave: start - travel - m.buffer, km: d, why: mode === 'none' ? 'retired, no commute' : avoid ? `staying off the ${line} bus after a bad wait` : mode === 'walk' ? `walking (${walk} min) beats the ${line} bus (${bus} min with waiting)` : `the ${line} bus (${bus} min) beats walking (${walk} min)` };
+    const dayStart=(this.day-1)*1440;let start=null;if(!isMunicipalHeld(id,this.minute))for(let h=0;h<1440;h+=30){if(onDuty(id,dayStart+h)&&!onDuty(id,dayStart+h-1)){start=h;break;}}const mode=start===null?'none':avoid||walk<=bus?'walk':'bus', travel=mode==='walk'?walk:bus;start??=0;
+    return { mode, line, walk, ride, bus, rel, start, leave: start - travel - m.buffer, km: d, why: mode === 'none' ? 'no shift starts today' : avoid ? `staying off the ${line} bus after a bad wait` : mode === 'walk' ? `walking (${walk} min) beats the ${line} bus (${bus} min with waiting)` : `the ${line} bus (${bus} min) beats walking (${walk} min)` };
   }
   /** One morning commute, played out: wait at the stop, give up or board, arrive on time or late. */
   commute(id) {
@@ -226,9 +228,10 @@ export class CitizenWorld {
     if (/move|sell|house|home|live/.test(q)) return mv ? mv.text : this.ownsHome(id) ? `I own my place. It would sell for about $${Math.round(homeValue(this.tileOf(id)) * 0.94).toLocaleString()} (play money).` : `I rent. I've got $${this.balance(id).toLocaleString()} saved, play money.`;
     if (/promise/.test(q)) return pr ? `You promised to ${pr.text}. ${pr.done === 'kept' ? 'And you did.' : pr.done === 'broken' ? "You didn't." : 'Still waiting.'} I trust you ${t > 0.66 ? 'a lot' : t < 0.34 ? 'not much' : 'some'}.` : 'You haven\'t promised me anything.';
     if (/remember|memor|happen/.test(q)) return ev.length ? ev.slice(-3).map((e) => `Day ${e.day}: ${e.text}`).join(' ') : 'Nothing much has happened to me yet.';
-    if (m && /plan|tomorrow|leave/.test(q)) { const p = this.plan(id); return p.mode === 'none' ? "I'm retired. No commute." : `I leave at ${clock(p.leave)} to start at ${clock(p.start)}, ${m.buffer ? `${m.buffer} minutes early because of what's gone wrong, ` : ''}${p.why}.`; }
+    if (m && /plan|tomorrow|leave/.test(q)) { const p = this.plan(id); return p.mode === 'none' ? "No shift starts today." : `I leave at ${clock(p.leave)} to start at ${clock(p.start)}, ${m.buffer ? `${m.buffer} minutes early because of what's gone wrong, ` : ''}${p.why}.`; }
     if (m && /why/.test(q)) return `${m.action[0].toUpperCase() + m.action.slice(1)}, because ${m.reason}.`;
     return mv ? mv.text : ev.length ? `Day ${ev.at(-1).day}: ${ev.at(-1).text}` : '';
   }
 }
 export const clock = (min) => { const h = Math.floor(((min % 1440) + 1440) % 1440 / 60), mm = Math.floor(((min % 60) + 60) % 60); return `${h % 12 || 12}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+

@@ -1,50 +1,78 @@
+import {SERVICES,eligibleUnit,onSafetyDuty,units,staff,ageFor} from './kc-living-core.js';
+import {MunicipalDocket} from './kc-municipal-justice.js';
+const sessionKey=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 // Read-only public listening links. No scanner ingestion, scraping, audio proxy, or live incident geocoding.
+// "reviewedAt" records a catalog-link review, not a data-as-of timestamp.
+const radio=(service,label,id,note)=>Object.freeze({service,label,url:'https://status.broadcastify.com/listen/feed/'+id,kind:'EXTERNAL_AUDIO',sourceTag:null,sourceVintage:null,reviewedAt:null,access:'LINK_ONLY',license:'Commercial/programmatic use not authorized',note});
+const CITY_DATA_TERMS='https://data.kcmo.org/terms';
+const resource=(entry)=>{
+ const cityDataset=entry.kind==='STATIC_GIS'||entry.kind==='HISTORICAL';
+ return Object.freeze({...entry,access:'LINK_ONLY',license:cityDataset?'Open Data KC general terms reviewed; dataset-specific terms and vintage not verified':'Public resource link only; no data reuse authorized here',reviewedAt:'2026-12-26',sourceVintage:null,termsUrl:cityDataset?CITY_DATA_TERMS:null,termsReviewedAt:cityDataset?'2026-12-26':null});
+};
 export const PUBLIC_SAFETY_SOURCES=Object.freeze([
- {service:'POLICE',label:'Regional law enforcement radio',url:'https://status.broadcastify.com/listen/feed/23630',kind:'EXTERNAL_AUDIO',note:'Regional agencies; KCPD dispatch coverage not verified.'},
- {service:'FIRE',label:'Kansas City Fire radio',url:'https://status.broadcastify.com/listen/feed/36219',kind:'EXTERNAL_AUDIO',note:'Shared KCFD fire/EMS audio; source may be offline.'},
- {service:'EMS',label:'Kansas City EMS / ambulance radio',url:'https://status.broadcastify.com/listen/feed/36219',kind:'EXTERNAL_AUDIO',note:'Same KCFD fire/EMS feed, not a vehicle-position API.'},
- {service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'HISTORICAL',note:'Official GIS facilities, not live incidents.'},
- {service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',note:'Monthly KCPD-dispatched records, not EMS demand or live calls.'}
+ resource({service:'POLICE',label:'KCPD official services',url:'https://www.kcpolice.org/',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Police department services and public information.'}),
+ resource({service:'FIRE',label:'KCFD official services',url:'https://www.kcmo.gov/city-hall/departments/fire',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Fire prevention, department information and public resources.'}),
+ resource({service:'EMS',label:'KCMO EMS Medical Director',url:'https://www.kcmo.gov/city-hall/departments/city-manager-s-office/emergency-medical-services-ems',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Official clinical oversight, public education and EMS information; not a patient or dispatch feed.'}),
+ radio('POLICE','Regional law enforcement radio','23630','Regional agencies; KCPD dispatch coverage and live status not verified.'),
+ radio('FIRE','Kansas City Fire radio','36219','Shared KCFD fire/EMS audio; live status not verified.'),
+ radio('EMS','Kansas City EMS / ambulance radio','36219','Same KCFD fire/EMS feed, not a vehicle-position API.'),
+ resource({service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'STATIC_GIS',sourceTag:'HISTORICAL',note:'Official GIS facilities, not live incidents. Dataset vintage not verified.'}),
+ resource({service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',sourceTag:'HISTORICAL',note:'Monthly KCPD-dispatched records, not EMS demand or live calls. Dataset vintage not verified.'})
 ]);
 const TYPES=Object.freeze({POLICE:'Community assistance exercise',FIRE:'Fire-service readiness exercise',EMS:'Medical-service readiness exercise'});
 const STAGES=Object.freeze(['QUEUED','ASSIGNED_SIM','COMPLETE_SIM']);
 export class PublicSafetyCallManager{
- constructor(){this.calls=[];this.sequence=0;}
+ constructor(clock=()=>480){this.calls=[];this.sequence=0;this.clock=clock;this.session=sessionKey();this.auto=false;this.elapsed=0;this.cadence=0;}
+ reserve(call){const u=eligibleUnit(call.service,this.clock(),new Set(this.calls.filter(c=>c!==call&&c.status!=='COMPLETE_SIM').map(c=>c.unit)));call.unit=u?.id||null;call.crew=u?[...u.crew]:[];return !!u;}
  add(service){
   if(!Object.hasOwn(TYPES,service)||this.calls.length>=30)return null;
-  const call={id:'SIM-'+String(++this.sequence).padStart(3,'0'),service,description:TYPES[service],source:'SIM',status:STAGES[0]};
-  this.calls.push(call);return {...call};
+  const call={id:'SIM-'+String(++this.sequence).padStart(3,'0'),service,exerciseKey:this.session+':'+this.sequence,description:TYPES[service],source:'SIM',status:STAGES[0],asset:SERVICES[service].asset,age:0};
+  this.reserve(call);this.calls.push(call);return {...call,crew:[...call.crew]};
  }
  advance(){
   const active=this.calls.find(c=>c.status!==STAGES[2]);if(!active)return null;
-  active.status=STAGES[STAGES.indexOf(active.status)+1];return {...active};
+  if(active.status==='QUEUED'){const u=units.find(u=>u.id===active.unit);if((!u||!onSafetyDuty(u.shift,this.clock()))&&!this.reserve(active))return {...active,waiting:true,crew:[]};active.status='ASSIGNED_SIM';active.age=0;}
+  else{active.status='COMPLETE_SIM';active.age=0;}
+  return {...active,crew:[...active.crew]};
  }
- reset(){this.calls=[];this.sequence=0;}
- snapshot(){return this.calls.map(c=>({...c}));}
- // No API for real incident records, coordinates, private details or dispatch actions.
+ activeVehicles(){return this.calls.filter(c=>c.status==='ASSIGNED_SIM').map(c=>({id:c.id,asset:c.asset,unit:c.unit,source:'SIM'}));}
+ tick(dt){if(!this.auto||!Number.isFinite(dt)||dt<=0)return;this.cadence+=dt;for(const c of this.calls)c.age+=dt;this.calls=this.calls.filter(c=>c.status!=='COMPLETE_SIM'||c.age<8);if(this.cadence>=35){this.cadence=0;this.add(['EMS','POLICE','FIRE'][this.sequence%3]);}const active=this.calls.find(c=>c.status!=='COMPLETE_SIM');if(active&&active.age>=(active.status==='QUEUED'?3:25))this.advance();}
+ reset(){this.session=sessionKey();this.calls=[];this.sequence=0;this.cadence=0;}
+ snapshot(){return this.calls.map(c=>({...c,crew:[...c.crew]}));}
 }
-export function connectPublicSafetyPanel(dialog,launcher,{onOpen=()=>{},onClose=()=>{}}={}){
- const manager=new PublicSafetyCallManager(),links=dialog.querySelector('[data-safety-sources]'),board=dialog.querySelector('[data-safety-queue]');
+export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=()=>{},onClose=()=>{}}={}){
+ const municipal=new MunicipalDocket({eligibleResident:id=>!staff.has(id)&&ageFor(id)>=21});
+ const manager=new PublicSafetyCallManager(clock),links=dialog.querySelector('[data-safety-sources]'),board=dialog.querySelector('[data-safety-queue]');
  for(const source of PUBLIC_SAFETY_SOURCES){
   const item=document.createElement('li'),a=document.createElement('a'),note=document.createElement('small');
   a.textContent=source.label;a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';note.textContent=source.note;
-  item.append(a,note);links.append(item);
+  item.append(a,note);
+  if(source.termsUrl){const terms=document.createElement('a');terms.href=source.termsUrl;terms.target='_blank';terms.rel='noopener noreferrer';terms.textContent='Open Data KC terms (link only)';const meta=document.createElement('small');meta.textContent='General portal terms reviewed; dataset-specific terms and vintage not verified. No records imported. ';meta.append(terms);item.append(meta);}
+  links.append(item);
  }
  const status=dialog.querySelector('[data-safety-status]'),read=dialog.querySelector('[data-safety-read]');
  let recent=null;
  function render(){
   board.replaceChildren();
   for(const c of manager.snapshot()){
-   const row=document.createElement('li');row.textContent=c.id+' · '+c.service+' · '+c.description+' · '+c.status;board.append(row);
+   const row=document.createElement('li');row.textContent=c.id+' · '+c.service+' · '+c.description+' · '+c.status+' · '+c.asset+' · '+(c.unit||'waiting for on-duty unit')+' · crew '+(c.crew.join(', ')||'pending');if(c.service==='POLICE'&&c.status==='COMPLETE_SIM'){
+    const filed=municipal.list(clock()).find(x=>x.referralKey===c.exerciseKey);
+    const target=document.createElement('a');target.textContent='Open municipal courthouse';target.href='/courtroom?municipal='+encodeURIComponent(filed?.id||'');
+    if(filed){row.append(' · ',target);}else{
+      const submit=document.createElement('button');submit.type='button';submit.textContent='File fictional municipal referral';
+      submit.addEventListener('click',()=>{const r=municipal.filePoliceReferral(c,clock());status.textContent=r.ok?r.case.id+' filed — existing courthouse, SIM only':r.reason;render();});row.append(' ',submit);
+    }
+   }board.append(row);
   }
   if(!board.children.length){const li=document.createElement('li');li.textContent='No simulated calls queued.';board.append(li);}
   read.disabled=!recent;
  }
  function report(call){recent=call;if(call){status.textContent=call.id+' · '+call.status+' (simulation only)';}else status.textContent='No active simulated call.';render();}
- launcher.addEventListener('click',()=>{if(!dialog.open){onOpen();dialog.showModal();}});
+ launcher.addEventListener('click',()=>{if(!dialog.open){onOpen();dialog.showModal();render();}});
  dialog.addEventListener('close',()=>onClose());
  for(const b of dialog.querySelectorAll('[data-safety-service]'))b.addEventListener('click',()=>{const call=manager.add(b.dataset.safetyService);if(call)report(call);else status.textContent='Simulation queue is full or invalid.';});
  dialog.querySelector('[data-safety-advance]').addEventListener('click',()=>report(manager.advance()));
+ const auto=dialog.querySelector('[data-safety-auto]');auto?.addEventListener('click',()=>{manager.auto=!manager.auto;auto.setAttribute('aria-pressed',String(manager.auto));auto.textContent='Auto SIM '+(manager.auto?'on':'off');});
  dialog.querySelector('[data-safety-reset]').addEventListener('click',()=>{manager.reset();recent=null;status.textContent='Simulated queue cleared.';render();});
  read.addEventListener('click',()=>{
   if(!recent)return;
@@ -54,3 +82,4 @@ export function connectPublicSafetyPanel(dialog,launcher,{onOpen=()=>{},onClose=
  });
  render();return manager;
 }
+

@@ -1,9 +1,11 @@
 // COURTROOM — 3D courtroom + dialogue/objection FSM. Fiction; scripted, no LLM connected. Play credits only.
 import * as THREE from './three.module.js';
-import { sentence, OFFENCES } from './underground-store.js';
+import { sentence, OFFENCES, admitMunicipalCase } from './underground-store.js';
 import { Speaker } from './bb-speech.js';
 import { CitizenWorld } from './kc-mind.js';
 import { fileCase, caseScript, decide, verdictLines } from './kc-court.js';
+import { municipalDocket,municipalOffense,municipalMinute } from './kc-municipal-justice.js';
+import { soul } from './kc-souls.js';
 
 // Original courtroom art; dimensions in metres. No external meshes, photographs or licensing.
 const $ = (id) => document.getElementById(id);
@@ -332,6 +334,7 @@ const toNode = (l) => ({ state: l.verdict ? 'VERDICT' : { judge: 'BENCH', witnes
 let docketWorld = null, docketTimer = 0;
 const docketOut = document.createElement('div'); docketOut.id = 'docket-out'; docketOut.setAttribute('role', 'status');
 function openDocket() {
+  $('sentence-panel').hidden=false;
   clearTimeout(docketTimer); docketWorld = kcWorld(); const c = fileCase(docketWorld, docketWorld.day * 100 + docketWorld.cases.length + 1);
   if (!c) { docketOut.textContent = 'No case on the docket today.'; return; }
   fsm.kc = c; fsm.struck = false; fsm.sub = []; fsm.index = 0; fsm.script = caseScript(c).map(toNode);
@@ -342,9 +345,46 @@ function openDocket() {
 {
   const b = document.createElement('button'); b.className = 'cam-btn'; b.textContent = 'Kansas City docket'; b.title = 'Real cases between the 50,000 residents';
   const classic = document.createElement('button'); classic.className = 'cam-btn'; classic.textContent = 'Classic trial';
-  b.addEventListener('click', openDocket); classic.addEventListener('click', () => { clearTimeout(docketTimer); fsm.kc = null; fsm.onEnd = fsm.onVerdict = null; fsm.script = script; fsm.index = 0; fsm.sub = []; docketOut.textContent = ''; fsm.render(script[0]); });
+  b.addEventListener('click', openDocket); classic.addEventListener('click', () => { clearTimeout(docketTimer); $('sentence-panel').hidden=false; fsm.kc = null; fsm.onEnd = fsm.onVerdict = null; fsm.script = script; fsm.index = 0; fsm.sub = []; docketOut.textContent = ''; fsm.render(script[0]); });
   $('court-tools').append(b, classic, docketOut);
   if (params.get('docket') === 'kc') openDocket();
 }
-window.COURT={fsm,setCam,actors,voice,openDocket,get world(){return docketWorld;},get auto(){return auto;}};
+/* Reuse the original courtroom scene and trial FSM for fictional police referrals. */
+const municipalPanel=document.createElement('details');municipalPanel.id='municipal-panel';
+const title=document.createElement('summary');title.textContent='Municipal docket (SIM)';
+const municipalBody=document.createElement('div');municipalBody.style.maxHeight='40vh';municipalBody.style.overflow='auto';
+const municipalMessage=document.createElement('p');municipalMessage.setAttribute('role','status');
+municipalPanel.append(title,municipalMessage,municipalBody);$('court-tools').append(municipalPanel);
+const municipalName=id=>soul(id)?.name||'NPC '+id;
+function renderMunicipal(){
+ municipalBody.replaceChildren();
+ const cases=municipalDocket.list();
+ if(!cases.length){const empty=document.createElement('p');empty.textContent='No fictional referrals. Complete a police exercise on the KC Living Map, then file a referral.';municipalBody.append(empty);}
+ const map=document.createElement('a');map.href='/kc-3d';map.textContent='KC Living Map';municipalBody.append(map);
+ for(const c of cases.slice().reverse()){
+  const row=document.createElement('section'),heading=document.createElement('p');
+  heading.textContent=c.id+' · '+municipalName(c.npcId)+' (#'+c.npcId+') · '+municipalOffense(c.offense)+' · '+c.status+(c.verdict?' · '+c.verdict:'')+(c.sentenceDays?' · '+c.sentenceDays+' virtual days':'');row.append(heading);
+  const details=document.createElement('small');details.textContent='SIM referral '+c.callId+' · '+c.policeUnit+' · '+c.evidence.filter(e=>e.kind==='DIRECT').length+' direct / '+c.evidence.filter(e=>e.kind==='HEARSAY').length+' hearsay'+(c.appeal?' · Appeal '+(c.appeal.granted?'granted':'denied'):'')+(c.releaseReason?' · '+c.releaseReason:'');row.append(details,document.createElement('br'));
+  const action=(label,run)=>{const b=document.createElement('button');b.className='cam-btn';b.textContent=label;b.addEventListener('click',()=>{const r=run();if(r){municipalMessage.textContent=r.ok?label+' completed (SIM)':r.reason;renderMunicipal();}});row.append(b);};
+  if(['FILED_SIM','HEARING_SIM'].includes(c.status))action('Hear case',()=>{openMunicipal(c.id);});
+  if(c.status==='SENTENCED_SIM')action('Admit to existing jail',()=>admitMunicipalCase(c.id));
+  if(['SENTENCED_SIM','IN_CUSTODY_SIM'].includes(c.status)&&!c.appeal)action('Review appeal',()=>municipalDocket.appeal(c.id));
+  if(c.status==='IN_CUSTODY_SIM'){action('Parole review',()=>municipalDocket.parole(c.id));const jail=document.createElement('a');jail.href='/prison-sim?facility=jail';jail.textContent='View existing jail';row.append(jail);}
+  municipalBody.append(row);
+ }
+}
+function openMunicipal(id){
+ municipalPanel.open=true;renderMunicipal();
+ const r=municipalDocket.begin(id);if(!r.ok){municipalMessage.textContent=r.reason;return;}
+ clearTimeout(docketTimer);$('sentence-panel').hidden=true;docketWorld=kcWorld();const c=r.case;
+ const lines=[{role:'judge',name:'Judge Howard',text:'This fictional municipal hearing concerns '+municipalOffense(c.offense)+'. The defendant is presumed not responsible unless direct evidence supports a finding.'},{role:'prosecution',name:'Municipal prosecutor',text:'The police exercise referral is '+c.callId+'. The court will review the fictional witness record.'},...c.evidence.map(e=>({role:'witness',name:municipalName(e.witnessId),text:e.kind==='DIRECT'?'I observed the fictional incident identified in the exercise record.':'I heard somebody describe the incident, but did not see it.',lie:e.kind==='HEARSAY',objection:'Hearsay is not firsthand evidence.'})),{role:'defense',name:'Defense counsel',text:'Exclude hearsay from the decision and review witness conflicts before any finding.'},{role:'jury',name:'Jury foreperson',verdict:true}];
+ fsm.kc=c;fsm.struck=false;fsm.sub=[];fsm.index=0;fsm.script=lines.map(toNode);
+ fsm.onVerdict=n=>{const v=municipalDocket.adjudicate(id,{struck:fsm.struck,minute:municipalMinute()});n.text=v.ok?(v.case.verdict==='GUILTY_SIM'?'The fictional evidence supports a finding. A booking requires a separate court-approved action.':'Not guilty in this exercise. No custody.') :v.reason;if(v.ok){docketWorld.remember(c.npcId,'court',c.id+' '+v.case.verdict);docketWorld.save();}renderMunicipal();};
+ fsm.onEnd=()=>{municipalMessage.textContent='Hearing finished. Review the written simulated finding in the municipal docket.';renderMunicipal();};
+ municipalMessage.textContent='Hearing '+c.id+' · fictional municipal exercise';fsm.render(fsm.script[0]);renderMunicipal();
+}
+municipalPanel.addEventListener('toggle',()=>{if(municipalPanel.open)renderMunicipal();});renderMunicipal();
+if(params.has('municipal')){municipalPanel.open=true;if(params.get('municipal'))openMunicipal(params.get('municipal'));}
+window.COURT={fsm,setCam,actors,voice,openDocket,openMunicipal,get world(){return docketWorld;},get auto(){return auto;}};
 animate();
+

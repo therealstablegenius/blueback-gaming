@@ -1,6 +1,8 @@
 // Shared justice store: the Courtroom writes sentences, the Prison and the Underground hub read the same cells.
 // Rules live in underground-core.js (Justice). This only persists the extra people sentenced from the courtroom. Fiction; play credits only.
 import { World, OFFENCES, roster } from './underground-core.js';
+import { municipalCustody, municipalDocket, municipalMinute } from './kc-municipal-justice.js';
+import { soul } from './kc-souls.js';
 const KEY = 'bb-underground-sentences', SEED = 7;
 const read = () => { try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch { return []; } };
 const write = (l) => { try { localStorage.setItem(KEY, JSON.stringify(l.slice(-60))); } catch { /* storage unavailable: sentences last for this page only */ } };
@@ -8,6 +10,7 @@ let memory = null;
 export function loadWorld() {
   const w = new World(SEED); w.place();
   for (const s of memory || read()) { const p = w.justice.arrest(s.name, s.offence, 'marshal'); if (p) w.justice.sentence(p.id, s.days); }
+  for (const r of municipalCustody()) { const p=w.justice.arrest(soul(r.npcId)?.name||'Fictional resident '+r.npcId,r.offence,'municipal-sim'); if(p){w.justice.sentence(p.id,r.days);Object.assign(p,{municipalCaseId:r.caseId,residentId:r.npcId,source:'SIM',releaseMinute:r.releaseMinute});} }
   return w;
 }
 /** Pass a sentence from the bench: returns where the person went. */
@@ -19,8 +22,10 @@ export function sentence(name, offenceId, days) {
   list.push(entry); memory = list; write(list);
   return { ok: true, facility: probe.facility.toUpperCase(), cell: probe.cell, days: entry.days, offence: OFFENCES.find((o) => o.id === offenceId)?.name || offenceId };
 }
+export function admitMunicipalCase(id){const minute=municipalMinute();const w=loadWorld();return municipalDocket.admit(id,{minute,hasCell:!!w.justice.free('jail')});}
 export { OFFENCES, roster };
 export function cells() {
   const w = loadWorld(), held = w.justice.people.filter((p) => p.status === 'held');
   return { jail: Array.from({ length: w.justice.cellsJail }, (_, i) => held.find((p) => p.facility === 'jail' && p.cell === i + 1) || null), prison: Array.from({ length: w.justice.cellsPrison }, (_, i) => held.find((p) => p.facility === 'prison' && p.cell === i + 1) || null) };
 }
+
