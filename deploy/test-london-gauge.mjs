@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 // The floor package is CommonJS in Node, but browsers load this standalone file as an ES module.
 const source = await readFile(new URL('../axiom0-casino/floor/live-feeds.js', import.meta.url));
-const {comoStage, comoStageText, jcStage, jcStageText, stlStage, stlStageText, anchorageLevel, tideText, kingstonStage, stageText, renderLive, regionForMile, LIVE} = await import('data:text/javascript;base64,'+source.toString('base64'));
+const {planetaryKp, planetaryKpText, comoStage, comoStageText, jcStage, jcStageText, stlStage, stlStageText, anchorageLevel, tideText, kingstonStage, stageText, renderLive, regionForMile, LIVE} = await import('data:text/javascript;base64,'+source.toString('base64'));
 const measure = 'http://environment.data.gov.uk/flood-monitoring/id/measures/3400TH-level-stage-i-15_min-mASD';
 const row = {measure,dateTime:'2026-12-25T17:45:00Z',value:4.552};
 const t = Date.parse(row.dateTime);
@@ -160,4 +160,25 @@ test('MCI board is a KC-only native external link, never a background feed', () 
       assert.equal(stopped,key==='Enter'?1:0);
     }
   } finally {if(previous===undefined) delete globalThis.document;else globalThis.document=previous;}
+});
+
+test('NOAA global Kp parses latest valid estimate only; strict age and provenance',()=>{
+  const t=Date.parse('2026-12-26T02:59:00Z');
+  const row={time_tag:'2026-12-26T02:59:00',kp_index:1,estimated_kp:1.33,kp:'1P'};
+  const parse=(r,now=t)=>planetaryKp([r],now);
+  const sample=parse(row);
+  assert.deepEqual(sample,{kind:'noaa-estimated-kp',at:t,kp:1.33});
+  assert.match(planetaryKpText(sample,t,false),/^Estimate .* UTC · Global Kp 1\.33 \/ 9 \(estimated\)/);
+  assert.match(planetaryKpText(sample,t+900000,true),/^Cached · Delayed estimate/);
+  assert.match(planetaryKpText(sample,t+3600000,true),/unavailable/);
+  for(const estimated_kp of [null,undefined,'1.33',NaN,Infinity,-0.01,9.01])assert.equal(parse({...row,estimated_kp}),null);
+  for(const time_tag of [null,'2026-02-31T02:59:00','2026-12-26T02:59:00Z','2026-12-26T03:00:00','2026-12-26T02:59:55'])
+    assert.equal(parse({...row,time_tag}),null);
+  assert.equal(parse(row,t-1),null);
+  assert.equal(parse(row,t+3600000),null);
+  assert.equal(planetaryKp({predictions:[row]},t),null);
+  assert.equal(planetaryKp(Array(501).fill(row),t),null);
+  assert.equal(planetaryKp([row,{...row,time_tag:'2026-12-26T02:58:00',estimated_kp:0}],t).kp,1.33);
+  assert.match(planetaryKpText({at:t,kp:1.33},t,true),/unavailable/);
+  assert.match(planetaryKpText({kind:'noaa-estimated-kp',at:t,metres:2},t,true),/unavailable/);
 });

@@ -138,20 +138,56 @@ export const {parse: comoStage, describe: comoStageText} = columbia;
 export const {parse: stlStage, describe: stlStageText} = stLouis;
 export const {parse: jcStage, describe: jcStageText} = jefferson;
 
+// NOAA's estimated three-hour planetary Kp, updated every minute. Global, not local weather.
+const spaceURL = 'https://services.swpc.noaa.gov/json/planetary_k_index_1m.json';
+const spaceDelay = 15 * minute, spaceExpiry = 60 * minute;
+function usableSpace(sample, now) {
+  return sample?.kind === 'noaa-estimated-kp' && Number.isFinite(sample.at) &&
+    sample.at <= now && now - sample.at < spaceExpiry &&
+    Number.isFinite(sample.kp) && sample.kp >= 0 && sample.kp <= 9;
+}
+export function planetaryKp(data, now) {
+  if (!Array.isArray(data) || data.length > 500) return null;
+  let newest = null;
+  for (const row of data) {
+    if (typeof row?.time_tag !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:00$/.test(row.time_tag)) continue;
+    const utc = row.time_tag + '.000Z';
+    const sample = {kind:'noaa-estimated-kp', at:Date.parse(utc), kp:row.estimated_kp};
+    if (usableSpace(sample, now) && new Date(sample.at).toISOString() === utc &&
+        (!newest || sample.at > newest.at)) newest = sample;
+  }
+  return newest;
+}
+export function planetaryKpText(sample, now, cached) {
+  if (!usableSpace(sample, now)) return 'Space weather estimate unavailable. You can still resume your run.';
+  const time = new Date(sample.at).toISOString().slice(0,16).replace('T',' ');
+  return (cached?'Cached · ':'') + (now-sample.at>=spaceDelay?'Delayed estimate':'Estimate') +
+    ' ' + time + ' UTC · Global Kp ' + sample.kp.toFixed(2) + ' / 9 (estimated).';
+}
+
 const gaugeMemory = new Map(), gaugeCleanup = new WeakMap();
 function gaugePanel(el, region) {
+  const space = region === 'anc-kp';
   const alaska = region === 'anc';
   const gauge = region === 'jc' ? jefferson : region === 'stl' ? stLouis : region === 'como' ? columbia : null;
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'live-link';
-  button.textContent = gauge ? 'Check ' + gauge.river + ' level · USGS' : alaska ? 'Check Anchorage water level · NOAA' : 'Check Thames level at Kingston · Environment Agency';
+  button.textContent = space ? 'Check global space weather · NOAA' : gauge ? 'Check ' + gauge.river + ' level · USGS' : alaska ? 'Check Anchorage water level · NOAA' : 'Check Thames level at Kingston · Environment Agency';
   const status = document.createElement('p');
   status.className = 'mono';
   status.setAttribute('role', 'status');
   const info = document.createElement('p');
   info.className = 'live-fine';
-  if (gauge) {
+  if (space) {
+    info.textContent = 'NOAA SWPC · Estimated 3-hour planetary Kp, not Anchorage weather or an aurora forecast. Game context only, not navigation or safety guidance. ';
+    const source = document.createElement('a');
+    source.className = 'live-link';
+    source.href = 'https://www.spaceweather.gov/products/planetary-k-index';
+    source.textContent = 'NOAA SWPC product (new tab)';
+    source.target = '_blank'; source.rel = 'noopener noreferrer';
+    info.append(source);
+  } else if (gauge) {
     info.textContent = 'USGS · ' + gauge.river + ' at ' + gauge.city + ' · Station ' + gauge.id +
       '. Local gauge stage only. Do not use as water depth or navigation guidance. ';
     const source=document.createElement('a');source.className='live-link';source.href='https://waterdata.usgs.gov/monitoring-location/USGS-' + gauge.id + '/';source.textContent='USGS station (new tab)';source.target='_blank';source.rel='noopener noreferrer';info.append(source);
@@ -167,11 +203,11 @@ function gaugePanel(el, region) {
     licence.rel = 'noopener noreferrer';
     info.append(licence);
   }
-  const key = gauge ? gauge.key : alaska ? 'bb-anchorage-9455920-MLLW-v1' : cacheKey;
-  const valid = gauge ? gauge.valid : alaska ? usableTide : usable;
-  const describe = gauge ? gauge.describe : alaska ? tideText : stageText;
-  const parse = gauge ? gauge.parse : alaska ? anchorageLevel : kingstonStage;
-  const delayAt = alaska ? tideDelay : delayed, expireAt = alaska ? tideExpiry : expiry;
+  const key = space ? 'bb-noaa-global-kp-estimate-v1' : gauge ? gauge.key : alaska ? 'bb-anchorage-9455920-MLLW-v1' : cacheKey;
+  const valid = space ? usableSpace : gauge ? gauge.valid : alaska ? usableTide : usable;
+  const describe = space ? planetaryKpText : gauge ? gauge.describe : alaska ? tideText : stageText;
+  const parse = space ? planetaryKp : gauge ? gauge.parse : alaska ? anchorageLevel : kingstonStage;
+  const delayAt = space ? spaceDelay : alaska ? tideDelay : delayed, expireAt = space ? spaceExpiry : alaska ? tideExpiry : expiry;
   el.append(button, status, info);
 
   let attempted = -Infinity, sample = null, cached = true, pending = false, timer, controller, disposed=false;
@@ -194,8 +230,8 @@ function gaugePanel(el, region) {
     const wait = attempted <= now ? attempted + cooldown - now : 0;
     button.setAttribute('aria-disabled', String(pending || wait > 0));
     const hint = wait > 0 ? ' Next check from ' + new Date(attempted + cooldown).toISOString().slice(11, 19) + ' UTC.' : '';
-    const text = pending ? (gauge ? 'Checking ' + gauge.city + ' gauge…' : alaska ? 'Checking Anchorage station…' : 'Checking Kingston gauge…') : attempted === -Infinity
-      ? (gauge ? 'Select to request a USGS observation.' : alaska ? 'Select to request a preliminary observation from NOAA.' : 'Select to request a reading from the Environment Agency.')
+    const text = pending ? (space ? 'Checking NOAA space weather…' : gauge ? 'Checking ' + gauge.city + ' gauge…' : alaska ? 'Checking Anchorage station…' : 'Checking Kingston gauge…') : attempted === -Infinity
+      ? (space ? 'Select to request the latest global estimate.' : gauge ? 'Select to request a USGS observation.' : alaska ? 'Select to request a preliminary observation from NOAA.' : 'Select to request a reading from the Environment Agency.')
       : describe(sample, now, cached) + hint;
     if (status.textContent !== text) status.textContent = text;
     if (pending || !el.isConnected) return;
@@ -205,7 +241,7 @@ function gaugePanel(el, region) {
   }
   button.addEventListener('click', async () => {
     const now = Date.now();
-    if (disposed || pending || document.hidden || el.closest('.hidden, [hidden]') ||
+    if (disposed || pending || document.hidden || el.closest('.hidden, [hidden], details:not([open])') ||
         (attempted <= now && now - attempted < cooldown)) return;
     attempted = now;
     pending = true;
@@ -215,7 +251,7 @@ function gaugePanel(el, region) {
     controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch(gauge ? gauge.url : alaska ? anchorageURL : endpoint, { signal: controller.signal, credentials: 'omit',
+      const response = await fetch(space ? spaceURL : gauge ? gauge.url : alaska ? anchorageURL : endpoint, { signal: controller.signal, credentials: 'omit',
         referrerPolicy: 'no-referrer', redirect: 'error' });
       if (!response.ok) return;
       const next = parse(await response.json(), Date.now());
@@ -233,11 +269,29 @@ function gaugePanel(el, region) {
 }
 
 /** Fills a container with link buttons for a region. */
-export function renderLive(el, region, note = '') {
+export function renderLive(el, region, note = '', resumeAnchor = null) {
   if (!el) return;
   gaugeCleanup.get(el)?.();gaugeCleanup.delete(el);
   el.textContent = '';
-  if (region === 'ldn' || region === 'anc') return gaugePanel(el, region);
+  if (region === 'ldn') return gaugePanel(el, region);
+  if (region === 'anc') {
+    // Leave the existing tide and primary Resume control in their original locations.
+    gaugePanel(el, region);
+    const tideCleanup = gaugeCleanup.get(el);
+    const details = document.createElement('details');
+    details.className = 'live-feeds'; details.id = 'anchorage-space-weather';
+    const summary = document.createElement('summary');
+    summary.className = 'live-link'; summary.textContent = 'Global space weather · NOAA (expand)';
+    const kp = document.createElement('div'); kp.className = 'live-feeds';
+    details.append(summary, kp);
+    if (resumeAnchor?.isConnected) resumeAnchor.after(details);
+    else el.append(details);
+    gaugePanel(kp, 'anc-kp');
+    gaugeCleanup.set(el, () => {
+      tideCleanup?.(); gaugeCleanup.get(kp)?.(); gaugeCleanup.delete(kp); details.remove();
+    });
+    return;
+  }
   // Never substitute Missouri links in unsupported worlds.
   if (!Object.hasOwn(LIVE, region)) return;
   const h = document.createElement('div'); h.className = 'live-head'; h.textContent = 'LIVE NEAR YOU' + (note ? ' · ' + note : ''); el.append(h);
