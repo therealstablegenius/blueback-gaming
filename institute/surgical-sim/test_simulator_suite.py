@@ -56,6 +56,11 @@ class Suite(unittest.TestCase):
             con = sqlite3.connect(db)
             self.assertEqual(con.execute("PRAGMA journal_mode").fetchone()[0], "wal")
             self.assertEqual(con.execute("SELECT COUNT(*) FROM sim_results").fetchone()[0], 6)
+            store = s.ResultStore(db)
+            self.assertEqual(store.verify_chain(), [])
+            con.execute("UPDATE sim_results SET passed=1 WHERE id=6"); con.commit()
+            self.assertEqual(store.verify_chain(), ["6"], "tampering with a logged row breaks the chain")
+            store.close()
 
     def test_fuzz_100_seeds(self):
         results, summary = s.fuzz(100, 2026)
@@ -63,8 +68,16 @@ class Suite(unittest.TestCase):
         for name, row in summary.items():
             self.assertEqual(row["runs"], 100, name)
             self.assertEqual(row["passed"], 100, (name, row["failed_seeds"]))
-        self.assertGreater(summary["2. Idempotent Ledger Guard"]["distinct_states"], 1)
+        self.assertGreater(summary["2. Idempotent Procedure Ledger"]["distinct_states"], 1)
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Catalog(unittest.TestCase):
+    def test_every_catalog_module_maps_to_a_real_gate(self):
+        import json
+        gates = set(json.load(open(HERE / "rubric_telemetry_schema.json"))["universal_gates"])
+        for m in json.load(open(HERE / "procedure_catalog.json"))["modules"]:
+            self.assertIn(m["gate"], gates, m["id"])

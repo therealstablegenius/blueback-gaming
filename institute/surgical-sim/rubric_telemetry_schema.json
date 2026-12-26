@@ -1,67 +1,52 @@
 {
-  "schema_version": "1.0.0",
+  "schema_version": "2.0.0",
   "mode": "SIMULATION_AND_EDUCATION_ONLY",
-  "drill_id": "LAP_INTRACORPOREAL_KNOT_V1",
-  "gates": {
+  "specialties_covered": [
+    "general_surgery_open_and_laparoscopic",
+    "robotic_assisted_surgery",
+    "gi_endoscopy_ercp_eus",
+    "endovascular_and_interventional_radiology",
+    "microsurgery_ent_plastic_neuro",
+    "orthopedics_arthroscopy",
+    "obgyn_and_urology",
+    "airway_trauma_and_vascular_control"
+  ],
+  "universal_gates": {
     "1_power_of_10_preop_gate": {
-      "analog": "AST static checks (bounds, assertions, zero recursion)",
       "required_assertions": [
         "sharps_count_verified == true",
         "camera_calibrated == true",
         "force_sensor_zeroed == true",
-        "tissue_pad_mounted == true"
+        "tissue_or_flow_model_mounted == true",
+        "emergency_recovery_plan_confirmed == true"
       ],
-      "max_prep_seconds": 120,
       "hard_fail_on_missing": true
     },
     "2_idempotent_step_ledger": {
-      "analog": "Hash-chained event log with duplicate/out-of-order rejection",
       "hash_chain": "SHA256(prev_hash|phase_id|timestamp_ms|event_code)",
-      "ordered_phases": [
-        "NEEDLE_LOAD",
-        "BITE_ENTRY",
-        "BITE_EXIT",
-        "C_LOOP_FORM",
-        "THROW_1_SURGEON",
-        "THROW_2_LOCK",
-        "THROW_3_SQUARE",
-        "CUT_TAILS"
-      ],
-      "reject_duplicate_events": true,
       "dedup_window_ms": 250
     },
     "3_hardened_frame_parser": {
-      "analog": "Strict MTU, sync byte, and checksum validation",
-      "telemetry_frame": {
-        "sync_byte": "0xAA",
-        "max_payload_bytes": 64,
-        "checksum": "MOD_256_SUM",
-        "on_corrupt_frame": "DROP_AND_FLAG_INVALID_WINDOW",
-        "max_dropped_frame_ratio": 0.02
-      }
+      "sync_byte": "0xAA",
+      "max_payload_bytes": 64,
+      "checksum": "MOD_256_SUM",
+      "max_dropped_frame_ratio": 0.02
     },
     "4_watchdog_bounded_failover": {
-      "analog": "Bounded missed-tick failover & timeout enforcement",
-      "phase_timeouts_sec": {
-        "NEEDLE_LOAD": 25,
-        "BITE_ENTRY_TO_EXIT": 35,
-        "SINGLE_THROW": 40,
-        "TOTAL_KNOT": 180
-      },
       "escalation_action": "FREEZE_AND_PROMPT_RECOVERY_RESET",
       "stall_heartbeat_sec": 10
     },
     "5_graceful_load_shedder": {
-      "analog": "Priority reservation under resource/cognitive stress",
       "priority_tiers": {
         "CRITICAL": [
           "TISSUE_FORCE_LIMIT",
-          "NEEDLE_TIP_VISIBILITY",
-          "VESSEL_INTEGRITY"
+          "NEEDLE_OR_TIP_VISIBILITY",
+          "VESSEL_INTEGRITY",
+          "AIRWAY_PATENCY"
         ],
         "STANDARD": [
           "PATH_LENGTH",
-          "BITE_SYMMETRY",
+          "BITE_OR_CUT_SYMMETRY",
           "TIME_TO_COMPLETE"
         ],
         "TELEMETRY": [
@@ -76,17 +61,14 @@
   "scoring_rubric": {
     "osats_global_rating_max": 35,
     "pass_threshold_osats": 28,
-    "physical_checks": {
-      "bite_spacing_mm": {
-        "target": 5.0,
-        "tolerance_mm": 1.0
-      },
-      "tail_length_mm": {
-        "target": 7.0,
-        "tolerance_mm": 2.0
-      },
-      "knot_slip_under_load": false,
-      "leak_test_pass": true
-    }
+    "domains": [
+      "respect_for_tissue",
+      "time_and_motion",
+      "instrument_handling",
+      "knowledge_of_instruments",
+      "flow_of_operation",
+      "use_of_assistants_or_environment",
+      "knowledge_of_specific_procedure"
+    ]
   }
 }

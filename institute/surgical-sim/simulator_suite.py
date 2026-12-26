@@ -1,4 +1,5 @@
-"""Mil-spec learning simulator suite (Blueback Institute surgical sim kit v1).
+"""Full-spectrum medical & surgical procedure simulator suite (v2.1.0).
+FOR SIMULATION AND EDUCATION ONLY. Blueback Institute / Blueback University.
 
 Five deterministic simulators, plus:
   * student submissions: learners hand in .py files; Simulator 1 checks them
@@ -28,7 +29,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
-SUITE_VERSION = "1.1.0"
+SUITE_VERSION = "2.1.0"
 MAX_SUBMISSION_BYTES = 256 * 1024
 
 
@@ -68,9 +69,15 @@ class ResultStore:
                  state_hash TEXT NOT NULL,
                  metrics TEXT NOT NULL,
                  violations TEXT NOT NULL,
-                 submission_sha256 TEXT
+                 submission_sha256 TEXT,
+                 prev_hash TEXT NOT NULL DEFAULT 'GENESIS',
+                 row_hash TEXT NOT NULL DEFAULT ''
                )"""
         )
+        cols = {r[1] for r in self.db.execute("PRAGMA table_info(sim_results)")}
+        for col, ddl in (("prev_hash", "TEXT NOT NULL DEFAULT 'GENESIS'"), ("row_hash", "TEXT NOT NULL DEFAULT ''")):
+            if col not in cols:
+                self.db.execute(f"ALTER TABLE sim_results ADD COLUMN {col} {ddl}")
         self.db.execute("CREATE INDEX IF NOT EXISTS sim_results_key ON sim_results(name, seed, submission_sha256, id)")
         self.db.commit()
 
@@ -94,15 +101,38 @@ class ResultStore:
                     notes.append(f"REGRESSION: {r.name} (seed {r.seed}) passed last run, fails now")
                 elif prev[1] != r.state_hash:
                     notes.append(f"CHANGED: {r.name} (seed {r.seed}) state hash {prev[1]} -> {r.state_hash}")
+            prev_hash = self.last_hash()
+            metrics = json.dumps(r.metrics, sort_keys=True)
+            violations = json.dumps(r.violations)
+            row_hash = hashlib.sha256("|".join([prev_hash, r.name, str(r.seed), str(int(r.passed)), r.state_hash,
+                                                 metrics, violations, r.submission_sha256 or ""]).encode()).hexdigest()[:16]
             self.db.execute(
                 """INSERT INTO sim_results(run_id, run_at, suite_version, name, seed, passed, state_hash,
-                                           metrics, violations, submission_sha256)
-                   VALUES(?,?,?,?,?,?,?,?,?,?)""",
+                                           metrics, violations, submission_sha256, prev_hash, row_hash)
+                   VALUES(?,?,?,?,?,?,?,?,?,?,?,?)""",
                 (run_id, now, SUITE_VERSION, r.name, r.seed, int(r.passed), r.state_hash,
-                 json.dumps(r.metrics, sort_keys=True), json.dumps(r.violations), r.submission_sha256),
+                 metrics, violations, r.submission_sha256, prev_hash, row_hash),
             )
         self.db.commit()
         return notes
+
+    def last_hash(self) -> str:
+        row = self.db.execute("SELECT row_hash FROM sim_results WHERE row_hash != '' ORDER BY id DESC LIMIT 1").fetchone()
+        return row[0] if row else "GENESIS"
+
+    def verify_chain(self) -> List[str]:
+        """Recompute every row hash; return the ids where the chain breaks."""
+        breaks: List[str] = []
+        prev = "GENESIS"
+        for (rid, name, seed, passed, state_hash, metrics, violations, sub, prev_hash, row_hash) in self.db.execute(
+                "SELECT id, name, seed, passed, state_hash, metrics, violations, submission_sha256, prev_hash, row_hash "
+                "FROM sim_results WHERE row_hash != '' ORDER BY id"):
+            want = hashlib.sha256("|".join([prev, name, str(seed), str(passed), state_hash, metrics, violations,
+                                            sub or ""]).encode()).hexdigest()[:16]
+            if prev_hash != prev or row_hash != want:
+                breaks.append(str(rid))
+            prev = row_hash
+        return breaks
 
     def close(self) -> None:
         self.db.close()
@@ -123,7 +153,7 @@ class SimulatorFramework:
         self.results.append(res)
         return res
 
-    def report(self, title: str = "MIL-SPEC LEARNING SIMULATOR SUITE — EXECUTION REPORT") -> None:
+    def report(self, title: str = "FULL-SPECTRUM MEDICAL PROCEDURE SIMULATOR SUITE — EXECUTION REPORT") -> None:
         print("=" * 68)
         print(title)
         print("=" * 68)
@@ -143,17 +173,16 @@ class SimulatorFramework:
 # Simulator 1: Power-of-10 static gate, now on any source text
 # ---------------------------------------------------------------------------
 EXAMPLE_CODE = """
-def safe_sum(values):
-    assert isinstance(values, list), "values must be a list"
-    assert len(values) <= 1024, "bounded input exceeded"
-    total = 0
-    for v in values:
-        total += v
-    return total
+def preop_verify(checklist):
+    assert isinstance(checklist, dict), "checklist must be dict"
+    assert checklist.get("sharps_count_verified") is True, "sharps count unverified"
+    assert checklist.get("camera_calibrated") is True, "camera not calibrated"
+    assert checklist.get("force_sensor_zeroed") is True, "load cell not zeroed"
+    return True
 """
 
 
-def power_of_10_check(source: str, name: str = "1. Power-of-10 AST Gate") -> SimResult:
+def power_of_10_check(source: str, name: str = "1. Power-of-10 Pre-Op Gate") -> SimResult:
     """Static checks only. The source is parsed, never executed."""
     violations: List[str] = []
     try:
@@ -203,7 +232,7 @@ def load_submission(path: str) -> Tuple[str, str]:
 
 
 def grade_submission(path: str) -> SimResult:
-    name = f"1. Power-of-10 AST Gate [{Path(path).name}]"
+    name = f"1. Power-of-10 Pre-Op Gate [{Path(path).name}]"
     try:
         source, digest = load_submission(path)
     except (OSError, UnicodeDecodeError, ValueError) as e:
@@ -217,41 +246,47 @@ def grade_submission(path: str) -> SimResult:
 # ---------------------------------------------------------------------------
 # Simulators 2-5 (unchanged logic)
 # ---------------------------------------------------------------------------
-def sim_idempotent_ledger(rng: random.Random) -> SimResult:
-    events = [{"tx_id": f"TX-{i:03d}", "amount_micro": (i + 1) * 1000} for i in range(10)]
-    network_stream = events + rng.sample(events, 5)
-    rng.shuffle(network_stream)
+PHASES = [
+    "PATIENT_TIMEOUT",
+    "ACCESS_OR_INCISION",
+    "PLANE_DISSECTION",
+    "ORGAN_MOBILIZATION",
+    "HEMOSTASIS_CHECK",
+    "REPAIR_OR_ANASTOMOSIS",
+    "LEAK_PATENCY_TEST",
+    "CLOSURE_AND_COUNT",
+]
 
-    seen_ids = set()
+
+def sim_idempotent_procedure_ledger(rng: random.Random) -> SimResult:
+    events = [{"phase_id": p, "seq": i} for i, p in enumerate(PHASES)]
+    stream = events + rng.sample(events, 3)
+    rng.shuffle(stream)
+
+    seen = set()
     chain_hash = "GENESIS"
     ledger: List[Dict[str, Any]] = []
-    duplicates_blocked = 0
-
-    for ev in network_stream:
-        if ev["tx_id"] in seen_ids:
-            duplicates_blocked += 1
+    dups = 0
+    for ev in stream:
+        if ev["phase_id"] in seen:
+            dups += 1
             continue
-        seen_ids.add(ev["tx_id"])
+        seen.add(ev["phase_id"])
         prev = chain_hash
-        chain_hash = hashlib.sha256(f"{prev}|{ev['tx_id']}|{ev['amount_micro']}".encode()).hexdigest()[:16]
-        ledger.append({"tx_id": ev["tx_id"], "amount_micro": ev["amount_micro"], "prev": prev, "hash": chain_hash})
+        chain_hash = hashlib.sha256(f"{prev}|{ev['phase_id']}|{ev['seq']}".encode()).hexdigest()[:16]
+        ledger.append({"phase_id": ev["phase_id"], "seq": ev["seq"], "prev": prev, "hash": chain_hash})
 
-    expected_total = sum(e["amount_micro"] for e in events)
-    actual_total = sum(e["amount_micro"] for e in ledger)
     violations = []
-    if actual_total != expected_total:
-        violations.append(f"Total mismatch: expected {expected_total}, got {actual_total}")
-    if len(ledger) != len(events):
-        violations.append(f"Cardinality mismatch: expected {len(events)}, got {len(ledger)}")
-    # The chain must verify end to end.
+    if len(ledger) != len(PHASES):
+        violations.append(f"Phase cardinality mismatch: {len(ledger)} vs {len(PHASES)}")
     check = "GENESIS"
     for row in ledger:
         if row["prev"] != check:
-            violations.append(f"Chain break at {row['tx_id']}")
-        check = hashlib.sha256(f"{check}|{row['tx_id']}|{row['amount_micro']}".encode()).hexdigest()[:16]
-
-    metrics = {"accepted": len(ledger), "duplicates_blocked": duplicates_blocked, "total_micro": actual_total}
-    return SimResult("2. Idempotent Ledger Guard", len(violations) == 0, hash_state(ledger), metrics, violations)
+            violations.append(f"Chain break at {row['phase_id']}")
+        check = hashlib.sha256(f"{check}|{row['phase_id']}|{row['seq']}".encode()).hexdigest()[:16]
+    out_of_order = sum(1 for a, b in zip(ledger, ledger[1:]) if b["seq"] < a["seq"])
+    metrics = {"accepted_phases": len(ledger), "duplicates_blocked": dups, "out_of_order_arrivals": out_of_order}
+    return SimResult("2. Idempotent Procedure Ledger", len(violations) == 0, hash_state(ledger), metrics, violations)
 
 
 def _encode_frame(payload: bytes) -> bytes:
@@ -277,7 +312,7 @@ def _parse_frame(raw: bytes) -> Tuple[bool, Optional[bytes], str]:
 
 
 def sim_packet_parser(_rng: random.Random) -> SimResult:
-    valid_frame = _encode_frame(b"TELEMETRY:OK")
+    valid_frame = _encode_frame(b"FORCE_N:2.4|TIP_VIS:1")
     corrupt_frame = valid_frame[:-1] + bytes([(valid_frame[-1] ^ 0xFF)])
     test_cases = [
         ("valid", valid_frame, True),
@@ -294,13 +329,13 @@ def sim_packet_parser(_rng: random.Random) -> SimResult:
         outcomes[label] = reason
         if ok != expect_ok:
             violations.append(f"Case '{label}' expected ok={expect_ok}, got ok={ok} ({reason})")
-    return SimResult("3. Hardened Frame Parser", len(violations) == 0, hash_state(outcomes), outcomes, violations)
+    return SimResult("3. Hardened Telemetry Frame Parser", len(violations) == 0, hash_state(outcomes), outcomes, violations)
 
 
 def sim_watchdog_failover(rng: random.Random) -> SimResult:
     max_missed_ticks = 3
     missed_primary = 0
-    active_node = "PRIMARY"
+    active_node = "PRIMARY_LOOP"
     failover_tick: Optional[int] = None
     history = []
     for tick in range(1, 13):
@@ -310,16 +345,16 @@ def sim_watchdog_failover(rng: random.Random) -> SimResult:
             missed_primary = 0
         else:
             missed_primary += 1
-        if missed_primary >= max_missed_ticks and active_node == "PRIMARY":
-            active_node = "STANDBY"
+        if missed_primary >= max_missed_ticks and active_node == "PRIMARY_LOOP":
+            active_node = "SAFE_HOLD_RECOVERY"
             failover_tick = tick
         history.append((tick, primary_alive, active_node))
     violations = []
-    if active_node != "STANDBY":
-        violations.append("Watchdog failed to promote STANDBY during outage")
+    if active_node != "SAFE_HOLD_RECOVERY":
+        violations.append("Watchdog failed to enter SAFE_HOLD_RECOVERY")
     if failover_tick is not None and failover_tick > 6:
         violations.append(f"Failover exceeded bounded latency (tick {failover_tick} > 6)")
-    metrics = {"final_active": active_node, "failover_tick": failover_tick}
+    metrics = {"final_mode": active_node, "failover_tick": failover_tick}
     return SimResult("4. Watchdog Bounded Failover", len(violations) == 0, hash_state(history), metrics, violations)
 
 
@@ -345,19 +380,19 @@ def sim_load_shedder(rng: random.Random) -> SimResult:
             shed[prio] += 1
     violations = []
     if shed["CRITICAL"] > 0:
-        violations.append(f"Critical traffic was shed ({shed['CRITICAL']} dropped)")
+        violations.append(f"Critical alert dropped ({shed['CRITICAL']} dropped)")
     if used > capacity:
         violations.append(f"Capacity ceiling breached ({used} > {capacity})")
     metrics = {"used": used, "capacity": capacity, "accepted": accepted, "shed": shed}
-    return SimResult("5. Graceful Load Shedder", len(violations) == 0, hash_state(metrics), metrics, violations)
+    return SimResult("5. Graceful Cognitive Load Shedder", len(violations) == 0, hash_state(metrics), metrics, violations)
 
 
 SUITE = [
-    ("1. Power-of-10 AST Gate", sim_power_of_10_gate),
-    ("2. Idempotent Ledger Guard", sim_idempotent_ledger),
-    ("3. Hardened Frame Parser", sim_packet_parser),
+    ("1. Power-of-10 Pre-Op Gate", sim_power_of_10_gate),
+    ("2. Idempotent Procedure Ledger", sim_idempotent_procedure_ledger),
+    ("3. Hardened Telemetry Frame Parser", sim_packet_parser),
     ("4. Watchdog Bounded Failover", sim_watchdog_failover),
-    ("5. Graceful Load Shedder", sim_load_shedder),
+    ("5. Graceful Cognitive Load Shedder", sim_load_shedder),
 ]
 CHAOS = [s for s in SUITE if s[0][0] in "245"]
 
@@ -390,13 +425,21 @@ def fuzz(runs: int, base_seed: int = 2026) -> Tuple[List[SimResult], Dict[str, D
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="Mil-spec learning simulator suite")
+    ap = argparse.ArgumentParser(description="Full-spectrum medical procedure simulator suite (education only)")
     ap.add_argument("--seed", type=int, default=2026)
     ap.add_argument("--submit", nargs="+", metavar="FILE.py", help="grade learner .py files (parsed, never run)")
     ap.add_argument("--fuzz", type=int, metavar="N", help="run the ledger, watchdog and load shedder across N seeds")
     ap.add_argument("--db", default="sim_results.sqlite", help="SQLite results file (WAL mode)")
     ap.add_argument("--no-db", action="store_true", help="do not log results")
+    ap.add_argument("--verify", action="store_true", help="check the results log hash chain and exit")
     args = ap.parse_args(argv)
+
+    if args.verify:
+        store = ResultStore(args.db)
+        breaks = store.verify_chain()
+        store.close()
+        print("Chain intact." if not breaks else f"Chain broken at rows: {', '.join(breaks)}")
+        return 0 if not breaks else 1
 
     run_id = hashlib.sha256(f"{time.time_ns()}".encode()).hexdigest()[:12]
     store = None if args.no_db else ResultStore(args.db)
@@ -407,7 +450,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         fw = SimulatorFramework(seed=args.seed)
         for path in args.submit:
             fw.results.append(grade_submission(path))
-        fw.report("STUDENT SUBMISSIONS — POWER-OF-10 GATE (parsed only, never executed)")
+        fw.report("STUDENT SUBMISSIONS — POWER-OF-10 PRE-OP GATE (parsed only, never executed)")
         all_results += fw.results
     elif args.fuzz:
         results, summary = fuzz(args.fuzz, args.seed)
@@ -431,7 +474,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         notes = store.save(run_id, all_results)
         for n in notes:
             print(n)
-        print(f"Logged {len(all_results)} results to {args.db} (run {run_id})")
+        print(f"Logged {len(all_results)} results to {args.db} (run {run_id}), chain head {store.last_hash()}")
         store.close()
     return 0 if ok else 1
 
