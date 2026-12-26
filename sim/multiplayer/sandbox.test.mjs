@@ -319,10 +319,10 @@ test('NPC messages and calls require per-NPC consent; email/text/telephone are h
 });
 test('schema 1 checkpoint migrates losslessly to private contacts',async t=>{
   const f=await fixture(t),a=await f.login(A);await f.command(a.token,move(1,'east'));
-  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));const old=f.dbRead();delete old.contacts;old.schema=1;
+  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));const old=f.dbRead();delete old.contacts;delete old.roles;old.schema=1;
   db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
-  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,2);assert.deepEqual(newer.contacts[A],{met:[],permissions:[],messages:[]});
-  delete newer.contacts;newer.schema=1;assert.deepEqual(newer,old);
+  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,3);assert.deepEqual(newer.contacts[A],{met:[],permissions:[],messages:[]});
+  delete newer.contacts;delete newer.roles;newer.schema=1;assert.deepEqual(newer,old);
 });
 
 test('phone enrollment requires verification and never returns a number or provider reference to visitor/NPC',async()=>{
@@ -362,4 +362,88 @@ test('speech adapter requires user activation, local voices, and does not use cl
   assert.equal(tts.speak('Hello, I am a fictional resident.').status,'queued-local-speech');
   assert.equal(spoken.voice.localService,true);assert.match(spoken.text,/fictional resident/);
   tts.disable();assert.ok(canceled>=2);assert.equal(tts.speak('Again').status,'unavailable');
+});
+
+test('role applications, orientation, on-site shift and approved task produce a durable nonfinancial badge',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  const cmd=(seq,type,extra={})=>f.command(a.token,{seq,type,...extra});
+  const view=token=>f.request('/roles',{token});
+  assert.equal((await view(undefined)).status,401);
+  assert.equal((await cmd(1,'role-shift-start')).body.error,'orientation_required');
+  assert.equal((await cmd(1,'role-apply',{role:'police-officer'})).status,400);
+  assert.equal((await cmd(1,'role-apply',{role:'library-assistant'})).status,200);
+  assert.equal((await cmd(2,'role-shift-start')).body.error,'orientation_required');
+  assert.equal((await cmd(2,'role-orient')).status,200);
+  assert.equal((await cmd(3,'role-shift-start')).body.error,'shift_window_closed');
+  f.advance(540*60000);
+  const fresh=await f.login(A);const freshB=await f.login(B);
+  const run=(seq,type,extra={})=>f.command(fresh.token,{seq,type,...extra});
+  assert.equal((await run(3,'role-shift-start')).status,200);
+  assert.equal((await run(4,'role-task',{task:'garden-check'})).body.error,'task_not_permitted');
+  assert.equal((await run(4,'role-task',{task:'shelf-check',actor:B})).status,400);
+  const receipt=await run(4,'role-task',{task:'shelf-check'});assert.equal(receipt.status,200);
+  assert.deepEqual(await run(4,'role-task',{task:'shelf-check'}),receipt);
+  assert.equal((await run(5,'role-task',{task:'shelf-check'})).body.error,'task_already_completed');
+  assert.equal((await view(fresh.token)).body.inventory.length,1);
+  assert.deepEqual((await view(freshB.token)).body.inventory,[]);
+  assert.equal((await run(5,'role-resign')).body.error,'end_shift_first');
+  await f.restart();const recovered=await f.login(A);
+  const restored=(await view(recovered.token)).body;
+  assert.equal(restored.shift.completed,true);assert.equal(restored.inventory[0].id,'badge:library-assistant');
+  assert.equal((await f.command(recovered.token,{seq:5,type:'role-shift-end'})).status,200);
+  assert.equal((await f.command(recovered.token,{seq:6,type:'role-resign'})).status,200);
+  assert.equal((await view(recovered.token)).body.application,null);
+  assert.equal((await view(recovered.token)).body.inventory.length,1);
+});
+test('role shift requires matching venue; expiry prevents late task completion and cannot mint duplicate badges',async t=>{
+  const f=await fixture(t),a=await f.login(A);
+  const run=(token,seq,type,extra={})=>f.command(token,{seq,type,...extra});
+  await run(a.token,1,'role-apply',{role:'parks-steward'});await run(a.token,2,'role-orient');
+  f.advance(540*60000);const a2=await f.login(A);
+  assert.equal((await run(a2.token,3,'role-shift-start')).body.error,'wrong_venue');
+  for(let i=3;i<=5;i++)assert.equal((await run(a2.token,i,'move',{direction:'east'})).status,200);
+  assert.equal((await run(a2.token,6,'role-shift-start')).status,200);
+  f.advance(60*60000);const a3=await f.login(A);
+  assert.equal((await run(a3.token,7,'role-task',{task:'garden-check'})).body.error,'no_active_shift');
+  assert.equal((await f.request('/roles',{token:a3.token})).body.shift.status,'expired');
+  assert.equal((await run(a3.token,7,'role-shift-start')).status,200);
+  assert.equal((await run(a3.token,8,'role-task',{task:'garden-check'})).status,200);
+  assert.equal((await run(a3.token,9,'role-shift-end')).status,200);
+  assert.equal((await run(a3.token,10,'role-shift-start')).status,200);
+  assert.equal((await run(a3.token,11,'role-task',{task:'garden-check'})).status,200);
+  assert.equal((await f.request('/roles',{token:a3.token})).body.inventory.length,1);
+});
+
+test('contact-center preview is loopback-only, protects state, accepts only reserved demo telephone and proxies real sandbox commands',async t=>{
+  const {startContactCenter}=await import('./contact-center-server.mjs');
+  const preview=await startContactCenter();t.after(()=>preview.close());
+  const request=async(path,{body,header={},authorized=true}={})=>{
+    const r=await fetch(preview.url+path,{method:body===undefined?'GET':'POST',headers:{...(authorized?{'X-Blueback-Dev':preview.capability}:{}),...(body===undefined?{}:{'Content-Type':'application/json',Origin:preview.url}),...header},...(body===undefined?{}:{body:JSON.stringify(body)})});
+    return {status:r.status,body:await r.json()};
+  };
+  const html=await fetch(preview.url+'/');assert.equal(html.status,200);assert.match(await html.text(),/Semi-Souls Contact Center/);
+  assert.equal((await request('/api/state',{authorized:false})).status,401);
+  assert.equal((await request('/api/state',{header:{Origin:'https://example.invalid'}})).status,403);
+  const state=await request('/api/state');assert.equal(state.status,200);assert.equal(state.body.fictional,true);
+  assert.equal(state.body.phone.status,'not-enrolled');assert.equal(state.body.souls.contacts.length,0);
+  assert.equal((await request('/api/phone/enroll',{body:{number:'+12025550102'}})).status,400);
+  assert.equal((await request('/api/phone/enroll',{body:{number:'+12025550101'}})).body.status,'verification-required');
+  assert.equal((await request('/api/phone/verify',{body:{code:'123456'}})).body.status,'verified');
+  const verified=await request('/api/state');
+  assert.deepEqual(verified.body.phone,{status:'verified'});assert.ok(!JSON.stringify(verified.body).includes('+12025550101'));
+  assert.equal((await request('/api/command',{body:{seq:1,type:'npc-meet',npc:'npc:demo:maya'}})).status,200);
+  assert.equal((await request('/api/command',{body:{seq:2,type:'npc-opt-in',npc:'npc:demo:maya',channel:'sms'}})).status,200);
+  const after=await request('/api/state');assert.equal(after.body.souls.contacts[0].messages[0].status,'held-provider-unconfigured');
+  assert.equal((await request('/api/phone/revoke',{body:{}})).body.status,'revoked');
+});
+
+test('schema 2 contact checkpoint migrates to roles without changing consent or command receipts',async t=>{
+  const f=await fixture(t),a=await f.login(A),npc='npc:demo:maya';
+  await f.command(a.token,{seq:1,type:'npc-meet',npc});await f.command(a.token,{seq:2,type:'npc-opt-in',npc,channel:'inbox'});
+  const old=f.dbRead();delete old.roles;old.schema=2;
+  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));
+  db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
+  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,3);
+  assert.deepEqual(newer.roles[A],{application:null,shift:null,awards:[]});
+  delete newer.roles;newer.schema=2;assert.deepEqual(newer,old);
 });

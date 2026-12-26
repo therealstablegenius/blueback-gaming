@@ -40,3 +40,6 @@ Illustrative sensitivity only, not forecast or authorization: 200 visitors × as
 
 ## Purpose and communications extension
 See [NPC Semi-Souls](SEMI-SOULS.md) for the new v2 development contract, contact consent, simulated calls/text, phone verification adapter and six-workstream handoff.
+
+## Contact center and practice shifts
+Run `node sim/multiplayer/contact-center-server.mjs` for the isolated local browser preview. It accepts only a fictional demo phone number; external delivery remains disabled. Role/shift/task and achievement authority is in `civic-roles.mjs`. See [Increment 2](SEMI-SOULS.md#increment-2--contact-center-role-shifts-and-achievements-dec-26) for reproduction, limitations and release gates.

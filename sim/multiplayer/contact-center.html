@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Semi-Souls Contact Center</title><link rel="stylesheet" href="/contact-center.css"><script type="module" src="/contact-center.mjs"></script></head>
+<body>
+<header><div class="brand"><span class="brand-mark" aria-hidden="true">B</span><div><strong>BLUEBACK LIVING CITY</strong><span>SEMI-SOULS CONTACT CENTER</span></div></div><span class="tag">Development sandbox</span></header>
+<main>
+  <section class="hero"><div><p class="eyebrow">FICTIONAL NEIGHBORHOOD</p><h1>Meet the residents.</h1><p>Build a connection, choose how they can reach you, and find a purpose in the city.</p></div><div class="hero-status"><span>Game clock</span><strong id="game-clock">—</strong><span id="position">—</span></div></section>
+  <p id="status" role="status" aria-live="polite">Connecting to the local sandbox…</p>
+  <div class="layout">
+    <div class="primary">
+      <section class="panel"><div class="section-heading"><div><h2>Residents</h2><p>Find a resident at their encounter point before introducing yourself.</p></div><button id="voice-toggle" type="button">Enable local voice</button></div><div id="residents" class="residents"></div><div class="movement" aria-label="Move fictional visitor"><span>Walk in the sandbox</span><div><button data-move="north" type="button" aria-label="Walk north">↑</button><button data-move="west" type="button" aria-label="Walk west">←</button><button data-move="south" type="button" aria-label="Walk south">↓</button><button data-move="east" type="button" aria-label="Walk east">→</button></div></div></section>
+      <section class="panel"><div class="section-heading"><div><h2>Your contacts</h2><p>Choose each resident and channel. Withdraw permission at any time.</p></div></div><div id="contacts"></div></section>
+      <section class="panel"><h2>Neighborhood conversations</h2><p>Scripted, fictional conversations and internal NPC texts based on the game clock.</p><div id="conversations"></div></section>
+    </div>
+    <aside>
+      <section class="panel phone"><h2>Phone enrollment</h2><p>Try the verification flow with the reserved fictional number only. Real SMS and telephone delivery are not connected.</p>
+        <form id="phone-form"><label for="phone">Demo phone number</label><input id="phone" type="tel" autocomplete="off" inputmode="tel" value="+12025550101" required><button type="submit">Request demo code</button></form>
+        <form id="verify-form"><label for="code">Demo verification code <span>(123456)</span></label><input id="code" type="text" autocomplete="off" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="000000" required><button type="submit">Verify demo number</button></form>
+        <p id="phone-state" class="notice">Not enrolled</p><button id="revoke-phone" type="button" class="secondary">Revoke demo enrollment</button>
+      </section>
+      <section class="panel"><h2>Purpose &amp; shifts</h2><p>Fictional roles and training tasks only; no professional authority.</p><div id="roles"></div></section>
+      <section class="panel"><h2>Achievements</h2><p>Nontransferable practice badges, not currency.</p><div id="inventory"></div></section>
+    </aside>
+  </div>
+</main>
+<footer>Fictional local simulation · No real calls, messages, payments or registrations</footer>
+</body>
+</html>
