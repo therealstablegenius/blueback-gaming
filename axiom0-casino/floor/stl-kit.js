@@ -59,10 +59,68 @@ export class StlZone extends VeilZone {
       this.mesh(Bx(1, 0.06, 3), cloth, 11, 1.3, z); for (const e of [-1, 1]) this.mesh(Bx(0.08, 0.8, 0.08), wood, 11, 0.9, z + e * 1.3); const tree = new THREE.Group(); for (let k = 0; k < 4; k++) { const c = new THREE.Mesh(new THREE.ConeGeometry(0.85 - k * 0.18, 0.9, 12), green); c.position.y = 0.5 + k * 0.5; tree.add(c); } for (let k = 0; k < 26; k++) { const a = k * 2.4, y = 0.3 + k * 0.075, b = new THREE.Mesh(new THREE.SphereGeometry(0.035, 6, 5), lit([0xff3a20, 0xffd060, 0x50b0ff][k % 3], 1.5)); b.position.set(Math.cos(a) * (0.86 - y * 0.34), y, Math.sin(a) * (0.86 - y * 0.34)); tree.add(b); } tree.position.set(11.3, 0.5, z - 3); g.add(tree); for (const [dx, dz, k, sm] of [[0.7, -0.9, 0, 1], [0.75, 0.75, 1, 0.97], [-0.45, 1.75, 2, 0.94]]) { const w = wax(k + i, sm); w.position.set(11 + dx, 0.5, z + dz); w.rotation.y = -Math.PI / 2 + dz * 0.25; g.add(w); } const boy = wax(2, 0.66, 0x5a1c22); boy.position.set(10.1, 0.5, z + 0.35); boy.rotation.y = -Math.PI / 2; g.add(boy); if (i === 2 || i === 1) (this.boys ||= []).push(boy); }
     const all = 'RAILWAY EXCHANGE', left = new Set([2, 10, 11, 12, 13, 14, 15]); [...all].forEach((ch, i) => { if (ch === ' ') return; const on = left.has(i), m = this.mesh(new THREE.PlaneGeometry(3.6, 3.6), new THREE.MeshBasicMaterial({ map: words(ch, 256, 256, { font: '700 220px Georgia, serif', fg: on ? '#ffd9b8' : '#3a342c', glow: on ? '#ff3a18' : null }), transparent: true, depthWrite: false, color: on ? 0xffffff : 0x9a9080, fog: false }), 8.5, 9.4, storeS + 11 + i * (storeLen - 22) / 15, -Math.PI / 2); if (on) (this.neon ||= []).push(m); }); const red = new THREE.PointLight(0xff4a28, 46, 30, 1.6); red.position.set(5, 8.6, storeZ + 16); g.add(red); this.red = red;
     /* scaffold over the walk, the doors on Olive */
-    const pipe = M(0x6a6e76, 0.5, 0.6); for (let z = storeZ - 6; z > storeS + 1; z -= 5) { for (const x of [6.4, 8.7]) this.mesh(new THREE.CylinderGeometry(0.045, 0.045, 5.4, 8), pipe, x, 2.7, z); } this.mesh(Bx(2.6, 0.12, storeLen / 2 - 5), M(0x6a5236, 0.95), 7.6, 5.4, (storeZ + storeS) / 2 + 1); const dl = this.mesh(Bx(5.4, 3.4, 0.12), lit(0xffb868, 0.8), 17, 1.9, storeS - 0.1); void dl; for (const x of [14.6, 17, 19.4]) this.mesh(Bx(0.16, 3.6, 0.2), M(0x8a5a2a, 0.35, 0.8), x, 1.8, storeS - 0.2); this.mesh(Bx(8, 0.5, 1.8), stone, 17, 4, storeS - 1); this.lamp(17, 3, storeS - 2.5, 0xffb060, 70, 20);
+    const pipe = M(0x6a6e76, 0.5, 0.6); this.sixthCanopy(storeZ, storeS, pipe); const dl = this.mesh(Bx(5.4, 3.4, 0.12), lit(0xffb868, 0.8), 17, 1.9, storeS - 0.1); void dl; for (const x of [14.6, 17, 19.4]) this.mesh(Bx(0.16, 3.6, 0.2), M(0x8a5a2a, 0.35, 0.8), x, 1.8, storeS - 0.2); this.mesh(Bx(8, 0.5, 1.8), stone, 17, 4, storeS - 1); this.lamp(17, 3, storeS - 2.5, 0xffb060, 70, 20);
     for (let i = 0; i < 12; i++) { const e = i % 2 ? 1 : -1, z = 2 - i * 17.6, x = e * 6.35; if (Math.abs(z - LO) < 8 || Math.abs(z - OL) < 8) continue; this.mesh(new THREE.CylinderGeometry(0.07, 0.12, 4.4, 10), M(0x16201c, 0.5, 0.5), x, 2.2, z); const dead = i % 4 === 3; this.mesh(new THREE.SphereGeometry(0.24, 16, 12), dead ? M(0x55585c, 0.4) : lit(0xffcf90, 1.3), x, 4.6, z).scale.y = 1.35; if (!dead) this.lamp(x, 4.4, z, 0xffb468, 48, 19); } this.lights(this.low ? 3 : 6);
     for (const [c, n] of [[LO, 'LOCUST ST'], [OL, 'OLIVE ST'], [6, 'ST CHARLES ST']]) for (const e of [-1, 1]) { const x = e * 6.6, z = c + (c === 6 ? 0 : e * 8.4); this.mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.3, 8), pipe, x, 1.65, z); this.sign('N 6TH ST', x, 3.35, z, Math.PI / 2); this.sign(n, x, 3.05, z, 0); } for (const c of [LO, OL]) for (const e of [-1, 1]) { this.mesh(new THREE.CylinderGeometry(0.09, 0.12, 6, 10), pipe, e * 6.2, 3, c - e * 7.6); const h = this.mesh(Bx(0.36, 1.05, 0.3), M(0x16181a, 0.6), e * 4.4, 5.6, c - e * 7.6); void h; this.mesh(Bx(2, 0.1, 0.1), pipe, e * 5.3, 6, c - e * 7.6); const eye = this.mesh(new THREE.CircleGeometry(0.12, 16), lit(0xff2a18, 1.6), e * 4.4, 5.92, c - e * 7.6 + 0.16); (this.blink ||= []).push(eye); }
     s.solids.filter((b) => b.car).forEach((b, i) => this.car(b, i)); const jer = M(0x9aa0a6, 0.9); for (const b of s.solids.filter((q) => q.jersey)) { this.mesh(Bx(3, 0.35, 0.62), jer, (b.x0 + b.x1) / 2, 0.17, (b.z0 + b.z1) / 2); this.mesh(Bx(3, 0.8, 0.26), jer, (b.x0 + b.x1) / 2, 0.65, (b.z0 + b.z1) / 2); } this.snow(this.low ? 700 : 1900); this.base.sky.visible = true;
+  }
+  /** Original fictional sidewalk canopy: retain the original post positions and
+   * street clearance, align the roof with its supporting frames rather than floating
+   * it past them. Visual only; not a survey or construction design. */
+  sixthCanopy(storeZ, storeS, pipe) {
+    const rows = []; for (let z = storeZ - 6; z > storeS + 1; z -= 5) rows.push(z);
+    if (rows.length < 2) return;
+    const north = rows[0] + 0.35, south = rows.at(-1) - 0.35, center = (north + south) / 2, length = north - south;
+    const steel = [], posts = [], timber = [];
+    const box = (list, x, y, z, w, h, d, color = null, rx = 0) => list.push({ x, y, z, w, h, d, color, rx });
+    // The authored sidewalk surface is y=.02+.13/2. All uprights retain their
+    // former X/Z and terminate inside an overhead member, not at a floating roof.
+    for (const z of rows) {
+      for (const x of [6.4, 8.7]) {
+        box(steel, x, 0.105, z, 0.20, 0.04, 0.20);
+        box(posts, x, (0.125 + 5.24) / 2, z, 1, 5.24 - 0.125, 1);
+      }
+      box(steel, 7.55, 5.28, z, 2.5, 0.14, 0.14);
+    }
+    for (const x of [6.4, 8.7]) {
+      box(steel, x, 5.17, center, 0.13, 0.14, length);
+      // Upper knee braces stay above the walking envelope on both sides.
+      for (let i = 0; i < rows.length - 1; i++) {
+        const rise = 1.07, span = rows[i] - rows[i + 1];
+        box(steel, x, 4.635, (rows[i] + rows[i + 1]) / 2,
+          0.055, 0.055, Math.hypot(span, rise), null, Math.atan2(rise, span));
+      }
+    }
+    // Short boards meet at frame lines. No extra UV maps or light sources.
+    const shades = [0x6a5236, 0x72593d, 0x624c33, 0x795e40];
+    for (let j = 0; j < rows.length - 1; j++) {
+      const a = j === 0 ? north : rows[j], b = j === rows.length - 2 ? south : rows[j + 1];
+      for (let i = 0; i < 10; i++) box(timber, 6.43 + i * 0.26, 5.40, (a + b) / 2,
+        0.26, 0.12, a - b, shades[(i + j * 3) % shades.length]);
+    }
+    const group = new THREE.Group(); group.name = 'sixth-sidewalk-canopy';
+    const instance = (name, geo, material, list) => {
+      const mesh = new THREE.InstancedMesh(geo, material, list.length), color = new THREE.Color(), dummy = new THREE.Object3D();
+      mesh.name = name;
+      list.forEach(({x,y,z,w,h,d,rx,color: tint}, i) => {
+        dummy.position.set(x,y,z); dummy.rotation.set(rx,0,0); dummy.scale.set(w,h,d); dummy.updateMatrix();
+        mesh.setMatrixAt(i, dummy.matrix);
+        if (tint !== null) mesh.setColorAt(i, color.setHex(tint));
+      });
+      mesh.instanceMatrix.needsUpdate = true;
+      if (mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
+      mesh.computeBoundingSphere(); group.add(mesh);
+    };
+    instance('canopy-posts', new THREE.CylinderGeometry(0.045, 0.045, 1, this.low ? 6 : 10), pipe, posts);
+    instance('canopy-frame', Bx(1,1,1), pipe, steel);
+    instance('canopy-boards', Bx(1,1,1), M(0xffffff, 0.95), timber);
+    this.canopy = group; this.g.add(group);
+  }
+  dispose() {
+    // Instanced meshes own an instance matrix/color GPU buffer in addition to
+    // geometry/material. Notify Three before the inherited zone teardown.
+    this.canopy?.traverse(o => { if (o.isInstancedMesh) o.dispose(); });
+    super.dispose();
   }
   /* ---------------------------------------------- Night 2 ---------------------------------------------- */
   post(x, z, dead) { this.mesh(new THREE.CylinderGeometry(0.07, 0.12, 6.4, 10), M(0x3a4048, 0.5, 0.6), x, 3.2, z); this.mesh(Bx(1.7, 0.08, 0.1), M(0x3a4048, 0.5, 0.6), x - Math.sign(x) * 0.8, 6.4, z); this.mesh(Bx(0.7, 0.12, 0.28), dead ? M(0x40444a, 0.5) : lit(0xffb870, 1.4), x - Math.sign(x) * 1.5, 6.32, z); if (!dead) this.lamp(x - Math.sign(x) * 1.5, 6, z, 0xffa858, 70, 22); }

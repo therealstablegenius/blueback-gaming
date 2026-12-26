@@ -1,0 +1,20 @@
+{
+  "asset": "stl-night1-sixth-street-fictional-sidewalk-canopy",
+  "game": "Show Me the Dark",
+  "scene": "Night 1 No Refunds",
+  "source": "axiom0-casino/floor/stl-kit.js",
+  "baselineCommit": "e3ff8db77b583f020ee9509006b7063308e8a924",
+  "baselineBlob": "1bfd6fbb1880c63df009133479bbdb7df8053d25",
+  "candidateBlob": "c7ddb7e1c9f02eacd65c324374160e5c7592565f",
+  "provenance": "Original first-party procedural geometry based on existing repo scene; no external geometry, images, textures or audio ingested; repository IP terms unchanged.",
+  "visualReferenceOnly": "https://www.osha.gov/etools/scaffolding/supported",
+  "accuracy": "Fictional approximation, not surveyed site or engineered structure.",
+  "units": "meters",
+  "dimensions": {"width": 2.6, "length": 30.7, "surfaceY": 0.085, "roofTopY": 5.46, "overhang": 0.35},
+  "material": {"steel":{"roughness":0.5,"metalness":0.6},"timber":{"roughness":0.95,"metalness":0.03}},
+  "textures": {"added":0,"resolution":null,"compression":null},
+  "collision": "Existing gameplay collision unchanged; visual fit tested, no added physics.",
+  "quality": {"desktop":{"postRadialSegments":10,"triangles":1700,"draws":3},"mobile":{"postRadialSegments":6,"triangles":1476,"draws":3}},
+  "externalCodeImported": [],
+  "integration": "Scene-local Three r170 instancing and own disposal; no cross-game library contribution until compatibility and release checks."
+}

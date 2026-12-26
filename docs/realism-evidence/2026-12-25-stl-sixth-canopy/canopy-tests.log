@@ -1,0 +1,15 @@
+{"low":false,"postCount":14,"oldUnsupportedPosts":2,"newUnsupportedPosts":0,"oldRoofZ":[-185.49999923706054,-153.15000076293944],"newRoofZ":[-187.99999690055847,-157.30000615119934],"oldTriangles":460,"newTriangles":1700,"oldDraws":15,"newDraws":3,"minimumBraceY":4.073109062388539,"oldBoardCount":1,"newBoardCount":60}
+{"low":true,"postCount":14,"oldUnsupportedPosts":2,"newUnsupportedPosts":0,"oldRoofZ":[-185.49999923706054,-153.15000076293944],"newRoofZ":[-187.99999690055847,-157.30000615119934],"oldTriangles":460,"newTriangles":1476,"oldDraws":15,"newDraws":3,"minimumBraceY":4.073109062388539,"oldBoardCount":1,"newBoardCount":60}
+✔ exact source delta confined to the single original canopy block plus dedicated method (1.404874ms)
+✔ desktop preserves all 14 upright X/Z positions; all seat on plates and reach supports (0.354373ms)
+✔ desktop every board seam bears at a frame, no unsupported post, all new braces overhead (2.278939ms)
+✔ mobile preserves all 14 upright X/Z positions; all seat on plates and reach supports (0.177126ms)
+✔ mobile every board seam bears at a frame, no unsupported post, all new braces overhead (0.479822ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 342.570691
