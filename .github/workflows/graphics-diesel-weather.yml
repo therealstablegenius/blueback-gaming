@@ -1,0 +1,53 @@
+name: Diesel board weather paired evidence
+# Draft-only focused gate. No credentials, deployment or production transactions.
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/diesel.js'
+      - 'deploy/diesel-board-weather-pair.mjs'
+      - 'deploy/test-diesel-board-weather.mjs'
+      - '.github/workflows/graphics-diesel-weather.yml'
+permissions:
+  contents: read
+concurrency:
+  group: diesel-weather-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/diesel-board-weather-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin exact baseline
+        run: |
+          git fetch --no-tags --depth=1 origin ecb8bfef7f3c5a297b4aba57a58c1f541297a39a
+          git show ecb8bfef7f3c5a297b4aba57a58c1f541297a39a:axiom0-casino/floor/diesel.js > /tmp/diesel-board-before.js
+          test "$(git hash-object /tmp/diesel-board-before.js)" = c7f1a2247f1a647aaf55e7b446acbb6a58b5989f
+          echo "DIESEL_BASELINE_FILE=/tmp/diesel-board-before.js" >> "$GITHUB_ENV"
+          lscpu
+      - run: node --test deploy/test-diesel-board-weather.mjs
+      - run: npm run build:casino
+      - run: npm test
+      - run: npm run test:portals
+      - run: npm run test:engine
+      - run: npm run test:genine
+      - run: npm run test:release
+      - run: npm run test:saas
+      - run: node deploy/diesel-board-weather-pair.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diesel-weather-paired
+          path: engine/axiom/visual-output/diesel-weather
+          if-no-files-found: ignore
