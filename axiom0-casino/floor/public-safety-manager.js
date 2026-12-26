@@ -1,4 +1,6 @@
-import {SERVICES,eligibleUnit,onSafetyDuty,units} from './kc-living-core.js';
+import {SERVICES,eligibleUnit,onSafetyDuty,units,staff,ageFor} from './kc-living-core.js';
+import {MunicipalDocket} from './kc-municipal-justice.js';
+const sessionKey=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 // Read-only public listening links. No scanner ingestion, scraping, audio proxy, or live incident geocoding.
 // "reviewedAt" records a catalog-link review, not a data-as-of timestamp.
 const radio=(service,label,id,note)=>Object.freeze({service,label,url:'https://status.broadcastify.com/listen/feed/'+id,kind:'EXTERNAL_AUDIO',sourceTag:null,sourceVintage:null,reviewedAt:null,access:'LINK_ONLY',license:'Commercial/programmatic use not authorized',note});
@@ -20,11 +22,11 @@ export const PUBLIC_SAFETY_SOURCES=Object.freeze([
 const TYPES=Object.freeze({POLICE:'Community assistance exercise',FIRE:'Fire-service readiness exercise',EMS:'Medical-service readiness exercise'});
 const STAGES=Object.freeze(['QUEUED','ASSIGNED_SIM','COMPLETE_SIM']);
 export class PublicSafetyCallManager{
- constructor(clock=()=>480){this.calls=[];this.sequence=0;this.clock=clock;this.auto=false;this.elapsed=0;this.cadence=0;}
+ constructor(clock=()=>480){this.calls=[];this.sequence=0;this.clock=clock;this.session=sessionKey();this.auto=false;this.elapsed=0;this.cadence=0;}
  reserve(call){const u=eligibleUnit(call.service,this.clock(),new Set(this.calls.filter(c=>c!==call&&c.status!=='COMPLETE_SIM').map(c=>c.unit)));call.unit=u?.id||null;call.crew=u?[...u.crew]:[];return !!u;}
  add(service){
   if(!Object.hasOwn(TYPES,service)||this.calls.length>=30)return null;
-  const call={id:'SIM-'+String(++this.sequence).padStart(3,'0'),service,description:TYPES[service],source:'SIM',status:STAGES[0],asset:SERVICES[service].asset,age:0};
+  const call={id:'SIM-'+String(++this.sequence).padStart(3,'0'),service,exerciseKey:this.session+':'+this.sequence,description:TYPES[service],source:'SIM',status:STAGES[0],asset:SERVICES[service].asset,age:0};
   this.reserve(call);this.calls.push(call);return {...call,crew:[...call.crew]};
  }
  advance(){
@@ -35,10 +37,11 @@ export class PublicSafetyCallManager{
  }
  activeVehicles(){return this.calls.filter(c=>c.status==='ASSIGNED_SIM').map(c=>({id:c.id,asset:c.asset,unit:c.unit,source:'SIM'}));}
  tick(dt){if(!this.auto||!Number.isFinite(dt)||dt<=0)return;this.cadence+=dt;for(const c of this.calls)c.age+=dt;this.calls=this.calls.filter(c=>c.status!=='COMPLETE_SIM'||c.age<8);if(this.cadence>=35){this.cadence=0;this.add(['EMS','POLICE','FIRE'][this.sequence%3]);}const active=this.calls.find(c=>c.status!=='COMPLETE_SIM');if(active&&active.age>=(active.status==='QUEUED'?3:25))this.advance();}
- reset(){this.calls=[];this.sequence=0;this.cadence=0;}
+ reset(){this.session=sessionKey();this.calls=[];this.sequence=0;this.cadence=0;}
  snapshot(){return this.calls.map(c=>({...c,crew:[...c.crew]}));}
 }
 export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=()=>{},onClose=()=>{}}={}){
+ const municipal=new MunicipalDocket({eligibleResident:id=>!staff.has(id)&&ageFor(id)>=21});
  const manager=new PublicSafetyCallManager(clock),links=dialog.querySelector('[data-safety-sources]'),board=dialog.querySelector('[data-safety-queue]');
  for(const source of PUBLIC_SAFETY_SOURCES){
   const item=document.createElement('li'),a=document.createElement('a'),note=document.createElement('small');
@@ -52,7 +55,14 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
  function render(){
   board.replaceChildren();
   for(const c of manager.snapshot()){
-   const row=document.createElement('li');row.textContent=c.id+' · '+c.service+' · '+c.description+' · '+c.status+' · '+c.asset+' · '+(c.unit||'waiting for on-duty unit')+' · crew '+(c.crew.join(', ')||'pending');board.append(row);
+   const row=document.createElement('li');row.textContent=c.id+' · '+c.service+' · '+c.description+' · '+c.status+' · '+c.asset+' · '+(c.unit||'waiting for on-duty unit')+' · crew '+(c.crew.join(', ')||'pending');if(c.service==='POLICE'&&c.status==='COMPLETE_SIM'){
+    const filed=municipal.list(clock()).find(x=>x.referralKey===c.exerciseKey);
+    const target=document.createElement('a');target.textContent='Open municipal courthouse';target.href='/courtroom?municipal='+encodeURIComponent(filed?.id||'');
+    if(filed){row.append(' · ',target);}else{
+      const submit=document.createElement('button');submit.type='button';submit.textContent='File fictional municipal referral';
+      submit.addEventListener('click',()=>{const r=municipal.filePoliceReferral(c,clock());status.textContent=r.ok?r.case.id+' filed — existing courthouse, SIM only':r.reason;render();});row.append(' ',submit);
+    }
+   }board.append(row);
   }
   if(!board.children.length){const li=document.createElement('li');li.textContent='No simulated calls queued.';board.append(li);}
   read.disabled=!recent;
@@ -72,3 +82,4 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
  });
  render();return manager;
 }
+

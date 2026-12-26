@@ -144,8 +144,8 @@ test('driving: the garage cars accelerate, steer, brake, and stop at walls and t
   const d2 = new D.Drive(scene, {ground: () => 0, blocked: () => false, cars: () => [{x: 0, z: 6}]}); d2.enter(0, 0, 0); for (let i = 0; i < 80; i++) d2.update(0.05, {ahead: 1}); assert.ok(d2.state.z < 3, 'stops behind traffic: ' + d2.state.z);
 });
 test('the 50,000: every one a lasting soul on a real block, ties both ways, homes by block, Howard the Oracle in every story', async () => {
-  for (const n of ['kc-society','kc-living-core']) await floor(n);
-  writeFileSync(join(dir, 'kc-souls.mjs'), readFileSync('axiom0-casino/floor/kc-souls.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'"));
+  for (const n of ['kc-society','kc-living-core','kc-municipal-justice']) await floor(n);
+  writeFileSync(join(dir, 'kc-souls.mjs'), readFileSync('axiom0-casino/floor/kc-souls.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'"));
   const K = await import(pathToFileURL(join(dir, 'kc-souls.mjs')).href);
   assert.equal(K.POP, 50000); assert.equal(K.TILES.length, Math.ceil(50000 / K.PER_TILE)); assert.equal(new Set(K.TILES).size, K.TILES.length);
   const {c, r} = G.tileAt(39.0768, -94.5522); assert.deepEqual(K.blockOf(c, r), [0, K.PER_TILE], '27th & Prospect is home to the first 160');
@@ -180,10 +180,10 @@ test('Kansas City Dash: neighbours order, you deliver, they remember; homes by b
   for (let i = 0; i < 2000; i++) S.tick(1); assert.ok(S.day > 1 && S.orders.length <= 6);
 });
 test('citizen mind: sell and move anywhere, money spent once, commuters replan and leave earlier, promises kept or broken, private bounded memory, save and load', async () => {
-  for (const n of ['kc-society','kc-living-core']) await floor(n);
-  writeFileSync(join(dir, 'kc-souls.mjs'), readFileSync('axiom0-casino/floor/kc-souls.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'"));
+  for (const n of ['kc-society','kc-living-core','kc-municipal-justice']) await floor(n);
+  writeFileSync(join(dir, 'kc-souls.mjs'), readFileSync('axiom0-casino/floor/kc-souls.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'"));
   writeFileSync(join(dir, 'kc-home.mjs'), readFileSync('axiom0-casino/floor/kc-home.js', 'utf8').replace("'./kc-souls.js'", "'./kc-souls.mjs'"));
-  writeFileSync(join(dir, 'kc-mind.mjs'), readFileSync('axiom0-casino/floor/kc-mind.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'"));
+  writeFileSync(join(dir, 'kc-mind.mjs'), readFileSync('axiom0-casino/floor/kc-mind.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'"));
   const M = await import(pathToFileURL(join(dir, 'kc-mind.mjs')).href), K = await import(pathToFileURL(join(dir, 'kc-souls.mjs')).href);
   assert.equal(M.focalIds().length, 100); assert.ok(M.isFocal(0) && M.isFocal(49500) && !M.isFocal(1));
   let saved = null; const w = new M.CitizenWorld(() => saved, (j) => { saved = JSON.parse(JSON.stringify(j)); });
@@ -225,8 +225,8 @@ test('citizen mind: sell and move anywhere, money spent once, commuters replan a
   assert.ok(Object.values(back.minds).some((m) => m.adapt > 0), 'some commuters adapted');
 });
 test('home life, shops with Howard as the only employee, and an inside for every building', async () => {
-  for (const n of ['kc-society','kc-living-core']) await floor(n);
-  const three = pathToFileURL('node_modules/three/build/three.module.js').href, fix = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8').replace("'./three.module.js'", `'${three}'`).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'");
+  for (const n of ['kc-society','kc-living-core','kc-municipal-justice']) await floor(n);
+  const three = pathToFileURL('node_modules/three/build/three.module.js').href, fix = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8').replace("'./three.module.js'", `'${three}'`).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'");
   for (const f of ['kc-souls', 'kc-home', 'kc-mind', 'kc-shops', 'bb-interior']) writeFileSync(join(dir, f + '.mjs'), fix(f + '.js'));
   const H = await import(pathToFileURL(join(dir, 'kc-home.mjs')).href), M = await import(pathToFileURL(join(dir, 'kc-mind.mjs')).href), SH = await import(pathToFileURL(join(dir, 'kc-shops.mjs')).href), I = await import(pathToFileURL(join(dir, 'bb-interior.mjs')).href);
   assert.deepEqual(H.traits(77), H.traits(77), 'traits stable');
@@ -262,8 +262,8 @@ test('home life, shops with Howard as the only employee, and an inside for every
   for (const s of ['bed', 'shower', 'kitchen', 'table', 'sofa', 'desk', 'supplies', 'phone']) assert.ok(I.layout('home').stations.some((q) => q.id === s), 'home has ' + s);
 });
 test('fishing dock and the opt-in camera: cast, bite, hook, fight, land once, snap on over-tension; pixel cues only, kept only by choice', async () => {
-  for (const n of ['kc-society','kc-living-core']) await floor(n);
-  const three = pathToFileURL('node_modules/three/build/three.module.js').href, fix = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8').replace("'./three.module.js'", `'${three}'`).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'");
+  for (const n of ['kc-society','kc-living-core','kc-municipal-justice']) await floor(n);
+  const three = pathToFileURL('node_modules/three/build/three.module.js').href, fix = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8').replace("'./three.module.js'", `'${three}'`).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'");
   for (const f of ['kc-souls', 'kc-home', 'kc-mind', 'bb-fishing', 'bb-camera']) writeFileSync(join(dir, f + '.mjs'), fix(f + '.js'));
   const F = await import(pathToFileURL(join(dir, 'bb-fishing.mjs')).href), C = await import(pathToFileURL(join(dir, 'bb-camera.mjs')).href), M = await import(pathToFileURL(join(dir, 'kc-mind.mjs')).href);
   const s = F.makeFishing(); assert.ok(F.charge(s)); for (let i = 0; i < 60; i++) F.step(s, 0.1); assert.equal(s.charge, 1, 'charge is bounded');
@@ -300,8 +300,8 @@ test('NPC Vision link: only well-formed reactions, plain text, the same resident
   const c = new V.Casting(); assert.equal(c.of('Marcus', [7, 8]), 7); assert.equal(c.of('Dee', [7, 8]), 8); assert.equal(c.of('Marcus', [9]), 7, 'same resident every time'); assert.equal(c.of('Third', [7, 8]), null, 'no resident left: nobody plays them');
 });
 test('Kansas City court: cases from real ties, jurors with no tie, damages paid once, each side remembers only their own; speech runs by itself', async () => {
-  for (const n of ['kc-society','kc-living-core']) await floor(n);
-  const fix = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'");
+  for (const n of ['kc-society','kc-living-core','kc-municipal-justice']) await floor(n);
+  const fix = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'");
   for (const f of ['kc-souls', 'kc-home', 'kc-mind', 'kc-court', 'bb-speech']) writeFileSync(join(dir, f + '.mjs'), fix(f + '.js'));
   const K = await import(pathToFileURL(join(dir, 'kc-court.mjs')).href), M = await import(pathToFileURL(join(dir, 'kc-mind.mjs')).href), S = await import(pathToFileURL(join(dir, 'kc-souls.mjs')).href), SP = await import(pathToFileURL(join(dir, 'bb-speech.mjs')).href);
   let saved = null; const w = new M.CitizenWorld(() => saved, (j) => { saved = JSON.parse(JSON.stringify(j)); });
@@ -369,3 +369,4 @@ test('Olathe South Carriage Road retains one display name through the source-bac
  const elsewhere=G.decodeTile({c:8,r:23,s:evidence.rawFeatures,b:[],a:[],n:[]},M);
  assert.equal(elsewhere.streets.filter(road=>road.name==='S Carraige Rd').length,1);
 });
+

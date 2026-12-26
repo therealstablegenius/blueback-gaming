@@ -1,3 +1,4 @@
+import {isMunicipalHeld} from './kc-municipal-justice.js';
 import {onDuty} from './kc-living-core.js';
 /**
  * Citizen Mind and the housing market for the 50,000.
@@ -168,7 +169,7 @@ export class CitizenWorld {
   plan(id) {
     const s = soul(id), m = this.minds[id], home = this.tileOf(id), work = workTile(s), d = km(home, work), line = lineOf(home), rel = m.belief[line] ?? 0.75;
     const walk = Math.round(6 + d * 12), ride = Math.round(6 + d * 3), bus = 10 + ride + Math.round((1 - rel) * 30), avoid = m.avoid && m.avoid.line === line && m.avoid.until > this.minute;
-    const dayStart=(this.day-1)*1440;let start=null;for(let h=0;h<1440;h+=30){if(onDuty(id,dayStart+h)&&!onDuty(id,dayStart+h-1)){start=h;break;}}const mode=start===null?'none':avoid||walk<=bus?'walk':'bus', travel=mode==='walk'?walk:bus;start??=0;
+    const dayStart=(this.day-1)*1440;let start=null;if(!isMunicipalHeld(id,this.minute))for(let h=0;h<1440;h+=30){if(onDuty(id,dayStart+h)&&!onDuty(id,dayStart+h-1)){start=h;break;}}const mode=start===null?'none':avoid||walk<=bus?'walk':'bus', travel=mode==='walk'?walk:bus;start??=0;
     return { mode, line, walk, ride, bus, rel, start, leave: start - travel - m.buffer, km: d, why: mode === 'none' ? 'no shift starts today' : avoid ? `staying off the ${line} bus after a bad wait` : mode === 'walk' ? `walking (${walk} min) beats the ${line} bus (${bus} min with waiting)` : `the ${line} bus (${bus} min) beats walking (${walk} min)` };
   }
   /** One morning commute, played out: wait at the stop, give up or board, arrive on time or late. */
@@ -233,3 +234,4 @@ export class CitizenWorld {
   }
 }
 export const clock = (min) => { const h = Math.floor(((min % 1440) + 1440) % 1440 / 60), mm = Math.floor(((min % 60) + 60) % 60); return `${h % 12 || 12}:${String(mm).padStart(2, '0')} ${h < 12 ? 'AM' : 'PM'}`; };
+

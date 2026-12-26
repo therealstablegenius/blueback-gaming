@@ -1,4 +1,5 @@
 // All employers, stations, personnel, teams and match results in this module are fictional SIM records.
+import {municipalCustody} from './kc-municipal-justice.js';
 import {POPULATION,PLACES,staff,units,occupation,onDuty} from './kc-living-core.js';
 const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
 const key=(s)=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-');
@@ -11,7 +12,7 @@ const CITY_NAMES=Object.freeze({
 const CITY_HOURS='Varied fictional shifts; see employee schedule';
 export function employerFor(id){const o=occupation(id);if(!o)return null;if(o.service)return stationByUnit.get(o.unit)||null;if(o.place==='city'){const name=CITY_NAMES[o.job];return {id:'business-'+key(name),name,hours:CITY_HOURS,source:'SIM'};}const p=PLACES.find(p=>p.id===o.place);return {id:p.id,name:p.name,hours:p.hours,source:'SIM'};}
 export function stationRoster(stationId,minute){const station=STATIONS.find(s=>s.id===stationId);if(!station)return null;const personnel=[];for(const [id,o] of staff){if(stationByUnit.get(o.unit)?.id===stationId)personnel.push({id,job:o.job,unit:o.unit,onDuty:onDuty(id,minute)});}return {station,personnel,working:personnel.filter(p=>p.onDuty),units:units.filter(u=>stationByUnit.get(u.id)?.id===stationId&&u.crew.every(id=>onDuty(id,minute)))};}
-export function buildDirectory(minute){const employers=new Map(),jobs=new Map(),residents=new Array(POPULATION);for(let id=0;id<POPULATION;id++){const o=occupation(id),e=employerFor(id),working=onDuty(id,minute);if(!employers.has(e.id))employers.set(e.id,{...e,employeeIds:[],working:0});const emp=employers.get(e.id);emp.employeeIds.push(id);emp.working+=Number(working);if(!jobs.has(o.job))jobs.set(o.job,{name:o.job,count:0,working:0});const job=jobs.get(o.job);job.count++;job.working+=Number(working);residents[id]={id,job:o.job,employerId:e.id,employer:e.name,onDuty:working};}return {employers:[...employers.values()].sort((a,b)=>a.name.localeCompare(b.name)),jobs:[...jobs.values()].sort((a,b)=>a.name.localeCompare(b.name)),residents};}
+export function buildDirectory(minute){const held=new Set(municipalCustody(minute).map(c=>c.npcId));const employers=new Map(),jobs=new Map(),residents=new Array(POPULATION);for(let id=0;id<POPULATION;id++){const o=occupation(id),e=employerFor(id),working=!held.has(id)&&onDuty(id,minute);if(!employers.has(e.id))employers.set(e.id,{...e,employeeIds:[],working:0});const emp=employers.get(e.id);emp.employeeIds.push(id);emp.working+=Number(working);if(!jobs.has(o.job))jobs.set(o.job,{name:o.job,count:0,working:0});const job=jobs.get(o.job);job.count++;job.working+=Number(working);residents[id]={id,job:o.job,employerId:e.id,employer:e.name,onDuty:working,inCustody:held.has(id)};}return {employers:[...employers.values()].sort((a,b)=>a.name.localeCompare(b.name)),jobs:[...jobs.values()].sort((a,b)=>a.name.localeCompare(b.name)),residents};}
 export const SPORTS=Object.freeze({basketball:{name:'Basketball',rounds:5,teamSize:3},soccer:{name:'Soccer',rounds:5,teamSize:5}});
 const TEAM_NAMES=['Howard Legends','Prospect Panthers','Vine Street Royals','River Market Runners','Blue Hills United','Visitor All-Stars'];
 export const TEAMS=Object.freeze(TEAM_NAMES.map((name,n)=>Object.freeze({id:'team-'+n,name,roster:Array.from({length:5},(_,i)=>(5000+n*127+i*793)%POPULATION),howard:n===0,visitor:n===5,skill:[.70,.58,.63,.55,.61,.60][n]})));
@@ -34,3 +35,4 @@ export class HowardLeague{
  solo(sport){return this.history.filter(m=>m.sport===sport&&m.mode==='solo').reduce((a,m)=>({played:a.played+1,wins:a.wins+Number(m.home>m.away),losses:a.losses+Number(m.home<m.away),draws:a.draws+Number(m.home===m.away),for:a.for+m.home,against:a.against+m.away,shots:a.shots+m.shots,made:a.made+m.made}),empty());}
  snapshot(){return {history:this.history.map(m=>({...m}))};}
 }
+

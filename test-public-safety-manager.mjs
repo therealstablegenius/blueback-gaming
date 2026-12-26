@@ -26,3 +26,42 @@ test('all 50,000 residents have one searchable employer and occupation; every SI
 test('Howard League uses 6 original teams, playable seeded challenges and separate one-on-one/team stats',()=>{assert.equal(TEAMS.length,6);const league=new HowardLeague();for(const sport of ['basketball','soccer'])for(const mode of ['solo','team']){const m=new SportsMatch({sport,mode,seed:25});for(let i=0;i<5;i++){const t=m.target();assert.ok(m.shoot(t.power,t.aim));}assert.equal(m.made,5);assert.equal(m.shoot(.5,.5),null);assert.ok(league.record(m));assert.equal(league.record(m),false);}assert.equal(league.solo('basketball').played,1);assert.equal(league.standings('basketball').find(t=>t.id==='team-5').played,1);const copy=new HowardLeague(league.snapshot());assert.deepEqual(copy.standings('soccer'),league.standings('soccer'));});
 
 test('source catalog keeps official stations and monthly police records separate, with no authorized live claims',()=>{const police=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='HISTORICAL');const fire=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='STATIC_GIS');assert.equal(police.service,'POLICE');assert.equal(fire.service,'FIRE');assert.ok(PUBLIC_SAFETY_SOURCES.every(s=>s.access==='LINK_ONLY'&&s.sourceVintage===null&&s.sourceTag!=='AUTHORIZED_LIVE'));for(const service of ['POLICE','FIRE','EMS'])assert.ok(PUBLIC_SAFETY_SOURCES.some(s=>s.kind==='OFFICIAL_RESOURCE'&&s.service===service));});
+
+
+import {MunicipalDocket,municipalDocket,municipalCustody,isMunicipalHeld} from './axiom0-casino/floor/kc-municipal-justice.js';
+import {admitMunicipalCase,cells} from './axiom0-casino/floor/underground-store.js';
+import {soul,whereNow} from './axiom0-casino/floor/kc-souls.js';
+import {CitizenWorld} from './axiom0-casino/floor/kc-mind.js';
+function completedPolice(q){q.add('POLICE');q.advance();return q.advance();}
+test('fictional municipal referral uses the current call manager, rejects live/EMS/uncompleted and duplicate referrals',()=>{
+ let data;const d=new MunicipalDocket({load:()=>data,save:s=>data=s,eligibleResident:id=>!staff.has(id)}),q=new PublicSafetyCallManager(()=>480);
+ const queued=q.add('POLICE');assert.equal(d.filePoliceReferral(queued,480).ok,false);q.advance();const call=q.advance();
+ assert.equal(d.filePoliceReferral({...call,source:'AUTHORIZED_LIVE'},480).ok,false);
+ assert.equal(d.filePoliceReferral({...call,service:'EMS'},480).ok,false);
+ const r=d.filePoliceReferral(call,480);assert.ok(r.ok);assert.equal(r.case.source,'SIM');assert.equal(r.case.status,'FILED_SIM');assert.equal(d.filePoliceReferral(call,480).ok,false);
+ assert.equal(d.admit(r.case.id,{minute:480,hasCell:true}).ok,false);assert.equal(d.adjudicate(r.case.id).ok,false);
+ q.reset();const next=completedPolice(q);assert.notEqual(call.exerciseKey,next.exerciseKey);assert.ok(d.filePoliceReferral(next,480).ok);
+});
+test('court findings require direct evidence, bar conflicted jurors, and preserve capacity and term limits',()=>{
+ let data;const d=new MunicipalDocket({load:()=>data,save:s=>data=s}),q=new PublicSafetyCallManager(()=>480);
+ const referrals=Array.from({length:3},()=>d.filePoliceReferral(completedPolice(q),480).case);
+ const c=referrals[0];assert.ok(d.begin(c.id).ok);const result=d.adjudicate(c.id,{struck:true,minute:480,conflicts:[(c.npcId+7919)%50000]});assert.equal(result.case.verdict,'GUILTY_SIM');assert.ok(result.case.panel.every(id=>!result.case.recusals.includes(id)));
+ assert.equal(d.admit(c.id,{minute:480,hasCell:false}).ok,false);assert.ok(d.admit(c.id,{minute:480,hasCell:true}).ok);
+ assert.equal(d.admit(c.id,{minute:480,hasCell:true}).ok,false);assert.equal(d.parole(c.id,{minute:500}).ok,false);assert.ok(d.parole(c.id,{minute:1920}).ok);assert.equal(municipalCustody(1920,d).length,0);
+ const term=referrals[1];d.begin(term.id);d.adjudicate(term.id,{minute:480});d.admit(term.id,{minute:480,hasCell:true});assert.equal(d.list(480+4*1440).find(x=>x.id===term.id).status,'RELEASED_SIM');
+ const rumor=referrals[2];d.begin(rumor.id);assert.equal(d.adjudicate(rumor.id).case.verdict,'NOT_GUILTY_SIM');assert.equal(d.admit(rumor.id,{minute:480,hasCell:true}).ok,false);
+});
+test('existing jail cells, NPC work and release use the same municipal docket',()=>{
+ const previous=globalThis.localStorage,entries=new Map();globalThis.localStorage={getItem:k=>entries.get(k)??null,setItem:(k,v)=>entries.set(k,v)};
+ try{
+ const q=new PublicSafetyCallManager(()=>480);const d=new MunicipalDocket({eligibleResident:id=>!staff.has(id)&&ageFor(id)>=21});
+ const c=d.filePoliceReferral(completedPolice(q),480).case;assert.ok(c);assert.equal(cells().jail.some(p=>p?.municipalCaseId===c.id),false);
+ d.begin(c.id);d.adjudicate(c.id,{minute:480});assert.ok(admitMunicipalCase(c.id).ok);
+ const held=cells().jail.find(p=>p?.municipalCaseId===c.id);assert.ok(held);assert.equal(held.name,soul(c.npcId).name);assert.equal(held.residentId,c.npcId);
+ assert.equal(cells().prison.some(p=>p?.municipalCaseId===c.id),false);assert.ok(isMunicipalHeld(c.npcId,480));assert.equal(whereNow(soul(c.npcId),8,1),'in simulated custody');
+ const directory=buildDirectory(480);assert.equal(directory.residents[c.npcId].onDuty,false);assert.equal(directory.residents[c.npcId].inCustody,true);
+ const world=new CitizenWorld(()=>null,()=>{},480);world.minds[c.npcId] ||=world.newMind(c.npcId);assert.equal(world.plan(c.npcId).mode,'none');
+ localStorage.setItem('kc-world-v1',JSON.stringify({minute:480+2*1440}));assert.equal(cells().jail.some(p=>p?.municipalCaseId===c.id),false);assert.equal(municipalDocket.list().find(x=>x.id===c.id).status,'RELEASED_SIM');
+ assert.equal(isMunicipalHeld(c.npcId,480+2*1440),false);
+ }finally{if(previous===undefined)delete globalThis.localStorage;else globalThis.localStorage=previous;}
+});

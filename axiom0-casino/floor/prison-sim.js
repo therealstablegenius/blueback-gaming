@@ -4,6 +4,8 @@ import * as THREE from './three.module.js';
 import { cells as storeCells } from './underground-store.js';
 
 const params = new URLSearchParams(location.search);
+const isJail=params.get('facility')==='jail';
+if(isJail){document.title='Blueback · Simulated municipal jail';document.querySelector('#hud h1').textContent='Municipal jail simulation';}
 const high = params.get('quality') === 'high';
 const coarse = matchMedia('(pointer: coarse)').matches;
 const low = params.get('quality') === 'low' || (coarse && !high);
@@ -344,10 +346,10 @@ const prisoners=[];
 
     // Name the prisoners from the shared justice store (what the courtroom sentenced) and list them on the board.
     {
-      const held = storeCells().prison.filter(Boolean).slice(0, prisoners.length), board = document.createElement('div'); board.id = 'inmate-board';
-      const ttl = document.createElement('b'); ttl.textContent = 'PRISON ROSTER'; board.append(ttl);
+      const held = storeCells()[isJail?'jail':'prison'].filter(Boolean), board = document.createElement('div'); board.id = 'inmate-board';
+      const ttl = document.createElement('b'); ttl.textContent = (isJail?'SIMULATED MUNICIPAL JAIL':'PRISON')+' ROSTER'; board.append(ttl);if(isJail){const back=document.createElement('a');back.href='/courtroom?municipal=';back.textContent='Return to municipal docket';board.append(back,document.createElement('br'));}
       held.forEach((o, i) => {
-        const row = document.createElement('div'); row.textContent = `Cell ${i + 1} (prison cell ${o.cell}): ${o.name} · ${o.offence.name} · ${o.daysLeft} days left`; board.append(row);
+        const row = document.createElement('div'); row.textContent = `Cell ${o.cell}: ${o.name} · ${o.offence.name} · ${o.daysLeft} days left`+(o.municipalCaseId?' · '+o.municipalCaseId+' · SIM':''); board.append(row);if(i>=prisoners.length)return;
         const c = document.createElement('canvas'); c.width = 256; c.height = 48; const g = c.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(0, 0, 256, 48); g.fillStyle = '#ffd9a0'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center'; g.fillText(o.name, 128, 32);
         const labelMap=new THREE.CanvasTexture(c);labelMap.colorSpace=THREE.SRGBColorSpace;
         const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelMap, transparent: true })); sp.scale.set(2.4, 0.45, 1); sp.position.y = 2.2; prisoners[i].mesh.add(sp);
@@ -632,3 +634,4 @@ renderer.render(scene, camera);
 new ResizeObserver(resize).observe(stage);
 window.addEventListener('resize',resize);
 animate();
+

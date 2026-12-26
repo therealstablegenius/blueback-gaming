@@ -9,6 +9,7 @@
  * "2700 block of Prospect Ave", never a house number. They are characters in a game: not real people, not modelled on
  * anyone who lives at those addresses, and not conscious.
  */
+import {isMunicipalHeld} from './kc-municipal-justice.js';
 import { GRID, tileAt, nearestOnStreets } from './kc-grid.js';
 import { SHOPS } from './kc-society.js';
 import {occupation,onDuty,churchEvent,congregation,ageFor} from './kc-living-core.js';
@@ -121,6 +122,7 @@ export const households = (people) => { const by = new Map(); for (const p of pe
 let attendanceSlot=-1,attendanceIds=new Set();
 export function whereNow(s,hour,day=1){
  const h=((hour%24)+24)%24,minute=(day-1)*1440+h*60;
+ if(isMunicipalHeld(s.id,minute))return 'in simulated custody';
  if(onDuty(s.id,minute))return 'at work';
  if(churchEvent(minute)){const slot=Math.floor(minute/30);if(slot!==attendanceSlot){attendanceSlot=slot;attendanceIds=new Set(congregation(minute,id=>score(id,8)));}if(attendanceIds.has(s.id))return 'at church';}
  if(h<6||h>=23)return 'asleep';
@@ -157,3 +159,4 @@ export function find(query, limit = 8) {
   for (let id = 0; id < POP && out.length < limit; id++) { const s = soul(id); if (s.name.toLowerCase().includes(want)) out.push(s); }
   return out;
 }
+
