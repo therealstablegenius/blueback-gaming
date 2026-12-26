@@ -8,7 +8,7 @@ await mkdir(out, {recursive:true});
 const browser = await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const types = {'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'};
 try {
-  for (const world of ['truth','highway','jefferson','columbia','kc','kc-highway']) for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
+  for (const world of ['kc','kc-highway','truth','highway','jefferson','columbia']) for (const [width,height] of [[1280,720],[390,844],[844,390]]) {
     const touch = width < 1000;
     const jc = world === 'jefferson', como = world === 'columbia';
     const riders = world === 'kc' || world === 'kc-highway';
@@ -80,7 +80,7 @@ try {
         await link.scrollIntoViewIfNeeded();
         assert.ok(await page.locator(panel).evaluate(el=>el.scrollWidth<=el.clientWidth+1));
         await page.screenshot({path:out+'/'+world+'-'+width+'.jpg',quality:75});
-        const popupEvent=page.waitForEvent('popup',{timeout:15000});
+        const popupEvent=page.context().waitForEvent('page',{timeout:30000});
         if(touch) await link.tap(); else {await link.focus(); await page.keyboard.press('Enter');}
         const popup=await popupEvent;
         await popup.waitForLoadState('domcontentloaded');

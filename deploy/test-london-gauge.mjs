@@ -123,3 +123,21 @@ test('Riders Hub is an external KC action only, with no game coordinates or trac
   assert.deepEqual(links(regionForMile(35)), []);
   assert.deepEqual(links(regionForMile(249)), []);
 });
+
+test('Enter on the Riders Hub link stays local without cancelling native navigation', () => {
+  const previous=globalThis.document;
+  try {
+    const actions=[];
+    globalThis.document={createElement:tag=>({tag,addEventListener(type,fn){this[type]=fn;}})};
+    renderLive({append(node){actions.push(node);}},'kc');
+    const anchor=actions.find(n=>n.href==='https://lets.ridekc.org/');
+    assert.equal(anchor.target,'_blank');
+    assert.equal(anchor.rel,'noopener noreferrer');
+    let stopped=0;
+    for(const key of ['Escape','Tab','Enter']) {
+      const e={key,stopPropagation(){stopped++;},preventDefault(){assert.fail('native link action cancelled');}};
+      anchor.keydown(e);
+      assert.equal(stopped,key==='Enter'?1:0);
+    }
+  } finally { if(previous===undefined) delete globalThis.document; else globalThis.document=previous; }
+});

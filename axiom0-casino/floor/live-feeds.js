@@ -241,7 +241,12 @@ export function renderLive(el, region, note = '') {
   if (!Object.hasOwn(LIVE, region)) return;
   const h = document.createElement('div'); h.className = 'live-head'; h.textContent = 'LIVE NEAR YOU' + (note ? ' · ' + note : ''); el.append(h);
   for (const [label, url] of LIVE[region]) {
-    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'live-link'; a.textContent = label; el.append(a);
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'live-link'; a.textContent = label;
+    // Preserve native keyboard activation without triggering chat or the highway exit shortcut.
+    if (url === 'https://lets.ridekc.org/') a.addEventListener('keydown', event => {
+      if (event.key === 'Enter') event.stopPropagation();
+    });
+    el.append(a);
   }
   const f = document.createElement('p'); f.className = 'live-fine'; f.textContent = 'Opens the official page in a new tab. Scanner audio is public-safety radio — listen, don\'t interfere.'; el.append(f);
   if (region === 'stl' || region === 'jc' || region === 'como') gaugePanel(el, region);
