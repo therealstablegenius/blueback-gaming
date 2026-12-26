@@ -2,6 +2,7 @@ import { createStage } from './stage.js';
 import { drawFlatStage } from './stage-flat.js';
 import { buildImpala } from './impala.js';
 import { LANES, clamp } from './core.js';
+import { facadeWindows, facadeParts, worldPart } from './facades.js';
 import { loadRoadMaterials } from './road-materials.js';
 import { ROAD_Y, GRADE_Y, ROAD_EDGE, WALK_TILE, roadExtent, sidewalkProfile, surfaceData, parkingOffset } from './road-surface.js';
 const PAL={city:['#080e19','#293646',0x6a85b7],industrial:['#1b141a','#483139',0xff985d],rural:['#111d24','#233827',0xc0d6b1],void:['#161123','#342140',0xb982ff],storm:['#101d25','#1f353d',0x8fc8d1],dawn:['#553c45','#a78979',0xffc48c]};
@@ -104,7 +105,10 @@ export async function createView(canvas,onStatus){
  const mat=(color,roughness=.75,metalness=.05)=>new T.MeshStandardMaterial({color,roughness,metalness});
  const basic=color=>new T.MeshBasicMaterial({color,toneMapped:false});
  const asphalt=mat(0x30343b,.92),brick=mat(0x3d3238,.85),sidewalk=mat(0x55565a,.92);
- const dirt=mat(0x232b24,.99),mark=mat(0xd2bc83,.86),windowMat=basic(0x4d535a),warmWindow=basic(0x9e7b44),chrome=mat(0xd3d4d6,.23,.92),red=basic(0xff452e),amber=basic(0xffb852);
+ const dirt=mat(0x232b24,.99),mark=mat(0xd2bc83,.86),windowMat=mat(0x40515d,.36,.12),warmWindow=mat(0x76552d,.52,.05),chrome=mat(0xd3d4d6,.23,.92),red=basic(0xff452e),amber=basic(0xffb852);
+ const facadeFrame=mat(0x8c8478,.82,.08);
+ warmWindow.emissive.setHex(0xb87938);warmWindow.emissiveIntensity=.65;
+ const facadeMaterials={frame:facadeFrame,glass:windowMat,warm:warmWindow};
  const beam=new T.SpotLight(0xffe6c2,130,75,.43,.43,1.9);scene.add(beam,beam.target);
  let pbrRevision=0, motor=null, run=null,clueMeshes=new Map(),props=[],loadGeneration=0,lost=false;
  function mesh(g,m,x,y,z,w=1,h=1,d=1,parent=root){const o=new T.Mesh(g,m);o.position.set(x,y,z);o.scale.set(w,h,d);parent.add(o);return o;}
@@ -148,7 +152,7 @@ export async function createView(canvas,onStatus){
  }
  function clear(){
   if(echo){echo.dispose();echo.material.dispose();echo=null;}
-  for(const obj of root.children){if(obj.userData.ownedRoad)obj.geometry.dispose();}
+  for(const obj of root.children){if(obj.userData.ownedRoad)obj.geometry.dispose();if(obj.userData.ownedFacade)obj.dispose();}
   root.clear();props=[];clueMeshes.clear();loadGeneration++;
  }
  function reset(r){
@@ -167,12 +171,22 @@ export async function createView(canvas,onStatus){
   for(const side of [-1,1])ribbon(sidewalk,sidewalkProfile(side),WALK_TILE,WALK_TILE);
   function roadBox(m,lane,y,d,w,h,depth){const p=route.sample(d,lane),o=box(m,p.x,y,p.z,w,h,depth);o.rotation.y=p.angle;return o;}
   for(let z=4;z<length-4;z+=8)for(const x of [-1.6,1.6])roadBox(mark,x,.035,z,.10,.025,3.1);
+  const compact=Math.min(innerWidth,innerHeight)<600;
+  const facadeBatches=new Map();
   for(const side of [-1,1]){
    for(let z=8;z<length;z+=29){
     const i=Math.floor(z/29),city=['city','industrial','storm','void'].includes(r.chapter.theme);
     if(city){const h=4+((i*7+r.chapter.id*3)%13),w=6+(i%3)*3,d=12+(i%4)*2,x=side*(15+(i%2)*4);
-     roadBox(brick,x,h/2,z,w,h,d);
-     for(let y=2;y<h-.5;y+=2.5)for(let wx=-2;wx<=2;wx+=2)roadBox((i+y+wx)%3<1?warmWindow:windowMat,x+wx,y,Math.max(0,z-d/2-.03),.8,1.1,.05);
+     const body=roadBox(brick,x,h/2,z,w,h,d);
+     const building={w,h,d,side,index:i,compact},pose={x:body.position.x,z:body.position.z,angle:body.rotation.y};
+     // 116 m route sections bound each batch's culling sphere, even on
+     // long routes. Both sides can share the same material batch.
+     const section=Math.floor(i/4);
+     if(!facadeBatches.has(section))facadeBatches.set(section,{frame:[],glass:[],warm:[]});
+     const batches=facadeBatches.get(section);
+     for(const win of facadeWindows(building))for(const part of facadeParts(building,win)){
+      const p=worldPart(part,pose);batches[p.kind].push(p);
+     }
     }else{const h=4+(i%5),p=route.sample(z,side*(11+i%4*2));mesh(cylGeo,trunk,p.x,h/2,p.z,.21,h,.21);
      for(let k=-1;k<=1;k++)mesh(crown,leaf,p.x+k*1.23,h-.81*Math.abs(k),p.z+Math.sin(13*i+k),1.85,2.45-Math.abs(k)*.71,1.91).rotation.y=i+k;
     }
@@ -181,6 +195,18 @@ export async function createView(canvas,onStatus){
     const lit=route.sample(z,side*5.3);
     const pool=mesh(patch,lightPool,lit.x,ROAD_Y+.055,lit.z,10,17,1);pool.rotateY(lit.angle);pool.rotateX(-Math.PI/2);
    }
+  }
+  // At most three material batches per 116 m section. No per-window draw
+  // objects. Shared cube geometry/materials survive a reset.
+  const dummy=new T.Object3D();
+  for(const batches of facadeBatches.values())for(const [kind,rows] of Object.entries(batches)){
+   if(!rows.length)continue;
+   const batch=new T.InstancedMesh(boxGeo,facadeMaterials[kind],rows.length);
+   for(let i=0;i<rows.length;i++){
+    const p=rows[i];dummy.position.set(p.x,p.y,p.z);dummy.rotation.set(0,p.angle,0);dummy.scale.set(p.sx,p.sy,p.sz);dummy.updateMatrix();
+    batch.setMatrixAt(i,dummy.matrix);
+   }
+   batch.instanceMatrix.needsUpdate=true;batch.computeBoundingSphere();batch.userData.ownedFacade=true;root.add(batch);
   }
   // Camera looks down local +Z. Positive road offsets project to screen left.
   for(const o of r.objects){const g=new T.Group();const p=route.sample(o.z,-LANES[o.lane]);g.position.set(p.x,0,p.z);g.rotation.y=p.angle;root.add(g);

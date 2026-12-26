@@ -1,0 +1,32 @@
+✔ 9 series x 9 distinct chapters with 3 evidence items each (8.895438ms)
+✔ all 100 source routes are reachable, finite, mapped, clipped and playable; 81 unique main routes and 19 alternate roads (220.764698ms)
+✔ route credits identify OSM and Census sources and WGS84 follows the rendered lane (2.654531ms)
+✔ pause prevents movement and brake slows the run (1.265006ms)
+✔ save validation, replay and final completion (1.832032ms)
+✔ missed evidence blocks success, no choice outside actual completion (0.96831ms)
+✔ old chapter saves survive; street completion and the selected alternate persist independently (2.910837ms)
+{"bodies":2616,"oldWindows":26472,"maxCenterOffsetErrorM":24.319090592176416,"maxAngularErrorDegrees":89.65922219348957,"floatingOver1cm":2379,"fullyBehindWall":1521,"highWindows":65422,"compactWindows":54632,"highParts":392532,"compactParts":273160,"candidateFrameBackM":-0.03,"candidatePaneBackM":-0.008}
+✔ original facade frame and pane interlock with every synthetic building on all city routes (908.26875ms)
+✔ desktop and compact budgets use at most three material groups and compact omits sill (69.544116ms)
+✔ record reproducible baseline road resampling drift and new bounded object counts (64.052509ms)
+✔ 81 distinct omens and 162 independent consequences fit the reading limits (58.737903ms)
+✔ each testimony uses an actual pickup and exactly one impossible pickup, even after a replay (70.622787ms)
+✔ only a displayed answer can be given, once, before the final choice (0.740707ms)
+✔ both testimony outcomes and both bargains persist independently on all 100 streets (207.546305ms)
+✔ saves reject malformed IDs and choices and never trust stored prose (2.765689ms)
+✔ fresh HTML exposes an exit and a warning, with the game and sound gated (5.992762ms)
+✔ entry waits for a click even on a deep link, fails closed, then permits retry (4.118728ms)
+✔ packed linear ORM uses one texture, matched tiling and no double roughness scaling (11.161043ms)
+✔ independent load ordering counts complete material sets, never just albedo (4.383898ms)
+✔ missing packed map leaves legacy fallback and never advertises a full set (0.857713ms)
+✔ coarse-pointer tier keeps wetness and skips the nearly uniform marginal channels (0.571241ms)
+✔ metric sidewalk profile meets road and grade, with mirrored 150 mm curb and 4:1 batter (7.69597ms)
+✔ both sidewalk batches follow every actual source route; all seams meet, UVs are metric, budget bounded (280.17122ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1772.538592
