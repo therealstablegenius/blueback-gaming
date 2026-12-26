@@ -1,5 +1,12 @@
 # 06 — Progress Tracker
 
+## 2026-12-26 — Shared flight kernel recovery (verified locally)
+
+The v5.4 file ended after WGS84. Eight aerospace checks failed. Restored the implementation from 94339e15 and added v5.4 body-axis relative velocity for angle-dependent coefficients. The regression test checks required exports, a rotated aircraft and wind, calm air and disabled coefficients. Relative to the prior working kernel, 7,200 default simulation ticks and 1,000 identity-attitude derivative samples matched exactly.
+
+- Combined with the mobile Studio Music fix and offline Geo Lab tools. Node 24 passed 492 root, 22 mock adapter, 215 release, 5 SaaS and 51 nested tests. Casino build, sandbox demo and Chromium audio probe passed. Browser audio signals do not establish device playback.
+- Geo Lab remains offline. No live feed, map expansion, player data or payment changes.
+
 ## 2026-12-25 — Keeper Crossroads street-name transition (tested candidate)
 
 - The original HUD retained W 19th St past Main Street. The shared 3D orientation and simulated GPS now trace the first East 19th leg, with the HUD changing names at the published TIGER/Line junction. At the sampled checkpoints, the maximum distance to the indicated centerline fell from 88.23 m to 0.80 m. OpenStreetMap independently corroborates the junction within 2.01 m. Desktop and touch inputs crossed and returned.

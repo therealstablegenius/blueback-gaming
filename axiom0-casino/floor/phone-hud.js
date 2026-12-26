@@ -71,15 +71,32 @@ export function mountPhoneHud(cfg, page = '') {
 
   // Move the read-outs in. Games keep updating them by id; some are made later, so watch for those too.
   function adopt() {
-    for (const s of slots) if (s.box) for (const e of document.querySelectorAll(s.sel)) if (!root.contains(e)) s.box.append(e);
+    for (const s of slots) if (s.box) for (const e of document.querySelectorAll(s.sel)) {
+      // The casino switches between the walker and rooms without a page load.
+      if (page === 'index' && e.matches('.sx8-dock')) continue;
+      if (!root.contains(e)) s.box.append(e);
+    }
     for (const e of document.querySelectorAll(cfg.msgs)) if (!msgs.contains(e)) msgs.append(e);
   }
   adopt(); new MutationObserver(adopt).observe(document.body, { childList: true });
 
   const shown = (e) => { if (!e) return false; const r = e.getClientRects(); return r.length > 0 && getComputedStyle(e).visibility !== 'hidden'; };
+  const casinoMusic = page === 'index' && slots.find(s => s.label === 'MUSIC');
+  function placeCasinoMusic() {
+    const station = globalThis.BBStation;
+    const dock = station?.dockEl;
+    if (!casinoMusic || !dock) return;
+    const walking = shown(host);
+    if (walking === (dock.parentElement === casinoMusic.box)) return;
+    if (open === casinoMusic) pull(null);
+    station.setExpanded(false);
+    (walking ? casinoMusic.box : document.body).append(dock);
+    station.place();
+  }
   const usable = (e) => !e.hidden && !e.classList.contains('hidden') && (!e.matches('.bb-jukebox,#car-radio') || e.classList.contains('on')) && (e.tagName === 'CANVAS' || !!e.textContent.trim() || !!e.querySelector('canvas,iframe'));
   function refresh() { for (const s of slots) s.tab.hidden = s.box ? ![...s.box.children].some(usable) : !document.querySelector(s.press); }
   function tick() {
+    placeCasinoMusic();
     const covered = document.body.classList.contains('oc-playing') || [...document.querySelectorAll(COVERS)].some((e) => !root.contains(e) && shown(e));
     const live = !covered && cfg.live.some((q) => shown(document.querySelector(q)));
     if (root.hidden === live) { root.hidden = !live; if (!live) { showTabs(false); if(open?.label==='MUSIC')pull(null); } }

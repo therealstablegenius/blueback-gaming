@@ -1,0 +1,27 @@
+<details><summary>FAA · Airport and runway lookup · 24 Dec 2026</summary>
+<label for="airport">PUBLIC USE · SEARCH BY NAME, CITY OR FAA ID</label>
+<input type=search id=airport value=MCI><select id=matches aria-label="Matching airports"></select>
+<output id=airinfo></output><canvas id=diagram aria-label="Approximate runway diagram, north up" style="height:280px;cursor:default" width=800 height=400></canvas>
+<aside>FAA NASR cycle effective December 24, 2026. Static snapshot, for simulation only. Missing runway ends are omitted from the diagram. Listed dimensions in feet. No current operational status.</aside></details>
+<script>
+{
+const records=__AIRPORTS__,search=document.getElementById('airport'),choices=document.getElementById('matches'),out=document.getElementById('airinfo'),canvas=document.getElementById('diagram');
+let filtered;
+function diagram(){
+const a=filtered[choices.selectedIndex],c=canvas.getContext('2d'),w=canvas.clientWidth||400;
+canvas.width=w*2;canvas.height=560;c.scale(2,2);
+if(!a){out.textContent='No matching public airport.';return}
+const paths=Object.entries(a.runways).filter(([k,r])=>Object.keys(r.ends).length===2);
+out.textContent=a.name+' · '+a.city+', '+a.state+'\n'+Object.entries(a.runways).map(([k,r])=>k+' · '+(r.lengthFt||'?')+' × '+(r.widthFt||'?')+' ft').join('\n')+'\n'+paths.length+' complete endpoint pairs';
+const local=([x,y])=>[(x-a.point[0])*Math.cos(a.point[1]*Math.PI/180),a.point[1]-y];
+const factor=Math.min(w-96,216)/2/Math.max(.0001,...paths.flatMap(([k,r])=>Object.values(r.ends).flatMap(local).map(Math.abs)));
+c.fillStyle='#fefefe';c.textAlign='center';c.font='bold 12px sans-serif';
+for(const [,r] of paths){
+ c.beginPath();c.strokeStyle='#70e4ce';c.lineWidth=5;
+ for(const [label,p] of Object.entries(r.ends)){const [x,y]=local(p),i=w/2+x*factor,j=140+y*factor;c.lineTo(i,j);c.fillText(label,i+15,j-6)}c.stroke()
+}}
+function lookup(){const q=search.value.trim().toUpperCase();filtered=records.filter(a=>[a.id,a.name,a.city,a.state].some(s=>s.includes(q))).sort((a,b)=>(b.id===q)-(a.id===q)).slice(0,100);
+choices.replaceChildren(...filtered.map(a=>new Option(a.id+' · '+a.name+' · '+a.state)));diagram()}
+search.oninput=lookup;choices.onchange=diagram;search.parentElement.ontoggle=diagram;window.addEventListener('resize',diagram);lookup()
+}
+</script>

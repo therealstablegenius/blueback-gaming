@@ -18,6 +18,8 @@
 .sx8-in-drawer{position:static!important;display:block;max-width:100%;pointer-events:auto;}
 .sx8-in-drawer .sx8-anchor,.sx8-in-drawer .sx8-close{display:none;}
 .sx8-in-drawer .sx8{max-height:none;margin:0;background:rgba(12,10,16,.45);border:0;padding:4px;}
+#studioBar .sx8-dock{position:relative;inset:auto;flex:none;}
+#studioBar .sx8{position:absolute;top:calc(100% + 6px);right:0;max-width:calc(100vw - 20px);}
 @media (max-height:500px){.sx8{max-height:calc(100dvh - 70px)}}
 @media (prefers-reduced-motion:reduce){.sx8{backdrop-filter:none}}
 /* The title opens a shared roster without adding an extra radio row. */
