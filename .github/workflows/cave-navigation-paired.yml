@@ -1,0 +1,71 @@
+name: Cave navigation paired visual evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/cave-world.html'
+      - 'axiom0-casino/floor/cave-world.css'
+      - 'deploy/test-cave-navigation.mjs'
+      - '.github/workflows/cave-navigation-paired.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cave-navigation-paired-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Build exact baseline
+        run: |
+          mkdir -p "$RUNNER_TEMP/cave-evidence"
+          git fetch --depth=1 origin 333439f8e01ffac79d19d9b52fe24c303d333b6a
+          for f in cave-world.html cave-world.css; do
+            git show 333439f8e01ffac79d19d9b52fe24c303d333b6a:axiom0-casino/floor/$f > axiom0-casino/floor/$f
+          done
+          npm run build:casino
+          for f in cave-world.html cave-world.css; do
+            cp dist-casino/casino-floor/$f "$RUNNER_TEMP/cave-evidence/baseline-$f"
+          done
+          git restore --source=HEAD -- axiom0-casino/floor/cave-world.html axiom0-casino/floor/cave-world.css
+          test -z "$(git diff --name-only -- axiom0-casino/floor/cave-world.html axiom0-casino/floor/cave-world.css)"
+          { git rev-parse HEAD; node -v; lscpu; free -h; npx --prefix engine/axiom playwright --version; } > "$RUNNER_TEMP/cave-evidence/runner.txt"
+      - run: npm run build:casino
+      - name: Paired browser checks
+        run: EVIDENCE_DIR="$RUNNER_TEMP/cave-evidence" node deploy/test-cave-navigation.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cave-navigation-evidence
+          path: ${{ runner.temp }}/cave-evidence
+          if-no-files-found: warn
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: npm test
+      - run: npm run test:portals
+      - run: npm run test:engine
+      - run: npm run test:genine
+      - run: npm run test:release
+      - run: npm run test:saas
