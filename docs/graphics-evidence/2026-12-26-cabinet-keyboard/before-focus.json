@@ -1,0 +1,1244 @@
+[
+  {
+    "width": 440,
+    "height": 320,
+    "forward": [
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 145.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 150.109375,
+        "right": 208.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 213.03125,
+        "right": 327.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 332.03125,
+        "right": 376.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "cab-host",
+        "visible": false,
+        "focusVisible": true,
+        "left": 381.03125,
+        "right": 471.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "limits-deck",
+        "visible": true,
+        "focusVisible": true,
+        "left": 387.03125,
+        "right": 436.09375,
+        "scroll": 89,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      }
+    ],
+    "reverse": [
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 292.03125,
+        "right": 382.03125,
+        "scroll": 89,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 243.03125,
+        "right": 287.03125,
+        "scroll": 89,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 124.03125,
+        "right": 238.03125,
+        "scroll": 89,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 61.109375,
+        "right": 119.03125,
+        "scroll": 89,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "SELECT",
+        "visible": false,
+        "focusVisible": true,
+        "left": -31.890625,
+        "right": 56.109375,
+        "scroll": 89,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      }
+    ]
+  },
+  {
+    "width": 479,
+    "height": 320,
+    "forward": [
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 145.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 150.109375,
+        "right": 208.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 213.03125,
+        "right": 327.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 332.03125,
+        "right": 376.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 381.03125,
+        "right": 471.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "limits-deck",
+        "visible": false,
+        "focusVisible": true,
+        "left": 476.03125,
+        "right": 525.09375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      }
+    ],
+    "reverse": [
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 381.03125,
+        "right": 471.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 332.03125,
+        "right": 376.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 213.03125,
+        "right": 327.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 150.109375,
+        "right": 208.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 145.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      }
+    ]
+  },
+  {
+    "width": 480,
+    "height": 320,
+    "forward": [
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 145.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 150.109375,
+        "right": 208.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 213.03125,
+        "right": 327.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 332.03125,
+        "right": 376.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 381.03125,
+        "right": 471.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "limits-deck",
+        "visible": false,
+        "focusVisible": true,
+        "left": 476.03125,
+        "right": 525.09375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      }
+    ],
+    "reverse": [
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 381.03125,
+        "right": 471.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 332.03125,
+        "right": 376.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 213.03125,
+        "right": 327.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 150.109375,
+        "right": 208.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 145.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      }
+    ]
+  },
+  {
+    "width": 481,
+    "height": 320,
+    "forward": [
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 145.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 150.109375,
+        "right": 208.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 213.03125,
+        "right": 327.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 332.03125,
+        "right": 376.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 381.03125,
+        "right": 471.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "limits-deck",
+        "visible": false,
+        "focusVisible": true,
+        "left": 476.03125,
+        "right": 525.09375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      }
+    ],
+    "reverse": [
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 381.03125,
+        "right": 471.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 332.03125,
+        "right": 376.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 213.03125,
+        "right": 327.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 150.109375,
+        "right": 208.03125,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 145.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      },
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 206.21875
+      }
+    ]
+  },
+  {
+    "width": 568,
+    "height": 320,
+    "forward": [
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 184.015625,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 189.015625,
+        "right": 246.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 251.9375,
+        "right": 365.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 370.9375,
+        "right": 414.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 419.9375,
+        "right": 509.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "limits-deck",
+        "visible": true,
+        "focusVisible": true,
+        "left": 514.9375,
+        "right": 564,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      }
+    ],
+    "reverse": [
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 419.9375,
+        "right": 509.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 370.9375,
+        "right": 414.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 251.9375,
+        "right": 365.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 189.015625,
+        "right": 246.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 184.015625,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      }
+    ]
+  },
+  {
+    "width": 600,
+    "height": 320,
+    "forward": [
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 216.015625,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 221.015625,
+        "right": 278.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 283.9375,
+        "right": 397.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 402.9375,
+        "right": 446.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 451.9375,
+        "right": 541.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "limits-deck",
+        "visible": true,
+        "focusVisible": true,
+        "left": 546.9375,
+        "right": 596,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      }
+    ],
+    "reverse": [
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 451.9375,
+        "right": 541.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 402.9375,
+        "right": 446.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 283.9375,
+        "right": 397.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 221.015625,
+        "right": 278.9375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 57.109375,
+        "right": 216.015625,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      },
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 4,
+        "right": 52.109375,
+        "scroll": 0,
+        "deckHeight": 53,
+        "spinY": 210.75
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "forward": [
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 8,
+        "right": 56.109375,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 63.109375,
+        "right": 175.6875,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 182.6875,
+        "right": 240.609375,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 247.609375,
+        "right": 331,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 338,
+        "right": 382,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 135.796875,
+        "right": 198.140625,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "limits-deck",
+        "visible": true,
+        "focusVisible": true,
+        "left": 205.140625,
+        "right": 254.203125,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      }
+    ],
+    "reverse": [
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 135.796875,
+        "right": 198.140625,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 338,
+        "right": 382,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 247.609375,
+        "right": 331,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 182.6875,
+        "right": 240.609375,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 63.109375,
+        "right": 175.6875,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      },
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 8,
+        "right": 56.109375,
+        "scroll": 0,
+        "deckHeight": 109,
+        "spinY": 473.71875
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "forward": [
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 49.453125,
+        "right": 106.09375,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 118.09375,
+        "right": 339.09375,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 351.09375,
+        "right": 430.671875,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 442.671875,
+        "right": 551.953125,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 563.953125,
+        "right": 616.578125,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 628.578125,
+        "right": 713.3125,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "limits-deck",
+        "visible": true,
+        "focusVisible": true,
+        "left": 725.3125,
+        "right": 794.546875,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      }
+    ],
+    "reverse": [
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 628.578125,
+        "right": 713.3125,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 563.953125,
+        "right": 616.578125,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 442.671875,
+        "right": 551.953125,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 351.09375,
+        "right": 430.671875,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 118.09375,
+        "right": 339.09375,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      },
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 49.453125,
+        "right": 106.09375,
+        "scroll": 0,
+        "deckHeight": 51,
+        "spinY": 208.75
+      }
+    ]
+  },
+  {
+    "width": 1280,
+    "height": 720,
+    "forward": [
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 267.453125,
+        "right": 324.09375,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 336.09375,
+        "right": 557.09375,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 569.09375,
+        "right": 648.671875,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 660.671875,
+        "right": 769.953125,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 781.953125,
+        "right": 834.578125,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 846.578125,
+        "right": 931.3125,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "limits-deck",
+        "visible": true,
+        "focusVisible": true,
+        "left": 943.3125,
+        "right": 1012.546875,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      }
+    ],
+    "reverse": [
+      {
+        "id": "cab-host",
+        "visible": true,
+        "focusVisible": true,
+        "left": 846.578125,
+        "right": 931.3125,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "ez-chat",
+        "visible": true,
+        "focusVisible": true,
+        "left": 781.953125,
+        "right": 834.578125,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "voice",
+        "visible": true,
+        "focusVisible": true,
+        "left": 660.671875,
+        "right": 769.953125,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "focus",
+        "visible": true,
+        "focusVisible": true,
+        "left": 569.09375,
+        "right": 648.671875,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "SELECT",
+        "visible": true,
+        "focusVisible": true,
+        "left": 336.09375,
+        "right": 557.09375,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      },
+      {
+        "id": "A",
+        "visible": true,
+        "focusVisible": true,
+        "left": 267.453125,
+        "right": 324.09375,
+        "scroll": 0,
+        "deckHeight": 61,
+        "spinY": 531.015625
+      }
+    ]
+  }
+]

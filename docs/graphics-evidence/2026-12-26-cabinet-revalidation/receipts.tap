@@ -1,0 +1,13 @@
+✔ Root three variants: actual receipt renderer displays honest settled values and clears old results (61.793676ms)
+✔ Blueback five themes: actual receipt renderer displays honest settled values and clears old results (2.837797ms)
+✔ Orbital Slots: actual receipt renderer displays honest settled values and clears old results (3.165872ms)
+✔ Oracle Classic: actual receipt renderer displays honest settled values and clears old results (8.968226ms)
+✔ all interfaces use actual completed settlement, not animation or gross return (8.335975ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 409.130579

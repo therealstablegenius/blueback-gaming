@@ -1,0 +1,96 @@
+name: Cabinet paired demo-disclosure evidence
+on:
+  pull_request:
+    paths:
+      - 'public/cabinet.html'
+      - 'public/stage.css'
+      - 'public/stage.js'
+      - 'deploy/test-cabinet-landscape*.mjs'
+      - '.github/workflows/cabinet-demo-paired.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: cabinet-demo-paired-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      # The full regression and Graphics jobs execute the true branch tree.
+      # This temporary file replacement is scoped to the paired diagnostic
+      # and cannot qualify the candidate for release.
+      - name: Diagnostic only — intact deployed aerospace fixture
+        run: |
+          test "$(git rev-parse HEAD:axiom0-casino/floor/aerospace-core.js)" = ba9a3ff5e7c2b67dff4fd11dabf51b15a4c70718
+          git fetch --depth=1 origin e1307e145e1ef040dd1bf2ddab6a4890e3d99ff8
+          git show e1307e145e1ef040dd1bf2ddab6a4890e3d99ff8:axiom0-casino/floor/aerospace-core.js > axiom0-casino/floor/aerospace-core.js
+          test "$(git hash-object axiom0-casino/floor/aerospace-core.js)" = f00f84524a8cc3b02baab731ef084053272dbc38
+          mkdir -p "$RUNNER_TEMP/cabinet-paired"
+          printf '%s\n' 'Paired diagnostic uses production aerospace blob f00f84524a8cc3b02baab731ef084053272dbc38 due to main blocker #260. Full release gates remain independent.' > "$RUNNER_TEMP/cabinet-paired/diagnostic-fixture.txt"
+      - name: Pin exact baseline and record runner
+        run: |
+          mkdir -p "$RUNNER_TEMP/cabinet-paired"
+          git fetch --depth=1 origin 328bd0c99f74f2af645b2398b2fe8f80528cdeb6
+          git show 328bd0c99f74f2af645b2398b2fe8f80528cdeb6:public/cabinet.html > public/cabinet.html
+          git show 328bd0c99f74f2af645b2398b2fe8f80528cdeb6:public/stage.css > public/stage.css
+          git show 328bd0c99f74f2af645b2398b2fe8f80528cdeb6:public/stage.js > public/stage.js
+          npm run build:casino
+          cp dist-casino/cabinet.html "$RUNNER_TEMP/cabinet-paired/baseline-built.html"
+          cp dist-casino/stage.css "$RUNNER_TEMP/cabinet-paired/baseline-stage.css"
+          cp dist-casino/stage.js "$RUNNER_TEMP/cabinet-paired/baseline-stage.js"
+          git restore --source=HEAD -- public/cabinet.html public/stage.css public/stage.js
+          test -z "$(git diff --name-only -- public/cabinet.html public/stage.css public/stage.js)"
+          { git rev-parse HEAD; node -v; lscpu; free -h; npx --prefix engine/axiom playwright --version; } > "$RUNNER_TEMP/cabinet-paired/runner.txt"
+      - run: npm run build:casino
+      - name: Paired layout and receipts
+        run: |
+          test -e node_modules/playwright || ln -s "$PWD/engine/axiom/node_modules/playwright" node_modules/playwright
+          EVIDENCE_DIR="$RUNNER_TEMP/cabinet-paired" CABINET_ASSET_DIR="$PWD/dist-casino" node deploy/test-cabinet-landscape.mjs
+      - name: Adjacent short-landscape input boundaries
+        if: always()
+        run: |
+          mkdir -p "$RUNNER_TEMP/cabinet-paired/adjacent"
+          cp "$RUNNER_TEMP/cabinet-paired"/baseline-* "$RUNNER_TEMP/cabinet-paired/adjacent/"
+          PROFILES=shortMinus,shortPlus EVIDENCE_DIR="$RUNNER_TEMP/cabinet-paired/adjacent" CABINET_ASSET_DIR="$PWD/dist-casino" node deploy/test-cabinet-landscape.mjs
+      - name: Software rendering diagnostics and context recovery
+        if: always()
+        run: |
+          EVIDENCE_DIR="$RUNNER_TEMP/cabinet-paired" CABINET_ASSET_DIR="$PWD/dist-casino" node deploy/test-cabinet-landscape-extra.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cabinet-paired-evidence
+          path: ${{ runner.temp }}/cabinet-paired
+          if-no-files-found: warn
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: npm test
+      - run: npm run test:portals
+      - run: npm run test:engine
+      - run: npm run test:genine
+      - run: npm run test:release
+      - run: npm run test:saas
+      - run: node --test test-slot-receipts.mjs
