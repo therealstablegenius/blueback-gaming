@@ -35,6 +35,11 @@ def inspect(target):
     # Heading -> close -> turn -> quality; controller activates both controls.
     tap(target, 13)
     assert target.evaluate("document.activeElement.id") == 'vehicle-preview-close'
+    # Wrap backwards within the open inspection rather than reaching Start.
+    tap(target, 12)
+    assert target.evaluate("document.activeElement.id") == 'vehicle-preview-quality'
+    tap(target, 13)
+    assert target.evaluate("document.activeElement.id") == 'vehicle-preview-close'
     tap(target, 13)
     assert target.evaluate("document.activeElement.id") == 'vehicle-preview-turn'
     tap(target, 0)
@@ -43,6 +48,15 @@ def inspect(target):
     tap(target, 0)
     low = int(panel.get_attribute('data-triangles'))
     assert 0 < low < high
+    tap(target, 13)
+    assert target.evaluate("document.activeElement.id") == 'vehicle-preview-close'
+    # Mouse/keyboard focus can move independently. Controller A must return
+    # to the inspection menu without accidentally activating Start.
+    target.locator('#start').focus()
+    tap(target, 0)
+    assert target.evaluate("document.activeElement.id") == 'vehicle-preview-close'
+    assert target.evaluate('TheDonMobility.snapshot()') is None
+    assert target.locator('#vehicle-preview-canvas canvas').count() == 1
     # Back wins even if A and a directional edge arrive simultaneously.
     frames(target, [0,1,13])
     target.wait_for_function("document.querySelector('#vehicle-inspection').hidden")
@@ -103,6 +117,6 @@ with sync_playwright() as p:
                 page.wait_for_url(BASE+'/index.html', timeout=5000)
                 assert page.title() == 'Campaign return fixture'
             assert not errors,errors
-            print(json.dumps({'role':role,'touch_emulation':mobile,'embedded':embedded,'craft':craft,'preview_triangles':[high,low],'controller_turn_lod_close':True,'fresh_back_return':True,'page_errors':errors}),flush=True)
+            print(json.dumps({'role':role,'touch_emulation':mobile,'embedded':embedded,'craft':craft,'preview_triangles':[high,low],'controller_turn_lod_close':True,'inspection_focus_scope':True,'fresh_back_return':True,'page_errors':errors}),flush=True)
             ctx.close()
     browser.close()

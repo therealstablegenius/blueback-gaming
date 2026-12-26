@@ -175,3 +175,30 @@ test('debrief Back has priority over a simultaneous replay selection and does no
  f.set([0,1]);f.tick(5);assert.equal(f.snap(),null);assert.deepEqual(f.exits,[]);
  f.set();f.tick();f.set([1]);f.tick();assert.deepEqual(f.exits,[{route:'standalone'}]);
 });
+
+test('controller inspection navigation stays within the open turntable and never starts a course from stale background focus',()=>{
+ for(const embedded of [false,true])for(const role of ['don','ally'])for(const chapter of [1,5,9]){
+  const f=fixture(role,chapter,embedded?'dustkart':'deepwatch',{embedded,autoStart:false});
+  f.tick();const tap=button=>{f.set([button]);f.tick();f.set();f.tick()};
+  const active=()=>f.$('hangar').ownerDocument.activeElement?.id;
+  f.$('inspect-vehicle').click();
+  tap(13);assert.equal(active(),'vehicle-preview-close');
+  tap(12);assert.equal(active(),'vehicle-preview-quality','up wraps within inspection, never to Start');
+  tap(13);assert.equal(active(),'vehicle-preview-close');
+  tap(13);assert.equal(active(),'vehicle-preview-turn');
+  tap(13);assert.equal(active(),'vehicle-preview-quality');
+  tap(13);assert.equal(active(),'vehicle-preview-close','down wraps within inspection, never to role fields');
+  // A mouse/keyboard focus change or graphics interruption can move focus
+  // outside the currently available controller menu.
+  f.$('start').focus();tap(0);
+  assert.equal(f.snap(),null,'stale background A must not launch the course');
+  assert.equal(active(),'vehicle-preview-close');
+  f.$('vehicle-preview-turn').disabled=true;f.$('vehicle-preview-quality').disabled=true;
+  f.$('vehicle-preview-quality').focus();tap(0);
+  assert.equal(active(),'vehicle-preview-close');
+  assert.equal(f.$('vehicle-inspection').hidden,false,'recover focus without activating Close');
+  tap(13);assert.equal(active(),'vehicle-preview-close');
+  tap(1);assert.equal(f.$('vehicle-inspection').hidden,true);
+  assert.equal(active(),'inspect-vehicle');assert.equal(f.snap(),null);
+ }
+});

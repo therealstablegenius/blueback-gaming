@@ -95,7 +95,13 @@ function hud(){
 function input(pad){
  return {x:Number(held.has('right'))-Number(held.has('left'))+pad.x,y:Number(held.has('up'))-Number(held.has('down'))+pad.y,power:Number(held.has('more'))-Number(held.has('less'))+pad.power,aux:held.has('aux')};
 }
-function menuControls(){return [...(state?.status==='complete'?$('result'):$('hangar')).querySelectorAll('button,select')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length)}
+function inspectionOpen(){return !state&&!$('vehicle-inspection').hidden}
+function menuControls(){
+ // The open turntable is its own controller menu. Do not let the D-pad
+ // wrap onto background controls (including Start) while inspecting art.
+ const root=state?.status==='complete'?$('result'):inspectionOpen()?$('vehicle-inspection'):$('hangar');
+ return [...root.querySelectorAll('button,select')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
+}
 function menuPad(edges){
  // Give Back priority over selection or navigation. A fresh edge backs out
  // exactly one level; a held B cannot cascade from pause to hangar to mission.
@@ -108,10 +114,14 @@ function menuPad(edges){
   return;
  }
  const controls=menuControls();if(!controls.length)return;
- if(!state&&!$('vehicle-inspection').hidden&&document.activeElement===$('vehicle-preview-title')){$('vehicle-preview-close').focus();return}
-
  let index=controls.indexOf(document.activeElement);
- if(index<0){controls[0].focus();index=0}
+ if(index<0){
+  controls[0].focus();
+  // A heading, disabled button or outside focus can be left by a mouse,
+  // keyboard or context interruption. Re-enter without activating anything.
+  if(inspectionOpen())return;
+  index=0;
+ }
  const target=controls[index],back=edges.includes(12)||edges.includes(14),forward=edges.includes(13)||edges.includes(15);
  if(target.tagName==='SELECT'&&(edges.includes(14)||edges.includes(15))){
   const dir=edges.includes(15)?1:-1;target.selectedIndex=Math.max(0,Math.min(target.options.length-1,target.selectedIndex+dir));
