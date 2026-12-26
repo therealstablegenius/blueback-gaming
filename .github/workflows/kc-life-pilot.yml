@@ -1,0 +1,26 @@
+name: KC Life pilot (fictional, development only)
+on:
+  pull_request:
+    paths:
+      - 'sim/life/**'
+      - '.github/workflows/kc-life-pilot.yml'
+      - 'axiom0-casino/floor/kc-souls.js'
+      - 'axiom0-casino/floor/kc-mind.js'
+      - 'axiom0-casino/floor/kc-home.js'
+      - 'axiom0-casino/floor/kc-society.js'
+      - 'axiom0-casino/floor/kc-grid.js'
+      - 'test-kc-map.mjs'
+permissions:
+  contents: read
+jobs:
+  offline-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node --test sim/life/lifecycle.test.mjs
+      - run: node --test --test-name-pattern='the 50,000|citizen mind:|Kansas City Dash:' test-kc-map.mjs
+      - run: node sim/life/demo.mjs 188
