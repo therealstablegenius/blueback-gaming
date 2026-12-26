@@ -50,12 +50,12 @@
     <h1>Learn how to learn. Then earn a living wage moving America.</h1>
     <p class="lead">Build reading and test skills, then explore health care, trucking, aviation, boating and freight. Start with a free class and work at your own pace.</p>
     <p class="actions"><a class="button" href="#enroll">Enroll free</a> <a class="button ghost" href="#catalog">Browse classes</a></p>
-    <a class="cdl" href="#enroll/CDL-101">Start free CDL permit prep &rarr;</a>
+    <a class="cdl" href="#enroll/CDL-101">Start free CDL permit prep &rarr;</a> <a class="cdl" href="#cdl-map">Driving maps and bridge safety lab</a>
   </div>
   <figure class="promo"><video src="./university-commercial.mp4" poster="./university-share.jpg" controls playsinline preload="none" aria-label="Blueback University commercial, 37 seconds"></video><figcaption>Watch the Blueback University commercial (0:37)</figcaption></figure>
 </section>
 <nav class="quick" aria-label="Explore the Institute">
-  <a href="#programs">Programs</a>
+  <a href="#programs">Programs</a><a href="#cdl-map">CDL driving maps</a>
   <a href="/university-directory.html#practice">Practice all 67 courses</a>
   <a href="#how">How we teach</a>
   <a href="#certificates">Certificates</a>
@@ -68,6 +68,57 @@
   <p>New to Blueback? Start with Discovery or Learning Core. Try a 3D lab in the <a href="/operating-room">operating room</a>, <a href="/ekg">EKG lab</a> or <a href="/anatomy">human body explorer</a>.</p>
   <div id="tracks" class="tracks"></div>
   <p><a href="#catalog">View all classes</a> &middot; <a href="/practice">Original Institute practice tests</a></p>
+</section>
+
+
+<section id="cdl-map" class="cdl-lab" aria-labelledby="cdl-lab-title">
+  <p class="eyebrow">CDL permit prep &middot; Class A and B</p>
+  <h2 id="cdl-lab-title">Commercial driving map and hazard lab</h2>
+  <p>Read real roads, recognize restrictions, compare your vehicle and load against posted limits, and decide when to stop and obtain a verified truck-legal route. Practice in the classroom only; never operate this lab while driving.</p>
+  <div class="cdl-warning"><strong>⚠ Kansas City: Independence Avenue railroad underpass near Wilson Avenue</strong>
+    <p>Reported 12 ft (144 in) clearance, reported February 2026. A 13 ft 6 in training trailer is 18 inches taller. Do not approach or attempt passage. This is a historical teaching reference, not a current survey or driving instruction. <a href="https://www.kctv5.com/2026/02/04/kansas-citys-truck-eating-bridge-sees-fewer-crashes-after-safety-improvements/" target="_blank" rel="noopener noreferrer">Case study source</a>.</p>
+  </div>
+  <div class="cdl-layout">
+    <div>
+      <div class="form cdl-controls">
+        <label>Study area or road corridor
+          <select id="cdl-area">
+            <option value="bridge">Independence Avenue · low bridge</option>
+            <option value="i70">I-70 · downtown interchange study</option>
+            <option value="i35">I-35 · downtown corridor study</option>
+            <option value="urban">18th &amp; Vine · urban delivery study</option>
+          </select>
+        </label>
+        <button class="button" type="button" id="cdl-map-load">Load Blueback street map</button>
+      </div>
+      <canvas id="cdl-canvas" width="720" height="520" role="img" aria-label="Real street centerlines and highlighted study corridor. Text description below."></canvas>
+      <p class="muted" id="cdl-map-status" role="status">Select a study area and load the existing Blueback Kansas City street tiles. No route is cleared for travel.</p>
+      <p class="cdl-legend"><strong>Legend:</strong> <span class="cdl-key road">Road centerlines</span> <span class="cdl-key focus">Study corridor</span> <span class="cdl-key blocked">Warning area (approximate)</span></p>
+      <p>Street geometry: Blueback's existing Kansas City tile service, sourced from Census TIGERweb. Centerlines contain no verified truck clearance, road legality or route connectivity guarantee. Missing data is never proof of safe passage.</p>
+    </div>
+    <div>
+      <h3>Bridge height decision</h3>
+      <p>Enter the total measured height of a fictional vehicle and load, not a guessed trailer height.</p>
+      <div class="form cdl-controls">
+        <label>Feet <input id="cdl-feet" type="number" min="1" max="30" step="1" value="13" inputmode="numeric"></label>
+        <label>Inches <input id="cdl-inches" type="number" min="0" max="11" step="1" value="6" inputmode="numeric"></label>
+      </div>
+      <p id="cdl-decision" class="cdl-warning" role="status"></p>
+      <h3>Plan, check, decide</h3>
+      <ol>
+        <li>Identify the route, road class, overpasses, railway crossings, signs and safe places to stop <em>before</em> entering restricted segments.</li>
+        <li>Check actual total height, width, length, axle weights, signs, limits, work zones and weather against current official data.</li>
+        <li>When a restriction, missing information or uncertainty exists, stop safely before committing and consult dispatch, road authority or instructor for a verified truck-legal alternative.</li>
+      </ol>
+      <p><a href="https://traveler.modot.org/mcmaps/Help" target="_blank" rel="noopener noreferrer">MoDOT size and weight map guide</a> &middot; <a href="https://traveler.modot.org/mapv3/" target="_blank" rel="noopener noreferrer">MoDOT current road conditions</a></p>
+    </div>
+  </div>
+  <h3>Read the map: safety decision practice</h3>
+  <p>Answer each scenario; review explanations and retry. All five correct are required for this practice mastery check. This does not award official training credit.</p>
+  <div id="cdl-quiz" class="cdl-quiz"></div>
+  <p><button class="button" id="cdl-check" type="button">Check answers</button> <button class="button ghost" id="cdl-retry" type="button">Reset practice</button></p>
+  <p id="cdl-score" role="status"></p>
+  <p><strong>Learning only:</strong> not live navigation, emergency guidance, or official ELDT/behind-the-wheel training. For required ELDT, use a <a href="https://tpr.fmcsa.dot.gov/" target="_blank" rel="noopener noreferrer">registered training provider</a>.</p>
 </section>
 
 <section id="certificates">
