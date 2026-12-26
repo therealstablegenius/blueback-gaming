@@ -20,7 +20,7 @@ async function floor(name) {
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }
 await floor('bullet-trivia-bank.js');
-await floor('aerospace-core.js'); // jet-core flies on the aerospace kernel
+await floor('aerospace-core.js'); await floor('truth-ave-ballistics.js'); // jet-core flies on the aerospace kernel; Truth Ave's rounds too
 const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
 await floor('bb-store.js'); await floor('werewolf-tour.js'); const CITYMOD = await floor('truth-ave-city.js');

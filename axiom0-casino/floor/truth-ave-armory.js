@@ -14,6 +14,7 @@
 import * as THREE from './three.module.js';
 import { rayAABB } from './truth-ave-core.js';
 import { buildGunModel, effectiveStats, GunFX } from './truth-ave-arsenal.js';
+import { KernelBallistics } from './truth-ave-ballistics.js';
 
 export const AXIOM_ARMORY_CATALOG = Object.freeze([
   // --- CATEGORY 1: AEROSPACE KINETIC & BLACKBODY WEAPONS ---
@@ -117,6 +118,9 @@ export class AxiomArmorySystem {
     this.muzzleFlash.position.set(0.24, -0.16, -0.85); this.viewModel.add(this.muzzleFlash);
     this._v = new THREE.Vector3(); this._near = [];
   }
+  /** Puts rounds in flight on Howard's aerospace kernel (truth-ave-ballistics.js); mslM = the city's street height above sea level.
+   *  Opt-in: games that never call it (Killa City) keep the original solver. */
+  useKernel(mslM = 0) { this.ballistics = new KernelBallistics(mslM); return this.ballistics; }
   take(id, n) { if (!this.reserve) return n; const have = this.reserve[id] || 0, t = Math.min(n, have); this.reserve[id] = have - t; return t; }
   rounds(id) { return this.reserve ? (this.reserve[id] || 0) : Infinity; }
   get magCap() { return this.stats ? this.stats.magCapacity : (this.equippedWeapon ? this.equippedWeapon.ballistics.magCapacity : 0); }
@@ -181,6 +185,7 @@ export class AxiomArmorySystem {
       p.life = w.arsenal ? Math.min(6, st.rangeM / b.muzzleVelMps + (b.gravity ? 3 : 0)) : 1.6;
       p.knockback = b.howardKnockbackM; p.stunSec = b.howardStunSec; p.strips = b.stripsShield || 0; p.pierce = !!b.pierce; p.damage = st.damage || 20;
       p.headMult = st.headshotMult; p.splash = b.splashM || 0; p.grav = b.gravity ?? 9.81;
+      if (this.ballistics) this.ballistics.arm(p, b.muzzleVelMps, !!p.splash);
       p.mesh.material.color.setHex(w.pbrSpec.emissiveHex); p.mesh.position.copy(origin); p.mesh.lookAt(this._v.copy(origin).add(dir)); p.mesh.visible = true;
       p.mesh.scale.setScalar(p.splash ? 2.5 : 1);
     }
@@ -220,8 +225,9 @@ export class AxiomArmorySystem {
       p.life -= dt;
       if (p.life <= 0 || p.pos.y < 0) { if (p.splash && p.pos.y < 0.2) this._blast(p, hits); p.active = false; p.mesh.visible = false; continue; }
       p.prev.copy(p.pos);
-      p.vel.y -= (p.grav ?? 9.81) * dt; if (!p.splash) p.vel.multiplyScalar(1 - 0.08 * dt);
-      p.pos.addScaledVector(p.vel, dt); p.mesh.position.copy(p.pos);
+      if (this.ballistics) this.ballistics.step(p, dt); // RK4 on the kernel: 1976 air at the round's height, Mach drag, altitude gravity
+      else { p.vel.y -= (p.grav ?? 9.81) * dt; if (!p.splash) p.vel.multiplyScalar(1 - 0.08 * dt); p.pos.addScaledVector(p.vel, dt); }
+      p.mesh.position.copy(p.pos);
       // Buildings stop rounds (the Coil Lance pierces brick).
       if (!p.pierce && spatialIndex) {
         const seg = p.pos.distanceTo(p.prev), d = this._v.copy(p.pos).sub(p.prev).normalize();

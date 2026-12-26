@@ -339,6 +339,7 @@ const cityLife = new CityLife(scene, atlas, { seed: 11 + (CITY.id || 'kc').lengt
 let kcSkyline = null, stlSet = null, londonEnvironment = null;
 if (CITY.kit && kitOn('skyline')) { const ch = atlas.latLonToMeters(39.0997, -94.5786); skylineLandmark(scene, 'kcmo_city_hall', { x: ch.x, z: ch.z, rotY: 0.2, maxDist: 1300, flood: 0xffc27a }).then((s) => { kcSkyline = s; }); }
 const armory = new AxiomArmorySystem(scene, camera);
+armory.useKernel(CITY.anchor?.alt ?? 0); // rounds fly on Howard's aerospace kernel, in the air at this city's height above sea level
 armory.reserve = (save.armory.ammo ||= {});
 let toastTimer = 0;
 function toast(text) { const el = $('event-toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 4200); }

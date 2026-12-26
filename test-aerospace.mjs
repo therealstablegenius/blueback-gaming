@@ -122,3 +122,39 @@ test('Kansas City in 3D flies on the kernel: the Apex 300 and the paraglider ste
   assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /from '\.\/kc-flight\.js'/); assert.match(G, /\.withTrack\(new KernelTrack\(/); assert.match(G, /new AerospaceTelemetryHUD\(/); assert.match(T, /this\.airTrack \|\|= new KernelTrack\(/);
   assert.ok(read('deploy/build-casino.mjs').includes("'kc-flight.js'")); assert.doesNotMatch(G + T + C, /from 'three'/); assert.doesNotMatch(G + T + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
 });
+test('Truth Ave rounds fly on the kernel: each round steps a HyperAerospaceCore, real air at the city height, Mach drag, the guns keep their tuning, Killa City unchanged, and the page still loads', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join, resolve } = await import('node:path'), { pathToFileURL } = await import('node:url');
+  const dir = mkdtempSync(join(tmpdir(), 'ta-aero-')), three = pathToFileURL(resolve('node_modules/three/build/three.module.js')).href;
+  for (const f of ['aerospace-core', 'truth-ave-ballistics', 'truth-ave-core', 'truth-ave-arsenal', 'truth-ave-armory']) writeFileSync(join(dir, f + '.mjs'), read(F + f + '.js').replaceAll("'./three.module.js'", `'${three}'`).replace(/from '\.\/([\w-]+)\.js'/g, "from './$1.mjs'"));
+  const B = await import(pathToFileURL(join(dir, 'truth-ave-ballistics.mjs')).href), AR = await import(pathToFileURL(join(dir, 'truth-ave-armory.mjs')).href), THREE = await import(three);
+  const round = (v, grav = 9.81) => ({ pos: { x: 0, y: 1.6, z: 0 }, vel: { x: 0, y: 0, z: -v }, grav });
+  const fly = (msl, v, n = 60, splash = false, grav) => { const k = new B.KernelBallistics(msl), p = k.arm(round(v, grav), v, splash); for (let i = 0; i < n; i++) k.step(p, 1 / 60); return [k, p]; };
+  // every move is the kernel's RK4 step, and the same shot gives the same hash
+  const [k1, p1] = fly(268.4, 900), [k2] = fly(268.4, 900); const s = k1.core.state;
+  assert.ok(k1.core.tickCount === 60n && k1.steps === 60 && k1.hash > 0 && k1.hash === k2.hash, 'kernel ticks, lockstep hash');
+  assert.ok(Math.abs(s[2] - p1.pos.z) < 1e-9 && Math.abs(s[1] - 268.4 - p1.pos.y) < 1e-9, 'the kernel state is the round');
+  // tuned like before at the muzzle: 8% of speed a second in sea-level air
+  const [, q] = fly(0, 900, 1); assert.ok(Math.abs((900 - Math.hypot(q.vel.x, q.vel.y, q.vel.z)) * 60 / 900 - B.MUZZLE_DRAG) < 0.004);
+  // thinner air drags less (London 20 m vs a 3 km peak); supersonic rounds meet the Mach rise (drag grows faster than v²)
+  const loss = (msl) => 900 - Math.abs(fly(msl, 900)[1].vel.z); assert.ok(loss(3000) < loss(20) * 0.8, `${loss(20)} → ${loss(3000)}`);
+  const k = new B.KernelBallistics(0), rise = k.core.atmo.computeDragCoefficient(1, 900 / 340.294) / k.core.atmo.computeDragCoefficient(1, 150 / 340.294); assert.ok(rise > 1.5, `rise ${rise}`);
+  // the plasma launcher keeps its 14 m/s² arc and flies drag-free, as before
+  const [, pl] = fly(268.4, 48, 60, true, 14); assert.ok(Math.abs(pl.vel.y + 14) < 0.02 && Math.abs(pl.vel.z + 48) < 1e-3, `${pl.vel.y} ${pl.vel.z}`);
+  // the armory: opt-in (Killa City never calls it); with it, fired rounds move on the kernel
+  const hadDoc = 'document' in globalThis, ctx = new Proxy({}, { get: (t, k) => (k === 'createRadialGradient' ? () => ({ addColorStop() {} }) : () => {}), set: () => true });
+  if (!hadDoc) globalThis.document = { createElement: () => ({ getContext: () => ctx }) }; // the muzzle-flash sprite's canvas, for node only
+  try {
+  const cam = new THREE.PerspectiveCamera(), scene = new THREE.Scene(), off = new AR.AxiomArmorySystem(scene, cam), on = new AR.AxiomArmorySystem(new THREE.Scene(), new THREE.PerspectiveCamera());
+  assert.equal(off.ballistics, undefined); on.useKernel(268.4); assert.ok(on.ballistics instanceof B.KernelBallistics);
+  const gun = AR.AXIOM_ARMORY_CATALOG.find((w) => w.ballistics && w.ballistics.muzzleVelMps && !w.ballistics.melee);
+  for (const a of [off, on]) { a.equipWeapon(gun); a.ammoInMag = 5; a.fireCooldown = 0; a.reloadTimer = 0; assert.ok(a.fire(true)); a.update(1 / 60, 0, null, null, []); }
+  const live = (a) => a.projectiles.find((p) => p.active); const pOn = live(on), pOff = live(off);
+  assert.ok(on.ballistics.steps >= 1 && pOn.cd0 > 0 && Math.abs(on.ballistics.core.state[2] - pOn.pos.z) < 1e-9, 'round stepped by the kernel');
+  assert.ok(pOff && pOff.cd0 === undefined && off.ballistics === undefined, 'the original solver without the kernel');
+  } finally { if (!hadDoc) delete globalThis.document; }
+  // the page: Truth Ave switches it on at its city's height; relative imports, shipped, no bare three, no claims
+  const G = read(F + 'truth-ave.js'), K = read(F + 'truth-ave-ballistics.js'), R = read(F + 'truth-ave-armory.js');
+  assert.match(K, /from '\.\/aerospace-core\.js'/); assert.match(R, /from '\.\/truth-ave-ballistics\.js'/); assert.match(G, /armory\.useKernel\(CITY\.anchor/);
+  assert.doesNotMatch(read(F + 'killa-city.js'), /useKernel/); assert.ok(read('deploy/build-casino.mjs').includes("'truth-ave-ballistics.js'"));
+  assert.doesNotMatch(G + K + R, /from 'three'/); assert.doesNotMatch(K + R, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
+});
