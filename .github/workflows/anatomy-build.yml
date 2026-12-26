@@ -1,0 +1,48 @@
+# Builds the 3D human body for the Blueback Institute anatomy explorer from
+# BodyParts3D (© The Database Center for Life Science, CC BY 4.0).
+# Howard approved (Dec 25, 2026) having GitHub's runners download the public
+# source data; only the compact converted .glb files are committed.
+name: Anatomy build
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'probe (list the data) or build', default: 'probe'}
+permissions:
+  contents: write
+concurrency: {group: anatomy-build, cancel-in-progress: false}
+jobs:
+  anatomy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - name: Download BodyParts3D 4.0 (PART-OF tree)
+        run: |
+          set -e
+          mkdir -p /tmp/bp3d && cd /tmp/bp3d
+          base=https://dbarchive.biosciencedbc.jp/data/bodyparts3d/LATEST
+          for f in partof_parts_list_e.txt partof_inclusion_relation_list.txt partof_element_parts.txt; do
+            curl -fsSL --retry 3 -o "$f" "$base/$f"
+          done
+          curl -fsSL --retry 3 -o partof.zip "$base/partof_BP3D_4.0_obj_99.zip"
+          unzip -q partof.zip -d obj
+          echo "== files"; ls -la
+          echo "== obj tree"; find obj -maxdepth 2 | head -20; echo "obj count: $(find obj -name '*.obj' | wc -l)"
+          for f in *.txt; do echo "== $f ($(wc -l < "$f") lines)"; head -8 "$f"; done
+          f=$(find obj -name '*.obj' | head -1); echo "== sample $f"; head -15 "$f"; wc -l "$f"
+      - name: Build the body systems
+        if: inputs.mode == 'build'
+        run: |
+          npm install --no-save --no-package-lock @gltf-transform/core@4 @gltf-transform/functions@4 meshoptimizer@0.22
+          node tools/anatomy/build.mjs /tmp/bp3d axiom0-casino/floor/anatomy
+          ls -la axiom0-casino/floor/anatomy
+      - name: Commit the models
+        if: inputs.mode == 'build'
+        run: |
+          git config user.name "Howard Rice"; git config user.email "therealstablegenius@users.noreply.github.com"
+          git add axiom0-casino/floor/anatomy
+          if git diff --cached --quiet; then echo "No change"; exit 0; fi
+          git commit -m "Anatomy models built from BodyParts3D (CC BY 4.0)"
+          for i in 1 2 3; do git pull --rebase -q origin main && git push -q origin main && exit 0; sleep 5; done; exit 1
