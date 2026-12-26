@@ -30,6 +30,6 @@ test('subsystems: reaction wheels saturate, slosh settles, sensors repeat from t
   const k1 = new S.AerospaceSensorSuite(7), k2 = new S.AerospaceSensorSuite(7), st = new Float64Array(13); st[6] = 1; k1.sampleSensors(st); k2.sampleSensors(st); assert.deepEqual([...k1.measuredOmega], [...k2.measuredOmega]);
 });
 test('the floor ships the kernel, and nothing asks for headers that would break the site', () => {
-  const build = read('deploy/build-casino.mjs'); for (const f of ['aerospace-core.js', 'aerospace-subsystems.js', 'aerospace-rig.js', 'aerospace-starship.js', 'aerospace-bridge.js', 'aerospace-bridge-slots.js', 'aerospace-worker.js']) assert.ok(build.includes(`'${f}'`), f);
-  for (const f of ['aerospace-rig.js', 'aerospace-starship.js']) assert.doesNotMatch(read(F + f), /from 'three/); assert.doesNotMatch(read('src/site-assets.ts'), /require-corp/);
+  const build = read('deploy/build-casino.mjs'); for (const f of ['aerospace-core.js', 'aerospace-subsystems.js', 'aerospace-rig.js', 'aerospace-starship.js', 'aerospace-bridge.js', 'aerospace-bridge-slots.js', 'aerospace-worker.js', 'aerospace-hud.js']) assert.ok(build.includes(`'${f}'`), f);
+  for (const f of ['aerospace-rig.js', 'aerospace-starship.js']) assert.doesNotMatch(read(F + f), /from 'three/); assert.doesNotMatch(read('src/site-assets.ts'), /require-corp/); assert.doesNotMatch(read(F + 'aerospace-hud.js'), /fillText\('[^']*(NASA|SpaceX|G3000)/, 'no maker or agency named on screen');
 });

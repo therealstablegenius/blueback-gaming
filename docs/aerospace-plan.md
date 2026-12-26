@@ -8,6 +8,7 @@ Howard's hyper-aerospace kernel (Dec 25, 2026) lives in `axiom0-casino/floor/`:
 | `aerospace-subsystems.js` | Reaction wheels, propellant slosh, IMU and star-tracker sensors |
 | `aerospace-rig.js` | Binds a .glb (NASA 3D Resources) or procedural mesh to the core, with thruster plumes (uses the repo's `gltf.js`) |
 | `aerospace-starship.js` | Procedural 50 m steel orbital vehicle with flaps and engine bells (original shape, no real markings) |
+| `aerospace-hud.js` | Glass-cockpit telemetry readout: attitude ladder, speed and Mach, altitude and vertical speed, heading, the state hash, flight dynamics and subsystems (compact on phones). Show it in every flying game. |
 | `aerospace-bridge.js`, `aerospace-worker.js`, `aerospace-bridge-slots.js` | 240 Hz physics worker; lock-free shared memory when the page is cross-origin isolated, posted snapshots otherwise |
 
 Tests: `test-aerospace.mjs` (in `npm test`).
