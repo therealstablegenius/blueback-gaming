@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><style>html,body{margin:0;background:black;height:100%;overflow:hidden}canvas{width:100vw;height:100vh;display:block}</style></head><body><canvas id="view"></canvas><script type="module">
+import * as T from '/casino-floor/three.module.js';
+import {buildImpala} from '/genine/impala.js';
+import {createView} from '/genine/render.js';
+import {makeRun} from '/genine/core.js';
+let r=makeRun(1),v=await createView(document.querySelector('canvas'),s=>window.statusText=s);r.reduced=true;r.z=30;r.phase='paused';
+const mdl=buildImpala(T),mesh=mdl.car;
+const wheels=mesh.children.filter(x=>x.isGroup);
+function sample(z){
+ mdl.update({z,phase:'drive'});
+ mesh.updateMatrixWorld(true);
+ return wheels.map(w=>{let b=new T.Box3().setFromObject(w,true);return {name:w.name,center:w.position.toArray(),low:b.min.y,roll:w.rotation.x,triangles:w.children.reduce((n,m)=>n+(m.geometry.index?.count??m.geometry.attributes.position.count)/3,0)};});
+}
+window.ready={zero:sample(0),travel:sample(15),bounds:new T.Box3().setFromObject(mesh,true).getSize(new T.Vector3()).toArray(),modelTriangles:0};
+mesh.traverse(m=>{if(m.isMesh)window.ready.modelTriangles+=(m.geometry.index?.count??m.geometry.attributes.position.count)/3});
+window.pose=(angle=null)=>{r.phase='paused';r.inspectAngle=angle;v.draw(r);};
+window.bench=()=>{let a=[];const gl=document.querySelector('canvas').getContext('webgl2');r.phase='drive';r.inspectAngle=null;for(let i=0;i<15;i++){r.z=30+.4*i;const start=performance.now();v.draw(r);gl.finish();a.push(performance.now()-start)}return a;};
+window.pose();
+</script></body></html>

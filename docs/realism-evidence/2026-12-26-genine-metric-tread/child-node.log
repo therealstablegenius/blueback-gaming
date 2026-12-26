@@ -1,0 +1,43 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test:genine
+> node --test tests/genine/*.test.mjs
+
+✔ 9 series x 9 distinct chapters with 3 evidence items each (5.716892ms)
+✔ all 100 source routes are reachable, finite, mapped, clipped and playable; 81 unique main routes and 19 alternate roads (214.570029ms)
+✔ route credits identify OSM and Census sources and WGS84 follows the rendered lane (2.388652ms)
+✔ pause prevents movement and brake slows the run (0.748338ms)
+✔ save validation, replay and final completion (1.4526ms)
+✔ missed evidence blocks success, no choice outside actual completion (1.561885ms)
+✔ old chapter saves survive; street completion and the selected alternate persist independently (2.401592ms)
+✔ each road starts in an interactive performance and enters a moving car without another click (30.459025ms)
+✔ pause preserves motion and line, skip advances once, brake cannot stay down (2.690067ms)
+✔ auction voice files and preview are shipped without automatic playback before the warning (11.295946ms)
+✔ a slow frame cannot skip the first syllable of a recorded line (1.25355ms)
+✔ all four assembled tyres meet the stage and road datum; no tire hover or penetration at rest (477.077084ms)
+✔ rolling angle matches the authored nominal tyre radius on the existing centerline distance; brake leaves the geometry intact (163.636184ms)
+✔ original coupe uses publication-referenced axle and tread dimensions (451.708048ms)
+✔ tire contact and rolling radius are consistent on the road datum (330.879324ms)
+✔ all selected centerlines are exact subsets of existing Blueback map files (70.069117ms)
+✔ short URL, chapter query, gallery and page security are additive (1.67102ms)
+✔ 81 distinct omens and 162 independent consequences fit the reading limits (38.056855ms)
+✔ each testimony uses an actual pickup and exactly one impossible pickup, even after a replay (84.23676ms)
+✔ only a displayed answer can be given, once, before the final choice (0.904444ms)
+✔ both testimony outcomes and both bargains persist independently on all 100 streets (82.981563ms)
+✔ saves reject malformed IDs and choices and never trust stored prose (0.949101ms)
+✔ fresh HTML exposes an exit and a warning, with the game and sound gated (7.18152ms)
+✔ entry waits for a click even on a deep link, fails closed, then permits retry (5.285361ms)
+✔ packed linear ORM uses one texture, matched tiling and no double roughness scaling (3.068759ms)
+✔ independent load ordering counts complete material sets, never just albedo (0.997405ms)
+✔ missing packed map leaves legacy fallback and never advertises a full set (1.415014ms)
+✔ coarse-pointer tier keeps wetness and skips the nearly uniform marginal channels (0.233542ms)
+✔ metric sidewalk profile meets road and grade, with mirrored 150 mm curb and 4:1 batter (4.974272ms)
+✔ both sidewalk batches follow every actual source route; all seams meet, UVs are metric, budget bounded (410.232503ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1028.23794

@@ -1,0 +1,462 @@
+{
+  "before": {
+    "desktop": {
+      "mesh": {
+        "zero": [
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.846,
+              0.353,
+              -1.46
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.846,
+              0.353,
+              1.57
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.846,
+              0.353,
+              -1.46
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.846,
+              0.353,
+              1.57
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          }
+        ],
+        "travel": [
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.846,
+              0.353,
+              -1.46
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.846,
+              0.353,
+              1.57
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.846,
+              0.353,
+              -1.46
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.846,
+              0.353,
+              1.57
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          }
+        ],
+        "bounds": [
+          3.8499999046325684,
+          1.4448306402328526,
+          8.704999952316284
+        ],
+        "modelTriangles": 49592
+      },
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "software_render_ms_median": 9.3,
+      "software_render_ms_max": 14.9,
+      "diagnostic_errors": [],
+      "play": {
+        "start": "11 / 457 m",
+        "progressed": "15 / 457 m",
+        "paused_after_resume": "paused",
+        "errors": [],
+        "sound": "Sound off"
+      },
+      "diagnostic_pixels_changed_pct": 31.952,
+      "play_pixels_changed_pct": 30.031
+    },
+    "touch": {
+      "mesh": {
+        "zero": [
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.846,
+              0.353,
+              -1.46
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.846,
+              0.353,
+              1.57
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.846,
+              0.353,
+              -1.46
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.846,
+              0.353,
+              1.57
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          }
+        ],
+        "travel": [
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.846,
+              0.353,
+              -1.46
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.846,
+              0.353,
+              1.57
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.846,
+              0.353,
+              -1.46
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.846,
+              0.353,
+              1.57
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          }
+        ],
+        "bounds": [
+          3.8499999046325684,
+          1.4448306402328526,
+          8.704999952316284
+        ],
+        "modelTriangles": 49592
+      },
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "diagnostic_errors": [],
+      "play": {
+        "start": "14 / 457 m",
+        "progressed": "40 / 457 m",
+        "paused_after_resume": "paused",
+        "errors": [],
+        "sound": "Sound off"
+      },
+      "diagnostic_pixels_changed_pct": 8.459,
+      "play_pixels_changed_pct": 8.76
+    }
+  },
+  "after": {
+    "desktop": {
+      "mesh": {
+        "zero": [
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.79248,
+              0.353,
+              -1.46
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.79375,
+              0.353,
+              1.5625999999999998
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.79248,
+              0.353,
+              -1.46
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.79375,
+              0.353,
+              1.5625999999999998
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          }
+        ],
+        "travel": [
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.79248,
+              0.353,
+              -1.46
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.79375,
+              0.353,
+              1.5625999999999998
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.79248,
+              0.353,
+              -1.46
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.79375,
+              0.353,
+              1.5625999999999998
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          }
+        ],
+        "bounds": [
+          3.8499999046325684,
+          1.4448306402328526,
+          8.704999952316284
+        ],
+        "modelTriangles": 49592
+      },
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "software_render_ms_median": 5,
+      "software_render_ms_max": 9.8,
+      "diagnostic_errors": [],
+      "play": {
+        "start": "7 / 457 m",
+        "progressed": "14 / 457 m",
+        "paused_after_resume": "paused",
+        "errors": [],
+        "sound": "Sound off"
+      },
+      "diagnostic_pixels_changed_pct": 31.976,
+      "play_pixels_changed_pct": 30.058
+    },
+    "touch": {
+      "mesh": {
+        "zero": [
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.79248,
+              0.353,
+              -1.46
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.79375,
+              0.353,
+              1.5625999999999998
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.79248,
+              0.353,
+              -1.46
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.79375,
+              0.353,
+              1.5625999999999998
+            ],
+            "low": 1.478195188475695e-08,
+            "roll": 0,
+            "triangles": 4584
+          }
+        ],
+        "travel": [
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.79248,
+              0.353,
+              -1.46
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              -0.79375,
+              0.353,
+              1.5625999999999998
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.79248,
+              0.353,
+              -1.46
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          },
+          {
+            "name": "Genine wheel",
+            "center": [
+              0.79375,
+              0.353,
+              1.5625999999999998
+            ],
+            "low": 0.0011693397399866745,
+            "roll": 42.492917847025495,
+            "triangles": 4584
+          }
+        ],
+        "bounds": [
+          3.8499999046325684,
+          1.4448306402328526,
+          8.704999952316284
+        ],
+        "modelTriangles": 49592
+      },
+      "status": "3D \u00b7 Blueback PBR 3/3",
+      "diagnostic_errors": [],
+      "play": {
+        "start": "11 / 457 m",
+        "progressed": "33 / 457 m",
+        "paused_after_resume": "paused",
+        "errors": [],
+        "sound": "Sound off"
+      },
+      "diagnostic_pixels_changed_pct": 8.456,
+      "play_pixels_changed_pct": 8.728
+    }
+  }
+}

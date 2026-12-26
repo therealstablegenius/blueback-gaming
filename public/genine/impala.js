@@ -2,6 +2,10 @@
 // Sections describe the shoulder, waist, flared wheel openings and a low roof.
 // Tire dimensions are those of the authored model, not manufacturer specifications.
 export const TIRE_RADIUS = .287 + .066;
+// 1965 Chevrolet SS brochure: 119-inch wheelbase and 62.5/62.4-inch
+// front/rear treads. Dimensional reference only; original game geometry.
+export const IMPALA_AXLES=Object.freeze([-1.46,-1.46+119*.0254]);
+export const IMPALA_TRACKS=Object.freeze([62.4*.0254,62.5*.0254]);
 export function buildImpala(T) {
   const car=new T.Group();
   car.name='Genine · 1965 Impala SS';
@@ -99,7 +103,7 @@ export function buildImpala(T) {
   const flare=z=>Math.exp(-(((z+1.47)/.84)**2));
   const waist=z=>.948+.041*flare(z)+.026*Math.exp(-(((z-1.55)/.86)**2))-.035*Math.max(0,Math.abs(z)-2.3);
   const belt=z=>.928+.079*flare(z)-.035*Math.max(0,z-1.9);
-  const axles=[-1.46,1.57];
+  const axles=IMPALA_AXLES;
   const skirt=z=>{
     const dz=Math.min(...axles.map(a=>Math.abs(z-a)));
     return dz<.427?.335+.404*Math.sqrt(Math.max(0,1-(dz/.427)**2)):.267+.10*Math.max(0,Math.abs(z)-2);
@@ -183,8 +187,9 @@ export function buildImpala(T) {
     disk(inset,0,.796,s*2.755,.034,.013);
   }
   const wheels=[];
-  for(const side of [-1,1])for(const z of axles){
-    const pivot=new T.Group();car.add(pivot);pivot.position.set(side*.846,TIRE_RADIUS,z);pivot.name="Genine wheel";wheels.push(pivot);
+  for(const side of [-1,1])for(const [index,z] of axles.entries()){
+    const pivot=new T.Group();car.add(pivot);pivot.position.set(side*IMPALA_TRACKS[index]/2,TIRE_RADIUS,z);
+    pivot.name="Genine wheel";pivot.userData.axle=index===0?'rear':'front';pivot.userData.side=side<0?'left':'right';wheels.push(pivot);
     const rim=(m,d,r,t)=>ring(m,d*side,0,0,r,t,1,pivot);
     const hub=(m,d,r,t)=>disk(m,d*side,0,0,r,t,1,pivot);
     hub(rubber,0,.343,.207);rim(rubber,.06,.287,.066);rim(rubber,-.06,.287,.066);

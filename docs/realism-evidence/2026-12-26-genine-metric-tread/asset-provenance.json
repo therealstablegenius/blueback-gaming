@@ -1,0 +1,24 @@
+{
+  "original_asset": "public/genine/impala.js",
+  "parent_blob": "54963e97e1a01b66fc23a4534700a295faab9240",
+  "candidate_blob": "60a548ad72cf05c5aa2e82ea4658c3dbf6b0b5ba",
+  "ownership": "Existing original Blueback Gaming procedural artwork; no externally sourced geometry, branding, texture, recording, or code added",
+  "reference": {
+    "name": "1965 Chevrolet Full Size sales brochure, SS specifications",
+    "url": "https://xr793.com/wp-content/uploads/2017/08/1965-Chevrolet-Full-Size.pdf#page=3",
+    "usage": "Reference facts only; no brochure image/text reproduction",
+    "wheelbase_m": 3.0226,
+    "front_tread_m": 1.5875,
+    "rear_tread_m": 1.58496
+  },
+  "geometry": {
+    "units": "m",
+    "triangles": 49592,
+    "tire_radius_m": 0.353,
+    "new_meshes": 0,
+    "new_textures": 0,
+    "new_LODs": 0,
+    "collision": "No gameplay collision changes",
+    "renderer": "Existing isolated GENINE Three r170, world-space original reflection shader, existing packed road materials and device budget unchanged"
+  }
+}
