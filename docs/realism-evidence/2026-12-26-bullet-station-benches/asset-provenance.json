@@ -1,0 +1,14 @@
+{
+  "id":"show-me-bullet-station-bench-original",
+  "owner":"Howard Rice Media / Blueback Gaming",
+  "source":"original procedural metric geometry in axiom0-casino/floor/bullet-train.js; no external model",
+  "reference":"https://www.access-board.gov/files/ada/ADA-Standards.pdf#page=223",
+  "referenceUse":"public dimensional reference only; no ADA certification; not copied from an existing bench",
+  "units":"m",
+  "geometry":"six closed boxes per bench, instanced",
+  "dimensions":{"seatLength":2.3,"seatDepth":0.58,"seatTopAboveDeck":0.47,"seatThickness":0.065},
+  "material":{"type":"MeshStandardMaterial","baseColor":"#566773","roughness":0.45,"metalnessHigh":0.52,"metalnessDefaultLow":0.12,"textures":[]},
+  "lod":{"high":72,"medium":72,"lowMobile":72,"units":"triangles per bench","instanceBatchesTotal":4,"totalInstances":504},
+  "collision":"decorative only; no collision change",
+  "status":"isolated candidate, compatibility checked for this station only; no shared asset library adoption or release"
+}

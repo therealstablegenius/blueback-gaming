@@ -1,0 +1,114 @@
+[
+  {
+    "revision": "baseline",
+    "profile": "desktop",
+    "checks": [
+      "actual source module and menu boot",
+      "offline ride and real keyboard throttle/camera, 20 controlled physics ticks",
+      "same-camera actual station geometry WebGL render"
+    ],
+    "pageErrors": [
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ],
+    "missing": [
+      "/axiom0-casino/floor/ez-copilot.css",
+      "/axiom0-casino/floor/campaign/pack.json",
+      "/casino/me"
+    ],
+    "chromium": "158.0.8127.0",
+    "state": {
+      "phase": "run",
+      "notch": 1,
+      "view": "chase",
+      "dir": 1,
+      "s": 900.0247871509434,
+      "mph": 0.13812727795189886,
+      "online": false,
+      "riders": 1
+    },
+    "capture": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawCalls": 19,
+      "triangles": 3578,
+      "camera": [
+        6.2,
+        3.6,
+        7.6
+      ]
+    },
+    "error": "[\"Failed to read the 'localStorage' property from 'Window': Access is denied for this document.\"]"
+  },
+  {
+    "revision": "candidate",
+    "profile": "desktop",
+    "checks": [
+      "actual source module and menu boot",
+      "offline ride and real keyboard throttle/camera, 20 controlled physics ticks",
+      "same-camera actual station geometry WebGL render"
+    ],
+    "pageErrors": [
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ],
+    "missing": [
+      "/axiom0-casino/floor/ez-copilot.css",
+      "/axiom0-casino/floor/campaign/pack.json",
+      "/casino/me"
+    ],
+    "chromium": "158.0.8127.0",
+    "state": {
+      "phase": "run",
+      "notch": 1,
+      "view": "chase",
+      "dir": 1,
+      "s": 900.0247871509434,
+      "mph": 0.13812727795189886,
+      "online": false,
+      "riders": 1
+    },
+    "capture": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "drawCalls": 19,
+      "triangles": 6098,
+      "camera": [
+        6.2,
+        3.6,
+        7.6
+      ]
+    },
+    "error": "[\"Failed to read the 'localStorage' property from 'Window': Access is denied for this document.\"]"
+  },
+  {
+    "revision": "baseline",
+    "profile": "touch",
+    "checks": [
+      "actual source module and menu boot"
+    ],
+    "pageErrors": [
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ],
+    "missing": [
+      "/axiom0-casino/floor/ez-copilot.css",
+      "/axiom0-casino/floor/campaign/pack.json",
+      "/casino/me"
+    ],
+    "chromium": "158.0.8127.0",
+    "error": "Locator.click: Element is not visible\nCall log:\n  - waiting for locator(\".bbj-off\")\n    - locator resolved to <button type=\"button\" class=\"bbj-off\" title=\"Stop the music\">\u2715</button>\n  - attempting click action\n    - scrolling into view if needed\n"
+  },
+  {
+    "revision": "candidate",
+    "profile": "touch",
+    "checks": [
+      "actual source module and menu boot"
+    ],
+    "pageErrors": [
+      "Failed to read the 'localStorage' property from 'Window': Access is denied for this document."
+    ],
+    "missing": [
+      "/axiom0-casino/floor/ez-copilot.css",
+      "/axiom0-casino/floor/campaign/pack.json",
+      "/casino/me"
+    ],
+    "chromium": "158.0.8127.0",
+    "error": "Locator.click: Element is not visible\nCall log:\n  - waiting for locator(\".bbj-off\")\n    - locator resolved to <button type=\"button\" class=\"bbj-off\" title=\"Stop the music\">\u2715</button>\n  - attempting click action\n    - scrolling into view if needed\n"
+  }
+]

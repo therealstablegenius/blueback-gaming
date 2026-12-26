@@ -1,0 +1,11 @@
+✔ rules/trivia/audio/HTML unchanged byte-for-byte (13.505325ms)
+✔ paired 3600 tick throttle/brake/quiz replay, fault and state equal (28.209607ms)
+✔ 1000 unique quiz IDs over full deterministic cycle, paired core curve/brake/fault checks (7.04009ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 298.270019

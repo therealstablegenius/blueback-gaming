@@ -1,0 +1,38 @@
+[
+  {
+    "revision": "baseline",
+    "profile": "desktop",
+    "checks": [],
+    "pageErrors": [],
+    "missing": [],
+    "chromium": "158.0.8127.0",
+    "error": "Page.goto: Page crashed\nCall log:\n  - navigating to \"http://127.0.0.1:40051/axiom0-casino/floor/bullet-train.html?quality=low&noimagery&sky=day&wx=clear\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "revision": "candidate",
+    "profile": "desktop",
+    "checks": [],
+    "pageErrors": [],
+    "missing": [],
+    "chromium": "158.0.8127.0",
+    "error": "Page.goto: Page crashed\nCall log:\n  - navigating to \"http://127.0.0.1:33769/axiom0-casino/floor/bullet-train.html?quality=low&noimagery&sky=day&wx=clear\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "revision": "baseline",
+    "profile": "touch",
+    "checks": [],
+    "pageErrors": [],
+    "missing": [],
+    "chromium": "158.0.8127.0",
+    "error": "Page.goto: Page crashed\nCall log:\n  - navigating to \"http://127.0.0.1:43399/axiom0-casino/floor/bullet-train.html?quality=low&noimagery&sky=day&wx=clear\", waiting until \"domcontentloaded\"\n"
+  },
+  {
+    "revision": "candidate",
+    "profile": "touch",
+    "checks": [],
+    "pageErrors": [],
+    "missing": [],
+    "chromium": "158.0.8127.0",
+    "error": "Page.goto: Page crashed\nCall log:\n  - navigating to \"http://127.0.0.1:36995/axiom0-casino/floor/bullet-train.html?quality=low&noimagery&sky=day&wx=clear\", waiting until \"domcontentloaded\"\n"
+  }
+]

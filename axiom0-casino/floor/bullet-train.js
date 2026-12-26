@@ -153,18 +153,31 @@ town(idxOfMile(2), 30, 190, 1400); town(idxOfMile(248), 30, 180, 1400);
 // stations at both ends
 function station(s,name){
   const p=trackAt(s),g=new THREE.Group(),conc=M(0xb5b2a9,{roughness:.85}),steel=M(0x566773,{metalness:detail?.52:.12,roughness:.45}),edge=M(0xe6b545,{roughness:.7}),roof=M(0x697780,{roughness:.56,metalness:detail?.35:.05}),lamp=new THREE.MeshBasicMaterial({color:0xffefd6});
-  const repeat=(geo,mat,positions)=>{const im=new THREE.InstancedMesh(geo,mat,positions.length),m=new THREE.Matrix4();positions.forEach((p,i)=>im.setMatrixAt(i,m.makeTranslation(...p)));im.computeBoundingSphere();im.castShadow=detail;im.receiveShadow=detail;g.add(im);};
+  const repeat=(geo,mat,positions)=>{const im=new THREE.InstancedMesh(geo,mat,positions.length),m=new THREE.Matrix4();positions.forEach(([x,y,z,w=1,h=1,d=1],i)=>im.setMatrixAt(i,m.makeScale(w,h,d).setPosition(x,y,z)));im.computeBoundingSphere();im.castShadow=detail;im.receiveShadow=detail;g.add(im);};
   for(const sd of [-1,1]){
     g.add(box(5,1.4,420,conc,sd*8,1.3,0));
     g.add(box(.35,.065,420,edge,sd*5.8,2.035,0));
     g.add(box(.28,.6,420,conc,sd*10.45,2.18,0));
     g.add(box(6.4,.28,422,roof,sd*8.8,6.8,0));
     const columns=[],beams=[],lights=[],benches=[],glass=[];
-    for(let z=-200;z<=200;z+=10){columns.push([sd*10.65,4.45,z]);beams.push([sd*8.8,6.58,z]);if(z%20===0){lights.push([sd*7.4,6.33,z]);benches.push([sd*9.8,2.48,z+4]);glass.push([sd*10.75,3.7,z]);}}
+    for(let z=-200;z<=200;z+=10){
+      columns.push([sd*10.65,4.45,z]);beams.push([sd*8.8,6.58,z]);
+      if(z%20!==0)continue;
+      lights.push([sd*7.4,6.33,z]);
+      // Original platform furniture, in metres; seat faces the tracks.
+      const bx=sd*9.8,bz=z+4;
+      benches.push([bx,2.4375,bz,.58,.065,2.3]); // seat top 0.47m above platform
+      for(const dz of [-.82,.82]){
+        benches.push([bx,2.2025,bz+dz,.42,.425,.12]); // 10mm bearing into platform + seat
+        benches.push([bx+sd*.24,2.675,bz+dz,.08,.55,.10]); // back upright into seat
+      }
+      benches.push([bx+sd*.24,2.715,bz,.065,.45,2.3]); // continuous back panel
+      glass.push([sd*10.75,3.7,z]);
+    }
     repeat(new THREE.BoxGeometry(.24,4.9,.30),steel,columns);
     repeat(new THREE.BoxGeometry(6.2,.22,.27),steel,beams);
     repeat(new THREE.BoxGeometry(.15,.08,3.5),lamp,lights);
-    repeat(new THREE.BoxGeometry(.58,.17,2.3),steel,benches);
+    repeat(new THREE.BoxGeometry(1,1,1),steel,benches);
     repeat(new THREE.BoxGeometry(.065,2.6,7.8),M(0x7799a8,{roughness:.2,metalness:detail?.25:.05,transparent:true,opacity:.23,depthWrite:false}),glass);
   }
   const sg=new THREE.Mesh(new THREE.PlaneGeometry(22,3),new THREE.MeshBasicMaterial({map:signTex([name],'#0b1a2e'),side:THREE.DoubleSide}));sg.position.set(0,9,0);sg.rotation.y=Math.PI/2;g.add(sg);

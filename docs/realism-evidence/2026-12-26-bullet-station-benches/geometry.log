@@ -1,0 +1,10 @@
+✔ scope and other fixtures unchanged, exact two station locations and geometry (203.465412ms)
+✔ 84 paired seats: previous gap/height; all 168 supports land within existing deck and connect seat; mirrored back contact (33.271043ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1088.366482
