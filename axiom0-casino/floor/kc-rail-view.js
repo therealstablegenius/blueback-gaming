@@ -31,7 +31,7 @@ export class KCRailView{
    if(![t.lat,t.lon,t.ts_ms,t.heading_deg].every(Number.isFinite)||now-t.ts_ms>30000||t.ts_ms>now+2000)continue;
    const {x,z}=this.geo.toMeters(t.lat,t.lon),y=this.ground(x,z);if(!Number.isFinite(y))continue;
    seen.add(t.id);let m=this.models.get(t.id);if(!m){m=this.makeModel(t.kind);this.models.set(t.id,m);this.group.add(m.object);}
-   m.object.position.set(x,y+.05,z);m.object.rotation.y=-t.heading_deg*Math.PI/180;
+   m.speed=t.speed_mps??0;m.object.position.set(x,y+.05,z);m.object.rotation.y=-t.heading_deg*Math.PI/180;
   }for(const id of this.models.keys())if(!seen.has(id))this.remove(id);
   const label=this.loading&&this.state==='NOT_CONFIGURED'?'Connecting…':this.state==='AVAILABLE'?(this.source==='LIVE'?'Observed rail GPS':'Schedule estimates')+' · '+seen.size+' shown':this.state==='NOT_CONFIGURED'?'Rail feed not configured':this.state==='STALE'?'Rail feed stale':'Rail unavailable';
   this.report(label+(this.attribution?' · '+this.attribution:''));
