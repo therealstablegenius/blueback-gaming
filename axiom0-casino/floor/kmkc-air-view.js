@@ -1,5 +1,6 @@
 import * as THREE from './three.module.js';
-import {ObservedAirBuffer} from './kmkc-air-core.js';
+import {ObservedAirBuffer,sampleAirportTraffic,SIM_CYCLE_SECONDS} from './kmkc-air-core.js';
+import {KMKC,RUNWAYS} from './kmkc-airport.js';
 // Model hook: supply an original/licensed, wheel-aligned THREE.Object3D per aircraft kind.
 // Returned object owns its resources; custom assets may supply a dispose callback.
 function generic(){
@@ -49,5 +50,42 @@ export class ObservedAirView{
     const state=this.buffer.state;
     const label=this.loading&&state==='NOT_CONFIGURED'?'Connecting…':state==='AVAILABLE'?('Observed aircraft · '+points.length+' shown · 10s interpolation buffer'):state==='NOT_CONFIGURED'?'Feed not configured':state==='STALE'?'Observed feed stale':'Observed feed unavailable';
     this.report(label+(this.buffer.attribution?' · '+this.buffer.attribution:''));
+  }
+}
+
+
+// Dedicated local SIM layer. It never reads or changes the observed feed.
+export class AirportTrafficView{
+  constructor(scene,geo,base,{onPhase=()=>{}}={}){
+    this.group=new THREE.Group();this.group.name='KMKC SIM aircraft — fictional';this.group.visible=false;scene.add(this.group);
+    const r=RUNWAYS[0],a=geo.toMeters(r.a.lat,r.a.lon),b=geo.toMeters(r.b.lat,r.b.lon);
+    // Match the runway ribbon elevation; preserve its endpoint grade.
+    this.runway={a:{...a,y:r.a.altM-base+.28},b:{...b,y:r.b.altM-base+.28}};
+    this.anchor=geo.toMeters(KMKC.lat,KMKC.lon);this.enabled=false;this.onPhase=onPhase;this.phase='';this.time=0;this.model=null;
+  }
+  setEnabled(on){
+    if(this.enabled===!!on)return;
+    this.enabled=!!on;this.group.visible=false;this.time=0;this.phase='';
+    if(on){
+      const body=generic(),root=new THREE.Group();
+      body.object.position.y=.52;root.add(body.object);
+      const wheels=new THREE.CylinderGeometry(.28,.28,.18,12),rubber=new THREE.MeshStandardMaterial({color:0x20252c});
+      for(const [x,z] of [[-.64,.7],[.64,.7],[0,-3.4]]){
+        const wheel=new THREE.Mesh(wheels,rubber);wheel.position.set(x,.28,z);wheel.rotation.z=Math.PI/2;root.add(wheel);
+      }
+      const lights=new THREE.SphereGeometry(.16,8,6);
+      const red=new THREE.MeshBasicMaterial({color:0xff4638}),green=new THREE.MeshBasicMaterial({color:0x43ff98});
+      for(const [x,mat] of [[-5.9,red],[5.9,green]]){const m=new THREE.Mesh(lights,mat);m.position.set(x,1.32,.7);root.add(m);}
+      this.model={object:root,dispose:()=>{body.dispose();wheels.dispose();rubber.dispose();lights.dispose();red.dispose();green.dispose();}};
+      this.group.add(root);
+    }else if(this.model){this.group.remove(this.model.object);this.model.dispose();this.model=null;}
+  }
+  update(dt,visible,camera){
+    this.group.visible=this.enabled&&visible&&!!camera&&Math.hypot(camera.position.x-this.anchor.x,camera.position.z-this.anchor.z)<2400;
+    if(!this.group.visible||!this.model)return;
+    const p=sampleAirportTraffic(this.runway,this.time);
+    this.time=(this.time+Math.max(0,Math.min(Number.isFinite(dt)?dt:0,.15)))%SIM_CYCLE_SECONDS;
+    const o=this.model.object;o.visible=p.visible;o.position.set(p.x,p.y,p.z);o.rotation.set(p.pitch,-p.heading,0,'YXZ');
+    if(p.phase!==this.phase){this.phase=p.phase;this.onPhase(p.phase);}
   }
 }
