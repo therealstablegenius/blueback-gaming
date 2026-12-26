@@ -21,13 +21,59 @@ assert base[1]["demand"] is None and base[1]["modeled_unserved"] is None
 divert=replay(db,"w","r",{"s":15},{"h":10,"h2":20},traffic_factor=2,diverted=("h",))
 assert divert[0]["mean_route_sec_est"]==1000
 db.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("hist","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test","2026-12-25",900000000,None))
+def reject_sql(sql,args):
+    try:
+        db.execute(sql,args)
+        raise AssertionError("unsafe input admitted")
+    except sqlite3.IntegrityError:pass
+review_sql="INSERT INTO ems_wave_source_reviews VALUES(?,?,?,?,?,?)"
+wave_sql="INSERT INTO ems_call_waves VALUES(?,?,?,?,?,?)"
+reject_sql(wave_sql,("hist","HISTORICAL","CALL_WAVES",cell,0,10))
+try:
+    replay(db,"hist","r",{},{});raise AssertionError("unreviewed source admitted")
+except ValueError:pass
+for source_id,url in (("police","https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti"),
+                      ("fire-stations","https://data.kcmo.org/Public-Safety/Fire-Stations/H3F8-CPR4")):
+    db.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",(source_id,"HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE",url,"2026-12-25",900000000,None))
+    reject_sql(review_sql,(source_id,"EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate","2026-12-25"))
+reject_sql(review_sql,("hist","POLICE","EMS_AGGREGATE","fixture-reuse","fixture-aggregate","2026-12-25"))
+reject_sql(review_sql,("hist","EMS","EMS_AGGREGATE"," ","fixture-aggregate","2026-12-25"))
+reject_sql(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","\t\n","2026-12-25"))
+reject_sql(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate","bad date"))
+db.execute(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate","2026-12-25"))
 for count,t in ((5,0),(10,900000000)):
     try:
         db.execute("INSERT INTO ems_call_waves VALUES(?,?,?,?,?,?)",("hist","HISTORICAL","CALL_WAVES",cell,t,count))
         raise AssertionError("unsafe input admitted")
     except sqlite3.IntegrityError:pass
+db.execute(wave_sql,("hist","HISTORICAL","CALL_WAVES",cell,0,10))
+reviewed=replay(db,"hist","r",{"s":10},{"h":10})
+assert reviewed[0]["source_tag"]=="SIM" and reviewed[0]["wave_source"]=="HISTORICAL"
+assert reviewed[0]["modeled_served"]==10
+# Revocation blocks previously stored rows from replay without erasing them.
+db.execute("DELETE FROM ems_wave_source_reviews WHERE dataset_id='hist'")
+assert db.execute("SELECT count(*) FROM ems_call_waves WHERE dataset_id='hist'").fetchone()[0]==1
+try:
+    replay(db,"hist","r",{},{});raise AssertionError("unreviewed legacy/revoked rows admitted")
+except ValueError:pass
+reject_sql(wave_sql,("hist","HISTORICAL","CALL_WAVES",cell2,0,10))
 db.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("live","AUTHORIZED_LIVE","CITY_AGGREGATE","AUTHORIZED_TELEMETRY","https://example.test","2026-12-25",0,"test-authorization"))
 try:
     replay(db,"live","r",{},{});raise AssertionError("live mixed into replay")
 except ValueError:pass
-print("EMS replay: provenance separation, suppression, coverage bands, staffing, diversion and congestion passed")
+# Reapply the new migration over a pre-review schema containing a legacy row.
+legacy=sqlite3.connect(":memory:")
+legacy.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+full_sql=Path(__file__).with_name("ems_replay.sql").read_text()
+legacy.executescript(full_sql.split("-- Human-reviewed licensing/reuse",1)[0])
+legacy.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("legacy","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/legacy","2026-12-25",900000000,None))
+legacy.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("legacy-r","SIM","CELL_ROUTES","SYNTHETIC",None,"2026-12-25",900000000,None))
+legacy.execute(wave_sql,("legacy","HISTORICAL","CALL_WAVES",cell,0,10))
+legacy.executescript(full_sql)
+legacy.executescript(full_sql)
+assert legacy.execute("SELECT count(*) FROM ems_call_waves").fetchone()[0]==1
+try:
+    replay(legacy,"legacy","legacy-r",{},{});raise AssertionError("legacy unreviewed source admitted")
+except ValueError:pass
+print("EMS replay: source review, provenance separation, suppression, coverage bands, staffing, diversion and congestion passed")
+

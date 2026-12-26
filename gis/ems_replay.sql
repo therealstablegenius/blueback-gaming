@@ -72,3 +72,36 @@ BEGIN SELECT RAISE(ABORT,'route revisions require a new dataset'); END;
 CREATE TRIGGER IF NOT EXISTS ems_route_facility_kind BEFORE UPDATE OF kind ON ems_facilities
 WHEN NEW.kind<>OLD.kind AND (EXISTS(SELECT 1 FROM ems_parcel_routes WHERE station_id=OLD.facility_id) OR EXISTS(SELECT 1 FROM ems_cell_routes WHERE facility_id=OLD.facility_id))
 BEGIN SELECT RAISE(ABORT,'facility used in immutable route dataset'); END;
+
+
+-- Human-reviewed licensing/reuse and aggregate/privacy evidence for EMS-only
+-- historical call waves; catalog presence alone is not permission to replay.
+CREATE TABLE IF NOT EXISTS ems_wave_source_reviews (
+ dataset_id TEXT PRIMARY KEY NOT NULL REFERENCES ems_datasets(dataset_id) ON DELETE CASCADE,
+ service TEXT NOT NULL CHECK(service='EMS'),
+ source_scope TEXT NOT NULL CHECK(source_scope='EMS_AGGREGATE'),
+ reuse_review_ref TEXT NOT NULL CHECK(length(trim(reuse_review_ref, char(9)||char(10)||char(13)||' '))>0),
+ aggregate_review_ref TEXT NOT NULL CHECK(length(trim(aggregate_review_ref, char(9)||char(10)||char(13)||' '))>0),
+ reviewed_at TEXT NOT NULL CHECK(date(reviewed_at) IS NOT NULL AND date(reviewed_at)=reviewed_at)
+);
+-- Known police calls and fire facility dataset IDs are incompatible even if mislabeled.
+-- This is defense in depth; a human must verify actual source meaning and review evidence.
+CREATE VIEW IF NOT EXISTS ems_reviewable_wave_sources AS
+ SELECT dataset_id FROM ems_datasets
+ WHERE source_tag='HISTORICAL' AND kind='CALL_WAVES'
+ AND origin IN ('AGENCY_AGGREGATE','LICENSED_AGGREGATE')
+ AND source_url IS NOT NULL AND instr(lower(source_url),'4cef-rqti')=0
+ AND instr(lower(source_url),'h3f8-cpr4')=0;
+CREATE VIEW IF NOT EXISTS ems_reviewed_wave_sources AS
+ SELECT r.dataset_id FROM ems_wave_source_reviews r JOIN ems_reviewable_wave_sources d USING(dataset_id)
+ WHERE r.service='EMS' AND r.source_scope='EMS_AGGREGATE';
+CREATE TRIGGER IF NOT EXISTS ems_wave_review_insert BEFORE INSERT ON ems_wave_source_reviews
+WHEN NOT EXISTS (SELECT 1 FROM ems_reviewable_wave_sources d WHERE d.dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'review requires an EMS-only historical call-wave source'); END;
+CREATE TRIGGER IF NOT EXISTS ems_wave_review_immutable BEFORE UPDATE ON ems_wave_source_reviews
+BEGIN SELECT RAISE(ABORT,'review revisions require a new reviewed source record'); END;
+CREATE TRIGGER IF NOT EXISTS ems_wave_requires_review BEFORE INSERT ON ems_call_waves
+WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (
+ SELECT 1 FROM ems_reviewed_wave_sources r WHERE r.dataset_id=NEW.dataset_id
+)
+BEGIN SELECT RAISE(ABORT,'historical EMS source review required'); END;
