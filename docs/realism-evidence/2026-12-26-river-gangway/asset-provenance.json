@@ -1,0 +1,14 @@
+{
+  "asset": "river-run-original-fictional-marina-gangway-v1",
+  "source": "axiom0-casino/floor/river-towns.js (original Blueback procedural mesh)",
+  "usage": "River Run optional visual kit only",
+  "rights": "New original procedural geometry for Blueback Gaming; no third-party media, textures or geometry ingested.",
+  "referenceOnly": "https://www.access-board.gov/ada/guides/chapter-10-boating-facilities/",
+  "evidenceLimits": "Reference for general structural form only; not a surveyed facility, real-world compliance claim, engineering approval or game-playable walk surface.",
+  "scale": {"unit":"m","run":12.6,"rise":2.05,"width":2,"deckThickness":0.1,"posts":14,"postWidth":0.1,"upperRailHeight":1,"midrailHeight":0.5,"maxPostSpacing":2.0733333333333324},
+  "format": "existing Three r170 nonindexed vertex-color triangles, merged into town mesh",
+  "material": {"shader":"existing MeshStandardMaterial","roughness":0.85,"metalness":0,"textureMaps":0,"textureResolution":null},
+  "quality": {"desktopTriangles":228,"compactTriangles":212,"explicitLowOrKitOff":"existing plain fallback unchanged","drawObjectsAdded":0},
+  "collision": "unchanged: decorative geometry only",
+  "externalDependenciesAdded": []
+}

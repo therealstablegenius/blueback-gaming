@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## 2026-12-26 — River Run marina gangway (isolated CPU-verified candidate; release HOLD)
+
+- Original visual-only gangway deck and rails in nine fictional marinas: 36 unsupported rails → 0, 252 seated posts and 504 ray-tested joints across desktop/compact; 3/3 paired source geometry groups, nested 51/51 and sandbox tamper refusal. No gameplay/fallback changes. Four local Chromium launches failed before play (missing browser executable); full build/CI/device and release HOLD. See [evidence](../../docs/realism-evidence/2026-12-26-river-gangway/README.md).
+
 ## 2026-12-25 — Keeper Crossroads street-name transition (tested candidate)
 
 - The original HUD retained W 19th St past Main Street. The shared 3D orientation and simulated GPS now trace the first East 19th leg, with the HUD changing names at the published TIGER/Line junction. At the sampled checkpoints, the maximum distance to the indicated centerline fell from 88.23 m to 0.80 m. OpenStreetMap independently corroborates the junction within 2.01 m. Desktop and touch inputs crossed and returned.

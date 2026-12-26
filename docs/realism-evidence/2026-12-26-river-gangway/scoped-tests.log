@@ -1,0 +1,11 @@
+✔ nine actual marina towns × two tiers: original surface unchanged, exact outside-ramp position, normals, color and shader attribute parity (1830.558734ms)
+✔ actual Three r170 town mesh, bank orientation and culling unchanged; no texture or draw-object growth (99.387259ms)
+✔ record actual paired counts (0.806875ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2260.605563

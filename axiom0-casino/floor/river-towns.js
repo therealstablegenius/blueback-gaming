@@ -55,7 +55,24 @@ function marina(S, HALF, small) {
   S.at(0, 0, () => {
     const D = HALF + 12, top = 0.85, plank = (w, d, x, z) => { S.box(w, 0.32, d, x, top - 0.32, z, wood); S.box(w * 0.94, 0.5, d * 0.98, x, 0, z, lin(0x23262a)); }; plank(5, 120, D - 1, 0);
     for (let z = -56; z <= 56; z += 16) { S.pipe([D + 1.9, -1, z], [D + 1.9, 3.4, z], 0.2, dim(wood, 0.7), 6); S.pipe([D + 1.9, 3.4, z], [D + 1.9, 3.65, z], 0.24, white, 6); if (!(z % 32)) { S.pipe([D - 3, top, z], [D - 3, top + 3.2, z], 0.06, steel, 4); S.glow(() => S.box(0.5, 0.16, 0.3, D - 3.2, top + 3.2, z, lin(0xffdc9a))); } }
-    S.quad([D + 1.4, top, 3], [D + 14, 2.9, 3], [D + 14, 2.9, 1], [D + 1.4, top, 1], wood); for (const z of [1, 3]) S.pipe([D + 1.4, top + 1, z], [D + 14, 3.9, z], 0.04, steel, 4); // the ramp ashore
+    // Original fictional gangway: keep the deck surface and both landings exactly where the port already puts them.
+    // Closed 100 mm deck, supported handrails and midrails. The slope is existing scenery, not an accessibility certification.
+    const x0 = D + 1.4, x1 = D + 14, y0 = top, y1 = 2.9, thickness = 0.1;
+    const A = [x0, y0, 3], B = [x1, y1, 3], C = [x1, y1, 1], E = [x0, y0, 1];
+    const [a, b, c, e] = [A, B, C, E].map(([x, y, z]) => [x, y - thickness, z]);
+    S.quad(A, B, C, E, wood);
+    S.quad(e, c, b, a, dim(wood, 0.65));
+    S.quad(a, b, B, A, wood); S.quad(b, c, C, B, wood);
+    S.quad(c, e, E, C, wood); S.quad(e, a, A, E, wood);
+    const start = x0 + 0.08, end = x1 - 0.08, heightAt = (x) => mix(y0, y1, (x - x0) / (x1 - x0));
+    for (const z of [1.08, 2.92]) {
+      for (let j = 0; j <= 6; j++) {
+        const x = mix(start, end, j / 6), y = heightAt(x);
+        S.box(0.10, 1.065, 0.10, x, y - 0.03, z, steel);
+      }
+      for (const [h, r] of [[1, 0.04], [0.50, 0.025]])
+        S.pipe([start, heightAt(start) + h, z], [end, heightAt(end) + h, z], r, steel, small ? 4 : 6);
+    }
     for (const [z, k] of [[-50, 1], [-36, 2], [-22, 3], [24, 4], [38, 5], [52, 6]]) { plank(11, 1.3, D - 9, z); boatAt(S, D - 9, z + 4.4, k, k % 2 ? 1 : -1); if (k % 3) boatAt(S, D - 9, z - 4.4, k + 9, -1); }
     for (const Z of [-36, 38]) { S.quad([D - 15.6, 4.3, Z + 14], [D - 9, 5.6, Z + 14], [D - 9, 5.6, Z - 14], [D - 15.6, 4.3, Z - 14], tin); S.quad([D - 9, 5.6, Z + 14], [D - 2.4, 4.3, Z + 14], [D - 2.4, 4.3, Z - 14], [D - 9, 5.6, Z - 14], tin); S.quad([D - 15.6, 4.26, Z - 14], [D - 2.4, 4.26, Z - 14], [D - 2.4, 4.26, Z + 14], [D - 15.6, 4.26, Z + 14], dim(tin, 0.45)); for (const z of [-14, 0, 14]) for (const x of [-15, -3]) S.pipe([D + x, 0, Z + z], [D + x, 4.3, Z + z], 0.09, steel, 4); } // covered slips
     plank(D - 3 - (HALF - 17), 2, (D - 3 + HALF - 17) / 2, -4); // the walk out to your houseboat
