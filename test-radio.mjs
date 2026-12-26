@@ -30,7 +30,7 @@ test('every line is recorded, short enough for the break, and every artist has a
 test('the switch: on every game page, never on store editions, and Black Salt loads nothing from outside', async () => {
   const {addRadio} = await import('./deploy/build-casino.mjs'); assert.equal(typeof addRadio, 'function');
   if (!existsSync('dist-casino/casino-floor/sexchun8.js')) return; const at = 'dist-casino/casino-floor/', has = (f) => readFileSync(f, 'utf8').split('data-sexchun8').length - 1;
-  for (const f of readdirSync(at).filter((x) => x.endsWith('.html'))) { const n = has(at + f), quiet = /store|privacy|terms|manual|npc-reactions|book-tour|truthave|^werewolf\.html/.test(f); assert.equal(n, quiet ? 0 : 1, f); if (n && f !== 'black-salt.html') assert.match(sitePagePolicy('/casino-floor/' + f) || '', /frame-src https:\/\/www\.youtube-nocookie\.com/, f + ' must be allowed to show the player'); }
+  for (const f of readdirSync(at).filter((x) => x.endsWith('.html'))) { const n = has(at + f), quiet = /store|privacy|terms|manual|^homes\.html|npc-reactions|book-tour|truthave|^werewolf\.html/.test(f); assert.equal(n, quiet ? 0 : 1, f); if (n && f !== 'black-salt.html') assert.match(sitePagePolicy('/casino-floor/' + f) || '', /frame-src https:\/\/www\.youtube-nocookie\.com/, f + ' must be allowed to show the player'); }
   assert.equal(has('dist-casino/room.html'), 1); assert.match(sitePagePolicy(siteAssetPath('/room')), /youtube-nocookie/); assert.match(readFileSync(at + 'black-salt.html', 'utf8'), /data-youtube="no"/); assert.doesNotMatch(sitePagePolicy('/casino-floor/black-salt.html'), /youtube/);
 });
 test("Truth's car radio goes quiet while the station is on, and comes back when it's off", () => {

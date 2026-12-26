@@ -1,0 +1,34 @@
+/** The list of homes for sale, address by address. The /homes page and the panel in Kansas City 3D both use it. */
+import { SORTS, list, money, place, specs, lines, noted, dated } from './homes-core.js';
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+/** The body of a property sheet, the same for a home in the list and a building on the map. */
+export function sheet({ price = '', specs = [], lines = [], notes = [] }) {
+  const box = el('div', '', 'sheet'); if (price) box.append(el('p', price, 'sheet-price'));
+  if (specs.length) { const d = el('dl', '', 'sheet-specs'); for (const [v, k] of specs) { const c = el('div'); c.append(el('dt', k), el('dd', String(v))); d.append(c); } box.append(d); }
+  if (lines.length) { const d = el('dl', '', 'sheet-lines'); for (const [k, v] of lines) { const c = el('div'); c.append(el('dt', k), el('dd', v)); d.append(c); } box.append(d); }
+  if (notes.length) { const d = el('details'), ul = el('ul'); d.append(el('summary', notes.length + (notes.length === 1 ? ' public record' : ' public records'))); ul.append(...notes.map((n) => el('li', noted(n)))); d.append(ul); box.append(d); }
+  return box;
+}
+export const homeSheet = (h) => sheet({ price: money(h.price), specs: specs(h), lines: lines(h), notes: h.notes });
+const PAGE = 40;
+/** go(home): shown as "Show on the map" when the map is on this page. from(): where you are, for Nearest. */
+export function homesList(host, feed, { go = null, from = null } = {}) {
+  const form = el('form', '', 'homes-find'), q = el('input'), max = el('select'), beds = el('select'), sort = el('select'), total = el('p', '', 'homes-count'), rows = el('ol', '', 'homes-rows'), next = el('button', 'Show more homes'); let shown = PAGE, opened = null;
+  q.type = 'search'; q.name = 'q'; q.maxLength = 80; q.placeholder = 'Street, ZIP or MLS number'; q.setAttribute('aria-label', 'Street, ZIP or MLS number'); q.autocomplete = 'off'; next.type = 'button';
+  for (const [s, label, opts] of [[max, 'Highest price', [['', 'Any price'], ...[75, 100, 150, 200, 300, 500, 750].map((k) => [k * 1000, 'Up to $' + k + 'K'])]], [beds, 'Bedrooms', [['', 'Any beds'], ...[1, 2, 3, 4, 5].map((n) => [n, n + '+ beds'])]], [sort, 'Sort by', Object.entries(SORTS).filter(([k]) => k !== 'near' || from)]]) { s.setAttribute('aria-label', label); s.append(...opts.map(([v, t]) => new Option(t, v))); }
+  form.append(q, max, beds, sort); total.setAttribute('role', 'status');
+  const row = (h) => {
+    const li = el('li'), acts = el('div', '', 'homes-acts'), at = h.lat.toFixed(6) + ',' + h.lon.toFixed(6); li.dataset.id = h.id; li.append(el('h3', h.address)); if (place(h)) li.append(el('p', place(h), 'sheet-place')); li.append(homeSheet(h));
+    if (go) { const b = el('button', 'Show on the map'); b.type = 'button'; b.addEventListener('click', () => go(h)); acts.append(b); }
+    const link = (text, href, out) => { const a = el('a', text); a.href = href; if (out) { a.target = '_blank'; a.rel = 'noopener noreferrer'; } acts.append(a); };
+    if (!go) link('See it on the 3D map', '/kc-3d?at=' + at + '&home=' + encodeURIComponent(h.id)); if (h.tour) link('Tour', h.tour, true); if (h.model) link('3D model', h.model, true);
+    li.append(acts); return li;
+  };
+  const draw = () => { const found = list(feed.homes, { q: q.value, max: +max.value || Infinity, beds: +beds.value || 0, sort: sort.value, from: from?.() }); if (opened) { const i = found.findIndex((h) => h.id === opened); if (i >= shown) shown = i + 1; }
+    total.textContent = found.length === feed.homes.length ? found.length.toLocaleString('en-US') + (found.length === 1 ? ' home for sale' : ' homes for sale') : found.length ? found.length.toLocaleString('en-US') + ' of ' + feed.homes.length.toLocaleString('en-US') + ' homes match' : 'No homes match. Try a higher price or fewer beds.';
+    rows.replaceChildren(...found.slice(0, shown).map(row)); next.hidden = found.length <= shown; };
+  const fresh = () => { shown = PAGE; opened = null; draw(); }; form.addEventListener('input', fresh); form.addEventListener('submit', (e) => { e.preventDefault(); fresh(); }); next.addEventListener('click', () => { shown += PAGE; draw(); });
+  const src = el('p', [feed.credit, 'Shown by ' + feed.broker + '.', feed.updated && 'Listings as of ' + dated(feed.updated) + '.', 'Confirm price and status with the listing broker.'].filter(Boolean).join(' '), 'homes-credit');
+  host.append(form, total, rows, next, src); draw();
+  return { refresh: draw, mark(id) { opened = id; draw(); for (const li of rows.children) li.toggleAttribute('data-on', li.dataset.id === id); rows.querySelector('[data-on]')?.scrollIntoView({ block: 'nearest' }); } };
+}

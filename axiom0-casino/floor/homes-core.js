@@ -1,0 +1,47 @@
+/** Homes for sale, on the live Kansas City map: the feed, the words and the math. No screen. The feed comes from tools/homes/ingest_bundle.py. */
+const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null), str = (v, n = 160) => (typeof v === 'string' ? v.replace(/\s+/g, ' ').trim().slice(0, n) : '');
+const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } };
+export const NONE = Object.freeze({ homes: Object.freeze([]), credit: '', broker: '', updated: null, sample: false });
+
+/** The feed, checked. A home with no address or no place on the map is left out; a missing price stays missing. */
+export function readFeed(d) {
+  if (d?.v !== 1 || !Array.isArray(d.homes)) throw Error('not a homes feed');
+  const c = Array.isArray(d.c) ? d.c : [], homes = d.homes.map((row) => Object.fromEntries(c.map((k, i) => [k, row?.[i]]))).map((h) => ({ id: str(h.id, 60), mls: str(h.mls, 60), address: str(h.a), zip: str(h.zip, 10), price: num(h.p) > 0 ? h.p : null, beds: num(h.bd), baths: num(h.ba), sqft: num(h.sf) > 0 ? h.sf : null,
+    lat: num(h.lat), lon: num(h.lon), zoning: str(h.zn, 40), assessed: num(h.av), office: str(h.by, 120), floors: num(h.fl) > 0 ? h.fl : null, unit: str(h.unit, 20), zip4: /^\d{4}$/.test(h.z4) ? h.z4 : '', approx: h.x === 1, tour: https(h.tour), model: https(h.model), notes: (Array.isArray(h.n) ? h.n : []).slice(0, 12).map((n) => ({ layer: str(n?.[0], 60), text: str(n?.[1], 200), agency: str(n?.[2], 80), date: str(n?.[3], 10) })).filter((n) => n.layer && n.text && n.agency) })).filter((h) => h.id && h.address && h.lat !== null && h.lon !== null);
+  return { homes, credit: str(d.credit, 600), broker: str(d.broker, 160), updated: str(d.updated, 40) || null, sample: d.sample === true };
+}
+let asked = null;
+/** One request a page. Any trouble means no homes, never a broken game. Resolves to { ...feed, failed }. */
+export const loadHomes = (get = (u) => fetch(u)) => (asked ||= get('/api/homes').then((r) => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); }).then(readFeed).catch(() => ({ ...NONE, failed: true })));
+
+export const money = (n) => (n === null ? 'Price not listed' : '$' + Math.round(n).toLocaleString('en-US'));
+export const short = (n) => (n === null ? 'For sale' : n >= 999500 ? '$' + (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : '$' + Math.round(n / 1000) + 'K');
+const count = (n, one) => (n === null ? '' : n + ' ' + one + (n === 1 ? '' : 's'));
+export const facts = (h) => [count(h.beds, 'bed'), count(h.baths, 'bath'), h.sqft && Math.round(h.sqft).toLocaleString('en-US') + ' sq ft', h.zip && 'ZIP ' + h.zip].filter(Boolean).join(' \u00b7 ');
+/** What the property sheet shows: big numbers across the top, then labelled lines. A missing fact is left out, never guessed. */
+export const place = (h) => [h.unit && 'Unit ' + h.unit.replace(/^(unit|apt|#)\s*/i, ''), h.zip && 'ZIP ' + h.zip + (h.zip4 && '-' + h.zip4)].filter(Boolean).join(', ');
+export const specs = (h) => [[h.beds, h.beds === 1 ? 'Bed' : 'Beds'], [h.baths, h.baths === 1 ? 'Bath' : 'Baths'], [h.sqft && Math.round(h.sqft).toLocaleString('en-US'), 'Sq ft'], [h.floors, h.floors === 1 ? 'Floor' : 'Floors']].filter(([v]) => v !== null && v !== undefined);
+export const lines = (h) => [['Price per sq ft', h.price && h.sqft ? '$' + Math.round(h.price / h.sqft).toLocaleString('en-US') : ''], ['Assessed value', h.assessed ? money(h.assessed) : ''], ['Zoning', h.zoning], ['MLS number', h.mls], ['Listed by', h.office], ['Location', h.approx ? 'Approximate. The address did not match a building.' : '']].filter(([, v]) => v);
+/** "Historic district: exterior changes need review (Landmarks office, 2026-03-01)" */
+export const noted = (n) => `${n.layer}: ${n.text} (${[n.agency, n.date].filter(Boolean).join(', ')})`;
+export function dated(iso) { const t = Date.parse(iso || ''); return Number.isFinite(t) ? new Date(t).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'America/Chicago' }) : ''; }
+
+/** "2701 Prospect" sorts by street, then by number, so the list reads house by house down the block. */
+export function streetOf(address) { const m = /^(?:\D*?\s)?(\d+[A-Z]?)(?:-\S+)?\s+(?:[NSEW]\s+)?(.+)$/i.exec(address); return m ? { street: m[2].toUpperCase(), n: parseInt(m[1], 10) } : { street: address.toUpperCase(), n: 0 }; }
+const miles = (a, h) => Math.hypot((h.lat - a.lat) * 69, (h.lon - a.lon) * 69.17 * Math.cos(a.lat * Math.PI / 180));
+export const SORTS = { address: 'By street', low: 'Lowest price', high: 'Highest price', near: 'Nearest' };
+export function list(homes, { q = '', max = Infinity, beds = 0, sort = 'address', from = null } = {}) {
+  const words = q.toLowerCase().split(/[\s,]+/).filter(Boolean), out = homes.filter((h) => { const t = (h.address + ' ' + h.zip + ' ' + h.mls).toLowerCase(); return words.every((w) => t.includes(w)) && (max === Infinity || (h.price !== null && h.price <= max)) && (!beds || (h.beds ?? 0) >= beds); });
+  const by = { address: (a, b) => { const p = streetOf(a.address), r = streetOf(b.address); return p.street.localeCompare(r.street) || p.n - r.n; }, low: (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || 0, high: (a, b) => (b.price ?? -1) - (a.price ?? -1), near: (a, b) => (from ? miles(from, a) - miles(from, b) : 0) };
+  return out.sort((a, b) => { const d = by[sort in by ? sort : 'address'](a, b); return Number.isNaN(d) ? 0 : d; });
+}
+/** Which homes are close by, without looking at the rest: they are filed by 250 m square. Homes need x and z. */
+export class Nearby {
+  constructor(homes, size = 250) { this.size = size; this.cells = new Map(); for (const h of homes) { const k = Math.floor(h.x / size) + ',' + Math.floor(h.z / size), c = this.cells.get(k); if (c) c.push(h); else this.cells.set(k, [h]); } }
+  near(x, z, r) { const s = this.size, out = []; for (let i = Math.floor((x - r) / s); i <= Math.floor((x + r) / s); i++) for (let j = Math.floor((z - r) / s); j <= Math.floor((z + r) / s); j++) for (const h of this.cells.get(i + ',' + j) || []) { const d = Math.hypot(h.x - x, h.z - z); if (d < r) out.push({ h, d }); } return out.sort((a, b) => a.d - b.d).map((q) => q.h); }
+}
+/** A yard sign stands by the walk in front of the house, facing its street. With no street known it stands at the listing's own point. */
+export function signSpot(home, road) {
+  if (!road || road.d < 0.5) return { x: home.x, z: home.z, yaw: 0 };
+  const nx = (home.x - road.x) / road.d, nz = (home.z - road.z) / road.d, off = Math.min(road.d, road.width / 2 + 3.4); return { x: road.x + nx * off, z: road.z + nz * off, yaw: Math.atan2(-nx, -nz) };
+}

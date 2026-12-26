@@ -1,0 +1,60 @@
+# Homes for sale on the live Kansas City map
+
+One zip of listings goes in. Kansas City in 3D (`/kc-3d`) shows them on their real lots, and `/homes` lists them address by address. No other game is touched.
+
+```
+python tools/homes/ingest_bundle.py market_drop.zip real_estate.db for_sale_3d.geojson --feed homes.json
+npx wrangler kv key put feed --path homes.json --binding HOMES --remote --config wrangler.production.jsonc
+```
+
+Until a `HOMES` store is bound in `wrangler.production.jsonc` and a feed is in it, `/api/homes` answers with an empty list and the map looks the way it did before.
+
+## Before real MLS listings go up
+
+`--feed` is refused unless `manifest.json` in the zip says who gave permission:
+
+```json
+{"generated_at": "2026-12-25T12:00:00Z",
+ "display": {"permitted": true, "broker": "The brokerage whose MLS agreement covers this site", "credit": "The credit line that MLS requires"},
+ "checksums": {"listings.csv": "sha256..."}}
+```
+
+Heartland MLS (Kansas City) licenses its feed through MLS Grid, for a participating broker and the vendor that broker names. Do not commit listings, databases or feeds here. This repository is public and keeps history, so a sold home would never really come down.
+
+## What the importer does
+
+- A drop is the whole market. A home missing from the newest drop is taken down. `--partial` is for a drop of changes only.
+- Only homes for sale today are exported: ACTIVE, NEW, FOR SALE, BACK ON MARKET, PRICE CHANGE.
+- `listing_office` is an optional column in `listings.csv`. Most MLS rules require the listing brokerage to be shown.
+- Postal columns are optional: `unit`, `zip4`, `dpv_status`, `rdi_type`, `postal_match_confidence`. PO boxes and mail drops are skipped. A home with `dpv_status` N or a match under 0.8 is listed but gets no yard sign, so it never lands on the neighbor's lot. Vacancy flags are not read.
+- With no `height_m`, the GeoJSON uses floors x 3 m.
+- Tour and 3D links must be https and need a `license_type`; without one they stay private.
+- The feed holds only homes inside the Kansas City map, one short row each. The database and GeoJSON keep the rest.
+- Skipped rows are printed with the reason.
+
+`make_sample.py` writes a pretend drop for tests. Try it: `HOMES_FEED=homes.json CASINO_ASSETS_DIR=dist-casino node local.mjs`, then open `/homes`.
+
+## Records outside the MLS: `records.csv` (optional, in the same zip)
+
+Columns: `layer, book_page, apn, address, postal_code, summary, expires, source_agency, source_ref, doc_date, ocr_confidence, verified_bool`
+
+A record finds its home by parcel number, then by address, then by a book and page that another filing ties to that home. `source_agency` and `doc_date` (YYYY-MM-DD) are required.
+
+- **Shown with a home** once `verified_bool` is true and it has not expired: plat, survey, easement, rail_corridor, road_condition, tif, pilot, tax_abatement, soil, subsidence, historic.
+- **Kept in the database only**, checked or not: probate, lien, ucc, utility_shutoff, condemnation, nuisance, code_complaint (about a household), and utility_locate, pipeline (where utilities run).
+
+OCR confidence never publishes anything by itself. Someone has to check the row.
+
+## Federal and city areas: `overlays.geojson` (optional, in the same zip)
+
+Polygons from FEMA flood maps, EPA, USGS or the city, clipped to the metro. Each needs `layer` (one of the shown layers above, or `flood`, `environment`), `summary`, `source_agency` and `source_vintage` (YYYY-MM-DD). The importer checks which area each listing point falls in, so the live map never calls those agencies. A point is not a survey: word the summary as "at the listing point".
+
+The map already uses USGS 3DEP for its hills, and each address shows ground elevation and slope from it.
+
+## Fixing a pin
+
+`python tools/homes/pin.py real_estate.db LISTING_KEY 39.07677 -94.55227 --by "Howard"`, then run the importer again. The fix outlives later drops and goes in `audit_log`. The live site only reads: it has no admin login, no write route and no copy of the database.
+
+## Left out on purpose
+
+Crime and income are not accepted as layers. Shown beside homes for sale they can steer buyers by neighborhood, which is a Fair Housing Act risk for the broker whose feed this is. They belong in a civic view by district or tract, away from listings.

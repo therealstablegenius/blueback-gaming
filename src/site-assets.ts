@@ -8,6 +8,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
   '/truth-ave/terms':'/casino-floor/truth-ave-terms.html','/truth-ave-terms':'/casino-floor/truth-ave-terms.html',
   '/truth-ave/privacy':'/casino-floor/truth-ave-privacy.html','/truth-ave-privacy':'/casino-floor/truth-ave-privacy.html','/privacy/truth-ave':'/casino-floor/truth-ave-privacy.html',
   '/npc-reactions':'/casino-floor/npc-reactions.html','/npc-reactions/':'/casino-floor/npc-reactions.html',
+  '/homes':'/casino-floor/homes.html','/homes/':'/casino-floor/homes.html','/for-sale':'/casino-floor/homes.html',
   '/kc-3d':'/casino-floor/kc-3d.html','/kc-3d/':'/casino-floor/kc-3d.html','/kansas-city':'/casino-floor/kc-3d.html','/kc-map':'/casino-floor/kc-3d.html','/tour':'/casino-floor/kc-3d.html?tab=tour','/book-tour':'/casino-floor/book-tour.html','/book':'/casino-floor/book-tour.html','/history-tour':'/casino-floor/kc-3d.html?tab=tour','/3rd-district':'/casino-floor/kc-3d.html?tab=3rd-district',
   '/truthave':'/casino-floor/truthave.html','/truthave/':'/casino-floor/truthave.html','/play/truth-ave':'/casino-floor/truth-ave.html',
   '/killa-city':'/casino-floor/killa-city.html','/killa-city/':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html',
@@ -68,6 +69,7 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/npc-reactions.html')return FLOOR;
   if(path==='/casino-floor/estates.html'||path==='/casino-floor/paramotor.html')return ESTATES;
   if(path==='/casino-floor/crossroads.html'||path==='/casino-floor/slaughterhaus-8.html'||path==='/casino-floor/alone.html'||path==='/casino-floor/magic-girl-black.html'||path==='/casino-floor/doobeflunkin.html'||path==='/casino-floor/institute.html'||path==='/casino-floor/registrar.html'||path==='/casino-floor/practice.html'||path==='/casino-floor/osats.html'||path==='/casino-floor/the-things-we-keep.html'||path==='/casino-floor/manual.html'||path==='/casino-floor/causeway.html'||path==='/casino-floor/howard-mall.html'||path==='/casino-floor/drag.html'||path==='/casino-floor/book-tour.html'||path==='/casino-floor/fleet.html'||path==='/casino-floor/ales-circle.html'||path==='/casino-floor/badly-broken.html'||path==='/casino-floor/queen.html'||path==='/casino-floor/heavell.html'||path==='/casino-floor/stl-nights.html')return FLOOR;
+  if(path==='/casino-floor/homes.html')return DON;
   if(path==='/casino-floor/wicked.html')return WICKED;
   if(path==='/casino-floor/ozark-dive.html')return FLOOR;
   if(path==='/casino-floor/sunken-town.html')return FLOOR;

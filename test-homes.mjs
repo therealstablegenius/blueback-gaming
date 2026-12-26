@@ -1,0 +1,58 @@
+// Homes for sale: a real run of the importer on a pretend drop, then the feed, the list, the signs' places and the route.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync, spawnSync} from 'node:child_process';
+import {mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {homesFeed} from './src/homes.ts';
+import {GRID} from './src/kc-tiles.ts';
+const dir = mkdtempSync(join(tmpdir(), 'homes-')); process.on('exit', () => rmSync(dir, {recursive: true, force: true}));
+writeFileSync(join(dir, 'core.mjs'), readFileSync('axiom0-casino/floor/homes-core.js')); const H = await import(pathToFileURL(join(dir, 'core.mjs')).href);
+const py = (code) => execFileSync('python3', ['-c', `import sys; sys.dont_write_bytecode = True; sys.path.insert(0, 'tools/homes'); import make_sample as m, ingest_bundle as g\n${code}`], {encoding: 'utf8'});
+const at = (n) => join(dir, n), ingest = (...a) => spawnSync('python3', ['-B', 'tools/homes/ingest_bundle.py', ...a], {encoding: 'utf8'});
+py(`m.build(${JSON.stringify(at('a.zip'))}); m.build(${JSON.stringify(at('b.zip'))}, rows=m.R[:1]); m.build(${JSON.stringify(at('no.zip'))}, permitted=False)`);
+const first = ingest(at('a.zip'), at('x.db'), at('x.geojson'), '--feed', at('homes.json')), raw = readFileSync(at('homes.json'), 'utf8'), feed = H.readFeed(JSON.parse(raw));
+
+test('importer: only homes for sale, bad rows named, parcels joined, no unsafe or unlicensed links', () => {
+  assert.equal(first.status, 0, first.stderr); assert.match(first.stdout, /\[skip\] line \d+: no lat\/lng \(SAMPLE 100 Nowhere St\)/); assert.equal(feed.homes.length, 4); assert.ok(!raw.includes('2720 Montgall'), 'sold');
+  const a = feed.homes.find((h) => h.id === 'S-1'), b = feed.homes.find((h) => h.id === 'S-2'), c = feed.homes.find((h) => h.id === 'S-3'), d = feed.homes.find((h) => h.id === 'S-6');
+  assert.equal(a.price, 185000); assert.equal(a.zoning, 'R-1.5', '29-440-01 is 2944001'); assert.equal(a.tour, 'https://example.com/tour'); assert.equal(a.model, '');
+  assert.equal(b.address, 'SAMPLE 2715 Prospect Ave, rear house', 'a line break inside a quoted cell'); assert.equal(c.tour, '', 'no license, no link'); assert.equal(d.price, null); assert.ok(d.approx && !a.approx, 'a 0.55 match gets no sign'); assert.equal(H.place(d), 'Unit 2B, ZIP 64108-1234'); assert.match(first.stdout, /a mail drop, not a building \(PO Box 44\)/);
+  assert.deepEqual(H.specs(a), [[3, 'Beds'], [1.5, 'Baths'], ['1,420', 'Sq ft'], [2, 'Floors']]); assert.deepEqual(H.lines(a)[0], ['Price per sq ft', '$130']); assert.deepEqual(H.specs(d), []); assert.equal(H.money(d.price), 'Price not listed');
+  assert.ok(!/owner|parcel|2944001/i.test(raw)); assert.equal(JSON.parse(readFileSync(at('x.geojson'), 'utf8')).features.find((f) => f.id === 'S-1').geometry.type, 'Polygon');
+});
+test('importer: a home missing from the next drop comes down, unless the drop is partial; no permission, no feed', () => {
+  assert.match(ingest(at('b.zip'), at('x.db'), at('x.geojson'), '--partial').stdout, /exported 4 homes/); assert.match(ingest(at('b.zip'), at('x.db'), at('x.geojson')).stdout, /taken down=4\).*exported 1 homes/s);
+  const no = ingest(at('no.zip'), at('y.db'), at('y.geojson'), '--feed', at('no.json')); assert.notEqual(no.status, 0); assert.match(no.stderr, /No feed written/); assert.throws(() => readFileSync(at('no.json')));
+  const kc = JSON.parse(py('import json; print(json.dumps(g.KC))')); for (const [a, b] of [[kc.south, GRID.lat0], [kc.west, GRID.lon0], [kc.north, GRID.lat0 + GRID.rows * GRID.dLat], [kc.east, GRID.lon0 + GRID.cols * GRID.dLon]]) assert.ok(Math.abs(a - b) < 1e-9);
+});
+test('records: matched by parcel, address and shared book and page; only checked, current, public layers leave the database', () => {
+  const a = feed.homes.find((h) => h.id === 'S-1'); assert.deepEqual(a.notes.map((n) => n.layer), ['Flood zone', 'Recorded easement', 'Historic district', 'Plat']); assert.match(H.noted(a.notes[2]), /^Historic district: .* \(Sample preservation office, 2026-03-01\)$/);
+  assert.ok(feed.homes.filter((h) => h.id !== 'S-1').every((h) => !h.notes.length), 'the hole in the flood zone counts as outside'); assert.match(first.stdout, /overlays=1/); assert.match(first.stdout, /unknown layer 'gossip'/); assert.match(first.stdout, /records=6/);
+  for (const w of ['estate matter', 'unchecked scan', 'ended abatement']) assert.ok(!raw.includes(w), w); assert.ok(!readFileSync(at('x.geojson'), 'utf8').includes('estate matter'));
+  assert.equal(py('print(sorted(set(g.PUBLIC_LAYERS) & g.PRIVATE_LAYERS))').trim(), '[]');
+});
+test('pins: a correction survives the next drop and is logged; bad ones are refused', () => {
+  const pin = (...a) => spawnSync('python3', ['-B', 'tools/homes/pin.py', at('p.db'), ...a], {encoding: 'utf8'}), again = () => { const r = ingest(at('a.zip'), at('p.db'), at('p.geojson'), '--feed', at('p.json')); assert.equal(r.status, 0, r.stderr); return H.readFeed(JSON.parse(readFileSync(at('p.json'), 'utf8'))).homes.find((h) => h.id === 'S-6'); };
+  assert.ok(again().approx); assert.equal(pin('S-6', '39.0915', '-94.5631', '--by', 'Howard').status, 0); const h = again(); assert.deepEqual([h.lat, h.lon, h.approx], [39.0915, -94.5631, false]);
+  for (const bad of [['S-6', '51.5', '-0.1', '--by', 'H'], ['nope', '39.09', '-94.56', '--by', 'H'], ['S-6', '39.09', '-94.56']]) assert.notEqual(pin(...bad).status, 0); assert.equal(pin('S-6', '--remove', '--by', 'Howard').status, 0); assert.ok(again().approx);
+  assert.equal(py(`import sqlite3; print([r for r in sqlite3.connect(${JSON.stringify(at('p.db'))}).execute('select actor, action from audit_log')])`).trim(), "[('Howard', 'CREATE_PIN'), ('Howard', 'DELETE_PIN')]");
+});
+test('list: house by house down the block, search, price and beds', () => {
+  assert.deepEqual(H.list(feed.homes).map((h) => h.id), ['S-3', 'S-1', 'S-2', 'S-6']); assert.deepEqual(H.list(feed.homes, {q: 'prospect 64128'}).length, 2); assert.deepEqual(H.list(feed.homes, {max: 200000}).map((h) => h.id), ['S-1', 'S-2']); assert.equal(H.list(feed.homes, {beds: 4}).length, 1);
+  assert.deepEqual(H.list(feed.homes, {sort: 'low'}).map((h) => h.id), ['S-2', 'S-1', 'S-3', 'S-6'], 'no price goes last'); assert.equal(H.list(feed.homes, {sort: 'near', from: {lat: 39.0912, lon: -94.5634}})[0].id, 'S-6'); assert.equal(H.short(1250000), '$1.25M'); assert.equal(H.short(185000), '$185K');
+});
+test('nearby finds what a full search finds in a big market, and signs stand beside the road', () => {
+  let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647, many = Array.from({length: 12000}, (_, i) => ({id: i, x: r() * 38000 - 19000, z: r() * 64000 - 32000})), ix = new H.Nearby(many);
+  for (let i = 0; i < 40; i++) { const x = r() * 30000 - 15000, z = r() * 50000 - 25000; assert.deepEqual(ix.near(x, z, 380).map((h) => h.id).sort(), many.filter((h) => Math.hypot(h.x - x, h.z - z) < 380).map((h) => h.id).sort()); }
+  const p = H.signSpot({x: 0, z: 20}, {x: 0, z: 0, d: 20, width: 10}); assert.ok(p.z > 5 && p.z < 12); assert.ok(Math.abs(Math.sin(p.yaw)) < 1e-9 && Math.cos(p.yaw) < 0, 'faces the street');
+});
+test('route: empty without a store, one read per five minutes, trouble says so', async () => {
+  const get = (o) => new Request('https://x.test/api/homes', o), none = await homesFeed(get()); assert.deepEqual((await none.json()).homes, []);
+  let reads = 0; const saved = new Map(), cache = {match: async (k) => saved.get(k)?.clone(), put: async (k, v) => { saved.set(k, v); }}, store = {get: async () => { reads++; return raw; }};
+  for (let i = 0; i < 3; i++) assert.equal(H.readFeed(await (await homesFeed(get(), store, {cache})).json()).homes.length, 4); assert.equal(reads, 1);
+  assert.equal((await homesFeed(get(), {get: async () => { throw Error('down'); }})).status, 503); assert.equal((await homesFeed(get({method: 'POST'}), store)).status, 405);
+  const bad = await H.loadHomes(async () => new Response('no', {status: 503})); assert.equal(bad.failed, true); assert.equal(bad.homes.length, 0);
+});

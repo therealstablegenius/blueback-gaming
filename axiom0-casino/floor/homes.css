@@ -1,0 +1,39 @@
+/* Property sheets: the /homes page, the panel and the address card in Kansas City 3D. Ivory paper and deep green, like the yard signs. */
+.homes-page, #homes-panel, #card { --paper: #f7f5ef; --ink: #1c1f1d; --soft: #575c57; --rule: #d8d4c7; --green: #0f5c4a; --face: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; }
+.homes-page { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.homes-page * { box-sizing: border-box; } .homes-page main { max-width: 720px; margin: 0 auto; padding: calc(28px + env(safe-area-inset-top)) 20px 24px; }
+.homes-page h1 { font: 600 34px/1.1 var(--face); margin: 0 0 20px; text-wrap: balance; }
+.homes-page footer { max-width: 720px; margin: 0 auto; padding: 0 20px calc(28px + env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 4px 20px; } .homes-page footer a { padding: 10px 0; }
+.homes-page a, #homes-panel a, #card-sale a { color: var(--green); text-underline-offset: 3px; }
+.homes-page :focus-visible, #homes-panel :focus-visible, #card :focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.homes-page button, #homes-panel button { font: inherit; font-weight: 600; color: var(--green); background: transparent; border: 1px solid var(--green); border-radius: 6px; padding: 9px 14px; min-height: 44px; cursor: pointer; } .homes-page button:hover, #homes-panel button:hover { background: var(--green); color: #fff; }
+
+/* one sheet */
+.sheet-price { font: 600 28px/1.15 var(--face); font-variant-numeric: lining-nums tabular-nums; color: var(--green); margin: 12px 0 0; }
+.sheet dl { margin: 0; } .sheet dd { margin: 0; }
+.sheet-specs { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 12px !important; } .sheet-specs > div { display: flex; flex-direction: column-reverse; } .sheet-specs dd { font: 600 20px/1.2 var(--face); font-variant-numeric: lining-nums tabular-nums; } .sheet-specs dt { font-size: 13px; color: var(--soft); }
+.sheet-lines { margin-top: 14px !important; border-top: 1px solid var(--rule); } .sheet-lines > div { display: flex; justify-content: space-between; gap: 20px; padding: 7px 0; border-bottom: 1px solid var(--rule); font-size: 14px; } .sheet-lines dt { color: var(--soft); flex: none; } .sheet-lines dd { text-align: right; overflow-wrap: anywhere; min-width: 0; }
+.sheet summary { cursor: pointer; padding: 11px 0; font-size: 14px; font-weight: 600; color: var(--green); } .sheet ul { margin: 0; padding: 0 0 8px 18px; font-size: 14px; } .sheet ul li { margin: 3px 0; }
+
+/* the list */
+.homes-find { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .homes-find input { grid-column: 1 / -1; }
+.homes-find input, .homes-find select { width: 100%; min-width: 0; min-height: 44px; font: inherit; font-size: 16px; padding: 8px 10px; color: var(--ink); background: #fff; border: 1px solid #8d918a; border-radius: 6px; } .homes-find input::placeholder { color: #666b66; }
+.homes-count { margin: 16px 0 0; color: var(--soft); font-size: 14px; } .homes-rows { list-style: none; margin: 0 0 16px; padding: 0; }
+.homes-rows > li { padding: 24px 0 18px; border-bottom: 2px solid var(--ink); } .homes-rows > li[data-on] { background: #e6eee6; box-shadow: 0 0 0 10px #e6eee6; }
+.homes-rows h3 { font: 600 22px/1.2 var(--face); color: var(--ink); margin: 0; text-transform: none; letter-spacing: 0; overflow-wrap: anywhere; text-wrap: balance; }
+.sheet-place { margin: 3px 0 0; color: var(--soft); font-size: 14px; }
+.homes-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; margin-top: 12px; } .homes-acts a { padding: 10px 0; font-weight: 600; }
+.homes-credit { margin: 18px 0 0; color: var(--soft); font-size: 13px; }
+
+/* the panel in Kansas City 3D */
+#homes-panel { position: fixed; right: 12px; top: calc(12px + env(safe-area-inset-top)); width: 390px; max-height: calc(100dvh - 24px - var(--hud-base)); overflow: auto; overscroll-behavior: contain; z-index: 42; padding: 16px; background: var(--paper); color: var(--ink); border-radius: 8px; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); }
+#homes-panel .homes-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; } #homes-panel h2 { font: 600 24px/1.1 var(--face); }
+
+/* the address card in Kansas City 3D */
+#card { z-index: 42; width: 330px; padding: 18px; background: var(--paper); color: var(--ink); border: 0; border-radius: 8px; box-shadow: 0 10px 34px rgba(0, 0, 0, .4); }
+#card h2 { font: 600 23px/1.18 var(--face); padding-right: 44px; text-wrap: balance; } #card #card-text, #card .sheet-place { margin: 3px 0 0; color: var(--soft); font-size: 14px; }
+#card .sheet-price { margin: 4px 0 0; color: var(--green); font-size: 28px; } #card .sheet-tag { margin: 16px 0 0; padding-top: 14px; border-top: 2px solid var(--green); color: var(--green); font-weight: 700; font-size: 14px; }
+#card-sale { margin-bottom: 16px; }
+#card #card-x { background: transparent; color: var(--ink); border-color: var(--rule); min-height: 40px; min-width: 40px; }
+#card #card-in, #card #drop { display: block; width: 100%; margin: 8px 0 0; padding: 10px 14px; border-radius: 6px; border: 1px solid var(--green); font-weight: 600; } #card #card-in { background: var(--green); color: #fff; } #card #drop { background: transparent; color: var(--green); }
+@media (max-width: 720px) { #homes-panel { left: 10px; right: 10px; width: auto; } #card { left: 10px; right: 10px; width: auto; max-width: none; } }
