@@ -61,14 +61,36 @@ function stripChunk(geo, first, last, sides, material) {
 }
 
 function mineralSpire(sides) {
-  // Original tapered calcite shape: rounded roots, drips and annular ridges.
-  const positions=[],ids=[],sections=[[-.5,.95],[-.38,1],[-.15,.72],[.06,.49],[.24,.34],[.42,.13],[.5,.035]];
+  // Original calcite dripstone: fluted shoulders, irregular deposition bands,
+  // a subtly rounded closed tip and a buried root. Same seven contour rows.
+  const positions=[],uv=[],colors=[],ids=[];
+  const sections=[[-.5,.95,.57],[-.38,1,.72],[-.15,.68,.88],[.06,.54,.77],[.24,.28,.96],[.42,.145,.84],[.5,.018,.72]];
   for(let i=0;i<sections.length;i++)for(let j=0;j<=sides;j++){
-    const th=j/sides*Math.PI*2,[y,r]=sections[i],v=r*(1+.11*Math.cos(th*3+i*.85)+.06*Math.sin(th*5-i*.7));
+    const th=(j%sides)/sides*Math.PI*2,[y,r,band]=sections[i];
+    const v=i===sections.length-1?r:r*(1+.11*Math.cos(th*3+i*.85)+.06*Math.sin(th*5-i*.7));
     positions.push(Math.cos(th)*v+.04*Math.sin(i*.8),y,Math.sin(th)*v);
+    uv.push(j/sides,(y+.5)*2);
+    // Linear vertex color; multiply by the seeded instance tint, not a new texture.
+    const mineral=band*(.89+.09*Math.cos(th*3+i*.63));
+    colors.push(mineral,mineral*(.94+.035*Math.sin(i*1.1)),mineral*(.86+.065*Math.cos(i*.91)));
   }
   for(let i=0;i<sections.length-1;i++)for(let j=0;j<sides;j++){const a=i*(sides+1)+j,b=a+sides+1;ids.push(a,b,a+1,b,b+1,a+1);}
-  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));g.setIndex(ids);g.computeVertexNormals();return g;
+  // Close only the exposed end; the root is anchored inside the rock.
+  const tip=(sections.length-1)*(sides+1);
+  for(let j=1;j<sides-1;j++)ids.push(tip,tip+j+1,tip+j);
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(positions,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
+  g.setIndex(ids);g.computeVertexNormals();
+  // Seam has split UVs but shares the same smooth geometric normal.
+  const n=g.attributes.normal,a=new THREE.Vector3(),b=new THREE.Vector3();
+  for(let i=0;i<sections.length;i++){
+    const first=i*(sides+1),last=first+sides;
+    a.fromBufferAttribute(n,first).add(b.fromBufferAttribute(n,last)).normalize();
+    n.setXYZ(first,a.x,a.y,a.z);n.setXYZ(last,a.x,a.y,a.z);
+  }
+  return g;
 }
 
 /** Radius profile keyframes along the path (t 0..1): half-width rx, half-height ry, pool depth. */
@@ -133,7 +155,12 @@ export function createCathedralCave(scene, opts = {}) {
   for(let i=0;i<RINGS;i+=chunkSize)group.add(stripChunk(geo,i,Math.min(RINGS,i+chunkSize),SIDES,rockMat));
   geo.dispose();
   // ---- stalactites and stalagmites (instanced), grown on the real wall points
-  const coneG=mineralSpire(low?7:11), spireMat=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.72,metalness:0}), N_ST=520;
+  const coneG=mineralSpire(low?7:11), spireMat=new THREE.MeshStandardMaterial({
+    color:0xffffff,vertexColors:true,roughness:low?.76:.95,metalness:0,
+    // Reuse the cave's existing original linear mineral data at high quality.
+    // Low keeps geometry and color strata without extra per-fragment texture reads.
+    ...(low?{}:{bumpMap:maps.detail,bumpScale:.045,roughnessMap:maps.detail})
+  }), N_ST=520;
   const mm=new THREE.Matrix4(),q=new THREE.Quaternion(),sc=new THREE.Vector3(),pv=new THREE.Vector3(),colors=new THREE.Color(),runs=new Map();
   for(let n=0;n<N_ST;n++){
     const i=3+Math.floor(rnd()*(RINGS-6)),s=S[i],big=Math.min(s.rx,s.ry)>8,down=rnd()<.62||s.pool>3,j=down?Math.floor((.08+rnd()*.38)*SIDES):Math.floor((.55+rnd()*.12)*SIDES);
