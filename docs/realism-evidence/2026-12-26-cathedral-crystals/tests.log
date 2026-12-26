@@ -1,0 +1,13 @@
+✔ source scope is exactly the crystal placement and nearby light positions (1.084434ms)
+✔ actual mesh root contact across seeds and tiers; dry bank preferred without inventing terrain (0.310098ms)
+✔ unchanged geometry, colors, texture bytes, materials, non-crystal transforms and per-instance rotation/scale; no draw or triangle growth (698.979491ms)
+✔ six chamber stops, collision/floor/water and timed/reduced motion remain unchanged (215.304121ms)
+✔ paired actual cave page source CPU input: six stops, enter, motion cancellation, walk/fly, desktop/touch handlers (1514.24157ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 8054.172741

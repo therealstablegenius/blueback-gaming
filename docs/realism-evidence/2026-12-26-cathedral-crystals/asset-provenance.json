@@ -1,0 +1,15 @@
+{
+  "schema": "blueback-realism-asset-provenance-v1",
+  "asset": "Cathedrals luminous fictional mineral cluster placement",
+  "game": "The Cathedrals / cave-world",
+  "source": "Blueback original procedural CylinderGeometry and existing generated terrain, exact main ecb8bfef7f3c5a297b4aba57a58c1f541297a39a",
+  "newExternalAssets": [],
+  "reference": {"url":"https://www.nps.gov/grba/learn/nature/speleothems-cave-formations.htm","use":"Factual context only: calcite deposits grow at cave surfaces and along pool edges. No image, model, measured footprint, or protected media copied."},
+  "rights": "Existing Blueback authored assets retained; new original placement logic. No external redistribution asserted.",
+  "scale": {"unit":"m","authoredCrystalHeight":[1.6,4.0],"baseGeometryRadius":0.48,"rootEmbed":0.08,"drySupportAboveWater":0.08},
+  "geometry": {"format":"Three r170 original procedural instanced CylinderGeometry","clusters":9,"instances":54,"triangles":1080,"meshBatches":9,"newGeometry":0},
+  "material": {"type":"MeshStandardMaterial","color":"#72b7ad","roughness":0.34,"metalness":0,"emissive":"#237f73","emissiveIntensity":0.65,"textureAdditions":0,"note":"Fictional self-lit minerals, not natural photoluminescence or measured real geology."},
+  "quality": {"high":"unchanged 9 batches, 54 instances; rock textures 512 square","default":"same as high in existing renderer","mobileLow":"unchanged 9 batches, 54 instances; rock textures 256 square","collision":"unchanged analytic cave constraint; this is a visual placement fix, not solid crystal collision"},
+  "light": {"points":"existing 9 authored crystal point sources; only position changes; existing 3 slots high/default and 2 low, unchanged intensity and range"},
+  "crossGameReuse":"Not enabled; authored scene-specific support probe. No new shared engine dependency."
+}

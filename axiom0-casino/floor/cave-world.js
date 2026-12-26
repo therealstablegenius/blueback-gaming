@@ -183,12 +183,55 @@ export function createCathedralCave(scene, opts = {}) {
   // falloff. Unselected distant lights do not inflate every fragment shader.
   const crystalMat=new THREE.MeshStandardMaterial({color:0x72b7ad,emissive:0x237f73,emissiveIntensity:.65,roughness:.34,metalness:0});
   const lightSources=[],spotSources=[],crystalGeo=new THREE.CylinderGeometry(.045,.48,1,5,1);
+  // Ground the original luminous fantasy crystals on the rendered rock, not
+  // the nominal floor (which can be several metres above a carved pool).
+  // Prefer the nearest dry bank on the same side; submerged growth is a
+  // fallback in narrow, flooded passages. No collision or water changes.
+  const rockChunks=group.children.filter(m=>m.isMesh&&!m.isInstancedMesh&&m.material===rockMat);
+  for(const m of rockChunks)m.geometry.computeBoundingBox();
+  group.updateMatrixWorld(true);
+  const rootRay=new THREE.Raycaster(), rootOrigin=new THREE.Vector3(), rootDown=new THREE.Vector3(0,-1,0);
+  const root=new THREE.Vector3(), baseOffset=new THREE.Vector3(), lightCenter=new THREE.Vector3();
+  const support=(x,z,s,near)=>{
+    rootRay.set(rootOrigin.set(x,s.p.y,z),rootDown);
+    const rock=rootRay.intersectObjects(near,false)[0];
+    if(!rock)return null;
+    const waterHit=rootRay.intersectObject(water,false)[0];
+    return {y:rock.point.y,dry:!waterHit||rock.point.y>=waterHit.point.y+.08};
+  };
   for(const t of [.1,.2,.25,.37,.52,.58,.75,.84,.9]){
-    const s=S[Math.floor(t*RINGS)],side=rnd()<.5?-1:1,base=s.p.clone().addScaledVector(s.B,floorLocal(s)+.2).addScaledVector(s.N,side*s.rx*.55);
+    const i=Math.floor(t*RINGS),s=S[i],side=rnd()<.5?-1:1,base=s.p.clone().addScaledVector(s.B,floorLocal(s)+.2).addScaledVector(s.N,side*s.rx*.55);
+    const ci=Math.floor(i/chunkSize),near=rockChunks.slice(Math.max(0,ci-2),ci+3);
     const cluster=new THREE.InstancedMesh(crystalGeo,crystalMat,6),z=new THREE.Euler();
-    for(let c=0;c<6;c++){pv.copy(base).add(new THREE.Vector3((rnd()-.5)*3,.9,(rnd()-.5)*3));z.set((rnd()-.5)*.7,rnd()*6.28,(rnd()-.5)*.7);q.setFromEuler(z);sc.set(.7+rnd()*.8,1.6+rnd()*2.4,.7+rnd()*.8);mm.compose(pv,q,sc);cluster.setMatrixAt(c,mm);}
+    lightCenter.set(0,0,0);
+    for(let c=0;c<6;c++){
+      pv.copy(base).add(new THREE.Vector3((rnd()-.5)*3,.9,(rnd()-.5)*3));
+      z.set((rnd()-.5)*.7,rnd()*6.28,(rnd()-.5)*.7);q.setFromEuler(z);
+      sc.set(.7+rnd()*.8,1.6+rnd()*2.4,.7+rnd()*.8);
+      // Cylinder cap centre, including the authored lean and axial scale.
+      baseOffset.set(0,-sc.y*.5,0).applyQuaternion(q);
+      root.copy(pv).add(baseOffset);
+      let found=support(root.x,root.z,s,near),dx=0,dz=0;
+      if(!found?.dry){
+        // Bounded same-bank sweep, keeping the longitudinal scatter.
+        for(const f of [.64,.72,.80,.86,.90,.94]){
+          const shift=(f-.55)*s.rx*side;
+          const x=root.x+s.N.x*shift,zp=root.z+s.N.z*shift;
+          const hit=support(x,zp,s,near);
+          if(hit&&(!found||hit.dry)){found=hit;dx=x-root.x;dz=zp-root.z;if(hit.dry)break;}
+        }
+      }
+      if(!found){
+        // Very tight or custom-resolution passage: try its centreline.
+        const hit=support(s.p.x,s.p.z,s,near);
+        if(hit){found=hit;dx=s.p.x-root.x;dz=s.p.z-root.z;}
+      }
+      if(found){pv.x+=dx;pv.z+=dz;pv.y=found.y-.08-baseOffset.y;}
+      lightCenter.add(pv);
+      mm.compose(pv,q,sc);cluster.setMatrixAt(c,mm);
+    }
     cluster.computeBoundingSphere();group.add(cluster);
-    lightSources.push({p:base.clone().add(new THREE.Vector3(0,2,0)),color:0x7ee0ce,intensity:155,range:Math.max(16,s.rx*1.4)});
+    lightSources.push({p:lightCenter.multiplyScalar(1/6).clone().add(new THREE.Vector3(0,.8,0)),color:0x7ee0ce,intensity:155,range:Math.max(16,s.rx*1.4)});
   }
   for(const t of [.22,.55,.86]){
     const s=S[Math.floor(t*RINGS)],top=s.p.clone().addScaledVector(s.B,s.ry*.8);
