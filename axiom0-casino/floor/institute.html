@@ -25,44 +25,55 @@
 <link rel="stylesheet" href="./institute.css">
 <script type="module" src="./institute.js"></script>
 </head>
-<body>
+<body class="school">
 <header class="top">
-  <a class="brand" href="#home"><span class="mark">B</span> Blueback Institute</a>
-  <nav aria-label="Sections">
-    <a href="#programs">Programs</a>
-    <a href="#how">How we teach</a>
-    <a href="#certificates">Certificates</a>
-    <a href="#tuition">Tuition &amp; plans</a>
-    <a href="#enroll" class="cta">Enroll</a>
-    <a href="/causeway">Causeway</a>
-  </nav>
+  <div class="mast">
+    <a class="brand" href="#home"><span class="mark" aria-hidden="true">BU</span> Blueback Institute</a>
+    <nav aria-label="Student links">
+      <a href="/university-directory.html">Campus</a>
+      <a href="/university-directory.html#study" class="my-courses">My Courses</a>
+    </nav>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Blueback University">
+    <a role="tab" id="tab-home" aria-controls="home" aria-selected="true" href="#home">Overview</a>
+    <a role="tab" id="tab-catalog" aria-controls="catalog" aria-selected="false" tabindex="-1" href="#catalog">Course Catalog</a>
+    <a role="tab" id="tab-enroll" aria-controls="enroll" aria-selected="false" tabindex="-1" href="#enroll">Enroll</a>
+  </div>
 </header>
 
 <main>
-<section id="home" class="hero">
-  <p class="eyebrow">Blueback University &middot; Kansas City, Missouri &middot; Online</p>
-  <h1>Learn how to learn. Then earn a living wage moving America.</h1>
-  <p class="lead">Blueback Institute of Multimodal Transportation teaches people who struggle with reading and tests how to study and how to pass, then trains them for real jobs: in medicine and health care, driving trucks, running boats, flying drones and planes, and brokering freight. Practice in 3D: an <a href="/operating-room">operating room</a>, an <a href="/ekg">EKG lab</a> and <a href="/anatomy">the human body</a>.</p>
-  <p class="actions"><a class="button" href="#enroll">Start free CDL permit prep</a> <a class="button ghost" href="#programs">See every program</a></p>
-  <p><strong>Free during beta.</strong> <a href="#tuition">Preview planned post-beta membership prices</a> and our founding student program.</p>
+<noscript>Turn on JavaScript to use the course catalog and save a private enrollment pass.</noscript>
+<div id="home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+<section class="hero">
+  <div>
+    <p class="eyebrow">Blueback University &middot; Kansas City, Missouri</p>
+    <h1>Learn how to learn. Then earn a living wage moving America.</h1>
+    <p class="lead">Build reading and test skills, then explore health care, trucking, aviation, boating and freight. Start with a free class and work at your own pace.</p>
+    <p class="actions"><a class="button" href="#enroll">Enroll free</a> <a class="button ghost" href="#catalog">Browse classes</a></p>
+    <a class="cdl" href="#enroll/CDL-101">Start free CDL permit prep &rarr;</a>
+  </div>
   <figure class="promo"><video src="./university-commercial.mp4" poster="./university-share.jpg" controls playsinline preload="none" aria-label="Blueback University commercial, 37 seconds"></video><figcaption>Watch the Blueback University commercial (0:37)</figcaption></figure>
-  <ul class="facts">
-    <li><strong>Free</strong> Learning Core, CDL permit prep and youth courses</li>
-    <li><strong>Audio</strong> on every lesson and practice test</li>
-    <li><strong>0%</strong> interest payment plans, no fees</li>
-  </ul>
 </section>
-
+<nav class="quick" aria-label="Explore the Institute">
+  <a href="#programs">Programs</a>
+  <a href="/university-directory.html#practice">Practice all 67 courses</a>
+  <a href="#how">How we teach</a>
+  <a href="#certificates">Certificates</a>
+  <a href="#tuition">Tuition &amp; plans</a>
+  <a href="/causeway">Causeway</a>
+</nav>
 <section id="programs">
   <h2>Programs</h2>
-  <p>Every student starts with the free Learning Core. Each license and broker level after that is its own course with its own certificate. Every course has a free <a href="/practice">practice test</a>.</p>
-  <div id="tracks" class="tracks"><p class="muted">Loading the catalog&hellip;</p></div>
+  <p>Self-study is free during beta. <a href="#tuition">Preview post-beta prices and founding membership</a>.</p>
+  <p>New to Blueback? Start with Discovery or Learning Core. Try a 3D lab in the <a href="/operating-room">operating room</a>, <a href="/ekg">EKG lab</a> or <a href="/anatomy">human body explorer</a>.</p>
+  <div id="tracks" class="tracks"></div>
+  <p><a href="#catalog">View all classes</a> &middot; <a href="/practice">Original Institute practice tests</a></p>
 </section>
 
 <section id="certificates">
   <h2>Certificates</h2>
-  <p>Finish every course in a program and the registrar issues its certificate automatically. Start with the free Discovery course and its <a href="/certificate?sample=discovery">Certificate of Discovery</a>. Ezmerelda is every student&rsquo;s advisor and follows your progress.</p>
-  <div id="programs" class="cards"></div>
+  <p>Certificates require official enrollment and registrar review. Self-study progress does not count toward a certificate. Start with the free Discovery course and its <a href="/certificate?sample=discovery">Certificate of Discovery</a>. Ezmerelda is every student&rsquo;s advisor and follows your progress.</p>
+  <div id="certificate-list" class="cards"></div>
 </section>
 
 <section id="how">
@@ -83,14 +94,14 @@
   <h2>Tuition and financing</h2>
   <div id="membership-plans" aria-labelledby="membership-title">
     <h3 id="membership-title">Post-beta membership plans — coming soon</h3>
-    <p><strong>Beta access is free; no subscription or payment is required today.</strong> These are planned membership prices in USD, not offers currently available for purchase. Optional membership features will launch in phases after beta, subject to readiness and applicable approvals.</p>
+    <p><strong>Beta access is free. No subscription or payment is required today.</strong> These are planned membership prices in USD, not offers currently available for purchase. Optional membership features will launch in phases after beta, subject to readiness and applicable approvals.</p>
     <div class="cards">
       <article><h3>Explorer</h3><p><strong>Free</strong></p><p>Introductory lessons and selected educational games.</p></article>
       <article><h3>Student</h3><p><strong>$14.99/month</strong> or $149.99/year</p><p>Planned full STEM game library, narrated lessons, practice tests and progress tracking.</p></article>
       <article><h3>Career Academy</h3><p><strong>$29.99/month</strong> or $299.99/year</p><p>Planned career simulations, workforce training and advanced assessments.</p></article>
       <article><h3>Family</h3><p><strong>$39.99/month</strong> or $399.99/year</p><p>Planned access for up to five individual learner profiles.</p></article>
       <article><h3>Institutional</h3><p><strong>$99–$249 per learner/year</strong></p><p>Planned school, nonprofit and workforce-development licenses; pricing depends on the program and support required.</p></article>
-      <article><h3>Founding membership</h3><p><strong>$9.99/month for three years</strong></p><p>Planned discounted Student membership for eligible beta learners. Eligibility and launch details will be announced before enrollment opens.</p></article>
+      <article><h3>Founding membership</h3><p><strong>$9.99/month for three years</strong></p><p>Planned discounted Student membership for eligible beta learners. Eligibility and launch details will be announced before paid memberships open.</p></article>
     </div>
     <p>We plan to support sponsored scholarships for low-income and underemployed learners and employer-funded workforce training. Free Learning Core, CDL permit prep and Youth courses will remain free. Membership pricing does not replace any separate, approved tuition or licensing requirements.</p>
     <p class="muted">No payment information is collected for this preview, and no one will be automatically enrolled in a paid plan. Paid access remains closed pending the required approvals.</p>
@@ -105,17 +116,59 @@
   </div>
 </section>
 
-<section id="enroll">
-  <h2>Enroll</h2>
-  <p id="enroll-offline">Online enrollment opens soon. To reserve a seat in a free course now, email <a href="mailto:therealhowardrice@gmail.com?subject=Blueback%20Institute%20enrollment">therealhowardrice@gmail.com</a> with your name, the course you want and the job you&rsquo;re working toward. Students under 18 need a parent or guardian to write for them.</p>
-  <form id="apply-form" class="form" hidden>
+</div>
+
+<section id="catalog" role="tabpanel" aria-labelledby="tab-catalog" tabindex="0" hidden>
+  <p class="eyebrow">Blueback University &middot; Free self-study</p>
+  <h1>Course Catalog</h1>
+  <p class="lead">Choose a class to enroll or try a practice test first.</p>
+  <div class="filters form">
+    <label>Find a class <input type="search" id="search" placeholder="Search by title, code or topic" autocomplete="off"></label>
+    <label>Program <select id="filter"></select></label>
+    <button type="button" id="reset" class="text-action">Clear filters</button>
+  </div>
+  <p id="count" class="muted" role="status"></p>
+  <div id="class-list" class="class-list"></div>
+  <p class="muted">Additional Institute practice tests &middot; <a href="/practice?course=MED-201">Nurse Aide (CNA) Theory</a> &middot; <a href="/practice?course=MED-210">EMT Theory</a></p>
+</section>
+
+<section id="enroll" role="tabpanel" aria-labelledby="tab-enroll" tabindex="0" hidden>
+  <p class="eyebrow">Blueback University &middot; Free self-study</p>
+  <h1>Enroll in a class</h1>
+  <p class="lead">Choose your class. Your private enrollment pass opens it immediately.</p>
+  <div class="enrollment">
+    <form id="study-form" class="form" method="post">
+      <label>Program <select id="study-track"></select></label>
+      <label>Class <select name="courseId" id="study-class" required></select></label>
+      <p class="muted" id="selection"></p>
+      <label class="check"><input type="checkbox" required id="adult"> I’m an adult enrolling myself or a parent or guardian giving permission for my learner.</label>
+      <label class="check"><input type="checkbox" id="remember"> Remember my pass on this device. Leave this off on a shared device.</label>
+      <button class="button" type="submit">Enroll and open class &rarr;</button>
+      <p class="result" role="alert"></p>
+    </form>
+    <aside>
+      <h2>Your enrollment pass</h2>
+      <p>It holds your classes and study checklist. No name, email or payment is needed.</p>
+      <p>By default, the pass lasts until you close this tab. Download a copy in <a href="/university-directory.html#study">My Courses</a> to keep it or move to another device.</p>
+      <p>Self-study is ungraded. Official admission, grades and certificates are separate.</p>
+      <a href="#catalog">Browse the catalog</a> &middot; <a href="/university-directory.html#study">Restore a pass</a>
+    </aside>
+  </div>
+  <div id="registrar"></div>
+</section>
+
+<template id="registrar-forms">
+<details id="admissions">
+  <summary>Apply for official admission</summary>
+  <p>For a school record, send a separate application to the registrar. You can study while it is reviewed.</p>
+  <form id="apply-form" class="form" method="post">
     <label>Full name <input name="name" required maxlength="100" autocomplete="name"></label>
-    <label>Email <input name="email" type="email" required autocomplete="email"></label>
+    <label>Email <input name="email" type="email" maxlength="254" required autocomplete="email"></label>
     <label>Phone (optional) <input name="phone" maxlength="30" autocomplete="tel"></label>
     <label>Age group
-      <select name="ageBand" required><option value="18+">18 or older</option><option value="13-17">13 to 17</option><option value="7-12">7 to 12</option></select>
+      <select name="ageBand" required><option value="">Choose an age group</option><option value="18+">18 or older</option><option value="13-17">13 to 17</option><option value="7-12">7 to 12</option></select>
     </label>
-    <fieldset class="guardian" hidden>
+    <fieldset class="guardian" hidden disabled>
       <legend>Parent or guardian</legend>
       <label>Name <input name="guardianName" maxlength="100"></label>
       <label>Email <input name="guardianEmail" type="email"></label>
@@ -127,18 +180,20 @@
     <button class="button">Send application</button>
     <p class="result" role="status"></p>
   </form>
-</section>
+</details>
 
-<section id="portal" hidden>
+<section id="portal">
   <h2>Student sign-in</h2>
-  <form id="login-form" class="form narrow">
-    <label>Email <input name="email" type="email" required autocomplete="email"></label>
+  <form id="login-form" class="form narrow" method="post">
+    <label>Email <input name="email" type="email" maxlength="254" required autocomplete="email"></label>
     <label>Access code <input name="code" required autocomplete="off"></label>
     <button class="button">Sign in</button>
     <p class="result" role="status"></p>
   </form>
   <div id="record" hidden></div>
 </section>
+
+</template>
 
 <section id="disclosures" class="fine">
   <h2>Disclosures</h2>
