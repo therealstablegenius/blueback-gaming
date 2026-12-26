@@ -43,7 +43,7 @@ export class ObservedAirView{
       let m=this.models.get(p.id);
       if(!m){m=this.makeModel(p.kind);this.models.set(p.id,m);this.group.add(m.object);}
       const {x,z}=this.geo.toMeters(p.lat,p.lon);
-      m.object.position.set(x,p.alt_msl_m-this.base,z);m.object.rotation.y=-p.heading_deg*Math.PI/180;
+      m.speed=p.speed_mps;m.object.position.set(x,p.alt_msl_m-this.base,z);m.object.rotation.y=-p.heading_deg*Math.PI/180;
     }
     for(const id of this.models.keys())if(!seen.has(id))this.remove(id);
     const state=this.buffer.state;
