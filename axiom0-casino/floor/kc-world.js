@@ -344,7 +344,32 @@ function chevronBand(g, width, y, depth) {
 const bronze = () => new THREE.MeshStandardMaterial({ color: 0x2c1f15, metalness: .82, roughness: .42, emissive: 0xffffff, emissiveIntensity: .5 });
 const matte = new THREE.MeshStandardMaterial({ color: 0x0b0b10, metalness: .35, roughness: .8 });
 
-function decoTower(world, x, z, h, w, band) {
+// Shared architectural profile: chamfered bronze backing for the illuminated
+// vertical strips. The local y-axis is the extrusion/instance height.
+let decoTrimKit;
+function getDecoTrimKit() {
+  if (!decoTrimKit) {
+    // Only the exposed front and bevel sides are rendered. The open back
+    // sits within 7 mm of the facade; omitting it and tiny caps saves faces.
+    const rail = new THREE.BufferGeometry();
+    const verts = [];
+    const points = [[-.20,-.045],[-.16,.085],[.16,.085],[.20,-.045]];
+    // Counter-clockwise winding looking at the front (+z) of the profile.
+    for (let i = 0; i < points.length - 1; i++) {
+      const [x0,z0] = points[i], [x1,z1] = points[i+1];
+      verts.push(x0,-.5,z0, x1,-.5,z1, x1,.5,z1, x0,-.5,z0, x1,.5,z1, x0,.5,z0);
+    }
+    rail.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+    rail.computeVertexNormals();
+    decoTrimKit = {
+      rail, box: new THREE.BoxGeometry(1, 1, 1),
+      bronze: new THREE.MeshStandardMaterial({ color: 0x655039, metalness: .7, roughness: .42 }),
+    };
+  }
+  return decoTrimKit;
+}
+
+function decoTower(world, x, z, h, w, band, fineTrim = false) {
   const g = new THREE.Group(); g.position.set(x, 0, z);
   const chan = glowMat(GOLD, 1.6);
   const tiers = [[w, h * .52], [w * .78, h * .22], [w * .58, h * .14], [w * .38, h * .07]];
@@ -353,23 +378,69 @@ function decoTower(world, x, z, h, w, band) {
   pm.emissiveMap = pm.map; pm.map.repeat.set((w + 1.2) / 5, 1); pm.map.needsUpdate = true;
   const plinth = new THREE.Mesh(new THREE.BoxGeometry(w + 1.2, 2.4, w + 1.2), [pm, pm, matte, matte, pm, pm]); plinth.position.y = 1.2; g.add(plinth);
   const bands = [];
+  const kit = fineTrim ? getDecoTrimKit() : null;
+  // Near only physical relief, far exact legacy channel placement in
+  // tier-sized batches. Hysteresis avoids rapid switching at the threshold.
+  const lod = kit && new THREE.LOD();
+  const near = kit && new THREE.Group(), far = kit && new THREE.Group();
+  if (kit) {
+    near.name = 'deco-near'; far.name = 'deco-far';
+    lod.addLevel(near, 0); lod.addLevel(far, 48, .1); g.add(lod);
+  }
+  const batch = (geometry, material, count, name, parent = near) => {
+    const mesh = new THREE.InstancedMesh(geometry, material, count);
+    mesh.name = name; parent.add(mesh); return mesh;
+  };
+  const cornices = kit && batch(kit.box, kit.bronze, tiers.length, 'deco-cornice');
+  const dummy = kit && new THREE.Object3D();
+  const place = (mesh, index, x, y, z, angle, sx, sy, sz) => {
+    dummy.position.set(x, y, z); dummy.rotation.y = angle;
+    dummy.scale.set(sx, sy, sz); dummy.updateMatrix();
+    mesh.setMatrixAt(index, dummy.matrix);
+  };
+  let tierIndex = 0;
+  const finish = mesh => {
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingSphere(); mesh.computeBoundingBox();
+  };
   for (const [tw, th] of tiers) {
+    // Tier-sized batches retain coarse frustum culling for near-street views.
+    const lights = kit && batch(kit.box, chan, 12, 'deco-channel');
+    const rails = kit && batch(kit.rail, kit.bronze, 12, 'deco-pilaster');
+    const distantLights = kit && batch(kit.box, chan, 12, 'deco-channel-far', far);
+    let stripIndex = 0;
     const m = bronze(); const t = windowTexture().clone(); t.repeat.set(tw / 7, th / 9); t.needsUpdate = true;
     const st = stoneTexture().clone(); st.repeat.set(tw / 6, th / 6); st.needsUpdate = true;
     m.map = st; m.color.set(0xffffff); m.metalness = .3; m.roughness = .72; m.emissiveMap = t;
     const tier = new THREE.Mesh(new THREE.BoxGeometry(tw, th, tw), m); tier.position.y = y + th / 2 + 1.2; g.add(tier);
     for (let side = 0; side < 4; side++) {
       for (const off of [-.3, 0, .3]) {
-        const s = new THREE.Mesh(new THREE.BoxGeometry(.16, th * .92, .08), chan);
         const a = side * Math.PI / 2, nx = Math.sin(a), nz = Math.cos(a);
-        s.position.set(nx * (tw / 2 + .03) + nz * off * tw, y + th / 2 + 1.2, nz * (tw / 2 + .03) - nx * off * tw);
-        s.rotation.y = a; g.add(s);
+        const cx = nx * tw / 2 + nz * off * tw;
+        const cz = nz * tw / 2 - nx * off * tw;
+        const cy = y + th / 2 + 1.2;
+        if (kit) {
+          // The mount almost meets the wall; the original glowing channel
+          // sits proud of the bronze instead of clipping into the facade.
+          place(rails, stripIndex, cx + nx * .052, cy, cz + nz * .052, a, 1, th * .94, 1);
+          place(lights, stripIndex, cx + nx * .14, cy, cz + nz * .14, a, .16, th * .92, .08);
+          place(distantLights, stripIndex++, cx + nx * .03, cy, cz + nz * .03, a, .16, th * .92, .08);
+        } else {
+          const s = new THREE.Mesh(new THREE.BoxGeometry(.16, th * .92, .08), chan);
+          s.position.set(nx * (tw / 2 + .03) + nz * off * tw, cy, nz * (tw / 2 + .03) - nx * off * tw);
+          s.rotation.y = a; g.add(s);
+        }
       }
+    }
+    if (kit) {
+      finish(lights); finish(rails); finish(distantLights);
+      place(cornices, tierIndex++, 0, y + th + 1.2 - .17, 0, 0, tw + .48, .28, tw + .48);
     }
     const ledge = new THREE.Mesh(new THREE.BoxGeometry(tw + .3, .14, tw + .3), glowMat(GOLD, .9)); ledge.position.y = y + th + 1.2; g.add(ledge);
     bands.push(chevronBand(g, tw, y + th + .6, tw));
     y += th;
   }
+  if (kit) finish(cornices);
   const lantern = new THREE.Mesh(new THREE.CylinderGeometry(w * .14, w * .18, h * .05, 8), glowMat(AMBER, 1.8)); lantern.position.y = y + 1.2 + h * .025; g.add(lantern);
   const spire = new THREE.Mesh(new THREE.ConeGeometry(w * .08, h * .12, 8), glowMat(GOLD, 1.2)); spire.position.y = y + 1.2 + h * .05 + h * .06; g.add(spire);
   const beacon = new THREE.Mesh(new THREE.SphereGeometry(.35, 10, 8), glowMat(new THREE.Color(1, .15, .1), 2.5)); beacon.position.y = y + 1.2 + h * .17; g.add(beacon);
@@ -701,23 +772,25 @@ export function buildKCWorld(scene, renderer, { LOW }) {
   const dust = new THREE.Points(dg, new THREE.PointsMaterial({ color: 0x8a7a66, size: 1.1, sizeAttenuation: true, transparent: true, opacity: .55, fog: false }));
   scene.add(dust);
 
-  // Skyline.
+  // Skyline. Preserve the original low/coarse-pointer geometry path: the
+  // new relief adds triangles despite batching its draw submissions.
+  const fineTrim = !LOW && !window.matchMedia('(pointer: coarse)').matches;
   const towers = [
-    decoTower(world, -16.5, 13, 48, 8, 1),   // Power & Light
-    decoTower(world, 23.5, -20, 40, 7.5, 2), // City Hall
-    decoTower(world, 30.5, -20, 26, 6, 3),   // Jackson County Courthouse
+    decoTower(world, -16.5, 13, 48, 8, 1, fineTrim),   // Power & Light
+    decoTower(world, 23.5, -20, 40, 7.5, 2, fineTrim), // City Hall
+    decoTower(world, 30.5, -20, 26, 6, 3, fineTrim),   // Jackson County Courthouse
     tubeTower(world, -9.75, -20, 50, 3.4, 0),// One Kansas City Place
     tubeTower(world, 10.25, -26, 36, 3, 4),
-    decoTower(world, -9.75, -32, 34, 6.5, 5),
+    decoTower(world, -9.75, -32, 34, 6.5, 5, fineTrim),
     coneTower(world, -23.5, -26, 22, 4.2, 6),
-    decoTower(world, -23.5, -13.5, 30, 6, 7),
+    decoTower(world, -23.5, -13.5, 30, 6, 7, fineTrim),
     tubeTower(world, 16.75, -32, 28, 2.8, 2),
-    decoTower(world, 37.5, -26, 20, 6, 1),
-    decoTower(world, 16.75, 25, 22, 6, 3),
+    decoTower(world, 37.5, -26, 20, 6, 1, fineTrim),
+    decoTower(world, 16.75, 25, 22, 6, 3, fineTrim),
     tubeTower(world, 37.5, 13, 26, 2.8, 5),
-    decoTower(world, 23.5, -13.5, 22, 6, 6),
-    decoTower(world, -16.5, -44, 16, 6, 7),
-    decoTower(world, 54, 25, 18, 6.5, 4),
+    decoTower(world, 23.5, -13.5, 22, 6, 6, fineTrim),
+    decoTower(world, -16.5, -44, 16, 6, 7, fineTrim),
+    decoTower(world, 54, 25, 18, 6.5, 4, fineTrim),
     coneTower(world, 62, 18, 14, 3.4, 0),
     tubeTower(world, -23.5, 25, 20, 2.6, 2),
   ];
