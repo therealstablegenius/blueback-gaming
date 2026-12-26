@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.1) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.2) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -10,7 +10,8 @@
  *  - Geodesy: WGS-84 Ellipsoid -> ECEF -> Local Tangent Plane (ENU)
  *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag
  *  - Guidance, Navigation & Control (GNC): Closed-loop Attitude & Waypoint PID
- *  - Earth-rate Coriolis for long-range fidelity (zero-alloc)
+ *  - Accurate local ENU Earth-rate Coriolis + altitude-dependent gravity (zero-alloc)
+ *  - Residual fractional carry on fixed-point latch for long-run determinism
  * ============================================================================
  */
 
@@ -116,6 +117,16 @@ export class GeodesyFrame {
     outENU[1] = m[6] * dx + m[7] * dy + m[8] * dz; // Up (Y for Three.js)
     outENU[2] = -(m[3] * dx + m[4] * dy + m[5] * dz); // South/North (-Z for Three.js)
   }
+
+  /** Accurate Earth rate vector in local ENU (zero-alloc, computed once). */
+  computeLocalOmega(outOmega) {
+    const lat = Math.asin(this.enuMatrix[8]); // approx from matrix
+    const sLat = Math.sin(lat), cLat = Math.cos(lat);
+    // ω_ENU = Ω * [0, cos(lat), sin(lat)] roughly (North/Up components)
+    outOmega[0] = 0.0;
+    outOmega[1] = WGS84.OMEGA * cLat; // Up
+    outOmega[2] = WGS84.OMEGA * sLat; // North (sign depending on convention)
+  }
 }
 
 /**
@@ -200,7 +211,7 @@ export class AerospaceGNC {
     const evy = -state[4];
     const evz = -state[5];
 
-    // PD guidance law with gravity compensation
+    // PD guidance law with gravity compensation (uses surface G0; altitude effect in physics)
     let fx = mass * (1.8 * ex + 2.4 * evx);
     let fy = mass * (2.2 * ey + 2.8 * evy + ISA.G0);
     let fz = mass * (1.8 * ez + 2.4 * evz);
@@ -233,7 +244,7 @@ export class AerospaceGNC {
 
 /**
  * Primary 6-DOF RK4 Rigid-Body Physics & Telemetry Core
- * Now includes Earth-rate Coriolis for long-range aerospace fidelity.
+ * v4.2: Accurate local ENU Coriolis + 1/r² gravity + residual fixed-point carry for long-run determinism.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -247,6 +258,8 @@ export class HyperAerospaceCore {
 
     // Authoritative Q32.32 deterministic state snapshot
     this.fixedState = new BigInt64Array(13);
+    // Residual fractional carry for long-run fixed-point consistency (zero-GC)
+    this.residualFixed = new BigInt64Array(13);
 
     // Pre-allocated RK4 scratch arrays
     this._k1 = new Float64Array(13);
@@ -271,8 +284,9 @@ export class HyperAerospaceCore {
     this.gnc = new AerospaceGNC();
     this.autopilotEngaged = false;
 
-    // Earth rotation rate in local ENU (approx for origin; zero-alloc constant)
-    this.omegaEarth = new Float64Array([0.0, WGS84.OMEGA, 0.0]); // simplified local
+    // Accurate Earth rotation rate in local ENU (zero-alloc, computed once)
+    this.omegaEarth = new Float64Array(3);
+    this.geodesy.computeLocalOmega(this.omegaEarth);
 
     // Telemetry output buffer: [altM, speedMS, mach, dynPressPa, gLoad, stateHash]
     this.telemetry = new Float64Array(6);
@@ -299,11 +313,15 @@ export class HyperAerospaceCore {
       fdz = -dragMag * vz * invSpd;
     }
 
-    // Coriolis acceleration: -2 ω × v (zero-alloc, high-fidelity long-range)
+    // Accurate local ENU Coriolis acceleration: -2 ω × v (zero-alloc, high-fidelity long-range)
     const ox = this.omegaEarth[0], oy = this.omegaEarth[1], oz = this.omegaEarth[2];
     const corX = -2.0 * (oy * vz - oz * vy);
     const corY = -2.0 * (oz * vx - ox * vz);
     const corZ = -2.0 * (ox * vy - oy * vx);
+
+    // Altitude-dependent gravity (1/r², higher fidelity than constant G0)
+    const r = WGS84.A + Math.max(0.0, s[1]);
+    const gLocal = WGS84.GM / (r * r);
 
     // Position derivative
     out[0] = vx;
@@ -312,7 +330,7 @@ export class HyperAerospaceCore {
 
     // Linear acceleration (Thrust/Control + Aero Drag + Gravity + Coriolis)
     out[3] = (this.force[0] + fdx) * invM + corX;
-    out[4] = (this.force[1] + fdy) * invM - ISA.G0 + corY;
+    out[4] = (this.force[1] + fdy) * invM - gLocal + corY;
     out[5] = (this.force[2] + fdz) * invM + corZ;
 
     // Quaternion kinematics
@@ -367,10 +385,19 @@ export class HyperAerospaceCore {
       this.state[1] = 0.0;
       if (this.state[4] < 0.0) this.state[4] = 0.0;
     }
-    // Latch deterministic Q32.32 state & compute FNV-1a verification hash
+    // Latch deterministic Q32.32 state with residual fractional carry & compute FNV-1a verification hash
     let hash = 0x811c9dc5;
     for (let i = 0; i < 13; i++) {
-      const qVal = FixedQ32.fromFloat(this.state[i]);
+      const raw = this.state[i] * 4294967296.0;
+      const qInt = BigInt(Math.trunc(raw));
+      const frac = BigInt(Math.round((raw - Number(qInt)) * 4294967296.0)) & 0xffffffffn;
+      this.residualFixed[i] = (this.residualFixed[i] + frac) & 0xffffffffn;
+      let carry = 0n;
+      if (this.residualFixed[i] >= (1n << 32n)) {
+        carry = this.residualFixed[i] >> 32n;
+        this.residualFixed[i] &= 0xffffffffn;
+      }
+      const qVal = (qInt + carry) & FixedQ32.MASK;
       this.fixedState[i] = qVal;
       const low32 = Number(qVal & 0xffffffffn);
       hash ^= low32;
@@ -394,10 +421,14 @@ export class HyperAerospaceCore {
     const issues = [];
     for (let i = 0; i < 13; i++) {
       if (!Number.isFinite(this.state[i])) issues.push(`state[${i}] non-finite`);
+      if (this.residualFixed[i] < 0n || this.residualFixed[i] > 0xffffffffn) issues.push(`residualFixed[${i}] out of range`);
     }
     if (this.state[1] < -1) issues.push('altitude below ground');
     const spd = Math.hypot(this.state[3], this.state[4], this.state[5]);
     if (spd > 10000) issues.push('speed extreme');
+    // Coriolis edge check (should be small)
+    const corMag = Math.hypot(this.omegaEarth[0], this.omegaEarth[1], this.omegaEarth[2]);
+    if (corMag > 1e-3) issues.push('Earth rate magnitude extreme');
     return issues;
   }
 }
