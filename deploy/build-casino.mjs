@@ -12,6 +12,7 @@ const floorFiles=['bb-campaign.js','kc-tour.js','kc-ground.js','kc-today.js','mo
 floorFiles.push('kc-flight.js','kc-civic.js','kc-third-tour.js','kc-civic-data.js','kc-civic.css','nasa-regional.js');
 floorFiles.push('keeper.html','keeper.css','keeper.js','keeper-core.js','keeper-levels.js','keeper-book.js','keeper-art.js','keeper-view.js','keeper-gps.js','keeper-places.js','keeper-sound.js','keeper-say.js','keeper-city.json','keeper-floor.mp4','keeper-floor.jpg','keeper-share.jpg');
 floorFiles.push('river-stage.js','kmkc-air-core.js','kmkc-air-view.js','kmkc-airport.js','kc-rail-view.js','transport-audio.js','public-safety-manager.js');
+floorFiles.push('kc-roofs.js','kc-real.js');
 floorFiles.push('homes.html','homes.js','homes.css','homes-core.js','homes-list.js','homes-signs.js','homes-photos.js','homes-tour.js','homes-commute.js'); // homes for sale, on the live Kansas City map
 const i70ExitIndex=floorFiles.indexOf('i70-exits.js');
 if(i70ExitIndex<0) throw new Error('i70-exits.js missing from casino floor build');
@@ -103,6 +104,10 @@ function assemble(out) {
   buildSync({entryPoints:[join(floor,'postfx-src.js')],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(target,'postfx.js'),external:['three']});
   buildSync({entryPoints:[join(floor,'gltf-src.js')],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(target,'gltf.js'),external:['three']});
   { const g=join(target,'gltf.js'),gx=readFileSync(g,'utf8').replace(/from\s*"three"/g,'from"./three.module.js"');if(/from\s*"three"/.test(gx))throw Error('gltf.js must import the shared three.module.js');writeFileSync(g,gx); }
+  // Google's photo city: tile streaming + glTF + Draco, and the decoder itself served from here.
+  buildSync({entryPoints:[join(floor,'real-city-src.js')],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(target,'real-city.js'),external:['@bb/three'],alias:{'three/addons':join(repo,'node_modules/three/examples/jsm'),three:'@bb/three'}});
+  { const q=join(target,'real-city.js'),qx=readFileSync(q,'utf8').replace(/from\s*"@bb\/three"/g,'from"./three.module.js"');if(/["']@bb\/|["']three["'/]/.test(qx)||!qx.includes('./three.module.js'))throw Error('real-city.js must import the shared three.module.js');writeFileSync(q,qx); }
+  mkdirSync(join(target,'draco'),{recursive:true});for(const f of ['draco_wasm_wrapper.js','draco_decoder.wasm','draco_decoder.js'])cpSync(join(repo,'node_modules/three/examples/jsm/libs/draco/gltf',f),join(target,'draco',f));
   // Anatomy explorer: glTF + meshopt + orbit controls, bundled against the shared three.module.js.
   buildSync({entryPoints:[join(floor,'anatomy-src.js')],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(target,'anatomy-kit.js'),external:['three']});
   { const a=join(target,'anatomy-kit.js'),ax=readFileSync(a,'utf8').replace(/from\s*"three"/g,'from"./three.module.js"');if(/from\s*"three"/.test(ax))throw Error('anatomy-kit.js must import the shared three.module.js');writeFileSync(a,ax); }

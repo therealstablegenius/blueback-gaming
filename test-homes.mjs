@@ -52,6 +52,34 @@ test('photos: front first, camera data gone, only with permission, served from t
   for (const bad of ['feed', '../feed', 'f'.repeat(24) + '.webp', a.photos[0]]) assert.equal((await get(bad)).status, 404, bad);
   const [held, g] = run('ph0.zip'); assert.match(held, /Photos held back/); assert.ok(g.homes.every((h) => !h.photos.length)); run('ph1.zip'); assert.equal(py(`import sqlite3; print(sqlite3.connect(${JSON.stringify(at('ph.db'))}).execute("select count(distinct listing_key) from photos").fetchone()[0])`).trim(), '1', 'a home taken down loses its photos');
 });
+test('a real MLS export: standard column names, and the pictures attached to each address', {skip: !pillow && 'needs Pillow'}, () => {
+  const out = JSON.parse(py(`import json, zipfile, csv, io, sys, contextlib, tempfile, pathlib
+d = pathlib.Path(tempfile.mkdtemp()); asked = []
+def fake(url):
+    asked.append(url)
+    if 'gone' in url: raise OSError('no')
+    return m.picture(url[-5:], (196, 160, 112)) if 'front' in url else m.interior(url[-5:], (222, 208, 184), (150, 108, 70))
+g.download_photo = fake
+H = 'ListingKey ListingId StandardStatus ListPrice BedroomsTotal BathroomsTotalInteger LivingArea UnparsedAddress StreetNumber StreetName StreetSuffix PostalCode Latitude Longitude ListOfficeName InternetEntireListingDisplayYN Media photos'.split()
+media = json.dumps([{'Order': 2, 'MediaURL': 'https://x.test/kitchen', 'ShortDescription': 'Kitchen', 'MediaCategory': 'Photo'}, {'Order': 1, 'MediaURL': 'https://x.test/front', 'ShortDescription': 'Front of house'}, {'Order': 3, 'MediaURL': 'https://x.test/v', 'MediaCategory': 'Video'}])
+rows = [H, ['K1', 'M1', 'Active', 185000, 3, 2, 1420, 'SAMPLE 2701 Prospect Ave', '', '', '', '64128', 39.07677, -94.55227, 'Sample Realty', 'true', media, ''],
+        ['K2', 'M2', 'Active', 90000, 2, 1, 900, '', '2715', 'SAMPLE Prospect', 'Ave', '64128', 39.0764, -94.5523, 'Sample Realty', '', '', 'https://x.test/front2, https://x.test/gone|https://x.test/den'],
+        ['K3', 'M3', 'Active', 90000, 2, 1, 900, 'SAMPLE 1 Hidden St', '', '', '', '64128', 39.0764, -94.5523, 'Sample Realty', 'N', '', 'https://x.test/hidden'],
+        ['K4', 'M4', 'Closed', 90000, 2, 1, 900, 'SAMPLE 2 Sold St', '', '', '', '64128', 39.0764, -94.5523, 'Sample Realty', '', '', 'https://x.test/sold'], ['K5', 'M5', 'Active', 1, '', '', '', 'SAMPLE 3 Media St', '', '', '', '64128', 39.0764, -94.5523, '', '', '', '']]
+with zipfile.ZipFile(d / 'z.zip', 'w') as z:
+    z.writestr('listings.csv', m.table(rows)); z.writestr('media.csv', m.table([['ResourceRecordID', 'MediaURL', 'Order'], ['M5', 'https://x.test/front5', 1], ['nobody', 'https://x.test/x', 1]]))
+    z.writestr('manifest.json', json.dumps({'display': {'permitted': True, 'photos_permitted': True, 'broker': 'Sample Realty', 'credit': 'SAMPLE'}}))
+sys.argv = ['x', str(d / 'z.zip'), str(d / 'r.db'), str(d / 'g.json'), '--feed', str(d / 'f.json')]
+with contextlib.redirect_stdout(io.StringIO()): g.main()
+bad = 0
+for u in ('http://example.com/a', 'https://127.0.0.1/a', 'https://10.0.0.5/a', 'https://169.254.169.254/latest', 'https://localhost/a', 'https://u:p@example.com/a', 'file:///etc/passwd'):
+    try: g.PublicOnly.check(u)
+    except Exception: bad += 1
+print(json.dumps({'feed': json.loads((d / 'f.json').read_text()), 'asked': sorted(asked), 'bad': bad}))`)), f = H.readFeed(out.feed), by = Object.fromEntries(f.homes.map((h) => [h.id, h]));
+  assert.deepEqual(Object.keys(by).sort(), ['K1', 'K2', 'K5'], 'sold and hidden homes stay out'); assert.equal(by.K1.price, 185000); assert.equal(by.K1.office, 'Sample Realty'); assert.equal(by.K2.address, '2715 SAMPLE Prospect Ave');
+  assert.deepEqual(by.K1.labels, ['Front of house', 'Kitchen']); assert.deepEqual(by.K1.rooms.map((q) => q.label), ['Kitchen']); assert.equal(by.K2.photos.length, 2, 'a dead link is skipped'); assert.equal(by.K5.photos.length, 1, 'found by MLS number');
+  assert.deepEqual(out.asked, ['den', 'front', 'front2', 'front5', 'gone', 'kitchen'].map((n) => 'https://x.test/' + n), 'nothing fetched for sold or hidden homes, or videos'); assert.equal(out.bad, 7, 'links cannot reach private machines');
+});
 test('photos on the house: the street wall is chosen, the picture keeps its proportions', async () => {
   writeFileSync(join(dir, 'ph.mjs'), readFileSync('axiom0-casino/floor/homes-photos.js', 'utf8').replace(/^import \* as THREE.*$/m, '').replace('./homes-core.js', './core.mjs')); const P = await import(pathToFileURL(join(dir, 'ph.mjs')).href);
   const house = [[0, 0], [10, 0], [10, 14], [0, 14]].map(([x, z]) => ({x, z})); for (const pts of [house, [...house].reverse()]) { const w = P.frontWall(pts, {x: 5, z: -12}); assert.deepEqual([w.x, w.z, Math.round(w.nz), w.len], [5, 0, -1, 10]); }

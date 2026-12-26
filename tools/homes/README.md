@@ -103,3 +103,7 @@ Corrected pins: after `pin.py`, send the `pins.json` it writes: `npx wrangler kv
 ## Everything about each home
 
 `listings.csv` can carry any of these, under our name or the MLS standard (RESO) one: type, year built, style, stories, basement, finished areas, heating, cooling, appliances, flooring, roof, walls, foundation, porch, garage, parking, fence, pool, water, sewer, taxes, HOA, first list price, list date, days on market, subdivision, county, school district, accessibility, energy features and the public description. `DETAILS` in `ingest_bundle.py` has the exact names. Whatever is there shows on the sheet and beside the 3D tour; whatever is missing is left out. Columns not on that list, such as owner names, lockbox codes and private remarks, are never read.
+
+## Straight from an MLS export
+
+`listings.csv` may use the MLS standard (RESO) column names: `ListingKey`, `ListPrice`, `UnparsedAddress`, `Latitude` and so on. Pictures can come as links attached to each address instead of files: a `media.csv` (RESO Media), a `Media` column, a `photos` column holding several links, or `photo_1`, `photo_2`. They are fetched once at import, only for homes for sale, and only when `photos_permitted` is true. A listing whose seller opted out of online display (`InternetEntireListingDisplayYN` or `InternetAddressDisplayYN` set to no) is never shown.

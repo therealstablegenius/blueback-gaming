@@ -33,6 +33,8 @@ import { AerospaceTelemetryHUD } from './aerospace-hud.js';
 import { BRIDGE_SLOTS } from './aerospace-bridge-slots.js';
 import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
 import { CitySigns } from './kc-signs.js';
+import { RoofPhotos, photoOf, ROOF_CREDIT } from './kc-roofs.js';
+import { RealCity } from './kc-real.js';
 import { HomeSigns } from './homes-signs.js';
 import { HomePhotos } from './homes-photos.js';
 import { openTour } from './homes-tour.js';
@@ -138,13 +140,16 @@ async function nasaDrape(ground) {
   const c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(img,...rect,0,0,64,64);
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;u.nasa=t;shade(ground);
 }
-function shade(ground) { const m=ground.material,u=ground.userData; m.map=(nasaMode&&u.nasa)||(photos&&u.photo)||null; m.color.set(m.map?0xffffff:0x5f6b4e);m.needsUpdate=true; }
-function setNasa(on) { nasaMode=on;scene.traverse(o=>{if(o.userData.ground){shade(o);if(on)nasaDrape(o);}});$('credit').textContent=KC_CREDIT+' · Hills and aerial photos: USGS.'+(on?' NASA regional historical texture: coarse reference, not street imagery.':' Roofs, porches, colors and street widths are ours.');return on; }
+function shade(ground) { const m=ground.material,u=ground.userData; m.map=(nasaMode&&u.nasa)||(photos&&(u.sharp||u.photo))||null; m.color.set(m.map?0xffffff:0x5f6b4e);m.needsUpdate=true; }
+function setNasa(on) { nasaMode=on;if(on)looks('drawn');scene.traverse(o=>{if(o.userData.ground){shade(o);if(on)nasaDrape(o);}});$('credit').textContent=KC_CREDIT+' · Hills and aerial photos: USGS.'+(on?' NASA regional historical texture: coarse reference, not street imagery.':' Roofs, porches, colors and street widths are ours.');return on; }
 
 /* ---------------- city ---------------- */
 const materials = mapMaterials(kcMaterials(night, { line: new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.8 }) }), { low: LOW, anisotropy: renderer.capabilities.getMaxAnisotropy() }); for (const k of ['road', 'walk', 'line', 'white']) { materials[k].polygonOffset = true; materials[k].polygonOffsetFactor = materials[k].polygonOffsetUnits = k === 'road' ? -2 : k === 'walk' ? -1 : -4; }
 const city = new LiveCity(scene, geo, { materials, ring: LOW ? 2 : 3, prepare, shadows: !LOW, detail: true, step: 14, lift: 0.22, surfaceUV: (l, k, o) => materials[k].map ? mapSurfaceUV(l, k, o) : null, mapFoliage: LOW ? 1 : 2 });
 const ground = (x, z) => { const t = city.tileOf(x, z), e = city.live.get(t.c + ',' + t.r); return e?.tile.height ? e.tile.height(x, z) : null; };
+// Real roofs and sharp ground from the state's six-inch aerial photos, on the squares around you. Off until someone asks for it on a building's card.
+const roofs = new RoofPhotos(city, { ring: 1, size: LOW ? 1000 : 2000, anisotropy: renderer.capabilities.getMaxAnisotropy(), calm: still, corners: (t) => { const s = tileSW(t.c, t.r); return { sw: geo.toMeters(s.lat, s.lon), ne: geo.toMeters(s.lat + GRID.dLat, s.lon + GRID.dLon) }; },
+  onGround: (g, tex) => { if (!g) return; g.userData.sharp = tex; shade(g); } }); roofs.show(false);
 const setSurfaceLOD = createSurfaceLOD(materials);
 function updateSurfaceLOD() {
   // Tiles are about 435 × 445 m here; conservative half-span keeps detail
@@ -319,7 +324,7 @@ const vision = npcVision({ say, nearest: () => souls.near.map((e) => e.s.id), lo
 $('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('npcv-btn').setAttribute('aria-pressed', on); if (!on) souls.gaze?.clear(); });
 $('fish-btn').addEventListener('click', () => openDock({ title: 'Kansas City', say, onExit: (s) => say(`Back from the dock. ${s.caught} caught so far, best ${s.best.toFixed(2)} kg.`) }));
 $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or drive up to a building first, or tap a building and press Go inside.') : enterNear()));
-$('photo').addEventListener('click', () => { if(nasaMode){setNasa(false);civic.terrain.setAttribute('aria-pressed','false');photos=true;}else photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
+$('photo').addEventListener('click', () => { if(nasaMode){setNasa(false);civic.terrain.setAttribute('aria-pressed','false');photos=true;}else photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); if (!photos) looks('drawn'); });
 const civic = new CivicMap($('civic-map'), {where:()=>geo.toLatLon(cam.x,cam.z),toggleTerrain:()=>setNasa(!nasaMode)});
 $('civic-btn').addEventListener('click',()=>{clearInput();civic.show();});
 $('civic-map').addEventListener('close',()=>clearInput());
@@ -406,9 +411,38 @@ function pick(px, py) {
     if (y !== null) building.push(['Ground elevation', Math.round((y + BASE) * 3.281).toLocaleString() + ' ft']); if ([n, e, w, u].every((v) => v !== null)) { const k = Math.round(Math.hypot(e - w, u - n) / 40 * 100); building.push(['Ground slope', (k < 1 ? 'Level' : 'About ' + k + '%')]); }
   }
   const sale = saleAt(b, c);
-  $('card-sale').replaceChildren(...sale.slice(0, 6).flatMap((h) => { const p = document.createElement('p'); p.className = 'sheet-tag'; p.textContent = 'For sale'; const n = document.createElement('p'); n.className = 'sheet-place'; n.textContent = [h.address, place(h)].filter(Boolean).join(', '); return [p, n, homeSheet(h, (i) => homePhotos.show(h, i)), commutePanel(h)]; }), sheet({ lines: building })); if (sale.length) { homePhotos.show(sale[0]); $('homes-panel').hidden || homesPanel?.mark(sale[0].id); }
+  $('card-sale').replaceChildren(...sale.slice(0, 6).flatMap((h) => { const p = document.createElement('p'); p.className = 'sheet-tag'; p.textContent = 'For sale'; const n = document.createElement('p'); n.className = 'sheet-place'; n.textContent = [h.address, place(h)].filter(Boolean).join(', '); return [p, n, homeSheet(h, (i) => homePhotos.show(h, i)), commutePanel(h)]; }), sheet({ lines: building }), ...(b ? [photoChoices(c)] : [])); if (sale.length) { homePhotos.show(sale[0]); $('homes-panel').hidden || homesPanel?.mark(sale[0].id); }
   inBtn.textContent = sale.some((h) => h.rooms.length) ? '3D tour' : 'Go inside'; inBtn.hidden = !b; inBtn.onclick = () => { $('card').hidden = true; enter(b); };
   $('drop').href = '/truth-ave?at=' + g.lat.toFixed(6) + ',' + g.lon.toFixed(6); $('card').hidden = false;
+}
+
+/* ---------------- real photos, only when someone asks for them on a building's card ---------------- */
+const backBtn = $('real'), googleLine = $('google'); let look3 = 'drawn', drawnCredit = '';
+const real = new RealCity({ scene, camera, renderer, geo, base: BASE, low: LOW, keep: () => [hemi, sun, sun.target, homes.group, ship, drive.car, ...names.map((n) => n.s)], onChange: (state) => {
+  googleLine.hidden = state !== 'on';
+  if (state === 'on') { $('credit').textContent = 'Signs, street names and house details are ours, from public records and listings.'; say('Real houses in 3D, from Google. Tap one for its address.'); }
+  else if (state === 'failed') { looks('drawn'); say('Google\u2019s 3D photos are not available right now, so this is our own map.'); }
+} });
+/** 'drawn' is the map as it always opens. 'roofs' lays the state's aerial photos on it. 'google' shows Google's photographed city instead. */
+function looks(to) {
+  if (to === look3) return; if (look3 === 'drawn') drawnCredit = $('credit').textContent; look3 = to; $('credit').textContent = to === 'roofs' ? drawnCredit + ' ' + ROOF_CREDIT + '.' : drawnCredit;
+  if (to !== 'drawn') { if (nasaMode) { setNasa(false); civic.terrain.setAttribute('aria-pressed', 'false'); } photos = true; $('photo').setAttribute('aria-pressed', 'true'); scene.traverse((o) => { if (o.userData.ground) shade(o); }); }
+  roofs.show(to === 'roofs'); if (to === 'google') { say('Loading Google\u2019s 3D photos\u2026'); real.start(); } else real.stop();
+  backBtn.hidden = to === 'drawn'; $('photo').hidden = to === 'google';
+}
+backBtn.addEventListener('click', () => { looks('drawn'); say('Back to our map.'); });
+/** The extra choices on a building's card: a photograph of the place from above, and the two photo views of the map. */
+function photoChoices(at) {
+  const box = document.createElement('div'), title = document.createElement('h4'), row = document.createElement('div'), out = document.createElement('div'), here = geo.toLatLon(at.x, at.z); box.className = 'card-photos'; title.textContent = 'Real photos'; row.className = 'card-photos-row'; out.setAttribute('aria-live', 'polite');
+  const add = (text, on) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = text; b.addEventListener('click', () => on(b)); row.append(b); return b; };
+  add('From above', async (b) => {
+    b.disabled = true; out.textContent = 'Loading the photo\u2026';
+    try { const c = await photoOf(here.lat, here.lon), f = document.createElement('figure'), n = document.createElement('figcaption'); c.setAttribute('role', 'img'); c.setAttribute('aria-label', 'Aerial photo of ' + $('card-title').textContent); n.textContent = ROOF_CREDIT.replace('Close-up aerial photos', 'Aerial photo') + '. North is up.'; f.append(c, n); out.replaceChildren(f); }
+    catch { out.textContent = 'No aerial photo here right now.'; b.disabled = false; }
+  });
+  add('On the map', () => { looks('roofs'); say('Real aerial photos on the roofs and ground.'); if (innerWidth <= 720) $('card').hidden = true; });
+  if (real.key) add('Whole house in 3D', () => { looks('google'); if (innerWidth <= 720) $('card').hidden = true; });
+  box.append(title, row, out); return box;
 }
 
 /* ---------------- frame ---------------- */
@@ -456,7 +490,7 @@ function frame(now) {
     }
     if (cam.mode === 'walk') { camera.position.set(cam.px, cam.py, cam.pz); camera.rotation.set(cam.pitch, cam.yaw, 0); cam.x = cam.px; cam.z = cam.pz; }
   }
-  const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD();
+  const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD(); roofs.update(dt, x, z, cam.mode === 'orbit' && cam.dist > 900);
   hall.update(dt,x,z);
   if(focusMap&&(!worldMap.enabled||Math.hypot(x-worldMap.anchor.x,z-worldMap.anchor.z)>220))focusMap=false;
   if(focusMap&&worldMap.spot&&cam.mode==='orbit'){
@@ -480,9 +514,11 @@ function frame(now) {
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
   if (now - hud > 220) { hud = now; furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
+    if (real.active) { real.mark(); googleLine.lastElementChild.textContent = real.words(); googleLine.style.bottom = innerHeight - $('tools').getBoundingClientRect().top + 8 + 'px'; } // clear of the buttons, on any screen
     const w = city.locate(x, z), g = geo.toLatLon(x, z); if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); }
   const fov = cam.mode === 'fly' && !still ? 55 + craft.speed * 0.13 : 55; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
   if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * renderer.getPixelRatio())) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
+  real.update(dt, x, z);
   aeroHud();
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
@@ -495,7 +531,7 @@ function aeroHud(off) {
   if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = 'auto'; V.after(telemetry.hud.canvas); } // right over the 3D view, under every panel, button and toast
   telemetry.hud.canvas.style.display = ''; telemetry.hud.render(track.snapshot(telemetry.snap));
 }
-window.KC3D = { homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, observedAir, observedRail, airport, transportAudio, callManager, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, observedAir, observedRail, airport, transportAudio, callManager, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
