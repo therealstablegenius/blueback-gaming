@@ -497,3 +497,54 @@ export function brakeState(id, index=0){
   const n=Math.max(0,Math.min(lab.actions.length,Number.isInteger(index)?index:0)),last=lab.actions[n-1];
   return {index:n,done:n===lab.actions.length,primary:last?last[1]:lab.initial[0],secondary:last?last[2]:lab.initial[1],status:last?last[3]:'Review the secured simulation steps.',next:lab.actions[n]?.[0]||''};
 }
+
+// Shared fleet geometry coordinates: nose +Z. Original Blueback fleet truck is
+// generic, not an OEM scan; trailer box lengths are nominal 53/28 feet.
+export const RIG_CONFIGS=Object.freeze({
+ single:{label:'Single · 53 ft dry van',count:1,feet:53},
+ doubles:{label:'Doubles · two 28 ft pups',count:2,feet:28},
+ triples:{label:'Triples · three 28 ft pups',count:3,feet:28}
+});
+export function rigLayout(kind='single'){
+ const config=RIG_CONFIGS[kind]||RIG_CONFIGS.single,trailers=[],dollies=[];let front=3.3;
+ for(let i=0;i<config.count;i++){
+  const rear=front-config.feet*.3048;
+  trailers.push({n:i+1,front,rear,length:front-rear});
+  if(i<config.count-1){const nextFront=rear-2.7;dollies.push({n:i+1,hitch:rear-.25,axle:nextFront-.55,plate:nextFront-.55,nextFront});front=nextFront;}
+ }
+ const rear=trailers.at(-1).rear;
+ return {trailers,dollies,nose:8.03,rear,length:8.03-rear,center:(8.03+rear)/2};
+}
+const multiStep=(id,name,zone,lesson,question,choices,answer=0)=>({id,name,zone,lesson,question,choices,answer});
+export function rigStations(kind='single'){
+ if(kind==='single'||!RIG_CONFIGS[kind])return PRETRIP;
+ const layout=rigLayout(kind),out=PRETRIP.filter(s=>s.id!=='dispatch').map(s=>({...s, ...(['landing','trailer','trailer-axle','rear'].includes(s.zone)?{trailer:1,name:'Trailer 1 · '+s.name}:{} )}));
+ for(const d of layout.dollies){
+  const k=d.n,n=k+1,zone='dolly',extra=[
+   multiStep('dolly-'+k+'-pintle','Dolly '+k+' · pintle hook and lock',zone,'Identify the drawbar eye, latch, retaining pin and mount. Inspect the parts for damage and the lock for full engagement.','The retaining pin is missing.',['Hold and report the coupling defect.','Proceed because the hook looks closed.']),
+   multiStep('dolly-'+k+'-chains','Dolly '+k+' · safety chains and drawbar',zone,'Inspect the safety chains, their rated attachments and routing against the actual equipment instructions. Check the drawbar and frame for cracks.','One safety chain is disconnected.',['Continue at low speed.','Hold and report; do not move the combination.'],1),
+   multiStep('dolly-'+k+'-plate','Dolly '+k+' · fifth wheel and kingpin',zone,'Inspect the dolly mounting, plate contact, engaged locking jaws, release arm and safety latch. Verify no gap between mating plates.','There is a visible gap at the coupling.',['Secure the rig and have the coupling corrected.','Ignore it because the next trailer has wheels.']),
+   multiStep('dolly-'+k+'-air','Dolly '+k+' · air, power and reservoir',zone,'Check service and emergency hoses, connections and electrical cables; inspect the reservoir and its drain valve. Check that the applicable upstream shut-off valves are open for air supply.','An upstream service-line shut-off is closed.',['Depart if the tractor pressure looks normal.','Hold and correct the air supply fault before release.'],1),
+   multiStep('dolly-'+k+'-running','Dolly '+k+' · wheels, brakes and ABS',zone,'Inspect tires, wheels, suspension, brake equipment, lines, and applicable ABS lamp. Secure the dolly support per equipment instructions.','A brake hose is badly damaged.',['Hold and report the damage.','Proceed and monitor it.'])
+  ];
+  out.push(...extra.map(s=>({...s,dolly:k})));
+  for(const old of PRETRIP.filter(s=>['landing','trailer-side','trailer-tires','trailer-susp','rear'].includes(s.id)))out.push({...old,id:'tr'+n+'-'+old.id,name:'Trailer '+n+' · '+old.name,trailer:n});
+ }
+ out.push(multiStep('tail-valves','Tail trailer · shut-off valves','rear','Inspect both service and emergency shut-off valves of the final trailer; verify the end-of-combination configuration is closed and the upstream connections provide continuity.','The last trailer valve is open.',['Hold and correct the terminal valve configuration.','Continue; all valves should be open.']));
+ out.at(-1).trailer=layout.trailers.length;
+ out.push(multiStep('continuity','Combination · air and brake continuity','cab','In the secured supervised test setup, confirm air reaches the entire combination and all trailers have functioning brakes. Follow the actual equipment procedure; verify no unexplained pressure loss.','The rearmost trailer does not receive air.',['The tractor can still stop the entire rig.','Hold and report; the trailer braking system is not verified.'],1));
+ out.push(PRETRIP.at(-1));return out;
+}
+export const rigScore=(steps,answers)=>steps.filter(s=>answers?.[s.id]===s.answer).length;
+export const rigPassed=(steps,answers)=>steps.length>0&&rigScore(steps,answers)===steps.length;
+// Neutral hotspot color: never marks a fault or awards mastery. This assessment is
+// separate from the guided road release and trains classification, not legal OOS adjudication.
+export function faultCases(kind='single',seed=0){
+ const all=[{id:'steer-wheel',component:'lug',name:'Steering axle wheel fasteners',bad:'One visible wheel-fastener indicator is missing.',good:'All modeled fastener indicators are present.',zone:'steer'},
+ {id:'fluids',component:'belt',name:'Engine drive belt',bad:'A visible separation appears in the modeled belt.',good:'The modeled belt is continuous.',zone:'hood'},
+ {id:'lines',component:'hose',name:'Tractor air lines',bad:'The modeled service hose is disconnected.',good:'Both modeled hoses are connected.',zone:'couple'},
+ {id:'rear',component:'lamp',name:'Tail trailer lighting',bad:'A required lamp does not illuminate in the virtual light check.',good:'Both modeled rear check lights illuminate.',zone:'rear',trailer:rigLayout(kind).trailers.length},
+ ...rigLayout(kind).dollies.map(d=>({id:'dolly-'+d.n+'-chains',component:'chain'+d.n,name:'Dolly '+d.n+' safety chains',bad:'A modeled safety chain is disconnected.',good:'Both modeled chains are connected.',zone:'dolly',dolly:d.n}))];
+ const badIndex=((seed%all.length)+all.length)%all.length;
+ return all.map((x,i)=>({...x,fault:i===badIndex||((i+seed)%3===0&&i!==(badIndex+1)%all.length),faultSeed:seed}));
+}
