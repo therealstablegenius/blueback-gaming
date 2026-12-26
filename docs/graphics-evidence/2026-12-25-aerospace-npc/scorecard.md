@@ -24,3 +24,9 @@ Blueback's limited kinematic coordinated turning is below documented force/compo
 
 ## Priority backlog
 P0 complete actual browser and build gates; sync latest main and repeat on exact head before any release. P1 instrument physical device p50/p95/p99 frames, CPU/GPU/memory, startup and input latency, test reduced motion and keyboard/touch on hardware. P1 extend to other georeferenced worlds through verified fixed public-region bounds and terrain clearance. P1 integrate existing JetCore where supported and validate actual flight dynamics. P2 original glTF/PBR assets, independent articulation, perception and goal memory for existing story NPCs, sound & accessibility and behavior stress tests. Keep existing authored gameplay and no automated player-facing deployment until proven.
+
+## Follow-up on December 25, 18:44 CT
+Main 26dee4dee31f2ded80b6d2b0aa74785efc4c70f2 matches live manifest; existing new aerospace modules retained. Corrected test import for browser ESM inside CommonJS casino package; no type change. Add landscape mobile fixture, actual tap, identical single-task render pair, and abort media network. Candidate still opt-in, unverified until the new browser and release gates finish. Local assertions are synthetic; comparable commercial title execution remains unavailable.
+Primary comparison added [How X-Plane Works](https://www.x-plane.com/desktop/how-x-plane-works/) (element forces versus constrained coordinated-turn approximation). Browser toggle duration includes Playwright and assertion overhead and is not hardware input-to-photon. No paid comparison or protected assets.
+
+Synced again at 284406a35470e24c582831ffd842e4fcfc5ca661 (Sky Run now uses main’s HyperAerospaceCore). Main source differences preserved. Full root suite is appended after targeted tests, so a baseline voice-recording failure cannot suppress browser evidence and still blocks a release.

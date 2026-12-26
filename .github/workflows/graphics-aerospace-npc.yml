@@ -32,6 +32,9 @@ jobs:
       - run: node deploy/check-kc-air-npcs.mjs
         env:
           EVIDENCE_DIR: engine/axiom/visual-output/kc-air-npc
+      - name: Full root regression
+        if: always()
+        run: npm test
       - uses: actions/upload-artifact@v4
         if: always()
         with:

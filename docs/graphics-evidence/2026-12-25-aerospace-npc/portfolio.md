@@ -104,8 +104,22 @@ Carry-forward inventory from Crossroads draft #198 and floor domino practice #19
 | Gallery listing | `https://inthemargin.bluebackgaming.com/` | Current gallery link observed. Scene boot, game type and quality U. | P1 resolve canonical route and establish baseline. |
 
 | Crossroads — The Ninth Frequency | `/crossroads` / `/casino-floor/crossroads.html` | HTTP 200 shell on build 95e9fb08753f; source 9-act game + scene headings and control cues; reduced-motion opacity bug, cue overflows narrow width. Candidate pair and app smoke pending. | P0 cue timing/readability; P1 radio studio controls, scale, materials, shadow/reflections; story path, listening, mobile physical GPU and atlas fidelity. |
-| Misfits Theater shared engine | Source `axiom0-casino/floor/story-engine.js` | Newly added in main 95e9fb0; commit states not wired to a page. Shared KC life module used by Crossroads. | P1 worker coordination and explicit route discovery; do not duplicate engine work. |
+| Misfits Theater shared engine | Source `axiom0-casino/floor/story-engine.js` | Newly added in main 95e9fb0; now published four story pages on main; see rotation additions below. Shared KC life module used by Crossroads. | P1 worker coordination and explicit route discovery; do not duplicate engine work. |
 | NASA map utility | `/nasa-maps/index.html` | Link observed; distinct map utility not scored as a game; runtime unverified. | P2 source rights, map alignment and performance with civic/GIS worker. |
 
 Other published aliases checked at discovery only: `/i70`, `/river-run`, `/the-don`, `/werewolf`, `/casino-floor/truthave.html`. No physical location collected. Dedicated workers cover civic mapping, THE DON and production reliability.
-\n\n## Aerospace adoption rotation\n\n1. KC3D opt-in local fictional civil aircraft; candidate.\n2. Truth Ave / STL / London: adapt after map bounds, terrain and render budgets validated; preserve movement, live feed labels and stories.\n3. The Don and existing aviation experiences: evaluate shared NPC controller against JetCore; preserve existing authored routes and vehicle handling.\n4. I-70/highway, rail, marine and space: adapt fixed-step perception/intent/memory, domain-specific physics (do not apply aircraft model to road or rail).\n5. Arena, horror, Oracle, hallway, casino and indoor scenes: adapt decision/memory only where meaningful to existing design; no forced aerospace vehicles or gambling mechanics changes.\n6. Every additional/new game: inventory route, source, coverage evidence, signed-off regression gate before adoption.\n
+
+
+## Aerospace adoption rotation
+
+1. KC3D opt-in local fictional civil aircraft; candidate.
+2. Truth Ave / STL / London: adapt after map bounds, terrain and render budgets validated; preserve movement, live feed labels and stories.
+3. The Don and existing aviation experiences: evaluate shared NPC controller against JetCore; preserve existing authored routes and vehicle handling.
+4. I-70/highway, rail, marine and space: adapt fixed-step perception/intent/memory, domain-specific physics (do not apply aircraft model to road or rail).
+5. Arena, horror, Oracle, hallway, casino and indoor scenes: adapt decision/memory only where meaningful to existing design; no forced aerospace vehicles or gambling mechanics changes.
+6. Every additional/new game: inventory route, source, coverage evidence, signed-off regression gate before adoption.
+
+## December 25 evening inventory additions
+- Slaughterhaus 8: The Eighth Door, ALONE, Magic Girl Black: The Analog System and Mr. DooBeFlunkin: The Third-Grade Challenge (published by 14e2efdc4f32); gameplay and visuals U, P1 fresh route checks before score.
+- Crossroads is featured on current main; cinematic cue draft #198 is separate.
+- Shared HyperAerospaceCore is on main since 9db73a90b5b6; full player-flight adoption remains separate from this ambient scenery candidate.

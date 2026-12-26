@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {AerospaceNPCWorld, AERO_LIMITS as L, fictionalRoutes, angleDelta} from './axiom0-casino/floor/npc-aerospace-core.js';
+import {readFile} from 'node:fs/promises';
+// Browser ESM inside the CommonJS casino package. Keep the package type unchanged.
+const source = await readFile(new URL('./axiom0-casino/floor/npc-aerospace-core.js',import.meta.url));
+const {AerospaceNPCWorld, AERO_LIMITS:L, fictionalRoutes, angleDelta} = await import('data:text/javascript;base64,'+source.toString('base64'));
 const run=(w,hz,s)=>{for(let i=0;i<hz*s;i++)w.advance(1/hz); return w;};
 const scenario=()=>new AerospaceNPCWorld(fictionalRoutes({x:1000,z:-900},3));
 test('deterministic 30/60/120Hz partitions over 180 seconds',()=>{
