@@ -19,13 +19,15 @@ try {
     page.setDefaultTimeout(90000);
     const errors = [];
     if(world==='highway')await page.addInitScript(()=>{const get=Storage.prototype.getItem,set=Storage.prototype.setItem;Storage.prototype.getItem=function(k){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return get.call(this,k)};Storage.prototype.setItem=function(k,v){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return set.call(this,k,v)}});
-    let calls = 0, hubRequests = 0, boardRequests = 0;
+    let calls = 0, hubRequests = 0, boardRequests = 0, streetcarRequests = 0;
     const hub = 'https://lets.ridekc.org/', board = 'https://flykc.com/flight-information';
+    const streetcar = 'https://kcstreetcar.org/how-to-ride/arrival-times/';
     // Stub the first external navigation too. A popup's first request bypasses page.route().
     await page.context().route('**/*', async r => {
       const href=r.request().url();
       if(href===hub) hubRequests++;
       else if(href===board) boardRequests++;
+      else if(href===streetcar) streetcarRequests++;
       else return r.abort();
       assert.equal(r.request().headers().referer, undefined);
       return r.fulfill({contentType:'text/html', body:'<title>Test transit destination</title>'});
@@ -35,6 +37,7 @@ try {
     await page.route('**/*',async route=>{
       const req = route.request(), url = new URL(req.url());
       if (url.hostname === 'lets.ridekc.org') {hubRequests++; return route.abort();}
+      if (url.hostname === 'kcstreetcar.org') {streetcarRequests++; return route.abort();}
       if (url.hostname === 'flykc.com') {boardRequests++; return route.abort();}
       if (url.href === 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_id=' + station + '&parameter_code=00065&limit=2&f=json') {
         calls++;
@@ -74,6 +77,9 @@ try {
       await page.locator(panel).waitFor({state:'visible'});
       const link=page.locator(list+' a[href="https://lets.ridekc.org/"]');
       const flightLink=page.locator(list+' a[href="https://flykc.com/flight-information"]');
+      const streetcarLink=page.locator(list+' a[href="'+streetcar+'"]');
+      assert.equal(await streetcarLink.count(),riders?1:0);
+      assert.equal(streetcarRequests,0);
       assert.equal(await link.count(),riders?1:0);
       assert.equal(await flightLink.count(),riders?1:0);
       assert.equal(boardRequests,0);
@@ -107,12 +113,23 @@ try {
         assert.equal(await flightPopup.evaluate(()=>window.opener===null),true);
         assert.equal(boardRequests,1);assert.equal(hubRequests,1);
         await flightPopup.close();
+        assert.equal(await streetcarLink.getAttribute('target'),'_blank');
+        assert.equal(await streetcarLink.getAttribute('rel'),'noopener noreferrer');
+        assert.match(await streetcarLink.innerText(),/KC Streetcar.*arrival predictions.*new tab/);
+        const streetcarEvent=page.context().waitForEvent('page',{timeout:30000});
+        if(touch) await streetcarLink.tap(); else {await streetcarLink.focus();await page.keyboard.press('Enter');}
+        const streetcarPopup=await streetcarEvent;
+        await streetcarPopup.waitForLoadState('domcontentloaded');
+        assert.equal(streetcarPopup.url(),streetcar);
+        assert.equal(await streetcarPopup.evaluate(()=>window.opener===null),true);
+        assert.equal(streetcarRequests,1);
+        await streetcarPopup.close();
         await activate(page.locator(resume));
         await page.locator(panel).waitFor({state:'hidden'});
         if(truth)assert.equal(await page.locator('body').getAttribute('data-phase'),'running');
         else assert.equal(await page.evaluate(()=>I70.st.phase),'drive');
         assert.deepEqual(errors,[]);
-        console.log({world,width,height,hubRequests,boardRequests,resumed:true});
+        console.log({world,width,height,hubRequests,boardRequests,streetcarRequests,resumed:true});
         continue;
       }
       const button=page.locator(list+' button'), status=page.locator(list+' [role=status]');
