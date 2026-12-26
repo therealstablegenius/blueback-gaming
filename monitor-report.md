@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-26T16:11Z · live re-verification (Incident #83 dedicated response)
+2026-12-26T20:06Z · live re-verification (Incident #83 dedicated response)
 
 ### Status
 Incident #83 remains resolved. Independent live checks confirm:
@@ -9,8 +9,6 @@ Incident #83 remains resolved. Independent live checks confirm:
 - /world/ws → 426 (Expected a WebSocket — route + DO reachable)
 - /truth-ave/ws → 426
 - /arena/ws → 426
-- /truth-ave → 308 redirect to /casino-floor/truth-ave.html → 200
-- /killa-city → 308 redirect to /casino-floor/killa-city.html → 200
 - Lobby, cabinets, tables, and assets remain up; asset hashes match live build
 - Same Worker code succeeds against fresh disposable SQLite
 
@@ -31,6 +29,6 @@ No further code changes required for the reported 500/1101 or prior 401 hub fail
 - Without those logs the precise trigger sequence cannot be closed, but live health and the storage-poll fix make recurrence unlikely under normal load.
 
 ### Verification performed this run
-- Inspected monitor-report.md, recent commits, deploy/monitor.yml, src/index.ts, src/outage.ts, src/machine.ts (MachineCore.limit).
-- Confirmed live responses via direct requests to /health, /game-rules, /world/ws, /truth-ave/ws, /arena/ws, /truth-ave, /killa-city.
+- Inspected monitor-report.md, recent commits, src/index.ts, src/outage.ts, src/machine.ts (MachineCore.limit).
+- Confirmed live responses via direct requests to /health, /game-rules, /world/ws, /truth-ave/ws, /arena/ws.
 - Zero-risk changes: updated this report only; existing mitigations hold. All clear.
