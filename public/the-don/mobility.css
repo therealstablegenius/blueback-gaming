@@ -86,3 +86,17 @@
 #fleet-clear{font-size:.8rem}#fleet-clear:disabled{opacity:.55;cursor:default}
 #fleet-empty{font-size:.85rem;color:#c2d0cc;padding:10px 0;margin:0}
 @media(max-width:480px){.fleet-search{grid-template-columns:minmax(0,1fr) auto}.fleet-search label{grid-column:1/-1}#fleet-search{font-size:16px}#fleet-clear{padding:8px}}
+
+/* Read-only comparison uses the same bounded arcade catalog; no second renderer. */
+#fleet-comparison{margin:14px 0 0;padding:12px;border:1px solid #4e716b;border-radius:8px;background:#132a2d;min-width:0}
+.comparison-header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.comparison-header h3{margin:0;font-size:1rem;color:var(--green)}
+#fleet-comparison-status,#fleet-comparison-note{color:#c6d3cf;font-size:.78rem;line-height:1.4;margin:8px 0}
+#fleet-comparison-note{margin-bottom:0}
+.comparison-table{table-layout:fixed;width:100%;border-collapse:collapse;font-size:.78rem;line-height:1.35;font-variant-numeric:tabular-nums}
+.comparison-table th,.comparison-table td{overflow-wrap:anywhere;text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid #3f5a58}
+.comparison-table th:first-child{width:29%;color:#b5c8c3;font-weight:600}
+.comparison-table thead th{color:#ddfff5;background:#1f3a3c}
+.comparison-table td{color:#edf4ec}
+#fleet-pin:disabled{opacity:.55;cursor:default}
+@media(max-width:480px){#fleet-comparison{padding:8px}.comparison-table{font-size:.72rem}.comparison-table th,.comparison-table td{padding:6px 4px}.comparison-header button{font-size:.75rem}}

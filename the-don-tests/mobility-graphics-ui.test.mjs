@@ -37,7 +37,7 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
  doc.querySelectorAll=()=>[];
  const $=doc.getElementById;
  $('quality').value='auto';$('fleet-order').value='catalog';
- $('hangar').append($('inspect-vehicle'),$('start'),$('vehicle-inspection'));
+ $('hangar').append($('inspect-vehicle'),$('start'),$('fleet-pin'),$('vehicle-inspection'));
  $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-canvas','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-quality','vehicle-preview-stats'].map($));
  const saved=new Map();let writes=0;
  const storage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>{writes++;saved.set(key,value)}};
@@ -107,6 +107,26 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   // Pagehide releases the preview even without a live course.
   win.dispatchEvent(new Event('pagehide'));assert.ok(panel.hidden);assert.equal(canvas.children.length,0);win.dispatchEvent(new Event('pageshow'));
   trigger.click();assert.equal(panel.dataset.modelId,'deepwatch');
+  // Real comparison handlers: pin is a presentation-only reference. A
+  // controller action selects the focused control without allocating GL.
+  assert.ok($('fleet-comparison').hidden);
+  $('vehicle-preview-close').click();
+  const previewAllocations=inspections.length;
+  $('fleet-pin').focus();buttons=[];tick();buttons=[0];tick();buttons=[];tick();
+  assert.equal($('fleet-comparison').hidden,false);
+  assert.equal($('comparison-reference').textContent,'Deepwatch Explorer Submarine (reference)');
+  assert.equal($('comparison-selected').textContent,'No other craft');
+  assert.equal($('comparison-rows').children.length,7);
+  const stale=$('fleet').children.find(e=>e.dataset.craft==='cairn');
+  stale.click();assert.equal($('comparison-selected').textContent,'Cairn 6 Armored Transport');
+  assert.equal($('fleet-pin').textContent,'Replace reference');
+  const rows=()=>Object.fromEntries($('comparison-rows').children.map(row=>[row.children[0].textContent,row.children.slice(1).map(n=>n.textContent)]));
+  assert.deepEqual(rows()['Arcade pace'],['24','26']);
+  assert.deepEqual(rows()['Best support'],['Not applicable','Not recorded']);
+  assert.equal($('comparison-reference').textContent,'Deepwatch Explorer Submarine (reference)');
+  assert.equal(inspections.length,previewAllocations);assert.equal(renders.length,0);assert.equal(writes,0);
+  $('fleet').children.find(e=>e.dataset.craft==='deepwatch').click();
+  trigger.click();assert.equal(panel.dataset.modelId,'deepwatch');
   // Search with a retained selection must keep the real preview context;
   // a zero-result search closes it and cannot launch the hidden craft, even
   // through a directly invoked handler. Clearing restores the last choice.
@@ -114,10 +134,19 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   search.value='  DEEPWATCH  ';search.dispatchEvent(new Event('input'));
   assert.equal($('fleet').children.length,1);assert.equal(inspections.at(-1),beforeSearch);
   assert.equal(panel.dataset.modelId,'deepwatch');assert.equal(beforeSearch.closed,false);
+  // A stale DOM callback from a removed result cannot change the selection
+  // or comparison, even while another craft remains available.
+  stale.onclick();assert.equal($('selected-name').textContent,'Deepwatch Explorer Submarine');
+  assert.equal($('comparison-selected').textContent,'No other craft');
   search.value='no matching imaginary craft';search.dispatchEvent(new Event('input'));
   assert.equal($('fleet').children.length,0);assert.equal($('fleet-count').textContent,'0 craft');
   assert.equal($('fleet-empty').hidden,false);assert.equal($('selected-craft').hidden,true);
   assert.equal($('start').disabled,true);assert.equal(trigger.disabled,true);
+  assert.equal($('fleet-pin').disabled,true);assert.equal($('fleet-comparison').hidden,false);
+  assert.ok(Object.values(rows()).every(values=>values[1]==='—'));
+  $('fleet-pin').onclick();assert.match($('comparison-reference').textContent,/Deepwatch/);
+  $('fleet-unpin').onclick();assert.equal($('fleet-comparison').hidden,true);
+  assert.equal($('comparison-rows').children.length,0);assert.equal(doc.activeElement,search);
   assert.ok(beforeSearch.closed&&panel.hidden&&canvas.children.length===0);
   $('start').onclick();trigger.onclick();assert.equal(snap(),null);assert.equal(renders.length,0);
   $('fleet-clear').click();assert.equal(search.value,'');assert.equal($('fleet').children.length,32);
@@ -125,6 +154,12 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   assert.equal($('start').disabled,false);assert.equal(trigger.disabled,false);
   assert.equal($('fleet').children.find(e=>e.attrs['aria-pressed']==='true').dataset.craft,'deepwatch');
   assert.equal(writes,0);assert.equal(renders.length,0);
+  // Another reference persists across sorting and launching a different
+  // selection; it cannot substitute itself for the selected course.
+  $('fleet').children.find(e=>e.dataset.craft==='cairn').click();$('fleet-pin').click();
+  $('fleet').children.find(e=>e.dataset.craft==='deepwatch').click();
+  assert.match($('comparison-reference').textContent,/Cairn/);
+  assert.match($('comparison-selected').textContent,/Deepwatch/);
   $('start').click();assert.ok(panel.hidden);assert.equal(canvas.children.length,0);tick(3);assert.equal(snap().status,'playing');assert.equal(snap().id,'deepwatch');assert.equal(snap().role,'don');assert.equal(snap().episode,9);
   const renderer=renders[0];assert.equal(renders.length,1);
   buttons=[0];axes=[1,-1];tick();const before=snap();
@@ -169,6 +204,10 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   renderer.lost=true;renderer.lossEvent();assert.equal(snap().status,'paused');
   $('reset').click();assert.equal(snap(),null);assert.equal(renderer.closed,true);
   assert.equal($('scene').children.length,0);assert.equal($('graphics-status').hidden,true);assert.equal(writes,0);
+  assert.equal($('fleet-comparison').hidden,false);
+  assert.match($('comparison-reference').textContent,/Cairn/);
+  assert.match($('comparison-selected').textContent,/Deepwatch/);
+  $('fleet-unpin').click();assert.equal($('fleet-comparison').hidden,true);assert.equal(doc.activeElement,$('fleet-pin'));
   renderer.restore();assert.equal($('graphics-status').hidden,true);
   $('start').click();tick();assert.equal(renders.length,2);assert.equal(snap().status,'playing');
   // Exercise completed-course interruption and exit; don't write scores a second time.

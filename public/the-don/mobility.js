@@ -3,13 +3,13 @@ import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {suspendMobilityForGraphics} from './mobility-graphics.js';
 import {createMobilityRecords} from './mobility-records.js';
-import {orderedFleet,fleetSelection,renderFleetList} from './mobility-hangar.js';
+import {orderedFleet,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison} from './mobility-hangar.js';
 import {createAssetPreview} from './arsenal-preview.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
 const embedded=query.get('embedded')==='1'&&window.parent!==window;
 if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-return').onclick=e=>{e.preventDefault();window.parent.postMessage('the-don-return-to-mission',location.origin)}}
 const groups=[['all','All '+FLEET.length],['air','Aircraft'],['personal','Personal flyers'],['surface','Surface fleet'],['ground','Ground relief'],['relief','Support courses'],['land','Cave karts'],['sub','Submarine']];
-let chosen=embedded?'dustkart':'zephyr',category=embedded?'land':'all',selectionAvailable=false,state=null,renderer=null,last=performance.now(),raf=0;
+let chosen=embedded?'dustkart':'zephyr',category=embedded?'land':'all',selectionAvailable=false,visibleCraftIds=new Set(),referenceCraft=null,state=null,renderer=null,last=performance.now(),raf=0;
 const held=new MobilityMotion(), padInput=new MobilityInput();
 const records=createMobilityRecords(()=>window.localStorage);
 // The same PBR/LOD turntable used by the equipment catalog. A separate
@@ -26,10 +26,39 @@ for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;
 chosen=entry.vehicle;$('episode').value=String(entry.episode);$('role').value=entry.role;
 if(embedded){$('episode').disabled=true;$('role').disabled=true}
 function hangarProfile(){return records.read()}
-function select(id,record=hangarProfile()){if(chosen!==id)inspection.close();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
+function updateComparison(record=hangarProfile()){
+ const pin=$('fleet-pin'),panel=$('fleet-comparison');
+ const view=fleetComparison(referenceCraft,selectionAvailable?chosen:null,{...record,embedded});
+ pin.disabled=!selectionAvailable;
+ const pinned=selectionAvailable&&referenceCraft===chosen;
+ pin.setAttribute('aria-pressed',String(pinned));
+ pin.textContent=pinned?'Unpin reference':view?'Replace reference':'Pin for comparison';
+ panel.hidden=!view;
+ renderFleetComparison($('comparison-rows'),view);
+ if(!view){
+  $('comparison-reference').textContent='Reference';$('comparison-selected').textContent='Selection';
+  $('fleet-comparison-status').textContent='';$('fleet-comparison-note').textContent='';return;
+ }
+ $('comparison-reference').textContent=view.reference+' (reference)';
+ $('comparison-selected').textContent=view.selected??'No other craft';
+ const status=view.selected?'Comparing '+view.reference+' with '+view.selected+'.':selectionAvailable?'Reference pinned. Select another craft to compare.':'Reference pinned. No craft match the current filters.';
+ if($('fleet-comparison-status').textContent!==status)$('fleet-comparison-status').textContent=status;
+ $('fleet-comparison-note').textContent=view.note;
+}
+$('fleet-pin').onclick=()=>{
+ if(state||!visibleCraftIds.has(chosen))return;
+ referenceCraft=referenceCraft===chosen?null:chosen;updateComparison();
+};
+$('fleet-unpin').onclick=()=>{
+ if(state||!referenceCraft)return;
+ referenceCraft=null;updateComparison();
+ (selectionAvailable?$('fleet-pin'):$('fleet-search')).focus();
+};
+function select(id,record=hangarProfile()){if(state||!visibleCraftIds.has(id))return;if(chosen!==id)inspection.close();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id));updateComparison(record)}
 function list(){
  const record=hangarProfile(),query=$('fleet-search').value,crafts=orderedFleet({kind:category,order:$('fleet-order').value,embedded,profile:record.profile,query});
- selectionAvailable=crafts.length>0;
+ visibleCraftIds=new Set(crafts.map(c=>c.id));
+ selectionAvailable=visibleCraftIds.size>0;
  if(!selectionAvailable)inspection.close();
  else if(!crafts.some(c=>c.id===chosen)){inspection.close();chosen=crafts[0].id;}
  renderFleetList($('fleet'),crafts,chosen,id=>select(id));
@@ -38,7 +67,7 @@ function list(){
  $('selected-craft').hidden=!selectionAvailable;
  $('start').disabled=$('inspect-vehicle').disabled=!selectionAvailable;
  $('fleet-clear').disabled=!query;
- if(selectionAvailable)select(chosen,record);
+ if(selectionAvailable)select(chosen,record);else updateComparison(record);
 
 }
 for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}

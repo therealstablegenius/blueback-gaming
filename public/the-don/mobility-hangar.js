@@ -30,6 +30,36 @@ export function fleetSelection(craft,profile,persistent=true){
  const relief=support&&Object.hasOwn(profile?.support??{},craft.id)?' · '+profile.support[craft.id]+'/5 support': '';
  return {stats,record:(persistent?'Local best (all roles and episodes): ':'Course best (local save unavailable): ')+result+relief};
 }
+// A reference is a read-only view of the actual arcade fleet, not a second
+// active vehicle. Validate both IDs rather than using fleetFor's fallback.
+export function fleetComparison(referenceId,selectedId,{profile,persistent=true,embedded=false}={}){
+ const find=id=>FLEET.find(c=>c.id===id&&(!embedded||c.kind==='land'));
+ const reference=find(referenceId);
+ if(!reference)return null;
+ const selected=selectedId!==referenceId?find(selectedId):null;
+ const fields=[
+  ['Domain',c=>({air:'Air',personal:'Personal flight',surface:'Surface water',ground:'Ground relief',land:'Cave',sub:'Underwater'})[c.kind]],
+  ['Station',c=>c.station],
+  ['Arcade pace',c=>String(c.speed)],
+  ['Arcade steering',c=>c.handling.toFixed(2)+'×'],
+  ['Course activity',c=>reliefInfo(c.id)?.[2]??'Checkpoint rings'],
+  ['Best rings',c=>tried(profile,c.id)?profile.courses[c.id]+'/5':'Not recorded'],
+  ['Best support',c=>!reliefInfo(c.id)?'Not applicable':Object.hasOwn(profile?.support??{},c.id)?profile.support[c.id]+'/5':'Not recorded']
+ ];
+ return {reference:reference.name,selected:selected?.name??null,
+  rows:fields.map(([label,value])=>[label,value(reference),selected?value(selected):'—']),
+  note:persistent?'Course bests across all roles and episodes. Fictional arcade values, not actual vehicle specifications.':'Course bests include this session; local save unavailable. Fictional arcade values, not actual vehicle specifications.'};
+}
+export function renderFleetComparison(body,view){
+ const doc=body.ownerDocument;
+ body.replaceChildren();
+ if(!view)return;
+ for(const [label,reference,selected] of view.rows){
+  const row=doc.createElement('tr'),name=doc.createElement('th'),a=doc.createElement('td'),b=doc.createElement('td');
+  name.setAttribute('scope','row');name.textContent=label;a.textContent=reference;b.textContent=selected;
+  row.append(name,a,b);body.append(row);
+ }
+}
 export function renderFleetList(host,crafts,chosen,onSelect){
  const doc=host.ownerDocument;
  host.replaceChildren();

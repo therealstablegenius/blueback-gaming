@@ -13,7 +13,13 @@
 <div class="fleet-toolbar"><span id="fleet-count" role="status"></span><label for="fleet-order">Order<select id="fleet-order"><option value="catalog">Catalog order</option><option value="pace">Highest pace first</option><option value="steering">Highest steering first</option><option value="untried">No course record first</option></select></label></div>
 <div id="fleet" class="fleet" aria-label="Vehicle selection"></div>
 <p id="fleet-empty" hidden>No craft match this search in the selected category. Clear the search or choose another category.</p>
-<div class="selected" id="selected-craft"><div><span id="selected-type" class="eyebrow"></span><h2 id="selected-name"></h2><div id="selected-info"></div><div id="selected-stats"></div><div id="selected-record"></div></div><div class="selected-actions"><button id="inspect-vehicle" type="button" aria-controls="vehicle-inspection" aria-expanded="false">Inspect 3D model</button><button id="start" class="primary">Start operation</button></div></div>
+<div class="selected" id="selected-craft"><div><span id="selected-type" class="eyebrow"></span><h2 id="selected-name"></h2><div id="selected-info"></div><div id="selected-stats"></div><div id="selected-record"></div></div><div class="selected-actions"><button id="inspect-vehicle" type="button" aria-controls="vehicle-inspection" aria-expanded="false">Inspect 3D model</button><button id="start" class="primary">Start operation</button><button id="fleet-pin" type="button" aria-controls="fleet-comparison" aria-pressed="false">Pin for comparison</button></div></div>
+<section id="fleet-comparison" aria-labelledby="fleet-comparison-title" hidden>
+<div class="comparison-header"><h3 id="fleet-comparison-title">Compare craft</h3><button id="fleet-unpin" type="button">Clear reference</button></div>
+<p id="fleet-comparison-status" role="status"></p>
+<table class="comparison-table"><thead><tr><th scope="col">Game attribute</th><th scope="col" id="comparison-reference">Reference</th><th scope="col" id="comparison-selected">Selection</th></tr></thead><tbody id="comparison-rows"></tbody></table>
+<p id="fleet-comparison-note"></p>
+</section>
 <section id="vehicle-inspection" aria-labelledby="vehicle-preview-title" hidden>
 <div class="vehicle-preview-header"><h3 id="vehicle-preview-title"></h3><button id="vehicle-preview-close" type="button">Close preview</button></div>
 <div class="vehicle-preview-body"><div id="vehicle-preview-canvas"></div><div class="vehicle-preview-controls"><button id="vehicle-preview-turn" type="button">Turn 45°</button><button id="vehicle-preview-quality" type="button">Reduced model</button><p id="vehicle-preview-stats"></p></div></div>

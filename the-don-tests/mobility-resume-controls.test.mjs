@@ -7,7 +7,7 @@ import * as core from '../public/the-don/mobility-core.js';
 import {MobilityInput,MobilityMotion} from '../public/the-don/mobility-input.js';
 import {suspendMobilityForGraphics} from '../public/the-don/mobility-graphics.js';
 import {createMobilityRecords} from '../public/the-don/mobility-records.js';
-import {orderedFleet,fleetSelection,renderFleetList} from '../public/the-don/mobility-hangar.js';
+import {orderedFleet,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison} from '../public/the-don/mobility-hangar.js';
 
 const virtualPad=(buttons=[],axes=[0,0])=>[{index:0,id:'virtual',connected:true,mapping:'standard',axes,buttons:Array.from({length:16},(_,i)=>({pressed:buttons.includes(i),value:+buttons.includes(i)}))}];
 
@@ -76,7 +76,7 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const renderer=class {canRender(){return graphicsReady}setup(){}render(){draws++}close(){}telemetry(){return {}}};
  // This test-only wrapper binds the real imported logic and runs the exact
  // mobility.js top-level code with a fake DOM instead of a browser.
- const bindings={...core,MobilityInput,MobilityMotion,suspendMobilityForGraphics,createMobilityRecords,orderedFleet,fleetSelection,renderFleetList,
+ const bindings={...core,MobilityInput,MobilityMotion,suspendMobilityForGraphics,createMobilityRecords,orderedFleet,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison,
   MobilityRenderer:renderer,createAssetPreview:()=>({show(){$('vehicle-inspection').hidden=false;$('vehicle-preview-title').focus()},close(){$('vehicle-inspection').hidden=true}}),
   document:doc,window:win,localStorage:storage,location:{origin:'https://example.test',search:'?vehicle='+craft+'&episode='+chapter+'&role='+role+(embedded?'&embedded=1':'')},
   navigator:{getGamepads:()=>pads},performance:{now:()=>now},requestAnimationFrame:raf,cancelAnimationFrame(){}};
