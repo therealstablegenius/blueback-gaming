@@ -1,0 +1,45 @@
+name: Mr DooBeFlunkin classroom visual pair
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/story-engine.js'
+      - 'axiom0-casino/floor/doobeflunkin.html'
+      - 'axiom0-casino/floor/misfits.css'
+      - 'deploy/check-doobe-classroom.mjs'
+      - '.github/workflows/graphics-doobe-classroom.yml'
+permissions:
+  contents: read
+concurrency:
+  group: doobe-classroom-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  pair:
+    if: github.head_ref == 'graphics/doobeflunkin-classroom-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin exact pre-change source
+        run: |
+          git fetch --no-tags --depth=1 origin 94741b5b56fed370194c507f6581d9c3d85120bb
+          mkdir -p /tmp/doobe-before
+          git show 94741b5b56fed370194c507f6581d9c3d85120bb:axiom0-casino/floor/story-engine.js > /tmp/doobe-before/story-engine.js
+          git show 94741b5b56fed370194c507f6581d9c3d85120bb:axiom0-casino/floor/misfits.css > /tmp/doobe-before/misfits.css
+          echo "BASELINE_ASSET_DIR=/tmp/doobe-before" >> "$GITHUB_ENV"
+          echo "EVIDENCE_DIR=$GITHUB_WORKSPACE/engine/axiom/visual-output/doobe-classroom" >> "$GITHUB_ENV"
+          lscpu
+      - run: npm test && npm --prefix axiom0-casino test && node axiom0-casino/src/demo.js
+      - run: npm run build:casino && npm run test:release && npm run test:saas
+      - run: node deploy/check-doobe-classroom.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: doobe-classroom
+          path: engine/axiom/visual-output/doobe-classroom
+          if-no-files-found: ignore
