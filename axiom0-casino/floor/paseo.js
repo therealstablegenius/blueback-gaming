@@ -12,7 +12,7 @@
  */
 import { campaign, sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
-import {roadsideInstances,paseoFacadeTextures,paseoFacadeTier,paseoFacadeGeometry,paseoCrownGeometry} from './paseo-render.js';
+import {roadsideInstances,paseoFacadeTextures,paseoFacadeTier,paseoFacadeGeometry,paseoCrownGeometry,paseoLampSupportGeometry,paseoLampYaw} from './paseo-render.js';
 import { LEGS, toWorld, toLatLon, swoonStep, howardSpeed, dateReply, MOVES, HOWARD_MOVES, FIGHT_TAUNTS, fightSpec, resolveHit, datePay, STOP_SPEED, STOP_RADIUS, STOP_HOLD, RIDES, rideById, trafficKind } from './paseo-core.js';
 import { buildHuman, buildHoward, buildRunner, animateHuman } from './truth-ave-humans.js';
 import { createCopilot } from './ez-copilot.js';
@@ -137,8 +137,8 @@ const lampS = []; for (let s = 15; s < TOTAL; s += 32) lampS.push(s);
 const lampHeads = new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xffd9a0, emissiveIntensity: 0 });
 {
   const lamps=[];for(const s of lampS)for(const side of [1,-1])lamps.push({s,side,p:pose(s,side*(HALF+.8)),n:norAt(s)});
-  roadsideInstances(world,new THREE.CylinderGeometry(.12,.16,8,6),M(0x3a3f47,{metalness:.6}),lamps,({p},d)=>d.position.set(p.x,4,p.z));
-  roadsideInstances(world,new THREE.BoxGeometry(.6,.2,1),lampHeads,lamps,({p,n,side},d)=>d.position.set(p.x-n.x*side*1.4,7.9,p.z-n.z*side*1.4));
+  roadsideInstances(world,paseoLampSupportGeometry(coarse),M(0x3a3f47,{metalness:.6}),lamps,({p,n,side},d)=>{d.position.set(p.x,4,p.z);d.rotation.y=paseoLampYaw(n,side);});
+  roadsideInstances(world,new THREE.BoxGeometry(.6,.2,1),lampHeads,lamps,({p,n,side},d)=>{d.position.set(p.x-n.x*side*1.4,7.9,p.z-n.z*side*1.4);d.rotation.y=paseoLampYaw(n,side);});
 }
 const lampPool = Array.from({ length: 4 }, () => { const l = new THREE.PointLight(0xffc98a, 0, 26, 1.5); scene.add(l); return l; });
 function nightLights() { bldMat.emissive.setHex(night ? 0xffffff : 0x000000); bldMat.emissiveIntensity = night ? 0.75 : 0; lampHeads.emissiveIntensity = night ? 3 : 0; for (const v of vehicles) for (const m of v.lights || []) m.material.emissiveIntensity = night ? 2.5 : 0.2; }

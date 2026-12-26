@@ -106,3 +106,31 @@ export function paseoCrownGeometry(low=false){
   for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i),z=p.getZ(i);const f=1+.11*Math.sin(x*2.8+y*1.2)*Math.cos(z*2.7-y*2.1);p.setXYZ(i,x*f,y*f,z*f);}
   p.needsUpdate=true;g.computeBoundingSphere();return g;
 }
+
+// Original metric cantilever support. +Z points towards the carriageway.
+// Pole stays centred at y=4 m; the arm joins its shaft to the existing head
+// at y=7.9 m and 1.4 m inboard. Two closed cylinders share one indexed mesh,
+// one material and the existing per-route-band instance draw.
+export function paseoLampSupportGeometry(low = false) {
+  const pole = new THREE.CylinderGeometry(.12, .16, 8, 6);
+  const arm = new THREE.CylinderGeometry(.065, .065, 1.4, low ? 6 : 8);
+  arm.rotateX(Math.PI / 2).translate(0, 3.9, .7);
+  const g = new THREE.BufferGeometry();
+  for (const name of ['position', 'normal', 'uv']) {
+    const a = pole.attributes[name], b = arm.attributes[name];
+    const values = new Float32Array(a.array.length + b.array.length);
+    values.set(a.array); values.set(b.array, a.array.length);
+    g.setAttribute(name, new THREE.BufferAttribute(values, a.itemSize));
+  }
+  const offset = pole.attributes.position.count;
+  g.setIndex([...pole.index.array, ...Array.from(arm.index.array, i => i + offset)]);
+  g.computeBoundingBox(); g.computeBoundingSphere();
+  pole.dispose(); arm.dispose();
+  return g;
+}
+
+// Keep all authored lamp locations, lamp pool intensity and height intact.
+// Align both visual pieces with the inboard horizontal unit normal.
+export function paseoLampYaw(n, side) {
+  return Math.atan2(-n.x * side, -n.z * side);
+}

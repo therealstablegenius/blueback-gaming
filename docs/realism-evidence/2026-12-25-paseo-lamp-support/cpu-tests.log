@@ -1,0 +1,13 @@
+✔ original pole extent and lamp contact; bounded mobile/desktop triangle tiers (55.549706ms)
+✔ support and head endpoint coincide at every heading and both road sides (29.164494ms)
+✔ all normals and indices valid; each original cylinder is welded closed (13.199338ms)
+✔ existing route-band batching: one draw per band and finite conservative bounds, no per-instance allocation (6.851156ms)
+✔ Paseo driving and basketball rules remain executable (7.941569ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 302.237145

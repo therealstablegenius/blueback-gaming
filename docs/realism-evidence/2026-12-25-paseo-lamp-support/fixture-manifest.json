@@ -1,0 +1,198 @@
+{
+  "parent": "b98f0cc19820fbb234e0dce9d63f87b7ade07d4a",
+  "three": "0.170.0",
+  "floor": [
+    {
+      "path": "axiom0-casino/floor/paseo.js",
+      "serve": "paseo.js",
+      "sha": "5be42ee478c9451c69fec61016b7ed5b6dd10d62"
+    },
+    {
+      "path": "axiom0-casino/floor/paseo.html",
+      "serve": "paseo.html",
+      "sha": "1a31c997915ca038ae1fcc1add82073e8281c782"
+    },
+    {
+      "path": "axiom0-casino/floor/paseo.css",
+      "serve": "paseo.css",
+      "sha": "a33c67dcc47fd0742bee99d5614089044fb2eb52"
+    },
+    {
+      "path": "axiom0-casino/floor/phone-hud.js",
+      "serve": "phone-hud.js",
+      "sha": "8636a744752171aa8ac6f18502a3f65338b55e76"
+    },
+    {
+      "path": "axiom0-casino/floor/phone-hud.css",
+      "serve": "phone-hud.css",
+      "sha": "65b473ca65fd8e6ad5fb23632e308ddaceaf52bf"
+    },
+    {
+      "path": "axiom0-casino/floor/ez-copilot.css",
+      "serve": "ez-copilot.css",
+      "sha": "e82f0d3915690215ae7d2bc2b431a2823ab5830d"
+    },
+    {
+      "path": "axiom0-casino/floor/bb-campaign.js",
+      "serve": "bb-campaign.js",
+      "sha": "df3cd9c2c0bd28ea2fdcaef8da3eae90da90c8d8"
+    },
+    {
+      "path": "axiom0-casino/floor/paseo-render.js",
+      "serve": "paseo-render.js",
+      "sha": "e15656b9fa85e3a572e17b47f5007d3f2204bfa0"
+    },
+    {
+      "path": "axiom0-casino/floor/paseo-core.js",
+      "serve": "paseo-core.js",
+      "sha": "7f3830a33192202a0697d07209ed9e179a3f5c5b"
+    },
+    {
+      "path": "axiom0-casino/floor/truth-ave-humans.js",
+      "serve": "truth-ave-humans.js",
+      "sha": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f"
+    },
+    {
+      "path": "axiom0-casino/floor/ez-copilot.js",
+      "serve": "ez-copilot.js",
+      "sha": "648f5aedd9310a72377c3018447d402e200dbd0b"
+    },
+    {
+      "path": "axiom0-casino/floor/bb-music.js",
+      "serve": "bb-music.js",
+      "sha": "eabed07faaa97b74e82fa0f6f4c7649507ef285b"
+    },
+    {
+      "path": "axiom0-casino/floor/kc-sky.js",
+      "serve": "kc-sky.js",
+      "sha": "b58c1d5b8a8b9a18088fa9c3fd2e596c5f9465b5"
+    },
+    {
+      "path": "axiom0-casino/floor/prospect-core.js",
+      "serve": "prospect-core.js",
+      "sha": "fc492f08ada3d05a95d0a046517b880a6e550b7e"
+    },
+    {
+      "path": "axiom0-casino/floor/paseo-mansion.js",
+      "serve": "paseo-mansion.js",
+      "sha": "d1aea09913264ecad11b3c75b9c75063f79a33f3"
+    },
+    {
+      "path": "axiom0-casino/floor/kc-vehicles.js",
+      "serve": "kc-vehicles.js",
+      "sha": "4c9351472c3b0ed091a75047d5554781a5783d6c"
+    },
+    {
+      "path": "axiom0-casino/floor/motor-pool.js",
+      "serve": "motor-pool.js",
+      "sha": "1ccf52151d3c2ad0f9b59886e985e42b3989e116"
+    },
+    {
+      "path": "axiom0-casino/floor/voices.js",
+      "serve": "voices.js",
+      "sha": "cb276fdeeff044a1ae2e9e76f966600c9e9bd5cc"
+    },
+    {
+      "path": "axiom0-casino/floor/run-record.js",
+      "serve": "run-record.js",
+      "sha": "ee8b552e8ea569af2b5f476ff61f3d7100df5aba"
+    },
+    {
+      "path": "axiom0-casino/floor/aero-models.js",
+      "serve": "aero-models.js",
+      "sha": "5ee7a159a609db96b44b1b1a7d7f73b30cd82b99"
+    },
+    {
+      "path": "axiom0-casino/floor/kc3d/humans.js",
+      "serve": "kc3d/humans.js",
+      "sha": "666ca51e47e1da28195227c3203f1f3fcfa7fe01"
+    },
+    {
+      "path": "axiom0-casino/floor/kc-ground.js",
+      "serve": "kc-ground.js",
+      "sha": "6df6cc6c4df0d5eb0dab880fb0c66b084bc9a444"
+    },
+    {
+      "path": "axiom0-casino/floor/aero-vehicles.js",
+      "serve": "aero-vehicles.js",
+      "sha": "1372891d8018d7463b0bc31236c6a309c6e24fde"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-fleet.js",
+      "serve": "i70-fleet.js",
+      "sha": "085372ec0f841055499e7d022f4af438afc6b60a"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-bike.js",
+      "serve": "i70-bike.js",
+      "sha": "b6a32046591ab5168ff3f509421875ac6ea974fa"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-vehicle.js",
+      "serve": "i70-vehicle.js",
+      "sha": "10b978d0328bde035ce31d9b6c713b7b755920d0"
+    },
+    {
+      "path": "axiom0-casino/floor/truth-ave-seal.js",
+      "serve": "truth-ave-seal.js",
+      "sha": "6ec299427caa89bb7ddeb32b38063d5273d470e7"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-snow.js",
+      "serve": "i70-snow.js",
+      "sha": "597b59c15c34686b47a83eb48c0a46a90963fa68"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-car.js",
+      "serve": "i70-car.js",
+      "sha": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1"
+    },
+    {
+      "path": "axiom0-casino/floor/i70-light.js",
+      "serve": "i70-light.js",
+      "sha": "106176cbae4e43fd6f0f5ef58e958403e82189d6"
+    }
+  ],
+  "shared": [
+    {
+      "path": "public/media/dealer-howard.jpg",
+      "serve": "media/dealer-howard.jpg",
+      "sha": "907ecc116211f9ea25ead2b5252c4317be5fd499"
+    },
+    {
+      "path": "truth-ave-episodes/episode-001-the-last-intake.js",
+      "serve": "truth-ave-episodes/episode-001-the-last-intake.js",
+      "sha": "e3de9375c59046e257f256814ebb2ae8d0c12378"
+    },
+    {
+      "path": "truth-ave-episodes/episode-002-the-closed-loop.js",
+      "serve": "truth-ave-episodes/episode-002-the-closed-loop.js",
+      "sha": "71e28f3889480594e9fe49146de93383f91c0ed5"
+    },
+    {
+      "path": "truth-ave-episodes/episode-003-the-dead-wire.js",
+      "serve": "truth-ave-episodes/episode-003-the-dead-wire.js",
+      "sha": "af9fbe61201e5e751f33a7496cc30c4d02fd279e"
+    },
+    {
+      "path": "truth-ave-episodes/episode-004-the-unlit-mile.js",
+      "serve": "truth-ave-episodes/episode-004-the-unlit-mile.js",
+      "sha": "e2fb97accfdba41e0e3d3ce557db7f60e992bf04"
+    },
+    {
+      "path": "truth-ave-episodes/episode-005-the-uncollected.js",
+      "serve": "truth-ave-episodes/episode-005-the-uncollected.js",
+      "sha": "4d18aa3e127675825ae202235c60ee2dc710f183"
+    },
+    {
+      "path": "truth-ave-episodes/episode-006-the-uncovered.js",
+      "serve": "truth-ave-episodes/episode-006-the-uncovered.js",
+      "sha": "e7a1f378a9debd86c050c1f25e3cad1ffa195ace"
+    },
+    {
+      "path": "truth-ave-episodes/episode-007-the-undelivered.js",
+      "serve": "truth-ave-episodes/episode-007-the-undelivered.js",
+      "sha": "e33a2d91d27a0998fbc5982351248d42d7663ec9"
+    }
+  ]
+}
