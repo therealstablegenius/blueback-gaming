@@ -1,0 +1,68 @@
+name: Operating Room mobile layout and interaction gate
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/operating-room.*'
+      - 'deploy/check-operating-room-menu.cjs'
+      - '.github/workflows/graphics-operating-room-menu.yml'
+permissions:
+  contents: read
+concurrency:
+  group: operating-room-menu-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/operating-room-menu-20261226'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Build exact pinned baseline with only the three changed files restored
+        run: |
+          set -euo pipefail
+          BASE=baa2ad196314f2998574ccf41a4c48af670fd045
+          git fetch --depth=1 --no-tags origin "$BASE"
+          mkdir -p /tmp/or-source /tmp/or-baseline
+          files=(operating-room.html operating-room.js operating-room.css)
+          for f in "${files[@]}"; do cp "axiom0-casino/floor/$f" "/tmp/or-source/$f"; git show "$BASE:axiom0-casino/floor/$f" > "axiom0-casino/floor/$f"; done
+          restore() { for f in "${files[@]}"; do cp "/tmp/or-source/$f" "axiom0-casino/floor/$f"; done; }
+          trap restore EXIT
+          npm run build:casino
+          for f in "${files[@]}" operating-room-core.js operating-room-worker.js operating-room-mpm.js three.module.js anatomy-kit.js narrator.js sexchun8.js sexchun8.css bb-music.js sexchun8-lines.js; do cp "dist-casino/casino-floor/$f" "/tmp/or-baseline/$f"; done
+          restore
+      - name: Exact head build and existing tests
+        run: |
+          npm run build:casino
+          npm test
+          npm run test:release
+          npm run test:portals
+          npm run test:engine
+          npm run test:saas
+          npm run test:genine
+      - name: Pair original UI at identical scene settings
+        env:
+          NODE_PATH: ${{ github.workspace }}/engine/axiom/node_modules
+          ASSET_ROOT: /tmp/or-baseline
+          CANDIDATE_ASSET_DIR: dist-casino/casino-floor
+          EVIDENCE: engine/axiom/visual-output/operating-room
+        run: |
+          lscpu
+          MODE=before node deploy/check-operating-room-menu.cjs
+          MODE=after node deploy/check-operating-room-menu.cjs
+      - name: Existing visual gate
+        if: always()
+        run: npm --prefix engine/axiom run visual:live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: operating-room-menu
+          path: engine/axiom/visual-output
+          if-no-files-found: ignore
