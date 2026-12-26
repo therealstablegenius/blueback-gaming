@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 SERVER=runpy.run_path(str(ROOT/'deploy/check-audio.py'))['SERVER']
 city,slug=('cpt','cpt') if any(arg.startswith('--cpt-v') for arg in sys.argv) else ('ldn','london')
-batch=next((version for version in ('v52','v51','v48','v47','v46','v45','v44') if '--'+version in sys.argv or '--cpt-'+version in sys.argv),'v43')
+batch=next((version for version in ('v53','v52','v51','v48','v47','v46','v45','v44') if '--'+version in sys.argv or '--cpt-'+version in sys.argv),'v43')
 source=json.loads((ROOT/f'docs/street-atlas/sources/{slug}-{batch}-road-review-2026-12-25.json').read_text())
 baseline='--baseline' in sys.argv
 probe='--probe' in sys.argv
@@ -45,7 +45,7 @@ def check(browser,origin,mobile):
   name,_,lon,lat=points[len(points)//2]
   page.evaluate("([lon,lat])=>{const t=TruthAve,p=t.atlas.latLonToMeters(lat,lon);t.core.setPosition(p.x,p.z)}",[lon,lat])
   page.wait_for_function("""([name,lat,lon])=>document.querySelector('#hud-street').textContent===name&&document.querySelector('#hud-gps').textContent===Math.abs(lat).toFixed(6)+(lat>=0?'°N, ':'°S, ')+Math.abs(lon).toFixed(6)+(lon>=0?'°E':'°W')""",arg=[name,lat,lon])
-  if batch in ('v46', 'v47', 'v48', 'v51', 'v52'):
+  if batch in ('v46', 'v47', 'v48', 'v51', 'v52', 'v53'):
    # Each pair shares a source vertex. Sample the named legs on either side.
    if city == 'ldn':
     junction = [-.1261098, 51.4993648]
@@ -76,7 +76,7 @@ def check(browser,origin,mobile):
    page.screenshot(path=str(Path(evidence_dir)/f'{slug}-{batch}-{"touch" if mobile else "desktop"}.jpg'),type='jpeg',quality=80)
   # Exercise the actual online filter using an in-memory payload. These test
   # ways are synthetic, never exported as GIS evidence. All network stays local.
-  w=ways[0]
+  w=next(w for w in ways if w["street"]=="George Yard") if batch=="v53" else ways[0]
   added=page.evaluate("""w=>{
     const {atlas}=TruthAve,begin=atlas.roadSegments.length,original=window.fetch;
     const [lon,lat]=w.geometry[0],name=w.street;

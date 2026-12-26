@@ -29,7 +29,7 @@ try{
   const dialog=page.locator('#civic-map');
   // The modal intentionally pauses the 3D frame loop. Deep-link first, check
   // the visible directory, then close it so the initial terrain can render.
-  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),205);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
+  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),210);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
   await page.waitForFunction(()=>window.KC3D&&[...KC3D.city.live.values()].some(e=>e.tile.ground),null,{timeout:120000});
   await page.locator('#civic-btn').click();await dialog.waitFor({state:'visible'});
 
@@ -40,8 +40,12 @@ try{
   await dialog.getByRole('searchbox').fill('');
   if(['1','latest'].includes(process.env.CIVIC_FOCUSED)){
     const latestOnly=process.env.CIVIC_FOCUSED==='latest';
-    assert.equal(await dialog.locator('.civic-links li').count(),205);
+    assert.equal(await dialog.locator('.civic-links li').count(),210);
     for(const [name,url] of [["Census TIGERweb map viewer", "https://tigerweb.geo.census.gov/tigerweb/"], ["EPA How’s My Waterway", "https://www.epa.gov/waterdata/hows-my-waterway"], ["BTS National Transportation Atlas Database", "https://www.bts.gov/geospatial/national-transportation-atlas-database"]]){
+      await dialog.getByRole('searchbox').fill(name);
+      assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
+    }
+    for(const [name,url] of [["MARC MetroGreen plan", "https://marc.org/environment/natural-spaces/metrogreen"], ["Missouri Office of Geospatial Information", "https://oa.mo.gov/about-ogi"], ["Missouri local public health agencies", "https://health.mo.gov/local/find-your-local-public-health-agency"], ["MoDOT cycling and walking maps", "https://www.modot.org/road-route-information-cyclists-pedestrians"], ["BTS National Transit Map", "https://www.bts.gov/national-transit-map"]]){
       await dialog.getByRole('searchbox').fill(name);
       assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
     }
@@ -86,12 +90,12 @@ try{
     await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
     assert.ok(await next.isDisabled());assert.deepEqual(errors,[]);
     await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-bales-lake.png'});
-    console.log((mobile?'Mobile':'Desktop')+' focused civic v34: 205 links, forty-five searches, 44 tour labels, '+(latestOnly?'two actual map jumps':'six actual map jumps')+' and terrain fixtures PASS');
+    console.log((mobile?'Mobile':'Desktop')+' focused civic v35: 210 links, fifty searches, 44 tour labels, '+(latestOnly?'two actual map jumps':'six actual map jumps')+' and terrain fixtures PASS');
     await ctx.close();continue;
   }
   await dialog.locator('img').first().evaluate(i=>i.decode());
   assert.match(await dialog.innerText(),/Simulated map position: 39\.07700, -94\.55220/);
-  assert.equal(await dialog.locator('.civic-links li').count(),205);
+  assert.equal(await dialog.locator('.civic-links li').count(),210);
   for (const [name,url] of [["Cleveland Park", "https://kcparks.org/places/cleveland-park/"], ["Blue Banks Park", "https://kcparks.org/places/blue-banks-park/"], ["Satchel Paige Memorial Stadium", "https://kcparks.org/places/paige-satchel-stadium/"], ["MARC Destination Safe", "https://marc.org/transportation/transportation-programs/destination-safe"], ["USA.gov state emergency management agencies", "https://www.usa.gov/state-emergency-management"], ["USA.gov state health departments", "https://www.usa.gov/state-health/"], ["USA.gov state social service agencies", "https://www.usa.gov/state-social-services"],["Blues Park", "https://kcparks.org/places/blues-park/"], ["Blues Park playground", "https://kcparks.org/places/blues-park-playground/"], ["MARC regional housing partnership", "https://marc.org/economy-housing/housing"], ["Seven Oaks Park tennis courts", "https://kcparks.org/places/seven-oaks-park-tennis-courts/"], ["MARC interactive data tools", "https://marc.org/data-maps/data-tools-and-interactive-maps"], ["MARC Population Explorer", "https://data.marc.org/populationexplorer/"], ["KC Water wastewater", "https://www.kcwater.us/about-us/wastewater/"], ["KC Water stormwater", "https://www.kcwater.us/about-us/stormwater/"], ["RecycleSpot · MARC", "https://recyclespot.org/"], ["MARC household hazardous waste", "https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste"], ["KC Water quality reports", "https://www.kcwater.us/about-us/reports/"], ["MARC Emergency Preparedness", "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"], ["MARC Regional Hazard Mitigation Plan", "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan"], ["MARC 2026 Regional Trails and Bikeways Map", "https://marc.org/regional-trails-bikeways-map"], ["Improve I-70 Kansas City", "https://www.modot.org/projects/improvei70kc"], ["MARC Smart Moves KC transit planning", "https://marc.org/transportation/transportation-plans-and-studies/smart-moves"], ["MARC food access", "https://marc.org/aging-health/food-access"], ["Missouri community mental health centers", "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers"]]) {
     await dialog.getByRole('searchbox').fill(name);
     const link=dialog.getByRole('link',{name,exact:true});

@@ -37,7 +37,7 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,205);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,210);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -234,7 +234,13 @@ test('v15 three publisher-rendered public references are unique, static and reta
   assert.equal(q.name,r.name);assert.equal(q.group,r.group);assert.equal(q.description,r.description);
   assert.ok(r.coverage&&r.terms&&r.observation);assert.equal(r.datasetId,null);
  }
- for(const r of d.held)assert.ok(!RESOURCES.some(q=>q.url===r.url));
+ // v35 independently verified the previously held LPHA directory with a 200 response and dated policy evidence.
+ const rechecked=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v35.json')).references.find(r=>r.url==='https://health.mo.gov/local/find-your-local-public-health-agency');
+ assert.equal(rechecked.response,200);assert.equal(rechecked.termsResponse,200);
+ for(const r of d.held){
+  if(r.url===rechecked.url){assert.equal(RESOURCES.filter(q=>q.url===r.url).length,1);}
+  else assert.ok(!RESOURCES.some(q=>q.url===r.url));
+ }
 });
 
 test('v16 directory additions and Van Brunt Park map stop match retained public evidence',async()=>{
@@ -527,9 +533,19 @@ test('civic v33 source-reviewed public links are integrated with no imported rec
 
 test('civic v34 retains three reviewed static nationwide links with no data imports',()=>{
  const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v34.json'));
- assert.equal(d.references.length,3);assert.equal(d.candidateTotals.staticLinks,RESOURCES.length);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ assert.equal(d.references.length,3);assert.equal(d.candidateTotals.staticLinks,205);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
  for(const r of d.references){
   assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);
+  assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');
+  assert.ok(RESOURCES.some(q=>q.name===r.name&&q.url===r.url&&q.description===r.description));
+ }
+});
+
+test('civic v35 retains five verified official static links and does not import records',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v35.json'));
+ assert.equal(d.references.length,5);assert.equal(d.candidateTotals.staticLinks,RESOURCES.length);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ for(const r of d.references){
+  assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);
   assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');
   assert.ok(RESOURCES.some(q=>q.name===r.name&&q.url===r.url&&q.description===r.description));
  }

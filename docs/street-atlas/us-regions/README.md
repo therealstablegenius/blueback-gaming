@@ -1,3 +1,11 @@
+# Missouri county road reference v1
+
+All 115 Missouri county-equivalent 2026 TIGER/Line All Roads archives were acquired with CRC and SHA-256 provenance. 432,499 geometry-ready source LINEARIDs after explicit class exclusions, 415,558 additional vs the prior Missouri state highway and I-70 corridor packs, 435,577 county associations and 586,879 line parts. 3,078 IDs overlap multiple counties. [Coverage v7](coverage-v7.json) · [manifest](mo-county-roads-v1-manifest.json) · [validation](mo-county-roads-v1-validation.json). Data is county-chunked, WGS84, reference-only, with no game activation or confirmed legal public access. Endpoint diagnostic is not a navigable graph. Source files, replay scripts and checksums are in the saved package; county data excludes private-service and unsupported classes.
+
+# National primary and secondary highways v3
+
+All 50 states and DC now have geometry-ready reference chunks from the [2026 TIGER/Line PRISECROADS bulk directory](https://www2.census.gov/geo/tiger/TIGER2026/PRISECROADS/). See [coverage v6](coverage-v6.json), [manifest](us-state-highways-v3-manifest.json), [validation](us-state-highways-v3-validation.json). This is reference geometry only; no in-game activation or navigable routes. All 262,814 source IDs are separate from playable identities. The archive checksum and Library file ID are in the ledger. Reproduce using the v3 builder and validator in tools/street-atlas.
+
 # United States 3D GIS coverage ledger
 
 The [current coverage ledger](coverage-v5.json), building on [v4](coverage-v4.json), [v2](coverage-v2.json) and [v1](coverage-v1.json), indexes all 50 states and Washington, DC using the Census Bureau's 2026 TIGER/Line state file. It links existing atlas regions in Alaska, Kansas and Missouri. Coverage for those states is limited to the listed local regions. The Kansas City metro spans two states, so use the parent atlas for its deduplicated counts.
