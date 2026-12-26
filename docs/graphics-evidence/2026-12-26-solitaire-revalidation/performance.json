@@ -1,0 +1,206 @@
+[
+  {
+    "side": "before",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "rep": 1,
+    "loadEventMs": 384.5,
+    "domContentLoadedMs": 378.40000000596046,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.699999999999818,
+    "rafP95Ms": 16.800000000000182,
+    "rafMaxMs": 1849.8999999999999,
+    "stockId": 48,
+    "nextRafMs": 29.099999994039536,
+    "moves": 1
+  },
+  {
+    "side": "after",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "rep": 1,
+    "loadEventMs": 222.80000000447035,
+    "domContentLoadedMs": 186.20000000298023,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.699999999999818,
+    "rafP95Ms": 16.800000000000182,
+    "rafMaxMs": 1999.9,
+    "stockId": 35,
+    "nextRafMs": 9.599999994039536,
+    "moves": 1
+  },
+  {
+    "side": "after",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "rep": 2,
+    "loadEventMs": 70.5,
+    "domContentLoadedMs": 66.70000000298023,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.699999999999818,
+    "rafP95Ms": 16.800000000000068,
+    "rafMaxMs": 1299.9,
+    "stockId": 43,
+    "nextRafMs": 15.5,
+    "moves": 1
+  },
+  {
+    "side": "before",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "rep": 2,
+    "loadEventMs": 92.5,
+    "domContentLoadedMs": 85.70000000298023,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.699999999999818,
+    "rafP95Ms": 16.800000000000182,
+    "rafMaxMs": 1566.7,
+    "stockId": 17,
+    "nextRafMs": 10.100000001490116,
+    "moves": 1
+  },
+  {
+    "side": "before",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "rep": 3,
+    "loadEventMs": 80.29999999701977,
+    "domContentLoadedMs": 72.39999999850988,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.699999999999818,
+    "rafP95Ms": 50,
+    "rafMaxMs": 1849.8999999999999,
+    "stockId": 15,
+    "nextRafMs": 9.5,
+    "moves": 1
+  },
+  {
+    "side": "after",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "rep": 3,
+    "loadEventMs": 135.70000000298023,
+    "domContentLoadedMs": 129.79999999701977,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.699999999999818,
+    "rafP95Ms": 16.799999999999727,
+    "rafMaxMs": 1550,
+    "stockId": 38,
+    "nextRafMs": 11,
+    "moves": 1
+  },
+  {
+    "side": "before",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rep": 1,
+    "loadEventMs": 148.39999999850988,
+    "domContentLoadedMs": 136.30000000447035,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.699999999999818,
+    "rafP95Ms": 16.700000000000045,
+    "rafMaxMs": 150.0999999999999,
+    "stockId": 14,
+    "nextRafMs": 13.699999995529652,
+    "moves": 1
+  },
+  {
+    "side": "after",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rep": 1,
+    "loadEventMs": 174.70000000298023,
+    "domContentLoadedMs": 162.20000000298023,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.700000000000045,
+    "rafP95Ms": 33.299999999999955,
+    "rafMaxMs": 166.70000000000005,
+    "stockId": 49,
+    "nextRafMs": 25.700000002980232,
+    "moves": 1
+  },
+  {
+    "side": "after",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rep": 2,
+    "loadEventMs": 102.10000000149012,
+    "domContentLoadedMs": 94.80000000447035,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.699999999999932,
+    "rafP95Ms": 16.800000000000182,
+    "rafMaxMs": 216.70000000000005,
+    "stockId": 38,
+    "nextRafMs": 15,
+    "moves": 1
+  },
+  {
+    "side": "before",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rep": 2,
+    "loadEventMs": 144.69999999552965,
+    "domContentLoadedMs": 134.39999999850988,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.699999999999818,
+    "rafP95Ms": 16.799999999999955,
+    "rafMaxMs": 233.29999999999995,
+    "stockId": 5,
+    "nextRafMs": 24.100000001490116,
+    "moves": 1
+  },
+  {
+    "side": "before",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rep": 3,
+    "loadEventMs": 282.5,
+    "domContentLoadedMs": 271.8999999985099,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.700000000000045,
+    "rafP95Ms": 16.799999999999955,
+    "rafMaxMs": 83.29999999999995,
+    "stockId": 32,
+    "nextRafMs": 14.299999997019768,
+    "moves": 1
+  },
+  {
+    "side": "after",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "rep": 3,
+    "loadEventMs": 171.70000000298023,
+    "domContentLoadedMs": 163.30000000447035,
+    "heapBytes": 10000000,
+    "rafMedianMs": 16.700000000000045,
+    "rafP95Ms": 16.700000000000045,
+    "rafMaxMs": 100,
+    "stockId": 50,
+    "nextRafMs": 125.39999999850988,
+    "moves": 1
+  }
+]
