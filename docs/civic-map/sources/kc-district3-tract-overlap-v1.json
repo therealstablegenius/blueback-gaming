@@ -1,0 +1,493 @@
+{
+  "sourceCSV": "kc-district3-tract-overlap.csv (exact bytes in saved reference package)",
+  "overlapRecords": [
+    {
+      "GEOID": "29095000300",
+      "tract": "Census Tract 3",
+      "approx_overlap_m2": "47.93",
+      "approx_fraction_of_district": "6e-07",
+      "approx_fraction_of_generalized_tract": "2.805e-05",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095000800",
+      "tract": "Census Tract 8",
+      "approx_overlap_m2": "674.42",
+      "approx_fraction_of_district": "8.39e-06",
+      "approx_fraction_of_generalized_tract": "0.00054973",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095000900",
+      "tract": "Census Tract 9",
+      "approx_overlap_m2": "1403521.32",
+      "approx_fraction_of_district": "0.01745982",
+      "approx_fraction_of_generalized_tract": "0.99907793",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095001000",
+      "tract": "Census Tract 10",
+      "approx_overlap_m2": "1546403.32",
+      "approx_fraction_of_district": "0.01923727",
+      "approx_fraction_of_generalized_tract": "0.9994957",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095001800",
+      "tract": "Census Tract 18",
+      "approx_overlap_m2": "990971.16",
+      "approx_fraction_of_district": "0.01232769",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095001900",
+      "tract": "Census Tract 19",
+      "approx_overlap_m2": "993798.76",
+      "approx_fraction_of_district": "0.01236287",
+      "approx_fraction_of_generalized_tract": "0.57385061",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095002100",
+      "tract": "Census Tract 21",
+      "approx_overlap_m2": "2003335.68",
+      "approx_fraction_of_district": "0.02492152",
+      "approx_fraction_of_generalized_tract": "0.5383363",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095002200",
+      "tract": "Census Tract 22",
+      "approx_overlap_m2": "1748476.09",
+      "approx_fraction_of_district": "0.02175106",
+      "approx_fraction_of_generalized_tract": "0.99990648",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095002300",
+      "tract": "Census Tract 23",
+      "approx_overlap_m2": "1462014.28",
+      "approx_fraction_of_district": "0.01818747",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095003400",
+      "tract": "Census Tract 34",
+      "approx_overlap_m2": "1280456.45",
+      "approx_fraction_of_district": "0.01592889",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095003700",
+      "tract": "Census Tract 37",
+      "approx_overlap_m2": "662668.4",
+      "approx_fraction_of_district": "0.0082436",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095003800",
+      "tract": "Census Tract 38",
+      "approx_overlap_m2": "639652.55",
+      "approx_fraction_of_district": "0.00795729",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095004300",
+      "tract": "Census Tract 43",
+      "approx_overlap_m2": "379292.71",
+      "approx_fraction_of_district": "0.00471841",
+      "approx_fraction_of_generalized_tract": "0.31346499",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095005100",
+      "tract": "Census Tract 51",
+      "approx_overlap_m2": "0.0",
+      "approx_fraction_of_district": "0.0",
+      "approx_fraction_of_generalized_tract": "0.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095005200",
+      "tract": "Census Tract 52",
+      "approx_overlap_m2": "644974.84",
+      "approx_fraction_of_district": "0.00802349",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095005300",
+      "tract": "Census Tract 53",
+      "approx_overlap_m2": "639289.37",
+      "approx_fraction_of_district": "0.00795277",
+      "approx_fraction_of_generalized_tract": "0.99989185",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095005400",
+      "tract": "Census Tract 54",
+      "approx_overlap_m2": "644870.43",
+      "approx_fraction_of_district": "0.0080222",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095005500",
+      "tract": "Census Tract 55",
+      "approx_overlap_m2": "640616.68",
+      "approx_fraction_of_district": "0.00796928",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095005601",
+      "tract": "Census Tract 56.01",
+      "approx_overlap_m2": "640486.98",
+      "approx_fraction_of_district": "0.00796767",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095005602",
+      "tract": "Census Tract 56.02",
+      "approx_overlap_m2": "637616.76",
+      "approx_fraction_of_district": "0.00793196",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095005700",
+      "tract": "Census Tract 57",
+      "approx_overlap_m2": "1277633.79",
+      "approx_fraction_of_district": "0.01589378",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095005801",
+      "tract": "Census Tract 58.01",
+      "approx_overlap_m2": "2455639.65",
+      "approx_fraction_of_district": "0.03054819",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095006000",
+      "tract": "Census Tract 60",
+      "approx_overlap_m2": "1107686.86",
+      "approx_fraction_of_district": "0.01377964",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095006100",
+      "tract": "Census Tract 61",
+      "approx_overlap_m2": "1341217.96",
+      "approx_fraction_of_district": "0.01668477",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095006300",
+      "tract": "Census Tract 63",
+      "approx_overlap_m2": "1128159.13",
+      "approx_fraction_of_district": "0.01403431",
+      "approx_fraction_of_generalized_tract": "0.77697157",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095006500",
+      "tract": "Census Tract 65",
+      "approx_overlap_m2": "0.52",
+      "approx_fraction_of_district": "1e-08",
+      "approx_fraction_of_generalized_tract": "1.07e-06",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095006600",
+      "tract": "Census Tract 66",
+      "approx_overlap_m2": "0.0",
+      "approx_fraction_of_district": "0.0",
+      "approx_fraction_of_generalized_tract": "0.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095007500",
+      "tract": "Census Tract 75",
+      "approx_overlap_m2": "4784.41",
+      "approx_fraction_of_district": "5.952e-05",
+      "approx_fraction_of_generalized_tract": "0.00377043",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095007600",
+      "tract": "Census Tract 76",
+      "approx_overlap_m2": "92832.84",
+      "approx_fraction_of_district": "0.00115484",
+      "approx_fraction_of_generalized_tract": "0.07358709",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095007700",
+      "tract": "Census Tract 77",
+      "approx_overlap_m2": "1546594.4",
+      "approx_fraction_of_district": "0.01923965",
+      "approx_fraction_of_generalized_tract": "0.99999726",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095007802",
+      "tract": "Census Tract 78.02",
+      "approx_overlap_m2": "1863879.7",
+      "approx_fraction_of_district": "0.02318668",
+      "approx_fraction_of_generalized_tract": "0.56433116",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095007900",
+      "tract": "Census Tract 79",
+      "approx_overlap_m2": "711.36",
+      "approx_fraction_of_district": "8.85e-06",
+      "approx_fraction_of_generalized_tract": "0.00029573",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095010500",
+      "tract": "Census Tract 105",
+      "approx_overlap_m2": "6080547.82",
+      "approx_fraction_of_district": "0.07564208",
+      "approx_fraction_of_generalized_tract": "0.95956892",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095010600",
+      "tract": "Census Tract 106",
+      "approx_overlap_m2": "3566677.23",
+      "approx_fraction_of_district": "0.04436951",
+      "approx_fraction_of_generalized_tract": "0.99486886",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095010702",
+      "tract": "Census Tract 107.02",
+      "approx_overlap_m2": "4263764.46",
+      "approx_fraction_of_district": "0.05304128",
+      "approx_fraction_of_generalized_tract": "0.99954903",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095011900",
+      "tract": "Census Tract 119",
+      "approx_overlap_m2": "2021.05",
+      "approx_fraction_of_district": "2.514e-05",
+      "approx_fraction_of_generalized_tract": "0.00061877",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095012000",
+      "tract": "Census Tract 120",
+      "approx_overlap_m2": "8840.87",
+      "approx_fraction_of_district": "0.00010998",
+      "approx_fraction_of_generalized_tract": "0.00274678",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095012100",
+      "tract": "Census Tract 121",
+      "approx_overlap_m2": "12766.67",
+      "approx_fraction_of_district": "0.00015882",
+      "approx_fraction_of_generalized_tract": "0.00290431",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095012400",
+      "tract": "Census Tract 124",
+      "approx_overlap_m2": "34684.64",
+      "approx_fraction_of_district": "0.00043148",
+      "approx_fraction_of_generalized_tract": "0.01035718",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095012501",
+      "tract": "Census Tract 125.01",
+      "approx_overlap_m2": "8807.22",
+      "approx_fraction_of_district": "0.00010956",
+      "approx_fraction_of_generalized_tract": "0.00260152",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095012502",
+      "tract": "Census Tract 125.02",
+      "approx_overlap_m2": "425.25",
+      "approx_fraction_of_district": "5.29e-06",
+      "approx_fraction_of_generalized_tract": "0.00017396",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095012600",
+      "tract": "Census Tract 126",
+      "approx_overlap_m2": "29.94",
+      "approx_fraction_of_district": "3.7e-07",
+      "approx_fraction_of_generalized_tract": "7.16e-06",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095015401",
+      "tract": "Census Tract 154.01",
+      "approx_overlap_m2": "1259863.51",
+      "approx_fraction_of_district": "0.01567272",
+      "approx_fraction_of_generalized_tract": "0.9787043",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095015402",
+      "tract": "Census Tract 154.02",
+      "approx_overlap_m2": "663157.74",
+      "approx_fraction_of_district": "0.00824969",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095015500",
+      "tract": "Census Tract 155",
+      "approx_overlap_m2": "13815.71",
+      "approx_fraction_of_district": "0.00017187",
+      "approx_fraction_of_generalized_tract": "0.00051866",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095015600",
+      "tract": "Census Tract 156",
+      "approx_overlap_m2": "248367.19",
+      "approx_fraction_of_district": "0.00308969",
+      "approx_fraction_of_generalized_tract": "0.05094143",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095015800",
+      "tract": "Census Tract 158",
+      "approx_overlap_m2": "155824.0",
+      "approx_fraction_of_district": "0.00193845",
+      "approx_fraction_of_generalized_tract": "0.07676512",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095015900",
+      "tract": "Census Tract 159",
+      "approx_overlap_m2": "10819.89",
+      "approx_fraction_of_district": "0.0001346",
+      "approx_fraction_of_generalized_tract": "0.01743282",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095016000",
+      "tract": "Census Tract 160",
+      "approx_overlap_m2": "1903180.83",
+      "approx_fraction_of_district": "0.02367559",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095016100",
+      "tract": "Census Tract 161",
+      "approx_overlap_m2": "2446915.95",
+      "approx_fraction_of_district": "0.03043966",
+      "approx_fraction_of_generalized_tract": "0.99999998",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095016200",
+      "tract": "Census Tract 162",
+      "approx_overlap_m2": "1321030.02",
+      "approx_fraction_of_district": "0.01643363",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095016300",
+      "tract": "Census Tract 163",
+      "approx_overlap_m2": "10992346.94",
+      "approx_fraction_of_district": "0.13674492",
+      "approx_fraction_of_generalized_tract": "0.99529699",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095016400",
+      "tract": "Census Tract 164",
+      "approx_overlap_m2": "1282428.78",
+      "approx_fraction_of_district": "0.01595343",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095016500",
+      "tract": "Census Tract 165",
+      "approx_overlap_m2": "1277235.51",
+      "approx_fraction_of_district": "0.01588882",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095016600",
+      "tract": "Census Tract 166",
+      "approx_overlap_m2": "1258367.74",
+      "approx_fraction_of_district": "0.01565411",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095016900",
+      "tract": "Census Tract 169",
+      "approx_overlap_m2": "1282424.27",
+      "approx_fraction_of_district": "0.01595337",
+      "approx_fraction_of_generalized_tract": "0.99999999",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095017000",
+      "tract": "Census Tract 170",
+      "approx_overlap_m2": "5809416.96",
+      "approx_fraction_of_district": "0.07226921",
+      "approx_fraction_of_generalized_tract": "0.99848424",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095017100",
+      "tract": "Census Tract 171",
+      "approx_overlap_m2": "4516011.17",
+      "approx_fraction_of_district": "0.05617923",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095017500",
+      "tract": "Census Tract 175",
+      "approx_overlap_m2": "1559177.46",
+      "approx_fraction_of_district": "0.01939619",
+      "approx_fraction_of_generalized_tract": "0.18266796",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095017800",
+      "tract": "Census Tract 178",
+      "approx_overlap_m2": "226.6",
+      "approx_fraction_of_district": "2.82e-06",
+      "approx_fraction_of_generalized_tract": "0.00018593",
+      "status": "reference overlap only; not legal or service boundary"
+    },
+    {
+      "GEOID": "29095980802",
+      "tract": "Census Tract 9808.02",
+      "approx_overlap_m2": "2628293.95",
+      "approx_fraction_of_district": "0.03269601",
+      "approx_fraction_of_generalized_tract": "1.0",
+      "status": "reference overlap only; not legal or service boundary"
+    }
+  ]
+}

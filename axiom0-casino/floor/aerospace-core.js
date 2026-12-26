@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.7) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.8) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -18,6 +18,8 @@
  *          shear defaults to zero for bit-compatible lockstep; higher fidelity for long-range / stratified flights
  *  - v4.7: Zero-GC deterministic vertical gust (sinusoidal, tick-locked) for stratified turbulence fidelity;
  *          gust amplitude/frequency default 0 preserves bit-compatible lockstep & edge cases
+ *  - v4.8: Zero-GC proper perpendicular lift vector (cross-product orthogonal to Vrel, bias to Up) + deterministic lateral gust component (tick-locked, phase-offset);
+ *          defaults (cl0=0, gust=0) preserve bit-compatible lockstep & edge-case robustness
  * ============================================================================
  */
 
@@ -261,6 +263,7 @@ export class AerospaceGNC {
  * v4.5: Explicit zero-alloc ISA densityRatio for altitude-scaled qBar (higher fidelity aero).
  * v4.6: Zero-GC deterministic altitude wind shear + single atmosphere sample (higher long-range fidelity).
  * v4.7: Zero-GC deterministic vertical gust (tick-locked sinusoid) for turbulence fidelity.
+ * v4.8: Zero-GC proper perpendicular lift (cross-product) + lateral gust component (phase-offset, tick-locked).
  * Prior Cl0=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
  */
 export class HyperAerospaceCore {
@@ -292,8 +295,9 @@ export class HyperAerospaceCore {
     this.wind = new Float64Array(3); // [east, up, north]
     // Deterministic altitude wind shear (dWind/dAlt in 1/s); zero-alloc, default 0 preserves lockstep
     this.windShear = new Float64Array(3);
-    // Deterministic vertical gust amplitude (m/s) and angular frequency (rad/tick); defaults 0 for lockstep
-    this.gustAmp = 0.0;
+    // Deterministic vertical + lateral gust amplitudes (m/s) and angular frequency (rad/tick); defaults 0 for lockstep
+    this.gustAmp = 0.0;       // vertical
+    this.gustAmpLat = 0.0;    // lateral (east/north plane)
     this.gustOmega = 0.0;
 
     // Vehicle physical parameters
@@ -333,10 +337,11 @@ export class HyperAerospaceCore {
     this.windShear[2] = Number.isFinite(sz) ? sz : 0.0;
   }
 
-  /** Zero-alloc set of deterministic vertical gust (amp m/s, omega rad per tick). Default zero. Call outside hot path. */
-  setGust(amp, omega) {
+  /** Zero-alloc set of deterministic vertical + lateral gust (amps m/s, omega rad per tick). Default zero. Call outside hot path. */
+  setGust(amp, omega, ampLat = 0.0) {
     this.gustAmp = Number.isFinite(amp) ? amp : 0.0;
     this.gustOmega = Number.isFinite(omega) ? omega : 0.0;
+    this.gustAmpLat = Number.isFinite(ampLat) ? ampLat : 0.0;
   }
 
   /** Zero-alloc set of reference lift coefficient. Default 0. */
@@ -348,10 +353,13 @@ export class HyperAerospaceCore {
     const invM = 1.0 / this.mass;
     const vx = s[3], vy = s[4], vz = s[5];
     const alt = Math.max(0.0, s[1]);
-    // Effective wind = mean + shear * altitude + vertical gust (zero-alloc, deterministic stratified + turbulence)
-    const wx = this.wind[0] + this.windShear[0] * alt;
-    const wy = this.wind[1] + this.windShear[1] * alt + this.gustAmp * Math.sin(Number(this.tickCount) * this.gustOmega);
-    const wz = this.wind[2] + this.windShear[2] * alt;
+    // Effective wind = mean + shear * altitude + vertical/lateral gust (zero-alloc, deterministic stratified + turbulence)
+    const phase = Number(this.tickCount) * this.gustOmega;
+    const gV = this.gustAmp * Math.sin(phase);
+    const gL = this.gustAmpLat * Math.sin(phase + 1.5707963267948966); // 90° phase offset, zero-alloc
+    const wx = this.wind[0] + this.windShear[0] * alt + gL * 0.7071067811865476; // lateral split E/N
+    const wy = this.wind[1] + this.windShear[1] * alt + gV;
+    const wz = this.wind[2] + this.windShear[2] * alt + gL * 0.7071067811865476;
     // Relative air velocity (ground vel - effective wind) for aero; zero-alloc
     const vrx = vx - wx;
     const vry = vy - wy;
@@ -375,18 +383,23 @@ export class HyperAerospaceCore {
       fdx = -dragMag * vrx * invSpd;
       fdy = -dragMag * vry * invSpd;
       fdz = -dragMag * vrz * invSpd;
-      // Lift perpendicular to relative velocity (prefer up; simple cross with world up for zero-alloc)
-      // Lift dir ~ cross(Vrel, cross(Vrel, Up)) normalized, but simplified: project and bias to Up
+      // Proper zero-alloc lift vector: perpendicular to Vrel, biased toward world Up via cross products
       if (Math.abs(this.cl0) > 1e-6) {
-        // Approximate lift direction: upward component orthogonal to Vrel
-        const upDot = vry * invSpd; // component along up
-        const liftDirY = Math.sqrt(Math.max(0.0, 1.0 - upDot * upDot)); // orthogonal magnitude
-        // Prefer positive lift (upward)
-        fdy += liftMag * (liftDirY > 0.1 ? liftDirY : 0.0);
-        // Horizontal lift component for balance (zero-alloc approx)
-        const horizScale = liftMag * upDot * invSpd * 0.5;
-        fdx += horizScale * vrx;
-        fdz += horizScale * vrz;
+        // liftDir = normalize( cross(Vrel, cross(Vrel, Up)) ) but scaled; Up = (0,1,0)
+        // cross(Vrel, Up) = (vrz, 0, -vrx)
+        // then cross(Vrel, that) = (vry*(-vrx), -(vrx*vrx + vrz*vrz), vry*(-vrz)) wait correct:
+        // temp = Vrel × Up = (vrz * 1 - vry * 0, vrx * 0 - vrz * 0, vrx * 0 - vry * 1) = (vrz, 0, -vrx)
+        // liftRaw = Vrel × temp = (vry*(-vrx) - vrz*0, vrz*vrz - vrx*(-vrx), vrx*0 - vry*vrz) = (-vry*vrx, vrx*vrx + vrz*vrz, -vry*vrz)
+        const lx = -vry * vrx;
+        const ly = vrx * vrx + vrz * vrz;
+        const lz = -vry * vrz;
+        const lmag = Math.hypot(lx, ly, lz);
+        if (lmag > 1e-8) {
+          const invL = liftMag / lmag;
+          fdx += lx * invL;
+          fdy += ly * invL; // positive bias to up naturally
+          fdz += lz * invL;
+        }
       }
     }
 
@@ -483,9 +496,12 @@ export class HyperAerospaceCore {
     }
     // Update live flight telemetry (airspeed quantities relative to effective wind)
     const alt = Math.max(0.0, this.state[1]);
-    const wx = this.wind[0] + this.windShear[0] * alt;
-    const wy = this.wind[1] + this.windShear[1] * alt + this.gustAmp * Math.sin(Number(this.tickCount) * this.gustOmega);
-    const wz = this.wind[2] + this.windShear[2] * alt;
+    const phase = Number(this.tickCount) * this.gustOmega;
+    const gV = this.gustAmp * Math.sin(phase);
+    const gL = this.gustAmpLat * Math.sin(phase + 1.5707963267948966);
+    const wx = this.wind[0] + this.windShear[0] * alt + gL * 0.7071067811865476;
+    const wy = this.wind[1] + this.windShear[1] * alt + gV;
+    const wz = this.wind[2] + this.windShear[2] * alt + gL * 0.7071067811865476;
     const vrx = this.state[3] - wx;
     const vry = this.state[4] - wy;
     const vrz = this.state[5] - wz;
@@ -515,7 +531,7 @@ export class HyperAerospaceCore {
     if (windSpd > 200) issues.push('wind extreme');
     const shearMag = Math.hypot(this.windShear[0], this.windShear[1], this.windShear[2]);
     if (shearMag > 0.05) issues.push('wind shear extreme');
-    if (Math.abs(this.gustAmp) > 30.0) issues.push('gust amplitude extreme');
+    if (Math.abs(this.gustAmp) > 30.0 || Math.abs(this.gustAmpLat) > 30.0) issues.push('gust amplitude extreme');
     if (Math.abs(this.gustOmega) > 1.0) issues.push('gust frequency extreme');
     if (Math.abs(this.cl0) > 5.0) issues.push('Cl0 extreme');
     // Coriolis edge check (should be small)

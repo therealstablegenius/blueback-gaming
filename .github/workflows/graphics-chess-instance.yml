@@ -5,6 +5,7 @@ on:
       - 'axiom0-casino/floor/chess-arena.js'
       - 'deploy/check-chess-instance.cjs'
       - 'deploy/check-chess-route-instance.cjs'
+      - 'deploy/check-oracle-drawer.cjs'
       - '.github/workflows/graphics-chess-instance.yml'
 permissions:
   contents: read
@@ -52,6 +53,11 @@ jobs:
           lscpu
           ASSET_ROOT=/tmp/chess-before MODE=before node deploy/check-chess-instance.cjs
           ASSET_ROOT=dist-casino/casino-floor MODE=after node deploy/check-chess-instance.cjs
+      - name: Oracle phone drawer DOM-only regression
+        env:
+          NODE_PATH: ${{ github.workspace }}/engine/axiom/node_modules
+          EVIDENCE: engine/axiom/visual-output/chess-instance/drawer
+        run: node deploy/check-oracle-drawer.cjs
       - name: Paired actual built route interaction smoke
         if: always()
         env:
@@ -59,8 +65,11 @@ jobs:
           EVIDENCE: engine/axiom/visual-output/chess-instance
           DIST_ROOT: dist-casino
         run: |
-          ARENA_FILE=/tmp/chess-before/chess-arena.js MODE=before node deploy/check-chess-route-instance.cjs
-          ARENA_FILE=dist-casino/casino-floor/chess-arena.js MODE=after node deploy/check-chess-route-instance.cjs
+          before_status=0; after_status=0
+          ARENA_FILE=/tmp/chess-before/chess-arena.js MODE=before node deploy/check-chess-route-instance.cjs || before_status=$?
+          ARENA_FILE=dist-casino/casino-floor/chess-arena.js MODE=after node deploy/check-chess-route-instance.cjs || after_status=$?
+          echo "Route smoke: before=$before_status after=$after_status"
+          test "$before_status" -eq 0 && test "$after_status" -eq 0
       - name: Existing visual gate
         if: always()
         run: npm --prefix engine/axiom run visual:live

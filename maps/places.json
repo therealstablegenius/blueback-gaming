@@ -123,5 +123,13 @@
 ["sy-g170063","Aleppo","Syria",36.20124,37.16117],
 ["bo-g3911925","La Paz","Bolivia",-16.5,-68.15],
 ["cg-g2260535","Brazzaville","Congo - Brazzaville",-4.26613,15.28318],
-["uz-g1512569","Tashkent","Uzbekistan",41.26465,69.21627]
+["uz-g1512569","Tashkent","Uzbekistan",41.26465,69.21627],
+["kz-g1526384","Almaty","Kazakhstan",43.25249,76.9115],
+["sd-g379252","Khartoum","Sudan",15.55177,32.53241],
+["ye-g71137","Sanaa","Yemen",15.35452,44.20646],
+["gn-g2422465","Conakry","Guinea",9.53795,-13.67729],
+["lb-g276781","Beirut","Lebanon",33.89332,35.50157],
+["ro-g683506","Bucharest","Romania",44.43225,26.10626],
+["by-g625144","Minsk","Belarus",53.90019,27.56653],
+["at-g2761369","Vienna","Austria",48.20849,16.37208]
 ]

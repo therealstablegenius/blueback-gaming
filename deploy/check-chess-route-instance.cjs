@@ -16,23 +16,33 @@ const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript'
  const ctx=await b.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:touch,hasTouch:touch,reducedMotion:'reduce'});
  await ctx.route('**/*',r=>r.request().url().startsWith(url)&&r.request().method()==='GET'?r.continue():r.abort());await ctx.routeWebSocket(/.*/,ws=>ws.close());
  await ctx.addInitScript(()=>{if(window.top!==window)return;try{localStorage.setItem('bb-sexchun8-v1',JSON.stringify({on:false}));localStorage.setItem('bb-narrator-off','1');}catch{}});
- const page=await ctx.newPage(),errors=[];page.setDefaultTimeout(30000);page.on('pageerror',e=>errors.push(e.message));
- const checks={},ck=async(name,fn)=>{try{await fn();checks[name]=true;console.log(name,'pass')}catch(e){checks[name]=false;console.log(name,e.message.slice(0,300))}};
+ const page=await ctx.newPage(),errors=[];page.setDefaultTimeout(30000);page.on('pageerror',e=>errors.push(e.message));page.on('crash',()=>errors.push('page crashed'));
+ const checks={},ck=async(name,fn)=>{try{await fn();checks[name]=true;console.log(name,'pass')}catch(e){checks[name]=false;console.log(name,e.message.slice(0,1200))}};
  const tap=async l=>touch?l.tap():l.click();
+ const drawer=async label=>{
+   if(!touch)return;
+   await page.locator('#ph-menu').waitFor({state:'visible'});
+   if(await page.locator('#ph-tabs').isHidden())await tap(page.locator('#ph-menu'));
+   const tab=page.locator('#ph-tabs').getByRole('button',{name:label,exact:true,includeHidden:true});
+   await tap(tab);
+   await page.locator('#ph-sheet').waitFor({state:'visible'});
+   assert.equal(await tab.getAttribute('aria-pressed'),'true');
+ };
+
  await page.goto(url+'/casino-floor/?quality=low#/walk',{waitUntil:'domcontentloaded',timeout:60000});
  await page.waitForFunction(()=>window.Axiom0Walk?.debug?.sanctum&&Axiom0Walk.chess,{timeout:60000});
  await ck('world-boot',async()=>assert.ok(await page.locator('#walkStage canvas').count()));
- await ck('sound-muted',async()=>assert.equal(await page.locator('#owSound').getAttribute('aria-pressed'),'false'));
- await ck('oracle-reading',async()=>{await page.locator('#owQuestion').fill('What is courage?');await page.locator('#owQuestion').press('Enter');await page.waitForFunction(()=>!document.querySelector('#owReading').hidden,{timeout:60000});});
- await ck('open-menu',async()=>{await tap(page.locator('#ocOpen'));await page.locator('#ocMenu').waitFor({state:'visible'});});
+ await ck('sound-muted',async()=>{await drawer('MENU');assert.ok(await page.locator('#owSound').isVisible());assert.equal(await page.locator('#owSound').getAttribute('aria-pressed'),'false');});
+ await ck('oracle-reading',async()=>{await drawer('TALK');await page.locator('#owQuestion').fill('What is courage?');await page.locator('#owQuestion').press('Enter');await page.waitForFunction(()=>!document.querySelector('#owReading').hidden,{timeout:60000});});
+ await ck('open-menu',async()=>{await drawer('DO');await tap(page.locator('#ocOpen'));await page.locator('#ocMenu').waitFor({state:'visible'});});
  await ck('analysis-board',async()=>{await tap(page.locator('#ocAnalysis'));await page.waitForFunction(()=>Axiom0Walk.chess.active&&Axiom0Walk.chess.mode==='analysis');});
  await ck('top-view',async()=>{await tap(page.locator('#ocTop'));await page.waitForFunction(()=>Axiom0Walk.chess.view==='top');});
  await ck('reduced-director-disabled',async()=>assert.ok(await page.locator('#ocDirector').isDisabled()));
  // Fixture camera pose is eased by the real walk renderer; wait until the
  // top view is settled, then dispatch actual browser pointer/touch events.
- await page.waitForFunction(()=>{const d=Axiom0Walk.debug;return d.camera.position.distanceTo(Axiom0Walk.chess.cameraPose().pos)<.05},null,{timeout:60000});
+ await ck('camera-settled',async()=>{assert.ok(checks['top-view'],'top view not entered');await page.waitForFunction(()=>{const d=Axiom0Walk.debug;return d.camera.position.distanceTo(Axiom0Walk.chess.cameraPose().pos)<.05},null,{timeout:60000});});
  const pt=async sq=>page.evaluate(s=>{const {camera,renderer,THREE}=Axiom0Walk.debug;const root=Axiom0Walk.chess.arena.root;const x='abcdefgh'.indexOf(s[0])-3.5,z=3.5-(+s[1]-1);const v=root.localToWorld(new THREE.Vector3(x,.2,z)).project(camera);const r=renderer.domElement.getBoundingClientRect();return {x:r.x+(v.x+1)*r.width/2,y:r.y+(1-v.y)*r.height/2}},sq);
- await ck('move-input',async()=>{for(const sq of ['e2','e4']){const p=await pt(sq);assert.ok(await page.evaluate(p=>document.elementFromPoint(p.x,p.y)?.tagName==='CANVAS',p),'board square blocked');if(touch)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);}await page.waitForFunction(()=>Axiom0Walk.chess.game.get('e4')?.type==='p');});
+ await ck('move-input',async()=>{assert.ok(checks['camera-settled'],'camera not settled');for(const sq of ['e2','e4']){const p=await pt(sq);assert.ok(await page.evaluate(p=>document.elementFromPoint(p.x,p.y)?.tagName==='CANVAS',p),'board square blocked');if(touch)await page.touchscreen.tap(p.x,p.y);else await page.mouse.click(p.x,p.y);}await page.waitForFunction(()=>Axiom0Walk.chess.game.get('e4')?.type==='p');});
  // Full-route rendering under software WebGL can exhaust screenshot resources.
  // Component gate captures before/after images; route smoke prioritizes interaction.
  await ck('exit',async()=>{await tap(page.locator('#ocExit'));await page.waitForFunction(()=>!Axiom0Walk.chess.active);});
@@ -40,6 +50,6 @@ const mime={'.html':'text/html','.js':'text/javascript','.mjs':'text/javascript'
  results.push({name,w,h,touch,checks,errors});console.log(name,checks,errors);await ctx.close();
  }
  await fs.writeFile(path.join(out,mode+'-route.json'),JSON.stringify(results,null,2));
- if(mode==='after')assert.ok(results.every(r=>Object.values(r.checks).every(Boolean)));
+  assert.ok(results.every(r=>Object.values(r.checks).every(Boolean)));
  }finally{await b.close();srv.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
