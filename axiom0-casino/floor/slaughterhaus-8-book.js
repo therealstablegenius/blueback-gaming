@@ -168,8 +168,9 @@ export const BOOK = {
      "text": "What else could it be attached to?"
     },
     {
-     "k": "stage",
-     "text": "**G:** A promise."
+     "k": "line",
+     "who": "G",
+     "text": "A promise."
     }
    ],
    "csv": {
@@ -201,8 +202,9 @@ export const BOOK = {
      "text": "Low street-level dolly shot through the reflection. Tilt upward to G. Hold on the street beyond him as an ordinary neighborhood and its supernatural counterpart alternate."
     },
     {
-     "k": "stage",
-     "text": "**G:** Howard thought he could buy time. What he bought was a debt."
+     "k": "line",
+     "who": "G",
+     "text": "Howard thought he could buy time. What he bought was a debt."
     },
     {
      "k": "line",
@@ -210,8 +212,9 @@ export const BOOK = {
      "text": "What's underneath his estate?"
     },
     {
-     "k": "stage",
-     "text": "**G:** Nothing that belongs there."
+     "k": "line",
+     "who": "G",
+     "text": "Nothing that belongs there."
     },
     {
      "k": "stage",
@@ -241,8 +244,9 @@ export const BOOK = {
      "text": "Did it follow us from the Crossroads?"
     },
     {
-     "k": "stage",
-     "text": "**G:** It was here before either one of us."
+     "k": "line",
+     "who": "G",
+     "text": "It was here before either one of us."
     },
     {
      "k": "stage",
@@ -528,8 +532,9 @@ export const BOOK = {
      "text": "G steps out of the shadows."
     },
     {
-     "k": "stage",
-     "text": "**G:** Tell them what you gave up."
+     "k": "line",
+     "who": "G",
+     "text": "Tell them what you gave up."
     },
     {
      "k": "line",
@@ -537,8 +542,9 @@ export const BOOK = {
      "text": "It wasn't supposed to come to this."
     },
     {
-     "k": "stage",
-     "text": "**G:** It never is."
+     "k": "line",
+     "who": "G",
+     "text": "It never is."
     },
     {
      "k": "camera",
@@ -550,8 +556,9 @@ export const BOOK = {
      "text": "There was a rescue. People were trapped. I thought I could get them out."
     },
     {
-     "k": "stage",
-     "text": "**G:** At what cost?"
+     "k": "line",
+     "who": "G",
+     "text": "At what cost?"
     },
     {
      "k": "line",
