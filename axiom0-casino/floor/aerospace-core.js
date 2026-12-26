@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.2) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.3) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -8,10 +8,11 @@
  *  - Hybrid Precision: Q32.32 BigInt fixed-point authoritative network/ledger
  *    state + Float64Array double-precision RK4 6-DOF solver
  *  - Geodesy: WGS-84 Ellipsoid -> ECEF -> Local Tangent Plane (ENU)
- *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag
+ *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind
  *  - Guidance, Navigation & Control (GNC): Closed-loop Attitude & Waypoint PID
  *  - Accurate local ENU Earth-rate Coriolis + altitude-dependent gravity (zero-alloc)
  *  - Residual fractional carry on fixed-point latch for long-run determinism
+ *  - v4.3: Deterministic zero-alloc ENU wind for relative airspeed/drag (edge-case shear)
  * ============================================================================
  */
 
@@ -244,7 +245,8 @@ export class AerospaceGNC {
 
 /**
  * Primary 6-DOF RK4 Rigid-Body Physics & Telemetry Core
- * v4.2: Accurate local ENU Coriolis + 1/r² gravity + residual fixed-point carry for long-run determinism.
+ * v4.3: Deterministic zero-alloc ENU wind model for relative airspeed & drag (edge-case wind shear realism).
+ * Default wind = 0 preserves prior lockstep/replay behavior.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -271,6 +273,9 @@ export class HyperAerospaceCore {
     this.force = new Float64Array(3);
     this.torque = new Float64Array(3);
 
+    // Deterministic mean wind in local ENU (m/s); zero-alloc, set externally for scenarios
+    this.wind = new Float64Array(3); // [east, up, north]
+
     // Vehicle physical parameters
     this.mass = 2400.0;
     this.refArea = 14.5;
@@ -289,15 +294,27 @@ export class HyperAerospaceCore {
     this.geodesy.computeLocalOmega(this.omegaEarth);
 
     // Telemetry output buffer: [altM, speedMS, mach, dynPressPa, gLoad, stateHash]
+    // Note: speed/mach/dynPress now relative to wind (true airspeed quantities)
     this.telemetry = new Float64Array(6);
+  }
+
+  /** Zero-alloc set of deterministic ENU wind (m/s). Call outside hot path. */
+  setWind(wx, wy, wz) {
+    this.wind[0] = Number.isFinite(wx) ? wx : 0.0;
+    this.wind[1] = Number.isFinite(wy) ? wy : 0.0;
+    this.wind[2] = Number.isFinite(wz) ? wz : 0.0;
   }
 
   _evalDerivative(s, out) {
     const invM = 1.0 / this.mass;
     const vx = s[3], vy = s[4], vz = s[5];
-    const speed = Math.hypot(vx, vy, vz);
+    // Relative air velocity (ground vel - wind) for aero; zero-alloc
+    const vrx = vx - this.wind[0];
+    const vry = vy - this.wind[1];
+    const vrz = vz - this.wind[2];
+    const speed = Math.hypot(vrx, vry, vrz); // true airspeed magnitude
 
-    // Atmospheric & aerodynamic drag force
+    // Atmospheric & aerodynamic drag force (based on relative airspeed)
     const env = this.atmo.sampleAtmosphere(s[1]);
     const rho = env[2];
     const mach = speed / Math.max(1.0, env[3]);
@@ -308,12 +325,13 @@ export class HyperAerospaceCore {
     let fdx = 0.0, fdy = 0.0, fdz = 0.0;
     if (speed > 1e-5) {
       const invSpd = 1.0 / speed;
-      fdx = -dragMag * vx * invSpd;
-      fdy = -dragMag * vy * invSpd;
-      fdz = -dragMag * vz * invSpd;
+      fdx = -dragMag * vrx * invSpd;
+      fdy = -dragMag * vry * invSpd;
+      fdz = -dragMag * vrz * invSpd;
     }
 
     // Accurate local ENU Coriolis acceleration: -2 ω × v (zero-alloc, high-fidelity long-range)
+    // Uses ground velocity (inertial)
     const ox = this.omegaEarth[0], oy = this.omegaEarth[1], oz = this.omegaEarth[2];
     const corX = -2.0 * (oy * vz - oz * vy);
     const corY = -2.0 * (oz * vx - ox * vz);
@@ -403,8 +421,11 @@ export class HyperAerospaceCore {
       hash ^= low32;
       hash = Math.imul(hash, 0x01000193);
     }
-    // Update live flight telemetry
-    const speed = Math.hypot(this.state[3], this.state[4], this.state[5]);
+    // Update live flight telemetry (airspeed quantities relative to wind)
+    const vrx = this.state[3] - this.wind[0];
+    const vry = this.state[4] - this.wind[1];
+    const vrz = this.state[5] - this.wind[2];
+    const speed = Math.hypot(vrx, vry, vrz);
     const env = this.atmo.sampleAtmosphere(this.state[1]);
     this.telemetry[0] = this.state[1];
     this.telemetry[1] = speed;
@@ -426,6 +447,8 @@ export class HyperAerospaceCore {
     if (this.state[1] < -1) issues.push('altitude below ground');
     const spd = Math.hypot(this.state[3], this.state[4], this.state[5]);
     if (spd > 10000) issues.push('speed extreme');
+    const windSpd = Math.hypot(this.wind[0], this.wind[1], this.wind[2]);
+    if (windSpd > 200) issues.push('wind extreme');
     // Coriolis edge check (should be small)
     const corMag = Math.hypot(this.omegaEarth[0], this.omegaEarth[1], this.omegaEarth[2]);
     if (corMag > 1e-3) issues.push('Earth rate magnitude extreme');
