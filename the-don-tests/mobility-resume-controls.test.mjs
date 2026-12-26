@@ -38,21 +38,25 @@ test('resume neutral gate preserves identity and discards held axes, shoulders a
  assert.equal(checked,core.FLEET.length*18);
 });
 
-function fixture(role,chapter=9,craft="deepwatch"){
+function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true}={}){
  const ids=new Map();
  const doc={hidden:false,activeElement:null,body:{dataset:{},classList:{toggle(){}}},addEventListener(){},querySelectorAll(){return []}};
  class Element {
   constructor(tag,id=''){this.tagName=tag.toUpperCase();this.id=id;this.children=[];this.dataset={};this.style={};this.attrs={};this.hidden=false;this.disabled=false;this.value='';this.textContent='';this.ownerDocument=doc}
-  append(...nodes){this.children.push(...nodes)}
-  replaceChildren(...nodes){this.children=nodes}
+  append(...nodes){for(const e of nodes){e.parent=this;this.children.push(e)}}
+  replaceChildren(...nodes){this.children=[];this.append(...nodes)}
   setAttribute(k,v){this.attrs[k]=String(v)}
   getAttribute(k){return this.attrs[k]??null}
-  querySelectorAll(q){return q==='button'?this.children.filter(e=>e.tagName==='BUTTON'):[]}
+  querySelectorAll(q){
+   const descendants=this.children.flatMap(e=>[e,...e.querySelectorAll(q)]);
+   return descendants.filter(e=>e.tagName==='BUTTON'||q==='button,select'&&e.tagName==='SELECT')
+  }
+  getClientRects(){return this.hidden||this.parent?.getClientRects().length===0?[]:[{}]}
   querySelector(q){return q==='[aria-pressed=true]'?this.children.find(e=>e.attrs['aria-pressed']==='true'):null}
   addEventListener(){}
   focus(){doc.activeElement=this}
   blur(){doc.activeElement=null}
-  click(){this.onclick?.()}
+  click(){this.onclick?.({preventDefault(){}})}
  }
  const html=readFileSync(new URL('../public/the-don/mobility.html',import.meta.url),'utf8');
  for(const m of html.matchAll(/<([a-z]+)[^>]*?\bid="([^"]+)"[^>]*>/g)){
@@ -61,22 +65,28 @@ function fixture(role,chapter=9,craft="deepwatch"){
  const $=id=>{assert.ok(ids.has(id),'missing UI element '+id);return ids.get(id)};
  doc.getElementById=$;doc.createElement=tag=>new Element(tag);
  $('role').value='ally';$('quality').value='auto';$('fleet-order').value='catalog';
- const storage={getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(){}};win.parent=win;
+ $('hangar').append(...['role','episode','quality','categories','fleet-order','fleet','inspect-vehicle','start','vehicle-inspection'].map($));
+ $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-quality'].map($));
+ $('result').append($('again'),$('retry'));
+ const storage={getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(){}};
+ const exits=[];win.parent=embedded?{postMessage:(message,origin)=>exits.push({message,origin})}:win;
+ $('campaign-return').onclick=()=>exits.push({route:'standalone'});
+ $('vehicle-preview-close').onclick=()=>{$('vehicle-inspection').hidden=true;$('inspect-vehicle').focus()};
  let now=0,callback,pads=virtualPad(),raf=fn=>{callback=fn;return 1},draws=0,graphicsReady=true;
  const renderer=class {canRender(){return graphicsReady}setup(){}render(){draws++}close(){}telemetry(){return {}}};
  // This test-only wrapper binds the real imported logic and runs the exact
  // mobility.js top-level code with a fake DOM instead of a browser.
  const bindings={...core,MobilityInput,MobilityMotion,suspendMobilityForGraphics,createMobilityRecords,orderedFleet,fleetSelection,renderFleetList,
-  MobilityRenderer:renderer,createAssetPreview:()=>({show(){},close(){}}),
-  document:doc,window:win,localStorage:storage,location:{search:'?vehicle='+craft+'&episode='+chapter+'&role='+role},
+  MobilityRenderer:renderer,createAssetPreview:()=>({show(){$('vehicle-inspection').hidden=false;$('vehicle-preview-title').focus()},close(){$('vehicle-inspection').hidden=true}}),
+  document:doc,window:win,localStorage:storage,location:{origin:'https://example.test',search:'?vehicle='+craft+'&episode='+chapter+'&role='+role+(embedded?'&embedded=1':'')},
   navigator:{getGamepads:()=>pads},performance:{now:()=>now},requestAnimationFrame:raf,cancelAnimationFrame(){}};
  const source=readFileSync(new URL('../public/the-don/mobility.js',import.meta.url),'utf8').replace(/^import .*$/gm,'');
  Function(...Object.keys(bindings),source)(...Object.values(bindings));
  const tick=(n=1)=>{for(let i=0;i<n;i++){now+=16;callback(now)}};
  const set=(buttons=[],axes=[0,0])=>{pads=virtualPad(buttons,axes)};
  const snap=()=>win.TheDonMobility.snapshot();
- $('start').click();tick(2);assert.equal(snap().status,'playing');assert.equal(snap().role,role);assert.equal(snap().episode,chapter);assert.equal(snap().id,craft);
- return {$,tick,set,snap,draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]}};
+ if(autoStart){$('start').click();tick(2);assert.equal(snap().status,'playing');assert.equal(snap().role,role);assert.equal(snap().episode,chapter);assert.equal(snap().id,craft)}
+ return {$,tick,set,snap,exits,draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]}};
 }
 const controls=s=>[s.player.x,s.player.y,s.throttle,s.auxUses];
 test('real vehicle event loop requires neutral after pause-button and controller-menu resume, without blocking normal fresh controls',()=>{
@@ -133,4 +143,35 @@ test('paused controller inspection redraws once per fresh edge without advancing
   checked++;
  }
  assert.equal(checked,core.FLEET.length*18);
+});
+
+test('fresh controller Back dismisses inspection then exits the hangar via the existing standalone or embedded return route',()=>{
+ for(const embedded of [false,true])for(const chapter of [1,5,9]){
+  const f=fixture('ally',chapter,embedded?'dustkart':'deepwatch',{embedded,autoStart:false});
+  // Initial connection with Back held must not navigate.
+  f.set([1]);f.tick(4);assert.deepEqual(f.exits,[]);
+  f.set();f.tick();
+  f.$('inspect-vehicle').click();assert.equal(f.$('vehicle-inspection').hidden,false);
+  f.set([0,1,13]);f.tick();assert.equal(f.$('vehicle-inspection').hidden,true);
+  f.tick(5);assert.deepEqual(f.exits,[]);assert.equal(f.snap(),null);
+  f.set();f.tick();f.set([1]);f.tick(5);
+  const expected=embedded?{message:'the-don-return-to-mission',origin:'https://example.test'}:{route:'standalone'};
+  assert.deepEqual(f.exits,[expected]);
+ }
+});
+
+test('paused course Back returns only to hangar until the controller releases and presses it again',()=>{
+ const f=fixture('don');
+ f.set([9]);f.tick();f.set();f.tick();assert.equal(f.snap().status,'paused');
+ f.set([1]);f.tick(5);assert.equal(f.snap(),null);assert.deepEqual(f.exits,[]);
+ f.set();f.tick();f.set([1]);f.tick(3);assert.deepEqual(f.exits,[{route:'standalone'}]);
+});
+
+test('debrief Back has priority over a simultaneous replay selection and does not cascade to campaign',()=>{
+ const f=fixture('ally',1,'zephyr');
+ for(let i=0;i<10000&&f.snap()?.status==='playing';i++)f.tick();
+ assert.equal(f.snap().status,'complete');
+ f.$('retry').focus();
+ f.set([0,1]);f.tick(5);assert.equal(f.snap(),null);assert.deepEqual(f.exits,[]);
+ f.set();f.tick();f.set([1]);f.tick();assert.deepEqual(f.exits,[{route:'standalone'}]);
 });

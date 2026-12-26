@@ -97,12 +97,18 @@ function input(pad){
 }
 function menuControls(){return [...(state?.status==='complete'?$('result'):$('hangar')).querySelectorAll('button,select')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length)}
 function menuPad(edges){
- const controls=menuControls();if(!controls.length)return;
- // B / circle dismisses only the nonmodal inspection, with focus return.
- if(!state&&!$('vehicle-inspection').hidden){
-  if(edges.includes(1)){$('vehicle-preview-close').click();return}
-  if(document.activeElement===$('vehicle-preview-title')){$('vehicle-preview-close').focus();return}
+ // Give Back priority over selection or navigation. A fresh edge backs out
+ // exactly one level; a held B cannot cascade from pause to hangar to mission.
+ // The existing link owns standalone navigation and the same-origin embedded
+ // return message, so controller and pointer exits use the identical route.
+ if(edges.includes(1)){
+  if(state?.status==='complete')hangar();
+  else if(!state&&!$('vehicle-inspection').hidden)$('vehicle-preview-close').click();
+  else if(!state)$('campaign-return').click();
+  return;
  }
+ const controls=menuControls();if(!controls.length)return;
+ if(!state&&!$('vehicle-inspection').hidden&&document.activeElement===$('vehicle-preview-title')){$('vehicle-preview-close').focus();return}
 
  let index=controls.indexOf(document.activeElement);
  if(index<0){controls[0].focus();index=0}
@@ -113,7 +119,7 @@ function menuPad(edges){
  }
  if(back!==forward){controls[(index+(forward?1:-1)+controls.length)%controls.length].focus();return}
  if(edges.includes(0)&&target.tagName==='BUTTON')target.click();
- else if(state?.status==='complete'&&edges.includes(1))hangar();
+
 }
 function pollPad(){
  let pads=[];try{pads=navigator.getGamepads?.()||[]}catch{}
