@@ -29,6 +29,16 @@
 </section>
 
 <section>
+  <h2>Ezmerelda&rsquo;s report</h2>
+  <form id="report-form" class="form narrow">
+    <label>Days to cover <input name="days" type="number" min="1" max="90" value="1"></label>
+    <button class="button">Compile report</button>
+    <p class="result" role="status"></p>
+  </form>
+  <pre id="report" class="report"></pre>
+</section>
+
+<section>
   <h2>Student record</h2>
   <form id="transcript-form" class="form narrow">
     <label>Student number <input name="id" required placeholder="BBI202600001"></label>

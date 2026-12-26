@@ -50,8 +50,8 @@ function showTranscript(t) {
       <p>Enrollment id: <code>${esc(c.enrollmentId)}</code></p>
       <p>${c.mastered} of ${c.units} units mastered${c.scores.length ? ': ' + c.scores.map(s => `unit ${s.unit} ${s.score}% (${s.attempts} tries)`).join(', ') : ''}</p>
       <p>Tuition ${money(c.account.tuition)} &middot; Credited ${money(c.account.credited)} &middot; Due ${money(c.account.due)}</p>
-      ${c.certificate ? `<p>Certificate ${esc(c.certificate.code)} (${esc(c.certificate.status)})</p>` : ''}
-    </article>`).join('');
+      ${c.certificate ? `<p>Certificate <a href="/certificate?code=${esc(c.certificate.code)}">${esc(c.certificate.code)}</a> (${esc(c.certificate.status)})</p>` : ''}
+    </article>`).join('') + (t.programs || []).map(p => `<p>Program: <a href="/certificate?code=${esc(p.code)}">${esc(p.program_title)}</a> (${esc(p.status)})</p>`).join('') + `<p class="muted">Advisor: ${esc(t.student.advisor || 'Ezmerelda')}</p>`;
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -62,12 +62,13 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#desk').hidden = false;
     return 'Register open.';
   });
+  wire('#report-form', async d => { const r = await api('report?days=' + encodeURIComponent(d.days || 1)); $('#report').textContent = r.text; return ''; });
   wire('#transcript-form', async d => { showTranscript(await api('transcript/' + encodeURIComponent(d.id))); return ''; });
   wire('#mastery-form', async d => {
     const r = await api('mastery', { enrollmentId: d.enrollmentId, unit: Number(d.unit), score: Number(d.score) });
     return `Unit ${r.unit}: best ${r.best}% after ${r.attempts} tries${r.mastered ? ', mastered' : ''}${r.assignCoach ? '. Assign a coach.' : '.'}`;
   });
-  wire('#complete-form', async d => { const r = await api('complete', d); return `Certificate ${r.code} issued.`; });
+  wire('#complete-form', async d => { const r = await api('complete', d); return `Certificate ${r.code} issued.` + (r.programs.length ? ' Program certificates: ' + r.programs.map(p => p.title).join(', ') + '.' : ''); });
   wire('#tuition-form', async d => { await api('tuition', { courseId: d.courseId, cents: cents(d.dollars) }); return 'Tuition saved.'; });
   wire('#ledger-form', async d => {
     const r = await api('ledger', { enrollmentId: d.enrollmentId, kind: d.kind, cents: cents(d.dollars), source: d.source, reference: d.reference });

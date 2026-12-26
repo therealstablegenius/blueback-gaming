@@ -1,4 +1,4 @@
-import { TRACKS, COURSES } from './institute-catalog.js';
+import { TRACKS, COURSES, PROGRAMS } from './institute-catalog.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -26,6 +26,8 @@ function render() {
           <small>${esc(c.leadsTo)}${c.partner ? ' &middot; In person: ' + esc(c.partner) : ''}</small></div></li>`).join('')}
       </ol>
     </article>`).join('');
+  const progBox = $('#programs');
+  if (progBox) progBox.innerHTML = PROGRAMS.map(p => `<article><h3>${esc(p.title)}</h3><p>${esc(p.blurb)}</p><p class="muted">${p.courses.map(id => esc((COURSES.find(c => c.id === id) || {}).title || id)).join(' + ')}</p><p><a href="/certificate?sample=${p.id.toLowerCase()}">See the certificate</a></p></article>`).join('');
   const options = COURSES.map(c => `<option value="${c.id}"${c.id === 'CDL-101' ? ' selected' : ''}>${esc(c.title)} (${c.id})</option>`).join('');
   document.querySelectorAll('.course-select').forEach(s => { s.innerHTML = options; });
 }

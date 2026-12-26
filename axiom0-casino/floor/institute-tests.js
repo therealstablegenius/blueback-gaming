@@ -6,6 +6,14 @@
 const Q = (q, choices, a, why, src) => ({ q, choices, a, why, src });
 
 export const TESTS = {
+  'DISC-100': [
+    Q('Which Blueback track trains people to run boats for paying passengers?', ['CDL', 'Captain', 'Broker', 'Youth'], 1, 'The Captain track leads to Coast Guard licenses like the OUPV (Six-Pack).', 'Discovery, unit 3'),
+    Q('Which job arranges freight between shippers and carriers without driving?', ['Deckhand', 'Freight broker', 'Pilot', 'Mechanic'], 1, 'Brokers arrange the moves; carriers haul them.', 'Discovery, unit 5'),
+    Q('Which aviation credential can you start at age 16 with no instructor sign-off for the test?', ['Commercial pilot', 'Part 107 drone (Remote Pilot)', 'Airline transport pilot', 'Flight instructor'], 1, 'The Part 107 knowledge test needs no instructor endorsement, and the minimum age is 16.', 'Discovery, unit 4'),
+    Q('What does a Blueback Institute certificate show?', ['A government license', 'That you completed a Blueback course', 'A college degree', 'A driver\u2019s license'], 1, 'Our certificates show completion. Licenses come from the DMV, FAA, Coast Guard or CBP.', 'Discovery, unit 1'),
+    Q('Which free course teaches reading, memory and test skills?', ['Learning Core', 'Class A Theory', 'Customs Broker Exam Prep', 'Near Coastal Upgrade'], 0, 'The Learning Core is free and comes before the license courses.', 'Discovery, unit 1'),
+    Q('Who is every Blueback student\u2019s advisor?', ['Mr. DooBeFlunkin', 'Ezmerelda', 'Howard the Oracle', 'The Registrar'], 1, 'Ezmerelda is assigned to every student and keeps track of their progress.', 'Discovery, unit 6'),
+  ],
   'CORE-100': [
     Q('You just read a chapter. Which study move builds the strongest memory?', ['Read it again', 'Highlight the key lines', 'Close the book and recall it from memory', 'Copy it word for word'], 2, 'Pulling an answer out of memory (retrieval practice) strengthens it more than rereading or highlighting.', 'Learning Core, week 3'),
     Q('You have 5 days before a test. When should you review?', ['All 5 hours the night before', 'A little each day, coming back to old material', 'Only on the morning of the test', 'Not at all if you read it once'], 1, 'Spacing review over several days beats one long session.', 'Learning Core, week 3'),
