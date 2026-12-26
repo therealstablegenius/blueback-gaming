@@ -45,6 +45,9 @@ jobs:
         with:
           node-version: '24'
       - run: npm install --no-audit --no-fund
+      # The character-motion release test imports the assembled three.module.js.
+      - run: npm run build:casino
+      - run: npm run test:genine
       - run: npm run verify:saas
 
   graphics-regression:
