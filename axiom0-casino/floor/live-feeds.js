@@ -278,6 +278,8 @@ export function renderLive(el, region, note = '', resumeAnchor = null) {
   if (region === 'ldn') {
     gaugePanel(el, region);
     const closeGauge = gaugeCleanup.get(el);
+    const boardGroup = document.createElement('div');
+    boardGroup.className = 'live-feeds';
     const board = document.createElement('a');
     board.className = 'live-link';
     board.textContent = 'National Rail · Waterloo departures (new tab)';
@@ -288,9 +290,10 @@ export function renderLive(el, region, note = '', resumeAnchor = null) {
       if (event.key === 'Enter') event.stopPropagation();
     });
     // Keep Resume ahead of the outbound link in the London pause panel.
-    if (resumeAnchor?.isConnected) resumeAnchor.after(board);
-    else el.append(board);
-    gaugeCleanup.set(el, () => { closeGauge?.(); board.remove(); });
+    boardGroup.append(board);
+    if (resumeAnchor?.isConnected) resumeAnchor.after(boardGroup);
+    else el.append(boardGroup);
+    gaugeCleanup.set(el, () => { closeGauge?.(); boardGroup.remove(); });
     return;
   }
   if (region === 'anc') {

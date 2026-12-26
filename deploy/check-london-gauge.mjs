@@ -53,6 +53,11 @@ try {
       assert.equal(boardVisits,0);
       const board = page.getByRole('link', {name:'National Rail · Waterloo departures (new tab)'});
       assert.equal(await board.count(), 1);
+      assert.ok(await board.evaluate(link => {
+        const bounds = link.getBoundingClientRect();
+        const gaugeLink = document.querySelector('#live-feeds a.live-link');
+        return bounds.height >= 24 && getComputedStyle(link).color === getComputedStyle(gaugeLink).color;
+      }));
       assert.equal(await board.getAttribute('href'), boardURL);
       assert.equal(await board.getAttribute('target'), '_blank');
       assert.equal(await board.getAttribute('rel'), 'noopener noreferrer');
