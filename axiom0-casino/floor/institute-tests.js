@@ -187,6 +187,62 @@ export const TESTS = {
     Q('Which is a good way to check your understanding?', ['Explain it to someone in your own words', 'Read it once quickly', 'Copy a friend', 'Skip the hard parts'], 0, 'If you can explain it simply, you understand it.', 'Study Smart'),
   ],
 
+  'MED-101': [
+    Q('What does the suffix "-itis" mean?', ['Removal', 'Inflammation', 'Study of', 'Pain'], 1, 'Appendicitis is inflammation of the appendix; tonsillitis, of the tonsils.', 'Medical Language, unit 1'),
+    Q('The prefix "brady-" means:', ['Fast', 'Slow', 'Large', 'Small'], 1, 'Bradycardia is a slow heart rate; tachycardia is a fast one.', 'Medical Language, unit 2'),
+    Q('"Hepat/o" refers to which organ?', ['Kidney', 'Heart', 'Liver', 'Lung'], 2, 'Hepatitis is inflammation of the liver.', 'Medical Language, unit 3'),
+    Q('Which word means "toward the front of the body"?', ['Posterior', 'Anterior', 'Lateral', 'Distal'], 1, 'Anterior is front; posterior is back.', 'Medical Language, unit 4'),
+  ],
+  'MED-110': [
+    Q('What is the largest artery in the body?', ['Pulmonary vein', 'Aorta', 'Carotid artery', 'Femoral artery'], 1, 'The aorta carries blood from the left ventricle to the whole body. Find it in /anatomy and fly the bloodstream.', 'BodyParts3D explorer'),
+    Q('What is the longest bone in the body?', ['Humerus', 'Tibia', 'Femur', 'Spine'], 2, 'The femur, the thigh bone, is the longest and strongest bone.', 'Anatomy, unit 2'),
+    Q('How many chambers does the human heart have?', ['Two', 'Three', 'Four', 'Six'], 2, 'Two atria and two ventricles.', 'Anatomy, unit 5'),
+    Q('Which vessels carry blood back to the heart?', ['Arteries', 'Veins', 'Capillaries only', 'Lymph nodes'], 1, 'Veins return blood to the heart; arteries carry it away.', 'Anatomy, unit 5'),
+  ],
+  'MED-130': [
+    Q('For adult CPR, how fast should chest compressions be?', ['60 to 80 a minute', '80 to 100 a minute', '100 to 120 a minute', '140 to 160 a minute'], 2, 'Push hard and fast: 100 to 120 compressions a minute.', 'American Heart Association CPR guidelines'),
+    Q('How deep should compressions be on an adult?', ['About 1 inch', 'At least 2 inches, not more than 2.4', 'About 4 inches', 'As deep as possible'], 1, 'At least 2 inches (5 cm) but not more than 2.4 inches (6 cm).', 'American Heart Association CPR guidelines'),
+    Q('One rescuer, adult CPR: what is the ratio of compressions to breaths?', ['15:2', '30:2', '5:1', '50:5'], 1, '30 compressions, then 2 breaths.', 'American Heart Association CPR guidelines'),
+    Q('What should you do first when you find someone collapsed?', ['Give water', 'Check the scene is safe', 'Move them to a car', 'Start rescue breaths'], 1, 'Make sure the scene is safe for you, then check responsiveness and call for help.', 'First aid, unit 1'),
+  ],
+  'MED-120': [
+    Q('What is a normal resting heart rate for an adult?', ['30 to 50', '60 to 100', '110 to 140', '150 to 180'], 1, '60 to 100 beats a minute is the usual adult resting range.', 'Physiology, unit 2'),
+    Q('Where does oxygen pass from the lungs into the blood?', ['Bronchi', 'Alveoli', 'Trachea', 'Diaphragm'], 1, 'Gas exchange happens across the thin walls of the alveoli.', 'Physiology, unit 3'),
+    Q('Which organ makes insulin?', ['Liver', 'Pancreas', 'Spleen', 'Thyroid'], 1, 'Beta cells in the pancreas make insulin, which lowers blood sugar.', 'Physiology, unit 6'),
+    Q('What happens to heart rate as blood is lost?', ['It falls', 'It rises', 'It stays the same', 'It stops at once'], 1, 'The heart speeds up to keep blood pressure up. Watch it happen on the Operating Room monitor.', 'Physiology, unit 2; Operating Room'),
+  ],
+  'MED-201': [
+    Q('Federal rules require nurse aide training of at least how many hours?', ['16', '40', '75', '200'], 2, 'At least 75 hours, including at least 16 hours of supervised practical training.', '42 CFR 483.152'),
+    Q('What is the single best way to stop the spread of infection?', ['Wearing a mask all day', 'Hand hygiene', 'Opening windows', 'Antibiotics'], 1, 'Clean hands before and after every resident contact.', 'CDC hand hygiene guidance'),
+    Q('A resident refuses a bath. What do you do?', ['Bathe them anyway', 'Respect the choice and tell the nurse', 'Ignore it', 'Call their family to insist'], 1, 'Residents have the right to refuse care. Report it so the nurse can follow up.', 'Resident rights, 42 CFR 483.10'),
+  ],
+  'MED-210': [
+    Q('In START triage, what color tag does a patient needing immediate care get?', ['Green', 'Yellow', 'Red', 'Black'], 2, 'Red is immediate, yellow delayed, green minor, black expectant or deceased.', 'START triage'),
+    Q('What is the range of the Glasgow Coma Scale?', ['0 to 10', '3 to 15', '1 to 20', '5 to 25'], 1, 'Eyes 1 to 4, verbal 1 to 5, motor 1 to 6: 3 to 15 in all.', 'Glasgow Coma Scale'),
+    Q('Which body certifies EMTs nationally?', ['FAA', 'National Registry of Emergency Medical Technicians', 'FMCSA', 'AAMC'], 1, 'The National Registry gives the national exam; the state then issues the license.', 'NREMT'),
+    Q('What is the first priority at any emergency scene?', ['Patient history', 'Scene safety', 'Vital signs', 'Transport'], 1, 'An injured rescuer helps no one. Check the scene first.', 'EMT Theory, unit 1'),
+  ],
+  'MED-220': [
+    Q('What does OSATS stand for?', ['Operating Surgical Assessment and Training System', 'Objective Structured Assessment of Technical Skills', 'Online Surgical Aptitude Test Series', 'Open Suture and Tie Skills'], 1, 'OSATS is the standard rating scale for surgical skill. Score yourself at /osats.', 'Martin et al., Br J Surg 1997'),
+    Q('In the WHO Surgical Safety Checklist, which pause happens just before the incision?', ['Sign in', 'Time out', 'Sign out', 'Debrief'], 1, 'The team confirms patient, site and procedure in the time out.', 'WHO Surgical Safety Checklist'),
+    Q('In the Operating Room, what should come before cautery on a bleeding field?', ['A second incision', 'Suction to find the source', 'Closing the wound', 'Nothing'], 1, 'Clear the blood, find the source, then cauterise it. Cautery on dry tissue only burns.', 'Operating Room, Bleeding control'),
+    Q('What does "economy of motion" mean?', ['Using cheap tools', 'Reaching the goal with the shortest, smoothest path', 'Operating quickly at any cost', 'Using one hand only'], 1, 'Straight, smooth, purposeful movement. The Operating Room measures it as straightness and jerk.', 'OSATS; Operating Room'),
+  ],
+  'MED-230': [
+    Q('Which imaging method uses no ionizing radiation and no magnet?', ['CT', 'X-ray', 'Ultrasound', 'MRI'], 2, 'Ultrasound uses sound waves.', 'Imaging Basics, unit 3'),
+    Q('What does MRI use to make images?', ['X-rays', 'Strong magnetic fields and radio waves', 'Sound waves', 'Visible light'], 1, 'MRI has no ionizing radiation, but metal in the body must be checked first.', 'Imaging Basics, unit 4'),
+    Q('Fluoroscopy is:', ['A still X-ray photo', 'Real-time moving X-ray imaging', 'A kind of ultrasound', 'A blood test'], 1, 'It shows X-ray images live, used to guide catheters. Try it in the Operating Room vessel module.', 'Imaging Basics, unit 2'),
+  ],
+  'MED-301': [
+    Q('Which federal law protects the privacy of patient health information?', ['FMLA', 'HIPAA', 'OSHA', 'ADA'], 1, 'The HIPAA Privacy Rule protects identifiable health information.', 'HIPAA Privacy Rule, 45 CFR Part 164'),
+    Q('Informed consent means the patient:', ['Signed any form', 'Understands the risks, benefits and options, and agrees freely', 'Was told what will happen', 'Has insurance'], 1, 'Understanding and free agreement, not just a signature.', 'Ethics, unit 2'),
+    Q('Before giving a medication, how many patient identifiers should you check?', ['None', 'At least two', 'Only the room number', 'Only the name'], 1, 'Use at least two identifiers, such as name and date of birth. A room number is not one.', 'The Joint Commission National Patient Safety Goals'),
+  ],
+  'MED-401': [
+    Q('How many scored sections does the MCAT have?', ['Two', 'Three', 'Four', 'Six'], 2, 'Chemical/physical, CARS, biological/biochemical, and psychological/social.', 'AAMC'),
+    Q('What is the range of the total MCAT score?', ['200 to 800', '472 to 528', '1 to 36', '0 to 100'], 1, 'Each section is 118 to 132; the total is 472 to 528.', 'AAMC'),
+    Q('After medical school, doctors train in their specialty during:', ['Internship only', 'Residency', 'A gap year', 'Undergrad'], 1, 'Residency lasts about 3 to 7 years depending on the specialty.', 'Pre-Med Pathway, unit 6'),
+  ],
   'YTH-301': [
     Q('What age do you need to be to take the FAA drone pilot test?', ['12', '14', '16', '21'], 2, 'You must be 16 for a Part 107 Remote Pilot certificate.', 'FAA 14 CFR 107.61'),
     Q('Which job moves freight between shippers and trucks without driving?', ['Freight broker', 'Pilot', 'Deckhand', 'Mechanic'], 0, 'Brokers arrange the moves; carriers drive them.', 'Career Explorer'),
