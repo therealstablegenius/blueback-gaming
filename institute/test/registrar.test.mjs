@@ -17,7 +17,7 @@ const call = async (e, method, path, data, headers = {}) => {
 };
 const reg = (e, method, path, data) => call(e, method, '/api/registrar/' + path, data, { authorization: 'Bearer ' + TOKEN });
 
-test('catalog lists 25 courses, free ones priced at zero, loans off', async () => {
+test('catalog lists every course, free ones priced at zero, loans off', async () => {
   const e = await env();
   const { body } = await call(e, 'GET', '/api/catalog');
   assert.equal(body.courses.length, COURSES.length);
@@ -115,4 +115,28 @@ test('free courses enroll before certification', async () => {
   const admit = await reg(e, 'POST', 'admit', { applicationId: app.body.id });
   assert.equal(admit.status, 201);
   assert.equal((await call(e, 'GET', '/api/catalog')).body.paidEnrollmentOpen, false);
+});
+
+test('Discovery earns the Certificate of Discovery; Ezmerelda advises and reports', async () => {
+  const e = await env();
+  const app = await call(e, 'POST', '/api/apply', { name: 'Kim Shaw', email: 'kim@example.com', ageBand: '18+', courseId: 'DISC-100' });
+  const admit = await reg(e, 'POST', 'admit', { applicationId: app.body.id });
+  const t1 = await reg(e, 'GET', 'transcript/' + admit.body.number);
+  assert.equal(t1.body.student.advisor, 'Ezmerelda');
+  const enr = t1.body.courses[0].enrollmentId;
+  await reg(e, 'POST', 'mastery', { enrollmentId: enr, unit: 1, score: 50 });
+  await reg(e, 'POST', 'mastery', { enrollmentId: enr, unit: 1, score: 60 });
+  let r = await reg(e, 'GET', 'report?days=1');
+  assert.match(r.body.text, /compiled by Ezmerelda/);
+  assert.equal(r.body.coach.length, 1, 'two misses show up for a coach');
+  for (let u = 1; u <= 6; u++) await reg(e, 'POST', 'mastery', { enrollmentId: enr, unit: u, score: 90 });
+  const done = await reg(e, 'POST', 'complete', { enrollmentId: enr });
+  assert.equal(done.body.programs.length, 1);
+  assert.equal(done.body.programs[0].title, 'Certificate of Discovery');
+  const v = await call(e, 'GET', '/api/verify/' + done.body.programs[0].code);
+  assert.equal(v.body.kind, 'program');
+  assert.equal(v.body.title, 'Certificate of Discovery');
+  r = await reg(e, 'GET', 'report');
+  assert.equal(r.body.data.programCertificates, 1);
+  assert.equal(r.body.coach.length, 0);
 });

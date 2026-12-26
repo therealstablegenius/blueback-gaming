@@ -11,7 +11,7 @@ export const INSTITUTE = {
 };
 
 export const TRACKS = [
-  { id: 'core', name: 'Learning Core', blurb: 'Five weeks of reading, memory and test skills that every student takes first.' },
+  { id: 'core', name: 'Start Here', blurb: 'Discovery shows you every road, from trucks to the courtroom. The Learning Core gives you five weeks of reading, memory and test skills. Both are free.' },
   { id: 'cdl', name: 'CDL', blurb: 'Free permit prep through Class A and endorsements. Behind-the-wheel training comes from a partner school on FMCSA\u2019s Training Provider Registry.' },
   { id: 'captain', name: 'Captain', blurb: 'Coast Guard licenses from deckhand to near coastal. The app keeps the sea-time log; a USCG-approved provider gives the final exam.' },
   { id: 'pilot', name: 'Pilot', blurb: 'Starts with the Part 107 drone license, then airplane ground school. Flight hours come from a partner flight school.' },
@@ -21,6 +21,7 @@ export const TRACKS = [
 
 // units = mastery checks required before a certificate can be issued.
 export const COURSES = [
+  { id: 'DISC-100', track: 'core', level: 0, title: 'Discovery', units: 6, free: true, leadsTo: 'Choosing your track; the Certificate of Discovery', partner: null },
   { id: 'CORE-100', track: 'core', level: 0, title: 'Learning Core', units: 5, free: true, leadsTo: 'Every other course', partner: null },
 
   { id: 'CDL-101', track: 'cdl', level: 1, title: 'CDL Permit Prep', units: 6, free: true, leadsTo: 'Commercial learner\u2019s permit', partner: null },
@@ -54,3 +55,19 @@ export const COURSES = [
 ];
 
 export const course = id => COURSES.find(c => c.id === id) || null;
+
+// Certificate programs: finish every course listed and the registrar issues
+// the program certificate automatically. All are Blueback Institute
+// certificates of completion, not government licenses.
+export const ADVISOR = { name: 'Ezmerelda', role: 'Student advisor' };
+
+export const PROGRAMS = [
+  { id: 'DISCOVERY', title: 'Certificate of Discovery', courses: ['DISC-100'], blurb: 'Explored every Blueback track and chose a path.' },
+  { id: 'LEARN', title: 'Learning Core Certificate', courses: ['CORE-100'], blurb: 'Mastered reading, memory and test-taking skills.' },
+  { id: 'CDL-PATH', title: 'Commercial Driver Pathway Certificate', courses: ['CORE-100', 'CDL-101', 'CDL-301'], blurb: 'Permit prep and Class A theory, ready for behind-the-wheel training.' },
+  { id: 'CAPTAIN-PATH', title: 'Captain Pathway Certificate', courses: ['CORE-100', 'CAP-001', 'CAP-101'], blurb: 'Deckhand basics and OUPV exam preparation.' },
+  { id: 'PILOT-PATH', title: 'Pilot Pathway Certificate', courses: ['CORE-100', 'PIL-101', 'PIL-201'], blurb: 'Drone pilot and private pilot ground school.' },
+  { id: 'BROKER-PATH', title: 'Freight Broker Certificate', courses: ['CORE-100', 'BRK-101', 'BRK-201'], blurb: 'Freight agent work and opening a licensed brokerage.' },
+  { id: 'MULTIMODAL', title: 'Multimodal Logistics Certificate', courses: ['CORE-100', 'BRK-101', 'BRK-301', 'PIL-501'], blurb: 'Truck, rail, river and air freight coordination.' },
+  { id: 'YOUTH', title: 'Learn to Learn Certificate', courses: ['YTH-101', 'YTH-201', 'YTH-301'], blurb: 'Completed every Youth course.' },
+];

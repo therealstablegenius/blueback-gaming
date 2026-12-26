@@ -88,7 +88,7 @@ test('the Blueback Institute registrar answers under /api/institute and keeps it
  await new Promise(r=>app.server.listen(0,'127.0.0.1',r));
  const req=(url,{method='GET',body,auth}={})=>new Promise((ok,no)=>{const data=body&&JSON.stringify(body);const q=http.request({host:'127.0.0.1',port:app.server.address().port,path:url,method,headers:{Host:host,...(data?{'Content-Type':'application/json'}:{}),...(auth?{Authorization:'Bearer '+auth}:{})}},r=>{let b='';r.on('data',c=>b+=c);r.on('end',()=>ok({status:r.statusCode,json:JSON.parse(b||'null')}));});q.on('error',no);q.end(data);});
  try{
-  const cat=await req('/api/institute/catalog');assert.equal(cat.status,200);assert.equal(cat.json.courses.length,25);assert.equal(cat.json.paidEnrollmentOpen,false);
+  const cat=await req('/api/institute/catalog');assert.equal(cat.status,200);assert.ok(cat.json.courses.length>=26);assert.equal(cat.json.advisor.name,"Ezmerelda");assert.equal(cat.json.paidEnrollmentOpen,false);
   const a=await req('/api/institute/apply',{method:'POST',body:{name:'Azure Test',email:'azure@example.com',ageBand:'18+',courseId:'CDL-101'}});assert.equal(a.status,201);
   assert.equal((await req('/api/institute/registrar/applications')).status,401);
   const list=await req('/api/institute/registrar/applications',{auth:token});assert.equal(list.json.length,1);

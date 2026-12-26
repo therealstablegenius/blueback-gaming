@@ -1,6 +1,6 @@
 // Blueback Institute registrar: a Cloudflare Worker over D1, built on the same
 // pattern as AfroLedger's onboarding worker.
-import { INSTITUTE, TRACKS, COURSES, course } from './catalog.mjs';
+import { INSTITUTE, TRACKS, COURSES, PROGRAMS, ADVISOR, course } from './catalog.mjs';
 import { schedule, balance, AWARD_KINDS, loansEnabled } from './finance.mjs';
 
 const HEADERS = {
@@ -49,7 +49,7 @@ async function catalog(env) {
   const rows = (await q(env, 'SELECT course_id,cents FROM tuition').all()).results;
   const price = Object.fromEntries(rows.map(r => [r.course_id, r.cents]));
   return json({
-    institute: INSTITUTE, tracks: TRACKS,
+    institute: INSTITUTE, tracks: TRACKS, programs: PROGRAMS, advisor: ADVISOR,
     courses: COURSES.map(c => ({ ...c, tuitionCents: c.free ? 0 : price[c.id] ?? null })),
     paidEnrollmentOpen: paidOpen(env),
     financing: { plans: 'Interest-free, no fees, up to 4 payments', grants: true, sponsors: true, afkScholarships: true, loans: loansEnabled(env) },
@@ -75,8 +75,10 @@ async function apply(req, env) {
 }
 
 async function verify(env, code) {
-  need(/^BBI-[A-F0-9]{12}$/.test(code), 'Not a certificate code.', 404);
-  const c = await q(env, 'SELECT code,student_name,course_id,course_title,issued_at,root,anchor_tx,anchor_chain,status FROM certificates WHERE code=?', code).first();
+  need(/^BB[IP]-[A-F0-9]{12}$/.test(code), 'Not a certificate code.', 404);
+  const c = code.startsWith('BBP-')
+    ? await q(env, "SELECT code,student_name,program_id,program_title AS title,issued_at,root,status,'program' AS kind FROM program_certificates WHERE code=?", code).first()
+    : await q(env, "SELECT code,student_name,course_id,course_title AS title,course_title,issued_at,root,anchor_tx,anchor_chain,status,'course' AS kind FROM certificates WHERE code=?", code).first();
   need(c, 'No certificate with that code.', 404);
   return json({ ...c, issuer: INSTITUTE.name, note: 'A Blueback Institute certificate of completion. It is not a government license.' });
 }
@@ -123,13 +125,66 @@ export async function record(env, s) {
       certificate: cert,
     });
   }
-  return { student: { number: s.number, name: s.name, email: s.email, status: s.status }, courses };
+  const programs = (await q(env, 'SELECT code,program_id,program_title,issued_at,status FROM program_certificates WHERE student_id=? ORDER BY issued_at', s.id).all()).results;
+  return { student: { number: s.number, name: s.name, email: s.email, status: s.status, advisor: s.advisor || ADVISOR.name }, courses, programs };
 }
 
 // ---- registrar ------------------------------------------------------------
 async function isRegistrar(req, env) {
   const t = (req.headers.get('authorization') || '').match(/^Bearer (\S{32,})$/)?.[1];
   return !!(t && env.REGISTRAR_TOKEN_SHA256 && await sha256(t) === env.REGISTRAR_TOKEN_SHA256);
+}
+
+// Issue every program certificate whose courses are now all complete.
+async function awardPrograms(env, s) {
+  const done = new Set((await q(env, 'SELECT course_id FROM enrollments WHERE student_id=? AND status=?', s.id, 'completed').all()).results.map(r => r.course_id));
+  const issued = [];
+  for (const p of PROGRAMS) {
+    if (!p.courses.every(id => done.has(id))) continue;
+    const have = await q(env, 'SELECT code FROM program_certificates WHERE student_id=? AND program_id=?', s.id, p.id).first();
+    if (have) continue;
+    const at = now(), code = 'BBP-' + random(6).toUpperCase();
+    const root = '0x' + await sha256(JSON.stringify({ issuer: INSTITUTE.name, code, student: s.number, name: s.name, program: p.id, issued: at }));
+    await q(env, 'INSERT INTO program_certificates(code,student_id,program_id,student_name,program_title,issued_at,root) VALUES(?,?,?,?,?,?,?)', code, s.id, p.id, s.name, p.title, at, root).run();
+    await audit(env, 'registrar', 'program-certificate', { code, student: s.number, program: p.id });
+    issued.push({ code, program: p.id, title: p.title, root });
+  }
+  return issued;
+}
+
+// Ezmerelda's report for Howard: what happened in the school over the last N days.
+export async function report(env, days = 1) {
+  const since = now() - days * 86400;
+  const n = async (sql, ...p) => (await q(env, sql, ...p).first()).n;
+  const data = {
+    applications: await n('SELECT COUNT(*) n FROM applications WHERE created_at>=?', since),
+    waiting: await n("SELECT COUNT(*) n FROM applications WHERE status='submitted'"),
+    admitted: await n('SELECT COUNT(*) n FROM students WHERE created_at>=?', since),
+    students: await n("SELECT COUNT(*) n FROM students WHERE status='active'"),
+    enrollments: await n('SELECT COUNT(*) n FROM enrollments WHERE created_at>=?', since),
+    unitsMastered: await n('SELECT COUNT(*) n FROM mastery WHERE updated_at>=? AND score>=?', since, INSTITUTE.mastery),
+    certificates: await n('SELECT COUNT(*) n FROM certificates WHERE issued_at>=?', since),
+    programCertificates: await n('SELECT COUNT(*) n FROM program_certificates WHERE issued_at>=?', since),
+    moneyInCents: await n("SELECT COALESCE(SUM(CASE WHEN kind='refund' THEN -cents ELSE cents END),0) n FROM ledger WHERE created_at>=?", since),
+    loanInterest: await n('SELECT COUNT(*) n FROM loan_interest WHERE created_at>=?', since),
+  };
+  const coach = (await q(env, `SELECT s.number, s.name, e.course_id, m.unit, m.score, m.attempts FROM mastery m
+      JOIN enrollments e ON e.id=m.enrollment_id JOIN students s ON s.id=e.student_id
+      WHERE m.score<? AND m.attempts>=2 AND e.status='enrolled' ORDER BY m.updated_at DESC LIMIT 25`, INSTITUTE.mastery).all()).results;
+  const quiet = (await q(env, `SELECT s.number, s.name FROM students s WHERE s.status='active' AND s.created_at<? AND NOT EXISTS (
+      SELECT 1 FROM mastery m JOIN enrollments e ON e.id=m.enrollment_id WHERE e.student_id=s.id AND m.updated_at>=?) LIMIT 25`, now() - 14 * 86400, now() - 14 * 86400).all()).results;
+  const usd = c => '$' + (c / 100).toFixed(2);
+  const lines = [
+    `Blueback Institute report for the last ${days === 1 ? 'day' : days + ' days'}, compiled by ${ADVISOR.name}, ${ADVISOR.role.toLowerCase()}.`,
+    `New applications: ${data.applications} (${data.waiting} waiting for a decision).`,
+    `Admitted: ${data.admitted}. Active students: ${data.students}. New enrollments: ${data.enrollments}.`,
+    `Units mastered: ${data.unitsMastered}. Course certificates: ${data.certificates}. Program certificates: ${data.programCertificates}.`,
+    `Money in (payments, grants, sponsors, scholarships, less refunds): ${usd(data.moneyInCents)}.`,
+    coach.length ? `Need a coach (missed a unit twice): ${coach.map(c => `${c.name} (${c.number}) ${c.course_id} unit ${c.unit} at ${c.score}%`).join('; ')}.` : 'Nobody needs a coach right now.',
+    quiet.length ? `No activity in 14 days: ${quiet.map(c => `${c.name} (${c.number})`).join('; ')}.` : 'Every student has been active in the last 14 days.',
+  ];
+  if (data.loanInterest) lines.push(`New student-loan interest: ${data.loanInterest}.`);
+  return { from: ADVISOR, days, generatedAt: now(), data, coach, quiet, text: lines.join('\n') };
 }
 
 async function enrollment(env, id) {
@@ -215,7 +270,8 @@ const registrar = {
       q(env, 'INSERT INTO certificates(code,enrollment_id,student_name,course_id,course_title,issued_at,root) VALUES(?,?,?,?,?,?,?)', code, e.id, s.name, c.id, c.title, issued, root),
     ]);
     await audit(env, 'registrar', 'certificate', { code, student: s.number, course: c.id });
-    return json({ code, root, verifyUrl: `/verify/${code}`, note: 'root can be committed to AfroLedger\u2019s EvidenceRegistry; record the transaction with POST anchor.' }, 201);
+    const programs = await awardPrograms(env, s);
+    return json({ code, root, programs, verifyUrl: `/verify/${code}`, note: 'root can be committed to AfroLedger\u2019s EvidenceRegistry; record the transaction with POST anchor.' }, 201);
   },
 
   async 'POST anchor'(req, env) {
@@ -273,6 +329,11 @@ const registrar = {
     const s = await q(env, 'SELECT * FROM students WHERE id=? OR number=?', rest, rest).first();
     need(s, 'No such student.', 404);
     return json({ issuer: INSTITUTE.name, issuedAt: now(), ...(await record(env, s)) });
+  },
+
+  async 'GET report'(req, env) {
+    const days = Math.min(90, Math.max(1, Number(new URL(req.url).searchParams.get('days')) || 1));
+    return json(await report(env, days));
   },
 
   async 'GET loan-interest'(req, env) {
