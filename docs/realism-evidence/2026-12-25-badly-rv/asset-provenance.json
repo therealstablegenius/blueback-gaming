@@ -1,0 +1,95 @@
+{
+  "scene": "BADLY BROKEN — title preview, chapter 2 and 3 motorhome continuity",
+  "branch": "realism/badly-rv-continuity-20261225-2247",
+  "base": "2107d95d5afb36428eef2f0621f906ab2480c80c",
+  "baseSources": {
+    "axiom0-casino/floor/badly-broken.js": "3f08b271abddc19318c24202622f4478003f40bb",
+    "axiom0-casino/floor/badly-broken.html": "d22eb5b5d23aab1e3b935fa9de08dec13aa6499a",
+    "axiom0-casino/floor/badly-broken.css": "ba2b3ab7ed2618ee3b17f4accd5fa4d935968e2d",
+    "axiom0-casino/floor/walk-kit.css": "3365852edb51e930a5fe57ddba7ab3871c70f809",
+    "axiom0-casino/floor/ales-circle.css": "a1e7ea166d8c5d1f908153d3de0c13cf44a86989",
+    "test-badly.mjs": "6e069feb25111e0951bd6dd7a2b45533525ccc2f",
+    "deploy/badly-lines.mjs": "0081040fa6102d51dacdcf597a1e73c1aac987d9",
+    "package.json": "0ed713e0f46efd5687863975a02c525eab2cd1fe",
+    "axiom0-casino/floor/story-kit.js": "80989a23618e9406441ebeb668beda7ac15d987a",
+    "axiom0-casino/floor/story-voice.js": "43cfbf1e4c3178b6c608041e9c6aa78bcc8f3980",
+    "axiom0-casino/floor/badly-lines.js": "8056ea263480276ada63d04a8cb87a9e3f6a87c9",
+    "axiom0-casino/floor/truth-ave-humans.js": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f",
+    "axiom0-casino/floor/ales-core.js": "1f743a72a7b56e746d0fa67f0ef31f67d3a0832d",
+    "axiom0-casino/floor/ales-models.js": "1215b8dd327c5d39fe8370f8d7c66a81863e8081",
+    "axiom0-casino/floor/badly-core.js": "f5919c6dca1e23603ae10ec384d74768e54168a9",
+    "axiom0-casino/floor/noir-models.js": "d92be7814b195e1f30938a95151e358175ec741b",
+    "axiom0-casino/floor/walk-kit.js": "dc9bf3332161244efafc8c4e6ee6f47f38d87518",
+    "axiom0-casino/floor/kc-tour-lines.js": "a80d7eee4f6a820749ca0189e04b092fd506f5d9",
+    "axiom0-casino/floor/motor-pool.js": "1ccf52151d3c2ad0f9b59886e985e42b3989e116",
+    "axiom0-casino/floor/i70-fleet.js": "085372ec0f841055499e7d022f4af438afc6b60a",
+    "axiom0-casino/floor/i70-bike.js": "b6a32046591ab5168ff3f509421875ac6ea974fa",
+    "axiom0-casino/floor/i70-vehicle.js": "10b978d0328bde035ce31d9b6c713b7b755920d0",
+    "axiom0-casino/floor/i70-car.js": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1",
+    "axiom0-casino/floor/i70-light.js": "106176cbae4e43fd6f0f5ef58e958403e82189d6"
+  },
+  "asset": {
+    "name": "Original Blueback period-inspired motorhome chaseRV",
+    "source": "axiom0-casino/floor/noir-models.js",
+    "gitBlob": "d92be7814b195e1f30938a95151e358175ec741b",
+    "provenance": "Existing original repository procedural geometry and canvas materials; no manufacturer image, model or brand used; no external asset redistribution",
+    "reference": {
+      "url": "https://www.winnebago.com/models/product/specifications/motorhomes/class-a/intent",
+      "use": "Factual published scale comparison only; not a CAD or texture source; no copied visual material"
+    },
+    "units": "game meters",
+    "wheelbase": 4.8,
+    "track": 2.09,
+    "lengthWithBumpers": 8.6,
+    "heightWithAntenna": 3.75,
+    "totalMirrorSpan": 2.99,
+    "materials": {
+      "body": "existing color enamel; desktop generated albedo sRGB and linear roughness, scalar metalness 0; low scalar roughness 0.72",
+      "trim": "existing material batches, chrome/aluminum and seals",
+      "normalMap": false,
+      "displacementMap": false,
+      "compression": "none added"
+    },
+    "quality": {
+      "desktop": {
+        "triangles": 6786,
+        "meshObjects": 26,
+        "geometryBytes": 351916,
+        "textures": [
+          "256x256 albedo",
+          "256x256 roughness",
+          "256x128 fictional plate"
+        ]
+      },
+      "low": {
+        "triangles": 3494,
+        "meshObjects": 26,
+        "geometryBytes": 219820,
+        "textures": [
+          "256x128 fictional plate"
+        ]
+      }
+    },
+    "collision": "Existing analytic gameplay contact unchanged; visual body and neutral wheel geometry measured only",
+    "newAssets": 0,
+    "newDependencies": 0
+  },
+  "aerospaceCandidate": {
+    "name": "satellite-js",
+    "version": "7.2.0",
+    "repository": "https://github.com/shashwatak/satellite-js",
+    "commit": "02cd3def8cd7a29ad2342c6382bea7d2098a893c",
+    "spdx": "MIT",
+    "licenseBlob": "a2d06db2aa2dd1e9859015d9e0ce801ffae23a1a",
+    "copyright": "2013 Shashwat Kandadai, UCSC Jack Baskin School of Engineering",
+    "reviewedBlobs": {
+      "src/index.ts": "56399c44fe3cbb526a8b3820271fb0d58fde0cab",
+      "src/propagation/sgp4.ts": "195ef495ed897c1a0edae45c34098c52c893dc41",
+      "src/transforms.ts": "4235ecac014ed3d9466bf5592b38fc3f175a8431"
+    },
+    "status": "candidate only; retain MIT notice; transitive build/NOTICE/security review, compatibility and performance pending; no import",
+    "usage": "fictional civilian education only",
+    "newlyAcquired": 0
+  }
+}
+

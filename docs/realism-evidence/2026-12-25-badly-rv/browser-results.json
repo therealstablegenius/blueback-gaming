@@ -1,0 +1,400 @@
+[
+  {
+    "version": "before",
+    "device": "desktop",
+    "errors": [],
+    "warning": true,
+    "resume": "Go on from \u201cThe levee\u201d",
+    "metric": {
+      "LOW": false,
+      "STILL": true,
+      "occupied": 1256,
+      "rays": 1404,
+      "meshes": 61,
+      "triangles": 3056,
+      "bytes": 126016,
+      "wheelFloor": [
+        -0.005623208284378067,
+        -0.005623208284378067,
+        -0.005623208284378067,
+        -0.005623208284378067
+      ],
+      "rotation": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "axles": [
+        [
+          -0.98,
+          0.42,
+          -2.7
+        ],
+        [
+          0.98,
+          0.42,
+          -2.7
+        ],
+        [
+          -0.98,
+          0.42,
+          2.1
+        ],
+        [
+          0.98,
+          0.42,
+          2.1
+        ]
+      ],
+      "bbox": [
+        [
+          -1.2149999996647238,
+          -0.17179773035311002,
+          -4.249999999403953
+        ],
+        [
+          1.245000000372529,
+          3.7500000059604646,
+          4.350000011920929
+        ]
+      ],
+      "textures": [],
+      "lights": [
+        0,
+        85,
+        0.55
+      ],
+      "previewRender": {
+        "frame": 10,
+        "calls": 66,
+        "triangles": 146146,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "levee": {
+      "render": {
+        "frame": 14,
+        "calls": 151,
+        "triangles": 129168,
+        "points": 0,
+        "lines": 0
+      },
+      "line": "Dawn. A levee road south of Jeff City. The RV has stopped being a vehicle. There is transmission fluid on the gravel."
+    },
+    "choice": [
+      "Hide the RV and take the horses",
+      "Try to fix it here first"
+    ],
+    "travelM": 1.1994789468563438,
+    "released": true,
+    "save": "2",
+    "horseGoal": "The landing, 329 m",
+    "pass": true
+  },
+  {
+    "version": "before",
+    "device": "touch",
+    "errors": [],
+    "warning": true,
+    "resume": "Go on from \u201cThe levee\u201d",
+    "metric": {
+      "LOW": true,
+      "STILL": true,
+      "occupied": 1256,
+      "rays": 1404,
+      "meshes": 61,
+      "triangles": 3056,
+      "bytes": 126016,
+      "wheelFloor": [
+        -0.005623208284378067,
+        -0.005623208284378067,
+        -0.005623208284378067,
+        -0.005623208284378067
+      ],
+      "rotation": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "axles": [
+        [
+          -0.98,
+          0.42,
+          -2.7
+        ],
+        [
+          0.98,
+          0.42,
+          -2.7
+        ],
+        [
+          -0.98,
+          0.42,
+          2.1
+        ],
+        [
+          0.98,
+          0.42,
+          2.1
+        ]
+      ],
+      "bbox": [
+        [
+          -1.2149999996647238,
+          -0.17179773035311002,
+          -4.249999999403953
+        ],
+        [
+          1.245000000372529,
+          3.7500000059604646,
+          4.350000011920929
+        ]
+      ],
+      "textures": [],
+      "lights": [
+        0,
+        85,
+        0.55
+      ],
+      "previewRender": {
+        "frame": 12,
+        "calls": 59,
+        "triangles": 42910,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "levee": {
+      "render": {
+        "frame": 16,
+        "calls": 151,
+        "triangles": 49248,
+        "points": 0,
+        "lines": 0
+      },
+      "line": "Dawn. A levee road south of Jeff City. The RV has stopped being a vehicle. There is transmission fluid on the gravel."
+    },
+    "choice": [
+      "Hide the RV and take the horses",
+      "Try to fix it here first"
+    ],
+    "travelM": 2.0377903512000564,
+    "released": true,
+    "save": "2",
+    "horseGoal": "The landing, 328 m",
+    "pass": true
+  },
+  {
+    "version": "after",
+    "device": "desktop",
+    "errors": [],
+    "warning": true,
+    "resume": "Go on from \u201cThe levee\u201d",
+    "metric": {
+      "LOW": false,
+      "STILL": true,
+      "occupied": 0,
+      "rays": 1404,
+      "meshes": 26,
+      "triangles": 6786,
+      "bytes": 351916,
+      "wheelFloor": [
+        1.3113021835042815e-08,
+        1.3113021835042815e-08,
+        1.3113021835042815e-08,
+        1.3113021835042815e-08
+      ],
+      "rotation": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "axles": [
+        [
+          -1.045,
+          0.42,
+          -2.7
+        ],
+        [
+          1.045,
+          0.42,
+          -2.7
+        ],
+        [
+          -1.045,
+          0.42,
+          2.1
+        ],
+        [
+          1.045,
+          0.42,
+          2.1
+        ]
+      ],
+      "bbox": [
+        [
+          -1.4950000047683716,
+          -0.16034476396471192,
+          -4.25
+        ],
+        [
+          1.4950000047683716,
+          3.75,
+          4.349999904632568
+        ]
+      ],
+      "textures": [
+        {
+          "width": 256,
+          "height": 256,
+          "colorSpace": "srgb"
+        },
+        {
+          "width": 256,
+          "height": 256,
+          "colorSpace": ""
+        },
+        {
+          "width": 256,
+          "height": 128,
+          "colorSpace": "srgb"
+        }
+      ],
+      "lights": [
+        0,
+        85,
+        0.55
+      ],
+      "previewRender": {
+        "frame": 15,
+        "calls": 32,
+        "triangles": 149876,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "levee": {
+      "render": {
+        "frame": 19,
+        "calls": 117,
+        "triangles": 132898,
+        "points": 0,
+        "lines": 0
+      },
+      "line": "Dawn. A levee road south of Jeff City. The RV has stopped being a vehicle. There is transmission fluid on the gravel."
+    },
+    "choice": [
+      "Hide the RV and take the horses",
+      "Try to fix it here first"
+    ],
+    "travelM": 1.8423504714675094,
+    "released": true,
+    "save": "2",
+    "horseGoal": "The landing, 328 m",
+    "pass": true
+  },
+  {
+    "version": "after",
+    "device": "touch",
+    "errors": [],
+    "warning": true,
+    "resume": "Go on from \u201cThe levee\u201d",
+    "metric": {
+      "LOW": true,
+      "STILL": true,
+      "occupied": 0,
+      "rays": 1404,
+      "meshes": 26,
+      "triangles": 3494,
+      "bytes": 219820,
+      "wheelFloor": [
+        1.3113021779531664e-08,
+        1.3113021779531664e-08,
+        1.3113021779531664e-08,
+        1.3113021779531664e-08
+      ],
+      "rotation": [
+        -1,
+        -1,
+        -1,
+        -1
+      ],
+      "axles": [
+        [
+          -1.045,
+          0.42,
+          -2.7
+        ],
+        [
+          1.045,
+          0.42,
+          -2.7
+        ],
+        [
+          -1.045,
+          0.42,
+          2.1
+        ],
+        [
+          1.045,
+          0.42,
+          2.1
+        ]
+      ],
+      "bbox": [
+        [
+          -1.4950000047683716,
+          -0.16034476396471192,
+          -4.25
+        ],
+        [
+          1.4950000047683716,
+          3.75,
+          4.349999904632568
+        ]
+      ],
+      "textures": [
+        {
+          "width": 256,
+          "height": 128,
+          "colorSpace": "srgb"
+        }
+      ],
+      "lights": [
+        0,
+        85,
+        0.55
+      ],
+      "previewRender": {
+        "frame": 11,
+        "calls": 31,
+        "triangles": 43562,
+        "points": 0,
+        "lines": 0
+      }
+    },
+    "levee": {
+      "render": {
+        "frame": 14,
+        "calls": 117,
+        "triangles": 49686,
+        "points": 0,
+        "lines": 0
+      },
+      "line": "Dawn. A levee road south of Jeff City. The RV has stopped being a vehicle. There is transmission fluid on the gravel."
+    },
+    "choice": [
+      "Hide the RV and take the horses",
+      "Try to fix it here first"
+    ],
+    "travelM": 1.5813488172706804,
+    "released": true,
+    "save": "2",
+    "horseGoal": "The landing, 328 m",
+    "pass": true
+  }
+]
