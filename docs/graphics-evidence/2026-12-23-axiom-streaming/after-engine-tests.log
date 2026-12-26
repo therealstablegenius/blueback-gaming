@@ -1,0 +1,24 @@
+✔ downloads stay at medium unless the player asked for high (1.230069ms)
+✔ grid streaming: nearest first, bounded concurrency, LOD swap, unload, abort (19.250326ms)
+✔ grid streaming: failures stop retrying (0.863134ms)
+✔ tier choice is conservative and an explicit setting always wins (1.927632ms)
+✔ governor holds steady on a device that hits its target (1.653908ms)
+✔ governor lowers resolution before tier, then recovers slowly (4.087575ms)
+✔ governor backs off when raising keeps failing, and ignores hidden-tab gaps (1.491093ms)
+✔ streaming loads nearest first, respects concurrency and does not thrash at a border (13.26996ms)
+✔ streaming aborts late cells without leaking them, and retries failures after a delay (1.329318ms)
+✔ two-bone IK reaches targets, bends forward, keeps limb length and survives extremes (3.812501ms)
+✔ foot planter puts both feet on a slope (2.342879ms)
+✔ repeating a frame does not stack foot corrections, and turning them off restores the animated pose (20.711733ms)
+✔ spatial audio always routes through the output the game supplies (0.940771ms)
+✔ disposing a listed-cell streamer is terminal, including stale updates and zero handles (8.499893ms)
+✔ disposing while a listed cell loads releases its late zero handle once (0.789353ms)
+✔ a stale frame after disposal cannot restart a successfully unloaded cell (0.468848ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 454.306676
