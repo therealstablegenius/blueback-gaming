@@ -18,7 +18,7 @@ const records=createMobilityRecords(()=>window.localStorage);
 const inspection=createAssetPreview({panel:$('vehicle-inspection'),host:$('vehicle-preview-canvas'),title:$('vehicle-preview-title'),turn:$('vehicle-preview-turn'),quality:$('vehicle-preview-quality'),stats:$('vehicle-preview-stats'),close:$('vehicle-preview-close')});
 $('inspect-vehicle').onclick=()=>inspection.show(chosen,$('inspect-vehicle'));
 
-let padStatus='',visible=!document.hidden,previousAttempt=null;
+let padStatus='',visible=!document.hidden,previousAttempt=null,finalRedraw=false;
 try{$('role').value=JSON.parse(localStorage.getItem('bb-the-don-v1')||'{}').mode==='don'?'don':'ally'}catch{}
 for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;opt.textContent='Episode '+c.id+' · '+c.name;$('episode').append(opt)}
 $('episode').value=String(Math.min(9,Math.max(1,Number(query.get('episode'))||1)));
@@ -38,12 +38,16 @@ for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=d
 $('fleet-order').addEventListener('change',list);
 list();
 function clearGraphicsNotice(){
+ finalRedraw=false;
  const notice=$('graphics-status');notice.hidden=true;notice.textContent='';delete notice.dataset.phase;
  for(const id of ['pause','camera','lights','retry'])$(id).disabled=false;
 }
 function graphicsChanged(phase){
  if(!state)return;
  const graphicsLost=phase==='lost';
+ // A debrief normally stops all draws. Restoration invalidates that last
+ // frame too, so request one frozen-state draw on the next visible frame.
+ finalRedraw=!graphicsLost&&state.status==='complete';
  suspendMobilityForGraphics(state,held,padInput);
  last=performance.now();
  const notice=$('graphics-status');
@@ -148,7 +152,11 @@ function frame(t){
  // Check the actual GL flag before polling commands or advancing the clock.
  renderer?.canRender();
  const before=state,pad=pollPad();
- if(!state||!renderer||state!==before||state.status==='complete'||!renderer.canRender())return;
+ if(!state||!renderer||state!==before||!renderer.canRender())return;
+ if(state.status==='complete'){
+  if(finalRedraw){finalRedraw=false;renderer.render(state)}
+  return; // no simulation step, score write, or debrief rebuild
+ }
  stepMobility(state,dt,input(pad));renderer.render(state);hud();
  if(state.status==='complete'){const record=records.complete(state.craft.id,state.cleared,state.support?.completed||0);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'+(state.support?' '+supportStatus(state).label+': '+state.support.completed+'/5'+(record.persistent?' · Local best ':' · Available best ')+(record.profile.support[state.craft.id]||0)+'/5.':'');showDebrief(state,record);$('again').focus()}
 }

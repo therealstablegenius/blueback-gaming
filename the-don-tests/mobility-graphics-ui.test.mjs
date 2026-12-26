@@ -137,10 +137,23 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   // Exercise completed-course interruption and exit; don't write scores a second time.
   for(let i=0;i<5000&&snap().status==='playing';i++)tick();
   assert.equal(snap().status,'complete');const result=snap(),afterWrites=writes;
+  const finalRenderer=renders[1],lastFrame=finalRenderer.frames;
+  tick(5);assert.equal(finalRenderer.frames,lastFrame,'completed view is static before interruption');
   renders[1].lost=true;renders[1].lossEvent();
   assert.equal($('retry').disabled,true);$('retry').onclick();tick();
   assert.deepEqual(snap(),result);assert.equal(writes,afterWrites);
   renders[1].restore();tick();assert.equal($('retry').disabled,false);assert.deepEqual(snap(),result);
+  assert.equal(finalRenderer.frames,lastFrame+1,'the final scene is redrawn once after graphics recovery');
+  tick(5);assert.equal(finalRenderer.frames,lastFrame+1,'recovery does not restart the continuous render loop');
+  assert.equal(writes,afterWrites,'completed record remains exactly once');
+  // A second restoration while the page is hidden retains the queued draw
+  // until visibility returns, without advancing or recording the result.
+  doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));
+  finalRenderer.lost=true;finalRenderer.lossEvent();finalRenderer.restore();tick(3);
+  assert.equal(finalRenderer.frames,lastFrame+1,'hidden page must defer the redraw');
+  doc.hidden=false;doc.dispatchEvent(new Event('visibilitychange'));tick(3);
+  assert.equal(finalRenderer.frames,lastFrame+2,'visible page redraws only once');
+  assert.deepEqual(snap(),result);assert.equal(writes,afterWrites);
   $('retry').click();assert.equal(snap().status,'playing');assert.equal(renders.length,2);assert.equal(writes,afterWrites);
  }finally{hook.deregister();delete globalThis.__donGraphicsTestRenderer;delete globalThis.__donPreviewFactory}
 });
