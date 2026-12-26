@@ -122,3 +122,84 @@ test('Kansas City in 3D flies on the kernel: the Apex 300 and the paraglider ste
   assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /from '\.\/kc-flight\.js'/); assert.match(G, /\.withTrack\(new KernelTrack\(/); assert.match(G, /new AerospaceTelemetryHUD\(/); assert.match(T, /this\.airTrack \|\|= new KernelTrack\(/);
   assert.ok(read('deploy/build-casino.mjs').includes("'kc-flight.js'")); assert.doesNotMatch(G + T + C, /from 'three'/); assert.doesNotMatch(G + T + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
 });
+
+
+function windScenario(altitude = 2000) {
+  const flight = new A.HyperAerospaceCore();
+  flight.state.set([0, altitude, 0, 125, 3, -35], 0);
+  flight.setWind(5, -1, 4);
+  return flight;
+}
+
+test('altitude wind shear changes airspeed, Mach and dynamic pressure at the same simulated flight state', () => {
+  const shear = [0.006, 0.002, -0.004];
+  const flight = windScenario();
+  flight.setWindShear(...shear);
+  flight.step();
+
+  const [, altitude, , vx, vy, vz] = flight.state;
+  const trueAirspeed = Math.hypot(vx - (5 + shear[0] * altitude),
+    vy - (-1 + shear[1] * altitude), vz - (4 + shear[2] * altitude));
+  const [, , density, soundSpeed] = flight.atmo.sampleAtmosphere(altitude);
+  assert.equal(flight.telemetry[0], altitude);
+  assert.ok(Math.abs(flight.telemetry[1] - trueAirspeed) < 1e-9);
+  assert.ok(Math.abs(flight.telemetry[2] - trueAirspeed / soundSpeed) < 1e-12);
+  assert.ok(Math.abs(flight.telemetry[3] - 0.5 * density * trueAirspeed ** 2) < 1e-8);
+});
+
+test('a simulated altitude headwind slows the craft more than a tailwind', () => {
+  const speedAfterShear = (eastShear) => {
+    const flight = windScenario(3000);
+    flight.setWindShear(eastShear, 0, 0);
+    for (let i = 0; i < 360; i++) flight.step();
+    assert.ok(flight.state[1] > 2900);
+    return flight.state[3];
+  };
+  const headwind = speedAfterShear(-0.008);
+  const constant = speedAfterShear(0);
+  const tailwind = speedAfterShear(0.008);
+  assert.ok(headwind < constant && constant < tailwind, [headwind, constant, tailwind].join(' < '));
+});
+
+test('altitude-shear scenarios repeat with identical state and telemetry', () => {
+  const replay = () => {
+    const flight = windScenario();
+    flight.setWindShear(0.008, 0, -0.002);
+    const checkpoints = [];
+    for (let i = 1; i <= 1200; i++) {
+      flight.step();
+      if (i % 120 === 0) {
+        checkpoints.push({
+          tick: flight.tickCount,
+          state: [...flight.state],
+          fixedState: [...flight.fixedState],
+          telemetry: [...flight.telemetry],
+        });
+      }
+    }
+    return checkpoints;
+  };
+  assert.deepEqual(replay(), replay());
+});
+
+test('nonfinite shear components become zero and sea-level contact excludes shear', () => {
+  const plain = windScenario();
+  const invalid = windScenario();
+  invalid.setWindShear(NaN, Infinity, -Infinity);
+  for (let i = 0; i < 120; i++) {
+    plain.step();
+    invalid.step();
+  }
+  assert.deepEqual(invalid.state, plain.state);
+  assert.deepEqual(invalid.telemetry, plain.telemetry);
+
+  // Negative initial altitude exercises the floor clamp at every RK4 stage.
+  const atFloor = windScenario(-1);
+  const withShear = windScenario(-1);
+  withShear.setWindShear(0.008, 0.002, -0.004);
+  atFloor.step();
+  withShear.step();
+  assert.equal(withShear.state[1], 0);
+  assert.deepEqual(withShear.state, atFloor.state);
+  assert.deepEqual(withShear.telemetry, atFloor.telemetry);
+});
