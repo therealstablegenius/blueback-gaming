@@ -28,6 +28,7 @@ import { CitySigns } from './kc-signs.js';
 import { HomeSigns } from './homes-signs.js';
 import { HomePhotos } from './homes-photos.js';
 import { openTour } from './homes-tour.js';
+import { commutePanel } from './homes-commute.js';
 import { homesList, homeSheet, sheet } from './homes-list.js';
 import { money, place, loadHomes } from './homes-core.js';
 import { DistrictPanel } from './kc-third.js';
@@ -96,7 +97,7 @@ let photos = true, nasaMode = false;
 const dressed = Promise.race([loadHomes().then((f) => f.homes.filter((h) => !h.approx && h.look)), new Promise((ok) => setTimeout(() => ok(null), 2000))]);
 async function dress(tile) {
   const list = await dressed || (await Promise.race([loadHomes(), null]))?.homes.filter((h) => !h.approx && h.look); if (!list) return;
-  for (const h of list) { const t = tileAt(h.lat, h.lon); if (t.c !== tile.c || t.r !== tile.r) continue; const p = geo.toMeters(h.lat, h.lon), b = tile.buildings.find((q) => holds(q.pts, p.x, p.z)); if (b) { b.look = { wall: h.look[0], roof: h.look[1] }; if (!b.h && h.floors) b.h = h.floors * 3; } }
+  for (const h of list) { const t = tileAt(h.lat, h.lon); if (t.c !== tile.c || t.r !== tile.r) continue; const p = geo.toMeters(h.lat, h.lon), b = buildingAt(tile.buildings, p.x, p.z); if (b) { b.look = { wall: h.look[0], roof: h.look[1] }; if (!b.h && h.floors) b.h = h.floors * 3; } }
 }
 async function prepare(tile) {
   await dress(tile);
@@ -162,7 +163,9 @@ const souls = new SoulsView(scene, city, { ground: (x, z) => ground(x, z), say: 
 const signs = new CitySigns(scene, city, { ground: (x, z) => ground(x, z), camera, low: LOW });
 // Homes for sale (tools/homes): a yard sign out front, a price tag from above, and the whole list by address.
 const homes = new HomeSigns(scene, { geo, ground: (x, z) => ground(x, z), max: LOW ? 8 : 16, when: new Promise((ok) => { const up = () => (city.live.size ? ok() : setTimeout(up, 400)); up(); }), road: (x, z) => { const n = nearestOnStreets(city.near(x, z, 90).flatMap((t) => t.streets.filter((s) => s.cls <= 3)), x, z); return n && { x: n.x, z: n.z, d: n.d, width: n.street.width }; } });
-const homeBuilding = (h) => { const all = city.near(h.x, h.z, 40).flatMap((t) => t.buildings), on = all.find((b) => holds(b.pts, h.x, h.z)); if (on) return on; let best = null, bd = 9; for (const b of all) { const c = centre(b), d = Math.hypot(c.x - h.x, c.z - h.z); if (d < bd) { bd = d; best = b; } } return best; };
+/** The building a listing stands on: the one its point is in, or the one whose walls come within 9 m of it. */
+function buildingAt(all, x, z) { const on = all.find((b) => holds(b.pts, x, z)); if (on) return on; let best = null, bd = 9; for (const b of all) { if (Math.abs(b.pts[0].x - x) > 120 || Math.abs(b.pts[0].z - z) > 120) continue; const c = centre(b), d = Math.min(Math.hypot(c.x - x, c.z - z), ...b.pts.map((p) => Math.hypot(p.x - x, p.z - z))); if (d < bd) { bd = d; best = b; } } return best; }
+const homeBuilding = (h) => buildingAt(city.near(h.x, h.z, 40).flatMap((t) => t.buildings), h.x, h.z);
 // The front photo of a home for sale settles on its real house as you come up to it.
 const homePhotos = new HomePhotos(scene, { signs: homes, camera, building: homeBuilding, road: homes.road, ground: (x, z) => ground(x, z), night, calm: still, max: LOW ? 2 : 4, offset: (b) => (b.kind === 1 ? 2 : 0.35) });
 let homesPanel = null, homeView = null; // homeView: turn to the front of this house once its photo is placed
@@ -343,7 +346,7 @@ function enterHome(id) {
   let best = null, bd = 30; for (const t of city.near(h.home.x, h.home.z, 40)) for (const b of t.buildings) if (b.kind <= 2) { const c = centre(b), d = Math.hypot(c.x - h.home.x, c.z - h.home.z); if (d < bd) { bd = d; best = b; } }
   if (best) enter(best); else say('No house found at their address yet.');
 }
-const saleAt = (b, c) => homes.near(c.x, c.z, 60).filter((h) => (b && holds(b.pts, h.x, h.z)) || Math.hypot(h.x - c.x, h.z - c.z) < 9); // apartments can have several
+const saleAt = (b, c) => homes.near(c.x, c.z, 60).filter((h) => (b ? homeBuilding(h) === b : Math.hypot(h.x - c.x, h.z - c.z) < 9)); // apartments can have several
 function walkInside(h) { openTour(h, { onExit: () => say('Back outside ' + h.address + '.') }); }
 function enter(b) {
   const c = centre(b), sale = saleAt(b, c), open = sale.find((h) => h.rooms.length && h === homePhotos.picked?.home) || sale.find((h) => h.rooms.length); if (open) return walkInside(open);
@@ -378,7 +381,7 @@ function pick(px, py) {
     if (y !== null) building.push(['Ground elevation', Math.round((y + BASE) * 3.281).toLocaleString() + ' ft']); if ([n, e, w, u].every((v) => v !== null)) { const k = Math.round(Math.hypot(e - w, u - n) / 40 * 100); building.push(['Ground slope', (k < 1 ? 'Level' : 'About ' + k + '%')]); }
   }
   const sale = saleAt(b, c);
-  $('card-sale').replaceChildren(...sale.slice(0, 6).flatMap((h) => { const p = document.createElement('p'); p.className = 'sheet-tag'; p.textContent = 'For sale'; const n = document.createElement('p'); n.className = 'sheet-place'; n.textContent = [h.address, place(h)].filter(Boolean).join(', '); return [p, n, homeSheet(h, (i) => homePhotos.show(h, i))]; }), sheet({ lines: building })); if (sale.length) { homePhotos.show(sale[0]); $('homes-panel').hidden || homesPanel?.mark(sale[0].id); }
+  $('card-sale').replaceChildren(...sale.slice(0, 6).flatMap((h) => { const p = document.createElement('p'); p.className = 'sheet-tag'; p.textContent = 'For sale'; const n = document.createElement('p'); n.className = 'sheet-place'; n.textContent = [h.address, place(h)].filter(Boolean).join(', '); return [p, n, homeSheet(h, (i) => homePhotos.show(h, i)), commutePanel(h)]; }), sheet({ lines: building })); if (sale.length) { homePhotos.show(sale[0]); $('homes-panel').hidden || homesPanel?.mark(sale[0].id); }
   inBtn.textContent = sale.some((h) => h.rooms.length) ? '3D tour' : 'Go inside'; inBtn.hidden = !b; inBtn.onclick = () => { $('card').hidden = true; enter(b); };
   $('drop').href = '/truth-ave?at=' + g.lat.toFixed(6) + ',' + g.lon.toFixed(6); $('card').hidden = false;
 }

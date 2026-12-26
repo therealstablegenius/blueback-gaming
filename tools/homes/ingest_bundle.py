@@ -468,6 +468,36 @@ def public_notes(rows: List[sqlite3.Row], today: str) -> List[List[str]]:
             if r["layer"] in PUBLIC_LAYERS and r["verified_bool"] and (not r["expires"] or r["expires"] >= today)][:8]
 
 
+KINDS = ("grocery", "shopping", "school", "hospital")
+
+
+def load_places(zf: zipfile.ZipFile, saved: Path) -> List[Tuple[str, str, float, float]]:
+    """places.json from places.py, plus any places.csv in the drop (kind, name, lat, lng)."""
+    out: List[Tuple[str, str, float, float]] = []
+    if saved.exists():
+        out += [tuple(p) for p in json.loads(saved.read_text(encoding="utf-8"))["places"]]
+    if "places.csv" in zf.namelist():
+        reader = csv.DictReader(io.StringIO(zf.read("places.csv").decode("utf-8-sig"), newline=""))
+        for r in reader:
+            kind, name, lat, lng = (r.get("kind") or "").strip().lower(), (r.get("name") or "").strip(), _to_float(r.get("lat")), _to_float(r.get("lng"))
+            if kind not in KINDS or not name or lat is None or lng is None:
+                print(f"[skip] places.csv line {reader.line_num}: needs a kind ({', '.join(KINDS)}), name, lat and lng")
+                continue
+            out.append((kind, name[:80], lat, lng))
+    return out
+
+
+def nearest(places: List[Tuple[str, str, float, float]], lat: float, lng: float) -> List[List[Any]]:
+    """The closest of each kind in a straight line: [kind, name, miles]."""
+    best: Dict[str, Tuple[float, str]] = {}
+    k = math.cos(math.radians(lat))
+    for kind, name, y, x in places:
+        d = math.hypot(y - lat, (x - lng) * k) * 69.09
+        if d < best.get(kind, (30.0, ""))[0]:
+            best[kind] = (d, name)
+    return [[kind, best[kind][1], round(best[kind][0], 2)] for kind in KINDS if kind in best]
+
+
 MAX_PHOTOS = 12
 OUTSIDE = re.compile(r"\b(front|rear|back|exterior|outside|yard|street|curb|aerial|drone|deck|patio|porch|garage|driveway|pool|view|lot|plan|floorplan|map)\b", re.I)
 
@@ -654,14 +684,14 @@ def export_geojson(conn: sqlite3.Connection, out_path: Path) -> List[Dict[str, A
 
 # The live Kansas City map: the same edges as GRID in src/kc-tiles.ts (a test compares them).
 KC = {"south": 38.82, "north": 39.40, "west": -94.784, "east": -94.344}
-COLUMNS = ["id", "mls", "a", "zip", "p", "bd", "ba", "sf", "lat", "lon", "zn", "av", "by", "fl", "tour", "model", "n", "unit", "z4", "x", "ph", "lk"]
+COLUMNS = ["id", "mls", "a", "zip", "p", "bd", "ba", "sf", "lat", "lon", "zn", "av", "by", "fl", "tour", "model", "n", "unit", "z4", "x", "ph", "lk", "nr"]
 
 
 def slim(v: Any) -> Any:
     return "" if v is None else int(v) if isinstance(v, float) and v.is_integer() else v
 
 
-def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manifest: Dict[str, Any], out_path: Path) -> Tuple[int, List[str]]:
+def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manifest: Dict[str, Any], out_path: Path, places: List[Tuple[str, str, float, float]]) -> Tuple[int, List[str]]:
     """What the live Kansas City map reads: one short row a home. No owner names, no parcel numbers."""
     show = manifest.get("display") or {}
     if show.get("permitted") is not True or not str(show.get("credit") or "").strip() or not str(show.get("broker") or "").strip():
@@ -689,6 +719,7 @@ def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manife
             ([] if approximate(p["dpv_status"], p["postal_match_confidence"]) else overlay_notes(areas, p["lat"], p["lng"]))
             + public_notes(records_for(conn, p["parcel_id"], p["address"], p["postal_code"]), today),
             p["unit"], p["zip4"], 1 if approximate(p["dpv_status"], p["postal_match_confidence"]) else 0, pics, [c or "" for c in look] if look and any(look) else None,
+            nearest(places, p["lat"], p["lng"]),
         )])
     updated = str(manifest.get("generated_at") or "") or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     feed = {"v": 1, "updated": updated, "broker": show["broker"].strip(), "credit": show["credit"].strip(), "sample": show.get("sample") is True, "c": COLUMNS, "homes": homes}
@@ -719,6 +750,7 @@ def main() -> None:
                 n_overlays = load_overlays(conn, zf)
                 folder = a.db_path.parent / "photos"
                 n_photos = load_photos(conn, zf, folder)
+                places = load_places(zf, a.db_path.parent / "places.json")
 
         features = export_geojson(conn, a.out_geojson)
         print(
@@ -726,7 +758,9 @@ def main() -> None:
             f"media_3d={n_media}, records={n_records}, overlays={n_overlays}, photos={n_photos} -> exported {len(features)} homes for sale to {a.out_geojson}"
         )
         if a.feed:
-            n, ids = export_feed(conn, features, manifest, a.feed)
+            n, ids = export_feed(conn, features, manifest, a.feed, places)
+            if not places:
+                print("[info] No distances to schools, stores or hospitals: run places.py once and keep places.json next to the database.")
             files = export_photos(ids, folder, a.feed)
             print(f"[done] {n} homes in the map feed {a.feed}" + (f", {len(ids)} photos in {', '.join(f.name for f in files)}" if files else ""))
     except (PermissionError, FileNotFoundError, ValueError) as e:

@@ -81,3 +81,9 @@ npx wrangler kv bulk put homes-photos-001.json --binding HOMES --remote --config
 A photo leaves the store 30 days after its last upload, so load a fresh drop at least monthly. The map fetches only the photos of the few homes nearest the visitor, from this site and nowhere else.
 
 The 3D tour projects each indoor picture onto a room from where the camera stood. From the doorway you see the picture exactly; walk and the room opens up. It is not a measured scan: room sizes are ours, and what a picture doesn't show is plain wall in its own colors.
+
+## Nearby places and the drive to work
+
+`python tools/homes/places.py places.json` once, on a computer with normal internet access, and keep `places.json` next to the database. It saves public schools (NCES), hospitals (HIFLD) and grocery stores (USDA). Add shopping centers or anything missing with `places.csv` in the drop: `kind,name,lat,lng`, where kind is grocery, shopping, school or hospital.
+
+Every home then shows its closest of each, by estimated drive. The drive-to-work calculator needs nothing: visitors type an address, which goes through the map's own address search, and it is kept only on their device. Times are estimates from distance and typical speeds, with no live traffic.

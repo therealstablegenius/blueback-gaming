@@ -64,6 +64,17 @@ test('inside: the picture is exact from the doorway, every wall is out of reach,
   writeFileSync(join(dir, 'grid.mjs'), readFileSync('axiom0-casino/floor/kc-grid.js', 'utf8')); const G = await import(pathToFileURL(join(dir, 'grid.mjs')).href), b = {pts: [[0, 0], [9, 0], [9, 12], [0, 12]].map(([x, z]) => ({x, z})), kind: 1, h: 7}, tile = (look) => ({origin: {x: 0, z: 0}, streets: [], addresses: [], buildings: [look ? {...b, look} : b]}), make = (t) => G.buildGeometry(t, {triangulate: (p) => p.slice(2).map((_, i) => [0, i + 1, i + 2])}).layers;
   const painted = make(tile({wall: 0x3366cc, roof: 0xaa2211})), plain = make(tile()); assert.ok(painted.siding.pos.length > 0); assert.notDeepEqual(painted.roof.col, plain.roof.col); assert.deepEqual(make(tile({wall: null, roof: null})), plain);
 });
+test('nearby and the drive to work: closest of each kind, sensible times, honest limits', async () => {
+  writeFileSync(join(dir, 'com.mjs'), readFileSync('axiom0-casino/floor/homes-commute.js')); const W = await import(pathToFileURL(join(dir, 'com.mjs')).href), a = feed.homes.find((h) => h.id === 'S-1');
+  assert.deepEqual(a.nearby.map((n) => [n.kind, n.name]), [['Groceries', 'SAMPLE Market'], ['Shopping', 'SAMPLE Shopping Center'], ['Public school', 'SAMPLE Elementary School'], ['Hospital', 'SAMPLE Hospital']]); assert.match(first.stdout, /places.csv line \d+: needs a kind/);
+  assert.ok(Math.abs(W.line({lat: 39.0835, lon: -94.5522}, a) - a.nearby[0].straight) < 0.01, 'the importer and the page measure alike');
+  let last = 0; for (let m = 0; m < 40; m += 0.25) { const d = W.drive(m), r = W.drive(m, true); assert.ok(d.minutes >= last && r.minutes >= d.minutes); last = d.minutes; } assert.equal(W.drive(0).minutes, 1); assert.ok(W.drive(10).minutes > 16 && W.drive(10).minutes < 26, 'ten miles: ' + W.drive(10).minutes);
+  const c = W.cost({miles: 10, minutes: 20}, {days: 5, mpg: 25, gas: 3}); assert.equal(c.month, 48); assert.equal(c.hours, 160); assert.deepEqual(W.clean({days: 99, mpg: 0, gas: 'x', work: {label: 1}}), {work: null, days: 7, mpg: 5, gas: 3, rush: true});
+  const work = {lat: 39.0912, lon: -94.5634}; assert.equal(H.list(feed.homes, {sort: 'work', work})[0].id, 'S-6');
+  const got = JSON.parse(py(`import json, places as p
+pages = [{'features': [{'attributes': {'NAME': 'TRUMAN HOSPITAL', 'STATUS': 'OPEN'}, 'geometry': {'x': -94.5, 'y': 39}}, {'attributes': {'NAME': 'Old', 'STATUS': 'CLOSED'}, 'geometry': {'x': -94.5, 'y': 39}}], 'exceededTransferLimit': True}, {'features': [{'attributes': {'NAME': 'Second', 'STATUS': 'OPEN'}, 'geometry': {'x': -94.6, 'y': 39.1}}]}]
+print(json.dumps(p.fetch('hospital', lambda u: pages.pop(0))))`)); assert.deepEqual(got, [['hospital', 'Truman Hospital', 39, -94.5], ['hospital', 'Second', 39.1, -94.6]]);
+});
 test('list: house by house down the block, search, price and beds', () => {
   assert.deepEqual(H.list(feed.homes).map((h) => h.id), ['S-3', 'S-1', 'S-2', 'S-6']); assert.deepEqual(H.list(feed.homes, {q: 'prospect 64128'}).length, 2); assert.deepEqual(H.list(feed.homes, {max: 200000}).map((h) => h.id), ['S-1', 'S-2']); assert.equal(H.list(feed.homes, {beds: 4}).length, 1);
   assert.deepEqual(H.list(feed.homes, {sort: 'low'}).map((h) => h.id), ['S-2', 'S-1', 'S-3', 'S-6'], 'no price goes last'); assert.equal(H.list(feed.homes, {sort: 'near', from: {lat: 39.0912, lon: -94.5634}})[0].id, 'S-6'); assert.equal(H.short(1250000), '$1.25M'); assert.equal(H.short(185000), '$185K');

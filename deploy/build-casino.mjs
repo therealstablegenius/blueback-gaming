@@ -12,7 +12,7 @@ const floorFiles=['bb-campaign.js','kc-tour.js','kc-ground.js','kc-today.js','mo
 floorFiles.push('kc-civic.js','kc-third-tour.js','kc-civic-data.js','kc-civic.css','nasa-regional.js');
 floorFiles.push('keeper.html','keeper.css','keeper.js','keeper-core.js','keeper-levels.js','keeper-book.js','keeper-art.js','keeper-view.js','keeper-gps.js','keeper-places.js','keeper-sound.js','keeper-say.js','keeper-city.json','keeper-floor.mp4','keeper-floor.jpg','keeper-share.jpg');
 floorFiles.push('river-stage.js');
-floorFiles.push('homes.html','homes.js','homes.css','homes-core.js','homes-list.js','homes-signs.js','homes-photos.js','homes-tour.js'); // homes for sale, on the live Kansas City map
+floorFiles.push('homes.html','homes.js','homes.css','homes-core.js','homes-list.js','homes-signs.js','homes-photos.js','homes-tour.js','homes-commute.js'); // homes for sale, on the live Kansas City map
 const i70ExitIndex=floorFiles.indexOf('i70-exits.js');
 if(i70ExitIndex<0) throw new Error('i70-exits.js missing from casino floor build');
 floorFiles.splice(i70ExitIndex + 1, 0, 'i70-route.js', 'i70-scenery.js', 'i70-buildings.js', 'i70-car.js', 'i70-vehicle.js', 'i70-bike.js', 'i70-fleet.js', 'i70-trees.js', 'i70-towers.js', 'i70-sun.js', 'i70-light.js', 'i70-skyline.js', 'i70-downtown.js', 'i70-season.js', 'i70-snow.js', 'i70-snowfall.js');

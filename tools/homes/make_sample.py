@@ -30,6 +30,9 @@ OV = {"type": "FeatureCollection", "features": [
      "geometry": {"type": "Polygon", "coordinates": [_box(-94.5530, 39.0760, -94.5520, 39.0770), _box(-94.5524, 39.0763, -94.5522, 39.0765)]}},
     {"type": "Feature", "properties": {"layer": "flood", "summary": "no source"}, "geometry": {"type": "Polygon", "coordinates": [_box(-95, 39, -94, 40)]}}]}
 
+PL = [["kind", "name", "lat", "lng"], ["grocery", "SAMPLE Market", 39.0835, -94.5522], ["grocery", "SAMPLE Far Market", 39.2, -94.5], ["shopping", "SAMPLE Shopping Center", 39.0412, -94.5921],
+      ["school", "SAMPLE Elementary School", 39.0731, -94.5475], ["hospital", "SAMPLE Hospital", 39.0851, -94.5752], ["casino", "SAMPLE", 39, -94]]
+
 
 def lot(pid, lat, lon, zoning):
     a, b = 0.00012, 0.00018
@@ -62,7 +65,7 @@ def interior(name, wall, floor, w=1500, h=1000):
 
 
 def build(path, permitted=True, rows=R, photos=False, photos_ok=True):
-    files = {"listings.csv": table([H, *rows]), "media_and_3d.csv": table(M), "records.csv": table(C), "overlays.geojson": json.dumps(OV).encode(),
+    files = {"listings.csv": table([H, *rows]), "media_and_3d.csv": table(M), "records.csv": table(C), "overlays.geojson": json.dumps(OV).encode(), "places.csv": table(PL),
              "parcels.geojson": json.dumps({"type": "FeatureCollection", "features": [lot("2944001", 39.07677, -94.55227, "R-1.5"), lot("2944002", 39.0764, -94.5523, "R-1.5")]}).encode()}
     man = {"generated_at": "2026-12-25T12:00:00Z", "checksums": {k: hashlib.sha256(v).hexdigest() for k, v in files.items()}}
     if permitted:

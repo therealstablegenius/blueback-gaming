@@ -3,13 +3,14 @@ const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : null), str
 const https = (v) => { try { const u = new URL(v); return u.protocol === 'https:' ? u.href : ''; } catch { return ''; } };
 export const NONE = Object.freeze({ homes: Object.freeze([]), credit: '', broker: '', updated: null, sample: false });
 
+export const NEARBY = { grocery: 'Groceries', shopping: 'Shopping', school: 'Public school', hospital: 'Hospital' };
 /** photos: every picture's id. labels: what each shows. rooms: the ones taken indoors, for the walk inside. */
 function pictures(ph) { const list = (Array.isArray(ph) ? ph : []).filter((p) => /^[a-f0-9]{24}$/.test(p?.[0])).slice(0, 12).map((p) => ({ id: p[0], label: str(p[1], 40), inside: p[2] === 1 })); return { photos: list.map((p) => p.id), labels: list.map((p) => p.label), rooms: list.filter((p) => p.inside) }; }
 /** The feed, checked. A home with no address or no place on the map is left out; a missing price stays missing. */
 export function readFeed(d) {
   if (d?.v !== 1 || !Array.isArray(d.homes)) throw Error('not a homes feed');
   const c = Array.isArray(d.c) ? d.c : [], homes = d.homes.map((row) => Object.fromEntries(c.map((k, i) => [k, row?.[i]]))).map((h) => ({ id: str(h.id, 60), mls: str(h.mls, 60), address: str(h.a), zip: str(h.zip, 10), price: num(h.p) > 0 ? h.p : null, beds: num(h.bd), baths: num(h.ba), sqft: num(h.sf) > 0 ? h.sf : null,
-    lat: num(h.lat), lon: num(h.lon), zoning: str(h.zn, 40), assessed: num(h.av), office: str(h.by, 120), floors: num(h.fl) > 0 ? h.fl : null, unit: str(h.unit, 20), zip4: /^\d{4}$/.test(h.z4) ? h.z4 : '', approx: h.x === 1, ...pictures(h.ph), look: Array.isArray(h.lk) ? h.lk.slice(0, 2).map((v) => (/^[a-f0-9]{6}$/.test(v) ? parseInt(v, 16) : null)) : null, tour: https(h.tour), model: https(h.model), notes: (Array.isArray(h.n) ? h.n : []).slice(0, 12).map((n) => ({ layer: str(n?.[0], 60), text: str(n?.[1], 200), agency: str(n?.[2], 80), date: str(n?.[3], 10) })).filter((n) => n.layer && n.text && n.agency) })).filter((h) => h.id && h.address && h.lat !== null && h.lon !== null);
+    lat: num(h.lat), lon: num(h.lon), zoning: str(h.zn, 40), assessed: num(h.av), office: str(h.by, 120), floors: num(h.fl) > 0 ? h.fl : null, unit: str(h.unit, 20), zip4: /^\d{4}$/.test(h.z4) ? h.z4 : '', approx: h.x === 1, ...pictures(h.ph), nearby: (Array.isArray(h.nr) ? h.nr : []).filter((n) => NEARBY[n?.[0]] && str(n[1]) && num(n[2]) !== null).map((n) => ({ kind: NEARBY[n[0]], name: str(n[1], 80), straight: n[2] })), look: Array.isArray(h.lk) ? h.lk.slice(0, 2).map((v) => (/^[a-f0-9]{6}$/.test(v) ? parseInt(v, 16) : null)) : null, tour: https(h.tour), model: https(h.model), notes: (Array.isArray(h.n) ? h.n : []).slice(0, 12).map((n) => ({ layer: str(n?.[0], 60), text: str(n?.[1], 200), agency: str(n?.[2], 80), date: str(n?.[3], 10) })).filter((n) => n.layer && n.text && n.agency) })).filter((h) => h.id && h.address && h.lat !== null && h.lon !== null);
   return { homes, credit: str(d.credit, 600), broker: str(d.broker, 160), updated: str(d.updated, 40) || null, sample: d.sample === true };
 }
 let asked = null;
@@ -31,10 +32,10 @@ export function dated(iso) { const t = Date.parse(iso || ''); return Number.isFi
 /** "2701 Prospect" sorts by street, then by number, so the list reads house by house down the block. */
 export function streetOf(address) { const m = /^(?:\D*?\s)?(\d+[A-Z]?)(?:-\S+)?\s+(?:[NSEW]\s+)?(.+)$/i.exec(address); return m ? { street: m[2].toUpperCase(), n: parseInt(m[1], 10) } : { street: address.toUpperCase(), n: 0 }; }
 const miles = (a, h) => Math.hypot((h.lat - a.lat) * 69, (h.lon - a.lon) * 69.17 * Math.cos(a.lat * Math.PI / 180));
-export const SORTS = { address: 'By street', low: 'Lowest price', high: 'Highest price', near: 'Nearest' };
-export function list(homes, { q = '', max = Infinity, beds = 0, sort = 'address', from = null } = {}) {
+export const SORTS = { address: 'By street', low: 'Lowest price', high: 'Highest price', near: 'Nearest', work: 'Drive to work' };
+export function list(homes, { q = '', max = Infinity, beds = 0, sort = 'address', from = null, work = null } = {}) {
   const words = q.toLowerCase().split(/[\s,]+/).filter(Boolean), out = homes.filter((h) => { const t = (h.address + ' ' + h.zip + ' ' + h.mls).toLowerCase(); return words.every((w) => t.includes(w)) && (max === Infinity || (h.price !== null && h.price <= max)) && (!beds || (h.beds ?? 0) >= beds); });
-  const by = { address: (a, b) => { const p = streetOf(a.address), r = streetOf(b.address); return p.street.localeCompare(r.street) || p.n - r.n; }, low: (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || 0, high: (a, b) => (b.price ?? -1) - (a.price ?? -1), near: (a, b) => (from ? miles(from, a) - miles(from, b) : 0) };
+  const by = { address: (a, b) => { const p = streetOf(a.address), r = streetOf(b.address); return p.street.localeCompare(r.street) || p.n - r.n; }, low: (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || 0, high: (a, b) => (b.price ?? -1) - (a.price ?? -1), work: (a, b) => (work ? miles(work, a) - miles(work, b) : 0), near: (a, b) => (from ? miles(from, a) - miles(from, b) : 0) };
   return out.sort((a, b) => { const d = by[sort in by ? sort : 'address'](a, b); return Number.isNaN(d) ? 0 : d; });
 }
 /** Which homes are close by, without looking at the rest: they are filed by 250 m square. Homes need x and z. */
