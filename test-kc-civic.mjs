@@ -37,7 +37,7 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,222);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,228);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -573,7 +573,7 @@ test('civic v36 five official link-only resources are accessible without inferre
 
 test('civic v38 retains verified public education, regional resilience and Census resource links without new stops',()=>{
  const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v38.json'));
- assert.equal(d.references.length,4);assert.equal(d.candidateTotals.staticLinks,RESOURCES.length);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ assert.equal(d.references.length,4);assert.equal(d.candidateTotals.staticLinks,222);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
  assert.equal(d.nationalCoverage.newRuntimeMaps,0);assert.equal(d.nationalCoverage.importedRecords,0);
  for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.ok(r.datasetId&&r.sourceDate&&r.coverage&&r.crs);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
 });
@@ -587,4 +587,27 @@ test('2026 national Gazetteer cache is source reference only and keeps the wrong
  for(const f of p.files){assert.equal(f.rows,f.uniqueGEOIDFQ);assert.equal(f.referenceOnly,true);assert.match(f.sha256,/^[a-f0-9]{64}$/);assert.match(f.sourceURL,/2026_Gazetteer/);}
  assert.match(p.sourceDiscrepancy.actualLinkedFile,/2025_Gazetteer/);assert.match(p.sourceDiscrepancy.status,/held/);
  assert.equal(p.runtimeMapped,0);assert.equal(p.gameplayVerified,0);assert.equal(p.newCivicResources,0);assert.equal(p.newPlayableStreetIdentities,0);
+});
+
+test('civic v40 preserves existing tour and adds four confirmed official directory links only',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v40.json'));
+ assert.equal(d.references.length,4);assert.equal(d.candidateTotals.staticLinks,226);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ assert.equal(d.nationalCoverage.newRuntimeMaps,0);assert.equal(d.nationalCoverage.importedRecords,0);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.ok(r.datasetId&&r.sourceDate&&r.coverage&&r.crs);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
+});
+test('national legislative boundaries are 2025 generalized reference only; no runtime or playable count credit',()=>{
+ const p=JSON.parse(readFileSync('docs/civic-map/sources/civic-legislative-boundaries-v1-manifest.json'));
+ const v=JSON.parse(readFileSync('docs/civic-map/sources/civic-legislative-boundaries-v1-validation.json'));
+ assert.equal(p.source_vintage,'2025');assert.equal(p.observed,7277);assert.equal(p.geometry_ready,7277);assert.equal(p.regions.length,56);assert.equal(p.quarantine.length,0);
+ assert.equal(p.regions.reduce((n,r)=>n+r.geometry_ready,0),p.geometry_ready);assert.equal(p.regions.find(r=>r.stateFIPS==='29').geometry_ready,205);
+ assert.equal(p.runtime_mapped,0);assert.equal(p.gameplay_verified,0);assert.equal(p.new_civic_resources,0);assert.equal(p.new_playable_streets,0);
+ assert.equal(v.passed,true);assert.equal(v.unique_geometry_ids,p.geometry_ready);assert.deepEqual(v.by_type,{'congress-119':441,'state-upper':1961,'state-lower':4875});
+});
+
+test('civic v41 integrates exactly two additional verified publisher links and no new stops',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v41.json'));
+ assert.equal(d.references.length,2);assert.equal(d.candidateTotals.staticLinks,RESOURCES.length);assert.equal(d.candidateTotals.tourStops,THIRD_TOUR.length);
+ for(const r of d.references){assert.equal(r.response,200);assert.equal(r.termsResponse,200);assert.match(r.sha256AtReview,/^[a-f0-9]{64}$/);assert.match(r.termsSHA256,/^[a-f0-9]{64}$/);assert.equal(r.importedRecords,0);assert.equal(r.integration,'static-link');assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url&&q.description===r.description).length,1);}
+ const v=JSON.parse(readFileSync('docs/civic-map/sources/civic-statistical-areas-v1-validation.json'));
+ assert.equal(v.passed,true);assert.deepEqual(v.counts,{cbsa:935,csa:184,metdiv:37});assert.equal(v.unique_layer_feature_ids,1156);assert.equal(v.states_50_and_dc,true);assert.equal(v.runtime_integrated,0);assert.equal(v.gameplay_verified,0);
 });

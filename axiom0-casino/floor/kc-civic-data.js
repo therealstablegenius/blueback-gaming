@@ -1,9 +1,15 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-25.
-export const CHECKED = '2026-12-25';
+export const CHECKED = '2026-12-26';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "Ashland Square Sprayground", "Official park amenity reference; check current opening and seasonal availability with KC Parks", "https://kcparks.org/places/ashland-sprayground/"],
+  ["City / regional", "Kansas City Downtown Airport – Wheeler Field", "Official airport overview for visitors and aviation services; check current operating conditions and access", "https://flymkc.com/"],
+  ["City / regional", "Wheeler Field aviation services", "Official directory of airport businesses, general aviation, hangar and fuel services; verify availability with the operator", "https://flymkc.com/services"],
+  ["City / regional", "Kansas City Aviation Department", "Municipal airport system and public agency information; no live aircraft observations or operational guidance", "https://flykc.com/about-us"],
   ["City / regional", "MARC regional climate action plan", "Voluntary ten-county regional resilience plan and publisher documents; no official endorsement or live hazard status", "https://marc.org/environment/environment-plans/climate-action-plan"],
   ["Missouri", "Missouri school directory and map", "Official public school district and building directory; reference maps, verify district boundaries with local authorities", "https://dese.mo.gov/data-system-management/directory"],
   ["Missouri", "Missouri school district reference maps", "Official school district area and legislative-district references; not legal boundaries or eligibility determinations", "https://dese.mo.gov/financial-admin-services/school-governance/maps"],
+  ["Federal", "Census 119th Congress district reference maps", "Historical 119th Congress (2025–2027) map series; check current jurisdiction with the official publisher, not voting eligibility or legal boundaries", "https://www.census.gov/geographies/reference-maps/2025/geo/cong-dist-119-wall.html"],
+  ["Federal", "Census metro and micro area delineation files", "Official statistical area definitions and downloadable delineations; vintage varies, not legal boundaries or service eligibility", "https://www.census.gov/programs-surveys/metro-micro/about/delineation-files.html"],
   ["Federal", "Census 2026 Gazetteer geography files", "Public geographic codes, area measurements and representative coordinates; not entrances, service locations or legal boundaries", "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.2026.html"],
   ["City / regional", "MARC downloadable regional maps", "Regional boundary, Census, digital equity and housing map downloads; check each dataset’s vintage and terms", "https://marc.org/data-maps/download-data-and-maps"],
   ["Missouri", "Missouri environmental public health tracking", "Official aggregate environmental health maps and data; source dates vary; not individual records or current clinical information", "https://health.mo.gov/data-dashboards-tools/mophims-missouri-public-health-information-management-system/environmental-tracking"],

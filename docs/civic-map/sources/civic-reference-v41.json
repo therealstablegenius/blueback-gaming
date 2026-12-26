@@ -1,0 +1,57 @@
+{
+  "version": 41,
+  "date": "2026-12-26",
+  "references": [
+    {
+      "group": "City / regional",
+      "name": "Ashland Square Sprayground",
+      "description": "Official park amenity reference; check current opening and seasonal availability with KC Parks",
+      "url": "https://kcparks.org/places/ashland-sprayground/",
+      "finalURL": "https://kcparks.org/places/ashland-sprayground/",
+      "publisher": "Kansas City Parks and Recreation",
+      "coverage": "Ashland Square Park, Kansas City, Missouri",
+      "response": 200,
+      "sha256AtReview": "041c384e8aaa3c2847a2455214bcf27b49ce7c5da8d22b8388b1180ad161c5b6",
+      "termsURL": "https://kcparks.org/legal-disclaimer/",
+      "termsResponse": 200,
+      "termsSHA256": "675fff942cb7d9d7f87d7e94cbd002c208cf82148e0344bcab218d94560fd0b2",
+      "termsScope": "Outbound link only; no copied contents, geometry, service availability or redistribution rights inferred",
+      "datasetId": "Publisher public webpage; no issued GIS dataset ID",
+      "sourceDate": "Publisher page checked 2026-12-26; no geometry vintage asserted",
+      "crs": "Not applicable to static link",
+      "reviewDate": "2026-12-26",
+      "integration": "static-link",
+      "importedRecords": 0
+    },
+    {
+      "group": "Federal",
+      "name": "Census metro and micro area delineation files",
+      "description": "Official statistical area definitions and downloadable delineations; vintage varies, not legal boundaries or service eligibility",
+      "url": "https://www.census.gov/programs-surveys/metro-micro/about/delineation-files.html",
+      "finalURL": "https://www.census.gov/programs-surveys/metro-micro/about/delineation-files.html",
+      "publisher": "U.S. Census Bureau",
+      "coverage": "United States and Puerto Rico",
+      "response": 200,
+      "sha256AtReview": "d3a78fdef7c05f2186525b1424da09c60a336cafb9438e29c910f6d840b721ac",
+      "termsURL": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "termsResponse": 200,
+      "termsSHA256": "b685a3216f894865404eb65587641315a572b9ca5ee52d0ef6b459b5ddda6ea7",
+      "termsScope": "Outbound link only; no copied contents, geometry, service availability or redistribution rights inferred",
+      "datasetId": "Publisher public webpage; no issued GIS dataset ID",
+      "sourceDate": "Publisher page checked 2026-12-26; no geometry vintage asserted",
+      "crs": "Not applicable to static link",
+      "reviewDate": "2026-12-26",
+      "integration": "static-link",
+      "importedRecords": 0
+    }
+  ],
+  "candidateTotals": {
+    "staticLinks": 228,
+    "tourStops": 44
+  },
+  "nationalCoverage": {
+    "newRuntimeMaps": 0,
+    "importedRecords": 0
+  },
+  "limitations": "Two links only; no new map stops. Statistical boundary reference package remains offline and not integrated."
+}
