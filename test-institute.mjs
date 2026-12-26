@@ -90,3 +90,33 @@ test('operating room: motion meter measures path, straightness and every procedu
   const v = orCore.vitals({ hr: 72, loss: 0, bleeds: 3 }, 10);
   assert.ok(v.loss > 0 && v.hr > 72 && v.sys < 118, 'bleeding moves the training-model vitals');
 });
+
+const ekg = await esm('./axiom0-casino/floor/ekg-core.js');
+
+test('EKG lab: every rhythm draws, and the strips measure the way the course teaches', () => {
+  for (const id of Object.keys(ekg.RHYTHMS)) {
+    const s = ekg.schedule(id, 12, 3);
+    for (let t = 0; t < 12; t += 0.013) assert.ok(Number.isFinite(ekg.voltage(s, t)), id);
+    const a = ekg.answers(s), R = ekg.RHYTHMS[id];
+    if (R.rate[1] && !a.droppedP) assert.ok(a.rate >= R.rate[0] - 12 && a.rate <= R.rate[1] + 12, `${id} rate ${a.rate}`);
+  }
+  const nsr = ekg.answers(ekg.schedule('nsr', 12, 5));
+  assert.ok(nsr.pr >= 0.12 && nsr.pr <= 0.2 && nsr.regular && nsr.droppedP === 0, 'normal sinus');
+  assert.ok(ekg.answers(ekg.schedule('avb1', 12, 5)).pr > 0.2, 'first-degree block has a long PR');
+  const w = ekg.schedule('avb2i', 12, 5).beats.filter(b => b.qrs != null && b.p != null).map(b => b.pr);
+  assert.ok(w[1] > w[0] && w[2] > w[1], 'Wenckebach PR lengthens');
+  assert.ok(ekg.answers(ekg.schedule('avb2i', 12, 5)).droppedP >= 1, 'and then drops a beat');
+  assert.ok(!ekg.answers(ekg.schedule('afib', 12, 5)).regular, 'atrial fibrillation is irregular');
+  assert.ok(ekg.schedule('afib', 12, 5).beats.every(b => b.p == null), 'with no P waves');
+  assert.equal(ekg.rateFrom300(4), 75);
+  assert.equal(ekg.rateFromRR(0.8), 75);
+});
+
+test('EKG lab: 12-lead placement checks the standard landmarks', () => {
+  const v1 = ekg.ELECTRODES.find(e => e.id === 'V1'), v2 = ekg.ELECTRODES.find(e => e.id === 'V2'), v4 = ekg.ELECTRODES.find(e => e.id === 'V4');
+  assert.ok(v1.x < 50 && v2.x > 50 && v1.y === v2.y, 'V1 and V2 sit either side of the sternum at the same space');
+  assert.ok(['V5', 'V6'].every(id => ekg.ELECTRODES.find(e => e.id === id).y === v4.y), 'V5 and V6 are level with V4');
+  assert.ok(ekg.checkPlacement('V4', v4.x + 1, v4.y + 1).ok && !ekg.checkPlacement('V4', v1.x, v1.y).ok);
+  const page = readFileSync(new URL('./axiom0-casino/floor/ekg.html', import.meta.url), 'utf8');
+  assert.ok(!/<script(?![^>]*src)/.test(page), 'no inline scripts');
+});

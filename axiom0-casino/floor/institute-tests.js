@@ -205,6 +205,16 @@ export const TESTS = {
     Q('One rescuer, adult CPR: what is the ratio of compressions to breaths?', ['15:2', '30:2', '5:1', '50:5'], 1, '30 compressions, then 2 breaths.', 'American Heart Association CPR guidelines'),
     Q('What should you do first when you find someone collapsed?', ['Give water', 'Check the scene is safe', 'Move them to a car', 'Start rescue breaths'], 1, 'Make sure the scene is safe for you, then check responsiveness and call for help.', 'First aid, unit 1'),
   ],
+  'MED-140': [
+    Q('At standard paper speed, how long is one small box?', ['0.02 s', '0.04 s', '0.20 s', '1 s'], 1, 'At 25 mm a second, one 1 mm box is 0.04 s; a big box of five is 0.20 s.', 'EKG Lab, Learn'),
+    Q('There are 4 big boxes between two R waves. What is the rate?', ['50', '60', '75', '100'], 2, '300 divided by the big boxes: 300 / 4 = 75 a minute.', 'EKG Lab, calipers'),
+    Q('What is a normal PR interval?', ['0.04 to 0.10 s', '0.12 to 0.20 s', '0.24 to 0.40 s', 'Over 0.40 s'], 1, 'Longer than 0.20 s, with every P conducted, is first-degree AV block.', 'EKG Lab, Learn'),
+    Q('An irregularly irregular rhythm with no clear P waves is most likely:', ['Sinus rhythm', 'Atrial fibrillation', 'Third-degree block', 'Asystole'], 1, 'Atrial fibrillation: a wavy baseline and no organised P waves.', 'EKG Lab, Read a strip'),
+    Q('The PR gets longer each beat until one P wave is not followed by a QRS. This is:', ['Type II second-degree block', 'Wenckebach (type I second-degree block)', 'First-degree block', 'Atrial flutter'], 1, 'Longer, longer, longer, drop: Wenckebach.', 'EKG Lab, Learn'),
+    Q('Where does V1 go?', ['5th intercostal space, midclavicular line', '4th intercostal space, right edge of the sternum', 'Left midaxillary line', 'Right shoulder'], 1, 'V1 is the 4th intercostal space at the right sternal border; V2 mirrors it on the left.', 'EKG Lab, 12-lead placement'),
+    Q('Which of these rhythms is NOT shockable?', ['Ventricular fibrillation', 'Pulseless ventricular tachycardia', 'Asystole', 'None of them are shockable'], 2, 'Asystole needs CPR and a search for causes; shocks do not help a flat line.', 'American Heart Association ACLS guidance'),
+    Q('Raised ST segments in an awake patient with chest pain suggest:', ['A normal finding', 'A heart attack in progress', 'Low potassium only', 'A loose lead every time'], 1, 'Treat it as a STEMI until proven otherwise and get help fast.', 'EKG Lab, Monitor'),
+  ],
   'MED-120': [
     Q('What is a normal resting heart rate for an adult?', ['30 to 50', '60 to 100', '110 to 140', '150 to 180'], 1, '60 to 100 beats a minute is the usual adult resting range.', 'Physiology, unit 2'),
     Q('Where does oxygen pass from the lungs into the blood?', ['Bronchi', 'Alveoli', 'Trachea', 'Diaphragm'], 1, 'Gas exchange happens across the thin walls of the alveoli.', 'Physiology, unit 3'),

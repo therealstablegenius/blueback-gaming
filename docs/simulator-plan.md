@@ -33,7 +33,8 @@ a worker that keeps expanding what the school can simulate.
 - [x] 2026-12-26 Operating Room (`/operating-room`): 7 procedures, MLS-MPM soft tissue, incisions, bleeding, haptic bridge.
 - [ ] Suturing and knot-tying trainer: needle driver and thread on the OR tissue; uses `institute/surgical-sim/drills/lap_intracorporeal_knot_v1.json`; MED-220.
 - [ ] Laparoscopic box trainer: peg transfer and cutting through ports, with the fulcrum effect and a camera view; motion metrics; MED-220.
-- [ ] Heart rhythm lab: the BodyParts3D heart with an animated conduction system and ECG strips (normal, brady, tachy, AF, VF); MED-120, MED-210.
+- [x] 2026-12-26 EKG Lab (`/ekg`): 14 rhythms on real-scale paper, calipers, strip quiz, code-scenario monitor, 12-lead placement; MED-140.
+- [ ] Heart rhythm lab in 3D: the BodyParts3D heart with an animated conduction system driven by the EKG Lab rhythms (`ekg-core.js`); MED-140, MED-120.
 - [ ] Drug in the bloodstream: a one- and two-compartment model drawn on the anatomy arteries, with dose and half-life sliders; MED-120.
 - [ ] Courtroom objections trainer: develop the existing `/courtroom` into a mock-trial drill (hearsay, leading, relevance); a pre-law start.
 - [ ] CDL pre-trip inspection: walk around a truck from the diesel game and find the defects; CDL-101.

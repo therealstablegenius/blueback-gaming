@@ -55,6 +55,7 @@ export const COURSES = [
   { id: 'MED-101', track: 'medicine', level: 1, title: 'Medical Language', units: 5, free: true, leadsTo: 'Every Medicine course; medical office and records jobs', partner: null },
   { id: 'MED-110', track: 'medicine', level: 1, title: 'The Human Body: Anatomy in 3D', units: 8, free: true, leadsTo: 'Physiology, CNA, EMT and pre-med study', partner: null },
   { id: 'MED-130', track: 'medicine', level: 1, title: 'First Aid, CPR and BLS Theory', units: 3, free: true, leadsTo: 'A CPR/BLS card; the CNA and EMT courses', partner: 'Hands-on skills check and card from an American Heart Association or Red Cross instructor' },
+  { id: 'MED-140', track: 'medicine', level: 2, title: 'EKG Technician Theory', units: 6, free: false, leadsTo: 'EKG technician and monitor technician jobs; the EKG and Heart Rhythm Lab', partner: 'Supervised EKGs on real patients and a national EKG technician certification exam through an approved provider' },
   { id: 'MED-120', track: 'medicine', level: 2, title: 'How the Body Works: Physiology', units: 8, free: false, leadsTo: 'EMT, nursing and pre-med study', partner: null },
   { id: 'MED-201', track: 'medicine', level: 2, title: 'Nurse Aide (CNA) Theory', units: 6, free: false, leadsTo: 'Certified nurse aide jobs in hospitals and care homes', partner: 'State-approved CNA program: at least 75 hours, 16 of them supervised practice, then the state exam' },
   { id: 'MED-210', track: 'medicine', level: 3, title: 'EMT Theory', units: 10, free: false, leadsTo: 'Emergency medical technician jobs on ambulances and in ERs', partner: 'State-approved EMT course with clinical time, the National Registry exam, and a state license' },
@@ -81,7 +82,8 @@ export const PROGRAMS = [
   { id: 'BROKER-PATH', title: 'Freight Broker Certificate', courses: ['CORE-100', 'BRK-101', 'BRK-201'], blurb: 'Freight agent work and opening a licensed brokerage.' },
   { id: 'MULTIMODAL', title: 'Multimodal Logistics Certificate', courses: ['CORE-100', 'BRK-101', 'BRK-301', 'PIL-501'], blurb: 'Truck, rail, river and air freight coordination.' },
   { id: 'HEALTH-PATH', title: 'Health Careers Pathway Certificate', courses: ['CORE-100', 'MED-101', 'MED-110', 'MED-130'], blurb: 'Medical language, the body in 3D, and first aid, ready for CNA or EMT training.' },
+  { id: 'EKG-PATH', title: 'EKG Technician Pathway Certificate', courses: ['MED-101', 'MED-110', 'MED-140'], blurb: 'Medical language, heart anatomy and rhythm reading, ready for clinical EKG training.' },
   { id: 'EMT-PATH', title: 'Emergency Medical Pathway Certificate', courses: ['MED-101', 'MED-130', 'MED-120', 'MED-210'], blurb: 'Physiology and EMT theory, ready for a state-approved EMT course.' },
-  { id: 'PREMED', title: 'Pre-Medical Foundations Certificate', courses: ['MED-101', 'MED-110', 'MED-120', 'MED-220', 'MED-230', 'MED-301', 'MED-401'], blurb: 'The full Medicine track: anatomy, physiology, surgical skills, imaging, ethics and the MCAT plan.' },
+  { id: 'PREMED', title: 'Pre-Medical Foundations Certificate', courses: ['MED-101', 'MED-110', 'MED-120', 'MED-140', 'MED-220', 'MED-230', 'MED-301', 'MED-401'], blurb: 'The full Medicine track: anatomy, physiology, surgical skills, imaging, ethics and the MCAT plan.' },
   { id: 'YOUTH', title: 'Learn to Learn Certificate', courses: ['YTH-101', 'YTH-201', 'YTH-301'], blurb: 'Completed every Youth course.' },
 ];
