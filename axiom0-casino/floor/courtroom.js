@@ -49,7 +49,7 @@ const mat=(color,roughness=.75,metalness=0)=>high?new THREE.MeshStandardMaterial
 const walnut=textured('walnut',[1,1],.016),oak=textured('oak',[1,1],.022),carpet=textured('carpet',[18,22],.018),marble=textured('marble',[1,1],.012),plaster=textured('plaster',[5,3],.026);
 const dark=mat(0x3c2115,.64),edge=mat(0x794522,.49),brass=mat(0xb18b4f,.35,.72),bronze=mat(0x61462d,.48,.45),leather=mat(0x243d45,.74),black=mat(0x161b1b,.86),paper=mat(0xd3c6a8,.88);
 const green=mat(0x3a5551,.72),red=mat(0x702c2d,.7),glass=new THREE.MeshBasicMaterial({color:0x88a5b2,toneMapped:false}),lampGlow=new THREE.MeshBasicMaterial({color:0xffe4bd,toneMapped:false});
-const lightField=[[-7,6.6,-10,0xffdeae,93],[7,6.6,-10,0xffdfb6,93],[0,6.2,-2,0xffecd1,100],[-7,6.8,5,0xe4ecff,80],[7,6.8,5,0xe4ecff,80]];
+const lightField=[[-7,6.6,-10,0xffdeae,93],[7,6.6,-10,0xffdfb6,93],[0,7.6,-2,0xffecd1,100],[-7,6.8,5,0xe4ecff,80],[7,6.8,5,0xe4ecff,80]];
 if(high){
  scene.add(new THREE.HemisphereLight(0xfff4e7,0x6c6255,.94));
  const sun=new THREE.DirectionalLight(0xfff3df,1.35);sun.position.set(4,12,5);scene.add(sun);
@@ -167,7 +167,12 @@ function sign(text,w,h,x,y,z,ry=0){
  const c=document.createElement('canvas');c.width=1024;c.height=128;const t=c.getContext('2d');t.fillStyle='#f5d39b';t.font='600 70px Georgia,serif';t.textAlign='center';t.textBaseline='middle';t.fillText(text,512,64,984);
  const tx=new THREE.CanvasTexture(c);tx.colorSpace=THREE.SRGBColorSpace;const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false,toneMapped:false}));o.position.set(x,y,z);o.rotation.y=ry;scene.add(o);
 }
-sign('COURT OF THE CONCOURSE',7.6,.75,0,6.32,-15.46);
+// Fixed bronze-mounted walnut plaque: clear the wide-camera pendant sightline
+// and provide a dark substrate for the warm inscription in both quality tiers.
+for(const x of [-2.7,2.7])box(.22,.48,.54,bronze,x,6.32,-15.76);
+box(7.86,.92,.28,bronze,0,6.32,-15.58);
+box(7.66,.76,.07,dark,0,6.32,-15.40);
+sign('COURT OF THE CONCOURSE',7.5,.68,0,6.32,-15.36);
 box(1.28,.19,.06,dark,0,1.97,-10.63);sign('HON. JUDGE VANCE',1.22,.16,0,1.97,-10.59);
 flush();
 // Original anatomy-aware, articulated low-poly actors with distinct attire and skin tones.

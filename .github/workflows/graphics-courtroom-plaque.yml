@@ -1,0 +1,47 @@
+name: Courtroom plaque paired evidence
+# Draft-only focused gate. No credentials, deployment or production transactions.
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/courtroom.js'
+      - 'deploy/courtroom-plaque-pair.mjs'
+      - 'deploy/test-courtroom-plaque.mjs'
+      - '.github/workflows/graphics-courtroom-plaque.yml'
+permissions:
+  contents: read
+concurrency:
+  group: courtroom-plaque-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/courtroom-plaque-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin exact baseline
+        run: |
+          git fetch --no-tags --depth=1 origin d216816be27de9febd5c0ffba3dbd7d90f5c0709
+          git show d216816be27de9febd5c0ffba3dbd7d90f5c0709:axiom0-casino/floor/courtroom.js > /tmp/courtroom-before.js
+          test "$(git hash-object /tmp/courtroom-before.js)" = 5a3c18ace60acb434a0d1de9a5881fc0a7853334
+          echo "COURT_BASELINE_FILE=/tmp/courtroom-before.js" >> "$GITHUB_ENV"
+          lscpu
+      - run: node --test deploy/test-courtroom-plaque.mjs
+      - run: npm run build:casino
+      - run: npm run test:release
+      - run: npm run test:saas
+      - run: node deploy/courtroom-plaque-pair.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: courtroom-plaque-paired
+          path: engine/axiom/visual-output/courtroom-plaque
+          if-no-files-found: ignore
