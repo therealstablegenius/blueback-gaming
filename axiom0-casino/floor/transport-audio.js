@@ -27,16 +27,16 @@ export class TransportAudio {
  }
  remove(id){const v=this.voices.get(id);if(!v)return;try{v.osc.stop();v.noise.stop();}catch{}for(const n of [v.osc,v.noise,v.filter,v.tone,v.gain,v.pan])n.disconnect();this.voices.delete(id);}
  stopAll(){for(const id of this.voices.keys())this.remove(id);}
- update(camera,air,rail){
+ update(camera,air,rail,landingDemo=null){
   if(!this.enabled||this.ctx?.state!=='running')return;
   const c=this.ctx,now=c.currentTime,p=camera.position,l=c.listener;
   if(l.positionX){l.positionX.value=p.x;l.positionY.value=p.y;l.positionZ.value=p.z;}else l.setPosition(p.x,p.y,p.z);
   // Camera matrix gives the listener forward and up directions (Three.js camera looks down -Z).
   const e=camera.matrixWorld.elements;if(l.forwardX){l.forwardX.value=-e[8];l.forwardY.value=-e[9];l.forwardZ.value=-e[10];l.upX.value=e[4];l.upY.value=e[5];l.upZ.value=e[6];}else l.setOrientation(-e[8],-e[9],-e[10],e[4],e[5],e[6]);
   const candidates=[];
-  for(const [kind,layer] of [['aircraft',air],['streetcar',rail]]){
-   if(!layer.group.visible)continue;
-   for(const [id,m] of layer.models){const q=m.object.position,d=Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z);
+  for(const [kind,layer] of [['aircraft',air],['streetcar',rail],['aircraft',landingDemo]]){
+   if(!layer?.group?.visible)continue;
+   for(const [id,m] of layer.models){if(m.object.visible===false)continue;const q=m.object.position,d=Math.hypot(q.x-p.x,q.y-p.y,q.z-p.z);
     if(d<(kind==='streetcar'?150:900))candidates.push({id:kind+':'+id,kind,q,d,speed:m.speed??0});}
   }
   candidates.sort((a,b)=>a.d-b.d);const seen=new Set();
