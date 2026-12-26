@@ -1,0 +1,44 @@
+[
+  {
+    "quality": "high",
+    "loopMeters": 14159.61604745084,
+    "poles": 354,
+    "bareBefore": 354,
+    "bareAfter": 0,
+    "contactProbes": 1062,
+    "minimumArmCentreOverlapMeters": 0.0999381539626445,
+    "minimumArmHousingOverlapMeters": 0.5498969653668082,
+    "minimumLensHousingOverlapMeters": 0.010000115260481834,
+    "lensBottomAbovePavementMeters": [
+      10.369999809935688,
+      10.369999809935688
+    ],
+    "fixtureBatches": 2,
+    "addedTriangles": 12744,
+    "addedInstanceMatrixBytes": 67968,
+    "addedLights": 0,
+    "addedTextures": 0,
+    "treeInstances": 2400
+  },
+  {
+    "quality": "default/mobile",
+    "loopMeters": 14159.61604745084,
+    "poles": 354,
+    "bareBefore": 354,
+    "bareAfter": 0,
+    "contactProbes": 1062,
+    "minimumArmCentreOverlapMeters": 0.0999381539626445,
+    "minimumArmHousingOverlapMeters": 0.5498969653668082,
+    "minimumLensHousingOverlapMeters": 0.010000115260481834,
+    "lensBottomAbovePavementMeters": [
+      10.369999809935688,
+      10.369999809935688
+    ],
+    "fixtureBatches": 2,
+    "addedTriangles": 12744,
+    "addedInstanceMatrixBytes": 67968,
+    "addedLights": 0,
+    "addedTextures": 0,
+    "treeInstances": 2400
+  }
+]

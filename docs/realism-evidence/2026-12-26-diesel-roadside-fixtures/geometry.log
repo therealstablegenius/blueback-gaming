@@ -1,0 +1,12 @@
+✔ only roadside lighting block changed; route, rig, controls and saves byte-exact (5.946453ms)
+✔ actual Three instance geometry: high (175.946947ms)
+✔ actual Three instance geometry: default/mobile (133.890335ms)
+✔ deterministic actual table and truck core parity (33.751735ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 559.214032

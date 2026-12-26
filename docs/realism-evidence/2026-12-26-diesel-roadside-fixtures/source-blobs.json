@@ -1,0 +1,110 @@
+{
+  "src/site-assets.ts": {
+    "blob": "414348bb0b1c93cd7cf3a649db49a4852ec73b14",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "start-yo-diesel/board-moves.csv": {
+    "blob": "4e95df475feedae22dd48d5c797a4c0c8dd15878",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "deploy/build-casino.mjs": {
+    "blob": "418af926a0913be5602640b61d12426bdeebe836",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/truth-ave-seal.js": {
+    "blob": "6ec299427caa89bb7ddeb32b38063d5273d470e7",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/diesel-sw.js": {
+    "blob": "f33870c8cd16bb7cf7bc0a456f1bf9543fc9ceff",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/diesel-icon-192.png": {
+    "blob": "f4f3087a3858a582e623415f8ab23316be1a484d",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/diesel.webmanifest": {
+    "blob": "9282ce0812149519ea7ec4016147bd27834ea4e3",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/phone-hud.css": {
+    "blob": "65b473ca65fd8e6ad5fb23632e308ddaceaf52bf",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/truck-it-up-board.webp": {
+    "blob": "9b5856c5472d5637a02f1cbcfc90d04827c6e8da",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/kc-sky.js": {
+    "blob": "b58c1d5b8a8b9a18088fa9c3fd2e596c5f9465b5",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/i70-snow.js": {
+    "blob": "597b59c15c34686b47a83eb48c0a46a90963fa68",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/bb-store.js": {
+    "blob": "da2369de90617c624c6edbda79607064a383dd2c",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/diesel.html": {
+    "blob": "b45220862f8f97151db1a6efe3f96305de5c32c9",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/diesel-pwa.js": {
+    "blob": "82e1c5d244ababcbca6b7cae52a9db9a1f9d5906",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/kc-kit.js": {
+    "blob": "db98f7eeffa4c7ded06996f5cab2088a977ae04d",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/three.module.js": {
+    "blob": "6bc781491ae24ffd29ee22c8f019cdb67c2c61b7",
+    "source": "three r170 compiled module previously verified; package.json pins 0.170.0"
+  },
+  "axiom0-casino/floor/diesel.css": {
+    "blob": "abdff6b3787d88d7426dc8c6f8a50c739b5c1b4b",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/diesel-icon-maskable-512.png": {
+    "blob": "4bb8481f0c82aa08989ddd13249e194604de4dd1",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/kc-ground.js": {
+    "blob": "6df6cc6c4df0d5eb0dab880fb0c66b084bc9a444",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/phone-hud.js": {
+    "blob": "8636a744752171aa8ac6f18502a3f65338b55e76",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/diesel-core.js": {
+    "blob": "6a40578694718306cfaf28dfdd22d6e353077a5e",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/run-record.js": {
+    "blob": "ee8b552e8ea569af2b5f476ff61f3d7100df5aba",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/diesel-icon-512.png": {
+    "blob": "8f3e97009c9d9948cd76d2c239af6af59602df85",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/manual.html": {
+    "blob": "c21cbc374d74071563326058c0526e94f25135f9",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/index.html": {
+    "blob": "9a07fa6bcf8fab0dd2250755c21cbbf1939e531a",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/diesel.js": {
+    "blob": "c7f1a2247f1a647aaf55e7b446acbb6a58b5989f",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  },
+  "axiom0-casino/floor/bb-campaign.js": {
+    "blob": "df3cd9c2c0bd28ea2fdcaef8da3eae90da90c8d8",
+    "sourceCommit": "a30fa5267caecee8950829036d487845002dac8d"
+  }
+}

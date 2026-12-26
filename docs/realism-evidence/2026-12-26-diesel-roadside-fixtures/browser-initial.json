@@ -1,0 +1,306 @@
+[
+  {
+    "version": "baseline",
+    "profile": "desktop",
+    "errors": [],
+    "failedRequests": [
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/wet_asphalt_basecolor.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/wet_asphalt_normal.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/wet_asphalt_orm.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/industrial_concrete_basecolor.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/campaign/pack.json",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/industrial_concrete_normal.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/industrial_concrete_orm.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/brick_red_basecolor.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/brick_red_orm.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/brick_red_normal.webp",
+      "404 http://127.0.0.1:37733/api/kc-today",
+      "https://api.open-meteo.com/v1/forecast?latitude=39.0997&longitude=-94.5786&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,precipitation,is_day&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=1"
+    ],
+    "game": {
+      "width": 720,
+      "height": 450,
+      "calls": 251,
+      "triangles": 71056
+    },
+    "close": {
+      "width": 720,
+      "height": 450,
+      "calls": 168,
+      "triangles": 68118
+    },
+    "pre": {
+      "phase": "drive",
+      "stage": "road",
+      "camera": "chase",
+      "drivers": 4,
+      "roll": [
+        4,
+        2
+      ],
+      "steps": 4,
+      "truck": [
+        -1723.007343518857,
+        -1773.6970597110767,
+        0,
+        0
+      ],
+      "cash": 50000,
+      "keys": [],
+      "touch": {},
+      "games": 1
+    },
+    "post": {
+      "phase": "drive",
+      "stage": "road",
+      "camera": "cab",
+      "drivers": 4,
+      "roll": [
+        4,
+        2
+      ],
+      "steps": 4,
+      "truck": [
+        -1721.5506944668878,
+        -1774.4924502701083,
+        2.0290951040516796,
+        0
+      ],
+      "cash": 50000,
+      "keys": [],
+      "touch": {},
+      "games": 1
+    },
+    "status": "pass"
+  },
+  {
+    "version": "baseline",
+    "profile": "touch",
+    "errors": [],
+    "failedRequests": [
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/wet_asphalt_normal.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/wet_asphalt_basecolor.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/campaign/pack.json",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/wet_asphalt_orm.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/industrial_concrete_basecolor.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/industrial_concrete_normal.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/industrial_concrete_orm.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/brick_red_basecolor.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/brick_red_normal.webp",
+      "404 http://127.0.0.1:37733/baseline/axiom0-casino/floor/kc3d/brick_red_orm.webp",
+      "404 http://127.0.0.1:37733/api/kc-today",
+      "https://api.open-meteo.com/v1/forecast?latitude=39.0997&longitude=-94.5786&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,precipitation,is_day&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=1"
+    ],
+    "game": {
+      "width": 633,
+      "height": 292,
+      "calls": 281,
+      "triangles": 72852
+    },
+    "close": {
+      "width": 633,
+      "height": 292,
+      "calls": 203,
+      "triangles": 68428
+    },
+    "pre": {
+      "phase": "drive",
+      "stage": "road",
+      "camera": "chase",
+      "drivers": 4,
+      "roll": [
+        4,
+        2
+      ],
+      "steps": 4,
+      "truck": [
+        -1723.007343518857,
+        -1773.6970597110767,
+        0,
+        0
+      ],
+      "cash": 50000,
+      "keys": [],
+      "touch": {},
+      "games": 1
+    },
+    "post": {
+      "phase": "drive",
+      "stage": "road",
+      "camera": "cab",
+      "drivers": 4,
+      "roll": [
+        4,
+        2
+      ],
+      "steps": 4,
+      "truck": [
+        -1721.5506944668878,
+        -1774.4924502701083,
+        2.0290951040516796,
+        0
+      ],
+      "cash": 50000,
+      "keys": [
+        "KeyV"
+      ],
+      "touch": {
+        "gas": false
+      },
+      "games": 1
+    },
+    "status": "pass"
+  },
+  {
+    "version": "candidate",
+    "profile": "desktop",
+    "errors": [],
+    "failedRequests": [
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/wet_asphalt_basecolor.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/wet_asphalt_normal.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/wet_asphalt_orm.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/industrial_concrete_basecolor.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/industrial_concrete_normal.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/brick_red_basecolor.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/industrial_concrete_orm.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/brick_red_normal.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/brick_red_orm.webp",
+      "404 http://127.0.0.1:37733/api/kc-today",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/campaign/pack.json",
+      "https://api.open-meteo.com/v1/forecast?latitude=39.0997&longitude=-94.5786&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,precipitation,is_day&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=1"
+    ],
+    "game": {
+      "width": 720,
+      "height": 450,
+      "calls": 251,
+      "triangles": 83520
+    },
+    "close": {
+      "width": 720,
+      "height": 450,
+      "calls": 170,
+      "triangles": 80862
+    },
+    "pre": {
+      "phase": "drive",
+      "stage": "road",
+      "camera": "chase",
+      "drivers": 4,
+      "roll": [
+        2,
+        1
+      ],
+      "steps": 2,
+      "truck": [
+        -1723.007343518857,
+        -1773.6970597110767,
+        0,
+        0
+      ],
+      "cash": 50000,
+      "keys": [],
+      "touch": {},
+      "games": 1
+    },
+    "post": {
+      "phase": "drive",
+      "stage": "road",
+      "camera": "cab",
+      "drivers": 4,
+      "roll": [
+        2,
+        1
+      ],
+      "steps": 2,
+      "truck": [
+        -1721.4908517004267,
+        -1774.525126892803,
+        2.1110308614558395,
+        0
+      ],
+      "cash": 50000,
+      "keys": [],
+      "touch": {},
+      "games": 1
+    },
+    "status": "pass"
+  },
+  {
+    "version": "candidate",
+    "profile": "touch",
+    "errors": [],
+    "failedRequests": [
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/wet_asphalt_basecolor.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/wet_asphalt_normal.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/wet_asphalt_orm.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/industrial_concrete_basecolor.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/industrial_concrete_normal.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/industrial_concrete_orm.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/brick_red_basecolor.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/brick_red_normal.webp",
+      "404 http://127.0.0.1:37733/api/kc-today",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/kc3d/brick_red_orm.webp",
+      "404 http://127.0.0.1:37733/candidate/axiom0-casino/floor/campaign/pack.json",
+      "https://api.open-meteo.com/v1/forecast?latitude=39.0997&longitude=-94.5786&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,precipitation,is_day&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=1"
+    ],
+    "game": {
+      "width": 633,
+      "height": 292,
+      "calls": 283,
+      "triangles": 85596
+    },
+    "close": {
+      "width": 633,
+      "height": 292,
+      "calls": 205,
+      "triangles": 81172
+    },
+    "pre": {
+      "phase": "drive",
+      "stage": "road",
+      "camera": "chase",
+      "drivers": 4,
+      "roll": [
+        2,
+        1
+      ],
+      "steps": 2,
+      "truck": [
+        -1723.007343518857,
+        -1773.6970597110767,
+        0,
+        0
+      ],
+      "cash": 50000,
+      "keys": [],
+      "touch": {},
+      "games": 1
+    },
+    "post": {
+      "phase": "drive",
+      "stage": "road",
+      "camera": "cab",
+      "drivers": 4,
+      "roll": [
+        2,
+        1
+      ],
+      "steps": 2,
+      "truck": [
+        -1721.4908517004267,
+        -1774.525126892803,
+        2.1110308614558395,
+        0
+      ],
+      "cash": 50000,
+      "keys": [
+        "KeyV"
+      ],
+      "touch": {
+        "gas": false
+      },
+      "games": 1
+    },
+    "status": "pass"
+  }
+]

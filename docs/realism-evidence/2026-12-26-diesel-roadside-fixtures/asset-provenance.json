@@ -1,0 +1,18 @@
+{
+  "asset": "Original Start Yo Diesel static roadside luminaire geometry",
+  "game": "Start Yo Diesel",
+  "authorship": "Original Blueback procedural box geometry authored for this milestone, no third-party geometry",
+  "sourceContext": "https://highways.dot.gov/media/58916#page=44",
+  "sourceUse": "Dimension context only; no imported image, mesh or text",
+  "metricUnits": "m",
+  "dimensions": {"arm": [3.60,0.16,0.16], "housing": [0.90,0.20,0.46], "lens":[0.70,0.06,0.32], "lensBottomAbovePavement":10.37, "outreach":3.40},
+  "materials": {"steel":{"color":"#8a8f96","metalness":0.7,"roughness":0.35},"lens":{"color":"#d8dfdf","metalness":0,"roughness":0.55,"emissive":0}},
+  "textureResolution":null,
+  "externalModelsTextures":0,
+  "format":"Three.js r170 procedural instanced BoxGeometry",
+  "quality":{"high": {"staticBatches":2,"fixtureTriangles":12744},"defaultMobile":{"staticBatches":2,"fixtureTriangles":12744}},
+  "lod":"one simple geometry tier, no per-frame updates; batch-level frustum culling",
+  "collision":"visual only, original gameplay collision unchanged",
+  "lighting":"no additional light source / nighttime illumination",
+  "release":"HOLD"
+}

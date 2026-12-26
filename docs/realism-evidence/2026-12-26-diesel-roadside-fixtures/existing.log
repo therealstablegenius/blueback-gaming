@@ -1,0 +1,22 @@
+baseline
+✔ Start Yo Diesel: Truck It Up! rules match the board (all 288 moves), a full game, the truck, the page (90.420219ms)
+✔ Start Yo Diesel installs as its own app and its offline worker stays inside its own page (1.195652ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 372.879333
+candidate
+✔ Start Yo Diesel: Truck It Up! rules match the board (all 288 moves), a full game, the truck, the page (77.142974ms)
+✔ Start Yo Diesel installs as its own app and its offline worker stays inside its own page (2.474799ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 383.563787

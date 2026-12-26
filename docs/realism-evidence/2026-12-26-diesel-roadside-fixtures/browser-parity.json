@@ -1,0 +1,52 @@
+{
+  "desktop": {
+    "stateParity": true,
+    "cameraFrames": {
+      "close": {
+        "changedPixels": 316,
+        "totalPixels": 324000,
+        "bounds": [
+          361,
+          163,
+          699,
+          294
+        ]
+      },
+      "-game": {
+        "changedPixels": 71,
+        "totalPixels": 324000,
+        "bounds": [
+          306,
+          160,
+          521,
+          192
+        ]
+      }
+    }
+  },
+  "touch": {
+    "stateParity": true,
+    "cameraFrames": {
+      "close": {
+        "changedPixels": 140,
+        "totalPixels": 184836,
+        "bounds": [
+          317,
+          106,
+          618,
+          190
+        ]
+      },
+      "-game": {
+        "changedPixels": 29,
+        "totalPixels": 184836,
+        "bounds": [
+          288,
+          104,
+          420,
+          129
+        ]
+      }
+    }
+  }
+}

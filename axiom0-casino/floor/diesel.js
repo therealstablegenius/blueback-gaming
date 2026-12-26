@@ -89,11 +89,40 @@ const laneTex = canvasTex(64, 256, (x, w, h) => { x.clearRect(0, 0, w, h); x.fil
   asphalt.side = THREE.DoubleSide; const road = new THREE.Mesh(g, asphalt); road.receiveShadow = true; scene.add(road);
   const lines = new THREE.Mesh(g.clone(), new THREE.MeshStandardMaterial({ map: laneTex, transparent: true, roughness: 0.6, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 })); lines.position.y = 0.05; scene.add(lines);
 }
-// light poles and guardrail posts along the loop
+// Roadside lighting: retain every existing pole and add original metric fixtures.
+// Decorative fixtures only: no added light sources, shadows, contact/collision
+// rules or runtime updates. Both quality tiers share the two static batches.
 {
-  const poleG = new THREE.CylinderGeometry(0.12, 0.16, 11, 6); poleG.translate(0, 5.5, 0); const poles = new THREE.InstancedMesh(poleG, M(0x8a8f96, { metalness: 0.7, roughness: 0.35 }), Math.ceil(LOOP / 80) * 2), m4 = new THREE.Matrix4(); let k = 0;
-  for (let s = 0; s < LOOP; s += 80) { const p = pointAt(s), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg); for (const side of [-1, 1]) { m4.makeTranslation(p.x + nx * 19 * side, 0, p.z + nz * 19 * side); poles.setMatrixAt(k++, m4); } }
-  poles.count = k; scene.add(poles);
+  const poleG = new THREE.CylinderGeometry(0.12, 0.16, 11, 6); poleG.translate(0, 5.5, 0);
+  const count = Math.ceil(LOOP / 80) * 2, steel = M(0x8a8f96, { metalness: 0.7, roughness: 0.35 });
+  const poles = new THREE.InstancedMesh(poleG, steel, count), m4 = new THREE.Matrix4(); let k = 0;
+  const partG = new THREE.BoxGeometry(1, 1, 1);
+  const fittings = new THREE.InstancedMesh(partG, steel, count * 2);
+  const lenses = new THREE.InstancedMesh(partG, M(0xd8dfdf, { metalness: 0, roughness: 0.55 }), count);
+  fittings.name = 'Original highway mast arms and housings'; lenses.name = 'Original highway downward lenses';
+  const pos = new THREE.Vector3(), rot = new THREE.Quaternion(), scale = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+  for (let s = 0; s < LOOP; s += 80) {
+    const p = pointAt(s), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg);
+    rot.setFromAxisAngle(up, p.hdg);
+    for (const side of [-1, 1]) {
+      const x = p.x + nx * 19 * side, z = p.z + nz * 19 * side;
+      m4.makeTranslation(x, 0, z); poles.setMatrixAt(k, m4);
+      const part = (batch, i, outreach, y, w, h, d) => {
+        pos.set(x - nx * side * outreach, y, z - nz * side * outreach);
+        scale.set(w, h, d); batch.setMatrixAt(i, m4.compose(pos, rot, scale));
+      };
+      // The arm lands inside the pole's top, extends toward the pavement,
+      // and overlaps the housing. The captive lens faces down, not into traffic.
+      part(fittings, 2 * k, 1.70, 10.83, 3.60, 0.16, 0.16);
+      part(fittings, 2 * k + 1, 3.40, 10.82, 0.90, 0.20, 0.46);
+      part(lenses, k, 3.40, 10.70, 0.70, 0.06, 0.32);
+      k++;
+    }
+  }
+  poles.count = k; fittings.count = k * 2; lenses.count = k;
+  fittings.instanceMatrix.needsUpdate = lenses.instanceMatrix.needsUpdate = true;
+  fittings.computeBoundingSphere(); lenses.computeBoundingSphere();
+  scene.add(poles, fittings, lenses);
   const treeG = new THREE.ConeGeometry(3.2, 11, 7); treeG.translate(0, 5.5, 0); const trees = new THREE.InstancedMesh(treeG, M(0x2f4a26, { roughness: 1 }), 2400);
   for (let i = 0; i < 2400; i++) { let x, z; do { x = rnd(-5000, 5000); z = rnd(-5000, 5000); } while (project(x, z).d < 160 || (Math.abs(x) < 1400 && Math.abs(z) < 1400)); const s = rnd(0.7, 1.6); m4.compose(new THREE.Vector3(x, 0, z), new THREE.Quaternion(), new THREE.Vector3(s, s, s)); trees.setMatrixAt(i, m4); }
   trees.castShadow = detail; scene.add(trees);
