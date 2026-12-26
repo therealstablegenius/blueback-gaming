@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "status": "reference-only public rail centerlines",
+  "source": "https://www2.census.gov/geo/tiger/TIGER2026/RAILS/tl_2026_us_rails.zip",
+  "source_date": "2026-10-14",
+  "index_modified": "2026-10-06 21:45",
+  "retrieved": "2026-12-26",
+  "source_sha256": "5f6213e3de8fcdd8f00d51081ed5ec4ab87e0b331b4137df393d3452ba9c1a76",
+  "index_sha256": "6c91c85eb38e4dc65db82768ae200a68aa01c3039f01553476a55dd88687b0ed",
+  "source_bytes": 33791836,
+  "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "source_crs": "EPSG:4269",
+  "clip_crs": "EPSG:26915",
+  "output_crs": "EPSG:4326 longitude,latitude",
+  "credit": "U.S. Census Bureau",
+  "national_source_records": 111781,
+  "national_source_classes": {
+    "R1011": 111781
+  },
+  "national_reference_catalog_only": true,
+  "route_sha256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+  "county_boundary_sha256": "b527c9ba7aeb8f17ef118f026eae5e5a938aa1d00b873bc32342d0dce59321c0",
+  "buffer_m": 1000,
+  "route_miles": [
+    0,
+    250.06
+  ],
+  "spatial_filter_features": 209,
+  "distinct_corridor_source_ids": 193,
+  "line_parts": 197,
+  "name_labels": 12,
+  "source_association_length_km": 202.685508,
+  "chunks": [
+    {
+      "county_fips": "29019",
+      "file": "29019.geojson.gz",
+      "line_parts": 1,
+      "sha256": "1c5d63a4f25588fffb903cc833ec86dcae03de6ed1253482568c911219da5646"
+    },
+    {
+      "county_fips": "29027",
+      "file": "29027.geojson.gz",
+      "line_parts": 1,
+      "sha256": "efbd5429a5a35eba98c26fc8cb56d9df573a3ee2869915a1caddf9d6857bd249"
+    },
+    {
+      "county_fips": "29047",
+      "file": "29047.geojson.gz",
+      "line_parts": 1,
+      "sha256": "b0df791253480acae3745bdc10a068821c32f2f67d0b3fed68abe7a487ebbbdd"
+    },
+    {
+      "county_fips": "29053",
+      "file": "29053.geojson.gz",
+      "line_parts": 1,
+      "sha256": "628347ad4790314b4f5e96dd3f2b7ff97dd64cd7458b57ce24459e4865c26fde"
+    },
+    {
+      "county_fips": "29095",
+      "file": "29095.geojson.gz",
+      "line_parts": 73,
+      "sha256": "5be09f5b3431231fdc4ba4cc61e625f2ca61318447defd965f956ffbac21ba45"
+    },
+    {
+      "county_fips": "29107",
+      "file": "29107.geojson.gz",
+      "line_parts": 3,
+      "sha256": "4e668b94160acb50c323b41182eca2c26eba0aeafeca23f7f8b9d2a75fcf7081"
+    },
+    {
+      "county_fips": "29139",
+      "file": "29139.geojson.gz",
+      "line_parts": 11,
+      "sha256": "817ea2e7cd8220d0c1ec73d1a662b0b5461d25d6ac24877b723220255c7c2432"
+    },
+    {
+      "county_fips": "29183",
+      "file": "29183.geojson.gz",
+      "line_parts": 45,
+      "sha256": "e0dbe2c86826ad8f86773ac569e4813b62e521127f638d1c89257ce825efc582"
+    },
+    {
+      "county_fips": "29189",
+      "file": "29189.geojson.gz",
+      "line_parts": 9,
+      "sha256": "08252763da453213b8a22cc8bf4a04cde968204776277cf440021dd66b30f7a4"
+    },
+    {
+      "county_fips": "29195",
+      "file": "29195.geojson.gz",
+      "line_parts": 0,
+      "sha256": "27f32784ce3c2f2da359851c23ff32364296609df9317b5c96c13e3f8889dc62"
+    },
+    {
+      "county_fips": "29219",
+      "file": "29219.geojson.gz",
+      "line_parts": 10,
+      "sha256": "15fafee6f05fb79413d87ba2227f881d299cfc7efbe6ac4ebdb8c35b9b7d9d8d"
+    },
+    {
+      "county_fips": "29510",
+      "file": "29510.geojson.gz",
+      "line_parts": 42,
+      "sha256": "0261a0e4cfec3aeb54413df781bb5b870049e3c85bab80bd875a51086b472eca"
+    }
+  ],
+  "held": [
+    [
+      "29095",
+      "110381526813",
+      "degenerate rounding"
+    ],
+    [
+      "29510",
+      "1106077718698",
+      "degenerate rounding"
+    ],
+    [
+      "29107",
+      "110355785184",
+      "degenerate rounding"
+    ],
+    [
+      "29095",
+      "11040758547489",
+      "degenerate rounding"
+    ],
+    [
+      "29510",
+      "1108311586566",
+      "degenerate rounding"
+    ]
+  ],
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "new_playable_identities": 0,
+  "limitations": "Published Census rail centerlines, not current rail conditions, train traffic, grades, crossing permissions, operations, detailed transportation infrastructure, or independent surveying. No route, safe spawn or street identity counted."
+}

@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v4.4) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v5.1) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -8,12 +8,24 @@
  *  - Hybrid Precision: Q32.32 BigInt fixed-point authoritative network/ledger
  *    state + Float64Array double-precision RK4 6-DOF solver
  *  - Geodesy: WGS-84 Ellipsoid -> ECEF -> Local Tangent Plane (ENU)
- *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind + lift
+ *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind + altitude wind shear + vertical gust + lift + explicit densityRatio
  *  - Guidance, Navigation & Control (GNC): Closed-loop Attitude & Waypoint PID
  *  - Accurate local ENU Earth-rate Coriolis + altitude-dependent gravity (zero-alloc)
  *  - Residual fractional carry on fixed-point latch for long-run determinism
- *  - v4.4: Deterministic zero-alloc lift force (qBar * S * Cl0 ⟂ Vrel) for winged fidelity;
- *          default Cl0=0 preserves prior lockstep/replay behavior & edge cases
+ *  - v4.5: Deterministic zero-alloc ISA densityRatio() for explicit altitude-scaled qBar;
+ *          default path preserves prior lockstep/replay behavior & edge cases
+ *  - v4.6: Zero-GC deterministic altitude wind shear (linear in height) + single atmosphere sample in hot path;
+ *          shear defaults to zero for bit-compatible lockstep; higher fidelity for long-range / stratified flights
+ *  - v4.7: Zero-GC deterministic vertical gust (sinusoidal, tick-locked) for stratified turbulence fidelity;
+ *          gust amplitude/frequency default 0 preserves bit-compatible lockstep & edge cases
+ *  - v4.8: Zero-GC proper perpendicular lift vector (cross-product orthogonal to Vrel, bias to Up) + deterministic lateral gust component (tick-locked, phase-offset);
+ *          defaults (cl0=0, gust=0) preserve bit-compatible lockstep & edge-case robustness
+ *  - v4.9: Zero-GC induced drag polar (Oswald efficiency / AR) + optional AOA-linear Cl alpha term for higher aero fidelity;
+ *          defaults (kInd=0 or cl0=0, cla=0) preserve bit-compatible lockstep & edge cases
+ *  - v5.0: Zero-GC deterministic sideslip beta approximation + lateral side-force (Cy) for higher 6DOF fidelity;
+ *          defaults (cyBeta=0) preserve bit-compatible lockstep & edge-case robustness
+ *  - v5.1: Zero-GC deterministic aero moments (Cm_alpha pitching + Cn_beta yawing) for static stability & higher 6DOF fidelity;
+ *          defaults (cmAlpha=0, cnBeta=0) preserve bit-compatible lockstep & edge cases; ref chord/span used for moment arm
  * ============================================================================
  */
 
@@ -134,6 +146,8 @@ export class GeodesyFrame {
 /**
  * Multi-Layer Atmospheric & Aerodynamic Solver (Troposphere + Lower Stratosphere)
  * Edge-case robust: clamps extreme altitudes, non-finite inputs.
+ * v4.5: explicit zero-GC densityRatio for altitude-scaled aero.
+ * v4.6: single-sample reuse in callers for zero-redundant computation.
  */
 export class AtmosphereAeroSolver {
   constructor() {
@@ -169,6 +183,12 @@ export class AtmosphereAeroSolver {
     this.env[2] = Math.max(1e-6, rho);
     this.env[3] = Math.max(1.0, a);
     return this.env;
+  }
+
+  /** Zero-alloc ISA density ratio σ = ρ / ρ0 (explicit altitude scaling for qBar). */
+  densityRatio(altM) {
+    const env = this.sampleAtmosphere(altM);
+    return env[2] / ISA.RHO0;
   }
 
   // Prandtl-Glauert & transonic wave-drag corrected Cd
@@ -246,8 +266,14 @@ export class AerospaceGNC {
 
 /**
  * Primary 6-DOF RK4 Rigid-Body Physics & Telemetry Core
- * v4.4: Deterministic zero-alloc lift force for higher-fidelity aero on winged vehicles.
- * Default Cl0 = 0 preserves prior lockstep/replay behavior.
+ * v4.5: Explicit zero-alloc ISA densityRatio for altitude-scaled qBar (higher fidelity aero).
+ * v4.6: Zero-GC deterministic altitude wind shear + single atmosphere sample (higher long-range fidelity).
+ * v4.7: Zero-GC deterministic vertical gust (tick-locked sinusoid) for turbulence fidelity.
+ * v4.8: Zero-GC proper perpendicular lift (cross-product) + lateral gust component (phase-offset, tick-locked).
+ * v4.9: Zero-GC induced drag polar (Oswald/AR) + optional AOA-linear Cl for aero fidelity.
+ * v5.0: Zero-GC deterministic sideslip beta + lateral Cy for higher 6DOF fidelity.
+ * v5.1: Zero-GC deterministic aero moments (Cm_alpha + Cn_beta) for static stability & higher 6DOF fidelity.
+ * Prior Cl0=0 & cla=0 & kInd=0 & cyBeta=0 & cmAlpha=0 & cnBeta=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -276,12 +302,27 @@ export class HyperAerospaceCore {
 
     // Deterministic mean wind in local ENU (m/s); zero-alloc, set externally for scenarios
     this.wind = new Float64Array(3); // [east, up, north]
+    // Deterministic altitude wind shear (dWind/dAlt in 1/s); zero-alloc, default 0 preserves lockstep
+    this.windShear = new Float64Array(3);
+    // Deterministic vertical + lateral gust amplitudes (m/s) and angular frequency (rad/tick); defaults 0 for lockstep
+    this.gustAmp = 0.0;       // vertical
+    this.gustAmpLat = 0.0;    // lateral (east/north plane)
+    this.gustOmega = 0.0;
 
     // Vehicle physical parameters
     this.mass = 2400.0;
     this.refArea = 14.5;
     this.cd0 = 0.028;
     this.cl0 = 0.0; // reference lift coefficient; default 0 for lockstep compatibility
+    this.cla = 0.0; // dCl/dAlpha (per rad); default 0 preserves lockstep
+    this.aspectRatio = 8.0; // wing AR for induced drag
+    this.oswaldE = 0.8; // Oswald efficiency; used only when cl nonzero
+    this.kInd = 0.0; // induced drag factor Cl^2 / (pi AR e); default 0 for lockstep (set >0 for polar)
+    this.cyBeta = 0.0; // side-force coefficient per rad beta; default 0 preserves lockstep
+    this.cmAlpha = 0.0; // pitching moment coeff per rad alpha; default 0 preserves lockstep
+    this.cnBeta = 0.0;  // yawing moment coeff per rad beta; default 0 preserves lockstep
+    this.refChord = 2.4; // reference chord (m) for pitching moment arm
+    this.refSpan = 12.0; // reference span (m) for yawing/rolling moment arm
     this.maxThrust = 48000.0;
     this.invInertia = new Float64Array([1.0 / 3200.0, 1.0 / 5400.0, 1.0 / 4800.0]);
 
@@ -307,28 +348,94 @@ export class HyperAerospaceCore {
     this.wind[2] = Number.isFinite(wz) ? wz : 0.0;
   }
 
+  /** Zero-alloc set of deterministic altitude wind shear (1/s). Default zero. Call outside hot path. */
+  setWindShear(sx, sy, sz) {
+    this.windShear[0] = Number.isFinite(sx) ? sx : 0.0;
+    this.windShear[1] = Number.isFinite(sy) ? sy : 0.0;
+    this.windShear[2] = Number.isFinite(sz) ? sz : 0.0;
+  }
+
+  /** Zero-alloc set of deterministic vertical + lateral gust (amps m/s, omega rad per tick). Default zero. Call outside hot path. */
+  setGust(amp, omega, ampLat = 0.0) {
+    this.gustAmp = Number.isFinite(amp) ? amp : 0.0;
+    this.gustOmega = Number.isFinite(omega) ? omega : 0.0;
+    this.gustAmpLat = Number.isFinite(ampLat) ? ampLat : 0.0;
+  }
+
   /** Zero-alloc set of reference lift coefficient. Default 0. */
   setCl0(cl) {
     this.cl0 = Number.isFinite(cl) ? cl : 0.0;
   }
 
+  /** Zero-alloc set of Cl-alpha slope (per rad). Default 0. */
+  setCla(cla) {
+    this.cla = Number.isFinite(cla) ? cla : 0.0;
+  }
+
+  /** Zero-alloc enable induced drag polar (k = 1/(pi AR e) or custom). Default 0 preserves lockstep. */
+  setInducedDrag(k) {
+    this.kInd = Number.isFinite(k) && k >= 0 ? k : 0.0;
+  }
+
+  /** Zero-alloc set of side-force slope Cy/beta (per rad). Default 0 preserves lockstep. */
+  setCyBeta(cyb) {
+    this.cyBeta = Number.isFinite(cyb) ? cyb : 0.0;
+  }
+
+  /** Zero-alloc set of pitching-moment slope Cm/alpha (per rad). Default 0 preserves lockstep. */
+  setCmAlpha(cma) {
+    this.cmAlpha = Number.isFinite(cma) ? cma : 0.0;
+  }
+
+  /** Zero-alloc set of yawing-moment slope Cn/beta (per rad). Default 0 preserves lockstep. */
+  setCnBeta(cnb) {
+    this.cnBeta = Number.isFinite(cnb) ? cnb : 0.0;
+  }
+
   _evalDerivative(s, out) {
     const invM = 1.0 / this.mass;
     const vx = s[3], vy = s[4], vz = s[5];
-    // Relative air velocity (ground vel - wind) for aero; zero-alloc
-    const vrx = vx - this.wind[0];
-    const vry = vy - this.wind[1];
-    const vrz = vz - this.wind[2];
+    const alt = Math.max(0.0, s[1]);
+    // Effective wind = mean + shear * altitude + vertical/lateral gust (zero-alloc, deterministic stratified + turbulence)
+    const phase = Number(this.tickCount) * this.gustOmega;
+    const gV = this.gustAmp * Math.sin(phase);
+    const gL = this.gustAmpLat * Math.sin(phase + 1.5707963267948966); // 90° phase offset, zero-alloc
+    const wx = this.wind[0] + this.windShear[0] * alt + gL * 0.7071067811865476; // lateral split E/N
+    const wy = this.wind[1] + this.windShear[1] * alt + gV;
+    const wz = this.wind[2] + this.windShear[2] * alt + gL * 0.7071067811865476;
+    // Relative air velocity (ground vel - effective wind) for aero; zero-alloc
+    const vrx = vx - wx;
+    const vry = vy - wy;
+    const vrz = vz - wz;
     const speed = Math.hypot(vrx, vry, vrz); // true airspeed magnitude
 
-    // Atmospheric & aerodynamic forces (based on relative airspeed)
+    // Atmospheric & aerodynamic forces (based on relative airspeed + explicit densityRatio from single sample)
     const env = this.atmo.sampleAtmosphere(s[1]);
-    const rho = env[2];
+    const sigma = env[2] / ISA.RHO0; // zero-GC altitude scale factor (single sample)
+    const rho = ISA.RHO0 * sigma;
     const mach = speed / Math.max(1.0, env[3]);
     const qBar = 0.5 * rho * speed * speed;
     const cd = this.atmo.computeDragCoefficient(this.cd0, mach);
-    const dragMag = qBar * this.refArea * cd;
-    const liftMag = qBar * this.refArea * this.cl0; // zero-alloc lift
+    // Approximate alpha from relative vertical component (zero-alloc, body-agnostic for kernel); Cl = cl0 + cla*alpha
+    let alpha = 0.0;
+    if (speed > 1e-5) {
+      alpha = Math.atan2(vry, Math.hypot(vrx, vrz)); // rad, positive nose-up relative to path
+    }
+    const cl = this.cl0 + this.cla * alpha;
+    const clClamped = Math.max(-2.5, Math.min(2.5, cl)); // stall-ish clamp, edge-case robust
+    const kIndEff = this.kInd > 0 ? this.kInd : (Math.abs(clClamped) > 1e-6 ? 1.0 / (Math.PI * this.aspectRatio * this.oswaldE) : 0.0);
+    const cdInd = kIndEff * clClamped * clClamped;
+    const dragMag = qBar * this.refArea * (cd + cdInd);
+    const liftMag = qBar * this.refArea * clClamped; // zero-alloc lift with polar
+    // Approximate sideslip beta (rad) from horizontal relative components; zero-alloc body-agnostic
+    let beta = 0.0;
+    if (speed > 1e-5) {
+      const horiz = Math.hypot(vrx, vrz);
+      beta = Math.atan2(vrx, Math.max(horiz, 1e-5)); // positive to east relative to path plane
+    }
+    const cy = this.cyBeta * beta;
+    const cyClamped = Math.max(-1.5, Math.min(1.5, cy));
+    const sideMag = qBar * this.refArea * cyClamped;
 
     let fdx = 0.0, fdy = 0.0, fdz = 0.0;
     if (speed > 1e-5) {
@@ -337,18 +444,34 @@ export class HyperAerospaceCore {
       fdx = -dragMag * vrx * invSpd;
       fdy = -dragMag * vry * invSpd;
       fdz = -dragMag * vrz * invSpd;
-      // Lift perpendicular to relative velocity (prefer up; simple cross with world up for zero-alloc)
-      // Lift dir ~ cross(Vrel, cross(Vrel, Up)) normalized, but simplified: project and bias to Up
-      if (Math.abs(this.cl0) > 1e-6) {
-        // Approximate lift direction: upward component orthogonal to Vrel
-        const upDot = vry * invSpd; // component along up
-        const liftDirY = Math.sqrt(Math.max(0.0, 1.0 - upDot * upDot)); // orthogonal magnitude
-        // Prefer positive lift (upward)
-        fdy += liftMag * (liftDirY > 0.1 ? liftDirY : 0.0);
-        // Horizontal lift component for balance (zero-alloc approx)
-        const horizScale = liftMag * upDot * invSpd * 0.5;
-        fdx += horizScale * vrx;
-        fdz += horizScale * vrz;
+      // Proper zero-alloc lift vector: perpendicular to Vrel, biased toward world Up via cross products
+      if (Math.abs(clClamped) > 1e-6) {
+        // liftDir = normalize( cross(Vrel, cross(Vrel, Up)) ) but scaled; Up = (0,1,0)
+        // cross(Vrel, Up) = (vrz, 0, -vrx)
+        // then cross(Vrel, that) = (vry*(-vrx), -(vrx*vrx + vrz*vrz), vry*(-vrz)) wait correct:
+        // temp = Vrel × Up = (vrz * 1 - vry * 0, vrx * 0 - vrz * 0, vrx * 0 - vry * 1) = (vrz, 0, -vrx)
+        // liftRaw = Vrel × temp = (vry*(-vrx) - vrz*0, vrz*vrz - vrx*(-vrx), vrx*0 - vry*vrz) = (-vry*vrx, vrx*vrx + vrz*vrz, -vry*vrz)
+        const lx = -vry * vrx;
+        const ly = vrx * vrx + vrz * vrz;
+        const lz = -vry * vrz;
+        const lmag = Math.hypot(lx, ly, lz);
+        if (lmag > 1e-8) {
+          const invL = liftMag / lmag;
+          fdx += lx * invL;
+          fdy += ly * invL; // positive bias to up naturally
+          fdz += lz * invL;
+        }
+      }
+      // Zero-alloc lateral side-force: perpendicular to Vrel in horizontal plane (right-handed, toward positive beta)
+      if (Math.abs(cyClamped) > 1e-6 && speed > 1e-5) {
+        const horiz = Math.hypot(vrx, vrz);
+        if (horiz > 1e-5) {
+          // sideDir ≈ (-vrz, 0, vrx) / horiz  (perpendicular in ENU horizontal)
+          const sx = -vrz / horiz;
+          const sz = vrx / horiz;
+          fdx += sideMag * sx;
+          fdz += sideMag * sz;
+        }
       }
     }
 
@@ -375,17 +498,32 @@ export class HyperAerospaceCore {
 
     // Quaternion kinematics
     const qw = s[6], qx = s[7], qy = s[8], qz = s[9];
-    const wx = s[10], wy = s[11], wz = s[12];
+    const wxq = s[10], wyq = s[11], wzq = s[12];
 
-    out[6] = 0.5 * (-qx * wx - qy * wy - qz * wz);
-    out[7] = 0.5 * (qw * wx + qy * wz - qz * wy);
-    out[8] = 0.5 * (qw * wy - qx * wz + qz * wx);
-    out[9] = 0.5 * (qw * wz + qx * wy - qy * wx);
+    out[6] = 0.5 * (-qx * wxq - qy * wyq - qz * wzq);
+    out[7] = 0.5 * (qw * wxq + qy * wzq - qz * wyq);
+    out[8] = 0.5 * (qw * wyq - qx * wzq + qz * wxq);
+    out[9] = 0.5 * (qw * wzq + qx * wyq - qy * wxq);
 
-    // Angular acceleration
-    out[10] = this.torque[0] * this.invInertia[0];
-    out[11] = this.torque[1] * this.invInertia[1];
-    out[12] = this.torque[2] * this.invInertia[2];
+    // Zero-GC deterministic aero moments (static stability): pitching from alpha, yawing from beta
+    // Moment = qBar * S * l * Cm/Cn ; applied in body-ish axes approximated in ENU for kernel (zero-alloc)
+    let tmx = 0.0, tmy = 0.0, tmz = 0.0;
+    if (speed > 1e-5 && qBar > 1e-3) {
+      const cm = this.cmAlpha * alpha;
+      const cn = this.cnBeta * beta;
+      const cmClamped = Math.max(-1.0, Math.min(1.0, cm));
+      const cnClamped = Math.max(-1.0, Math.min(1.0, cn));
+      const pitchMom = qBar * this.refArea * this.refChord * cmClamped;
+      const yawMom = qBar * this.refArea * this.refSpan * cnClamped;
+      // Approximate body axes in ENU: pitch about lateral (east), yaw about vertical (up)
+      // Sign: negative Cm_alpha typically stabilizes (nose-down for +alpha)
+      tmx = pitchMom; // roll/pitch approx about east for simplicity in ENU kernel
+      tmy = yawMom;   // yaw about up
+    }
+    // Angular acceleration (control torque + aero moments)
+    out[10] = (this.torque[0] + tmx) * this.invInertia[0];
+    out[11] = (this.torque[1] + tmy) * this.invInertia[1];
+    out[12] = (this.torque[2] + tmz) * this.invInertia[2];
   }
 
   step() {
@@ -443,10 +581,17 @@ export class HyperAerospaceCore {
       hash ^= low32;
       hash = Math.imul(hash, 0x01000193);
     }
-    // Update live flight telemetry (airspeed quantities relative to wind)
-    const vrx = this.state[3] - this.wind[0];
-    const vry = this.state[4] - this.wind[1];
-    const vrz = this.state[5] - this.wind[2];
+    // Update live flight telemetry (airspeed quantities relative to effective wind)
+    const alt = Math.max(0.0, this.state[1]);
+    const phase = Number(this.tickCount) * this.gustOmega;
+    const gV = this.gustAmp * Math.sin(phase);
+    const gL = this.gustAmpLat * Math.sin(phase + 1.5707963267948966);
+    const wx = this.wind[0] + this.windShear[0] * alt + gL * 0.7071067811865476;
+    const wy = this.wind[1] + this.windShear[1] * alt + gV;
+    const wz = this.wind[2] + this.windShear[2] * alt + gL * 0.7071067811865476;
+    const vrx = this.state[3] - wx;
+    const vry = this.state[4] - wy;
+    const vrz = this.state[5] - wz;
     const speed = Math.hypot(vrx, vry, vrz);
     const env = this.atmo.sampleAtmosphere(this.state[1]);
     this.telemetry[0] = this.state[1];
@@ -471,7 +616,16 @@ export class HyperAerospaceCore {
     if (spd > 10000) issues.push('speed extreme');
     const windSpd = Math.hypot(this.wind[0], this.wind[1], this.wind[2]);
     if (windSpd > 200) issues.push('wind extreme');
+    const shearMag = Math.hypot(this.windShear[0], this.windShear[1], this.windShear[2]);
+    if (shearMag > 0.05) issues.push('wind shear extreme');
+    if (Math.abs(this.gustAmp) > 30.0 || Math.abs(this.gustAmpLat) > 30.0) issues.push('gust amplitude extreme');
+    if (Math.abs(this.gustOmega) > 1.0) issues.push('gust frequency extreme');
     if (Math.abs(this.cl0) > 5.0) issues.push('Cl0 extreme');
+    if (Math.abs(this.cla) > 10.0) issues.push('Cla extreme');
+    if (this.kInd < 0 || this.kInd > 1.0) issues.push('kInd extreme');
+    if (Math.abs(this.cyBeta) > 5.0) issues.push('cyBeta extreme');
+    if (Math.abs(this.cmAlpha) > 5.0) issues.push('cmAlpha extreme');
+    if (Math.abs(this.cnBeta) > 5.0) issues.push('cnBeta extreme');
     // Coriolis edge check (should be small)
     const corMag = Math.hypot(this.omegaEarth[0], this.omegaEarth[1], this.omegaEarth[2]);
     if (corMag > 1e-3) issues.push('Earth rate magnitude extreme');

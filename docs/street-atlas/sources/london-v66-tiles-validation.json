@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "source_ways": 124714,
+  "tiles": 1736,
+  "tile_associations": 142026,
+  "line_parts": 142913,
+  "max_projected_vertex_source_offset_m": 0.00652062,
+  "max_tile_boundary_rounding_m": 0.0056758,
+  "max_way_length_error_m": 0.00100222,
+  "max_association_length_error_m": 0.01285871,
+  "max_tile_compressed_bytes": 47692,
+  "reference_only": true,
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

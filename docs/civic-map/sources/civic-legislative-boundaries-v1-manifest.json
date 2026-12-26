@@ -1,0 +1,1216 @@
+{
+  "version": 1,
+  "source_vintage": "2025",
+  "retrieved": "2026-12-26",
+  "publisher": "https://www.census.gov/geographies/mapping-files/2025/geo/carto-boundary-file.html",
+  "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "citation": "https://www.census.gov/about/policies/citation.html",
+  "publisher_sha256": "845198980f6433d29ff4845585a3910f3bfe25d78da7a1eea9c3341ba91d1e2e",
+  "terms_sha256": "b685a3216f894865404eb65587641315a572b9ca5ee52d0ef6b459b5ddda6ea7",
+  "index_sha256": "37b5477cebce2499aff1601e02840470b466eef7fc801aff5f597a73e6bdb62e",
+  "source_crs": "EPSG:4269",
+  "output_crs": "EPSG:4326 longitude/latitude",
+  "scale": "1:500,000 thematic generalization; not legal boundaries, voting eligibility, current representation, parcels or navigation geometry",
+  "datasets": [
+    {
+      "id": "cb_2025_us_cd119_500k",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_cd119_500k.zip",
+      "source_sha256": "8e804518d333d67e24e25c61767c6a7c78fd0a0852179e8cc19c36fd66011010",
+      "source_bytes": 7067743,
+      "source_members": {
+        "cb_2025_us_cd119_500k.shp.ea.iso.xml": {
+          "size": 21014,
+          "crc32": "3b0861df",
+          "archiveTimestamp": "(2026, 4, 10, 17, 46, 38)"
+        },
+        "cb_2025_us_cd119_500k.shp.iso.xml": {
+          "size": 46047,
+          "crc32": "2a64ca98",
+          "archiveTimestamp": "(2026, 4, 10, 17, 46, 38)"
+        },
+        "cb_2025_us_cd119_500k.shp": {
+          "size": 10170056,
+          "crc32": "323ca449",
+          "archiveTimestamp": "(2026, 4, 10, 15, 8, 12)"
+        },
+        "cb_2025_us_cd119_500k.shx": {
+          "size": 3628,
+          "crc32": "5724daed",
+          "archiveTimestamp": "(2026, 4, 10, 15, 8, 12)"
+        },
+        "cb_2025_us_cd119_500k.dbf": {
+          "size": 68677,
+          "crc32": "51e907b7",
+          "archiveTimestamp": "(2026, 4, 10, 15, 8, 12)"
+        },
+        "cb_2025_us_cd119_500k.prj": {
+          "size": 165,
+          "crc32": "aa147e60",
+          "archiveTimestamp": "(2026, 4, 10, 15, 8, 12)"
+        },
+        "cb_2025_us_cd119_500k.cpg": {
+          "size": 5,
+          "crc32": "0e813c50",
+          "archiveTimestamp": "(2026, 4, 10, 15, 7, 54)"
+        }
+      },
+      "observed": 441,
+      "geometry_ready": 441
+    },
+    {
+      "id": "cb_2025_us_sldu_500k",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_sldu_500k.zip",
+      "source_sha256": "2b7289ed2dd55ec792953cadf5b8df127f59f3ca3120b3c1125e49592f2b7297",
+      "source_bytes": 11816982,
+      "source_members": {
+        "cb_2025_us_sldu_500k.shp.ea.iso.xml": {
+          "size": 22524,
+          "crc32": "ecb4fa3f",
+          "archiveTimestamp": "(2026, 4, 10, 17, 47, 18)"
+        },
+        "cb_2025_us_sldu_500k.shp.iso.xml": {
+          "size": 46438,
+          "crc32": "fedc502e",
+          "archiveTimestamp": "(2026, 4, 10, 17, 47, 16)"
+        },
+        "cb_2025_us_sldu_500k.shp": {
+          "size": 17148756,
+          "crc32": "af5e96d0",
+          "archiveTimestamp": "(2026, 4, 10, 16, 10, 28)"
+        },
+        "cb_2025_us_sldu_500k.shx": {
+          "size": 15788,
+          "crc32": "eb1321b5",
+          "archiveTimestamp": "(2026, 4, 10, 16, 10, 28)"
+        },
+        "cb_2025_us_sldu_500k.dbf": {
+          "size": 708339,
+          "crc32": "e2c7a7d0",
+          "archiveTimestamp": "(2026, 4, 10, 16, 10, 28)"
+        },
+        "cb_2025_us_sldu_500k.prj": {
+          "size": 165,
+          "crc32": "aa147e60",
+          "archiveTimestamp": "(2026, 4, 10, 16, 10, 28)"
+        },
+        "cb_2025_us_sldu_500k.cpg": {
+          "size": 5,
+          "crc32": "0e813c50",
+          "archiveTimestamp": "(2026, 4, 10, 16, 10, 20)"
+        }
+      },
+      "observed": 1961,
+      "geometry_ready": 1961
+    },
+    {
+      "id": "cb_2025_us_sldl_500k",
+      "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_sldl_500k.zip",
+      "source_sha256": "dbb3bb68d7a9aa7f4e5737a5eaed03c283b9896bb889628c5449ca43de751c5a",
+      "source_bytes": 16841413,
+      "source_members": {
+        "cb_2025_us_sldl_500k.shp.ea.iso.xml": {
+          "size": 24556,
+          "crc32": "2d55ea5b",
+          "archiveTimestamp": "(2026, 4, 10, 17, 7, 34)"
+        },
+        "cb_2025_us_sldl_500k.shp.iso.xml": {
+          "size": 46393,
+          "crc32": "05a30280",
+          "archiveTimestamp": "(2026, 4, 10, 17, 7, 32)"
+        },
+        "cb_2025_us_sldl_500k.shp": {
+          "size": 24432220,
+          "crc32": "87cfe4b1",
+          "archiveTimestamp": "(2026, 4, 10, 15, 58, 50)"
+        },
+        "cb_2025_us_sldl_500k.shx": {
+          "size": 39100,
+          "crc32": "5b55a544",
+          "archiveTimestamp": "(2026, 4, 10, 15, 58, 50)"
+        },
+        "cb_2025_us_sldl_500k.dbf": {
+          "size": 1760293,
+          "crc32": "bb3ea616",
+          "archiveTimestamp": "(2026, 4, 10, 15, 58, 50)"
+        },
+        "cb_2025_us_sldl_500k.prj": {
+          "size": 165,
+          "crc32": "aa147e60",
+          "archiveTimestamp": "(2026, 4, 10, 15, 58, 50)"
+        },
+        "cb_2025_us_sldl_500k.cpg": {
+          "size": 5,
+          "crc32": "0e813c50",
+          "archiveTimestamp": "(2026, 4, 10, 15, 58, 40)"
+        }
+      },
+      "observed": 4875,
+      "geometry_ready": 4875
+    }
+  ],
+  "regions": [
+    {
+      "stateFIPS": "01",
+      "file": "01.geojson.gz",
+      "sha256": "1e4415e10548f6f6b1edfbc6ef213ac414a1023d2d5a8dcc62aa9183684c42eb",
+      "bytes": 621849,
+      "observed_by_type": {
+        "congress-119": 7,
+        "state-upper": 35,
+        "state-lower": 105
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 7,
+        "state-upper": 35,
+        "state-lower": 105
+      },
+      "geometry_ready": 147,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "02",
+      "file": "02.geojson.gz",
+      "sha256": "70cfee14e1c29f49042bf2ec821d57635e9850e9e3d5a123a3d9dea44e1f8c28",
+      "bytes": 2895381,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 20,
+        "state-lower": 40
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1,
+        "state-upper": 20,
+        "state-lower": 40
+      },
+      "geometry_ready": 61,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "04",
+      "file": "04.geojson.gz",
+      "sha256": "1a089b1afb9697942a37417b2a83ade01f957c60088dcd9238fae2137098f3a0",
+      "bytes": 310521,
+      "observed_by_type": {
+        "congress-119": 9,
+        "state-upper": 30,
+        "state-lower": 30
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 9,
+        "state-upper": 30,
+        "state-lower": 30
+      },
+      "geometry_ready": 69,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "05",
+      "file": "05.geojson.gz",
+      "sha256": "a2cff9747118cb33c0d0312c80c8da2b2d64eb575b689e733ce040727538eeab",
+      "bytes": 381512,
+      "observed_by_type": {
+        "congress-119": 4,
+        "state-upper": 35,
+        "state-lower": 100
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 4,
+        "state-upper": 35,
+        "state-lower": 100
+      },
+      "geometry_ready": 139,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "06",
+      "file": "06.geojson.gz",
+      "sha256": "d06d7287d64b9c10b773b2e8e8808fe954ddeb73070d63af781e7da4b262b377",
+      "bytes": 1129483,
+      "observed_by_type": {
+        "congress-119": 52,
+        "state-upper": 40,
+        "state-lower": 80
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 52,
+        "state-upper": 40,
+        "state-lower": 80
+      },
+      "geometry_ready": 172,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "08",
+      "file": "08.geojson.gz",
+      "sha256": "12fc191aefdeeac598c41c27c0fda00ba56a6aaec139c77a00d134b099cf0d38",
+      "bytes": 339792,
+      "observed_by_type": {
+        "congress-119": 8,
+        "state-upper": 35,
+        "state-lower": 65
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 8,
+        "state-upper": 35,
+        "state-lower": 65
+      },
+      "geometry_ready": 108,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "09",
+      "file": "09.geojson.gz",
+      "sha256": "f66399f1326a3b7796d08b10ed774362d98bf7a5c8cd734d2987b47f0be84198",
+      "bytes": 181204,
+      "observed_by_type": {
+        "congress-119": 5,
+        "state-upper": 36,
+        "state-lower": 151
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 5,
+        "state-upper": 36,
+        "state-lower": 151
+      },
+      "geometry_ready": 192,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "10",
+      "file": "10.geojson.gz",
+      "sha256": "c3caf5c53451ae63b3fef717911de6d16b5e385c966aaffdedbfb993f0cf0b5f",
+      "bytes": 60998,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 21,
+        "state-lower": 41
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1,
+        "state-upper": 21,
+        "state-lower": 41
+      },
+      "geometry_ready": 63,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "11",
+      "file": "11.geojson.gz",
+      "sha256": "e9e8c817ef3b6003f2d3130df0ca3489555bde5fdfef12214788ccdfb036a352",
+      "bytes": 6216,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 8,
+        "state-lower": 0
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1,
+        "state-upper": 8
+      },
+      "geometry_ready": 9,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "12",
+      "file": "12.geojson.gz",
+      "sha256": "898179729e389fe31535fe466444b3488e4cd5353a2609e04f341e6530417af5",
+      "bytes": 513014,
+      "observed_by_type": {
+        "congress-119": 28,
+        "state-upper": 40,
+        "state-lower": 120
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 28,
+        "state-upper": 40,
+        "state-lower": 120
+      },
+      "geometry_ready": 188,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "13",
+      "file": "13.geojson.gz",
+      "sha256": "8c24e77ef858fdc008b00e130a2f4e518dc2df40961a2c1697ab9459a6cc2272",
+      "bytes": 797748,
+      "observed_by_type": {
+        "congress-119": 14,
+        "state-upper": 56,
+        "state-lower": 180
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 14,
+        "state-upper": 56,
+        "state-lower": 180
+      },
+      "geometry_ready": 250,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "15",
+      "file": "15.geojson.gz",
+      "sha256": "ccc0342d40e9e23630d46dc627bb5ce5ce0dff28f26e3245264e884ac86fd783",
+      "bytes": 265427,
+      "observed_by_type": {
+        "congress-119": 2,
+        "state-upper": 25,
+        "state-lower": 51
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 2,
+        "state-upper": 25,
+        "state-lower": 51
+      },
+      "geometry_ready": 78,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "16",
+      "file": "16.geojson.gz",
+      "sha256": "994178dfe1b0dc86b6bb91d98367559e7b9af6119577ddb0ca9d58810f801860",
+      "bytes": 332187,
+      "observed_by_type": {
+        "congress-119": 2,
+        "state-upper": 35,
+        "state-lower": 35
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 2,
+        "state-upper": 35,
+        "state-lower": 35
+      },
+      "geometry_ready": 72,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "17",
+      "file": "17.geojson.gz",
+      "sha256": "b891584db8028d65ad52b4d93bd8abcf77d0897db7fa074d368365b8d857c57d",
+      "bytes": 538457,
+      "observed_by_type": {
+        "congress-119": 17,
+        "state-upper": 59,
+        "state-lower": 118
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 17,
+        "state-upper": 59,
+        "state-lower": 118
+      },
+      "geometry_ready": 194,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "18",
+      "file": "18.geojson.gz",
+      "sha256": "756508c5050e9931c53fd67d04b4781f48a015d676bf3919d040cbe8905af903",
+      "bytes": 241616,
+      "observed_by_type": {
+        "congress-119": 9,
+        "state-upper": 50,
+        "state-lower": 100
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 9,
+        "state-upper": 50,
+        "state-lower": 100
+      },
+      "geometry_ready": 159,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "19",
+      "file": "19.geojson.gz",
+      "sha256": "4bd0b27e45efef0d0e9202483cf46120474bd51d58a31271040751cb6d0b30a9",
+      "bytes": 240982,
+      "observed_by_type": {
+        "congress-119": 4,
+        "state-upper": 50,
+        "state-lower": 100
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 4,
+        "state-upper": 50,
+        "state-lower": 100
+      },
+      "geometry_ready": 154,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "20",
+      "file": "20.geojson.gz",
+      "sha256": "fb9be0e6c18a3c36aa90f3c36188de821b28f457fabf1d8dfaf59caed53ba2f3",
+      "bytes": 191305,
+      "observed_by_type": {
+        "congress-119": 4,
+        "state-upper": 40,
+        "state-lower": 125
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 4,
+        "state-upper": 40,
+        "state-lower": 125
+      },
+      "geometry_ready": 169,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "21",
+      "file": "21.geojson.gz",
+      "sha256": "46ce6fba64b47dd335e4820e91231a683d00d2a1177eec1cb29dbe54b07f245b",
+      "bytes": 658395,
+      "observed_by_type": {
+        "congress-119": 6,
+        "state-upper": 38,
+        "state-lower": 100
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 6,
+        "state-upper": 38,
+        "state-lower": 100
+      },
+      "geometry_ready": 144,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "22",
+      "file": "22.geojson.gz",
+      "sha256": "5918d47e362a7b1980dd650e30d5cb62f0e4a3e8eceae39ffa71b149f7388646",
+      "bytes": 726779,
+      "observed_by_type": {
+        "congress-119": 6,
+        "state-upper": 40,
+        "state-lower": 105
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 6,
+        "state-upper": 40,
+        "state-lower": 105
+      },
+      "geometry_ready": 151,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "23",
+      "file": "23.geojson.gz",
+      "sha256": "37f8af5a0343a70143ba2977a42374688234ec2084dce25a053e8d8a167fc058",
+      "bytes": 333223,
+      "observed_by_type": {
+        "congress-119": 2,
+        "state-upper": 35,
+        "state-lower": 151
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 2,
+        "state-upper": 35,
+        "state-lower": 151
+      },
+      "geometry_ready": 188,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "24",
+      "file": "24.geojson.gz",
+      "sha256": "f9c5f07fcde5a0c03012c4cbddda714d9baa2e26e637a32ff2eaa80894782789",
+      "bytes": 416818,
+      "observed_by_type": {
+        "congress-119": 8,
+        "state-upper": 47,
+        "state-lower": 71
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 8,
+        "state-upper": 47,
+        "state-lower": 71
+      },
+      "geometry_ready": 126,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "25",
+      "file": "25.geojson.gz",
+      "sha256": "93ed79921f53c37b4d2e3adc8f74d9469e94f519fa882afb2397b7530a20d5c5",
+      "bytes": 264027,
+      "observed_by_type": {
+        "congress-119": 9,
+        "state-upper": 40,
+        "state-lower": 160
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 9,
+        "state-upper": 40,
+        "state-lower": 160
+      },
+      "geometry_ready": 209,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "26",
+      "file": "26.geojson.gz",
+      "sha256": "48d09ad81b9438797e515ec347b93b36eb7b73b0e791ce443f7d3cf19caeab2c",
+      "bytes": 498774,
+      "observed_by_type": {
+        "congress-119": 13,
+        "state-upper": 38,
+        "state-lower": 110
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 13,
+        "state-upper": 38,
+        "state-lower": 110
+      },
+      "geometry_ready": 161,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "27",
+      "file": "27.geojson.gz",
+      "sha256": "a7e7dbe50aeaea272cd45881a8d321607e4a6238821fa4b679cbb1d7cf9ec137",
+      "bytes": 419567,
+      "observed_by_type": {
+        "congress-119": 8,
+        "state-upper": 67,
+        "state-lower": 134
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 8,
+        "state-upper": 67,
+        "state-lower": 134
+      },
+      "geometry_ready": 209,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "28",
+      "file": "28.geojson.gz",
+      "sha256": "d4f78e54c6d49676a14bd67bf70aa4811f6134dfb708ada58f3bf43af15e9e6d",
+      "bytes": 484003,
+      "observed_by_type": {
+        "congress-119": 4,
+        "state-upper": 52,
+        "state-lower": 122
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 4,
+        "state-upper": 52,
+        "state-lower": 122
+      },
+      "geometry_ready": 178,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "29",
+      "file": "29.geojson.gz",
+      "sha256": "9d65e075ec8c0e50cdd6fe182a434d5ffeb060aadee988f95799d304dd5e3961",
+      "bytes": 455359,
+      "observed_by_type": {
+        "congress-119": 8,
+        "state-upper": 34,
+        "state-lower": 163
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 8,
+        "state-upper": 34,
+        "state-lower": 163
+      },
+      "geometry_ready": 205,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "30",
+      "file": "30.geojson.gz",
+      "sha256": "06f6ddefb188ad8f9ed96e41b1780efd75c0b59a215a7cf88ca4b0056ac01812",
+      "bytes": 575982,
+      "observed_by_type": {
+        "congress-119": 2,
+        "state-upper": 50,
+        "state-lower": 100
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 2,
+        "state-upper": 50,
+        "state-lower": 100
+      },
+      "geometry_ready": 152,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "31",
+      "file": "31.geojson.gz",
+      "sha256": "41422e13ca37f30db34c698afa368b4e0ae27bb5e2324ef9fc18f3b19fa28a6c",
+      "bytes": 93660,
+      "observed_by_type": {
+        "congress-119": 3,
+        "state-upper": 49,
+        "state-lower": 0
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 3,
+        "state-upper": 49
+      },
+      "geometry_ready": 52,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "32",
+      "file": "32.geojson.gz",
+      "sha256": "067177548205d80526e42be2d848ba30460102bb94e2ec96b5b6509fc9c1f411",
+      "bytes": 125874,
+      "observed_by_type": {
+        "congress-119": 4,
+        "state-upper": 21,
+        "state-lower": 42
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 4,
+        "state-upper": 21,
+        "state-lower": 42
+      },
+      "geometry_ready": 67,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "33",
+      "file": "33.geojson.gz",
+      "sha256": "ab4b17dd3624a42478788e6aa7eccb4525edc6f2ba0a0328e8f271e7e40744c9",
+      "bytes": 124309,
+      "observed_by_type": {
+        "congress-119": 2,
+        "state-upper": 24,
+        "state-lower": 164
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 2,
+        "state-upper": 24,
+        "state-lower": 164
+      },
+      "geometry_ready": 190,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "34",
+      "file": "34.geojson.gz",
+      "sha256": "fcf5062a655c7b5bed35f1d97d1055cd7077aab3a5ce601536cacf32447a32ac",
+      "bytes": 215070,
+      "observed_by_type": {
+        "congress-119": 12,
+        "state-upper": 40,
+        "state-lower": 40
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 12,
+        "state-upper": 40,
+        "state-lower": 40
+      },
+      "geometry_ready": 92,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "35",
+      "file": "35.geojson.gz",
+      "sha256": "cc3044dc1907212872f9d0bac24b207ce16f8199832e6b18de4dee8c296cc398",
+      "bytes": 410004,
+      "observed_by_type": {
+        "congress-119": 3,
+        "state-upper": 42,
+        "state-lower": 70
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 3,
+        "state-upper": 42,
+        "state-lower": 70
+      },
+      "geometry_ready": 115,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "36",
+      "file": "36.geojson.gz",
+      "sha256": "6f7fdadc1300defd3b9e8dc4cb656c0d8902021c2e271f8610ef897c9ee76376",
+      "bytes": 480809,
+      "observed_by_type": {
+        "congress-119": 26,
+        "state-upper": 63,
+        "state-lower": 150
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 26,
+        "state-upper": 63,
+        "state-lower": 150
+      },
+      "geometry_ready": 239,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "37",
+      "file": "37.geojson.gz",
+      "sha256": "5d525237a0a61495cf5dcd6343de0dc2a4561775af34f18203a4a3dd1ae4129d",
+      "bytes": 753808,
+      "observed_by_type": {
+        "congress-119": 14,
+        "state-upper": 50,
+        "state-lower": 120
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 14,
+        "state-upper": 50,
+        "state-lower": 120
+      },
+      "geometry_ready": 184,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "38",
+      "file": "38.geojson.gz",
+      "sha256": "6c7d118d207b3b5a05c461bf7bbe89169ff70f7da5f1f188ce3ccc058dcfe9ab",
+      "bytes": 191829,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 47,
+        "state-lower": 48
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1,
+        "state-upper": 47,
+        "state-lower": 48
+      },
+      "geometry_ready": 96,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "39",
+      "file": "39.geojson.gz",
+      "sha256": "6b161491d6b3acd901187400b7bcdf6905eefee8c81e4acf00d843ca94f0b9af",
+      "bytes": 382346,
+      "observed_by_type": {
+        "congress-119": 15,
+        "state-upper": 33,
+        "state-lower": 99
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 15,
+        "state-upper": 33,
+        "state-lower": 99
+      },
+      "geometry_ready": 147,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "40",
+      "file": "40.geojson.gz",
+      "sha256": "f28d3c92d00e036cbb3cf3c8036d5dcee5a12c61b84d831121f416cfc9ba2243",
+      "bytes": 305963,
+      "observed_by_type": {
+        "congress-119": 5,
+        "state-upper": 48,
+        "state-lower": 101
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 5,
+        "state-upper": 48,
+        "state-lower": 101
+      },
+      "geometry_ready": 154,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "41",
+      "file": "41.geojson.gz",
+      "sha256": "234536d1e2e0fefe7fe4b0d1f5da20e03360457f5905faeb8e46ffef4e6c2b5b",
+      "bytes": 355270,
+      "observed_by_type": {
+        "congress-119": 6,
+        "state-upper": 30,
+        "state-lower": 60
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 6,
+        "state-upper": 30,
+        "state-lower": 60
+      },
+      "geometry_ready": 96,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "42",
+      "file": "42.geojson.gz",
+      "sha256": "164263894a7a7454a08d387d5821860af803b1262c989d27fe6b7b07d1d4ac68",
+      "bytes": 487955,
+      "observed_by_type": {
+        "congress-119": 17,
+        "state-upper": 50,
+        "state-lower": 203
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 17,
+        "state-upper": 50,
+        "state-lower": 203
+      },
+      "geometry_ready": 270,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "44",
+      "file": "44.geojson.gz",
+      "sha256": "3863c64d33ac03f8f1e52fbab8f810bd69e76e3bea6c0e369512ece37eb42f9f",
+      "bytes": 83999,
+      "observed_by_type": {
+        "congress-119": 2,
+        "state-upper": 38,
+        "state-lower": 75
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 2,
+        "state-upper": 38,
+        "state-lower": 75
+      },
+      "geometry_ready": 115,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "45",
+      "file": "45.geojson.gz",
+      "sha256": "6ecb7882082e06692352549c6a4dc9f8147d52af6dac742b54b988f138c03f48",
+      "bytes": 649681,
+      "observed_by_type": {
+        "congress-119": 7,
+        "state-upper": 46,
+        "state-lower": 124
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 7,
+        "state-upper": 46,
+        "state-lower": 124
+      },
+      "geometry_ready": 177,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "46",
+      "file": "46.geojson.gz",
+      "sha256": "721d529a51a439e7e2e416bd557557a4bb9e7416f2970b6d38bfb530a25f6a8b",
+      "bytes": 165190,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 35,
+        "state-lower": 37
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1,
+        "state-upper": 35,
+        "state-lower": 37
+      },
+      "geometry_ready": 73,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "47",
+      "file": "47.geojson.gz",
+      "sha256": "d3c1e20c4856a30f7466eebecc4ece34d8f4cc8f1a3f1507c9ea8177aa51bf72",
+      "bytes": 602230,
+      "observed_by_type": {
+        "congress-119": 9,
+        "state-upper": 33,
+        "state-lower": 99
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 9,
+        "state-upper": 33,
+        "state-lower": 99
+      },
+      "geometry_ready": 141,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "48",
+      "file": "48.geojson.gz",
+      "sha256": "3dc12005aebe60e66bf90c62ade7efe8924bbd84a20fe5dc40c40d1592aa3af3",
+      "bytes": 1416217,
+      "observed_by_type": {
+        "congress-119": 38,
+        "state-upper": 31,
+        "state-lower": 150
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 38,
+        "state-upper": 31,
+        "state-lower": 150
+      },
+      "geometry_ready": 219,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "49",
+      "file": "49.geojson.gz",
+      "sha256": "66dbd118408cddb60cedb042ec6e03e5993c5f750e5096b5bbfcfa4134ace49d",
+      "bytes": 237961,
+      "observed_by_type": {
+        "congress-119": 4,
+        "state-upper": 29,
+        "state-lower": 75
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 4,
+        "state-upper": 29,
+        "state-lower": 75
+      },
+      "geometry_ready": 108,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "50",
+      "file": "50.geojson.gz",
+      "sha256": "309d5c94958c8fd488f069fd036dc04a56ab46d800587dc01ed7c1c8564bf74e",
+      "bytes": 95541,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 16,
+        "state-lower": 109
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1,
+        "state-upper": 16,
+        "state-lower": 109
+      },
+      "geometry_ready": 126,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "51",
+      "file": "51.geojson.gz",
+      "sha256": "ed1324bf8f85c3d9e4afd494b9c2ca22599e3c98e5f027fd801807ddedff5d8a",
+      "bytes": 600899,
+      "observed_by_type": {
+        "congress-119": 11,
+        "state-upper": 40,
+        "state-lower": 100
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 11,
+        "state-upper": 40,
+        "state-lower": 100
+      },
+      "geometry_ready": 151,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "53",
+      "file": "53.geojson.gz",
+      "sha256": "58ee806a9fd28ceaef70e6e45662fb481f383918c2d515bcf5ac81c4723656f7",
+      "bytes": 574288,
+      "observed_by_type": {
+        "congress-119": 10,
+        "state-upper": 49,
+        "state-lower": 49
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 10,
+        "state-upper": 49,
+        "state-lower": 49
+      },
+      "geometry_ready": 108,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "54",
+      "file": "54.geojson.gz",
+      "sha256": "e3f1583d9e0172cb6ce1b972c0f0fe8a457c006000036e3d3eacf62c47a8e43f",
+      "bytes": 408329,
+      "observed_by_type": {
+        "congress-119": 2,
+        "state-upper": 17,
+        "state-lower": 100
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 2,
+        "state-upper": 17,
+        "state-lower": 100
+      },
+      "geometry_ready": 119,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "55",
+      "file": "55.geojson.gz",
+      "sha256": "d480bfceafa2d96aa486fc6cfa2e341d16c8cee758b78f303892c9e8a6fe1984",
+      "bytes": 369744,
+      "observed_by_type": {
+        "congress-119": 8,
+        "state-upper": 34,
+        "state-lower": 100
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 8,
+        "state-upper": 34,
+        "state-lower": 100
+      },
+      "geometry_ready": 142,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "56",
+      "file": "56.geojson.gz",
+      "sha256": "52b6f64ba82f51d17f05dde30bd53ef414161686971291733951f8ca48ccd6b3",
+      "bytes": 194497,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 31,
+        "state-lower": 62
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1,
+        "state-upper": 31,
+        "state-lower": 62
+      },
+      "geometry_ready": 94,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "60",
+      "file": "60.geojson.gz",
+      "sha256": "33fdbfa3139eea3c5bbad6e719299082518ff790016c70d948e90420d7c9a707",
+      "bytes": 8280,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 0,
+        "state-lower": 0
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "66",
+      "file": "66.geojson.gz",
+      "sha256": "e3da4031ea606c997be99af7138fcd1ec115c401a061934f7f756d80a6a286dd",
+      "bytes": 5185,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 0,
+        "state-lower": 0
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "69",
+      "file": "69.geojson.gz",
+      "sha256": "ee957a6d523c4198a53e82dd497bd76efb2507ab46c85733f56c83f5c0770e46",
+      "bytes": 11126,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 0,
+        "state-lower": 0
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "72",
+      "file": "72.geojson.gz",
+      "sha256": "09b39d09742781db72af17cb8ea886906da4dc864f936bf2c104dffa40fc4957",
+      "bytes": 151767,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 9,
+        "state-lower": 41
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1,
+        "state-upper": 9,
+        "state-lower": 41
+      },
+      "geometry_ready": 51,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "stateFIPS": "78",
+      "file": "78.geojson.gz",
+      "sha256": "e1f1380914173ce65c02dafdb61fea377533269f70dd3524e29b98492f97fa5e",
+      "bytes": 19086,
+      "observed_by_type": {
+        "congress-119": 1,
+        "state-upper": 0,
+        "state-lower": 0
+      },
+      "geometry_ready_by_type": {
+        "congress-119": 1
+      },
+      "geometry_ready": 1,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    }
+  ],
+  "observed": 7277,
+  "geometry_ready": 7277,
+  "quarantine": [],
+  "new_civic_resources": 0,
+  "new_playable_streets": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "archiveSHA256": "352a47e29461a7cb8d73b198c768372dc2b11d42bf269eaad8c3d91dfe7e64e2",
+  "libraryFileId": "libfile_fde3_f-5a4dfed574e88191937edbbbc476335c_5b02d22908b48191bfdd13f99fffdb44"
+}

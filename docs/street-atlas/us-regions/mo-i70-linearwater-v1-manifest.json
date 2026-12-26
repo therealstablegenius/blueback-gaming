@@ -1,0 +1,221 @@
+{
+  "artificial_path_flags": {
+    "C": 1,
+    "N": 819,
+    "U": 226
+  },
+  "chunks": [
+    {
+      "classes": {
+        "H3010": 22,
+        "H3020": 1
+      },
+      "county_fips": "29019",
+      "file": "29019.geojson.gz",
+      "geometry_sha256": "97f26f753477947d46a531e422c3083aa035c78c45f87b3c3f6b3b93ee853b21",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 23,
+      "source_bytes": 1001403,
+      "source_features": 444,
+      "source_sha256": "59a6041dfb0ec44eea48b1b51ca62a1230f58ee9fff2f2ac3c1ea0029d6a93c7",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29019_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H3010": 182
+      },
+      "county_fips": "29027",
+      "file": "29027.geojson.gz",
+      "geometry_sha256": "2a610a5153b157787e162da8e486b5987b8d7ca429fb0aa769eeaf38786bebf8",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 182,
+      "source_bytes": 2687212,
+      "source_features": 3651,
+      "source_sha256": "f37ecc3c8480187878db5f36240fe4e0a30aa66d22966e7ce1bf26db92ea3989",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29027_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H3010": 1
+      },
+      "county_fips": "29047",
+      "file": "29047.geojson.gz",
+      "geometry_sha256": "fdb79fe0c774b83caac22857687baca247d3d3ef231aa3658b03e7f4cf699dd0",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 1,
+      "source_bytes": 387386,
+      "source_features": 828,
+      "source_sha256": "e625d2603ea76e8de9dd05a93fd5a97aad2e46375eb72de759c2877a77ee80e4",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29047_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H3010": 81
+      },
+      "county_fips": "29053",
+      "file": "29053.geojson.gz",
+      "geometry_sha256": "971ba9f9bd7b0c76aceeaa61ff71b55241c00a0d4d4d4ecff3b3c1cce2ad1d31",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 81,
+      "source_bytes": 973947,
+      "source_features": 638,
+      "source_sha256": "996a2e51ad9e1847d33921981185befc26a4df384984921f2d6a22a635048699",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29053_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H3010": 34
+      },
+      "county_fips": "29095",
+      "file": "29095.geojson.gz",
+      "geometry_sha256": "6cb3013e888559eaaed48898b60a547980186f8dc65775232929fd78ee96c200",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 34,
+      "source_bytes": 344814,
+      "source_features": 679,
+      "source_sha256": "ba957d7cfae9a301b2895169f474d6569e2e08e69904ebd6a3b62df7a229c359",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29095_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H1100": 3,
+        "H3010": 230
+      },
+      "county_fips": "29107",
+      "file": "29107.geojson.gz",
+      "geometry_sha256": "abf2e1bdb4d3bb5cc17981554b22cb87ef60eab45056e0ee359e1fee30c3fe4a",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 233,
+      "source_bytes": 1369785,
+      "source_features": 2743,
+      "source_sha256": "3d372ee8c54f0a6c64738a5410c9a9a6f8aa4bc4c77a428bb7c451b0d1c308d4",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29107_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H3010": 151
+      },
+      "county_fips": "29139",
+      "file": "29139.geojson.gz",
+      "geometry_sha256": "5f70717f1faf5ad223c8e3f442fcc4d549ad054f8018ba03d82a2e6bbc87d36b",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 151,
+      "source_bytes": 1513632,
+      "source_features": 2243,
+      "source_sha256": "a959c295d207a35ed45910ff316b22fb1401a78360d06ff41e322d712c2adbd9",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29139_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H3010": 34,
+        "H3020": 1
+      },
+      "county_fips": "29183",
+      "file": "29183.geojson.gz",
+      "geometry_sha256": "8f0d483ebe0a649c29ae5e5d7278c05c3d17c7cbb31fe419524844196b11937c",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 35,
+      "source_bytes": 335020,
+      "source_features": 369,
+      "source_sha256": "262923f77ea64edc83d89243290f05c97614d0f2a4c9100dd16e14d6025197bd",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29183_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H3010": 5,
+        "H3020": 1
+      },
+      "county_fips": "29189",
+      "file": "29189.geojson.gz",
+      "geometry_sha256": "96c07ad31c35e533e497db64f95778e42a38c695a61d05697156e1088eaf9887",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 6,
+      "source_bytes": 227908,
+      "source_features": 202,
+      "source_sha256": "62fa0350256a78627deec2f876f373dcb5b7c4a7aeca37ffa1ef40e075976f7a",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29189_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H3010": 144
+      },
+      "county_fips": "29195",
+      "file": "29195.geojson.gz",
+      "geometry_sha256": "39a609939bf52db80cec0955028e4f0747ac9195f2e8703208386e9f37d9b421",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 144,
+      "source_bytes": 1485818,
+      "source_features": 3289,
+      "source_sha256": "a52a08d921e663716d5d9d75b0dc6f2f57e8452965112d2a46133d3a4da7fa65",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29195_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H1100": 2,
+        "H3010": 153
+      },
+      "county_fips": "29219",
+      "file": "29219.geojson.gz",
+      "geometry_sha256": "f971378e9e40059c492b3703ef520f20aed236034dc86d238e5ffb31823582df",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 155,
+      "source_bytes": 1035409,
+      "source_features": 2253,
+      "source_sha256": "b28e7371751cada2612b1f09afb2f63665ca722365b01755bce9c823265906c9",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29219_linearwater.zip"
+    },
+    {
+      "classes": {
+        "H3010": 1
+      },
+      "county_fips": "29510",
+      "file": "29510.geojson.gz",
+      "geometry_sha256": "c6d395fed2ea311d06d0b655c3f552460de214f99aa154f01cc2179c66825bc9",
+      "index_modified": "2026-10-06 19:34",
+      "line_parts": 1,
+      "source_bytes": 12104,
+      "source_features": 7,
+      "source_sha256": "b87c79e69efdf02517788493b64ea8bda8851e2f3cd07dbb765b1c6e1ad812b5",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/tl_2026_29510_linearwater.zip"
+    }
+  ],
+  "classes": {
+    "H1100": 5,
+    "H3010": 1038,
+    "H3020": 3
+  },
+  "clip_crs": "EPSG:26915",
+  "credit": "U.S. Census Bureau, TIGER/Line 2026; processed extract",
+  "crossing_review_sha256": "d392c2b111ceceaf659ad0d1b5405ec8868f8aad2d265b76febe9531c4c9bfb9",
+  "distinct_source_ids": 1007,
+  "duplicate_same_id_parts_removed": 1,
+  "exact_distinct_shapes": 1046,
+  "gameplay_verified": 0,
+  "held": [],
+  "index_sha256": "9cff8fd49a77b7482532f1726d691361b914148bddb554c2a63f21c0d050cb1c",
+  "limitations": "Source-observed water lines include artificial paths, canals, intermittent waterways and ditches; no terrain depth, present water, grade, bridge classification, navigation, road access or safe spawn assertion. Crossings are planar evidence only. Source ID and lengths are hydrography records, not distinct streets.",
+  "line_parts": 1046,
+  "name_labels": 91,
+  "new_playable_street_identities": 0,
+  "open_data_terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "output_crs": "EPSG:4326 longitude,latitude",
+  "planar_crossing_review_count": 175,
+  "region": "Missouri I-70, Kansas City to St. Louis",
+  "retrieved": "2026-12-26",
+  "route_mile_range": [
+    0.0,
+    250.06
+  ],
+  "route_sha256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+  "runtime_mapped": 0,
+  "scope": "existing game mean I-70 spine 1,000 m buffer; does not enlarge playable bounds",
+  "source_archives": 12,
+  "source_association_length_km": 741.360063,
+  "source_crs": "EPSG:4269",
+  "source_directory": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/",
+  "source_observed_features": 17346,
+  "source_release": "2026-10-14",
+  "source_terms": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+  "status": "geometry-ready reference only",
+  "version": 1
+}

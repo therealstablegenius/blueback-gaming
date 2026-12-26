@@ -16,6 +16,7 @@ export const TRACKS = [
   { id: 'captain', name: 'Captain', blurb: 'Coast Guard licenses from deckhand to near coastal. The app keeps the sea-time log; a USCG-approved provider gives the final exam.' },
   { id: 'pilot', name: 'Pilot', blurb: 'Starts with the Part 107 drone license, then airplane ground school. Flight hours come from a partner flight school.' },
   { id: 'broker', name: 'Broker', blurb: 'Four levels from freight agent to customs broker. Graduates of the first two work the Blueback Freight Exchange.' },
+  { id: 'medicine', name: 'Medicine', blurb: 'Health careers from first aid to pre-med: medical language, the body in 3D, physiology, CNA and EMT theory, surgical skills in the Operating Room, imaging, ethics and the road to medical school. Clinical hours, skills checks and licenses come from state-approved partners. This is not a medical school.' },
   { id: 'youth', name: 'Youth', blurb: 'Learn to Learn for ages 7 to 17, guided by Mr. DooBeFlunkin. No licensing content.' },
 ];
 
@@ -51,6 +52,17 @@ export const COURSES = [
 
   { id: 'YTH-101', track: 'youth', level: 1, title: 'Learn to Learn (ages 7\u201310)', units: 5, free: true, leadsTo: 'Stronger reading and test skills at school', partner: null },
   { id: 'YTH-201', track: 'youth', level: 2, title: 'Study Smart (ages 11\u201313)', units: 5, free: true, leadsTo: 'Planning and self-checking for schoolwork', partner: null },
+  { id: 'MED-101', track: 'medicine', level: 1, title: 'Medical Language', units: 5, free: true, leadsTo: 'Every Medicine course; medical office and records jobs', partner: null },
+  { id: 'MED-110', track: 'medicine', level: 1, title: 'The Human Body: Anatomy in 3D', units: 8, free: true, leadsTo: 'Physiology, CNA, EMT and pre-med study', partner: null },
+  { id: 'MED-130', track: 'medicine', level: 1, title: 'First Aid, CPR and BLS Theory', units: 3, free: true, leadsTo: 'A CPR/BLS card; the CNA and EMT courses', partner: 'Hands-on skills check and card from an American Heart Association or Red Cross instructor' },
+  { id: 'MED-140', track: 'medicine', level: 2, title: 'EKG Technician Theory', units: 6, free: false, leadsTo: 'EKG technician and monitor technician jobs; the EKG and Heart Rhythm Lab', partner: 'Supervised EKGs on real patients and a national EKG technician certification exam through an approved provider' },
+  { id: 'MED-120', track: 'medicine', level: 2, title: 'How the Body Works: Physiology', units: 8, free: false, leadsTo: 'EMT, nursing and pre-med study', partner: null },
+  { id: 'MED-201', track: 'medicine', level: 2, title: 'Nurse Aide (CNA) Theory', units: 6, free: false, leadsTo: 'Certified nurse aide jobs in hospitals and care homes', partner: 'State-approved CNA program: at least 75 hours, 16 of them supervised practice, then the state exam' },
+  { id: 'MED-210', track: 'medicine', level: 3, title: 'EMT Theory', units: 10, free: false, leadsTo: 'Emergency medical technician jobs on ambulances and in ERs', partner: 'State-approved EMT course with clinical time, the National Registry exam, and a state license' },
+  { id: 'MED-220', track: 'medicine', level: 3, title: 'Surgical Skills Foundations', units: 6, free: false, leadsTo: 'Surgical technologist programs; pre-med', partner: 'Accredited surgical technology program for clinical work' },
+  { id: 'MED-230', track: 'medicine', level: 3, title: 'Medical Imaging Basics', units: 4, free: false, leadsTo: 'Radiologic and sonography technology programs', partner: null },
+  { id: 'MED-301', track: 'medicine', level: 3, title: 'Patient Safety, Ethics and Privacy', units: 4, free: false, leadsTo: 'Every clinical job', partner: null },
+  { id: 'MED-401', track: 'medicine', level: 4, title: 'Pre-Med Pathway and MCAT Strategy', units: 6, free: false, leadsTo: 'Applying to medical school', partner: 'College science prerequisites and the MCAT, taken at an AAMC test center' },
   { id: 'YTH-301', track: 'youth', level: 3, title: 'Career Explorer (ages 14\u201317)', units: 5, free: true, leadsTo: 'Meeting the trades; Part 107 prep from age 16', partner: null },
 ];
 
@@ -69,5 +81,9 @@ export const PROGRAMS = [
   { id: 'PILOT-PATH', title: 'Pilot Pathway Certificate', courses: ['CORE-100', 'PIL-101', 'PIL-201'], blurb: 'Drone pilot and private pilot ground school.' },
   { id: 'BROKER-PATH', title: 'Freight Broker Certificate', courses: ['CORE-100', 'BRK-101', 'BRK-201'], blurb: 'Freight agent work and opening a licensed brokerage.' },
   { id: 'MULTIMODAL', title: 'Multimodal Logistics Certificate', courses: ['CORE-100', 'BRK-101', 'BRK-301', 'PIL-501'], blurb: 'Truck, rail, river and air freight coordination.' },
+  { id: 'HEALTH-PATH', title: 'Health Careers Pathway Certificate', courses: ['CORE-100', 'MED-101', 'MED-110', 'MED-130'], blurb: 'Medical language, the body in 3D, and first aid, ready for CNA or EMT training.' },
+  { id: 'EKG-PATH', title: 'EKG Technician Pathway Certificate', courses: ['MED-101', 'MED-110', 'MED-140'], blurb: 'Medical language, heart anatomy and rhythm reading, ready for clinical EKG training.' },
+  { id: 'EMT-PATH', title: 'Emergency Medical Pathway Certificate', courses: ['MED-101', 'MED-130', 'MED-120', 'MED-210'], blurb: 'Physiology and EMT theory, ready for a state-approved EMT course.' },
+  { id: 'PREMED', title: 'Pre-Medical Foundations Certificate', courses: ['MED-101', 'MED-110', 'MED-120', 'MED-140', 'MED-220', 'MED-230', 'MED-301', 'MED-401'], blurb: 'The full Medicine track: anatomy, physiology, surgical skills, imaging, ethics and the MCAT plan.' },
   { id: 'YOUTH', title: 'Learn to Learn Certificate', courses: ['YTH-101', 'YTH-201', 'YTH-301'], blurb: 'Completed every Youth course.' },
 ];
