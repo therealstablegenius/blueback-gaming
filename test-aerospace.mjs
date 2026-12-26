@@ -29,6 +29,39 @@ test('subsystems: reaction wheels saturate, slosh settles, sensors repeat from t
   const s = new S.PropellantSloshModel(); for (let i = 0; i < 400; i++) s.step(i < 50 ? 3 : 0, 0, 0, 0.01); const a = Math.abs(s.state[1]); for (let i = 0; i < 4000; i++) s.step(0, 0, 0, 0.01); assert.ok(Math.abs(s.state[1]) < a);
   const k1 = new S.AerospaceSensorSuite(7), k2 = new S.AerospaceSensorSuite(7), st = new Float64Array(13); st[6] = 1; k1.sampleSensors(st); k2.sampleSensors(st); assert.deepEqual([...k1.measuredOmega], [...k2.measuredOmega]);
 });
+test('Blueback Estates flies on the kernel: every aircraft steps a HyperAerospaceCore, real air above the tropopause, transonic drag, autoland still lands, and the page still loads', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join, resolve } = await import('node:path'), { pathToFileURL } = await import('node:url');
+  const dir = mkdtempSync(join(tmpdir(), 'jet-aero-')), three = pathToFileURL(resolve('node_modules/three/build/three.module.js')).href;
+  for (const f of ['aerospace-core', 'jet-core']) writeFileSync(join(dir, f + '.mjs'), read(F + f + '.js').replaceAll("'./three.module.js'", `'${three}'`).replace(/from '\.\/([\w-]+)\.js'/g, "from './$1.mjs'"));
+  const J = await import(pathToFileURL(join(dir, 'jet-core.mjs')).href);
+  // without the option the core is unchanged for the other games; with it the kernel moves the jet
+  assert.equal(new J.JetCore('sj50').aero, undefined);
+  const j = new J.JetCore('sj50', { kernel: true }); j.msl0 = 244; j.place(0, 0, 0); assert.ok(j.aero instanceof Object && !Object.keys(j).includes('aero'), 'kept off the run record walk');
+  j.onGround = false; j.gear = false; j.pos.y = 3000; j.vel.set(0, 0, -150); j.throttle = 0.7; j.n1 = 0.7;
+  for (let i = 0; i < 120; i++) j.step(1 / 60, {});
+  assert.equal(j.aero.tickCount, 240n, 'two kernel ticks per frame at 120 Hz');
+  assert.ok(Math.abs(j.aero.state[0] - j.pos.x) < 1e-9 && Math.abs(j.aero.state[1] - (j.pos.y + 244)) < 1e-9 && Math.abs(j.aero.state[2] - j.pos.z) < 1e-9, 'the kernel state is the jet');
+  assert.ok(j.aeroHash > 0 && j.aeroHash === j.aero.telemetry[5]);
+  // same inputs, same flight, same hash
+  const fly = () => { const k = new J.JetCore('longbow', { kernel: true }); k.msl0 = 244; k.place(-560, 0, Math.PI / 2); k.flaps = 1; k.setAutopilot({ mode: 'hold', hdg: Math.PI / 2, alt: 2000, spd: 250 / J.KT }); for (let i = 0; i < 60 * 40; i++) k.step(1 / 60, {}); return [k.aeroHash, k.pos.toArray()]; };
+  assert.deepEqual(fly(), fly());
+  // air from the 1976 standard atmosphere: above the tropopause it keeps thinning (the old fit held 11 km's density)
+  const hi = new J.JetCore('longbow', { kernel: true }); hi.pos.y = 13500; hi.airData(); assert.ok(hi.rho < J.airDensity(13500) * 0.85 && Math.abs(hi.tempK - 216.65) < 0.01 && Math.abs(hi.sos - 295.07) < 0.1, `rho ${hi.rho}`);
+  // drag rise past Mach 0.75: the same dive at Mach 0.9 pulls harder with the kernel
+  const dragAt = (kernel) => { const d = new J.JetCore('longbow', { kernel }); d.onGround = false; d.gear = false; d.pos.set(0, 9000, 0); d.vel.set(0, 0, -0.9 * 303.8); d.n1 = 0; d.updateQuat(); if (kernel) d.airData(); const a = new (d.pos.constructor)(); d.accel(d.pos, d.vel, a); return a.z; };
+  assert.ok(dragAt(true) > dragAt(false) + 0.2, `transonic drag rise ${dragAt(true)} vs ${dragAt(false)}`);
+  // every aircraft still takes off, cruises and autolands on the 1,200 m strip
+  for (const type of Object.keys(J.AIRCRAFT)) {
+    const k = new J.JetCore(type, { kernel: true }); k.place(-560, 0, Math.PI / 2); k.flaps = 1; k.msl0 = 244;
+    const dest = { x: 50000, z: 6000, heading: Math.PI / 2, length: 1200 };
+    k.setAutopilot({ mode: 'nav', to: dest, alt: Math.min(9000, k.ac.ceiling - 2000) / J.FT - 244, spd: k.ac.vcruise }); let phase = 'nav';
+    for (let i = 0; i < 60 * 1800 && !k.crashed; i++) { k.step(1 / 60, {}); if (phase === 'nav' && Math.hypot(dest.x - k.pos.x, dest.z - k.pos.z) < 22000) { phase = 'land'; k.setAutopilot({ mode: 'land', rwy: dest }); } if (phase === 'land' && k.onGround && !k.ap) break; }
+    assert.ok(!k.crashed && k.touchdown?.ok && Math.abs(k.pos.x - dest.x) < 600 && Math.abs(k.pos.z - dest.z) < 15, type + ' landed on the strip: ' + JSON.stringify(k.touchdown));
+  }
+  const G = read(F + 'estates.js'), C = read(F + 'jet-core.js');
+  assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /new JetCore\(type, \{ kernel: true \}\)/); assert.match(G, /from '\.\/aerospace-hud\.js'/); assert.match(G, /new AerospaceTelemetryHUD\(/);
+  assert.doesNotMatch(G + C, /from 'three'/); assert.doesNotMatch(G + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
+});
 test('the floor ships the kernel, and nothing asks for headers that would break the site', () => {
   const build = read('deploy/build-casino.mjs'); for (const f of ['aerospace-core.js', 'aerospace-subsystems.js', 'aerospace-rig.js', 'aerospace-starship.js', 'aerospace-bridge.js', 'aerospace-bridge-slots.js', 'aerospace-worker.js', 'aerospace-hud.js']) assert.ok(build.includes(`'${f}'`), f);
   for (const f of ['aerospace-rig.js', 'aerospace-starship.js']) assert.doesNotMatch(read(F + f), /from 'three/); assert.doesNotMatch(read('src/site-assets.ts'), /require-corp/); assert.doesNotMatch(read(F + 'aerospace-hud.js'), /fillText\('[^']*(NASA|SpaceX|G3000)/, 'no maker or agency named on screen');

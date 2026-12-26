@@ -26,7 +26,7 @@ Tests: `test-aerospace.mjs` (in `npm test`).
 ## Order
 
 - [x] Sky Run (`paramotor.js`): paramotor flight on the core: real air density with altitude, drag, wind, autopilot waypoints for the routes — **done 2026-12-25**: the airborne track steps a HyperAerospaceCore (RK4), the 1976 atmosphere sets true airspeed, sink and motor push for the height above sea level (trick rules stay in indicated airspeed), N engages a GNC route autopilot to the next food stop (desktop key; no new touch button, to keep the phone grid as is), and the telemetry readout sits under the game's own panels.
-- [ ] Blueback Estates (`estates.js`): the STRATUS SJ50 jet and helicopters on the core; airstrip takeoff and landing
+- [x] Blueback Estates (`estates.js`): the STRATUS SJ50 jet and helicopters on the core; airstrip takeoff and landing — **done 2026-12-25**: every hangar aircraft (SJ50, Skylark, Mule, Red Tail, Longbow) now moves on a HyperAerospaceCore from the strip roll to the rollout (RK4 with the kernel's gravity and Coriolis; the 1976 atmosphere sets density and speed of sound, so air keeps thinning above 11 km; drag rises past Mach 0.75), opt-in in `jet-core.js` so The Hangar (gate70) is unchanged; autoland still lands all five on the 1,200 m strip; the telemetry readout sits under the game's panels. Estates has no helicopters (the Air Patrol is a turboprop shared with other games), so none were changed.
 - [ ] Kansas City in 3D (`kc-3d.js`): fly and paraglider modes on the core, with the telemetry readout (altitude, speed, Mach)
 - [ ] Truth Ave (`truth-ave.js`): helicopter and anything airborne on the core
 - [ ] Cave World (`cave-world.js`): flying mode on the core (drag and attitude)
