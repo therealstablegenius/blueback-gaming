@@ -1,4 +1,18 @@
-# Civic map v34 • Dec 25, 2026 CST
+# Civic v35 recheck and shared Missouri GIS source coverage • Dec 25, 2026 CST
+
+All five proposed official static destinations and five relevant policy pages rechecked HTTP 200; [dated recheck](civic-map/sources/civic-v35-recheck-2026-12-25.json). Candidate remains 210 links and 44 unchanged approximate District 3 map stops. On live main 5285a67 the civic and tour JS hashes still matched the v34 source. No geographic boundary change, current service availability, official endorsement, or live launch claim. The shared street worker [coverage ledger v7](street-atlas/us-regions/coverage-v7.json) adds separate 115-county Missouri reference data; source geometry does not count as civic resources or playable streets.
+
+Current rebased source checks: 418 root tests, 22 mock-only adapter checks, 210 release tests, five SaaS tests, build and browser audio passed; desktop and mobile civic smoke each passed 210 links, fifty searches, 44 tour stop labels, two actual local jumps and terrain fixtures. No runtime civic data import.
+
+# Civic map v35 • Dec 25, 2026 CST
+
+Five additional official static links: MARC MetroGreen, Missouri Office of Geospatial Information, Missouri local public health agencies, MoDOT cycling and walking maps, and BTS National Transit Map. The publisher pages and applicable policies returned HTTP 200. [Source review](civic-map/sources/civic-reference-v35.json) records exact URLs, dates, coverage, dataset identifiers where applicable, and response hashes. The candidate has **210 static links (+5) and 44 unchanged map stops**. Source observations and planning dates vary. No new geometry, route, rider schedules, services, private records or player location data imported. MARC Early Learning Landscape remains held because the live client and subsite terms were not fully checked.
+
+The shared [national region ledger v6](street-atlas/us-regions/coverage-v6.json) now references validated road source chunks for all 50 states and DC, not activated civic layers or new map stops. The five new links include one nationwide transit-data directory; no count is attributed to individual agencies or states merely because the directory covers them.
+
+Desktop (1100×720) and touch (390×844) disposable local checks on the rebased main dc8257d4dd4f2845cd240661ebfe5293452feda1 passed 210 visible links, 50 explicit searches, 44 tour labels, two actual local map jumps per layout and terrain fixtures. Linked destinations require internet; local provider responses and earlier focused jumps are fixtures/stubs. Sequential release gates passed: 413 root tests, 22 mock-only adapter checks, 210 release tests, five SaaS tests, casino build and browser audio diagnostic. Production read-only baseline /kc-3d returned HTML and the civic/tour source files matched current main. No device speaker, real service or road-route certification.
+
+# Previous civic map v34 • Dec 25, 2026 CST
 
 Three source-reviewed static public destinations: Census TIGERweb map viewer, EPA How’s My Waterway, and BTS National Transportation Atlas Database. Each official publisher destination and applicable policy returned HTTP 200; source IDs, dates, coverage, redirect targets and response hashes are retained in [civic-reference-v34.json](civic-map/sources/civic-reference-v34.json). The offline-accessible menu candidate contains **205 static links and 44 existing approximate District 3 map stops**. Links are not live datasets, service promises or routing directions. EPA waterbody information is aggregated from varied observation dates; the TIGERweb and NTAD catalogs have dataset-specific release vintages/terms. No new personal locations, records or public map-stop coordinates were imported. NPS, HUD, USGS and other prospective links with incomplete or failing policy checks are held.
 

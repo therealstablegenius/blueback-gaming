@@ -1,6 +1,7 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-25.
 export const CHECKED = '2026-12-25';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "MARC MetroGreen plan", "Regional greenway planning across seven counties; not a live route or current trail-access report", "https://marc.org/environment/natural-spaces/metrogreen"],
   ["City / regional", "KCATA historical bus stop map", "Public November 2024 stop inventory; not live routes, accessibility or service status", "https://data.kcmo.org/d/ydqf-pvmx"],
   ["City / regional", "Kansas City Central Library", "Central Library public resources and venue information; check current hours", "https://kclibrary.org/locations/central"],
   ["City / regional", "Kansas City Plaza Branch Library", "Public branch resources; check current hours", "https://kclibrary.org/locations/plaza"],
@@ -122,6 +123,9 @@ export const RESOURCES = Object.freeze([
   ["City / regional", "KC Water financial assistance", "Public utility assistance information; confirm eligibility", "https://www.kcwater.us/customer-support/financial-assistance-resources/"],
   ["City / regional", "Kansas City legislation search", "Public ordinance and resolution search; no submissions or case data imported", "https://clerk.kcmo.gov/Legislation.aspx"],
   ["City / regional", "Jackson County assessment mapping", "County assessment map information; not legal property boundaries; no parcel data imported", "https://www.jacksongov.org/Government/Departments/Assessment/Assessment-Mapping"],
+  ["Missouri", "MoDOT cycling and walking maps", "Regional bicycle map references and road information; not a verified game route or current road-safety report", "https://www.modot.org/road-route-information-cyclists-pedestrians"],
+  ["Missouri", "Missouri local public health agencies", "Official city and county public health agency directory; confirm services with the agency", "https://health.mo.gov/local/find-your-local-public-health-agency"],
+  ["Missouri", "Missouri Office of Geospatial Information", "State GIS coordination and official spatial data discovery; dataset-specific terms and dates", "https://oa.mo.gov/about-ogi"],
   ["Missouri", "St. Louis Central Library", "St. Louis public library visitor and resource information; confirm hours", "https://www.slpl.org/locations/9/"],
   ["Missouri", "Columbia Public Library", "Daniel Boone Regional Library public resources; confirm hours", "https://www.dbrl.org/locations-hours/columbia-public-library"],
   ["Missouri", "Missouri community mental health centers", "State directory of community mental health providers by county", "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers"],
@@ -150,6 +154,7 @@ export const RESOURCES = Object.freeze([
   ["Missouri", "Missouri SNAP", "Official food assistance program information; confirm eligibility", "https://dss.mo.gov/food-assistance/apply-for-snap"],
   ["Missouri", "Missouri child care assistance", "Public child care assistance information; confirm eligibility", "https://dese.mo.gov/childhood/child-care-subsidy"],
   ["Missouri", "Missouri housing resources", "Public housing assistance directory; confirm program eligibility", "https://dmh.mo.gov/housing/unit/housing-resources"],
+  ["Federal", "BTS National Transit Map", "Nationwide scheduled transit GIS catalog; not live service or a trip planner", "https://www.bts.gov/national-transit-map"],
   ["Federal", "IMLS Public Libraries Survey", "Nationwide public library datasets including FY2024 outlet locations; historical survey, not service availability", "https://www.imls.gov/research-evaluation/surveys/public-libraries-survey-pls"],
   ["Federal", "USA.gov libraries and archives", "Public libraries, archives and depository library directory; contact providers for availability", "https://www.usa.gov/libraries-and-archives"],
   ["Federal", "U.S. DOL state labor offices", "Official state labor office directory; contact agencies for eligibility and assistance", "https://www.dol.gov/agencies/whd/state/contacts"],
