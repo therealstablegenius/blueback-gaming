@@ -1,0 +1,19 @@
+name: KC multiplayer sandbox (development only)
+on:
+  pull_request:
+    paths:
+      - 'sim/multiplayer/**'
+      - '.github/workflows/kc-multiplayer-sandbox.yml'
+permissions:
+  contents: read
+jobs:
+  sandbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test --test-timeout=15000 sim/multiplayer/sandbox.test.mjs
+      - run: node sim/multiplayer/demo.mjs

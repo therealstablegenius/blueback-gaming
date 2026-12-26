@@ -1,0 +1,276 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, rmSync, readFileSync, chmodSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { DatabaseSync } from 'node:sqlite';
+import { startSandbox, newSecret, SEATS } from './sandbox.mjs';
+
+const [A,B]=SEATS;
+const move=(seq,direction)=>({seq,type:'move',direction});
+const block=(seq,target,enabled)=>({seq,type:'block',target,enabled});
+const report=(seq,target,reason='spam')=>({seq,type:'report',target,reason});
+async function fixture(t,options={}) {
+  const directory=mkdtempSync(join(tmpdir(),'blueback-mp-'));
+  const credentials={ [A]:newSecret(),[B]:newSecret() };
+  let time=100_000, service;
+  const config={directory,credentials,now:()=>time,limit:100,...options};
+  service=await startSandbox(config);
+  t.after(async()=>{await service.close();rmSync(directory,{recursive:true,force:true});});
+  async function request(path,{token,body,method=body===undefined?'GET':'POST',headers={}}={}) {
+    const res=await fetch(service.url+path,{method,
+      headers:{...(token?{Authorization:'Bearer '+token}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{}),...headers},
+      ...(body!==undefined?{body:JSON.stringify(body)}:{})});
+    return {status:res.status,body:await res.json(),headers:res.headers};
+  }
+  const login=async seat=>{
+    const r=await request('/session',{body:{seat,secret:credentials[seat]}});
+    assert.equal(r.status,200,JSON.stringify(r.body));
+    return r.body;
+  };
+  const snapshot=token=>request('/snapshot',{token});
+  const command=(token,body)=>request('/command',{token,body});
+  const disconnect=token=>request('/disconnect',{token,method:'POST'});
+  function dbRead() {
+    const db=new DatabaseSync(join(directory,'fictional-city.sqlite'),{readOnly:true});
+    try{return JSON.parse(db.prepare('SELECT state FROM checkpoint WHERE id=1').get().state);}finally{db.close();}
+  }
+  return {directory, config, credentials,request,login,snapshot,command,disconnect,dbRead,
+    get url(){return service.url;}, advance(ms){time+=ms;},
+    async restart(){await service.close();service=await startSandbox(config);}};
+}
+
+test('both authorized HTTP clients see each other and agree after concurrent server-owned moves',async t=>{
+  const f=await fixture(t), [a,b]=await Promise.all([f.login(A),f.login(B)]);
+  const [s1,s2]=await Promise.all([f.snapshot(a.token),f.snapshot(b.token)]);
+  assert.deepEqual(s1.body.peers,[{id:B,x:5,z:1}]);
+  assert.deepEqual(s2.body.peers,[{id:A,x:1,z:1}]);
+  assert.equal(s1.body.fictional,true);
+  const r=await Promise.all([f.command(a.token,move(1,'east')),f.command(b.token,move(1,'south'))]);
+  assert.deepEqual(r.map(x=>x.status),[200,200]);
+  const [afterA,afterB]=await Promise.all([f.snapshot(a.token),f.snapshot(b.token)]);
+  assert.deepEqual(afterA.body.peers,[{id:B,x:afterB.body.self.x,z:afterB.body.self.z}]);
+  assert.deepEqual(afterB.body.peers,[{id:A,x:afterA.body.self.x,z:afterA.body.self.z}]);
+  assert.equal(afterA.body.self.x,2);assert.equal(afterB.body.self.z,2);
+  assert.equal(f.dbRead().revision,2);assert.notEqual(afterA.body.viewVersion,s1.body.viewVersion);
+  assert.equal(afterA.headers.get('cache-control'),'no-store');
+});
+test('missing, forged, wrong-seat credentials and anonymous commands fail closed',async t=>{
+  const f=await fixture(t);
+  assert.equal((await f.snapshot()).status,401);
+  assert.equal((await f.snapshot(newSecret())).status,401);
+  assert.equal((await f.request('/session',{body:{seat:A,secret:f.credentials[B]}})).status,401);
+  assert.equal((await f.request('/session',{body:{seat:'admin',secret:f.credentials[A]}})).status,401);
+  assert.equal((await f.command(undefined,move(1,'east'))).status,401);
+  assert.equal(f.dbRead().revision,0);
+});
+test('actor ownership, strict fields, no teleport and no privilege/wallet claims',async t=>{
+  const f=await fixture(t), a=await f.login(A);
+  for(const bad of [
+    {...move(1,'east'),actor:B},{...move(1,'east'),x:5},{...move(1,'east'),role:'police'},
+    {seq:1,type:'grant',target:B},{seq:1,type:'payment',amount:100},
+    move(1,'__proto__'),move(1,{toString:'east'}),block(1,A,true),report(1,A),
+    {...report(1,B),text:'untrusted private data'},move(0,'east')
+  ]) assert.equal((await f.command(a.token,bad)).status,400,JSON.stringify(bad));
+  assert.equal((await f.command(a.token,move(1,'west'))).status,200);
+  assert.equal((await f.command(a.token,move(2,'west'))).status,409);
+  assert.equal(f.dbRead().players[A].x,0);assert.equal(f.dbRead().players[B].x,5);
+  assert.equal(f.dbRead().players[A].nextSeq,2);
+});
+test('concurrent identical commands are exactly-once; changed retry and sequence gap rejected',async t=>{
+  const f=await fixture(t), a=await f.login(A);
+  const results=await Promise.all(Array.from({length:5},()=>f.command(a.token,move(1,'east'))));
+  assert.ok(results.every(x=>x.status===200));
+  assert.ok(results.every(x=>JSON.stringify(x.body)===JSON.stringify(results[0].body)));
+  assert.deepEqual(results[0].body,{seq:1,accepted:true});
+  assert.equal((await f.command(a.token,move(1,'south'))).body.error,'sequence_conflict');
+  assert.equal((await f.command(a.token,move(3,'south'))).body.error,'out_of_order');
+  assert.equal(f.dbRead().revision,1);assert.equal(f.dbRead().players[A].x,2);
+});
+test('retired keys cannot apply twice, while recent retries remain replay-safe',async t=>{
+  const f=await fixture(t), a=await f.login(A);
+  for(let i=1;i<=34;i++)assert.equal((await f.command(a.token,move(i,i%2?'east':'west'))).status,200);
+  assert.equal((await f.command(a.token,move(1,'east'))).body.error,'sequence_retired');
+  assert.equal((await f.command(a.token,move(34,'west'))).status,200);
+  assert.equal(f.dbRead().revision,34);assert.equal(f.dbRead().players[A].receipts.length,32);
+});
+test('snapshot and idempotency survive server restart, sessions never do',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  const receipt=await f.command(a.token,move(1,'east'));
+  await f.command(b.token,report(1,A));
+  const disk=f.dbRead();
+  await f.restart();
+  assert.equal((await f.snapshot(a.token)).status,401);
+  assert.equal((await f.snapshot(b.token)).status,401);
+  const again=await f.login(A);
+  assert.equal(again.snapshot.self.x,2);assert.deepEqual(again.snapshot.peers,[]);
+  assert.deepEqual((await f.command(again.token,move(1,'east'))).body,receipt.body);
+  assert.deepEqual(f.dbRead(),disk);
+  assert.equal((await f.login(B)).snapshot.peers[0].x,2);
+  const raw=readFileSync(join(f.directory,'fictional-city.sqlite'));
+  for(const secret of [a.token,b.token,again.token,f.credentials[A],f.credentials[B]]) assert.equal(raw.includes(secret),false);
+});
+test('explicit disconnect, expiry and reconnect rotation preserve durable state and revoke old tokens',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  await f.command(a.token,move(1,'east'));
+  assert.equal((await f.disconnect(a.token)).status,200);
+  assert.equal((await f.snapshot(a.token)).status,401);
+  assert.deepEqual((await f.snapshot(b.token)).body.peers,[]);
+  const fresh=await f.login(A),newer=await f.login(A);
+  assert.equal((await f.snapshot(fresh.token)).status,401);
+  assert.equal(newer.snapshot.self.x,2);
+  f.advance(300_001);
+  assert.equal((await f.snapshot(newer.token)).status,401);
+  assert.equal((await f.snapshot(b.token)).status,401);
+  assert.equal((await f.login(A)).snapshot.self.nextSeq,2);
+});
+test('block is symmetric, survives restart, and report content and revision gaps are private',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  const before=(await f.snapshot(b.token)).body;
+  assert.equal((await f.command(a.token,report(1,B,'harassment'))).status,200);
+  assert.deepEqual((await f.snapshot(b.token)).body,before,'peer cannot infer report from version');
+  assert.equal(f.dbRead().reports.length,1);
+  assert.equal((await f.command(a.token,block(2,B,true))).status,200);
+  const [av,bv]=await Promise.all([f.snapshot(a.token),f.snapshot(b.token)]);
+  assert.deepEqual(av.body.peers,[]);assert.deepEqual(bv.body.peers,[]);
+  assert.equal(av.body.self.blocked,true);assert.equal(bv.body.self.blocked,false);
+  assert.ok(!JSON.stringify(bv.body).includes('harassment'));assert.ok(!Object.hasOwn(bv.body,'reports'));
+  const beforeHidden=bv.body;
+  await f.command(a.token,move(3,'east'));
+  assert.deepEqual((await f.snapshot(b.token)).body,beforeHidden,'blocked movement is private');
+  await f.restart();
+  const a2=await f.login(A),b2=await f.login(B);
+  assert.deepEqual(b2.snapshot.peers,[]);assert.equal(a2.snapshot.self.blocked,true);
+  assert.equal((await f.command(a2.token,block(4,B,false))).status,200);
+  assert.equal((await f.snapshot(b2.token)).body.peers[0].x,2);
+});
+test('moderation report queue bounded, replay safe and not public; no automatic sanctions',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  for(let i=1;i<=8;i++)assert.equal((await f.command(a.token,report(i,B))).status,200);
+  assert.equal((await f.command(a.token,report(8,B))).status,200);
+  assert.equal((await f.command(a.token,report(9,B))).body.error,'report_queue_full');
+  assert.equal(f.dbRead().reports.length,8);
+  assert.equal((await f.snapshot(b.token)).body.peers.length,1);
+  for(let i=1;i<=8;i++)assert.equal((await f.command(b.token,report(i,A))).status,200,'peer retains independent report capacity');
+  assert.equal((await f.command(b.token,report(9,A))).body.error,'report_queue_full');
+  assert.equal(f.dbRead().reports.length,16);
+  assert.equal((await f.command(b.token,move(9,'east'))).status,200);
+});
+test('request quotas bound replay and allow independent peer use and recovery',async t=>{
+  const f=await fixture(t,{limit:3}),a=await f.login(A),b=await f.login(B);
+  for(let i=0;i<3;i++) assert.equal((await f.command(a.token,move(1,'east'))).status,200);
+  assert.equal((await f.command(a.token,move(2,'east'))).status,429);
+  assert.equal((await f.snapshot(b.token)).status,200);
+  assert.equal(f.dbRead().revision,1);
+  for(let i=0;i<3;i++) assert.equal((await f.snapshot(newSecret())).status,401);
+  assert.equal((await f.snapshot(newSecret())).status,429);
+  f.advance(1000);
+  assert.equal((await f.command(a.token,move(2,'east'))).status,200);
+});
+test('login attempts rate-limited, with no arbitrary user resource creation',async t=>{
+  const f=await fixture(t,{limit:2});
+  for(let i=0;i<4;i++)assert.equal((await f.request('/session',{body:{seat:'invalid'+i,secret:newSecret()}})).status,401);
+  assert.equal((await f.request('/session',{body:{seat:A,secret:f.credentials[A]}})).status,429);
+  f.advance(1000);
+  assert.ok((await f.login(A)).token);
+  assert.deepEqual(Object.keys(f.dbRead().players),SEATS);
+});
+test('native-only HTTP rejects browser origin, forged Host, oversized and non-JSON mutation',async t=>{
+  const f=await fixture(t),a=await f.login(A);
+  assert.equal((await f.request('/snapshot',{token:a.token,headers:{Origin:'https://example.invalid'}})).status,403);
+  // fetch may rewrite Host, use node:http for an actual forged host header.
+  const {request}=await import('node:http');
+  const status=await new Promise((resolve,reject)=>{
+    const q=request(f.url+'/snapshot',{headers:{Host:'attacker.invalid',Authorization:'Bearer '+a.token}},res=>{res.resume();resolve(res.statusCode);});
+    q.on('error',reject);q.end();
+  });
+  assert.equal(status,403);
+  assert.equal((await f.request('/command',{token:a.token,body:{junk:'x'.repeat(1500)}})).status,413);
+  assert.equal((await f.request('/command',{token:a.token,body:move(1,'east'),headers:{'Content-Type':'text/plain'}})).status,415);
+  assert.equal((await f.request('/snapshot?token='+a.token,{token:a.token})).status,404);
+  assert.equal(f.dbRead().revision,0);
+});
+test('store refuses non-private directories and invalid existing snapshots rather than resetting',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'blueback-mp-invalid-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const config={directory:dir,credentials:{[A]:newSecret(),[B]:newSecret()}};
+  chmodSync(dir,0o755);
+  await assert.rejects(startSandbox(config),/private/);
+  chmodSync(dir,0o700);
+  const service=await startSandbox(config);await service.close();
+  const db=new DatabaseSync(join(dir,'fictional-city.sqlite'));
+  db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run('{"schema":99}');db.close();
+  await assert.rejects(startSandbox(config),/invalid sandbox checkpoint/);
+  const verify=new DatabaseSync(join(dir,'fictional-city.sqlite'),{readOnly:true});
+  assert.equal(verify.prepare('SELECT state FROM checkpoint').get().state,'{"schema":99}');verify.close();
+});
+
+test('a second session authority cannot claim the same storage directory', async t=>{
+  const f=await fixture(t);
+  await assert.rejects(startSandbox(f.config),/storage already owned/);
+  const a=await f.login(A);
+  assert.equal((await f.command(a.token,move(1,'east'))).status,200);
+  await f.restart();assert.equal((await f.login(A)).snapshot.self.x,2);
+});
+
+test('a committed receipt and ownership lease recover after abrupt process loss', async t=>{
+  const {spawn}=await import('node:child_process');
+  const {once}=await import('node:events');
+  const directory=mkdtempSync(join(tmpdir(),'blueback-mp-crash-'));
+  const credentials={[A]:newSecret(),[B]:newSecret()};
+  const moduleURL=new URL('./sandbox.mjs',import.meta.url).href;
+  const child=spawn(process.execPath,['--input-type=module','-e',
+    `import {startSandbox} from ${JSON.stringify(moduleURL)};
+     process.once('message',async config=>{try{const s=await startSandbox(config);process.send({url:s.url});}
+      catch {process.send({error:'start failed'});}});`],{stdio:['ignore','ignore','ignore','ipc']});
+  let recovered;
+  const exited=once(child,'exit');
+  t.after(async()=>{
+    if(child.exitCode===null&&child.signalCode===null){child.kill('SIGKILL');await exited;}
+    if(recovered)await recovered.close();
+    rmSync(directory,{recursive:true,force:true});
+  });
+  const ready=once(child,'message');child.send({directory,credentials});
+  const [started]=await Promise.race([ready,exited.then(()=>{throw Error('child exited before readiness');})]);
+  assert.ok(started.url,JSON.stringify(started));
+  async function post(url,path,body,token) {
+    const r=await fetch(url+path,{method:'POST',headers:{'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)});
+    return {status:r.status,body:await r.json()};
+  }
+  const login=await post(started.url,'/session',{seat:A,secret:credentials[A]});
+  assert.equal(login.status,200);
+  const receipt=await post(started.url,'/command',move(1,'north'),login.body.token);
+  assert.equal(receipt.status,200);
+  child.kill('SIGKILL');await exited;
+  recovered=await startSandbox({directory,credentials});
+  assert.equal((await fetch(recovered.url+'/snapshot',{headers:{Authorization:'Bearer '+login.body.token}})).status,401);
+  const newLogin=await post(recovered.url,'/session',{seat:A,secret:credentials[A]});
+  assert.equal(newLogin.body.snapshot.self.z,0);assert.equal(newLogin.body.snapshot.self.nextSeq,2);
+  assert.deepEqual(await post(recovered.url,'/command',move(1,'north'),newLogin.body.token),receipt);
+});
+
+test('a missing saved row is never silently reseeded',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'blueback-mp-erased-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const config={directory:dir,credentials:{[A]:newSecret(),[B]:newSecret()}};
+  const service=await startSandbox(config);await service.close();
+  const db=new DatabaseSync(join(dir,'fictional-city.sqlite'));
+  db.exec('DELETE FROM checkpoint');db.close();
+  await assert.rejects(startSandbox(config),/missing sandbox checkpoint/);
+  const verify=new DatabaseSync(join(dir,'fictional-city.sqlite'),{readOnly:true});
+  assert.equal(verify.prepare('SELECT COUNT(*) AS count FROM checkpoint').get().count,0);verify.close();
+});
+
+
+test('failed durable write does not acknowledge or consume a command; retry commits once',async t=>{
+  const f=await fixture(t),a=await f.login(A);
+  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));
+  t.after(()=>db.close());
+  db.exec("CREATE TRIGGER fail_write BEFORE UPDATE ON checkpoint BEGIN SELECT RAISE(ABORT,'synthetic disk failure'); END");
+  const refused=await f.command(a.token,move(1,'east'));
+  assert.equal(refused.status,500);assert.deepEqual(refused.body,{error:'internal_error'});
+  assert.equal(f.dbRead().revision,0);assert.equal(f.dbRead().players[A].nextSeq,1);
+  db.exec('DROP TRIGGER fail_write');
+  assert.equal((await f.command(a.token,move(1,'east'))).status,200);
+  assert.equal(f.dbRead().revision,1);
+});
