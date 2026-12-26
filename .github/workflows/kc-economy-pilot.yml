@@ -1,0 +1,24 @@
+name: KC Economy pilot (fictional, development only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'sim/economy/**'
+      - '.github/workflows/kc-economy-pilot.yml'
+permissions:
+  contents: read
+jobs:
+  offline-pilot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test sim/economy/pilot.test.mjs
+      - run: node --test --test-name-pattern='the 50,000|citizen mind:|Kansas City Dash:' test-kc-map.mjs
+      - run: node sim/economy/demo.mjs
