@@ -261,11 +261,29 @@ function branch(text) { // "If the Crossroads save carried Remember, ... If Forg
 }
 async function chapter(c, i) {
   $('act').textContent = (c.level ? 'Level ' + c.level + ' \u2014 ' : 'Act ' + c.act + ' \u2014 ') + c.title; goal(''); meter(null); $('tasks').hidden = true; tilt = 0;
+  // DooBeFlunkin opens on an authored indoor classroom, not a streaming city.
+  // Prepare that exact first set before the act card: avoid an opaque curtain
+  // while waiting on the capped simulation clock, especially on slow renderers.
+  // No other story or later scene changes its choreography.
+  let openingMode = null;
+  if (config.id === 'doobeflunkin' && i === 0 && c.beats[0]?.k === 'place' && /^INT\./i.test(c.beats[0].text)) {
+    try {
+      await setScene(c.beats[0].text);
+      openingMode = g.mode;
+      g.mode = null; // movement still starts at the originally scripted place beat
+    } catch (e) {
+      console.error('classroom opening preparation failed; using normal scene transition:', e);
+    }
+  }
   if (c.level && (c.level - 1) % 3 === 0 && c.actTitle) await slug('ACT ' + c.act + ' \u2014 ' + c.actTitle);
   if (!c.beats.some((b) => b.k === 'place')) await setScene(i ? 'EXT. KANSAS CITY' : 'EXT. KANSAS CITY — NIGHT');
   const B = c.beats; for (let k = 0; k < B.length; k++) {
     const b = B[k];
-    if (b.k === 'place') { await fade(() => setScene(b.text)); await slug(b.text); }
+    if (b.k === 'place') {
+      if (k === 0 && openingMode) { g.mode = openingMode; openingMode = null; }
+      else await fade(() => setScene(b.text));
+      await slug(b.text);
+    }
     else if (b.k === 'title') await slug(b.text);
     else if (b.k === 'camera') await camera(b.text);
     else if (b.k === 'line') { bring(b.who); who = b.who; await talk([[b.who === 'NARRATOR' ? '' : b.who, b.text]]); }
