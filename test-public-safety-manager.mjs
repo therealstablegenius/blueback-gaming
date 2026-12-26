@@ -39,7 +39,22 @@ const {STATIONS,stationRoster,buildDirectory,TEAMS,SportsMatch,HowardLeague}=awa
 test('all 50,000 residents have one searchable employer and occupation; every SIM responder has a station',()=>{const d=buildDirectory(480);assert.equal(d.residents.length,50000);assert.equal(d.employers.reduce((sum,e)=>sum+e.employeeIds.length,0),50000);assert.equal(d.jobs.reduce((sum,e)=>sum+e.count,0),50000);const ids=d.employers.flatMap(e=>e.employeeIds);assert.equal(new Set(ids).size,50000);assert.equal(STATIONS.length,8);for(const m of [480,1200,1920,2640]){const rosters=STATIONS.map(s=>stationRoster(s.id,m));assert.equal(rosters.reduce((sum,s)=>sum+s.personnel.length,0),408);assert.ok(rosters.every(s=>s.working.length>0&&s.working.every(p=>onDuty(p.id,m))));}});
 test('Howard League uses 6 original teams, playable seeded challenges and separate one-on-one/team stats',()=>{assert.equal(TEAMS.length,6);const league=new HowardLeague();for(const sport of ['basketball','soccer'])for(const mode of ['solo','team']){const m=new SportsMatch({sport,mode,seed:25});for(let i=0;i<5;i++){const t=m.target();assert.ok(m.shoot(t.power,t.aim));}assert.equal(m.made,5);assert.equal(m.shoot(.5,.5),null);assert.ok(league.record(m));assert.equal(league.record(m),false);}assert.equal(league.solo('basketball').played,1);assert.equal(league.standings('basketball').find(t=>t.id==='team-5').played,1);const copy=new HowardLeague(league.snapshot());assert.deepEqual(copy.standings('soccer'),league.standings('soccer'));});
 
-test('source catalog keeps official stations and monthly police records separate, with no authorized live claims',()=>{const police=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='HISTORICAL');const fire=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='STATIC_GIS');assert.equal(police.service,'POLICE');assert.equal(fire.service,'FIRE');assert.ok(PUBLIC_SAFETY_SOURCES.every(s=>s.access==='LINK_ONLY'&&s.sourceVintage===null&&s.sourceTag!=='AUTHORIZED_LIVE'));for(const service of ['POLICE','FIRE','EMS'])assert.ok(PUBLIC_SAFETY_SOURCES.some(s=>s.kind==='OFFICIAL_RESOURCE'&&s.service===service));});
+test('source catalog keeps official stations and monthly police records separate, with no authorized live claims',()=>{
+ const police=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='HISTORICAL'),fire=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='STATIC_GIS');
+ assert.equal(police.service,'POLICE');assert.equal(police.sourceVintage,'2026-12-07');assert.equal(police.updateFrequency,'MONTHLY');assert.match(police.note,/not EMS demand/);
+ assert.equal(fire.service,'FIRE');assert.equal(fire.sourceVintage,'2026-11-02');assert.equal(fire.updateFrequency,'AS_NEEDED');assert.match(fire.note,/not live incidents/);
+ for(const source of PUBLIC_SAFETY_SOURCES){
+  assert.equal(source.access,'LINK_ONLY');assert.ok(source.license);assert.notEqual(source.sourceTag,'AUTHORIZED_LIVE');
+  if(source.kind==='STATIC_GIS'||source.kind==='HISTORICAL'){
+   assert.equal(source.sourceTag,'HISTORICAL');assert.equal(source.sourceVintageKind,'PUBLISHER_DATA_LAST_UPDATED');assert.equal(source.metadataEvidence,'INDEXED_PUBLIC_CATALOG');
+   assert.equal(source.termsUrl,'https://data.kcmo.org/terms');assert.equal(source.termsReviewedAt,'2026-12-26');assert.match(source.license,/dataset-specific reuse not verified/);
+  }else{assert.equal(source.sourceVintage,null);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);}
+  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:'2026-12-26');
+ }
+ for(const service of ['POLICE','FIRE','EMS'])assert.ok(PUBLIC_SAFETY_SOURCES.some(s=>s.kind==='OFFICIAL_RESOURCE'&&s.service===service));
+ const ems=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='EMS'&&s.kind==='OFFICIAL_RESOURCE'),fireAgency=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='FIRE'&&s.kind==='OFFICIAL_RESOURCE');
+ assert.notEqual(ems.url,fireAgency.url);assert.match(ems.url,/emergency-medical-services-ems$/);
+});
 
 
 const {MunicipalDocket,municipalDocket,municipalCustody,isMunicipalHeld}=await floor('kc-municipal-justice');
