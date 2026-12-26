@@ -1,0 +1,27 @@
+name: KC GeoTwin building evidence (development only)
+on:
+  pull_request:
+    paths:
+      - 'gis/geotwin/**'
+      - 'src/kc-tiles.ts'
+      - 'axiom0-casino/floor/kc-grid.js'
+      - 'axiom0-casino/floor/truth-ave-core.js'
+      - 'deploy/kc-fixture.mjs'
+      - 'test-kc-map.mjs'
+      - '.github/workflows/kc-geotwin-building-evidence.yml'
+permissions:
+  contents: read
+jobs:
+  aggregate-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --test gis/geotwin/building-audit.test.mjs
+      - run: node gis/geotwin/reference.mjs
+      - name: Selected unchanged KC regressions (not full map suite)
+        run: >-
+          node --test --test-name-pattern='server and page share|real 27th & Prospect records|no owner, person or parcel field|geometry: finite|a house at every address' test-kc-map.mjs
