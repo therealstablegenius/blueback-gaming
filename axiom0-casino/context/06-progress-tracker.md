@@ -812,3 +812,14 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 ## 2026-12-25 — world map screen near the Central Library (Kansas City in 3D)
 - One 8 × 4.5 m screen on a clear Main Street spot near 14 W 10th St: an original silent 20 s animation, Mercator turning into Equal Earth (Natural Earth data, public domain). No CBS footage: the supplied clip was a broadcast recording, so the city links to CBS's own page instead. Link: /kc-3d?tab=world-map
 - `/admin` → City screen sets the button's link and text and turns the screen on or off (`src/city-screen.ts`, public read, admin-only write, https only). Off in app-store editions, and outside the campaign rotation. Facts shown: U.N. General Assembly vote 164–1 with six abstentions, Sept 4, 2026.
+
+## 2026-12-25 — civic map v37 (isolated candidate, release held)
+- Carry five held v36 static references plus three new source-reviewed public links, 218 unique destinations total and 44 unchanged District 3 approximate map stops. One duplicate MARC link rechecked, not counted; USGS PAD-US held on 403. No gameplay/road/camera/payment changes.
+- Independent 2025 Census thematic places cache: 32,629 official GEOIDs, 56 regional chunks, source checksums and WGS84 validation, no runtime activation. See docs/kc-civic-map.md and civic source manifest. Separate from road and casino work; release only after gates and current deployment coordination.
+- Gates verified on dcf0c55: 422 root + 22 mock, 210 release, 5 SaaS, build, browser signal, 51 nested, tamper refusal; focused desktop/mobile 218 links, 58 searches, 44 stops and two actual local jumps. Prep/browser-environment retries resolved. New main and active Azure release prevent verified deployment; no force push.
+
+## 2026-12-25 — civic map v38 (isolated candidate)
+- Four official public outbound links; 222 candidate static links and 44 unchanged approximate map stops. Both disposable layouts passed 62 searches and six actual local jumps. Prior v37 link evidence preserved.
+- Census 2026 Gazetteer cache contains 16 CRC-valid source archives and 212,110 distinct fully qualified public geographic IDs across geography layers; 13,351 school district records. Lower chamber link points to a 2025 archive and is held. No coordinates treated as entrances or new stops, no runtime or playable identity credit.
+- Live build 7ce50ae KC3D and exact civic/tour hashes checked read-only; isolated candidate not live.
+- Sequential gates on 7ce50ae: 436 root + 22 mock-only adapter, 210 release, five SaaS, build, browser signal, 51 nested, sandbox tamper refusal; local restart/retry and Solitaire passed. No production player interactions. Both base workflows completed successfully at release review.
