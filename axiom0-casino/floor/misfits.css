@@ -37,3 +37,8 @@ body.y1956 #view { filter: sepia(.85) contrast(1.05) brightness(1.05); } body.ot
 
 /* Explicitly opted-in story dialogue takes visual priority; audio state remains untouched. */
 body:has(#talk[data-radio-priority]:not(.hidden):not([hidden])) .sx8 { visibility: hidden; pointer-events: none; }
+
+/* DooBeFlunkin's prepared opening card is steady, readable and unobstructed.
+   This class is removed after the authored wait, including on rejection. */
+#slug.doobe-opening { animation: none; opacity: 1; white-space: normal; width: max-content; max-width: calc(100vw - 28px); box-sizing: border-box; padding: 8px 12px; border-radius: 6px; background: #0c0a14ed; text-align: center; }
+body:has(#slug.doobe-opening) .sx8 { visibility: hidden; pointer-events: none; }
