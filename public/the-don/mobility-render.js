@@ -319,6 +319,65 @@ export function aircraft(c,detail='standard'){
   break;
  }
  case 'skiff':case 'catamaran':case 'reliefship': {
+  // Preserve Garden's original standard art. The shared operation/locker
+  // tiers carry distinct Blueback relief silhouettes in fictional scene units.
+  if(variant&&['silt','puffer','albatross'].includes(c.id)){
+   const named=(name,node)=>{node.name=name;return node};
+   if(c.id==='silt'){
+    const rescue=mat(0xf4a34d,.63,.12);
+    named('silt-hull',ellipsoid(g,shell,0,0,0,1.08,.49,2.53));
+    named('silt-open-deck',box(g,dark,0,.28,.19,1.59,.24,3.40));
+    named('silt-console',box(g,shell,0,.68,-.70,.69,.62,.57));
+    named('silt-windscreen',box(g,glass,0,1.08,-.86,.77,.29,.08,-.16));
+    named('silt-rescue-float',duct(g,rescue,.48,.55,1.16,.35,.10,Math.PI/2));
+    named('silt-rescue-bench',box(g,shell,0,.53,.48,1.22,.21,.48));
+    for(const [side,x] of [['left',-.87],['right',.87]]){
+     named('silt-'+side+'-rail',box(g,light,x,.57,.22,.09,.09,2.71));
+     if(detailed){
+      for(const z of [-.89,.83])box(g,dark,x,.42,z,.075,.35,.075);
+      box(g,rescue,x,.30,-.68,.11,.16,.76);
+     }
+    }
+    if(detailed){box(g,light,0,.88,-.41,.35,.09,.15);box(g,shell,0,.46,1.65,.79,.12,.25);}
+   }else if(c.id==='puffer'){
+    for(const [side,x] of [['left',-1.04],['right',1.04]]){
+     named('puffer-'+side+'-hull',ellipsoid(g,shell,x,.03,0,.43,.40,2.10));
+     named('puffer-'+side+'-stripe',box(g,light,x,.42,.37,.21,.10,1.54));
+     if(detailed){
+      box(g,dark,x,.40,-.90,.31,.13,.56);
+      box(g,shell,x,.38,1.30,.28,.12,.42);
+     }
+    }
+    named('puffer-bridge',box(g,dark,0,.33,.18,2.43,.28,1.73));
+    named('puffer-sensor-base',box(g,shell,0,.57,-.23,.64,.29,.64));
+    const head=named('puffer-survey-head',new T.Group());head.position.set(0,.72,-.23);g.add(head);
+    box(head,shell,0,.21,0,.63,.43,.54);
+    named('puffer-sensor-lens',box(head,glass,0,.22,-.29,.42,.27,.07));
+    box(head,light,0,.46,0,.30,.08,.34);
+    g.userData.survey.push(head);
+    if(detailed){box(g,shell,0,.53,.85,.86,.15,.48);box(head,dark,0,.21,.30,.22,.17,.09);}
+   }else{
+    const ivory=mat(0xf0ead6,.65,.15),relief=mat(0x329f9f,.52,.18);
+    named('albatross-waterline',ellipsoid(g,dark,0,-.14,0,1.91,.43,4.19));
+    named('albatross-hull',ellipsoid(g,shell,0,.12,0,1.98,.49,4.28));
+    box(g,ivory,0,.46,.12,3.08,.28,6.40);
+    named('albatross-bridge',box(g,ivory,0,1.49,-1.74,2.47,1.36,1.99));
+    named('albatross-windscreen',box(g,glass,0,1.84,-2.76,2.11,.34,.08));
+    named('albatross-clinic',box(g,ivory,0,1.02,.09,2.72,.85,1.76));
+    named('albatross-cargo-pad',box(g,relief,0,.65,2.27,2.51,.12,1.62));
+    named('albatross-relief-emblem',box(g,light,0,2.23,-1.55,.84,.09,.49));
+    for(const [side,x] of [['left',-1.40],['right',1.40]]){
+     named('albatross-'+side+'-aid-stripe',box(g,relief,x,1.08,.06,.10,.18,1.51));
+     if(detailed){
+      for(const z of [-2.26,-1.44])box(g,glass,x*.91,1.85,z,.07,.34,.58);
+      box(g,light,x,.66,2.20,.09,.09,1.42);
+      box(g,shell,x*.64,.87,2.42,.55,.33,.55);
+     }
+    }
+    if(detailed){box(g,dark,0,2.24,-.97,.24,.20,.20);box(g,light,0,.72,2.30,.86,.04,.12);}
+   }
+   break;
+  }
   const large=c.style==='reliefship',twin=c.style==='catamaran';
   const length=large?4.25:twin?2.05:2.5,width=large?2.0:twin?1.4:1.2;
   if(twin){
