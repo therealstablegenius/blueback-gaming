@@ -314,6 +314,7 @@ $('observed-air-btn').addEventListener('click',()=>{
 $('observed-rail-btn').addEventListener('click',()=>{const on=!observedRail.enabled;observedRail.setEnabled(on);$('observed-rail-btn').setAttribute('aria-pressed',String(on));say(on?'Public streetcar locations · feed status on button.':'Observed rail off.');});
 $('transport-sound-btn').addEventListener('click',async()=>{const on=await transportAudio.toggle();$('transport-sound-btn').setAttribute('aria-pressed',String(on));});
 const callManager=connectPublicSafetyPanel($('public-safety'),$('public-safety-btn'),{clock:()=>souls.world.minute,onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
+$('public-safety').dataset.safetyMode='world';
 const livingCity=connectLivingCity($('living-city'),$('living-city-btn'),{clock:()=>souls.world.minute,storefronts:()=>shops.all(),onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
 $('kmkc-atc-btn').addEventListener('click',()=>{window.open('https://www.liveatc.net/search/?icao=KMKC','_blank','noopener,noreferrer');});
 function focusAirportTraffic(){
