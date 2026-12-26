@@ -9,6 +9,7 @@
  */
 import { campaign, dress, sign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
+import { workZoneLayer } from './mo-work-zones.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
 import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
 import { boardAt, gantryAt, layoutTowns, markerAt, riverStrips, treeStands, treesAt } from './i70-scenery.js';
@@ -472,10 +473,14 @@ function showEnd(title, text, canReturn) {
 }
 $('i70-back')?.addEventListener('click', driveBack);
 // Live public feeds for wherever you are on I-70 (links out; nothing is re-streamed)
+const workZones = workZoneLayer(THREE, scene, {
+  shoulder: (mile, dir) => pos(mile * S, dir * (EDGE + 1), 0)
+});
 let livePaused = false;
 $('i70-live-btn')?.addEventListener('click', () => {
   const m = mileOf(st.s), reg = regionForMile(m);
   renderLive($('i70-live-list'), reg, `MILE ${m.toFixed(0)} · ${reg === 'kc' ? 'KANSAS CITY' : reg === 'stl' ? 'ST. LOUIS' : 'MID-MISSOURI'}`);
+  $('i70-live-list').prepend(workZones.control);
   if (st.phase === 'drive') { st.phase = 'paused'; livePaused = true; }
   $('i70-live').hidden = false;
 });
@@ -593,6 +598,7 @@ function pulledOver() {
 }
 function hud() {
   const m = mileOf(st.s), n = nextExit(), stop = nextStop();
+  workZones.update({ mile:m, dir:st.dir });
   $('i70-dir').textContent = st.dir > 0 ? 'I-70 EAST' : 'I-70 WEST';
   $('i70-mile').textContent = `MILE ${m.toFixed(1)}`;
   { const g = gpsAtMile(m); const el = $('i70-gps'); if (el) el.textContent = `GPS · MoDOT ${g.lat.toFixed(5)}°N ${Math.abs(g.lon).toFixed(5)}°W`; }

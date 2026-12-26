@@ -830,3 +830,8 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Census 2026 Gazetteer cache contains 16 CRC-valid source archives and 212,110 distinct fully qualified public geographic IDs across geography layers; 13,351 school district records. Lower chamber link points to a 2025 archive and is held. No coordinates treated as entrances or new stops, no runtime or playable identity credit.
 - Live build 7ce50ae KC3D and exact civic/tour hashes checked read-only; isolated candidate not live.
 - Sequential gates on 7ce50ae: 436 root + 22 mock-only adapter, 210 release, five SaaS, build, browser signal, 51 nested, sandbox tamper refusal; local restart/retry and Solitaire passed. No production player interactions. Both base workflows completed successfully at release review.
+
+## 2026-12-26 • Civic v50 (verified candidate)
+- District 3 Central Park resource links and optional archived MoDOT schedule markers in KC 3D and I-70. Gate on isolated desktop/mobile map checks, source reconciliation and full release checks. No traffic authority, route, population, sound or settlement changes.
+- Reproduced the top-right Music button intercepting I-70 LIVE. Fixed the scoped dock selectors. The rebuilt candidate passed desktop and touch Chromium tests in both games, including KC drive, all 50,000 resident IDs, the five new links, highway direction switching and marker removal.
+- Civic 51/51, root 494/494 plus 22 mock checks, release 215/215, SaaS 5/5, casino build, audio diagnostic, nested 51/51 and disposable demo passed. Browser audio signals only. No physical playback claim. Census county/congressional coverage is reference only.
