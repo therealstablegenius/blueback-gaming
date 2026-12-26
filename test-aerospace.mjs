@@ -33,3 +33,30 @@ test('the floor ships the kernel, and nothing asks for headers that would break 
   const build = read('deploy/build-casino.mjs'); for (const f of ['aerospace-core.js', 'aerospace-subsystems.js', 'aerospace-rig.js', 'aerospace-starship.js', 'aerospace-bridge.js', 'aerospace-bridge-slots.js', 'aerospace-worker.js', 'aerospace-hud.js']) assert.ok(build.includes(`'${f}'`), f);
   for (const f of ['aerospace-rig.js', 'aerospace-starship.js']) assert.doesNotMatch(read(F + f), /from 'three/); assert.doesNotMatch(read('src/site-assets.ts'), /require-corp/); assert.doesNotMatch(read(F + 'aerospace-hud.js'), /fillText\('[^']*(NASA|SpaceX|G3000)/, 'no maker or agency named on screen');
 });
+test('Sky Run flies on the kernel: RK4 track, real air with altitude, GNC route autopilot, the HUD, and the page still loads', async () => {
+  const { mkdtempSync, writeFileSync } = await import('node:fs'), { tmpdir } = await import('node:os'), { join } = await import('node:path'), { pathToFileURL } = await import('node:url');
+  const dir = mkdtempSync(join(tmpdir(), 'sky-aero-')); for (const f of ['aerospace-core', 'paramotor-core']) writeFileSync(join(dir, f + '.mjs'), read(F + f + '.js').replace(/from '\.\/([\w-]+)\.js'/g, "from './$1.mjs'"));
+  const P = await import(pathToFileURL(join(dir, 'paramotor-core.mjs')).href);
+  const inp = (o = {}) => ({ bl: 0, br: 0, bar: 0, ws: 0, run: false, thrUp: false, thrDown: false, ...o });
+  const fly = (y) => { const p = new P.Paramotor(() => 0, { msl0: 244 }); p.onGround = false; p.inflate = 1; p.pos.y = y; p.v = P.WING.vTrim; p.motor = false; p.wind.ms = 0; p.wind.gust = 0; p.syncAero(); return p; };
+  // the airborne track is the kernel's: its tick count advances and its state is the pilot's position
+  const a = fly(300); const t0 = a.aero.tickCount; for (let i = 0; i < 100; i++) a.step(0.05, inp());
+  assert.ok(a.aero.tickCount - t0 === 100n, 'one HyperAerospaceCore step per flight step'); assert.ok(a.aero instanceof Object && !Object.keys(a).includes('aero'), 'the core stays off the run-record walk');
+  assert.ok(Math.abs(a.aero.state[0] - a.pos.x) < 1e-9 && Math.abs(a.aero.state[1] - (a.pos.y + 244)) < 1e-9 && Math.abs(a.aero.state[2] - a.pos.z) < 1e-9);
+  assert.ok(Math.abs(Math.hypot(a.aero.state[6], a.aero.state[7], a.aero.state[8], a.aero.state[9]) - 1) < 1e-9 && a.aeroHash > 0);
+  // the same flight gives the same kernel hash
+  const b = fly(300); for (let i = 0; i < 100; i++) b.step(0.05, inp()); assert.equal(a.aeroHash, b.aeroHash);
+  // thin air: higher up the wing flies faster through the air at the same indicated speed and sinks faster; the glide stays ~9:1
+  const lo = fly(50), hi = fly(3000); for (const p of [lo, hi]) for (let i = 0; i < 400; i++) p.step(0.05, inp());
+  assert.ok(hi.sigma < lo.sigma && hi.v > lo.v * 1.1 && hi.vy < lo.vy, `TAS ${lo.v.toFixed(2)} → ${hi.v.toFixed(2)}`);
+  assert.ok(Math.abs(hi.ias - lo.ias) < 0.05, 'indicated airspeed is the same'); assert.ok(hi.v / -hi.vy > 7 && hi.v / -hi.vy < 11);
+  assert.ok(Math.abs(lo.sos - 339.9) < 1 && hi.mach > 0 && hi.mach < 0.05 && hi.qBar > 50 && hi.qBar < 90, 'speed of sound and dynamic pressure from the 1976 atmosphere');
+  // the route autopilot turns a northbound wing toward a waypoint 3 km east, and a brake input takes it back
+  const r = fly(500); r.hdg = 0; r.syncAero(); r.setRoute(3000, 0); r.autopilot = true; for (let i = 0; i < 600; i++) r.step(0.05, inp());
+  assert.ok(Math.abs(r.hdg - Math.PI / 2) < 0.25 && r.pos.x > 300, 'heads east: ' + r.hdg.toFixed(2));
+  const h = r.hdg; for (let i = 0; i < 40; i++) r.step(0.05, inp({ bl: 1 })); assert.ok(r.hdg < h - 0.3, 'the pilot can always take it back');
+  // the page: kernel imports by relative path, the HUD, the controls line, and no bare three import
+  const G = read(F + 'paramotor.js'), C = read(F + 'paramotor-core.js');
+  assert.match(C, /from '\.\/aerospace-core\.js'/); assert.match(G, /from '\.\/aerospace-hud\.js'/); assert.match(G, /new AerospaceTelemetryHUD\(/); assert.match(G, /new Paramotor\(ground, \{ msl0: MSL0 \}\)/);
+  assert.doesNotMatch(G + C, /from 'three'/); assert.match(read(F + 'paramotor.html'), /N route autopilot/); assert.doesNotMatch(G + C, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
+});
