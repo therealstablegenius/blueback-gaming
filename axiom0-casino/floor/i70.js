@@ -37,6 +37,7 @@ import { createKCSky, kcClock } from './kc-sky.js';
 import { createRecord } from './run-record.js';
 import { solo } from './motor-pool.js';
 import {passed,getSchoolProgress,writeSchoolProgress,trainingRoute,allowExit,CDL_EXIT,CITY_URL,SCHOOL_URL} from './cdl-training-core.js';
+import {EventBus,Telemetry,downloadLog} from './simkit-core.js';
 const record = createRecord({ game: 'I-70', state: () => [st], playing: () => st.phase === 'drive' || st.phase === 'stop' }); // counted time, full-state hash, SHA-256 seals
 let jukebox = null;
 const ez = createCopilot({ name: () => { try { return JSON.parse(localStorage.getItem('bb-truth-ave-v1') || '{}').callsign || null; } catch { return null; } } });
@@ -46,7 +47,7 @@ let RADAR = 35.76 /* 80 mph; 75 if a city's police radioed ahead */;
 const MPH = (v) => v * 2.23694;
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
-const cdlMode = params.get('cdl')==='1', cdlStore={getItem:k=>sessionStorage.getItem(k),setItem:(k,v)=>sessionStorage.setItem(k,v)}; const cdlProgress=getSchoolProgress(cdlStore); const cdlRoute=trainingRoute(cdlProgress.route);
+const cdlMode = params.get('cdl')==='1', cdlStore={getItem:k=>sessionStorage.getItem(k),setItem:(k,v)=>sessionStorage.setItem(k,v)}; const cdlProgress=getSchoolProgress(cdlStore); const cdlRoute=trainingRoute(cdlProgress.route);const schoolBus=cdlMode?new EventBus():null,schoolTelemetry=schoolBus?new Telemetry(schoolBus):null;
 const coarse = matchMedia('(pointer: coarse)').matches;
 
 /* ---------------- road geometry: s = compressed route metres from the Kansas line; d = metres right of the MoDOT centerline */
@@ -418,7 +419,7 @@ function start(mode, veh) {
   if (mode !== 'trip') { RADAR = 35.76; playerColor = 0xf5b942; rideIn = null; }
   st.fled = false; st.fledAny = false;
   Object.assign(st, { phase: 'drive', dir: M.dir, s: M.startMile * S, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0, leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0 });
-  if(mode==='cdl'){st.cdlOffroad=0;st.cdlSpeed=0;st.crashCd=0;cdlProgress.highway=false;cdlProgress.city=false;writeSchoolProgress(cdlStore,cdlProgress);$('cdl-highway-start').hidden=true;$('cdl-highway-status').hidden=false;$('cdl-highway-return').hidden=false;}
+  if(mode==='cdl'){schoolBus?.emit('highway-start',{route:cdlRoute.id});st.cdlOffroad=0;st.cdlSpeed=0;st.crashCd=0;cdlProgress.highway=false;cdlProgress.city=false;writeSchoolProgress(cdlStore,cdlProgress);$('cdl-highway-start').hidden=true;$('cdl-highway-status').hidden=false;$('cdl-highway-return').hidden=false;}
   if (player) scene.remove(player);
   player = st.model ? buildAero(st.model, rideIn ? playerColor : undefined) : veh === 'semi' ? solo('semi',0x1b4778,{detail:true}) : veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
   // The block car is still made first: every three.js object takes numbers from Math.random, so skipping it would deal different traffic.
@@ -482,7 +483,7 @@ function finish(delivered) {
   showEnd(delivered ? (warm ? `HOME — ${M.timer[0]} ✓` : 'HOME (LATE)') : 'RUN OVER', `${M.label} round trip: ${fmtT(st.time)} · ${st.tickets} ticket(s) · ${st.crashes} crash(es) · ${st.stops} stop(s).${warm ? ` ${fmtT(st.warm)} to spare.` : ''}${hj ? ' ' + hj : ''}`, false);
 }
 function showEnd(title, text, canReturn) {
-  record.end(title); st.phase = 'end'; jukebox?.stop(); st.musicPlace = null; $('i70-end-title').textContent = title; $('i70-end-text').textContent = text;
+  if(cdlMode){schoolBus?.emit('highway-result',{message:title,impacts:st.crashes,overspeedSeconds:st.cdlSpeed,laneDepartureSeconds:st.cdlOffroad});$('cdl-highway-log').hidden=false;}record.end(title); st.phase = 'end'; jukebox?.stop(); st.musicPlace = null; $('i70-end-title').textContent = title; $('i70-end-text').textContent = text;
   $('i70-back').hidden = !canReturn; $('i70-end').hidden = false;
 }
 $('i70-back')?.addEventListener('click', driveBack);
@@ -512,7 +513,7 @@ $('trip-go')?.addEventListener('click', () => { if (tripFrom.value === tripTo.va
 // sent here from a Truth Ave city's pause menu: skip the menu, you're already rolling
 const departure = pendingDeparture();
 if (!cdlMode&&departure) startTrip(departure.from, departure.to, departure); 
-if(cdlMode){$('i70-menu').hidden=true;$('cdl-highway-start').hidden=false;$('cdl-highway-intro').textContent=passed(cdlProgress.answers)?cdlRoute.name+' westbound to Exit 4B · 18th Street.':'Complete the 38 pre-trip decisions at Blueback Truck Driving School first.';$('cdl-highway-go').disabled=!passed(cdlProgress.answers);$('cdl-highway-go').onclick=()=>start('cdl','semi');}
+if(cdlMode){$('cdl-highway-log').onclick=()=>downloadLog(schoolTelemetry.json({module:'i70-cdl',route:cdlRoute.id,checkpoint:cdlProgress.highway===true}),'json','blueback-i70-practice');$('i70-menu').hidden=true;$('cdl-highway-start').hidden=false;$('cdl-highway-intro').textContent=passed(cdlProgress.answers)?cdlRoute.name+' westbound to Exit 4B · 18th Street.':'Complete the 38 pre-trip decisions at Blueback Truck Driving School first.';$('cdl-highway-go').disabled=!passed(cdlProgress.answers);$('cdl-highway-go').onclick=()=>start('cdl','semi');}
 addEventListener('pointerdown', () => { try { ac && ac.state === 'suspended' && ac.resume(); } catch { /* */ } }, { once: false });
 addEventListener('keydown', () => { try { ac && ac.state === 'suspended' && ac.resume(); } catch { /* */ } });
 function togglePause() { if (st.phase === 'drive') { st.phase = 'paused'; toast('Paused — P to resume.', 99999); } else if (st.phase === 'paused') { st.phase = 'drive'; $('i70-toast').hidden = true; } }
