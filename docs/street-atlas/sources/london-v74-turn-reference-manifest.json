@@ -1,0 +1,40 @@
+{
+  "counts": {
+    "exact_node_pair_count": 176,
+    "exact_node_pair_relations": 176,
+    "explicit_offline_pair_relations": 73,
+    "held": 196,
+    "offline_pair_relations": 159,
+    "reference_eligible": 62,
+    "relations": 258,
+    "simple_member_shapes": 221
+  },
+  "gameplay_verified": 0,
+  "holds": {
+    "complex-member-chain-held": 37,
+    "exception-or-mode-or-conditional-held": 33,
+    "member-way-policy-held": 50,
+    "mixed-tagged-grade-held": 2,
+    "no-compatible-exact-node-pair-held": 45,
+    "offline-boundary-held": 17,
+    "query-boundary-or-missing-member-held": 43,
+    "unknown-direction-held": 97,
+    "unsupported-or-mode-only-restriction-held": 1
+  },
+  "input_gate_sha256": "2b88c3592ebbcf5bfbe8d6ad2fb08de0c3588a285c0445cc3d04bbef0f4f66f6",
+  "input_sha256": {
+    "edges.jsonl": "c66a16e3db5996865250b2ce9a7d79a0ddcd676f7e41a341f7e623070575e05e",
+    "nodes.jsonl": "fd9f9842dbc6b93215b0e482c1570c49db98917eed94e99610d62d310ca2e2ad",
+    "restrictions.jsonl": "32b6cc6268fc5418593c82511f611be43f12a5447ca87ddfac8cebe2fb51e5dc",
+    "ways.jsonl": "6484e999fac54bab8481b37bd2b10902138c9f5a56270a566029156d47d0bcfb"
+  },
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "limitations": "Explicit OSM member-leg geometry only. Deflection describes source centerline vectors, not a legal movement or steering path. No inferred oneway, access, grade, lane, junction clearance or enforcement. Mixed tags, ambiguities, complex via ways and conditional/exception restrictions held; even eligible rows require independent access/grade/routing validation and authorization before activation.",
+  "new_playable_identities": 0,
+  "reference_sha256": "2102e278c2cd85c7388e9768a214a53393fd3f18554da8c88c728eed8dafea3c",
+  "runtime_mapped": 0,
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "terms": "https://www.openstreetmap.org/copyright"
+}

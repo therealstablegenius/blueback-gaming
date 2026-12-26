@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Deploy casino (bluebackgaming worker)",
+    "status": "completed",
+    "conclusion": "failure",
+    "id": 51973128403
+  },
+  {
+    "name": "Deploy casino to Azure",
+    "status": "completed",
+    "conclusion": "failure",
+    "id": 51973128410
+  }
+]

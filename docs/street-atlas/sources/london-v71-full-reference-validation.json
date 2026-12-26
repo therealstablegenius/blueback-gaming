@@ -1,0 +1,47 @@
+{
+  "additional_name_matched_way_ids": 1681,
+  "endpoint_components": 1066,
+  "exact_endpoint_nodes": 6168,
+  "existing_identity_status": {
+    "exact-id offline overlap": 824,
+    "exact-id query-only overlap": 102,
+    "no verified exact OSM way-name overlap": 36,
+    "non-OSM source; not assessed": 14
+  },
+  "gameplay_verified": 0,
+  "limitation": "Endpoint components do not imply grade-aware or access-verified route connectivity; reference only.",
+  "new_playable_identities": 0,
+  "offline_line_parts": 4834,
+  "offline_reference_ways": 4833,
+  "offline_source_association_km": 201.427069,
+  "passed": true,
+  "query_line_parts": 5450,
+  "query_source_association_km": 221.131921,
+  "reference_ways": 5448,
+  "road_classes": {
+    "cycleway": 191,
+    "footway": 1612,
+    "living_street": 2,
+    "path": 3,
+    "pedestrian": 262,
+    "primary": 1098,
+    "primary_link": 41,
+    "residential": 766,
+    "secondary": 28,
+    "service": 195,
+    "steps": 69,
+    "tertiary": 325,
+    "trunk": 104,
+    "trunk_link": 5,
+    "unclassified": 747
+  },
+  "runtime_mapped": 0,
+  "sha256": {
+    "existing-identities.json": "a1e69c044b38bebc6f8b94ee413559627399e155dc934e48dbc2d58f1b647f9d",
+    "gate.json": "5dd5de409f94b10e3fc7064ec96fd369d0e5c76c27c0154401437a932a4d9786",
+    "unmatched-name-candidates.json": "1031805c5e8eec4f9b8278e0245cffeaf43d5adf9a993c47803c0847718b8398",
+    "ways.jsonl": "2654b67d3fa3fee9ed045b2fb039a4359c586facdba77f3c106acb38985cf515"
+  },
+  "unmatched_name_groups": 40,
+  "unmatched_name_way_ids": 66
+}

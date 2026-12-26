@@ -1,0 +1,15 @@
+{
+  "exact_restriction_relations": 258,
+  "exact_source_nodes": 16481,
+  "exact_source_segments": 16776,
+  "explicit_direction_segments": 5739,
+  "gameplay_verified": 0,
+  "length_km": {
+    "offline": 198.125914,
+    "query": 217.175461
+  },
+  "new_playable_identities": 0,
+  "offline_segments": 15148,
+  "passed": true,
+  "runtime_mapped": 0
+}

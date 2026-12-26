@@ -1,0 +1,640 @@
+{
+  "reviewed": "2026-12-26",
+  "new_playable": 0,
+  "candidates": [
+    {
+      "name": [
+        "Bermonsdey Street"
+      ],
+      "normalized_name": "bermonsdey street",
+      "way_ids": [
+        1436007164,
+        1436007165,
+        1498958669,
+        1498958673,
+        1498958675,
+        1499076141
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "possible spelling variant of existing identity; no merge or count",
+      "existing_identity": "ldn-bermondsey_st",
+      "minimum_vertex_to_exact_existing_line_m": 1.447
+    },
+    {
+      "name": [
+        "Blackfriars Pier"
+      ],
+      "normalized_name": "blackfriars pier",
+      "way_ids": [
+        457030736,
+        723000000
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Blackfriars Subway"
+      ],
+      "normalized_name": "blackfriars subway",
+      "way_ids": [
+        39509189,
+        166320164,
+        310528099,
+        365651243,
+        1130918810,
+        1270235606
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway",
+        "steps"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Buckingham Arcade"
+      ],
+      "normalized_name": "buckingham arcade",
+      "way_ids": [
+        136483439
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Cardinal Cap Alley"
+      ],
+      "normalized_name": "cardinal cap alley",
+      "way_ids": [
+        166455764
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "named walking path or alley; public route and independent identity unverified"
+    },
+    {
+      "name": [
+        "Carter Court"
+      ],
+      "normalized_name": "carter court",
+      "way_ids": [
+        470093583,
+        470093592
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Ching Court"
+      ],
+      "normalized_name": "ching court",
+      "way_ids": [
+        313310307,
+        1265086197,
+        1265086198
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "path"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Clement's Inn"
+      ],
+      "normalized_name": "clements inn",
+      "way_ids": [
+        1377758645
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "service/access route; independent public street identity and access unverified"
+    },
+    {
+      "name": [
+        "Dead Man's Hole"
+      ],
+      "normalized_name": "dead mans hole",
+      "way_ids": [
+        245970471,
+        583376198
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "named walking path or alley; public route and independent identity unverified"
+    },
+    {
+      "name": [
+        "Duchy Place"
+      ],
+      "normalized_name": "duchy place",
+      "way_ids": [
+        1565748560
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "service/access route; independent public street identity and access unverified"
+    },
+    {
+      "name": [
+        "Flitcroft Street"
+      ],
+      "normalized_name": "flitcroft street",
+      "way_ids": [
+        4258960
+      ],
+      "offline_overlap": false,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "query-only; offline overlap not established"
+    },
+    {
+      "name": [
+        "Garrick Yard"
+      ],
+      "normalized_name": "garrick yard",
+      "way_ids": [
+        867766300,
+        1378609399
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "service/access route; independent public street identity and access unverified"
+    },
+    {
+      "name": [
+        "Greek Court"
+      ],
+      "normalized_name": "greek court",
+      "way_ids": [
+        55034517
+      ],
+      "offline_overlap": false,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "query-only; offline overlap not established"
+    },
+    {
+      "name": [
+        "Guinness Court"
+      ],
+      "normalized_name": "guinness court",
+      "way_ids": [
+        53207725,
+        1353931348
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "service/access route; independent public street identity and access unverified"
+    },
+    {
+      "name": [
+        "Hungerford Bridge"
+      ],
+      "normalized_name": "hungerford bridge",
+      "way_ids": [
+        4254121
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "steps"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Leathermarket Court"
+      ],
+      "normalized_name": "leathermarket court",
+      "way_ids": [
+        102403082,
+        638939862
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "service/access route; independent public street identity and access unverified"
+    },
+    {
+      "name": [
+        "Lockyer Estate"
+      ],
+      "normalized_name": "lockyer estate",
+      "way_ids": [
+        35426058
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "service/access route; independent public street identity and access unverified"
+    },
+    {
+      "name": [
+        "Memorial Park"
+      ],
+      "normalized_name": "memorial park",
+      "way_ids": [
+        50734275
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "named walking path or alley; public route and independent identity unverified"
+    },
+    {
+      "name": [
+        "Nancy's Steps"
+      ],
+      "normalized_name": "nancys steps",
+      "way_ids": [
+        288303787
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "steps"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Old Brewer's Yard"
+      ],
+      "normalized_name": "old brewers yard",
+      "way_ids": [
+        4276376
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "service/access route; independent public street identity and access unverified"
+    },
+    {
+      "name": [
+        "Panyer Alley"
+      ],
+      "normalized_name": "panyer alley",
+      "way_ids": [
+        4256030
+      ],
+      "offline_overlap": false,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "query-only; offline overlap not established"
+    },
+    {
+      "name": [
+        "Peterborough Court"
+      ],
+      "normalized_name": "peterborough court",
+      "way_ids": [
+        475189352,
+        475189355
+      ],
+      "offline_overlap": false,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "query-only; offline overlap not established"
+    },
+    {
+      "name": [
+        "Priory Court"
+      ],
+      "normalized_name": "priory court",
+      "way_ids": [
+        4256438,
+        468562257,
+        468562258
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Public Stairs"
+      ],
+      "normalized_name": "public stairs",
+      "way_ids": [
+        502683020
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "steps"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Royal Mint Court"
+      ],
+      "normalized_name": "royal mint court",
+      "way_ids": [
+        243511780,
+        702800095
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "service/access route; independent public street identity and access unverified"
+    },
+    {
+      "name": [
+        "Seven Dials Court"
+      ],
+      "normalized_name": "seven dials court",
+      "way_ids": [
+        1510572416
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "steps"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Shoe Lane"
+      ],
+      "normalized_name": "shoe lane",
+      "way_ids": [
+        60270059
+      ],
+      "offline_overlap": false,
+      "classes": [
+        "cycleway"
+      ],
+      "counted": false,
+      "hold": "query-only; offline overlap not established"
+    },
+    {
+      "name": [
+        "Snowfields"
+      ],
+      "normalized_name": "snowfields",
+      "way_ids": [
+        1566457144
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "possible spelling variant of existing identity; no merge or count",
+      "existing_identity": "ldn-snowsfields",
+      "minimum_vertex_to_exact_existing_line_m": 5.239
+    },
+    {
+      "name": [
+        "St. Georges Mews"
+      ],
+      "normalized_name": "st georges mews",
+      "way_ids": [
+        1036632231
+      ],
+      "offline_overlap": false,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "query-only; offline overlap not established"
+    },
+    {
+      "name": [
+        "St. Martin-in-the-Fields Church Path"
+      ],
+      "normalized_name": "st martininthefields church path",
+      "way_ids": [
+        223179524
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "named walking path or alley; public route and independent identity unverified"
+    },
+    {
+      "name": [
+        "Sun Court"
+      ],
+      "normalized_name": "sun court",
+      "way_ids": [
+        1266357762,
+        1342939713
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Surrey Steps"
+      ],
+      "normalized_name": "surrey steps",
+      "way_ids": [
+        1375664264,
+        1375664266
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway",
+        "steps"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Temple Stairs"
+      ],
+      "normalized_name": "temple stairs",
+      "way_ids": [
+        204064489
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "steps"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "The Balcony"
+      ],
+      "normalized_name": "the balcony",
+      "way_ids": [
+        192043978
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "The Low Line"
+      ],
+      "normalized_name": "the low line",
+      "way_ids": [
+        1062102416
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "named walking path or alley; public route and independent identity unverified"
+    },
+    {
+      "name": [
+        "The Tanneries"
+      ],
+      "normalized_name": "the tanneries",
+      "way_ids": [
+        32738931
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "service/access route; independent public street identity and access unverified"
+    },
+    {
+      "name": [
+        "Thomas Neal's shopping centre"
+      ],
+      "normalized_name": "thomas neals shopping centre",
+      "way_ids": [
+        37458971
+      ],
+      "offline_overlap": false,
+      "classes": [
+        "footway"
+      ],
+      "counted": false,
+      "hold": "query-only; offline overlap not established"
+    },
+    {
+      "name": [
+        "Tower Stairs"
+      ],
+      "normalized_name": "tower stairs",
+      "way_ids": [
+        203711139
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "steps"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Walbrook Steps"
+      ],
+      "normalized_name": "walbrook steps",
+      "way_ids": [
+        205630521,
+        1396186391,
+        1396186392
+      ],
+      "offline_overlap": true,
+      "classes": [
+        "footway",
+        "steps"
+      ],
+      "counted": false,
+      "hold": "pedestrian structure/grade/access; separate street identity unverified"
+    },
+    {
+      "name": [
+        "Whitehorse Mews"
+      ],
+      "normalized_name": "whitehorse mews",
+      "way_ids": [
+        1036632229
+      ],
+      "offline_overlap": false,
+      "classes": [
+        "service"
+      ],
+      "counted": false,
+      "hold": "query-only; offline overlap not established"
+    }
+  ],
+  "note": "Name screening is not public-access or alias proof; all 40 retained as separate candidates until verified. No changes to canonical ledger."
+}

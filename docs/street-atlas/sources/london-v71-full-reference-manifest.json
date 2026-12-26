@@ -1,0 +1,52 @@
+{
+  "additional_name_matched_way_ids": 1681,
+  "archiveFilename": "Blueback-London-Playable-Box-Reference-v71.zip",
+  "archiveSHA256": "185a6ae000da5cd0a69df3802ad4842fe0bdc828a311f5f9dd07bed5e4c320e3",
+  "crs": "EPSG:4326 lon,lat",
+  "existing_identity_count": 976,
+  "existing_identity_status": {
+    "exact-id offline overlap": 824,
+    "exact-id query-only overlap": 102,
+    "no verified exact OSM way-name overlap": 36,
+    "non-OSM source; not assessed": 14
+  },
+  "existing_rows_with_additional_name_matched_ways": 402,
+  "gameplay_verified": 0,
+  "historical_osm_ids": 3807,
+  "historical_osm_ids_found": 3805,
+  "libraryFileId": "libfile_fde3_f-12f5bdaac68c8191a465d7123245e695_5b02d22908b48191bfdd13f99fffdb44",
+  "libraryFileVersion": 0,
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "limitations": "Broad padded-box node + exact historical ID scan; ways crossing without any vertex in padded box not guaranteed. Normalized same-name ways are candidates, never merged automatically; explicit restrictions/area/indoor classes excluded; source traces are not certified navigable roads. Only query-clipped geometry recorded.",
+  "new_playable_identities": 0,
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "offline_reference_ways": 4833,
+  "query_box": [
+    -0.13,
+    51.4985,
+    -0.0725,
+    51.5145
+  ],
+  "reference_ways": 5448,
+  "runtime_mapped": 0,
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "unmatched_name_groups": 40,
+  "unmatched_name_groups_offline": 32,
+  "validationSha256": "e7525116bd0b94beca37b20db9a3a35f8e436de83037147f98dabd0a9cc6f8bd",
+  "version": 71,
+  "way_status": {
+    "explicit access hold": 643,
+    "no positive query overlap": 2440,
+    "reference geometry": 5448,
+    "surface area or indoor, not centerline": 67,
+    "unsupported or changed highway class": 96
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "candidate_bins": {
+    "0": 1,
+    "10": 13,
+    "20": 19,
+    "30": 12,
+    "40": 25,
+    "50": 28,
+    "60": 29,
+    "70": 23,
+    "80": 30,
+    "90": 31,
+    "100": 23,
+    "110": 25,
+    "120": 16,
+    "130": 24,
+    "140": 30,
+    "150": 33,
+    "160": 24,
+    "170": 29,
+    "180": 27,
+    "190": 24,
+    "200": 14,
+    "210": 13,
+    "220": 9,
+    "230": 3
+  },
+  "candidate_count": 505,
+  "checkpoints": 1002,
+  "crs": "EPSG:26915 metric nearest geometry; output EPSG:4326 WGS84",
+  "exit_sha256": "5c3a12ce72a90584e02151bab65ca15e6bdfd62b7240c254225355518f332049",
+  "files_sha256": {
+    "checkpoints.jsonl": "4dee67df928a27c786548eb29f4fc4dd90710edc94e4aab58a1486f0b3bb8b31",
+    "reference-pool.json": "63bd57ac7e782507c0b6c6d0c050a7d8e578ebaf1e3b6296cce10ec41e87ea93"
+  },
+  "gameplay_verified": 0,
+  "hold_reason_counts": {
+    "listed_game_exit_lt0.55mi": 401,
+    "mainline_offset_gt15m": 45,
+    "route_end_margin": 9,
+    "source_linearwater_lt50m": 52,
+    "source_rail_lt50m": 10,
+    "source_ramp_lt120m": 271
+  },
+  "limitations": "Offline source reference screen only. Nearest named I-70 centerline may be either carriageway. Null means no source geometry within 250m in retained clipped layers, not absence. Thresholds are conservative review filters, not real-world safe stopping criteria, verified access, grade, lane, collision, or spawn certification. Not activated in Genine.",
+  "new_playable_identities": 0,
+  "rail_gate_sha256": "c695eaa5df619924dbb7bcb619bef966548d4392418f1bd7f37631c636e635fc",
+  "road_gate_sha256": "a9333433e53af11580bf524a427c6da13b62d0c14677fb5ea9471a05e084ba39",
+  "route_sha256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+  "runtime_mapped": 0,
+  "search_radius_m": 250.0,
+  "source": "MoDOT route plus Census TIGER/Line 2026 public road, linear-water and rail reference",
+  "source_date": "2026-10-14",
+  "source_segments": {
+    "mainline": 8399,
+    "rail": 3338,
+    "ramp": 7447,
+    "water": 43604
+  },
+  "source_terms": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+  "version": 2,
+  "water_gate_sha256": "64c8c6bdf03e30500740a4d3743494c40a2dbee3e18b3b7ee689d7c94146a016"
+}

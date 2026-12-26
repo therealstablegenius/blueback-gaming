@@ -1,0 +1,73 @@
+{
+  "county_associations": 35836,
+  "county_count": 10,
+  "county_topology": {
+    "37001": {
+      "endpoint_components": 3971,
+      "exact_endpoint_nodes": 9724
+    },
+    "37003": {
+      "endpoint_components": 1575,
+      "exact_endpoint_nodes": 3586
+    },
+    "37005": {
+      "endpoint_components": 1036,
+      "exact_endpoint_nodes": 3124
+    },
+    "37007": {
+      "endpoint_components": 826,
+      "exact_endpoint_nodes": 2358
+    },
+    "37009": {
+      "endpoint_components": 1922,
+      "exact_endpoint_nodes": 5315
+    },
+    "37011": {
+      "endpoint_components": 1644,
+      "exact_endpoint_nodes": 4357
+    },
+    "37013": {
+      "endpoint_components": 1912,
+      "exact_endpoint_nodes": 5072
+    },
+    "37015": {
+      "endpoint_components": 809,
+      "exact_endpoint_nodes": 2093
+    },
+    "37017": {
+      "endpoint_components": 1571,
+      "exact_endpoint_nodes": 3659
+    },
+    "37019": {
+      "endpoint_components": 6155,
+      "exact_endpoint_nodes": 14749
+    }
+  },
+  "endpoint_components_by_county_sum": 21421,
+  "exact_endpoint_nodes_by_county_sum": 54037,
+  "excluded_class_associations": {
+    "S1740": 2134,
+    "S1750": 764,
+    "S1780": 33
+  },
+  "gameplay_verified": 0,
+  "held_count": 0,
+  "limitations": "Endpoint-only components summed by county; not a grade-aware navigation graph.",
+  "line_parts": 38682,
+  "missing_counties": [
+    "13303",
+    "32005",
+    "40067"
+  ],
+  "multi_county_ids": 20,
+  "national_county_reference_total": 11497726,
+  "new_playable_identities": 0,
+  "new_vs_county_reference": 35805,
+  "new_vs_prior_reference": 35204,
+  "passed": true,
+  "raw_geometry_replay": "archive checksum, CRC, source CRS, source attributes and every output vertex within 1e-9 degrees of independently intersected and transformed source geometry",
+  "runtime_mapped": 0,
+  "source_length_km": 34120.629115,
+  "unique_geometry_ids": 35816,
+  "unique_source_ids": 38747
+}

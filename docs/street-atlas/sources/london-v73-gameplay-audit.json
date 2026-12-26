@@ -1,0 +1,18 @@
+{
+  "reference_points": 80,
+  "distinct_structure_name_change_nodes": 51,
+  "source_ways": 72,
+  "first_desktop_telemetry": {
+    "exact_names": 26,
+    "exact_source_geometry": 8,
+    "blocked": 8,
+    "roundtrip_failures": 0,
+    "isolated_surface_defect_candidates": 0,
+    "page_errors": [],
+    "hud_movement": "Chromium target crashed"
+  },
+  "desktop_retry": "Chromium target crashed waiting for start",
+  "touch_retry": "Chromium target crashed waiting for running phase",
+  "new_gameplay_verified_identities": 0,
+  "runtime_changes": 0
+}

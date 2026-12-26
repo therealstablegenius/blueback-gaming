@@ -1,0 +1,29 @@
+{
+  "counts": {
+    "exact_node_pair_count": 176,
+    "exact_node_pair_relations": 176,
+    "explicit_offline_pair_relations": 73,
+    "held": 196,
+    "offline_pair_relations": 159,
+    "reference_eligible": 62,
+    "relations": 258,
+    "simple_member_shapes": 221
+  },
+  "gameplay_verified": 0,
+  "hold_reason_counts": {
+    "complex-member-chain-held": 37,
+    "exception-or-mode-or-conditional-held": 33,
+    "member-way-policy-held": 50,
+    "mixed-tagged-grade-held": 2,
+    "no-compatible-exact-node-pair-held": 45,
+    "offline-boundary-held": 17,
+    "query-boundary-or-missing-member-held": 43,
+    "unknown-direction-held": 97,
+    "unsupported-or-mode-only-restriction-held": 1
+  },
+  "independent_member_ways": 451,
+  "independent_source_relations": 258,
+  "new_playable_identities": 0,
+  "passed": true,
+  "runtime_mapped": 0
+}

@@ -1,0 +1,1975 @@
+{
+  "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_02020_roads.zip",
+  "source_date": "2026-10-14",
+  "source_archive_sha256": "18941416f7d7d705f1610ffc8b0a343f99d2b10acf186ad4063acdc1f103ff13",
+  "metric_CRS": "EPSG:32606",
+  "query_bounds_wgs84": [
+    -149.91,
+    61.211,
+    -149.868,
+    61.225
+  ],
+  "offline_bounds_wgs84": [
+    -149.909,
+    61.2115,
+    -149.869,
+    61.2245
+  ],
+  "source_archive_feature_count": 7309,
+  "source_named_query_features": 100,
+  "existing_identity_count": 61,
+  "held_identity_count": 3,
+  "matched_source_ids": 100,
+  "existing_identities_with_offline_overlap": 57,
+  "existing_name_class_matches": 61,
+  "maximum_bidirectional_vertex_offset_m": 0.0,
+  "unreviewed_source_candidates": [],
+  "identified_new": 0,
+  "runtime_new": 0,
+  "gameplay_verified_new": 0,
+  "identity_summary": [
+    {
+      "street_key": "anc-a_st",
+      "street": "A St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11012812748869"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-ak_rte_1",
+      "street": "AK Rte 1",
+      "existing_mapping": "Identity hold",
+      "source_ids": [
+        "11039093952133",
+        "11039093952134",
+        "11039093952135"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-b_st",
+      "street": "B St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1102525768975",
+        "11050888715",
+        "11050888716"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-barrow_st",
+      "street": "Barrow St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050891941",
+        "11050891944"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-bridge",
+      "street": "Bridge",
+      "existing_mapping": "Identity hold",
+      "source_ids": [
+        "11050892040"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-c_st",
+      "street": "C St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1102305697330",
+        "11050888721",
+        "1106255873251"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-christensen_dr",
+      "street": "Christensen Dr",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050896978"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-coastal_pl",
+      "street": "Coastal Pl",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1103676617763"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-cordova_st",
+      "street": "Cordova St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050894272",
+        "11050894273"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-d_st",
+      "street": "D St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888727",
+        "11050888730",
+        "11050888731"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-denali_st",
+      "street": "Denali St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050893441",
+        "11050893442",
+        "11050893445"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-depot_dr",
+      "street": "Depot Dr",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11035052594858",
+        "11035052594859"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_10th_ave",
+      "street": "E 10th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050889015"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_11th_ave",
+      "street": "E 11th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1102305684505"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_1st_ave",
+      "street": "E 1st Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1105050649352"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_2nd_ave",
+      "street": "E 2nd Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888867"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_2nd_ct",
+      "street": "E 2nd Ct",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888872"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_3rd_ave",
+      "street": "E 3rd Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888879"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_4th_ave",
+      "street": "E 4th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888893"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_5th_ave",
+      "street": "E 5th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1105048336055",
+        "11050888903"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_6th_ave",
+      "street": "E 6th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888908",
+        "11050888913"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_7th_ave",
+      "street": "E 7th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1102525681267",
+        "11050888922"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_8th_ave",
+      "street": "E 8th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888928",
+        "11050888929"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_9th_ave",
+      "street": "E 9th Ave",
+      "existing_mapping": "Local TIGER/Line 2026 surface ways",
+      "source_ids": [
+        "11050888938"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_ship_creek_ave",
+      "street": "E Ship Creek Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050896778"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_st",
+      "street": "E St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888733"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_warehouse_ave",
+      "street": "E Warehouse Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050896459"
+      ],
+      "offline_overlap": false,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-e_whitney_rd",
+      "street": "E Whitney Rd",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050894908"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-eagle_st",
+      "street": "Eagle St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050890669",
+        "11050890674"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-f_st",
+      "street": "F St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888734",
+        "11050888735",
+        "11050888736"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-fairbanks_st",
+      "street": "Fairbanks St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1102151945367",
+        "11050895967",
+        "11050895972"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-g_st",
+      "street": "G St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888740"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-gambell_st",
+      "street": "Gambell St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050894378",
+        "11050894383"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-h_st",
+      "street": "H St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1102525943790",
+        "11050888745"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-hyder_st",
+      "street": "Hyder St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050890830",
+        "11050890831"
+      ],
+      "offline_overlap": false,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-i_st",
+      "street": "I St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888749"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-k_st",
+      "street": "K St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888754"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-l_st",
+      "street": "L St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888757"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-m_ct",
+      "street": "M Ct",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888761"
+      ],
+      "offline_overlap": false,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-m_st",
+      "street": "M St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888764",
+        "11050888765",
+        "11050888769"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-n_c_st",
+      "street": "N C St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888724"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-n_cordova_st",
+      "street": "N Cordova St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050894280"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-n_eagle_st",
+      "street": "N Eagle St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1102151944427"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-n_st",
+      "street": "N St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1103475027368",
+        "1103676623364",
+        "1103676623365",
+        "11050888771"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-o_st",
+      "street": "O St",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888776"
+      ],
+      "offline_overlap": false,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-ocean_dock_rd",
+      "street": "Ocean Dock Rd",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050896733"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-ocean_pl",
+      "street": "Ocean Pl",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1109097268297"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-overlook_pl",
+      "street": "Overlook Pl",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050895372"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-pacific_pl",
+      "street": "Pacific Pl",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1109097273066"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-port_access_rd",
+      "street": "Port Access Rd",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1102319200531"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-small_boat_launch_rd",
+      "street": "Small Boat Launch Rd",
+      "existing_mapping": "Identity hold",
+      "source_ids": [
+        "1102322147623"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_10th_ave",
+      "street": "W 10th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050889020"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_11th_ave",
+      "street": "W 11th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050889028",
+        "11050889029"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_1st_ave",
+      "street": "W 1st Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888861"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_2nd_ave",
+      "street": "W 2nd Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888874"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_3rd_ave",
+      "street": "W 3rd Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888884"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_4th_ave",
+      "street": "W 4th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "1102151944994",
+        "11050888896"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_5th_ave",
+      "street": "W 5th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888905"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_6th_ave",
+      "street": "W 6th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888917",
+        "11050888918"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_7th_ave",
+      "street": "W 7th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888924",
+        "11050888925"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_8th_ave",
+      "street": "W 8th Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050888932",
+        "11050888933"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_9th_ave",
+      "street": "W 9th Ave",
+      "existing_mapping": "Local TIGER/Line 2026 surface ways",
+      "source_ids": [
+        "11050888940"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_ship_creek_ave",
+      "street": "W Ship Creek Ave",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050896779"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    },
+    {
+      "street_key": "anc-w_whitney_rd",
+      "street": "W Whitney Rd",
+      "existing_mapping": "Identified only",
+      "source_ids": [
+        "11050894907",
+        "11050894909"
+      ],
+      "offline_overlap": true,
+      "query_overlap": true,
+      "names_and_classes_match": true
+    }
+  ],
+  "source_matches": [
+    {
+      "LINEARID": "11050894280",
+      "FULLNAME": "N Cordova St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 107.729,
+      "offline_length_m": 107.729,
+      "prior_query_length_m": 107.729,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888724",
+      "FULLNAME": "N C St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 319.767,
+      "offline_length_m": 319.767,
+      "prior_query_length_m": 319.767,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102151944427",
+      "FULLNAME": "N Eagle St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 83.225,
+      "offline_length_m": 83.225,
+      "prior_query_length_m": 83.225,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888903",
+      "FULLNAME": "E 5th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 659.014,
+      "offline_length_m": 659.014,
+      "prior_query_length_m": 659.014,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102305684505",
+      "FULLNAME": "E 11th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 829.123,
+      "offline_length_m": 775.381,
+      "prior_query_length_m": 829.123,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050889015",
+      "FULLNAME": "E 10th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 825.55,
+      "offline_length_m": 771.81,
+      "prior_query_length_m": 825.55,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888938",
+      "FULLNAME": "E 9th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 821.441,
+      "offline_length_m": 767.703,
+      "prior_query_length_m": 821.441,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050896459",
+      "FULLNAME": "E Warehouse Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 113.973,
+      "offline_length_m": 0,
+      "prior_query_length_m": 113.973,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888922",
+      "FULLNAME": "E 7th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 272.005,
+      "offline_length_m": 218.27,
+      "prior_query_length_m": 272.005,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888908",
+      "FULLNAME": "E 6th Ave",
+      "MTFCC": "S1200",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 162.059,
+      "offline_length_m": 108.326,
+      "prior_query_length_m": 162.059,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050896778",
+      "FULLNAME": "E Ship Creek Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 913.389,
+      "offline_length_m": 875.319,
+      "prior_query_length_m": 913.389,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888929",
+      "FULLNAME": "E 8th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 219.622,
+      "offline_length_m": 219.622,
+      "prior_query_length_m": 219.622,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888913",
+      "FULLNAME": "E 6th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 658.928,
+      "offline_length_m": 658.928,
+      "prior_query_length_m": 658.928,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888867",
+      "FULLNAME": "E 2nd Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 164.427,
+      "offline_length_m": 164.427,
+      "prior_query_length_m": 164.427,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1105050649352",
+      "FULLNAME": "E 1st Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 438.044,
+      "offline_length_m": 438.044,
+      "prior_query_length_m": 438.044,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888879",
+      "FULLNAME": "E 3rd Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 820.429,
+      "offline_length_m": 766.7,
+      "prior_query_length_m": 820.429,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050894908",
+      "FULLNAME": "E Whitney Rd",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 607.4,
+      "offline_length_m": 265.31,
+      "prior_query_length_m": 607.4,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102525681267",
+      "FULLNAME": "E 7th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 220.097,
+      "offline_length_m": 220.097,
+      "prior_query_length_m": 220.097,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1105048336055",
+      "FULLNAME": "E 5th Ave",
+      "MTFCC": "S1200",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 161.84,
+      "offline_length_m": 108.109,
+      "prior_query_length_m": 161.84,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888928",
+      "FULLNAME": "E 8th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 162.283,
+      "offline_length_m": 108.547,
+      "prior_query_length_m": 162.283,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888893",
+      "FULLNAME": "E 4th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 820.722,
+      "offline_length_m": 766.993,
+      "prior_query_length_m": 820.722,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888872",
+      "FULLNAME": "E 2nd Ct",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 237.26,
+      "offline_length_m": 237.26,
+      "prior_query_length_m": 237.26,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050889028",
+      "FULLNAME": "W 11th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1204.674,
+      "offline_length_m": 1150.932,
+      "prior_query_length_m": 1204.674,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888924",
+      "FULLNAME": "W 7th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 170.435,
+      "offline_length_m": 116.699,
+      "prior_query_length_m": 170.435,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888917",
+      "FULLNAME": "W 6th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 158.568,
+      "offline_length_m": 158.568,
+      "prior_query_length_m": 158.568,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888861",
+      "FULLNAME": "W 1st Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 580.582,
+      "offline_length_m": 580.582,
+      "prior_query_length_m": 580.582,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050889029",
+      "FULLNAME": "W 11th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 196.91,
+      "offline_length_m": 196.91,
+      "prior_query_length_m": 196.91,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888918",
+      "FULLNAME": "W 6th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1153.331,
+      "offline_length_m": 1153.331,
+      "prior_query_length_m": 1153.331,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888925",
+      "FULLNAME": "W 7th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1210.041,
+      "offline_length_m": 1210.041,
+      "prior_query_length_m": 1210.041,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888940",
+      "FULLNAME": "W 9th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1435.602,
+      "offline_length_m": 1381.847,
+      "prior_query_length_m": 1435.602,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888874",
+      "FULLNAME": "W 2nd Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 847.994,
+      "offline_length_m": 847.994,
+      "prior_query_length_m": 847.994,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050894909",
+      "FULLNAME": "W Whitney Rd",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 296.273,
+      "offline_length_m": 296.273,
+      "prior_query_length_m": 296.273,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050896779",
+      "FULLNAME": "W Ship Creek Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 260.192,
+      "offline_length_m": 260.192,
+      "prior_query_length_m": 260.192,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102151944994",
+      "FULLNAME": "W 4th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 55.814,
+      "offline_length_m": 55.814,
+      "prior_query_length_m": 55.814,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888905",
+      "FULLNAME": "W 5th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1316.372,
+      "offline_length_m": 1316.372,
+      "prior_query_length_m": 1316.372,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888932",
+      "FULLNAME": "W 8th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 60.348,
+      "offline_length_m": 6.586,
+      "prior_query_length_m": 60.348,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888884",
+      "FULLNAME": "W 3rd Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1108.343,
+      "offline_length_m": 1108.343,
+      "prior_query_length_m": 1108.343,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050889020",
+      "FULLNAME": "W 10th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1431.91,
+      "offline_length_m": 1378.17,
+      "prior_query_length_m": 1431.91,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888896",
+      "FULLNAME": "W 4th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1136.818,
+      "offline_length_m": 1136.818,
+      "prior_query_length_m": 1136.818,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888933",
+      "FULLNAME": "W 8th Ave",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1319.522,
+      "offline_length_m": 1319.522,
+      "prior_query_length_m": 1319.522,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888771",
+      "FULLNAME": "N St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 191.535,
+      "offline_length_m": 135.824,
+      "prior_query_length_m": 191.535,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050896978",
+      "FULLNAME": "Christensen Dr",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 345.743,
+      "offline_length_m": 345.743,
+      "prior_query_length_m": 345.743,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050894272",
+      "FULLNAME": "Cordova St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1006.024,
+      "offline_length_m": 950.314,
+      "prior_query_length_m": 1006.024,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050892040",
+      "FULLNAME": "Bridge",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 102.79,
+      "offline_length_m": 102.79,
+      "prior_query_length_m": 102.79,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11039093952133",
+      "FULLNAME": "AK Rte 1",
+      "MTFCC": "S1200",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 162.059,
+      "offline_length_m": 108.326,
+      "prior_query_length_m": 162.059,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888721",
+      "FULLNAME": "C St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 23.176,
+      "offline_length_m": 23.176,
+      "prior_query_length_m": 23.176,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1109097273066",
+      "FULLNAME": "Pacific Pl",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 213.902,
+      "offline_length_m": 213.902,
+      "prior_query_length_m": 213.902,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050896733",
+      "FULLNAME": "Ocean Dock Rd",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 82.722,
+      "offline_length_m": 24.547,
+      "prior_query_length_m": 82.722,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050895972",
+      "FULLNAME": "Fairbanks St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 0.111,
+      "offline_length_m": 0,
+      "prior_query_length_m": 0.111,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050894383",
+      "FULLNAME": "Gambell St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 219.945,
+      "offline_length_m": 219.945,
+      "prior_query_length_m": 219.945,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11039093952135",
+      "FULLNAME": "AK Rte 1",
+      "MTFCC": "S1200",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 271.701,
+      "offline_length_m": 217.97,
+      "prior_query_length_m": 271.701,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888776",
+      "FULLNAME": "O St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 189.086,
+      "offline_length_m": 0,
+      "prior_query_length_m": 189.086,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888754",
+      "FULLNAME": "K St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 710.312,
+      "offline_length_m": 710.312,
+      "prior_query_length_m": 710.312,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888764",
+      "FULLNAME": "M St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 222.087,
+      "offline_length_m": 222.087,
+      "prior_query_length_m": 222.087,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050891941",
+      "FULLNAME": "Barrow St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 712.984,
+      "offline_length_m": 712.984,
+      "prior_query_length_m": 712.984,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888715",
+      "FULLNAME": "B St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 109.75,
+      "offline_length_m": 109.75,
+      "prior_query_length_m": 109.75,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1106255873251",
+      "FULLNAME": "C St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 951.313,
+      "offline_length_m": 895.603,
+      "prior_query_length_m": 951.313,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888757",
+      "FULLNAME": "L St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 911.933,
+      "offline_length_m": 856.222,
+      "prior_query_length_m": 911.933,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1103676623365",
+      "FULLNAME": "N St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 219.838,
+      "offline_length_m": 219.838,
+      "prior_query_length_m": 219.838,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888745",
+      "FULLNAME": "H St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 192.313,
+      "offline_length_m": 136.602,
+      "prior_query_length_m": 192.313,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11035052594858",
+      "FULLNAME": "Depot Dr",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 175.567,
+      "offline_length_m": 175.567,
+      "prior_query_length_m": 175.567,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888736",
+      "FULLNAME": "F St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 73.315,
+      "offline_length_m": 17.605,
+      "prior_query_length_m": 73.315,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888730",
+      "FULLNAME": "D St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 329.361,
+      "offline_length_m": 329.361,
+      "prior_query_length_m": 329.361,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050893445",
+      "FULLNAME": "Denali St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 276.77,
+      "offline_length_m": 276.77,
+      "prior_query_length_m": 276.77,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050890669",
+      "FULLNAME": "Eagle St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 549.085,
+      "offline_length_m": 549.085,
+      "prior_query_length_m": 549.085,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888765",
+      "FULLNAME": "M St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 213.273,
+      "offline_length_m": 213.273,
+      "prior_query_length_m": 213.273,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1103676617763",
+      "FULLNAME": "Coastal Pl",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 328.707,
+      "offline_length_m": 328.707,
+      "prior_query_length_m": 328.707,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1103676623364",
+      "FULLNAME": "N St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 111.242,
+      "offline_length_m": 111.242,
+      "prior_query_length_m": 111.242,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888735",
+      "FULLNAME": "F St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 329.25,
+      "offline_length_m": 329.25,
+      "prior_query_length_m": 329.25,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102151945367",
+      "FULLNAME": "Fairbanks St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 52.372,
+      "offline_length_m": 17.16,
+      "prior_query_length_m": 52.372,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11012812748869",
+      "FULLNAME": "A St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 951.272,
+      "offline_length_m": 895.517,
+      "prior_query_length_m": 951.272,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888749",
+      "FULLNAME": "I St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 949.874,
+      "offline_length_m": 894.163,
+      "prior_query_length_m": 949.874,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888740",
+      "FULLNAME": "G St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 951.319,
+      "offline_length_m": 895.609,
+      "prior_query_length_m": 951.319,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888731",
+      "FULLNAME": "D St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 109.861,
+      "offline_length_m": 109.861,
+      "prior_query_length_m": 109.861,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050894378",
+      "FULLNAME": "Gambell St",
+      "MTFCC": "S1200",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 731.366,
+      "offline_length_m": 675.656,
+      "prior_query_length_m": 731.366,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050890674",
+      "FULLNAME": "Eagle St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 270.975,
+      "offline_length_m": 236.658,
+      "prior_query_length_m": 270.975,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050890830",
+      "FULLNAME": "Hyder St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 731.812,
+      "offline_length_m": 0,
+      "prior_query_length_m": 731.812,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050893441",
+      "FULLNAME": "Denali St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 94.04,
+      "offline_length_m": 94.04,
+      "prior_query_length_m": 94.04,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11039093952134",
+      "FULLNAME": "AK Rte 1",
+      "MTFCC": "S1200",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 621.505,
+      "offline_length_m": 565.795,
+      "prior_query_length_m": 621.505,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102322147623",
+      "FULLNAME": "Small Boat Launch Rd",
+      "MTFCC": "S1640",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 894.952,
+      "offline_length_m": 735.907,
+      "prior_query_length_m": 894.952,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102525943790",
+      "FULLNAME": "H St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 768.036,
+      "offline_length_m": 768.036,
+      "prior_query_length_m": 768.036,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050894907",
+      "FULLNAME": "Whitney Rd",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 296.273,
+      "offline_length_m": 296.273,
+      "prior_query_length_m": 296.273,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102319200531",
+      "FULLNAME": "Port Access Rd",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 257.275,
+      "offline_length_m": 257.275,
+      "prior_query_length_m": 257.275,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888716",
+      "FULLNAME": "B St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 219.834,
+      "offline_length_m": 219.834,
+      "prior_query_length_m": 219.834,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050895967",
+      "FULLNAME": "Fairbanks St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 548.636,
+      "offline_length_m": 548.636,
+      "prior_query_length_m": 548.636,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050893442",
+      "FULLNAME": "Denali St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 292.592,
+      "offline_length_m": 236.881,
+      "prior_query_length_m": 292.592,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050890831",
+      "FULLNAME": "Hyder St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 109.527,
+      "offline_length_m": 0,
+      "prior_query_length_m": 109.527,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1103475027368",
+      "FULLNAME": "N St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 68.663,
+      "offline_length_m": 68.663,
+      "prior_query_length_m": 68.663,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888761",
+      "FULLNAME": "M Ct",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 17.051,
+      "offline_length_m": 0,
+      "prior_query_length_m": 17.051,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888769",
+      "FULLNAME": "M St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 118.107,
+      "offline_length_m": 118.107,
+      "prior_query_length_m": 118.107,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888733",
+      "FULLNAME": "E St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 1038.788,
+      "offline_length_m": 983.078,
+      "prior_query_length_m": 1038.788,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11035052594859",
+      "FULLNAME": "Depot Dr",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 742.267,
+      "offline_length_m": 742.267,
+      "prior_query_length_m": 742.267,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888734",
+      "FULLNAME": "F St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 413.941,
+      "offline_length_m": 413.941,
+      "prior_query_length_m": 413.941,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050888727",
+      "FULLNAME": "D St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 118.998,
+      "offline_length_m": 118.998,
+      "prior_query_length_m": 118.998,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102525768975",
+      "FULLNAME": "B St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 72.646,
+      "offline_length_m": 16.936,
+      "prior_query_length_m": 72.646,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050891944",
+      "FULLNAME": "Barrow St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 182.953,
+      "offline_length_m": 127.243,
+      "prior_query_length_m": 182.953,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1109097268297",
+      "FULLNAME": "Ocean Pl",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 217.119,
+      "offline_length_m": 217.119,
+      "prior_query_length_m": 217.119,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "1102305697330",
+      "FULLNAME": "C St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 81.451,
+      "offline_length_m": 81.451,
+      "prior_query_length_m": 81.451,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050894273",
+      "FULLNAME": "Cordova St",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 108.836,
+      "offline_length_m": 108.836,
+      "prior_query_length_m": 108.836,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    },
+    {
+      "LINEARID": "11050895372",
+      "FULLNAME": "Overlook Pl",
+      "MTFCC": "S1400",
+      "name_match": true,
+      "class_match": true,
+      "query_length_m": 75.106,
+      "offline_length_m": 75.106,
+      "prior_query_length_m": 75.106,
+      "max_vertex_source_to_prior_m": 0.0,
+      "max_vertex_prior_to_source_m": 0.0
+    }
+  ],
+  "limitations": "Metric vertex-to-opposite-line checks compare the pinned local dataset to the newly reacquired same-source county archive, not an independent ground survey. Query and offline boundaries differ. No unreviewed names added; no gameplay promotion."
+}

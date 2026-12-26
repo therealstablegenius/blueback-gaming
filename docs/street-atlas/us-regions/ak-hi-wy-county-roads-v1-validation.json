@@ -1,0 +1,261 @@
+{
+  "county_associations": 248320,
+  "county_count": 58,
+  "county_topology": {
+    "02013": {
+      "endpoint_components": 135,
+      "exact_endpoint_nodes": 335
+    },
+    "02016": {
+      "endpoint_components": 213,
+      "exact_endpoint_nodes": 583
+    },
+    "02020": {
+      "endpoint_components": 4604,
+      "exact_endpoint_nodes": 11526
+    },
+    "02050": {
+      "endpoint_components": 610,
+      "exact_endpoint_nodes": 1945
+    },
+    "02060": {
+      "endpoint_components": 234,
+      "exact_endpoint_nodes": 555
+    },
+    "02063": {
+      "endpoint_components": 341,
+      "exact_endpoint_nodes": 872
+    },
+    "02066": {
+      "endpoint_components": 615,
+      "exact_endpoint_nodes": 1713
+    },
+    "02068": {
+      "endpoint_components": 409,
+      "exact_endpoint_nodes": 1002
+    },
+    "02070": {
+      "endpoint_components": 283,
+      "exact_endpoint_nodes": 702
+    },
+    "02090": {
+      "endpoint_components": 3250,
+      "exact_endpoint_nodes": 8048
+    },
+    "02100": {
+      "endpoint_components": 210,
+      "exact_endpoint_nodes": 530
+    },
+    "02105": {
+      "endpoint_components": 183,
+      "exact_endpoint_nodes": 517
+    },
+    "02110": {
+      "endpoint_components": 568,
+      "exact_endpoint_nodes": 1420
+    },
+    "02122": {
+      "endpoint_components": 4011,
+      "exact_endpoint_nodes": 9528
+    },
+    "02130": {
+      "endpoint_components": 430,
+      "exact_endpoint_nodes": 1482
+    },
+    "02150": {
+      "endpoint_components": 325,
+      "exact_endpoint_nodes": 834
+    },
+    "02158": {
+      "endpoint_components": 232,
+      "exact_endpoint_nodes": 609
+    },
+    "02164": {
+      "endpoint_components": 311,
+      "exact_endpoint_nodes": 830
+    },
+    "02170": {
+      "endpoint_components": 4133,
+      "exact_endpoint_nodes": 10470
+    },
+    "02180": {
+      "endpoint_components": 534,
+      "exact_endpoint_nodes": 1454
+    },
+    "02185": {
+      "endpoint_components": 231,
+      "exact_endpoint_nodes": 598
+    },
+    "02188": {
+      "endpoint_components": 215,
+      "exact_endpoint_nodes": 583
+    },
+    "02195": {
+      "endpoint_components": 133,
+      "exact_endpoint_nodes": 365
+    },
+    "02198": {
+      "endpoint_components": 480,
+      "exact_endpoint_nodes": 1459
+    },
+    "02220": {
+      "endpoint_components": 272,
+      "exact_endpoint_nodes": 721
+    },
+    "02230": {
+      "endpoint_components": 91,
+      "exact_endpoint_nodes": 208
+    },
+    "02240": {
+      "endpoint_components": 793,
+      "exact_endpoint_nodes": 2009
+    },
+    "02275": {
+      "endpoint_components": 79,
+      "exact_endpoint_nodes": 194
+    },
+    "02282": {
+      "endpoint_components": 64,
+      "exact_endpoint_nodes": 175
+    },
+    "02290": {
+      "endpoint_components": 862,
+      "exact_endpoint_nodes": 2454
+    },
+    "15001": {
+      "endpoint_components": 5888,
+      "exact_endpoint_nodes": 18745
+    },
+    "15003": {
+      "endpoint_components": 8055,
+      "exact_endpoint_nodes": 19438
+    },
+    "15005": {
+      "endpoint_components": 29,
+      "exact_endpoint_nodes": 126
+    },
+    "15007": {
+      "endpoint_components": 1707,
+      "exact_endpoint_nodes": 4887
+    },
+    "15009": {
+      "endpoint_components": 2500,
+      "exact_endpoint_nodes": 6397
+    },
+    "56001": {
+      "endpoint_components": 2441,
+      "exact_endpoint_nodes": 10023
+    },
+    "56003": {
+      "endpoint_components": 1555,
+      "exact_endpoint_nodes": 7250
+    },
+    "56005": {
+      "endpoint_components": 2860,
+      "exact_endpoint_nodes": 10821
+    },
+    "56007": {
+      "endpoint_components": 2571,
+      "exact_endpoint_nodes": 17450
+    },
+    "56009": {
+      "endpoint_components": 1800,
+      "exact_endpoint_nodes": 8353
+    },
+    "56011": {
+      "endpoint_components": 1721,
+      "exact_endpoint_nodes": 10096
+    },
+    "56013": {
+      "endpoint_components": 2491,
+      "exact_endpoint_nodes": 14042
+    },
+    "56015": {
+      "endpoint_components": 1352,
+      "exact_endpoint_nodes": 5791
+    },
+    "56017": {
+      "endpoint_components": 829,
+      "exact_endpoint_nodes": 4200
+    },
+    "56019": {
+      "endpoint_components": 1281,
+      "exact_endpoint_nodes": 7416
+    },
+    "56021": {
+      "endpoint_components": 2691,
+      "exact_endpoint_nodes": 8041
+    },
+    "56023": {
+      "endpoint_components": 2008,
+      "exact_endpoint_nodes": 9076
+    },
+    "56025": {
+      "endpoint_components": 3388,
+      "exact_endpoint_nodes": 15808
+    },
+    "56027": {
+      "endpoint_components": 837,
+      "exact_endpoint_nodes": 5846
+    },
+    "56029": {
+      "endpoint_components": 2611,
+      "exact_endpoint_nodes": 10104
+    },
+    "56031": {
+      "endpoint_components": 1483,
+      "exact_endpoint_nodes": 6502
+    },
+    "56033": {
+      "endpoint_components": 2315,
+      "exact_endpoint_nodes": 6879
+    },
+    "56035": {
+      "endpoint_components": 1642,
+      "exact_endpoint_nodes": 4969
+    },
+    "56037": {
+      "endpoint_components": 2716,
+      "exact_endpoint_nodes": 17284
+    },
+    "56039": {
+      "endpoint_components": 1247,
+      "exact_endpoint_nodes": 3845
+    },
+    "56041": {
+      "endpoint_components": 1187,
+      "exact_endpoint_nodes": 5092
+    },
+    "56043": {
+      "endpoint_components": 827,
+      "exact_endpoint_nodes": 3671
+    },
+    "56045": {
+      "endpoint_components": 1151,
+      "exact_endpoint_nodes": 6201
+    }
+  },
+  "endpoint_components_by_county_sum": 86034,
+  "exact_endpoint_nodes_by_county_sum": 312074,
+  "excluded_class_associations": {
+    "S1720": 25,
+    "S1740": 12225,
+    "S1750": 4416,
+    "S1780": 349,
+    "S1810": 418,
+    "S1830": 1
+  },
+  "gameplay_verified": 0,
+  "held_count": 0,
+  "limitations": "Endpoint-only connected components are summed by county, not merged across borders, and not a turn-restricted, grade-aware navigation graph.",
+  "line_parts": 254145,
+  "missing_counties": [],
+  "multi_county_ids": 132,
+  "new_playable_identities": 0,
+  "new_vs_prior_reference": 245668,
+  "passed": true,
+  "runtime_mapped": 0,
+  "source_length_km": 303274.104551,
+  "unique_geometry_ids": 248188,
+  "unique_source_ids": 265620
+}

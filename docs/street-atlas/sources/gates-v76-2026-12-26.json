@@ -1,0 +1,103 @@
+{
+  "date": "2026-12-26",
+  "base_commit": "a30fa5267caecee8950829036d487845002dac8d",
+  "source_reference_only": true,
+  "local_sequential_gates": {
+    "npm test": "487 + 22 adapter checks PASS",
+    "test:release": "initial run failed missing ignored build asset; retry after prerequisite present 215/215 PASS",
+    "test:saas": "5/5 PASS",
+    "build:casino": "PASS",
+    "check-audio.py": "PASS (browser signal, not physical speakers)",
+    "test:genine": "20/20 PASS"
+  },
+  "london_browser_smoke": [
+    {
+      "profile": "desktop",
+      "pass": false,
+      "error": "no movement"
+    },
+    {
+      "profile": "mobile",
+      "pass": true,
+      "before": {
+        "city": "ldn",
+        "phase": "running",
+        "tick": 48,
+        "x": 298.54586279774446,
+        "z": -473.409291696811,
+        "hud": "LONDON GRID",
+        "gps": "51.511655\u00b0N, 0.123500\u00b0W",
+        "loc": {
+          "street": "LONDON GRID",
+          "cross": "",
+          "lat": "51.511655",
+          "lon": "-0.123500",
+          "friction": 11.5
+        },
+        "canvas": true,
+        "localStreetCount": 7081
+      },
+      "after": {
+        "city": "ldn",
+        "phase": "running",
+        "tick": 172,
+        "x": 298.54586279774446,
+        "z": -474.77596564332333,
+        "hud": "LONDON GRID",
+        "gps": "51.511658\u00b0N, 0.123500\u00b0W",
+        "loc": {
+          "street": "LONDON GRID",
+          "cross": "",
+          "lat": "51.511667",
+          "lon": "-0.123500",
+          "friction": 11.5
+        },
+        "canvas": true,
+        "localStreetCount": 7081
+      },
+      "errors": []
+    },
+    {
+      "profile": "desktop",
+      "pass": true,
+      "before": {
+        "city": "ldn",
+        "phase": "running",
+        "tick": 24,
+        "x": 298.54586279774446,
+        "z": -473.409291696811,
+        "hud": "LONDON GRID",
+        "gps": "51.511655\u00b0N, 0.123500\u00b0W",
+        "loc": {
+          "street": "LONDON GRID",
+          "cross": "",
+          "lat": "51.511655",
+          "lon": "-0.123500",
+          "friction": 11.5
+        },
+        "canvas": true,
+        "localStreetCount": 7081
+      },
+      "after": {
+        "city": "ldn",
+        "phase": "running",
+        "tick": 143,
+        "x": 297.66639800323026,
+        "z": -475.1466574272023,
+        "hud": "LONDON GRID",
+        "gps": "51.511671\u00b0N, 0.123513\u00b0W",
+        "loc": {
+          "street": "LONDON GRID",
+          "cross": "",
+          "lat": "51.511671",
+          "lon": "-0.123513",
+          "friction": 11.5
+        },
+        "canvas": true,
+        "localStreetCount": 7081
+      },
+      "errors": []
+    }
+  ],
+  "limitations": "The first desktop test incorrectly supplied touch=0, which activates touch mode by presence. Corrected desktop rerun and mobile viewport joystick gesture passed isolated local offline spawn, movement, and changing HUD GPS; no independent names/bridge transitions, driving or physical-device check. All street and road sources are reference-only; no new playable identities."
+}
