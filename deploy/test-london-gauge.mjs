@@ -33,7 +33,7 @@ test('unsupported regions never fall back to Missouri, I-70 mappings intact',()=
   }
   assert.deepEqual([34,35,205,206].map(regionForMile),['kc','mid','mid','stl']);
   assert.equal(LIVE.como,LIVE.mid); assert.equal(LIVE.jc,LIVE.mid);
-  assert.deepEqual(['kc','mid','stl'].map(id=>LIVE[id].length),[8,3,6]);
+  assert.deepEqual(['kc','mid','stl'].map(id=>LIVE[id].length),[9,3,6]);
 });
 
 const tide = { t:'2026-12-25 18:48', v:'8.095', f:'0,0,0,0', q:'p' };
@@ -140,4 +140,24 @@ test('Enter on the Riders Hub link stays local without cancelling native navigat
       assert.equal(stopped,key==='Enter'?1:0);
     }
   } finally { if(previous===undefined) delete globalThis.document; else globalThis.document=previous; }
+});
+
+test('MCI board is a KC-only native external link, never a background feed', () => {
+  const board = 'https://flykc.com/flight-information';
+  for (const region of Object.keys(LIVE)) assert.equal(LIVE[region].filter(([,url])=>url===board).length,region==='kc'?1:0);
+  assert.match(LIVE[regionForMile(2)].find(([,url])=>url===board)[0], /MCI.*arrivals and departures.*new tab/);
+  for(const mile of [35,205,206,249])assert.ok(!LIVE[regionForMile(mile)].some(([,url])=>url===board));
+  const previous=globalThis.document;
+  try {
+    const actions=[];
+    globalThis.document={createElement:tag=>({tag,addEventListener(type,fn){this[type]=fn;}})};
+    renderLive({append(node){actions.push(node);}},'kc');
+    const anchor=actions.find(n=>n.href===board);
+    assert.equal(anchor.target,'_blank');assert.equal(anchor.rel,'noopener noreferrer');
+    let stopped=0;
+    for(const key of ['Escape','Tab','Enter']) {
+      anchor.keydown({key,stopPropagation(){stopped++;},preventDefault(){assert.fail('native navigation cancelled');}});
+      assert.equal(stopped,key==='Enter'?1:0);
+    }
+  } finally {if(previous===undefined) delete globalThis.document;else globalThis.document=previous;}
 });

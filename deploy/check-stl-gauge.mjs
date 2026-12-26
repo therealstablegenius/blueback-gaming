@@ -19,12 +19,14 @@ try {
     page.setDefaultTimeout(90000);
     const errors = [];
     if(world==='highway')await page.addInitScript(()=>{const get=Storage.prototype.getItem,set=Storage.prototype.setItem;Storage.prototype.getItem=function(k){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return get.call(this,k)};Storage.prototype.setItem=function(k,v){if(k==='bb-stl-07010000-stage-ft-v1')throw Error('test storage disabled');return set.call(this,k,v)}});
-    let calls = 0, hubRequests = 0;
-    const hub = 'https://lets.ridekc.org/';
+    let calls = 0, hubRequests = 0, boardRequests = 0;
+    const hub = 'https://lets.ridekc.org/', board = 'https://flykc.com/flight-information';
     // Stub the first external navigation too. A popup's first request bypasses page.route().
     await page.context().route('**/*', async r => {
-      if (r.request().url() !== hub) return r.abort();
-      hubRequests++;
+      const href=r.request().url();
+      if(href===hub) hubRequests++;
+      else if(href===board) boardRequests++;
+      else return r.abort();
       assert.equal(r.request().headers().referer, undefined);
       return r.fulfill({contentType:'text/html', body:'<title>Test transit destination</title>'});
     });
@@ -33,6 +35,7 @@ try {
     await page.route('**/*',async route=>{
       const req = route.request(), url = new URL(req.url());
       if (url.hostname === 'lets.ridekc.org') {hubRequests++; return route.abort();}
+      if (url.hostname === 'flykc.com') {boardRequests++; return route.abort();}
       if (url.href === 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_id=' + station + '&parameter_code=00065&limit=2&f=json') {
         calls++;
         if (width === 844) return route.abort();
@@ -70,7 +73,10 @@ try {
       }
       await page.locator(panel).waitFor({state:'visible'});
       const link=page.locator(list+' a[href="https://lets.ridekc.org/"]');
+      const flightLink=page.locator(list+' a[href="https://flykc.com/flight-information"]');
       assert.equal(await link.count(),riders?1:0);
+      assert.equal(await flightLink.count(),riders?1:0);
+      assert.equal(boardRequests,0);
       if (riders) {
         assert.equal(hubRequests,0);
         assert.equal(calls,0);
@@ -88,12 +94,25 @@ try {
         assert.equal(await popup.evaluate(()=>window.opener===null),true);
         assert.equal(hubRequests,1);
         await popup.close();
+        assert.equal(await flightLink.getAttribute('target'),'_blank');
+        assert.equal(await flightLink.getAttribute('rel'),'noopener noreferrer');
+        assert.match(await flightLink.innerText(),/MCI.*arrivals and departures.*new tab/i);
+        await flightLink.scrollIntoViewIfNeeded();
+        await page.screenshot({path:out+'/'+world+'-'+width+'-mci.jpg',quality:75});
+        const flightEvent=page.context().waitForEvent('page',{timeout:30000});
+        if(touch)await flightLink.tap();else{await flightLink.focus();await page.keyboard.press('Enter');}
+        const flightPopup=await flightEvent;
+        await flightPopup.waitForLoadState('domcontentloaded');
+        assert.equal(flightPopup.url(),board);
+        assert.equal(await flightPopup.evaluate(()=>window.opener===null),true);
+        assert.equal(boardRequests,1);assert.equal(hubRequests,1);
+        await flightPopup.close();
         await activate(page.locator(resume));
         await page.locator(panel).waitFor({state:'hidden'});
         if(truth)assert.equal(await page.locator('body').getAttribute('data-phase'),'running');
         else assert.equal(await page.evaluate(()=>I70.st.phase),'drive');
         assert.deepEqual(errors,[]);
-        console.log({world,width,height,hubRequests,resumed:true});
+        console.log({world,width,height,hubRequests,boardRequests,resumed:true});
         continue;
       }
       const button=page.locator(list+' button'), status=page.locator(list+' [role=status]');
