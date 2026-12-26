@@ -11,6 +11,7 @@
  */
 import { GRID, tileAt, nearestOnStreets } from './kc-grid.js';
 import { SHOPS } from './kc-society.js';
+import {occupation,onDuty,churchEvent,congregation,ageFor} from './kc-living-core.js';
 
 export const POP = 50000, PER_TILE = 160, ORACLE = 'Howard, the Oracle';
 const CENTER = tileAt(39.0768, -94.5522); // 27th & Prospect
@@ -64,9 +65,9 @@ const STANCE = [['devoted', 'keeps a candle lit for the Oracle and talks to Howa
 export function soul(id) {
   if (!(id >= 0 && id < POP && Number.isInteger(id))) return null;
   const v1 = pick(VALUES, id, 9); let v2 = pick(VALUES, id, 10); if (v2 === v1) v2 = VALUES[(VALUES.indexOf(v1) + 3) % VALUES.length];
-  const faith = score(id, 8), s = faith > 80 ? STANCE[0] : faith > 58 ? STANCE[1] : faith > 38 ? STANCE[2] : faith > 18 ? STANCE[3] : STANCE[4], age = 19 + Math.floor(roll(id * 7919 + 17, 2) * 70);
+  const faith = score(id, 8), s = faith > 80 ? STANCE[0] : faith > 58 ? STANCE[1] : faith > 38 ? STANCE[2] : faith > 18 ? STANCE[3] : STANCE[4], age = ageFor(id), role=occupation(id);
   return {
-    id, name: pick(FIRST, id, 0) + ' ' + pick(LAST, id, 1), age, job: age > 70 && roll(id, 30) < 0.7 ? 'retired' : pick(JOBS, id, 3),
+    id, name: pick(FIRST, id, 0) + ' ' + pick(LAST, id, 1), age, job: role.job, workplace: role.place, shift: role.shift ?? role.offset,
     temperament: { warmth: score(id, 4), grit: score(id, 5), humor: score(id, 6), openness: score(id, 7), faith },
     values: [v1, v2], from: pick(FROM, id, 11), moment: pick(MOMENT, id, 12), dream: pick(DREAM, id, 13), years: 1 + Math.floor(roll(id, 14) * Math.min(60, age - 17)),
     oracle: { stance: s[0], line: s[1] },
@@ -117,13 +118,14 @@ export function settle(tile, ids = null) {
 export const households = (people) => { const by = new Map(); for (const p of people) { const k = p.home.x.toFixed(1) + ',' + p.home.z.toFixed(1); by.set(k, [...(by.get(k) || []), p.id]); } const of = new Map(); for (const ids of by.values()) for (const i of ids) of.set(i, ids); return of; };
 
 /** Where they are at an hour of the day: home (on the porch), out on their block, at work, or asleep. */
-export function whereNow(s, hour) {
-  const h = ((hour % 24) + 24) % 24, early = roll(s.id, 40) < 0.5, works = s.job !== 'retired', night = s.job.includes('night') || roll(s.id, 41) < 0.15;
-  if (h < 6 || h >= 23) return night && works ? 'at work' : 'asleep';
-  if (works && !night && h >= (early ? 7 : 9) && h < (early ? 15 : 17)) return 'at work';
-  return roll(s.id * 13 + Math.floor(h * 2), 42) < (s.temperament.warmth / 160 + 0.2) ? 'out on the block' : 'home';
+let attendanceSlot=-1,attendanceIds=new Set();
+export function whereNow(s,hour,day=1){
+ const h=((hour%24)+24)%24,minute=(day-1)*1440+h*60;
+ if(onDuty(s.id,minute))return 'at work';
+ if(churchEvent(minute)){const slot=Math.floor(minute/30);if(slot!==attendanceSlot){attendanceSlot=slot;attendanceIds=new Set(congregation(minute,id=>score(id,8)));}if(attendanceIds.has(s.id))return 'at church';}
+ if(h<6||h>=23)return 'asleep';
+ return roll(s.id*13+Math.floor(h*2),42)<(s.temperament.warmth/160+.2)?'out on the block':'home';
 }
-
 /** What they say when the live model isn't there: short, theirs, and marked as scripted by whoever shows it. */
 export function line(s, topic = '', asOracle = false, memories = []) {
   const q = String(topic).toLowerCase();
