@@ -125,9 +125,13 @@ function pollPad(){
  if(!pad.armed)return pad;
  if(!state||state.status==='complete'){if(pad.edges.length)menuPad(pad.edges);return pad}
  if(pad.edges.includes(9)){pause();return {...pad,x:0,y:0,power:0,edges:[]}}
- if(state.status==='paused'){if(pad.edges.includes(1))hangar();return pad}
+ if(state.status==='paused'&&pad.edges.includes(1)){hangar();return pad}
+ // Match the on-screen camera/light controls even while paused. Both use
+ // the same graphics guard and coalesced static redraw; no course actions
+ // or movement can pass through the paused branch.
  if(pad.edges.includes(3))camera();
- if(pad.edges.includes(2)){state.lights=!state.lights}
+ if(pad.edges.includes(2))lights();
+ if(state.status==='paused')return pad;
  if(pad.edges.includes(1)&&state.craft.kind==='sub')useAux(state,'rescue');
  else if(pad.edges.includes(0))useAux(state);
  return pad;

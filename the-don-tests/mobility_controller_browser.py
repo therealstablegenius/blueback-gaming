@@ -40,8 +40,18 @@ with sync_playwright() as p:
   tap(2);assert not snap()['lights']
   tap(1);assert snap()['auxMode']=='rescue' and snap()['auxUses']==1
   # Menu pause, disconnect, then reconnect while holding Menu must not auto-resume.
-  tap(9);assert snap()['status']=='paused';frozen=snap()['player']
-  page.wait_for_timeout(200);assert snap()['player']==frozen
+  tap(9);assert snap()['status']=='paused';frozen=snap()
+  page.wait_for_timeout(200);assert snap()==frozen
+  # Camera/light remain available to controller-only players while paused.
+  # Simultaneous steering and A/aux inputs must not affect the course.
+  page.evaluate("virtualPad.axes=[1,-1]")
+  buttons([0,2,3,5]);page.wait_for_function("v=>TheDonMobility.snapshot().view!==v.view && TheDonMobility.snapshot().lights!==v.lights",arg=frozen)
+  inspected=snap()
+  assert dict(inspected,view=frozen['view'],lights=frozen['lights'])==frozen
+  page.wait_for_timeout(350);assert snap()==inspected # no repeat while held
+  page.evaluate("virtualPad.axes=[0,0]");buttons([]);buttons([2,3]);buttons([])
+  page.wait_for_function("v=>TheDonMobility.snapshot().view===v.view && TheDonMobility.snapshot().lights===v.lights",arg=frozen)
+  assert snap()==frozen
   tap(9);assert snap()['status']=='playing'
   # Pointer/click resume must not inherit motion held through pause.
   page.evaluate("virtualPad.axes=[1,-1]");buttons([5])
@@ -61,6 +71,6 @@ with sync_playwright() as p:
   buttons([]);tap(9);assert snap()['status']=='playing'
   tap(9);tap(1);assert page.locator('#hangar').is_visible();assert page.locator('#scene canvas').count()==0
   assert not errors,errors
-  print(json.dumps({'viewport':label,'role_selected':role,'menu':True,'role':True,'episode':True,'quality':True,'motion_power':True,'view_latch':True,'lights':True,'rescue':True,'pause':True,'resume_neutral_gate':True,'disconnect_rearm':True,'hangar_disposal':True,'errors':errors}),flush=True)
+  print(json.dumps({'viewport':label,'role_selected':role,'menu':True,'role':True,'episode':True,'quality':True,'motion_power':True,'view_latch':True,'lights':True,'rescue':True,'pause':True,'paused_controller_inspection':True,'resume_neutral_gate':True,'disconnect_rearm':True,'hangar_disposal':True,'errors':errors}),flush=True)
   ctx.close()
  browser.close()

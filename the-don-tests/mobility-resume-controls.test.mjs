@@ -38,7 +38,7 @@ test('resume neutral gate preserves identity and discards held axes, shoulders a
  assert.equal(checked,core.FLEET.length*18);
 });
 
-function fixture(role){
+function fixture(role,chapter=9,craft="deepwatch"){
  const ids=new Map();
  const doc={hidden:false,activeElement:null,body:{dataset:{},classList:{toggle(){}}},addEventListener(){},querySelectorAll(){return []}};
  class Element {
@@ -62,21 +62,21 @@ function fixture(role){
  doc.getElementById=$;doc.createElement=tag=>new Element(tag);
  $('role').value='ally';$('quality').value='auto';$('fleet-order').value='catalog';
  const storage={getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(){}};win.parent=win;
- let now=0,callback,pads=virtualPad(),raf=fn=>{callback=fn;return 1};
- const renderer=class {canRender(){return true}setup(){}render(){}close(){}telemetry(){return {}}};
+ let now=0,callback,pads=virtualPad(),raf=fn=>{callback=fn;return 1},draws=0,graphicsReady=true;
+ const renderer=class {canRender(){return graphicsReady}setup(){}render(){draws++}close(){}telemetry(){return {}}};
  // This test-only wrapper binds the real imported logic and runs the exact
  // mobility.js top-level code with a fake DOM instead of a browser.
  const bindings={...core,MobilityInput,MobilityMotion,suspendMobilityForGraphics,createMobilityRecords,orderedFleet,fleetSelection,renderFleetList,
   MobilityRenderer:renderer,createAssetPreview:()=>({show(){},close(){}}),
-  document:doc,window:win,localStorage:storage,location:{search:'?vehicle=deepwatch&episode=9&role='+role},
+  document:doc,window:win,localStorage:storage,location:{search:'?vehicle='+craft+'&episode='+chapter+'&role='+role},
   navigator:{getGamepads:()=>pads},performance:{now:()=>now},requestAnimationFrame:raf,cancelAnimationFrame(){}};
  const source=readFileSync(new URL('../public/the-don/mobility.js',import.meta.url),'utf8').replace(/^import .*$/gm,'');
  Function(...Object.keys(bindings),source)(...Object.values(bindings));
  const tick=(n=1)=>{for(let i=0;i<n;i++){now+=16;callback(now)}};
  const set=(buttons=[],axes=[0,0])=>{pads=virtualPad(buttons,axes)};
  const snap=()=>win.TheDonMobility.snapshot();
- $('start').click();tick(2);assert.equal(snap().status,'playing');assert.equal(snap().role,role);assert.equal(snap().episode,9);assert.equal(snap().id,'deepwatch');
- return {$,tick,set,snap,disconnect:()=>{pads=[]}};
+ $('start').click();tick(2);assert.equal(snap().status,'playing');assert.equal(snap().role,role);assert.equal(snap().episode,chapter);assert.equal(snap().id,craft);
+ return {$,tick,set,snap,draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]}};
 }
 const controls=s=>[s.player.x,s.player.y,s.throttle,s.auxUses];
 test('real vehicle event loop requires neutral after pause-button and controller-menu resume, without blocking normal fresh controls',()=>{
@@ -98,4 +98,39 @@ test('real vehicle event loop requires neutral after pause-button and controller
   f.$('pause').click();f.$('pause').click();
   f.tick();f.disconnect();f.tick();assert.equal(f.snap().status,'paused');
  }
+});
+
+test('paused controller inspection redraws once per fresh edge without advancing course in every role/chapter/craft context',()=>{
+ let checked=0;
+ for(const craft of core.FLEET)for(const role of ['don','ally'])for(let chapter=1;chapter<=9;chapter++){
+  const f=fixture(role,chapter,craft.id);
+  f.set([9]);f.tick();f.set();f.tick();
+  const frozen=f.snap(),baseline=f.draws();assert.equal(frozen.status,'paused');
+  // A/auxiliary, axes and power must not leak into the paused inspection.
+  f.set([0,2,3,5],[1,-1]);f.tick();
+  const inspected=f.snap();
+  assert.notEqual(inspected.view,frozen.view);
+  assert.notEqual(inspected.lights,frozen.lights);
+  assert.deepEqual({...inspected,view:frozen.view,lights:frozen.lights},frozen);
+  assert.equal(f.draws(),baseline+1,'camera and light coalesce');
+  f.tick(5);assert.deepEqual(f.snap(),inspected);assert.equal(f.draws(),baseline+1,'held buttons must not toggle again');
+  f.set();f.tick();
+  // Unavailable graphics must not change presentation or queue a frame.
+  f.graphics(false);f.set([2,3]);f.tick();
+  assert.deepEqual(f.snap(),inspected);assert.equal(f.draws(),baseline+1);
+  f.set();f.tick();f.graphics(true);f.tick();
+  assert.deepEqual(f.snap(),inspected);assert.equal(f.draws(),baseline+1);
+  f.set([2,3]);f.tick();f.set();f.tick();
+  assert.deepEqual(f.snap(),frozen);assert.equal(f.draws(),baseline+2);
+  // Menu has precedence over simultaneously pressed inspection/action buttons.
+  f.set([0,2,3,9],[1,-1]);f.tick();
+  const resumed=f.snap();assert.equal(resumed.status,'playing');
+  assert.equal(resumed.view,frozen.view);assert.equal(resumed.lights,frozen.lights);
+  assert.deepEqual(controls(resumed),controls(frozen));
+  f.tick(3);assert.deepEqual(controls(f.snap()),controls(frozen));
+  f.set();f.tick();f.set([9]);f.tick();f.set();f.tick();
+  f.set([1,2,3]);f.tick();assert.equal(f.snap(),null,'B exits paused course without inspection or rescue');
+  checked++;
+ }
+ assert.equal(checked,core.FLEET.length*18);
 });
