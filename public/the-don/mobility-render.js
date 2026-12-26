@@ -331,21 +331,76 @@ export function aircraft(c,detail='standard'){
   if(detailed){for(const x of [-1.25,1.25]){box(g,light,x,.53,-.32,.10,.10,2.05);box(g,dark,x,.72,.83,.12,.44,1.2)}}
   break;
  case 'kart':
-  box(g,shell,0,.28,0,1.5,.42,2.6);box(g,dark,0,.65,.4,.8,.5,.8);
-  for(const x of [-.91,.91])for(const z of [-.88,.88]){
-   if(variant){
-    const wheel=new T.Group();wheel.position.set(x,.2,z);g.add(wheel);
-    cylinder(wheel,dark,0,0,0,.42,.42,.32,0,Math.PI/2);
-    if(detailed)cylinder(wheel,shell,Math.sign(x)*.18,0,0,.24,.24,.08,0,Math.PI/2);
-    // One contrasting radial inset makes rotation visible at reduced detail.
-    box(wheel,light,Math.sign(x)*(detailed?.23:.18),.21,0,.035,.28,.075);
-    g.userData.wheels.push(wheel);
-   }else cylinder(g,dark,x,.2,z,.42,.42,.32,0,Math.PI/2);
+  // Two original cave transport silhouettes share the arcade motion clock.
+  // All features are ornamental game art, not real mechanical designs.
+  // Garden keeps the original standard shape below.
+  if(variant){
+   const shield=c.id==='shieldkart',named=(suffix,node)=>{node.name=c.id+'-'+suffix;return node};
+   const accent=mat(shield?0x4c7982:0xc88747,.59,.25);
+   // Side profile extrusion in fictional scene units; keep the same broad
+   // footprint as the existing cave course collision-free player model.
+   const profile=(suffix,material,points,width)=>{
+    const shape=new T.Shape();
+    points.forEach(([z,y],i)=>i?shape.lineTo(z,y):shape.moveTo(z,y));shape.closePath();
+    const geo=new T.ExtrudeGeometry(shape,{depth:width,bevelEnabled:false,steps:1});
+    geo.rotateY(-Math.PI/2);geo.translate(width/2,0,0);
+    return named(suffix,part(g,geo,material));
+   };
+   const sides=[['left',-1],['right',1]];
+   if(shield){
+    profile('chassis',shell,[[-1.33,.29],[-1.10,.04],[1.15,.04],[1.33,.30],[1.12,.52],[-1.13,.52]],1.66);
+    profile('canopy',shell,[[-.86,.52],[-.51,1.23],[.65,1.39],[1.08,1.02],[1.05,.52]],1.36);
+    named('windshield',box(g,glass,0,.92,-.74,1.03,.54,.10,.46));
+    named('rear-relief-panel',box(g,dark,0,.74,1.08,1.03,.38,.09,-.12));
+    named('roof-lantern',box(g,light,0,1.35,.39,.46,.11,.18));
+    for(const [side,sign] of sides){
+     named(side+'-guard',box(g,accent,sign*.85,.62,.10,.13,.25,1.52));
+     if(detailed){
+      box(g,glass,sign*.69,1.03,.13,.08,.29,.69,-.04);
+      box(g,dark,sign*.88,.43,.03,.09,.12,.88);
+     }
+    }
+    if(detailed){
+     box(g,accent,0,.40,-1.31,.78,.17,.08);box(g,light,0,.51,1.30,.65,.08,.07);
+    }
+   }else{
+    profile('chassis',shell,[[-1.39,.26],[-1.06,.05],[1.10,.05],[1.31,.25],[1.05,.43],[-1.12,.47]],1.46);
+    profile('nose',accent,[[-1.25,.45],[-.95,.77],[-.42,.72],[-.32,.43]],1.15);
+    named('seat-base',box(g,dark,0,.55,.39,.65,.22,.66));
+    named('seat-back',box(g,dark,0,.85,.65,.66,.58,.17,-.15));
+    named('nose-lantern',box(g,light,0,.70,-1.02,.46,.10,.13));
+    for(const [side,sign] of sides){
+     named(side+'-rail',box(g,dark,sign*.64,.57,.31,.13,.32,1.34));
+     if(detailed){
+      box(g,shell,sign*.71,.58,-.04,.06,.24,.13,0,0,sign*.12);
+      box(g,light,sign*.64,.765,.78,.12,.07,.20);
+     }
+    }
+    if(detailed){
+     box(g,glass,0,.79,-.46,.62,.19,.11,.35);box(g,accent,0,.36,1.25,.77,.12,.10);
+    }
+   }
+   // An asymmetric painted hub insert is still legible at either tier and
+   // rotates with the same wheel pivot and distance-derived phase as before.
+   for(const [side,sign] of sides)for(const [end,z] of [['front',-.92],['rear',.91]]){
+    const radius=shield?.43:.39,x=sign*(shield?.99:.91);
+    const q=named(side+'-'+end+'-wheel',new T.Group());q.position.set(x,.19,z);g.add(q);
+    const tire=part(q,new T.CylinderGeometry(radius,radius,.32,detailed?16:6),dark,0,0,0,0,0,Math.PI/2);
+    named(side+'-'+end+'-tire',tire);
+    if(detailed){
+     const hub=part(q,new T.CylinderGeometry(radius*.59,radius*.59,.075,10),shell,sign*.18,0,0,0,0,Math.PI/2);
+     named(side+'-'+end+'-hub',hub);
+    }
+    named(side+'-'+end+'-inlay',box(q,light,sign*(detailed?.223:.175),radius*(detailed?.30:.46),0,.035,radius*(detailed?.43:.62),.09));
+    g.userData.wheels.push(q);
+   }
+   break;
   }
-  // Stylized, fictional pulse prop; no real weapon dimensions, mechanics or aiming instructions.
+  box(g,shell,0,.28,0,1.5,.42,2.6);box(g,dark,0,.65,.4,.8,.5,.8);
+  for(const x of [-.91,.91])for(const z of [-.88,.88])cylinder(g,dark,x,.2,z,.42,.42,.32,0,Math.PI/2);
+  // Legacy stylized pulse prop in the standard Garden display only.
   box(g,dark,0,1.01,-.2,.5,.28,.6);box(g,shell,0,1.04,-.75,.3,.22,.65);box(g,light,0,1.04,-1.08,.19,.13,.08);
   if(c.id==='shieldkart')box(g,shell,0,.8,-.7,1.35,.65,.13,0,0,0);
-  if(detailed){for(const x of [-.69,.69])box(g,light,x,.37,-1.24,.24,.14,.08);box(g,dark,0,.55,.97,.78,.08,.49)}
   break;
  case 'armored':case 'carrier':case 'clinic':case 'engineering':case 'crawler': {
   const crawler=c.style==='crawler',tracked=c.style==='carrier'||c.style==='engineering',clinic=c.style==='clinic';
