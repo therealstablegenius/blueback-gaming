@@ -16,8 +16,10 @@ import { classify, SYSTEMS } from './classify.mjs';
 
 const [src, out] = process.argv.slice(2);
 if (!src || !out) { console.error('usage: build.mjs <bp3d dir> <out dir>'); process.exit(2); }
-const RATIO = Number(process.env.ANATOMY_RATIO || 0.08);   // keep ~8% of triangles (the source is already reduced)
-const ERROR = Number(process.env.ANATOMY_ERROR || 0.02);   // max error, as a fraction of each structure's size
+const RATIO = Number(process.env.ANATOMY_RATIO || 0.2);    // keep ~20% of triangles (the source is already reduced)
+// Thin structures lose their shape fastest, so vessels and nerves keep more.
+const RATIO_BY_SYSTEM = { arteries: 0.35, veins: 0.35, nerves: 0.35, skin: 0.3 };
+const ERROR = Number(process.env.ANATOMY_ERROR || 0.008);  // max error, as a fraction of each structure's size
 
 const tsv = f => fs.readFileSync(path.join(src, f), 'utf8').replace(/^\uFEFF/, '').trim().split(/\r?\n/).slice(1).map(l => l.split('\t'));
 
@@ -109,7 +111,7 @@ for (const s of SYSTEMS) {
   await d.doc.transform(
     dedup(),
     weld(),                          // normals are computed in the browser, so vertices stay shared
-    simplify({ simplifier: MeshoptSimplifier, ratio: RATIO, error: ERROR, lockBorder: false }),
+    simplify({ simplifier: MeshoptSimplifier, ratio: RATIO_BY_SYSTEM[s.id] || RATIO, error: ERROR, lockBorder: false }),
     reorder({ encoder: MeshoptEncoder }),
     quantize(),
     prune(),

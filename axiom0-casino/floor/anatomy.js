@@ -97,7 +97,23 @@ function select(mesh) {
   }
 }
 
+function fadeOthers(keepSystem) {
+  for (const s of state.systems.values()) {
+    if (s.id === keepSystem) { setOpacity(s, s.opacity); continue; }
+    s.material.opacity = Math.min(s.opacity, 0.1);
+    s.material.depthWrite = false;
+  }
+  state.faded = keepSystem;
+}
+function unfade() {
+  if (!state.faded) return;
+  state.faded = null;
+  for (const s of state.systems.values()) setOpacity(s, s.opacity);
+}
+
 function focusOn(mesh) {
+  const part = state.parts.get(mesh.name);
+  if (part) fadeOthers(part.system);
   const box = new THREE.Box3();
   for (const m of state.group && state.group.includes(mesh) ? state.group : [mesh]) box.expandByObject(m);
   const size = box.getSize(new THREE.Vector3()).length();
@@ -134,6 +150,7 @@ canvas.addEventListener('pointerup', e => {
   const meshes = [...state.systems.values()].filter(s => s.group.visible && s.opacity > 0.3).map(s => s.group);
   const hit = ray.intersectObjects(meshes, true)[0];
   select(hit ? hit.object : null);
+  if (!hit) unfade();
 });
 
 function flight() {
@@ -145,17 +162,19 @@ function flight() {
   }
   if (points.length < 2) { $('#info').textContent = 'The arteries needed for the flight are not in this model set.'; return; }
   const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal');
-  for (const s of state.systems.values()) if (s.id !== 'arteries') s.material.opacity = Math.min(s.opacity, 0.12);
-  state.flying = { curve, t: 0, speed: 0.035 };
+  fadeOthers('arteries');
+  state.flying = { curve, t: 0, speed: 0.06 };
   controls.enabled = false;
   $('#fly').classList.add('on');
   $('#info').innerHTML = '<strong>Riding the bloodstream</strong><small>From the heart down the aorta to the leg. Tap the button again to stop.</small>';
 }
 function land() {
+  const wasFlying = !!state.flying;
   state.flying = null;
   controls.enabled = true;
   $('#fly').classList.remove('on');
-  for (const s of state.systems.values()) setOpacity(s, s.opacity);
+  unfade();
+  if (wasFlying && state.home) look(state.home.center, state.home.dist);
 }
 
 function resize() {
@@ -174,8 +193,9 @@ function frame() {
     f.t += f.speed * dt;
     if (f.t >= 1) land();
     else {
-      const p = f.curve.getPointAt(f.t), ahead = f.curve.getPointAt(Math.min(1, f.t + 0.02));
-      camera.position.copy(p).add(new THREE.Vector3(0.02, 0.01, 0.06));
+      const p = f.curve.getPointAt(f.t), ahead = f.curve.getPointAt(Math.min(1, f.t + 0.06));
+      // Ride just in front of and above the artery, looking down its path.
+      camera.position.copy(p).add(new THREE.Vector3(0.05, 0.07, 0.16));
       camera.lookAt(ahead);
     }
   } else controls.update();
@@ -232,7 +252,7 @@ $('#xray').addEventListener('click', e => {
   }
 });
 $('#fly').addEventListener('click', () => (state.flying ? land() : flight()));
-$('#reset').addEventListener('click', () => { land(); select(null); if (state.home) look(state.home.center, state.home.dist); });
+$('#reset').addEventListener('click', () => { land(); unfade(); select(null); if (state.home) look(state.home.center, state.home.dist); });
 $('#toggle').addEventListener('click', e => { const p = $('#panel'); p.classList.toggle('closed'); e.currentTarget.setAttribute('aria-expanded', String(!p.classList.contains('closed'))); });
 
 globalThis.anatomy = { state, scene, camera, find, select, focusOn, flight, land };
