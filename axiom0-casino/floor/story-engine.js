@@ -66,13 +66,75 @@ const SETS = [ // keyword in the heading → the set it builds: size, wall, floo
   [/CHURCH|SANCTUARY|FUNERAL HOME/, { w: 16, d: 20, wall: 0xd8ccb8, floor: 0x6a4a32, light: 0xfff0d8, props: 'church' }], [/BAR|CLUB|LOUNGE/, { w: 14, d: 11, wall: 0x3a1a14, floor: 0x2a1810, light: 0xffa860, props: 'club' }],
 ];
 function setFor(heading) { for (const [re, s] of SETS) if (re.test(heading)) return s; return { w: 14, d: 11, wall: 0x6a5e52, floor: 0x4a4038, light: 0xfff0d8, props: 'room' }; }
+// Original classroom furniture, metres. Scoped to DooBeFlunkin: other story sets are unchanged.
+ // All desk parts remain inside the existing 0.9 x 0.6 m footprint; gameplay and walkable bounds stay untouched.
+let classroomMaterials;
+function classroomDetails(to, back) {
+  if (!classroomMaterials) {
+    // Deterministic, locally authored laminate grain; one reused mipmapped texture (no remote assets).
+    const c = document.createElement('canvas'); c.width = 256; c.height = 128;
+    const ctx = c.getContext('2d'); ctx.fillStyle = '#c5a473'; ctx.fillRect(0, 0, 256, 128);
+    for (let y=0; y<128; y++) {
+      const wave = Math.sin(y*0.39 + Math.sin(y*0.09)*2);
+      ctx.fillStyle = wave > 0 ? 'rgba(84,53,24,0.10)' : 'rgba(255,245,204,0.14)';
+      ctx.fillRect(0,y,256,1);
+      for (let j=0;j<3;j++) {
+        const x=(y*73+j*97)%256; ctx.fillStyle='rgba(95,61,32,0.075)'; ctx.fillRect(x,y,3+(y+j)%19,1);
+      }
+    }
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    classroomMaterials = {
+      top: std(0xffffff,0.52,0,{map:tex}), rubber: std(0x342f2b,0.83,0),
+      frame: std(0x737f83,0.45,0.12), seat: std(0x435e61,0.76,0),
+      board: std(0x23463a,0.9,0), chalk: std(0xeee9d8,0.95,0),
+    };
+  }
+  const parts = Object.fromEntries(Object.keys(classroomMaterials).map(k=>[k,[]]));
+  const add = (mat,x,y,z,w,h,d)=>parts[mat].push([x,y,z,w,h,d]);
+  for(let r=0;r<3;r++) for(let j=0;j<4;j++){
+    const x=-3+j*2,z=-1+r*1.8;
+    // Rounded-edge appearance from inset laminate and protective ABS edging. The open
+    // steel underframe and tucked seat visibly replace the solid placeholder block.
+    add('rubber',x,0.68,z,0.90,0.04,0.60);
+    add('top',x,0.704,z,0.88,0.012,0.58);
+    for(const dx of [-0.40,0.40]) for(const dz of [-0.245,0.245]){
+      add('frame',x+dx,0.335,z+dz,0.038,0.63,0.038);
+      add('rubber',x+dx,0.02,z+dz,0.058,0.04,0.058);
+    }
+    for(const dx of [-0.40,0.40]) add('frame',x+dx,0.59,z,0.038,0.038,0.49);
+    add('frame',x,0.59,z-0.245,0.8,0.038,0.038);
+    add('frame',x,0.49,z-0.11,0.62,0.022,0.21);
+    // Seat tucked under the desktop, no new obstruction or interaction.
+    add('seat',x,0.41,z+0.10,0.34,0.035,0.32);
+    for(const dx of [-0.14,0.14]) for(const dz of [-0.025,0.225]) add('frame',x+dx,0.20,z+dz,0.030,0.4,0.030);
+    add('seat',x,0.66,z+0.28,0.34,0.17,0.035);
+    for(const dx of [-0.135,0.135]) add('frame',x+dx,0.50,z+0.28,0.025,0.18,0.025);
+  }
+  const z=back-0.45;
+  add('board',0,1.7,z,5,1.6,0.05);
+  for(const x of [-2.52,2.52]) add('frame',x,1.7,z+0.02,0.04,1.66,0.065);
+  for(const y of [0.88,2.52]) add('frame',0,y,z+0.02,5.08,0.04,0.065);
+  add('frame',0,0.86,z+0.10,5.08,0.025,0.20);
+  add('rubber',1.65,0.91,z+0.12,0.12,0.06,0.06);
+  add('chalk',1.43,0.89,z+0.12,0.095,0.018,0.018);
+  // Six material batches, with geometries owned by each set (story-kit.stage disposes them).
+  const dummy = new THREE.Object3D();
+  for(const [key,items] of Object.entries(parts)){
+    const batch=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),classroomMaterials[key],items.length);
+    batch.name='doobe-classroom-'+key;
+    items.forEach(([x,y,z,w,h,d],i)=>{dummy.position.set(x,y,z);dummy.scale.set(w,h,d);dummy.updateMatrix();batch.setMatrixAt(i,dummy.matrix);});
+    batch.instanceMatrix.needsUpdate=true; batch.computeBoundingSphere();to.add(batch);
+  }
+}
+
 function buildSet(s) {
   const h = s.h || 3.4, g0 = new THREE.Group(); box(s.w, 0.1, s.d, std(s.floor, 0.7), 0, -0.05, 0, g0); box(s.w, 0.1, s.d, std(0x18161a, 0.9), 0, h, 0, g0);
   for (const [x, z, sw, sd] of [[0, -s.d / 2, s.w, 0.2], [0, s.d / 2, s.w, 0.2], [-s.w / 2, 0, 0.2, s.d], [s.w / 2, 0, 0.2, s.d]]) box(sw, h, sd, std(s.wall, 0.9), x, h / 2, z, g0);
   const L = new THREE.PointLight(s.light, 14, Math.max(s.w, s.d) * 1.4, 1.2); L.position.set(0, h - 0.3, 0); g0.add(L, new THREE.AmbientLight(s.light, 0.35));
   const wood = std(0x4a3020, 0.7), dark = std(0x1c1a1e, 0.5), P = s.props, back = -s.d / 2 + 0.6;
   if (P === 'studio') { box(3.2, 0.9, 1.1, wood, 0, 0.45, -1.2, g0); box(2.2, 0.12, 0.7, dark, 0, 0.96, -1.2, g0); const on = label('ON AIR', 0.4, '#6a0a0a', '#ffdada'); on.position.set(0, 2.6, -s.d / 2 + 0.12); g0.add(on); }
-  if (P === 'class') { for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { box(0.9, 0.7, 0.6, std(0xc8a050), -3 + c * 2, 0.35, -1 + r * 1.8, g0); } box(5, 1.6, 0.05, std(0x1e3a2a, 0.9), 0, 1.7, back - 0.45, g0); }
+  if (P === 'class' && config.id === 'doobeflunkin') classroomDetails(g0, back);
+  else if (P === 'class') { for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { box(0.9, 0.7, 0.6, std(0xc8a050), -3 + c * 2, 0.35, -1 + r * 1.8, g0); } box(5, 1.6, 0.05, std(0x1e3a2a, 0.9), 0, 1.7, back - 0.45, g0); }
   if (P === 'library') for (let i = 0; i < 6; i++) { box(2.2, 2.4, 0.5, wood, -6 + i * 2.4, 1.2, back - 0.2, g0); for (let k = 0; k < 4; k++) box(2, 0.3, 0.3, std([0x8a2a2a, 0x2a4a8a, 0x2a6a3a, 0x8a6a2a][(i + k) % 4]), -6 + i * 2.4, 0.4 + k * 0.55, back, g0); }
   if (P === 'cafeteria') for (let i = 0; i < 4; i++) { box(5, 0.08, 1.2, std(0xd0c8b8), -5 + (i % 2) * 10, 0.76, -3 + Math.floor(i / 2) * 5, g0); }
   if (P === 'garage') { box(4, 1.4, 2, std(0x2a3a5a, 0.4, 0.5), 0, 0.7, 0, g0); box(3, 1, 0.6, std(0xb83a2a), -4, 0.5, back, g0); }

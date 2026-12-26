@@ -34,3 +34,6 @@ body.y1956 #view { filter: sepia(.85) contrast(1.05) brightness(1.05); } body.ot
 #camnote.on { animation: slug 3.4s ease forwards; }
 #shelf { margin: 10px 0; } #shelf a { font-size: 13px; }
 @media (pointer: coarse) and (max-height: 500px) { #camnote { display: none; } }
+
+/* Explicitly opted-in story dialogue takes visual priority; audio state remains untouched. */
+body:has(#talk[data-radio-priority]:not(.hidden):not([hidden])) .sx8 { visibility: hidden; pointer-events: none; }
