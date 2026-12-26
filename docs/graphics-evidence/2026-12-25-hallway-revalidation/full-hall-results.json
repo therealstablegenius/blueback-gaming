@@ -1,0 +1,1085 @@
+[
+  {
+    "profile": "desktop",
+    "w": 1280,
+    "h": 800,
+    "touch": false,
+    "motion": "no-preference",
+    "variant": "before",
+    "errors": [],
+    "blocked": [
+      "/media/blueback-opening.mp4",
+      "/casino/open",
+      "/embed/live_stream",
+      "/casino/me",
+      "/api/kc-today",
+      "/casino-floor/sexchun8-voice/night-0.mp3",
+      "/casino-floor/sexchun8-voice/next-ugk.mp3",
+      "/casino/open",
+      "/embed/WG3qnNkmqvU"
+    ],
+    "races": [],
+    "requests": [
+      "scenes.json",
+      "flagship.webp",
+      "BBH-001.webp",
+      "BBH-002.webp",
+      "BBH-001.webp",
+      "BBH-001.webp",
+      "BBH-003.webp",
+      "BBH-004.webp",
+      "BBH-004.webp"
+    ],
+    "readyMs": 9709,
+    "initial": {
+      "view": "hallway",
+      "scene": "flagship",
+      "name": "Blueback Flagship — Grand Art Deco Hallway",
+      "saved": "flagship",
+      "progress": "0",
+      "look": "0",
+      "glints": 18,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "1.1s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "1.1s",
+          "bg": "url(\"hall/flagship.webp\")"
+        }
+      ]
+    },
+    "screenshotError": "TimeoutError: page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts l",
+    "race": {
+      "view": "hallway",
+      "scene": "BBH-002",
+      "name": "Midnight Royale — Sunburst Arcade",
+      "saved": "BBH-003",
+      "progress": "0",
+      "look": "0",
+      "glints": 18,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "1.1s",
+          "bg": "url(\"hall/BBH-002.webp\")"
+        },
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "1.1s",
+          "bg": "url(\"hall/BBH-003.webp\")"
+        }
+      ]
+    },
+    "failed": {
+      "view": "hallway",
+      "scene": "BBH-002",
+      "name": "Midnight Royale — Velvet Salon",
+      "saved": "BBH-004",
+      "progress": "0",
+      "look": "0",
+      "glints": 18,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "1.1s",
+          "bg": "url(\"hall/BBH-002.webp\")"
+        },
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "1.1s",
+          "bg": "url(\"hall/BBH-003.webp\")"
+        }
+      ]
+    },
+    "doors": [
+      {
+        "href": "#/tv",
+        "w": 149.57913208007812,
+        "h": 346.092529296875,
+        "hit": true
+      },
+      {
+        "href": "#/floor",
+        "w": 100.27767944335938,
+        "h": 235.96560668945312,
+        "hit": true
+      },
+      {
+        "href": "#/chess",
+        "w": 67.8494873046875,
+        "h": 173.0462646484375,
+        "hit": true
+      },
+      {
+        "href": "/casino-floor/truthave.html",
+        "w": 139.82568359375,
+        "h": 209.74560546875,
+        "hit": true
+      },
+      {
+        "href": "/st-louis",
+        "w": 93.21875,
+        "h": 54.140625,
+        "hit": true
+      },
+      {
+        "href": "/columbia",
+        "w": 93.21875,
+        "h": 54.140625,
+        "hit": true
+      },
+      {
+        "href": "/jefferson-city",
+        "w": 93.21875,
+        "h": 54.140625,
+        "hit": true
+      },
+      {
+        "href": "/i70",
+        "w": 67.8494873046875,
+        "h": 173.0462646484375,
+        "hit": true
+      },
+      {
+        "href": "#/studio",
+        "w": 100.27764892578125,
+        "h": 235.96560668945312,
+        "hit": true
+      },
+      {
+        "href": "/cabinet?mode=royale",
+        "w": 149.57916259765625,
+        "h": 346.092529296875,
+        "hit": true
+      }
+    ],
+    "picker": [
+      {
+        "id": "hallPrev",
+        "w": 28,
+        "h": 48,
+        "hit": true
+      },
+      {
+        "id": "hallCollection",
+        "w": 155,
+        "h": 48,
+        "hit": true
+      },
+      {
+        "id": "hallNext",
+        "w": 28,
+        "h": 48,
+        "hit": true
+      },
+      {
+        "id": "hallEz",
+        "w": 77.140625,
+        "h": 48,
+        "hit": true
+      }
+    ],
+    "move": {
+      "view": "hallway",
+      "scene": "BBH-002",
+      "name": "Midnight Royale — Velvet Salon",
+      "saved": "BBH-004",
+      "progress": "0.09599999999999999",
+      "look": "0.15",
+      "glints": 18,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "1.1s",
+          "bg": "url(\"hall/BBH-002.webp\")"
+        },
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "1.1s",
+          "bg": "url(\"hall/BBH-003.webp\")"
+        }
+      ]
+    },
+    "floorRoute": true
+  },
+  {
+    "profile": "desktop",
+    "w": 1280,
+    "h": 800,
+    "touch": false,
+    "motion": "no-preference",
+    "variant": "candidate",
+    "errors": [],
+    "blocked": [
+      "/media/blueback-opening.mp4",
+      "/casino/open",
+      "/embed/live_stream",
+      "/casino/me",
+      "/embed/WG3qnNkmqvU",
+      "/api/kc-today",
+      "/casino/open"
+    ],
+    "races": [],
+    "requests": [
+      "scenes.json",
+      "flagship.webp",
+      "BBH-001.webp",
+      "BBH-002.webp",
+      "BBH-003.webp",
+      "BBH-004.webp",
+      "BBH-004.webp"
+    ],
+    "readyMs": 7798,
+    "initial": {
+      "view": "hallway",
+      "scene": "flagship",
+      "name": "Blueback Flagship — Grand Art Deco Hallway",
+      "status": "",
+      "saved": "flagship",
+      "progress": "0",
+      "look": "0",
+      "glints": 18,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "1.1s",
+          "img": "hall/flagship.webp",
+          "bg": ""
+        }
+      ]
+    },
+    "screenshotError": "TimeoutError: page.screenshot: Timeout 10000ms exceeded.\nCall log:\n\u001b[2m  - taking page screenshot\u001b[22m\n\u001b[2m  - waiting for fonts to load...\u001b[22m\n\u001b[2m  - fonts l",
+    "race": {
+      "view": "hallway",
+      "scene": "BBH-003",
+      "name": "Midnight Royale — Sunburst Arcade",
+      "status": "",
+      "saved": "BBH-003",
+      "progress": "0",
+      "look": "0",
+      "glints": 18,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "1.1s",
+          "img": "hall/BBH-003.webp",
+          "bg": ""
+        },
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        }
+      ]
+    },
+    "failed": {
+      "view": "hallway",
+      "scene": "BBH-003",
+      "name": "Midnight Royale — Sunburst Arcade",
+      "status": "Scene unavailable. Previous scene retained.",
+      "saved": "BBH-003",
+      "progress": "0",
+      "look": "0",
+      "glints": 18,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "1.1s",
+          "img": "hall/BBH-003.webp",
+          "bg": ""
+        },
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        }
+      ]
+    },
+    "retry": {
+      "view": "hallway",
+      "scene": "BBH-004",
+      "name": "Midnight Royale — Velvet Salon",
+      "status": "",
+      "saved": "BBH-004",
+      "progress": "0",
+      "look": "0",
+      "glints": 18,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "1.1s",
+          "img": "hall/BBH-004.webp",
+          "bg": ""
+        }
+      ]
+    },
+    "doors": [
+      {
+        "href": "#/tv",
+        "w": 149.57913208007812,
+        "h": 346.092529296875,
+        "hit": true
+      },
+      {
+        "href": "#/floor",
+        "w": 100.27767944335938,
+        "h": 235.96560668945312,
+        "hit": true
+      },
+      {
+        "href": "#/chess",
+        "w": 67.8494873046875,
+        "h": 173.0462646484375,
+        "hit": true
+      },
+      {
+        "href": "/casino-floor/truthave.html",
+        "w": 139.82568359375,
+        "h": 209.74560546875,
+        "hit": true
+      },
+      {
+        "href": "/st-louis",
+        "w": 93.21875,
+        "h": 54.140625,
+        "hit": true
+      },
+      {
+        "href": "/columbia",
+        "w": 93.21875,
+        "h": 54.140625,
+        "hit": true
+      },
+      {
+        "href": "/jefferson-city",
+        "w": 93.21875,
+        "h": 54.140625,
+        "hit": true
+      },
+      {
+        "href": "/i70",
+        "w": 67.8494873046875,
+        "h": 173.0462646484375,
+        "hit": true
+      },
+      {
+        "href": "#/studio",
+        "w": 100.27764892578125,
+        "h": 235.96560668945312,
+        "hit": true
+      },
+      {
+        "href": "/cabinet?mode=royale",
+        "w": 149.57916259765625,
+        "h": 346.092529296875,
+        "hit": true
+      }
+    ],
+    "picker": [
+      {
+        "id": "hallPrev",
+        "w": 44,
+        "h": 44,
+        "hit": true
+      },
+      {
+        "id": "hallCollection",
+        "w": 210,
+        "h": 44,
+        "hit": true
+      },
+      {
+        "id": "hallNext",
+        "w": 44,
+        "h": 44,
+        "hit": true
+      },
+      {
+        "id": "hallEz",
+        "w": 77.140625,
+        "h": 44,
+        "hit": true
+      }
+    ],
+    "move": {
+      "view": "hallway",
+      "scene": "BBH-004",
+      "name": "Midnight Royale — Velvet Salon",
+      "status": "",
+      "saved": "BBH-004",
+      "progress": "0.08399999999999999",
+      "look": "0.15",
+      "glints": 18,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "1.1s",
+          "img": "hall/BBH-004.webp",
+          "bg": ""
+        }
+      ]
+    },
+    "floorRoute": true
+  },
+  {
+    "profile": "mobile",
+    "w": 390,
+    "h": 844,
+    "touch": true,
+    "motion": "reduce",
+    "variant": "before",
+    "errors": [],
+    "blocked": [
+      "/media/blueback-opening.mp4",
+      "/casino/open",
+      "/embed/live_stream",
+      "/casino/me",
+      "/embed/WG3qnNkmqvU",
+      "/api/kc-today"
+    ],
+    "races": [],
+    "requests": [
+      "scenes.json",
+      "flagship.webp",
+      "BBH-001.webp",
+      "BBH-002.webp"
+    ],
+    "readyMs": 8988,
+    "initial": {
+      "view": "hallway",
+      "scene": "flagship",
+      "name": "Blueback Flagship — Grand Art Deco Hallway",
+      "saved": "flagship",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": false,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "bg": "url(\"hall/flagship.webp\")"
+        }
+      ]
+    },
+    "error": "Error: Control blocked #hallNext"
+  },
+  {
+    "profile": "mobile",
+    "w": 390,
+    "h": 844,
+    "touch": true,
+    "motion": "reduce",
+    "variant": "candidate",
+    "errors": [],
+    "blocked": [
+      "/media/blueback-opening.mp4",
+      "/casino/open",
+      "/embed/live_stream",
+      "/casino/me",
+      "/embed/WG3qnNkmqvU",
+      "/api/kc-today"
+    ],
+    "races": [],
+    "requests": [
+      "scenes.json",
+      "flagship.webp",
+      "BBH-001.webp",
+      "BBH-002.webp",
+      "BBH-003.webp",
+      "BBH-004.webp",
+      "BBH-004.webp"
+    ],
+    "readyMs": 10766,
+    "initial": {
+      "view": "hallway",
+      "scene": "flagship",
+      "name": "Blueback Flagship — Grand Art Deco Hallway",
+      "status": "",
+      "saved": "flagship",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/flagship.webp",
+          "bg": ""
+        }
+      ]
+    },
+    "race": {
+      "view": "hallway",
+      "scene": "BBH-003",
+      "name": "Midnight Royale — Sunburst Arcade",
+      "status": "",
+      "saved": "BBH-003",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/BBH-003.webp",
+          "bg": ""
+        },
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        }
+      ]
+    },
+    "failed": {
+      "view": "hallway",
+      "scene": "BBH-003",
+      "name": "Midnight Royale — Sunburst Arcade",
+      "status": "Scene unavailable. Previous scene retained.",
+      "saved": "BBH-003",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/BBH-003.webp",
+          "bg": ""
+        },
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        }
+      ]
+    },
+    "retry": {
+      "view": "hallway",
+      "scene": "BBH-004",
+      "name": "Midnight Royale — Velvet Salon",
+      "status": "",
+      "saved": "BBH-004",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/BBH-004.webp",
+          "bg": ""
+        }
+      ]
+    },
+    "doors": [
+      {
+        "href": "#/tv",
+        "w": 67.76429748535156,
+        "h": 199.8125,
+        "hit": true
+      },
+      {
+        "href": "#/floor",
+        "w": 51.83367919921875,
+        "h": 129.04437255859375,
+        "hit": true
+      },
+      {
+        "href": "#/chess",
+        "w": 67.8623275756836,
+        "h": 64.04336547851562,
+        "hit": true
+      },
+      {
+        "href": "/casino-floor/truthave.html",
+        "w": 59.943756103515625,
+        "h": 116.552490234375,
+        "hit": true
+      },
+      {
+        "href": "/st-louis",
+        "w": 65.15625,
+        "h": 49.765625,
+        "hit": true
+      },
+      {
+        "href": "/columbia",
+        "w": 79.625,
+        "h": 49.765625,
+        "hit": true
+      },
+      {
+        "href": "/jefferson-city",
+        "w": 79.625,
+        "h": 49.765625,
+        "hit": true
+      },
+      {
+        "href": "/i70",
+        "w": 67.86233520507812,
+        "h": 64.04336547851562,
+        "hit": true
+      },
+      {
+        "href": "#/studio",
+        "w": 51.83367919921875,
+        "h": 129.04437255859375,
+        "hit": true
+      },
+      {
+        "href": "/cabinet?mode=royale",
+        "w": 67.76431274414062,
+        "h": 199.8125,
+        "hit": true
+      }
+    ],
+    "picker": [
+      {
+        "id": "hallPrev",
+        "w": 44,
+        "h": 44,
+        "hit": false
+      },
+      {
+        "id": "hallCollection",
+        "w": 210,
+        "h": 44,
+        "hit": false
+      },
+      {
+        "id": "hallNext",
+        "w": 44,
+        "h": 44,
+        "hit": true
+      },
+      {
+        "id": "hallEz",
+        "w": 77.140625,
+        "h": 44,
+        "hit": false
+      }
+    ],
+    "move": {
+      "view": "hallway",
+      "scene": "BBH-004",
+      "name": "Midnight Royale — Velvet Salon",
+      "status": "",
+      "saved": "BBH-004",
+      "progress": "0.08399999999999999",
+      "look": "0.15",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/BBH-004.webp",
+          "bg": ""
+        }
+      ]
+    },
+    "floorRoute": true
+  },
+  {
+    "profile": "compact",
+    "w": 320,
+    "h": 568,
+    "touch": true,
+    "motion": "reduce",
+    "variant": "before",
+    "errors": [],
+    "blocked": [
+      "/media/blueback-opening.mp4",
+      "/casino/open",
+      "/embed/live_stream",
+      "/casino/me",
+      "/embed/WG3qnNkmqvU",
+      "/api/kc-today"
+    ],
+    "races": [],
+    "requests": [
+      "scenes.json",
+      "flagship.webp",
+      "BBH-001.webp",
+      "BBH-002.webp"
+    ],
+    "readyMs": 9362,
+    "initial": {
+      "view": "hallway",
+      "scene": "flagship",
+      "name": "Blueback Flagship — Grand Art Deco Hallway",
+      "saved": "flagship",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": false,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "bg": "url(\"hall/flagship.webp\")"
+        }
+      ]
+    },
+    "error": "Error: Control blocked #hallNext"
+  },
+  {
+    "profile": "compact",
+    "w": 320,
+    "h": 568,
+    "touch": true,
+    "motion": "reduce",
+    "variant": "candidate",
+    "errors": [],
+    "blocked": [
+      "/media/blueback-opening.mp4",
+      "/casino/open",
+      "/embed/live_stream",
+      "/casino/me",
+      "/embed/WG3qnNkmqvU",
+      "/api/kc-today"
+    ],
+    "races": [],
+    "requests": [
+      "scenes.json",
+      "flagship.webp",
+      "BBH-001.webp",
+      "BBH-002.webp",
+      "BBH-003.webp",
+      "BBH-004.webp",
+      "BBH-004.webp"
+    ],
+    "readyMs": 9146,
+    "initial": {
+      "view": "hallway",
+      "scene": "flagship",
+      "name": "Blueback Flagship — Grand Art Deco Hallway",
+      "status": "",
+      "saved": "flagship",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/flagship.webp",
+          "bg": ""
+        }
+      ]
+    },
+    "race": {
+      "view": "hallway",
+      "scene": "BBH-003",
+      "name": "Midnight Royale — Sunburst Arcade",
+      "status": "",
+      "saved": "BBH-003",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/BBH-003.webp",
+          "bg": ""
+        },
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        }
+      ]
+    },
+    "failed": {
+      "view": "hallway",
+      "scene": "BBH-003",
+      "name": "Midnight Royale — Sunburst Arcade",
+      "status": "Scene unavailable. Previous scene retained.",
+      "saved": "BBH-003",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/BBH-003.webp",
+          "bg": ""
+        },
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        }
+      ]
+    },
+    "retry": {
+      "view": "hallway",
+      "scene": "BBH-004",
+      "name": "Midnight Royale — Velvet Salon",
+      "status": "",
+      "saved": "BBH-004",
+      "progress": "0",
+      "look": "0",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/BBH-004.webp",
+          "bg": ""
+        }
+      ]
+    },
+    "doors": [
+      {
+        "href": "#/tv",
+        "w": 54.01873779296875,
+        "h": 161.1724853515625,
+        "hit": true
+      },
+      {
+        "href": "#/floor",
+        "w": 41.657859802246094,
+        "h": 104.08937072753906,
+        "hit": false
+      },
+      {
+        "href": "#/chess",
+        "w": 54.40740966796875,
+        "h": 51.4141845703125,
+        "hit": true
+      },
+      {
+        "href": "/casino-floor/truthave.html",
+        "w": 48.3431396484375,
+        "h": 94.01248168945312,
+        "hit": false
+      },
+      {
+        "href": "/st-louis",
+        "w": 52.546875,
+        "h": 40.140625,
+        "hit": true
+      },
+      {
+        "href": "/columbia",
+        "w": 64.234375,
+        "h": 40.140625,
+        "hit": true
+      },
+      {
+        "href": "/jefferson-city",
+        "w": 64.234375,
+        "h": 40.140625,
+        "hit": true
+      },
+      {
+        "href": "/i70",
+        "w": 54.40740966796875,
+        "h": 51.4141845703125,
+        "hit": false
+      },
+      {
+        "href": "#/studio",
+        "w": 41.65785217285156,
+        "h": 104.08937072753906,
+        "hit": false
+      },
+      {
+        "href": "/cabinet?mode=royale",
+        "w": 54.01873779296875,
+        "h": 161.1724853515625,
+        "hit": true
+      }
+    ],
+    "picker": [
+      {
+        "id": "hallPrev",
+        "w": 44,
+        "h": 44,
+        "hit": true
+      },
+      {
+        "id": "hallCollection",
+        "w": 192,
+        "h": 44,
+        "hit": true
+      },
+      {
+        "id": "hallNext",
+        "w": 44,
+        "h": 44,
+        "hit": true
+      },
+      {
+        "id": "hallEz",
+        "w": 77.140625,
+        "h": 44,
+        "hit": false
+      }
+    ],
+    "move": {
+      "view": "hallway",
+      "scene": "BBH-004",
+      "name": "Midnight Royale — Velvet Salon",
+      "status": "",
+      "saved": "BBH-004",
+      "progress": "0.08399999999999999",
+      "look": "0.15",
+      "glints": 0,
+      "overflow": false,
+      "sceneNameVisible": true,
+      "layer": [
+        {
+          "on": false,
+          "opacity": "0",
+          "transition": "0s",
+          "bg": ""
+        },
+        {
+          "on": true,
+          "opacity": "1",
+          "transition": "0s",
+          "img": "hall/BBH-004.webp",
+          "bg": ""
+        }
+      ]
+    },
+    "floorRoute": true
+  }
+]

@@ -1,0 +1,16 @@
+desktop before ready 9709
+desktop before race BBH-002 BBH-003
+desktop before {"race":"BBH-002","saved":"BBH-003","failed":"BBH-002","doors":10,"picker":[{"id":"hallPrev","w":28,"h":48,"hit":true},{"id":"hallCollection","w":155,"h":48,"hit":true},{"id":"hallNext","w":28,"h":48,"hit":true},{"id":"hallEz","w":77.140625,"h":48,"hit":true}],"move":"0.09599999999999999","floorRoute":true,"errors":[]}
+desktop candidate ready 7798
+desktop candidate race BBH-003 BBH-003
+desktop candidate {"race":"BBH-003","saved":"BBH-003","failed":"BBH-003","retry":"BBH-004","doors":10,"picker":[{"id":"hallPrev","w":44,"h":44,"hit":true},{"id":"hallCollection","w":210,"h":44,"hit":true},{"id":"hallNext","w":44,"h":44,"hit":true},{"id":"hallEz","w":77.140625,"h":44,"hit":true}],"move":"0.08399999999999999","floorRoute":true,"errors":[]}
+mobile before ready 8988
+mobile before {"error":"Error: Control blocked #hallNext","errors":[]}
+mobile candidate ready 10766
+mobile candidate race BBH-003 BBH-003
+mobile candidate {"race":"BBH-003","saved":"BBH-003","failed":"BBH-003","retry":"BBH-004","doors":10,"picker":[{"id":"hallPrev","w":44,"h":44,"hit":false},{"id":"hallCollection","w":210,"h":44,"hit":false},{"id":"hallNext","w":44,"h":44,"hit":true},{"id":"hallEz","w":77.140625,"h":44,"hit":false}],"move":"0.08399999999999999","floorRoute":true,"errors":[]}
+compact before ready 9362
+compact before {"error":"Error: Control blocked #hallNext","errors":[]}
+compact candidate ready 9146
+compact candidate race BBH-003 BBH-003
+compact candidate {"race":"BBH-003","saved":"BBH-003","failed":"BBH-003","retry":"BBH-004","doors":6,"picker":[{"id":"hallPrev","w":44,"h":44,"hit":true},{"id":"hallCollection","w":192,"h":44,"hit":true},{"id":"hallNext","w":44,"h":44,"hit":true},{"id":"hallEz","w":77.140625,"h":44,"hit":false}],"move":"0.08399999999999999","floorRoute":true,"errors":[]}
