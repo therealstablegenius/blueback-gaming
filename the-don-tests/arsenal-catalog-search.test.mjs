@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ARSENAL,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,itemFor,UTILITY,utilityChapterFit,utilityAvailability,utilityStatus} from '../public/the-don/arsenal.js';
+import {ARSENAL,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,CATALOG_READINESS_LABELS,browseEquipment,itemFor,UTILITY,utilityChapterFit,utilityAvailability,utilityStatus} from '../public/the-don/arsenal.js';
 test('equipment search matches case-insensitive words across name, domain and description',()=>{
  const matching=(filter,query)=>ARSENAL.filter(item=>catalogMatches(item,filter,query)).map(item=>item.id);
  assert.equal(matching('all','').length,58);
@@ -23,6 +23,23 @@ test('every equipment identity is searchable with its own readiness, and unknown
  }
  assert.equal(catalogMatches(null,'all',''),false);
  assert.equal(catalogMatches(itemFor('iris'),'concept','iris'),false);
+});
+
+test('equipment facet counts predict actual results across all chapters, searches, domains and readiness choices',()=>{
+ const readinessKeys=Object.keys(CATALOG_READINESS_LABELS),domainKeys=['all',...CATALOG_DOMAINS];
+ const expected=(ready,query,domain,chapter,models)=>ARSENAL.filter(item=>catalogMatches(item,ready,query,domain,models,chapter)).map(item=>item.id);
+ for(const chapter of EPISODES)for(const [query,domain] of [['','all'],['  FLOAT rescue ','Rescue'],['triage','Medical'],['deepwatch','Sea'],['absent','Air']])for(const readiness of readinessKeys){
+  const view=browseEquipment({readiness,query,domain,modelIds:MODEL_IDS,chapter});
+  assert.deepEqual(view.ids,expected(readiness,query,domain,chapter,MODEL_IDS));
+  for(const key of readinessKeys)assert.equal(view.readinessCounts[key],expected(key,query,domain,chapter,MODEL_IDS).length);
+  for(const key of domainKeys)assert.equal(view.domainCounts[key],expected(readiness,query,key,chapter,MODEL_IDS).length);
+  assert.equal(view.ids.length,view.readinessCounts[readiness]);assert.equal(view.ids.length,view.domainCounts[domain]);
+ }
+ const unavailable=browseEquipment({readiness:'unmodeled',modelIds:[],chapter:EPISODES[0]});
+ assert.equal(unavailable.ids.length,5);assert.equal(unavailable.readinessCounts.prototype,0);
+ assert.equal(browseEquipment({readiness:'chapter-utility'}).ids.length,0);
+ assert.equal(browseEquipment({domain:'invalid'}).ids.length,0);
+ assert.equal(browseEquipment({readiness:'invalid'}).ids.length,0);
 });
 
 // Minimal DOM-contract harness (not a browser or layout test). It executes
@@ -313,6 +330,37 @@ test('locker combines domain, preview readiness and search, resets all filters, 
   assert.equal(select.value,'mender');ui.setRole('don',3);assert.equal(select.value,'glyph');assert.match(description.textContent,/local saving is unavailable/);
   deny=false;change(select,'iris');assert.ok(!description.textContent.includes('local saving is unavailable'));ui.setRole('ally',2);
   assert.ok(!description.textContent.includes('local saving is unavailable'));assert.equal(ui.selection('don'),'iris');
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+test('locker updates both facet labels in place without equipping, persisting or disabling zero-count choices',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let writes=0;const store={};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:k=>store[k],setItem:(k,v)=>{writes++;store[k]=v}},onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const controls=wrapper.children.find(n=>n.id==='equipment-controls'),at=id=>controls.children.find(n=>n.id===id);
+  const domain=at('equipment-domain'),filter=at('equipment-filter'),search=at('equipment-search'),clear=at('equipment-clear');
+  const option=(el,key)=>el.children.find(node=>node.value===key);
+  const change=(el,value,type='change')=>{el.value=value;el.dispatchEvent(new Event(type))};
+  const chapterOption=option(filter,'chapter-utility'),allDomains=option(domain,'all');
+  for(const role of ['don','ally'])for(const ep of EPISODES){
+   ui.setRole(role,ep.id);catalogToggle.click();
+   const count=['rescue','escort'].includes(ep.mode)?18:17;
+   assert.equal(chapterOption.textContent,`Chapter-compatible utilities (${count})`);
+   assert.equal(allDomains.textContent,'All domains (58)');
+   change(domain,'Medical');assert.equal(option(filter,'utility').textContent,'Playable utilities (2)');
+   assert.equal(option(filter,'prototype').textContent,'Prototype concepts (0)');
+   change(filter,'utility');change(search,'triage','input');
+   assert.equal(allDomains.textContent,'All domains (1)');assert.equal(option(domain,'Medical').textContent,'Medical (1)');
+   assert.equal(option(domain,'Air').textContent,'Air (0)');assert.equal(option(domain,'Air').disabled,false);
+   change(domain,'Air');assert.equal(option(filter,'all').textContent,'All (0)');assert.ok(catalog.hidden);
+   assert.equal(filter.value,'utility');assert.equal(domain.value,'Air');
+   clear.click();assert.equal(allDomains.textContent,'All domains (58)');assert.equal(chapterOption.textContent,`Chapter-compatible utilities (${count})`);
+   assert.equal(option(filter,'chapter-utility'),chapterOption);assert.equal(option(domain,'all'),allDomains);
+   assert.equal(writes,0);assert.equal(ui.selection(role),role==='don'?'harbor':'mender');
+  }
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
 

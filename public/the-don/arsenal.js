@@ -92,6 +92,7 @@ export const itemFor = id => byId.get(id);
 // existing model registry. Keep preview labels and filter results in agreement.
 export const catalogCanInspect=(item,modelIds=[])=>!!item&&(item.ready==='vehicle'||modelIds.includes(item.id));
 export const CATALOG_DOMAINS=Object.freeze([...new Set(ARSENAL.map(item=>item.domain))].sort());
+export const CATALOG_READINESS_LABELS=Object.freeze({all:'All',vehicle:'Playable vehicles',utility:'Playable utilities','chapter-utility':'Chapter-compatible utilities',baseline:'Standard issue',concept:'All concepts',inspectable:'All 3D previews',prototype:'Prototype concepts',unmodeled:'Concepts without models'});
 // Readiness, exact domain and all case-insensitive search terms must match.
 // Inspection categories never imply equip, operation or simulation readiness.
 // Chapter fit is a briefing-time contract, not a guarantee that a utility
@@ -123,6 +124,26 @@ export function catalogMatches(item,readiness='all',query='',domain='all',modelI
  const words=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);
  const text=[item.name,item.domain,item.description,item.silhouette,item.id].join(' ').toLowerCase();
  return words.every(word=>text.includes(word));
+}
+
+// Each facet shows the number of entries if that option were selected while
+// holding search and the other facet fixed. Readiness choices overlap; counts
+// never imply that a model is playable or that a utility can activate now.
+export function browseEquipment({readiness='all',query='',domain='all',modelIds=[],chapter=null}={}){
+ const readinessCounts=Object.fromEntries(Object.keys(CATALOG_READINESS_LABELS).map(key=>[key,0]));
+ const domainCounts=Object.fromEntries(['all',...CATALOG_DOMAINS].map(key=>[key,0]));
+ const ids=[];
+ for(const item of ARSENAL){
+  if(!catalogMatches(item,'all',query))continue;
+  const domainMatch=domain==='all'||domain===item.domain;
+  const readinessMatch=catalogMatches(item,readiness,'','all',modelIds,chapter);
+  if(readinessMatch){domainCounts.all++;domainCounts[item.domain]++;}
+  if(domainMatch){
+   for(const key of Object.keys(readinessCounts))if(catalogMatches(item,key,'','all',modelIds,chapter))readinessCounts[key]++;
+   if(readinessMatch)ids.push(item.id);
+  }
+ }
+ return {ids,readinessCounts,domainCounts};
 }
 
 export function vehicleOperationHref(id,role,episode){

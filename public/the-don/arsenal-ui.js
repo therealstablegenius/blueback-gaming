@@ -1,7 +1,7 @@
 import {EPISODES} from './campaign.js';
 import {utilityComparison} from './arsenal-compare.js';
 import {MODEL_IDS} from './arsenal-models.js';
-import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,validUtility,utilityChapterFit} from './arsenal.js';
+import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,browseEquipment,catalogCanInspect,CATALOG_DOMAINS,CATALOG_READINESS_LABELS,validUtility,utilityChapterFit} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
   const loadout=createLoadoutSession(storage);
   let role='ally',episode=1;
@@ -106,11 +106,13 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   const controls=document.createElement('div'),filterLabel=document.createElement('label'),filter=document.createElement('select');
   controls.className='equipment-filter';controls.id='equipment-controls';
   filter.id='equipment-filter';filterLabel.htmlFor=filter.id;filterLabel.textContent='Readiness';
-  for(const [value,label] of [['all','All'],['vehicle','Playable vehicles'],['utility','Playable utilities'],['chapter-utility','Chapter-compatible utilities'],['baseline','Standard issue'],['concept','All concepts'],['inspectable','All 3D previews'],['prototype','Prototype concepts'],['unmodeled','Concepts without models']]){
+  filter.setAttribute('aria-description','Counts reflect the current search and domain. Readiness groups can overlap.');
+  for(const [value,label] of Object.entries(CATALOG_READINESS_LABELS)){
     const opt=document.createElement('option');opt.value=value;opt.textContent=label;filter.append(opt);
   }
   const domainLabel=document.createElement('label'),domainFilter=document.createElement('select');
   domainFilter.id='equipment-domain';domainLabel.htmlFor=domainFilter.id;domainLabel.textContent='Domain';
+  domainFilter.setAttribute('aria-description','Counts reflect the current search and readiness.');
   for(const value of ['all',...CATALOG_DOMAINS]){
     const opt=document.createElement('option');opt.value=value;opt.textContent=value==='all'?'All domains':value;domainFilter.append(opt);
   }
@@ -149,11 +151,23 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     section.append(title,list);catalog.append(section);
   }
   const applyFilter=()=>{
+    const {ids,readinessCounts,domainCounts}=browseEquipment({readiness:filter.value,query:search.value,domain:domainFilter.value,modelIds:MODEL_IDS,chapter:chapter()});
+    const visibleIds=new Set(ids);
+    // Do not replace options or disable zero-count choices: a player can
+    // recover a zero-result view with keyboard, touch or controller as before.
+    for(const option of filter.children){
+      const label=CATALOG_READINESS_LABELS[option.value]+' ('+readinessCounts[option.value]+')';
+      if(option.textContent!==label)option.textContent=label;
+    }
+    for(const option of domainFilter.children){
+      const label=(option.value==='all'?'All domains':option.value)+' ('+domainCounts[option.value]+')';
+      if(option.textContent!==label)option.textContent=label;
+    }
     let shown=0;
     for(const section of catalog.querySelectorAll('section')){
       let visible=false;
       for(const row of section.querySelectorAll('[data-asset-id]')){
-        row.hidden=!catalogMatches(itemFor(row.dataset.assetId),filter.value,search.value,domainFilter.value,MODEL_IDS,chapter());
+        row.hidden=!visibleIds.has(row.dataset.assetId);
         if(!row.hidden){visible=true;shown++;}
       }
       section.hidden=!visible;

@@ -27,6 +27,14 @@ with sync_playwright() as p:
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==58
     visible=page.locator('#equipment-catalog [data-asset-id]:visible')
     assert domain.input_value()=='all' and page.locator('#equipment-clear').is_disabled()
+    def option_text(control,key):
+      return control.locator('option[value="'+key+'"]').text_content()
+    initial=page.evaluate('JSON.stringify(localStorage)')
+    assert option_text(readiness,'all')=='All (58)'
+    assert option_text(readiness,'vehicle')=='Playable vehicles (33)'
+    assert option_text(readiness,'chapter-utility')=='Chapter-compatible utilities (17)'
+    assert option_text(readiness,'inspectable')=='All 3D previews (58)'
+    assert option_text(domain,'all')=='All domains (58)'
     for choice,count in [('inspectable',58),('prototype',5),('unmodeled',0)]:
       readiness.select_option(choice)
       assert visible.count()==count
@@ -55,13 +63,23 @@ with sync_playwright() as p:
     assert visible.locator('[data-equip],[data-vehicle]').count()==0
     readiness.select_option('prototype');domain.select_option('Medical')
     assert visible.count()==0
+    assert option_text(readiness,'all')=='All (2)' and option_text(readiness,'prototype')=='Prototype concepts (0)'
+    assert option_text(domain,'Medical')=='Medical (0)' and option_text(domain,'all')=='All domains (5)'
     readiness.select_option('utility');search.fill('triage');assert visible.count()==1
     assert visible.first.get_attribute('data-asset-id')=='triage'
     assert visible.locator('[data-equip=triage]').count()==1
+    assert option_text(domain,'Medical')=='Medical (1)' and option_text(domain,'Air')=='Air (0)'
+    assert not domain.locator('option[value="Air"]').is_disabled()
+    before_filters=page.evaluate('JSON.stringify(localStorage)')
     domain.select_option('Air');assert not page.locator('#equipment-catalog').is_visible()
+    assert option_text(readiness,'all')=='All (0)'
     page.locator('#equipment-clear').click()
     assert readiness.input_value()=='all' and domain.input_value()=='all' and search.input_value()==''
     assert visible.count()==58 and page.locator('#equipment-clear').is_disabled()
+    assert option_text(readiness,'chapter-utility')=='Chapter-compatible utilities (17)' and option_text(domain,'all')=='All domains (58)'
+    assert page.evaluate('JSON.stringify(localStorage)')==before_filters
+    assert initial!=before_filters # prior explicit equip, not facet browsing
+    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
     search.fill('deepwatch');readiness.select_option('vehicle');domain.select_option('Sea')
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==1
     assert page.locator('[data-vehicle=deepwatch]').get_attribute('href').endswith('vehicle=deepwatch&role='+role+'&episode=9')
@@ -108,6 +126,6 @@ with sync_playwright() as p:
     page.locator('#continue').click()
     assert page.locator('#utility-select').input_value()==utility
     assert not errors,errors
-    print(json.dumps({'viewport':label,'role':role,'episode':9,'model_filter_counts':[58,5,0],'domain_filter':True,'filter_results':[58,1,0,58,1],'direct_equip':utility,'preview_released':True,'activated':True,'persisted':True,'errors':errors}),flush=True)
+    print(json.dumps({'viewport':label,'role':role,'episode':9,'model_filter_counts':[58,5,0],'domain_filter':True,'facet_counts':True,'no_filter_writes':True,'filter_results':[58,1,0,58,1],'direct_equip':utility,'preview_released':True,'activated':True,'persisted':True,'errors':errors}),flush=True)
     browser.close()
 
