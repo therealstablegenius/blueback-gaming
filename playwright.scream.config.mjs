@@ -1,0 +1,1 @@
+export default {webServer:{command:'node tests/serve-scream-audit.mjs',url:'http://127.0.0.1:5173'},use:{launchOptions:{executablePath:process.env.BROWSER_PATH||undefined,args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage']}}};
