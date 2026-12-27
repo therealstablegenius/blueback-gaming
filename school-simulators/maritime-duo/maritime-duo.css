@@ -1,0 +1,6 @@
+#view{width:100%;height:clamp(340px,57vh,600px);display:block;touch-action:none;outline-offset:-4px}
+[data-input]{touch-action:none;min-height:44px}
+[data-ship][aria-pressed="true"]{border-color:#83ead5;background:#254d56;color:#efffff}
+.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){#view{height:360px}.control-group{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.controls button{padding:8px 4px}.panel{min-width:0}}
