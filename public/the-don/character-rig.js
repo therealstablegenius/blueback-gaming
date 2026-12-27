@@ -8,7 +8,6 @@ const mesh=(parent,geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set
 const ell=(parent,m,x,y,z,a,b,c,segments=16)=>{const o=mesh(parent,new T.SphereGeometry(1,segments,12),m,x,y,z);o.scale.set(a,b,c);return o};
 const block=(parent,m,x,y,z,a,b,c)=>mesh(parent,new T.BoxGeometry(a,b,c),m,x,y,z);
 const taper=(parent,m,x,y,z,top,bottom,h)=>mesh(parent,new T.CylinderGeometry(top,bottom,h,12),m,x,y,z);
-function curve(parent,m,points,r){return mesh(parent,new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v))),12,r,6,false),m)}
 // Localized continuous surface poses complement the existing feature transforms.
 const SKIN_POSES=Object.freeze(['warm','concern','resolve','attention']);
 const bump=(x,y,cx,cy,rx,ry)=>Math.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2));
@@ -587,6 +586,56 @@ function buildDonEar(head,skin,side){
   const ear=mesh(head,geo,skin);ear.name=side<0?'don-ear-left':'don-ear-right';
   return ear;
 }
+// Original swept stylized hairstyle. The same skull proportions as sculptHead
+// anchor a single indexed cap; the hairline is buried under the skin rather
+// than relying on disconnected side ellipsoids and tube-shaped locks.
+function buildDonHair(head,hair,hairLight){
+  const columns=64,rings=16,positions=[],colors=[],indices=[];
+  const c=new T.Color(),P=Math.PI;
+  const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+  const sample=(phi,r)=>{
+    const front=(1+Math.cos(phi))*.5,side=Math.abs(Math.sin(phi));
+    // Slightly asymmetric front sweep, higher temples and a lower nape.
+    const a=Math.acos(Math.cos(phi));
+    const temple=.13*Math.exp(-(((a-1.20)/.19)**2))-.095*Math.exp(-(((a-1.60)/.19)**2));
+    const edge=1.58-.72*front+.11*side**8+temple+.085*Math.sin(phi)*front**3;
+    const theta=edge*r,x=Math.sin(phi)*Math.sin(theta),y=Math.cos(theta),z=Math.cos(phi)*Math.sin(theta);
+    const cheek=1+.095*Math.exp(-((y+.28)**2)/.15),jaw=1-.13*Math.max(0,-y-.25);
+    const sx=x*.275*cheek*jaw,sy=Math.max(-.94,y)*.34,sz=z*.247*(1+.045*Math.max(0,-y));
+    const relief=z>0?(nasalRelief(sx,sy+.02)+cheekRelief(sx,sy+.02))*Math.min(1,z/.6)**2:0;
+    // Continuous shallow combed relief; fade it at the pole and rooted rim.
+    // Use an oblique spatial comb direction rather than radial stripes at
+    // the crown. A raised, asymmetric front sweep preserves the authored style.
+    const wave=Math.cos(74*(sz+.30*sx)+18*(sy-.25)+1.6*Math.sin(8*sx));
+    const fade=smooth(r/.24)*smooth((1-r)/.18);
+    const root=smooth((1-r)/.22);
+    const quiff=.024*front**3*Math.exp(-(((r-.53)/.23)**2))*(.80+.20*Math.sin(phi));
+    const thickness=(.014+.023*Math.max(0,y)**2+quiff+.004*wave*fade)*root-.006*(1-root);
+    const nx=x/.275,ny=y/.34,nz=z/.247,n=Math.hypot(nx,ny,nz);
+    positions.push(sx+thickness*nx/n,sy+.02+thickness*ny/n,sz+relief+thickness*nz/n);
+    // Vertex color only; no external texture, alpha sorting, or extra draw.
+    c.copy(hair.color).lerp(hairLight.color,.19+.14*wave*fade+.09*(1-r))
+      .multiplyScalar(.82+.18*root+.05*wave*fade);
+    colors.push(c.r,c.g,c.b);
+  };
+  sample(0,0);
+  const at=(r,j)=>1+(r-1)*columns+((j+columns)%columns);
+  for(let r=1;r<=rings;r++){
+    for(let j=0;j<columns;j++)sample(2*P*j/columns,r/rings);
+    for(let j=0;j<columns;j++){
+      if(r===1)indices.push(0,at(r,j),at(r,j+1));
+      else indices.push(at(r-1,j),at(r,j),at(r,j+1),at(r-1,j),at(r,j+1),at(r-1,j+1));
+    }
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
+  const material=hair.clone();material.color.set(0xffffff);material.vertexColors=true;material.roughness=.78;
+  const cap=mesh(head,geo,material);cap.name='don-swept-hair';
+  cap.userData={columns,rings};
+  return cap;
+}
 export function buildCharacterRig(don=false,civilian=false){
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
   // Normalize the visual silhouette to the prior standing height while reducing
@@ -635,16 +684,8 @@ export function buildCharacterRig(don=false,civilian=false){
   const mouth=donMouth?.mouth??ell(jaw,dark,0,-.003,.021,.068,.004,.011);
   const lowerLip=donMouth?.lowerLip??ell(jaw,lip,0,-.013,.023,.073,.013,.017);
   const corners=donMouth?.corners??[-1,1].map(side=>ell(head,lip,side*.06,-.132,.225,.018,.009,.009));
-  if(don){
-    // Layered crown and original swept ridges, not a photographic texture.
-    const crown=ell(head,hair,0,.255,-.041,.291,.14,.221,24);crown.rotation.z=-.08;
-    ell(head,hair,-.24,.127,-.041,.055,.136,.143);
-    ell(head,hair,.24,.127,-.055,.053,.132,.139);
-    for(let i=0;i<6;i++){
-      const offset=i*.034;
-      curve(head,i%2?hairLight:hair,[[-.254,.248+i*.012,.095],[-.13,.305+i*.009,.162], [.045+offset,.32-i*.003,.161-i*.013],[.205+.008*i,.256-i*.008,.08-i*.009]],.019);
-    }
-  }else if(!civilian){ell(head,armor,0,.225,-.04,.295,.17,.253);ell(head,armor,0,.175,.127,.28,.042,.18)}
+  if(don)buildDonHair(head,hair,hairLight);
+  else if(!civilian){ell(head,armor,0,.225,-.04,.295,.17,.253);ell(head,armor,0,.175,.127,.28,.042,.18)}
   else ell(head,hair,0,.239,-.052,.281,.15,.23);
   const legs=[],arms=[],garments=[],hands=[];
   for(const side of [-1,1]){

@@ -1,0 +1,38 @@
+{
+  "branch": "the-don-production",
+  "head": "f1b99578d9826d94a8fc6ea4ca7eaac0f55de7b6",
+  "main": "507fb0c2a24df4ba570019bcded71be0b0fe339d",
+  "review": "All six pinned dedicated workflow files and 24 main workflow source files read. Dedicated push branches are main, azure-**, main path filter, voices. Scheduled/manual/workflow_run are not invoked by this isolated ref update. Main additional workflows are manual, scheduled, PR checks or main/the-don-release triggers. No production trigger matches this branch update.",
+  "workflow": [
+    {
+      "path": ".github/workflows/deploy-azure.yml",
+      "sha": "73c0c89da754ffc3d4c24606422be98a24d2b3a2",
+      "trigger": "on:\n  push:\n    branches: [main, 'azure-**']\n  workflow_dispatch:\n\nconcurrency:\n  group: deploy-azure-${{ github.ref }}\n  cancel-in-progress: false\n"
+    },
+    {
+      "path": ".github/workflows/deploy-casino.yml",
+      "sha": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12",
+      "trigger": "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n\nconcurrency:\n  group: deploy-bluebackgaming\n  cancel-in-progress: false\n"
+    },
+    {
+      "path": ".github/workflows/in-the-margin.yml",
+      "sha": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd",
+      "trigger": "on:\n  push:\n    branches: [main]\n    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']\n  schedule:\n    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)\n  workflow_dispatch:\npermissions:\n  contents: write"
+    },
+    {
+      "path": ".github/workflows/map-worker.yml",
+      "sha": "9d29c694fd84960affbc27a524c3b67b81aa7daf",
+      "trigger": "on:\n  schedule:\n    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made\n  workflow_dispatch:\n    inputs:\n      count: { description: 'How many places', default: '8' }\n      only: { description: 'Or just these ids, with commas', default: '' }\npermissions:\n  contents: write"
+    },
+    {
+      "path": ".github/workflows/monitor.yml",
+      "sha": "b015cdcf5a7577d1e2db0e5a09e384fb6cecb05e",
+      "trigger": "on:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/voice-worker.yml",
+      "sha": "d6973fbcb17abd0307ced6890545eca5500da073",
+      "trigger": "on:\n  schedule:\n    - cron: '23 9 * * *'   # 3:23 AM Central\n  workflow_dispatch:\n  push:\n    branches: [voices]     # record there first, so nothing goes live half voiced\npermissions:\n  contents: write\nconcurrency: voice-worker-${{ github.ref_name }}"
+    }
+  ]
+}

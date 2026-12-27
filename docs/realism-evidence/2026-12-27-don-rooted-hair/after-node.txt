@@ -1,0 +1,159 @@
+✔ Don ears are two closed, mirrored, outward-wound original skin surfaces; no shell gaps or separate dark inserts (301.404953ms)
+ℹ {"name":"don-ear-left","triangles":640,"vertices":322,"edges":960,"volume":0.0010056929860862783,"minArea":0.000012509655420929035,"bounds":[[-0.33421579003334045,-0.09700000286102295,-0.06312166899442673],[-0.2101731151342392,0.08900000154972076,0.06261642277240753]]}
+ℹ {"name":"don-ear-right","triangles":640,"vertices":322,"edges":960,"volume":0.0010056929860862783,"minArea":0.000012509655420929035,"bounds":[[0.2101731151342392,-0.09700000286102295,-0.06312166899442673],[0.33421579003334045,0.08900000154972076,0.06261642277240753]]}
+✔ cartilage ridges and bowl are measurable geometry with medial attachment and outer projection, across existing face poses (387.09787ms)
+ℹ [{"side":-1,"helixAboveBowl":0.03699999253290892,"internalRidge":0.015000084342457351,"buried":-0.07384517089218345,"exposed":0.04011197865090388},{"side":1,"helixAboveBowl":0.03699999253290892,"internalRidge":0.015000084342457351,"buried":-0.07363714044564063,"exposed":0.040165620010212066}]
+✔ neutral Don brows are visible tapered facial relief rather than raised capsules (1598.228048ms)
+ℹ [{"visible":151,"separated":0,"maxLift":0.006046153794619258,"profileHoles":0},{"visible":150,"separated":0,"maxLift":0.006045604815852812,"profileHoles":0}]
+✔ actual head-surface depth tracks expression edges and relief during both roles, including injury blending (4545.70956ms)
+ℹ {"poses":52,"attached":1560,"minEdge":-0.0018000030528337874,"maxEdge":-0.00179999706424816,"minCenter":0.0038222203578470726,"maxCenter":0.0067000004443897865}
+✔ paused captions preserve the exact remaining duration, including repeated inspection overlays (5.865459ms)
+✔ the actual game pause/resume handlers restore the exact fictional caption and facial context in all 18 role/chapter fixtures, without queuing it twice (3.263718ms)
+✔ expired captions and panel transitions cannot resurrect a prior speaker or queue a bogus resume recording (0.499152ms)
+✔ all 9 episodes and both playable roles have named speakers, goals and fictional dialogue (3.936563ms)
+✔ manual dialogue rotates, respects proximity/cooldown, and never speaks for a downed companion (0.380052ms)
+✔ contextual dialogue responds to injury, distance, objective progress, extraction and morale (0.972816ms)
+✔ trust and morale follow observed state and remain bounded (6.137349ms)
+✔ completion persistence is one record per chapter and filters out future/replayed history (1.677649ms)
+✔ malformed or unavailable storage cannot inject dialogue or corrupt continuity (0.388255ms)
+✔ historical archive quotes are separated from role dialogue and carry official transcript links (0.295145ms)
+✔ all nine chapter outcomes survive a reload and continue across role switches (7.132939ms)
+✔ Don cheek profile is a continuous skin surface, with a shallow sculpted furrow and adjacent cheek volume (4276.224946ms)
+ℹ {"samples":1550,"separate":0,"holes":0,"peakLift":0,"largestStep":0.006331367311052105,"trough":-0.006917659934391612,"volume":0.004197084943916712,"rig":{"meshes":41,"vertices":9585,"triangles":16980}}
+✔ crease stays part of the same deformable skin through conversation and recovery in both roles (13811.642198ms)
+ℹ {"samples":7800,"poses":52,"peak":0.0043889415419080535}
+✔ warm and concerned skin morphs deepen the local crease without a new animated object (31.660961ms)
+ℹ {"chosen":10,"warmDepth":-0.003938986591691639,"concernDepth":-0.0019694909461375047}
+✔ rescue and escort rigs follow simulation heading, articulate, settle and preserve objective positions (276.198938ms)
+✔ data marker keeps its original non-character presentation and coordinate mapping (0.831653ms)
+✔ all nine episodes and both roles retain a conversational follow distance during six seconds of continuous travel (160.666322ms)
+✔ catch-up is bounded, preserves collision checks and cannot move an incapacitated character (15.065543ms)
+✔ actual rig, close-camera projection and simulated heading preserve both characters in desktop and portrait travel fixtures (1868.191544ms)
+✔ a legacy or incomplete character-save gap cannot reset an established fictional bond (39.651985ms)
+✔ all eight possible chapter recollections have distinct, role-aware fictional dialogue (14.940846ms)
+✔ skipped chapters and future saves do not create false recollections (0.385861ms)
+✔ automatic fictional dialogue turns the nearby stationary speaking character toward the listener in both roles and viewports (2189.079871ms)
+ℹ {"mode":"ally","width":1366,"height":768,"initialError":2.8207963267948966,"finalError":0.0002553780271177253,"peakGaze":0.022,"largestTurn":0.08400000000000007,"context":"warm"}
+ℹ {"mode":"ally","width":390,"height":844,"initialError":2.8207963267948966,"finalError":0.0002553780271177253,"peakGaze":0.022,"largestTurn":0.08400000000000007,"context":"warm"}
+ℹ {"mode":"don","width":1366,"height":768,"initialError":2.8207963267948966,"finalError":0.0002553780271177253,"peakGaze":0.022,"largestTurn":0.08400000000000007,"context":"warm"}
+ℹ {"mode":"don","width":390,"height":844,"initialError":2.8207963267948966,"finalError":0.0002553780271177253,"peakGaze":0.022,"largestTurn":0.08400000000000007,"context":"warm"}
+✔ movement, injury, distance, proximity ambiguity, outcome and neutral captions suppress automatic facing across all chapters (6742.585872ms)
+✔ stationary conversational turns and release have bounded yaw rates at varied frame steps (1195.826053ms)
+ℹ {"mode":"ally","width":1366,"height":768,"dt":0.016666666666666666,"engaging":4.200000000000004,"releasing":4.200000000000004,"engagedError":0.0002556287539405844,"releaseError":0.00012314203659458123}
+ℹ {"mode":"ally","width":1366,"height":768,"dt":0.04,"engaging":4.200000000000002,"releasing":4.200000000000002,"engagedError":0.00021657213562042973,"releaseError":0.0001231580394569498}
+ℹ {"mode":"ally","width":1366,"height":768,"dt":0.08,"engaging":4.200000000000001,"releasing":4.200000000000001,"engagedError":0.0002165721356202077,"releaseError":0.00011414409029475436}
+ℹ {"mode":"ally","width":390,"height":844,"dt":0.016666666666666666,"engaging":4.200000000000004,"releasing":4.200000000000004,"engagedError":0.0002556287539405844,"releaseError":0.00012314203659458123}
+ℹ {"mode":"ally","width":390,"height":844,"dt":0.04,"engaging":4.200000000000002,"releasing":4.200000000000002,"engagedError":0.00021657213562042973,"releaseError":0.0001231580394569498}
+ℹ {"mode":"ally","width":390,"height":844,"dt":0.08,"engaging":4.200000000000001,"releasing":4.200000000000001,"engagedError":0.0002165721356202077,"releaseError":0.00011414409029475436}
+ℹ {"mode":"don","width":1366,"height":768,"dt":0.016666666666666666,"engaging":4.200000000000004,"releasing":4.200000000000004,"engagedError":0.0002556287539405844,"releaseError":0.00012314203659458123}
+ℹ {"mode":"don","width":1366,"height":768,"dt":0.04,"engaging":4.200000000000002,"releasing":4.200000000000002,"engagedError":0.00021657213562042973,"releaseError":0.0001231580394569498}
+ℹ {"mode":"don","width":1366,"height":768,"dt":0.08,"engaging":4.200000000000001,"releasing":4.200000000000001,"engagedError":0.0002165721356202077,"releaseError":0.00011414409029475436}
+ℹ {"mode":"don","width":390,"height":844,"dt":0.016666666666666666,"engaging":4.200000000000004,"releasing":4.200000000000004,"engagedError":0.0002556287539405844,"releaseError":0.00012314203659458123}
+ℹ {"mode":"don","width":390,"height":844,"dt":0.04,"engaging":4.200000000000002,"releasing":4.200000000000002,"engagedError":0.00021657213562042973,"releaseError":0.0001231580394569498}
+ℹ {"mode":"don","width":390,"height":844,"dt":0.08,"engaging":4.200000000000001,"releasing":4.200000000000001,"engagedError":0.0002165721356202077,"releaseError":0.00011414409029475436}
+✔ moving and immediate placement keep existing responsiveness; stationary manual turn crosses the angle seam by the short route (105.371928ms)
+✔ nine distinct episodes, both protagonist roles, valid initial state (6.692285ms)
+✔ movement, shield, independent companion and deterministic drone population (17.439581ms)
+✔ collect, rescue, escort, defense and boss missions all support completion (44.585519ms)
+✔ failure, storage reset fallback, no invalid mode (0.938914ms)
+✔ recurring advice cannot cut off opening dialogue or starve context-aware responses in all nine episodes and both roles (46.413705ms)
+✔ objective and recovery events still immediately supersede dialogue, even alongside a repeated advisory (1.044945ms)
+✔ an isolated advice remains visible at idle; repeat advice cannot prolong it or interrupt a manual check-in (0.617791ms)
+✔ Don eyes retain visible sclera and gaze, with skin closing the aperture rather than an exposed backing disc (3774.505364ms)
+ℹ {"open":[{"white":105,"iris":27,"pupil":11,"socket":0,"lid":145,"skin":352,"voids":0},{"white":102,"iris":27,"pupil":12,"socket":0,"lid":146,"skin":353,"voids":0}],"closed":[{"white":0,"iris":0,"pupil":0,"socket":0,"lid":215,"skin":425,"voids":0},{"white":0,"iris":0,"pupil":0,"socket":0,"lid":216,"skin":424,"voids":0}],"aperture":0.006}
+✔ original Don lids remain attached across all four expressive skin morphs and both playable roles (1993.977965ms)
+ℹ {"outerRimVertices":680,"minLift":-0.027192187565184156,"maxLift":-0.008246607559284413}
+✔ one boot stays in near-ground contact through sustained gait, in both hero models and the rescue participant (840.451594ms)
+✔ gait starts, turns and stops remain continuous; recovery stays grounded and coordinates are preserved (694.185032ms)
+✔ urgent mission cue preempts the actual spoken fictional caption, never queuing stale speech (11.510667ms)
+✔ grouped recorded captions budget the sum of their measured durations and play only those clips in displayed order (1.521302ms)
+✔ repeated important status does not restart a still displayed recording or queue a duplicate (6.841179ms)
+✔ an unrecorded caption is still displayed but immediately cancels the old recording and queued group (0.499263ms)
+✔ late manifest keeps only the latest visible caption; expiration discards deferred audio (4.84439ms)
+✔ actual media may hold current caption beyond nominal budget, but buffering stops holding it; pause resumes without duplication (0.667406ms)
+✔ gameplay duration metadata exactly matches local original recording reconciliation, including both fictional lines (0.434605ms)
+✔ both hero outfits replace rigid segments with four closed, normalized two-bone PBR surfaces (386.780338ms)
+✔ real gait poses continuously bend the weighted cloth while cuffs remain attached under world transforms (414.722009ms)
+✔ both fictional hero roles track a check-in to either side with bounded iris/pupil geometry and neutral listener (1023.537245ms)
+✔ injury, walking and civilian budget suppress gaze; paired heroes blink out of phase (236.282019ms)
+✔ both hero rigs have two original weighted hands, five digits each, with stable wrist anchors (245.831827ms)
+✔ both role rigs open the free hand while acknowledging, preserve prop-side pose, and settle after movement or injury (273.60158ms)
+✔ 67 distinct authored jokes across nine episodes, both role voices and five remembered motifs (8.817695ms)
+✔ jokes rotate without repeating and respect cooldown across manual and automatic dialogue (0.842289ms)
+✔ injury, separation, active machines, incoming fire, shield and low morale suppress jokes (1.494501ms)
+✔ remembered running jokes persist only after successful completion, never from a failed or future episode (1.282432ms)
+✔ no dialogue on paused, failed or completed simulation states or for downed companions (0.229886ms)
+✔ successful healthy debriefs offer six distinct role-aware jokes, failures and injuries do not (4.357284ms)
+✔ Don iris and circular pupil have shallow continuous indexed relief, radial color and lower triangle count (301.21891ms)
+ℹ [{"triangles":288,"vertices":193,"pupilAspect":1,"colorVertices":160},{"triangles":288,"vertices":193,"pupilAspect":1,"colorVertices":160}]
+✔ actual sclera ray contact across neutral, gaze extremes and expression pairs: no iris gap or bead protrusion (1867.702644ms)
+ℹ {"minLift":0.000649303145861424,"maxLift":0.001384279893153817,"misses":0,"samples":2520,"maxGaze":0.019562330516028653}
+✔ both recorded fictional lines go neutral during HAVE_CURRENT_DATA and resume at the exact unchanged media time (2.521309ms)
+ℹ [{"file":"line-0020.mp3","mediaTime":0.4,"playing":0.71,"waiting":0,"status":false,"captionHeld":false},{"file":"line-0021.mp3","mediaTime":0.44,"playing":0.8,"waiting":0,"status":false,"captionHeld":false}]
+✔ notice states agree on readiness without changing explicit replay, pause, seeking or wrong caption ownership (0.387945ms)
+✔ a superseded buffered cue is still cancelled; the next exact recording alone plays (0.38508ms)
+✔ Don mouth retains a visible seam and continuous shallow lip relief against real skin (1493.483935ms)
+ℹ {"visible":255,"raised":0,"peak":0.007218015068490402,"holes":0,"lip":214,"seam":41}
+✔ Don lip surface follows actual facial morphs through both roles, blends and injury; others unchanged (3787.684443ms)
+ℹ {"poses":52,"edges":1040,"centers":520,"minEdge":-0.001800009791743662,"maxEdge":0.001400009221624643,"minCenter":0.0049169760826934805,"maxCenter":0.00740000821918585}
+✔ recordings are explicitly installed, safe, local and not invented on missing audio (2.894281ms)
+✔ opening, episode briefing, dialogue, mission cue and ending play sequentially without overlap (0.504981ms)
+✔ pause, resume, scene interruption, disabled preference and explicit replay are independent (1.033898ms)
+✔ playback failures are surfaced and pending recordings are not played as if successful (0.887417ms)
+✔ recording catalog has unique exact keys, all nine chapter briefings/endings, both fictional roles and no archival quotation audio (0.898203ms)
+✔ pause invalidates an interrupted media play promise without discarding either role’s queued dialogue (0.755888ms)
+✔ late rejection from an older attempt cannot interrupt a successful resume in either role (2.282349ms)
+✔ play status waits for media confirmation and a genuine current resume failure still surfaces (0.468916ms)
+✔ scene changes and repeated pauses suppress obsolete media resolutions and rejections (0.445541ms)
+✔ a pending manifest retains opening and chapter narration for all nine briefings (6.402737ms)
+✔ scene transitions discard stale briefings, retain the current role and respect pause while loading (0.852545ms)
+✔ mute and explicit replay are respected before the manifest resolves (0.183847ms)
+✔ manifest failure is truthful and deferred requests cannot grow without bound (0.178098ms)
+✔ nasal bridge, tip and wings are one indexed, continuous Don skin surface, not separate visible primitives (1563.944643ms)
+ℹ {"parts":0,"hits":1189,"separate":0,"voids":0,"peak":0.07715004943204656,"maxStep":0.01148453724289844,"features":{"bridge":0.03494110438408385,"tip":0.07714633416484978,"leftWing":0.04350924887614674,"rightWing":0.04351562617214824,"leftRecess":0.008352909728529506,"rightRecess":0.008825161247586005},"rig":{"meshes":41,"vertices":9585,"triangles":16980}}
+✔ integrated nasal relief remains present through all five moods in both roles; non-Don geometry and simulation coordinates are preserved (326.315671ms)
+ℹ {"poses":10,"minTip":0.07698730871121767,"maxTip":0.0773512904962213,"minWing":0.042372649476942,"maxWing":0.04576315752996521,"partner":{"meshes":42,"vertices":10256,"triangles":17172},"civilian":{"meshes":51,"vertices":10425,"triangles":16084}}
+✔ installed original narration is exact catalog/byte provenance, no music or archival recording (16.518487ms)
+✔ energy articulation uses the current media clock, never another role, narrator or stale caption (1.612189ms)
+✔ only healthy Don companion skin-conforming seam uses measured energy; silent/other-role geometry preserved (694.466649ms)
+ℹ {"min":0.004,"max":0.014,"liftMin":-0.0018000086164484952,"liftMax":0.0074000072091992275,"vertexChecks":180}
+✔ recovery feedback follows actual core HP and progress in all nine episodes and both roles (37.462302ms)
+✔ HUD transition stays separate from the health value and clears when the companion recovers (0.2987ms)
+✔ companion radar preserves the active dot and distinguishes downed companions by a hollow marker (0.334103ms)
+✔ both hero rigs visibly lower into a supported recovery pose and stand again without penetrating the arena floor (1063.570385ms)
+✔ the new recovery animation is confined to the designated companion, never a player or civilian (216.47646ms)
+✔ actual world update keeps a downed companion and a range-accurate recovery ring visible in both roles and both viewport projections (833.646766ms)
+✔ companion recovery completes at 40 HP in all nine episodes, both roles and three frame steps (24.044506ms)
+✔ recovery pauses on separation, cannot award twice, and carries the restored bond into the next episode (4.714643ms)
+✔ original Don and partner share independent articulated pivots and PBR surfaces (248.38237ms)
+✔ movement produces smoothed articulated gait, then settles without a snap (144.556493ms)
+✔ blink, injury expression, angle wrap and role-specific rig state remain finite (393.172565ms)
+✔ check-in blends toward the listener, nods, and returns to idle in both roles (146.922863ms)
+✔ every fictional dialogue context has a defined silent facial pose (0.266461ms)
+✔ both role rigs blend actual facial transforms, injury overrides warmth, and neutral returns (345.521432ms)
+✔ anatomical silhouette preserves standing scale, grounded feet and neck attachment (186.110585ms)
+✔ the Don sleeve caps stay buried in the jacket and their next rings bridge its surface in both roles and poses (1068.097716ms)
+ℹ {"frames":1566,"capVertices":50112,"exposed":0,"maxCap":0.9034620838966644,"minBridgeInside":5,"maxBridgeInside":7}
+✔ shoulder tailoring retains limb topology, elbow and cuff geometry, weighting, and original simulation transforms (61.204653ms)
+✔ both hero heads have bounded, localized position AND normal morphs; civilian budget stays unchanged (383.483582ms)
+✔ hero skin deform weights blend smoothly, injury wins, and neutral settles without moving the listener (340.710224ms)
+✔ 30 distinct original spirit lines cover the nine purposes and three stances in both roles (19.136512ms)
+✔ purpose, courage and hope respond to progress, strain and recovery without altering the arena (29.427095ms)
+✔ reflection cooldown, rotation, emergency priority and quiet-state gate coexist with humor (10.727963ms)
+✔ each completed chapter carries its spirit through reload and role changes, with safe legacy defaults (24.570218ms)
+✔ original Don suit front is curved, indexed, material-lit and attached to the chest rather than a floating box assembly (158.828831ms)
+ℹ {"parts":8,"vertices":792,"minLift":0.006999968428010095,"maxLift":0.03500000556762531,"minTriangleLift":0.004283077005343555,"minBandClearance":0.006999993173322838,"bandOpeningRadians":1.2400000000000002}
+✔ tailored fabric follows chest in motion and is present only on the designated fictional Don rig (209.564826ms)
+{"vertices":1025,"triangles":1984,"openRimEdges":64,"minimumNormalDot":0.49249992862486963,"bounds":[-0.26081013679504395,0.016910912469029427,-0.25316521525382996,0.26180046796798706,0.39709487557411194,0.18496941030025482]}
+{"edgeCount":320,"capCount":1280,"minEdge":-0.022567988105893888,"maxEdge":-0.004669397740050429,"minCap":0.014090473611485632,"maxCap":0.05483368188682397}
+✔ one indexed original hair cap with shared seams, finite outward normals and bounded geometry (164.741278ms)
+✔ all 64 boundary points lie beneath the original head in rest and every expression pose; visible cap remains above skin (1876.332556ms)
+✔ cap follows the articulated head; other character silhouettes keep prior topology (107.950502ms)
+ℹ tests 113
+ℹ suites 0
+ℹ pass 113
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 18797.093129

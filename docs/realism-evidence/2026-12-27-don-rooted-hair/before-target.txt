@@ -1,0 +1,71 @@
+✖ one indexed original hair cap with shared seams, finite outward normals and bounded geometry (169.198313ms)
+✖ all 64 boundary points lie beneath the original head in rest and every expression pose; visible cap remains above skin (38.178717ms)
+✖ cap follows the articulated head; other character silhouettes keep prior topology (44.761285ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 474.24388
+
+✖ failing tests:
+
+test at the-don-tests/swept-hair.test.mjs:11:1
+✖ one indexed original hair cap with shared seams, finite outward normals and bounded geometry (169.198313ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(cap?.isMesh)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/4452dffd9cbd/baseline/the-don-tests/swept-hair.test.mjs:13:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at the-don-tests/swept-hair.test.mjs:43:1
+✖ all 64 boundary points lie beneath the original head in rest and every expression pose; visible cap remains above skin (38.178717ms)
+  AssertionError [ERR_ASSERTION]: hair cap missing
+      at TestContext.<anonymous> (file:///workspace/scratch/4452dffd9cbd/baseline/the-don-tests/swept-hair.test.mjs:44:60)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at the-don-tests/swept-hair.test.mjs:63:1
+✖ cap follows the articulated head; other character silhouettes keep prior topology (44.761285ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(cap)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/4452dffd9cbd/baseline/the-don-tests/swept-hair.test.mjs:64:60)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
