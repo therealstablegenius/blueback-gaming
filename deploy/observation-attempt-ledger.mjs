@@ -62,6 +62,11 @@ export async function initializeAttemptLedger(dir,{now,attemptTimes,retryUntil=0
 export async function reserveObservationAttempt(dir,{now,...opt}={}){
  if(!validTime(now)||!historyOk(opt))return result(false,'unverified observation budget');
  return access(dir,async()=>{
+  // An operator may record an unresolved earlier transport/status separately
+  // from the completed timestamp history. Never delete or bypass this marker;
+  // independent reconciliation is required, even if the previous client closed.
+  try{await stat(join(dir,'review-required'));return result(false,'independent transport review required');}
+  catch(e){if(e.code!=='ENOENT')throw e;}
   const s=await load(dir,now);
   if(s.pendingAt!==null)return result(false,'unresolved reserved attempt');
   // Retain prior 24 hours, including reservations crossing the UTC day;

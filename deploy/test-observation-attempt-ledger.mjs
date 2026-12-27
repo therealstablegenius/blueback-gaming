@@ -75,3 +75,13 @@ test('separate Node processes share one pending reservation on local filesystem'
  assert.equal((await finish(dir,{now:now+H,reservedAt:now,rateLimited:false,...ok})).allowed,true);
  assert.equal((await reserve(dir,{now:now+H+1,...ok})).allowed,true);
 });
+test('operator review marker blocks reservations without altering accounted history',async t=>{
+ const dir=await fixture(t);
+ assert.equal((await init(dir,{now,attemptTimes:[],...ok})).allowed,true);
+ assert.equal((await reserve(dir,{now,...ok})).allowed,true);
+ assert.equal((await finish(dir,{now,reservedAt:now,rateLimited:false,...ok})).allowed,true);
+ const before=await readFile(join(dir,'attempts.json'),'utf8');
+ await writeFile(join(dir,'review-required'),'previous transport status uncertain',{mode:0o600});
+ assert.equal((await reserve(dir,{now:now+H,...ok})).reason,'independent transport review required');
+ assert.equal(await readFile(join(dir,'attempts.json'),'utf8'),before);
+});
