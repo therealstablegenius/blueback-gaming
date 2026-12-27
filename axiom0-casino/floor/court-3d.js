@@ -2,6 +2,9 @@
 import * as THREE from './three.module.js';
 import { COURT as C, Ball, rimZ, boardZ, touch, SWEET } from './court-3d-core.js';
 import { buildHuman, animateHuman } from './truth-ave-humans.js';
+import { EventBus, AudioEngine } from './simkit-core.js'; // SimKit: the yard's events and its audio context ride the shared runtime
+const bus = new EventBus(); // 'yard' events: { kind } for every bounce, rim, board, floor and score the game already calls
+const audio = new AudioEngine(); // owns the AudioContext the yard's sounds are made on (see wake())
 const $ = (id) => document.getElementById(id), phone = matchMedia('(pointer: coarse)').matches, low = new URLSearchParams(location.search).get('quality') === 'low', calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x8fa9bf); scene.fog = new THREE.Fog(0x8fa9bf, 45, 120);
 const camera = new THREE.PerspectiveCamera(50, 1, 0.05, 220), renderer = new THREE.WebGLRenderer({ antialias: !low }); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05; renderer.shadowMap.enabled = !low; renderer.shadowMap.type = THREE.PCFSoftShadowMap; $('court').append(renderer.domElement); renderer.domElement.setAttribute('aria-label', 'The court in 3D');
@@ -65,9 +68,11 @@ function stand(x, z, side) { ball.stand(x, z, side); wait = 0; follow = 0; const
 function press() { if (ball.live || hold >= 0) return; if (wait) stand(ball.spot.x, ball.spot.z, ball.side); hold = 0; $('meter').classList.add('on'); }
 function release() { if (hold < 0) return; const q = hold < 0.14 ? 0.62 : touch(hold); hold = -1; $('meter').classList.remove('on'); ball.shoot(q); follow = 1; score.shots++; show(); if (q > 0.93) toast('Perfect release'); }
 // Sound: a bounce, the rim, the net. Made here, and only after your first shot.
+// The context itself belongs to the SimKit AudioEngine now (audio.ctx): the
+// same oscillators and envelopes as ever, on the shared engine's context.
 let au = null; const hit = (f, len, vol, type = 'sine') => { if (!au) return; const o = au.createOscillator(), g = au.createGain(), t = au.currentTime; o.type = type; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 0.6, t + len); g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0008, t + len); o.connect(g).connect(au.destination); o.start(t); o.stop(t + len); };
 const swish = () => { if (!au) return; const n = au.sampleRate * 0.22, b = au.createBuffer(1, n, au.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n) ** 2; const s = au.createBufferSource(), f = au.createBiquadFilter(), g = au.createGain(); f.type = 'highpass'; f.frequency.value = 2600; g.gain.value = 0.16; s.buffer = b; s.connect(f).connect(g).connect(au.destination); s.start(); };
-const wake = () => { try { au ||= new (window.AudioContext || window.webkitAudioContext)(); au.resume(); } catch { /* silent */ } };
+const wake = () => { try { audio.ctx ??= new (window.AudioContext || window.webkitAudioContext)(); au = audio.ctx; au.resume(); } catch { /* silent */ } };
 const orbit = { yaw: 0, pitch: 0.35, dist: 6, at: new THREE.Vector3() }, cur = { ...orbit, at: new THREE.Vector3() };
 function setCam(name) {
   cam = name; const s = ball.side, d = ball.dir(), set = (yaw, pitch, dist, x, y, z) => { Object.assign(orbit, { yaw, pitch, dist }); orbit.at.set(x, y, z); };
@@ -85,6 +90,7 @@ addEventListener('keydown', (e) => { if (e.code !== 'Space' || e.target.closest?
 for (const b of document.querySelectorAll('[data-cam]')) b.addEventListener('click', () => { setCam(b.dataset.cam); $('menu').open = false; }); $('switch').addEventListener('click', () => { stand(ball.spot.x, -ball.spot.z, -ball.side); $('menu').open = false; });
 const resize = () => { camera.aspect = innerWidth / innerHeight; camera.fov = camera.aspect < 0.8 ? 62 : 50; camera.updateProjectionMatrix(); renderer.setPixelRatio(Math.min(devicePixelRatio, low ? 1 : 2, Math.sqrt(2.6e6 / (innerWidth * innerHeight)))); renderer.setSize(innerWidth, innerHeight); }; addEventListener('resize', () => { resize(); setCam(cam); }); resize();
 function happened(k) {
+  bus.emit('yard', { kind: k }); // the same call, on the shared bus, for anything that wants to listen
   if (k === 'score') { score.streak++; score[ball.side < 0 ? 'home' : 'away'] += ball.worth; show(); toast(!ball.hits.length ? `Swish! +${ball.worth}` : ball.hits.includes('board') ? `Off the glass! +${ball.worth}` : `Bucket! +${ball.worth}`); } if (k === 'net') { const n = nets[ball.p.z > 0 ? 1 : -1]; n.kick = 1; n.t = 0; n.side = Math.sign(ball.v.x) || 1; swish(); }
   if (k === 'rim') hit(410, 0.28, 0.12, 'triangle'); if (k === 'board') hit(150, 0.12, 0.2, 'triangle'); if (k === 'floor') hit(92, 0.13, 0.32); if (k === 'dead') finish();
 }
@@ -101,4 +107,4 @@ function step(dt) {
   const k = calm ? 1 : 1 - Math.exp(-7 * dt); cur.yaw += (orbit.yaw - cur.yaw) * k; cur.pitch += (orbit.pitch - cur.pitch) * k; cur.dist += (orbit.dist - cur.dist) * k; cur.at.lerp(orbit.at, k); const c = Math.cos(cur.pitch); camera.position.set(cur.at.x + Math.sin(cur.yaw) * c * cur.dist, Math.max(0.3, cur.at.y + Math.sin(cur.pitch) * cur.dist), cur.at.z + Math.cos(cur.yaw) * c * cur.dist); camera.lookAt(cur.at);
 }
 function frame() { if (!window.YARD.freeze) requestAnimationFrame(frame); step(Math.min(0.05, clock.getDelta())); renderer.render(scene, camera); }
-window.YARD = { ball, score, stand, setCam, step, press, release, SWEET, freeze: false, render: () => renderer.render(scene, camera) }; frame();
+window.YARD = { ball, score, stand, setCam, step, press, release, SWEET, bus, audio, freeze: false, render: () => renderer.render(scene, camera) }; frame();
