@@ -1,3 +1,4 @@
+import {wardScreens} from './the-gay-area-screens.js';
 import {Drive,GARAGE} from './kc-drive.js';
 import {loadCity,KC_CREDIT} from './the-gay-area-city.js';
 import {buildHuman,animateHuman} from './truth-ave-humans.js';
@@ -65,6 +66,7 @@ for(let i=0;i<42;i++)for(let side of [-1,1])
 const beacon=shape(world,0,2,0,1,1,1,gold,new T.TorusGeometry(2.7,.1,8,48),false);
 beacon.rotation.x=Math.PI/2;
 const arrow=shape(world,0,3,0,1,1,1,gold,new T.ConeGeometry(.6,1.3,5),false);arrow.rotation.z=Math.PI;
+const screens=wardScreens(ward,$("screen-audio"));
 const water=shape(world,-22,.35,144,158,.6,12,0x237692);
 const tunnel=shape(world,96,5,24,16,1,142,0x544957);
 const debris=shape(world,0,.65,144,1,.7,3,0x704034);
@@ -96,9 +98,9 @@ function target(){
 }
 function save(){try{localStorage.setItem(key,JSON.stringify(s))}catch{flash('Storage unavailable · session only')}}
 function flash(msg){notice=msg;until=clock+3}
-function resume(){document.activeElement?.blur();paused=false;panel.hidden=true;keys.clear();window.speechSynthesis?.cancel()}
+function resume(){screens.start(s.c===3,s.skip);document.activeElement?.blur();paused=false;panel.hidden=true;keys.clear();window.speechSynthesis?.cancel()}
 function dialog(title,copy,actions,tag='Misfits Theater   /   Kansas City',say=false){
- paused=true;keys.clear();panel.hidden=false;
+ screens.pause();paused=true;keys.clear();panel.hidden=false;
  const box=panel.firstElementChild;box.replaceChildren();
  for(const [type,value] of [['small',tag],['h1',title],['p',copy]]){
   const node=document.createElement(type);node.textContent=value;box.append(node);
@@ -110,6 +112,7 @@ function dialog(title,copy,actions,tag='Misfits Theater   /   Kansas City',say=f
  box.scrollTop=0;window.speechSynthesis?.cancel();
  if(say&&s.voice&&window.speechSynthesis) speechSynthesis.speak(new SpeechSynthesisUtterance(copy));
 }
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!paused)phone()});
 function phone(){
  const ch=BOOK.chapters[s.c];
  dialog(s.done?'After the hearing':ch.title,
@@ -200,6 +203,7 @@ function interact(){
  flash('Move closer to a marker');
 }
 function action(k){
+ if($('opening-film'))return;
  if(paused)return;
  if(k==='p'||k==='escape')return phone();
  if(k==='e')return interact();
@@ -332,6 +336,7 @@ function draw(dt){
 }
 let last=performance.now();
 function frame(now){
+ if($('opening-film')){last=now;requestAnimationFrame(frame);return}
  const dt=Math.min(.08,(now-last)/1000);last=now;
  if(!paused&&!s.arriving)step(dt);
  draw(dt);requestAnimationFrame(frame);
