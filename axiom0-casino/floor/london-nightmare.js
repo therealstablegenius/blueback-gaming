@@ -46,6 +46,57 @@ const FOE = {
   raven: (g) => { part(g, G.ball, M.steel, 0, 1.9, 0, 0.36, 0.34, 0.75); part(g, G.cone, M.brass, 0, 1.9, 0.48, 0.12, 0.3, 0.12, Math.PI / 2); g.wings = [-1, 1].map((s) => part(g, G.box, M.steel, s * 0.5, 1.95, 0, 0.9, 0.04, 0.4)); },
   beast: (g) => { g.add(wolf(1.7)); g.chain = part(g, G.cyl, M.steel, 0, 2.6, -4, 0.09, 8, 0.09, Math.PI / 2); }, // 12 ft at the ears
 };
+/** Fictional gold-rush roadhouse prop, Anchorage Nightmare 1 only.
+ * Original metric geometry; not a reconstruction or installation specification.
+ * The flat hearth, cast iron body, four legs and visible flue keep a continuous support chain.
+ * Lazily cached on the owning NightmareWorld; no downloaded textures/meshes or new lights.
+ */
+function anchorageRoadhouse() {
+  const g = new THREE.Group();
+  const iron = std(0x272b2c, 0, 0, { roughness: .82, metalness: .68 });
+  const edge = std(0x3f4545, 0, 0, { roughness: .63, metalness: .76 });
+  const stone = std(0x71685e, 0, 0, { roughness: .94, metalness: 0 });
+  const ember = std(0x562414, 0xc0340b, .75, { roughness: .91, metalness: 0 });
+  const add = (name, geo, mat, ...params) => {
+    const o = part(g, geo, mat, ...params); o.name = name; return o;
+  };
+  add('hearth', G.box, stone, 0, .035, 0, 1.36, .07, 1.42);
+  const batch = (name, geo, mat, positions, sx, sy, sz) => {
+    const mesh = new THREE.InstancedMesh(geo, mat, positions.length);
+    const transform = new THREE.Matrix4().makeScale(sx, sy, sz);
+    positions.forEach(([x,y,z], i) => mesh.setMatrixAt(i, transform.setPosition(x,y,z)));
+    mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere();
+    mesh.name = name; g.add(mesh); return mesh;
+  };
+  const corners = [-.20, .20].flatMap(x => [-.20, .20].map(z => [x,z]));
+  batch('feet', G.box, iron, corners.map(([x,z]) => [x,.095,z]), .13, .05, .13);
+  batch('legs', G.box, iron, corners.map(([x,z]) => [x,.23,z]), .09, .22, .09);
+  // Square cast base bears on all four legs; the lathed body sits flush above it.
+  add('base', G.box, iron, 0, .375, 0, .54, .07, .54);
+  const profile = [[.22,0],[.27,.05],[.305,.15],[.32,.29],[.303,.43],[.25,.55],[.22,.63]];
+  add('firebox', new THREE.LatheGeometry(profile.map(([r,y]) => new THREE.Vector2(r,y)), 24),
+    iron, 0, .41, 0, 1);
+  add('lower-collar', G.cyl, edge, 0, .45, 0, .56, .08, .56);
+  add('upper-collar', G.cyl, edge, 0, 1.025, 0, .51, .07, .51);
+  add('cooktop', G.cyl, iron, 0, 1.07, 0, .60, .06, .60);
+  // Visible flue fragment in the nightmare's open-space vignette, not a complete chimney.
+  add('flue-socket', G.cyl, edge, 0, 1.14, 0, .20, .08, .20);
+  add('flue', G.cyl, iron, 0, 1.60, 0, .15, .84, .15);
+  add('flue-seam', G.cyl, edge, 0, 1.71, 0, .17, .035, .17);
+  add('flue-rim', G.cyl, edge, 0, 2.035, 0, .18, .03, .18);
+  // Solid cast door/backing and hinge barrels; no floating hardware.
+  add('door-backing', G.box, iron, 0, .72, .285, .31, .30, .12);
+  add('fire-door', G.box, edge, 0, .72, .36, .29, .27, .03);
+  add('door-panel', G.box, iron, 0, .735, .38, .24, .19, .022);
+  batch('hinges', G.cyl, edge, [.64,.80].map(y => [-.132,y,.375]), .046, .065, .046);
+  add('latch', G.box, iron, .112, .725, .405, .03, .095, .035);
+  add('latch-knob', G.ball, edge, .112, .76, .427, .046);
+  // A restrained glow on the stylized vent represents the authored roaring stove.
+  add('ash-vent', G.box, ember, 0, .525, .30, .18, .035, .09);
+  batch('vent-bars', G.box, iron, [-.06,0,.06].map(x => [x,.525,.35]), .016, .045, .025);
+  return g;
+}
+
 const PROP = {
   pub: (g) => { part(g, G.cyl, M.wood, 0, 0.55, 0, 1.6, 1.1, 1.6); part(g, G.cyl, M.brass, 0, 1.2, 0, 0.2, 0.3, 0.2); },
   dishes: (g) => { part(g, G.cyl, M.stone, 0, 0.8, 0, 3.4, 1.6, 3.4); part(g, G.cyl, M.steel, 0, 2.6, 0, 0.5, 2.2, 0.5); part(g, G.ball, M.eyeSkin, 0, 9, 0, 6, 4, 6); for (let k = 0; k < 12; k++) part(g, G.ball, M.eye, Math.cos(k * 2.4) * 2.7, 8.4 + (k % 3) * 0.6, Math.sin(k * 2.4) * 2.7, 0.5); for (let k = 0; k < 6; k++) part(g, G.cyl, M.eyeSkin, Math.cos(k) * 1.8, 6.2, Math.sin(k) * 1.8, 0.3, 3.4, 0.3, 0.3, k); },
@@ -128,8 +179,10 @@ export class NightmareWorld {
   clear() { if (this.stage) { this.scene.remove(this.stage); this.stage.traverse((o) => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } }); } this.stage = null; this.light.intensity = 0; }
   build() {
     this.clear(); const a = this.run.active, s = a.s, root = this.stage = new THREE.Group(); this.scene.add(root);
-    const prop = new THREE.Group(); prop.position.set(s.x, 0, s.z); PROP[s.kind](prop); root.add(prop); this.prop = prop;
-    const sg = labelSprite(SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
+    const isAnchorageRoadhouse = CITY.id === 'anc' && s.id === 1 && s.kind === 'pub';
+    const prop = isAnchorageRoadhouse ? (this.anchorageStove ??= anchorageRoadhouse()) : new THREE.Group();
+    prop.position.set(s.x, 0, s.z); if (!isAnchorageRoadhouse) PROP[s.kind](prop); root.add(prop); this.prop = prop;
+    const sg = labelSprite(isAnchorageRoadhouse ? s.title : SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
     this.nodes = a.nodes.map((n) => { const g = new THREE.Group(); NODE[n.kind](g); root.add(g); return g; }); this.foes = [];
     if (s.kind === 'dishes') { const f = new THREE.Mesh(new THREE.CircleGeometry(17, 20, -0.3, 0.6), M.gaze); f.rotation.x = -Math.PI / 2; this.gaze = new THREE.Group(); this.gaze.position.set(s.x, 0.45, s.z); this.gaze.add(f); root.add(this.gaze); }
     if (s.kind === 'gallery') { this.ring = new THREE.Mesh(G.ring, M.shock); this.ring.rotation.x = -Math.PI / 2; this.ring.position.set(s.x, 0.5, s.z); root.add(this.ring); }

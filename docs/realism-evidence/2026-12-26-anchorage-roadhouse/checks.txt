@@ -1,0 +1,54 @@
+Baseline fa3a097aed4558f6ba7878fbab8d0b5781a4521e
+Candidate renderer blob 15b71440783834cd4354480f3d841c2e47975f1e
+Runtime tool versions:
+v24.24.0
+Chromium 158.0.8127.0
+three 170 playwright 1.66.1
+=== before: fixture-critical source hashes ===
+90a372c590dfe81db3770a0027257beb0f4aed17
+ab997875f8eb9cc46d95cfcfc0244c8674ba8437
+a28fceb3b37d3633857873cd1c67b92ff6f2113c
+c52e411b6b4d8e39513a25843b6818e22511d643
+7b12dbb93d56f1f92a54baa964852eeb162a29f4
+✔ four cities, in tour order, all werewolf games (2.152059ms)
+✔ dxb: stages, roads, Fold and nightmares fit the map (1.266352ms)
+✔ cpt: stages, roads, Fold and nightmares fit the map (0.725555ms)
+✔ tyo: stages, roads, Fold and nightmares fit the map (0.730794ms)
+✔ anc: stages, roads, Fold and nightmares fit the map (0.334105ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 176.676043
+=== after: fixture-critical source hashes ===
+90a372c590dfe81db3770a0027257beb0f4aed17
+ab997875f8eb9cc46d95cfcfc0244c8674ba8437
+15b71440783834cd4354480f3d841c2e47975f1e
+c52e411b6b4d8e39513a25843b6818e22511d643
+7b12dbb93d56f1f92a54baa964852eeb162a29f4
+✔ four cities, in tour order, all werewolf games (1.667687ms)
+✔ dxb: stages, roads, Fold and nightmares fit the map (0.68853ms)
+✔ cpt: stages, roads, Fold and nightmares fit the map (0.307854ms)
+✔ tyo: stages, roads, Fold and nightmares fit the map (0.230878ms)
+✔ anc: stages, roads, Fold and nightmares fit the map (0.228445ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 202.259788
+=== current main aerospace-core.js independently parsed (previous duplicate wx blocker no longer reproduced) ===
+c7c66a5b4ece5ee0e15d980e22f766cf67221fe0
+CPU: 44 non-target scenes identical; target rule/door parity; 4 supported legs and feet, hearth, body and flue continuity and footprint/triangle/texture budget; repeat entrance/cleanup pass.
+Browser source-component checks: [
+  [ 'desktop', 'before', true, undefined ],
+  [ 'desktop', 'after', true, undefined ],
+  [ 'touch', 'before', true, undefined ],
+  [ 'touch', 'after', true, undefined ]
+]
+Exact 3-door event sequence parity passed on desktop and touch.
