@@ -1,0 +1,11 @@
+✔ operating room: a scalpel stroke splits the tissue and cuts the bindings across the blade (64.315427ms)
+✔ operating room: the soft-tissue solver is stable, deforms under an instrument and springs back (5613.824053ms)
+✔ operating room: motion meter measures path, straightness and every procedure is wired (2.42145ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6082.963104

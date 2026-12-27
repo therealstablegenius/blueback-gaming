@@ -14,9 +14,10 @@
 <header class="bar">
   <a class="brand" href="/institute"><span class="mark">B</span> Blueback University</a>
   <h1>Operating Room</h1>
-  <button id="panelToggle" class="b small">Menu</button>
+  <button id="panelToggle" class="b small" aria-expanded="false" aria-controls="menuPanels">Menu</button>
 </header>
 
+<div id="menuPanels" class="hidden" data-radio-priority>
 <aside id="left" class="panel left">
   <h2>Procedures</h2>
   <div id="procs"></div>
@@ -47,6 +48,7 @@
     <div class="rowx"><button id="jsonBtn" class="b small">Save JSON</button><button id="ndBtn" class="b small">Save NDJSON</button><span><b id="frames">0</b> frames</span></div>
   </div>
 </aside>
+</div>
 
 <nav id="tools" class="tools" aria-label="Instruments">
   <button data-tool="scalpel" class="b on">Scalpel</button>

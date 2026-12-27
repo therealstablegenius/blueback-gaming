@@ -1,0 +1,269 @@
+[
+  {
+    "name": "desktop",
+    "w": 1280,
+    "h": 720,
+    "touch": false,
+    "reduce": false,
+    "checks": {
+      "boot-7-procedures": true,
+      "all-tools-visible-closed": true,
+      "panels-no-overlap": true,
+      "menu-aria": true,
+      "all-procedures-reachable": true,
+      "monitor-controls-reachable": true,
+      "no-horizontal-overflow": true,
+      "select-procedure": true,
+      "tool-selection": true,
+      "finish-debrief": true,
+      "reset": true,
+      "radio-restored": true,
+      "mobile-targets-44": true,
+      "reduced-motion-toast": true,
+      "no-page-errors": true
+    },
+    "errors": [],
+    "bootMs": 2238,
+    "render": {
+      "canvas": [
+        1280,
+        720
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "raf": [
+      16.699999999999818,
+      16.59999999999991,
+      16.700000000000273,
+      16.59999999999991,
+      16.699999999999818,
+      16.59999999999991,
+      16.700000000000273,
+      16.699999999999818,
+      16.59999999999991,
+      16.700000000000273,
+      16.699999999999818,
+      16.700000000000273
+    ],
+    "left": {
+      "x": 12,
+      "y": 56,
+      "w": 300,
+      "h": 580,
+      "b": 636,
+      "r": 312,
+      "visible": true
+    },
+    "right": {
+      "x": 978,
+      "y": 56,
+      "w": 290,
+      "h": 580,
+      "b": 636,
+      "r": 1268,
+      "visible": true
+    },
+    "overlapPx": 0
+  },
+  {
+    "name": "portrait",
+    "w": 390,
+    "h": 844,
+    "touch": true,
+    "reduce": true,
+    "checks": {
+      "boot-7-procedures": true,
+      "all-tools-visible-closed": true,
+      "panels-no-overlap": false,
+      "menu-aria": false,
+      "all-procedures-reachable": true,
+      "monitor-controls-reachable": false,
+      "no-horizontal-overflow": true,
+      "mobile-menu-close-return": false,
+      "select-procedure": true,
+      "tool-selection": true,
+      "finish-debrief": true,
+      "reset": true,
+      "radio-restored": true,
+      "mobile-targets-44": false,
+      "reduced-motion-toast": false,
+      "no-page-errors": true
+    },
+    "errors": [],
+    "bootMs": 373,
+    "render": {
+      "canvas": [
+        390,
+        844
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "raf": [
+      16.599999999999966,
+      16.700000000000045,
+      16.69999999999999,
+      16.69999999999999,
+      16.600000000000023,
+      16.599999999999966,
+      16.69999999999999,
+      16.700000000000045,
+      16.699999999999932,
+      16.700000000000045,
+      16.600000000000023,
+      16.600000000000023
+    ],
+    "left": {
+      "x": 8,
+      "y": 56,
+      "w": 374,
+      "h": 354.46875,
+      "b": 410.46875,
+      "r": 382,
+      "visible": true
+    },
+    "right": {
+      "x": 8,
+      "y": 371.53125,
+      "w": 374,
+      "h": 354.46875,
+      "b": 726,
+      "r": 382,
+      "visible": true
+    },
+    "overlapPx": 14562.625
+  },
+  {
+    "name": "compact",
+    "w": 320,
+    "h": 568,
+    "touch": true,
+    "reduce": true,
+    "checks": {
+      "boot-7-procedures": true,
+      "all-tools-visible-closed": true,
+      "panels-no-overlap": false,
+      "menu-aria": false,
+      "all-procedures-reachable": false,
+      "monitor-controls-reachable": false,
+      "no-horizontal-overflow": true,
+      "mobile-menu-close-return": false,
+      "select-procedure": true,
+      "tool-selection": true,
+      "finish-debrief": true,
+      "reset": true,
+      "radio-restored": true,
+      "mobile-targets-44": false,
+      "reduced-motion-toast": false,
+      "no-page-errors": true
+    },
+    "errors": [],
+    "bootMs": 280,
+    "render": {
+      "canvas": [
+        320,
+        568
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "raf": [
+      16.69999999999999,
+      16.69999999999999,
+      16.700000000000045,
+      16.599999999999966,
+      16.69999999999999,
+      16.600000000000023,
+      16.69999999999999,
+      16.69999999999999,
+      16.600000000000023,
+      16.80000000000001,
+      16.599999999999966,
+      16.600000000000023
+    ],
+    "left": {
+      "x": 8,
+      "y": 56,
+      "w": 304,
+      "h": 238.546875,
+      "b": 294.546875,
+      "r": 312,
+      "visible": true
+    },
+    "right": {
+      "x": 8,
+      "y": 211.453125,
+      "w": 304,
+      "h": 238.546875,
+      "b": 450,
+      "r": 312,
+      "visible": true
+    },
+    "overlapPx": 25260.5
+  },
+  {
+    "name": "landscape",
+    "w": 568,
+    "h": 320,
+    "touch": true,
+    "reduce": true,
+    "checks": {
+      "boot-7-procedures": true,
+      "all-tools-visible-closed": true,
+      "panels-no-overlap": false,
+      "menu-aria": false,
+      "all-procedures-reachable": false,
+      "monitor-controls-reachable": false,
+      "no-horizontal-overflow": true,
+      "mobile-menu-close-return": false,
+      "select-procedure": false,
+      "tool-selection": true,
+      "finish-debrief": true,
+      "reset": true,
+      "radio-restored": true,
+      "mobile-targets-44": false,
+      "reduced-motion-toast": false,
+      "no-page-errors": true
+    },
+    "errors": [],
+    "bootMs": 781,
+    "render": {
+      "canvas": [
+        568,
+        320
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "raf": [
+      16.600000000000023,
+      16.600000000000023,
+      16.700000000000045,
+      16.699999999999932,
+      16.600000000000023,
+      16.700000000000045,
+      16.699999999999932,
+      16.600000000000023,
+      16.700000000000045,
+      16.699999999999932,
+      16.600000000000023,
+      16.700000000000045
+    ],
+    "left": {
+      "x": 8,
+      "y": 56,
+      "w": 552,
+      "h": 134.390625,
+      "b": 190.390625,
+      "r": 560,
+      "visible": true
+    },
+    "right": {
+      "x": 8,
+      "y": 67.609375,
+      "w": 552,
+      "h": 134.390625,
+      "b": 202,
+      "r": 560,
+      "visible": true
+    },
+    "overlapPx": 67775.25
+  }
+]
