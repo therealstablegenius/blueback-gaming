@@ -1,0 +1,20 @@
+✔ slaughterhaus-8: the game holds every line of the script, in order (30.27779ms)
+✔ alone: the game holds every line of the script, in order (11.868837ms)
+✔ magic-girl-black: the game holds every line of the script, in order (15.602903ms)
+✔ doobeflunkin: the game holds every line of the script, in order (4.167951ms)
+✔ the-gay-area: the game holds every line of the script, in order (14.072907ms)
+✔ the four games ship, each with a route, a door, a page and the engine (2.487459ms)
+✔ the saga: Slaughterhaus 8 reads the Crossroads choice and plays the branch that is true (3.782331ms)
+✔ every objective in every live game becomes something to do (5.316231ms)
+triangle totals mobile/medium/high: [ 3304, 5160, 8104 ]
+✔ six equal chairs with 24 grounded feet; original room dimensions and table support (88.807864ms)
+✔ tier triangle budgets, PBR textures and cached materials, separately owned geometry (47.148794ms)
+✔ only Magic Girl Black studio gets the asset, story routes and packaging intact (0.994238ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 655.349481
