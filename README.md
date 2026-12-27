@@ -2,6 +2,10 @@
 
 A cinematic casino lobby, two-player practice games and a touchscreen-capable digital slot cabinet. This package is **DEMO ONLY**. Credits are free, nonredeemable and do not represent currency or crypto. The application deliberately cannot accept or transfer real money; the separate Peer Pay adapters are reference code for a separately approved and audited live integration.
 
+## Highway & waterways — reserve concept
+
+[3D Highway & Waterways prototype and 18 proposed uses](reserve/federal-highway-waterways/README.md) is an isolated transportation infrastructure demonstration: terrain, riverbanks, road, elevated bridge, partial dam and two scripted cargo barges. Potential applications include I-70 trucking and freight, River Run maritime simulation, ports and intermodal logistics, bridge/lock education, public works, planning, emergency exercises, Blueback University and fictional Living City jobs. This is a synthetic model, not a real federal map, live feed, or operational simulator. No new source-backed playable roads, navigation locks, or production game integration are claimed. Reserve-only; do not publish without authorization and applicable release gates.
+
 ## Publishing bluebackgaming.com
 
 Publish only by merging to `main`; the "Deploy casino (bluebackgaming worker)" workflow builds, tests and releases the whole site. Do not upload to the `bluebackgaming` Worker directly with Wrangler or the Cloudflare API: a direct upload replaces every file, and one on December 23, 2026 removed most of the site. `deploy/live-files.mjs` checks for missing files and republishes `main` when it finds them.
