@@ -732,3 +732,45 @@ test('catalog utility shortcuts compare all other utilities in every role and ch
   assert.ok(direct('float').disabled);assert.ok(!direct('harbor').disabled);
  }finally{globalThis.document=previous;}
 });
+
+test('comparison return follows only a visible originating row without changing selection or filters',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let writes=0,closes=0;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>null,setItem:()=>writes++},onPreview:()=>{},onClosePreview:()=>closes++,onMessage:()=>{},previewButton});
+  const section=wrapper.children.find(n=>n.id==='utility-compare'),compare=section.children.find(n=>n.id==='utility-compare-select'),body=section.children.find(n=>n.id==='utility-compare-body');
+  const back=body.children.find(n=>n.id==='utility-compare-return');assert.ok(back,'explicit return action exists');
+  const controls=wrapper.children.find(n=>n.id==='equipment-controls');
+  const search=controls.children.find(n=>n.id==='equipment-search'),filter=controls.children.find(n=>n.id==='equipment-filter'),domain=controls.children.find(n=>n.id==='equipment-domain');
+  const direct=id=>catalog.querySelectorAll('[data-asset-id]').find(r=>r.dataset.assetId===id).children.find(n=>n.dataset.compareUtility===id);
+  for(const role of ['don','ally'])for(const chapter of EPISODES){
+   ui.setRole(role,chapter.id);assert.ok(back.hidden);catalogToggle.click();
+   const equipped=select.value;
+   filter.value='utility';filter.dispatchEvent(new Event('change'));
+   domain.value='Reconnaissance';domain.dispatchEvent(new Event('change'));
+   search.value='Iris Compass';search.dispatchEvent(new Event('input'));
+   const source=direct('iris');source.focused=false;source.click();
+   assert.equal(compare.value,'iris');assert.ok(!back.hidden);
+   assert.equal(back.getAttribute('aria-label'),'Back to Iris Compass in equipment catalog');
+   const before=closes;back.click();
+   assert.ok(source.focused);assert.equal(closes,before+1);
+   assert.equal(compare.value,'iris');assert.equal(select.value,equipped);
+   assert.equal(filter.value,'utility');assert.equal(domain.value,'Reconnaissance');assert.equal(search.value,'Iris Compass');
+   search.value='Iris';search.dispatchEvent(new Event('input'));assert.ok(!back.hidden);
+   search.value='absent';search.dispatchEvent(new Event('input'));assert.ok(back.hidden);
+   search.value='Iris';search.dispatchEvent(new Event('input'));assert.ok(back.hidden);
+   source.click();assert.ok(!back.hidden);
+   compare.value='glyph';compare.dispatchEvent(new Event('change'));assert.ok(back.hidden);
+   source.click();assert.ok(!back.hidden);
+   catalogToggle.click();assert.ok(back.hidden);
+   catalogToggle.click();assert.ok(back.hidden);
+   source.click();assert.ok(!back.hidden);
+   assert.equal(writes,0);
+  }
+  ui.setRole('don',9);catalogToggle.click();direct('iris').click();assert.ok(!back.hidden);
+  body.children.find(n=>n.id==='utility-compare-equip').click();assert.ok(back.hidden);assert.ok(body.hidden);assert.equal(writes,1);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});

@@ -56,6 +56,33 @@ def run(browser,mobile):
     expect(page.locator('#equipment-filter')).to_have_value('utility')
     expect(page.locator('#equipment-controls')).to_be_visible()
     expect(pane).to_be_visible()
+    back=page.locator('#utility-compare-return')
+    expect(back).to_be_visible()
+    label='Caretaker' if mobile else 'Float Petal'
+    expect(back).to_have_attribute('aria-label',f'Back to {label} in equipment catalog')
+    if mobile:
+        back.tap()
+    else:
+        focus(page,'#briefing','#utility-compare-return');press(page,0)
+    expect(shortcut).to_be_focused()
+    expect(compare).to_have_value(candidate)
+    expect(pane).to_be_visible()
+    expect(page.locator('#equipment-domain')).to_have_value(domain)
+    expect(page.locator('#equipment-filter')).to_have_value('utility')
+    assert page.evaluate("localStorage.getItem('bb-the-don-loadout-v1')")==prior
+    search=page.locator('#equipment-search')
+    search.fill('no-such-equipment')
+    expect(back).to_be_hidden()
+    expect(shortcut).to_be_hidden()
+    search.fill('')
+    expect(shortcut).to_be_visible()
+    expect(back).to_be_hidden()
+    if mobile:
+        shortcut.tap()
+    else:
+        focus(page,'#briefing',f'[data-compare-utility="{candidate}"]');press(page,0)
+    expect(back).to_be_visible()
+    expect(compare).to_be_focused()
     expect(first).to_have_attribute('data-utility-id',current)
     if mobile:
         expect(second).to_have_attribute('data-compatible','true')
@@ -120,6 +147,7 @@ def run(browser,mobile):
     pane.locator(f'[data-compare-preview="{current}"]').click()
     expect(preview).to_have_attribute('data-preview-state','ready')
     compare.select_option('iris')
+    expect(back).to_be_hidden()
     expect(preview).to_be_hidden()
     expect(page.locator('#preview-canvas canvas')).to_have_count(0)
     expect(pane.locator('[data-compare-preview="iris"]')).to_have_attribute('aria-expanded','false')
@@ -136,6 +164,7 @@ def run(browser,mobile):
         candidate='caretaker'
     expect(select).to_have_value(candidate)
     expect(pane).to_be_hidden()
+    expect(back).to_be_hidden()
     expect(page.locator(f'[data-compare-utility="{candidate}"]')).to_be_disabled()
     expect(page.locator(f'[data-compare-utility="{current}"]')).to_be_enabled()
     role='ally' if mobile else 'don'
@@ -148,7 +177,7 @@ def run(browser,mobile):
     page.wait_for_function("TheDon.snapshot()?.screen==='playing'")
     assert page.evaluate('TheDon.snapshot().utility.id')==candidate
     assert not errors,errors
-    print(f'PASS {role}: comparison layout, chapter fit, two inspected models, focus/LOD, no implicit writes, deliberate equip, launch; page errors={len(errors)}')
+    print(f'PASS {role}: comparison layout, chapter fit, exact catalog return and hidden origin invalidation, two inspected models, focus/LOD, no implicit writes, deliberate equip, launch; page errors={len(errors)}')
     context.close()
 
 if __name__=='__main__':

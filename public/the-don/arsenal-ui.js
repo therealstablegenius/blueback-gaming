@@ -4,7 +4,8 @@ import {MODEL_IDS} from './arsenal-models.js';
 import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,browseEquipment,catalogCanInspect,CATALOG_DOMAINS,CATALOG_READINESS_LABELS,validUtility,utilityChapterFit} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
   const loadout=createLoadoutSession(storage);
-  let role='ally',episode=1;
+  let role='ally',episode=1,comparisonOrigin=null;
+  let visibleCatalogIds=new Set();
   const labels={baseline:'Standard issue',utility:'Playable utility',concept:'Design concept only',vehicle:'Playable in vehicle operations'};
   for(const item of UTILITY){const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;select.append(option)}
   const equipButtons=new Map(),compareButtons=new Map(),utilityDetails=new Map();
@@ -28,12 +29,14 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   // The comparison is briefing-only. The candidate is never written to the
   // loadout until a player explicitly selects Equip comparison.
   const comparison=document.createElement('section'),compareLabel=document.createElement('label'),compareSelect=document.createElement('select');
-  const compareBody=document.createElement('div'),compareCards=document.createElement('div'),compareAction=document.createElement('button');
+  const compareBody=document.createElement('div'),compareCards=document.createElement('div'),compareAction=document.createElement('button'),compareReturn=document.createElement('button');
   comparison.id='utility-compare';compareLabel.htmlFor='utility-compare-select';compareLabel.textContent='Compare with equipped utility';
   compareSelect.id='utility-compare-select';compareSelect.setAttribute('aria-controls','utility-compare-body');
   compareBody.id='utility-compare-body';compareCards.className='utility-compare-cards';compareCards.setAttribute('aria-live','polite');
   compareAction.type='button';compareAction.id='utility-compare-equip';compareAction.textContent='Equip comparison';
-  compareBody.append(compareCards,compareAction);comparison.append(compareLabel,compareSelect,compareBody);catalog.before(comparison);
+  compareReturn.type='button';compareReturn.id='utility-compare-return';compareReturn.textContent='Back to catalog item';compareReturn.hidden=true;
+  compareReturn.setAttribute('aria-controls','equipment-catalog');
+  compareBody.append(compareCards,compareAction,compareReturn);comparison.append(compareLabel,compareSelect,compareBody);catalog.before(comparison);
   function comparisonCard(entry,label){
     const card=document.createElement('article'),heading=document.createElement('b'),ready=document.createElement('small'),stats=document.createElement('p'),detail=document.createElement('small'),note=document.createElement('small');
     card.dataset.utilityId=entry.id;card.dataset.compatible=String(entry.compatible);
@@ -54,13 +57,30 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     }
     return card;
   }
+  // Keep only a live, visible catalog origin. If a filter or a new chapter
+  // removes that row, never send keyboard/controller focus to hidden UI.
+  function refreshComparisonReturn(){
+    const id=comparisonOrigin,button=compareButtons.get(id);
+    if(!id||id!==compareSelect.value||catalog.hidden||!visibleCatalogIds.has(id)||!button||button.disabled){
+      comparisonOrigin=null;compareReturn.hidden=true;return;
+    }
+    compareReturn.hidden=false;
+    compareReturn.setAttribute('aria-label','Back to '+itemFor(id).name+' in equipment catalog');
+  }
+  compareReturn.addEventListener('click',()=>{
+    refreshComparisonReturn();
+    if(compareReturn.hidden)return;
+    onClosePreview();
+    compareButtons.get(comparisonOrigin).focus();
+  });
   function showComparison(){
     const view=utilityComparison(select.value,compareSelect.value,chapter());
     compareBody.hidden=!view;
     compareCards.replaceChildren();
-    if(!view)return;
+    if(!view){refreshComparisonReturn();return;}
     compareCards.append(comparisonCard(view.equipped,'Equipped'),comparisonCard(view.candidate,'Comparison'));
     compareAction.setAttribute('aria-label','Equip '+view.candidate.name+' for '+(role==='don'?'The Don':'ally'));
+    refreshComparisonReturn();
   }
   function updateComparisonOptions(reset=false){
     const prior=reset?'':compareSelect.value;
@@ -73,14 +93,15 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     compareSelect.value=prior!==select.value&&validUtility(prior)?prior:'';
     showComparison();
   }
-  function chooseComparison(id,focus=false){
+  function chooseComparison(id,fromCatalog=false){
     // Catalog shortcuts and the native select share the same read-only path.
     // Close before removing the previous comparison opener. No detached
     // button can retain aria-expanded or receive focus on a later dismissal.
     onClosePreview();
     compareSelect.value=validUtility(id)&&id!==select.value?id:'';
+    comparisonOrigin=fromCatalog?compareSelect.value:null;
     showComparison();
-    if(focus)compareSelect.focus();
+    if(fromCatalog)compareSelect.focus();
   }
   compareSelect.addEventListener('change',()=>chooseComparison(compareSelect.value));
   compareAction.addEventListener('click',()=>{
@@ -105,6 +126,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   function equip(id){
     if(!validUtility(id))return;
+    comparisonOrigin=null;
     select.value=id;loadout.equip(role,id);
     onClosePreview();describe();
   }
@@ -164,7 +186,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   const applyFilter=()=>{
     const {ids,readinessCounts,domainCounts}=browseEquipment({readiness:filter.value,query:search.value,domain:domainFilter.value,modelIds:MODEL_IDS,chapter:chapter()});
-    const visibleIds=new Set(ids);
+    const visibleIds=new Set(ids);visibleCatalogIds=visibleIds;
     // Do not replace options or disable zero-count choices: a player can
     // recover a zero-result view with keyboard, touch or controller as before.
     for(const option of filter.children){
@@ -187,6 +209,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     results.textContent=shown?shown+' of '+ARSENAL.length+' equipment entries':'No equipment matches. Clear filters or try another search.';
     clear.disabled=filter.value==='all'&&domainFilter.value==='all'&&!search.value;
     catalog.hidden=controls.hidden||shown===0;
+    refreshComparisonReturn();
     catalog.scrollTop=0;
   };
   const changed=()=>{onClosePreview();applyFilter()};
@@ -201,7 +224,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   catalogToggle.addEventListener('click',()=>expand(controls.hidden));
   previewButton.addEventListener('click',()=>onPreview(select.value,previewButton));
-  const setRole=(mode,chapter=1)=>{onClosePreview();role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role);describe(true);expand(false)};
+  const setRole=(mode,chapter=1)=>{onClosePreview();comparisonOrigin=null;role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role);describe(true);expand(false)};
   function update(s){
     const u=utilityStatus(s);
     if(!u)return;
