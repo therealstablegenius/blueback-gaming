@@ -95,7 +95,7 @@ with sync_playwright() as p:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='baseline'
                 assert row.locator('[data-equip],[data-vehicle]').count()==0
-            if id in ['trace-gloves','sable-kit']:
+            if id in ['trace-gloves','sable-kit','veil-vest','dune-mask','lightbridge']:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='concept'
                 assert row.locator('[data-equip],[data-vehicle]').count()==0
@@ -112,6 +112,21 @@ with sync_playwright() as p:
             page.locator('#preview-quality').click()
             low=int(preview.get_attribute('data-triangles'));low_draws=int(preview.get_attribute('data-draws'))
             assert preview.get_attribute('data-lod')=='low' and 0<low<high and 0<low_draws<=high_draws,(id,high,low,high_draws,low_draws)
+            if id in ['veil-vest','dune-mask']:
+                # Protective concept upgrades must remain inspectable from
+                # behind on small screens and preserve the low/high angle.
+                # Capture the real rear view when screenshot output is enabled.
+                assert (high,low)=={'veil-vest':(392,240),'dune-mask':(756,236)}[id]
+                for _ in range(3):page.locator('#preview-turn').click()
+                assert preview.get_attribute('data-rotation')=='180'
+                assert preview.get_attribute('data-preview-state')=='ready'
+                if SCREENSHOTS:
+                    page.locator('#asset-preview').screenshot(path=str(Path(SCREENSHOTS)/f'{label}-{id}-rear-reduced.png'),timeout=30000)
+                page.locator('#preview-quality').click()
+                assert preview.get_attribute('data-lod')=='high' and preview.get_attribute('data-rotation')=='180'
+                assert int(preview.get_attribute('data-triangles'))==high
+                if SCREENSHOTS:
+                    page.locator('#asset-preview').screenshot(path=str(Path(SCREENSHOTS)/f'{label}-{id}-rear-detailed.png'),timeout=30000)
             print(json.dumps({'viewport':label,'model':id,'high_triangles':high,'low_triangles':low,'high_draws':high_draws,'low_draws':low_draws}),flush=True)
             page.locator('#preview-close').click()
             assert page.locator('#preview-canvas canvas').count()==0

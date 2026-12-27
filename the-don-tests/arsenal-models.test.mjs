@@ -9,7 +9,7 @@ const hook=registerHooks({resolve(specifier,context,nextResolve){
 }});
 const {MODEL_IDS,createAssetModel,animateAsset,disposeAsset,modelTriangleBudget,setAssetLOD}=await import('../public/the-don/arsenal-models.js');
 hook.deregister();
-const {Box3,Vector3,Sphere,PerspectiveCamera}=existsSync(deployed)?await import(deployed.href):await import('three');
+const {Box3,Vector3,Sphere,PerspectiveCamera,Raycaster}=existsSync(deployed)?await import(deployed.href):await import('three');
 import {UTILITY,ARSENAL,itemFor,catalogCanInspect} from '../public/the-don/arsenal.js';
 test('original PBR models have near/far geometry with finite vertex data and lower far-level triangle budgets',()=>{
  assert.equal(MODEL_IDS.length,34);
@@ -32,12 +32,13 @@ test('original PBR models have near/far geometry with finite vertex data and low
 
 test('five support concepts use bounded detailed and reduced PBR meshes, with matching decorative animation poses',()=>{
  const expected={
-  'veil-vest':[268,172],'dune-mask':[672,176],medsling:[200,116],float:[1224,320],'relay-tower':[420,240]
+  'veil-vest':[392,240],'dune-mask':[756,236],medsling:[200,116],float:[1224,320],'relay-tower':[420,240]
  };
  for(const [id,[detailed,reduced]] of Object.entries(expected)){
   const model=createAssetModel(id),{near,far}=modelTriangleBudget(model);
   assert.equal(near.triangles,detailed,id);assert.equal(far.triangles,reduced,id);
-  assert.ok(near.meshes<=18&&far.meshes<=9,id);
+  const meshLimit=id==='veil-vest'?[22,12]:[18,9];
+  assert.ok(near.meshes<=meshLimit[0]&&far.meshes<=meshLimit[1],id);
   for(const level of [model.userData.near,model.userData.far]){
    level.traverse(o=>{
     if(o.isMesh){o.geometry.computeBoundingBox();assert.ok(!o.geometry.boundingBox.isEmpty(),id);
@@ -58,6 +59,44 @@ test('five support concepts use bounded detailed and reduced PBR meshes, with ma
    }
   }
   disposeAsset(model);
+ }
+});
+
+test('protective concept artwork has visible original front and rear marks in both LODs',()=>{
+ const fixtures=[
+  {id:'veil-vest',front:['veil-front-leaf',.68],rear:['veil-rear-leaf',.68],
+   identity:['veil-front-shell','veil-rear-shell','veil-front-yoke','veil-rear-yoke','veil-front-inlay','veil-rear-inlay'],meshes:[22,12]},
+  {id:'dune-mask',front:['dune-visor-mark',.89],rear:['dune-rear-emblem',.70],
+   identity:['dune-ceramic-crown','dune-visor-rim','dune-visor-bezel','dune-optical-face','dune-collar','dune-rear-panel'],meshes:[15,8]}
+ ];
+ const ray=new Raycaster();
+ for(const f of fixtures){
+  const model=createAssetModel(f.id);
+  try{
+   assert.equal(itemFor(f.id).ready,'concept','display art must not imply gameplay availability');
+   const levels=[model.userData.near,model.userData.far];
+   for(const [i,level] of levels.entries()){
+    setAssetLOD(model,i===1);model.updateMatrixWorld(true);
+    assert.equal(level.visible,true);
+    assert.equal(levels[1-i].visible,false);
+    for(const name of f.identity)assert.ok(level.getObjectByName(name)?.isMesh,`${f.id} ${i}: ${name}`);
+    // Front and rear emblem must actually be the first surface hit, not
+    // an occluded mesh that merely happens to exist in the scene graph.
+    for(const [side,[name,y]] of [[1,f.front],[-1,f.rear]]){
+     ray.set(new Vector3(0,y,side*3),new Vector3(0,0,-side));
+     const hit=ray.intersectObject(level,true)[0];
+     assert.equal(hit?.object.name,name,`${f.id} ${i}: visible mark at ${side>0?0:180} degrees`);
+     assert.ok(hit.object.material.emissiveIntensity>0);
+    }
+    const levelBounds=new Box3().setFromObject(level);
+    assert.ok(levelBounds.getSize(new Vector3()).toArray().every(x=>Number.isFinite(x)&&x>0));
+    assert.equal(modelTriangleBudget(model)[i===0?'near':'far'].meshes,f.meshes[i]);
+    level.traverse(o=>{if(o.isMesh){assert.ok(o.material.isMeshStandardMaterial);assert.equal(o.material.map,null);assert.equal(o.material.normalMap,null)}});
+   }
+   const near=new Box3().setFromObject(levels[0]).getSize(new Vector3());
+   const far=new Box3().setFromObject(levels[1]).getSize(new Vector3());
+   for(const axis of ['x','y','z'])assert.ok(Math.abs(near[axis]-far[axis])/near[axis]<.16,`${f.id} ${axis}: compatible turntable silhouette`);
+  }finally{disposeAsset(model);}
  }
 });
 

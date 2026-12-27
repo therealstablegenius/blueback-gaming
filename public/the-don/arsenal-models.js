@@ -203,31 +203,54 @@ function utility(id,high,m){
      for(const x of [-.21,.21])b(g,light,.08,.025,.18,x,1.12);
    }
  }else if(id==='veil-vest'){
-   // Civilian-relief vest display only: faceted slate shell, shoulder cutouts,
-   // contrasting soft panels and fictional status tabs. No armor specification.
+   // Original civilian-relief display: layered soft-shell silhouette, a
+   // sculpted back with the same fictional teal identity, and chamfered
+   // pouches. Purely visual; no protection rating or real armor specification.
    const outline=[[-.46,.12],[-.54,.57],[-.38,1.08],[-.22,1.22],[-.13,.94],[.13,.94],[.22,1.22],[.38,1.08],[.54,.57],[.46,.12]];
-   plate(g,shell,outline,.13,0,0,.17);plate(g,dark,outline,.1,0,0,-.17);
+   plate(g,shell,outline,.13,0,0,.17).name='veil-front-shell';
+   plate(g,dark,outline,.13,0,0,-.17).name='veil-rear-shell';
    for(const x of [-.34,.34]){
      b(g,dark,.23,.2,.42,x,.49);b(g,shell,.15,.12,.4,x*.79,1.105,0,0,0,-x*.4);
    }
-   plate(g,edge,[[-.35,.4],[-.43,.8],[-.22,.9],[.22,.9],[.43,.8],[.35,.4]],.045,0,0,.26);
-   plate(g,shell,[[-.30,.45],[-.36,.75],[-.18,.84],[.18,.84],[.36,.75],[.30,.45]],.055,0,0,.30);
-   b(g,light,.29,.055,.035,0,.76,.35);
-   if(high){for(const x of [-.2,.2]){b(g,dark,.32,.23,.09,x,.31,.28);b(g,edge,.28,.05,.1,x,.42,.29);b(g,shell,.11,.14,.035,x,.64,.345)}
-     for(const z of [-.23,.23])b(g,edge,.62,.035,.045,0,.17,z);}
+   const yoke=[[-.35,.4],[-.43,.8],[-.22,.9],[.22,.9],[.43,.8],[.35,.4]];
+   const inlay=[[-.30,.45],[-.36,.75],[-.18,.84],[.18,.84],[.36,.75],[.30,.45]];
+   const leaf=[[-.13,.69],[0,.63],[.13,.69],[.17,.77],[0,.73],[-.17,.77]];
+   for(const side of [-1,1]){
+     const face=side===1?'front':'rear';
+     plate(g,edge,yoke,.045,0,0,side*.26).name='veil-'+face+'-yoke';
+     plate(g,shell,inlay,.055,0,0,side*.30).name='veil-'+face+'-inlay';
+     plate(g,light,leaf,.028,0,0,side*.35).name='veil-'+face+'-leaf';
+   }
+   if(high){
+     const pouch=[[-.15,-.09],[-.15,.07],[-.10,.12],[.10,.12],[.15,.07],[.15,-.09],[.10,-.12],[-.10,-.12]];
+     for(const x of [-.2,.2]){
+       plate(g,dark,pouch,.13,x,.28,.29).name='veil-rounded-pouch';
+       b(g,edge,.22,.042,.04,x,.35,.37);
+       b(g,shell,.09,.12,.035,x,.57,.345);
+     }
+     for(const z of [-.245,.245])b(g,edge,.62,.035,.045,0,.17,z);
+     for(const x of [-.22,.22])b(g,dark,.07,.22,.055,x,.28,-.29);
+   }
  }else if(id==='dune-mask'){
-   // Sand ceramic hood and uninterrupted blue optical face. It is a
-   // cosmetic environment-protection concept, not a respirator model.
+   // Sand ceramic hood with a faceted rim, blue optical face and a rear
+   // identification emblem. Cosmetic game art, not a respirator design.
    const hood=new T.SphereGeometry(.53,high?20:10,high?12:6);
    const body=mesh(g,hood,shell,0,.65,0);body.scale.set(.94,1.14,.88);
-   plate(g,dark,[[-.43,.79],[-.34,1.02],[.34,1.02],[.43,.79],[.34,.52],[-.34,.52]],.14,0,0,.38);
-   plate(g,glass,[[-.36,.8],[-.28,.96],[.28,.96],[.36,.8],[.27,.61],[-.27,.61]],.07,0,0,.48);
-   b(g,light,.42,.035,.04,0,.91,.53);
-   c(g,dark,.29,.21,.16,high?12:6,0,.14);
+   body.name='dune-ceramic-crown';
+   plate(g,edge,[[-.46,.79],[-.36,1.045],[.36,1.045],[.46,.79],[.36,.50],[-.36,.50]],.115,0,0,.405).name='dune-visor-rim';
+   plate(g,dark,[[-.43,.79],[-.34,1.02],[.34,1.02],[.43,.79],[.34,.52],[-.34,.52]],.10,0,0,.44).name='dune-visor-bezel';
+   plate(g,glass,[[-.36,.8],[-.28,.96],[.28,.96],[.36,.8],[.27,.61],[-.27,.61]],.07,0,0,.515).name='dune-optical-face';
+   plate(g,light,[[-.20,.86],[-.14,.91],[.14,.91],[.20,.86],[.14,.875],[-.14,.875]],.022,0,0,.56).name='dune-visor-mark';
+   c(g,dark,.29,.21,.16,high?12:6,0,.14).name='dune-collar';
+   // Build the rear plate outside the rounded shell so its emblem remains
+   // visible in the 180-degree inspection pose in both detail tiers.
+   plate(g,dark,[[-.23,.67],[-.14,.86],[.14,.86],[.23,.67],[.14,.49],[-.14,.49]],.10,0,0,-.448).name='dune-rear-panel';
+   plate(g,light,[[-.12,.73],[0,.79],[.12,.73],[0,.58]],.022,0,0,-.51).name='dune-rear-emblem';
    if(high){for(const x of [-.43,.43]){
      c(g,edge,.11,.11,.055,12,x,.71,.02,0,0,Math.PI/2);
      b(g,edge,.10,.14,.035,x*.78,.51,.455);
-   }b(g,shell,.56,.08,.11,0,.99,.37);}
+   }b(g,shell,.56,.08,.11,0,.99,.37);
+     for(const x of [-.25,.25])b(g,edge,.055,.21,.045,x,.67,-.39,0,x*.8);}
  }else if(id==='medsling'){
    // Original padded rescue cradle with side grips and a luminous registration tab.
    const deck=[[-.36,-.88],[-.43,-.6],[-.38,.82],[-.23,1.02],[.23,1.02],[.38,.82],[.43,-.6],[.36,-.88]];
