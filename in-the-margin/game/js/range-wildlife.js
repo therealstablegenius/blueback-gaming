@@ -7,6 +7,56 @@
 // MandingoWildlifeSystem.js
 import * as THREE from './three.module.js';
 
+// Original low-poly, metric approximation. A klipspringer stands about
+// 0.50 m at the shoulder and has very small hoof tips (San Diego Zoo).
+// General anatomy reference only; no image, mesh or texture was copied.
+const HOOF_HEIGHT = 0.034;
+const HIP_X = 0.103, HIP_Z = 0.214;
+const UP = new THREE.Vector3(0, 1, 0);
+
+// Bake the static animal silhouette into a single vertex-colored PBR mesh.
+// Dynamic legs and hoof tips are three separate instanced batches.
+function klipspringerBody() {
+  const parts = [];
+  const ellipsoid = (x, y, z, rx, ry, rz, color, rot = 0, detail = 8) => {
+    const g = new THREE.SphereGeometry(1, detail, 5);
+    g.scale(rx, ry, rz);
+    g.rotateX(rot);
+    g.translate(x, y, z);
+    parts.push([g, color]);
+  };
+  ellipsoid(0, .385, -.02, .144, .119, .304, 0x867454); // torso: shoulder crest .504 m
+  ellipsoid(0, .382, -.205, .119, .115, .126, 0x776545);
+  ellipsoid(0, .463, .206, .094, .141, .090, 0x988363, -.42); // rising neck
+  ellipsoid(0, .575, .303, .081, .090, .117, 0xa18a67);
+  ellipsoid(0, .541, .393, .057, .052, .060, 0x68563f);
+  ellipsoid(0, .545, .441, .036, .024, .021, 0x35312b);
+  ellipsoid(0, .391, -.325, .026, .041, .047, 0x645239, .4); // short tail
+  for (const side of [-1, 1]) {
+    ellipsoid(side * .066, .651, .260, .038, .065, .025, 0x988361);
+    ellipsoid(side * .067, .651, .276, .024, .047, .011, 0x5a473a);
+    ellipsoid(side * .074, .593, .35, .012, .013, .013, 0x262320, 0, 6);
+    ellipsoid(side * .071, .563, .374, .008, .019, .012, 0x514031, 0, 6);
+  }
+  const positions = [], normals = [], colors = [];
+  for (const [part, color] of parts) {
+    const g = part.toNonIndexed(), p = g.attributes.position, n = g.attributes.normal;
+    const c = new THREE.Color(color);
+    for (let i = 0; i < p.count; i++) {
+      positions.push(p.getX(i), p.getY(i), p.getZ(i));
+      normals.push(n.getX(i), n.getY(i), n.getZ(i));
+      colors.push(c.r, c.g, c.b);
+    }
+    g.dispose(); part.dispose();
+  }
+  const body = new THREE.BufferGeometry();
+  body.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  body.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+  body.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  body.computeBoundingSphere();
+  return body;
+}
+
 export class MandingoWildlifeSystem {
   constructor(scene, terrainField) {
     this.scene = scene;
@@ -72,10 +122,25 @@ export class MandingoWildlifeSystem {
 
   _initKlipspringers() {
     this.herdCount = 36;
-    const bodyGeo = new THREE.BoxGeometry(0.45, 0.65, 1.05);
-    bodyGeo.translate(0, 0.55, 0);
-    const mat = new THREE.MeshStandardMaterial({ color: 0x7d6b4f, roughness: 0.85 });
-    this.herdMesh = new THREE.InstancedMesh(bodyGeo, mat, this.herdCount);
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0 });
+    this.herdMesh = new THREE.InstancedMesh(klipspringerBody(), mat, this.herdCount);
+    const legMat = new THREE.MeshStandardMaterial({ color: 0x817054, roughness: 0.88, metalness: 0 });
+    const hoofMat = new THREE.MeshStandardMaterial({ color: 0x353331, roughness: 0.76, metalness: 0 });
+    this.upperLegMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(.027,.021,1,6,1), legMat, this.herdCount * 4);
+    this.lowerLegMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(.019,.012,1,6,1), legMat, this.herdCount * 4);
+    this.hoofMesh = new THREE.InstancedMesh(new THREE.CylinderGeometry(.011,.012,HOOF_HEIGHT,8,1), hoofMat, this.herdCount * 4);
+    this.herdBatches = [this.herdMesh, this.upperLegMesh, this.lowerLegMesh, this.hoofMesh];
+    for (const mesh of this.herdBatches) {
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      // Herd ranges far across the mountain; static instance bounds would
+      // become stale after fleeing. Four small batches remain bounded in cost.
+      mesh.frustumCulled = false;
+      this.scene.add(mesh);
+    }
+    this.rig = { dummy: new THREE.Object3D(), hip: new THREE.Vector3(),
+      knee: new THREE.Vector3(), ankle: new THREE.Vector3(), dir: new THREE.Vector3(),
+      root: new THREE.Vector3(), forward: new THREE.Vector3(), lateral: new THREE.Vector3(), normal: new THREE.Vector3(), basis: new THREE.Matrix4(), rotation: new THREE.Quaternion(), sole: new Float64Array(4),
+      px: new Float64Array(4), pz: new Float64Array(4) };
 
     this.herd = [];
     for (let i = 0; i < this.herdCount; i++) {
@@ -90,7 +155,63 @@ export class MandingoWildlifeSystem {
         hopPhase: i * 1.7
       });
     }
-    this.scene.add(this.herdMesh);
+  }
+
+  _segment(mesh, slot, a, b) {
+    const {dummy, dir} = this.rig;
+    dir.subVectors(a,b);
+    const length = Math.max(.001, dir.length());
+    dummy.position.copy(a).lerp(b,.5);
+    dummy.quaternion.setFromUnitVectors(UP,dir.normalize());
+    dummy.scale.set(1,length,1);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(slot,dummy.matrix);
+  }
+
+  _poseHerd(i, k, groundY, hopY) {
+    const {dummy, hip, knee, ankle, root, forward, lateral, normal, basis, rotation, sole, px, pz} = this.rig;
+    const sin = Math.sin(k.yaw), cos = Math.cos(k.yaw);
+    // Sample each hoof on the same height field as the drawn ground.
+    // Preserve the old simulated trajectory and hop; only articulation changes.
+    for (let j=0;j<4;j++) {
+      const x = j%2===0 ? -HIP_X : HIP_X, z = j<2 ? HIP_Z : -HIP_Z;
+      px[j] = k.x + x*cos + z*sin;
+      pz[j] = k.z - x*sin + z*cos;
+      sole[j] = this.terrain.sample(px[j],pz[j]);
+    }
+    // Align the torso to the terrain plane inferred from all four soles,
+    // preserving heading. This avoids metre-long stretched legs on steep rock.
+    const dz=((sole[0]+sole[1])-(sole[2]+sole[3]))/(4*HIP_Z);
+    const dx=((sole[1]+sole[3])-(sole[0]+sole[2]))/(4*HIP_X);
+    forward.set(sin,dz,cos).normalize();
+    lateral.set(cos,dx,-sin).normalize();
+    normal.crossVectors(forward,lateral).normalize();
+    lateral.crossVectors(normal,forward).normalize();
+    basis.makeBasis(lateral,normal,forward);
+    rotation.setFromRotationMatrix(basis);
+    root.set(k.x,groundY+hopY,k.z);
+    dummy.position.copy(root);
+    dummy.quaternion.copy(rotation);
+    dummy.scale.setScalar(1);
+    dummy.updateMatrix();
+    this.herdMesh.setMatrixAt(i,dummy.matrix);
+    for(let j=0;j<4;j++) {
+      const slot=i*4+j, fore=j<2;
+      hip.set(j%2===0?-HIP_X:HIP_X,fore?.39:.37,fore?HIP_Z:-HIP_Z).applyQuaternion(rotation).add(root);
+      ankle.set(px[j],sole[j]+hopY+HOOF_HEIGHT,pz[j]);
+      // A small backward fore-knee / forward hind-hock silhouette; not a
+      // skeletal dynamics solver. Connect both ends, never float the hoof.
+      knee.copy(hip).lerp(ankle,.54);
+      const bend=fore?-.032:.045;
+      knee.x+=sin*bend; knee.z+=cos*bend;
+      this._segment(this.upperLegMesh,slot,hip,knee);
+      this._segment(this.lowerLegMesh,slot,knee,ankle);
+      dummy.position.set(px[j],sole[j]+hopY+HOOF_HEIGHT/2,pz[j]);
+      dummy.rotation.set(0,k.yaw,0);
+      dummy.scale.setScalar(1);
+      dummy.updateMatrix();
+      this.hoofMesh.setMatrixAt(slot,dummy.matrix);
+    }
   }
 
   update(dt, elapsed, playerPos) {
@@ -137,12 +258,8 @@ export class MandingoWildlifeSystem {
       const speed = Math.hypot(k.vx, k.vz);
       const hopY = speed > 0.8 ? Math.abs(Math.sin(k.hopPhase)) * 0.75 : 0;
 
-      dummy.position.set(k.x, groundY + hopY, k.z);
-      dummy.rotation.set(0, k.yaw, 0);
-      dummy.scale.setScalar(1.0);
-      dummy.updateMatrix();
-      this.herdMesh.setMatrixAt(i, dummy.matrix);
+      this._poseHerd(i,k,groundY,hopY);
     }
-    this.herdMesh.instanceMatrix.needsUpdate = true;
+    for (const mesh of this.herdBatches) mesh.instanceMatrix.needsUpdate = true;
   }
 }

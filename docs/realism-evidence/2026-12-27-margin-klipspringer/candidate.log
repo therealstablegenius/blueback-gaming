@@ -1,0 +1,35 @@
+freewayrun.test.mjs — ALL PASS
+✔ in-the-margin/tests/freewayrun.test.mjs (106.439912ms)
+{"maxError":0.00003881678748030026,"minLeg":0.13856564737045995,"maxLeg":0.2546870016144822}
+✔ 36 animals have a small metric torso and 144 separate tiny hooves instead of floating cuboids (33.63972ms)
+✔ all 144 standing hoof soles touch flat ground and the sampled local sloped surface (14.97469ms)
+✔ flee, yaw, hop phase, nerve radius and counts preserve authored behavior (4.855442ms)
+✔ entire herd stays within four draw batches and 44k submitted triangles (2.990854ms)
+✔ real baked Mandingo terrain supports all hoof centers without overextended leg segments (132.137527ms)
+logic tests: ALL PASS
+✔ in-the-margin/tests/logic.test.mjs (122.194517ms)
+PASS queen branch registered in skills state
+PASS branch name present
+PASS registration persisted through _saveState
+PASS starts at tier 1
+PASS tier-1 wing sink 2.3 m/s
+PASS guru's way off by default
+PASS guru's way toggles on
+PASS crowns dedupe + sort
+PASS guru's way record reloads from store
+PASS wing glide engages on Space airborne
+PASS fall eased toward wing sink (vy=-2.30)
+PASS glide earns QUEEN XP
+PASS soft-walk engages on C
+PASS stalking earns QUEEN XP
+PASS guru's way drains stamina while moving
+ALL PASS
+✔ in-the-margin/tests/queen.test.mjs (86.157573ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 409.090514
