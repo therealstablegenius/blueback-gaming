@@ -1,0 +1,19 @@
+:root{color-scheme:dark}
+#intro{width:min(820px,calc(100vw - 24px));background:#11141df5;border:1px solid #54452d;border-top:3px solid #d9b56e;border-radius:12px;padding:22px}
+#intro h1{color:#f3e4c1;font-size:clamp(28px,5vw,46px)}#intro h1 small{color:#d9b56e}#intro .tag{color:#dfc18c}#intro .go,#lz-battle .go{background:#ddb66c;color:#18130d}#intro details{margin:.7rem 0}#intro a{color:#e9c98d}
+.lz-builder{display:grid;grid-template-columns:minmax(140px,1fr) minmax(240px,1.4fr);gap:14px;align-items:start;background:#0a0d13;border:1px solid #303846;border-radius:10px;padding:12px;margin:12px 0}
+.lz-portrait{display:grid;gap:4px;text-align:center;color:#f3e4c1}.lz-portrait small{color:#bfc8d4}
+#lz-preview{height:220px;border-radius:6px;overflow:hidden;background:#111620;display:grid;place-items:center;font-size:13px}
+#lz-preview canvas,#lz-combat-stage canvas{display:block;width:100%;height:100%}
+.lz-fields{display:grid;gap:8px}.lz-fields#lz-custom{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lz-fields label{display:grid;gap:3px;font-size:12px;color:#c6cdda;min-width:0}
+.lz-fields select,.lz-fields input{min-width:0;width:100%;min-height:38px;background:#1a202b;color:#f3eee2;border:1px solid #4d5665;border-radius:6px;padding:6px;font:inherit;font-size:14px}
+#lz-hud-hero{color:#e6d7b4;font-weight:700}#lz-degree,#lz-hud-progress{font-size:11px;color:#f2d394}#tasks{top:calc(151px + env(safe-area-inset-top))}
+#lz-battle{z-index:9;width:min(690px,calc(100vw - 24px));max-height:calc(100dvh - 18px);padding:18px;background:#131823;border-color:#8b7349;border-radius:12px}
+#lz-combat-stage{height:min(38vh,300px);background:#0d111a;border:1px solid #3d4756;border-radius:8px;overflow:hidden;display:grid;place-items:center}
+.lz-meters{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0;font-size:12px;color:#d9dce5}.lz-meters b{font-size:15px}.lz-meters progress{width:100%;height:12px;accent-color:#d4b16d}.lz-meters>div+div progress{accent-color:#d47490}
+.lz-intent{color:#f3d78d;font-weight:700}.lz-actions{gap:7px}.lz-actions button{flex:1;min-width:90px}#lz-combat-log{min-height:2em;color:#c2ccd8;font-size:.9rem}
+@media(max-width:600px){#intro{padding:14px}.lz-builder{grid-template-columns:1fr;padding:8px}#lz-preview{height:155px}#tasks{top:calc(181px + env(safe-area-inset-top))}#hud{max-width:55vw}#lz-battle{padding:12px}.lz-battle-head h2{font-size:22px}.lz-actions button{font-size:13px;padding:7px}#lz-combat-stage{height:min(31vh,210px)}}
+@media(max-height:500px){#lz-combat-stage{height:135px}#lz-preview{height:110px}#lz-battle{padding:10px}}
+
+#lz-rank-list{list-style:none;padding:0}
