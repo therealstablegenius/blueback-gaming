@@ -1,4 +1,4 @@
-import { THREE } from './walk-kit.js';
+import { THREE, LOW } from './walk-kit.js';
 import { buildHuman, buildHoward, animateHuman } from './truth-ave-humans.js';
 import { normalizeProfile, PALETTES, startBattle, takeTurn, TIPS } from './level-zero-core.js';
 const $ = id=>document.getElementById(id);
@@ -9,18 +9,59 @@ function actor(profile){
   const color=PALETTES.suit[profile.suit];
   return buildHuman({height:profile.height/100,skin:PALETTES.skin[profile.skin],build:profile.build,hair:PALETTES.hair[profile.hair],jacket:color,top:color,legs:color,shoes:0x111319});
 }
-function makeOpponent(){
-  const root=new THREE.Group(), body=new THREE.MeshStandardMaterial({color:0x282333,metalness:.5,roughness:.6}),bright=new THREE.MeshStandardMaterial({color:0xdb4779,emissive:0xa31543,emissiveIntensity:.45});
-  const mesh=(g,m,x,y,z)=>{const p=new THREE.Mesh(g,m);p.position.set(x,y,z);root.add(p);return p;};
-  mesh(new THREE.OctahedronGeometry(.37),body,0,1.42,0);mesh(new THREE.CylinderGeometry(.23,.35,.48,6),body,0,.95,0);mesh(new THREE.BoxGeometry(.37,.065,.07),bright,0,1.48,.28);
-  for(const s of [-1,1]){mesh(new THREE.BoxGeometry(.23,.65,.2),body,s*.42,.95,0);mesh(new THREE.BoxGeometry(.24,.5,.23),body,s*.16,.3,0);}
-  const rune=mesh(new THREE.TorusGeometry(.23,.024,8,32),bright,0,1.02,.23);root.userData.rune=rune;
+// Original fictional oath construct; Y-up meters, shared showcase platform top = -0.01.
+// Paired forms share geometry in an instanced batch. No physics / hitbox changes.
+export function makeOpponent(low=LOW){
+  const root=new THREE.Group();
+  root.name='oath-construct';
+  const shell=new THREE.MeshStandardMaterial({color:0x34303e,metalness:.7,roughness:.43});
+  const joint=new THREE.MeshStandardMaterial({color:0x272531,metalness:.23,roughness:.72});
+  const edge=new THREE.MeshStandardMaterial({color:0x77707e,metalness:.8,roughness:.34});
+  const bright=new THREE.MeshStandardMaterial({color:0xdb4779,emissive:0xa31543,emissiveIntensity:.45,metalness:.05,roughness:.42});
+  const n=low?6:10;
+  function part(name,geometry,material,x,y,z){
+    const m=new THREE.Mesh(geometry,material);m.name=name;m.position.set(x,y,z);root.add(m);return m;
+  }
+  function pair(name,geometry,material,x,y,z){
+    const m=new THREE.InstancedMesh(geometry,material,2);m.name=name;
+    const pose=new THREE.Matrix4();for(let i=0;i<2;i++)m.setMatrixAt(i,pose.makeTranslation((i?1:-1)*x,y,z));
+    m.instanceMatrix.needsUpdate=true;m.computeBoundingBox();m.computeBoundingSphere();root.add(m);return m;
+  }
+  const cyl=(top,bottom,height)=>new THREE.CylinderGeometry(top,bottom,height,n,1);
+  const box=(w,h,d)=>new THREE.BoxGeometry(w,h,d);
+  // Contact path from grounded shoes through ankle/shin, knee, thigh and pelvic shell.
+  pair('sole',box(.22,.10,.34),joint,.16,.04,.045); // bottom exactly -0.01
+  pair('boot-shell',box(.20,.09,.29),shell,.16,.125,.04);
+  pair('shin',cyl(.090,.080,.27),shell,.16,.286,0);
+  pair('knee',cyl(.097,.097,.10),edge,.16,.422,0);
+  pair('thigh',cyl(.11,.095,.25),shell,.16,.57,0);
+  part('pelvis',cyl(.23,.25,.18),joint,0,.70,0);
+  part('torso',cyl(.30,.23,.43),shell,0,.99,0);
+  part('upper-rim',cyl(.27,.30,.045),edge,0,1.185,0);
+  part('neck',cyl(.095,.13,.15),joint,0,1.26,0);
+  part('head',new THREE.OctahedronGeometry(.32),shell,0,1.47,0);
+  // Two visor facets follow the octahedron instead of a floating face block.
+  const visor=new THREE.BufferGeometry(),verts=[];
+  for(const y of [.015,.065])for(const x of [-.145,0,.145])verts.push(x,1.47+y,.32-Math.abs(x)-y+.006);
+  visor.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));
+  visor.setIndex([0,1,3,1,4,3,1,2,4,2,5,4]);visor.computeVertexNormals();
+  part('visor',visor,bright,0,0,0);
+  // Shoulders meet the torso rim; arm shells are joined by contrasting collar joints.
+  pair('shoulder',cyl(.145,.12,.18),edge,.35,1.135,0);
+  pair('upper-arm',cyl(.115,.095,.25),shell,.40,.955,0);
+  pair('elbow',cyl(.087,.087,.09),joint,.40,.7975,0);
+  pair('forearm',cyl(.105,.083,.25),shell,.40,.64,0);
+  pair('hand',box(.145,.16,.16),joint,.40,.47,0);
+  // Existing rune within its circular display location, mechanically seated on a chest bezel.
+  part('chest-bezel',new THREE.CylinderGeometry(.234,.234,.055,n*2,1),joint,0,1.02,.28).rotation.x=Math.PI/2;
+  const rune=part('rune',new THREE.TorusGeometry(.185,.018,low?5:8,low?20:32),bright,0,1.02,.315);
+  root.userData.rune=rune;
   return root;
 }
 // The same secondary renderer is reused for the profile and every encounter. The main city renderer stays untouched.
 export function createShowcase(){
   let renderer=null,world=null,camera=null,hero=null,enemy=null,ring=null,target=null,raf=0,last=0,action='',actionAt=0,owned=[];
-  const dispose=()=>{cancelAnimationFrame(raf);raf=0;if(world){world.traverse(o=>{if(o.isMesh){o.geometry?.dispose?.();if(o.userData.ownedMaterial){for(const m of [].concat(o.material||[]))m?.dispose?.();}}});world.clear();}for(const m of owned)m.dispose?.();owned=[];hero=enemy=ring=world=null;};
+  const dispose=()=>{cancelAnimationFrame(raf);raf=0;const materials=new Set(owned);if(world){world.traverse(o=>{if(o.isMesh){o.geometry?.dispose?.();if(o.userData.ownedMaterial){for(const m of [].concat(o.material||[]))materials.add(m);}}});world.clear();}for(const m of materials)m?.dispose?.();owned=[];hero=enemy=ring=world=null;};
   function setup(container,profile,combat){
     dispose();target=container;action='';container.replaceChildren();
     try{renderer??=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.setClearColor(0x111620);container.append(renderer.domElement);

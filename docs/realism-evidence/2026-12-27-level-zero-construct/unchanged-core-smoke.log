@@ -1,0 +1,66 @@
+✔ exact RTP is enumerated and matches published figure (1.421212ms)
+✔ chain verifies clean and detects tampering at the altered record (1.415854ms)
+✔ verdict sign/verify roundtrip; altered verdict fails (2.974603ms)
+✔ live mode fails closed without a verdict key (0.584922ms)
+✔ live mode works with an env-provided key (1.941736ms)
+✔ full lifecycle settles and the Oracle sings from the export alone (8.914284ms)
+✔ cabinet payout claim mismatch is refused, escrow refunded, nothing paid (0.857162ms)
+✔ cabinet reel claim mismatch is refused (0.554526ms)
+✔ tampered evidence freezes the floor and refuses settlement (0.790752ms)
+✔ Oracle goes silent on a raised payout in the export (1.763778ms)
+✔ Oracle goes silent on a forged verdict signature (1.002761ms)
+✔ double settlement and unknown spins are refused (0.472552ms)
+✔ bet validation: integer, positive, within balance (0.300432ms)
+✔ honest net classification (0.050706ms)
+✔ Ezmerelda narrates settled records only, honestly (1.921606ms)
+✔ guardrails block the audit bypass strings and kin (0.623149ms)
+✔ rate limiter enforces 1/10s and 200/day (0.470128ms)
+✔ endpoint validation (0.226351ms)
+✔ advisory falls back locally: no endpoint, capped, unsafe, unreachable (0.893246ms)
+✔ advisory uses Ollama line when reachable and safe (0.687817ms)
+✔ checkpoint digest binds count and head (0.449437ms)
+✔ causal ring: out-of-order ops converge to identical state (1.345407ms)
+✔ causal ring: wraparound and overflow rejection, no silent drops (0.149416ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 123.656093
+AXIOM0 CASINO — prototype core (SANDBOX: play credits, ephemeral verdict key)
+Oracle Classic · exact RTP 93.74% (enumerated, not simulated) · weights and paytable published in src/machine.js
+Ezmerelda hosts. AXIOM0 proves. The Oracle testifies.
+
+spin-1: committed seedHash=1e8084a21de2b5e6… bet=10 escrowed, balance=990
+  revealed reels=cherry · blank · lemon payout=10 net=0 verdict=SETTLE balance=1000
+  Ezmerelda: "cherry · blank · lemon. Exactly your 10 back. Net zero, honestly reported."
+spin-2: committed seedHash=46f092d971d01cb6… bet=10 escrowed, balance=990
+  revealed reels=cherry · cherry · bell payout=20 net=10 verdict=SETTLE balance=1010
+  Ezmerelda: "cherry · cherry · bell. Paid 20 on a 10 bet — a real net win of 10, sealed in the record."
+spin-3: committed seedHash=821291d580598e0b… bet=10 escrowed, balance=1000
+  revealed reels=lemon · lemon · lemon payout=60 net=50 verdict=SETTLE balance=1060
+  Ezmerelda: "lemon · lemon · lemon. Paid 60 on a 10 bet — a real net win of 50, sealed in the record."
+spin-4: committed seedHash=457bd914a371f4a8… bet=10 escrowed, balance=1050
+  revealed reels=bar · bell · lemon payout=0 net=-10 verdict=SETTLE balance=1050
+  Ezmerelda: "bar · bell · lemon. No return that spin. Each spin is independent — nothing is building up."
+spin-5: committed seedHash=31f0add156e3ae7c… bet=10 escrowed, balance=1040
+  revealed reels=bar · cherry · cherry payout=0 net=-10 verdict=SETTLE balance=1040
+  Ezmerelda: "bar · cherry · cherry. No return that spin. Each spin is independent — nothing is building up."
+
+Oriole witness over 16 exported records (5 settlements, final balance 1040): SINGS
+
+Same export with one payout quietly raised by 500: Oracle is SILENT
+  - hash mismatch at seq 3 (record altered after sealing)
+  - payout 510 != published-math payout 10 at spin-1
+  - dishonest net classification at spin-1
+  - settlement balance mismatch at spin-1
+  - escrow balance mismatch at spin-2
+  - settlement balance mismatch at spin-2
+  - escrow balance mismatch at spin-3
+  - settlement balance mismatch at spin-3
+  - escrow balance mismatch at spin-4
+  - settlement balance mismatch at spin-4
+  - escrow balance mismatch at spin-5
+  - settlement balance mismatch at spin-5

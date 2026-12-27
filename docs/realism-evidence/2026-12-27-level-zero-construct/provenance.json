@@ -1,0 +1,14 @@
+{
+  "assetId":"level-zero-oath-construct-original-v1",
+  "authorship":"Original procedural geometry authored for Howard's fictional Level Zero; no external geometry, texture, recording or third-party reference image",
+  "source":"axiom0-casino/floor/level-zero-ui.js",
+  "baseline":"1d21468545d12fcb3b9231fe7f8ddccc6b2050c9",
+  "coordinateSystem":"Y-up right-handed, meters, surface at -0.01",
+  "dimensionsMeters":{"heightFromSurface":1.8,"highWidth":1.018743,"lowWidth":0.999186},
+  "tiers":{"high":{"triangles":1396,"batches":18},"low":{"triangles":764,"batches":18}},
+  "materials":{"shell":{"metalness":0.7,"roughness":0.43},"joint":{"metalness":0.23,"roughness":0.72},"edge":{"metalness":0.8,"roughness":0.34},"emissive":{"metalness":0.05,"roughness":0.42}},
+  "textures":[],"collision":"presentation-only, existing encounter rules unchanged",
+  "dependency":{"name":"three","version":"0.170.0","spdx":"MIT","newDependency":false},
+  "intendedTitle":"Level Zero: The Veiled Architect",
+  "status":"reserve only; original stylized geometry, offline renders and scoped Node verified, browser unavailable"
+}
