@@ -1,0 +1,64 @@
+{"origin":"kc","kind":"single","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.7486475333708,"maxArt":16.91529824811726}
+{"origin":"kc","kind":"doubles","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.7486475333708,"maxArt":8.208944051800493}
+{"origin":"kc","kind":"triples","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.7486475333708,"maxArt":8.208944051800493}
+{"origin":"stl","kind":"single","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.74864753306235,"maxArt":16.91529824811726}
+{"origin":"stl","kind":"doubles","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.74864753306235,"maxArt":8.208944051800493}
+{"origin":"stl","kind":"triples","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.74864753306235,"maxArt":8.208944051800493}
+✔ 200 individual triple-ready St Louis fleet slots, 24 KC teaching slots, spacing and exact models (20.32793ms)
+✔ both campuses attached to existing map exits, reversed bearings and distinct endpoints (0.61712ms)
+✔ all three physical configurations construct and articulate original geometry and exact chain constraints (341.984829ms)
+✔ inspection gates, controls, stationary and wrong-lane checkpoint rejection (1.032737ms)
+✔ determinism across frame groupings, bounded stall and invalid input (2.648161ms)
+✔ missed checkpoint cannot silently count; retry restores one approach without completing it (0.296918ms)
+✔ kc single full deterministically driven outbound and return (82.946017ms)
+✔ kc doubles full deterministically driven outbound and return (96.619653ms)
+✔ kc triples full deterministically driven outbound and return (149.04434ms)
+✔ stl single full deterministically driven outbound and return (58.86128ms)
+✔ stl doubles full deterministically driven outbound and return (84.231019ms)
+✔ stl triples full deterministically driven outbound and return (128.065794ms)
+✔ Physical workflow aircraft (2.036479ms)
+✔ Physical workflow yard (0.288294ms)
+✔ Physical workflow cdl (0.211749ms)
+✔ Physical workflow atc (0.442677ms)
+✔ Physical workflow dump (0.436648ms)
+✔ Physical workflow law (0.140452ms)
+✔ Physical workflow swim (0.145359ms)
+✔ Physical workflow broker (0.121033ms)
+✔ Physical workflow barber (0.186831ms)
+✔ Physical workflow blockchain (0.153241ms)
+✔ Physical workflow aircraft-engine (0.122585ms)
+✔ Physical workflow helicopter (0.080932ms)
+✔ Physical workflow airplane-preflight (0.054362ms)
+✔ Physical workflow tugboat (0.080301ms)
+✔ Physical workflow maritime-duo (0.174073ms)
+✔ Physical workflow forklift (0.114102ms)
+✔ Physical workflow wind-turbine (0.044517ms)
+✔ Physical workflow blacksmith (0.061133ms)
+✔ Physical workflow construction (0.071498ms)
+✔ Physical workflow zoo (0.057576ms)
+✔ Physical workflow corrections (0.042944ms)
+✔ Physical workflow metacognition (0.043796ms)
+✔ Physical workflow metacognition_ops (0.048283ms)
+✔ Physical workflow anatomy (0.055473ms)
+✔ Physical workflow ekg (0.036615ms)
+✔ Physical workflow surgery (0.047221ms)
+✔ Physical workflow osats (0.055043ms)
+✔ Physical workflow city (0.093381ms)
+✔ Physical workflow diesel (0.051327ms)
+✔ Physical workflow riverboat (0.044757ms)
+✔ Physical workflow skyrun (0.053942ms)
+✔ Physical workflow courtroom (0.051608ms)
+✔ single real articulated movement and braking (2.154938ms)
+✔ doubles real articulated movement and braking (1.361683ms)
+✔ triples real articulated movement and braking (4.772668ms)
+✔ helicopter lifts, turns, translates and lands (2.001025ms)
+✔ fixed wing responds to pitch and bank (0.775278ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.233252ms)
+ℹ tests 50
+ℹ suites 0
+ℹ pass 50
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1203.404146
