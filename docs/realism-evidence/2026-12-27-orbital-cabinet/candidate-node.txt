@@ -1,0 +1,28 @@
+
+> orbital-slots@1.0.1 test
+> node --test test/engine.test.js test/presentation.test.mjs
+
+RTP=94.78% hit=31.6% partial=12.0% bonus=1/28
+✔ published weights sum to 100 (3.172504ms)
+✔ seeded RNG is deterministic; different seed differs (3.514139ms)
+✔ evaluate: five rockets on a line pays and triggers jackpot (2.665088ms)
+✔ evaluate: wild substitutes and best-win-per-line only (0.443368ms)
+✔ evaluate: 3 scatters award 8 free spins and pay 2x total bet (1.902088ms)
+✔ classify: partial return is a net loss, never a win (5.048481ms)
+✔ invalid bet / balance / ended session throw with no state change (6.548894ms)
+✔ loss limit ends the session (anti-chase invariant) (6.106357ms)
+✔ time limit blocks new paid spins (20.451625ms)
+✔ bonus spins are free, bet-locked, 2x, and do not retrigger (2.964079ms)
+✔ invariant sweep: 20k spins, integer credits, balance never negative, hash chain moves (1266.563976ms)
+✔ simulation: RTP and hit rate in published band (seeded, 300k paid spins) (7855.850272ms)
+✔ single-file rebuild preserves the entire current template and exact engine bytes (3.670975ms)
+✔ desktop fit and privacy link are canonical source, not artifact-only edits (0.732765ms)
+✔ neutral material layers and narrow label space are static; existing outcome selectors survive (0.689039ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9377.563608

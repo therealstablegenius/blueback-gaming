@@ -1,0 +1,23 @@
+✖ single-file rebuild preserves the entire current template and exact engine bytes (41.063783ms)
+✖ desktop fit and privacy link are canonical source, not artifact-only edits (5.332852ms)
+✖ neutral material layers and narrow label space are static; existing outcome selectors survive (37.275717ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 734.491211
+
+✖ failing tests:
+
+✔ Orbital Slots: actual receipt renderer displays honest settled values and clears old results (68.430923ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 335.86914
