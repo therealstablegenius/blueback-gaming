@@ -110,3 +110,34 @@ records, telemetry, audio or commercial use. No outreach or requests sent.
 The missing input remains an agency-approved historical EMS-only aggregate
 with a defined observation period, scope, suppression rules, and explicit
 commercial-use permission; a billing KPI or budget projection cannot substitute.
+
+
+### December 27 — Missouri EMS facility-source qualification (hold)
+
+The official Missouri DHSS [Ambulance Services directory metadata](https://gis.mo.gov/arcgis/rest/services/DHSS/Ambulance_Services/FeatureServer)
+identifies the Time Critical Diagnosis unit as its maintainer and describes
+station/service-related geographic attributes. Reviewed public directory
+description only on December 27, 2026; feature rows, coordinates, capacity
+values, queries and edit operations were not accessed. The directory
+acknowledges DHSS ownership, but does not establish observation vintage,
+update cadence, facility-vs-mobile-position semantics or commercial reuse
+permission. Treat its provenance as UNKNOWN / NOT QUALIFIED, with no
+HISTORICAL or AUTHORIZED_LIVE ingestion tag, no map markers, and no coverage
+or call-wave eligibility. A query interface is not a license or a live feed.
+
+Before a statewide or Kansas City facility candidate can enter the GIS
+ledger, obtain publisher confirmation that positions describe fixed public
+facilities rather than responder/incident locations; verify record dates,
+coordinate accuracy, reuse and redistribution scope, and whether capacity
+fields are inventory rather than on-duty or available vehicles. Approve only
+read-only static data and keep it separate from EMS-only delayed aggregate
+demand. Do not convert ambulance counts to estimated real response capacity.
+The [Missouri DHSS EMS office](https://health.mo.gov/providers/emergency-medical-services)
+is an official program reference; its operational reporting systems are not
+authorized data sources for this app. No accounts, outreach, requests for
+records, purchases or credentials were created.
+
+The indexed Open Data KC catalog still reports Fire Stations last updated
+November 2, 2026 (as needed) and KCPD Calls For Service December 7, 2026
+(monthly police-dispatched records only). No new source vintage or authorized
+actual feed found. Existing source labels and SIM scenarios stay unchanged.
