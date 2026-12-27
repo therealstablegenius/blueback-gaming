@@ -1,7 +1,7 @@
 import {EPISODES} from './campaign.js';
 import {utilityComparison} from './arsenal-compare.js';
 import {MODEL_IDS} from './arsenal-models.js';
-import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,browseEquipment,catalogCanInspect,CATALOG_DOMAINS,CATALOG_READINESS_LABELS,validUtility,utilityChapterFit} from './arsenal.js';
+import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,browseEquipment,catalogCanInspect,CATALOG_DOMAINS,CATALOG_READINESS_LABELS,validUtility,utilityChapterFit,utilityDebrief} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
   const loadout=createLoadoutSession(storage);
   let role='ally',episode=1,comparisonOrigin=null;
@@ -274,3 +274,12 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
 
 
 
+// Terminal result presentation, intentionally separate from character and
+// campaign scoring. Every attempt overwrites both lines including empty detail.
+export function renderUtilityDebrief(root,state){
+ const report=utilityDebrief(state),summary=root.querySelector('#result-utility-summary'),detail=root.querySelector('#result-utility-detail');
+ root.hidden=!report;
+ summary.textContent=report?.summary??'';
+ detail.textContent=report?.detail??'';
+ detail.hidden=!report?.detail;
+}

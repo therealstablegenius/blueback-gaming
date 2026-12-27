@@ -1,0 +1,27 @@
+# Utility debrief — reserve checkpoint
+December 27, 2026 · Parent `f34d7fb51fcfba0b2820fb4405ad789b42022c13`
+
+## Delivered
+Both fictional protagonist and companion campaign roles now see an attempt-only **Utility debrief** on the actual success/failure result panel. Before this change, the result showed aggregate score, machine encounters and time but discarded the contribution of the selected equipment.
+
+- Display the actual utility name and spent/available charges (or Caretaker's chapter-specific check-in capacity). Float Petal correctly reports that it is not usable in non-survivor chapters; the equipped preference is preserved.
+- Account for only directly attributable health/shield gain, companion recovery count, completed Glyph Key patterns, and optional utility points. Passive shield regeneration, mission score, simulated damage and unrelated actor changes do not count. An unfinished glyph pattern spends a charge but earns no completion/points. A guide or barrier activation is not claimed to have completed a mission or prevented damage.
+- Rejected, inactive, paused and cooldown actions do not inflate the receipt. New attempts have a fresh inventory; the result replaces old details. No persistent analytics, accounts, network requests, external imagery or real-world device data.
+- Added a compact text-only result section, with no new controls or 3D models. The terminal view uses the existing result function and mobile/controller menu layout. The only edits in the shared game entry are the result renderer import and terminal call; character, dialogue, facial rig, narration, campaign, world renderer, terrain and physics sources remain byte-identical to the arsenal parent.
+
+## Reuse and performance
+- Canonical arsenal remains 58 entries, including 18 playable utilities, 33 playable vehicle-operation entries, two standard-issue entries and five inspection-only concepts. Retains the 34 original standalone models and canonical fleet renderer rather than duplicating meshes or importing content.
+- Exact pinned Three.js r170 blob `6bc781491ae24ffd29ee22c8f019cdb67c2c61b7`; shared Blueback input blob `4b86115c18a3ec456b8ac33fc3445f1d6ce1d881` matches main. Reviewed main's shared aviation, terrain, vehicle/physics and cinematic inventory, existing THE DON campaign/fleet/render paths, and the production realism branch. No external dependencies or new media. No per-frame receipt writes or mesh/draw-call growth; accounting happens only on successful activation and renders once at terminal result.
+- Source delta across the five changed browser assets: +3,721 bytes raw, +1,111 bytes summed gzip (Python gzip, deterministic mtime=0). No claim of frame-rate gain or hardware benchmarking.
+
+## Executed evidence
+- Node 24.24.0, exact branch source with locally staged hash-matched shared Three.js/input dependencies: parent 217/217, candidate 224/224 (7 new cases). All 18 utilities × 9 episodes × 2 roles have terminal capacity checks (324 combinations). Tests exercise capped restoration, recovery, optional score attribution, rejected activation, partial/complete glyph puzzles and stale-result reset. Parent negative control rejects the new result renderer export.
+- Cross-regression includes 928 projection checks for all 58 catalog previews (two detail tiers × eight turns), 216 relief fleet/role/chapter support combinations, fixed-wing/marine/cave/ground controls, character baseline and all existing campaign unit tests.
+- Actual loopback Chromium 158 (software WebGL) keyboard Don episode 9, Supply Loom: activated once, denied repeated cooldown action, played to a genuine mission loss, result showed 1/2 used and +75 optional points. Replay returned to two charges and hid the previous result. No mission-state injection.
+- Separate actual DOM layout fixtures on 900×700, 390×844, and 320×568: completed triage and failed incompatible utility cases, no horizontal overflow, no stale result detail. These are constructed terminal fixtures, not full campaign wins.
+- Actual loopback Chromium 390×844 emulated touch, ally episode 9: same Supply Loom terminal loss and replay assertions passed via touch; no injected mission state. Both actual browser cases reported no page errors or HTTP failures.
+
+## Reserve boundary and coordination
+Read-only main `e521f503136b91015325190365127b22e1858901` and production `1eff67da19f67403d98907727d71204bb0b73a23` reviewed; production advanced during this run with a character-rig and realism evidence checkpoint (no files changed by this feature). Arsenal parent was 106 ahead / 35 behind production; draft PR #266 remained nonmergeable before this checkpoint. Do not merge, rebase, or replace the realism branch; a separate integration review must reconcile shared game/result/UI files. Existing campaign and both roles remain intact in this reserve branch. Reviewed the six feature-branch workflow definitions and 22 main workflow trigger definitions: production deployment pushes are restricted to main (Azure also checks azure-*); THE DON release gate targets the-don-release, not the arsenal branch. No workflow changes or production operation.
+
+Not executed here: full nine-episode real-browser completion, physical phone/controller, real hardware GPU/FPS benchmark, integrated latest realism/arsenal build, narration playback or complete release gate. Next: coordinate result seam integration with production, then run the approved campaign/release matrix without production deployment.

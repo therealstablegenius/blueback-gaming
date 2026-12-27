@@ -1,0 +1,333 @@
+THE DON reserve utility debrief — 2026-12-27
+Parent f34d7fb51fcfba0b2820fb4405ad789b42022c13
+
+Parent suite summary:
+ℹ tests 217
+ℹ suites 0
+ℹ pass 217
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7990.269317
+
+Parent negative-control:
+SyntaxError: The requested module '../public/the-don/arsenal-ui.js' does not provide an export named 'renderUtilityDebrief'
+
+Candidate suite (node --test the-don-tests/*.test.mjs):
+✔ Bridge Guard has bounded activation, role isolation, and no objective or health change in all 18 chapter/role contexts (153.374496ms)
+✔ Only existing fictional companion pulse damage is halved, across all roles and difficulty levels (2.168878ms)
+✔ Bridge Guard reuses original PBR shell and reduced asset with bounded animation and framing (156.144621ms)
+✔ Caretaker is a bounded, proximity-based optional care check-in in all 18 chapter and role contexts (47.234797ms)
+✔ Caretaker cannot double-credit a contacted person; nearest eligible partner wins and secured survivors do not count (0.689449ms)
+✔ Caretaker reuses the original named PBR pack and animated marker in both LODs (30.31467ms)
+✔ equipment search matches case-insensitive words across name, domain and description (26.663661ms)
+✔ every equipment identity is searchable with its own readiness, and unknown values fail closed (7.782594ms)
+✔ equipment facet counts predict actual results across all chapters, searches, domains and readiness choices (598.958591ms)
+✔ catalog handlers equip, search, combine filters, release preview and preserve role selection (49.120233ms)
+✔ HUD exposes contextual readiness, preserves input labels, and clears stale hints as the game state changes (39.809735ms)
+✔ domain and inspection filters partition the catalog without inventing playable access (16.142659ms)
+✔ locker combines domain, preview readiness and search, resets all filters, and retains unsaved role choices (576.943263ms)
+✔ locker updates both facet labels in place without equipping, persisting or disabling zero-count choices (536.353059ms)
+✔ sequential edits from separate lockers preserve the opposite role and the visible mission choice (100.3538ms)
+✔ a blocked or malformed loadout read never replaces stored role choices; pending edits retry safely (121.107867ms)
+✔ a failed write retains session changes without clobbering an externally updated untouched role (71.018985ms)
+✔ all 58 model triggers have distinct accessible names and provide their own explicit return-focus target (133.278973ms)
+✔ utility HUD distinguishes active time from cooldown for both roles in all nine chapters (101.444691ms)
+✔ chapter-compatible filter uses real chapter modes and never promises instantaneous activation (38.959134ms)
+✔ briefing and locker warn of a chapter-incompatible utility, retain role preferences, and show the effective check-in capacity (36.714202ms)
+✔ HUD never promises incompatible or exhausted charges; a final active effect and glyph challenge may finish (114.158367ms)
+✔ briefing comparison is chapter-aware, read-only until explicitly equipped, and isolated by role (125.074001ms)
+✔ comparison inspection reuses canonical preview, closes before replacing openers, and never equips implicitly (64.364954ms)
+✔ catalog utility shortcuts compare all other utilities in every role and chapter without changing loadouts (225.738958ms)
+✔ comparison return follows only a visible originating row without changing selection or filters (101.125922ms)
+✔ explicit comparison equipment swap retains the prior item for reversible review, with one saved slot per role (74.987489ms)
+✔ finite utility stock does not regenerate when cooldown ends, while a fresh attempt restores the selected inventory (32.109239ms)
+✔ Glyph HUD distinguishes current puzzle, cooldown after expiry, and permanent depletion in all role/chapter contexts (14.846327ms)
+✔ all distinct utility pairs across nine chapters use canonical fit, capacity and recharge without mutation (146.983464ms)
+✔ non-utility IDs, duplicate IDs and unknown IDs do not create misleading comparison slots (0.352401ms)
+✔ every utility and chapter in both roles has a clean terminal receipt, without advertising impossible charges (24.649626ms)
+✔ successful healing and restoration attribute only immediate, actual capped gains, not damage, passive regen or mission score (4.93168ms)
+✔ medsling recovery is distinct from healing; refused attempts, pause and terminal actions cannot add receipts (3.345621ms)
+✔ supply/check-in/archive points do not double-count mission rewards, and unavailable check-ins are excluded (6.860807ms)
+✔ glyph starts consume charges but only fully matched patterns award utility points (1.496034ms)
+✔ report and barrier uses count without implying score, mission progress or prevented damage (2.550713ms)
+✔ terminal view overwrites and hides stale benefit text on repeat and inactive attempts (0.654446ms)
+✔ all actual fleet display previews reuse operation geometry budgets and animated LODs, then release all resources exactly once (1724.166479ms)
+✔ all selectable utility previews retain the prior asset model and all concepts and standard-issue equipment are previewable (495.207522ms)
+✔ Field Grid is an emergency reserve, valid for both modes in every episode but never stacks with a live field (128.640008ms)
+✔ reserve and ordinary relay remain distinct and use the original animated PBR model (203.279848ms)
+✔ Float Petal promotes one existing original Rescue identity, not a new asset or vehicle (16.535662ms)
+✔ all eighteen chapter/role contexts are supported or explicitly gated, with no free objective mutation (22.3088ms)
+✔ live group status follows existing escort and evacuation events, never includes waiting NPC locations (0.598021ms)
+✔ reused Float Petal original PBR shape and animation remain identical in both bounded detail tiers (14.564832ms)
+✔ Glimpse reports the actual chapter objective in all 18 role/episode contexts and tracks changes read-only (57.036259ms)
+✔ Glimpse is finite: no refresh by reading or reusing, 8-second scan and 12-second cooldown, pause and retry safe (1.041559ms)
+✔ Lightbridge is original inspection-only art with sculpted panels and visible luminous identity at both detail tiers (416.399489ms)
+✔ Lightbridge uses the unchanged locker adapter and actual fitted camera at eight angles for both tiers (437.586383ms)
+✔ MedSling recovery is an optional, bounded inventory choice in all nine chapters and both roles (363.321656ms)
+✔ MedSling keeps ordinary recovery, Mender and Triage separate and persists only a role selection (41.668625ms)
+✔ MedSling reuses the original two-tier PBR cradle and animated registration tab without extra geometry (507.258583ms)
+✔ focused menu moves only among visible enabled controls, adjusts native selects, and activates real controls (11.50969ms)
+✔ menu uses fresh standard controller edges, neutral on scope changes, blur, device swap and disconnect (6.57745ms)
+✔ shoulder edges jump to first enabled action per visible locker domain without activating (35.554563ms)
+lumen-pulse {"near":{"triangles":392,"meshes":11},"far":{"triangles":212,"meshes":8}}
+aegis-field {"near":{"triangles":1352,"meshes":10},"far":{"triangles":332,"meshes":7}}
+iris {"near":{"triangles":432,"meshes":12},"far":{"triangles":120,"meshes":8}}
+echo {"near":{"triangles":616,"meshes":12},"far":{"triangles":184,"meshes":6}}
+whisper {"near":{"triangles":348,"meshes":11},"far":{"triangles":108,"meshes":6}}
+mender {"near":{"triangles":396,"meshes":14},"far":{"triangles":108,"meshes":7}}
+harbor {"near":{"triangles":332,"meshes":11},"far":{"triangles":176,"meshes":6}}
+glimpse {"near":{"triangles":440,"meshes":12},"far":{"triangles":132,"meshes":6}}
+glyph {"near":{"triangles":612,"meshes":16},"far":{"triangles":180,"meshes":9}}
+supply {"near":{"triangles":472,"meshes":16},"far":{"triangles":96,"meshes":7}}
+lifeline {"near":{"triangles":428,"meshes":15},"far":{"triangles":140,"meshes":8}}
+cairn {"near":{"triangles":756,"meshes":19},"far":{"triangles":252,"meshes":11}}
+wren {"near":{"triangles":188,"meshes":14},"far":{"triangles":176,"meshes":13}}
+zephyr {"near":{"triangles":120,"meshes":9},"far":{"triangles":84,"meshes":6}}
+silt {"near":{"triangles":136,"meshes":11},"far":{"triangles":88,"meshes":7}}
+mosaic {"near":{"triangles":796,"meshes":19},"far":{"triangles":316,"meshes":13}}
+veil-vest {"near":{"triangles":392,"meshes":22},"far":{"triangles":240,"meshes":12}}
+dune-mask {"near":{"triangles":756,"meshes":15},"far":{"triangles":236,"meshes":8}}
+medsling {"near":{"triangles":200,"meshes":14},"far":{"triangles":116,"meshes":7}}
+float {"near":{"triangles":1224,"meshes":12},"far":{"triangles":320,"meshes":7}}
+relay-tower {"near":{"triangles":420,"meshes":14},"far":{"triangles":240,"meshes":9}}
+storybox {"near":{"triangles":452,"meshes":16},"far":{"triangles":188,"meshes":8}}
+field-grid {"near":{"triangles":348,"meshes":17},"far":{"triangles":132,"meshes":10}}
+shelter {"near":{"triangles":204,"meshes":17},"far":{"triangles":108,"meshes":9}}
+lightbridge {"near":{"triangles":432,"meshes":25},"far":{"triangles":300,"meshes":14}}
+triage {"near":{"triangles":368,"meshes":16},"far":{"triangles":104,"meshes":9}}
+trace-gloves {"near":{"triangles":336,"meshes":22},"far":{"triangles":216,"meshes":12}}
+sable-kit {"near":{"triangles":404,"meshes":15},"far":{"triangles":152,"meshes":9}}
+bridge-guard {"near":{"triangles":176,"meshes":11},"far":{"triangles":116,"meshes":6}}
+caretaker {"near":{"triangles":300,"meshes":13},"far":{"triangles":120,"meshes":9}}
+roadrunner {"near":{"triangles":760,"meshes":23},"far":{"triangles":200,"meshes":17}}
+tideway {"near":{"triangles":356,"meshes":25},"far":{"triangles":106,"meshes":11}}
+breakwater {"near":{"triangles":456,"meshes":25},"far":{"triangles":116,"meshes":9}}
+bluehaven {"near":{"triangles":448,"meshes":25},"far":{"triangles":116,"meshes":9}}
+✔ original PBR models have near/far geometry with finite vertex data and lower far-level triangle budgets (1035.327293ms)
+✔ five support concepts use bounded detailed and reduced PBR meshes, with matching decorative animation poses (13.771457ms)
+✔ protective concept artwork has visible original front and rear marks in both LODs (172.988628ms)
+✔ story, energy, shelter, traversal and relief equipment use bounded PBR geometry and identical decorative LOD poses (15.608535ms)
+✔ fifteen concept and standard-issue models fit the current locker camera through all eight turns in either detail tier (675.204479ms)
+✔ remaining two equipment concepts and playable Caretaker and Bridge Guard retain the original model registry and readiness (43.804708ms)
+✔ both issued equipment displays use bounded PBR geometry and preserve identical decorative LOD poses (8.408092ms)
+✔ Aegis reduced guard keeps the three original orbital hoops and their centerline geometry while reducing only tube tessellation (1.865881ms)
+✔ Trace and Sable have original visible two-sided inspection marks and matching cosmetic LOD poses (19.906145ms)
+✔ original optical utilities keep distinctive volumetric PBR silhouettes and detail reduction (279.798597ms)
+✔ all three optical utilities in the real locker adapter fit both detail tiers through eight turns (159.323865ms)
+catalog camera projection: {"combinations":928,"vertices":618088,"minFill":0.6039509797177705,"peak":0.8400000000000011}
+✔ all 58 original previews fit both quality tiers at all eight turns without clipping (2844.823526ms)
+✔ camera fitting accommodates narrow and wide inspection aspects and rejects malformed geometry/aspect (7.936888ms)
+turntable cache: {"models":58,"coldFits":464,"revisits":928,"skippedSweeps":1856}
+✔ all 58 entries switch in one lazy context; outgoing actual Three resources are disposed once (1864.500555ms)
+✔ context interruption removes stale metrics, blocks controls and redraws the newest selection on restore (47.122212ms)
+✔ initialization and render failures release resources, clear stale stats, and permit a fresh inspection (71.028068ms)
+✔ context loss detected during a static draw cannot publish stale ready metrics (15.085517ms)
+✔ quality toggles reuse exact camera framing; turns and asset selections refit it (20.605222ms)
+✔ explicit inspection dismissal returns keyboard focus to its latest visible opener, while scripted closure never steals focus (128.956291ms)
+✔ lost context and rendering errors move focus off disabled preview controls without stealing external focus (20.692474ms)
+✔ direct horizontal drag shares the existing eight turntable detents without redraws for taps, jitter or a second pointer (700.6838ms)
+✔ cancel, lost capture, model replacement, context loss and close terminate a drag before any further draw (22.578457ms)
+✔ each selected model fits at most eight headings; repeated turns skip both LOD vertex sweeps (1835.672951ms)
+✔ vertical and ambiguous diagonal gestures never turn the model, while horizontal intent keeps control until release (7.956767ms)
+✔ focused preview offers reversible keyboard turns and a reset without disturbing LOD, gameplay or opener focus (12.252869ms)
+✔ reselecting an already open asset from either opener retains its exact pose, LOD, resources and frame cache (655.792294ms)
+✔ redundant model open during a context interruption does not restore stale metrics or rebuild before recovery (26.269967ms)
+✔ explicit reverse and reset buttons preserve pose cache, LOD and focus, including interruption (590.57124ms)
+✔ Relay Crown is selectable in every episode and role and only reports the fictional companion state (83.6049ms)
+✔ Relay Crown retains its original animated two-tier PBR model and saves separately per role (69.005038ms)
+✔ Shelter Arc trades mobility for bounded personal restoration at either existing arena landmark in both roles and all nine episodes (31.837475ms)
+✔ Shelter permits either depleted resource, cannot stack or exceed caps, and reuses the original two-tier PBR pavilion (23.181114ms)
+✔ original Storybox is selectable and captures two distinct game-only milestones for each of 18 role/chapter contexts (215.02683ms)
+✔ both already attained milestones may be archived once each, but inaccessible or failed missions never award bonus (0.816429ms)
+✔ Storybox reuses its exact two-tier original PBR model, keeps dial animation coherent, and saves per role without new storage keys (52.80196ms)
+✔ four original support utilities retain named volumetric PBR identity in both LODs and unchanged balance (267.602183ms)
+✔ four support models fit the actual locker camera at eight angles for both detail tiers (491.927246ms)
+✔ Triage Arc promotes the existing preview to bounded team-support inventory in every episode and role (97.037693ms)
+✔ Triage Arc retains distinct Mender balance, local role preference and the original animated PBR geometry (48.81397ms)
+✔ catalog covers all twelve domains; identities unique, playable utilities have bounded charges and cooldowns (43.244739ms)
+✔ loadouts are local, role-specific, validated, and recover from invalid/blocked storage (3.367153ms)
+✔ each chapter and both roles accept every playable utility and preserve baseline mission state (202.082205ms)
+✔ mender affects nearest injured eligible player or ally only and retry never spends or resurrects (0.777131ms)
+✔ relay, decoy and barrier are bounded and cannot stack with the baseline field (5.56855ms)
+✔ guides are fictional, expire in simulation time, consume finite charges, and cannot activate after completion (37.797132ms)
+✔ Glyph Key matches three fictional symbols across all episodes and both roles without advancing objectives (110.081666ms)
+✔ Glyph Key rejects expiration and inactive mission and only spends a starting charge (1.946993ms)
+✔ Supply Loom delivers at each existing arena landmark once across nine episodes and both roles (21.062762ms)
+✔ Supply Loom rejects distant or non-playing deliveries, supports either order, and resets on new runs (0.596979ms)
+✔ catalog is a one-to-one projection of all playable fleet IDs and preserves episode and role (57.441339ms)
+✔ shared utility readiness is read-only, agrees with blocked activation, and changes with mission context (129.707462ms)
+✔ Bluehaven is a genuine original maritime relief operation, not a second catalog item or equippable infantry utility (541.891665ms)
+✔ original offshore art reuses the archive model, points forward, preserves both silhouettes and disposes preview assets exactly once (409.935781ms)
+✔ actual Bluehaven renderer sets an elevated bridge and switches to matching chase LOD without changing simulation state (128.297403ms)
+✔ Breakwater offers the existing original Sea asset as one playable harbor support course for every chapter and both roles (198.114175ms)
+✔ Breakwater shared slate/cyan PBR geometry keeps the original broad deck and forward bridge at both detail tiers, with a matching animated lantern (113.623755ms)
+✔ Breakwater uses the elevated bridge station and the same chase mesh in both actual renderer paths without changing the game state (275.032342ms)
+✔ all nine playable arenas have reachable, separately named fictional cave entrances (21.386269ms)
+✔ nine original cave palettes preserve 230 scenery transforms in 20 shared geometry batches (339.510606ms)
+✔ all 9 episodes and both playable roles have named speakers, goals and fictional dialogue (23.132385ms)
+✔ manual dialogue rotates, respects proximity/cooldown, and never speaks for a downed companion (0.80308ms)
+✔ contextual dialogue responds to injury, distance, objective progress, extraction and morale (6.605671ms)
+✔ trust and morale follow observed state and remain bounded (29.28505ms)
+✔ completion persistence is one record per chapter and filters out future/replayed history (2.941421ms)
+✔ malformed or unavailable storage cannot inject dialogue or corrupt continuity (0.356987ms)
+✔ historical archive quotes are separated from role dialogue and carry official transcript links (0.51762ms)
+✔ all nine chapter outcomes survive a reload and continue across role switches (1.122832ms)
+✔ nine distinct episodes, both protagonist roles, valid initial state (2.751765ms)
+✔ movement, shield, independent companion and deterministic drone population (49.233834ms)
+✔ collect, rescue, escort, defense and boss missions all support completion (39.776552ms)
+✔ failure, storage reset fallback, no invalid mode (0.689999ms)
+✔ all 11 stations accessible, persistent tour achievement and 24 named local personnel (5.911325ms)
+✔ mess meals and role-aware original conversations persist, with cooldown (2.736302ms)
+✔ video URL constraints and an offline rotating local bulletin (0.641626ms)
+✔ cave transport silhouettes keep both role-specific PBR tiers in one locker/operation model factory (700.804094ms)
+✔ both cave transports preserve all nine original chapter contexts, both roles, auxiliary and pause (12.807134ms)
+✔ comparison reads exact fictional fleet and existing course records for every pair (122.878493ms)
+✔ comparison cannot admit non-cave craft to an embedded operation or invent an unknown reference (31.097701ms)
+✔ comparison markup uses scoped row headers and clears old data rather than retaining a stale candidate (8.555709ms)
+✔ briefing, catalog and embedded cave handoffs carry the selected role and all nine chapters despite opposing stored preferences (161.786049ms)
+✔ legacy links, malformed contexts and embedded-only fleet restrictions resolve deterministically without changing roles (1.661053ms)
+✔ each checkpoint is recorded once and matches actual scoring across all 594 craft/role/episode combinations (226.361745ms)
+✔ paused, skipped and restarted courses retain exactly their own records (5.300946ms)
+✔ the debrief is session only; the Garden persists existing best totals and no checkpoint journal (0.8828ms)
+✔ five fixed-wing designs have distinct original silhouettes and named canonical PBR parts within lower LOD triangle budgets (311.6553ms)
+✔ all five fixed-wing arcade craft retain both roles, nine chapter contexts, steering, auxiliary and pause (4.638878ms)
+✔ hangar preview uses the actual PBR adapter and releases it before live graphics; course loss stays recoverable (325.934862ms)
+✔ actual mobility resize updates canvas and projection only when viewport dimensions change (0.618322ms)
+✔ graphics loss is observable before dispatch, idempotent, and restoration requires both event and healthy GL (4.23498ms)
+✔ closing a renderer detaches both graphics handlers before forceContextLoss (0.324719ms)
+✔ all 594 role/episode/craft courses retain complete state across repeated loss and explicit recovery (407.041818ms)
+✔ graphics recovery preserves a manual pause, completed debrief, and absence of a course (3.321805ms)
+✔ all five ground relief roles have distinct named PBR pieces in both shared operation and locker LODs (802.727594ms)
+✔ ground relief art leaves all 90 chapter and role course starts and abstract support mechanics intact (11.243329ms)
+✔ all 594 vehicle, episode and role combinations expose five read-only checkpoint views (343.369624ms)
+✔ flight, dive and flat-route corrections match actual game directions (0.547415ms)
+✔ the two-dimensional ring and its exact boundary agree with actual clearance (7.354029ms)
+✔ large offsets retain the target bearing on screen and paused guidance remains frozen (1.036542ms)
+✔ three halo and lift flyers preserve original distinct PBR identities in operation and catalog, with Garden standard unchanged (96.950531ms)
+✔ decorative halo inserts use shared game-clock animation and both LODs reset identically (16.911513ms)
+✔ the entire flight, maritime and relief fleet sorts deterministically without changing the catalog (9.325949ms)
+✔ embedded cave missions never expose non-cave craft regardless of category or sort (12.234272ms)
+✔ read-only hangar records reflect real arcade values, zero records, and existing relief highs (4.796386ms)
+✔ fleet buttons use actual labels and route selection callbacks after changing order (6.984523ms)
+✔ relief category selects exactly the twelve support-course craft across domains (1.589445ms)
+✔ fleet search intersects domain, sort and fictional support metadata (15.055762ms)
+✔ controller neutral handshake; deadzone, finite axes and opposing power (4.822646ms)
+✔ edge-only commands never repeat while held; releases and re-presses fire (1.859442ms)
+✔ controller disconnect, replacement and focus reset ignore stale commands (0.627225ms)
+✔ three maritime relief vessels retain their own named PBR silhouettes in both operation and locker LODs (318.73195ms)
+✔ maritime relief art preserves all 54 episode/role operation starts and the existing abstract support loop (21.451107ms)
+zephyr {"detailed":{"triangles":1408,"meshes":14},"reduced":{"triangles":240,"meshes":10}}
+aster {"detailed":{"triangles":1416,"meshes":14},"reduced":{"triangles":224,"meshes":8}}
+solstice {"detailed":{"triangles":1368,"meshes":12},"reduced":{"triangles":188,"meshes":7}}
+wren {"detailed":{"triangles":1500,"meshes":23},"reduced":{"triangles":236,"meshes":11}}
+orchid {"detailed":{"triangles":1524,"meshes":25},"reduced":{"triangles":260,"meshes":13}}
+cloudline {"detailed":{"triangles":1468,"meshes":19},"reduced":{"triangles":264,"meshes":12}}
+kite {"detailed":{"triangles":828,"meshes":15},"reduced":{"triangles":172,"meshes":9}}
+petal {"detailed":{"triangles":768,"meshes":11},"reduced":{"triangles":160,"meshes":7}}
+spark {"detailed":{"triangles":1968,"meshes":11},"reduced":{"triangles":252,"meshes":8}}
+veil {"detailed":{"triangles":1396,"meshes":13},"reduced":{"triangles":228,"meshes":9}}
+humming {"detailed":{"triangles":1780,"meshes":14},"reduced":{"triangles":308,"meshes":10}}
+arc {"detailed":{"triangles":1856,"meshes":11},"reduced":{"triangles":268,"meshes":8}}
+mistral {"detailed":{"triangles":1792,"meshes":15},"reduced":{"triangles":320,"meshes":11}}
+lark {"detailed":{"triangles":2604,"meshes":13},"reduced":{"triangles":340,"meshes":11}}
+comet {"detailed":{"triangles":2568,"meshes":10},"reduced":{"triangles":292,"meshes":7}}
+lumen {"detailed":{"triangles":1244,"meshes":11},"reduced":{"triangles":216,"meshes":8}}
+drift {"detailed":{"triangles":796,"meshes":14},"reduced":{"triangles":188,"meshes":10}}
+tideglide {"detailed":{"triangles":1044,"meshes":24},"reduced":{"triangles":300,"meshes":14}}
+dustkart {"detailed":{"triangles":628,"meshes":25},"reduced":{"triangles":236,"meshes":15}}
+shieldkart {"detailed":{"triangles":632,"meshes":25},"reduced":{"triangles":240,"meshes":15}}
+deepwatch {"detailed":{"triangles":1268,"meshes":20},"reduced":{"triangles":284,"meshes":12}}
+cairn {"detailed":{"triangles":1200,"meshes":31},"reduced":{"triangles":264,"meshes":15}}
+bastion {"detailed":{"triangles":892,"meshes":28},"reduced":{"triangles":252,"meshes":16}}
+apricot {"detailed":{"triangles":864,"meshes":25},"reduced":{"triangles":248,"meshes":15}}
+stoneback {"detailed":{"triangles":860,"meshes":25},"reduced":{"triangles":244,"meshes":15}}
+mosaic {"detailed":{"triangles":1288,"meshes":27},"reduced":{"triangles":252,"meshes":13}}
+silt {"detailed":{"triangles":1304,"meshes":16},"reduced":{"triangles":216,"meshes":8}}
+puffer {"detailed":{"triangles":1404,"meshes":15},"reduced":{"triangles":212,"meshes":9}}
+albatross {"detailed":{"triangles":1464,"meshes":20},"reduced":{"triangles":224,"meshes":10}}
+bluehaven {"detailed":{"triangles":448,"meshes":25},"reduced":{"triangles":116,"meshes":9}}
+roadrunner {"detailed":{"triangles":760,"meshes":23},"reduced":{"triangles":200,"meshes":17}}
+breakwater {"detailed":{"triangles":456,"meshes":25},"reduced":{"triangles":116,"meshes":9}}
+tideway {"detailed":{"triangles":356,"meshes":25},"reduced":{"triangles":106,"meshes":11}}
+✔ all 33 fictional vehicles have finite PBR geometry at both tiers and fewer reduced triangles/meshes (617.931459ms)
+✔ auto detail uses hysteresis, explicit detail overrides it, precisely one LOD visible (10.630215ms)
+✔ mobile auto lowers rendering cost; override is bounded and invalid preferences recover (7.400338ms)
+✔ cave-kart running gear and marine rotary housings animate at both tiers without changing the Garden display (105.095251ms)
+✔ four personal flyers have unique original silhouettes in both operation tiers and the locker (373.341913ms)
+✔ Humming decorative inserts animate deterministically in both tiers without affecting Garden or other craft (17.825005ms)
+✔ all 33 craft distinguish unrecorded, zero-ring, partial and maxed bests (381.798607ms)
+✔ record filters compose with category, existing order, multiword search and embedded cave restrictions (1.300539ms)
+✔ list view exposes available score or absent record without pretending missing support is zero (2.799502ms)
+✔ availability facets reflect category and text before progress selection, including overlapping goals and embedded scope (38.549818ms)
+✔ vehicle auxiliary controls and the common activation guard agree across all 594 craft/role/episode combinations (156.425241ms)
+✔ relief auxiliary hold does not spend a second charge merely by pausing and resuming (0.964764ms)
+✔ physical key aliases and touch pointers release independently (7.837197ms)
+✔ focus/pause clearing rejects stale repeats and ignored paused pointer/key input (0.320863ms)
+✔ vehicle records match the established scoring contract for all 33 craft, including zero-ring records (191.446559ms)
+✔ denied storage getter preserves debrief, replay highs, zero values and hangar ordering in this session only (39.995815ms)
+✔ quota failure retains local and session bests without replacing other Garden progress; recovery merges latest data (0.674506ms)
+✔ read denial and malformed Garden data never trigger a destructive replacement (1.020528ms)
+✔ replay resets each of the 594 craft/episode/role courses, retaining only the preceding summary (400.856114ms)
+✔ only completed courses replay, a fresh session has no comparison, and records do not grow (6.736529ms)
+✔ resume neutral gate preserves identity and discards held axes, shoulders and action edges in every vehicle context (153.428667ms)
+✔ real vehicle event loop requires neutral after pause-button and controller-menu resume, without blocking normal fresh controls (93.692923ms)
+✔ paused controller inspection redraws once per fresh edge without advancing course in every role/chapter/craft context (2884.694579ms)
+✔ fresh controller Back dismisses inspection then exits the hangar via the existing standalone or embedded return route (3.660916ms)
+✔ paused course Back returns only to hangar until the controller releases and presses it again (1.925791ms)
+✔ debrief Back has priority over a simultaneous replay selection and does not cascade to campaign (39.264794ms)
+✔ controller inspection navigation stays within the open turntable and never starts a course from stale background focus (12.838131ms)
+✔ embedded hangar reset restores only cave vehicles, preserving the campaign handoff and controller focus (2.476812ms)
+✔ Wren rescue and Orchid cargo keep distinct original relief silhouettes in both tiers and canonical locker models (142.650526ms)
+✔ both relief aircraft enter all 9 episode contexts in both protagonist modes without changing the arcade operation (8.963224ms)
+Visible indicator projected vertices checked: 66528
+✔ 33 craft select eight original station profiles, each with distinct grips at both low-budget PBR tiers (123.481477ms)
+✔ central game indicator bank fits six representative camera aspects without obscuring center (312.129017ms)
+✔ game meters and grip animate from real arcade state without mutation or resource allocations (57.926378ms)
+✔ actual renderer setup/replay, station/chase switching, and old shared resource disposal (247.149479ms)
+✔ Tideglide and Deepwatch original relief art shares the operation and locker PBR geometry with bounded budgets (163.031164ms)
+✔ watercraft maintain all 36 chapter/role arcade contexts, depth/surface movement, both auxiliary modes and pause (16.914342ms)
+✔ three winged personal craft retain distinct original volumetric art at both LODs and in the locker (80.08307ms)
+✔ 33 original selectable vehicles, ten personal machines, three jets and nine cave regions (5.893018ms)
+✔ all craft enter gameplay in both roles, steer and complete an abstract checkpoint course (440.808805ms)
+✔ pause freezes, auxiliary is game-balanced, submarine bounded, no invalid values (51.435705ms)
+✔ open-route scenery retains every original static transform in bounded shared batches (43.678044ms)
+✔ relief fleet work roles and catalog readiness agree; all 9 campaign cave sectors remain unchanged (40.201244ms)
+✔ wheel and inspection animations keep matching poses across both PBR geometry tiers (116.660916ms)
+✔ all 216 relief craft/episode/role combinations can clear five support checkpoints (121.907779ms)
+✔ support interactions reject out-of-window, cooldown, duplicate and paused scoring (1.51335ms)
+✔ held button spends one charge until release, support best is bounded and local (2.511543ms)
+✔ Roadrunner promotes exactly one original Land entry to an environmental support course, accessible in every role and episode (133.559524ms)
+✔ Roadrunner original shell and two PBR tiers have correctly forward-facing art, grounded wheels and identical model/animation ownership (87.537014ms)
+✔ Roadrunner actual renderer geometry uses the existing rover station and chase view in both quality tiers (81.812133ms)
+✔ 20,000 unique stable fictional names and tags with rotating duties (183.24949ms)
+✔ all three original operations and both roles support ground and remote pilot play (597.564664ms)
+✔ rescue, abstract pulse, cooldown, pause and pilot bounds (3.420974ms)
+✔ Garden local records persist and never double count repeated missions (6.428665ms)
+✔ Tideway is one promoted Sea asset, supported by the catalog, searchable hangar, comparison and role-specific entry (13.307759ms)
+✔ Tideway supports all eighteen fictional role/chapter courses, cooldowns, pause, local records and clean replay (68.126861ms)
+✔ Tideway retains its original teal/amber sealed hull, two matching PBR tiers and animated decorative beacon; previews share the canonical mesh (90.115433ms)
+✔ actual Tideway renderer uses the existing elevated bridge and chase mesh without state mutation; both quality paths and resource disposal work (524.587598ms)
+ℹ tests 224
+ℹ suites 0
+ℹ pass 224
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13648.038857
+
+Real loopback browser keyboard (Don, episode 9):
+Keyboard/Don terminal result: Utility debrief |  | Supply Loom · 1/2 charges used |  | Optional utility points: +75
+Retry: fresh 2-charge inventory, prior terminal result hidden
+
+Real loopback browser emulated touch (ally, episode 9):
+Utility activated: one charge spent and +75 optional points
+Touch/ally terminal result: Utility debrief |  | Supply Loom · 1/2 charges used |  | Optional utility points: +75
+Retry: fresh 2-charge inventory, prior terminal result hidden
+
+Constructed terminal browser layout fixtures:
+900x700: completed triage and failed incompatible utility fixtures; no horizontal overflow or stale benefit detail
+390x844: completed triage and failed incompatible utility fixtures; no horizontal overflow or stale benefit detail
+320x568: completed triage and failed incompatible utility fixtures; no horizontal overflow or stale benefit detail

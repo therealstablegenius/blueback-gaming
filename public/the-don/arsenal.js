@@ -195,7 +195,7 @@ export function createLoadoutSession(storage) {
 }
 export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
-  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {}),...(item.effect==='care-checkin'?{checkIns:[]}: {})};
+  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,receipt:{playerHealth:0,companionHealth:0,shield:0,points:0,patterns:0,recoveries:0},...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {}),...(item.effect==='care-checkin'?{checkIns:[]}: {})};
 }
 // Two existing fictional arena landmarks, never geographic coordinates.
 const SUPPLY_SITES=Object.freeze([
@@ -447,6 +447,41 @@ export function utilityAvailability(s){
   }
   return {available:true,code:'ready',reason:'',hint:''};
 }
+// Attempt-local accounting: record only synchronous positive changes from a
+// successful utility activation, never passive regeneration, mission score,
+// speculative damage prevention, or externally persisted data.
+function utilityImpact(s){return {playerHealth:s.player.hp,companionHealth:s.ally.hp,shield:s.shield,points:s.score};}
+function recordUtilityImpact(s,before,{pattern=false,recovery=false}={}){
+  const receipt=s.inventory.receipt,after=utilityImpact(s);
+  for(const key of Object.keys(before)){
+    // Recovery is counted separately, not as ordinary companion healing.
+    if(recovery&&key==='companionHealth')continue;
+    receipt[key]+=Math.max(0,after[key]-before[key]);
+  }
+  if(pattern)receipt.patterns++;
+  if(recovery)receipt.recoveries++;
+}
+const receiptAmount=n=>n>0&&n<.1?'less than 0.1':String(Math.round(n*10)/10);
+export function utilityDebrief(s){
+  if(!['complete','failed'].includes(s?.status))return null;
+  const inv=s.inventory,item=itemFor(inv?.id);
+  if(item?.ready!=='utility'||!inv.receipt)return null;
+  const fit=utilityChapterFit(item,s.episode),care=item.effect==='care-checkin';
+  const used=fit.compatible?(care?inv.checkIns.length:item.charges-inv.charges):0;
+  const noun=care?'check-in':'charge',capacity=fit.capacity;
+  const count=fit.compatible?used+'/'+capacity+' '+noun+(capacity===1?'':'s')+' used':'Not usable in this episode';
+  const receipt=inv.receipt,benefits=[];
+  if(receipt.playerHealth>0)benefits.push('Your health restored: '+receiptAmount(receipt.playerHealth));
+  if(receipt.companionHealth>0)benefits.push('Companion health restored: '+receiptAmount(receipt.companionHealth));
+  if(receipt.shield>0)benefits.push('Shield restored: '+receiptAmount(receipt.shield));
+  if(receipt.recoveries>0)benefits.push('Companion recoveries: '+receipt.recoveries);
+  if(item.effect==='glyph'&&used>0)benefits.push('Archive patterns completed: '+receipt.patterns);
+  if(receipt.points>0)benefits.push('Optional utility points: +'+receipt.points);
+  // The active effect, if any, ends with the attempt. A spent charge is not
+  // proof of an objective cleared or of damage actually prevented.
+  return {name:item.name,compatible:fit.compatible,used,capacity,summary:item.name+' · '+count,
+    detail:benefits.join(' · ')};
+}
 export function useUtility(s) {
   const readiness=utilityAvailability(s);
   if(!readiness.available)return {ok:false,reason:readiness.reason};
@@ -459,11 +494,12 @@ export function useUtility(s) {
     inv.effect.matched++;
     inv.activatedAt=s.time;
     if(inv.effect.matched===GLYPHS.length){
-      inv.effect=null;s.score+=100;
+      const before=utilityImpact(s);inv.effect=null;s.score+=100;recordUtilityImpact(s,before,{pattern:true});
       return {ok:true,reason:'Glyph Key: archive pattern recovered · +100 points.'};
     }
     return {ok:true,reason:'Glyph Key: '+inv.effect.matched+'/3 symbols matched.'};
   }
+  const before=utilityImpact(s);
   let message='',effect=null;
   if(item.effect==='care-checkin'){
     const care=caretakerStatus(s);
@@ -523,6 +559,7 @@ export function useUtility(s) {
     effect={kind:'guide',until:s.time+8};message='Lifeline Beacon: evacuation guide active.';
   }else return {ok:false,reason:'Utility not implemented.'};
   inv.charges--;inv.nextAt=s.time+item.cooldown;inv.activatedAt=s.time;inv.effect=effect;
+  recordUtilityImpact(s,before,{recovery:item.effect==='companion-recovery'});
   return {ok:true,reason:message};
 }
 // Glimpse reports only the authored arena's current game state. Count each
