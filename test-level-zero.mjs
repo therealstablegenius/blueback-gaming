@@ -1,0 +1,8 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { BOOK } from './axiom0-casino/floor/level-zero-book.js';
+const read = path => readFileSync(new URL(path,import.meta.url),'utf8');
+test('nine ordered missions and three acts',()=>{assert.deepEqual(BOOK.chapters.map(c=>c.level),[1,2,3,4,5,6,7,8,9]);assert.deepEqual(BOOK.chapters.map(c=>c.act),[1,1,1,2,2,2,3,3,3]);assert.equal(new Set(BOOK.chapters.map(c=>c.mode)).size,9);});
+test('nine unique scene headings with three objectives and two recorded decisions each',()=>{const scenes=BOOK.chapters.map(c=>{const beats=c.beats;assert.equal(beats.filter(b=>b.k==='place').length,1);assert.equal(beats.filter(b=>b.k==='list').length,1);assert.equal(beats.find(b=>b.k==='list').items.length,3);assert.equal(beats.filter(b=>b.k==='choice').length,2);assert.ok(beats.some(b=>b.who==='HOWARD (VOICE)'));assert.ok(beats.some(b=>b.who==='NARRATOR'));return beats[0].text;});assert.equal(new Set(scenes).size,9);});
+test('engine entry uses a dedicated id and page exposes shared engine hooks',()=>{const entry=read('./axiom0-casino/floor/level-zero.js');assert.match(entry,/from '\.\/story-engine\.js'/);assert.match(entry,/id: 'level-zero'/);const page=read('./axiom0-casino/floor/level-zero.html');for(const id of ['view','veil','hud','act','goal','tasks','tools','sound','intro','enter','resume','cast','talk','who','line','picks','slug','cue','camnote','meter','title-card','end','end-t','end-b','shelf','again','credit','pad','use','extra','say','hint','today'])assert.ok(page.includes('id="'+id+'"'),id);assert.match(page,/src="\.\/level-zero\.js"/);});
