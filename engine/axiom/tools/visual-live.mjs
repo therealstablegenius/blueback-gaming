@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
+import { runRiverBudgetProbe } from './river-budget-probe.mjs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { localServer, openStore } from '../../../local.mjs';
@@ -153,6 +154,10 @@ try {
     } catch (error) {
       failed++; console.error('FAIL', id, error.message);
     }
+  }
+  if (!only || 'river-budget'.startsWith(only)) {
+    try { await runRiverBudgetProbe({ browser, origin, determinism, results, repo, until }); }
+    catch (error) { failed++; console.error('FAIL river-budget', error.stack || error.message); }
   }
 } finally { await browser.close(); server.closeAllConnections?.(); server.close(); }
 process.exit(failed ? 1 : 0);
