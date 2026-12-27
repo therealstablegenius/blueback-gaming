@@ -3,45 +3,55 @@ from collections import defaultdict
 from math import isfinite
 
 def _dataset(db, dataset_id, kind):
-    row=db.execute("SELECT source_tag,kind FROM ems_datasets WHERE dataset_id=?", (dataset_id,)).fetchone()
+    row=db.execute("SELECT source_tag,kind,source_vintage FROM ems_datasets WHERE dataset_id=?", (dataset_id,)).fetchone()
     if not row or row[1]!=kind or row[0] not in ("SIM","HISTORICAL"):
         raise ValueError("separate SIM/HISTORICAL dataset required")
-    return row[0]
+    if not isinstance(row[2],str) or not row[2].strip():
+        raise ValueError("documented source vintage required")
+    return row[0],row[2]
+
+def _route_model(seconds, version, model):
+    if type(seconds) is not int or seconds < 0 or not isinstance(version,str) or not version.strip():
+        raise ValueError("route requires nonnegative integer seconds and a documented model version")
+    if model is not None and version != model:
+        raise ValueError("mixed route model versions require separate datasets")
+    return version
 
 def coverage_bands(db, dataset_id, bands=(300,600,900)):
     """Per-station network travel estimate bands, NOT actual response times or polygons."""
-    tag=_dataset(db,dataset_id,"PARCEL_ROUTES")
+    tag,vintage=_dataset(db,dataset_id,"PARCEL_ROUTES")
     if not bands or sorted(set(bands))!=list(bands) or any(type(v) is not int or v<=0 for v in bands):
         raise ValueError("strict ascending positive seconds")
-    result=[]
-    for p,s,d,row_tag,kind,facility_kind in db.execute(
-        "SELECT r.parcel_id,r.station_id,r.drive_sec,r.source_tag,r.kind,f.kind "
+    result=[]; model=None
+    for p,s,d,row_tag,kind,facility_kind,version in db.execute(
+        "SELECT r.parcel_id,r.station_id,r.drive_sec,r.source_tag,r.kind,f.kind,r.route_version "
         "FROM ems_parcel_routes r LEFT JOIN ems_facilities f ON f.facility_id=r.station_id "
         "WHERE r.dataset_id=? ORDER BY r.parcel_id,r.station_id",(dataset_id,)
     ):
         if row_tag!=tag or kind!="PARCEL_ROUTES" or facility_kind!="station":
             raise ValueError("parcel route provenance or facility mismatch")
-        result.append({"parcel_id":p,"station_id":s,"drive_sec_est":d,"band_upper_sec":next((b for b in bands if d<=b),None),"source_tag":"SIM","input_source":tag,"dataset_id":dataset_id})
+        model=_route_model(d,version,model)
+        result.append({"parcel_id":p,"station_id":s,"drive_sec_est":d,"band_upper_sec":next((b for b in bands if d<=b),None),"source_tag":"SIM","input_source":tag,"dataset_id":dataset_id,"source_vintage":vintage,"route_version":model})
     return result
 
 def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traffic_factor=1.0, diverted=()):
     """Deterministic hourly batch accounting. Capacity means hypothetical calls/hour, not crew dispatch."""
-    wave_tag=_dataset(db,waves_id,"CALL_WAVES")
+    wave_tag,wave_vintage=_dataset(db,waves_id,"CALL_WAVES")
     if wave_tag=="HISTORICAL":
         # Fail closed for legacy, revoked, or source-mismatched reviews.
         # Reapply the additive schema and explicitly re-review old sources.
         review=db.execute("SELECT 1 FROM ems_bound_wave_reviews WHERE dataset_id=?", (waves_id,)).fetchone()
         if not review:
             raise ValueError("current source-bound historical EMS review required")
-    route_tag=_dataset(db,routes_id,"CELL_ROUTES")
+    route_tag,route_vintage=_dataset(db,routes_id,"CELL_ROUTES")
     if not isfinite(traffic_factor) or not 1<=traffic_factor<=5:
         raise ValueError("invalid traffic scenario")
     for cap in (station_capacity,hospital_capacity):
         if any(not isinstance(k,str) or type(v) is not int or not 0<=v<=100000 for k,v in cap.items()):
             raise ValueError("invalid hypothetical hourly capacity")
-    routes=defaultdict(lambda: [[],[]])
-    for h,f,d,c,row_tag,kind,facility_kind in db.execute(
-        "SELECT r.h3_r8,r.facility_id,r.direction,r.drive_sec,r.source_tag,r.kind,f.kind "
+    routes=defaultdict(lambda: [[],[]]); model=None
+    for h,f,d,c,row_tag,kind,facility_kind,version in db.execute(
+        "SELECT r.h3_r8,r.facility_id,r.direction,r.drive_sec,r.source_tag,r.kind,f.kind,r.route_version "
         "FROM ems_cell_routes r LEFT JOIN ems_facilities f ON f.facility_id=r.facility_id "
         "WHERE r.dataset_id=? ORDER BY r.h3_r8,r.facility_id",(routes_id,)
     ):
@@ -49,6 +59,7 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
         if (row_tag!=route_tag or kind!="CELL_ROUTES" or expected_kind is None
                 or facility_kind!=expected_kind):
             raise ValueError("cell route provenance or facility mismatch")
+        model=_route_model(c,version,model)
         routes[h][0 if d=="STATION_TO_CELL" else 1].append((c,f))
     waves=defaultdict(list)
     for t,h,n,tag,kind,published in db.execute(
@@ -71,9 +82,9 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
     for t,cells in sorted(waves.items()):
         stations=dict(station_capacity); hospitals={k:(0 if k in diverted else v) for k,v in hospital_capacity.items()}
         for cell,count in cells:
-            base={"bucket_ms":t,"h3_r8":cell,"source_tag":"SIM","wave_source":wave_tag,"route_source":route_tag,"wave_dataset_id":waves_id,"route_dataset_id":routes_id}
+            base={"bucket_ms":t,"h3_r8":cell,"source_tag":"SIM","wave_source":wave_tag,"route_source":route_tag,"wave_dataset_id":waves_id,"route_dataset_id":routes_id,"wave_source_vintage":wave_vintage,"route_source_vintage":route_vintage,"route_version":model}
             if count is None:
-                result.append({**base,"status":"SUPPRESSED_OR_UNKNOWN","demand":None,"modeled_served":None,"modeled_unserved":None});continue
+                result.append({**base,"status":"SUPPRESSED_OR_UNKNOWN","demand":None,"modeled_served":None,"modeled_unserved":None,"mean_route_sec_est":None});continue
             station_routes,hospital_routes=routes[cell]
             pairs=sorted((sd+hd,s,h) for sd,s in station_routes for hd,h in hospital_routes)
             remaining=count; total=0

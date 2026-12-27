@@ -58,6 +58,7 @@ db.execute(wave_sql,("hist","HISTORICAL","CALL_WAVES",cell,0,10))
 reviewed=replay(db,"hist","r",{"s":10},{"h":10})
 assert reviewed[0]["source_tag"]=="SIM" and reviewed[0]["wave_source"]=="HISTORICAL"
 assert reviewed[0]["modeled_served"]==10
+assert reviewed[0]["wave_source_vintage"]=="2026-12-25" and reviewed[0]["route_version"]=="fixture"
 # Revocation blocks previously stored rows from replay without erasing them.
 db.execute("DELETE FROM ems_wave_source_reviews WHERE dataset_id='hist'")
 assert db.execute("SELECT count(*) FROM ems_call_waves WHERE dataset_id='hist'").fetchone()[0]==1
@@ -345,3 +346,70 @@ except ValueError:pass
 refused(old_identity,wave_sql,("hist","HISTORICAL","CALL_WAVES",cell2,0,10))
 refused(old_identity,dataset_sql,("orphan","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/different","fixture",900000000,None))
 print("EMS source identity: replacement, orphan rebinding and unbound legacy review refused; explicit revocation/re-review preserved")
+
+# Route estimates are only comparable within the same documented model.
+# SQLite INTEGER affinity by itself admits text, fractional and infinite values.
+validation=sqlite3.connect(":memory:")
+validation.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+validation.executescript(full_sql)
+for facility,kind in (("s","station"),("h","hospital")):
+    validation.execute("INSERT INTO ems_facilities VALUES(?,?,?,?,?,?,?,?)",
+                       (facility,"Fixture",kind,39.1,-94.5,"8928308280fffff","https://example.test","2026-12-25"))
+for id,kind,vintage in (("p","PARCEL_ROUTES","fixture-parcel-vintage"),
+                        ("r","CELL_ROUTES","fixture-route-vintage"),
+                        ("w","CALL_WAVES","fixture-wave-vintage"),
+                        ("empty","CELL_ROUTES","fixture-empty"),
+                        ("blank","CALL_WAVES"," \t")):
+    validation.execute(dataset_sql,(id,"SIM",kind,"SYNTHETIC",None,vintage,0,None))
+validation.execute(parcel_sql,("p","SIM","PARCEL_ROUTES","p1","s","model-1",350))
+validation.execute(cell_sql,("r","SIM","CELL_ROUTES",cell,"s","STATION_TO_CELL",100,"model-1"))
+validation.execute(cell_sql,("r","SIM","CELL_ROUTES",cell,"h","CELL_TO_HOSPITAL",200,"model-1"))
+validation.execute(wave_sql,("w","SIM","CALL_WAVES",cell,0,12))
+validation.execute(wave_sql,("w","SIM","CALL_WAVES",cell2,0,None))
+validation.execute(wave_sql,("blank","SIM","CALL_WAVES",cell,0,12))
+validation.commit()
+for fks in (0,1):
+    validation.execute("PRAGMA foreign_keys="+str(fks))
+    for bad_sec,bad_model in ((1.5,"model-1"),("not a duration","model-1"),(float("inf"),"model-1"),
+                              (0," \t"),(0,"model-2")):
+        refused(validation,parcel_sql,("p","SIM","PARCEL_ROUTES","p2","s",bad_model,bad_sec))
+        refused(validation,cell_sql,("r","SIM","CELL_ROUTES",cell2,"s","STATION_TO_CELL",bad_sec,bad_model))
+    validation.commit()
+row=coverage_bands(validation,"p")[0]
+assert row["source_vintage"]=="fixture-parcel-vintage" and row["route_version"]=="model-1"
+rows=replay(validation,"w","r",{"s":8},{"h":8})
+assert rows[0]["modeled_served"]==8 and rows[0]["mean_route_sec_est"]==300
+for row in rows:
+    assert row["source_tag"]=="SIM" and row["wave_source_vintage"]=="fixture-wave-vintage"
+    assert row["route_source_vintage"]=="fixture-route-vintage" and row["route_version"]=="model-1"
+assert rows[1]["status"]=="SUPPRESSED_OR_UNKNOWN" and rows[1]["demand"] is None
+assert rows[1]["mean_route_sec_est"] is None
+empty_rows=replay(validation,"w","empty",{"s":8},{"h":8})
+assert empty_rows[0]["status"]=="NO_ROUTE" and empty_rows[0]["route_version"] is None
+assert empty_rows[0]["route_source_vintage"]=="fixture-empty" and empty_rows[0]["mean_route_sec_est"] is None
+try:
+    replay(validation,"blank","r",{},{});raise AssertionError("missing source vintage replayed")
+except ValueError:pass
+
+# Emulate existing invalid rows from before the additive route checks. The
+# migration must retain those rows but refuse partial or misleading estimates.
+invalid=sqlite3.connect(":memory:")
+invalid.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+invalid.executescript(full_sql.split("-- Route duration and model integrity",1)[0])
+for facility,kind in (("s","station"),("h","hospital")):
+    invalid.execute("INSERT INTO ems_facilities VALUES(?,?,?,?,?,?,?,?)",
+                    (facility,"Fixture",kind,39.1,-94.5,"8928308280fffff","https://example.test","2026-12-25"))
+for id,kind in (("p","PARCEL_ROUTES"),("r","CELL_ROUTES"),("w","CALL_WAVES")):
+    invalid.execute(dataset_sql,(id,"SIM",kind,"SYNTHETIC",None,"fixture",0,None))
+invalid.execute(parcel_sql,("p","SIM","PARCEL_ROUTES","parcel","s","model-1","bad"))
+invalid.execute(cell_sql,("r","SIM","CELL_ROUTES",cell,"s","STATION_TO_CELL",100,"model-1"))
+invalid.execute(cell_sql,("r","SIM","CELL_ROUTES",cell,"h","CELL_TO_HOSPITAL",200,"model-2"))
+invalid.execute(wave_sql,("w","SIM","CALL_WAVES",cell,0,12))
+invalid.executescript(full_sql);invalid.executescript(full_sql)
+assert invalid.execute("SELECT count(*) FROM ems_parcel_routes").fetchone()[0]==1
+assert invalid.execute("SELECT count(*) FROM ems_cell_routes").fetchone()[0]==2
+for action in (lambda:coverage_bands(invalid,"p"),lambda:replay(invalid,"w","r",{"s":8},{"h":8})):
+    try:
+        action();raise AssertionError("invalid legacy route dataset produced estimates")
+    except ValueError:pass
+print("EMS route model: invalid/mixed estimates rejected, version and vintage propagated, suppression preserved")

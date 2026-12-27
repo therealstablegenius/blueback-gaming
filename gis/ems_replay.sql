@@ -238,3 +238,21 @@ WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (
  SELECT 1 FROM ems_bound_wave_reviews r WHERE r.dataset_id=NEW.dataset_id
 )
 BEGIN SELECT RAISE(ABORT,'source-bound historical EMS review required'); END;
+
+-- Route duration and model integrity. SQLite affinity alone can admit
+-- fractional, infinite and text durations. Use new additive triggers for
+-- independent writers; Python also validates legacy rows before any result.
+CREATE TRIGGER IF NOT EXISTS ems_parcel_route_model_insert BEFORE INSERT ON ems_parcel_routes
+WHEN typeof(NEW.drive_sec)<>'integer' OR NEW.drive_sec<0
+ OR typeof(NEW.route_version)<>'text'
+ OR length(trim(NEW.route_version,char(9)||char(10)||char(13)||' '))=0
+ OR EXISTS (SELECT 1 FROM ems_parcel_routes r WHERE r.dataset_id=NEW.dataset_id
+ AND r.route_version IS NOT NEW.route_version)
+BEGIN SELECT RAISE(ABORT,'invalid duration or mixed parcel route model'); END;
+CREATE TRIGGER IF NOT EXISTS ems_cell_route_model_insert BEFORE INSERT ON ems_cell_routes
+WHEN typeof(NEW.drive_sec)<>'integer' OR NEW.drive_sec<0
+ OR typeof(NEW.route_version)<>'text'
+ OR length(trim(NEW.route_version,char(9)||char(10)||char(13)||' '))=0
+ OR EXISTS (SELECT 1 FROM ems_cell_routes r WHERE r.dataset_id=NEW.dataset_id
+ AND r.route_version IS NOT NEW.route_version)
+BEGIN SELECT RAISE(ABORT,'invalid duration or mixed cell route model'); END;

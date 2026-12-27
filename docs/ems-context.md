@@ -79,3 +79,18 @@ trusted ingestion, operator access controls, verifying licenses and proper
 aggregate privacy review; it does not authenticate the contents of imported
 data or protect the database from arbitrary privileged SQL/schema edits.
 No real data was requested, imported, reviewed or activated.
+
+### Coverage estimate model provenance
+
+A route dataset is one version of a travel model. Route durations must be
+nonnegative integer seconds and all rows in a dataset must name the same
+nonblank route-model version. New insert guards work even on SQLite writers
+with foreign keys disabled. Replay and parcel coverage also revalidate legacy
+routes before returning any result; incompatible rows remain for audit.
+Register a distinct dataset for a new model. Both replay inputs require a
+documented nonblank source vintage. Coverage rows include source vintage and
+model version; aggregate replay preserves distinct wave and route vintages
+and the model version (NULL if the route dataset is empty), including on
+suppressed demand rows. Outputs remain SIM; a model name or date is not
+evidence of route accuracy, licensing or clinical response time. No real
+records are ingested and no source license references are exposed in results.
