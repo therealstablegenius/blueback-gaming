@@ -8,7 +8,8 @@ from arsenal_menu_pad_browser import BASE, INIT, focus, press, choose, next_fram
 def run(browser,mobile):
     context=browser.new_context(viewport={'width':390,'height':844} if mobile else {'width':1366,'height':768},is_mobile=mobile,has_touch=mobile,device_scale_factor=1)
     page=context.new_page()
-    errors=[]
+    errors=[];http_errors=[]
+    page.on('response',lambda res:http_errors.append((res.status,res.url)) if res.status>=400 and not res.url.endswith('/favicon.ico') else None)
     page.on('pageerror',lambda error:errors.append(str(error)))
     if not mobile:
         page.add_init_script('('+INIT+')()')
@@ -163,13 +164,37 @@ def run(browser,mobile):
         page.locator('#utility-compare-equip').tap()
         candidate='caretaker'
     expect(select).to_have_value(candidate)
-    expect(pane).to_be_hidden()
+    expect(pane).to_be_visible()
+    expect(compare).to_have_value(current)
+    expect(first).to_have_attribute('data-utility-id',candidate)
+    expect(second).to_have_attribute('data-utility-id',current)
+    expect(second).to_contain_text('per attempt')
+    expect(second).to_contain_text('Cooldown:')
+    expect(page.locator('#utility-description')).to_contain_text('no refill')
     expect(back).to_be_hidden()
     expect(page.locator(f'[data-compare-utility="{candidate}"]')).to_be_disabled()
     expect(page.locator(f'[data-compare-utility="{current}"]')).to_be_enabled()
     role='ally' if mobile else 'don'
     assert page.evaluate("JSON.parse(localStorage.getItem('bb-the-don-loadout-v1'))")[role]==candidate
     assert page.evaluate("document.activeElement.id")=='utility-select'
+    # Review and intentionally revert, then explicitly select the other asset
+    # again. This is a single-slot A/B swap, not a second inventory slot.
+    equip=page.locator('#utility-compare-equip')
+    previous_label='Mender Pod' if mobile else 'Harbor Lens'
+    expect(equip).to_have_text('Equip '+previous_label)
+    for next_id,comparison_id in [(current,candidate),(candidate,current)]:
+        if mobile:
+            equip.tap()
+        else:
+            focus(page,'#briefing','#utility-compare-equip');press(page,0)
+        expect(select).to_have_value(next_id)
+        expect(compare).to_have_value(comparison_id)
+        expect(first).to_have_attribute('data-utility-id',next_id)
+        expect(second).to_have_attribute('data-utility-id',comparison_id)
+        expect(back).to_be_hidden()
+        record=page.evaluate("JSON.parse(localStorage.getItem('bb-the-don-loadout-v1'))")
+        assert record[role]==next_id
+        assert record['don' if mobile else 'ally']==('harbor' if mobile else 'mender')
     if mobile:
         page.locator('#launch').tap()
     else:
@@ -177,7 +202,8 @@ def run(browser,mobile):
     page.wait_for_function("TheDon.snapshot()?.screen==='playing'")
     assert page.evaluate('TheDon.snapshot().utility.id')==candidate
     assert not errors,errors
-    print(f'PASS {role}: comparison layout, chapter fit, exact catalog return and hidden origin invalidation, two inspected models, focus/LOD, no implicit writes, deliberate equip, launch; page errors={len(errors)}')
+    assert not http_errors,http_errors
+    print(f'PASS {role}: comparison layout, chapter fit, exact catalog return and hidden origin invalidation, two inspected models, focus/LOD, no implicit writes, deliberate equip/revert/re-equip, finite stock and launch; page errors={len(errors)}')
     context.close()
 
 if __name__=='__main__':

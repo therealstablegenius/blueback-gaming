@@ -562,10 +562,10 @@ test('briefing and locker warn of a chapter-incompatible utility, retain role pr
    filter.value='utility';filter.dispatchEvent(new Event('change'));
    assert.equal(rows.filter(n=>!n.hidden).length,18);assert.equal(row('float').hidden,false);
    equip('caretaker').click();
-   assert.match(description.textContent,/1 available check-in · 12s recharge/);
+   assert.match(description.textContent,/1 available check-in per attempt · 12s cooldown/);
    assert.match(detail('caretaker'),/Only the companion is eligible/);
    ui.setRole(role,4);
-   assert.match(description.textContent,/2 available check-ins · 12s recharge/);
+   assert.match(description.textContent,/2 available check-ins per attempt · 12s cooldown/);
    assert.match(detail('float'),/Contact a survivor first/);
    assert.doesNotMatch(description.textContent,/Only the companion is eligible/);
    catalogToggle.click();filter.value='chapter-utility';filter.dispatchEvent(new Event('change'));
@@ -628,7 +628,7 @@ test('briefing comparison is chapter-aware, read-only until explicitly equipped,
   assert.equal(commit.getAttribute('aria-label'),'Equip Float Petal for The Don');
   commit.click();
   assert.equal(writes,1);assert.equal(ui.selection('don'),'float');assert.equal(ui.selection('ally'),'mender');
-  assert.ok(body.hidden&&select.focused);assert.ok(!compare.children.some(n=>n.value==='float'));
+  assert.ok(!body.hidden&&select.focused);assert.equal(compare.value,'harbor');assert.ok(!compare.children.some(n=>n.value==='float'));
   ui.setRole('ally',1);assert.ok(body.hidden);assert.equal(compare.value,'');assert.equal(select.value,'mender');
   compareWith('caretaker');assert.equal(cards.children[1].dataset.compatible,'true');assert.match(cards.children[1].children[2].textContent,/2 check-ins/);
   const before=writes;compareWith('cairn');assert.ok(body.hidden);commit.click();assert.equal(writes,before);
@@ -728,7 +728,7 @@ test('catalog utility shortcuts compare all other utilities in every role and ch
   ui.setRole('don',9);catalogToggle.click();direct('float').click();
   body.children[1].click();assert.equal(writes,1);
   assert.equal(ui.selection('don'),'float');assert.equal(ui.selection('ally'),'mender');
-  assert.equal(compare.value,'');assert.ok(body.hidden);
+  assert.equal(compare.value,'harbor');assert.ok(!body.hidden);
   assert.ok(direct('float').disabled);assert.ok(!direct('harbor').disabled);
  }finally{globalThis.document=previous;}
 });
@@ -771,6 +771,72 @@ test('comparison return follows only a visible originating row without changing 
    assert.equal(writes,0);
   }
   ui.setRole('don',9);catalogToggle.click();direct('iris').click();assert.ok(!back.hidden);
-  body.children.find(n=>n.id==='utility-compare-equip').click();assert.ok(back.hidden);assert.ok(body.hidden);assert.equal(writes,1);
+  body.children.find(n=>n.id==='utility-compare-equip').click();assert.ok(back.hidden);assert.ok(!body.hidden);assert.equal(compare.value,'harbor');assert.equal(writes,1);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+test('explicit comparison equipment swap retains the prior item for reversible review, with one saved slot per role',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let writes=0,opener=null,closed=0;
+  const store={};const storage={getItem:k=>store[k],setItem:(k,v)=>{writes++;store[k]=v}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,
+   onPreview:(id,trigger)=>{opener=trigger;trigger.setAttribute('aria-expanded','true')},
+   onClosePreview:()=>{if(opener){assert.ok(opener.parent?.parent?.parent);opener.setAttribute('aria-expanded','false');opener=null;closed++}},onMessage:()=>{},previewButton});
+  const section=wrapper.children.find(n=>n.id==='utility-compare'),compare=section.children.find(n=>n.id==='utility-compare-select'),body=section.children.find(n=>n.id==='utility-compare-body');
+  const [cards,equip,back]=body.children;
+  const controls=wrapper.children.find(n=>n.id==='equipment-controls');
+  const search=controls.children.find(n=>n.id==='equipment-search'),filter=controls.children.find(n=>n.id==='equipment-filter'),domain=controls.children.find(n=>n.id==='equipment-domain');
+  for(const role of ['don','ally'])for(const chapter of EPISODES){
+   ui.setRole(role,chapter.id);const original=select.value,other=role==='don'?'ally':'don',otherValue=ui.selection(other),candidate='float';
+   if(original===candidate)throw Error('test must start from a distinct original');
+   catalogToggle.click();search.value='Float Petal';search.dispatchEvent(new Event('input'));
+   filter.value='utility';filter.dispatchEvent(new Event('change'));domain.value='Rescue';domain.dispatchEvent(new Event('change'));
+   const row=catalog.querySelectorAll('[data-asset-id]').find(r=>r.dataset.assetId===candidate);
+   row.children.find(n=>n.dataset.compareUtility===candidate).click();assert.equal(compare.value,candidate);assert.ok(!back.hidden);
+   const before=writes,prevClosed=closed,preview=cards.children[1].children.find(n=>n.dataset.comparePreview===candidate);
+   preview.click();assert.equal(preview.getAttribute('aria-expanded'),'true');
+   equip.click();
+   assert.equal(writes,before+1);assert.equal(closed,prevClosed+1);assert.equal(preview.getAttribute('aria-expanded'),'false');
+   assert.equal(ui.selection(role),candidate);assert.equal(ui.selection(other),otherValue);assert.equal(select.value,candidate);
+   assert.equal(compare.value,original);assert.equal(cards.children[0].dataset.utilityId,candidate);assert.equal(cards.children[1].dataset.utilityId,original);
+   assert.equal(equip.textContent,'Equip '+itemFor(original).name);assert.ok(!body.hidden&&back.hidden&&select.focused);
+   assert.equal(search.value,'Float Petal');assert.equal(filter.value,'utility');assert.equal(domain.value,'Rescue');
+   assert.equal(cards.children[0].dataset.compatible,String(utilityChapterFit(itemFor(candidate),chapter).compatible));
+   assert.match(cards.children[0].children[2].textContent,/per attempt.*Cooldown:/);
+   assert.match(cards.children[1].children[2].textContent,/per attempt.*Cooldown:/);
+   // Revert is an explicit action; no second inventory slot or implicit write.
+   equip.click();assert.equal(writes,before+2);assert.equal(ui.selection(role),original);assert.equal(ui.selection(other),otherValue);
+   assert.equal(compare.value,candidate);assert.equal(cards.children[0].dataset.utilityId,original);
+   assert.equal(JSON.parse(store['bb-the-don-loadout-v1'])[role],original);
+   compare.value='';compare.dispatchEvent(new Event('change'));assert.ok(body.hidden);assert.equal(writes,before+2);
+  }
+ }finally{globalThis.document=previous;}
+});
+
+test('finite utility stock does not regenerate when cooldown ends, while a fresh attempt restores the selected inventory',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const store={};const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},onMessage:()=>{},onPreview:()=>{},onClosePreview:()=>{},previewButton});
+  const item=itemFor('iris');
+  for(const role of ['don','ally'])for(const ep of EPISODES){
+   ui.setRole(role,ep.id);select.value=item.id;select.dispatchEvent(new Event('change'));
+   assert.match(description.textContent,/3 charges per attempt · 8s cooldown between uses \(no refill\)/);
+   const run=createRun(ep,role,'runner',ui.selection(role));
+   for(let used=1;used<=item.charges;used++){
+    assert.ok(ui.activate(run).ok);assert.equal(run.inventory.charges,item.charges-used);
+    run.time=run.inventory.nextAt;
+    ui.update(run);assert.equal(run.inventory.charges,item.charges-used);
+   }
+   assert.equal(utilityAvailability(run).code,'empty');assert.match(status.textContent,/Depleted/);
+   assert.equal(ui.activate(run).ok,false);
+   const fresh=createRun(ep,role,'runner',ui.selection(role));assert.equal(fresh.inventory.charges,item.charges);assert.equal(fresh.inventory.nextAt,0);
+  }
+ }finally{globalThis.document=previous;}
 });

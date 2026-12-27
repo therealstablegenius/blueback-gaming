@@ -45,7 +45,7 @@ with sync_playwright() as p:
         press('[data-equip=triage]')
         assert page.locator('#utility-select').input_value() == 'triage'
         assert '2 charges' in page.locator('#utility-description').inner_text()
-        assert '24s recharge' in page.locator('#utility-description').inner_text()
+        assert '24s cooldown' in page.locator('#utility-description').inner_text()
         press('[data-preview=triage]')
         preview = page.locator('#asset-preview')
         assert preview.get_attribute('data-model-id') == 'triage'

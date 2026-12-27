@@ -17,7 +17,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     const allowance=item.effect==='care-checkin'
       ?fit.capacity+' available check-in'+(fit.capacity===1?'':'s')
       :fit.capacity+' charges';
-    return item.description+' '+allowance+' · '+item.cooldown+'s recharge.'+(fit.note?' '+fit.note:'');
+    return item.description+' '+allowance+' per attempt · '+item.cooldown+'s cooldown between uses (no refill).'+(fit.note?' '+fit.note:'');
   }
   function namePreview(button,item){
     button.setAttribute('aria-label','Inspect '+item.name+' 3D model');
@@ -42,7 +42,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     card.dataset.utilityId=entry.id;card.dataset.compatible=String(entry.compatible);
     heading.textContent=label+' · '+entry.name;
     ready.textContent=entry.domain+' · '+(entry.compatible?'Chapter-compatible':'Not usable in this episode');
-    stats.textContent=entry.allowance+' · Recharge: '+entry.recharge;
+    stats.textContent=entry.allowance+' per attempt · Cooldown: '+entry.recharge;
     detail.textContent=entry.description;note.textContent=entry.note;
     card.append(heading,ready,stats,detail,note);
     // Inspect either candidate without equipping it. Reuse the existing
@@ -79,11 +79,12 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     compareCards.replaceChildren();
     if(!view){refreshComparisonReturn();return;}
     compareCards.append(comparisonCard(view.equipped,'Equipped'),comparisonCard(view.candidate,'Comparison'));
+    compareAction.textContent='Equip '+view.candidate.name;
     compareAction.setAttribute('aria-label','Equip '+view.candidate.name+' for '+(role==='don'?'The Don':'ally'));
     refreshComparisonReturn();
   }
-  function updateComparisonOptions(reset=false){
-    const prior=reset?'':compareSelect.value;
+  function updateComparisonOptions(reset=false,preferred){
+    const prior=reset?'':(preferred??compareSelect.value);
     const none=document.createElement('option');none.value='';none.textContent='No comparison';
     compareSelect.replaceChildren(none);
     for(const item of UTILITY){
@@ -107,9 +108,12 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   compareAction.addEventListener('click',()=>{
     const view=utilityComparison(select.value,compareSelect.value,chapter());
     if(!view)return;
-    equip(view.candidate.id);select.focus();
+    // An explicit comparison equip swaps the two cards. Retain the former
+    // item as a read-only candidate so the player can review or revert with
+    // a second deliberate equip. Never keep the old catalog-return origin.
+    equip(view.candidate.id,view.equipped.id);select.focus();
   });
-  function describe(resetComparison=false){
+  function describe(resetComparison=false,comparisonCandidate){
     const item=itemFor(select.value);
     namePreview(previewButton,item);
     description.textContent=utilityDetail(item)+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.');
@@ -122,13 +126,13 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       b.textContent=equipped?'Equipped':'Equip utility';
       compareButtons.get(id).disabled=equipped;
     }
-    updateComparisonOptions(resetComparison);
+    updateComparisonOptions(resetComparison,comparisonCandidate);
   }
-  function equip(id){
+  function equip(id,comparisonCandidate){
     if(!validUtility(id))return;
     comparisonOrigin=null;
     select.value=id;loadout.equip(role,id);
-    onClosePreview();describe();
+    onClosePreview();describe(false,comparisonCandidate);
   }
   select.addEventListener('change',()=>equip(select.value));
   const controls=document.createElement('div'),filterLabel=document.createElement('label'),filter=document.createElement('select');
