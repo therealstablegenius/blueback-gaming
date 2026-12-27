@@ -1,0 +1,25 @@
+name: Fictional EMS dispatch triage
+on:
+  pull_request:
+    paths:
+      - 'sim/ems/**'
+      - '.github/workflows/ems-dispatch-triage.yml'
+permissions:
+  contents: read
+jobs:
+  fictional-ems-fixtures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Offline Python exercise tests
+        run: |
+          python3 -m unittest discover -s sim/ems -p 'test_*.py' -v
+          python3 sim/ems/ems_update_service.py
+      - name: Preserve existing KC public safety tests
+        run: node --test test-public-safety-manager.mjs
