@@ -136,13 +136,19 @@ export function createBridge({apiKey,token,pseudonymKey,registry,altitudeReferen
       return Math.max(account.cents,local)+recent+ESTIMATE_CENTS<=ledger.monthly;
     }catch{pauseUntil=now+300000;reason='ACCOUNT_USAGE_UNAVAILABLE';return false;}
   };
+  const freshSnapshot=(snapshot,now)=>{
+    if(!snapshot||!bounded(snapshot.at,now-MAX_AGE_MS,now+2000))return null;
+    const tracks=snapshot.tracks.filter(t=>bounded(t.ts_ms,now-MAX_AGE_MS,now+2000)&&registry.get(t.registration)?.expiry>now);
+    if(!tracks.length&&snapshot.tracks.length)return null;
+    return {...snapshot,tracks};
+  };
   const poll=async()=>{
     const now=clock();
     if(!ready){reason='NOT_CONFIGURED';return null;}
     if(now<pauseUntil){reason='PROVIDER_BACKOFF';return null;}
-    if(held&&now-held.at<Math.min(ledger.interval,MAX_AGE_MS))return held;
+    if(held&&now-held.at<Math.min(ledger.interval,MAX_AGE_MS)){const valid=freshSnapshot(held,now);if(!valid)reason='STALE';return valid;}
     if(![...registry.values()].some(x=>x.expiry>now)){reason='ELIGIBILITY_EXPIRED';return null;}
-    if(!ledger.canReserve(now)){reason='BUDGET_OR_INTERVAL';return held&&now-held.at<MAX_AGE_MS?held:null;}
+    if(!ledger.canReserve(now)){reason='BUDGET_OR_INTERVAL';return freshSnapshot(held,now);}
     if(!await accountAllows(now)){if(reason!=='ACCOUNT_USAGE_UNAVAILABLE')reason='ACCOUNT_BUDGET_LIMIT';return null;}
     if(!ledger.reserve(now)){reason='BUDGET_OR_INTERVAL';return null;}
     try{
@@ -160,8 +166,8 @@ export function createBridge({apiKey,token,pseudonymKey,registry,altitudeReferen
     if(path==='/status')return json({enabled:!!ready,state:reason,account_reported_cents:account?.cents??null,account_reported_at:account?.at??null,...(ledger?.stats(clock())||{})});
     if(path!=='/normalized')return json({error:'not found'},404);
     if(!pending){pending=poll().finally(()=>{pending=null;});}
-    const snapshot=await pending;
-    return snapshot?json(snapshot):json({state:reason,tracks:[]},503);
+    const observed=await pending,snapshot=freshSnapshot(observed,clock());
+    return snapshot?json(snapshot):json({state:observed?'STALE':reason,tracks:[]},503);
   };
 }
 
