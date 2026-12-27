@@ -7,6 +7,69 @@ import { Crowd } from './kc-people.js';
 import { buildHoward, animateHuman } from './truth-ave-humans.js';
 const $ = (id) => document.getElementById(id), GAP = 6.5, HEAD = 16, END = HEAD + Math.ceil(DOORS.length / 2) * GAP * 2 + SPANS.length * 8 + 14;
 export const bend = (s) => Math.sin(s / 46) * 13 + Math.sin(s / 21) * 3.4, tilt = (s) => Math.atan(Math.cos(s / 46) * 13 / 46 + Math.cos(s / 21) * 3.4 / 21);
+/** Metric deck: preserve the authored walking surface, edge stripes and portal positions.
+ * Original UV-atlas-free procedural ceramic panels; one extra static fascia draw.
+ */
+export function buildCausewayDeck(end, low = false) {
+  const a = -14, b = end + 14, step = 2, h = .42;
+  const stations = [];
+  for (let s = a; s <= b; s += step) {
+    const c = bend(s), k = Math.cos(tilt(s)), q = -Math.sin(tilt(s));
+    stations.push({ s, l: [c - 4.6*k, 0, -s + 4.6*q], r: [c + 4.6*k, 0, -s - 4.6*q] });
+  }
+  const positions = [], uvs = [], indices = [];
+  for (let i = 0; i < stations.length; i++) {
+    const {s,l,r} = stations[i];
+    positions.push(...l,...r); uvs.push(0, (s-a)/2, 4, (s-a)/2);
+    if (i) { const j=i*2; indices.push(j-2,j-1,j,j-1,j+1,j); }
+  }
+  const topGeo = new THREE.BufferGeometry();
+  topGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions,3));
+  topGeo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs,2));
+  topGeo.setIndex(indices); topGeo.computeVertexNormals(); topGeo.computeBoundingSphere();
+  // A capped slab with separate vertex strips so edges retain crisp material normals.
+  const sp=[], si=[], bottom=p=>[p[0],-h,p[2]];
+  const faceStrip=(pair, reverse=false)=>{
+    const offset=sp.length/3;
+    stations.forEach((st,i)=>{
+      sp.push(...pair(st).flat());
+      if(i){const j=offset+i*2, tri=[j-2,j-1,j,j-1,j+1,j];
+        si.push(...(reverse?[tri[0],tri[2],tri[1],tri[3],tri[5],tri[4]]:tri));}
+    });
+  };
+  faceStrip(st=>[st.l,bottom(st.l)],true);
+  faceStrip(st=>[st.r,bottom(st.r)]);
+  faceStrip(st=>[bottom(st.l),bottom(st.r)],true);
+  for (const [st,reverse] of [[stations[0],false],[stations.at(-1),true]]) {
+    const i=sp.length/3;sp.push(...st.l,...bottom(st.l),...st.r,...bottom(st.r));
+    si.push(...(reverse?[i,i+2,i+1,i+1,i+2,i+3]:[i,i+1,i+2,i+1,i+3,i+2]));
+  }
+  const shellGeo=new THREE.BufferGeometry();
+  shellGeo.setAttribute('position',new THREE.Float32BufferAttribute(sp,3));shellGeo.setIndex(si);
+  shellGeo.computeVertexNormals();shellGeo.computeBoundingSphere();
+  // Repeat every 2.3 x 2m; deterministic tile-edge relief, no network asset.
+  const n=low?128:256, pixels=new Uint8Array(n*n*4), relief=low?null:new Uint8Array(n*n*4);
+  let seed=17329;
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const edge=Math.min(x,y,n-1-x,n-1-y), grain=(seed>>>27)-15;
+    const v=edge<2?110+grain:edge<4?160+grain:205+grain;
+    const depth=edge<2?50:edge<4?150:205+(grain>>1), k=(y*n+x)*4;
+    pixels.set([v,v,v,255],k);if(relief)relief.set([depth,depth,depth,255],k);
+  }
+  const makeTexture=(data,colorSpace)=>{
+    const t=new THREE.DataTexture(data,n,n);t.colorSpace=colorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;
+    t.magFilter=THREE.LinearFilter;t.minFilter=THREE.LinearMipmapLinearFilter;t.generateMipmaps=true;
+    t.anisotropy=low?1:4;t.needsUpdate=true;return t;
+  };
+  const mat=new THREE.MeshStandardMaterial({color:0x8a739f, roughness:.65, metalness:.08,
+    map:makeTexture(pixels,THREE.SRGBColorSpace), ...(relief?{bumpMap:makeTexture(relief,THREE.NoColorSpace),bumpScale:.009}:{})});
+  const top=new THREE.Mesh(topGeo,mat); top.name='causeway-ceramic-deck';
+  const shell=new THREE.Mesh(shellGeo,new THREE.MeshStandardMaterial({color:0x574363,roughness:.55,metalness:.38}));
+  shell.name='causeway-structural-fascia';
+  const group=new THREE.Group();group.add(top,shell);group.name='causeway-deck';
+  return group;
+}
 // the plain list first: it works without 3D
 $('panel-b').append(...SPANS.map((sp) => { const box = document.createElement('div'), h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = sp.name; ul.className = 'doors'; ul.append(...sp.doors.map((d) => { const li = document.createElement('li'), a = document.createElement('a'), i = document.createElement('small'); a.href = d.href; a.textContent = d.name; i.textContent = d.line; li.append(a, i); return li; })); box.append(h, ul); return box; }));
 if (!has3D(false)) { $('intro').remove(); $('panel').hidden = false; $('panel-x').hidden = true; throw Error('no WebGL2 here: showing the list of doors'); }
@@ -18,7 +81,7 @@ const uT = { value: 0 }; scene.fog = new THREE.Fog(0x120a24, 30, 170); scene.add
   const sky = new THREE.Mesh(new THREE.SphereGeometry(380, 40, 24), m); sky.onBeforeRender = () => sky.position.copy(W.camera.position); sky.frustumCulled = false; scene.add(sky);
 }
 const strip = (l, r, y, mat, a = -14, b = END + 14, n = 2) => { const pos = [], idx = []; for (let s = a, i = 0; s <= b; s += n, i++) { const c = bend(s), k = Math.cos(tilt(s)), q = -Math.sin(tilt(s)); for (const o of [l, r]) pos.push(c + o * k, y, -s - o * q); if (i) { const j = i * 2; idx.push(j - 2, j - 1, j, j - 1, j + 1, j); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); scene.add(m); return m; };
-strip(-4.6, 4.6, 0, new THREE.MeshStandardMaterial({ color: 0x4a3870, roughness: 0.42, metalness: 0.15, side: THREE.DoubleSide })); for (const e of [-4.6, 4.45]) strip(e, e + 0.15, 0.02, new THREE.MeshBasicMaterial({ color: 0xf5b942, side: THREE.DoubleSide }));
+scene.add(buildCausewayDeck(END, LOW)); for (const e of [-4.6, 4.45]) strip(e, e + 0.15, 0.02, new THREE.MeshBasicMaterial({ color: 0xf5b942, side: THREE.DoubleSide }));
 const ribbons = [0xff2f92, 0x24e0d0, 0xb6f23a].map((color, i) => { const pts = []; for (let s = -30; s <= END + 40; s += 3) { const a = s / 13 + i * Math.PI * 2 / 3; pts.push(new THREE.Vector3(bend(s) + Math.cos(a) * 9.5, 0.6 + Math.sin(a) * 7.2, -s)); } const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, 0.34, 8), new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: 0.55, roughness: 0.2, metalness: 0.3 })); scene.add(m); return m; });
 /* ---------------- the doors ---------------- */
 let s = HEAD, side = -1, last = -1; const doors = DOORS.map((d) => { if (d.span !== last) { if (last >= 0) s += 8 + (side > 0 ? GAP : 0); side = -1; last = d.span; } const at = { ...d, s, side }; if (side > 0) s += GAP * 1.35; side *= -1; return at; });
