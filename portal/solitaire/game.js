@@ -208,22 +208,26 @@ function locOf(target) {
 }
 
 board.addEventListener('pointerdown', e => {
-  if (S.won || finishing) return;
+  if (press || S.won || finishing || e.button !== 0) return;
   const hit = locOf(e.target);
   if (!hit || !hit.loc) return;
-  if (hit.loc.kind === 'stock') { press = { stock: true }; return; }
+  if (hit.loc.kind === 'stock') {
+    board.setPointerCapture(e.pointerId);
+    press = { stock: true, pointerId: e.pointerId };
+    return;
+  }
   const cards = R.pickable(S, hit.loc);
   if (!cards) return;
   const ids = cards.map(R.cardId);
+  board.setPointerCapture(e.pointerId);
   press = {
-    from: hit.loc, ids, x: e.clientX, y: e.clientY, moved: false,
+    from: hit.loc, ids, pointerId: e.pointerId, x: e.clientX, y: e.clientY, moved: false,
     base: ids.map(id => { const m = els.get(id).style.transform.match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/); return m ? [+m[1], +m[2]] : [0, 0]; }),
   };
-  board.setPointerCapture(e.pointerId);
 });
 
 board.addEventListener('pointermove', e => {
-  if (!press || press.stock) return;
+  if (!press || press.pointerId !== e.pointerId || press.stock) return;
   const dx = e.clientX - press.x, dy = e.clientY - press.y;
   if (!press.moved && Math.hypot(dx, dy) < 7) return;
   if (!press.moved) press.ids.forEach((id, k) => { const el = els.get(id); el.classList.add('dragging'); el.style.zIndex = 1000 + k; });
@@ -245,9 +249,14 @@ function dropTarget(from, x, y) {
 }
 
 board.addEventListener('pointerup', e => {
-  if (!press) return;
+  if (!press || press.pointerId !== e.pointerId) return;
   const p = press; press = null;
-  if (p.stock) { const next = R.drawStock(S); if (next) apply(next, sfx.draw); return; }
+  if (p.stock) {
+    // Capture also receives releases off the table; those are not stock taps.
+    const r = board.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX >= r.right || e.clientY < r.top || e.clientY >= r.bottom) return;
+    const next = R.drawStock(S); if (next) apply(next, sfx.draw); return;
+  }
   p.ids.forEach(id => els.get(id).classList.remove('dragging'));
   if (p.moved) {
     const dx = e.clientX - p.x, dy = e.clientY - p.y;
@@ -258,7 +267,18 @@ board.addEventListener('pointerup', e => {
   const to = R.autoTarget(S, p.from);
   if (!(to && apply(R.move(S, p.from, to), to.kind === 'found' ? sfx.found : sfx.place))) shake(els.get(p.ids[0]));
 });
-board.addEventListener('pointercancel', () => { press = null; render(); });
+function cancelPress(e) {
+  if (!press || press.pointerId !== e.pointerId) return;
+  const p = press; press = null;
+  p.ids?.forEach(id => els.get(id).classList.remove('dragging'));
+  render();
+}
+board.addEventListener('pointercancel', cancelPress);
+board.addEventListener('lostpointercapture', e => {
+  // Touch may transfer implicit capture from the card to the board.
+  // Only actual loss of the board's capture ends this gesture.
+  if (e.target === board) cancelPress(e);
+});
 
 /* ---------- controls ---------- */
 $('btn-new').onclick = newGame;
@@ -276,7 +296,11 @@ window.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
   else if (e.key === 'h') hint();
   else if (e.key === 'n') newGame();
-  else if (e.key === ' ') { e.preventDefault(); const next = R.drawStock(S); if (next) apply(next, sfx.draw); }
+  else if (e.key === ' ') {
+    // Preserve native button/link activation when a control has keyboard focus.
+    if (e.target instanceof Element && e.target.closest('button, a, input, select, textarea, [contenteditable]')) return;
+    e.preventDefault(); const next = R.drawStock(S); if (next) apply(next, sfx.draw);
+  }
 });
 window.addEventListener('resize', () => layout());
 platform.on('pause', () => { paused = true; platform.save('game', S); });

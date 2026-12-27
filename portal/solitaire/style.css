@@ -61,3 +61,8 @@ button[aria-pressed=false]{opacity:.6;text-decoration:line-through}
 .bar{width:220px;height:4px;background:rgba(255,255,255,.15);border-radius:2px;margin:auto;overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:#d4af5f;transition:width .2s}
 @media (max-width:640px){.brand{display:none}#hud{gap:6px;padding:4px 6px}.stats{margin-left:0;gap:8px}nav{margin-left:auto;gap:4px}button{padding:5px 8px;font-size:13px}}
+
+/* Retain a visible hint without movement when motion is reduced. */
+@media (prefers-reduced-motion: reduce) {
+  .card.hint, .slot.hint { animation: none; outline: 3px solid #ffd77a; outline-offset: 2px; }
+}
