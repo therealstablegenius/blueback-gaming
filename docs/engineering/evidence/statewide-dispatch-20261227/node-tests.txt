@@ -1,0 +1,73 @@
+✔ telemetry is derived from simulated state with explicit units and bounds (1.613652ms)
+✔ history uses six-tick sampling, measured change of speed and bounded memory (1.175221ms)
+✔ invalid values fail to bounded display defaults (0.279251ms)
+{"origin":"kc","kind":"single","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.7486475333708,"maxArt":16.91529824811726}
+{"origin":"kc","kind":"doubles","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.7486475333708,"maxArt":8.208944051800493}
+{"origin":"kc","kind":"triples","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.7486475333708,"maxArt":8.208944051800493}
+{"origin":"stl","kind":"single","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.74864753306235,"maxArt":16.91529824811726}
+{"origin":"stl","kind":"doubles","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.74864753306235,"maxArt":8.208944051800493}
+{"origin":"stl","kind":"triples","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.74864753306235,"maxArt":8.208944051800493}
+✔ 200 individual triple-ready St Louis fleet slots, 24 KC teaching slots, spacing and exact models (22.907393ms)
+✔ both campuses attached to existing map exits, reversed bearings and distinct endpoints (0.713835ms)
+✔ all three physical configurations construct and articulate original geometry and exact chain constraints (502.38578ms)
+✔ inspection gates, controls, stationary and wrong-lane checkpoint rejection (0.874097ms)
+✔ determinism across frame groupings, bounded stall and invalid input (1.713843ms)
+✔ missed checkpoint cannot silently count; retry restores one approach without completing it (0.299851ms)
+✔ kc single full deterministically driven outbound and return (87.736686ms)
+✔ kc doubles full deterministically driven outbound and return (85.642796ms)
+✔ kc triples full deterministically driven outbound and return (116.715081ms)
+✔ stl single full deterministically driven outbound and return (59.147373ms)
+✔ stl doubles full deterministically driven outbound and return (87.654067ms)
+✔ stl triples full deterministically driven outbound and return (112.897963ms)
+✔ Physical workflow aircraft (1.892101ms)
+✔ Physical workflow yard (0.368175ms)
+✔ Physical workflow cdl (0.254033ms)
+✔ Physical workflow atc (0.317398ms)
+✔ Physical workflow dump (0.408476ms)
+✔ Physical workflow law (0.226982ms)
+✔ Physical workflow swim (0.170337ms)
+✔ Physical workflow broker (0.124047ms)
+✔ Physical workflow barber (0.216156ms)
+✔ Physical workflow blockchain (0.27841ms)
+✔ Physical workflow aircraft-engine (0.208424ms)
+✔ Physical workflow helicopter (0.074312ms)
+✔ Physical workflow airplane-preflight (0.047652ms)
+✔ Physical workflow tugboat (0.089975ms)
+✔ Physical workflow maritime-duo (0.052059ms)
+✔ Physical workflow forklift (0.228224ms)
+✔ Physical workflow wind-turbine (0.058618ms)
+✔ Physical workflow blacksmith (0.131939ms)
+✔ Physical workflow construction (0.052419ms)
+✔ Physical workflow zoo (0.042424ms)
+✔ Physical workflow corrections (0.049274ms)
+✔ Physical workflow metacognition (0.045839ms)
+✔ Physical workflow metacognition_ops (0.039349ms)
+✔ Physical workflow anatomy (0.049174ms)
+✔ Physical workflow ekg (0.037536ms)
+✔ Physical workflow surgery (0.042444ms)
+✔ Physical workflow osats (0.053311ms)
+✔ Physical workflow city (0.053381ms)
+✔ Physical workflow diesel (0.047842ms)
+✔ Physical workflow riverboat (0.041983ms)
+✔ Physical workflow skyrun (0.044066ms)
+✔ Physical workflow courtroom (0.041323ms)
+✔ single real articulated movement and braking (3.406183ms)
+✔ doubles real articulated movement and braking (5.619097ms)
+✔ triples real articulated movement and braking (2.41308ms)
+✔ helicopter lifts, turns, translates and lands (1.424276ms)
+✔ fixed wing responds to pitch and bank (0.622699ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.224929ms)
+✔ same 224 unique original IDs, 200 STL and 24 KC; nine exact source route anchors (1.684799ms)
+✔ invalid requests, missing inspection, duplicate assignment and wrong location reject without mutation (0.843651ms)
+✔ full cross-state load, unload, inspect, return for all 3 configurations (2.7143ms)
+✔ all adjacent terminal legs dispatch both directions, no duplication (0.704712ms)
+✔ parallel assignments and total conservation; deterministic grouped time (9.3572ms)
+✔ bounded records and explicit local export (0.85668ms)
+ℹ tests 59
+ℹ suites 0
+ℹ pass 59
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1376.277927
