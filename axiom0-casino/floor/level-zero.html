@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Level Zero: The Veiled Architect | Blueback Gaming</title>
+<meta name="description" content="Howard Rice is the Veiled Architect in an original nine-mission Kansas City adventure. Fictional story.">
+<meta name="theme-color" content="#07060c">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./misfits.css">
+<style>
+:root{color-scheme:dark} #intro{border-top:3px solid #d9b56e} #intro .kick{color:#d9b56e;letter-spacing:.14em} #intro h1{color:#f3e4c1} #intro .tag{color:#dfc18c} #intro .go{background:#ddb66c;color:#18130d} #intro details{margin-top:1rem}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Level Zero, 3D view"></canvas><div id="veil"></div>
+<div id="hud" hidden><b id="act"></b><span id="goal" role="status"></span></div>
+<ol id="tasks" hidden aria-label="What to do"></ol>
+<div id="tools" hidden><button id="sound" aria-pressed="false">Sound off</button><a class="b" href="/causeway">Leave</a></div>
+<section id="intro" class="card mid">
+  <p class="kick">BLUEBACK GAMING · LEVEL ZERO</p>
+  <h1>THE VEILED ARCHITECT<small>Howard Rice · Avenger of Truth</small></h1>
+  <p class="tag">Protect the Hood. Reveal the Truth. Keep the Oath.</p>
+  <p>Nine missions across Kansas City. Investigate, protect, navigate, recover evidence and confront the fictional Hollow Circle. The city is real; the incidents, villains and private facilities are fictional.</p>
+  <p>Three acts: The Oath, The Reckoning and Truth Above Power. Your choices and chapter progress are saved on this device.</p>
+  <p id="carried" class="fine"></p><p id="today" class="fine"></p>
+  <p class="fine">Fictional threats and suspense. No real people or businesses are accused. Narration is available using the device voice when sound is enabled.</p>
+  <div class="row"><button id="enter" class="go">Begin</button><button id="resume" hidden></button><a class="b" href="/causeway">Causeway</a></div>
+  <details><summary>The cast</summary><ul id="cast"></ul></details>
+  <p class="keys">WASD to move, mouse or drag to look, E to use. On a phone: the pad and USE.</p>
+</section>
+<section id="talk" class="card low" hidden aria-live="polite"><p id="who"></p><p id="line"></p><div class="row" id="picks"></div></section>
+<p id="slug" aria-live="polite"></p><p id="cue"></p><p id="camnote" aria-hidden="true"></p>
+<div id="meter" hidden><i></i><span></span></div>
+<section id="title-card" hidden><h2></h2><p></p></section>
+<section id="end" class="card mid" hidden><h2 id="end-t"></h2><p id="end-b"></p>
+  <nav class="row" id="shelf" aria-label="More from Misfits Theater"></nav>
+  <div class="row"><button id="again">Start over</button><a class="b" href="/causeway">Causeway</a></div>
+  <p class="keys">Created for Howard Rice. Blueback Gaming. Kansas City, Missouri. <span id="credit"></span></p></section>
+<div id="pad"><button data-k="KeyW" aria-label="Forward">▲</button><button data-k="KeyA" aria-label="Left">◀</button><button data-k="KeyS" aria-label="Back">▼</button><button data-k="KeyD" aria-label="Right">▶</button></div>
+<button id="use">USE</button><div id="extra"></div>
+<p id="say" role="status"></p><p id="hint"></p>
+<script type="module" src="./level-zero.js"></script>
+</body>
+</html>
