@@ -1,10 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { BOOK } from './axiom0-casino/floor/level-zero-book.js';
-import { LESSONS,SOURCES } from './axiom0-casino/floor/level-zero-lessons.js';
-import { HOWARD,normalizeProfile,freshRecord,normalizeRecord,answer,complete,victory,stats,startBattle,takeTurn } from './axiom0-casino/floor/level-zero-core.js';
 const read=path=>readFileSync(new URL(path,import.meta.url),'utf8');
+// Browser-only ES modules live inside the casino's CommonJS package.
+const moduleFrom = path => import('data:text/javascript;base64,' + Buffer.from(read(path)).toString('base64'));
+const { BOOK } = await moduleFrom('./axiom0-casino/floor/level-zero-book.js');
+const { LESSONS,SOURCES } = await moduleFrom('./axiom0-casino/floor/level-zero-lessons.js');
+const { HOWARD,normalizeProfile,freshRecord,normalizeRecord,answer,complete,victory,stats,startBattle,takeTurn } = await moduleFrom('./axiom0-casino/floor/level-zero-core.js');
 test('nine missions with unique scenes, rank and education-combat-mastery sequence',()=>{assert.deepEqual(BOOK.chapters.map(c=>c.level),[1,2,3,4,5,6,7,8,9]);assert.deepEqual(BOOK.chapters.map(c=>c.act),[1,1,1,2,2,2,3,3,3]);const scenes=new Set();for(const c of BOOK.chapters){const k=c.beats.map(b=>b.k);for(const type of ['lesson','combat','quiz','rank'])assert.equal(k.filter(v=>v===type).length,1);assert.ok(k.indexOf('lesson')<k.indexOf('combat')&&k.indexOf('combat')<k.indexOf('quiz')&&k.indexOf('quiz')<k.indexOf('rank'));assert.equal(c.beats.find(b=>b.k==='list').items.length,3);scenes.add(c.beats[0].text);}assert.equal(scenes.size,9);});
 test('historical lessons and 18 questions with good answer indices and original source URLs',()=>{assert.equal(LESSONS.length,9);assert.equal(new Set(LESSONS.map(l=>l.degree)).size,9);assert.ok(LESSONS[8].history.includes('no credible evidence'));const ids=new Set();for(const l of LESSONS){assert.ok(l.history&&l.fiction&&l.opponent);assert.equal(l.questions.length,2);for(const q of l.questions){ids.add(q.id);assert.equal(q.options.length,3);assert.ok(q.options[q.correct]&&q.feedback);}}assert.equal(ids.size,18);assert.ok(SOURCES.every(s=>s.url.startsWith('https://')));});
 test('Howard and custom character validation',()=>{assert.deepEqual(normalizeProfile({mode:'howard',name:'other'}),HOWARD);const p=normalizeProfile({mode:'custom',name:'Alex<>',skin:'not',height:900,role:'sentinel',build:'lean',suit:'forest',hair:'gray'});assert.equal(p.name,'Alex');assert.equal(p.height,200);assert.equal(p.skin,'warm');assert.equal(p.role,'sentinel');assert.equal(p.suit,'forest');assert.equal(normalizeProfile({mode:'custom',name:''}).name,'The Architect');});
