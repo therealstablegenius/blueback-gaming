@@ -75,9 +75,22 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
  }
  const status=dialog.querySelector('[data-safety-status]'),read=dialog.querySelector('[data-safety-read]');
  let recent=null;
+ const waitingForUnit=call=>call.status==='QUEUED'&&!call.unit;
+ const callStatus=call=>call.id+' · '+call.status+(waitingForUnit(call)?' · waiting for on-duty unit':'')+' (simulation only)';
  function render(){
+  const calls=manager.snapshot();
+  // Reservations can change while the panel is closed, without a stage
+  // transition. Keep the last call and voluntary speech current, but do
+  // not overwrite a newer control instruction or municipal filing result.
+  if(recent){
+   const current=calls.find(c=>c.exerciseKey===recent.exerciseKey);
+   if(current){
+    if(status.textContent===callStatus(recent))status.textContent=callStatus(current);
+    recent=current;
+   }
+  }
   board.replaceChildren();
-  for(const c of manager.snapshot()){
+  for(const c of calls){
    const row=document.createElement('li');row.textContent=c.id+' · '+c.service+' · '+c.description+' · '+c.status+' · '+c.asset+' · '+(c.unit||'waiting for on-duty unit')+' · crew '+(c.crew.join(', ')||'pending');if(c.service==='POLICE'&&c.status==='COMPLETE_SIM'){
     const filed=municipal.list(clock()).find(x=>x.referralKey===c.exerciseKey);
     const target=document.createElement('a');target.textContent='Open municipal courthouse';target.href='/courtroom?municipal='+encodeURIComponent(filed?.id||'');
@@ -90,14 +103,14 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
   if(!board.children.length){const li=document.createElement('li');li.textContent='No simulated calls queued.';board.append(li);}
   read.disabled=!recent;
  }
- function report(call){recent=call;if(call){status.textContent=call.id+' · '+call.status+' (simulation only)';}else status.textContent='No active simulated call.';render();}
+ function report(call){recent=call;if(call){status.textContent=callStatus(call);}else status.textContent='No active simulated call.';render();}
  // The city clock pauses while the modal is open. Maintain current speech and
  // status during background SIM ticks, but rebuild the board only when visible.
  function syncAuto({created,advanced,removed}){
   const latest=advanced||created;
   if(latest){
    recent=latest;
-   status.textContent=latest.id+' · '+latest.status+(latest.waiting?' · waiting for on-duty unit':'')+' (simulation only)';
+   status.textContent=callStatus(latest);
   }else if(recent&&removed.includes(recent.exerciseKey)){
    recent=null;status.textContent='Completed simulated calls cleared.';
   }
@@ -115,7 +128,7 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
  read.addEventListener('click',()=>{
   if(!recent)return;
   if(!globalThis.speechSynthesis||!globalThis.SpeechSynthesisUtterance){status.textContent='Simulated radio speech not supported on this device.';return;}
-  const line=new SpeechSynthesisUtterance('Simulation only. '+recent.service+'. '+recent.description+'. '+recent.status.replaceAll('_',' ')+'.');
+  const line=new SpeechSynthesisUtterance('Simulation only. '+recent.service+'. '+recent.description+'. '+recent.status.replaceAll('_',' ')+'.'+(waitingForUnit(recent)?' Waiting for on-duty unit.':''));
   line.rate=.95;globalThis.speechSynthesis.speak(line);
  });
  render();return manager;

@@ -69,8 +69,33 @@ try{
    assert.equal(after[i].crew.length,2);assert.ok(rows[i].includes(after[i].unit)&&rows[i].includes(after[i].crew.join(', ')));
   }
   assert.equal(await page.evaluate(()=>spoken.length),2);
+  await page.getByRole('button',{name:'Clear',exact:true}).click();
+  await page.evaluate(()=>{
+   window.unitAvailable=false;
+   const reserve=manager.reserve.bind(manager);
+   manager.reserve=(call,minute)=>{if(window.unitAvailable)return reserve(call,minute);call.unit=null;call.crew=[];return false;};
+  });
+  await page.getByRole('button',{name:'EMS exercise'}).click();
+  assert.match(await status.innerText(),/QUEUED · waiting for on-duty unit/);
+  assert.match(await queue.innerText(),/waiting for on-duty unit/);
+  await hear.click();assert.match(await page.evaluate(()=>spoken.at(-1)),/waiting for on-duty unit/i);
+  await close();await page.evaluate(()=>{window.unitAvailable=true;});await open();
+  assert.match(await status.innerText(),/QUEUED/);
+  assert.doesNotMatch(await status.innerText(),/waiting for on-duty unit/);
+  assert.doesNotMatch(await queue.innerText(),/waiting for on-duty unit/);
+  assert.equal(await page.evaluate(()=>spoken.length),3);
+  await hear.click();assert.doesNotMatch(await page.evaluate(()=>spoken.at(-1)),/waiting for on-duty unit/i);
+  await close();await page.evaluate(()=>{window.unitAvailable=false;});await open();
+  assert.match(await status.innerText(),/QUEUED · waiting for on-duty unit/);
+  assert.match(await queue.innerText(),/waiting for on-duty unit/);
+  assert.equal(await page.evaluate(()=>spoken.length),4);
+  await page.evaluate(()=>{window.unitAvailable=true;});
+  await page.getByRole('button',{name:'Advance SIM queue'}).click();
+  assert.match(await status.innerText(),/ASSIGNED_SIM/);
+  assert.equal(await page.evaluate(()=>manager.activeVehicles().length),1);
+
   assert.equal(errors.length,0,errors.join('; '));
-  console.log(viewport.width+'x'+viewport.height+': actual dialog, background SIM tick, speech mock, reset and manual shift refresh passed');
+  console.log(viewport.width+'x'+viewport.height+': actual dialog, background SIM tick, speech mock, reset, shift refresh and waiting-unit status passed');
   await page.close();
  }
 }finally{

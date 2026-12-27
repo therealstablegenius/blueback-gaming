@@ -147,6 +147,38 @@ test('public safety panel reopens with current auto status, queue and simulated 
   assert.equal(new Set(manager.snapshot().map(c=>c.unit)).size,3);
   assert.ok(updated.every((c,i)=>board.children[i+1].textContent.includes(c.unit)&&board.children[i+1].textContent.includes(c.crew.join(', '))));
   assert.equal(spoken.length,3,'reopening must not auto-play speech');
+  // Manual queue and readback must agree about unit availability after
+  // a provisional reservation is refreshed. No actual service is contacted.
+  selectors.get('[data-safety-reset]').click();
+  const originalReserve=manager.reserve.bind(manager);
+  let available=false;
+  manager.reserve=(call,m)=>{if(available)return originalReserve(call,m);call.unit=null;call.crew=[];return false;};
+  ems.click();
+  assert.match(board.children[0].textContent,/waiting for on-duty unit/);
+  assert.match(status.textContent,/QUEUED · waiting for on-duty unit/);
+  read.click();assert.match(spoken.at(-1),/waiting for on-duty unit/i);
+  selectors.get('[data-safety-advance]').click();
+  assert.equal(manager.snapshot()[0].status,'QUEUED');
+  assert.match(status.textContent,/QUEUED · waiting for on-duty unit/);
+  dialog.open=false;available=true;launcher.click();
+  assert.equal(manager.snapshot()[0].status,'QUEUED');
+  assert.ok(manager.snapshot()[0].unit);
+  assert.doesNotMatch(board.children[0].textContent,/waiting for on-duty unit/);
+  assert.doesNotMatch(status.textContent,/waiting for on-duty unit/);
+  assert.equal(spoken.length,4,'no spontaneous speech after reservation changes');
+  read.click();assert.doesNotMatch(spoken.at(-1),/waiting for on-duty unit/i);
+  dialog.open=false;available=false;launcher.click();
+  assert.match(status.textContent,/QUEUED · waiting for on-duty unit/);
+  assert.match(board.children[0].textContent,/waiting for on-duty unit/);
+  available=true;selectors.get('[data-safety-advance]').click();
+  assert.match(status.textContent,/ASSIGNED_SIM/);
+  assert.equal(manager.activeVehicles().length,1);
+  // Reopening must not replace a newer explicit Auto SIM instruction.
+  selectors.get('[data-safety-auto]').click();
+  dialog.open=false;launcher.click();
+  assert.match(status.textContent,/close this panel/);
+  assert.match(board.children[0].textContent,/ASSIGNED_SIM/);
+
  }finally{
   for(const [key,value] of [['document',originalDoc],['speechSynthesis',originalSynth],['SpeechSynthesisUtterance',originalUtterance]]){
    if(value===undefined)delete globalThis[key];else globalThis[key]=value;
