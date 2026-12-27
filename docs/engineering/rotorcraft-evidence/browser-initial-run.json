@@ -1,0 +1,104 @@
+[
+  {
+    "variant": "baseline",
+    "mobileEmulation": false,
+    "altitude": "31 ft",
+    "altitudePositive": true,
+    "frameMs": {
+      "p50": 16.7,
+      "p95": 33.4,
+      "p99": 50
+    },
+    "frames": 68,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dataset": {
+      "engine": "three.js r170"
+    },
+    "errors": []
+  },
+  {
+    "variant": "baseline",
+    "mobileEmulation": true,
+    "altitude": "46 ft",
+    "altitudePositive": true,
+    "frameMs": {
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8
+    },
+    "frames": 91,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dataset": {
+      "engine": "three.js r170"
+    },
+    "errors": []
+  },
+  {
+    "variant": "candidate",
+    "mobileEmulation": false,
+    "altitude": "46 ft",
+    "altitudePositive": true,
+    "frameMs": {
+      "p50": 16.7,
+      "p95": 33.4,
+      "p99": 66.7
+    },
+    "frames": 62,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dataset": {
+      "engine": "three.js r170",
+      "ticks": "675",
+      "scenario": "nominal",
+      "rotorPhase": "0.6379580650962222",
+      "drawCalls": "50",
+      "triangles": "3144"
+    },
+    "pauseFreezes": true,
+    "reducedMotion": true,
+    "faultSelected": true,
+    "otherModes": {
+      "single": {
+        "speed": "2",
+        "rotorHidden": true
+      },
+      "doubles": {
+        "speed": "2",
+        "rotorHidden": true
+      },
+      "triples": {
+        "speed": "2",
+        "rotorHidden": true
+      },
+      "aircraft": {
+        "speed": "77",
+        "rotorHidden": true
+      }
+    },
+    "errors": []
+  },
+  {
+    "variant": "candidate",
+    "mobileEmulation": true,
+    "altitude": "48 ft",
+    "altitudePositive": true,
+    "frameMs": {
+      "p50": 16.7,
+      "p95": 33.4,
+      "p99": 66.7
+    },
+    "frames": 77,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dataset": {
+      "engine": "three.js r170",
+      "ticks": "681",
+      "scenario": "nominal",
+      "rotorPhase": "0",
+      "drawCalls": "40",
+      "triangles": "3024"
+    },
+    "pauseFreezes": true,
+    "reducedMotion": true,
+    "faultSelected": true,
+    "errors": []
+  }
+]
