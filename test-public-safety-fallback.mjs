@@ -53,6 +53,12 @@ test('renderer-independent fallback mounts one manual queue for all three servic
     for(const service of f.services)service.click();
     assert.deepEqual(manager.snapshot().map(c=>c.source),['SIM','SIM','SIM']);
     assert.deepEqual(manager.snapshot().map(c=>c.asset),['police','fire','ambulance']);
+    // Browser fixtures must assert the actual SIM-numeric ID and separate service field.
+    for(const [i,call] of manager.snapshot().entries()){
+      const id='SIM-'+String(i+1).padStart(3,'0');
+      assert.equal(call.id,id);
+      assert.ok(f.parts.queue.children[i].textContent.startsWith(id+' · '+call.service+' · '));
+    }
     assert.ok(manager.snapshot().every(c=>c.unit&&c.crew.length));
     const assigned=manager.snapshot().map(c=>c.unit);
     current=1200;

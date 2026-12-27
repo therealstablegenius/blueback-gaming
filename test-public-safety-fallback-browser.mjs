@@ -66,8 +66,10 @@ test('actual public safety HTML and independent modules survive graphics boot er
         const board=panel.locator('[data-safety-queue] > li');
         assert.equal(await board.count(),3);
         const queued=await board.allTextContents();
-        for(const [i,asset] of ['police','fire','ambulance'].entries()){
-          assert.match(queued[i],/QUEUED/);assert.ok(queued[i].includes(asset));assert.match(queued[i],/SIM-(POLICE|FIRE|EMS)-/);
+        for(const [i,[service,asset]] of [['POLICE','police'],['FIRE','fire'],['EMS','ambulance']].entries()){
+          const id='SIM-'+String(i+1).padStart(3,'0');
+          assert.ok(queued[i].startsWith(id+' · '+service+' · '),queued[i]);
+          assert.match(queued[i],/ · QUEUED · /);assert.ok(queued[i].includes(' · '+asset+' · '),queued[i]);
         }
         for(let i=0;i<6;i++)await panel.getByRole('button',{name:'Advance SIM queue',exact:true}).click();
         assert.equal((await board.allTextContents()).filter(s=>s.includes('COMPLETE_SIM')).length,3);
