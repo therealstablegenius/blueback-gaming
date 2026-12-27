@@ -1,0 +1,82 @@
+{
+  "version": "simkit-cdl-condition-qa-v94-2026-12-27",
+  "simulator": "cdl",
+  "sourceCommit": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "localParent": "b566270484826039e13fbbbe65c478863e32e934",
+  "owner": "Independent QA / CDL and route hazards specialist",
+  "scope": "Fictional stationary inspection task, not moving vehicle physics, actual roadworthiness or road/GPS validation.",
+  "rows": [
+    {
+      "domain": "MULTI-DOMAIN PHYSICS",
+      "status": "partial",
+      "officialRevision": "Not adopted here: ASAM OpenDRIVE/OpenSCENARIO/OpenCRG, ITTC, Featherstone, MLS-MPM, XPBD, LBM/SPH",
+      "license": "Original classroom geometry",
+      "implementation": "Tire radius .85, hub radius .4845, model face z=±.16; hose cross-section center y=.30, radius .115. Markers remain illustrative, not physical measurements.",
+      "tests": "Surface and healthy-negatives raycasts",
+      "next": "No moving vehicle/dynamics, tire mechanics, hose degradation or actual roadworthiness. Separate driving lab validation."
+    },
+    {
+      "domain": "PLANETARY SPATIAL INTERCHANGE",
+      "status": "not-applicable",
+      "officialRevision": "No OpenUSD/OGC/glTF interchange or WGS84/ECEF/ENU adopted in stationary room",
+      "license": "Not applicable",
+      "implementation": "Local arbitrary scene units",
+      "tests": "No GPS or road coordinates exported",
+      "next": "Route handoff and world integration independently validate."
+    },
+    {
+      "domain": "DISTRIBUTED STATE/TIME",
+      "status": "not-applicable",
+      "officialRevision": "No HLA/DIS/RPR FOM/DDS claims",
+      "license": "Not applicable",
+      "implementation": "Single-user in-memory run state; no network synchronization",
+      "tests": "Six ordered goals, incorrect/repeat actions blocked, identical export after context interruption",
+      "next": "Typed distributed adapters only in appropriate authorized networked rooms."
+    },
+    {
+      "domain": "SYNTHETIC SENSOR/RENDER",
+      "status": "partial",
+      "officialRevision": "Three.js 0.170.0, no ASAM OSI/ANARI/EMVA/PBRT conformance",
+      "license": "Three.js MIT; local existing dependency",
+      "implementation": "3D markers mounted on modeled inspection specimens; no sensors",
+      "tests": "Red/green raycasts and actual WebGL2 screenshots in desk/mobile emulation",
+      "next": "Calibrated model, contrast/readability and hardware/instructor assessment."
+    },
+    {
+      "domain": "AUTONOMOUS AGENTS",
+      "status": "not-applicable",
+      "officialRevision": "No Recast/Detour/RVO2/ORCA/Behavior Tree/GOAP or LLM adoption here",
+      "license": "Not applicable",
+      "implementation": "Manual select/inspect/report",
+      "tests": "No network requests",
+      "next": "No automated operations or communications."
+    },
+    {
+      "domain": "ATMOSPHERE/WEATHER/OCEAN",
+      "status": "not-applicable",
+      "officialRevision": "No ISO 2533/NRLMSISE/WMM/EGM/ocean spectra adoption",
+      "license": "Not applicable",
+      "implementation": "Static classroom only",
+      "tests": "No weather or ocean state",
+      "next": "Model only in suitable rooms with validated source data."
+    },
+    {
+      "domain": "VV&A",
+      "status": "researched",
+      "officialRevision": "NASA-STD-7009B, active 2024-03-05, official record https://standards.nasa.gov/node/263",
+      "license": "Public reference, no standard text copied; reuse rights not adjudicated",
+      "implementation": "Traceability, intended-use boundary and before/after evidence",
+      "tests": "Two reproducible red-to-green geometry checks and narrow action workflow QA",
+      "next": "Independent instructor acceptance, uncertainty and physical validation; no NASA approval."
+    },
+    {
+      "domain": "HYPERCODE/HARDWARE",
+      "status": "partial",
+      "officialRevision": "Khronos ratified WEBGL_lose_context rev15 (2020-02-06), https://registry.khronos.org/webgl/extensions/WEBGL_lose_context/",
+      "license": "Public reference; Three.js MIT",
+      "implementation": "Shared graphics context interruption/recovery tested with extension",
+      "tests": "Desktop and touch-emulated Chromium real draw calls, interrupted actions disabled, exported state identical, no external requests",
+      "next": "p50/p95/p99 frame/input latency, memory/GC on physical devices; no 60–240Hz assertion."
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+file:///workspace/scratch/e5a50268c044/simkit-qa-snapshot/institute/test/build-simkit-preview.mjs:15
+ if(!existsSync(from))throw Error('Missing school preview dependency: '+name);
+                            ^
+
+Error: Missing school preview dependency: cdl-school.html
+    at copy (file:///workspace/scratch/e5a50268c044/simkit-qa-snapshot/institute/test/build-simkit-preview.mjs:15:29)
+    at file:///workspace/scratch/e5a50268c044/simkit-qa-snapshot/institute/test/build-simkit-preview.mjs:26:96
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0

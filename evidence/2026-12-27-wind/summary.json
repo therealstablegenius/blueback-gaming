@@ -1,0 +1,30 @@
+[
+  {
+    "device": "desktop",
+    "actions": 5,
+    "statusReport": true,
+    "bladeReport": true,
+    "healthyHubNotReported": true,
+    "wrongOrderBlocked": true,
+    "lossStatePreserved": true,
+    "offlineAfterLoad": true,
+    "voiceCount": 0,
+    "draws": 15145,
+    "external": [],
+    "errors": []
+  },
+  {
+    "device": "mobile-emulated",
+    "actions": 5,
+    "statusReport": true,
+    "bladeReport": true,
+    "healthyHubNotReported": true,
+    "wrongOrderBlocked": true,
+    "lossStatePreserved": true,
+    "offlineAfterLoad": true,
+    "voiceCount": 0,
+    "draws": 23719,
+    "external": [],
+    "errors": []
+  }
+]

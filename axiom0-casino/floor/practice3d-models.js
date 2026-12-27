@@ -11,10 +11,35 @@ function rod(g,a,b,r,color=c.steel){let p=new THREE.Vector3(...a),q=new THREE.Ve
 function sized(g,source,length,rotate=true){let b=new THREE.Box3().setFromObject(source),s=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());let p=new THREE.Group();p.add(source);source.position.sub(new THREE.Vector3(center.x,b.min.y,center.z));p.scale.setScalar(length/Math.max(s.x,s.z,s.y));if(rotate)p.rotation.y=Math.PI;g.add(p);return p;}
 const tire=(g,x,y,z,axis='x',r=.55)=>{cyl(g,r,r,.32,x,y,z,c.dark,axis);cyl(g,r*.57,r*.57,.37,x,y,z,c.steel,axis);};
 function table(g,w=2.4,d=1.6){box(g,w,.14,d,0,1.15,0,c.white);for(let x of [-w*.42,w*.42])for(let z of [-d*.38,d*.38])box(g,.13,1.1,.13,x,.55,z,c.steel);}
+// Explicit sample markers for the fictional wind inspection exercise. They
+// carry no real equipment status or operational authority. Text is solid
+// geometry so it stays readable without textures or network dependencies.
+function windHold(g){
+ const words=[['1001','1001','1111','1001','1001'],['0110','1001','1001','1001','0110'],['1000','1000','1000','1000','1111'],['1110','1001','1001','1001','1110']];
+ for(const side of [-1,1]){
+  const faceZ=side>0?.26:-.025,letterZ=side>0?.29:-.055;
+  box(g,1.36,.83,.025,0,1.75,faceZ,c.red);
+  for(let i=0;i<words.length;i++)for(let row=0;row<5;row++){
+   const pattern=words[i][row];let col=0;
+   while(col<4){
+    if(pattern[col]!=='1'){col++;continue;}
+    let end=col+1;while(end<4&&pattern[end]==='1')end++;
+    const x=side*(-.57+i*.30+(col+end)*.03);
+    box(g,(end-col)*.06,.058,.02,x,1.75+(2-row)*.062,letterZ,c.white);
+    col=end;
+   }
+  }
+ }
+}
 export function model(o){let g=new THREE.Group(),name=o.model;
  switch(name){
  case 'target':{let a=tor(g,.85,.065,0,.08,0,c.teal,'y');a.material.emissive.setHex(0x0c514a);box(g,1.1,.03,1.1,0,.018,0,0x2d7567);break;}
- case 'plane':sized(g,solo('plane',0x347fa0,{detail:true,shadow:false}),4);break;
+ case 'plane':sized(g,solo('plane',0x347fa0,{detail:true,shadow:false}),4);
+  if(o.trafficRadius){
+   const boundary=new THREE.Mesh(new THREE.RingGeometry(o.trafficRadius-.065,o.trafficRadius,64),new THREE.MeshBasicMaterial({color:c.teal,side:THREE.DoubleSide,transparent:true,opacity:.75}));
+   boundary.rotation.x=-Math.PI/2;boundary.position.y=.035;g.add(boundary);
+  }
+  break;
  case 'car':sized(g,solo('sedan',0x347fa0,{detail:true,shadow:false}),3);break;
  case 'truck':sized(g,buildInspectionRig('single','blue'),5.6);break;
  case 'dump':sized(g,buildDumpRig(),4.4);break;
@@ -60,7 +85,28 @@ export function model(o){let g=new THREE.Group(),name=o.model;
  case 'cube':box(g,1.0,.9,1.0,0,.45,0,c.blue);box(g,.77,.04,.77,0,.93,0,c.teal);break;
  default:throw Error('Unknown training model: '+name);
  }
- if(o.fault){const mark=box(g,.14,.025,.6,0,.04,-.72,c.red);mark.rotation.y=.47;const a=rod(g,[-.34,.18,-.45],[.32,.18,-.45],.033,c.red);a.material.emissive.setHex(0x8f120d);}
+ if(o.fault){
+  if(o.visualFault==='cdl-sidewall'){
+   // Classroom tire: visualization on each sidewall (radius .85, hub
+   // radius .4845, face z=±.16). Stylized model-unit overlay, not a real
+   // defect measurement or evidence of vehicle roadworthiness.
+   for(const side of [-1,1]){
+    const z=side*.175,points=[[.58,.68,z],[.65,.76,z],[.64,.85,z],[.69,.96,z],[.58,1.03,z]];
+    for(let i=1;i<points.length;i++)rod(g,points[i-1],points[i],.028,c.red).material.emissive.setHex(0x8f120d);
+   }
+  }else if(o.visualFault==='cdl-hose-split'){
+   // Sample ring at z=.75 has center y=.30 and radius .115. Keep the
+   // marker over its upper surface, not on the workshop floor.
+   const points=[[-.15,.425,.72],[-.075,.425,.79],[0,.425,.75],[.075,.425,.71],[.15,.425,.78]];
+   for(let i=1;i<points.length;i++)rod(g,points[i-1],points[i],.025,c.red).material.emissive.setHex(0x8f120d);
+  }else if(o.visualFault==='wind-hold')windHold(g);
+  else if(o.visualFault==='wind-blade-crack'){
+   // The blade sample top is y=.305. The previous generic floor marker
+   // was occluded by that blade surface even from overhead.
+   const points=[[-.30,.33,.28],[-.12,.33,.39],[0,.33,.35],[.15,.33,.49],[.30,.33,.41]];
+   for(let i=1;i<points.length;i++)rod(g,points[i-1],points[i],.022,c.red).material.emissive.setHex(0x8f120d);
+  }else{const mark=box(g,.14,.025,.6,0,.04,-.72,c.red);mark.rotation.y=.47;const a=rod(g,[-.34,.18,-.45],[.32,.18,-.45],.033,c.red);a.material.emissive.setHex(0x8f120d);}
+ }
  return g;
 }
 export function environment(room){let g=new THREE.Group(),interior=!['airfield','road','harbor','pool','energy','construction','zoo','city'].includes(room),floor=room==='pool'||room==='harbor'?0x306b83:interior?0x81919b:room==='airfield'||room==='energy'||room==='zoo'?0x68866a:0x53616a;box(g,30,.18,30,0,-.1,0,floor);

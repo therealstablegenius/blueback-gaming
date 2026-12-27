@@ -1,0 +1,135 @@
+{
+  "lab": "construction",
+  "trainingOnly": true,
+  "run": {
+    "step": 2,
+    "objects": {
+      "bar": {
+        "id": "bar",
+        "label": "Barrier",
+        "model": "barrier",
+        "x": -7,
+        "z": -5,
+        "y": 0.35,
+        "movable": true,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": true,
+        "state": "placed"
+      },
+      "crate": {
+        "id": "crate",
+        "label": "Material crate",
+        "model": "crate",
+        "x": 0,
+        "z": -5,
+        "y": 0.35,
+        "movable": true,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": true,
+        "state": "placed"
+      },
+      "sign": {
+        "id": "sign",
+        "label": "Site sign",
+        "model": "sign",
+        "x": 7.0000013736901145,
+        "z": -4.99999973845884,
+        "y": 0,
+        "movable": true,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "perimeter": {
+        "id": "perimeter",
+        "label": "Perimeter marker",
+        "model": "target",
+        "x": -7,
+        "z": -5,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "complete"
+      },
+      "store": {
+        "id": "store",
+        "label": "Material storage",
+        "model": "target",
+        "x": 0,
+        "z": -5,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "complete"
+      },
+      "entry": {
+        "id": "entry",
+        "label": "Entry marker",
+        "model": "target",
+        "x": 7,
+        "z": -5,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "scaffold": {
+        "id": "scaffold",
+        "label": "Training structure",
+        "model": "scaffold",
+        "x": 0,
+        "z": -10,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      }
+    },
+    "selected": "sign",
+    "distance": 34.96984826333862,
+    "collisions": 0,
+    "actions": [
+      {
+        "step": 0,
+        "type": "place",
+        "id": "bar",
+        "target": "perimeter",
+        "x": -7,
+        "y": 0.35,
+        "z": -5,
+        "note": "Placement verified."
+      },
+      {
+        "step": 1,
+        "type": "place",
+        "id": "crate",
+        "target": "store",
+        "x": 0,
+        "y": 0.35,
+        "z": -5,
+        "note": "Placement verified."
+      }
+    ],
+    "counts": {
+      "0": 1,
+      "1": 1
+    },
+    "cargo": null,
+    "completed": false
+  },
+  "paper": null
+}

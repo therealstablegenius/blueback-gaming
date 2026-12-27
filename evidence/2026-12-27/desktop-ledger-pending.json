@@ -1,0 +1,122 @@
+{
+  "lab": "blockchain",
+  "trainingOnly": true,
+  "run": {
+    "step": 1,
+    "objects": {
+      "client": {
+        "id": "client",
+        "label": "Fictional client",
+        "model": "console",
+        "x": -7,
+        "z": 5,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "queue"
+      },
+      "node": {
+        "id": "node",
+        "label": "Validator",
+        "model": "server",
+        "x": 0,
+        "z": 0,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "audit": {
+        "id": "audit",
+        "label": "Audit node",
+        "model": "server",
+        "x": 7,
+        "z": 5,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "repair": {
+        "id": "repair",
+        "label": "Recovery node",
+        "model": "server",
+        "x": 0,
+        "z": -7,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      }
+    },
+    "selected": "node",
+    "distance": 0,
+    "collisions": 0,
+    "actions": [
+      {
+        "step": 0,
+        "type": "ledger",
+        "id": "client",
+        "target": null,
+        "operation": "queue",
+        "x": -7,
+        "y": 0,
+        "z": 5,
+        "note": "Transaction queued."
+      }
+    ],
+    "counts": {
+      "0": 1
+    },
+    "cargo": null,
+    "completed": false
+  },
+  "paper": null,
+  "ledger": {
+    "fictional": true,
+    "priceCents": 10000,
+    "mode": "pow",
+    "balance": {
+      "cash": 1000000,
+      "units": 0,
+      "fees": 0
+    },
+    "projected": {
+      "cash": 989984,
+      "units": 1,
+      "fees": 11
+    },
+    "equityCents": 1000000,
+    "pending": [
+      {
+        "id": 1,
+        "side": "BUY",
+        "quantity": 1,
+        "mark": 10000,
+        "fill": 10005,
+        "fee": 11
+      }
+    ],
+    "chain": [
+      {
+        "index": 0,
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "mode": "authority",
+        "difficulty": 0,
+        "validator": "training-authority",
+        "txs": [],
+        "nonce": 0,
+        "hash": "77ca66a3ddce9a48b7d0b4dd464a093755db467f63bd86c9ecc87962de6a5d9b"
+      }
+    ],
+    "fault": null
+  }
+}

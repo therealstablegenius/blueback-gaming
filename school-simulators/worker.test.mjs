@@ -52,3 +52,20 @@ test('Doctor Academy HTML opts out of edge transforms without affecting other ro
  const other=await handle(request('/simulation-lab/practice3d.html'),env);
  assert.equal(other.headers.get('cache-control'),'no-cache');
 });
+
+test('unknown specialty tracks cannot fall through to packaged question-and-answer assets',async()=>{
+ let assetReads=0;
+ const assessmentEnv={ASSETS:{fetch:async()=>{assetReads++;return new Response('<fieldset id="choices">Legacy decision assessment</fieldset>');}}};
+ for(const value of ['unknown-track','not-a-room','__proto__','constructor','bodywork','consent','range','vault','Construction']){
+  const r=await handle(request('/simulation-lab/specialty-school.html?track='+encodeURIComponent(value)),assessmentEnv);
+  assert.equal(r.status,404,value);assert.equal(r.headers.get('cache-control'),'no-store');assert.doesNotMatch(await r.text(),/fieldset/);
+ }
+ for(const [query,expected] of [['','aircraft-engine'],['?track=','aircraft-engine'],['?track=construction','construction'],['?track=zoo','zoo']]){
+  const r=await handle(request('/simulation-lab/specialty-school.html'+query),assessmentEnv);
+  assert.equal(r.status,302);assert.equal(r.headers.get('location'),origin+'/simulation-lab/practice3d.html?lab='+expected);
+ }
+ const legacyRoute=await handle(request('/casino-floor/specialty-school.html?track=unknown-track'),assessmentEnv);
+ assert.equal(legacyRoute.status,302);
+ assert.equal((await handle(new Request(legacyRoute.headers.get('location')),assessmentEnv)).status,404);
+ assert.equal(assetReads,0);
+});

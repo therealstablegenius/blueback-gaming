@@ -1,0 +1,148 @@
+{
+  "lab": "forklift",
+  "trainingOnly": true,
+  "run": {
+    "step": 3,
+    "objects": {
+      "vehicle": {
+        "id": "vehicle",
+        "label": "Forklift",
+        "model": "forklift",
+        "x": 7.120000000000001,
+        "z": -4.960000000000001,
+        "y": 0,
+        "vehicle": true,
+        "movable": true,
+        "heading": 0.32,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "attach"
+      },
+      "pallet": {
+        "id": "pallet",
+        "label": "Training load",
+        "model": "crate",
+        "x": 7.120000000000001,
+        "z": -4.960000000000001,
+        "y": 0.6,
+        "movable": false,
+        "heading": 0.32,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "pickup": {
+        "id": "pickup",
+        "label": "Pickup bay",
+        "model": "target",
+        "x": -5,
+        "z": -5,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "complete"
+      },
+      "drop": {
+        "id": "drop",
+        "label": "Storage bay",
+        "model": "target",
+        "x": 7,
+        "z": -5,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "complete"
+      },
+      "park": {
+        "id": "park",
+        "label": "Parking bay",
+        "model": "target",
+        "x": 8,
+        "z": 7,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "rack": {
+        "id": "rack",
+        "label": "Warehouse rack",
+        "model": "rack",
+        "x": 0,
+        "z": -10,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "barrier": {
+        "id": "barrier",
+        "label": "Barrier",
+        "model": "barrier",
+        "x": 0,
+        "z": 3,
+        "y": 0,
+        "obstacle": true,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      }
+    },
+    "selected": "vehicle",
+    "distance": 28.07999999999997,
+    "collisions": 0,
+    "actions": [
+      {
+        "step": 0,
+        "type": "drive",
+        "id": "vehicle",
+        "target": "pickup",
+        "x": -4.76,
+        "y": 0,
+        "z": -4.960000000000001,
+        "note": "Checkpoint reached."
+      },
+      {
+        "step": 1,
+        "type": "operate",
+        "id": "vehicle",
+        "target": null,
+        "operation": "attach",
+        "x": -4.76,
+        "y": 0,
+        "z": -4.960000000000001,
+        "note": "Virtual attach operation recorded."
+      },
+      {
+        "step": 2,
+        "type": "drive",
+        "id": "vehicle",
+        "target": "drop",
+        "x": 7.120000000000001,
+        "y": 0,
+        "z": -4.960000000000001,
+        "note": "Checkpoint reached."
+      }
+    ],
+    "counts": {
+      "0": 1,
+      "1": 1,
+      "2": 1
+    },
+    "cargo": "pallet",
+    "completed": false
+  },
+  "paper": null
+}

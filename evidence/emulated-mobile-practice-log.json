@@ -1,0 +1,158 @@
+{
+  "lab": "airplane-preflight",
+  "trainingOnly": true,
+  "run": {
+    "step": 6,
+    "objects": {
+      "plane": {
+        "id": "plane",
+        "label": "Parked aircraft",
+        "model": "plane",
+        "x": 0,
+        "z": -2,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "wing": {
+        "id": "wing",
+        "label": "Wing sample",
+        "model": "blade",
+        "x": -6,
+        "z": 4,
+        "y": 0,
+        "fault": false,
+        "condition": "Surface intact.",
+        "heading": 0,
+        "inspected": true,
+        "reported": false,
+        "placed": false,
+        "state": "inspected"
+      },
+      "wheel": {
+        "id": "wheel",
+        "label": "Wheel sample",
+        "model": "wheel",
+        "x": 6,
+        "z": 4,
+        "y": 0,
+        "fault": true,
+        "condition": "Visible training wear marking.",
+        "heading": 0,
+        "inspected": true,
+        "reported": true,
+        "placed": false,
+        "state": "reported"
+      },
+      "tag": {
+        "id": "tag",
+        "label": "Aircraft tag",
+        "model": "folder",
+        "x": 0,
+        "z": 6,
+        "y": 0,
+        "fault": false,
+        "condition": "Virtual identification matches.",
+        "heading": 0,
+        "inspected": true,
+        "reported": false,
+        "placed": false,
+        "state": "inspected"
+      },
+      "light": {
+        "id": "light",
+        "label": "Lamp sample",
+        "model": "lamp",
+        "x": 0,
+        "z": -7,
+        "y": 0,
+        "fault": true,
+        "condition": "Indicator lens damaged in model.",
+        "heading": 0,
+        "inspected": true,
+        "reported": true,
+        "placed": false,
+        "state": "reported"
+      }
+    },
+    "selected": "light",
+    "distance": 0,
+    "collisions": 0,
+    "actions": [
+      {
+        "step": 0,
+        "type": "inspect",
+        "id": "wing",
+        "target": null,
+        "x": -6,
+        "y": 0,
+        "z": 4,
+        "note": "Surface intact."
+      },
+      {
+        "step": 1,
+        "type": "inspect",
+        "id": "wheel",
+        "target": null,
+        "x": 6,
+        "y": 0,
+        "z": 4,
+        "note": "Visible training wear marking."
+      },
+      {
+        "step": 2,
+        "type": "report",
+        "id": "wheel",
+        "target": null,
+        "x": 6,
+        "y": 0,
+        "z": 4,
+        "note": "Observed discrepancy recorded."
+      },
+      {
+        "step": 3,
+        "type": "inspect",
+        "id": "tag",
+        "target": null,
+        "x": 0,
+        "y": 0,
+        "z": 6,
+        "note": "Virtual identification matches."
+      },
+      {
+        "step": 4,
+        "type": "inspect",
+        "id": "light",
+        "target": null,
+        "x": 0,
+        "y": 0,
+        "z": -7,
+        "note": "Indicator lens damaged in model."
+      },
+      {
+        "step": 5,
+        "type": "report",
+        "id": "light",
+        "target": null,
+        "x": 0,
+        "y": 0,
+        "z": -7,
+        "note": "Observed discrepancy recorded."
+      }
+    ],
+    "counts": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "cargo": null,
+    "completed": true
+  },
+  "paper": null
+}

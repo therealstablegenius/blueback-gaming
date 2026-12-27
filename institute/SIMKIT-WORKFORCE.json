@@ -15,10 +15,10 @@
       "route": "/cdl-school",
       "baseline": "interactive prototype",
       "candidateGameIntegrations": "I-70, Kansas City 3D, Start Yo Diesel",
-      "nextDeliverable": "Verify source-backed hazard map, route handoff, mobile controls",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Instructor review of intended-use envelope and actual physical device measurements; independently validate road-network/route handoff, moving vehicle and source-backed hazards separately",
+      "qa": "Independent red/green two model raycast defect regressions; 63/63 focused school Node tests; six action steps completed in each headless desktop + emulated touch-mobile Chromium offline with real WebGL2 context-loss recovery, exports preserved, no external traffic; hardware/audio/full school build/route integration unverified",
+      "lastWorkerPass": "2026-12-27",
+      "state": "qa-partial"
     },
     {
       "id": "yard",
@@ -48,10 +48,10 @@
       "route": "/casino-floor/flight-school.html?lab=atc",
       "baseline": "interactive prototype",
       "candidateGameIntegrations": "Airport worlds, Sky Run",
-      "nextDeliverable": "Expand fictional traffic scenarios and replay",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Independently verify physical device first-tap reliability, screen-reader and narrator; review fictional-spatial intended use with instructor and separate ATC replay navigation. No real operations or clearance; reserve only.",
+      "qa": "Partial reserve: 3/3 desktop and emulated-mobile ground-plane traffic placements, clearance/score/graphics recovery and offline exports; emulated mobile required four first-tap retries. 59 local Node tests passed. Real device, narration, full school and normal game gates held.",
+      "lastWorkerPass": "2026-12-27",
+      "state": "qa-partial"
     },
     {
       "id": "dump",
@@ -59,10 +59,10 @@
       "route": "/dump-school",
       "baseline": "interactive prototype",
       "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D",
-      "nextDeliverable": "Verify virtual interlock and new equipment models",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Correct original dump rig load visibility and 3D aggregate placement; add bounded load/bed motion validation, instructor review and real-device performance.",
+      "qa": "2026-12-27: bay exit interlock independently reproduced and repaired. Desktop keyboard / touch-emulated Chromium completed five-action cycle, refused off-bay load/unload with unchanged state, retained loaded cargo during WebGL loss, resumed offline, exported/reset. No physical-device, voice, equipment fidelity or integrated game approval; model load visual mismatch remains.",
+      "lastWorkerPass": "2026-12-27",
+      "state": "qa-partial"
     },
     {
       "id": "law",
@@ -114,10 +114,10 @@
       "route": "/blockchain-school",
       "baseline": "interactive prototype",
       "candidateGameIntegrations": "Universe finance rooms",
-      "nextDeliverable": "Validate toy fork and settlement reconciliation",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Verify all toy fork UI workflows, accessibility, real handset, bounded work timing and instructor review. No actual crypto or funds.",
+      "qa": "Reserve desktop keyboard and emulated mobile touch completed 7/7 physical ledger actions; pending/committed/tampered state WebGL recovery and local JSON export passed. Desktop digest failure/retry and in-flight atomic commit passed. Toy SHA-256 and fictional balances independently checked; physical device, complete fork/browser and instructor review pending.",
+      "lastWorkerPass": "2026-12-27",
+      "state": "qa-partial"
     },
     {
       "id": "aircraft-engine",
@@ -147,10 +147,10 @@
       "route": "/casino-floor/specialty-school.html?track=airplane-preflight",
       "baseline": "decision lab",
       "candidateGameIntegrations": "Airport worlds, Sky Run",
-      "nextDeliverable": "Connect scenarios to existing classroom aircraft",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Exercise shared pause/recovery across moving, ledger and equipment rooms; verify real handset and instructor review; keep isolated.",
+      "qa": "Desktop keyboard and emulated mobile touch verified six action-only walkaround tasks, wrong-object rejection, WebGL loss pause and recovery, local JSON records and no external requests. Prior release allowed invisible progress. Reserve correction only; physical device, instructor review, other rooms and full release gates pending.",
+      "lastWorkerPass": "2026-12-26",
+      "state": "qa-partial"
     },
     {
       "id": "tugboat",
@@ -158,10 +158,10 @@
       "route": "/casino-floor/specialty-school.html?track=tugboat",
       "baseline": "decision lab",
       "candidateGameIntegrations": "Gulf Fleet, River Run",
-      "nextDeliverable": "Develop fictional harbor and bridge decision replay",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Verify remaining two physical checkpoints, actual device and route/controls; document vessel reference assumptions and independent hydrodynamic reference testing where applicable.",
+      "qa": "Reserve desktop keyboard and emulated mobile touch completed first of three simulated checkpoints, no collisions; WebGL movement freeze, stale held input reset, state restoration and offline-after-load passed. Does not establish real vessel physics or navigation accuracy.",
+      "lastWorkerPass": "2026-12-27",
+      "state": "qa-partial"
     },
     {
       "id": "maritime-duo",
@@ -180,10 +180,10 @@
       "route": "/casino-floor/specialty-school.html?track=forklift",
       "baseline": "decision lab",
       "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D, Prospect",
-      "nextDeliverable": "Develop guarded fictional warehouse model",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Verify rendered fork/cargo geometry and realistic guarded equipment state, reference clearances, actual handset frame timing and instructor review; no real equipment training or release claim.",
+      "qa": "Independent reserve QA found attached cargo heading stale on initial attachment and stationary turns; corrected generic cargo heading. All five forklift actions on desktop keyboard and emulated touch passed; no contact on tested route; wrong target, release stability, loss/restore and local offline export passed. Dump attached cargo regression passed Node only. Actual device and measured physics unverified.",
+      "lastWorkerPass": "2026-12-27",
+      "state": "qa-partial"
     },
     {
       "id": "wind-turbine",
@@ -191,10 +191,10 @@
       "route": "/casino-floor/specialty-school.html?track=wind-turbine",
       "baseline": "decision lab",
       "candidateGameIntegrations": "I-70, Kansas City 3D",
-      "nextDeliverable": "Develop virtual turbine component view",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Actual handset and accessible inspection/narration; independently review equipment dimensions and passive wind simulation assumptions.",
+      "qa": "Independent reserve visual QA corrected hidden blade crack marker and absent HOLD geometry. Ray evidence and desktop/emulated touch screenshots and 5/5 inspection actions passed; recovery/offline export passed. Real device, narration and wind dynamics unverified.",
+      "lastWorkerPass": "2026-12-27",
+      "state": "qa-partial"
     },
     {
       "id": "blacksmith",
@@ -213,10 +213,10 @@
       "route": "/casino-floor/specialty-school.html?track=construction",
       "baseline": "decision lab",
       "candidateGameIntegrations": "Kansas City 3D, Truth Ave",
-      "nextDeliverable": "Develop fictional site hazard observation scene",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Verify repeated touch drag/export on physical handset, accessibility, contact constraints and instructor review.",
+      "qa": "Reserve desktop and mobile-emulated 3/3 real placement actions, loss/recovery and local export passed; mobile retry timeouts remain an actual handset verification risk. Unknown specialty Q&A route fallback corrected in reserve Worker. No real equipment fidelity claim.",
+      "lastWorkerPass": "2026-12-27",
+      "state": "qa-partial"
     },
     {
       "id": "bodywork",

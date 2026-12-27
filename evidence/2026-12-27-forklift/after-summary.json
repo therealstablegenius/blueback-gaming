@@ -1,0 +1,38 @@
+[
+  {
+    "device": "desktop",
+    "baseline": false,
+    "checkpoints": 5,
+    "collisions": 0,
+    "attachHeading": [
+      0.16,
+      0.16
+    ],
+    "turnHeading": [
+      0.32,
+      0.32
+    ],
+    "releaseStable": true,
+    "draws": 8990,
+    "external": [],
+    "errors": []
+  },
+  {
+    "device": "mobile-emulated",
+    "baseline": false,
+    "checkpoints": 5,
+    "collisions": 0,
+    "attachHeading": [
+      0.16,
+      0.16
+    ],
+    "turnHeading": [
+      0.32,
+      0.32
+    ],
+    "releaseStable": true,
+    "draws": 27531,
+    "external": [],
+    "errors": []
+  }
+]

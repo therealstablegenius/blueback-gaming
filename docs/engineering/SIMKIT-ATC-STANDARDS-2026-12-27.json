@@ -1,0 +1,82 @@
+{
+  "version": "simkit-atc-qa-2026-12-27",
+  "simulator": "atc",
+  "sourceCommit": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "localParent": "d4b3315",
+  "owner": "Independent QA / ATC",
+  "scope": "Fictional ground-plane traffic placement; no actual air traffic procedures, systems or certified physics.",
+  "rows": [
+    {
+      "domain": "MULTI-DOMAIN PHYSICS",
+      "status": "partial",
+      "officialRevision": "Not claimed; no target ASAM/ITTC/Featherstone/MPM/XPBD/LBM/SPH solver adopted for this exercise",
+      "license": "Original analytic geometry; repository project licensing not reverified",
+      "implementation": "practice3d-core.js: nearest center on swept horizontal segment; circle radius 2.1 model units; point tolerance 1e-9 model units",
+      "tests": "atc-clearance.test.mjs geometry/endpoint/tunneling/boundary/replay",
+      "next": "Actual aircraft physics not part of this room; separate fixed-wing simulator model validation."
+    },
+    {
+      "domain": "PLANETARY SPATIAL INTERCHANGE",
+      "status": "not-applicable",
+      "officialRevision": "OpenUSD/OGC/gltf/WGS84/ECEF/ENU not implemented here",
+      "license": "Not applicable",
+      "implementation": "Local abstract scene coordinates; Three.js 0.170.0 MIT",
+      "tests": "Original plane mesh vertex radius and geometry ring checked",
+      "next": "Do not infer geospatial units; evaluate interchange separately for compatible worlds."
+    },
+    {
+      "domain": "DISTRIBUTED STATE/TIME",
+      "status": "not-applicable",
+      "officialRevision": "No HLA/DIS/RPR FOM/DDS claim",
+      "license": "Not applicable",
+      "implementation": "Local single user, no network state transport; bounded event log",
+      "tests": "Same sequential commands create identical run state; no outside requests",
+      "next": "Protocol adapters only in relevant authorized distributed simulation."
+    },
+    {
+      "domain": "SYNTHETIC SENSOR/RENDER",
+      "status": "partial",
+      "officialRevision": "No ASAM OSI/ANARI/EMVA/PBRT conformance; Three.js 0.170.0 runtime",
+      "license": "Three.js local package MIT",
+      "implementation": "Visible geometry clearance rings; actual WebGL2 render",
+      "tests": "Desktop and emulated mobile canvas screenshots, object selection",
+      "next": "No sensor ground truth or radar modeled. Accessibility and rendering performance."
+    },
+    {
+      "domain": "AUTONOMOUS AGENTS",
+      "status": "not-applicable",
+      "officialRevision": "No Recast/RVO2/ORCA/Behavior Tree/GOAP/agent memory adoption claim",
+      "license": "Not applicable",
+      "implementation": "Manual manipulation only",
+      "tests": "No external requests or automatic messaging",
+      "next": "No live or autonomous traffic authority."
+    },
+    {
+      "domain": "ATMOSPHERE/WEATHER/OCEAN",
+      "status": "not-applicable",
+      "officialRevision": "No weather, atmosphere/ocean spectra, WMM or EGM adopted",
+      "license": "Not applicable",
+      "implementation": "Ground-plane spacing exercise only",
+      "tests": "Ground lock and no vertical bypass",
+      "next": "Only relevant physical simulators with independently validated sources."
+    },
+    {
+      "domain": "VV&A",
+      "status": "researched",
+      "officialRevision": "NASA-STD-7009B active 2024; https://standards.nasa.gov/standard/nasa/nasa-std-7009",
+      "license": "Public primary source reviewed; reuse rights not assessed; no copied standard text",
+      "implementation": "Requirements/evidence matrix and explicit intended use",
+      "tests": "Source pedigree, red/green regression, measured dimensions, bounded deterministic replay",
+      "next": "Independent instructor review and explicit full intended-use acceptance; no formal certification."
+    },
+    {
+      "domain": "HYPERCODE/HARDWARE",
+      "status": "partial",
+      "officialRevision": "Khronos WEBGL_lose_context rev15 (2020-02-06), https://registry.khronos.org/webgl/extensions/WEBGL_lose_context/",
+      "license": "Public specification reviewed, no copied text; runtime package MIT",
+      "implementation": "Local IEEE-754 Number and bounded movement guard; shared graphics context pause/recovery",
+      "tests": "Actual mid-drag context interruption, restored identical export, no stale move; mobile 4 input retries",
+      "next": "Measured p50/p95/p99 frame and latency/GC on physical desktop/mobile; no 60\u2013240Hz claim."
+    }
+  ]
+}

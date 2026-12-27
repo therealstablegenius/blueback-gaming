@@ -1,0 +1,101 @@
+{
+  "lab": "wind-turbine",
+  "trainingOnly": true,
+  "run": {
+    "step": 2,
+    "objects": {
+      "turbine": {
+        "id": "turbine",
+        "label": "Training wind turbine",
+        "model": "turbine",
+        "x": 0,
+        "z": -5,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "hub": {
+        "id": "hub",
+        "label": "Hub model",
+        "model": "enginepart",
+        "x": -6,
+        "z": 4,
+        "y": 0,
+        "fault": false,
+        "condition": "No visible discrepancy.",
+        "heading": 0,
+        "inspected": true,
+        "reported": false,
+        "placed": false,
+        "state": "inspected"
+      },
+      "panel": {
+        "id": "panel",
+        "label": "Status indicator",
+        "model": "panel",
+        "x": 0,
+        "z": 5,
+        "y": 0,
+        "fault": true,
+        "visualFault": "wind-hold",
+        "condition": "Virtual status reads HOLD.",
+        "heading": 0,
+        "inspected": true,
+        "reported": false,
+        "placed": false,
+        "state": "inspected"
+      },
+      "blade": {
+        "id": "blade",
+        "label": "Blade sample",
+        "model": "blade",
+        "x": 6,
+        "z": 4,
+        "y": 0,
+        "fault": true,
+        "visualFault": "wind-blade-crack",
+        "condition": "Red simulated crack marker.",
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      }
+    },
+    "selected": "panel",
+    "distance": 0,
+    "collisions": 0,
+    "actions": [
+      {
+        "step": 0,
+        "type": "inspect",
+        "id": "hub",
+        "target": null,
+        "x": -6,
+        "y": 0,
+        "z": 4,
+        "note": "No visible discrepancy."
+      },
+      {
+        "step": 1,
+        "type": "inspect",
+        "id": "panel",
+        "target": null,
+        "x": 0,
+        "y": 0,
+        "z": 5,
+        "note": "Virtual status reads HOLD."
+      }
+    ],
+    "counts": {
+      "0": 1,
+      "1": 1
+    },
+    "cargo": null,
+    "completed": false
+  },
+  "paper": null
+}

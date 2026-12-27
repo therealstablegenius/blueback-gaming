@@ -1,0 +1,26 @@
+[
+  {
+    "device": "desktop",
+    "mode": "baseline",
+    "disabledDuringLoss": false,
+    "progressBeforeLoss": 1,
+    "progressAfterLoss": 2,
+    "progressEnd": 2,
+    "graphicsAfterRestore": "3D interrupted — reload to resume",
+    "drawCalls": 359,
+    "errors": [],
+    "external": []
+  },
+  {
+    "device": "emulated-mobile",
+    "mode": "baseline",
+    "disabledDuringLoss": false,
+    "progressBeforeLoss": 1,
+    "progressAfterLoss": 2,
+    "progressEnd": 2,
+    "graphicsAfterRestore": "3D interrupted — reload to resume",
+    "drawCalls": 380,
+    "errors": [],
+    "external": []
+  }
+]

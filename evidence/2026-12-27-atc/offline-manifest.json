@@ -1,0 +1,74 @@
+{
+  "entry": "practice3d.html?lab=atc",
+  "assets": {
+    "practice3d.html": {
+      "bytes": 3404,
+      "sha256": "9950bad6f452bc2b6d4074a41edba22b7a5d06822f16f2b6e10b8045143077ec"
+    },
+    "practice3d.css": {
+      "bytes": 4546,
+      "sha256": "202fa48d3ce3023db0361cee673258895539e18bacf50bffcfb2b789956f341d"
+    },
+    "practice3d.js": {
+      "bytes": 13988,
+      "sha256": "93014b0b4411c922dfd523b62275fcf1fd58535ec8a7da660bda1068e018769a"
+    },
+    "three.module.js": {
+      "bytes": 1314681,
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    "practice3d-specs.js": {
+      "bytes": 21540,
+      "sha256": "a35024761b0bb2118a8bfa9ddc49f6a6f18d909eb2c011e027e2622edae6b8ac"
+    },
+    "practice3d-core.js": {
+      "bytes": 6948,
+      "sha256": "adda5d126cd37f994f7abc6b84d0870be148b8eb5cd1d96f8054eab684621a0e"
+    },
+    "practice3d-models.js": {
+      "bytes": 13823,
+      "sha256": "e2f7ef028b668c2856735b7d904712bca4f38a35c654f48c9ef7593905ecab4d"
+    },
+    "motor-pool.js": {
+      "bytes": 42630,
+      "sha256": "0f09b7939540977ace33aafe07dcee09aeb8fef7710502ef579e214f7be9bc11"
+    },
+    "i70-fleet.js": {
+      "bytes": 35406,
+      "sha256": "922d85765a0b1741499fbeaa48d67842fb8c3c56994c93c68539a2af735b813d"
+    },
+    "i70-car.js": {
+      "bytes": 22777,
+      "sha256": "3e22a65cf0acb123c321f3deded63c4e16eb01d9b6cf0c29072b8b811a9060be"
+    },
+    "i70-light.js": {
+      "bytes": 10799,
+      "sha256": "9b261047ae655bbb782eba4a21f986621282bada8bec000b00b0ea0423df9bd2"
+    },
+    "i70-vehicle.js": {
+      "bytes": 9660,
+      "sha256": "a6b6c2c3e44e2e5e6e7725d892876c45da4acbeadcb5b85877c820a7e6c1a49b"
+    },
+    "i70-bike.js": {
+      "bytes": 11853,
+      "sha256": "03a7433eb4fc892e240e61d1bab218fb5960a913573c285d5d426e2164cbfec3"
+    },
+    "cdl-rig-view.js": {
+      "bytes": 12061,
+      "sha256": "51308c3d0d7683b1901b66457008f6173fa32add93d9a490014f1615dce58cb5"
+    },
+    "cdl-training-core.js": {
+      "bytes": 29218,
+      "sha256": "a5c89abcba8ec60e81d70f4cc56c7f501809c5632d419e75307f1c7c84ab0a66"
+    },
+    "simkit-broker.js": {
+      "bytes": 2591,
+      "sha256": "102b914261aa42f891fe7ab7cb74633192f4fe4914df0490752c30f23ab2f054"
+    },
+    "simkit-blockchain.js": {
+      "bytes": 11193,
+      "sha256": "6c2280a8b0f6351b9c051d39769dfc49fa27743137112bd25ae498fe57a0a368"
+    }
+  },
+  "scope": "Isolated local QA only, not a production package"
+}

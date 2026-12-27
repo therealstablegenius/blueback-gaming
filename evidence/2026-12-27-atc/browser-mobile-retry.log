@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForEvent: Timeout 6000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+    at download (/workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/qa-atc-clearance.mjs:39:13)
+    at dump (/workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/qa-atc-clearance.mjs:74:46)
+    at /workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/qa-atc-clearance.mjs:121:22 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

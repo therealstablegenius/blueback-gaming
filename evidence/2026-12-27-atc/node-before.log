@@ -1,0 +1,118 @@
+✖ ATC rejects direct drag into another traffic model (5.072923ms)
+✖ ATC rejects swept drag and keyboard movement crossing a peer even if endpoint is clear (0.412443ms)
+✖ ATC blocks vertical bypass and rejects snap into a model occupying a destination (0.634459ms)
+✖ ATC complete ordered safe physical transfers, no progress for wrong assignment or blocked contact (0.679927ms)
+✖ traffic clearance circles cover the actual normalized original plane mesh at any heading (49.28291ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 232.453354
+
+✖ failing tests:
+
+test at school-simulators/atc-clearance.test.mjs:15:1
+✖ ATC rejects direct drag into another traffic model (5.072923ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(!moveTo(r,'b',a.x,a.z,spec).ok)
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/atc-clearance.test.mjs:17:2)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at school-simulators/atc-clearance.test.mjs:21:1
+✖ ATC rejects swept drag and keyboard movement crossing a peer even if endpoint is clear (0.412443ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(!move(r).ok)
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/atc-clearance.test.mjs:24:3)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at school-simulators/atc-clearance.test.mjs:27:1
+✖ ATC blocks vertical bypass and rejects snap into a model occupying a destination (0.634459ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert(!moveObject(r,'b','up',1,spec).ok)
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/atc-clearance.test.mjs:28:26)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at school-simulators/atc-clearance.test.mjs:38:1
+✖ ATC complete ordered safe physical transfers, no progress for wrong assignment or blocked contact (0.679927ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0.35 !== 0
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/atc-clearance.test.mjs:44:42)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0.35,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at school-simulators/atc-clearance.test.mjs:49:1
+✖ traffic clearance circles cover the actual normalized original plane mesh at any heading (49.28291ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  undefined !== 2.1
+
+      at TestContext.<anonymous> (file:///workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/atc-clearance.test.mjs:57:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: 2.1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

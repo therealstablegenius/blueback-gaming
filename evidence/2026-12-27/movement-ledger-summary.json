@@ -1,0 +1,105 @@
+[
+  {
+    "device": "desktop",
+    "room": "tugboat",
+    "sourceRoute": "legacy Worker redirect",
+    "atLoss": 0.7,
+    "restoredDistance": 0.6999999999999993,
+    "afterNewInput": 1.2399999999999993,
+    "checkpointTasks": 1,
+    "draws": 2457,
+    "offlineAfterLoad": true,
+    "staleInputCleared": true,
+    "errors": [],
+    "external": []
+  },
+  {
+    "device": "desktop",
+    "room": "blockchain",
+    "sourceRoute": "legacy Worker redirect",
+    "actions": 7,
+    "tamperRejected": true,
+    "restoredVerified": true,
+    "independentHashCheck": [
+      {
+        "index": 0,
+        "hashMatches": true,
+        "linkMatches": true,
+        "proofMatches": true
+      },
+      {
+        "index": 1,
+        "hashMatches": true,
+        "linkMatches": true,
+        "proofMatches": true
+      }
+    ],
+    "balance": {
+      "cash": 989984,
+      "units": 1,
+      "fees": 11
+    },
+    "offlineAfterLoad": true,
+    "pendingAndFaultPreserved": true,
+    "digestFailureAndInflight": "passed",
+    "draws": 5976,
+    "errors": [],
+    "external": []
+  },
+  {
+    "device": "mobile-emulated",
+    "room": "tugboat",
+    "sourceRoute": "legacy Worker redirect",
+    "atLoss": 0.9,
+    "restoredDistance": 0.8899999999999997,
+    "afterNewInput": 1.4299999999999997,
+    "checkpointTasks": 1,
+    "draws": 4806,
+    "offlineAfterLoad": true,
+    "staleInputCleared": true,
+    "errors": [],
+    "external": []
+  },
+  {
+    "device": "mobile-emulated",
+    "room": "blockchain",
+    "sourceRoute": "legacy Worker redirect",
+    "actions": 7,
+    "tamperRejected": true,
+    "restoredVerified": true,
+    "independentHashCheck": [
+      {
+        "index": 0,
+        "hashMatches": true,
+        "linkMatches": true,
+        "proofMatches": true
+      },
+      {
+        "index": 1,
+        "hashMatches": true,
+        "linkMatches": true,
+        "proofMatches": true
+      }
+    ],
+    "balance": {
+      "cash": 989984,
+      "units": 1,
+      "fees": 11
+    },
+    "offlineAfterLoad": true,
+    "pendingAndFaultPreserved": true,
+    "digestFailureAndInflight": "not tested",
+    "draws": 6978,
+    "errors": [],
+    "external": []
+  },
+  {
+    "device": "mobile-emulated",
+    "room": "airplane-preflight",
+    "noWebGL": true,
+    "progress": 0,
+    "actionDisabled": true,
+    "errors": [],
+    "external": []
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "device": "desktop",
+    "completedTransfers": 3,
+    "contactsBlocked": 2,
+    "pointerModelSelection": true,
+    "clearanceMaintained": true,
+    "placedObjectsLocked": true,
+    "lossStatePreserved": true,
+    "voiceCount": 0,
+    "tapRetries": 0,
+    "draws": 5910,
+    "errors": [],
+    "external": []
+  },
+  {
+    "device": "mobile-emulated",
+    "completedTransfers": 3,
+    "contactsBlocked": 1,
+    "pointerModelSelection": true,
+    "clearanceMaintained": true,
+    "placedObjectsLocked": true,
+    "lossStatePreserved": true,
+    "voiceCount": 0,
+    "tapRetries": 4,
+    "draws": 27180,
+    "errors": [],
+    "external": []
+  }
+]

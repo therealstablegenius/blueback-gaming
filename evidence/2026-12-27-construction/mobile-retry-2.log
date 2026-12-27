@@ -1,0 +1,16 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForEvent: Timeout 30000ms exceeded while waiting for event "download"
+=========================== logs ===========================
+waiting for event "download"
+============================================================
+    at download (/workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/qa-construction-placement.mjs:38:13)
+    at dump (/workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/qa-construction-placement.mjs:73:46)
+    at /workspace/scratch/e5a50268c044/simkit-qa-snapshot/school-simulators/qa-construction-placement.mjs:134:111 {
+  log: [],
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

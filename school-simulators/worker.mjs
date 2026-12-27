@@ -18,7 +18,6 @@ function primaryFile(file,url){
  return primary[file]||null;
 }
 export function patchTruckHtml(source){const link='<a id="blueback-fleet-mode" href="/simulation-lab/vehicle-practice.html?vehicle=triples">Drive single, double &amp; triple rigs · 3D Fleet Academy</a>';if(source.includes('id="blueback-fleet-mode"'))return source;return source.replace(/(<button[^>]+id="sd-start"[^>]*>)/i,'<p class="sd-fine">'+link+'</p>$1');}
-const locked=new Set(['bodywork','consent','range','vault']);
 const csp="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
 function redirect(url,path){url.pathname=path;return new Response(null,{status:302,headers:{location:url.toString(),'cache-control':'no-store'}})}
 function invalid(){return new Response('Simulator unavailable or restricted.',{status:404,headers:{'content-type':'text/plain;charset=utf-8','cache-control':'no-store'}})}
@@ -49,8 +48,12 @@ export async function handle(request,env,upstream=fetch){
  }
  const file=path.slice(ROOT.length)||'index.html';
  if(!/^[a-zA-Z0-9][a-zA-Z0-9_.-]*$/.test(file)||['simkit-technical-tracks.js','simkit-human-tracks.js'].includes(file))return invalid();
- if(file==='specialty-school.html'&&locked.has(url.searchParams.get('track')))return invalid();
- const next=primaryFile(file,url);if(next){const dst=new URL(ROOT+next,url);return new Response(null,{status:302,headers:{location:dst.toString(),'cache-control':'no-store'}});}
+ const next=primaryFile(file,url);
+ // An unrecognized specialty must not fall through to the legacy text
+ // decision page. Known tracks (including the default) keep their action-room
+ // redirects; formal assessment assets remain untouched outside this route.
+ if(file==='specialty-school.html'&&!next)return invalid();
+ if(next){const dst=new URL(ROOT+next,url);return new Response(null,{status:302,headers:{location:dst.toString(),'cache-control':'no-store'}});}
  url.pathname='/casino-floor/'+file;
  const response=await env.ASSETS.fetch(new Request(url,{method:request.method}));
  if(!response.ok)return invalid();

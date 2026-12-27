@@ -1,0 +1,13 @@
+[
+  {
+    "device": "desktop",
+    "actions": 3,
+    "pointerModelSelection": true,
+    "verticalMismatchRejected": true,
+    "placedObjectsLocked": true,
+    "lossStatePreserved": true,
+    "draws": 5824,
+    "errors": [],
+    "external": []
+  }
+]

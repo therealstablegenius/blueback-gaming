@@ -34,3 +34,24 @@ See [the dated verification matrix](SIMKIT-QA-2026-12-26.md) for browser, offlin
 
 ## Aircraft engine rotation — December 26, 2026
 See the [engine workstream verification](SIMKIT-ENGINE-QA-2026-12-26.md). The seven engine inspection stations passed browser practice in both learning modes. The specialty lab exposes a separate status when device narration fails. The next eligible specialist workstream is airplane-preflight.
+
+## Airplane-preflight independent rotation — December 26, 2026
+See [action-room recovery QA](SIMKIT-ACTION-ROOM-QA-2026-12-26.md). The isolated reserve fix blocks exercise advancement while WebGL graphics are unavailable, clears held input and resumes the existing scene and record when the context is restored. The school release branch remains untouched.
+
+## Cross-room independent recovery rotation — December 27, 2026
+See [shared action-room recovery QA](SIMKIT-SHARED-RECOVERY-QA-2026-12-27.md). Tugboat movement and the fictional blockchain action workflow independently exercise WebGL loss and restoration, keyboard/touch, privacy and local exports on the previous reserve correction. Results are scoped to isolated source and emulated mobile; full release remains blocked.
+
+## Forklift independent rotation — December 27, 2026
+See [cargo orientation and focused standards QA](../docs/engineering/SIMKIT-FORKLIFT-QA-2026-12-27.md). Reserve correction keeps attached cargo heading synchronized with stationary turns and initial loading. Five action steps, recovery and local export verified with desktop keyboard and mobile-emulated touch; related dump model verified in Node only. Full release remains held.
+
+## ATC independent rotation — December 27, 2026
+See the [fictional traffic-model clearance QA](../docs/engineering/SIMKIT-ATC-CLEARANCE-QA-2026-12-27.md). The three original training aircraft have conservative visible horizontal clearance rings, swept drag/directional and confirmation-snap guards, ground-only controls and actual placement progression. Desktop and emulated touch each completed all three assignments on a 17-asset isolated local pack; mobile needed four tap retries. Context interruption pauses input and export state is restored. Full school, physical-device, actual narration and normal game gates remain held; no operational ATC qualification or deployment.
+
+## 2026-12-27 — CDL action-room independent QA (reserve)
+- CDL stationary walkaround: attach synthetic discrepancy markers to the simulated tire sidewalls and curved hose covering instead of generic floor marks; preserve the original parked rig, six real action steps, healthy specimens and all other rooms.
+- Two formerly failing surface-raycast assertions now pass; four scoped tests and 63 total selected school Node checks pass. Software-rendered Chromium desktop and touch-emulated mobile both completed six ordered actions using the actual offline staged action room, survived WebGL context loss with identical exported run state, and produced visible marker screenshots without external requests.
+- The narrowly scoped 17-asset offline bundle resolves all local imports; no formal assessment assets, real GPS, instructor approval, roadworthiness assessment, route validation, physical-device performance or actual narration playback. The partial checkout cannot build the full school preview; no game build/deployment. See `docs/engineering/SIMKIT-CDL-CONDITION-QA-2026-12-27.md`.
+
+
+## Dump truck bay interlock — December 27, 2026
+See [independent action QA and limitations](../docs/engineering/SIMKIT-DUMP-BAY-QA-2026-12-27.md) and [standards applicability](../docs/engineering/SIMKIT-DUMP-STANDARDS-2026-12-27.json). Confirmed off-bay material operation was rejected after correction; 67 local school tests and desktop/emulated touch offline browser workflow passed. The original cargo visual mismatch, device, audio and full build checks remain open. Reserve only.

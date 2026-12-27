@@ -1,0 +1,99 @@
+{
+  "lab": "tugboat",
+  "trainingOnly": true,
+  "run": {
+    "step": 0,
+    "objects": {
+      "vehicle": {
+        "id": "vehicle",
+        "label": "Tugboat harbor maneuvering",
+        "model": "tug",
+        "x": -8,
+        "z": 7.11,
+        "y": 0,
+        "movable": true,
+        "vehicle": true,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "g1": {
+        "id": "g1",
+        "label": "Channel marker",
+        "model": "target",
+        "x": -5,
+        "z": 1,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "g2": {
+        "id": "g2",
+        "label": "Harbor turn",
+        "model": "target",
+        "x": 4,
+        "z": -4,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "g3": {
+        "id": "g3",
+        "label": "Mooring berth",
+        "model": "target",
+        "x": 7,
+        "z": -9,
+        "y": 0,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "buoy1": {
+        "id": "buoy1",
+        "label": "Buoy",
+        "model": "buoy",
+        "x": -1,
+        "z": 4,
+        "y": 0,
+        "obstacle": true,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      },
+      "buoy2": {
+        "id": "buoy2",
+        "label": "Buoy",
+        "model": "buoy",
+        "x": 4,
+        "z": 4,
+        "y": 0,
+        "obstacle": true,
+        "heading": 0,
+        "inspected": false,
+        "reported": false,
+        "placed": false,
+        "state": "idle"
+      }
+    },
+    "selected": "vehicle",
+    "distance": 0.8899999999999997,
+    "collisions": 0,
+    "actions": [],
+    "counts": {},
+    "cargo": null,
+    "completed": false
+  },
+  "paper": null
+}
