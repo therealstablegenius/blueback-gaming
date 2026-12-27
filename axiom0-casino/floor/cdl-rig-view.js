@@ -84,3 +84,33 @@ export function stationRegion(step,layout){
 }
 
 export function articulateInspectionRig(rig){const sorted=rig.userData.sections.slice().sort((a,b)=>(a.kind==='tractor'?0:a.n*2+(a.kind==='dolly'?1:0))-(b.kind==='tractor'?0:b.n*2+(b.kind==='dolly'?1:0)));return sorted.map(part=>{const g=new THREE.Group();rig.add(g);for(const m of part.children){g.add(m);m.position.z-=part.pivot;}g.position.z=part.pivot;return g;});}
+
+// Reusable Blueback vocational dump-body adapter. Existing fleet cab, wheels and paint
+// remain source-backed; added dump chassis, hoist, tailgate and payload are originals.
+export function buildDumpRig({faults=false,paint=0x82775a}={}){
+ const g=new THREE.Group(),raw=buildTractor(true),rearWheel=(z,y,k,d)=>z<3.65&&d.axle[k/3*2]>0;
+ g.add(asset(raw,paint,(...a)=>!rearWheel(...a)),asset(raw,paint,rearWheel,z=>z-3.85));
+ for(const x of [-.49,.49])box(g,x,.82,1.8,.14,.31,10.4,frameColor);
+ for(const z of [-.8,-1.87]){cylinder(g,0,.5,z,.1,2.08,steel,'x');for(const x of [-.72,.72]){box(g,x,.81,z,.12,.10,1.0,steel);cylinder(g,x,.63,z+.18,.14,.23,frameColor,'x');}}
+ box(g,0,1.03,-3.4,2.45,.25,.25,frameColor);
+ for(const x of [-1.18,1.18]){box(g,x,1.08,-1.25,.18,.10,3.25,steel);tube(g,[[x*.68,.74,-.5],[x*.85,.9,-1.4],[x*.91,.65,-1.87]],0x59675f,.035);}
+ const bed=new THREE.Group();bed.position.set(0,1.22,-3.4);g.add(bed);
+ const bedPaint=paint;box(bed,0,.12,3.12,2.6,.23,6.27,bedPaint);
+ for(const x of [-1.24,1.24]){box(bed,x,.80,3.12,.13,1.37,6.27,bedPaint);for(let z=.36;z<6;z+=1.04)box(bed,x*1.045,.79,z,.10,1.34,.13,0x5c624e);}
+ box(bed,0,1,6.18,2.7,1.78,.18,bedPaint);box(bed,0,1.86,5.97,2.78,.16,.60,bedPaint);
+ const tail=new THREE.Group();tail.position.set(0,1.45,.04);bed.add(tail);box(tail,0,-.61,0,2.66,1.35,.18,bedPaint);for(const x of [-1.06,1.06]){box(tail,x,-.58,-.13,.13,1.05,.10,steel);if(!faults||x>0)cylinder(tail,x,-1.08,-.16,.055,.16,steel,'x');}
+ const load=new THREE.Group();bed.add(load);const cargo=box(load,0,.50,3.05,2.23,.68,5.64,0x8a6a43);
+ for(let j=0;j<17;j++){const z=.55+(j%6)*.9,x=((j*7)%13)/13*1.7-.85;const mound=new THREE.Mesh(new THREE.DodecahedronGeometry(.32+(j%3)*.13,0),material(j%2?0x91764d:0x706040));mound.position.set(x,.82,z);mound.scale.set(1.15,.58,1.2);load.add(mound);}
+ const ramBase=new THREE.Vector3(0,1.02,1.40),ram=new THREE.Group();g.add(ram);const ramOuter=cylinder(ram,0,0,0,.17,1,frameColor),ramInner=cylinder(ram,0,0,0,.092,1,steel);
+ const hose=tube(g,[[-.3,1.01,1.5],[-.75,.75,1],[-.62,1.21,.6],[-.3,1.18,1.38]],0x1e2723,.042);
+ if(faults){for(let k=0;k<5;k++){const m=new THREE.Mesh(new THREE.SphereGeometry(.07,8,8),material(0x503329));m.scale.y=.21;m.position.set(-.55+k*.08,.045,.83-k*.09);g.add(m);}}
+ for(const x of [-.9,.9]){const m=box(g,x,1.08,-3.52,.21,.14,.075,0xc54e41);m.material.emissive.setHex(0x7d170d);}
+ g.userData={bed,tail,load,cargo,ram,ramBase,ramOuter,ramInner,bodyUp:false};setDumpView(g,{bed:0,payload:1,gate:false});return g;
+}
+export function setDumpView(rig,state){
+ const {bed,tail,load,ram,ramBase,ramOuter,ramInner}=rig.userData;const angle=Number(state.bed)||0;
+ bed.rotation.x=-angle;tail.rotation.x=state.gate ? .75 : 0;load.visible=state.payload>.001;load.scale.y=Math.max(.02,state.payload||0);
+ const end=new THREE.Vector3(0,.19,4.55).applyAxisAngle(new THREE.Vector3(1,0,0),-angle).add(bed.position),delta=end.clone().sub(ramBase),length=delta.length();
+ ram.position.copy(ramBase);ram.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());ramOuter.position.y=Math.min(length,.95)/2;ramOuter.scale.y=Math.min(length,.95);ramInner.position.y=(length+.6)/2;ramInner.scale.y=Math.max(.08,length-.6);rig.userData.bodyUp=angle>.01;
+}
+
