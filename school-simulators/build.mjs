@@ -28,4 +28,5 @@ for(const file of readdirSync(dir).filter(x=>x.endsWith('-school.html'))){
  s=s.replace(/href="\/casino-floor\/([a-z-]+-school\.html)([^"]*)"/g,'href="/simulation-lab/$1$2"');
  writeFileSync(p,s);
 }
+writeFileSync(dir+'/school-entry.js',"// Simulator navigation only; no changes to courses, enrollment or records.\nfunction simLab(){if(location.hash==='#labs'||location.hash.startsWith('#labs/'))location.replace('/simulation-lab/');}\naddEventListener('hashchange',simLab);simLab();\n");
 console.log('School laboratory release: 23 public specialist routes; no restricted assets or game deployment.');

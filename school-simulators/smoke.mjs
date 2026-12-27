@@ -17,13 +17,13 @@ try{
   assert.match(page.url(),/\/simulation-lab\//,e.id);
   assert.ok(await page.locator('h1').first().isVisible(),e.id);
   const track=new URL(e.route,origin).searchParams.get('track');
-  if(track){await page.locator('#track').waitFor();assert.equal(await page.locator('#track').inputValue(),track,e.id);assert.ok(await page.locator('#title').textContent(),e.id);}
-  const p={aircraft:'aircraft',yard:'truck',atc:'atc'}[e.id];if(p)assert.equal(await page.locator('#platform').inputValue(),p,e.id);
+  if(track){await page.waitForFunction(t=>document.querySelector('#track')?.value===t&&document.querySelector('#title')?.textContent?.trim(),track,{timeout:15000});assert.equal(await page.locator('#track').inputValue(),track,e.id);}
+  const p={aircraft:'aircraft',yard:'truck',atc:'atc'}[e.id];if(p){await page.waitForFunction(v=>document.querySelector('#platform')?.value===v&&document.querySelector('#module-title')?.textContent?.trim(),p,{timeout:15000});assert.equal(await page.locator('#platform').inputValue(),p,e.id);}
   assert.deepEqual(errors,[],e.id);
   console.log('LIVE PASS',e.id,page.url());
  }
  if(origin==='https://bluebackgaming.com'){
-   await page.goto(origin+'/university-directory.html#labs');
+   await page.goto(origin+'/university-directory.html?simulator-release=2#labs');
    await page.waitForURL('**/simulation-lab/',{timeout:20000});assert.match(await page.title(),/Simulation Laboratory/);console.log('SCHOOL NAVIGATION PASS');
  }
 }finally{await browser.close();}

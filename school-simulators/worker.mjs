@@ -8,23 +8,18 @@ const locked=new Set(['bodywork','consent','range','vault']);
 const csp="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
 function redirect(url,path){url.pathname=path;return new Response(null,{status:302,headers:{location:url.toString(),'cache-control':'no-store'}})}
 function invalid(){return new Response('Simulator unavailable or restricted.',{status:404,headers:{'content-type':'text/plain;charset=utf-8','cache-control':'no-store'}})}
-export function patchCampusScript(source){
- const marker='function simulations(){';
- // Only the legacy simulator menu is replaced. Preserve the entire rest of the
- // live campus script, including courses, student state, catalog and API calls.
- if(source.includes(marker)&&source.includes('Simulation labs')&&source.includes("const labs=[")){
-   return source.replace(marker,marker+"if(location.hash==='#labs'||location.hash.startsWith('#labs/')){location.replace('/simulation-lab/');return;}");
- }
- return source;
+export function patchCampusHtml(source){
+ const entry='<script type="module" src="/simulation-lab/school-entry.js"></script>';
+ if(source.includes(entry))return source;
+ return source.replace(/<\/head>/i,entry+'</head>');
 }
 export async function handle(request,env,upstream=fetch){
  const url=new URL(request.url); const path=url.pathname;
- if(path==='/bu-campus.js'&&url.hostname===SCHOOL_HOST){
+ if(path==='/university-directory.html'&&url.hostname===SCHOOL_HOST){
    const response=await upstream(request);
-   if(!response.ok||request.method!=='GET')return response;
-   const source=await response.text(),patched=patchCampusScript(source);
+   if(!response.ok||request.method!=='GET'||!response.headers.get('content-type')?.includes('text/html'))return response;
+   const source=await response.text(),patched=patchCampusHtml(source);
    const headers=new Headers(response.headers);
-   // Response body may have been decompressed by the runtime.
    headers.delete('content-length');headers.delete('content-encoding');headers.delete('etag');
    headers.set('cache-control','no-store');
    return new Response(patched,{status:response.status,headers});
