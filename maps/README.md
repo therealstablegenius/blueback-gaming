@@ -1,6 +1,6 @@
 # Real streets, everywhere
 
-129 of 133 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. When its list runs out it adds the biggest city of whichever country has the fewest places, from [GeoNames](https://www.geonames.org/) (CC BY 4.0). To add a place yourself, add a line to `places.json`.
+137 of 141 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. When its list runs out it adds the biggest city of whichever country has the fewest places, from [GeoNames](https://www.geonames.org/) (CC BY 4.0). To add a place yourself, add a line to `places.json`.
 
 Street data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright). The files in `streets/` are a selection of it and are under the same license. Any game that uses one must show that credit where players can see it.
 
@@ -26,8 +26,10 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | San Telmo (`sa-buenos-aires`) | Buenos Aires, Argentina | 69 | 2026-12-23 |
 | Ouagadougou (`bf-g2357048`) | Burkina Faso | 59 | 2026-12-24 |
 | Downtown Cairo (`af-cairo`) | Cairo, Egypt | 476 | 2026-12-23 |
+| Phnom Penh (`kh-g1821306`) | Cambodia | 115 | 2026-12-27 |
 | City Bowl (`af-cape-town`) | Cape Town, South Africa | 155 | 2026-12-23 |
 | Walled City (`sa-cartagena`) | Cartagena, Colombia | 136 | 2026-12-23 |
+| N'Djamena (`td-g2427123`) | Chad | 52 | 2026-12-27 |
 | The Loop (`na-chicago`) | Chicago, Illinois, USA | 87 | 2026-12-23 |
 | Shanghai (`cn-g1796236`) | China | 47 | 2026-12-23 |
 | Fort and Pettah (`as-colombo`) | Colombo, Sri Lanka | 91 | 2026-12-23 |
@@ -62,10 +64,13 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Gion (`as-kyoto`) | Kyoto, Japan | 93 | 2026-12-23 |
 | Lagos Island (`af-lagos`) | Lagos, Nigeria | 98 | 2026-12-23 |
 | Beirut (`lb-g276781`) | Lebanon | 331 | 2026-12-26 |
+| Monrovia (`lr-g2274895`) | Liberia | 19 | 2026-12-27 |
 | Historic Center (`sa-lima`) | Lima, Peru | 104 | 2026-12-23 |
 | Alfama (`eu-lisbon`) | Lisbon, Portugal | 381 | 2026-12-23 |
 | Whitechapel (`eu-london`) | London, United Kingdom | 374 | 2026-12-23 |
 | Leimert Park (`na-los-angeles`) | Los Angeles, California, USA | 69 | 2026-12-23 |
+| Antananarivo (`mg-g1070940`) | Madagascar | 59 | 2026-12-27 |
+| Kuala Lumpur (`my-g1735161`) | Malaysia | 54 | 2026-12-27 |
 | Bamako (`ml-g2460596`) | Mali | 13 | 2026-12-23 |
 | Intramuros (`as-manila`) | Manila, Philippines | 98 | 2026-12-23 |
 | Medina (`af-marrakesh`) | Marrakesh, Morocco | 144 | 2026-12-23 |
@@ -78,10 +83,12 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Yangon (`mm-g1298824`) | Myanmar (Burma) | 36 | 2026-12-23 |
 | Central Nairobi (`af-nairobi`) | Nairobi, Kenya | 108 | 2026-12-23 |
 | Spanish Quarter (`eu-naples`) | Naples, Italy | 280 | 2026-12-23 |
+| Kathmandu (`np-g1283240`) | Nepal | 132 | 2026-12-27 |
 | French Quarter (`na-new-orleans`) | New Orleans, Louisiana, USA | 75 | 2026-12-23 |
 | Harlem (`na-harlem`) | New York City, New York, USA | 69 | 2026-12-23 |
 | Pyongyang (`kp-g1871859`) | North Korea | 13 | 2026-12-24 |
 | Nuuk (`na-nuuk`) | Nuuk, Greenland | 70 | 2026-12-23 |
+| Asunción (`py-g3439389`) | Paraguay | 100 | 2026-12-27 |
 | Montmartre (`eu-paris`) | Paris, France | 299 | 2026-12-23 |
 | Town (`oc-port-moresby`) | Port Moresby, Papua New Guinea | 36 | 2026-12-23 |
 | Pacot (`na-port-au-prince`) | Port-au-Prince, Haiti | 159 | 2026-12-23 |
@@ -127,6 +134,7 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Shinjuku (`as-tokyo`) | Tokyo, Japan | 85 | 2026-12-23 |
 | Downtown Toronto (`na-toronto`) | Toronto, Canada | 97 | 2026-12-23 |
 | Medina (`af-tunis`) | Tunis, Tunisia | 372 | 2026-12-23 |
+| Kampala (`ug-g232422`) | Uganda | 79 | 2026-12-27 |
 | Kyiv (`ua-g703448`) | Ukraine | 67 | 2026-12-24 |
 | Dubai (`ae-g292223`) | United Arab Emirates | 4 | 2026-12-23 |
 | University City (`stl-university-city`) | University City, Missouri, USA | 76 | 2026-12-23 |
