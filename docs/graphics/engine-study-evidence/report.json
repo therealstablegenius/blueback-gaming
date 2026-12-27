@@ -1,0 +1,44 @@
+[
+  {
+    "profile": "desktop",
+    "ready_ms": 804,
+    "resolution": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "buffer": [
+      763,
+      530
+    ],
+    "draws": 42,
+    "triangles": 13910,
+    "scroll": 1280,
+    "width": 1280,
+    "reducedMotion": false,
+    "checks": "keyboard/touch zone selection, camera, reset, return link attribute, no horizontal overflow/no page errors; forced WebGL context loss and restore; region selection retained"
+  },
+  {
+    "profile": "mobile",
+    "ready_ms": 295,
+    "resolution": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "buffer": [
+      356,
+      273
+    ],
+    "draws": 42,
+    "triangles": 4910,
+    "scroll": 390,
+    "width": 390,
+    "reducedMotion": true,
+    "checks": "keyboard/touch zone selection, camera, reset, return link attribute, no horizontal overflow/no page errors; forced WebGL context loss and restore; region selection retained"
+  },
+  {
+    "profile": "no-webgl",
+    "checks": "fallback + region prompt"
+  }
+]
