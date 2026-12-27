@@ -1,8 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {LABS} from '../axiom0-casino/floor/practice3d-specs.js';
-import {createRun,moveObject,moveTo,completeGoal,validateSpec} from '../axiom0-casino/floor/practice3d-core.js';
-import {createVehicle,stepVehicle,truckModes} from '../axiom0-casino/floor/vehicle-practice-core.js';
+import {readFileSync} from 'node:fs';
+const source=p=>readFileSync(new URL('../axiom0-casino/floor/'+p,import.meta.url),'utf8');
+const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
+const {LABS}=await import(url(source('practice3d-specs.js')));
+const {createRun,moveObject,moveTo,completeGoal,validateSpec}=await import(url(source('practice3d-core.js')));
+const layoutUrl=url(source('cdl-training-core.js'));
+const dynamicsUrl=url(source('simkit-dynamics.js').replace("'./cdl-training-core.js'",JSON.stringify(layoutUrl)));
+const {createVehicle,stepVehicle,truckModes}=await import(url(source('vehicle-practice-core.js').replace("'./simkit-dynamics.js'",JSON.stringify(dynamicsUrl))));
 for(const [id,spec] of Object.entries(LABS))test('Physical workflow '+id,()=>{
  assert(validateSpec(spec));const r=createRun(spec);assert.equal(completeGoal(r,spec).ok,false);
  for(const g of spec.goals){r.selected=g.object;
@@ -22,3 +27,5 @@ for(const mode of truckModes)test(mode+' real articulated movement and braking',
 });
 test('helicopter lifts, turns, translates and lands',()=>{let s=createVehicle('helicopter');for(let i=0;i<160;i++)stepVehicle('helicopter',s,{power:1},.02);assert(s.y>3);for(let i=0;i<100;i++)stepVehicle('helicopter',s,{pitch:-1,rudder:.6},.02);assert(Math.hypot(s.x,s.z)>1);assert(s.yaw>.1);for(let i=0;i<1000&&!s.landings;i++)stepVehicle('helicopter',s,{power:-1},.02);assert.equal(s.y,0);assert(s.landings>0);});
 test('fixed wing responds to pitch and bank',()=>{let s=createVehicle('aircraft'),start=s.y;for(let i=0;i<120;i++)stepVehicle('aircraft',s,{pitch:.8,roll:.5,power:.2},.02);assert(s.y>start&&s.yaw>0&&Math.hypot(s.x,s.z)>20);});
+
+test('blocked obstacle contact and incorrect physical placements do not award credit',()=>{const spec=LABS.yard,r=createRun(spec);r.selected='vehicle';const v=r.objects.vehicle,c=r.objects.cone1;v.x=c.x-2;v.z=c.z;assert.equal(moveObject(r,'vehicle','right',2,spec).ok,false);assert.equal(r.collisions,1);assert.equal(completeGoal(r,spec).ok,false);assert.equal(r.step,0);});
