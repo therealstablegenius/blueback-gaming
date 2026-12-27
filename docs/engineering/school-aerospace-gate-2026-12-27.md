@@ -1,0 +1,17 @@
+# School aerospace parse gate repair — 2026-12-27 CST
+
+Scope: isolate the school branch's blocker before combining any simulator improvements. School parent 194eb8022aa24a0db9316f13481be3345e9e14d1; inspected main f8b3d24fd4b2452a52dd4d591fd7f7dab0a33fdf. Main already separates the names but includes unrelated changes; this patch transfers no other main behavior. Only the three local angular-rate identifiers and their four quaternion derivative references change. The existing wind math, constants, APIs and all gameplay files remain unchanged.
+
+## Evidence and reproduction
+
+- [Graphics run 52084686359](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52084686359), job 161049349418, and [school QA run 52068503543](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52068503543), integration job 160997632932, both fail at the duplicate wx declaration at line 571. Graphics visual test never ran. School's separate browser job passed. The [school-only deployment run 52068503539](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52068503539) previously succeeded; this is not evidence of passing shared gates.
+- Baseline file blob b21defbc38c2d418b50ce8219f6956832d61e2c9, candidate dab36e3db8b45bde038d42bf82ae665aafdb07ca. Node v24.24.0. From the checkout, `node --check axiom0-casino/floor/aerospace-core.js`: fails baseline with duplicate identifier; succeeds candidate.
+- `node --test --test-name-pattern='1976 standard atmosphere|WGS-84:|same flight|autopilot flies|subsystems:|flight kernel exports' test-aerospace.mjs`: baseline cannot import the module (0 tests executed); candidate 6/6 pass. Only named non-weapon kernel/subsystem cases were executed.
+- `node --test tests/engine/school-aerospace-wind-angular-rates.test.mjs`: baseline cannot import (0 tests executed); candidate 3/3 pass. Nonzero wind with zero spin, known nonidentity quaternion Hamilton product under three wind vectors (1e-14 derivative tolerance), and 1200 fixed ticks repeated with finite normalized attitude (1e-9 norm tolerance). Quaternion derivatives are angular rates (rad/s), not wind velocities (m/s).
+- Local sparse checkout contains the exact school kernel and existing test/subsystem source; no full npm dependency graph. The complete Graphics, Azure, release, shared build, visual, interaction and device regressions are NOT locally verified. No claim of performance change, real aircraft validation or cross-title superiority. No visual/model change in this patch.
+
+## Independent QA and release
+
+Independent specialist checked all five open school-base PRs (#301, #297, #293, #294, #288); none edits this kernel. Production deployment workflows target main or the named school release branch; the proposed reserve branch does not match production push triggers. Graphics PR QA includes the changed floor path; school's integrated PR path filter does not include this isolated kernel path, so an absent school QA check does not imply passage. Keep draft in reserve, no merge or deploy. Re-run complete Graphics and school integration on an isolated candidate, without updating visual baselines or using deployment workflows.
+
+VV&A: [NASA-STD-7009B, official public standard](https://standards.nasa.gov/standard/nasa/nasa-std-7009) consulted for regression evidence and uncertainty delineation; no certified compliance or empirical reference validation. This change fixes code verification only. No new dependencies, assets, costs, telemetry or student record handling.
