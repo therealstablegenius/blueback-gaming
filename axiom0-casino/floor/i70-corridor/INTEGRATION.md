@@ -36,7 +36,7 @@ standards library and the shared-maps conventions — no new dialects.
   category, ever (battery-asserted).
 - `floor/i70-corridor/corridor-config.js` — frozen spec sheet
   v1.0.0, document hash `55c7a8f7`, tolerance table pinned by the
-  battery (`tests/test-corridor.mjs`, 35 checks green; traffic
+  battery (`tests/test-corridor.mjs`, 37 checks green; traffic
   determinism hash `7d911ec2`; measured step cost ≈0.41–0.43 ms
   per step for 1,000 drivers; dead-reckoning update cut 96.0%).
 - `floor/i70-corridor/i70-run-upgrade.js` — the I-70 Run binding
