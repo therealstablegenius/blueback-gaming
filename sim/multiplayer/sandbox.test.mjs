@@ -319,10 +319,10 @@ test('NPC messages and calls require per-NPC consent; email/text/telephone are h
 });
 test('schema 1 checkpoint migrates losslessly to private contacts',async t=>{
   const f=await fixture(t),a=await f.login(A);await f.command(a.token,move(1,'east'));
-  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));const old=f.dbRead();delete old.contacts;delete old.roles;old.schema=1;
+  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));const old=f.dbRead();delete old.contacts;delete old.roles;delete old.shop;old.schema=1;
   db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
-  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,3);assert.deepEqual(newer.contacts[A],{met:[],permissions:[],messages:[]});
-  delete newer.contacts;delete newer.roles;newer.schema=1;assert.deepEqual(newer,old);
+  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,4);assert.deepEqual(newer.contacts[A],{met:[],permissions:[],messages:[]});
+  delete newer.contacts;delete newer.roles;delete newer.shop;newer.schema=1;assert.deepEqual(newer,old);
 });
 
 test('phone enrollment requires verification and never returns a number or provider reference to visitor/NPC',async()=>{
@@ -440,10 +440,130 @@ test('contact-center preview is loopback-only, protects state, accepts only rese
 test('schema 2 contact checkpoint migrates to roles without changing consent or command receipts',async t=>{
   const f=await fixture(t),a=await f.login(A),npc='npc:demo:maya';
   await f.command(a.token,{seq:1,type:'npc-meet',npc});await f.command(a.token,{seq:2,type:'npc-opt-in',npc,channel:'inbox'});
-  const old=f.dbRead();delete old.roles;old.schema=2;
+  const old=f.dbRead();delete old.roles;delete old.shop;old.schema=2;
   const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));
   db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
-  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,3);
+  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,4);
   assert.deepEqual(newer.roles[A],{application:null,shift:null,awards:[]});
-  delete newer.roles;newer.schema=2;assert.deepEqual(newer,old);
+  delete newer.roles;delete newer.shop;newer.schema=2;assert.deepEqual(newer,old);
+});
+
+const shop=(seq,type,extra={})=>({seq,type:'shop-'+type,shop:'sim:corner-pilot',...extra});
+const shopView=(f,token)=>f.request('/shop',{token});
+test('shop owner cannot manufacture consent, training, or worker actions; only the applicant can apply and withdraw',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  assert.equal((await shopView(f,undefined)).status,401);
+  assert.equal((await f.command(a.token,shop(1,'hire'))).body.error,'shop_consent_required');
+  for(const type of ['train','apply','withdraw','shift-start','resign','shift-end'])
+    assert.equal((await f.command(a.token,shop(1,type))).status,403);
+  for(const type of ['hire','release'])assert.equal((await f.command(b.token,shop(1,type))).status,403);
+  assert.equal((await f.command(b.token,shop(1,'apply'))).body.error,'shop_training_required');
+  for(const extra of [{actor:A},{workerId:'pilot-worker-a'},{wage:150},{shop:'unknown'},{shop:['sim:corner-pilot']}])
+    assert.equal((await f.command(b.token,shop(1,'train',extra))).status,400);
+  assert.equal((await f.command(b.token,shop(1,'train'))).status,200);
+  assert.equal((await shopView(f,a.token)).body.trained,undefined);
+  assert.equal((await f.command(b.token,shop(2,'apply'))).status,200);
+  assert.equal((await shopView(f,a.token)).body.application,true);
+  assert.equal((await f.command(b.token,shop(3,'withdraw'))).status,200);
+  assert.equal((await f.command(a.token,shop(1,'hire'))).body.error,'shop_consent_required');
+  assert.equal((await f.command(b.token,shop(4,'apply'))).status,200);
+  const hire=await Promise.all([f.command(a.token,shop(1,'hire')),f.command(a.token,shop(1,'hire'))]);
+  assert.ok(hire.every(r=>r.status===200));assert.deepEqual(hire[0].body,hire[1].body);
+  assert.equal((await f.command(a.token,shop(2,'hire'))).status,409);
+  assert.equal((await shopView(f,b.token)).body.employed,true);
+  assert.equal((await f.snapshot(a.token)).body.shop,undefined);
+  assert.equal(f.dbRead().revision,5);
+});
+test('shop work needs an on-site timed shift, preserves exact retry and cannot mint money or repeat the day',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  await f.command(b.token,shop(1,'train'));await f.command(b.token,shop(2,'apply'));await f.command(a.token,shop(1,'hire'));
+  assert.equal((await f.command(b.token,shop(3,'shift-start'))).body.error,'shop_window_closed');
+  f.advance(540*60000);const a2=await f.login(A),b2=await f.login(B);
+  await f.command(b2.token,move(3,'east'));await f.command(b2.token,move(4,'east'));
+  assert.equal((await f.command(b2.token,shop(5,'shift-start'))).body.error,'shop_wrong_venue');
+  await f.command(b2.token,move(5,'west'));
+  assert.equal((await f.command(b2.token,shop(6,'shift-start'))).status,200);
+  assert.equal((await f.command(a2.token,shop(2,'task',{task:'shelf-check'}))).status,403);
+  assert.equal((await f.command(b2.token,shop(7,'task',{task:'shelf-check'}))).body.error,'shop_task_too_early');
+  f.advance(2*60000);
+  const completion=await f.command(b2.token,shop(7,'task',{task:'shelf-check'}));assert.equal(completion.status,200);
+  assert.deepEqual((await f.command(b2.token,shop(7,'task',{task:'shelf-check'}))).body,completion.body);
+  assert.equal((await f.command(b2.token,shop(8,'shift-start'))).body.error,'shop_already_completed_today');
+  const state=(await shopView(f,b2.token)).body;
+  assert.equal(state.payroll,'held-no-ledger-authority');assert.equal(state.shift,null);
+  assert.equal(state.lastCompletion.completedAt-state.lastCompletion.start,2);
+  assert.equal(Object.hasOwn(f.dbRead(),'balances'),false);
+  assert.equal(Object.hasOwn(f.dbRead().shop,'wage'),false);
+  await f.restart();const b3=await f.login(B);
+  assert.deepEqual((await shopView(f,b3.token)).body.lastCompletion,state.lastCompletion);
+  assert.deepEqual((await f.command(b3.token,shop(7,'task',{task:'shelf-check'}))).body,completion.body);
+  assert.equal((await f.command(b3.token,shop(8,'resign'))).status,200);
+  assert.equal((await shopView(f,b3.token)).body.employed,false);
+});
+test('block stops shop collaboration, hides worker progress, and permits worker withdrawal or owner release',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  await f.command(b.token,shop(1,'train'));await f.command(b.token,shop(2,'apply'));
+  await f.command(a.token,block(1,B,true));
+  assert.equal((await f.command(a.token,shop(2,'hire'))).body.error,'shop_collaboration_unavailable');
+  assert.equal((await f.command(b.token,shop(3,'withdraw'))).status,200);
+  assert.equal((await f.command(b.token,shop(4,'apply'))).body.error,'shop_collaboration_unavailable');
+  await f.command(a.token,block(2,B,false));await f.command(b.token,shop(4,'apply'));await f.command(a.token,shop(3,'hire'));
+  f.advance(540*60000);const a2=await f.login(A),b2=await f.login(B);
+  await f.command(b2.token,shop(5,'shift-start'));await f.command(b2.token,block(6,A,true));
+  const owner=(await shopView(f,a2.token)).body;assert.equal(owner.collaborationAvailable,false);
+  assert.equal(Object.hasOwn(owner,'shift'),false);assert.equal(Object.hasOwn(owner,'lastCompletion'),false);
+  f.advance(2*60000);
+  assert.equal((await f.command(b2.token,shop(7,'task',{task:'shelf-check'}))).body.error,'shop_collaboration_unavailable');
+  assert.equal((await f.command(a2.token,shop(4,'release'))).status,200);
+  assert.equal((await shopView(f,b2.token)).body.shift,null);
+  assert.equal((await shopView(f,b2.token)).body.lastCompletion,null);
+});
+test('shop shift and civic shift cannot overlap; stale shift expires and reconnect keeps employment',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  await f.command(b.token,shop(1,'train'));await f.command(b.token,shop(2,'apply'));await f.command(a.token,shop(1,'hire'));
+  await f.command(b.token,{seq:3,type:'role-apply',role:'parks-steward'});
+  await f.command(b.token,{seq:4,type:'role-orient'});
+  f.advance(540*60000);const b2=await f.login(B);
+  assert.equal((await f.command(b2.token,{seq:5,type:'role-shift-start'})).status,200);
+  assert.equal((await f.command(b2.token,shop(6,'shift-start'))).body.error,'conflicting_civic_shift');
+  await f.command(b2.token,{seq:6,type:'role-shift-end'});
+  assert.equal((await f.command(b2.token,shop(7,'shift-start'))).status,200);
+  assert.equal((await f.command(b2.token,{seq:8,type:'role-shift-start'})).body.error,'conflicting_shop_shift');
+  await f.disconnect(b2.token);await f.restart();f.advance(60*60000);const b3=await f.login(B);
+  assert.equal((await shopView(f,b3.token)).body.shift.status,'expired');
+  assert.equal((await f.command(b3.token,shop(8,'task',{task:'shelf-check'}))).body.error,'shop_no_active_shift');
+  assert.equal((await f.command(b3.token,shop(8,'shift-start'))).status,200);
+  assert.equal((await f.command(b3.token,shop(9,'shift-end'))).status,200);
+});
+test('schema 3 checkpoint migrates without touching city, roles, contacts, reports, or receipts; malformed shop fails closed',async t=>{
+  const f=await fixture(t),a=await f.login(A);
+  await f.command(a.token,{seq:1,type:'role-apply',role:'library-assistant'});await f.command(a.token,report(2,B));
+  const old=f.dbRead();delete old.shop;old.schema=3;
+  const path=join(f.directory,'fictional-city.sqlite'),db=new DatabaseSync(path);
+  db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
+  await f.restart();const migrated=f.dbRead();assert.equal(migrated.schema,4);
+  assert.deepEqual(migrated.shop,{trained:false,application:false,employed:false,shift:null,lastCompletion:null});
+  delete migrated.shop;migrated.schema=3;assert.deepEqual(migrated,old);
+  const bad=f.dbRead();bad.shop.employed=true;const db2=new DatabaseSync(path);
+  db2.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(bad));db2.close();
+  await assert.rejects(f.restart(),/invalid sandbox checkpoint/);
+});
+
+test('a shop completion is atomic with its receipt: wrong venue and a rejected durable write never consume sequence',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  await f.command(b.token,shop(1,'train'));await f.command(b.token,shop(2,'apply'));await f.command(a.token,shop(1,'hire'));
+  f.advance(540*60000);const b2=await f.login(B);
+  await f.command(b2.token,shop(3,'shift-start'));
+  await f.command(b2.token,move(4,'east'));await f.command(b2.token,move(5,'east'));
+  f.advance(2*60000);
+  assert.equal((await f.command(b2.token,shop(6,'task',{task:'shelf-check'}))).body.error,'shop_wrong_venue');
+  await f.command(b2.token,move(6,'west'));
+  const before=f.dbRead(),db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));
+  t.after(()=>db.close());db.exec("CREATE TRIGGER fail_shop BEFORE UPDATE ON checkpoint BEGIN SELECT RAISE(ABORT,'synthetic disk failure'); END");
+  assert.equal((await f.command(b2.token,shop(7,'task',{task:'shelf-check'}))).status,500);
+  assert.deepEqual(f.dbRead(),before);
+  db.exec('DROP TRIGGER fail_shop');
+  const result=await f.command(b2.token,shop(7,'task',{task:'shelf-check'}));assert.equal(result.status,200);
+  assert.deepEqual((await f.command(b2.token,shop(7,'task',{task:'shelf-check'}))).body,result.body);
+  assert.equal(f.dbRead().shop.shift,null);assert.equal(f.dbRead().revision,before.revision+1);
 });

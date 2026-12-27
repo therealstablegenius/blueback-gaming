@@ -43,3 +43,7 @@ See [NPC Semi-Souls](SEMI-SOULS.md) for the new v2 development contract, contact
 
 ## Contact center and practice shifts
 Run `node sim/multiplayer/contact-center-server.mjs` for the isolated local browser preview. It accepts only a fictional demo phone number; external delivery remains disabled. Role/shift/task and achievement authority is in `civic-roles.mjs`. See [Increment 2](SEMI-SOULS.md#increment-2--contact-center-role-shifts-and-achievements-dec-26) for reproduction, limitations and release gates.
+
+## Dec 27 reserve increment — fictional shop employment consent
+
+The latest local pilot supersedes the initial capability ledger above: all six capabilities have **limited tested development slices**, none production verified. Schema 4 adds an authenticated two-seat fictional shop (fixed owner and consenting applicant, no actual employment) with training/application/withdrawal/hire, timed on-site practice shift, conflict prevention with civic shifts, completion, resignation and release. No payroll, new NPC identity, canonical GPS, inventory money or real provider. See [Increment 3](SEMI-SOULS.md#increment-3--two-seat-shop-consent-and-shift-authority-dec-27) for API, 34-test evidence, privacy/trust limitations, #230 authority boundary and next experiment. Existing contact-center preview remains single-seat, not a shop UI. Full release/build/graphics/visual/integration gates and explicit approval are required; keep reserve.

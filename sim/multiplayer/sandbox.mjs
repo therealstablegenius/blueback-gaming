@@ -8,6 +8,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { chmodSync, lstatSync, mkdirSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { newRoleState, validRoleState, canonicalRole, roleCommand, roleView } from './civic-roles.mjs';
+import { newShopState, validShopState, canonicalShop, shopCommand, shopView, shiftsOverlap, SHOP } from './shop-workforce.mjs';
 import { newContactState, validContactState, canonicalContact, contactCommand, contactView } from './semi-souls.mjs';
 
 export const SEATS = Object.freeze(['visitor-a', 'visitor-b']);
@@ -25,7 +26,7 @@ function fault(status, code) { return Object.assign(new Error(code), {status, co
 function other(id) { return SEATS.find(seat => seat !== id); }
 function fail(status, code) { throw fault(status, code); }
 const mintState = () => ({
-  schema: 3, room: ROOM, revision: 0,
+  schema: 4, room: ROOM, revision: 0, shop: newShopState(),
   roles: Object.fromEntries(SEATS.map(id=>[id,newRoleState()])),
   contacts: Object.fromEntries(SEATS.map(id=>[id,newContactState()])),
   players: Object.fromEntries(SEATS.map((id,i) => [id, {
@@ -46,14 +47,15 @@ function canonical(body, actor) {
   }
   const contact=canonicalContact(body);if(contact)return contact;
   const role=canonicalRole(body);if(role)return role;
+  const shop=canonicalShop(body);if(shop)return shop;
   fail(400, 'invalid_command');
 }
 function isCell(n) { return Number.isInteger(n) && n >= 0 && n <= MAX_CELL; }
 function validState(s) {
-  const v2=s?.schema===2,v3=s?.schema===3;
-  const keys=['schema','room','revision','players','reports',...(v2||v3?['contacts']:[]),...(v3?['roles']:[])];
-  return exact(s,keys) && (s.schema===1 || ((v2||v3)&&exact(s.contacts,SEATS)&&SEATS.every(id=>validContactState(s.contacts[id]))))
-    && (!v3||(exact(s.roles,SEATS)&&SEATS.every(id=>validRoleState(s.roles[id])))) && s.room === ROOM
+  const v2=s?.schema===2,v3=s?.schema===3,v4=s?.schema===4;
+  const keys=['schema','room','revision','players','reports',...(v2||v3||v4?['contacts']:[]),...(v3||v4?['roles']:[]),...(v4?['shop']:[])];
+  return exact(s,keys) && (s.schema===1 || ((v2||v3||v4)&&exact(s.contacts,SEATS)&&SEATS.every(id=>validContactState(s.contacts[id]))))
+    && (!(v3||v4)||(exact(s.roles,SEATS)&&SEATS.every(id=>validRoleState(s.roles[id])))) && (!v4||(validShopState(s.shop)&&!shiftsOverlap(s.shop.shift,s.roles[SHOP.worker].shift))) && s.room === ROOM
     && Number.isSafeInteger(s.revision) && s.revision >= 0 && exact(s.players,SEATS)
     && SEATS.every(id => {
       const p=s.players[id];
@@ -111,9 +113,9 @@ function openStore(directory) {
       return state;
     };
     const saved=read(); // fail closed, never reset malformed existing state
-    if(saved.schema<3){
+    if(saved.schema<4){
       db.exec('BEGIN IMMEDIATE');
-      try {if(saved.schema===1)saved.contacts=Object.fromEntries(SEATS.map(id=>[id,newContactState()]));saved.schema=3;saved.roles=Object.fromEntries(SEATS.map(id=>[id,newRoleState()]));if(!validState(saved))throw Error('migration failed');update.run(JSON.stringify(saved));db.exec('COMMIT');}
+      try {if(saved.schema===1)saved.contacts=Object.fromEntries(SEATS.map(id=>[id,newContactState()]));if(saved.schema<3)saved.roles=Object.fromEntries(SEATS.map(id=>[id,newRoleState()]));saved.shop=newShopState();saved.schema=4;if(!validState(saved))throw Error('migration failed');update.run(JSON.stringify(saved));db.exec('COMMIT');}
       catch(e){db.exec('ROLLBACK');throw e;}
     }
     return {
@@ -154,7 +156,11 @@ function apply(store,actor,cmd,tick) {
     else if(cmd.type==='report') {
       if(s.reports.filter(r=>r.reporter===actor).length>=MAX_REPORTS_PER_SEAT) fail(409,'report_queue_full');
       s.reports.push({reporter:actor,target:cmd.target,reason:cmd.reason,revision:s.revision+1});
-    } else if(cmd.type.startsWith('role-'))s.roles[actor]=roleCommand(s.roles[actor],cmd,p,tick);
+    } else if(cmd.type.startsWith('role-')){
+      const next=roleCommand(s.roles[actor],cmd,p,tick);
+      if(actor===SHOP.worker&&cmd.type==='role-shift-start'&&shiftsOverlap(s.shop.shift,next.shift))fail(409,'conflicting_shop_shift');
+      s.roles[actor]=next;
+    } else if(cmd.type.startsWith('shop-'))s.shop=shopCommand(s.shop,cmd,actor,s.players,s.roles,tick);
     else s.contacts[actor]=contactCommand(s.contacts[actor],cmd,p,tick%1440);
     const receipt={seq:cmd.seq,revision:++s.revision};
     p.nextSeq++;
@@ -241,6 +247,7 @@ export async function startSandbox({directory,credentials,now=()=>Date.now(),win
       const actor=authentic(req);
       charge('request:'+actor);
       const tick=Math.floor(now()/60000),minute=tick%1440;
+      if(req.method==='GET'&&req.url==='/shop'){const s=store.read();return send(res,200,shopView(s.shop,actor,s.players,tick));}
       if(req.method==='GET'&&req.url==='/roles'){const s=store.read();return send(res,200,roleView(s.roles[actor],s.players[actor],tick));}
       if(req.method==='GET'&&req.url==='/semi-souls') return send(res,200,contactView(store.read().contacts[actor],minute,Math.floor(now()/86400000)));
       if(req.method==='GET'&&req.url==='/snapshot') return send(res,200,snapshot(actor));
