@@ -1,0 +1,36 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "fleet": 224,
+    "terminals": 9,
+    "jobsCompleted": 2,
+    "schoolEntrance": true,
+    "returnReassignment": true,
+    "pauseFreeze": true,
+    "export": true,
+    "reset": true,
+    "noOverflow": true,
+    "errors": [],
+    "externalRequests": []
+  },
+  {
+    "profile": "mobile",
+    "browser": "158.0.8127.0",
+    "fleet": 224,
+    "terminals": 9,
+    "jobsCompleted": 2,
+    "schoolEntrance": true,
+    "returnReassignment": true,
+    "pauseFreeze": true,
+    "export": true,
+    "reset": true,
+    "noOverflow": true,
+    "errors": [],
+    "externalRequests": []
+  },
+  {
+    "profile": "no-WebGL",
+    "dispatchDisabled": true
+  }
+]
