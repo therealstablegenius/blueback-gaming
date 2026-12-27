@@ -213,6 +213,13 @@ export function buildArena(scene, { LOW = false } = {}) {
   const frame = new THREE.Mesh(new THREE.BoxGeometry(9.2, .36, 9.2), [0, 1, 2, 3, 4, 5].map((i) => i === 2 ? new THREE.MeshStandardMaterial({ map: frameTex, roughness: .5, metalness: .4 }) : new THREE.MeshStandardMaterial({ color: 0x0a0810, metalness: .8, roughness: .3 })));
   frame.position.y = TOP - .19; root.add(frame);
 
+  // Original stone backing closes the open 10 mm gap under the playing plane.
+  // Its face ends at TOP (the logical contact plane); the shader remains 1 mm
+  // above it as before, avoiding z-fighting without shifting any pick targets.
+  const contactStone = new THREE.MeshStandardMaterial({ color: 0x25232a, roughness: .57, metalness: .03 });
+  const backing = new THREE.Mesh(new THREE.BoxGeometry(8, .01, 8), contactStone);
+  backing.name = 'pinnacle-board-backing'; backing.position.y = TOP - .005; root.add(backing);
+
   // Board squares.
   const ctlData = new Uint8Array(64 * 4), markData = new Uint8Array(64 * 4);
   const ctlTex = new THREE.DataTexture(ctlData, 8, 8, THREE.RGBAFormat); ctlTex.needsUpdate = true;
@@ -233,6 +240,23 @@ export function buildArena(scene, { LOW = false } = {}) {
       c += vec3(1.,.8,.4) * smoothstep(.012, 0., dl) * (1.2 + .4 * sin(uTime * 4.));
       gl_FragColor = vec4(c, 1.); }` }));
   monolith.position.set(5.2, 4.2, 0); root.add(monolith);
+
+  // The floating arena is intentional fiction; objects on it still need
+  // visible support. A three-course display plinth spans the original
+  // .30-unit void from the platform deck (-.10) to the evaluation column (.20).
+  // All three tiers reuse the same geometry detail budget on mobile and desktop.
+  const plinth = new THREE.Group(); plinth.name = 'pinnacle-eval-plinth';
+  plinth.position.set(monolith.position.x, 0, monolith.position.z);
+  const brass = new THREE.MeshStandardMaterial({ color: 0xb58a49, roughness: .43, metalness: .72 });
+  for (const [name, width, height, center, material] of [
+    ['base', .94, .12, -.04, contactStone],
+    ['band', .76, .04, .04, brass],
+    ['cap', .58, .14, .13, contactStone],
+  ]) {
+    const course = new THREE.Mesh(new THREE.BoxGeometry(width, height, width), material);
+    course.name = name; course.position.y = center; plinth.add(course);
+  }
+  root.add(plinth);
 
   /* ---------- pieces ---------- */
   const geos={};for(const t of 'pnbrqk')geos[t]=pieceGeometry(t,LOW);

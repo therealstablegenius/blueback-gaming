@@ -1,0 +1,13 @@
+c40e5782c66c62d78075a62d2c446f51e82f4b2a743da8441095ae27966b28fc  chess-arena-baseline.js
+77f15ca9dd288db64068d631cfa4fbe28dad2c8109890a5eb382954d5c7ae4b5  axiom0-casino/floor/chess-arena.js
+940a7d485802f031ca6bd84373cc51cc45eeff82bad78bd82f6f9a71b8fdd5f7  axiom0-casino/floor/chess-game.js
+b7cf6bcafbd3bc2f222a3d392d64bb31817beb8a5b6a37eb25bfafc0bcca14d6  axiom0-casino/floor/chess-audio.js
+0fddc2c24e1296070c719cf443ed034735329ca41014c59b8a0b2cdcc09fe851  axiom0-casino/floor/chess-broadcast.js
+298da68c65b43ab506022792533669560458cb0368a251c200e5a987faeb27c2  axiom0-casino/floor/chess-engine.js
+6ef5884e283e2c0931b681948d96c1ab3afaf0013f7d488600b39ff2c2d67b78  axiom0-casino/floor/chess-oracle.js
+9a1f08ee7f648cb9ecaecb5b0c4c0108cfefb2537b22c8e50bccb9e94872f508  axiom0-casino/floor/chess-tactics.js
+2805656eaceae07167cd3feb26877a4e6cc9015b44f25c7b1d3af1484cdd2de0  axiom0-casino/floor/index.html
+ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb  ../deps/node_modules/three/build/three.module.js
+76c7c34f0e2e9ab076521a5d6fe786a9cce537bb1b6f29d32a9c9970b5b232d2  ../deps/node_modules/chess.js/dist/esm/chess.js
+ES module syntax: pass
+Browser harness syntax: pass

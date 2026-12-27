@@ -1,0 +1,99 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom0-casino@0.2.0 test
+> node --test test/core.test.js test/floor.test.js
+
+✔ exact RTP is enumerated and matches published figure (3.647297ms)
+✔ chain verifies clean and detects tampering at the altered record (2.230972ms)
+✔ verdict sign/verify roundtrip; altered verdict fails (5.91895ms)
+✔ live mode fails closed without a verdict key (1.035801ms)
+✔ live mode works with an env-provided key (4.833976ms)
+✔ full lifecycle settles and the Oracle sings from the export alone (19.361921ms)
+✔ cabinet payout claim mismatch is refused, escrow refunded, nothing paid (1.478569ms)
+✔ cabinet reel claim mismatch is refused (0.831063ms)
+✔ tampered evidence freezes the floor and refuses settlement (1.291416ms)
+✔ Oracle goes silent on a raised payout in the export (2.62063ms)
+✔ Oracle goes silent on a forged verdict signature (1.766623ms)
+✔ double settlement and unknown spins are refused (0.730531ms)
+✔ bet validation: integer, positive, within balance (0.534546ms)
+✔ honest net classification (0.073ms)
+✔ Ezmerelda narrates settled records only, honestly (3.165ms)
+✔ guardrails block the audit bypass strings and kin (1.378157ms)
+✔ rate limiter enforces 1/10s and 200/day (0.752274ms)
+✔ endpoint validation (0.3383ms)
+✔ advisory falls back locally: no endpoint, capped, unsafe, unreachable (2.36192ms)
+✔ advisory uses Ollama line when reachable and safe (1.4726ms)
+✔ checkpoint digest binds count and head (0.247884ms)
+✔ causal ring: out-of-order ops converge to identical state (1.970119ms)
+✔ causal ring: wraparound and overflow rejection, no silent drops (0.242576ms)
+✔ crypto-lite SHA-256/SHA-512/HMAC match node:crypto (12.69201ms)
+✔ Ed25519 interoperates with node:crypto in both directions (33.558267ms)
+✔ floor machine math is identical to src/machine.js (3.619185ms)
+✔ floor spin settles through the gate and the Oracle sings (114.297643ms)
+✔ floor export verifies under the Node core chain verifier (6.390151ms)
+✔ tampered floor export makes the Oracle silent with reasons (10.320534ms)
+✔ cabinet claim mismatch is refused with escrow refund (6.293485ms)
+✔ broken chain freezes the floor (9.359928ms)
+✔ Ezmerelda narrates settled records only; guardrails block bypasses (9.022808ms)
+✔ floor page: CSP, viewport, honest labels, no innerHTML (1.650408ms)
+✔ Blueback TV casino edition: verified sources, custom controls, honest pending (1.464478ms)
+✔ connected rooms: floor, TV lounge, ELI studio, walkthrough (1.621574ms)
+✔ RackSlot spec: states, transitions, virtualization window (1.839342ms)
+✔ guardrails: presence coalescer, animation gate, layout invariants (0.712443ms)
+✔ rack + signal edge page wiring (0.80926ms)
+✔ RackHighlightStore: focus, clear, TTL prune, removeUser, subscriptions (1.036893ms)
+✔ presence transport: throttle, optimistic, clear immediate, snapshot stability (0.56396ms)
+✔ RackSlotRow: primary highlight, 3-dot cap, hover/leave wiring (0.671822ms)
+✔ Unit 03 acceptance: broadcast ceiling, targeted updates, timer cleanup (0.695298ms)
+✔ opening video, first-person hallway, top room hyperlinks (5.243473ms)
+✔ 777 play mode: classic cabinet, decluttered, exit + proof menu (2.752879ms)
+✔ dominoes: double-six logic, honest AI, cast strip both visible (3.35063ms)
+✔ photoreal art layer: fail-safe loader, every referenced module exists and decodes to a WebP (137.147722ms)
+✔ photoreal art is IN the game worlds: I-70 roadside boards + estate stable/gate panels, fail-safe (0.551351ms)
+✔ sunken town mini dive page is on the floor, wired to the photo-dive plates (0.327885ms)
+✔ sunken town has a REAL 3D dive mode (three.js swim, 8 ciphers in the water) (0.236407ms)
+✔ sunken town 3D: dry cave, monsters that bite, the squeeze, mud, and the Golden Sauce (0.205429ms)
+✔ river run: helm URL redirects to the running-boat game, photoreal plates serve it (0.899526ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3476.545048
+AXIOM0 CASINO — prototype core (SANDBOX: play credits, ephemeral verdict key)
+Oracle Classic · exact RTP 93.74% (enumerated, not simulated) · weights and paytable published in src/machine.js
+Ezmerelda hosts. AXIOM0 proves. The Oracle testifies.
+
+spin-1: committed seedHash=90ce0487af29c0ba… bet=10 escrowed, balance=990
+  revealed reels=bar · lemon · cherry payout=0 net=-10 verdict=SETTLE balance=990
+  Ezmerelda: "bar · lemon · cherry. No return that spin. Each spin is independent — nothing is building up."
+spin-2: committed seedHash=a286cf2fe07d9ffb… bet=10 escrowed, balance=980
+  revealed reels=lemon · cherry · bell payout=0 net=-10 verdict=SETTLE balance=980
+  Ezmerelda: "lemon · cherry · bell. No return that spin. Each spin is independent — nothing is building up."
+spin-3: committed seedHash=901c84e7ecf05727… bet=10 escrowed, balance=970
+  revealed reels=bell · cherry · bar payout=0 net=-10 verdict=SETTLE balance=970
+  Ezmerelda: "bell · cherry · bar. No return that spin. Each spin is independent — nothing is building up."
+spin-4: committed seedHash=782d3cfaf40281fb… bet=10 escrowed, balance=960
+  revealed reels=blank · bar · lemon payout=0 net=-10 verdict=SETTLE balance=960
+  Ezmerelda: "blank · bar · lemon. No return that spin. Each spin is independent — nothing is building up."
+spin-5: committed seedHash=f0f9f169dcb961ef… bet=10 escrowed, balance=950
+  revealed reels=bar · seven · lemon payout=0 net=-10 verdict=SETTLE balance=950
+  Ezmerelda: "bar · seven · lemon. No return that spin. Each spin is independent — nothing is building up."
+
+Oriole witness over 16 exported records (5 settlements, final balance 950): SINGS
+
+Same export with one payout quietly raised by 500: Oracle is SILENT
+  - hash mismatch at seq 3 (record altered after sealing)
+  - payout 500 != published-math payout 0 at spin-1
+  - dishonest net classification at spin-1
+  - settlement balance mismatch at spin-1
+  - escrow balance mismatch at spin-2
+  - settlement balance mismatch at spin-2
+  - escrow balance mismatch at spin-3
+  - settlement balance mismatch at spin-3
+  - escrow balance mismatch at spin-4
+  - settlement balance mismatch at spin-4
+  - escrow balance mismatch at spin-5
+  - settlement balance mismatch at spin-5

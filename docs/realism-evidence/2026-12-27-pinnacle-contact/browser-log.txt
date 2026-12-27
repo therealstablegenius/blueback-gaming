@@ -1,0 +1,5 @@
+before desktop {"rays":64,"contacts":[0.3000000000000007],"wide":{"calls":49,"triangles":33386},"close":{"calls":43,"triangles":26198},"history":["e4","e5","Nf3"],"reduced":false,"errors":[]}
+before touch {"rays":64,"contacts":[0.3000000000000007],"wide":{"calls":49,"triangles":23066},"close":{"calls":31,"triangles":11418},"history":["e4","e5","Nf3"],"reduced":true,"errors":[]}
+after desktop {"rays":64,"contacts":[1.3411067811830435e-9,1.788137637959153e-9,1.490114698299294e-10,-2.980229396598588e-10],"wide":{"calls":53,"triangles":33434},"close":{"calls":47,"triangles":26246},"history":["e4","e5","Nf3"],"reduced":false,"errors":[]}
+after touch {"rays":64,"contacts":[1.3411067811830435e-9,1.788137637959153e-9,1.490114698299294e-10,-2.980229396598588e-10],"wide":{"calls":53,"triangles":23114},"close":{"calls":35,"triangles":11466},"history":["e4","e5","Nf3"],"reduced":true,"errors":[]}
+4/4 actual source ChessMaster analysis component cases; 256/256 ray centers; paired FEN, contact and camera checks passed.
