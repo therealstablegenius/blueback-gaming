@@ -1,0 +1,12 @@
+mesh triangle counts low/high [ 4908, 13908 ]
+✔ original 3D model: finite attributes, four selectable regions, bounded high/low complexity (47.633053ms)
+✔ selection changes only materials of the requested region; repeat/reset never transforms model (10.362234ms)
+✔ lifecycle removes model and disposes all owned resources once, idempotently (12.72091ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.899086
