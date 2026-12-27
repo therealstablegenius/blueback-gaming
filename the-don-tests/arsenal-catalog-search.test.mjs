@@ -46,6 +46,7 @@ test('equipment facet counts predict actual results across all chapters, searche
 // the actual UI event handlers without WebGL or external dependencies.
 import {createArsenalUI} from '../public/the-don/arsenal-ui.js';
 import {MODEL_IDS} from '../public/the-don/arsenal-models.js';
+import {navigateMenu} from '../public/the-don/arsenal-menu-pad.js';
 class Element extends EventTarget{
  constructor(tag='div'){super();this.tagName=tag.toUpperCase();this.children=[];this.parent=null;this.dataset={};this.attrs={};this.hidden=false;this.value='';this.textContent='';this.disabled=false;}
  append(...nodes){for(const n of nodes){this.children.push(n);n.parent=this}}
@@ -869,5 +870,72 @@ test('Glyph HUD distinguishes current puzzle, cooldown after expiry, and permane
    const retry=createRun(ep,role,'runner','glyph');ui.update(retry);
    assert.equal(status.textContent,'Glyph Key · 2/2 charges left');
   }
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+test('briefing pin button scopes dropdown, compare and catalog equip to one episode; clear restores role default',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const store={},storage={getItem:k=>store[k],setItem:(k,v)=>{store[k]=v}};
+  let closes=0;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onPreview:()=>{},onClosePreview:()=>closes++,onMessage:()=>{},previewButton});
+  const scope=wrapper.children.find(n=>n.id==='utility-scope');
+  const [pin,label]=scope.children,compare=wrapper.children.find(n=>n.id==='utility-compare');
+  const candidate=compare.children.find(n=>n.id==='utility-compare-select'),body=compare.children.find(n=>n.id==='utility-compare-body');
+  const swap=body.children.find(n=>n.id==='utility-compare-equip');
+  const change=(id)=>{select.value=id;select.dispatchEvent(new Event('change'))};
+  const record=()=>JSON.parse(store[LOADOUT_KEY]);
+  assert.equal(pin.getAttribute('aria-describedby'),label.id);
+  for(const role of ['don','ally'])for(const ep of EPISODES){
+   ui.setRole(role,ep.id);
+   assert.equal(pin.textContent,'Pin to episode '+ep.id);
+   const initial=select.value,other=role==='don'?'ally':'don',otherInitial=ui.selection(other);
+   const before=closes;pin.click();assert.ok(closes>before&&pin.focused);
+   assert.equal(pin.textContent,'Use role default');
+   assert.match(label.textContent,new RegExp('Episode '+ep.id+' only'));
+   change('float');
+   assert.equal(ui.selection(role),'float');
+   assert.equal(record()[role],initial);
+   assert.equal(record().episodeOverrides[role][ep.id],'float');
+   assert.equal(ui.selection(other),otherInitial);
+   // Comparison and catalog are existing equip event paths, not separate
+   // inventory slots or writes to the role default.
+   candidate.value='supply';candidate.dispatchEvent(new Event('change'));swap.click();
+   assert.equal(select.value,'supply');
+   assert.equal(record().episodeOverrides[role][ep.id],'supply');
+   catalogToggle.click();
+   const row=catalog.querySelectorAll('[data-asset-id]').find(r=>r.dataset.assetId==='caretaker');
+   row.children.find(n=>n.dataset.equip==='caretaker').click();
+   assert.equal(select.value,'caretaker');
+   assert.equal(record().episodeOverrides[role][ep.id],'caretaker');
+   const outside=ep.id===9?1:ep.id+1;
+   ui.setRole(role,outside);
+   assert.equal(select.value,initial);
+   assert.equal(pin.textContent,'Pin to episode '+outside);
+   ui.setRole(role,ep.id);
+   assert.equal(select.value,'caretaker');
+   pin.click();assert.equal(select.value,initial);
+   assert.equal(pin.textContent,'Pin to episode '+ep.id);
+   assert.equal(Object.hasOwn(record().episodeOverrides[role],ep.id),false);
+  }
+  // Hook the actual generated scope button to the existing controller
+  // navigator (DOM doubles, not a physical controller or browser layout).
+  const doc={activeElement:select};
+  for(const target of [select,pin]){
+   target.tabIndex=0;target.closest=()=>null;target.getClientRects=()=>[{}];
+   target.focus=()=>{doc.activeElement=target};
+  }
+  const root={ownerDocument:doc,querySelectorAll:()=>[select,pin]};
+  ui.setRole('don',9);select.focus();
+  assert.ok(navigateMenu(root,[13]));
+  assert.equal(doc.activeElement,pin);
+  assert.ok(navigateMenu(root,[0]));
+  assert.equal(pin.textContent,'Use role default');
+  assert.equal(record().episodeOverrides.don[9],select.value);
+  assert.ok(navigateMenu(root,[0]));
+  assert.equal(pin.textContent,'Pin to episode 9');
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });

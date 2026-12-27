@@ -26,6 +26,22 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   description.setAttribute('aria-live','polite');
   action.setAttribute('aria-describedby','utility-status utility-guide');
+  // Scope changes are explicit and briefing-only. One utility slot is
+  // still active; a pin never unlocks gear or carries charges across runs.
+  const scope=document.createElement('div'),scopeText=document.createElement('p'),scopeButton=document.createElement('button');
+  scope.id='utility-scope';scope.className='loadout-actions';
+  scopeText.id='utility-scope-text';scopeText.setAttribute('aria-live','polite');
+  scopeButton.type='button';scopeButton.id='utility-scope-button';
+  scopeButton.setAttribute('aria-describedby','utility-scope-text');
+  scope.append(scopeButton,scopeText);description.before(scope);
+  scopeButton.addEventListener('click',()=>{
+    onClosePreview();comparisonOrigin=null;
+    if(loadout.hasOverride(role,episode))loadout.clearEpisode(role,episode);
+    else loadout.equipEpisode(role,episode,select.value);
+    select.value=loadout.selection(role,episode);
+    describe();
+    scopeButton.focus();
+  });
   // The comparison is briefing-only. The candidate is never written to the
   // loadout until a player explicitly selects Equip comparison.
   const comparison=document.createElement('section'),compareLabel=document.createElement('label'),compareSelect=document.createElement('select');
@@ -115,6 +131,11 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   });
   function describe(resetComparison=false,comparisonCandidate){
     const item=itemFor(select.value);
+    const pinned=loadout.hasOverride(role,episode),defaultName=itemFor(loadout.selection(role)).name;
+    scopeButton.textContent=pinned?'Use role default':'Pin to episode '+episode;
+    scopeText.textContent=pinned
+      ?'Episode '+episode+' only · role default: '+defaultName
+      :'Role default · applies to episodes without a pin';
     namePreview(previewButton,item);
     description.textContent=utilityDetail(item)+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.');
     for(const [id,b] of equipButtons){
@@ -131,7 +152,9 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   function equip(id,comparisonCandidate){
     if(!validUtility(id))return;
     comparisonOrigin=null;
-    select.value=id;loadout.equip(role,id);
+    if(loadout.hasOverride(role,episode))loadout.equipEpisode(role,episode,id);
+    else loadout.equip(role,id);
+    select.value=loadout.selection(role,episode);
     onClosePreview();describe(false,comparisonCandidate);
   }
   select.addEventListener('change',()=>equip(select.value));
@@ -228,7 +251,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   catalogToggle.addEventListener('click',()=>expand(controls.hidden));
   previewButton.addEventListener('click',()=>onPreview(select.value,previewButton));
-  const setRole=(mode,chapter=1)=>{onClosePreview();comparisonOrigin=null;role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role);describe(true);expand(false)};
+  const setRole=(mode,chapter=1)=>{onClosePreview();comparisonOrigin=null;role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role,episode);describe(true);expand(false)};
   function update(s){
     const u=utilityStatus(s);
     if(!u)return;
@@ -269,7 +292,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     const result=useUtility(s);onMessage(result.reason);update(s);return result;
   }
   setRole(role);
-  return {setRole,selection:loadout.selection,update,activate};
+  return {setRole,selection:(mode,chapter=episode)=>loadout.selection(mode,chapter),update,activate};
 }
 
 

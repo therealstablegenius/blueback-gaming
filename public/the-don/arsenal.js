@@ -158,7 +158,13 @@ export function readLoadout(storage) {
   return Object.fromEntries(['don','ally'].map(role=>[role,validUtility(saved?.[role])?saved[role]:defaultUtility(role)]));
 }
 export function writeLoadout(storage,loadout) {
-  try{storage.setItem(STORE_KEY,JSON.stringify(Object.fromEntries(['don','ally'].map(role=>[role,validUtility(loadout?.[role])?loadout[role]:defaultUtility(role)]))));return true}catch{return false}
+  try{
+   const raw=storage.getItem(STORE_KEY),previous=raw==null?{}:JSON.parse(raw);
+   if(!previous||typeof previous!=='object'||Array.isArray(previous))return false;
+   // Legacy callers may still update both defaults, but cannot erase pins.
+   storage.setItem(STORE_KEY,JSON.stringify({...previous,...Object.fromEntries(['don','ally'].map(role=>[role,validUtility(loadout?.[role])?loadout[role]:defaultUtility(role)]))}));
+   return true;
+  }catch{return false}
 }
 // The locker can be open in multiple tabs. Refresh only at briefing/equip
 // boundaries so the chosen utility cannot silently change between display
@@ -166,32 +172,80 @@ export function writeLoadout(storage,loadout) {
 export function createLoadoutSession(storage) {
  const roles=['don','ally'],current=Object.fromEntries(roles.map(role=>[role,defaultUtility(role)]));
  const pending=new Set();
+ const isRecord=value=>value!==null&&typeof value==='object'&&!Array.isArray(value);
+ const validEpisode=episode=>Number.isInteger(episode)&&episode>=1&&episode<=9;
+ const validScope=(role,episode)=>roles.includes(role)&&validEpisode(episode);
+ const overrides={don:{},ally:{}},pendingOverrides={don:new Map(),ally:new Map()};
  let readable=false;
  function refresh(){
   let record;
   try{
    const raw=storage.getItem(STORE_KEY);
    record=raw==null?{}:JSON.parse(raw);
-   if(!record||typeof record!=='object'||Array.isArray(record))throw Error('Invalid loadout record');
+   if(!isRecord(record))throw Error('Invalid loadout record');
   }catch{readable=false;return null;}
-  readable=true;
+  // Legacy root role defaults are unchanged. A malformed optional pin
+  // container must not be replaced by a new object on an attempted save.
+  const pins=record.episodeOverrides;
   for(const role of roles)if(!pending.has(role))current[role]=validUtility(record[role])?record[role]:defaultUtility(role);
+  if(pins!==undefined&&(!isRecord(pins)||roles.some(role=>pins[role]!==undefined&&!isRecord(pins[role])))){
+   readable=false;return null;
+  }
+  readable=true;
+  for(const role of roles){
+   const next={};
+   for(let episode=1;episode<=9;episode++){
+    const id=pendingOverrides[role].has(episode)?pendingOverrides[role].get(episode):pins?.[role]?.[episode];
+    if(validUtility(id))next[episode]=id;
+   }
+   overrides[role]=next;
+  }
   return record;
+ }
+ function persist(){
+  // Read the latest record before writing any pending slots. A corrupt or
+  // denied read cannot be replaced with defaults. An explicit edit wins
+  // only the same slot; unrelated role/chapter pins are retained.
+  const record=refresh();
+  if(!record)return false;
+  const next={...record,...current};
+  if(roles.some(role=>pendingOverrides[role].size)){
+   const pins={...record.episodeOverrides};
+   for(const role of roles)if(pendingOverrides[role].size){
+    const entries={...pins[role]};
+    for(const [episode,id] of pendingOverrides[role]){
+     if(id===null)delete entries[episode];else entries[episode]=id;
+    }
+    pins[role]=entries;
+   }
+   next.episodeOverrides=pins;
+  }
+  try{
+   storage.setItem(STORE_KEY,JSON.stringify(next));
+   pending.clear();for(const role of roles)pendingOverrides[role].clear();return true;
+  }catch{return false;}
  }
  function equip(role,id){
   if(!roles.includes(role)||!validUtility(id))return false;
   current[role]=id;pending.add(role);
-  // Read the latest record before any write, retaining the other role's
-  // preference. A corrupt/denied read must not be replaced with defaults.
-  const record=refresh();
-  if(!record)return false;
-  try{
-   storage.setItem(STORE_KEY,JSON.stringify({...record,...current}));
-   pending.clear();return true;
-  }catch{return false;}
+  return persist();
+ }
+ function equipEpisode(role,episode,id){
+  if(!validScope(role,episode)||!validUtility(id))return false;
+  overrides[role][episode]=id;pendingOverrides[role].set(episode,id);
+  return persist();
+ }
+ function clearEpisode(role,episode){
+  if(!validScope(role,episode)||!Object.hasOwn(overrides[role],episode))return false;
+  delete overrides[role][episode];pendingOverrides[role].set(episode,null);
+  return persist();
  }
  refresh();
- return {refresh,equip,selection:mode=>current[mode==='don'?'don':'ally'],saved:()=>readable&&pending.size===0};
+ const roleFor=mode=>mode==='don'?'don':'ally';
+ return {refresh,equip,equipEpisode,clearEpisode,
+  hasOverride:(mode,episode)=>validEpisode(episode)&&Object.hasOwn(overrides[roleFor(mode)],episode),
+  selection:(mode,episode)=>validEpisode(episode)?overrides[roleFor(mode)][episode]??current[roleFor(mode)]:current[roleFor(mode)],
+  saved:()=>readable&&pending.size===0&&roles.every(role=>pendingOverrides[role].size===0)};
 }
 export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
