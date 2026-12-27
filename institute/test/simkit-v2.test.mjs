@@ -5,10 +5,11 @@ const source=p=>readFileSync(new URL('../../axiom0-casino/floor/'+p,import.meta.
 const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
 const coreUrl=url(source('simkit-core.js'));
 const cUrl=url(source('cdl-training-core.js'));
+const replayUrl=url(source('simkit-replay.js').replaceAll("'./simkit-core.js'",JSON.stringify(coreUrl)));
 const threeStub=url('class O{constructor(){this.children=[];this.position={set(){}};this.rotation={};this.userData={}}add(...c){this.children.push(...c)}}export class Group extends O{}export class Mesh extends O{constructor(g,m){super();this.geometry=g;this.material=m}}export class BoxGeometry{}export class CircleGeometry{}export class SphereGeometry{}export class MeshStandardMaterial{constructor(o){Object.assign(this,o)}}export class MeshBasicMaterial{constructor(o){Object.assign(this,o)}}');
 const load=(p,repl=[])=>{let s=source(p);for(const [a,b] of repl)s=s.replaceAll(a,b);return import(url(s))};
 const core=await load('simkit-core.js');
-const dyn=await load('simkit-dynamics.js',[["'./cdl-training-core.js'",JSON.stringify(cUrl)]]);
+const dyn=await load('simkit-dynamics.js',[["'./cdl-training-core.js'",JSON.stringify(cUrl)],["'./simkit-replay.js'",JSON.stringify(replayUrl)]]);
 const av=await load('simkit-aviation.js',[["'./simkit-core.js'",JSON.stringify(coreUrl)]]);
 const law=await load('simkit-law.js',[["'./simkit-core.js'",JSON.stringify(coreUrl)]]);
 const court=await load('simkit-court-view.js',[["'./three.module.js'",JSON.stringify(threeStub)]]);
