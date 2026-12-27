@@ -1,0 +1,62 @@
+[
+  {
+    "path": "/",
+    "result": "200 https://bluebackgaming.com/",
+    "error": ""
+  },
+  {
+    "path": "/simulation-lab/",
+    "result": "200 https://bluebackgaming.com/simulation-lab/",
+    "error": ""
+  },
+  {
+    "path": "/simulation-lab/engine-study.html",
+    "result": "200 https://bluebackgaming.com/simulation-lab/engine-study.html",
+    "error": ""
+  },
+  {
+    "path": "/kc-3d",
+    "result": "200 https://bluebackgaming.com/casino-floor/kc-3d.html",
+    "error": ""
+  },
+  {
+    "path": "/truth-ave",
+    "result": "200 https://bluebackgaming.com/casino-floor/truth-ave.html",
+    "error": ""
+  },
+  {
+    "path": "/i70",
+    "result": "200 https://bluebackgaming.com/casino-floor/i70.html",
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/",
+    "result": "200 https://bluebackgaming.com/casino-floor/",
+    "error": ""
+  },
+  {
+    "path": "/sky-run",
+    "result": "200 https://bluebackgaming.com/casino-floor/paramotor.html",
+    "error": ""
+  },
+  {
+    "path": "/estates",
+    "result": "200 https://bluebackgaming.com/casino-floor/estates.html",
+    "error": ""
+  },
+  {
+    "path": "/london",
+    "result": "200 https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn",
+    "error": ""
+  },
+  {
+    "path": "/riverboat",
+    "result": "200 https://bluebackgaming.com/casino-floor/riverboat.html",
+    "error": ""
+  },
+  {
+    "path": "/casino-floor/the-gay-area.html",
+    "result": "200 https://bluebackgaming.com/casino-floor/the-gay-area.html",
+    "error": ""
+  }
+]

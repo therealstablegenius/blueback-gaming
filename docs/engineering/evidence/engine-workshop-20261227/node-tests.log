@@ -1,0 +1,55 @@
+(node:21) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/engine-reserve/school-simulators/engine-workshop/engine-workshop-core.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/engine-reserve/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 24 fixed indexing steps close each independent shaft (1.042752ms)
+✔ reversal, independent state and invalid controls (0.905295ms)
+✔ synthetic offset wraps without affecting physical shaft state (0.273602ms)
+✔ real Three geometry: independent rotation, fixed references and disposal false (29.687541ms)
+✔ real Three geometry: independent rotation, fixed references and disposal true (4.998144ms)
+✔ Physical workflow aircraft (1.403706ms)
+✔ Physical workflow yard (0.238339ms)
+✔ Physical workflow cdl (0.15256ms)
+✔ Physical workflow atc (0.236948ms)
+✔ Physical workflow dump (0.226201ms)
+✔ Physical workflow law (0.144188ms)
+✔ Physical workflow swim (0.114022ms)
+✔ Physical workflow broker (0.123707ms)
+✔ Physical workflow barber (0.123165ms)
+✔ Physical workflow blockchain (0.14584ms)
+✔ Physical workflow aircraft-engine (0.103506ms)
+✔ Physical workflow helicopter (0.061182ms)
+✔ Physical workflow airplane-preflight (0.048403ms)
+✔ Physical workflow tugboat (0.11984ms)
+✔ Physical workflow maritime-duo (0.065989ms)
+✔ Physical workflow forklift (0.17262ms)
+✔ Physical workflow wind-turbine (0.069696ms)
+✔ Physical workflow blacksmith (0.176095ms)
+✔ Physical workflow construction (0.058669ms)
+✔ Physical workflow zoo (0.047701ms)
+✔ Physical workflow corrections (0.03991ms)
+✔ Physical workflow metacognition (0.046901ms)
+✔ Physical workflow metacognition_ops (0.044087ms)
+✔ Physical workflow anatomy (0.107492ms)
+✔ Physical workflow ekg (0.042614ms)
+✔ Physical workflow surgery (0.045809ms)
+✔ Physical workflow osats (0.03977ms)
+✔ Physical workflow city (0.049584ms)
+✔ Physical workflow diesel (0.042835ms)
+✔ Physical workflow riverboat (0.040942ms)
+✔ Physical workflow skyrun (0.040722ms)
+✔ Physical workflow courtroom (0.049084ms)
+✔ single real articulated movement and braking (3.377491ms)
+✔ doubles real articulated movement and braking (4.468085ms)
+✔ triples real articulated movement and braking (3.121125ms)
+✔ helicopter lifts, turns, translates and lands (2.062579ms)
+✔ fixed wing responds to pitch and bank (1.059557ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.190047ms)
+ℹ tests 43
+ℹ suites 0
+ℹ pass 43
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 230.0339
