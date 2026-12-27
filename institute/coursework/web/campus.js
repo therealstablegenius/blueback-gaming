@@ -183,11 +183,256 @@ const labs=[
   ['Sky Run','/sky-run','PIL-410','Repeat a virtual segment. Record elapsed time, conditions and one reason the comparison could be unfair.'],
   ['Courtroom','/courtroom','CORE-150','Record one claim, a piece of supporting evidence and a plausible alternative interpretation.']
 ];
-function simulations(){
-  view(header('Blueback University · Howard Rice','Simulation labs')+
-    '<section class="focus"><p>Howard Rice created Blueback’s simulator program to put students in the middle of a problem. Start with a prediction. Run a virtual exercise twice, changing one condition. Bring the results back to class.</p><p>These models support guided study. Use fictional data. Simulation results never award a grade automatically.</p></section><div class="grid">'+
-    labs.map(([name,path,id,challenge])=>'<article><div class="eyebrow">'+id+' · '+esc(trackName(course(id).track))+'</div><h2>'+name+'</h2><p>'+challenge+'</p><div class="row"><a class="btn" href="'+path+'" target="_blank" rel="noopener">Launch lab ↗</a><a href="#course/'+id+'">Assignment</a></div></article>').join('')+'</div><p class="muted">Anatomical models use BodyParts3D, © The Database Center for Life Science, under CC BY 4.0. See the individual labs for acknowledgments.</p>');
+const simulationRooms=[
+  {
+    "id": "anatomy",
+    "name": "Anatomy & Cardiology",
+    "description": "Explore the human body, its signals, and its physiological systems.",
+    "tone": "teal",
+    "open": [
+      0,
+      1
+    ],
+    "planned": [
+      [
+        "3D cardiac conduction",
+        "Animate the heart's conduction system using EKG rhythm models.",
+        "MED-140"
+      ],
+      [
+        "Pharmacokinetics",
+        "Compare compartment models, dose and half-life in a simulated bloodstream.",
+        "MED-120"
+      ]
+    ]
+  },
+  {
+    "id": "surgery",
+    "name": "Surgery & Clinical Skills",
+    "description": "Practice surgical decision-making, technique, and measured performance.",
+    "tone": "rose",
+    "open": [
+      2,
+      3
+    ],
+    "planned": [
+      [
+        "Suturing and knot tying",
+        "Practice needle handling and intracorporeal knots.",
+        "MED-220"
+      ],
+      [
+        "Laparoscopic box trainer",
+        "Camera-guided peg transfer and cutting with motion metrics.",
+        "MED-220"
+      ]
+    ]
+  },
+  {
+    "id": "emergency",
+    "name": "Emergency Medicine & Imaging",
+    "description": "Develop structured clinical observation, triage and imaging skills.",
+    "tone": "blue",
+    "open": [],
+    "planned": [
+      [
+        "EMT scene triage",
+        "Fictional START triage exercises in the city.",
+        "MED-210"
+      ],
+      [
+        "Ultrasound physics",
+        "Explore waves, echoes, depth and Doppler in a model.",
+        "MED-230"
+      ],
+      [
+        "3D CT cross-section anatomy",
+        "Explore anatomical slices in three planes.",
+        "MED-110"
+      ]
+    ]
+  },
+  {
+    "id": "ground",
+    "name": "Transportation & Heavy Equipment",
+    "description": "Build commercial driving, inspection and equipment-operation skills.",
+    "tone": "amber",
+    "open": [
+      5
+    ],
+    "planned": [
+      [
+        "CDL pre-trip inspection",
+        "Identify defects in a virtual tractor-trailer; a reserve build was reported with 38 narrated stations and six air/brake checks.",
+        "CDL-101"
+      ]
+    ],
+    "reserve": [
+      [
+        "Articulated trailers",
+        "Specialist vehicle training inventory."
+      ],
+      [
+        "Forklift & warehouse",
+        "Specialist equipment training inventory."
+      ],
+      [
+        "Dump trucks",
+        "Specialist equipment training inventory."
+      ]
+    ]
+  },
+  {
+    "id": "maritime",
+    "name": "Sailing & Maritime Operations",
+    "description": "Explore vessel handling, marine navigation, and captain training.",
+    "tone": "ocean",
+    "open": [
+      6
+    ],
+    "planned": [
+      [
+        "Navigation lights & rules of the road",
+        "Practice interpreting lights and navigation scenarios.",
+        "CAP-101"
+      ]
+    ],
+    "reserve": [
+      [
+        "Sailing laboratory",
+        "Owner-reported existing sailing lab; exact launch route and station inventory still to be verified."
+      ],
+      [
+        "Tugboats",
+        "Reported SimKit maritime specialty."
+      ],
+      [
+        "Cruise ships",
+        "Reported SimKit maritime specialty."
+      ],
+      [
+        "Cargo ships",
+        "Reported SimKit maritime specialty."
+      ],
+      [
+        "Swimming",
+        "Reported SimKit aquatic specialty."
+      ]
+    ]
+  },
+  {
+    "id": "aviation",
+    "name": "Aviation & Aerospace",
+    "description": "Study flight performance, aircraft inspection and drone operations.",
+    "tone": "violet",
+    "open": [
+      7
+    ],
+    "planned": [
+      [
+        "Part 107 airspace & METAR",
+        "Practice interpretation of airspace and aviation weather.",
+        "PIL-101"
+      ]
+    ],
+    "reserve": [
+      [
+        "Aircraft engine inspection",
+        "Reserve aircraft engine classroom; source branch identified."
+      ],
+      [
+        "Airplane preflight academy",
+        "Previously reported as next specialist rotation."
+      ],
+      [
+        "Drone / remote pilot",
+        "Specialist training inventory."
+      ]
+    ]
+  },
+  {
+    "id": "logistics",
+    "name": "Logistics & Civic Systems",
+    "description": "Study freight planning, real-world routes, and civic access.",
+    "tone": "green",
+    "open": [
+      4
+    ],
+    "planned": [
+      [
+        "Freight rate negotiation & load board",
+        "Practice freight decisions with simulated loads.",
+        "BRK-101"
+      ]
+    ]
+  },
+  {
+    "id": "law",
+    "name": "Law & Justice",
+    "description": "Evaluate evidence, alternative interpretations, and courtroom procedure.",
+    "tone": "charcoal",
+    "open": [
+      8
+    ],
+    "planned": [
+      [
+        "Courtroom objections",
+        "Mock-trial drills: hearsay, leading questions and relevance."
+      ]
+    ]
+  },
+  {
+    "id": "research",
+    "name": "Engineering & Research",
+    "description": "Measure, compare and improve virtual models through experiments.",
+    "tone": "indigo",
+    "open": [],
+    "planned": [
+      [
+        "Surgical research mode",
+        "Compare saved runs, learning curves and exported results."
+      ],
+      [
+        "Advanced soft-tissue physics",
+        "Optional WebGPU soft-tissue simulation path."
+      ]
+    ],
+    "reserve": [
+      [
+        "Wind turbines",
+        "Reported SimKit specialist engineering track."
+      ],
+      [
+        "Blockchain",
+        "Reported SimKit specialist training track."
+      ]
+    ]
+  }
+];
+const roomLink=(r)=>'#labs/'+r.id;
+const roomTotals=(r)=>({live:r.open.length,planned:r.planned?.length||0,reserve:r.reserve?.length||0});
+function simulationCard([name,path,id,challenge]){
+  return '<article class="lab-station"><div class="lab-meta"><span class="lab-status live">Available</span><span class="eyebrow">'+esc(id)+' · '+esc(trackName(course(id)?.track))+'</span></div><h3>'+esc(name)+'</h3><p>'+esc(challenge)+'</p><div class="row"><a class="btn" href="'+esc(path)+'" target="_blank" rel="noopener">Launch simulator ↗</a><a href="#course/'+esc(id)+'">Assignment</a></div></article>';
 }
+function pendingStation([name,description,id],stage){
+  return '<article class="lab-station"><div class="lab-meta"><span class="lab-status '+stage+'">'+(stage==='planned'?'Planned':'Reserve / verify')+'</span>'+(id?'<span class="eyebrow">'+esc(id)+'</span>':'')+'</div><h3>'+esc(name)+'</h3><p>'+esc(description)+'</p>'+(id&&course(id)?'<a href="#course/'+esc(id)+'">Related course</a>':'')+'</article>';
+}
+function simulations(roomId){
+  const room=simulationRooms.find(r=>r.id===roomId);
+  const total=simulationRooms.reduce((a,r)=>{const v=roomTotals(r);return {live:a.live+v.live,planned:a.planned+v.planned,reserve:a.reserve+v.reserve}},{live:0,planned:0,reserve:0});
+  const intro='<section class="lab-hero"><div><p class="eyebrow">Blueback University · Virtual campus</p><h1>Blueback Simulation Laboratory</h1><p>One laboratory. Multiple training rooms. Learn by doing with virtual environments, guided exercises, and evidence-based coursework.</p></div><div class="lab-counts" aria-label="Laboratory inventory"><div><strong>'+total.live+'</strong><span>Available entrances</span></div><div><strong>'+simulationRooms.length+'</strong><span>Training rooms</span></div><div><strong>'+total.planned+'</strong><span>Planned modules</span></div></div></section>';
+  if(room){
+    const counts=roomTotals(room);
+    view('<div class="lab-shell"><a class="lab-back" href="#labs">← All training rooms</a><section class="lab-room-head tone-'+esc(room.tone)+'"><p class="eyebrow">Blueback Simulation Laboratory</p><h1>'+esc(room.name)+'</h1><p>'+esc(room.description)+'</p><div class="lab-pills"><span>'+counts.live+' available</span><span>'+counts.planned+' planned</span>'+(counts.reserve?'<span>'+counts.reserve+' reserve / verify</span>':'')+'</div></section>'+
+      (counts.live?'<h2 class="lab-heading">Available simulators</h2><div class="lab-stations">'+room.open.map(i=>simulationCard(labs[i])).join('')+'</div>':'')+
+      (counts.reserve?'<h2 class="lab-heading">Specialist inventory · not launched here</h2><div class="lab-stations">'+room.reserve.map(x=>pendingStation(x,'reserve')).join('')+'</div>':'')+
+      (counts.planned?'<h2 class="lab-heading">In development</h2><div class="lab-stations">'+room.planned.map(x=>pendingStation(x,'planned')).join('')+'</div>':'')+
+      '<p class="muted">These are educational models. Launch controls appear only for existing campus entrances; reserve and planned entries are not playable from this directory. Simulation results do not automatically award grades or professional credit.</p></div>');
+    return;
+  }
+  view('<div class="lab-shell">'+intro+'<div class="lab-room-grid">'+simulationRooms.map(r=>{const t=roomTotals(r);return '<a class="lab-room tone-'+esc(r.tone)+'" href="'+roomLink(r)+'"><div class="lab-rule"></div><h2>'+esc(r.name)+'</h2><p>'+esc(r.description)+'</p><div class="lab-pills"><span>'+t.live+' available</span><span>'+t.planned+' planned</span>'+(t.reserve?'<span>'+t.reserve+' reserve / verify</span>':'')+'</div><span class="lab-enter">Enter room →</span></a>'}).join('')+'</div><section class="lab-note"><h2>From simulation to coursework</h2><p>Start with a prediction, run a virtual exercise, change one condition, and bring your measurements back to the course assignment. Use fictional data. Reserve and planned modules remain labeled until ready.</p><p class="muted">Anatomical models use BodyParts3D, © The Database Center for Life Science, under CC BY 4.0. See individual labs for acknowledgments. No professional licence, accredited degree or clinical hours are conferred.</p></section></div>');
+}
+
 function services(data){
   const topics=['Extension','Regrade appeal','Tutoring','Authorship response','Advising','Accessibility','Academic support','Careers','Safety or conduct'];
   view(header('Student services','Advising & support')+'<div class="grid"><article><h2>Academic planning</h2><p>Choose a track, plan one assignment per week and ask for feedback on your first draft. After a missed test, identify the assumption that led to your error.</p><a href="/university#programs">Programs and admissions</a></article><article><h2>Access & learning</h2><p>Use Tab to move between controls. Read aloud uses a voice available on your device. Ask for a text-based alternative or a different assessment format.</p><a href="#resources">Learning resources</a></article></div>'+
@@ -324,7 +569,7 @@ async function render(){
     else if(page==='calendar')await calendar(n);
     else if(page==='tv')television();
     else if(page==='resources')resources();
-    else if(page==='labs')simulations();
+    else if(page==='labs')simulations(id);
     else if(page==='goals')goals();
     else if(page==='signin'&&!me)signin();
     else directory();
