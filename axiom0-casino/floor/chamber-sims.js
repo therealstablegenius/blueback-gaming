@@ -15,6 +15,7 @@ import { EvidenceSim, TrialSim, BAYS } from './court-action.js';
 import { WalkaroundSim, TowerSim, KMKC_DISCLAIMER } from './kmkc-action.js';
 import { DeckSim } from './swim-action.js';
 import { DiscoveryFlight, DISCOVERY_ROUTE, DISCOVERY_DISCLAIMER } from './discovery-flight.js';
+import { DiscoveryVoice, attachDiscoveryVoice } from './discovery-narration.js';
 import { MACHINES, machineById } from './chamber-machines.js';
 import { CreditLedger } from './chamber-economy.js';
 import { CHAMBER } from './chamber-brand.js';
@@ -459,10 +460,11 @@ MOUNTS['rec-deck'] = (m) => {
 MOUNTS['discovery-flight'] = (m) => {
   scaffold(m, 'The classic intro flight out of Wheeler Downtown Airport, flown by a citizen pilot. GUEST mode: ride along — the pilot works the walkaround and flies the circuit while the city goes by. FIRST LESSON: you work the walkaround, then the controls are yours with the pilot instructing — drift and she cues you; leave the approach tolerances and she takes the landing, as briefed.', DISCOVERY_DISCLAIMER);
   let flight = null, mode = 'guest'; const K = keys(); const touch = { throttle: 0, pitch: 0, roll: 0, walkX: 0, walkZ: 0 };
+  const voice = new DiscoveryVoice(); // the flight, fully narrated (discovery-narration.js)
   const c = $('#cs-controls');
   const modeSel = document.createElement('select');
   modeSel.innerHTML = '<option value="guest">Guest — ride along</option><option value="lesson">First lesson — dual controls</option>';
-  c.append(modeSel, tapBtn('Begin (walkaround)', () => { mode = modeSel.value; flight = new DiscoveryFlight({ mode }); }),
+  c.append(modeSel, tapBtn('Begin (walkaround)', () => { mode = modeSel.value; flight = new DiscoveryFlight({ mode }); voice.wake(); attachDiscoveryVoice(flight, voice); }),
     tapBtn('Work station / remedy', () => { if (flight) { const w = flight.work(); if (!w.ok) flight.remedy(); } }),
     tapBtn('Start flight', () => { if (flight) { const r = flight.startFlight(); if (!r.ok) $('#cs-ledger-note').textContent = r.note; } }));
   const pad = document.createElement('div');
@@ -494,7 +496,7 @@ MOUNTS['discovery-flight'] = (m) => {
     $('#cs-session').textContent = 'FLIGHT LOG — ' + log.experience + '\n' + log.log.map(e => `[${e.t}s] ${e.who}: ${e.text}`).join('\n');
   };
   stopCurrent = loop((dt) => { if (flight) flight.step(dt, input()); }, draw);
-  const prev = stopCurrent; stopCurrent = () => { prev(); K.release(); };
+  const prev = stopCurrent; stopCurrent = () => { prev(); K.release(); voice.stop(); };
 };
 
 // ---------------------------------------------------------------------------
