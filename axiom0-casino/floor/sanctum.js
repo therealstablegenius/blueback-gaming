@@ -11,7 +11,7 @@
 import * as THREE from './three.module.js';
 import { canvasTexture, decoLabel } from './kc-world.js';
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 const GOLD = new THREE.Color(1.0, 0.7, 0.24), CYAN = new THREE.Color(0.08, 0.95, 0.78);
 const glow = (c, k) => new THREE.MeshBasicMaterial({ color: c.clone().multiplyScalar(k), toneMapped: false });
 const DAIS_H = 1.2;
@@ -182,28 +182,41 @@ export function buildSanctum(parent, { LOW }) {
     S.seq = { t: 0, onDrop, dropped: false, title, text, platter: platters[S.pIdx] };
     S.mode = 'sequence';
   }
-  function showReading(title, text) { S.title = title; S.reading = text; S.chars = 0; S.holoTarget = 1; S.readT = 0; }
+  function showReading(title, text) {
+    S.title = title; S.reading = text; S.holoTarget = 1; S.readT = 0;
+    // Clear the previous reading even before the first typed character. In
+    // reduced motion, publish the complete text in a single texture update.
+    S.chars = motionPreference.matches ? text.length : 0;
+    drawPanel(title, text, S.chars);
+  }
   function nowSpinning(artist, title) { drawTicker(artist || 'Unknown artist', title || 'Untitled'); ticker.visible = true; }
 
   function update(t, dt, cam, signal) {
+    const reducedMotion = motionPreference.matches;
     const camLocal = root.worldToLocal(tmp.copy(cam.position));
     const dist = Math.hypot(camLocal.x, camLocal.z);
     // Holograms.
-    S.holoA += (S.holoTarget - S.holoA) * Math.min(1, dt * 3);
+    S.holoA += (S.holoTarget - S.holoA) * (reducedMotion ? 1 : Math.min(1, dt * 3));
     const hv = .25 + S.holoA * .75;
     holo.children.forEach((c) => { if (c.material) c.material.opacity = hv * .9; });
     if (!reducedMotion) { rings.forEach((r, i) => { r.rotation.x += dt * (.2 + i * .07); r.rotation.y += dt * (.13 + i * .05); }); ico.rotation.y += dt * .5; oct.rotation.x -= dt * .8; }
-    holo.scale.setScalar(1 + signal.subBass * .12);
+    holo.scale.setScalar(reducedMotion ? 1 : 1 + signal.subBass * .12);
     panel.visible = S.holoA > .02; panel.material.opacity = S.holoA;
-    panel.lookAt(cam.position.x, panel.getWorldPosition(tmp2).y, cam.position.z);
-    if (S.reading && S.chars < S.reading.length) { S.readT += dt; const n = Math.min(S.reading.length, Math.floor(S.readT * 42)); if (n !== S.chars) { S.chars = n; drawPanel(S.title, S.reading, n); } }
+    if (panel.visible) panel.lookAt(cam.position.x, panel.getWorldPosition(tmp2).y, cam.position.z);
+    // A dismissed reading never needs a new canvas upload, even during its
+    // fade-out. The full transcript remains available in the existing DOM HUD.
+    if (S.holoTarget && S.reading && S.chars < S.reading.length) {
+      S.readT += dt;
+      const n = reducedMotion ? S.reading.length : Math.min(S.reading.length, Math.floor(S.readT * 42));
+      if (n !== S.chars) { S.chars = n; drawPanel(S.title, S.reading, n); }
+    }
     if (ticker.visible && !reducedMotion) tickTex.offset.x -= dt * .03;
-    beam.material.opacity = .04 + S.holoA * .08 + signal.subBass * .05;
+    beam.material.opacity = .04 + S.holoA * .08 + (reducedMotion ? 0 : signal.subBass * .05);
     inlayMat.emissiveIntensity = 1 + signal.subBass * 1.6 + signal.kick * .8;
     kenteMat.color.setScalar(1 + signal.midRange * 1.4);
     H.kenteMat.color.setScalar(1.2 + signal.subBass * 1.8 + signal.kick * .6);
     vu.forEach((n, i) => { n.rotation.z = -.7 + Math.min(1.4, (i ? signal.midRange : signal.subBass) * 1.7); });
-    for (const p of platters) { if (p.disk) { p.speed += ((p.spinning ? 3.5 : 0) - p.speed) * Math.min(1, dt * 2); p.disk.rotation.y += dt * p.speed; } }
+    for (const p of platters) { if (p.disk) { p.speed += ((p.spinning ? 3.5 : 0) - p.speed) * Math.min(1, dt * 2); if (!reducedMotion) p.disk.rotation.y += dt * p.speed; } }
 
     // Hand targets in Howard's local space.
     const knobPos = (k) => H.root.worldToLocal(worldOf(knobs[k], new THREE.Vector3()).add(new THREE.Vector3(0, .12, 0)));
@@ -237,7 +250,7 @@ export function buildSanctum(parent, { LOW }) {
       if (S.idleKind === 'inspect') {
         left = H.headLocal().add(new THREE.Vector3(.05, -.32, .38));
         if (!S.heldDisk) { S.heldDisk = new THREE.Mesh(diskGeo, goldDiskMat); H.handL.add(S.heldDisk); S.heldDisk.position.set(0, -.06, .14); S.heldDisk.rotation.set(Math.PI / 2, 0, 0); }
-        S.heldDisk.rotation.z += dt * .8;
+        if (!reducedMotion) S.heldDisk.rotation.z += dt * .8;
         lookTarget = S.heldDisk.getWorldPosition(new THREE.Vector3());
       } else if (S.heldDisk && S.mode !== 'sequence') { H.handL.remove(S.heldDisk); S.heldDisk = null; }
       if (S.idleKind === 'look' || dist < 26) lookTarget = cam.position;
@@ -328,6 +341,7 @@ function buildHoward(kente) {
   }
   const headLocal = () => root.worldToLocal(headPivot.getWorldPosition(new THREE.Vector3()));
   function solve(rightT, leftT, dt, lookAt, t, sig) {
+    const reducedMotion = motionPreference.matches;
     const k = Math.min(1, dt * 5);
     arms.R.cur.lerp(rightT, k); arms.L.cur.lerp(leftT, k);
     solveArm(arms.R, arms.R.cur, new THREE.Vector3(-.4, -.2, -1).normalize());
