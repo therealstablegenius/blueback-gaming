@@ -23,7 +23,7 @@ jobs:
         with:
           node-version: 24
       - run: npm install --no-audit --no-fund
-      - run: npm --prefix institute run test:simkit && node --test school-simulators/worker.test.mjs school-simulators/immersive.test.mjs institute/coursework/test/simulation-rooms.test.mjs
+      - run: npm --prefix institute run test:simkit && node --test school-simulators/worker.test.mjs school-simulators/immersive.test.mjs school-simulators/doctor-academy.test.mjs institute/coursework/test/simulation-rooms.test.mjs
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - name: Test all isolated school apps in Chromium
@@ -34,6 +34,7 @@ jobs:
         run: |
           node school-simulators/build.mjs
           node school-simulators/immersive-browser.mjs
+          node school-simulators/doctor-academy-browser.mjs
       - name: Deploy isolated Worker and school-specific routes only
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -42,4 +43,6 @@ jobs:
           test -n "$CLOUDFLARE_API_TOKEN" || { echo "::error::Cloudflare token is not configured"; exit 1; }
           npx wrangler deploy --config wrangler.school-simulators.jsonc
       - name: Verify production simulator links and school menu
-        run: SIMULATOR_ORIGIN=https://bluebackgaming.com node school-simulators/immersive-browser.mjs
+        run: |
+          SIMULATOR_ORIGIN=https://bluebackgaming.com node school-simulators/immersive-browser.mjs
+          SIMULATOR_ORIGIN=https://bluebackgaming.com node school-simulators/doctor-academy-browser.mjs

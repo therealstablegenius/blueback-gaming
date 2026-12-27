@@ -1,0 +1,49 @@
+import * as THREE from './three.module.js';
+import { missions } from './doctor-academy-data.js';
+import { anatomyParts } from './doctor-academy-model.js';
+const $=id=>document.getElementById(id);
+const key='blueback-doctor-academy-v1';
+let passed=new Set(),inspected={},index=0,mode='explore',storage=true;
+try {const saved=JSON.parse(localStorage.getItem(key)||'{}');passed=new Set((Array.isArray(saved.passed)?saved.passed:[]).filter(id=>missions.some(m=>m.id===id)));}catch{storage=false;}
+function save(){if(storage)try{localStorage.setItem(key,JSON.stringify({passed:[...passed]}));}catch{storage=false;}}
+function progress(){ $('progress').value=passed.size;$('mastery').textContent=passed.size+' of 50 practice checks passed'+(storage?'':' (this session only)');}
+function option(label,value){const o=document.createElement('option');o.value=value;o.textContent=label;return o;}
+missions.forEach((m,i)=>$('mission').append(option((i+1)+'. '+m.title,i)));
+let renderer,scene,camera,group,parts=[],meshes=[],angle=.25,elevation=.10,distance=5.8,center=new THREE.Vector3(),available=false;
+const sphere=new THREE.SphereGeometry(1,24,16),cylinder=new THREE.CylinderGeometry(1,1,1,10);
+function init(){try{renderer=new THREE.WebGLRenderer({canvas:$('model'),antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(42,1,.05,100);scene.add(new THREE.HemisphereLight(0xe6f5ff,0x65809b,2));const light=new THREE.DirectionalLight(0xffffff,2.4);light.position.set(4,6,8);scene.add(light);group=new THREE.Group();scene.add(group);available=true;}catch{$('renderStatus').textContent='3D unavailable. Use the structure list and transcript instead.';}}
+function draw(){if(!available||$('room').hidden)return;try{const c=$('model');const w=c.clientWidth,h=c.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();camera.position.set(center.x+distance*Math.sin(angle)*Math.cos(elevation),center.y+distance*Math.sin(elevation),center.z+distance*Math.cos(angle)*Math.cos(elevation));camera.lookAt(center);renderer.render(scene,camera);}catch{available=false;$('renderStatus').textContent='3D unavailable. Structure list remains available.';}}
+$('model').addEventListener('webglcontextlost',e=>{e.preventDefault();available=false;$('renderStatus').textContent='3D connection lost. Continue with text or reload to retry.';});
+$('model').addEventListener('webglcontextrestored',()=>{available=true;build();});
+function build(){parts=anatomyParts(missions[index].type);if(!available)return;
+ for(const o of meshes){group.remove(o);o.material.dispose();}meshes=[];
+ const internal=['Whole body','Nervous','Endocrine'].includes(missions[index].type);
+ for(const p of parts){const shell=internal&&['#2c5263','#b9876b'].includes(p.c);const material=new THREE.MeshStandardMaterial({color:p.c,roughness:.66,transparent:shell,opacity:shell?.22:1,depthWrite:!shell});const mesh=new THREE.Mesh(p.line?cylinder:sphere,material);
+ if(p.line){const a=new THREE.Vector3(...p.a),b=new THREE.Vector3(...p.b),delta=b.clone().sub(a);mesh.position.copy(a).add(b).multiplyScalar(.5);mesh.scale.set(p.w*.009,delta.length(),p.w*.009);mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());}
+ else {mesh.position.set(p.x,p.y,p.z);mesh.scale.set(p.rx,p.ry,p.rz);}
+ mesh.userData.label=p.label;meshes.push(mesh);group.add(mesh);}
+ const bounds=new THREE.Box3().setFromObject(group);bounds.getCenter(center);const size=bounds.getSize(new THREE.Vector3());distance=Math.max(size.x,size.y,size.z)*1.85;angle=.25;elevation=.1;
+ $('renderStatus').textContent='Interactive schematic model · select or inspect a structure.';draw();}
+function highlight(label){for(const mesh of meshes)mesh.material.emissive.set(mesh.userData.label===label?0x385f52:0x000000);draw();}
+function stop(){if('speechSynthesis' in window)window.speechSynthesis.cancel();$('speech').textContent='';}
+function load(i){stop();index=Math.min(missions.length-1,Math.max(0,i));const m=missions[index];$('mission').value=index;$('title').textContent=m.id+' · '+m.title;$('fact').textContent=m.lesson;$('transcript').textContent=m.transcript;$('prev').disabled=index===0;$('next').disabled=index===missions.length-1;build();
+ const labels=[...new Set(parts.map(p=>p.label).filter(Boolean))];$('part').replaceChildren(...labels.map(s=>option(s,s)));$('parts').replaceChildren(...labels.map(s=>{const li=document.createElement('li');li.textContent=s;return li;}));$('result').textContent='';$('coverage').textContent=(inspected[m.id]?.size||0)+' of '+labels.length+' labeled structures inspected in this session';$('inspect').disabled=!labels.length;highlight('');
+ $('question').textContent=m.question;$('feedback').textContent='';$('choices').replaceChildren();
+ const answers=[...m.distractors];answers.splice(index%3,0,m.correct);for(const a of answers){const l=document.createElement('label'),r=document.createElement('input');r.type='radio';r.name='answer';r.value=a;l.append(r,document.createTextNode(a));$('choices').append(l);}progress();}
+function inspect(label){if(!label)return;const m=missions[index];$('part').value=label;highlight(label);(inspected[m.id]??=new Set()).add(label);$('result').textContent='Inspected: '+label+'. Compare its location with the other labeled structures.';$('coverage').textContent=inspected[m.id].size+' of '+$('part').options.length+' labeled structures inspected in this session';}
+$('inspect').onclick=() =>inspect($('part').value);$('part').onchange=()=>highlight($('part').value);
+$('mission').onchange=()=>load(Number($('mission').value));$('prev').onclick=()=>load(index-1);$('next').onclick=()=>load(index+1);
+function cameraAction(view){if(view==='front'){angle=0;elevation=0;}else if(view==='side'){angle=Math.PI/2;elevation=0;}else if(view==='back'){angle=Math.PI;elevation=0;}else if(view==='left')angle-=.30;else if(view==='right')angle+=.30;else if(view==='in')distance=Math.max(1.5,distance*.85);else if(view==='out')distance=Math.min(14,distance*1.18);draw();}
+document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>cameraAction(b.dataset.view));
+let drag=null;
+$('model').addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;drag={x:e.clientX,y:e.clientY,moved:false};$('model').setPointerCapture(e.pointerId);});
+$('model').addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>2)drag.moved=true;angle-=dx*.008;elevation=Math.max(-1.2,Math.min(1.2,elevation+dy*.008));drag.x=e.clientX;drag.y=e.clientY;draw();});
+$('model').addEventListener('pointerup',e=>{if(!drag)return;if(!drag.moved&&available){const r=$('model').getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);const hit=ray.intersectObjects(meshes).find(x=>x.object.userData.label&&x.object.material.opacity>.5);if(hit)inspect(hit.object.userData.label);}drag=null;});
+$('model').addEventListener('pointercancel',()=>{drag=null;});$('model').addEventListener('keydown',e=>{const mapping={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'in',ArrowDown:'out'};if(mapping[e.key]){e.preventDefault();cameraAction(mapping[e.key]);}});
+function switchMode(next){mode=next;$('room').hidden=mode!=='explore';$('assessment').hidden=mode!=='practice';$('explore').setAttribute('aria-pressed',String(mode==='explore'));$('practice').setAttribute('aria-pressed',String(mode==='practice'));draw();}
+$('explore').onclick=()=>switchMode('explore');$('practice').onclick=()=>switchMode('practice');
+$('check').onclick=()=>{const chosen=$('choices').querySelector('input:checked'),m=missions[index];if(!chosen){$('feedback').textContent='Choose an answer first.';return;}if(chosen.value===m.correct){passed.add(m.id);save();progress();$('feedback').textContent='Correct! '+m.lesson;}else{$('feedback').textContent='Not quite. Review this idea and retry: '+m.lesson;}};
+$('reset').onclick=()=>{if(!confirm('Reset this browser’s Doctor Academy practice checks?'))return;passed.clear();inspected={};save();load(index);};
+$('narrate').onclick=()=>{stop();if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){ $('speech').textContent='Speech unavailable. Read the transcript below.';return;}const m=missions[index],u=new SpeechSynthesisUtterance(m.title+'. '+m.lesson+' '+m.transcript);u.lang='en-US';u.rate=.92;u.onstart=()=>{$('speech').textContent='Narrating lesson…';};u.onend=()=>{$('speech').textContent='Narration finished.';};u.onerror=()=>{$('speech').textContent='Speech unavailable or stopped. The transcript is available.';};$('speech').textContent='Starting narration…';window.speechSynthesis.speak(u);};
+$('stop').onclick=()=>{stop();$('speech').textContent='Narration stopped.';};window.addEventListener('pagehide',stop);
+init();load(0);if('ResizeObserver' in window)new ResizeObserver(draw).observe($('model'));
