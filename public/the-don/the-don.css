@@ -54,3 +54,19 @@
    a pointer, but only while a standard controller is detected in this menu. */
 .menu-pad-help{color:var(--muted,#a9bdb1);font-size:.78rem;line-height:1.45;margin:.45rem 0 .65rem}
 [data-menu-controller=true] :focus{outline:2px solid var(--gold);outline-offset:3px}
+
+/* Read-only, chapter-aware utility comparison stays in the briefing and
+   uses the existing single loadout slot. No additional preview canvas. */
+#utility-compare{display:grid;gap:6px;min-width:0}
+#utility-compare-select{width:100%;min-width:0;min-height:44px}
+#utility-compare-body{display:grid;gap:8px}
+.utility-compare-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.utility-compare-cards article{display:grid;gap:5px;align-content:start;min-width:0;padding:10px;background:#19282b;border:1px solid #65745d;border-radius:4px;overflow-wrap:anywhere}
+.utility-compare-cards article:first-child{border-color:var(--green)}
+.utility-compare-cards article[data-compatible=false]{border-color:var(--gold)}
+.utility-compare-cards article b{color:var(--text)}
+.utility-compare-cards article small{font-size:.78rem;line-height:1.42;color:var(--muted)}
+.utility-compare-cards article p{margin:0;font-size:.82rem;color:var(--green);font-variant-numeric:tabular-nums}
+.utility-compare-cards article[data-compatible=false] p{color:var(--gold)}
+#utility-compare-equip{justify-self:start;min-height:44px}
+@media(max-width:520px){.utility-compare-cards{grid-template-columns:minmax(0,1fr)}}

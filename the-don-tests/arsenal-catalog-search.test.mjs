@@ -32,6 +32,7 @@ import {MODEL_IDS} from '../public/the-don/arsenal-models.js';
 class Element extends EventTarget{
  constructor(tag='div'){super();this.tagName=tag.toUpperCase();this.children=[];this.parent=null;this.dataset={};this.attrs={};this.hidden=false;this.value='';this.textContent='';this.disabled=false;}
  append(...nodes){for(const n of nodes){this.children.push(n);n.parent=this}}
+ replaceChildren(...nodes){for(const n of this.children)n.parent=null;this.children=[];this.append(...nodes)}
  before(n){const p=this.parent;if(!p)throw Error('missing parent');p.children.splice(p.children.indexOf(this),0,n);n.parent=p}
  setAttribute(k,v){this.attrs[k]=String(v)}
  getAttribute(k){return this.attrs[k]??null}
@@ -555,4 +556,38 @@ test('HUD never promises incompatible or exhausted charges; a final active effec
    assert.equal(action.getAttribute('aria-disabled'),'true');assert.equal(ui.activate(glyph).ok,false);
   }
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+test('briefing comparison is chapter-aware, read-only until explicitly equipped, and isolated by role',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let writes=0;const store={};const storage={getItem:k=>store[k],setItem:(k,v)=>{writes++;store[k]=v}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const panel=wrapper.children.find(n=>n.id==='utility-compare');
+  const compare=panel.children.find(n=>n.id==='utility-compare-select'),body=panel.children.find(n=>n.id==='utility-compare-body');
+  const [cards,commit]=body.children;
+  const compareWith=id=>{compare.value=id;compare.dispatchEvent(new Event('change'))};
+  ui.setRole('don',9);
+  assert.equal(select.value,'harbor');assert.ok(body.hidden);
+  assert.equal(compare.children.length,18);assert.ok(!compare.children.some(n=>n.value==='harbor'));
+  compareWith('float');
+  assert.equal(body.hidden,false);assert.equal(writes,0);assert.equal(ui.selection('don'),'harbor');
+  assert.equal(cards.children[0].dataset.utilityId,'harbor');assert.equal(cards.children[1].dataset.compatible,'false');
+  assert.match(cards.children[1].children[2].textContent,/0 charges.*Not applicable/);
+  assert.equal(commit.getAttribute('aria-label'),'Equip Float Petal for The Don');
+  commit.click();
+  assert.equal(writes,1);assert.equal(ui.selection('don'),'float');assert.equal(ui.selection('ally'),'mender');
+  assert.ok(body.hidden&&select.focused);assert.ok(!compare.children.some(n=>n.value==='float'));
+  ui.setRole('ally',1);assert.ok(body.hidden);assert.equal(compare.value,'');assert.equal(select.value,'mender');
+  compareWith('caretaker');assert.equal(cards.children[1].dataset.compatible,'true');assert.match(cards.children[1].children[2].textContent,/2 check-ins/);
+  const before=writes;compareWith('cairn');assert.ok(body.hidden);commit.click();assert.equal(writes,before);
+  // Switching the existing equip select preserves a distinct comparison and
+  // refreshes its equipped column, rather than creating a second slot.
+  compareWith('iris');select.value='whisper';select.dispatchEvent(new Event('change'));
+  assert.equal(cards.children[0].dataset.utilityId,'whisper');assert.equal(cards.children[1].dataset.utilityId,'iris');
+  assert.equal(ui.selection('ally'),'whisper');assert.equal(ui.selection('don'),'float');
+ }finally{globalThis.document=previous;}
 });

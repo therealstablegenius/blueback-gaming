@@ -1,4 +1,5 @@
 import {EPISODES} from './campaign.js';
+import {utilityComparison} from './arsenal-compare.js';
 import {MODEL_IDS} from './arsenal-models.js';
 import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,validUtility,utilityChapterFit} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
@@ -24,7 +25,50 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   description.setAttribute('aria-live','polite');
   action.setAttribute('aria-describedby','utility-status utility-guide');
-  function describe(){
+  // The comparison is briefing-only. The candidate is never written to the
+  // loadout until a player explicitly selects Equip comparison.
+  const comparison=document.createElement('section'),compareLabel=document.createElement('label'),compareSelect=document.createElement('select');
+  const compareBody=document.createElement('div'),compareCards=document.createElement('div'),compareAction=document.createElement('button');
+  comparison.id='utility-compare';compareLabel.htmlFor='utility-compare-select';compareLabel.textContent='Compare with equipped utility';
+  compareSelect.id='utility-compare-select';compareSelect.setAttribute('aria-controls','utility-compare-body');
+  compareBody.id='utility-compare-body';compareCards.className='utility-compare-cards';compareCards.setAttribute('aria-live','polite');
+  compareAction.type='button';compareAction.id='utility-compare-equip';compareAction.textContent='Equip comparison';
+  compareBody.append(compareCards,compareAction);comparison.append(compareLabel,compareSelect,compareBody);catalog.before(comparison);
+  function comparisonCard(entry,label){
+    const card=document.createElement('article'),heading=document.createElement('b'),ready=document.createElement('small'),stats=document.createElement('p'),detail=document.createElement('small'),note=document.createElement('small');
+    card.dataset.utilityId=entry.id;card.dataset.compatible=String(entry.compatible);
+    heading.textContent=label+' · '+entry.name;
+    ready.textContent=entry.domain+' · '+(entry.compatible?'Chapter-compatible':'Not usable in this episode');
+    stats.textContent=entry.allowance+' · Recharge: '+entry.recharge;
+    detail.textContent=entry.description;note.textContent=entry.note;
+    card.append(heading,ready,stats,detail,note);return card;
+  }
+  function showComparison(){
+    const view=utilityComparison(select.value,compareSelect.value,chapter());
+    compareBody.hidden=!view;
+    compareCards.replaceChildren();
+    if(!view)return;
+    compareCards.append(comparisonCard(view.equipped,'Equipped'),comparisonCard(view.candidate,'Comparison'));
+    compareAction.setAttribute('aria-label','Equip '+view.candidate.name+' for '+(role==='don'?'The Don':'ally'));
+  }
+  function updateComparisonOptions(reset=false){
+    const prior=reset?'':compareSelect.value;
+    const none=document.createElement('option');none.value='';none.textContent='No comparison';
+    compareSelect.replaceChildren(none);
+    for(const item of UTILITY){
+      if(item.id===select.value)continue;
+      const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;compareSelect.append(option);
+    }
+    compareSelect.value=prior!==select.value&&validUtility(prior)?prior:'';
+    showComparison();
+  }
+  compareSelect.addEventListener('change',showComparison);
+  compareAction.addEventListener('click',()=>{
+    const view=utilityComparison(select.value,compareSelect.value,chapter());
+    if(!view)return;
+    equip(view.candidate.id);select.focus();
+  });
+  function describe(resetComparison=false){
     const item=itemFor(select.value);
     namePreview(previewButton,item);
     description.textContent=utilityDetail(item)+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.');
@@ -36,6 +80,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       b.setAttribute('aria-label','Equip '+itemFor(id).name+' for '+(role==='don'?'The Don':'ally'));
       b.textContent=equipped?'Equipped':'Equip utility';
     }
+    updateComparisonOptions(resetComparison);
   }
   function equip(id){
     if(!validUtility(id))return;
@@ -115,7 +160,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   catalogToggle.addEventListener('click',()=>expand(controls.hidden));
   previewButton.addEventListener('click',()=>onPreview(select.value,previewButton));
-  const setRole=(mode,chapter=1)=>{onClosePreview();role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role);describe();expand(false)};
+  const setRole=(mode,chapter=1)=>{onClosePreview();role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role);describe(true);expand(false)};
   function update(s){
     const u=utilityStatus(s);
     if(!u)return;
