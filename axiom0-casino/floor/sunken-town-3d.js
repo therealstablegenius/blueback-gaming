@@ -22,6 +22,30 @@ $('dive3dBtn')?.addEventListener('click', async () => {
   } finally { loading = false; }
 });
 
+// Original, fixed fictional tower bell. The existing scene units, opening and
+// cipher remain unchanged. Lathed inner/outer wall, crown bore and thick lip;
+// no exterior asset, audio, physics/contact collider or extra texture.
+export function buildBelfryBell(THREE,bronze,iron,high) {
+  const g=new THREE.Group();g.name='Sunken Town belfry bell';g.position.set(0,-108.35,62.5);
+  const mesh=(name,geo,mat,y)=>{const m=new THREE.Mesh(geo,mat);m.name=name;m.position.y=y;g.add(m);return m;};
+  // Follow the inside downward, turn across the lip, then return up the
+  // outer profile. The bore is occupied by the clapper's fixed hanger.
+  const profile=[
+    [.038,.34],[.24,.34],[.29,.27],[.32,.12],[.37,-.14],[.45,-.29],[.61,-.43],
+    [.65,-.45],[.74,-.45],[.73,-.39],[.60,-.30],[.49,-.15],[.43,.11],
+    [.40,.28],[.34,.39],[.25,.45],[.038,.45],[.038,.34]
+  ];
+  mesh('hollow bronze shell',new THREE.LatheGeometry(profile.map(([r,y])=>new THREE.Vector2(r,y)),high?32:16),bronze,0);
+  // A fixed overhead headstock contacts the underside of the original
+  // -107.5 roof slab by 20 mm; the shaft joins crown and headstock.
+  mesh('overhead headstock',new THREE.BoxGeometry(1.80,.22,.34),iron,.76);
+  mesh('crown hanger',new THREE.CylinderGeometry(.075,.075,.25,high?12:8),iron,.54);
+  // The internal clapper has its own narrower shaft, seated in the bore.
+  mesh('clapper shaft',new THREE.CylinderGeometry(.045,.045,.72,high?12:8),iron,.01);
+  mesh('clapper ball',new THREE.SphereGeometry(.115,high?16:10,high?10:6),iron,-.35);
+  return g;
+}
+
 function startDive(THREE) {
   const wrap = $('gl');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -217,7 +241,7 @@ function startDive(THREE) {
   }
   box(2.8,.45,3.4,trim,0,-112.1,62.5);box(3.7,.6,3.7,trim,0,-107.2,62.5);
   const spire=new THREE.Mesh(new THREE.ConeGeometry(2.8,5,4),roofM);spire.rotation.y=Math.PI/4;spire.position.set(0,-104.5,62.5);scene.add(spire);
-  const bell=new THREE.Mesh(new THREE.CylinderGeometry(.40,.74,.9,14),iron);bell.position.set(0,-108.35,62.5);scene.add(bell);
+  scene.add(buildBelfryBell(THREE,M(0x56736a,{roughness:.74,metalness:.65}),iron,high));
   box(1.7,3.6,.34,darkWood,0,-118.1,60.68);
   // Water tower with actual cross braces and hoops.
   for(const x of [-28,-22])for(const z of [52,58])beam([x,-120,z],[x,-103,z],.19,iron);
