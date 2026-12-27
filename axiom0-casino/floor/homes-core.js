@@ -13,9 +13,34 @@ export function readFeed(d) {
     lat: num(h.lat), lon: num(h.lon), zoning: str(h.zn, 40), assessed: num(h.av), office: str(h.by, 120), floors: num(h.fl) > 0 ? h.fl : null, unit: str(h.unit, 20), zip4: /^\d{4}$/.test(h.z4) ? h.z4 : '', approx: h.x === 1, ...pictures(h.ph), details: Object.fromEntries(Object.entries(h.dt && typeof h.dt === 'object' ? h.dt : {}).map(([k, v]) => [k, str(String(v), k === 'description' ? 1500 : 240)])), nearby: (Array.isArray(h.nr) ? h.nr : []).filter((n) => NEARBY[n?.[0]] && str(n[1]) && num(n[2]) !== null).map((n) => ({ kind: NEARBY[n[0]], name: str(n[1], 80), straight: n[2] })), look: Array.isArray(h.lk) ? h.lk.slice(0, 2).map((v) => (/^[a-f0-9]{6}$/.test(v) ? parseInt(v, 16) : null)) : null, tour: https(h.tour), model: https(h.model), notes: (Array.isArray(h.n) ? h.n : []).slice(0, 12).map((n) => ({ layer: str(n?.[0], 60), text: str(n?.[1], 200), agency: str(n?.[2], 80), date: str(n?.[3], 10) })).filter((n) => n.layer && n.text && n.agency) })).filter((h) => h.id && h.address && h.lat !== null && h.lon !== null);
   return { homes, credit: str(d.credit, 600), broker: str(d.broker, 160), updated: str(d.updated, 40) || null, sample: d.sample === true };
 }
-let asked = null;
-/** One request a page. Any trouble means no homes, never a broken game. Resolves to { ...feed, failed }. */
-export const loadHomes = (get = (u) => fetch(u)) => (asked ||= get('/api/homes').then((r) => { if (!r.ok) throw Error('HTTP ' + r.status); return r.json(); }).then(readFeed).catch(() => ({ ...NONE, failed: true })));
+export const MARKET_LABELS = Object.freeze({kc:'Kansas City',stl:'St. Louis'});
+// A separately authorized market's photos and listing IDs have their own namespace;
+// the existing KC IDs and photo links stay exactly as before.
+export function marketFeed(d,market='kc') {
+  if(market==='stl' && (d?.market!=='stl'||d.status==='not_configured'))return {...NONE,market,status:'not_configured'};
+  if(market==='stl' && (d.game_map_permitted!==true||d.sample===true))throw Error('St. Louis market is not authorized');
+  const feed=readFeed(d), source={market,credit:feed.credit,broker:feed.broker,updated:feed.updated,sample:feed.sample};
+  const homes=feed.homes.filter(h=>market==='kc'||(h.lat>=38.40&&h.lat<39&&h.lon>=-90.75&&h.lon<-90.10)).map(h=>{
+    if(market==='kc')return {...h,market,source};
+    const photos=d.photos_permitted===true?h.photos.map(id=>'stl/'+id):[], rooms=d.photos_permitted===true?h.rooms.map(p=>({...p,id:'stl/'+p.id})):[], labels=d.photos_permitted===true?h.labels:[];
+    return {...h,id:'stl:'+h.id,market,source,photos,rooms,labels,look:d.photos_permitted===true?h.look:null};
+  });
+  return {...feed,homes,market,status:feed.sample?'sample':feed.updated?'ready':'not_configured'};
+}
+export async function loadMarkets(get=(u)=>fetch(u)) {
+  const load=async market=>{
+    try{
+      const r=await get(market==='kc'?'/api/homes':'/api/homes?market=stl');
+      if(!r.ok)throw Error('HTTP '+r.status);
+      return marketFeed(await r.json(),market);
+    }catch{return {...NONE,market,status:'unavailable',failed:true};}
+  };
+  const [kc,stl]=await Promise.all(['kc','stl'].map(load)),homes=[...kc.homes,...stl.homes];
+  return {...kc,homes,markets:{kc,stl},failed:kc.failed===true&&stl.failed===true};
+}
+let asked=null;
+// Independent market errors never remove the other city's listings.
+export const loadHomes=(get=(u)=>fetch(u))=>(asked||=loadMarkets(get));
 
 export const money = (n) => (n === null ? 'Price not listed' : '$' + Math.round(n).toLocaleString('en-US'));
 export const short = (n) => (n === null ? 'For sale' : n >= 999500 ? '$' + (n / 1e6).toFixed(2).replace(/\.?0+$/, '') + 'M' : '$' + Math.round(n / 1000) + 'K');
@@ -42,8 +67,8 @@ export function dated(iso) { const t = Date.parse(iso || ''); return Number.isFi
 export function streetOf(address) { const m = /^(?:\D*?\s)?(\d+[A-Z]?)(?:-\S+)?\s+(?:[NSEW]\s+)?(.+)$/i.exec(address); return m ? { street: m[2].toUpperCase(), n: parseInt(m[1], 10) } : { street: address.toUpperCase(), n: 0 }; }
 const miles = (a, h) => Math.hypot((h.lat - a.lat) * 69, (h.lon - a.lon) * 69.17 * Math.cos(a.lat * Math.PI / 180));
 export const SORTS = { address: 'By street', low: 'Lowest price', high: 'Highest price', near: 'Nearest', work: 'Drive to work' };
-export function list(homes, { q = '', max = Infinity, beds = 0, sort = 'address', from = null, work = null } = {}) {
-  const words = q.toLowerCase().split(/[\s,]+/).filter(Boolean), out = homes.filter((h) => { const t = (h.address + ' ' + h.zip + ' ' + h.mls).toLowerCase(); return words.every((w) => t.includes(w)) && (max === Infinity || (h.price !== null && h.price <= max)) && (!beds || (h.beds ?? 0) >= beds); });
+export function list(homes, { q = '', max = Infinity, beds = 0, sort = 'address', from = null, work = null, market = 'all' } = {}) {
+  const words = q.toLowerCase().split(/[\s,]+/).filter(Boolean), out = homes.filter((h) => { const t = (h.address + ' ' + h.zip + ' ' + h.mls + ' ' + (MARKET_LABELS[h.market]||'')+' '+(h.details?.property_type||'')).toLowerCase(); return (market==='all'||(h.market||'kc')===market) && words.every((w) => t.includes(w)) && (max === Infinity || (h.price !== null && h.price <= max)) && (!beds || (h.beds ?? 0) >= beds); });
   const by = { address: (a, b) => { const p = streetOf(a.address), r = streetOf(b.address); return p.street.localeCompare(r.street) || p.n - r.n; }, low: (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity) || 0, high: (a, b) => (b.price ?? -1) - (a.price ?? -1), work: (a, b) => (work ? miles(work, a) - miles(work, b) : 0), near: (a, b) => (from ? miles(from, a) - miles(from, b) : 0) };
   return out.sort((a, b) => { const d = by[sort in by ? sort : 'address'](a, b); return Number.isNaN(d) ? 0 : d; });
 }

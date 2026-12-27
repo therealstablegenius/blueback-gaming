@@ -207,8 +207,8 @@ let homesPanel = null, homeView = null; // homeView: turn to the front of this h
 function showHomes(on = $('homes-panel').hidden) { $('homes-panel').hidden = !on; $('homes-btn').setAttribute('aria-pressed', on); if (on) { dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); tour.show(false); $('card').hidden = true; homesPanel?.refresh(); } }
 function goHome(h) { if (cam.mode === 'ride' || cam.mode === 'drive') setMode('orbit'); if (innerWidth <= 720) showHomes(false); if (cam.mode === 'orbit') { cam.dist = 150; cam.pitch = 0.7; } homePhotos.show(h); homeView = h.photos.length ? h : null; go(h.lat, h.lon, h.address + ' \u00b7 ' + money(h.price)); }
 homes.ready.then((feed) => {
-  if (!feed.homes.length) return; $('homes-btn').hidden = false; const top = document.createElement('div'), title = document.createElement('h2'), shut = document.createElement('button'), body = document.createElement('div');
-  top.className = 'homes-top'; title.textContent = 'Homes for sale'; shut.type = 'button'; shut.textContent = 'Close'; shut.addEventListener('click', () => showHomes(false)); top.append(title, shut); $('homes-panel').append(top, body);
+  $('homes-btn').hidden = false; const top = document.createElement('div'), title = document.createElement('h2'), shut = document.createElement('button'), body = document.createElement('div');
+  top.className = 'homes-top'; title.textContent = 'Real estate · MLS'; shut.type = 'button'; shut.textContent = 'Close'; shut.addEventListener('click', () => showHomes(false)); top.append(title, shut); $('homes-panel').append(top, body);
   homesPanel = homesList(body, feed, { go: goHome, inside: (h) => walkInside(h), from: () => geo.toLatLon(cam.x, cam.z) }); $('homes-btn').addEventListener('click', () => showHomes());
   for (const id of ['dash-btn', 'souls-btn', 'third-btn', 'tour-btn', 'music-btn']) $(id).addEventListener('click', () => showHomes(false));
   const mine = feed.homes.find((h) => h.id === params.get('home')); if (mine) { goHome(mine); if (params.get('inside') === '1' && mine.rooms.length) walkInside(mine); } else if (params.get('tab') === 'homes') showHomes(true);

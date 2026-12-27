@@ -123,6 +123,7 @@ def init_db(db_path: Path) -> sqlite3.Connection:
 
     conn.executescript(
         """
+        CREATE TABLE IF NOT EXISTS market_scope (market TEXT PRIMARY KEY CHECK (market IN ('kc','stl')));
         CREATE TABLE IF NOT EXISTS parcels (
             parcel_id      TEXT PRIMARY KEY,
             zoning         TEXT,
@@ -297,7 +298,7 @@ def our_names(r: Dict[str, Any]) -> Dict[str, Any]:
     return out
 
 
-def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool = False) -> Tuple[int, int, int]:
+def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool = False, market: str = 'kc') -> Tuple[int, int, int]:
     if "listings.csv" not in zf.namelist():
         raise FileNotFoundError("listings.csv is required inside the zip bundle.")
 
@@ -315,6 +316,8 @@ def load_listings(conn: sqlite3.Connection, zf: zipfile.ZipFile, partial: bool =
             else "no lat/lng" if lat is None or lng is None
             else "lat/lng is not a place on Earth" if not (-90 <= lat <= 90 and -180 <= lng <= 180) or (lat == 0 and lng == 0)
             else "the seller said not to show it online" if any(str(r.get(k) or "").strip().lower() in NO for k in ("InternetEntireListingDisplayYN", "InternetAddressDisplayYN"))
+            else "market not explicitly active or inactive" if market == "stl" and not str(r.get("status") or "").strip()
+            else "outside St. Louis map envelope" if market == "stl" and not (STL["south"] <= lat < STL["north"] and STL["west"] <= lng < STL["east"])
             else "a mail drop, not a building" if MAIL_DROP.match(r.get("address") or "") or (r.get("rdi_type") or "").strip().upper() in {"CMRA", "PO BOX"}
             else ""
         )
@@ -728,14 +731,14 @@ def load_photos(conn: sqlite3.Connection, zf: zipfile.ZipFile, folder: Path, all
     return n
 
 
-def export_photos(ids: List[str], folder: Path, feed: Path) -> List[Path]:
+def export_photos(ids: List[str], folder: Path, feed: Path, market: str = 'kc') -> List[Path]:
     """Upload files for `wrangler kv bulk put`, under its 100 MB limit each. A photo leaves the store 30 days after its last upload."""
     for old in feed.parent.glob(feed.stem + "-photos-*.json"):
         old.unlink()
     files, batch, size = [], [], 0
     for i, pid in enumerate(ids):
         data = base64.b64encode((folder / f"{pid}.webp").read_bytes()).decode()
-        batch.append({"key": "photo:" + pid, "value": data, "base64": True, "expiration_ttl": 2592000})
+        batch.append({"key": ("photo:stl:" if market == "stl" else "photo:") + pid, "value": data, "base64": True, "expiration_ttl": 2592000})
         size += len(data) + 120
         if size > 80_000_000 or len(batch) == 5000 or i == len(ids) - 1:
             files.append(feed.parent / f"{feed.stem}-photos-{len(files) + 1:03}.json")
@@ -827,6 +830,9 @@ def export_geojson(conn: sqlite3.Connection, out_path: Path) -> List[Dict[str, A
 
 # The live Kansas City map: the same edges as GRID in src/kc-tiles.ts (a test compares them).
 KC = {"south": 38.82, "north": 39.40, "west": -94.784, "east": -94.344}
+# Same STL neighborhood-search envelope as the continuous Missouri map; not a legal city boundary.
+STL = {"south": 38.40, "north": 39.00, "west": -90.75, "east": -90.10}
+MARKETS = {"kc": KC, "stl": STL}
 COLUMNS = ["id", "mls", "a", "zip", "p", "bd", "ba", "sf", "lat", "lon", "zn", "av", "by", "fl", "tour", "model", "n", "unit", "z4", "x", "ph", "lk", "nr", "dt"]
 
 
@@ -834,7 +840,7 @@ def slim(v: Any) -> Any:
     return "" if v is None else int(v) if isinstance(v, float) and v.is_integer() else v
 
 
-def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manifest: Dict[str, Any], out_path: Path, places: List[Tuple[str, str, float, float]]) -> Tuple[int, List[str]]:
+def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manifest: Dict[str, Any], out_path: Path, places: List[Tuple[str, str, float, float]], market: str = 'kc') -> Tuple[int, List[str]]:
     """What the live Kansas City map reads: one short row a home. No owner names, no parcel numbers."""
     show = manifest.get("display") or {}
     if show.get("permitted") is not True or not str(show.get("credit") or "").strip() or not str(show.get("broker") or "").strip():
@@ -842,6 +848,9 @@ def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manife
             'No feed written. manifest.json needs "display": {"permitted": true, "broker": "...", "credit": "..."}: '
             "the brokerage whose MLS agreement covers this site, and the credit line that MLS requires."
         )
+    bounds = MARKETS[market]
+    if market == "stl" and (manifest.get("market") != "stl" or show.get("game_map_permitted") is not True):
+        raise PermissionError("No feed written. STL requires manifest market=stl and explicit display.game_map_permitted for this site and its 3D map.")
     homes = []
     shown: Dict[str, None] = {}
     photos_ok = show.get("photos_permitted") is True  # photos have their own copyright, apart from the listing facts
@@ -849,7 +858,7 @@ def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manife
     areas = [(*r[:8], polygons(json.loads(r[8]))) for r in conn.execute("SELECT * FROM overlays ORDER BY layer")]
     for f in features:
         p = f["properties"]
-        if not (KC["south"] <= p["lat"] < KC["north"] and KC["west"] <= p["lng"] < KC["east"]):
+        if not (bounds["south"] <= p["lat"] < bounds["north"] and bounds["west"] <= p["lng"] < bounds["east"]):
             continue  # off the Kansas City map: still in the database and the GeoJSON
         pics = [list(r) for r in conn.execute("SELECT photo_id, label, inside FROM photos WHERE listing_key = ? ORDER BY position", (p["listing_key"],))] if photos_ok else []
         shown.update(dict.fromkeys(r[0] for r in pics))
@@ -866,6 +875,8 @@ def export_feed(conn: sqlite3.Connection, features: List[Dict[str, Any]], manife
         )])
     updated = str(manifest.get("generated_at") or "") or datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     feed = {"v": 1, "updated": updated, "broker": show["broker"].strip(), "credit": show["credit"].strip(), "sample": show.get("sample") is True, "c": COLUMNS, "homes": homes}
+    if market == "stl":
+        feed.update(market="stl", game_map_permitted=True, photos_permitted=photos_ok)
     out_path.write_text(json.dumps(feed, separators=(",", ":"), allow_nan=False), encoding="utf-8")
     if not photos_ok and conn.execute("SELECT 1 FROM photos").fetchone():
         print('[info] Photos held back: manifest.json needs "photos_permitted": true inside "display".')
@@ -878,16 +889,28 @@ def main() -> None:
     ap.add_argument("db_path", type=Path, nargs="?", default=Path("real_estate.db"))
     ap.add_argument("out_geojson", type=Path, nargs="?", default=Path("for_sale_3d.geojson"))
     ap.add_argument("--feed", type=Path, help="also write the feed the Kansas City map reads")
+    ap.add_argument("--market", choices=tuple(MARKETS), default="kc", help="separate market envelope; use a separate private database and output directory")
     ap.add_argument("--partial", action="store_true", help="this drop holds changes only; keep homes it does not list")
     a = ap.parse_args()
 
+    if a.market == 'stl' and a.partial:
+        sys.exit('[stop] STL requires a full market snapshot to remove opt-outs and sold properties.')
     conn = init_db(a.db_path)
     try:
         with zipfile.ZipFile(a.zip_path, "r") as zf:
             manifest = verify_manifest(zf)
+            if a.market == "stl":
+                show = manifest.get("display") or {}
+                if manifest.get("market") != "stl" or show.get("permitted") is not True or show.get("game_map_permitted") is not True or not str(show.get("credit") or "").strip() or not str(show.get("broker") or "").strip():
+                    raise PermissionError("No feed written. St. Louis requires express broker authorization for the 3D game map before any photos are fetched.")
             with conn:
+                previous = conn.execute("SELECT market FROM market_scope").fetchone()
+                legacy = not previous and conn.execute("SELECT 1 FROM listings LIMIT 1").fetchone()
+                if (previous and previous[0] != a.market) or (legacy and a.market != "kc"):
+                    raise ValueError("Use a separate database for each market. Existing market records were not changed.")
+                conn.execute("INSERT OR IGNORE INTO market_scope VALUES (?)", (a.market,))
                 n_parcels = load_parcels(conn, zf)
-                n_listings, n_skipped, n_gone = load_listings(conn, zf, a.partial)
+                n_listings, n_skipped, n_gone = load_listings(conn, zf, a.partial, a.market)
                 n_media = load_media_3d(conn, zf)
                 n_records = load_records(conn, zf)
                 n_overlays = load_overlays(conn, zf)
@@ -901,10 +924,10 @@ def main() -> None:
             f"media_3d={n_media}, records={n_records}, overlays={n_overlays}, photos={n_photos} -> exported {len(features)} homes for sale to {a.out_geojson}"
         )
         if a.feed:
-            n, ids = export_feed(conn, features, manifest, a.feed, places)
+            n, ids = export_feed(conn, features, manifest, a.feed, places, a.market)
             if not places:
                 print("[info] No distances to schools, stores or hospitals: run places.py once and keep places.json next to the database.")
-            files = export_photos(ids, folder, a.feed)
+            files = export_photos(ids, folder, a.feed, a.market)
             print(f"[done] {n} homes in the map feed {a.feed}" + (f", {len(ids)} photos in {', '.join(f.name for f in files)}" if files else ""))
     except (PermissionError, FileNotFoundError, ValueError) as e:
         sys.exit(f"[stop] {e}")

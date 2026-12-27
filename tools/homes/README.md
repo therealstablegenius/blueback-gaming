@@ -107,3 +107,39 @@ Corrected pins: after `pin.py`, send the `pins.json` it writes: `npx wrangler kv
 ## Straight from an MLS export
 
 `listings.csv` may use the MLS standard (RESO) column names: `ListingKey`, `ListPrice`, `UnparsedAddress`, `Latitude` and so on. Pictures can come as links attached to each address instead of files: a `media.csv` (RESO Media), a `Media` column, a `photos` column holding several links, or `photo_1`, `photo_2`. They are fetched once at import, only for homes for sale, and only when `photos_permitted` is true. A listing whose seller opted out of online display (`InternetEntireListingDisplayYN` or `InternetAddressDisplayYN` set to no) is never shown.
+
+
+## St. Louis market on the continuous Missouri 3D map (reserve)
+
+The same `/kc-3d` scene and `/homes` (also `/mls`) catalog show both markets. Use the city filter, price/beds/search, property detail sheets, source/office attribution, photo galleries, in-world for-sale signs, and picture-based tours. The public listings are informational only; they are not for purchase with game credits and are separate from fictional citizen property. Missing facts are not invented.
+
+The legacy Kansas City key `feed` and its `photo:<id>` keys remain unchanged. St. Louis uses `feed:stl`, `photo:stl:<id>`, and market-scoped private worker state, pins, places and photo inventory. An authorized east-side snapshot is available from `GET /api/homes?market=stl`; photos from `/api/homes/photo/stl/<id>.webp` are only available while referenced by the current permitted snapshot. A missing, revoked or broken STL feed does not erase or suppress the KC feed. Use a full St. Louis snapshot; partial drops are intentionally refused. A dedicated SQLite database is required for each market, and its market is checked before mutating listings.
+
+For a broker-approved St. Louis (e.g. MARIS) data export, the agreement must specifically authorize this public 3D map and how listings, images and any virtual tours are displayed. No credentials or provider contract have been supplied here. No external listing or photo has been fetched. The importer requires the explicit scope and source attribution in the manifest, before accessing remote photos:
+
+```json
+{
+  "market": "stl",
+  "generated_at": "REPLACE_WITH_SOURCE_TIMESTAMP",
+  "display": {
+    "permitted": true,
+    "game_map_permitted": true,
+    "broker": "REPLACE_WITH_AUTHORIZED_BROKERAGE",
+    "credit": "REPLACE_WITH_REQUIRED_MLS_ATTRIBUTION",
+    "photos_permitted": true
+  },
+  "checksums": {}
+}
+```
+
+Only set these flags when actually granted. The importer retains existing listing/media rights and seller display opt-out checks, strips photo metadata, excludes properties outside the playable St. Louis market envelope, and rejects missing explicit listing status. Photos can be licensed files or supported authorized RESO Media URLs; if photo rights are absent, permitted property facts can still display. Do not copy listing data or photos into this public Git repository. No artificial/sample fixtures may publish to the St. Louis worker or API. Residential listings with active for-sale status are the initial scope; leases and completed sales are not included.
+
+Keep the export, database, and photos in a separate private St. Louis directory:
+```sh
+python tools/homes/ingest_bundle.py stl_market_drop.zip private-stl/real_estate.db private-stl/for_sale.geojson --feed private-stl/homes.json --market stl
+```
+Once production promotion, a valid HOMES KV binding, and display scope are expressly authorized, set the repository secrets `STL_MARKET_DROP_URL`, `STL_MARKET_DROP_TOKEN` (if required) and the variable `STL_MARKET_DISPLAY_APPROVED=true`. Set no credentials in source code or chat. The hourly worker then performs independent market updates, uploading authorized pictures before updating the list. Its original KC force option does not force the STL market. An approved administrator can resolve an intentionally large STL inventory reduction manually after verifying the new snapshot. The worker has not run against any production market during this reserve change.
+
+`node --test test-homes.mjs test-stl-mls.mjs` verifies the original pipeline and new regional import, photo bytes, stale-photo refusal, isolated cache and keys, source credit, market filtering, private metadata protections and authorization tests with clearly labeled temporary sample fixtures only. Live licensed provider access and browser/mobile rendering must still be checked before promotion.
+
+Reserve verification: 20/20 selected real-estate tests passed (14 legacy KC + 6 new STL). Source code syntax and `/mls` redirect also checked. No real MLS feed, production upload, or browser/mobile verification performed.

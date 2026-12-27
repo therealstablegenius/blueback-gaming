@@ -8,7 +8,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
   '/truth-ave/terms':'/casino-floor/truth-ave-terms.html','/truth-ave-terms':'/casino-floor/truth-ave-terms.html',
   '/truth-ave/privacy':'/casino-floor/truth-ave-privacy.html','/truth-ave-privacy':'/casino-floor/truth-ave-privacy.html','/privacy/truth-ave':'/casino-floor/truth-ave-privacy.html',
   '/npc-reactions':'/casino-floor/npc-reactions.html','/npc-reactions/':'/casino-floor/npc-reactions.html',
-  '/homes':'/casino-floor/homes.html','/homes/':'/casino-floor/homes.html','/for-sale':'/casino-floor/homes.html',
+  '/mls':'/casino-floor/homes.html','/mls/':'/casino-floor/homes.html','/homes':'/casino-floor/homes.html','/homes/':'/casino-floor/homes.html','/for-sale':'/casino-floor/homes.html',
   '/kc-3d':'/casino-floor/kc-3d.html','/kc-3d/':'/casino-floor/kc-3d.html','/kansas-city':'/casino-floor/kc-3d.html','/kc-map':'/casino-floor/kc-3d.html','/tour':'/casino-floor/kc-3d.html?tab=tour','/book-tour':'/casino-floor/book-tour.html','/book':'/casino-floor/book-tour.html','/history-tour':'/casino-floor/kc-3d.html?tab=tour','/3rd-district':'/casino-floor/kc-3d.html?tab=3rd-district',
   '/truthave':'/casino-floor/truthave.html','/truthave/':'/casino-floor/truthave.html','/play/truth-ave':'/casino-floor/truth-ave.html',
   '/killa-city':'/casino-floor/killa-city.html','/killa-city/':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html',

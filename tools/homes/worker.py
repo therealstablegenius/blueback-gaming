@@ -105,9 +105,9 @@ def download(url, token, path):
     return digest.hexdigest()
 
 
-def ingest(zip_path, work):
+def ingest(zip_path, work, market="kc"):
     """Runs the importer and repeats only counts from what it said, never an address."""
-    r = subprocess.run([sys.executable, "-B", str(HERE / "ingest_bundle.py"), str(zip_path), str(work / "real_estate.db"), str(work / "for_sale_3d.geojson"), "--feed", str(work / "homes.json")],
+    r = subprocess.run([sys.executable, "-B", str(HERE / "ingest_bundle.py"), str(zip_path), str(work / "real_estate.db"), str(work / "for_sale_3d.geojson"), "--feed", str(work / "homes.json"), "--market", market],
                        capture_output=True, text=True, timeout=3000)
     why = collections.Counter(re.sub(r"\s*\(.*$", "", m) for m in re.findall(r"^\[skip\] line \d+: (.*)$", r.stdout, re.M))
     for reason, n in why.most_common():
@@ -118,14 +118,22 @@ def ingest(zip_path, work):
     return json.loads((work / "homes.json").read_text(encoding="utf-8"))
 
 
-def run(store, url, token="", force=False, now=None, fetch=download, ask=places_source.fetch, say=print):
+def run(store, url, token="", force=False, now=None, fetch=download, ask=None, say=print, market="kc"):
+    if market not in ("kc", "stl"):
+        raise Problem("Unknown market")
+    if market == "stl" and not url:
+        say("[wait] No approved St. Louis source configured.")
+        return "no source"
+    ask = ask or (lambda kind: places_source.fetch(kind, market=market))
+    def key(name):
+        return name if market == "kc" else ("feed:stl" if name == "feed" else name.replace("private:", "private:stl:", 1))
     now = now or datetime.datetime.now(datetime.timezone.utc)
     day = now.date().toordinal()
-    state = json.loads(store.get("private:state") or "{}")
+    state = json.loads(store.get(key("private:state")) or "{}")
 
     def save(**more):
         state.update(more)
-        store.put("private:state", json.dumps(state))
+        store.put(key("private:state"), json.dumps(state))
 
     def alert(key, words):
         """The first time, a failed run. After that the same problem is only noted."""
@@ -137,14 +145,14 @@ def run(store, url, token="", force=False, now=None, fetch=download, ask=places_
 
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        saved = store.get("private:places")
+        saved = store.get(key("private:places"))
         if not saved or day - state.get("places_day", 0) >= PLACES_DAYS:
             try:
                 got = {k: ask(k) for k in places_source.SOURCES}
                 if min(map(len, got.values())) < 5:
                     raise ValueError("too few")
                 saved = json.dumps({"made": now.date().isoformat(), "places": [p for v in got.values() for p in v]})
-                store.put("private:places", saved)
+                store.put(key("private:places"), saved)
                 save(places_day=day)
                 say("[ok] Refreshed " + ", ".join(f"{len(v)} {k}" for k, v in got.items()))
             except Exception as e:  # the last good copy still works; try again next hour
@@ -166,19 +174,21 @@ def run(store, url, token="", force=False, now=None, fetch=download, ask=places_
             say("[wait] This drop was already refused. Waiting for a new one.")
             return "waiting"
         try:
-            pins = json.loads(store.get("private:pins") or "[]")
+            pins = json.loads(store.get(key("private:pins")) or "[]")
             conn = init_db(work / "real_estate.db")
             with conn:
                 conn.executemany("INSERT OR REPLACE INTO pins VALUES (?, ?, ?, ?, ?)", pins)
             conn.close()
-            feed = ingest(work / "market_drop.zip", work)
+            feed = ingest(work / "market_drop.zip", work, market)
+            if market == "stl" and feed.get("sample") is True:
+                raise Problem("A sample feed cannot be published to the St. Louis market")
             homes = len(feed["homes"])
             if homes < state.get("homes", 0) / 2 and not force:
                 raise Problem(f"The new drop has {homes} homes and the last had {state['homes']}. It was refused in case it is incomplete. If it is right, run this worker by hand with force on.")
         except Problem:
             save(refused=sha)
             raise
-        sent = {k: v for k, v in json.loads(store.get("private:photos") or "{}").items() if day - v < PHOTO_FRESH_DAYS}
+        sent = {k: v for k, v in json.loads(store.get(key("private:photos")) or "{}").items() if day - v < PHOTO_FRESH_DAYS}
         fresh = 0
         for f in sorted(work.glob("homes-photos-*.json")):
             new = [p for p in json.loads(f.read_text(encoding="utf-8")) if p["key"] not in sent]
@@ -188,8 +198,8 @@ def run(store, url, token="", force=False, now=None, fetch=download, ask=places_
                 sent.update((p["key"], day) for p in new)
                 fresh += len(new)
         if fresh:
-            store.put("private:photos", json.dumps(sent))
-        store.put("feed", json.dumps(feed, separators=(",", ":")), FEED_TTL)
+            store.put(key("private:photos"), json.dumps(sent))
+        store.put(key("feed"), json.dumps(feed, separators=(",", ":")), FEED_TTL)
         save(sha=sha, homes=homes, at=now.timestamp(), alerted=None, refused=None)
         say(f"[done] {homes} homes are up, {fresh} new photos.")
         return "updated"
@@ -201,7 +211,20 @@ def main():
         print("[wait] No HOMES_KV_ID variable yet. The homes worker is standing by.")
         return
     try:
-        run(Store(env("CLOUDFLARE_API_TOKEN", ""), env("HOMES_KV_ID"), env("CLOUDFLARE_ACCOUNT_ID")), env("MARKET_DROP_URL", ""), env("MARKET_DROP_TOKEN", ""), env("FORCE") == "true")
+        store = Store(env("CLOUDFLARE_API_TOKEN", ""), env("HOMES_KV_ID"), env("CLOUDFLARE_ACCOUNT_ID"))
+        errors = []
+        for market, prefix in (("kc", ""), ("stl", "STL_")):
+            if market == "stl" and env("STL_MARKET_DISPLAY_APPROVED") != "true":
+                print("[wait] St. Louis MLS is disabled until the broker approves display on this 3D map.")
+                continue
+            try:
+                run(store, env(prefix + "MARKET_DROP_URL", ""), env(prefix + "MARKET_DROP_TOKEN", ""), env("FORCE") == "true" and market == "kc", market=market)
+            except Problem as e:
+                errors.append(market + ": " + str(e))
+            except Exception as e:
+                errors.append(market + ": worker failed (" + type(e).__name__ + ")")
+        if errors:
+            raise Problem("; ".join(errors))
     except Problem as e:
         sys.exit(f"::error::{e}")
     except urllib.error.HTTPError as e:

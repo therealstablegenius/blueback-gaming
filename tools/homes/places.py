@@ -34,11 +34,12 @@ def tidy(name):
     return s.title().replace("'S", "'s") if s.isupper() else s
 
 
-def fetch(kind, ask=get):
+def fetch(kind, ask=get, market="kc"):
+    box = {"kc": BOX, "stl": "-90.85,38.30,-90.00,39.10"}[market]
     url, name, keep, _ = SOURCES[kind]
     out, start = [], 0
     while True:
-        q = {"where": "1=1", "geometry": BOX, "geometryType": "esriGeometryEnvelope", "inSR": "4326", "spatialRel": "esriSpatialRelIntersects", "outSR": "4326",
+        q = {"where": "1=1", "geometry": box, "geometryType": "esriGeometryEnvelope", "inSR": "4326", "spatialRel": "esriSpatialRelIntersects", "outSR": "4326",
              "outFields": "*", "returnGeometry": "true", "resultOffset": str(start), "resultRecordCount": "1000", "f": "json"}
         d = ask(url + "/query?" + urllib.parse.urlencode(q))
         if d.get("error") or not isinstance(d.get("features"), list):

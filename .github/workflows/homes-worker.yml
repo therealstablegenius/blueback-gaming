@@ -31,3 +31,6 @@ jobs:
           MARKET_DROP_URL: ${{ secrets.MARKET_DROP_URL }}
           MARKET_DROP_TOKEN: ${{ secrets.MARKET_DROP_TOKEN }}
           FORCE: ${{ inputs.force }}
+          STL_MARKET_DROP_URL: ${{ secrets.STL_MARKET_DROP_URL }}
+          STL_MARKET_DROP_TOKEN: ${{ secrets.STL_MARKET_DROP_TOKEN }}
+          STL_MARKET_DISPLAY_APPROVED: ${{ vars.STL_MARKET_DISPLAY_APPROVED }}
