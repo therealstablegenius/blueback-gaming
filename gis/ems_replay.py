@@ -13,8 +13,16 @@ def coverage_bands(db, dataset_id, bands=(300,600,900)):
     tag=_dataset(db,dataset_id,"PARCEL_ROUTES")
     if not bands or sorted(set(bands))!=list(bands) or any(type(v) is not int or v<=0 for v in bands):
         raise ValueError("strict ascending positive seconds")
-    return [{"parcel_id":p,"station_id":s,"drive_sec_est":d,"band_upper_sec":next((b for b in bands if d<=b),None),"source_tag":"SIM","input_source":tag,"dataset_id":dataset_id}
-            for p,s,d in db.execute("SELECT parcel_id,station_id,drive_sec FROM ems_parcel_routes WHERE dataset_id=? ORDER BY parcel_id,station_id",(dataset_id,))]
+    result=[]
+    for p,s,d,row_tag,kind,facility_kind in db.execute(
+        "SELECT r.parcel_id,r.station_id,r.drive_sec,r.source_tag,r.kind,f.kind "
+        "FROM ems_parcel_routes r LEFT JOIN ems_facilities f ON f.facility_id=r.station_id "
+        "WHERE r.dataset_id=? ORDER BY r.parcel_id,r.station_id",(dataset_id,)
+    ):
+        if row_tag!=tag or kind!="PARCEL_ROUTES" or facility_kind!="station":
+            raise ValueError("parcel route provenance or facility mismatch")
+        result.append({"parcel_id":p,"station_id":s,"drive_sec_est":d,"band_upper_sec":next((b for b in bands if d<=b),None),"source_tag":"SIM","input_source":tag,"dataset_id":dataset_id})
+    return result
 
 def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traffic_factor=1.0, diverted=()):
     """Deterministic hourly batch accounting. Capacity means hypothetical calls/hour, not crew dispatch."""
@@ -32,7 +40,15 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
         if any(not isinstance(k,str) or type(v) is not int or not 0<=v<=100000 for k,v in cap.items()):
             raise ValueError("invalid hypothetical hourly capacity")
     routes=defaultdict(lambda: [[],[]])
-    for h,f,d,c in db.execute("SELECT h3_r8,facility_id,direction,drive_sec FROM ems_cell_routes WHERE dataset_id=? ORDER BY h3_r8,facility_id",(routes_id,)):
+    for h,f,d,c,row_tag,kind,facility_kind in db.execute(
+        "SELECT r.h3_r8,r.facility_id,r.direction,r.drive_sec,r.source_tag,r.kind,f.kind "
+        "FROM ems_cell_routes r LEFT JOIN ems_facilities f ON f.facility_id=r.facility_id "
+        "WHERE r.dataset_id=? ORDER BY r.h3_r8,r.facility_id",(routes_id,)
+    ):
+        expected_kind={"STATION_TO_CELL":"station","CELL_TO_HOSPITAL":"hospital"}.get(d)
+        if (row_tag!=route_tag or kind!="CELL_ROUTES" or expected_kind is None
+                or facility_kind!=expected_kind):
+            raise ValueError("cell route provenance or facility mismatch")
         routes[h][0 if d=="STATION_TO_CELL" else 1].append((c,f))
     waves=defaultdict(list)
     for t,h,n,tag,kind,published in db.execute(

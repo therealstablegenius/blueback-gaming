@@ -162,3 +162,68 @@ for invalid_count,invalid_bucket in ((1,0),(10,864000000)):
         assert str(err)=="historical call-wave privacy constraints not met"
     assert invalid.execute("SELECT count(*) FROM ems_call_waves").fetchone()[0]==1
 print("EMS replay: legacy unsuppressed or immature historical rows refused")
+
+# Route provenance is independently enforced even on a connection with
+# foreign keys disabled; bad legacy routes must not produce coverage estimates.
+route_db=sqlite3.connect(":memory:")
+route_db.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+route_db.executescript(full_sql.split("-- Route provenance is connection-local",1)[0])
+for facility,kind in (("s","station"),("h","hospital"),("gone","station")):
+    route_db.execute("INSERT INTO ems_facilities VALUES(?,?,?,?,?,?,?,?)",
+                     (facility,"Fixture",kind,39.1,-94.5,"8928308280fffff","https://example.test","2026-12-25"))
+for dataset,tag,kind in (("p-bad","HISTORICAL","PARCEL_ROUTES"),("r-bad","SIM","CELL_ROUTES"),
+                         ("p-good","SIM","PARCEL_ROUTES"),("r-good","HISTORICAL","CELL_ROUTES"),
+                         ("p-orphan","SIM","PARCEL_ROUTES"),("r-orphan","SIM","CELL_ROUTES"),
+                         ("waves","SIM","CALL_WAVES")):
+    route_db.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",
+                     (dataset,tag,kind,"SYNTHETIC" if tag=="SIM" else "OFFICIAL_GIS",
+                      None if tag=="SIM" else "https://example.test/fixture","fixture",0,None))
+route_db.execute(wave_sql,("waves","SIM","CALL_WAVES",cell,0,4))
+parcel_sql="INSERT INTO ems_parcel_routes VALUES(?,?,?,?,?,?,?)"
+cell_sql="INSERT INTO ems_cell_routes VALUES(?,?,?,?,?,?,?,?)"
+route_db.execute(parcel_sql,("p-good","SIM","PARCEL_ROUTES","p","s","fixture",350))
+route_db.execute(parcel_sql,("p-orphan","SIM","PARCEL_ROUTES","p","gone","fixture",350))
+for dataset,tag in (("r-good","HISTORICAL"),("r-orphan","SIM")):
+    route_db.execute(cell_sql,(dataset,tag,"CELL_ROUTES",cell,"h","CELL_TO_HOSPITAL",200,"fixture"))
+    route_db.execute(cell_sql,(dataset,tag,"CELL_ROUTES",cell,"s" if dataset=="r-good" else "gone","STATION_TO_CELL",100,"fixture"))
+route_db.commit()
+route_db.execute("PRAGMA foreign_keys=OFF")
+assert route_db.execute("PRAGMA foreign_keys").fetchone()[0]==0
+route_db.execute(parcel_sql,("p-bad","SIM","PARCEL_ROUTES","p","s","fixture",350))
+route_db.execute(cell_sql,("r-bad","HISTORICAL","CELL_ROUTES",cell,"s","STATION_TO_CELL",100,"fixture"))
+route_db.execute(cell_sql,("r-bad","SIM","CELL_ROUTES",cell,"h","CELL_TO_HOSPITAL",200,"fixture"))
+route_db.execute("DELETE FROM ems_facilities WHERE facility_id='gone'")
+route_db.commit()
+route_db.executescript(full_sql)
+route_db.executescript(full_sql)
+for action in (lambda: coverage_bands(route_db,"p-bad"),
+               lambda: coverage_bands(route_db,"p-orphan"),
+               lambda: replay(route_db,"waves","r-bad",{"s":4},{"h":4}),
+               lambda: replay(route_db,"waves","r-orphan",{"gone":4},{"h":4})):
+    try:
+        action()
+        raise AssertionError("unsafe legacy route was admitted")
+    except ValueError as err:
+        assert "route" in str(err).lower()
+# Existing mismatched and orphan rows are retained for an operator to audit.
+assert route_db.execute("SELECT count(*) FROM ems_parcel_routes").fetchone()[0]==3
+assert route_db.execute("SELECT count(*) FROM ems_cell_routes").fetchone()[0]==6
+assert coverage_bands(route_db,"p-good")[0]["input_source"]=="SIM"
+valid=replay(route_db,"waves","r-good",{"s":4},{"h":4})[0]
+assert valid["route_source"]=="HISTORICAL" and valid["source_tag"]=="SIM" and valid["modeled_served"]==4
+route_db.execute("PRAGMA foreign_keys=OFF")
+assert route_db.execute("PRAGMA foreign_keys").fetchone()[0]==0
+for sql,args in (
+    (parcel_sql,("p-bad","SIM","PARCEL_ROUTES","new","s","fixture",350)),
+    (parcel_sql,("waves","SIM","PARCEL_ROUTES","new","s","fixture",350)),
+    (parcel_sql,("absent","SIM","PARCEL_ROUTES","new","s","fixture",350)),
+    (cell_sql,("r-good","SIM","CELL_ROUTES",cell2,"s","STATION_TO_CELL",100,"fixture")),
+    (cell_sql,("p-good","SIM","CELL_ROUTES",cell2,"s","STATION_TO_CELL",100,"fixture")),
+    (cell_sql,("absent","SIM","CELL_ROUTES",cell2,"s","STATION_TO_CELL",100,"fixture")),
+):
+    try:
+        route_db.execute(sql,args)
+        raise AssertionError("mismatched route write admitted")
+    except sqlite3.IntegrityError as err:
+        assert "provenance" in str(err)
+print("EMS routes: mismatched writes and legacy mislabeled/orphan rows refused; valid mixed-source scenario preserved")

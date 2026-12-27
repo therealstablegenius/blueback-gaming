@@ -144,3 +144,18 @@ WHEN NOT EXISTS (
  AND d.source_tag=NEW.source_tag AND d.kind=NEW.kind AND d.kind='CALL_WAVES'
 )
 BEGIN SELECT RAISE(ABORT,'call wave provenance must match its dataset'); END;
+
+-- Route provenance is connection-local in the same way as wave provenance.
+-- Independent writers must match the registered dataset even with FKs off.
+CREATE TRIGGER IF NOT EXISTS ems_parcel_route_matches_dataset BEFORE INSERT ON ems_parcel_routes
+WHEN NOT EXISTS (
+ SELECT 1 FROM ems_datasets d WHERE d.dataset_id=NEW.dataset_id
+ AND d.source_tag=NEW.source_tag AND d.kind=NEW.kind AND d.kind='PARCEL_ROUTES'
+)
+BEGIN SELECT RAISE(ABORT,'parcel route provenance must match its dataset'); END;
+CREATE TRIGGER IF NOT EXISTS ems_cell_route_matches_dataset BEFORE INSERT ON ems_cell_routes
+WHEN NOT EXISTS (
+ SELECT 1 FROM ems_datasets d WHERE d.dataset_id=NEW.dataset_id
+ AND d.source_tag=NEW.source_tag AND d.kind=NEW.kind AND d.kind='CELL_ROUTES'
+)
+BEGIN SELECT RAISE(ABORT,'cell route provenance must match its dataset'); END;

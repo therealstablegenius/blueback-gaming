@@ -38,3 +38,16 @@ also revalidates the stored wave tags, hourly bucket, suppression threshold
 and seven-day publication delay before returning historical demand. Legacy
 datasets with inconsistent rows fail closed without deleting or relabeling
 them. The test uses invented records only; this is not real data ingestion.
+
+### Route provenance and coverage integrity
+
+Parcel coverage and cell-wave replay now validate every route's registered
+dataset tag/kind and facility kind before returning estimates. The additive
+route insert triggers enforce the same source-tag/kind matching even when
+SQLite foreign keys are disabled on an independent writer. Earlier mismatched
+or orphaned route rows are retained for review, but the affected dataset fails
+closed rather than being relabeled, silently skipped, or producing partial
+coverage. Other valid datasets remain usable, including a SIM wave using
+historical route estimates (outputs still SIM, with the distinct route source).
+Tests exercise only fictional facilities and routes. No actual road-network
+coverage, historical EMS demand, licensing or live feed is asserted.
