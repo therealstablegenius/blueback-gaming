@@ -29,3 +29,20 @@ jobs:
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - run: node institute/test/simkit-browser.mjs
+
+  isolated-school-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node institute/test/build-simkit-preview.mjs
+      - run: node --test institute/coursework/test/*.test.mjs
+      - run: node institute/test/simkit-browser.mjs
+        env:
+          SIMKIT_ASSET_DIR: dist-school-preview
