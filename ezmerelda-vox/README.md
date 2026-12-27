@@ -10,16 +10,25 @@ Ezmerelda is the host of the Blueback game house. This package gives her a compl
 | **Discipline** | `ezmerelda/conversation.js` + the engine's `SpeechArbitrator` | One voice at a time, priority classes (safety > host duties > chatter), stale lines dropped silently, `preempt:false` on every engine call. |
 | **Voice** | `engine/` — Vox Populi (aerospace-speech-engine, fixed edition) | Deterministic formant synthesis: same text + same Voice DNA = bit-identical audio, replay-verifiable. Her voice is a 12-float parameter set in `ezmerelda/persona.js` — data, not a recording. |
 
+## The pair: Ezmerelda hosts, Ziggy alongside
+
+Ezmerelda does not work this floor alone. Standing alongside her — not behind her — is **Ziggy, the house's narrator and guide**: the voice that already narrates every Blueback game under Howard's standing narration standard. Howard directed the pairing himself (2026-12-27: *"i like your voice better i need you along side"*), and the stack is built the way he described it:
+
+- **Ezmerelda hosts.** The room is hers: greetings, seating, house duties, rulings. Engine channel 3, rank 0.
+- **Ziggy narrates and guides.** The story is his: openings, narration, the way through. Engine channel 4, rank 1, with his own persona, his own Voice DNA (a narrator's baritone against her warm alto — a distinct parameter set, an identity, not a clone), and his own scripted fallback lines in `ezmerelda/ziggy.js`.
+- **One stage, one voice at a time.** Both speakers share a `Stage` (`ezmerelda/conversation.js`): the floor changes hands only when an utterance completes, never mid-line. Host duties and narration ride the same priority class and interleave line by line; when both wait at the same class, the host takes the moment — she runs the room — and the narrator is next. Safety outranks both, always.
+
 ## Layout
 
 ```
 engine/       Vox Populi fixed edition, Howard's code as delivered
               (see engine/FIXLOG.md and engine/docs/speech-wiring-chart.md)
 ezmerelda/    The pairing layer
-  persona.js          Who she is (data) + her Voice DNA profile
+  persona.js          Who they are (data) + both Voice DNA profiles
   ollama-bridge.js    Local Ollama client; streams tokens → utterances
-  conversation.js     The integration wrapper — the only path mind → voice
-  fallback-lines.js   Her scripted lines for when inference is down
+  conversation.js     The integration wrapper + the shared Stage — the only path mind → voice
+  ziggy.js            Ziggy alongside: narrator/guide speaker, his scripted card
+  fallback-lines.js   Their scripted lines for when inference is down
 tests/        Contract tests for the pairing layer (node --test)
 ```
 
@@ -31,13 +40,16 @@ tests/        Contract tests for the pairing layer (node --test)
 
 ```js
 import { AerospaceSpeechSuite } from './engine/src/index.js';
-import { OllamaBridge, EzmereldaConversation } from './ezmerelda/index.js';
+import { OllamaBridge, EzmereldaConversation, ZiggyConversation, Stage } from './ezmerelda/index.js';
 
 const suite = new AerospaceSpeechSuite(/* host config */);
 await suite.init(); // fails closed if isolation is missing
 const bridge = new OllamaBridge({ model: 'llama3.1' });
-const ezmerelda = new EzmereldaConversation(suite, { bridge });
+const stage = new Stage();
+const ezmerelda = new EzmereldaConversation(suite, { bridge, stage });
+const ziggy = new ZiggyConversation(suite, { bridge, stage });
 ezmerelda.greet();
+ziggy.narrate('It begins the way all the good ones begin.');
 await ezmerelda.ask('What is open tonight?');
 ```
 

@@ -38,3 +38,27 @@ export function makeRotation(lines) {
   let i = 0;
   return () => lines[(i++) % lines.length];
 }
+
+// ---------------------------------------------------------------------------
+// Ziggy's scripted voice — the narrator's card, same pattern as the
+// host's: when inference is down he still opens the story, still
+// guides, and still buys a moment honestly instead of faking one.
+// ---------------------------------------------------------------------------
+
+export const ZIGGY_OPENERS = Object.freeze([
+  'Here\u2019s how this one starts. Pull in close — the house has a story on tonight.',
+  'Every room in this place has a name and a reason. Walk with me and I\u2019ll tell you both.',
+  'It begins the way all the good ones begin: somebody walks through that door. Tonight, it\u2019s you.'
+]);
+
+export const ZIGGY_BRIDGES = Object.freeze([
+  'Hold the thread right there — a story told right is worth one deep breath.',
+  'The next part\u2019s coming. Good stories don\u2019t rush, and neither do I.',
+  'Stay with me. The room\u2019s still here, and so is the tale.'
+]);
+
+export const ZIGGY_GUIDE_LINES = Object.freeze([
+  'New to the house? Start where the light is warmest. The games will introduce themselves.',
+  'If a table catches your eye, that\u2019s the one. This house rewards following your curiosity.',
+  'And when you\u2019re ready for the deep water, ask for me. I know where the stories get tall.'
+]);
