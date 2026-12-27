@@ -67,3 +67,5 @@ test('airport controls retain separate SIM and observed modes, with an external 
 
 // Run readiness regressions through the existing KMKC test entrypoint.
 import "./test-kmkc-readiness.mjs";
+
+import "./test-kmkc-adsbexchange.mjs";
