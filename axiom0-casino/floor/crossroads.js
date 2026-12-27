@@ -9,6 +9,7 @@ import { Wheels } from './ales-core.js';
 import { sedan, horse, helicopter } from './ales-models.js';
 import { BOOK, ACTS } from './crossroads-book.js';
 import * as C from './crossroads-core.js';
+import { buildStudioConsole, consoleTier } from './crossroads-console.js';
 import { KCLife, todayAir } from './misfits-world.js';
 
 /* ---------------- the voice: every card and every narrated line is spoken (narrator.js plays the recordings it has) ---------------- */
@@ -105,7 +106,7 @@ const meter = (v, txt = '') => { const m = $('meter'); m.hidden = v == null; if 
 /* ---------------- ACT I — Dead Air ---------------- */
 function studioSet(late = false) {
   const g0 = room(10, 8, 3.2, 0x2a2430, 0x3a2a22); const desk = box(3.2, 0.9, 1.1, std(0x2a1d14, 0.6), 0, 0.45, -1.2, g0);
-  const board = box(2.2, 0.12, 0.7, std(0x18181c, 0.4, 0.4), 0, 0.96, -1.2, g0); const leds = []; for (let i = 0; i < 16; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.06), new THREE.MeshBasicMaterial({ color: 0x1a3a1a })); l.position.set(-1 + i * 0.133, 1.04, -1.05); g0.add(l); leds.push(l); }
+  g0.add(buildStudioConsole(THREE, consoleTier(LOW, new URLSearchParams(location.search).get('quality')))); const leds = []; for (let i = 0; i < 16; i++) { const l = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.03, 0.06), new THREE.MeshBasicMaterial({ color: 0x1a3a1a })); l.position.set(-1 + i * 0.133, 1.04, -1.05); g0.add(l); leds.push(l); }
   box(0.05, 0.4, 0.05, std(0x111111, 0.3, 0.8), -0.4, 1.2, -1.4, g0); box(0.12, 0.18, 0.12, std(0x222222, 0.3, 0.7), -0.4, 1.45, -1.35, g0); // the microphone
   const onair = label('ON AIR', 0.4, '#6a0a0a', '#ffdada'); onair.position.set(0, 2.6, -3.85); g0.add(onair);
   const clock = new THREE.Group(); clock.position.set(2.6, 2.3, -3.88); g0.add(clock); clock.add(new THREE.Mesh(new THREE.CircleGeometry(0.35, 32), std(0xe8e4d8, 0.5))); const hand = box(0.02, 0.3, 0.01, std(0x111111), 0, 0.15, 0.01); const hp = new THREE.Group(); hp.add(hand); hp.position.z = 0.01; clock.add(hp);
