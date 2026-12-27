@@ -15,7 +15,7 @@ const baseCatalog = [
   active('whisper','Whisper Bead','Communications','Recharge a portion of the fictional shield energy via a team relay.','gold compact communicator',3,16,'relay'),
   active('mender','Mender Pod','Medical','Restore up to 25 simulated health to the more injured living teammate in reach.','white relief capsule',3,20,'heal'),
   active('harbor','Harbor Lens','Protection','Momentary fictional protective field; does not stack with Aegis.','teal hexagonal lens',2,24,'barrier'),
-  active('glimpse','Glimpse Tile','Espionage','A remote game-camera card reports the remaining objective types and count. No real camera access.','amber optical tile',3,12,'survey'),
+  active('glimpse','Glimpse Tile','Espionage','An eight-second fictional scene report: survivor status, secured modules, relief relay or automaton status, according to the chapter. No real camera access.','amber optical tile',3,12,'survey'),
   active('lifeline','Lifeline Beacon','Rescue','A short rescue marker that guides players toward the evacuation zone.','green beacon',3,10,'guide'),
   active('glyph','Glyph Key','Espionage','Recover a fictional archive pattern. Match three rotating symbols for an optional 100-point bonus; never unlocks real devices or skips objectives.','ivory ceramic dial with three glyphs',2,24,'glyph'),
   make('veil-vest','Veil Vest','Protection','Civilian-rescue armor class with game-balanced protection.','layered slate vest'),
@@ -501,7 +501,7 @@ export function useUtility(s) {
   }else if(item.effect==='scan'){
     effect={kind:'scan',until:s.time+6};message='Iris Compass: objective guide active.';
   }else if(item.effect==='survey'){
-    effect={kind:'survey',until:s.time+8};message='Glimpse Tile: fictional camera summary active.';
+    effect={kind:'survey',until:s.time+8};message='Glimpse Tile: fictional scene report active.';
   }else if(item.effect==='rendezvous'){
     effect={kind:'rendezvous',until:s.time+10};message='Relay Crown: companion guide active.';
   }else if(item.effect==='glyph'){
@@ -524,6 +524,27 @@ export function useUtility(s) {
   }else return {ok:false,reason:'Utility not implemented.'};
   inv.charges--;inv.nextAt=s.time+item.cooldown;inv.activatedAt=s.time;inv.effect=effect;
   return {ok:true,reason:message};
+}
+// Glimpse reports only the authored arena's current game state. Count each
+// object once and use chapter-specific labels; do not touch the mission,
+// reveal a position, retain a recording, or access a real camera.
+function glimpseReport(s){
+  const mode=s.episode.mode;
+  if(mode==='defend')
+    return 'Relay: '+Math.floor(s.progress)+'/'+s.episode.count+'s · Beacon '+Math.round(s.beacon.hp)+'%';
+  if(mode==='boss')
+    return s.boss?.hp>0?'Automaton active · Integrity '+Math.ceil(100*s.boss.hp/s.boss.maxHp)+'%':'Automaton disabled · Extraction';
+  let total=0,waiting=0,following=0,secured=0;
+  const kind=mode==='collect'?'data':'civilian';
+  for(const object of s.objects){
+    if(object.kind!==kind)continue;
+    total++;
+    if(object.state==='secured')secured++;
+    else if(object.state==='following')following++;
+    else if(object.state==='waiting')waiting++;
+  }
+  if(mode==='collect')return 'Modules: '+secured+'/'+total+' secured · '+(total-secured)+' remaining';
+  return 'Survivors: '+waiting+' waiting · '+following+' following · '+secured+'/'+total+' safe';
 }
 export function utilityGuide(s) {
   if(s.inventory?.id==='storybox')return archiveGuide(s);
@@ -548,12 +569,7 @@ export function utilityGuide(s) {
   if(effect.kind==='rendezvous')return rendezvousGuide(s);
   if(effect.kind==='escort-beacon')return petalGuide(s);
   if(effect.kind==='companion-guard')return companionGuardActive(s)?'Companion guard · Half pulse damage · '+Math.ceil(effect.until-s.time)+'s':'';
-  if(effect.kind==='survey'){
-    const waiting=s.objects.filter(o=>o.state==='waiting').length,following=s.objects.filter(o=>o.state==='following').length;
-    if(s.episode.mode==='defend')return 'Beacon integrity: '+Math.round(s.beacon.hp)+'%';
-    if(s.episode.mode==='boss')return s.boss?.hp>0?'Automaton active':'Automaton disabled';
-    return 'Waiting: '+waiting+' · Following: '+following;
-  }
+  if(effect.kind==='survey')return glimpseReport(s);
   if(effect.kind==='scan'||effect.kind==='guide'){
     const target=effect.kind==='guide'?{x:0,z:-34}:objectivePoint(s);
     return (effect.kind==='guide'?'Evacuation':'Objective')+': '+boundedDirection(s.player,target)+' · '+Math.round(distance(s.player,target))+' arena units';
