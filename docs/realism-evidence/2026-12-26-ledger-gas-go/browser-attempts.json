@@ -1,0 +1,44 @@
+[
+  {
+    "city": "stl",
+    "mode": "desktop",
+    "launched": false,
+    "pageLoaded": false,
+    "error": "BrowserType.launch closed before navigation; /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found"
+  },
+  {
+    "city": "stl",
+    "mode": "emulated touch",
+    "launched": false,
+    "pageLoaded": false,
+    "error": "BrowserType.launch closed before navigation; /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found"
+  },
+  {
+    "city": "como",
+    "mode": "desktop",
+    "launched": false,
+    "pageLoaded": false,
+    "error": "BrowserType.launch closed before navigation; /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found"
+  },
+  {
+    "city": "como",
+    "mode": "emulated touch",
+    "launched": false,
+    "pageLoaded": false,
+    "error": "BrowserType.launch closed before navigation; /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found"
+  },
+  {
+    "city": "jc",
+    "mode": "desktop",
+    "launched": false,
+    "pageLoaded": false,
+    "error": "BrowserType.launch closed before navigation; /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found"
+  },
+  {
+    "city": "jc",
+    "mode": "emulated touch",
+    "launched": false,
+    "pageLoaded": false,
+    "error": "BrowserType.launch closed before navigation; /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found"
+  }
+]
