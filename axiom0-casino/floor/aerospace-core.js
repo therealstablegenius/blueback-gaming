@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v5.5) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v5.6) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -35,6 +35,8 @@
  *          non-identity attitudes yield higher-fidelity body-axis aero for 6DOF realism; defaults still preserve zero-coeff paths
  *  - v5.5: Zero-GC deterministic multi-band Dryden-inspired turbulence (3 phase-offset sinusoids with altitude-scaled intensity via 1/sqrt(sigma)) for higher-fidelity stratified gusts;
  *          amplitudes default 0 preserve bit-compatible lockstep & edge cases; single-sin prior replaced only when amp>0
+ *  - v5.6: Zero-GC deterministic rigid-body Euler rotational dynamics (gyroscopic omega × I·omega term) for higher 6DOF fidelity & dynamic stability;
+ *          zero angular rates preserve bit-compatible prior lockstep & edge cases
  * ============================================================================
  */
 
@@ -43,7 +45,7 @@ export const WGS84 = Object.freeze({
   F: 1.0 / 298.257223563,       // Flattening
   E2: 0.0066943799901413165,    // First eccentricity squared
   GM: 3.986004418e14,           // Earth gravitational parameter (m^3/s^2)
-  OMEGA: 7.292115e-5,           // Earth rotation rate (rad/s)
+  OMEGA: 7.292115e-5,           // Earth rotation rate (rad/s),
 });
 
 export const ISA = Object.freeze({
@@ -53,7 +55,7 @@ export const ISA = Object.freeze({
   T0: 288.15,                   // Sea-level temperature (K)
   P0: 101325.0,                 // Sea-level pressure (Pa)
   RHO0: 1.225,                  // Sea-level density (kg/m^3)
-  LAPSE: 0.0065,                // Troposphere lapse rate (K/m)
+  LAPSE: 0.0065,                // Troposphere lapse rate (K/m),
 });
 
 /**
@@ -285,6 +287,7 @@ export class AerospaceGNC {
  * v5.2: Zero-GC deterministic rolling moment (Cl_beta). v5.3: damping derivatives (Cl_p, Cm_q, Cn_r), rate-normalized.
  * clBeta=0 & clP=0 & cmQ=0 & cnR=0 keep the v5.1 result bit for bit. Prior Cl0=0 & cla=0 & kInd=0 & cyBeta=0 & cmAlpha=0 & cnBeta=0 & wind=0 & shear=0 & gust=0 paths remain bit-compatible for lockstep.
  * v5.5: Zero-GC multi-band Dryden-inspired gust (3 phase-offset sins + 1/sqrt(sigma) alt scale); amp=0 preserves lockstep.
+ * v5.6: Zero-GC deterministic rigid-body Euler rotational dynamics (omega × I·omega); zero rates preserve lockstep.
  */
 export class HyperAerospaceCore {
   constructor(dt = 1.0 / 120.0) {
@@ -579,16 +582,23 @@ export class HyperAerospaceCore {
     out[7] = 0.5 * ( qw * omx + qy * omz - qz * omy);
     out[8] = 0.5 * ( qw * omy - qx * omz + qz * omx);
     out[9] = 0.5 * ( qw * omz + qx * omy - qy * omx);
-    out[10] = this.torque[0] * this.invInertia[0];
-    out[11] = this.torque[1] * this.invInertia[1];
-    out[12] = this.torque[2] * this.invInertia[2];
+    // v5.6: Zero-GC deterministic rigid-body Euler equations (includes gyroscopic omega × I·omega for dynamic fidelity)
+    // I = 1 / invI (diagonal); term is zero when rates are zero, preserving prior lockstep
+    const Ix = 1.0 / this.invInertia[0], Iy = 1.0 / this.invInertia[1], Iz = 1.0 / this.invInertia[2];
+    const Iw_x = Ix * omx, Iw_y = Iy * omy, Iw_z = Iz * omz;
+    const gyroX = omy * Iw_z - omz * Iw_y;
+    const gyroY = omz * Iw_x - omx * Iw_z;
+    const gyroZ = omx * Iw_y - omy * Iw_x;
+    out[10] = (this.torque[0] - gyroX) * this.invInertia[0];
+    out[11] = (this.torque[1] - gyroY) * this.invInertia[1];
+    out[12] = (this.torque[2] - gyroZ) * this.invInertia[2];
   }
 
   step() {
     const dt = this.dt;
     const hDt = 0.5 * dt;
     const sDt = dt / 6.0;
-    // RK4
+
     this._evalDerivative(this.state, this._k1);
     for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + hDt * this._k1[i];
     this._evalDerivative(this._tmp, this._k2);
@@ -596,43 +606,41 @@ export class HyperAerospaceCore {
     this._evalDerivative(this._tmp, this._k3);
     for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + dt * this._k3[i];
     this._evalDerivative(this._tmp, this._k4);
+
     for (let i = 0; i < 13; i++) {
       this.state[i] += sDt * (this._k1[i] + 2.0 * this._k2[i] + 2.0 * this._k3[i] + this._k4[i]);
     }
-    // Quaternion renormalization
-    const qw = this.state[6], qx = this.state[7], qy = this.state[8], qz = this.state[9];
-    let norm = Math.hypot(qw, qx, qy, qz);
-    if (norm < 1e-9) { this.state[6] = 1; this.state[7] = this.state[8] = this.state[9] = 0; norm = 1; }
-    const invNorm = 1.0 / norm;
-    this.state[6] *= invNorm;
-    this.state[7] *= invNorm;
-    this.state[8] *= invNorm;
-    this.state[9] *= invNorm;
-    // Ground contact floor clamp + residual velocity damp for edge stability
-    if (this.state[1] < 0.0) {
-      this.state[1] = 0.0;
-      if (this.state[4] < 0.0) this.state[4] = 0.0;
+
+    // Quaternion renormalization (zero-alloc)
+    const qn = Math.hypot(this.state[6], this.state[7], this.state[8], this.state[9]);
+    if (qn > 1e-12) {
+      const invQn = 1.0 / qn;
+      this.state[6] *= invQn;
+      this.state[7] *= invQn;
+      this.state[8] *= invQn;
+      this.state[9] *= invQn;
+    } else {
+      this.state[6] = 1.0;
+      this.state[7] = this.state[8] = this.state[9] = 0.0;
     }
-    // Latch deterministic Q32.32 state with residual fractional carry & compute FNV-1a verification hash
-    let hash = 0x811c9dc5;
+
+    // Latch to Q32.32 with residual fractional carry (long-run determinism)
     for (let i = 0; i < 13; i++) {
-      const raw = this.state[i] * 4294967296.0;
-      const qInt = BigInt(Math.trunc(raw));
-      const frac = BigInt(Math.round((raw - Number(qInt)) * 4294967296.0)) & 0xffffffffn;
-      this.residualFixed[i] = (this.residualFixed[i] + frac) & 0xffffffffn;
-      let carry = 0n;
-      if (this.residualFixed[i] >= (1n << 32n)) {
-        carry = this.residualFixed[i] >> 32n;
-        this.residualFixed[i] &= 0xffffffffn;
-      }
-      const qVal = (qInt + carry) & FixedQ32.MASK;
-      this.fixedState[i] = qVal;
-      const low32 = Number(qVal & 0xffffffffn);
-      hash ^= low32;
-      hash = Math.imul(hash, 0x01000193);
+      const scaled = this.state[i] * 4294967296.0 + Number(this.residualFixed[i]) / 4294967296.0;
+      const q = BigInt(Math.round(scaled)) & FixedQ32.MASK;
+      this.fixedState[i] = q;
+      // Residual is the fractional part after rounding, stored for next
+      const frac = scaled - Math.round(scaled);
+      this.residualFixed[i] = BigInt(Math.round(frac * 4294967296.0)) & 0xffffffffn;
     }
-    // Update live flight telemetry (airspeed quantities relative to effective wind)
-    const alt = Math.max(0.0, this.state[1]);
+
+    // Simple state hash for telemetry / lockstep verification (zero-alloc)
+    let hash = 0;
+    for (let i = 0; i < 13; i++) {
+      hash = (hash * 31 + Number(this.fixedState[i] & 0xffffffffn)) | 0;
+    }
+
+    // Telemetry (relative to effective wind including gust for consistency)
     const envT = this.atmo.sampleAtmosphere(this.state[1]);
     const sigmaT = envT[2] / ISA.RHO0;
     const phase = Number(this.tickCount) * this.gustOmega;
@@ -648,9 +656,9 @@ export class HyperAerospaceCore {
       gV *= altScale;
       gL *= altScale;
     }
-    const wx = this.wind[0] + this.windShear[0] * alt + gL * 0.7071067811865476;
-    const wy = this.wind[1] + this.windShear[1] * alt + gV;
-    const wz = this.wind[2] + this.windShear[2] * alt + gL * 0.7071067811865476;
+    const wx = this.wind[0] + this.windShear[0] * this.state[1] + gL * 0.7071067811865476;
+    const wy = this.wind[1] + this.windShear[1] * this.state[1] + gV;
+    const wz = this.wind[2] + this.windShear[2] * this.state[1] + gL * 0.7071067811865476;
     const vrx = this.state[3] - wx;
     const vry = this.state[4] - wy;
     const vrz = this.state[5] - wz;

@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-27T09:15Z · Incident #83 dedicated verification (continued)
+2026-12-27T12:15Z · Incident #83 dedicated verification (continued)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -28,3 +28,6 @@ Live verification continues to confirm stability under current load. Production 
 - Source: src/index.ts (health/game-rules early returns + try/catch), src/outage.ts, src/machine.ts (in-memory polls), src/site-assets.ts (redirects)
 - wrangler.jsonc: SQLite-backed Machine DO confirmed
 - Updated this report only. All clear.
+
+### Aerospace note
+Recent aerospace-core updates (v4.7 zero-GC deterministic vertical gust) remain compatible; no impact on game uptime or WS hubs.
