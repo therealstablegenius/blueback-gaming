@@ -7,6 +7,7 @@ import { fileCase, caseScript, decide, verdictLines } from './kc-court.js';
 import { municipalDocket,municipalOffense,municipalMinute } from './kc-municipal-justice.js';
 import { soul } from './kc-souls.js';
 import { TOTAL, GROUPS, caseAt, nextCase, countIn, caseLines, verdict } from './court-cases.js';
+import { AudioEngine } from './simkit-core.js'; // SimKit: the court's voice playback runs on the shared AudioEngine
 
 // Original courtroom art; dimensions in metres. No external meshes, photographs or licensing.
 const $ = (id) => document.getElementById(id);
@@ -307,7 +308,16 @@ class TrialFSM {
   }
 }
 /* Autonomous speech: the court speaks for itself, each person in their own voice, and moves on when they finish. */
-const voice = new Speaker();
+/* The Speaker keeps its per-name voices; the utterance itself is spoken by the
+   SimKit AudioEngine, through a synth-shaped adapter: same voice, pitch, rate
+   and end/error handlers the Speaker chose — only the path changed. */
+const courtAudio = new AudioEngine();
+const engineSynth = {
+  speak(u) { courtAudio.speak(u.text, { voice: u.voice, pitch: u.pitch, rate: u.rate, lang: u.lang, onend: u.onend, onerror: u.onerror }); },
+  cancel() { courtAudio.stop(); },
+  getVoices() { try { return globalThis.speechSynthesis?.getVoices?.() || []; } catch { return []; } },
+};
+const voice = new Speaker({ synth: engineSynth });
 let auto = !params.has('manual');
 const speakNow = (n, text) => { voice.stop(); if (auto) voice.say({ who: n.name, text }, () => fsm.next()); else if (voice.sound) voice.say({ who: n.name, text }); };
 TrialFSM.prototype.onLine = function (n, text) { speakNow(n, text); };

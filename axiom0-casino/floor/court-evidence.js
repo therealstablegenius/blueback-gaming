@@ -9,6 +9,7 @@ import * as THREE from './three.module.js';
 import { buildSchoolCourt } from './simkit-court-view.js';
 import { ScenarioEngine, EventBus, Telemetry, downloadLog } from './simkit-core.js';
 import { LAW_TRACKS, CASE_FILE } from './simkit-law.js';
+import { LAW_TOTAL, lawCaseAt } from './court-law-cases.js';
 
 const $ = (id) => document.getElementById(id);
 const stage = $('evidence-stage');
@@ -57,5 +58,10 @@ function startTrack(id) {
 }
 for (const b of document.querySelectorAll('[data-track]')) b.addEventListener('click', () => startTrack(b.dataset.track));
 $('case-record').textContent = `${CASE_FILE.title} — ${CASE_FILE.jurisdiction}. ` + CASE_FILE.record.join(' ');
+// The Law Library (court-law-cases.js): the law decks grew a docket of their
+// own — twelve charges against the record itself, built exactly the way the
+// big docket builds its thousand. One is on the board for every visit.
+const lawCase = lawCaseAt(1 + Math.floor(Math.random() * LAW_TOTAL));
+if (lawCase) $('law-record').textContent = `FROM THE LAW LIBRARY — ${lawCase.id}: ${lawCase.charge} (${lawCase.city ? 'city court' : 'circuit court'}). The charge: ${lawCase.scene}. The record shows: ${lawCase.evidence} The defense answers: ${lawCase.defense} On conviction: ${lawCase.term}.`;
 $('log-btn').addEventListener('click', () => downloadLog(telemetry.json({ game: 'yard-court-evidence-review', track: trackId }), 'json', 'yard-court-evidence-log'));
 startTrack('evidence');

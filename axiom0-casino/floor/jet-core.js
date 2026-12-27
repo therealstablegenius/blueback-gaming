@@ -34,16 +34,22 @@ export const KT = 1.94384, FT = 3.28084, G = 9.80665;
  * vr rotate, vapp final approach, vcruise, ceiling (ft); pitchRate / rollRate shape the stick feel.
  */
 const base = { cd0: 0.026, k: 0.052, stallAlpha: 0.27, flapCL: 0.38, flapCD: 0.048, gearCD: 0.024, retract: true, caps: false, pitchRate: 0.32, rollRate: 1.25, spoolUp: 1.8, spoolDown: 1.2, span: 11.8, eye: [-0.3, 2.0, -2.05] };
+// Fidelity correction (2026-12-26, Chamber Flight Grade 3 battery): the Mule's
+// documented Vr (62 kt) sat below the model's own stall speed for its weight and
+// wing (~70 kt) — it could not lift at Vr at any technique; corrected to 76 kt.
+// The Longbow's Vr (118 kt) measured 127.5 kt at liftoff (+8.05%, outside the +8%
+// band); corrected to 124 kt. Both corrections are pinned by the battery in
+// chamber-flight.js, which fails if liftoff drifts from Vr again.
 export const AIRCRAFT = Object.freeze({
   sj50: Object.freeze({ ...base, id: 'sj50', name: 'STRATUS SJ50', kind: 'Personal jet', radio: 'Vision jet', seats: 7, mass: 2722, wingArea: 18, maxThrust: 8200, gearHeight: 1.35, vr: 85 / KT, vapp: 88 / KT, vcruise: 300 / KT, ceiling: 31000, caps: true, span: 11.8,
     blurb: 'Single-engine personal jet with the engine on its back, a whole-airframe parachute and a glass cockpit. The way to cross Missouri.' }),
   skylark: Object.freeze({ ...base, id: 'skylark', name: 'SKYLARK 172', kind: 'Piston trainer', radio: 'Skylark', seats: 4, mass: 1110, wingArea: 16.2, maxThrust: 2900, power: 119000, gearHeight: 1.05, retract: false, gearCD: 0.018, cd0: 0.031, k: 0.045, vr: 55 / KT, vapp: 65 / KT, vcruise: 120 / KT, ceiling: 13000, pitchRate: 0.42, rollRate: 1.1, spoolUp: 0.6, spoolDown: 0.5, span: 11, eye: [-0.3, 1.75, -0.6],
     blurb: 'High-wing four-seater. Slow, forgiving, fixed gear — the best way to learn the stick, the flaps and the landing flare.' }),
-  mule: Object.freeze({ ...base, id: 'mule', name: 'MULE 100', kind: 'Turboprop utility', radio: 'Mule', seats: 10, mass: 3290, wingArea: 22.3, maxThrust: 12500, power: 560000, gearHeight: 1.35, retract: false, gearCD: 0.022, cd0: 0.034, vr: 62 / KT, vapp: 78 / KT, vcruise: 170 / KT, ceiling: 25000, pitchRate: 0.36, rollRate: 1.0, spoolUp: 1.0, spoolDown: 0.8, span: 13.7, eye: [-0.35, 2.25, -1.2],
+  mule: Object.freeze({ ...base, id: 'mule', name: 'MULE 100', kind: 'Turboprop utility', radio: 'Mule', seats: 10, mass: 3290, wingArea: 22.3, maxThrust: 12500, power: 560000, gearHeight: 1.35, retract: false, gearCD: 0.022, cd0: 0.034, vr: 76 / KT, vapp: 78 / KT, vcruise: 170 / KT, ceiling: 25000, pitchRate: 0.36, rollRate: 1.0, spoolUp: 1.0, spoolDown: 0.8, span: 13.7, eye: [-0.35, 2.25, -1.2],
     blurb: 'Big-tired, big-winged bush plane. Hauls ten, lands short on grass, climbs like an elevator. Fixed gear.' }),
   redtail: Object.freeze({ ...base, id: 'redtail', name: 'RED TAIL', kind: 'WWII fighter', radio: 'Red Tail', seats: 1, mass: 4100, wingArea: 21.8, maxThrust: 17000, power: 1110000, gearHeight: 1.45, cd0: 0.021, k: 0.06, vr: 100 / KT, vapp: 105 / KT, vcruise: 330 / KT, ceiling: 35000, pitchRate: 0.55, rollRate: 2.4, spoolUp: 0.7, spoolDown: 0.6, span: 11.3, eye: [0, 2.25, 0.2],
     blurb: 'A silver propeller fighter with its tail painted red, in honor of the Tuskegee Airmen of the 332nd Fighter Group. Rolls fast and climbs hard.' }),
-  longbow: Object.freeze({ ...base, id: 'longbow', name: 'LONGBOW 7', kind: 'Midsize business jet', radio: 'Longbow', seats: 9, mass: 16000, wingArea: 48.5, maxThrust: 58000, gearHeight: 1.6, cd0: 0.022, k: 0.05, vr: 118 / KT, vapp: 122 / KT, vcruise: 440 / KT, ceiling: 45000, pitchRate: 0.26, rollRate: 0.9, spoolUp: 2.4, spoolDown: 1.6, span: 21, eye: [-0.45, 2.35, -6.6], flapCL: 0.5,
+  longbow: Object.freeze({ ...base, id: 'longbow', name: 'LONGBOW 7', kind: 'Midsize business jet', radio: 'Longbow', seats: 9, mass: 16000, wingArea: 48.5, maxThrust: 58000, gearHeight: 1.6, cd0: 0.022, k: 0.05, vr: 124 / KT, vapp: 122 / KT, vcruise: 440 / KT, ceiling: 45000, pitchRate: 0.26, rollRate: 0.9, spoolUp: 2.4, spoolDown: 1.6, span: 21, eye: [-0.45, 2.35, -6.6], flapCL: 0.5,
     blurb: 'Two engines, swept wings, a cabin for nine. The fastest thing in the hangar — and the longest landing. Use all 1,200 m.' }),
 });
 export const SJ50 = AIRCRAFT.sj50;
@@ -237,7 +243,10 @@ export class JetCore {
   integrate(dt, dv) {
     const c = this.aero, m = this.ac.mass, inv = 1 / dt;
     this.syncAero();
-    c.force[0] = m * dv.x * inv; c.force[1] = m * (dv.y * inv + G); c.force[2] = m * dv.z * inv;
+    // Through the kernel's externalForce channel (2026-12-26): writing
+    // c.force here never survived — _evalDerivative overwrites it with its
+    // own aero total before integrating, which froze kernel-mode flight.
+    c.externalForce[0] = m * dv.x * inv; c.externalForce[1] = m * (dv.y * inv + G); c.externalForce[2] = m * dv.z * inv;
     c.torque[0] = c.torque[1] = c.torque[2] = 0; c.dt = dt; c.step();
     const s = c.state; this.pos.set(s[0], s[1] - this.msl0, s[2]); this.vel.set(s[3], s[4], s[5]); this.aeroHash = c.telemetry[5];
   }

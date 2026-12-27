@@ -9,6 +9,8 @@ import { campaign, sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { ROUTE, Table, Truck, RIG, brokerLine, START_CASH, WIN_CASH, JAIL } from './diesel-core.js';
 import { yardStart, yardStep } from './simkit-dynamics.js'; // SimKit yard drill rides along on the dock stage (classroom articulation model)
+import { RIG_REGISTRY } from './simkit-rig.js'; // the dock stage's rig is the shared registry's 'single' manifest
+const YARD_RIG = RIG_REGISTRY.get('single');
 import { pbr } from './kc-kit.js';
 import { createKCSky } from './kc-sky.js';
 import { createRecord } from './run-record.js';
@@ -482,7 +484,7 @@ function driveFrame(dt) {
   poseRig(rigs[D.k], t);
   // SimKit yard drill: mirror the driver's own inputs into the classroom
   // articulation model while backing to the door; its verdict rides endDrive.
-  if (D.stage === 'dock') { D.yard ??= yardStart('single'); yardStep(D.yard, { throttle: inp.reverse ? -inp.throttle : inp.throttle, brake: inp.brake > 0.05, steer: inp.steer }, dt); }
+  if (D.stage === 'dock') { D.yard ??= yardStart(YARD_RIG.kind); yardStep(D.yard, { throttle: inp.reverse ? -inp.throttle : inp.throttle, brake: inp.brake > 0.05, steer: inp.steer }, dt); }
   if (t.jackknifed) { D.jackT += dt; if (D.jackT > 2) { toast('Jackknifed! The wrecker straightened you out. Easy on the brakes in the turns.', 4000); t.jackknifed = false; t.trailerHdg = t.hdg; t.v = 0; D.jackT = 0; } }
   const pr = project(t.x, t.z); D.prog = (pr.s - D.startS + LOOP) % LOOP; if (D.prog > LOOP - 200) D.prog = 0;
   const dep = depots[D.target], toLot = Math.hypot(dep.lotC.x - t.x, dep.lotC.z - t.z);

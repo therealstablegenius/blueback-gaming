@@ -131,5 +131,13 @@
 ["lb-g276781","Beirut","Lebanon",33.89332,35.50157],
 ["ro-g683506","Bucharest","Romania",44.43225,26.10626],
 ["by-g625144","Minsk","Belarus",53.90019,27.56653],
-["at-g2761369","Vienna","Austria",48.20849,16.37208]
+["at-g2761369","Vienna","Austria",48.20849,16.37208],
+["ug-g232422","Kampala","Uganda",0.31628,32.58219],
+["kh-g1821306","Phnom Penh","Cambodia",11.56245,104.91601],
+["lr-g2274895","Monrovia","Liberia",6.30054,-10.7969],
+["py-g3439389","Asunción","Paraguay",-25.28646,-57.647],
+["my-g1735161","Kuala Lumpur","Malaysia",3.1412,101.68653],
+["np-g1283240","Kathmandu","Nepal",27.70169,85.3206],
+["td-g2427123","N'Djamena","Chad",12.10672,15.0444],
+["mg-g1070940","Antananarivo","Madagascar",-18.91368,47.53613]
 ]

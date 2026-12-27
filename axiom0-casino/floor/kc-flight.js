@@ -38,7 +38,7 @@ export class KernelTrack {
   move(dt, x, y, z, vx, vy, vz, heading = 0, pitch = 0, roll = 0) {
     const c = this.core, s = c.state, m = c.mass, inv = 1 / dt;
     s[0] = x; s[1] = y + this.msl0; s[2] = z; this.attitude(heading, pitch, roll);
-    c.force[0] = m * (vx - s[3]) * inv; c.force[1] = m * ((vy - s[4]) * inv + ISA.G0); c.force[2] = m * (vz - s[5]) * inv;
+    c.externalForce[0] = m * (vx - s[3]) * inv; c.externalForce[1] = m * ((vy - s[4]) * inv + ISA.G0); c.externalForce[2] = m * (vz - s[5]) * inv; // externalForce channel (2026-12-26): c.force is overwritten by the kernel's own aero total inside _evalDerivative
     c.torque[0] = c.torque[1] = c.torque[2] = 0; c.dt = dt; c.step();
     this.out[0] = s[0]; this.out[1] = s[1] - this.msl0; this.out[2] = s[2]; this.hash = c.telemetry[5];
     this.air(this.out[1], Math.hypot(s[3], s[4], s[5])); return this.out;

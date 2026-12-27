@@ -1,0 +1,4 @@
+{
+  "targetRepos": [],
+  "_note": "Paths are resolved relative to this package root by scripts/deploy-speech-suite.js. Empty by default: add target game-repo paths here (or pass them as CLI args) to sync the package. The release pass owns live deployment; this config only stages repo syncs."
+}

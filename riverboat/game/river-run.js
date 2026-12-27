@@ -16,6 +16,7 @@ import confluence from '../assets/confluence-mississippi.js';
 import patrolNight from '../assets/howard-patrol-night.js';
 import captain from '../assets/howard-the-captain.js';
 import { createHelm } from '../integration/simkit-helm.js'; // SimKit control-axis helm (classroom handling model)
+import { createPreSail } from '../integration/simkit-presail.js'; // SimKit pre-sail checklist (ScenarioEngine deck)
 
 const $ = (id) => document.getElementById(id);
 const CITIES = [
@@ -52,6 +53,7 @@ addEventListener('keyup', (e) => keys[e.code] = false);
 function bindHold(id, k) { const b = $(id); if (!b) return; const on = (e) => { e.preventDefault(); hold[k] = true; }; const off = () => hold[k] = false; b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointerleave', off); b.addEventListener('pointercancel', off); }
 bindHold('thUp', 'up'); bindHold('thDown', 'down'); bindHold('stLeft', 'left'); bindHold('stRight', 'right');
 const helmAxes = createHelm(); // the lever is the target; the axes are what the boat actually does
+const presail = createPreSail(); // the dockside checklist: eight stations, walked before every cast-off
 
 const sog = () => 4 + S.throttleEff * 34;
 const worldSpeed = () => (2 + S.throttleEff * 30) * 2.1;
@@ -89,6 +91,28 @@ $('fuelBtn').onclick = () => { if (S.docked === null) return; const c = CITIES[S
 $('fixBtn').onclick = () => { if (S.docked === null || S.damage <= 0) return; const cost = Math.round(S.damage * 12); if (cost > S.cash) return say('Repairs cost $' + cost + ' — you\'re short.'); S.cash -= cost; S.damage = 0; say('Patched and true. −$' + cost); openDock(S.docked); };
 $('restBtn').onclick = () => { if (S.docked === null) return; const c = CITIES[S.docked]; if (c.dock > S.cash) return say('Can\'t cover the dock fee.'); S.cash -= c.dock; S.hour = 6.5; S.day++; S.fogTarget = Math.random() < 0.3 ? 0.75 : 0; say('Night on the ' + c.boat + '. Dawn, day ' + S.day + '.'); openDock(S.docked); };
 $('departBtn').onclick = () => { if (cityNear() === CITIES.length - 1) return endGame(true, 'You tied up under the Arch with the river behind you.'); S.docked = null; $('dockCard').style.display = 'none'; say('Lines away. Downriver she goes.'); };
+// The pre-sail checklist, walked at the dock: the ScenarioEngine deck renders
+// one station at a time, and the helm's practice log is the player's to keep.
+function renderPreSail(fb = '') {
+  const e = presail.engine, step = e.steps[e.index];
+  $('psStep').textContent = `Station ${e.index + 1} of ${e.steps.length} — ${step.name}`;
+  $('psLesson').textContent = step.lesson;
+  $('psQ').textContent = step.question;
+  $('psA').textContent = step.choices[0] ?? '';
+  $('psB').textContent = step.choices[1] ?? '';
+  $('psFb').textContent = fb || (e.complete ? `Checklist complete — ${e.score} of ${e.steps.length}. The log is yours to keep.` : `Score ${e.score} of ${e.steps.length}`);
+}
+function answerPreSail(i) {
+  const ok = presail.engine.submit(i);
+  if (ok && !presail.engine.complete) presail.engine.focus(presail.engine.index + 1);
+  renderPreSail(ok ? 'Right call.' : 'The river would charge for that one — read the station note and try again.');
+}
+$('presailBtn').onclick = () => { $('dockCard').style.display = 'none'; $('presailCard').style.display = 'block'; presail.engine.focus(presail.engine.index); renderPreSail(); };
+$('psCloseBtn').onclick = () => { $('presailCard').style.display = 'none'; if (S.docked !== null) $('dockCard').style.display = 'block'; };
+$('psA').onclick = () => answerPreSail(0);
+$('psB').onclick = () => answerPreSail(1);
+$('psLogBtn').onclick = () => presail.exportLog('json');
+$('logBtn').onclick = () => helmAxes.exportLog('json');
 $('dockBtn').onclick = () => { const i = cityNear(); if (i >= 0) openDock(i); };
 $('startBtn').onclick = () => { S.started = true; $('intro').style.display = 'none'; say('Downriver from the helm. Keep her in the light water between the buoys — the sounder tells the truth.'); };
 function showRefloat(cost, why) { const b = $('refloatBtn'); b.style.display = ''; b.textContent = 'REFLOAT — $' + cost + ' (' + why + ')'; b.onclick = () => { b.style.display = 'none'; S.ground = false; S.lat *= 0.3; charge(cost, 'Refloated.'); }; }
