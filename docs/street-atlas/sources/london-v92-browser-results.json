@@ -1,0 +1,436 @@
+[
+  {
+    "name": "desktop",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505172°N, 0.075596°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 901407352,
+        "expected": "LUDGATE HILL",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LUDGATE HILL",
+          "cross": "CREED LANE · 74 m",
+          "lat": "51.513917",
+          "lon": "-0.102056",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1787.3836661795347,
+          "z": -725.0960363522769
+        },
+        "blocked": [],
+        "hud": "LUDGATE HILL",
+        "gps": "51.513917°N, 0.102056°W"
+      },
+      {
+        "source": 539534606,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 12,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "TENNIS STREET · 26 m",
+          "lat": "51.501055",
+          "lon": "-0.091047",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2551.7513329933035,
+          "z": 705.9374130884861
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.501055°N, 0.091047°W"
+      },
+      {
+        "source": 539536396,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "CROSBY ROW · 10 m",
+          "lat": "51.500687",
+          "lon": "-0.089156",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2683.03166896333,
+          "z": 746.9192881111757
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.500687°N, 0.089156°W"
+      },
+      {
+        "source": 539536397,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "PILGRIMAGE STREET · 11 m",
+          "lat": "51.500591",
+          "lon": "-0.088899",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2700.8472197526103,
+          "z": 757.5555505027089
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.500591°N, 0.088899°W"
+      },
+      {
+        "source": 1164020778,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "TABARD STREET · 3 m",
+          "lat": "51.501103",
+          "lon": "-0.092087",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2479.513648586812,
+          "z": 700.5803416014751
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.500591°N, 0.088899°W"
+      },
+      {
+        "source": 210112374,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "TABARD STREET · 23 m",
+          "lat": "51.501033",
+          "lon": "-0.092364",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2460.292155071567,
+          "z": 708.412903028154
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.500591°N, 0.088899°W"
+      },
+      {
+        "source": 1080157925,
+        "expected": "SOUTHWARK STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "SOUTHWARK STREET",
+          "cross": "HOPTON STREET · 58 m",
+          "lat": "51.506661",
+          "lon": "-0.103246",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1704.7315912103313,
+          "z": 82.18070309524263
+        },
+        "blocked": [],
+        "hud": "SOUTHWARK STREET",
+        "gps": "51.506661°N, 0.103246°W"
+      }
+    ],
+    "movementM": 0.7676249367357298,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 901407352,
+        "expected": "LUDGATE HILL",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LUDGATE HILL",
+          "cross": "CREED LANE · 74 m",
+          "lat": "51.513917",
+          "lon": "-0.102056",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1787.3836661795347,
+          "z": -725.0960363522769
+        },
+        "blocked": [],
+        "hud": "LUDGATE HILL",
+        "gps": "51.513917°N, 0.102056°W"
+      },
+      {
+        "source": 539534606,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 12,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "TENNIS STREET · 26 m",
+          "lat": "51.501055",
+          "lon": "-0.091047",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2551.7513329933035,
+          "z": 705.9374130884861
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.501055°N, 0.091047°W"
+      },
+      {
+        "source": 539536396,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "CROSBY ROW · 10 m",
+          "lat": "51.500687",
+          "lon": "-0.089156",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2683.03166896333,
+          "z": 746.9192881111757
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.501055°N, 0.091047°W"
+      },
+      {
+        "source": 539536397,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "PILGRIMAGE STREET · 11 m",
+          "lat": "51.500591",
+          "lon": "-0.088899",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2700.8472197526103,
+          "z": 757.5555505027089
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.501055°N, 0.091047°W"
+      },
+      {
+        "source": 1164020778,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "TABARD STREET · 3 m",
+          "lat": "51.501103",
+          "lon": "-0.092087",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2479.513648586812,
+          "z": 700.5803416014751
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.501055°N, 0.091047°W"
+      },
+      {
+        "source": 210112374,
+        "expected": "LONG LANE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LONG LANE",
+          "cross": "TABARD STREET · 23 m",
+          "lat": "51.501033",
+          "lon": "-0.092364",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2460.292155071567,
+          "z": 708.412903028154
+        },
+        "blocked": [],
+        "hud": "LONG LANE",
+        "gps": "51.501055°N, 0.091047°W"
+      },
+      {
+        "source": 1080157925,
+        "expected": "SOUTHWARK STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "SOUTHWARK STREET",
+          "cross": "HOPTON STREET · 58 m",
+          "lat": "51.506661",
+          "lon": "-0.103246",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1704.7315912103313,
+          "z": 82.18070309524263
+        },
+        "blocked": [],
+        "hud": "SOUTHWARK STREET",
+        "gps": "51.506661°N, 0.103246°W"
+      }
+    ],
+    "movementM": 1.1928739349675368,
+    "errors": []
+  }
+]

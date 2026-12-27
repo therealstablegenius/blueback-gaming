@@ -1,0 +1,13 @@
+{
+  "source_pbf_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "ogr_matching_ways": 3,
+  "matched_vertices": 15,
+  "edges": 12,
+  "before_hud_matches": 4,
+  "after_hud_matches": 12,
+  "before_source_mapped": 0,
+  "after_source_mapped": 12,
+  "source_edge_midpoint_offset_m": 1.6433195258404804e-10,
+  "gps_rounding_max_m": 0.059415138188144576,
+  "scope": "same-source coordinate replay, not field survey or access/height/width/lane validation"
+}

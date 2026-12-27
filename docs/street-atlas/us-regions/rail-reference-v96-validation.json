@@ -1,0 +1,15 @@
+{
+  "result": "PASS",
+  "verified_source_features": 111781,
+  "vertices": 2875338,
+  "unique_ids": 111781,
+  "max_coordinate_difference_degrees": 0.0,
+  "max_length_rounding_error_m": 0.0004999917702903645,
+  "independent_wgs84_length_km": 277834.226656,
+  "state_memberships": 111783,
+  "sha256_and_zip_crc": "pass",
+  "chunk_count": 23,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "playable_street_additions": 0
+}

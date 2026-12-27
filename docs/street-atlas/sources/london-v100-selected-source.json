@@ -1,0 +1,393 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "selected_ways": 4
+  },
+  "ways": [
+    {
+      "source_id": 317711958,
+      "source_url": "https://www.openstreetmap.org/way/317711958",
+      "source_timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 25,
+      "nodes": [
+        8593935201,
+        8385470979
+      ],
+      "coordinates": [
+        [
+          -0.0866085,
+          51.5058668
+        ],
+        [
+          -0.0868483,
+          51.5059032
+        ]
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q63952943"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-duke_st_hill"
+      ],
+      "source_length_m": 17.083,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 8593935201,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            317711958,
+            1164042493
+          ]
+        },
+        {
+          "node": 8385470979,
+          "bundled_surface_neighbors": [
+            {
+              "id": 902848239,
+              "name_norm": "duke street hill",
+              "class": "primary"
+            }
+          ],
+          "same_name": [
+            902848239
+          ],
+          "all_highway_way_ids": [
+            317711958,
+            902848239
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    },
+    {
+      "source_id": 1069331415,
+      "source_url": "https://www.openstreetmap.org/way/1069331415",
+      "source_timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 7,
+      "nodes": [
+        8593935202,
+        247956796
+      ],
+      "coordinates": [
+        [
+          -0.0864338,
+          51.505841
+        ],
+        [
+          -0.0865231,
+          51.5058541
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q63952943"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-duke_st_hill"
+      ],
+      "source_length_m": 6.35,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 8593935202,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            1069331415,
+            1069331416
+          ]
+        },
+        {
+          "node": 247956796,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            1069331415,
+            1164042493,
+            1380807366
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    },
+    {
+      "source_id": 1069331416,
+      "source_url": "https://www.openstreetmap.org/way/1069331416",
+      "source_timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 10,
+      "nodes": [
+        3431443,
+        8593935202
+      ],
+      "coordinates": [
+        [
+          -0.0863501,
+          51.5058302
+        ],
+        [
+          -0.0864338,
+          51.505841
+        ]
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q63952943"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-duke_st_hill"
+      ],
+      "source_length_m": 5.916,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 3431443,
+          "bundled_surface_neighbors": [
+            {
+              "id": 19545033,
+              "name_norm": "tooley street",
+              "class": "residential"
+            },
+            {
+              "id": 902848240,
+              "name_norm": "tooley street",
+              "class": "primary"
+            }
+          ],
+          "same_name": [],
+          "all_highway_way_ids": [
+            19545033,
+            902848240,
+            1069331416
+          ]
+        },
+        {
+          "node": 8593935202,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            1069331415,
+            1069331416
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    },
+    {
+      "source_id": 1164042493,
+      "source_url": "https://www.openstreetmap.org/way/1164042493",
+      "source_timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 6,
+      "nodes": [
+        247956796,
+        8593935201
+      ],
+      "coordinates": [
+        [
+          -0.0865231,
+          51.5058541
+        ],
+        [
+          -0.0866085,
+          51.5058668
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q63952943"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-duke_st_hill"
+      ],
+      "source_length_m": 6.077,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 247956796,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            1069331415,
+            1164042493,
+            1380807366
+          ]
+        },
+        {
+          "node": 8593935201,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            317711958,
+            1164042493
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    }
+  ],
+  "limitations": "Surface-only source seam at Duke Street Hill/Tooley Street; traffic controls, lane width, legal routing, grade not validated."
+}

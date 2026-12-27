@@ -1,0 +1,57 @@
+state_fips,state,abbr,state_or_dc,county_road_archives_expected,county_road_archives_2026,county_archives_mixed_vintage,road_reference_status,road_distinct_2026_eligible_LINEARIDs,park_reference_area_ids,urban_reference_area_associations,rail_reference_source_associations,coastline_reference_record_associations,coastline_reference_status,new_runtime_mapped,new_gameplay_verified,new_playable_street_ids
+01,Alabama,AL,True,67,67,67,archive-complete 2026,312384,51,51,2358,9,geometry-ready reference,0,0,0
+02,Alaska,AK,True,30,30,30,archive-complete 2026,40355,27,11,203,442,geometry-ready reference,0,0,0
+04,Arizona,AZ,True,15,15,15,archive-complete 2026,388920,55,57,792,0,no positive-length source overlap,0,0,0
+05,Arkansas,AR,True,75,75,75,archive-complete 2026,256192,97,48,2904,0,no positive-length source overlap,0,0,0
+06,California,CA,True,58,58,58,archive-complete 2026,970205,512,192,6182,1060,geometry-ready reference,0,0,0
+08,Colorado,CO,True,64,64,64,archive-complete 2026,271672,55,60,2119,0,no positive-length source overlap,0,0,0
+09,Connecticut,CT,True,9,9,9,archive-complete 2026,89769,17,19,418,22,geometry-ready reference,0,0,0
+10,Delaware,DE,True,3,3,3,archive-complete 2026,32653,22,13,188,12,geometry-ready reference,0,0,0
+11,District of Columbia,DC,True,1,1,1,archive-complete 2026,4318,35,1,36,0,no positive-length source overlap,0,0,0
+12,Florida,FL,True,67,67,67,archive-complete 2026,656724,248,78,3449,317,geometry-ready reference,0,0,0
+13,Georgia,GA,True,159,158,159,archive-complete mixed-vintage (2026 gap remains),412443,94,80,3390,32,geometry-ready reference,0,0,0
+15,Hawaii,HI,True,5,5,5,archive-complete 2026,34022,38,15,2,90,geometry-ready reference,0,0,0
+16,Idaho,ID,True,44,44,44,archive-complete 2026,217282,48,27,873,0,no positive-length source overlap,0,0,0
+17,Illinois,IL,True,102,102,102,archive-complete 2026,424631,295,106,7997,2,geometry-ready reference,0,0,0
+18,Indiana,IN,True,92,92,92,archive-complete 2026,300769,207,81,5528,3,geometry-ready reference,0,0,0
+19,Iowa,IA,True,99,99,99,archive-complete 2026,168795,244,71,2585,0,no positive-length source overlap,0,0,0
+20,Kansas,KS,True,105,105,105,archive-complete 2026,224650,63,46,2990,0,no positive-length source overlap,0,0,0
+21,Kentucky,KY,True,120,120,120,archive-complete 2026,235565,65,67,3455,0,no positive-length source overlap,0,0,0
+22,Louisiana,LA,True,64,64,64,archive-complete 2026,244038,37,49,2015,337,geometry-ready reference,0,0,0
+23,Maine,ME,True,16,16,16,archive-complete 2026,121990,153,21,516,498,geometry-ready reference,0,0,0
+24,Maryland,MD,True,24,24,24,archive-complete 2026,213549,189,34,1099,64,geometry-ready reference,0,0,0
+25,Massachusetts,MA,True,14,14,14,archive-complete 2026,211369,125,24,889,111,geometry-ready reference,0,0,0
+26,Michigan,MI,True,83,83,83,archive-complete 2026,347989,129,100,2732,266,geometry-ready reference,0,0,0
+27,Minnesota,MN,True,87,87,87,archive-complete 2026,293450,181,73,2065,15,geometry-ready reference,0,0,0
+28,Mississippi,MS,True,82,82,82,archive-complete 2026,241425,28,37,1394,14,geometry-ready reference,0,0,0
+29,Missouri,MO,True,115,115,115,archive-complete 2026,432499,146,81,3147,0,no positive-length source overlap,0,0,0
+30,Montana,MT,True,56,56,56,archive-complete 2026,195186,135,22,1156,0,no positive-length source overlap,0,0,0
+31,Nebraska,NE,True,93,93,93,archive-complete 2026,162247,141,30,2789,0,no positive-length source overlap,0,0,0
+32,Nevada,NV,True,17,16,17,archive-complete mixed-vintage (2026 gap remains),195926,25,21,686,0,no positive-length source overlap,0,0,0
+33,New Hampshire,NH,True,10,10,10,archive-complete 2026,70231,33,21,113,4,geometry-ready reference,0,0,0
+34,New Jersey,NJ,True,21,21,21,archive-complete 2026,178500,84,22,1686,20,geometry-ready reference,0,0,0
+35,New Mexico,NM,True,33,33,33,archive-complete 2026,304828,94,33,598,0,no positive-length source overlap,0,0,0
+36,New York,NY,True,62,62,62,archive-complete 2026,345215,243,99,3514,44,geometry-ready reference,0,0,0
+37,North Carolina,NC,True,100,100,100,archive-complete 2026,466167,55,87,2073,12,geometry-ready reference,0,0,0
+38,North Dakota,ND,True,53,53,53,archive-complete 2026,157303,25,11,1463,0,no positive-length source overlap,0,0,0
+39,Ohio,OH,True,88,88,88,archive-complete 2026,418019,216,114,6177,15,geometry-ready reference,0,0,0
+40,Oklahoma,OK,True,77,76,77,archive-complete mixed-vintage (2026 gap remains),368409,42,52,1413,0,no positive-length source overlap,0,0,0
+41,Oregon,OR,True,36,36,36,archive-complete 2026,391678,231,62,1676,106,geometry-ready reference,0,0,0
+42,Pennsylvania,PA,True,67,67,67,archive-complete 2026,501189,346,103,5592,1,geometry-ready reference,0,0,0
+44,Rhode Island,RI,True,5,5,5,archive-complete 2026,30087,5,3,279,12,geometry-ready reference,0,0,0
+45,South Carolina,SC,True,46,46,46,archive-complete 2026,266686,67,51,1524,29,geometry-ready reference,0,0,0
+46,South Dakota,SD,True,66,66,66,archive-complete 2026,85296,27,21,1292,0,no positive-length source overlap,0,0,0
+47,Tennessee,TN,True,95,95,95,archive-complete 2026,309999,93,70,2416,0,no positive-length source overlap,0,0,0
+48,Texas,TX,True,254,254,254,archive-complete 2026,1293166,269,195,7303,39,geometry-ready reference,0,0,0
+49,Utah,UT,True,29,29,29,archive-complete 2026,265938,271,25,1522,0,no positive-length source overlap,0,0,0
+50,Vermont,VT,True,14,14,14,archive-complete 2026,44456,28,12,156,0,no positive-length source overlap,0,0,0
+51,Virginia,VA,True,133,133,133,archive-complete 2026,516125,157,57,2391,77,geometry-ready reference,0,0,0
+53,Washington,WA,True,39,39,39,archive-complete 2026,342341,424,61,1991,162,geometry-ready reference,0,0,0
+54,West Virginia,WV,True,55,55,55,archive-complete 2026,231652,93,28,1185,0,no positive-length source overlap,0,0,0
+55,Wisconsin,WI,True,72,72,72,archive-complete 2026,248888,328,86,2803,60,geometry-ready reference,0,0,0
+56,Wyoming,WY,True,23,23,23,archive-complete 2026,173811,22,18,653,0,no positive-length source overlap,0,0,0
+60,American Samoa,AS,False,not in scope,not in scope,not in scope,not in scope,not in scope,not acquired in this pass,1,0,23,geometry-ready reference,0,0,0
+66,Guam,GU,False,not in scope,not in scope,not in scope,not in scope,not in scope,not acquired in this pass,2,0,11,geometry-ready reference,0,0,0
+69,Commonwealth of the Northern Mariana Islands,MP,False,not in scope,not in scope,not in scope,not in scope,not in scope,not acquired in this pass,1,0,49,geometry-ready reference,0,0,0
+72,Puerto Rico,PR,False,not in scope,not in scope,not in scope,not in scope,not in scope,not acquired in this pass,26,6,197,geometry-ready reference,0,0,0
+78,United States Virgin Islands,VI,False,not in scope,not in scope,not in scope,not in scope,not in scope,not acquired in this pass,3,0,114,geometry-ready reference,0,0,0

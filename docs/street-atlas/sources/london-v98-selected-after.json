@@ -1,0 +1,126 @@
+{
+  "totalRoadSegments": 7299,
+  "samples": 6,
+  "exactCanonicalSamples": 6,
+  "exactSourceMappedSamples": 6,
+  "sourceMappedNameMatches": 6,
+  "maxSourceMappedMidpointOffsetM": 5.059122646262622e-11,
+  "maxGPSRoundingErrorM": 0.062178285738621046,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 94469418,
+      "edge": 0,
+      "lat": 51.5071189,
+      "lon": -0.07410939999999999,
+      "expected": "St. Katharine's Way",
+      "reported": "ST. KATHARINE'S WAY",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 4.5304064974393063e-13,
+      "sameNameOffsetM": 4.5304064974393063e-13,
+      "nearestRenderedOffsetM": 4.5304064974393063e-13,
+      "coordinateErrorM": 0.029867084685028873,
+      "identityKeys": [
+        "ldn-st_katharines_way"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 94469418,
+      "edge": 1,
+      "lat": 51.5074051,
+      "lon": -0.07405795000000001,
+      "expected": "St. Katharine's Way",
+      "reported": "ST. KATHARINE'S WAY",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 5.059122646262622e-11,
+      "sameNameOffsetM": 5.059122646262622e-11,
+      "nearestRenderedOffsetM": 5.059122646262622e-11,
+      "coordinateErrorM": 0.011658609340325286,
+      "identityKeys": [
+        "ldn-st_katharines_way"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 971616059,
+      "edge": 0,
+      "lat": 51.50799095,
+      "lon": -0.07393735,
+      "expected": "St. Katharine's Way",
+      "reported": "ST. KATHARINE'S WAY",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 4.503618570421024e-13,
+      "sameNameOffsetM": 4.503618570421024e-13,
+      "nearestRenderedOffsetM": 4.503618570421024e-13,
+      "coordinateErrorM": 0.024880730038781152,
+      "identityKeys": [
+        "ldn-st_katharines_way"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 971616059,
+      "edge": 1,
+      "lat": 51.50849685,
+      "lon": -0.07382464999999999,
+      "expected": "St. Katharine's Way",
+      "reported": "ST. KATHARINE'S WAY",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 4.4798367127814635e-13,
+      "sameNameOffsetM": 4.4798367127814635e-13,
+      "nearestRenderedOffsetM": 4.4798367127814635e-13,
+      "coordinateErrorM": 0.029442834663225705,
+      "identityKeys": [
+        "ldn-st_katharines_way"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 971616060,
+      "edge": 0,
+      "lat": 51.5076435,
+      "lon": -0.0740084,
+      "expected": "St. Katharine's Way",
+      "reported": "ST. KATHARINE'S WAY",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 2.254014146802412e-13,
+      "sameNameOffsetM": 2.254014146802412e-13,
+      "nearestRenderedOffsetM": 2.254014146802412e-13,
+      "coordinateErrorM": 0.062178285738621046,
+      "identityKeys": [
+        "ldn-st_katharines_way"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1240918752,
+      "edge": 0,
+      "lat": 51.4998685,
+      "lon": -0.1095852,
+      "expected": "Frazier Street",
+      "reported": "FRAZIER STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 3.515820926866548e-13,
+      "sameNameOffsetM": 3.515820926866548e-13,
+      "nearestRenderedOffsetM": 3.515820926866548e-13,
+      "coordinateErrorM": 0.057359628928946645,
+      "identityKeys": [
+        "ldn-frazier_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ]
+}

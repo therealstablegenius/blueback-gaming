@@ -1,0 +1,2 @@
+street_key,v85_reserved_way_id,v85_reserved_geometry_wgs84,v85_reserved_source_url,v85_reserved_source_date,v85_reserved_verification,v85_reserved_live_status
+ldn-laurence_pountney_ln,8020674,"[[-0.0883743,51.5105127],[-0.0883473,51.5105067],[-0.0882666,51.510489]]",https://www.openstreetmap.org/way/8020674,2026-12-24,Raw OSM independent replay and geometry/HUD model samples; actual browser test evidence in source validation,"reserve only, no production change"

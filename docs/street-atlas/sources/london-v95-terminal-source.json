@@ -1,0 +1,250 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "named_ways_touching_box": 5348,
+    "class_hold": 2389,
+    "boundary_hold": 140,
+    "policy_or_other_tag_hold": 295,
+    "lane_surface_hold": 179,
+    "exact_id_name_safe_surface_candidates": 45,
+    "short_edge_hold": 3,
+    "identity_hold": 7,
+    "terminal_candidates": 2,
+    "reviewed_candidates": 45,
+    "held_nonterminal": 43
+  },
+  "ways": [
+    {
+      "source_id": 3978932,
+      "source_url": "https://www.openstreetmap.org/way/3978932",
+      "source_timestamp": "2025-08-17 13:02:29+00:00",
+      "version": 15,
+      "nodes": [
+        12894718387,
+        10543014344,
+        12922951937,
+        7911267694,
+        7911267695,
+        7911231384,
+        25161375
+      ],
+      "coordinates": [
+        [
+          -0.0885956,
+          51.5090679
+        ],
+        [
+          -0.0885513,
+          51.5091895
+        ],
+        [
+          -0.0883942,
+          51.5095513
+        ],
+        [
+          -0.0883476,
+          51.5096567
+        ],
+        [
+          -0.0883339,
+          51.509689
+        ],
+        [
+          -0.0883116,
+          51.5097388
+        ],
+        [
+          -0.0882669,
+          51.5098383
+        ]
+      ],
+      "tags": {
+        "highway": "unclassified",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Swan Lane",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q65961412"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-swan_ln"
+      ],
+      "source_length_m": 88.645,
+      "baseline_mapping": "Bundled OSM public surface centerline",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 12894718387,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            3978932
+          ]
+        },
+        {
+          "node": 25161375,
+          "bundled_surface_neighbors": [
+            {
+              "id": 195555970,
+              "name_norm": "arthur street",
+              "class": "unclassified"
+            },
+            {
+              "id": 847806508,
+              "name_norm": "upper thames street",
+              "class": "primary"
+            }
+          ],
+          "same_name": [],
+          "all_highway_way_ids": [
+            3978932,
+            60974940,
+            195555970,
+            838414960,
+            847806508
+          ]
+        }
+      ],
+      "terminal_candidate": true
+    },
+    {
+      "source_id": 3978940,
+      "source_url": "https://www.openstreetmap.org/way/3978940",
+      "source_timestamp": "2025-10-14 19:08:39+00:00",
+      "version": 11,
+      "nodes": [
+        109737,
+        11786815770,
+        11786815776,
+        12895578155,
+        13233337343
+      ],
+      "coordinates": [
+        [
+          -0.0902377,
+          51.5103381
+        ],
+        [
+          -0.0902593,
+          51.5102915
+        ],
+        [
+          -0.0902672,
+          51.5102749
+        ],
+        [
+          -0.0903439,
+          51.5101288
+        ],
+        [
+          -0.0907616,
+          51.5092824
+        ]
+      ],
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "All Hallows Lane",
+        "ref:GB:usrn": "8100014",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "maxspeed",
+        "name",
+        "ref:GB:usrn",
+        "sidewalk:both",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-all_hallows_ln"
+      ],
+      "source_length_m": 122.864,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 109737,
+          "bundled_surface_neighbors": [
+            {
+              "id": 140267841,
+              "name_norm": "upper thames street",
+              "class": "primary"
+            }
+          ],
+          "same_name": [],
+          "all_highway_way_ids": [
+            3978940,
+            140267841
+          ]
+        },
+        {
+          "node": 13233337343,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            3978940
+          ]
+        }
+      ],
+      "terminal_candidate": true
+    }
+  ],
+  "limitations": "Terminal source endpoints have one highway-way incidence, exact nearby name-transition node, not evidence of legal road access or turns. Source nodes include traffic signals and give-way controls; rendered width inherited estimate 9 m; no verified lanes, signal phases, grade, deck, or legal turns. Node traffic controls and approaches retained in evidence but not simulated; no driving, legal turns or road access certification.",
+  "independent_ogr_ways": 5,
+  "replay": {
+    "broad": {
+      "samples": 268,
+      "before": 149,
+      "after": 149,
+      "lost": 0,
+      "lost_rows": []
+    },
+    "seam": {
+      "samples": 159,
+      "before": 117,
+      "after": 117,
+      "lost": 0,
+      "lost_rows": []
+    }
+  },
+  "source_node_controls": {
+    "3978932": {
+      "7911231384": "signalized crossing; lowered kerb; tactile paving",
+      "7911267694": "traffic signals forward",
+      "7911267695": "advanced cycle stop line forward"
+    },
+    "3978940": {
+      "11786815770": "give-way backward",
+      "11786815776": "unmarked crossing, lowered kerb, tactile paving"
+    }
+  },
+  "source_validation": "Raw OGR extraction independently reproduced full candidate ways and mapped-neighbor shared coordinates."
+}

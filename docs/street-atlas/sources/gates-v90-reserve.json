@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-27",
+  "status": [
+    "npm test : 1",
+    "npm run test:release : 1",
+    "npm run test:saas : 0",
+    "npm run build:casino : 0",
+    "python deploy/check-audio.py : 1",
+    "London v90 desktop/mobile : 0",
+    "Genine : 0",
+    "audio retry : 0",
+    "character-motion retry : 0"
+  ],
+  "npm_test": {
+    "pass": 493,
+    "total": 494,
+    "failure": "existing 530 narration lines"
+  },
+  "release": {
+    "pass": 177,
+    "total": 187,
+    "failure": "nine existing aero fixture imports; one generated module missing initially"
+  },
+  "character_motion_rebuilt": {
+    "pass": 32,
+    "total": 32
+  },
+  "saas": {
+    "pass": 5,
+    "total": 5
+  },
+  "build": "pass",
+  "audio_retry": "browser signal PASS, not device playback",
+  "browser": "desktop/mobile emulator pass",
+  "release_clearance": false
+}

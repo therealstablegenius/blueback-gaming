@@ -1,0 +1,21 @@
+{
+  "operation": "replace_library_file",
+  "status": "succeeded",
+  "path": "/Blueback-National-Rail-Reference-v96.zip",
+  "file_id": "file_0000000077a892128aff11ee2b32a7c9",
+  "library_file_id": "libfile_fde3_f-4bda8edf6c548191a95bae0c28458c79_5b02d22908b48191bfdd13f99fffdb44",
+  "file_name": "Blueback-National-Rail-Reference-v96.zip",
+  "current_version_number": 1,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "1"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 66244623,
+  "external_connectors_accessed": false
+}

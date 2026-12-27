@@ -1,0 +1,46 @@
+{
+  "main": "f7c52fef278751d007eed6de5abd5264c886ea96",
+  "compare": {
+    "repository_full_name": "therealstablegenius/blueback-gaming",
+    "base": "f7c52fef278751d007eed6de5abd5264c886ea96",
+    "head": "f7c52fef278751d007eed6de5abd5264c886ea96",
+    "status": "identical",
+    "ahead_by": 0,
+    "behind_by": 0,
+    "total_commits": 0,
+    "too_large": null,
+    "base_commit": {
+      "sha": "f7c52fef278751d007eed6de5abd5264c886ea96",
+      "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/f7c52fef278751d007eed6de5abd5264c886ea96",
+      "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/f7c52fef278751d007eed6de5abd5264c886ea96"
+    },
+    "merge_base_commit": {
+      "sha": "f7c52fef278751d007eed6de5abd5264c886ea96",
+      "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/f7c52fef278751d007eed6de5abd5264c886ea96",
+      "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/f7c52fef278751d007eed6de5abd5264c886ea96"
+    },
+    "files": []
+  },
+  "workflow_runs": [
+    {
+      "id": 52066986802,
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 707,
+      "jobs_url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/actions/runs/52066986802/jobs",
+      "logs_url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/actions/runs/52066986802/logs",
+      "workflow_id": 459992389
+    },
+    {
+      "id": 52066986803,
+      "name": "Deploy casino to Azure",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 536,
+      "jobs_url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/actions/runs/52066986803/jobs",
+      "logs_url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/actions/runs/52066986803/logs",
+      "workflow_id": 464113633
+    }
+  ]
+}

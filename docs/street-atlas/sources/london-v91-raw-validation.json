@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "independent_ogr_ways": 11,
+  "full_way_vertices": 25,
+  "limitations": "Full raw geometry only; no road-deck, grade or access claims."
+}

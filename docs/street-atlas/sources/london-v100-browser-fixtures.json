@@ -1,0 +1,674 @@
+[
+  {
+    "coordinates": [
+      [
+        -0.0751054,
+        51.5059016
+      ],
+      [
+        -0.0751616,
+        51.5058156
+      ]
+    ],
+    "expected_runtime_name": "TOWER BRIDGE",
+    "source_id": 153173956
+  },
+  {
+    "coordinates": [
+      [
+        -0.0755671,
+        51.505216
+      ],
+      [
+        -0.0756241,
+        51.5051289
+      ]
+    ],
+    "expected_runtime_name": "TOWER BRIDGE",
+    "source_id": 153173957
+  },
+  {
+    "coordinates": [
+      [
+        -0.0868702,
+        51.5104379
+      ],
+      [
+        -0.0868614,
+        51.5104578
+      ]
+    ],
+    "expected_runtime_name": "KING WILLIAM STREET",
+    "source_id": 1568077100
+  },
+  {
+    "coordinates": [
+      [
+        -0.0761842,
+        51.5012514
+      ],
+      [
+        -0.0764018,
+        51.5013246
+      ]
+    ],
+    "expected_runtime_name": "FAIR STREET",
+    "source_id": 35787904
+  },
+  {
+    "coordinates": [
+      [
+        -0.0782438,
+        51.5097782
+      ],
+      [
+        -0.0780776,
+        51.509911
+      ]
+    ],
+    "expected_runtime_name": "TRINITY SQUARE",
+    "source_id": 1069331413
+  },
+  {
+    "coordinates": [
+      [
+        -0.0783481,
+        51.5096627
+      ],
+      [
+        -0.0783808,
+        51.5095933
+      ]
+    ],
+    "expected_runtime_name": "TRINITY SQUARE",
+    "source_id": 1069331414
+  },
+  {
+    "coordinates": [
+      [
+        -0.0882415,
+        51.5099186
+      ],
+      [
+        -0.0882669,
+        51.5098383
+      ]
+    ],
+    "expected_runtime_name": "ARTHUR STREET",
+    "source_id": 195555970
+  },
+  {
+    "coordinates": [
+      [
+        -0.0885956,
+        51.5090679
+      ],
+      [
+        -0.0885513,
+        51.5091895
+      ]
+    ],
+    "expected_runtime_name": "SWAN LANE",
+    "source_id": 3978932
+  },
+  {
+    "coordinates": [
+      [
+        -0.0885513,
+        51.5091895
+      ],
+      [
+        -0.0883942,
+        51.5095513
+      ]
+    ],
+    "expected_runtime_name": "SWAN LANE",
+    "source_id": 3978932
+  },
+  {
+    "coordinates": [
+      [
+        -0.0883942,
+        51.5095513
+      ],
+      [
+        -0.0883476,
+        51.5096567
+      ]
+    ],
+    "expected_runtime_name": "SWAN LANE",
+    "source_id": 3978932
+  },
+  {
+    "coordinates": [
+      [
+        -0.0883476,
+        51.5096567
+      ],
+      [
+        -0.0883339,
+        51.509689
+      ]
+    ],
+    "expected_runtime_name": "SWAN LANE",
+    "source_id": 3978932
+  },
+  {
+    "coordinates": [
+      [
+        -0.0883339,
+        51.509689
+      ],
+      [
+        -0.0883116,
+        51.5097388
+      ]
+    ],
+    "expected_runtime_name": "SWAN LANE",
+    "source_id": 3978932
+  },
+  {
+    "coordinates": [
+      [
+        -0.0883116,
+        51.5097388
+      ],
+      [
+        -0.0882669,
+        51.5098383
+      ]
+    ],
+    "expected_runtime_name": "SWAN LANE",
+    "source_id": 3978932
+  },
+  {
+    "coordinates": [
+      [
+        -0.0902377,
+        51.5103381
+      ],
+      [
+        -0.0902593,
+        51.5102915
+      ]
+    ],
+    "expected_runtime_name": "ALL HALLOWS LANE",
+    "source_id": 3978940
+  },
+  {
+    "coordinates": [
+      [
+        -0.0902593,
+        51.5102915
+      ],
+      [
+        -0.0902672,
+        51.5102749
+      ]
+    ],
+    "expected_runtime_name": "ALL HALLOWS LANE",
+    "source_id": 3978940
+  },
+  {
+    "coordinates": [
+      [
+        -0.0902672,
+        51.5102749
+      ],
+      [
+        -0.0903439,
+        51.5101288
+      ]
+    ],
+    "expected_runtime_name": "ALL HALLOWS LANE",
+    "source_id": 3978940
+  },
+  {
+    "coordinates": [
+      [
+        -0.0903439,
+        51.5101288
+      ],
+      [
+        -0.0907616,
+        51.5092824
+      ]
+    ],
+    "expected_runtime_name": "ALL HALLOWS LANE",
+    "source_id": 3978940
+  },
+  {
+    "coordinates": [
+      [
+        -0.0920253,
+        51.5137836
+      ],
+      [
+        -0.0916454,
+        51.5137251
+      ]
+    ],
+    "expected_runtime_name": "CHEAPSIDE",
+    "source_id": 958716470
+  },
+  {
+    "coordinates": [
+      [
+        -0.0916454,
+        51.5137251
+      ],
+      [
+        -0.0914319,
+        51.5136923
+      ]
+    ],
+    "expected_runtime_name": "CHEAPSIDE",
+    "source_id": 1378991585
+  },
+  {
+    "coordinates": [
+      [
+        -0.0965089,
+        51.5072673
+      ],
+      [
+        -0.0965054,
+        51.507294
+      ]
+    ],
+    "expected_runtime_name": "EMERSON STREET",
+    "source_id": 4253886
+  },
+  {
+    "coordinates": [
+      [
+        -0.0965054,
+        51.507294
+      ],
+      [
+        -0.0965041,
+        51.5073187
+      ]
+    ],
+    "expected_runtime_name": "NEW GLOBE WALK",
+    "source_id": 60908712
+  },
+  {
+    "coordinates": [
+      [
+        -0.0963966,
+        51.5076899
+      ],
+      [
+        -0.0963698,
+        51.507845
+      ]
+    ],
+    "expected_runtime_name": "NEW GLOBE WALK",
+    "source_id": 60908712
+  },
+  {
+    "coordinates": [
+      [
+        -0.0963698,
+        51.507845
+      ],
+      [
+        -0.096358,
+        51.5079106
+      ]
+    ],
+    "expected_runtime_name": "NEW GLOBE WALK",
+    "source_id": 60908712
+  },
+  {
+    "coordinates": [
+      [
+        -0.096358,
+        51.5079106
+      ],
+      [
+        -0.0963565,
+        51.5079237
+      ]
+    ],
+    "expected_runtime_name": "NEW GLOBE WALK",
+    "source_id": 60908712
+  },
+  {
+    "coordinates": [
+      [
+        -0.0965041,
+        51.5073187
+      ],
+      [
+        -0.0963966,
+        51.5076899
+      ]
+    ],
+    "expected_runtime_name": "NEW GLOBE WALK",
+    "source_id": 60908712
+  },
+  {
+    "coordinates": [
+      [
+        -0.0741288,
+        51.5069856
+      ],
+      [
+        -0.07409,
+        51.5072522
+      ]
+    ],
+    "expected_runtime_name": "ST. KATHARINE'S WAY",
+    "source_id": 94469418
+  },
+  {
+    "coordinates": [
+      [
+        -0.07409,
+        51.5072522
+      ],
+      [
+        -0.0740259,
+        51.507558
+      ]
+    ],
+    "expected_runtime_name": "ST. KATHARINE'S WAY",
+    "source_id": 94469418
+  },
+  {
+    "coordinates": [
+      [
+        -0.0739909,
+        51.507729
+      ],
+      [
+        -0.0738838,
+        51.5082529
+      ]
+    ],
+    "expected_runtime_name": "ST. KATHARINE'S WAY",
+    "source_id": 971616059
+  },
+  {
+    "coordinates": [
+      [
+        -0.0738838,
+        51.5082529
+      ],
+      [
+        -0.0737655,
+        51.5087408
+      ]
+    ],
+    "expected_runtime_name": "ST. KATHARINE'S WAY",
+    "source_id": 971616059
+  },
+  {
+    "coordinates": [
+      [
+        -0.0740259,
+        51.507558
+      ],
+      [
+        -0.0739909,
+        51.507729
+      ]
+    ],
+    "expected_runtime_name": "ST. KATHARINE'S WAY",
+    "source_id": 971616060
+  },
+  {
+    "coordinates": [
+      [
+        -0.1097192,
+        51.4999008
+      ],
+      [
+        -0.1094512,
+        51.4998362
+      ]
+    ],
+    "expected_runtime_name": "FRAZIER STREET",
+    "source_id": 1240918752
+  },
+  {
+    "coordinates": [
+      [
+        -0.1171373,
+        51.503904
+      ],
+      [
+        -0.1169722,
+        51.5041793
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 240228802
+  },
+  {
+    "coordinates": [
+      [
+        -0.1169722,
+        51.5041793
+      ],
+      [
+        -0.1169132,
+        51.5042777
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 240228802
+  },
+  {
+    "coordinates": [
+      [
+        -0.1169132,
+        51.5042777
+      ],
+      [
+        -0.1168813,
+        51.5043321
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 240228802
+  },
+  {
+    "coordinates": [
+      [
+        -0.1168813,
+        51.5043321
+      ],
+      [
+        -0.1168204,
+        51.5044173
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 240228802
+  },
+  {
+    "coordinates": [
+      [
+        -0.1168204,
+        51.5044173
+      ],
+      [
+        -0.1167509,
+        51.5045122
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 240228802
+  },
+  {
+    "coordinates": [
+      [
+        -0.1167509,
+        51.5045122
+      ],
+      [
+        -0.116712,
+        51.5045603
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 240228802
+  },
+  {
+    "coordinates": [
+      [
+        -0.116712,
+        51.5045603
+      ],
+      [
+        -0.1166205,
+        51.5046736
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 240228802
+  },
+  {
+    "coordinates": [
+      [
+        -0.1166205,
+        51.5046736
+      ],
+      [
+        -0.1165958,
+        51.5047072
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 240228802
+  },
+  {
+    "coordinates": [
+      [
+        -0.1165958,
+        51.5047072
+      ],
+      [
+        -0.1164282,
+        51.5048958
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 240228802
+  },
+  {
+    "coordinates": [
+      [
+        -0.1164282,
+        51.5048958
+      ],
+      [
+        -0.1162006,
+        51.50514
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 371146645
+  },
+  {
+    "coordinates": [
+      [
+        -0.1175866,
+        51.502932
+      ],
+      [
+        -0.1175679,
+        51.5030567
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 1336509875
+  },
+  {
+    "coordinates": [
+      [
+        -0.1175679,
+        51.5030567
+      ],
+      [
+        -0.1175577,
+        51.5030914
+      ]
+    ],
+    "expected_runtime_name": "BELVEDERE ROAD",
+    "source_id": 1336509875
+  },
+  {
+    "coordinates": [
+      [
+        -0.0861815,
+        51.5058048
+      ],
+      [
+        -0.0863501,
+        51.5058302
+      ]
+    ],
+    "expected_runtime_name": "TOOLEY STREET",
+    "source_id": 902848240
+  },
+  {
+    "coordinates": [
+      [
+        -0.0866085,
+        51.5058668
+      ],
+      [
+        -0.0868483,
+        51.5059032
+      ]
+    ],
+    "expected_runtime_name": "DUKE STREET HILL",
+    "source_id": 317711958
+  },
+  {
+    "coordinates": [
+      [
+        -0.0864338,
+        51.505841
+      ],
+      [
+        -0.0865231,
+        51.5058541
+      ]
+    ],
+    "expected_runtime_name": "DUKE STREET HILL",
+    "source_id": 1069331415
+  },
+  {
+    "coordinates": [
+      [
+        -0.0863501,
+        51.5058302
+      ],
+      [
+        -0.0864338,
+        51.505841
+      ]
+    ],
+    "expected_runtime_name": "DUKE STREET HILL",
+    "source_id": 1069331416
+  },
+  {
+    "coordinates": [
+      [
+        -0.0865231,
+        51.5058541
+      ],
+      [
+        -0.0866085,
+        51.5058668
+      ]
+    ],
+    "expected_runtime_name": "DUKE STREET HILL",
+    "source_id": 1164042493
+  }
+]

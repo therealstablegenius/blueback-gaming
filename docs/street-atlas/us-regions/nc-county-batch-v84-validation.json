@@ -1,0 +1,190 @@
+{
+  "county_associations": 195906,
+  "county_count": 41,
+  "county_topology": {
+    "37119": {
+      "endpoint_components": 17705,
+      "exact_endpoint_nodes": 39149
+    },
+    "37121": {
+      "endpoint_components": 1607,
+      "exact_endpoint_nodes": 3970
+    },
+    "37123": {
+      "endpoint_components": 1227,
+      "exact_endpoint_nodes": 3373
+    },
+    "37125": {
+      "endpoint_components": 3577,
+      "exact_endpoint_nodes": 9022
+    },
+    "37127": {
+      "endpoint_components": 2668,
+      "exact_endpoint_nodes": 6256
+    },
+    "37129": {
+      "endpoint_components": 4208,
+      "exact_endpoint_nodes": 9943
+    },
+    "37131": {
+      "endpoint_components": 880,
+      "exact_endpoint_nodes": 2047
+    },
+    "37133": {
+      "endpoint_components": 4463,
+      "exact_endpoint_nodes": 10384
+    },
+    "37135": {
+      "endpoint_components": 3317,
+      "exact_endpoint_nodes": 7919
+    },
+    "37137": {
+      "endpoint_components": 691,
+      "exact_endpoint_nodes": 1711
+    },
+    "37139": {
+      "endpoint_components": 878,
+      "exact_endpoint_nodes": 2262
+    },
+    "37141": {
+      "endpoint_components": 2042,
+      "exact_endpoint_nodes": 5105
+    },
+    "37143": {
+      "endpoint_components": 560,
+      "exact_endpoint_nodes": 1586
+    },
+    "37145": {
+      "endpoint_components": 1354,
+      "exact_endpoint_nodes": 3136
+    },
+    "37147": {
+      "endpoint_components": 3633,
+      "exact_endpoint_nodes": 8325
+    },
+    "37149": {
+      "endpoint_components": 1228,
+      "exact_endpoint_nodes": 4022
+    },
+    "37151": {
+      "endpoint_components": 3527,
+      "exact_endpoint_nodes": 8115
+    },
+    "37153": {
+      "endpoint_components": 1520,
+      "exact_endpoint_nodes": 4716
+    },
+    "37155": {
+      "endpoint_components": 4429,
+      "exact_endpoint_nodes": 11304
+    },
+    "37157": {
+      "endpoint_components": 3013,
+      "exact_endpoint_nodes": 7183
+    },
+    "37159": {
+      "endpoint_components": 4190,
+      "exact_endpoint_nodes": 9710
+    },
+    "37161": {
+      "endpoint_components": 3178,
+      "exact_endpoint_nodes": 8485
+    },
+    "37163": {
+      "endpoint_components": 1952,
+      "exact_endpoint_nodes": 4463
+    },
+    "37165": {
+      "endpoint_components": 1115,
+      "exact_endpoint_nodes": 3340
+    },
+    "37167": {
+      "endpoint_components": 1637,
+      "exact_endpoint_nodes": 3982
+    },
+    "37169": {
+      "endpoint_components": 2136,
+      "exact_endpoint_nodes": 5017
+    },
+    "37171": {
+      "endpoint_components": 3970,
+      "exact_endpoint_nodes": 8873
+    },
+    "37173": {
+      "endpoint_components": 1440,
+      "exact_endpoint_nodes": 3830
+    },
+    "37175": {
+      "endpoint_components": 2290,
+      "exact_endpoint_nodes": 5874
+    },
+    "37177": {
+      "endpoint_components": 198,
+      "exact_endpoint_nodes": 761
+    },
+    "37179": {
+      "endpoint_components": 4841,
+      "exact_endpoint_nodes": 10772
+    },
+    "37181": {
+      "endpoint_components": 1204,
+      "exact_endpoint_nodes": 3075
+    },
+    "37183": {
+      "endpoint_components": 21219,
+      "exact_endpoint_nodes": 48091
+    },
+    "37185": {
+      "endpoint_components": 1098,
+      "exact_endpoint_nodes": 2691
+    },
+    "37187": {
+      "endpoint_components": 456,
+      "exact_endpoint_nodes": 1259
+    },
+    "37189": {
+      "endpoint_components": 2908,
+      "exact_endpoint_nodes": 7072
+    },
+    "37191": {
+      "endpoint_components": 2779,
+      "exact_endpoint_nodes": 6507
+    },
+    "37193": {
+      "endpoint_components": 3720,
+      "exact_endpoint_nodes": 10510
+    },
+    "37195": {
+      "endpoint_components": 1837,
+      "exact_endpoint_nodes": 4440
+    },
+    "37197": {
+      "endpoint_components": 2021,
+      "exact_endpoint_nodes": 5092
+    },
+    "37199": {
+      "endpoint_components": 1795,
+      "exact_endpoint_nodes": 4841
+    }
+  },
+  "endpoint_components_by_county_sum": 128511,
+  "exact_endpoint_nodes_by_county_sum": 308213,
+  "gameplay_verified": 0,
+  "held_count": 0,
+  "limitations": "Endpoint-only components summed by county; not a grade-aware navigation graph.",
+  "line_parts": 210134,
+  "missing_counties": [
+    "13303",
+    "32005",
+    "40067"
+  ],
+  "multi_county_ids": 128,
+  "national_union_status": "held pending prior membership replay",
+  "new_playable_identities": 0,
+  "passed": true,
+  "raw_geometry_replay": "archive checksum, CRC, source CRS, source attributes and every output vertex within 1e-9 degrees of independently intersected and transformed source geometry",
+  "runtime_mapped": 0,
+  "source_length_km": 160876.721935,
+  "unique_geometry_ids": 195778,
+  "unique_source_ids": 212755
+}

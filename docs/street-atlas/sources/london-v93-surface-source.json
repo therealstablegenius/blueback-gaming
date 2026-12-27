@@ -1,0 +1,216 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "named_ways_touching_box": 5348,
+    "class_hold": 2389,
+    "boundary_hold": 140,
+    "policy_or_other_tag_hold": 349,
+    "lane_surface_hold": 179,
+    "exact_id_name_safe_surface_candidates": 5,
+    "exact_join_candidates": 3,
+    "held_join_or_isolated": 2
+  },
+  "ways": [
+    {
+      "source_id": 35787904,
+      "source_url": "https://www.openstreetmap.org/way/35787904",
+      "source_timestamp": "2025-04-21 22:26:01+00:00",
+      "version": 10,
+      "nodes": [
+        34222680,
+        283064698
+      ],
+      "coordinates": [
+        [
+          -0.0761842,
+          51.5012514
+        ],
+        [
+          -0.0764018,
+          51.5013246
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "20 mph",
+        "name": "Fair Street",
+        "surface": "asphalt",
+        "cycleway:both": "no"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "maxspeed",
+        "name",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-fair_st"
+      ],
+      "source_length_m": 17.121,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 34222680,
+          "bundled_same_name": [
+            5070176,
+            24838488
+          ],
+          "candidate_same_name": []
+        },
+        {
+          "node": 283064698,
+          "bundled_same_name": [
+            839768840
+          ],
+          "candidate_same_name": []
+        }
+      ]
+    },
+    {
+      "source_id": 1069331413,
+      "source_url": "https://www.openstreetmap.org/way/1069331413",
+      "source_timestamp": "2025-01-22 10:56:57+00:00",
+      "version": 4,
+      "nodes": [
+        2952717601,
+        1556324679
+      ],
+      "coordinates": [
+        [
+          -0.0782438,
+          51.5097782
+        ],
+        [
+          -0.0780776,
+          51.509911
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Trinity Square",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "postal_code",
+        "sidewalk",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-trinity_square"
+      ],
+      "source_length_m": 18.718,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 2952717601,
+          "bundled_same_name": [
+            142680577
+          ],
+          "candidate_same_name": []
+        },
+        {
+          "node": 1556324679,
+          "bundled_same_name": [
+            633120788
+          ],
+          "candidate_same_name": []
+        }
+      ]
+    },
+    {
+      "source_id": 1069331414,
+      "source_url": "https://www.openstreetmap.org/way/1069331414",
+      "source_timestamp": "2025-10-20 17:07:30+00:00",
+      "version": 8,
+      "nodes": [
+        2528483735,
+        4117882844
+      ],
+      "coordinates": [
+        [
+          -0.0783481,
+          51.5096627
+        ],
+        [
+          -0.0783808,
+          51.5095933
+        ]
+      ],
+      "tags": {
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Trinity Square",
+        "sidewalk": "both",
+        "surface": "asphalt",
+        "cycleway:both": "no",
+        "sidewalk:both:surface": "paving_stones"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "postal_code",
+        "sidewalk",
+        "sidewalk:both:surface",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-trinity_square"
+      ],
+      "source_length_m": 8.042,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 2528483735,
+          "bundled_same_name": [
+            161715819
+          ],
+          "candidate_same_name": []
+        },
+        {
+          "node": 4117882844,
+          "bundled_same_name": [
+            628621086
+          ],
+          "candidate_same_name": []
+        }
+      ]
+    }
+  ],
+  "limitations": "Exact source continuity only; no lane, deck, access or turn or gameplay certification. Candidate geometry requires runtime regression before integration."
+}

@@ -1,0 +1,127 @@
+[
+  {
+    "coordinates": [
+      [
+        -0.0751054,
+        51.5059016
+      ],
+      [
+        -0.0751616,
+        51.5058156
+      ]
+    ],
+    "expected_runtime_name": "TOWER BRIDGE",
+    "source_id": 153173956
+  },
+  {
+    "coordinates": [
+      [
+        -0.0755671,
+        51.505216
+      ],
+      [
+        -0.0756241,
+        51.5051289
+      ]
+    ],
+    "expected_runtime_name": "TOWER BRIDGE",
+    "source_id": 153173957
+  },
+  {
+    "coordinates": [
+      [
+        -0.0868702,
+        51.5104379
+      ],
+      [
+        -0.0868614,
+        51.5104578
+      ]
+    ],
+    "expected_runtime_name": "KING WILLIAM STREET",
+    "source_id": 1568077100
+  },
+  {
+    "coordinates": [
+      [
+        -0.1116916,
+        51.4986068
+      ],
+      [
+        -0.1114989,
+        51.4985566
+      ],
+      [
+        -0.1114463,
+        51.4985421
+      ],
+      [
+        -0.1112975,
+        51.4985
+      ]
+    ],
+    "expected_runtime_name": "WESTMINSTER BRIDGE ROAD",
+    "source_id": 241783928
+  },
+  {
+    "coordinates": [
+      [
+        -0.1074803,
+        51.4985
+      ],
+      [
+        -0.1074065,
+        51.4985052
+      ],
+      [
+        -0.1073779,
+        51.4985077
+      ],
+      [
+        -0.1072514,
+        51.4985176
+      ]
+    ],
+    "expected_runtime_name": "WESTMINSTER BRIDGE ROAD",
+    "source_id": 967691103
+  },
+  {
+    "coordinates": [
+      [
+        -0.1180839,
+        51.5057589
+      ],
+      [
+        -0.121869,
+        51.506931
+      ],
+      [
+        -0.1222049,
+        51.50703
+      ]
+    ],
+    "expected_runtime_name": "GOLDEN JUBILEE BRIDGES",
+    "source_id": 4254120
+  },
+  {
+    "source_id": 8020674,
+    "expected_runtime_name": "LAURENCE POUNTNEY LANE",
+    "raw_source_name": "Laurence Pountney Lane",
+    "source_url": "https://www.openstreetmap.org/way/8020674",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.0883743,
+        51.5105127
+      ],
+      [
+        -0.0883473,
+        51.5105067
+      ],
+      [
+        -0.0882666,
+        51.510489
+      ]
+    ]
+  }
+]

@@ -1,0 +1,57 @@
+state_fips,state,abbr,state_or_dc,distinct_urban_areas,reference_status,runtime_mapped,gameplay_verified
+01,Alabama,AL,True,51,geometry-ready statistical urban areas,0,0
+02,Alaska,AK,True,11,geometry-ready statistical urban areas,0,0
+04,Arizona,AZ,True,57,geometry-ready statistical urban areas,0,0
+05,Arkansas,AR,True,48,geometry-ready statistical urban areas,0,0
+06,California,CA,True,192,geometry-ready statistical urban areas,0,0
+08,Colorado,CO,True,60,geometry-ready statistical urban areas,0,0
+09,Connecticut,CT,True,19,geometry-ready statistical urban areas,0,0
+10,Delaware,DE,True,13,geometry-ready statistical urban areas,0,0
+11,District of Columbia,DC,True,1,geometry-ready statistical urban areas,0,0
+12,Florida,FL,True,78,geometry-ready statistical urban areas,0,0
+13,Georgia,GA,True,80,geometry-ready statistical urban areas,0,0
+15,Hawaii,HI,True,15,geometry-ready statistical urban areas,0,0
+16,Idaho,ID,True,27,geometry-ready statistical urban areas,0,0
+17,Illinois,IL,True,106,geometry-ready statistical urban areas,0,0
+18,Indiana,IN,True,81,geometry-ready statistical urban areas,0,0
+19,Iowa,IA,True,71,geometry-ready statistical urban areas,0,0
+20,Kansas,KS,True,46,geometry-ready statistical urban areas,0,0
+21,Kentucky,KY,True,67,geometry-ready statistical urban areas,0,0
+22,Louisiana,LA,True,49,geometry-ready statistical urban areas,0,0
+23,Maine,ME,True,21,geometry-ready statistical urban areas,0,0
+24,Maryland,MD,True,34,geometry-ready statistical urban areas,0,0
+25,Massachusetts,MA,True,24,geometry-ready statistical urban areas,0,0
+26,Michigan,MI,True,100,geometry-ready statistical urban areas,0,0
+27,Minnesota,MN,True,73,geometry-ready statistical urban areas,0,0
+28,Mississippi,MS,True,37,geometry-ready statistical urban areas,0,0
+29,Missouri,MO,True,81,geometry-ready statistical urban areas,0,0
+30,Montana,MT,True,22,geometry-ready statistical urban areas,0,0
+31,Nebraska,NE,True,30,geometry-ready statistical urban areas,0,0
+32,Nevada,NV,True,21,geometry-ready statistical urban areas,0,0
+33,New Hampshire,NH,True,21,geometry-ready statistical urban areas,0,0
+34,New Jersey,NJ,True,22,geometry-ready statistical urban areas,0,0
+35,New Mexico,NM,True,33,geometry-ready statistical urban areas,0,0
+36,New York,NY,True,99,geometry-ready statistical urban areas,0,0
+37,North Carolina,NC,True,87,geometry-ready statistical urban areas,0,0
+38,North Dakota,ND,True,11,geometry-ready statistical urban areas,0,0
+39,Ohio,OH,True,114,geometry-ready statistical urban areas,0,0
+40,Oklahoma,OK,True,52,geometry-ready statistical urban areas,0,0
+41,Oregon,OR,True,62,geometry-ready statistical urban areas,0,0
+42,Pennsylvania,PA,True,103,geometry-ready statistical urban areas,0,0
+44,Rhode Island,RI,True,3,geometry-ready statistical urban areas,0,0
+45,South Carolina,SC,True,51,geometry-ready statistical urban areas,0,0
+46,South Dakota,SD,True,21,geometry-ready statistical urban areas,0,0
+47,Tennessee,TN,True,70,geometry-ready statistical urban areas,0,0
+48,Texas,TX,True,195,geometry-ready statistical urban areas,0,0
+49,Utah,UT,True,25,geometry-ready statistical urban areas,0,0
+50,Vermont,VT,True,12,geometry-ready statistical urban areas,0,0
+51,Virginia,VA,True,57,geometry-ready statistical urban areas,0,0
+53,Washington,WA,True,61,geometry-ready statistical urban areas,0,0
+54,West Virginia,WV,True,28,geometry-ready statistical urban areas,0,0
+55,Wisconsin,WI,True,86,geometry-ready statistical urban areas,0,0
+56,Wyoming,WY,True,18,geometry-ready statistical urban areas,0,0
+60,American Samoa,AS,False,1,geometry-ready statistical urban areas,0,0
+66,Guam,GU,False,2,geometry-ready statistical urban areas,0,0
+69,Commonwealth of the Northern Mariana Islands,MP,False,1,geometry-ready statistical urban areas,0,0
+72,Puerto Rico,PR,False,26,geometry-ready statistical urban areas,0,0
+78,United States Virgin Islands,VI,False,3,geometry-ready statistical urban areas,0,0

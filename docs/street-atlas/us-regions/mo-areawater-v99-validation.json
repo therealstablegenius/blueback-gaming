@@ -1,0 +1,14 @@
+{
+  "pass_": true,
+  "county_archives": 115,
+  "source_records": 151801,
+  "geometry_records": 151797,
+  "held": 4,
+  "wkb_hashes_replayed": 151797,
+  "vertices_replayed": 3847180,
+  "polygon_parts": 151797,
+  "unique_hydroids": 151797,
+  "maximum_bbox_difference_degrees": 0,
+  "i70_positive_area_records": 926,
+  "new_playable_credit": 0
+}

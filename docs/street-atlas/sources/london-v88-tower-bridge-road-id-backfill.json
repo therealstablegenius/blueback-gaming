@@ -1,0 +1,187 @@
+{
+  "passed": true,
+  "source_id": 971954889,
+  "canonical_identity": "ldn-tower_bridge_rd",
+  "source_date": "2026-12-24",
+  "source_way": {
+    "source_way": 971954889,
+    "nodes": [
+      {
+        "node": 8995849341,
+        "coord": [
+          -0.077026,
+          51.5030306
+        ]
+      },
+      {
+        "node": 8995849340,
+        "coord": [
+          -0.0770283,
+          51.5030271
+        ]
+      },
+      {
+        "node": 663645794,
+        "coord": [
+          -0.0770311,
+          51.5030224
+        ]
+      }
+    ],
+    "source_version": 8,
+    "source_timestamp": "2026-10-08 10:53:35+00:00",
+    "name": "Tower Bridge Road",
+    "tags": {
+      "highway": "trunk"
+    },
+    "url": "https://www.openstreetmap.org/way/971954889"
+  },
+  "source_join_ways": [
+    {
+      "source_way": 444829918,
+      "nodes": [
+        {
+          "node": 9816821636,
+          "coord": [
+            -0.0767321,
+            51.5034783
+          ]
+        },
+        {
+          "node": 4087644130,
+          "coord": [
+            -0.0769216,
+            51.5031896
+          ]
+        },
+        {
+          "node": 11889353779,
+          "coord": [
+            -0.0770227,
+            51.5030356
+          ]
+        },
+        {
+          "node": 8995849339,
+          "coord": [
+            -0.0770237,
+            51.5030341
+          ]
+        },
+        {
+          "node": 8995849341,
+          "coord": [
+            -0.077026,
+            51.5030306
+          ]
+        }
+      ],
+      "source_version": 14,
+      "source_timestamp": "2026-05-17 18:20:53+00:00",
+      "name": "Tower Bridge Road",
+      "tags": {
+        "highway": "trunk"
+      },
+      "url": "https://www.openstreetmap.org/way/444829918"
+    },
+    {
+      "source_way": 52066806,
+      "nodes": [
+        {
+          "node": 663645794,
+          "coord": [
+            -0.0770311,
+            51.5030224
+          ]
+        },
+        {
+          "node": 2149955546,
+          "coord": [
+            -0.0770411,
+            51.5029568
+          ]
+        },
+        {
+          "node": 7816613285,
+          "coord": [
+            -0.0770614,
+            51.5029145
+          ]
+        },
+        {
+          "node": 16077129,
+          "coord": [
+            -0.0771365,
+            51.5027892
+          ]
+        }
+      ],
+      "source_version": 27,
+      "source_timestamp": "2026-05-17 18:20:53+00:00",
+      "name": "Tower Bridge Road",
+      "tags": {
+        "highway": "trunk",
+        "oneway": "yes"
+      },
+      "url": "https://www.openstreetmap.org/way/52066806"
+    },
+    {
+      "source_way": 61995638,
+      "nodes": [
+        {
+          "node": 663645791,
+          "coord": [
+            -0.0772339,
+            51.5028067
+          ]
+        },
+        {
+          "node": 7816613287,
+          "coord": [
+            -0.0771404,
+            51.5029361
+          ]
+        },
+        {
+          "node": 2149955548,
+          "coord": [
+            -0.0771033,
+            51.5029721
+          ]
+        },
+        {
+          "node": 663645794,
+          "coord": [
+            -0.0770311,
+            51.5030224
+          ]
+        }
+      ],
+      "source_version": 25,
+      "source_timestamp": "2026-05-17 18:20:53+00:00",
+      "name": "Tower Bridge Road",
+      "tags": {
+        "highway": "trunk",
+        "oneway": "yes"
+      },
+      "url": "https://www.openstreetmap.org/way/61995638"
+    }
+  ],
+  "shared_endpoints": [
+    {
+      "node": 8995849341,
+      "coord": [
+        -0.077026,
+        51.5030306
+      ]
+    },
+    {
+      "node": 663645794,
+      "coord": [
+        -0.0770311,
+        51.5030224
+      ]
+    }
+  ],
+  "limitations": "Exact same-name OSM node associations at both endpoints; existing identity backfill only, no new street or grade/turn permission."
+}

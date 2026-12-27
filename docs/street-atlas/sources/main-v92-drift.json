@@ -1,0 +1,124 @@
+{
+  "compare": {
+    "repository_full_name": "therealstablegenius/blueback-gaming",
+    "base": "6489e4ca4993f1bf9f62402b1e8b378f189de66c",
+    "head": "f8b3d24fd4b2452a52dd4d591fd7f7dab0a33fdf",
+    "status": "ahead",
+    "ahead_by": 8,
+    "behind_by": 0,
+    "total_commits": 8,
+    "too_large": null,
+    "base_commit": {
+      "sha": "6489e4ca4993f1bf9f62402b1e8b378f189de66c",
+      "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/6489e4ca4993f1bf9f62402b1e8b378f189de66c",
+      "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/6489e4ca4993f1bf9f62402b1e8b378f189de66c"
+    },
+    "merge_base_commit": {
+      "sha": "6489e4ca4993f1bf9f62402b1e8b378f189de66c",
+      "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/6489e4ca4993f1bf9f62402b1e8b378f189de66c",
+      "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/6489e4ca4993f1bf9f62402b1e8b378f189de66c"
+    },
+    "files": [
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/ASSETS-USED.md",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0,
+        "changes": 37,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/INTEGRATION.md",
+        "status": "modified",
+        "additions": 1,
+        "deletions": 1,
+        "changes": 2,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/cab-adapter.js",
+        "status": "added",
+        "additions": 167,
+        "deletions": 0,
+        "changes": 167,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/corridor-items.js",
+        "status": "added",
+        "additions": 184,
+        "deletions": 0,
+        "changes": 184,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/corridor-landmarks.js",
+        "status": "added",
+        "additions": 87,
+        "deletions": 0,
+        "changes": 87,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/corridor-traffic.js",
+        "status": "added",
+        "additions": 293,
+        "deletions": 0,
+        "changes": 293,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/i70-run-upgrade.js",
+        "status": "added",
+        "additions": 76,
+        "deletions": 0,
+        "changes": 76,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/items-ledger-seed.json",
+        "status": "added",
+        "additions": 11039,
+        "deletions": 0,
+        "changes": 11039,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/tests/test-cab-adapter.mjs",
+        "status": "added",
+        "additions": 66,
+        "deletions": 0,
+        "changes": 66,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/i70-corridor/tests/test-corridor.mjs",
+        "status": "added",
+        "additions": 164,
+        "deletions": 0,
+        "changes": 164,
+        "previous_filename": null
+      },
+      {
+        "filename": "monitor-report.md",
+        "status": "modified",
+        "additions": 2,
+        "deletions": 2,
+        "changes": 4,
+        "previous_filename": null
+      }
+    ]
+  },
+  "workflows": [
+    {
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "in_progress",
+      "conclusion": null
+    },
+    {
+      "name": "Deploy casino to Azure",
+      "status": "pending",
+      "conclusion": null
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "county_associations": 6836,
+  "county_count": 3,
+  "county_topology": {
+    "13303": {
+      "endpoint_components": 1016,
+      "exact_endpoint_nodes": 3227
+    },
+    "32005": {
+      "endpoint_components": 1724,
+      "exact_endpoint_nodes": 4991
+    },
+    "40067": {
+      "endpoint_components": 515,
+      "exact_endpoint_nodes": 2022
+    }
+  },
+  "endpoint_components_by_county_sum": 3255,
+  "exact_endpoint_nodes_by_county_sum": 10240,
+  "gameplay_verified": 0,
+  "held_count": 0,
+  "limitations": "Endpoint-only components summed by county; not a grade-aware navigation graph.",
+  "line_parts": 7905,
+  "missing_counties": [],
+  "multi_county_ids": 0,
+  "national_union_status": "held pending prior membership replay",
+  "new_playable_identities": 0,
+  "passed": true,
+  "raw_geometry_replay": "archive checksum, CRC, source CRS, source attributes and every output vertex within 1e-9 degrees of independently intersected and transformed source geometry",
+  "runtime_mapped": 0,
+  "source_length_km": 7529.677975,
+  "unique_geometry_ids": 6836,
+  "unique_source_ids": 7657
+}

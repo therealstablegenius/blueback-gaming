@@ -1,0 +1,253 @@
+{
+  "version": 97,
+  "source_date": "2026-12-27",
+  "current_main": "127a5cdd6cfeaf7d7ebcdef55ea1b9885a11e1a9",
+  "current_public_build": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "distinct_identified": 9581,
+  "new_distinct_identified": 0,
+  "next_checkpoint": 10000,
+  "gap_to_next": 419,
+  "major_playable_target": 20000,
+  "gap_to_20000": 10419,
+  "main_live_inventory": {
+    "bundled": 1047,
+    "bundled_or_source_sampled": 6560,
+    "historically_gameplay_sampled": 1075,
+    "not_gameplay_sampled": 8506
+  },
+  "reserve_inventory": {
+    "bundled": 1050,
+    "bundled_or_source_sampled": 6563,
+    "gameplay_sampled": 1080,
+    "not_gameplay_sampled": 8501,
+    "new_bundled_identity": "ldn-new_globe_walk",
+    "new_gameplay_sampled_identity": "ldn-new_globe_walk"
+  },
+  "by_city": {
+    "anc": 61,
+    "como": 149,
+    "cpt": 224,
+    "dxb": 132,
+    "i70": 1,
+    "jc": 115,
+    "kc": 7672,
+    "ldn": 976,
+    "stl": 168,
+    "tyo": 83
+  },
+  "by_space": [
+    {
+      "space": "18th & Vine",
+      "associated_identities": 17
+    },
+    {
+      "space": "27th & Prospect",
+      "associated_identities": 28
+    },
+    {
+      "space": "Blue Hills",
+      "associated_identities": 10
+    },
+    {
+      "space": "Brookside",
+      "associated_identities": 50
+    },
+    {
+      "space": "Columbia",
+      "associated_identities": 5
+    },
+    {
+      "space": "Country Club Plaza",
+      "associated_identities": 68
+    },
+    {
+      "space": "Crossroads",
+      "associated_identities": 48
+    },
+    {
+      "space": "Date Night on the Paseo / paseo",
+      "associated_identities": 42
+    },
+    {
+      "space": "Date Night on the Paseo / plaza",
+      "associated_identities": 22
+    },
+    {
+      "space": "Date Night on the Paseo / pnl",
+      "associated_identities": 20
+    },
+    {
+      "space": "Downtown \u00b7 City Hall",
+      "associated_identities": 51
+    },
+    {
+      "space": "Full fixed grid",
+      "associated_identities": 3260
+    },
+    {
+      "space": "Historic Northeast",
+      "associated_identities": 44
+    },
+    {
+      "space": "Hyde Park",
+      "associated_identities": 52
+    },
+    {
+      "space": "I-70 Across Missouri",
+      "associated_identities": 1
+    },
+    {
+      "space": "Ivanhoe",
+      "associated_identities": 18
+    },
+    {
+      "space": "Jefferson City",
+      "associated_identities": 3
+    },
+    {
+      "space": "Kansas City 3D",
+      "associated_identities": 3260
+    },
+    {
+      "space": "Kansas City Werewolf in Anchorage",
+      "associated_identities": 61
+    },
+    {
+      "space": "Kansas City Werewolf in Cape Town",
+      "associated_identities": 224
+    },
+    {
+      "space": "Kansas City Werewolf in Dubai",
+      "associated_identities": 132
+    },
+    {
+      "space": "Kansas City Werewolf in London",
+      "associated_identities": 976
+    },
+    {
+      "space": "Kansas City Werewolf in Tokyo",
+      "associated_identities": 83
+    },
+    {
+      "space": "Kansas City in 3D",
+      "associated_identities": 4234
+    },
+    {
+      "space": "Oak Park",
+      "associated_identities": 28
+    },
+    {
+      "space": "Oracle KC grid (stylized only)",
+      "associated_identities": 4
+    },
+    {
+      "space": "Pendleton Heights",
+      "associated_identities": 14
+    },
+    {
+      "space": "Prospect jobs in Truth Ave",
+      "associated_identities": 10
+    },
+    {
+      "space": "River Market",
+      "associated_identities": 63
+    },
+    {
+      "space": "She Devil / bike",
+      "associated_identities": 14
+    },
+    {
+      "space": "She Devil / car",
+      "associated_identities": 21
+    },
+    {
+      "space": "She Devil / keys",
+      "associated_identities": 1
+    },
+    {
+      "space": "She Devil / truck",
+      "associated_identities": 2
+    },
+    {
+      "space": "Show Me the Dark: Night 1",
+      "associated_identities": 4
+    },
+    {
+      "space": "Show Me the Dark: Night 2",
+      "associated_identities": 3
+    },
+    {
+      "space": "Show Me the Dark: Night 3",
+      "associated_identities": 3
+    },
+    {
+      "space": "Show Me the Dark: Night 4",
+      "associated_identities": 4
+    },
+    {
+      "space": "Show Me the Dark: Night 5",
+      "associated_identities": 3
+    },
+    {
+      "space": "Show Me the Dark: Night 6",
+      "associated_identities": 3
+    },
+    {
+      "space": "Show Me the Dark: Night 7",
+      "associated_identities": 4
+    },
+    {
+      "space": "St. Louis",
+      "associated_identities": 2
+    },
+    {
+      "space": "The Ash Ledger",
+      "associated_identities": 149
+    },
+    {
+      "space": "The River Ledger",
+      "associated_identities": 155
+    },
+    {
+      "space": "The Walls Ledger",
+      "associated_identities": 115
+    },
+    {
+      "space": "Truth Ave",
+      "associated_identities": 89
+    },
+    {
+      "space": "Truth Ave expanded city",
+      "associated_identities": 3260
+    },
+    {
+      "space": "Truth Ave live exterior",
+      "associated_identities": 4234
+    },
+    {
+      "space": "Volker \u00b7 W 39th",
+      "associated_identities": 61
+    },
+    {
+      "space": "West Bottoms",
+      "associated_identities": 47
+    },
+    {
+      "space": "Westport",
+      "associated_identities": 63
+    }
+  ],
+  "association_rule": "Multiple scenes are nonadditive; distinct street key counts once; sampled does not certify whole road.",
+  "missouri": {
+    "target": 50000,
+    "identified_within_existing_mapped_areas": 7014,
+    "gap": 42986,
+    "statewide_screened_groups_reference_only": 203276,
+    "county_archives": 115,
+    "playable_additions": 0
+  },
+  "out_of_bounds_london_screened_groups": 34047,
+  "inventory_sha256": "d4d92f4f1a13d9ee613365e9dfc6e4ecf801afea890b7c79b89ef1f2432be650",
+  "national_county_archives_mixed_vintage": 3144,
+  "new_playable_area_boundaries": 0
+}

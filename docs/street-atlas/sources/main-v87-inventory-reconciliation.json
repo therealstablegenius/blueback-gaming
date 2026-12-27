@@ -1,0 +1,55 @@
+{
+  "main": "1311fb41a9ef6afb390237bdf2ec875063a9bba3",
+  "counts": {
+    "ldn": 976,
+    "kc": 4168,
+    "stl": 169,
+    "como": 149,
+    "jc": 116,
+    "i70": 1,
+    "anc": 64,
+    "cpt": 225,
+    "dxb": 132,
+    "tyo": 83
+  },
+  "total": 6083,
+  "distinct_keys": 6083,
+  "overlaps_excluded": true,
+  "canonical": 9581,
+  "direct_keys": 5347,
+  "alias_resolved": 730,
+  "unmatched_prior_excluded": [
+    {
+      "key": "anc-ak_rte_1",
+      "source_name": "AK Rte 1",
+      "source_id": "11039093952134"
+    },
+    {
+      "key": "anc-bridge",
+      "source_name": "Bridge",
+      "source_id": "11050892040"
+    },
+    {
+      "key": "anc-small_boat_launch_rd",
+      "source_name": "Small Boat Launch Rd",
+      "source_id": "1102322147623"
+    },
+    {
+      "key": "cpt-lower_st",
+      "source_name": "Lower Street",
+      "source_id": "23106881"
+    },
+    {
+      "key": "jc-w_allison_rd",
+      "source_name": "W Allison Rd",
+      "source_id": "1103226244376"
+    },
+    {
+      "key": "stl-adell_pl",
+      "source_name": "Adell Pl",
+      "source_id": "1103309127952"
+    }
+  ],
+  "additional_canonical_metro_keys": 4234,
+  "canonical_count_reconciliation": "6083 raw main city CSV keys - 730 retained alias keys - 6 prior holds + 4234 established KC metro keys"
+}

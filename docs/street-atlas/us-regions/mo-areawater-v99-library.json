@@ -1,0 +1,22 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/Blueback-Missouri-AreaWater-Reference-v99.zip",
+  "file_id": "file_000000009ba891f5b824400979175fe7",
+  "library_file_id": "libfile_fde3_f-cb69536d48ac8191abe5ce885b3e2d5a_5b02d22908b48191bfdd13f99fffdb44",
+  "file_name": "Blueback-Missouri-AreaWater-Reference-v99.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 58116402,
+  "external_connectors_accessed": false,
+  "sha256": "37964e5079e9957add3b3ca26cb813dea0709468cbe36fe650ab0babb8f4e906"
+}

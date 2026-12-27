@@ -1,0 +1,162 @@
+[
+  {
+    "source_id": 24951423,
+    "expected_runtime_name": "TOWER BRIDGE",
+    "raw_source_name": "Tower Bridge",
+    "source_url": "https://www.openstreetmap.org/way/24951423",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.0744441,
+        51.5068667
+      ],
+      [
+        -0.0745735,
+        51.5066751
+      ],
+      [
+        -0.0750006,
+        51.5060483
+      ],
+      [
+        -0.0751054,
+        51.5059016
+      ]
+    ]
+  },
+  {
+    "source_id": 971616048,
+    "expected_runtime_name": "TOWER BRIDGE APPROACH",
+    "raw_source_name": "Tower Bridge Approach",
+    "source_url": "https://www.openstreetmap.org/way/971616048",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.0742831,
+        51.5072343
+      ],
+      [
+        -0.0742491,
+        51.5071887
+      ],
+      [
+        -0.07427,
+        51.5071154
+      ],
+      [
+        -0.0743116,
+        51.5070196
+      ],
+      [
+        -0.0743879,
+        51.5069744
+      ]
+    ]
+  },
+  {
+    "source_id": 971902662,
+    "expected_runtime_name": "TOWER BRIDGE ROAD",
+    "raw_source_name": "Tower Bridge Road",
+    "source_url": "https://www.openstreetmap.org/way/971902662",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.0762405,
+        51.5042111
+      ],
+      [
+        -0.07649,
+        51.5038365
+      ]
+    ]
+  },
+  {
+    "source_id": 4066358,
+    "raw_source_name": "Saint Mary Axe",
+    "expected_runtime_name": "ST MARY AXE",
+    "source_url": "https://www.openstreetmap.org/way/4066358",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.0812773,
+        51.5139616
+      ],
+      [
+        -0.08125631664656034,
+        51.514
+      ]
+    ]
+  },
+  {
+    "source_id": 23486238,
+    "raw_source_name": "Dibden Row",
+    "expected_runtime_name": "DIBDIN ROW",
+    "source_url": "https://www.openstreetmap.org/way/23486238",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.1084943,
+        51.4990434
+      ],
+      [
+        -0.10852132699255884,
+        51.499
+      ]
+    ]
+  },
+  {
+    "source_id": 4255743,
+    "raw_source_name": "Milcote Street",
+    "expected_runtime_name": "MILCOTE STREET",
+    "source_url": "https://www.openstreetmap.org/way/4255743",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.1031199,
+        51.4991963
+      ],
+      [
+        -0.1031284,
+        51.4992028
+      ]
+    ]
+  },
+  {
+    "source_id": 588020745,
+    "raw_source_name": "King James Street",
+    "expected_runtime_name": "KING JAMES STREET",
+    "source_url": "https://www.openstreetmap.org/way/588020745",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.1031199,
+        51.4991963
+      ],
+      [
+        -0.1027117,
+        51.4993225
+      ]
+    ]
+  },
+  {
+    "source_id": 8020674,
+    "expected_runtime_name": "LAURENCE POUNTNEY LANE",
+    "raw_source_name": "Laurence Pountney Lane",
+    "source_url": "https://www.openstreetmap.org/way/8020674",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.0883743,
+        51.5105127
+      ],
+      [
+        -0.0883473,
+        51.5105067
+      ],
+      [
+        -0.0882666,
+        51.510489
+      ]
+    ]
+  }
+]

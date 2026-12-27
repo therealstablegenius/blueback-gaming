@@ -1,0 +1,56 @@
+[
+  {
+    "file": "tl_2026_13303_roads.zip",
+    "passed": false,
+    "attempts": [
+      {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_13303_roads.zip",
+        "response": "200 https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_13303_roads.zip",
+        "error": "",
+        "rc": 0
+      },
+      {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_13303_roads.zip",
+        "response": "200 https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_13303_roads.zip",
+        "error": "",
+        "rc": 0
+      }
+    ]
+  },
+  {
+    "file": "tl_2026_32005_roads.zip",
+    "passed": false,
+    "attempts": [
+      {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_32005_roads.zip",
+        "response": "200 https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_32005_roads.zip",
+        "error": "",
+        "rc": 0
+      },
+      {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_32005_roads.zip",
+        "response": "200 https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_32005_roads.zip",
+        "error": "",
+        "rc": 0
+      }
+    ]
+  },
+  {
+    "file": "tl_2026_40067_roads.zip",
+    "passed": false,
+    "attempts": [
+      {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_40067_roads.zip",
+        "response": "200 https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_40067_roads.zip",
+        "error": "",
+        "rc": 0
+      },
+      {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_40067_roads.zip",
+        "response": "200 https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_40067_roads.zip",
+        "error": "",
+        "rc": 0
+      }
+    ]
+  }
+]

@@ -1,0 +1,8 @@
+npm test : 1
+npm run test:release : 1
+npm run test:saas : 0
+npm run build:casino : 0
+CHROMIUM_PATH=/tmp/chromium python deploy/check-audio.py : 0
+London v99 desktop/mobile : 0
+Genine : 0
+Character-motion : 0

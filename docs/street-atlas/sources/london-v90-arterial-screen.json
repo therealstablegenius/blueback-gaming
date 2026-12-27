@@ -1,0 +1,7256 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "named_ways_with_vertex_in_box": 5348,
+    "source_id_already_in_bundled_arrays": 2265,
+    "class_hold": 2670,
+    "boundary_hold": 140,
+    "policy_or_other_tags_hold": 158,
+    "exact_id_and_name_surface_candidates": 104,
+    "short_edge_hold": 2,
+    "identity_hold": 9
+  },
+  "ways": [
+    {
+      "source_id": 1394025451,
+      "source_url": "https://www.openstreetmap.org/way/1394025451",
+      "source_timestamp": "2026-10-13 08:55:32+00:00",
+      "version": 6,
+      "nodes": [
+        25248126,
+        24951721,
+        1566270189
+      ],
+      "coordinates": [
+        [
+          -0.0862621,
+          51.512248
+        ],
+        [
+          -0.0859529,
+          51.5121201
+        ],
+        [
+          -0.0855963,
+          51.5120422
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Lombard Street",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "width": "5.9"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:lane",
+        "cycleway:right:oneway",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "oneway:bicycle",
+        "sidewalk:both",
+        "source:name",
+        "source:width",
+        "surface",
+        "width",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-lombard_st"
+      ],
+      "source_length_m": 51.846,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v45); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:lane",
+        "cycleway:right:oneway",
+        "oneway",
+        "oneway:bicycle"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 777563016,
+      "source_url": "https://www.openstreetmap.org/way/777563016",
+      "source_timestamp": "2023-12-13 09:42:33+00:00",
+      "version": 9,
+      "nodes": [
+        4174200021,
+        7256356294,
+        7243695435,
+        4174365779
+      ],
+      "coordinates": [
+        [
+          -0.1186704,
+          51.5097228
+        ],
+        [
+          -0.1186992,
+          51.5096641
+        ],
+        [
+          -0.1187961,
+          51.5096243
+        ],
+        [
+          -0.1188785,
+          51.5095966
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Victoria Embankment",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:name",
+        "source:ref",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-victoria_embankment"
+      ],
+      "source_length_m": 21.341,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 424889285,
+      "source_url": "https://www.openstreetmap.org/way/424889285",
+      "source_timestamp": "2024-07-16 18:27:10+00:00",
+      "version": 11,
+      "nodes": [
+        4174200034,
+        8908572776,
+        8908572770,
+        4174200033
+      ],
+      "coordinates": [
+        [
+          -0.1150917,
+          51.510669
+        ],
+        [
+          -0.1151898,
+          51.5106244
+        ],
+        [
+          -0.1152671,
+          51.5106108
+        ],
+        [
+          -0.1153202,
+          51.5106009
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Victoria Embankment",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-victoria_embankment"
+      ],
+      "source_length_m": 17.803,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 888778658,
+      "source_url": "https://www.openstreetmap.org/way/888778658",
+      "source_timestamp": "2026-04-22 12:16:57+00:00",
+      "version": 8,
+      "nodes": [
+        4174365779,
+        4174200018,
+        6392533097,
+        7256356296
+      ],
+      "coordinates": [
+        [
+          -0.1188785,
+          51.5095966
+        ],
+        [
+          -0.1189407,
+          51.5095708
+        ],
+        [
+          -0.1189882,
+          51.5095526
+        ],
+        [
+          -0.1190582,
+          51.5095534
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Victoria Embankment",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:name",
+        "source:ref",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-victoria_embankment"
+      ],
+      "source_length_m": 13.879,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 317711958,
+      "source_url": "https://www.openstreetmap.org/way/317711958",
+      "source_timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 25,
+      "nodes": [
+        8593935201,
+        8385470979
+      ],
+      "coordinates": [
+        [
+          -0.0866085,
+          51.5058668
+        ],
+        [
+          -0.0868483,
+          51.5059032
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "ref": "A200",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-duke_st_hill"
+      ],
+      "source_length_m": 17.083,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "maxheight",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1069331415,
+      "source_url": "https://www.openstreetmap.org/way/1069331415",
+      "source_timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 7,
+      "nodes": [
+        8593935202,
+        247956796
+      ],
+      "coordinates": [
+        [
+          -0.0864338,
+          51.505841
+        ],
+        [
+          -0.0865231,
+          51.5058541
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "ref": "A200",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-duke_st_hill"
+      ],
+      "source_length_m": 6.35,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "maxheight",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1164042493,
+      "source_url": "https://www.openstreetmap.org/way/1164042493",
+      "source_timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 6,
+      "nodes": [
+        247956796,
+        8593935201
+      ],
+      "coordinates": [
+        [
+          -0.0865231,
+          51.5058541
+        ],
+        [
+          -0.0866085,
+          51.5058668
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "ref": "A200",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-duke_st_hill"
+      ],
+      "source_length_m": 6.077,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "maxheight",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1069331416,
+      "source_url": "https://www.openstreetmap.org/way/1069331416",
+      "source_timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 10,
+      "nodes": [
+        3431443,
+        8593935202
+      ],
+      "coordinates": [
+        [
+          -0.0863501,
+          51.5058302
+        ],
+        [
+          -0.0864338,
+          51.505841
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "ref": "A200",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-duke_st_hill"
+      ],
+      "source_length_m": 5.916,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "maxheight",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 776641655,
+      "source_url": "https://www.openstreetmap.org/way/776641655",
+      "source_timestamp": "2026-10-09 13:58:41+00:00",
+      "version": 4,
+      "nodes": [
+        7246410590,
+        7246410594,
+        7246410593,
+        7246410592
+      ],
+      "coordinates": [
+        [
+          -0.1167809,
+          51.5019733
+        ],
+        [
+          -0.1168056,
+          51.5020232
+        ],
+        [
+          -0.1166635,
+          51.5022034
+        ],
+        [
+          -0.116585,
+          51.5022196
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 33.852,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 228568056,
+      "source_url": "https://www.openstreetmap.org/way/228568056",
+      "source_timestamp": "2026-10-31 10:55:21+00:00",
+      "version": 20,
+      "nodes": [
+        178824119,
+        2620260725,
+        1696027875,
+        25468777,
+        21392086
+      ],
+      "coordinates": [
+        [
+          -0.1140636,
+          51.5044869
+        ],
+        [
+          -0.1141364,
+          51.5044724
+        ],
+        [
+          -0.1141979,
+          51.5044429
+        ],
+        [
+          -0.1143517,
+          51.5043547
+        ],
+        [
+          -0.114382,
+          51.5043342
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:est_width",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 28.236,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:est_width",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "maxheight",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 507934069,
+      "source_url": "https://www.openstreetmap.org/way/507934069",
+      "source_timestamp": "2025-11-20 20:39:18+00:00",
+      "version": 11,
+      "nodes": [
+        4973447307,
+        5441740328,
+        33674197,
+        4973447311,
+        1953721143
+      ],
+      "coordinates": [
+        [
+          -0.1170456,
+          51.5015249
+        ],
+        [
+          -0.1170935,
+          51.5015644
+        ],
+        [
+          -0.1170965,
+          51.5016002
+        ],
+        [
+          -0.1170627,
+          51.5016861
+        ],
+        [
+          -0.1170359,
+          51.5017306
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 24.608,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 776641653,
+      "source_url": "https://www.openstreetmap.org/way/776641653",
+      "source_timestamp": "2026-10-09 13:58:41+00:00",
+      "version": 4,
+      "nodes": [
+        7246410592,
+        7246410591,
+        4112400507
+      ],
+      "coordinates": [
+        [
+          -0.116585,
+          51.5022196
+        ],
+        [
+          -0.1165665,
+          51.5021714
+        ],
+        [
+          -0.1166825,
+          51.5020232
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 23.842,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 564897400,
+      "source_url": "https://www.openstreetmap.org/way/564897400",
+      "source_timestamp": "2025-11-20 20:39:19+00:00",
+      "version": 8,
+      "nodes": [
+        1953721143,
+        4973447312,
+        4973447303
+      ],
+      "coordinates": [
+        [
+          -0.1170359,
+          51.5017306
+        ],
+        [
+          -0.1170163,
+          51.5017587
+        ],
+        [
+          -0.1169356,
+          51.5017882
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 9.884,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 646115279,
+      "source_url": "https://www.openstreetmap.org/way/646115279",
+      "source_timestamp": "2026-10-09 13:58:41+00:00",
+      "version": 5,
+      "nodes": [
+        4112400507,
+        7246410595,
+        7246410590
+      ],
+      "coordinates": [
+        [
+          -0.1166825,
+          51.5020232
+        ],
+        [
+          -0.1167006,
+          51.5019986
+        ],
+        [
+          -0.1167809,
+          51.5019733
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 9.238,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1065083431,
+      "source_url": "https://www.openstreetmap.org/way/1065083431",
+      "source_timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 12,
+      "nodes": [
+        107587,
+        1678245252
+      ],
+      "coordinates": [
+        [
+          -0.0841383,
+          51.5134164
+        ],
+        [
+          -0.0838688,
+          51.5134216
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lanes:backward": "1",
+        "lanes:forward": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "old_ref",
+        "postal_code",
+        "sidewalk:both",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-leadenhall_st"
+      ],
+      "source_length_m": 18.658,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "Selected in conservative same-name source-adjacency review; reserve-only centerline correction; no route/driving authorization"
+      ],
+      "runtime_mapped": "selected in v90 reserve candidate",
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1420261254,
+      "source_url": "https://www.openstreetmap.org/way/1420261254",
+      "source_timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 2,
+      "nodes": [
+        13050873705,
+        3816097109,
+        2203268985,
+        9694087364
+      ],
+      "coordinates": [
+        [
+          -0.0828347,
+          51.5134565
+        ],
+        [
+          -0.0827214,
+          51.5134607
+        ],
+        [
+          -0.0826986,
+          51.5134615
+        ],
+        [
+          -0.082569,
+          51.5134661
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "old_ref",
+        "postal_code",
+        "sidewalk:both",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-leadenhall_st"
+      ],
+      "source_length_m": 18.417,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "Selected in conservative same-name source-adjacency review; reserve-only centerline correction; no route/driving authorization"
+      ],
+      "runtime_mapped": "selected in v90 reserve candidate",
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975142238,
+      "source_url": "https://www.openstreetmap.org/way/975142238",
+      "source_timestamp": "2025-10-14 09:31:29+00:00",
+      "version": 4,
+      "nodes": [
+        9024139148,
+        3518967818,
+        9024139147
+      ],
+      "coordinates": [
+        [
+          -0.0975026,
+          51.5131055
+        ],
+        [
+          -0.0974293,
+          51.5130891
+        ],
+        [
+          -0.0971911,
+          51.5130375
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St Paul's Churchyard",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:bus:forward:conditional",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "not:name",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_pauls_churchyard"
+      ],
+      "source_length_m": 22.844,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments; additional v52 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:right",
+        "lanes:bus:forward:conditional",
+        "not:name"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975142235,
+      "source_url": "https://www.openstreetmap.org/way/975142235",
+      "source_timestamp": "2026-09-07 19:05:13+00:00",
+      "version": 6,
+      "nodes": [
+        8336028508,
+        9024139146
+      ],
+      "coordinates": [
+        [
+          -0.0979654,
+          51.5132106
+        ],
+        [
+          -0.0977722,
+          51.5131657
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St Paul's Churchyard",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "cycleway:both:lane",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:bus:forward:conditional",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "not:name",
+        "overtaking:motor_vehicle",
+        "parking:both",
+        "parking:both:restriction",
+        "parking:both:restriction:reason",
+        "sidewalk:both",
+        "sidewalk:both:surface",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_pauls_churchyard"
+      ],
+      "source_length_m": 14.271,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments; additional v52 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "cycleway:both:lane",
+        "lanes:bus:forward:conditional",
+        "not:name",
+        "overtaking:motor_vehicle",
+        "parking:both",
+        "parking:both:restriction",
+        "parking:both:restriction:reason"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1556854754,
+      "source_url": "https://www.openstreetmap.org/way/1556854754",
+      "source_timestamp": "2026-09-07 19:05:13+00:00",
+      "version": 1,
+      "nodes": [
+        14160299517,
+        8336028507
+      ],
+      "coordinates": [
+        [
+          -0.0987066,
+          51.5132832
+        ],
+        [
+          -0.0985264,
+          51.5132822
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St Paul's Churchyard",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "cycleway:both:lane",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:bus:forward:conditional",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "overtaking:motor_vehicle",
+        "parking:both",
+        "parking:both:restriction",
+        "parking:both:restriction:reason",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_pauls_churchyard"
+      ],
+      "source_length_m": 12.47,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments; additional v52 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "cycleway:both:lane",
+        "lanes:bus:forward:conditional",
+        "overtaking:motor_vehicle",
+        "parking:both",
+        "parking:both:restriction",
+        "parking:both:restriction:reason"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975142239,
+      "source_url": "https://www.openstreetmap.org/way/975142239",
+      "source_timestamp": "2025-10-14 09:31:29+00:00",
+      "version": 4,
+      "nodes": [
+        9024139150,
+        1678452797,
+        9024139149
+      ],
+      "coordinates": [
+        [
+          -0.0991775,
+          51.5133002
+        ],
+        [
+          -0.0990866,
+          51.5132924
+        ],
+        [
+          -0.0990073,
+          51.5132876
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St Paul's Churchyard",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:bus:forward:conditional",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "sidewalk:both",
+        "smoothness",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-st_pauls_churchyard"
+      ],
+      "source_length_m": 11.863,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments; additional v52 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:right",
+        "lanes:bus:forward:conditional"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1065099803,
+      "source_url": "https://www.openstreetmap.org/way/1065099803",
+      "source_timestamp": "2026-11-01 20:16:20+00:00",
+      "version": 4,
+      "nodes": [
+        3497483291,
+        9024139145
+      ],
+      "coordinates": [
+        [
+          -0.0976619,
+          51.51314
+        ],
+        [
+          -0.0975148,
+          51.5131082
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St Paul's Churchyard",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "cycleway:both:lane",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:bus:forward:conditional",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "not:name",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_pauls_churchyard"
+      ],
+      "source_length_m": 10.776,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments; additional v52 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "cycleway:both:lane",
+        "lanes:bus:forward:conditional",
+        "not:name"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975142240,
+      "source_url": "https://www.openstreetmap.org/way/975142240",
+      "source_timestamp": "2025-10-14 09:31:29+00:00",
+      "version": 6,
+      "nodes": [
+        1678452799,
+        9024139150
+      ],
+      "coordinates": [
+        [
+          -0.0992968,
+          51.5133143
+        ],
+        [
+          -0.0991775,
+          51.5133002
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St Paul's Churchyard",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:bus:forward:conditional",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "sidewalk:both",
+        "sidewalk:both:surface",
+        "smoothness",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-st_pauls_churchyard"
+      ],
+      "source_length_m": 8.403,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments; additional v52 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "lanes:bus:forward:conditional"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 896794986,
+      "source_url": "https://www.openstreetmap.org/way/896794986",
+      "source_timestamp": "2025-10-14 09:31:29+00:00",
+      "version": 4,
+      "nodes": [
+        1678452795,
+        8336028508
+      ],
+      "coordinates": [
+        [
+          -0.0980394,
+          51.5132283
+        ],
+        [
+          -0.0979654,
+          51.5132106
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St Paul's Churchyard",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:bus:forward:conditional",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "not:name",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_pauls_churchyard"
+      ],
+      "source_length_m": 5.486,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments; additional v52 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "lanes:bus:forward:conditional",
+        "not:name"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 901407352,
+      "source_url": "https://www.openstreetmap.org/way/901407352",
+      "source_timestamp": "2025-07-24 11:36:03+00:00",
+      "version": 6,
+      "nodes": [
+        8373690842,
+        25503841,
+        8373690841
+      ],
+      "coordinates": [
+        [
+          -0.1018788,
+          51.5138932
+        ],
+        [
+          -0.101947,
+          51.5139021
+        ],
+        [
+          -0.1021651,
+          51.5139324
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Ludgate Hill",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "postal_code",
+        "sidewalk:both",
+        "smoothness",
+        "source:name",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-ludgate_hill"
+      ],
+      "source_length_m": 20.286,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 399063907,
+      "source_url": "https://www.openstreetmap.org/way/399063907",
+      "source_timestamp": "2026-04-24 15:23:14+00:00",
+      "version": 16,
+      "nodes": [
+        11745021948,
+        4085404136,
+        1556097321,
+        24952196,
+        2528522507,
+        2528522542,
+        4117882851,
+        6985465130
+      ],
+      "coordinates": [
+        [
+          -0.0812275,
+          51.5091577
+        ],
+        [
+          -0.0809473,
+          51.5092257
+        ],
+        [
+          -0.0808278,
+          51.5092621
+        ],
+        [
+          -0.0807359,
+          51.5092986
+        ],
+        [
+          -0.0804532,
+          51.5094172
+        ],
+        [
+          -0.0803858,
+          51.509448
+        ],
+        [
+          -0.0802305,
+          51.5095123
+        ],
+        [
+          -0.080121,
+          51.5095088
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Byward Street",
+        "oneway": "yes",
+        "ref": "A3211",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:type",
+        "operator:wikidata",
+        "parking:left:restriction",
+        "postal_code",
+        "ref",
+        "ref:GB:usrn",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-byward_st"
+      ],
+      "source_length_m": 87.444,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "dual_carriageway",
+        "oneway",
+        "parking:left:restriction"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 406370789,
+      "source_url": "https://www.openstreetmap.org/way/406370789",
+      "source_timestamp": "2025-09-23 18:06:58+00:00",
+      "version": 32,
+      "nodes": [
+        2663242358,
+        740384613
+      ],
+      "coordinates": [
+        [
+          -0.1261537,
+          51.5010077
+        ],
+        [
+          -0.1261511,
+          51.5009582
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Saint Margaret Street",
+        "oneway": "yes",
+        "ref": "A3212",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:be",
+        "name:en",
+        "name:ru",
+        "oneway",
+        "postal_code",
+        "ref",
+        "ref:GB:usrn",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_margaret_st"
+      ],
+      "source_length_m": 5.507,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 699097043,
+      "source_url": "https://www.openstreetmap.org/way/699097043",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 5,
+      "nodes": [
+        266325461,
+        3560401455
+      ],
+      "coordinates": [
+        [
+          -0.1116809,
+          51.5037396
+        ],
+        [
+          -0.1114216,
+          51.5035133
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lanes:psv:backward",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "ref",
+        "sidewalk:both",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 30.908,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "lanes:psv:backward",
+        "maxheight"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 256768302,
+      "source_url": "https://www.openstreetmap.org/way/256768302",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 12,
+      "nodes": [
+        2623975702,
+        4356513553,
+        3050541348,
+        2623975698,
+        2623975694
+      ],
+      "coordinates": [
+        [
+          -0.1119993,
+          51.5040445
+        ],
+        [
+          -0.1119531,
+          51.504008
+        ],
+        [
+          -0.1119297,
+          51.5039916
+        ],
+        [
+          -0.1118797,
+          51.5039561
+        ],
+        [
+          -0.1118592,
+          51.5038792
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 21.523,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "maxheight",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1233542561,
+      "source_url": "https://www.openstreetmap.org/way/1233542561",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 4,
+      "nodes": [
+        2623968687,
+        2623963023
+      ],
+      "coordinates": [
+        [
+          -0.1100991,
+          51.5023138
+        ],
+        [
+          -0.110213,
+          51.5024225
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 14.431,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1119263277,
+      "source_url": "https://www.openstreetmap.org/way/1119263277",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 6,
+      "nodes": [
+        2512310242,
+        11733884372,
+        2623968696
+      ],
+      "coordinates": [
+        [
+          -0.1102288,
+          51.502483
+        ],
+        [
+          -0.1101449,
+          51.5024559
+        ],
+        [
+          -0.1100905,
+          51.5024146
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 12.481,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1207319057,
+      "source_url": "https://www.openstreetmap.org/way/1207319057",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 4,
+      "nodes": [
+        25472893,
+        2623975702
+      ],
+      "coordinates": [
+        [
+          -0.1121194,
+          51.5040862
+        ],
+        [
+          -0.1119993,
+          51.5040445
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 9.518,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "maxheight",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1163014825,
+      "source_url": "https://www.openstreetmap.org/way/1163014825",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 5,
+      "nodes": [
+        2623975695,
+        3050541345,
+        2623975699
+      ],
+      "coordinates": [
+        [
+          -0.1119761,
+          51.503912
+        ],
+        [
+          -0.1120219,
+          51.5039456
+        ],
+        [
+          -0.1120621,
+          51.5039771
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lanes:psv",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 9.373,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "lanes:psv",
+        "maxheight",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1163014824,
+      "source_url": "https://www.openstreetmap.org/way/1163014824",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 4,
+      "nodes": [
+        2623975694,
+        2623975695
+      ],
+      "coordinates": [
+        [
+          -0.1118592,
+          51.5038792
+        ],
+        [
+          -0.1119761,
+          51.503912
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "busway:left",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lanes:psv",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 8.875,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "busway:left",
+        "cycleway:left",
+        "lanes:psv",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 542594211,
+      "source_url": "https://www.openstreetmap.org/way/542594211",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 10,
+      "nodes": [
+        2623963023,
+        2512310242
+      ],
+      "coordinates": [
+        [
+          -0.110213,
+          51.5024225
+        ],
+        [
+          -0.1102288,
+          51.502483
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 6.816,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 539534606,
+      "source_url": "https://www.openstreetmap.org/way/539534606",
+      "source_timestamp": "2025-09-26 06:22:41+00:00",
+      "version": 13,
+      "nodes": [
+        2217388361,
+        5220719449,
+        10825606709,
+        5220719471,
+        10825606711,
+        10825606710,
+        31349035,
+        5845422730,
+        276511,
+        1156687833,
+        5845422729,
+        1165436511,
+        287453575
+      ],
+      "coordinates": [
+        [
+          -0.0920494,
+          51.5011064
+        ],
+        [
+          -0.0919716,
+          51.5011101
+        ],
+        [
+          -0.0919095,
+          51.5011111
+        ],
+        [
+          -0.0918459,
+          51.501109
+        ],
+        [
+          -0.0917918,
+          51.5011043
+        ],
+        [
+          -0.0917185,
+          51.501098
+        ],
+        [
+          -0.0916864,
+          51.5010952
+        ],
+        [
+          -0.0914187,
+          51.5010777
+        ],
+        [
+          -0.0906748,
+          51.5010322
+        ],
+        [
+          -0.090272,
+          51.5009771
+        ],
+        [
+          -0.0900058,
+          51.5009233
+        ],
+        [
+          -0.0897452,
+          51.5008706
+        ],
+        [
+          -0.0893534,
+          51.5007544
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 192.555,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "not:name",
+        "note"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 539536396,
+      "source_url": "https://www.openstreetmap.org/way/539536396",
+      "source_timestamp": "2025-10-20 17:02:34+00:00",
+      "version": 5,
+      "nodes": [
+        287453575,
+        106292001,
+        4013171857
+      ],
+      "coordinates": [
+        [
+          -0.0893534,
+          51.5007544
+        ],
+        [
+          -0.0892796,
+          51.5007301
+        ],
+        [
+          -0.0890322,
+          51.5006431
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 25.447,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "not:name",
+        "note"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 539536397,
+      "source_url": "https://www.openstreetmap.org/way/539536397",
+      "source_timestamp": "2025-10-20 16:58:26+00:00",
+      "version": 6,
+      "nodes": [
+        4013171857,
+        1158989439
+      ],
+      "coordinates": [
+        [
+          -0.0890322,
+          51.5006431
+        ],
+        [
+          -0.0887664,
+          51.5005389
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 21.743,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "not:name",
+        "note"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1164020778,
+      "source_url": "https://www.openstreetmap.org/way/1164020778",
+      "source_timestamp": "2025-09-26 06:22:41+00:00",
+      "version": 6,
+      "nodes": [
+        5220719463,
+        10825606716,
+        10825606717,
+        10825563201,
+        2217388361
+      ],
+      "coordinates": [
+        [
+          -0.0922654,
+          51.5010696
+        ],
+        [
+          -0.0921977,
+          51.5010854
+        ],
+        [
+          -0.0921524,
+          51.5010944
+        ],
+        [
+          -0.092125,
+          51.5010998
+        ],
+        [
+          -0.0920494,
+          51.5011064
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 15.57,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "not:name",
+        "note",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 477392538,
+      "source_url": "https://www.openstreetmap.org/way/477392538",
+      "source_timestamp": "2025-08-17 13:13:35+00:00",
+      "version": 12,
+      "nodes": [
+        4138803409,
+        11640728313,
+        2485088791
+      ],
+      "coordinates": [
+        [
+          -0.0998569,
+          51.49905
+        ],
+        [
+          -0.1000125,
+          51.4990459
+        ],
+        [
+          -0.1000722,
+          51.4990435
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Borough Road",
+        "ref": "A3202",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:forward",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "parking:both",
+        "rcn",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-borough_rd"
+      ],
+      "source_length_m": 14.922,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "maxheight",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 210112374,
+      "source_url": "https://www.openstreetmap.org/way/210112374",
+      "source_timestamp": "2025-09-26 06:22:41+00:00",
+      "version": 16,
+      "nodes": [
+        5220719428,
+        12796398943,
+        5220719463
+      ],
+      "coordinates": [
+        [
+          -0.0924002,
+          51.5010173
+        ],
+        [
+          -0.0923279,
+          51.5010481
+        ],
+        [
+          -0.0922654,
+          51.5010696
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 11.007,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "not:name",
+        "note",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 734644718,
+      "source_url": "https://www.openstreetmap.org/way/734644718",
+      "source_timestamp": "2025-08-17 13:13:51+00:00",
+      "version": 7,
+      "nodes": [
+        6880068842,
+        4138803409
+      ],
+      "coordinates": [
+        [
+          -0.0997065,
+          51.4990561
+        ],
+        [
+          -0.0998569,
+          51.49905
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Borough Road",
+        "ref": "A3202",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:forward",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "rcn",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-borough_rd"
+      ],
+      "source_length_m": 10.433,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "maxheight"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 697252314,
+      "source_url": "https://www.openstreetmap.org/way/697252314",
+      "source_timestamp": "2025-08-17 10:45:56+00:00",
+      "version": 11,
+      "nodes": [
+        3497406876,
+        25472677,
+        1685903455,
+        4068974160
+      ],
+      "coordinates": [
+        [
+          -0.1187414,
+          51.5124367
+        ],
+        [
+          -0.1187238,
+          51.5124589
+        ],
+        [
+          -0.1185681,
+          51.5126247
+        ],
+        [
+          -0.1184583,
+          51.512723
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-aldwych"
+      ],
+      "source_length_m": 37.418,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v51)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 976825076,
+      "source_url": "https://www.openstreetmap.org/way/976825076",
+      "source_timestamp": "2025-08-17 10:45:55+00:00",
+      "version": 3,
+      "nodes": [
+        9023838190,
+        108896
+      ],
+      "coordinates": [
+        [
+          -0.1183118,
+          51.5128236
+        ],
+        [
+          -0.1181265,
+          51.5129341
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-aldwych"
+      ],
+      "source_length_m": 17.759,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v51)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975104461,
+      "source_url": "https://www.openstreetmap.org/way/975104461",
+      "source_timestamp": "2025-08-17 10:45:56+00:00",
+      "version": 4,
+      "nodes": [
+        4068974160,
+        4302887173,
+        9023838190
+      ],
+      "coordinates": [
+        [
+          -0.1184583,
+          51.512723
+        ],
+        [
+          -0.1183857,
+          51.5127795
+        ],
+        [
+          -0.1183118,
+          51.5128236
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-aldwych"
+      ],
+      "source_length_m": 15.129,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v51)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 23715311,
+      "source_url": "https://www.openstreetmap.org/way/23715311",
+      "source_timestamp": "2025-11-07 21:46:28+00:00",
+      "version": 27,
+      "nodes": [
+        3397689898,
+        4350193652,
+        346430574,
+        4350193655,
+        1278032912,
+        3397689895
+      ],
+      "coordinates": [
+        [
+          -0.1254525,
+          51.5085429
+        ],
+        [
+          -0.1255451,
+          51.5084898
+        ],
+        [
+          -0.1256548,
+          51.5084298
+        ],
+        [
+          -0.12578,
+          51.5083621
+        ],
+        [
+          -0.1261563,
+          51.5081668
+        ],
+        [
+          -0.126386,
+          51.5080483
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 84.856,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 239318974,
+      "source_url": "https://www.openstreetmap.org/way/239318974",
+      "source_timestamp": "2026-10-23 12:57:33+00:00",
+      "version": 11,
+      "nodes": [
+        1106056856,
+        3326326774,
+        3326326775,
+        1497135187,
+        2338578968,
+        2338578984,
+        2105659653
+      ],
+      "coordinates": [
+        [
+          -0.1254902,
+          51.5086259
+        ],
+        [
+          -0.1254481,
+          51.5086493
+        ],
+        [
+          -0.1253909,
+          51.508679
+        ],
+        [
+          -0.1253286,
+          51.5087114
+        ],
+        [
+          -0.125137,
+          51.5088126
+        ],
+        [
+          -0.1250955,
+          51.5088355
+        ],
+        [
+          -0.1246758,
+          51.5090425
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 72.971,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 498185199,
+      "source_url": "https://www.openstreetmap.org/way/498185199",
+      "source_timestamp": "2025-10-20 17:52:07+00:00",
+      "version": 6,
+      "nodes": [
+        3397689895,
+        107780,
+        2390036481,
+        9344627749,
+        2390036490,
+        2390036495,
+        256794593
+      ],
+      "coordinates": [
+        [
+          -0.126386,
+          51.5080483
+        ],
+        [
+          -0.126498,
+          51.5079897
+        ],
+        [
+          -0.1267293,
+          51.5078715
+        ],
+        [
+          -0.1267714,
+          51.5078454
+        ],
+        [
+          -0.1268363,
+          51.5078038
+        ],
+        [
+          -0.126936,
+          51.5077421
+        ],
+        [
+          -0.1270541,
+          51.5076831
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 61.61,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 825296941,
+      "source_url": "https://www.openstreetmap.org/way/825296941",
+      "source_timestamp": "2026-10-25 11:19:29+00:00",
+      "version": 8,
+      "nodes": [
+        107716,
+        7932870890,
+        7283808383
+      ],
+      "coordinates": [
+        [
+          -0.1197175,
+          51.5110773
+        ],
+        [
+          -0.119768,
+          51.5110599
+        ],
+        [
+          -0.1203144,
+          51.5108736
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 47.11,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 828837335,
+      "source_url": "https://www.openstreetmap.org/way/828837335",
+      "source_timestamp": "2026-10-31 10:55:20+00:00",
+      "version": 8,
+      "nodes": [
+        7737133469,
+        1947257517,
+        9023329969,
+        1934197347,
+        7256448472,
+        1106056850
+      ],
+      "coordinates": [
+        [
+          -0.1197337,
+          51.5111529
+        ],
+        [
+          -0.1195975,
+          51.511205
+        ],
+        [
+          -0.1195388,
+          51.5112247
+        ],
+        [
+          -0.1194569,
+          51.5112578
+        ],
+        [
+          -0.1194149,
+          51.5112742
+        ],
+        [
+          -0.1192477,
+          51.5112718
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 37.442,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "note",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 200596451,
+      "source_url": "https://www.openstreetmap.org/way/200596451",
+      "source_timestamp": "2026-10-31 10:55:20+00:00",
+      "version": 18,
+      "nodes": [
+        1106056863,
+        8123195929,
+        14268260599,
+        7737133469
+      ],
+      "coordinates": [
+        [
+          -0.1201147,
+          51.5110098
+        ],
+        [
+          -0.1198927,
+          51.5110961
+        ],
+        [
+          -0.1198308,
+          51.5111183
+        ],
+        [
+          -0.1197337,
+          51.5111529
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 30.801,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 208169795,
+      "source_url": "https://www.openstreetmap.org/way/208169795",
+      "source_timestamp": "2026-10-25 11:20:01+00:00",
+      "version": 15,
+      "nodes": [
+        1106056883,
+        7932870888,
+        107716
+      ],
+      "coordinates": [
+        [
+          -0.1193931,
+          51.5111823
+        ],
+        [
+          -0.1196481,
+          51.5110986
+        ],
+        [
+          -0.1197175,
+          51.5110773
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 25.306,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "note",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1229960688,
+      "source_url": "https://www.openstreetmap.org/way/1229960688",
+      "source_timestamp": "2026-10-23 21:00:36+00:00",
+      "version": 4,
+      "nodes": [
+        1497135177,
+        2612448628,
+        1106056856
+      ],
+      "coordinates": [
+        [
+          -0.1257197,
+          51.5085005
+        ],
+        [
+          -0.1255779,
+          51.5085772
+        ],
+        [
+          -0.1254902,
+          51.5086259
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 21.136,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 974868994,
+      "source_url": "https://www.openstreetmap.org/way/974868994",
+      "source_timestamp": "2026-10-12 11:58:45+00:00",
+      "version": 13,
+      "nodes": [
+        9020945997,
+        10929170818,
+        13567811117,
+        13567811116,
+        1685903440,
+        13567811115,
+        9020945996
+      ],
+      "coordinates": [
+        [
+          -0.1191355,
+          51.5113324
+        ],
+        [
+          -0.1190683,
+          51.5113789
+        ],
+        [
+          -0.1190433,
+          51.5113981
+        ],
+        [
+          -0.1190159,
+          51.5114247
+        ],
+        [
+          -0.1190055,
+          51.5114407
+        ],
+        [
+          -0.1189863,
+          51.5114702
+        ],
+        [
+          -0.1189767,
+          51.5114855
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "ref": "A4",
+        "sidewalk": "left",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:lane",
+        "highway",
+        "lane_markings",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "ref",
+        "sidewalk",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 20.5,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:lane"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 4615512,
+      "source_url": "https://www.openstreetmap.org/way/4615512",
+      "source_timestamp": "2025-09-26 09:12:07+00:00",
+      "version": 33,
+      "nodes": [
+        2586635284,
+        7005474685,
+        6863503654,
+        7005474687,
+        6863503678
+      ],
+      "coordinates": [
+        [
+          -0.1123814,
+          51.5135733
+        ],
+        [
+          -0.112424,
+          51.5135209
+        ],
+        [
+          -0.1124686,
+          51.513506
+        ],
+        [
+          -0.1125004,
+          51.5134962
+        ],
+        [
+          -0.1126017,
+          51.5135144
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "official_name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 19.785,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 732964442,
+      "source_url": "https://www.openstreetmap.org/way/732964442",
+      "source_timestamp": "2025-09-26 09:12:07+00:00",
+      "version": 9,
+      "nodes": [
+        6863503678,
+        7005474686,
+        33141175,
+        7005465884,
+        2586635284
+      ],
+      "coordinates": [
+        [
+          -0.1126017,
+          51.5135144
+        ],
+        [
+          -0.112542,
+          51.5135684
+        ],
+        [
+          -0.1125137,
+          51.513576
+        ],
+        [
+          -0.1124781,
+          51.5135819
+        ],
+        [
+          -0.1123814,
+          51.5135733
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "official_name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 18.73,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 431893905,
+      "source_url": "https://www.openstreetmap.org/way/431893905",
+      "source_timestamp": "2025-08-11 08:12:59+00:00",
+      "version": 4,
+      "nodes": [
+        2975783589,
+        3397689898
+      ],
+      "coordinates": [
+        [
+          -0.1252644,
+          51.5086545
+        ],
+        [
+          -0.1254525,
+          51.5085429
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 17.985,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 230506728,
+      "source_url": "https://www.openstreetmap.org/way/230506728",
+      "source_timestamp": "2026-09-29 17:48:30+00:00",
+      "version": 16,
+      "nodes": [
+        256794594,
+        1274040747,
+        1274040745
+      ],
+      "coordinates": [
+        [
+          -0.1271581,
+          51.5075715
+        ],
+        [
+          -0.1272218,
+          51.5075085
+        ],
+        [
+          -0.1272837,
+          51.5074625
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "name:ja",
+        "oneway",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 14.949,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 154986825,
+      "source_url": "https://www.openstreetmap.org/way/154986825",
+      "source_timestamp": "2026-10-25 11:20:30+00:00",
+      "version": 22,
+      "nodes": [
+        1106056850,
+        2184965485,
+        1106056883
+      ],
+      "coordinates": [
+        [
+          -0.1192477,
+          51.5112718
+        ],
+        [
+          -0.1193312,
+          51.5112039
+        ],
+        [
+          -0.1193931,
+          51.5111823
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note",
+        "oneway",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 14.419,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "dual_carriageway",
+        "note",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 43154948,
+      "source_url": "https://www.openstreetmap.org/way/43154948",
+      "source_timestamp": "2026-09-29 17:48:30+00:00",
+      "version": 19,
+      "nodes": [
+        256794593,
+        12990758177,
+        256794594
+      ],
+      "coordinates": [
+        [
+          -0.1270541,
+          51.5076831
+        ],
+        [
+          -0.1271157,
+          51.507617
+        ],
+        [
+          -0.1271581,
+          51.5075715
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "name:ja",
+        "oneway",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 14.346,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 974889688,
+      "source_url": "https://www.openstreetmap.org/way/974889688",
+      "source_timestamp": "2025-10-22 15:03:15+00:00",
+      "version": 9,
+      "nodes": [
+        1106056850,
+        9021769481
+      ],
+      "coordinates": [
+        [
+          -0.1192477,
+          51.5112718
+        ],
+        [
+          -0.1191812,
+          51.5113053
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "ref": "A4",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "bicycle:lanes:forward",
+        "bus:lanes:forward",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "surface",
+        "turn:lanes:forward",
+        "vehicle:lanes:forward",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 5.921,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "bicycle:lanes:forward",
+        "bus:lanes:forward",
+        "cycleway:left",
+        "turn:lanes:forward",
+        "vehicle:lanes:forward"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 974889686,
+      "source_url": "https://www.openstreetmap.org/way/974889686",
+      "source_timestamp": "2025-10-22 15:03:15+00:00",
+      "version": 9,
+      "nodes": [
+        9021769481,
+        9020945997
+      ],
+      "coordinates": [
+        [
+          -0.1191812,
+          51.5113053
+        ],
+        [
+          -0.1191355,
+          51.5113324
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "ref": "A4",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "bicycle:lanes:forward",
+        "bus:lanes:forward",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "surface",
+        "turn:lanes:forward",
+        "vehicle:lanes:forward",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 4.368,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "bicycle:lanes:forward",
+        "bus:lanes:forward",
+        "cycleway:left",
+        "turn:lanes:forward",
+        "vehicle:lanes:forward"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975142231,
+      "source_url": "https://www.openstreetmap.org/way/975142231",
+      "source_timestamp": "2025-10-16 18:11:30+00:00",
+      "version": 3,
+      "nodes": [
+        7926506525,
+        7926506532,
+        7926506531,
+        9024139137
+      ],
+      "coordinates": [
+        [
+          -0.0950326,
+          51.5126543
+        ],
+        [
+          -0.0951038,
+          51.5126343
+        ],
+        [
+          -0.0951636,
+          51.5126461
+        ],
+        [
+          -0.0953391,
+          51.5126808
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "dual_carriageway",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 22.49,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 7225343,
+      "source_url": "https://www.openstreetmap.org/way/7225343",
+      "source_timestamp": "2025-07-23 12:55:57+00:00",
+      "version": 22,
+      "nodes": [
+        18468958,
+        6369390691,
+        2387207418
+      ],
+      "coordinates": [
+        [
+          -0.0944844,
+          51.5125211
+        ],
+        [
+          -0.0943498,
+          51.5125337
+        ],
+        [
+          -0.0941992,
+          51.5125122
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 20.112,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1568077096,
+      "source_url": "https://www.openstreetmap.org/way/1568077096",
+      "source_timestamp": "2026-10-13 20:23:31+00:00",
+      "version": 1,
+      "nodes": [
+        14281746817,
+        1678227031,
+        14281746815
+      ],
+      "coordinates": [
+        [
+          -0.0870525,
+          51.5109669
+        ],
+        [
+          -0.0871134,
+          51.5109781
+        ],
+        [
+          -0.0871662,
+          51.5109889
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 8.241,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1568077095,
+      "source_url": "https://www.openstreetmap.org/way/1568077095",
+      "source_timestamp": "2026-10-13 20:23:31+00:00",
+      "version": 1,
+      "nodes": [
+        14281746815,
+        5141354328,
+        5141354331
+      ],
+      "coordinates": [
+        [
+          -0.0871662,
+          51.5109889
+        ],
+        [
+          -0.0871807,
+          51.5109919
+        ],
+        [
+          -0.0872455,
+          51.5110368
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "proposed:cycleway:left",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 7.768,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "oneway",
+        "proposed:cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975142222,
+      "source_url": "https://www.openstreetmap.org/way/975142222",
+      "source_timestamp": "2025-07-23 12:55:57+00:00",
+      "version": 4,
+      "nodes": [
+        1678155318,
+        2387207426
+      ],
+      "coordinates": [
+        [
+          -0.0932295,
+          51.5122653
+        ],
+        [
+          -0.0933281,
+          51.5122631
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "dual_carriageway",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "postal_code",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 6.828,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1105005448,
+      "source_url": "https://www.openstreetmap.org/way/1105005448",
+      "source_timestamp": "2025-07-23 12:55:57+00:00",
+      "version": 2,
+      "nodes": [
+        7223709669,
+        7223709662
+      ],
+      "coordinates": [
+        [
+          -0.0965207,
+          51.5129056
+        ],
+        [
+          -0.0964569,
+          51.5128944
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:bus:forward:conditional",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 4.587,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "lanes:bus:forward:conditional",
+        "not:name"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 198216735,
+      "source_url": "https://www.openstreetmap.org/way/198216735",
+      "source_timestamp": "2025-04-24 13:19:10+00:00",
+      "version": 16,
+      "nodes": [
+        9900821913,
+        353279836,
+        9900821914,
+        9900821912
+      ],
+      "coordinates": [
+        [
+          -0.1041119,
+          51.5070922
+        ],
+        [
+          -0.1040306,
+          51.5070583
+        ],
+        [
+          -0.1039468,
+          51.5070103
+        ],
+        [
+          -0.1039312,
+          51.506946
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Southwark Street",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:width",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note",
+        "oneway",
+        "operator",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-southwark_st"
+      ],
+      "source_length_m": 21.886,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:width",
+        "note",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1080157932,
+      "source_url": "https://www.openstreetmap.org/way/1080157932",
+      "source_timestamp": "2025-04-24 13:19:16+00:00",
+      "version": 3,
+      "nodes": [
+        9900821912,
+        7294710471
+      ],
+      "coordinates": [
+        [
+          -0.1039312,
+          51.506946
+        ],
+        [
+          -0.1040323,
+          51.5069594
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Southwark Street",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:width",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note",
+        "oneway",
+        "operator",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-southwark_st"
+      ],
+      "source_length_m": 7.154,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:width",
+        "note",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1080157925,
+      "source_url": "https://www.openstreetmap.org/way/1080157925",
+      "source_timestamp": "2025-04-24 13:19:07+00:00",
+      "version": 3,
+      "nodes": [
+        9900821906,
+        9900821907
+      ],
+      "coordinates": [
+        [
+          -0.1032723,
+          51.5066708
+        ],
+        [
+          -0.1032207,
+          51.5066519
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Southwark Street",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note",
+        "operator",
+        "ref",
+        "sidewalk:both",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-southwark_st"
+      ],
+      "source_length_m": 4.144,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "note"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1080157928,
+      "source_url": "https://www.openstreetmap.org/way/1080157928",
+      "source_timestamp": "2025-04-24 13:18:59+00:00",
+      "version": 3,
+      "nodes": [
+        9900821911,
+        9900821909
+      ],
+      "coordinates": [
+        [
+          -0.10374,
+          51.5068544
+        ],
+        [
+          -0.1037004,
+          51.5068374
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:backward": "2",
+        "lanes:forward": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Southwark Street",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:width",
+        "cycleway:right",
+        "cycleway:right:width",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "note",
+        "operator",
+        "ref",
+        "sidewalk:both",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-southwark_st"
+      ],
+      "source_length_m": 3.329,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:width",
+        "cycleway:right",
+        "cycleway:right:width",
+        "note"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 406735799,
+      "source_url": "https://www.openstreetmap.org/way/406735799",
+      "source_timestamp": "2024-03-19 12:19:23+00:00",
+      "version": 19,
+      "nodes": [
+        25265077,
+        7911243856,
+        4166634955,
+        2279589727,
+        1556260024,
+        7911282827,
+        4169714271,
+        1590114998,
+        1951372930,
+        1561071655,
+        1561071656,
+        11745021949
+      ],
+      "coordinates": [
+        [
+          -0.0864045,
+          51.509601
+        ],
+        [
+          -0.0862688,
+          51.509582
+        ],
+        [
+          -0.0862005,
+          51.5095727
+        ],
+        [
+          -0.0856764,
+          51.5095121
+        ],
+        [
+          -0.0838311,
+          51.50928
+        ],
+        [
+          -0.083315,
+          51.5092189
+        ],
+        [
+          -0.0832513,
+          51.5092131
+        ],
+        [
+          -0.0827543,
+          51.5091521
+        ],
+        [
+          -0.0823163,
+          51.5091012
+        ],
+        [
+          -0.0821419,
+          51.5090863
+        ],
+        [
+          -0.0819037,
+          51.5090825
+        ],
+        [
+          -0.0818409,
+          51.5090806
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Lower Thames Street",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:type",
+        "operator:wikidata",
+        "parking:left:restriction",
+        "postal_code",
+        "ref",
+        "ref:GB:usrn",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-lower_thames_st"
+      ],
+      "source_length_m": 321.377,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v55)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "dual_carriageway",
+        "maxheight",
+        "oneway",
+        "parking:left:restriction"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 126427012,
+      "source_url": "https://www.openstreetmap.org/way/126427012",
+      "source_timestamp": "2026-12-16 13:52:07+00:00",
+      "version": 28,
+      "nodes": [
+        1556097092,
+        7911282822,
+        4169714270,
+        8675201264,
+        1556097326,
+        1590088452,
+        10306429310,
+        25265080,
+        7911243858,
+        4166634962,
+        2059790748
+      ],
+      "coordinates": [
+        [
+          -0.082428,
+          51.5090478
+        ],
+        [
+          -0.0831941,
+          51.5091411
+        ],
+        [
+          -0.0832692,
+          51.509148
+        ],
+        [
+          -0.0834277,
+          51.5091674
+        ],
+        [
+          -0.0834937,
+          51.5091761
+        ],
+        [
+          -0.0844265,
+          51.5092903
+        ],
+        [
+          -0.0850892,
+          51.5093683
+        ],
+        [
+          -0.0857821,
+          51.5094548
+        ],
+        [
+          -0.086126,
+          51.5094962
+        ],
+        [
+          -0.0862241,
+          51.5095067
+        ],
+        [
+          -0.0864561,
+          51.5095372
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Lower Thames Street",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:type",
+        "operator:wikidata",
+        "parking:left:restriction",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-lower_thames_st"
+      ],
+      "source_length_m": 284.044,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v55)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "dual_carriageway",
+        "maxheight",
+        "oneway",
+        "parking:left:restriction"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 183499315,
+      "source_url": "https://www.openstreetmap.org/way/183499315",
+      "source_timestamp": "2026-05-19 10:42:45+00:00",
+      "version": 22,
+      "nodes": [
+        473265708,
+        13848830228,
+        1938819299,
+        9684083992,
+        5207476619,
+        1938819302,
+        10309472553
+      ],
+      "coordinates": [
+        [
+          -0.1021791,
+          51.5118963
+        ],
+        [
+          -0.1021947,
+          51.5119401
+        ],
+        [
+          -0.1022015,
+          51.5119594
+        ],
+        [
+          -0.102215,
+          51.5119833
+        ],
+        [
+          -0.1022354,
+          51.5120189
+        ],
+        [
+          -0.1022667,
+          51.5120484
+        ],
+        [
+          -0.1023767,
+          51.5121064
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "sign",
+        "name": "Puddle Dock",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "note",
+        "oneway",
+        "parking:both:restriction",
+        "ref",
+        "ref:GB:usrn",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "turn",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-puddle_dock"
+      ],
+      "source_length_m": 28.113,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v55)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "note",
+        "oneway",
+        "parking:both:restriction",
+        "turn"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 43405498,
+      "source_url": "https://www.openstreetmap.org/way/43405498",
+      "source_timestamp": "2024-01-25 03:42:08+00:00",
+      "version": 22,
+      "nodes": [
+        2964510101,
+        11548709377,
+        11548709371,
+        1953749529,
+        1812793681,
+        11548709056,
+        1953721138,
+        3252174111,
+        3252174131
+      ],
+      "coordinates": [
+        [
+          -0.1160102,
+          51.5008255
+        ],
+        [
+          -0.1159854,
+          51.5008476
+        ],
+        [
+          -0.115968,
+          51.5008698
+        ],
+        [
+          -0.1159539,
+          51.5009019
+        ],
+        [
+          -0.1159512,
+          51.500937
+        ],
+        [
+          -0.1159586,
+          51.5009628
+        ],
+        [
+          -0.1159727,
+          51.5010008
+        ],
+        [
+          -0.1159881,
+          51.5010275
+        ],
+        [
+          -0.1160129,
+          51.5010509
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Addington Street",
+        "oneway": "yes",
+        "ref": "A3200",
+        "sidewalk": "left",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-addington_st"
+      ],
+      "source_length_m": 26.875,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v55)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 25948549,
+      "source_url": "https://www.openstreetmap.org/way/25948549",
+      "source_timestamp": "2026-10-08 10:53:35+00:00",
+      "version": 27,
+      "nodes": [
+        340512132,
+        368369146,
+        5842316667,
+        285894129
+      ],
+      "coordinates": [
+        [
+          -0.0808117,
+          51.502074
+        ],
+        [
+          -0.080997,
+          51.5020993
+        ],
+        [
+          -0.0813164,
+          51.502185
+        ],
+        [
+          -0.0818581,
+          51.5023169
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Crucifix Lane",
+        "oneway": "yes",
+        "ref": "A2207",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-crucifix_ln"
+      ],
+      "source_length_m": 77.467,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v58)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "oneway",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1416740220,
+      "source_url": "https://www.openstreetmap.org/way/1416740220",
+      "source_timestamp": "2026-10-13 08:55:32+00:00",
+      "version": 3,
+      "nodes": [
+        5473273435,
+        25532384
+      ],
+      "coordinates": [
+        [
+          -0.0858853,
+          51.511039
+        ],
+        [
+          -0.085591,
+          51.5112022
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Gracechurch Street",
+        "oneway": "yes",
+        "ref": "A1213",
+        "sidewalk": "left",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "dual_carriageway",
+        "highway",
+        "lit",
+        "maxspeed",
+        "motor_vehicle:conditional",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-gracechurch_st"
+      ],
+      "source_length_m": 27.278,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v58)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "dual_carriageway",
+        "motor_vehicle:conditional",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 3959460,
+      "source_url": "https://www.openstreetmap.org/way/3959460",
+      "source_timestamp": "2026-10-13 08:55:32+00:00",
+      "version": 40,
+      "nodes": [
+        107628,
+        1951616297,
+        5473273435
+      ],
+      "coordinates": [
+        [
+          -0.0860644,
+          51.5109523
+        ],
+        [
+          -0.0859386,
+          51.5110097
+        ],
+        [
+          -0.0858853,
+          51.511039
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Gracechurch Street",
+        "oneway": "yes",
+        "ref": "A1213",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "dual_carriageway",
+        "highway",
+        "lit",
+        "maxspeed",
+        "motor_vehicle:conditional",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-gracechurch_st"
+      ],
+      "source_length_m": 15.716,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v58)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "dual_carriageway",
+        "motor_vehicle:conditional",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 184658182,
+      "source_url": "https://www.openstreetmap.org/way/184658182",
+      "source_timestamp": "2026-10-13 08:55:32+00:00",
+      "version": 14,
+      "nodes": [
+        1782714747,
+        1951616291,
+        107628
+      ],
+      "coordinates": [
+        [
+          -0.0862315,
+          51.5109012
+        ],
+        [
+          -0.0861511,
+          51.5109188
+        ],
+        [
+          -0.0860644,
+          51.5109523
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Gracechurch Street",
+        "oneway": "yes",
+        "ref": "A1213",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "motor_vehicle:conditional",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-gracechurch_st"
+      ],
+      "source_length_m": 12.96,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v58)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "motor_vehicle:conditional",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 245384520,
+      "source_url": "https://www.openstreetmap.org/way/245384520",
+      "source_timestamp": "2025-01-09 20:17:55+00:00",
+      "version": 12,
+      "nodes": [
+        2525918305,
+        108106,
+        1782020000
+      ],
+      "coordinates": [
+        [
+          -0.1276057,
+          51.5002876
+        ],
+        [
+          -0.1275575,
+          51.500339
+        ],
+        [
+          -0.1275289,
+          51.5003775
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Broad Sanctuary",
+        "oneway": "yes",
+        "ref": "A302",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "dual_carriageway",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "postal_code",
+        "ref",
+        "shoulder",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-broad_sanctuary"
+      ],
+      "source_length_m": 11.335,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v58)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 183555218,
+      "source_url": "https://www.openstreetmap.org/way/183555218",
+      "source_timestamp": "2026-06-11 19:32:02+00:00",
+      "version": 18,
+      "nodes": [
+        1939558697,
+        10660433979,
+        1939558667
+      ],
+      "coordinates": [
+        [
+          -0.0890089,
+          51.5135263
+        ],
+        [
+          -0.0889729,
+          51.5134577
+        ],
+        [
+          -0.0889457,
+          51.5134058
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Princes Street",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "bicycle:backward",
+        "bus:backward",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "motor_vehicle:conditional",
+        "name",
+        "not:name",
+        "sidewalk:both",
+        "source:name",
+        "surface",
+        "vehicle:backward"
+      ],
+      "identity_keys": [
+        "ldn-princes_st"
+      ],
+      "source_length_m": 14.095,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v61)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "bicycle:backward",
+        "bus:backward",
+        "motor_vehicle:conditional",
+        "not:name",
+        "vehicle:backward"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 773853950,
+      "source_url": "https://www.openstreetmap.org/way/773853950",
+      "source_timestamp": "2026-06-11 19:32:02+00:00",
+      "version": 7,
+      "nodes": [
+        2218362321,
+        1939558701,
+        1939558697
+      ],
+      "coordinates": [
+        [
+          -0.0890466,
+          51.5135826
+        ],
+        [
+          -0.0890241,
+          51.5135506
+        ],
+        [
+          -0.0890089,
+          51.5135263
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Princes Street",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "bicycle:backward",
+        "bus:backward",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "motor_vehicle:conditional",
+        "name",
+        "not:name",
+        "sidewalk:both",
+        "source:name",
+        "surface",
+        "vehicle:backward"
+      ],
+      "identity_keys": [
+        "ldn-princes_st"
+      ],
+      "source_length_m": 6.784,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v61)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "bicycle:backward",
+        "bus:backward",
+        "motor_vehicle:conditional",
+        "not:name",
+        "vehicle:backward"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 583376197,
+      "source_url": "https://www.openstreetmap.org/way/583376197",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 14,
+      "nodes": [
+        8385470984,
+        130202844
+      ],
+      "coordinates": [
+        [
+          -0.0811116,
+          51.5038461
+        ],
+        [
+          -0.0808089,
+          51.5037212
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "ref": "A200",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "proposed:cycleway:left",
+        "ref",
+        "sidewalk:both",
+        "sidewalk:both:surface",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 25.136,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "proposed:cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 171784227,
+      "source_url": "https://www.openstreetmap.org/way/171784227",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 28,
+      "nodes": [
+        130202875,
+        418493179
+      ],
+      "coordinates": [
+        [
+          -0.0790879,
+          51.5032067
+        ],
+        [
+          -0.0788207,
+          51.5031069
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "oneway": "yes",
+        "ref": "A200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "note",
+        "oneway",
+        "oneway:bicycle",
+        "oneway:bus",
+        "oneway:taxi",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "parking:both:restriction",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 21.568,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "note",
+        "oneway",
+        "oneway:bicycle",
+        "oneway:bus",
+        "oneway:taxi",
+        "parking:both",
+        "parking:both:restriction"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 902848248,
+      "source_url": "https://www.openstreetmap.org/way/902848248",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 5,
+      "nodes": [
+        8385470989,
+        368369106,
+        8385470990
+      ],
+      "coordinates": [
+        [
+          -0.0806451,
+          51.5036702
+        ],
+        [
+          -0.0805204,
+          51.5036387
+        ],
+        [
+          -0.08042,
+          51.5036136
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "ref": "A200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "cycleway:right",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "proposed:cycleway:left",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 16.803,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "cycleway:right",
+        "proposed:cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 902848247,
+      "source_url": "https://www.openstreetmap.org/way/902848247",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 5,
+      "nodes": [
+        130202844,
+        8385470988,
+        8385470989
+      ],
+      "coordinates": [
+        [
+          -0.0808089,
+          51.5037212
+        ],
+        [
+          -0.0807037,
+          51.5036876
+        ],
+        [
+          -0.0806451,
+          51.5036702
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "ref": "A200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:width",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "proposed:cycleway:left",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 12.678,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:width",
+        "cycleway:right",
+        "proposed:cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 902848240,
+      "source_url": "https://www.openstreetmap.org/way/902848240",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 10,
+      "nodes": [
+        8385470980,
+        3431443
+      ],
+      "coordinates": [
+        [
+          -0.0861815,
+          51.5058048
+        ],
+        [
+          -0.0863501,
+          51.5058302
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "ref": "A200",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 12.006,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 902848251,
+      "source_url": "https://www.openstreetmap.org/way/902848251",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 10,
+      "nodes": [
+        8385470986,
+        5577418594,
+        8385470987
+      ],
+      "coordinates": [
+        [
+          -0.0794279,
+          51.5033308
+        ],
+        [
+          -0.0793543,
+          51.5033047
+        ],
+        [
+          -0.0792806,
+          51.5032786
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "ref": "A200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "parking:both:restriction",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 11.732,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "parking:both",
+        "parking:both:restriction"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 902848249,
+      "source_url": "https://www.openstreetmap.org/way/902848249",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "nodes": [
+        8385470991,
+        6711341063
+      ],
+      "coordinates": [
+        [
+          -0.0796453,
+          51.5034092
+        ],
+        [
+          -0.0795035,
+          51.5033581
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "ref": "A200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "parking:both:restriction",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 11.341,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "parking:both",
+        "parking:both:restriction"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 902848250,
+      "source_url": "https://www.openstreetmap.org/way/902848250",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "nodes": [
+        6711341063,
+        8385470986
+      ],
+      "coordinates": [
+        [
+          -0.0795035,
+          51.5033581
+        ],
+        [
+          -0.0794279,
+          51.5033308
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "ref": "A200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "parking:both:restriction",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 6.049,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "parking:both",
+        "parking:both:restriction"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 902848245,
+      "source_url": "https://www.openstreetmap.org/way/902848245",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "nodes": [
+        8385470983,
+        5577419528
+      ],
+      "coordinates": [
+        [
+          -0.0812496,
+          51.5039068
+        ],
+        [
+          -0.0811784,
+          51.5038754
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "ref": "A200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 6.04,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 902848246,
+      "source_url": "https://www.openstreetmap.org/way/902848246",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 8,
+      "nodes": [
+        5577419528,
+        8385470984
+      ],
+      "coordinates": [
+        [
+          -0.0811784,
+          51.5038754
+        ],
+        [
+          -0.0811116,
+          51.5038461
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "ref": "A200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 5.656,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 797871217,
+      "source_url": "https://www.openstreetmap.org/way/797871217",
+      "source_timestamp": "2026-10-08 10:53:35+00:00",
+      "version": 9,
+      "nodes": [
+        451698279,
+        7236168182,
+        869984180,
+        4087644124,
+        869984207,
+        283068686,
+        13726939468,
+        106290413
+      ],
+      "coordinates": [
+        [
+          -0.0784133,
+          51.5014337
+        ],
+        [
+          -0.078438,
+          51.501445
+        ],
+        [
+          -0.0785563,
+          51.5015093
+        ],
+        [
+          -0.0786414,
+          51.5015571
+        ],
+        [
+          -0.0794389,
+          51.5019568
+        ],
+        [
+          -0.0794663,
+          51.5019712
+        ],
+        [
+          -0.0794987,
+          51.5019875
+        ],
+        [
+          -0.0796689,
+          51.5020734
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Druid Street",
+        "oneway": "yes",
+        "ref": "A2207",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "parking:left",
+        "parking:right",
+        "parking:right:orientation",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-druid_st"
+      ],
+      "source_length_m": 112.328,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "oneway",
+        "parking:left",
+        "parking:right",
+        "parking:right:orientation"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1378027989,
+      "source_url": "https://www.openstreetmap.org/way/1378027989",
+      "source_timestamp": "2025-04-16 11:35:18+00:00",
+      "version": 1,
+      "nodes": [
+        12759532096,
+        4169836445,
+        8620105277,
+        4166662881
+      ],
+      "coordinates": [
+        [
+          -0.1048132,
+          51.5110199
+        ],
+        [
+          -0.1067708,
+          51.5110314
+        ],
+        [
+          -0.1070188,
+          51.511032
+        ],
+        [
+          -0.1071714,
+          51.5110354
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:backward": "2",
+        "lanes:forward": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Blackfriars Underpass",
+        "ref": "A3211",
+        "sidewalk": "no",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:oneway",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "operator",
+        "operator:wikidata",
+        "overtaking:forward",
+        "parking:both",
+        "parking:both:restriction",
+        "parking:both:restriction:reason",
+        "postal_code",
+        "ref",
+        "sidewalk",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-blackfriars_underpass"
+      ],
+      "source_length_m": 163.209,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:oneway",
+        "overtaking:forward",
+        "parking:both",
+        "parking:both:restriction",
+        "parking:both:restriction:reason"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 4260281,
+      "source_url": "https://www.openstreetmap.org/way/4260281",
+      "source_timestamp": "2026-11-03 15:10:01+00:00",
+      "version": 26,
+      "nodes": [
+        5932959891,
+        5932959903,
+        3085004826,
+        3085004821,
+        25544142,
+        8843580769,
+        1102995758,
+        107790
+      ],
+      "coordinates": [
+        [
+          -0.1271131,
+          51.5117919
+        ],
+        [
+          -0.1271637,
+          51.5117852
+        ],
+        [
+          -0.1272117,
+          51.5117747
+        ],
+        [
+          -0.1272721,
+          51.511752
+        ],
+        [
+          -0.1274717,
+          51.5116807
+        ],
+        [
+          -0.1282189,
+          51.5113862
+        ],
+        [
+          -0.1282621,
+          51.5113692
+        ],
+        [
+          -0.1283895,
+          51.511322
+        ]
+      ],
+      "tags": {
+        "highway": "secondary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Cranbourn Street",
+        "oneway": "yes",
+        "ref": "B402",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "note",
+        "oneway",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-cranbourn_st"
+      ],
+      "source_length_m": 102.913,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "note",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 24399490,
+      "source_url": "https://www.openstreetmap.org/way/24399490",
+      "source_timestamp": "2026-12-16 14:22:57+00:00",
+      "version": 33,
+      "nodes": [
+        264824452,
+        2265048377,
+        3267461728,
+        3267461729
+      ],
+      "coordinates": [
+        [
+          -0.1021192,
+          51.5109785
+        ],
+        [
+          -0.1023385,
+          51.5109672
+        ],
+        [
+          -0.1025904,
+          51.5109638
+        ],
+        [
+          -0.1028546,
+          51.511004
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Blackfriars Underpass",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "parking:left",
+        "parking:left:restriction",
+        "parking:left:restriction:reason",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-blackfriars_underpass"
+      ],
+      "source_length_m": 51.487,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "oneway",
+        "parking:left",
+        "parking:left:restriction",
+        "parking:left:restriction:reason"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 24667607,
+      "source_url": "https://www.openstreetmap.org/way/24667607",
+      "source_timestamp": "2025-04-16 11:35:18+00:00",
+      "version": 42,
+      "nodes": [
+        4938216620,
+        3267461735,
+        12759532095
+      ],
+      "coordinates": [
+        [
+          -0.1034758,
+          51.5110077
+        ],
+        [
+          -0.1037819,
+          51.5110138
+        ],
+        [
+          -0.1040926,
+          51.5110156
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:backward": "2",
+        "lanes:forward": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Blackfriars Underpass",
+        "ref": "A3211",
+        "sidewalk": "no",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:oneway",
+        "highway",
+        "lanes",
+        "lanes:backward",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "operator",
+        "operator:wikidata",
+        "overtaking:forward",
+        "parking:both",
+        "parking:both:restriction",
+        "parking:both:restriction:reason",
+        "postal_code",
+        "ref",
+        "sidewalk",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-blackfriars_underpass"
+      ],
+      "source_length_m": 42.697,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:oneway",
+        "overtaking:forward",
+        "parking:both",
+        "parking:both:restriction",
+        "parking:both:restriction:reason"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 415669917,
+      "source_url": "https://www.openstreetmap.org/way/415669917",
+      "source_timestamp": "2025-04-16 11:35:18+00:00",
+      "version": 11,
+      "nodes": [
+        3267461729,
+        9684083978,
+        2265050050,
+        2620105428
+      ],
+      "coordinates": [
+        [
+          -0.1028546,
+          51.511004
+        ],
+        [
+          -0.1026567,
+          51.5110331
+        ],
+        [
+          -0.1025615,
+          51.5110425
+        ],
+        [
+          -0.1023485,
+          51.5110584
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Blackfriars Underpass",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "parking:left",
+        "parking:left:restriction",
+        "parking:left:restriction:reason",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-blackfriars_underpass"
+      ],
+      "source_length_m": 35.589,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "dual_carriageway",
+        "oneway",
+        "parking:left",
+        "parking:left:restriction",
+        "parking:left:restriction:reason"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 415673757,
+      "source_url": "https://www.openstreetmap.org/way/415673757",
+      "source_timestamp": "2025-04-16 11:06:59+00:00",
+      "version": 11,
+      "nodes": [
+        4166662878,
+        6327557048,
+        4697287178,
+        8620082704,
+        2341656968
+      ],
+      "coordinates": [
+        [
+          -0.1075379,
+          51.5110437
+        ],
+        [
+          -0.1075874,
+          51.511044
+        ],
+        [
+          -0.107798,
+          51.5110477
+        ],
+        [
+          -0.1078893,
+          51.5110489
+        ],
+        [
+          -0.107998,
+          51.511049
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lanes:forward": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Blackfriars Underpass",
+        "ref": "A3211",
+        "sidewalk": "no",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:right",
+        "cycleway:right:oneway",
+        "highway",
+        "lanes",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "ref:GB:usrn",
+        "sidewalk",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-blackfriars_underpass"
+      ],
+      "source_length_m": 31.848,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:right",
+        "cycleway:right:oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1175506544,
+      "source_url": "https://www.openstreetmap.org/way/1175506544",
+      "source_timestamp": "2025-04-16 11:06:59+00:00",
+      "version": 2,
+      "nodes": [
+        4166662881,
+        4166662878
+      ],
+      "coordinates": [
+        [
+          -0.1071714,
+          51.5110354
+        ],
+        [
+          -0.1075379,
+          51.5110437
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lanes:forward": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Blackfriars Underpass",
+        "ref": "A3211",
+        "sidewalk": "no",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:right",
+        "cycleway:right:oneway",
+        "highway",
+        "lanes",
+        "lanes:forward",
+        "lit",
+        "maxspeed",
+        "name",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-blackfriars_underpass"
+      ],
+      "source_length_m": 25.38,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:right",
+        "cycleway:right:oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 183555208,
+      "source_url": "https://www.openstreetmap.org/way/183555208",
+      "source_timestamp": "2025-07-27 01:27:56+00:00",
+      "version": 15,
+      "nodes": [
+        1312188886,
+        2218344498,
+        1939558664,
+        10660049649,
+        2218344505
+      ],
+      "coordinates": [
+        [
+          -0.0878146,
+          51.5133305
+        ],
+        [
+          -0.087887,
+          51.5133161
+        ],
+        [
+          -0.087983,
+          51.5133155
+        ],
+        [
+          -0.0880524,
+          51.5133283
+        ],
+        [
+          -0.0881346,
+          51.5133597
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cornhill",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "motor_vehicle:conditional",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "taxi",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-cornhill"
+      ],
+      "source_length_m": 23.587,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "motor_vehicle:conditional",
+        "oneway",
+        "taxi"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1131057607,
+      "source_url": "https://www.openstreetmap.org/way/1131057607",
+      "source_timestamp": "2025-04-16 11:35:18+00:00",
+      "version": 4,
+      "nodes": [
+        2620105428,
+        4085767989
+      ],
+      "coordinates": [
+        [
+          -0.1023485,
+          51.5110584
+        ],
+        [
+          -0.1021949,
+          51.5110729
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Blackfriars Underpass",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "parking:left",
+        "parking:left:restriction",
+        "parking:left:restriction:reason",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-blackfriars_underpass"
+      ],
+      "source_length_m": 10.751,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "dual_carriageway",
+        "oneway",
+        "parking:left",
+        "parking:left:restriction",
+        "parking:left:restriction:reason"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1053451470,
+      "source_url": "https://www.openstreetmap.org/way/1053451470",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "nodes": [
+        25473388,
+        9681187726
+      ],
+      "coordinates": [
+        [
+          -0.0956892,
+          51.5044282
+        ],
+        [
+          -0.0956928,
+          51.5044657
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "ref": "A300",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "cycleway:left:lane",
+        "cycleway:right:lane",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-southwark_bridge_rd"
+      ],
+      "source_length_m": 4.177,
+      "baseline_mapping": "Local OSM flattened crossing/approach; additional v53 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "cycleway:left:lane",
+        "cycleway:right:lane"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 853099408,
+      "source_url": "https://www.openstreetmap.org/way/853099408",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 8,
+      "nodes": [
+        892507694,
+        9803644610
+      ],
+      "coordinates": [
+        [
+          -0.0979224,
+          51.5017857
+        ],
+        [
+          -0.097903,
+          51.5018137
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "ref": "A300",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "cycleway:right",
+        "cycleway:right:width",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-southwark_bridge_rd"
+      ],
+      "source_length_m": 3.391,
+      "baseline_mapping": "Local OSM flattened crossing/approach; additional v53 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "cycleway:right",
+        "cycleway:right:width"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    }
+  ],
+  "status": "Source-screen review of unbundled arterial ways, not safe runtime candidates by default; 102 held; two selected with an additional same-name connector 1276258938."
+}

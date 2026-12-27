@@ -1,0 +1,11 @@
+{
+  "verified_features": 2644,
+  "held": 0,
+  "vertices": 7172447,
+  "polygon_parts": 11605,
+  "max_abs_coordinate_error_deg": 0,
+  "state_territory_associations": 2779,
+  "source_hashes_crc_and_identity": "pass",
+  "state_membership_replay": "pass",
+  "status": "source verification only, not survey accuracy, municipal jurisdiction, runtime or gameplay"
+}

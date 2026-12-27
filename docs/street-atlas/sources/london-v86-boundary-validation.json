@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "independent_ogr_ways": 219,
+  "independently_clipped_edges": 221,
+  "unaccounted_edges": 0,
+  "max_clip_coordinate_error_m": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

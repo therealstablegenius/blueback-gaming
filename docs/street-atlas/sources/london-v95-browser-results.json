@@ -1,0 +1,730 @@
+[
+  {
+    "name": "desktop",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505172°N, 0.075596°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 35787904,
+        "expected": "FAIR STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "FAIR STREET",
+          "cross": "TOOLEY STREET · 24 m",
+          "lat": "51.501288",
+          "lon": "-0.076293",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3576.093431424054,
+          "z": 680.0087420576457
+        },
+        "blocked": [],
+        "hud": "FAIR STREET",
+        "gps": "51.501288°N, 0.076293°W"
+      },
+      {
+        "source": 1069331413,
+        "expected": "TRINITY SQUARE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TRINITY SQUARE",
+          "cross": "MUSCOVY STREET · 9 m",
+          "lat": "51.509845",
+          "lon": "-0.078161",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3446.4203830642055,
+          "z": -271.9812452287843
+        },
+        "blocked": [],
+        "hud": "TRINITY SQUARE",
+        "gps": "51.509845°N, 0.078161°W"
+      },
+      {
+        "source": 1069331414,
+        "expected": "TRINITY SQUARE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TRINITY SQUARE",
+          "cross": "BYWARD STREET / TOWER HILL · 12 m",
+          "lat": "51.509628",
+          "lon": "-0.078364",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3432.274169216522,
+          "z": -247.8827678840596
+        },
+        "blocked": [],
+        "hud": "TRINITY SQUARE",
+        "gps": "51.509628°N, 0.078364°W"
+      },
+      {
+        "source": 195555970,
+        "expected": "ARTHUR STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "ARTHUR STREET",
+          "cross": "SWAN LANE / UPPER THAMES STREET · 5 m",
+          "lat": "51.509878",
+          "lon": "-0.088254",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2745.6360420993133,
+          "z": -275.747327676347
+        },
+        "blocked": [],
+        "hud": "ARTHUR STREET",
+        "gps": "51.509878°N, 0.088254°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 82 m",
+          "lat": "51.509129",
+          "lon": "-0.088573",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2723.470747518342,
+          "z": -192.33166105968513
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509129°N, 0.088573°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 54 m",
+          "lat": "51.509370",
+          "lon": "-0.088473",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2730.4622750494423,
+          "z": -219.22271357165278
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509370°N, 0.088473°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 27 m",
+          "lat": "51.509604",
+          "lon": "-0.088371",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2737.5336462415235,
+          "z": -245.2125764881697
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509604°N, 0.088371°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 19 m",
+          "lat": "51.509673",
+          "lon": "-0.088341",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2739.6269387446296,
+          "z": -252.87268805463975
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509604°N, 0.088371°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 14 m",
+          "lat": "51.509714",
+          "lon": "-0.088323",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2740.876665612154,
+          "z": -257.43982792073234
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509604°N, 0.088371°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 6 m",
+          "lat": "51.509789",
+          "lon": "-0.088289",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2743.20254617116,
+          "z": -265.745235739964
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509604°N, 0.088371°W"
+      },
+      {
+        "source": 3978940,
+        "expected": "ALL HALLOWS LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ALL HALLOWS LANE",
+          "cross": "UPPER THAMES STREET · 3 m",
+          "lat": "51.510315",
+          "lon": "-0.090249",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2607.1732481045356,
+          "z": -324.2947449862055
+        },
+        "blocked": [],
+        "hud": "ALL HALLOWS LANE",
+        "gps": "51.510315°N, 0.090249°W"
+      },
+      {
+        "source": 3978940,
+        "expected": "ALL HALLOWS LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ALL HALLOWS LANE",
+          "cross": "UPPER THAMES STREET · 6 m",
+          "lat": "51.510283",
+          "lon": "-0.090263",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2606.1491663658694,
+          "z": -320.77899298213094
+        },
+        "blocked": [],
+        "hud": "ALL HALLOWS LANE",
+        "gps": "51.510315°N, 0.090249°W"
+      },
+      {
+        "source": 3978940,
+        "expected": "ALL HALLOWS LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ALL HALLOWS LANE",
+          "cross": "UPPER THAMES STREET · 16 m",
+          "lat": "51.510202",
+          "lon": "-0.090306",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2603.2123082271846,
+          "z": -311.72815673084506
+        },
+        "blocked": [],
+        "hud": "ALL HALLOWS LANE",
+        "gps": "51.510315°N, 0.090249°W"
+      },
+      {
+        "source": 3978940,
+        "expected": "ALL HALLOWS LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ALL HALLOWS LANE",
+          "cross": "UPPER THAMES STREET · 74 m",
+          "lat": "51.509706",
+          "lon": "-0.090553",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2586.0493925798355,
+          "z": -256.51638672926833
+        },
+        "blocked": [],
+        "hud": "ALL HALLOWS LANE",
+        "gps": "51.510315°N, 0.090249°W"
+      }
+    ],
+    "movementM": 0.4566364346704641,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 35787904,
+        "expected": "FAIR STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "FAIR STREET",
+          "cross": "TOOLEY STREET · 24 m",
+          "lat": "51.501288",
+          "lon": "-0.076293",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3576.093431424054,
+          "z": 680.0087420576457
+        },
+        "blocked": [],
+        "hud": "FAIR STREET",
+        "gps": "51.501288°N, 0.076293°W"
+      },
+      {
+        "source": 1069331413,
+        "expected": "TRINITY SQUARE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TRINITY SQUARE",
+          "cross": "MUSCOVY STREET · 9 m",
+          "lat": "51.509845",
+          "lon": "-0.078161",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3446.4203830642055,
+          "z": -271.9812452287843
+        },
+        "blocked": [],
+        "hud": "TRINITY SQUARE",
+        "gps": "51.509845°N, 0.078161°W"
+      },
+      {
+        "source": 1069331414,
+        "expected": "TRINITY SQUARE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TRINITY SQUARE",
+          "cross": "BYWARD STREET / TOWER HILL · 12 m",
+          "lat": "51.509628",
+          "lon": "-0.078364",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3432.274169216522,
+          "z": -247.8827678840596
+        },
+        "blocked": [],
+        "hud": "TRINITY SQUARE",
+        "gps": "51.509845°N, 0.078161°W"
+      },
+      {
+        "source": 195555970,
+        "expected": "ARTHUR STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "ARTHUR STREET",
+          "cross": "SWAN LANE / UPPER THAMES STREET · 5 m",
+          "lat": "51.509878",
+          "lon": "-0.088254",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2745.6360420993133,
+          "z": -275.747327676347
+        },
+        "blocked": [],
+        "hud": "ARTHUR STREET",
+        "gps": "51.509878°N, 0.088254°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 82 m",
+          "lat": "51.509129",
+          "lon": "-0.088573",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2723.470747518342,
+          "z": -192.33166105968513
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509129°N, 0.088573°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 54 m",
+          "lat": "51.509370",
+          "lon": "-0.088473",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2730.4622750494423,
+          "z": -219.22271357165278
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509129°N, 0.088573°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 27 m",
+          "lat": "51.509604",
+          "lon": "-0.088371",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2737.5336462415235,
+          "z": -245.2125764881697
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509129°N, 0.088573°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 19 m",
+          "lat": "51.509673",
+          "lon": "-0.088341",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2739.6269387446296,
+          "z": -252.87268805463975
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509129°N, 0.088573°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 14 m",
+          "lat": "51.509714",
+          "lon": "-0.088323",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2740.876665612154,
+          "z": -257.43982792073234
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509129°N, 0.088573°W"
+      },
+      {
+        "source": 3978932,
+        "expected": "SWAN LANE",
+        "exactCenterline": true,
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "SWAN LANE",
+          "cross": "ARTHUR STREET / UPPER THAMES STREET · 6 m",
+          "lat": "51.509789",
+          "lon": "-0.088289",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2743.20254617116,
+          "z": -265.745235739964
+        },
+        "blocked": [],
+        "hud": "SWAN LANE",
+        "gps": "51.509129°N, 0.088573°W"
+      },
+      {
+        "source": 3978940,
+        "expected": "ALL HALLOWS LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ALL HALLOWS LANE",
+          "cross": "UPPER THAMES STREET · 3 m",
+          "lat": "51.510315",
+          "lon": "-0.090249",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2607.1732481045356,
+          "z": -324.2947449862055
+        },
+        "blocked": [],
+        "hud": "ALL HALLOWS LANE",
+        "gps": "51.510315°N, 0.090249°W"
+      },
+      {
+        "source": 3978940,
+        "expected": "ALL HALLOWS LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ALL HALLOWS LANE",
+          "cross": "UPPER THAMES STREET · 6 m",
+          "lat": "51.510283",
+          "lon": "-0.090263",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2606.1491663658694,
+          "z": -320.77899298213094
+        },
+        "blocked": [],
+        "hud": "ALL HALLOWS LANE",
+        "gps": "51.510315°N, 0.090249°W"
+      },
+      {
+        "source": 3978940,
+        "expected": "ALL HALLOWS LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ALL HALLOWS LANE",
+          "cross": "UPPER THAMES STREET · 16 m",
+          "lat": "51.510202",
+          "lon": "-0.090306",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2603.2123082271846,
+          "z": -311.72815673084506
+        },
+        "blocked": [],
+        "hud": "ALL HALLOWS LANE",
+        "gps": "51.510315°N, 0.090249°W"
+      },
+      {
+        "source": 3978940,
+        "expected": "ALL HALLOWS LANE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ALL HALLOWS LANE",
+          "cross": "UPPER THAMES STREET · 74 m",
+          "lat": "51.509706",
+          "lon": "-0.090553",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2586.0493925798355,
+          "z": -256.51638672926833
+        },
+        "blocked": [],
+        "hud": "ALL HALLOWS LANE",
+        "gps": "51.510315°N, 0.090249°W"
+      }
+    ],
+    "movementM": 0.9707988332815773,
+    "errors": []
+  }
+]

@@ -1,0 +1,202 @@
+{
+  "totalRoadSegments": 7286,
+  "samples": 10,
+  "exactCanonicalSamples": 10,
+  "exactSourceMappedSamples": 10,
+  "sourceMappedNameMatches": 10,
+  "maxSourceMappedMidpointOffsetM": 1.2307348575283073e-10,
+  "maxGPSRoundingErrorM": 0.05300397235697594,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 3978932,
+      "edge": 0,
+      "lat": 51.5091287,
+      "lon": -0.08857345,
+      "expected": "Swan Lane",
+      "reported": "SWAN LANE",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 2.154601674687746e-13,
+      "sameNameOffsetM": 2.154601674687746e-13,
+      "nearestRenderedOffsetM": 2.154601674687746e-13,
+      "coordinateErrorM": 0.04568764194101998,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 1,
+      "lat": 51.509370399999995,
+      "lon": -0.08847275,
+      "expected": "Swan Lane",
+      "reported": "SWAN LANE",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 1.0359838738661996e-10,
+      "sameNameOffsetM": 1.0359838738661996e-10,
+      "nearestRenderedOffsetM": 1.0359838738661996e-10,
+      "coordinateErrorM": 0.04777824293162678,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 2,
+      "lat": 51.509603999999996,
+      "lon": -0.0883709,
+      "expected": "Swan Lane",
+      "reported": "SWAN LANE",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 1.0490294164906398e-10,
+      "sameNameOffsetM": 1.0490294164906398e-10,
+      "nearestRenderedOffsetM": 1.0490294164906398e-10,
+      "coordinateErrorM": 0.006928372521085018,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 3,
+      "lat": 51.50967285,
+      "lon": -0.08834075,
+      "expected": "Swan Lane",
+      "reported": "SWAN LANE",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 8.79191187781172e-13,
+      "sameNameOffsetM": 8.79191187781172e-13,
+      "nearestRenderedOffsetM": 8.79191187781172e-13,
+      "coordinateErrorM": 0.024059030565064282,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 4,
+      "lat": 51.5097139,
+      "lon": -0.08832275,
+      "expected": "Swan Lane",
+      "reported": "SWAN LANE",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 2.2281078024003977e-13,
+      "sameNameOffsetM": 2.2281078024003977e-13,
+      "nearestRenderedOffsetM": 2.2281078024003977e-13,
+      "coordinateErrorM": 0.02058967315540179,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 5,
+      "lat": 51.509788549999996,
+      "lon": -0.08828925,
+      "expected": "Swan Lane",
+      "reported": "SWAN LANE",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 1.0670409136294142e-10,
+      "sameNameOffsetM": 1.0670409136294142e-10,
+      "nearestRenderedOffsetM": 1.0670409136294142e-10,
+      "coordinateErrorM": 0.05300397235697594,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978940,
+      "edge": 0,
+      "lat": 51.5103148,
+      "lon": -0.09024850000000001,
+      "expected": "All Hallows Lane",
+      "reported": "ALL HALLOWS LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 1.1049165823317158e-10,
+      "sameNameOffsetM": 1.1049165823317158e-10,
+      "nearestRenderedOffsetM": 1.1049165823317158e-10,
+      "coordinateErrorM": 0.041178961514982564,
+      "identityKeys": [
+        "ldn-all_hallows_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978940,
+      "edge": 1,
+      "lat": 51.5102832,
+      "lon": -0.09026325,
+      "expected": "All Hallows Lane",
+      "reported": "ALL HALLOWS LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 1.1275394677808773e-10,
+      "sameNameOffsetM": 1.1275394677808773e-10,
+      "nearestRenderedOffsetM": 1.1275394677808773e-10,
+      "coordinateErrorM": 0.02820800282841952,
+      "identityKeys": [
+        "ldn-all_hallows_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978940,
+      "edge": 2,
+      "lat": 51.51020185,
+      "lon": -0.09030555000000001,
+      "expected": "All Hallows Lane",
+      "reported": "ALL HALLOWS LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 1.2307348575283073e-10,
+      "sameNameOffsetM": 1.2307348575283073e-10,
+      "nearestRenderedOffsetM": 1.2307348575283073e-10,
+      "coordinateErrorM": 0.03536728980698942,
+      "identityKeys": [
+        "ldn-all_hallows_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978940,
+      "edge": 3,
+      "lat": 51.5097056,
+      "lon": -0.09055275,
+      "expected": "All Hallows Lane",
+      "reported": "ALL HALLOWS LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 2.2084766706489047e-13,
+      "sameNameOffsetM": 2.2084766706489047e-13,
+      "nearestRenderedOffsetM": 2.2084766706489047e-13,
+      "coordinateErrorM": 0.04777819746918048,
+      "identityKeys": [
+        "ldn-all_hallows_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ]
+}

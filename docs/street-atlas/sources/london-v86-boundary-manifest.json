@@ -1,0 +1,32 @@
+{
+  "version": 86,
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "bounds": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "output_sha256": "71082fc78ab1eb445ccad5e4131532f189330906e0ceb8d36963ef4183e54c10",
+  "inventory_sha256": "597fa54f308ddb8c4a7979201d63b8d18f0cfd71e4cc7c38523715994f6fe0c5",
+  "counts": {
+    "restricted_or_noncenterline_held": 23,
+    "edges": 221,
+    "ways": 219,
+    "no_inside_vertex_edges": 0,
+    "existing_id_edges": 143,
+    "existing_identities": 126,
+    "unbundled_exact_edges": 42,
+    "bridge_edges": 0,
+    "tunnel_edges": 6,
+    "length_m": 3451.076
+  },
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "limitations": "Every eligible named highway edge crossing the exact approved offline box; restricted, indoor, area or non-operational classes held without exporting geometry, including edges without any in-box source vertex. Identity match requires unique historical exact ID/name. The source ID list is not a claim of rendered boundary geometry. Interior length is source-reference only; outside geometry, access, elevations, routing and collisions not verified."
+}

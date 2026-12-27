@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/Blueback-National-Coastline-Reference-v97.zip",
+  "file_id": "file_000000005a3891f5ae2bca5805c5c91f",
+  "library_file_id": "libfile_fde3_f-2f0026ba15748191813a0ce2bc70a1af_5b02d22908b48191bfdd13f99fffdb44",
+  "file_name": "Blueback-National-Coastline-Reference-v97.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 37925719,
+  "external_connectors_accessed": false
+}

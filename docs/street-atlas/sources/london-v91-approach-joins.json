@@ -1,0 +1,1548 @@
+{
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "source_url": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "anchors": [
+    3431443,
+    25473388,
+    130202844,
+    130202875,
+    247956796,
+    368369106,
+    418493179,
+    892507694,
+    5577418594,
+    5577419528,
+    6711341063,
+    8385470979,
+    8385470980,
+    8385470983,
+    8385470984,
+    8385470986,
+    8385470987,
+    8385470988,
+    8385470989,
+    8385470990,
+    8385470991,
+    8593935201,
+    8593935202,
+    9681187726,
+    9803644610
+  ],
+  "ways": [
+    {
+      "id": 5110644,
+      "timestamp": "2026-10-27 18:51:51+00:00",
+      "version": 30,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "advisory",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        130202875
+      ],
+      "nodes": [
+        [
+          8385470992,
+          -0.0791737,
+          51.5032382
+        ],
+        [
+          130202875,
+          -0.0790879,
+          51.5032067
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 13868815,
+      "timestamp": "2024-11-22 17:14:27+00:00",
+      "version": 8,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "name": "Potters Fields",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        130202875
+      ],
+      "nodes": [
+        [
+          8996106567,
+          -0.0787322,
+          51.5036441
+        ],
+        [
+          8996106573,
+          -0.0789481,
+          51.5033697
+        ],
+        [
+          8996106574,
+          -0.0790236,
+          51.503282
+        ],
+        [
+          8996106575,
+          -0.079057,
+          51.503243
+        ],
+        [
+          130202875,
+          -0.0790879,
+          51.5032067
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 19545033,
+      "timestamp": "2026-10-15 11:48:12+00:00",
+      "version": 28,
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "sign",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        3431443
+      ],
+      "nodes": [
+        [
+          3431443,
+          -0.0863501,
+          51.5058302
+        ],
+        [
+          8928336411,
+          -0.08633,
+          51.5058792
+        ],
+        [
+          12783421111,
+          -0.0863213,
+          51.5059047
+        ],
+        [
+          3421274720,
+          -0.086314,
+          51.5059259
+        ],
+        [
+          12783416797,
+          -0.086313,
+          51.5059529
+        ],
+        [
+          518713301,
+          -0.0863198,
+          51.5059776
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 19545035,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 47,
+      "tags": {
+        "cycleway:both": "shared_lane",
+        "cycleway:both:lane": "pictogram",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470980
+      ],
+      "nodes": [
+        [
+          64694456,
+          -0.0848803,
+          51.5053528
+        ],
+        [
+          247956983,
+          -0.0851893,
+          51.505488
+        ],
+        [
+          669193004,
+          -0.0854162,
+          51.5055821
+        ],
+        [
+          130202712,
+          -0.0856468,
+          51.5056632
+        ],
+        [
+          26406635,
+          -0.0857813,
+          51.505709
+        ],
+        [
+          518713303,
+          -0.0858905,
+          51.5057437
+        ],
+        [
+          4087644121,
+          -0.0859944,
+          51.5057708
+        ],
+        [
+          12656513616,
+          -0.0860291,
+          51.5057789
+        ],
+        [
+          12783416784,
+          -0.0860939,
+          51.5057899
+        ],
+        [
+          8385470980,
+          -0.0861815,
+          51.5058048
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 32738926,
+      "timestamp": "2023-01-11 23:58:44+00:00",
+      "version": 8,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "service",
+        "name": "Vine Lane"
+      },
+      "shared_nodes": [
+        368369106
+      ],
+      "nodes": [
+        [
+          368369106,
+          -0.0805204,
+          51.5036387
+        ],
+        [
+          9855995990,
+          -0.0804752,
+          51.5037
+        ],
+        [
+          368369107,
+          -0.0804019,
+          51.5038003
+        ],
+        [
+          2490342441,
+          -0.0803532,
+          51.5038684
+        ],
+        [
+          368369108,
+          -0.0801606,
+          51.5038123
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 35787895,
+      "timestamp": "2024-11-22 12:19:00+00:00",
+      "version": 12,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "name": "Fair Street",
+        "oneway": "yes",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        418493179
+      ],
+      "nodes": [
+        [
+          869984189,
+          -0.0779519,
+          51.5023404
+        ],
+        [
+          869984240,
+          -0.0788149,
+          51.5028975
+        ],
+        [
+          418493180,
+          -0.0788814,
+          51.5029671
+        ],
+        [
+          12364814099,
+          -0.0788954,
+          51.5030225
+        ],
+        [
+          1048496582,
+          -0.078876,
+          51.5030422
+        ],
+        [
+          8996073032,
+          -0.0788639,
+          51.5030581
+        ],
+        [
+          12364814098,
+          -0.0788539,
+          51.5030701
+        ],
+        [
+          8996073073,
+          -0.0788505,
+          51.5030742
+        ],
+        [
+          418493179,
+          -0.0788207,
+          51.5031069
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 75392995,
+      "timestamp": "2026-01-25 11:24:35+00:00",
+      "version": 12,
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Shand Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        130202844
+      ],
+      "nodes": [
+        [
+          130202844,
+          -0.0808089,
+          51.5037212
+        ],
+        [
+          9855995984,
+          -0.0808373,
+          51.5036717
+        ],
+        [
+          285894133,
+          -0.0809339,
+          51.5035253
+        ],
+        [
+          340511370,
+          -0.0813067,
+          51.5029426
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 171784227,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 28,
+      "tags": {
+        "cycleway:both": "no",
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:left:width": "1.25",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "oneway:bus": "no",
+        "oneway:taxi": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        130202875,
+        418493179
+      ],
+      "nodes": [
+        [
+          130202875,
+          -0.0790879,
+          51.5032067
+        ],
+        [
+          418493179,
+          -0.0788207,
+          51.5031069
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 171784231,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 17,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:left:width": "1.25",
+        "cycleway:right": "shared",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470991
+      ],
+      "nodes": [
+        [
+          10825871321,
+          -0.0799122,
+          51.5034858
+        ],
+        [
+          264524315,
+          -0.0798008,
+          51.5034584
+        ],
+        [
+          8385470991,
+          -0.0796453,
+          51.5034092
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 317711958,
+      "timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 25,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8593935201,
+        8385470979
+      ],
+      "nodes": [
+        [
+          8593935201,
+          -0.0866085,
+          51.5058668
+        ],
+        [
+          8385470979,
+          -0.0868483,
+          51.5059032
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 583376197,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 14,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "sidewalk:both:surface": "paving_stones",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470984,
+        130202844
+      ],
+      "nodes": [
+        [
+          8385470984,
+          -0.0811116,
+          51.5038461
+        ],
+        [
+          130202844,
+          -0.0808089,
+          51.5037212
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 662227310,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 8,
+      "tags": {
+        "cycleway:both": "shared",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470990
+      ],
+      "nodes": [
+        [
+          8385470990,
+          -0.08042,
+          51.5036136
+        ],
+        [
+          4087644127,
+          -0.0802989,
+          51.5035827
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 684607762,
+      "timestamp": "2025-04-29 01:54:11+00:00",
+      "version": 6,
+      "tags": {
+        "footway": "crossing",
+        "highway": "footway",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        892507694
+      ],
+      "nodes": [
+        [
+          6414466332,
+          -0.098006,
+          51.5018074
+        ],
+        [
+          892507694,
+          -0.0979224,
+          51.5017857
+        ],
+        [
+          12796711237,
+          -0.0978473,
+          51.5017662
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 713843939,
+      "timestamp": "2025-09-23 21:42:08+00:00",
+      "version": 5,
+      "tags": {
+        "footway": "crossing",
+        "highway": "footway",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        5577418594
+      ],
+      "nodes": [
+        [
+          8996106583,
+          -0.079309,
+          51.5033537
+        ],
+        [
+          5577418594,
+          -0.0793543,
+          51.5033047
+        ],
+        [
+          8996106582,
+          -0.0793767,
+          51.5032788
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 849634906,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 11,
+      "tags": {
+        "cycleway:left": "separate",
+        "cycleway:right": "lane",
+        "cycleway:right:lane": "exclusive",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        9681187726
+      ],
+      "nodes": [
+        [
+          9681187726,
+          -0.0956928,
+          51.5044657
+        ],
+        [
+          5840176863,
+          -0.0956866,
+          51.5045143
+        ],
+        [
+          25473393,
+          -0.095692,
+          51.504604
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 849634907,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 10,
+      "tags": {
+        "cycleway:both": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:right:lane": "exclusive",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        25473388
+      ],
+      "nodes": [
+        [
+          7926832304,
+          -0.0956886,
+          51.5044006
+        ],
+        [
+          9757465546,
+          -0.0956888,
+          51.50441
+        ],
+        [
+          25473388,
+          -0.0956892,
+          51.5044282
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 853099402,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "tags": {
+        "cycleway:both": "lane",
+        "cycleway:both:lane": "exclusive",
+        "cycleway:left:width": "1.25",
+        "cycleway:right:width": "1.25",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        892507694
+      ],
+      "nodes": [
+        [
+          364292,
+          -0.0979659,
+          51.5017243
+        ],
+        [
+          892507694,
+          -0.0979224,
+          51.5017857
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 853099408,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 8,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:left:width": "1.25",
+        "cycleway:right": "track",
+        "cycleway:right:width": "1.5",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        892507694,
+        9803644610
+      ],
+      "nodes": [
+        [
+          892507694,
+          -0.0979224,
+          51.5017857
+        ],
+        [
+          9803644610,
+          -0.097903,
+          51.5018137
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 902848239,
+      "timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 8,
+      "tags": {
+        "cycleway:left": "track",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470979
+      ],
+      "nodes": [
+        [
+          8385470979,
+          -0.0868483,
+          51.5059032
+        ],
+        [
+          4779511331,
+          -0.086999,
+          51.5059289
+        ],
+        [
+          3240062614,
+          -0.0872632,
+          51.5059746
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 902848240,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 10,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470980,
+        3431443
+      ],
+      "nodes": [
+        [
+          8385470980,
+          -0.0861815,
+          51.5058048
+        ],
+        [
+          3431443,
+          -0.0863501,
+          51.5058302
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 902848245,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470983,
+        5577419528
+      ],
+      "nodes": [
+        [
+          8385470983,
+          -0.0812496,
+          51.5039068
+        ],
+        [
+          5577419528,
+          -0.0811784,
+          51.5038754
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 902848246,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 8,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        5577419528,
+        8385470984
+      ],
+      "nodes": [
+        [
+          5577419528,
+          -0.0811784,
+          51.5038754
+        ],
+        [
+          8385470984,
+          -0.0811116,
+          51.5038461
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 902848247,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 5,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:width": "1.25",
+        "cycleway:right": "shared",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        130202844,
+        8385470988,
+        8385470989
+      ],
+      "nodes": [
+        [
+          130202844,
+          -0.0808089,
+          51.5037212
+        ],
+        [
+          8385470988,
+          -0.0807037,
+          51.5036876
+        ],
+        [
+          8385470989,
+          -0.0806451,
+          51.5036702
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 902848248,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 5,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:left:width": "1.25",
+        "cycleway:right": "shared",
+        "highway": "primary",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470989,
+        368369106,
+        8385470990
+      ],
+      "nodes": [
+        [
+          8385470989,
+          -0.0806451,
+          51.5036702
+        ],
+        [
+          368369106,
+          -0.0805204,
+          51.5036387
+        ],
+        [
+          8385470990,
+          -0.08042,
+          51.5036136
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 902848249,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470991,
+        6711341063
+      ],
+      "nodes": [
+        [
+          8385470991,
+          -0.0796453,
+          51.5034092
+        ],
+        [
+          6711341063,
+          -0.0795035,
+          51.5033581
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 902848250,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        6711341063,
+        8385470986
+      ],
+      "nodes": [
+        [
+          6711341063,
+          -0.0795035,
+          51.5033581
+        ],
+        [
+          8385470986,
+          -0.0794279,
+          51.5033308
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 902848251,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 10,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470986,
+        5577418594,
+        8385470987
+      ],
+      "nodes": [
+        [
+          8385470986,
+          -0.0794279,
+          51.5033308
+        ],
+        [
+          5577418594,
+          -0.0793543,
+          51.5033047
+        ],
+        [
+          8385470987,
+          -0.0792806,
+          51.5032786
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 902848252,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 11,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470987
+      ],
+      "nodes": [
+        [
+          8385470987,
+          -0.0792806,
+          51.5032786
+        ],
+        [
+          8385470992,
+          -0.0791737,
+          51.5032382
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 926055208,
+      "timestamp": "2024-11-22 17:14:27+00:00",
+      "version": 7,
+      "tags": {
+        "footway": "crossing",
+        "highway": "footway",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        5577419528
+      ],
+      "nodes": [
+        [
+          12365436434,
+          -0.0812119,
+          51.5038413
+        ],
+        [
+          5577419528,
+          -0.0811784,
+          51.5038754
+        ],
+        [
+          8593911731,
+          -0.0811416,
+          51.5039155
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1041492319,
+      "timestamp": "2026-08-24 16:34:55+00:00",
+      "version": 9,
+      "tags": {
+        "access": "yes",
+        "bicycle": "yes",
+        "cycleway:surface": "asphalt",
+        "foot": "yes",
+        "footway:surface": "asphalt",
+        "highway": "cycleway",
+        "maxspeed": "20 mph",
+        "motor_vehicle": "no",
+        "name": "America Street",
+        "oneway": "no",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        25473388
+      ],
+      "nodes": [
+        [
+          9588320119,
+          -0.0957973,
+          51.5044241
+        ],
+        [
+          13170230081,
+          -0.0957805,
+          51.5044247
+        ],
+        [
+          25473388,
+          -0.0956892,
+          51.5044282
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1053451470,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "tags": {
+        "cycleway:both": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:right:lane": "exclusive",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        25473388,
+        9681187726
+      ],
+      "nodes": [
+        [
+          25473388,
+          -0.0956892,
+          51.5044282
+        ],
+        [
+          9681187726,
+          -0.0956928,
+          51.5044657
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1053451471,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 6,
+      "tags": {
+        "highway": "cycleway",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        9681187726
+      ],
+      "nodes": [
+        [
+          9681187726,
+          -0.0956928,
+          51.5044657
+        ],
+        [
+          9681187727,
+          -0.0957563,
+          51.5044842
+        ],
+        [
+          9681187728,
+          -0.0957563,
+          51.5045755
+        ],
+        [
+          25473393,
+          -0.095692,
+          51.504604
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1067864772,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:left:width": "1.25",
+        "cycleway:right": "track",
+        "cycleway:right:width": "1.5",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        9803644610
+      ],
+      "nodes": [
+        [
+          9803644610,
+          -0.097903,
+          51.5018137
+        ],
+        [
+          7958025230,
+          -0.0978004,
+          51.5019568
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 1069331415,
+      "timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 7,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8593935202,
+        247956796
+      ],
+      "nodes": [
+        [
+          8593935202,
+          -0.0864338,
+          51.505841
+        ],
+        [
+          247956796,
+          -0.0865231,
+          51.5058541
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1069331416,
+      "timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 10,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        3431443,
+        8593935202
+      ],
+      "nodes": [
+        [
+          3431443,
+          -0.0863501,
+          51.5058302
+        ],
+        [
+          8593935202,
+          -0.0864338,
+          51.505841
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1096404376,
+      "timestamp": "2023-01-11 23:58:35+00:00",
+      "version": 2,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "name": "Druid Street",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        6711341063
+      ],
+      "nodes": [
+        [
+          8996106579,
+          -0.0795261,
+          51.5033291
+        ],
+        [
+          6711341063,
+          -0.0795035,
+          51.5033581
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 1164042493,
+      "timestamp": "2026-10-08 11:22:53+00:00",
+      "version": 6,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        247956796,
+        8593935201
+      ],
+      "nodes": [
+        [
+          247956796,
+          -0.0865231,
+          51.5058541
+        ],
+        [
+          8593935201,
+          -0.0866085,
+          51.5058668
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1164042502,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 8,
+      "tags": {
+        "cycleway:both": "no",
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:left:width": "1.25",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "oneway:bus": "no",
+        "oneway:taxi": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        418493179
+      ],
+      "nodes": [
+        [
+          418493179,
+          -0.0788207,
+          51.5031069
+        ],
+        [
+          6551867256,
+          -0.0787517,
+          51.5030824
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 1336891804,
+      "timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 3,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:left:width": "1.25",
+        "cycleway:right": "shared",
+        "highway": "primary",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        8385470983
+      ],
+      "nodes": [
+        [
+          303193395,
+          -0.0814344,
+          51.5039905
+        ],
+        [
+          8385470983,
+          -0.0812496,
+          51.5039068
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 1380807366,
+      "timestamp": "2026-10-15 11:44:44+00:00",
+      "version": 5,
+      "tags": {
+        "footway": "crossing",
+        "highway": "footway",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        247956796
+      ],
+      "nodes": [
+        [
+          12783416786,
+          -0.0865042,
+          51.5058984
+        ],
+        [
+          247956796,
+          -0.0865231,
+          51.5058541
+        ],
+        [
+          12783416788,
+          -0.086538,
+          51.5058194
+        ]
+      ],
+      "bundled": false
+    }
+  ],
+  "limitations": "Exact source-node adjacency only, not grade/access/turn permission."
+}

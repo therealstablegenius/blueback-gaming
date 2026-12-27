@@ -1,0 +1,62 @@
+From 99523c6a76face3462a9876ec9b7c5db2b2635e9 Mon Sep 17 00:00:00 2001
+From: Blueback Engineering <engineering@bluebackgaming.com>
+Date: Sun, 27 Dec 2026 03:18:39 -0600
+Subject: [PATCH] Align three declared I-70 catalog anchors to measured route
+ mileage; test 27 anchors
+
+---
+ axiom0-casino/floor/corridor-data.js |  6 +++---
+ check-anchor.mjs                     | 10 ++++++++++
+ 2 files changed, 13 insertions(+), 3 deletions(-)
+ create mode 100644 check-anchor.mjs
+
+diff --git a/axiom0-casino/floor/corridor-data.js b/axiom0-casino/floor/corridor-data.js
+index 6903c50..14aed5e 100644
+--- a/axiom0-casino/floor/corridor-data.js
++++ b/axiom0-casino/floor/corridor-data.js
+@@ -38,7 +38,7 @@ export const CORRIDOR = Object.freeze({
+ // lat/lon interpolated from the measured centerline (see header).
+ export const TOWNS = Object.freeze([
+   [2.94, '3A', 'Kansas City', 39.09619, -94.56484, 'kc'],
+-  [4.42, '4B', 'Kansas City · 18th St', 39.09260, -94.54330, 'kc'],
++  [4.42, '4B', 'Kansas City · 18th St', 39.09117, -94.54248, 'kc'],
+   [12.60, '12', 'Independence', 39.04603, -94.41546, null],
+   [20.39, '20', 'Blue Springs', 39.03028, -94.27219, null],
+   [28.17, '28', 'Oak Grove', 39.01629, -94.12902, null],
+@@ -51,7 +51,7 @@ export const TOWNS = Object.freeze([
+   [101.78, '101', 'Boonville', 38.93571, -92.77650, null],
+   [115.51, '115', 'Rocheport', 38.96699, -92.53362, null],
+   [126.55, '126', 'Columbia', 38.96907, -92.33363, 'como'],
+-  [128.89, '128A', 'Jefferson City (US 63 S)', 38.97120, -92.29700, 'jc'],
++  [128.89, '128A', 'Jefferson City (US 63 S)', 38.96187, -92.29194, 'jc'],
+   [147.96, '148', 'Kingdom City · Fulton', 38.94432, -91.94085, null],
+   [161.32, '161', 'Williamsburg', 38.91136, -91.70035, null],
+   [174.98, '175', 'Hermann turnoff · New Florence', 38.89945, -91.45595, null],
+@@ -62,7 +62,7 @@ export const TOWNS = Object.freeze([
+   [222.10, '222', 'St. Peters', 38.79982, -90.62067, null],
+   [228.28, '228', 'St. Charles', 38.77700, -90.51214, null],
+   [235.63, '235C', 'Lambert Airport · KSTL', 38.74310, -90.38602, 'stl'],
+-  [247.22, '247', 'St. Louis · Grand Blvd', 38.65200, -90.21400, 'stl'],
++  [247.22, '247', 'St. Louis · Grand Blvd', 38.67335, -90.20453, 'stl'],
+   [249.34, '249B', 'St. Louis · Downtown', 38.64516, -90.18971, 'stl'],
+ ].map(r => Object.freeze({ mile: r[0], exit: r[1], name: r[2], lat: r[3], lon: r[4], city: r[5] })));
+ 
+diff --git a/check-anchor.mjs b/check-anchor.mjs
+new file mode 100644
+index 0000000..ad4381b
+--- /dev/null
++++ b/check-anchor.mjs
+@@ -0,0 +1,10 @@
++import assert from 'node:assert/strict';
++import { readFileSync } from 'node:fs';
++const load = p => import('data:text/javascript;base64,' + readFileSync(new URL(p, import.meta.url)).toString('base64'));
++const {TOWNS} = await load('./axiom0-casino/floor/corridor-data.js');
++const {routeAtMile} = await load('./axiom0-casino/floor/i70-route.js');
++const rows = TOWNS.map(t => { const p = routeAtMile(t.mile); return {name:t.name,mile:t.mile,exit:t.exit,offsetM:Math.hypot((t.lon-p.lon)*111320*Math.cos(t.lat*Math.PI/180),(t.lat-p.lat)*111320)}; });
++assert.equal(rows.length,27); assert.equal(new Set(rows.map(r=>r.mile)).size,27);
++assert(rows.every(r=>Number.isFinite(r.offsetM)));
++console.log(JSON.stringify({withinOneMetre: rows.filter(r=>r.offsetM<=1).length, maximumOffsetM:Math.max(...rows.map(r=>r.offsetM)), outside:rows.filter(r=>r.offsetM>1)},null,2));
++assert(rows.every(r=>r.offsetM<=1), 'Every catalog anchor must match its existing declared route mileage within 1m; this does not validate actual exits.');
+-- 
+2.56.1
+

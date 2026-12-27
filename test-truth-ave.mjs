@@ -1895,8 +1895,8 @@ test('London v60 source ways emit once and exact shared-node graph preserves sou
  const {sourceLondonCrossings,sourceLondonFootbridges}=await floor('london-crossings.js');
  const atlas=new KCMOStreetAtlasEngine({add(){}},{low:true});
  atlas.geo=C.makeGeodesic(CITYMOD.CITIES.ldn.anchor);
- atlas.addStreetSegment=(streetName,x1,z1,x2,z2,width,arterial)=>{
-   if(Math.hypot(x2-x1,z2-z1)>=1) atlas.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
+ atlas.addStreetSegment=(streetName,x1,z1,x2,z2,width,arterial,retainShortSourceEdges=false)=>{
+   if(Math.hypot(x2-x1,z2-z1)>=(retainShortSourceEdges ? 0.01 : 1)) atlas.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
  };
  atlas._buildLondonStreets();
  const load=name=>JSON.parse(readFileSync('docs/street-atlas/'+name,'utf8'));
@@ -1911,7 +1911,8 @@ test('London v60 source ways emit once and exact shared-node graph preserves sou
  for(const [id,name,points,width] of [...duplicate,...batch]){
    if(crossings.has(id)) assert.deepEqual(crossings.get(id),[name,points,width]);
    const xy=points.map(([lon,lat])=>atlas.latLonToMeters(lat,lon));
-   const expected=xy.slice(1).filter((b,i)=>Math.hypot(b.x-xy[i].x,b.z-xy[i].z)>=1).length;
+   const minLength=(crossings.has(id)||CITYMOD.CITY.id==='ldn') ? 0.01 : 1;
+   const expected=xy.slice(1).filter((b,i)=>Math.hypot(b.x-xy[i].x,b.z-xy[i].z)>=minLength).length;
    const found=atlas.roadSegments.filter(r=>r.sourceWayId===id);
    assert.equal(found.length,expected,'source way '+id+' must not emit double pavement');
    assert.ok(found.every(r=>r.streetName===name&&r.width===width));
@@ -2802,4 +2803,40 @@ test('London v57 restores both previously correct transition carriageways withou
  assert.match(code,/this\._buildLocalSurfaceStreets\(\[[^\n]+londonV57Ways/);
  assert.match(code,/const londonWayIds = new Set\([^\n]+londonV57Ways/);
  assert.match(code,/const londonPartialStreetKeys = new Set\([^\n]+londonV57Ways/);
+});
+
+test('London v87 preserves positive sub-metre source geometry at the Milcote / King James street-name transition',()=>{
+ assert.match(execFileSync(process.execPath,['deploy/test-london-v87-seam.mjs'],{encoding:'utf8'}),/"passed":true/);
+});
+
+test('London v88 retains all 21 exact short crossing approach edges',()=>{
+ const r=JSON.parse(execFileSync(process.execPath,['deploy/test-london-v88-crossings.mjs'],{encoding:'utf8'}));
+ assert.equal(r.exact,21);
+ assert.equal(r.hudCorrect,21);
+});
+
+test('London v90 Leadenhall source gaps restore six exact centerline edges',()=>{
+ const r=JSON.parse(execFileSync(process.execPath,['deploy/test-london-v90-leadenhall.mjs'],{encoding:'utf8'}));
+ assert.deepEqual(r,{sourceWays:3,sourceEdges:6,correctHUD:6});
+});
+
+test('London v91 bridge approaches restore 14 exact source edges and names',()=>{
+ const r=JSON.parse(execFileSync(process.execPath,['deploy/test-london-v91-approaches.mjs'],{encoding:'utf8'}));
+ assert.deepEqual(r,{sourceWays:11,sourceEdges:14,correctHUD:14});
+});
+
+test('London v92 surface continuity restores 24 source-backed edges and names',()=>{
+ const r=JSON.parse(execFileSync(process.execPath,['deploy/test-london-v92-surface.mjs'],{encoding:'utf8'}));
+ assert.deepEqual(r,{sourceWays:7,sourceEdges:24,correctHUD:24});
+});
+
+
+test('London v93 source-backed Fair Street and Trinity Square connectors preserve exact endpoints and HUD',()=>{
+ const r=JSON.parse(execFileSync(process.execPath,['deploy/test-london-v93-surface.mjs'],{encoding:'utf8'}));
+ assert.deepEqual(r,{sourceWays:3,sourceEdges:3,correctHUD:3});
+});
+
+test('London v94 Arthur Street name transition preserves exact source endpoints and HUD',()=>{
+ const r=JSON.parse(execFileSync(process.execPath,['deploy/test-london-v94-surface.mjs'],{encoding:'utf8'}));
+ assert.deepEqual(r,{sourceWays:1,sourceEdges:1,correctHUD:1});
 });

@@ -1,0 +1,52 @@
+{
+  "version": 98,
+  "existing_missouri_playable_area_identities": 7014,
+  "statewide_candidate_groups": 203276,
+  "source_id_overlap_existing_identities": 6933,
+  "source_id_overlap_candidate_groups": 7006,
+  "strict_name_scope_candidate_groups": 6910,
+  "statuses": {
+    "one exact source/name/municipality candidate": 6909,
+    "no eligible historical TIGER LINEARID": 54,
+    "no matching 2026 candidate LINEARID": 27,
+    "source ID overlap only; name or scope mismatch": 22,
+    "shared candidate across historical identities; hold deduplication": 2
+  },
+  "by_city": {
+    "como": {
+      "one exact source/name/municipality candidate": 147,
+      "no eligible historical TIGER LINEARID": 2
+    },
+    "i70": {
+      "no eligible historical TIGER LINEARID": 1
+    },
+    "jc": {
+      "one exact source/name/municipality candidate": 113,
+      "no matching 2026 candidate LINEARID": 2
+    },
+    "kc": {
+      "one exact source/name/municipality candidate": 6500,
+      "no eligible historical TIGER LINEARID": 33,
+      "no matching 2026 candidate LINEARID": 24,
+      "source ID overlap only; name or scope mismatch": 22,
+      "shared candidate across historical identities; hold deduplication": 2
+    },
+    "stl": {
+      "one exact source/name/municipality candidate": 149,
+      "no eligible historical TIGER LINEARID": 18,
+      "no matching 2026 candidate LINEARID": 1
+    }
+  },
+  "source_inventory_sha256": "d4d92f4f1a13d9ee613365e9dfc6e4ecf801afea890b7c79b89ef1f2432be650",
+  "source_candidate_sha256": "831e85a103139772fed0a837a3a0e9aa7f6159693abd09db6ee215ce03a76a51",
+  "source_association_sha256": "3a6d2f964836164ae982c5dcd9bfce921c02aee8dfef387fceb9e30d4067bfa8",
+  "shared_candidate_collision_groups": {
+    "mo-ref-5a74b7d6de6742f2a4928b6a": [
+      "kc-oak_st",
+      "metro-2958520-oak_st"
+    ]
+  },
+  "output_sha256": "db8b9f92eecc61b7622c15f666a5ffc6c92505427fe1680eee33998b19b64825",
+  "new_playable_identities": 0,
+  "limitations": "Exact qualified TIGER ID join, within old ledger scope only; no segment/lane, geometry overlap, continuity, municipal alias or whole-street assertion; candidate source representative points are not runtime coordinates."
+}

@@ -1,0 +1,499 @@
+{
+  "nodes": {
+    "10572179": {
+      "tags": {},
+      "coordinates": [
+        -0.1026089,
+        51.5137273
+      ]
+    },
+    "10572180": {
+      "tags": {},
+      "coordinates": [
+        -0.1027576,
+        51.5134168
+      ]
+    },
+    "25503851": {
+      "tags": {},
+      "coordinates": [
+        -0.1026363,
+        51.5135994
+      ]
+    },
+    "259244477": {
+      "tags": {},
+      "coordinates": [
+        -0.0738838,
+        51.5082529
+      ]
+    },
+    "2164226798": {
+      "tags": {
+        "crossing": "unmarked",
+        "crossing:island": "yes",
+        "crossing:markings": "no",
+        "highway": "crossing",
+        "kerb": "lowered",
+        "tactile_paving": "yes",
+        "traffic_calming": "table"
+      },
+      "coordinates": [
+        -0.0737655,
+        51.5087408
+      ]
+    },
+    "2527703263": {
+      "tags": {},
+      "coordinates": [
+        -0.0740259,
+        51.507558
+      ]
+    },
+    "3533830193": {
+      "tags": {
+        "bus": "yes",
+        "local_ref": "K",
+        "name": "Bank Station / Poultry",
+        "public_transport": "stop_position"
+      },
+      "coordinates": [
+        -0.0914319,
+        51.5136923
+      ]
+    },
+    "4630855193": {
+      "tags": {},
+      "coordinates": [
+        -0.1027169,
+        51.5134497
+      ]
+    },
+    "7836164764": {
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "backward"
+      },
+      "coordinates": [
+        -0.0920253,
+        51.5137836
+      ]
+    },
+    "8992741631": {
+      "tags": {},
+      "coordinates": [
+        -0.0741288,
+        51.5069856
+      ]
+    },
+    "8992741640": {
+      "tags": {},
+      "coordinates": [
+        -0.07409,
+        51.5072522
+      ]
+    },
+    "8992741652": {
+      "tags": {},
+      "coordinates": [
+        -0.0739909,
+        51.507729
+      ]
+    },
+    "11529788040": {
+      "tags": {
+        "direction": "forward",
+        "highway": "give_way"
+      },
+      "coordinates": [
+        -0.1094512,
+        51.4998362
+      ]
+    },
+    "11529788042": {
+      "tags": {},
+      "coordinates": [
+        -0.1097192,
+        51.4999008
+      ]
+    },
+    "12769325482": {
+      "tags": {},
+      "coordinates": [
+        -0.0916454,
+        51.5137251
+      ]
+    },
+    "12844339580": {
+      "tags": {},
+      "coordinates": [
+        -0.102686,
+        51.5134868
+      ]
+    },
+    "12844339583": {
+      "tags": {},
+      "coordinates": [
+        -0.1026119,
+        51.5136715
+      ]
+    }
+  },
+  "ways": [
+    {
+      "id": 40498323,
+      "tags": {
+        "alt_name": "Blackfriars Lane",
+        "highway": "residential",
+        "maxspeed": "20 mph",
+        "name": "Black Friars Lane",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        10572180
+      ]
+    },
+    {
+      "id": 94469418,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St. Katharine's Way",
+        "name:etymology:wikidata": "Q7593886",
+        "old_name": "Little Tower Hill",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "intermediate",
+        "surface": "asphalt",
+        "wikidata": "Q98526754"
+      },
+      "shared_nodes": [
+        8992741631,
+        8992741640,
+        2527703263
+      ]
+    },
+    {
+      "id": 99951411,
+      "tags": {
+        "bicycle": "yes",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "maxspeed": "20 mph",
+        "name": "Pilgrim Street",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        10572179
+      ]
+    },
+    {
+      "id": 112697637,
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "shared_nodes": [
+        7836164764
+      ]
+    },
+    {
+      "id": 146971010,
+      "tags": {
+        "bicycle": "yes",
+        "cycleway": "opposite",
+        "highway": "pedestrian",
+        "maxspeed": "20 mph",
+        "motor_vehicle:conditional": "no @ (Mo-Fr 08:00-18:00)",
+        "name": "Carter Lane",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "source:name": "OS_OpenData_StreetView",
+        "surface": "paving_stones"
+      },
+      "shared_nodes": [
+        10572180
+      ]
+    },
+    {
+      "id": 173539806,
+      "tags": {
+        "bicycle": "designated",
+        "highway": "living_street",
+        "maxspeed": "20 mph",
+        "name": "Ludgate Broadway",
+        "source": "bing",
+        "source:name": "OS_OpenData_Locator",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        10572179,
+        12844339583,
+        25503851,
+        12844339580,
+        4630855193,
+        10572180
+      ]
+    },
+    {
+      "id": 206417204,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St. Katharine's Way",
+        "name:etymology:wikidata": "Q7593886",
+        "parking:both": "no",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q98526754"
+      },
+      "shared_nodes": [
+        2164226798
+      ]
+    },
+    {
+      "id": 245601868,
+      "tags": {
+        "foot": "yes",
+        "footway": "crossing",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        2164226798
+      ]
+    },
+    {
+      "id": 468562249,
+      "tags": {
+        "highway": "footway",
+        "name": "Cobb's Court",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        25503851
+      ]
+    },
+    {
+      "id": 958716470,
+      "tags": {
+        "bicycle": "yes",
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "shared_nodes": [
+        7836164764,
+        12769325482
+      ]
+    },
+    {
+      "id": 958716471,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "shared_nodes": [
+        3533830193
+      ]
+    },
+    {
+      "id": 971616059,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St. Katharine's Way",
+        "name:etymology:wikidata": "Q7593886",
+        "old_name": "Little Tower Hill",
+        "parking:both": "no",
+        "parking:both:restriction": "no_parking",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q98526754"
+      },
+      "shared_nodes": [
+        8992741652,
+        259244477,
+        2164226798
+      ]
+    },
+    {
+      "id": 971616060,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St. Katharine's Way",
+        "name:etymology:wikidata": "Q7593886",
+        "old_name": "Little Tower Hill",
+        "parking:both": "no",
+        "parking:both:restriction": "no_parking",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "traffic_calming": "table",
+        "wikidata": "Q98526754"
+      },
+      "shared_nodes": [
+        2527703263,
+        8992741652
+      ]
+    },
+    {
+      "id": 1054948046,
+      "tags": {
+        "cycleway": "opposite",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "maxspeed": "20 mph",
+        "name": "Pilgrim Street",
+        "note": "A very narrow road, one car width. There isn't a separate contraflow lane for bicycles, but signs/road markings indicate that bicycles can ignore the oneway restriction",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        10572179
+      ]
+    },
+    {
+      "id": 1230519547,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St. Katharine's Way",
+        "name:etymology:wikidata": "Q7593886",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:both": "yes",
+        "smoothness": "good",
+        "surface": "paving_stones",
+        "wikidata": "Q98526754"
+      },
+      "shared_nodes": [
+        8992741631
+      ]
+    },
+    {
+      "id": 1240918752,
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Frazier Street",
+        "proposed:cycleway:right": "lane",
+        "proposed:cycleway:right:oneway": "-1",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk": "both",
+        "surface": "asphalt",
+        "wikidata": "Q73554051"
+      },
+      "shared_nodes": [
+        11529788042,
+        11529788040
+      ]
+    },
+    {
+      "id": 1240918753,
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Frazier Street",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk": "both",
+        "surface": "asphalt",
+        "wikidata": "Q73554051"
+      },
+      "shared_nodes": [
+        11529788040
+      ]
+    },
+    {
+      "id": 1240918754,
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Frazier Street",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q73554051"
+      },
+      "shared_nodes": [
+        11529788042
+      ]
+    },
+    {
+      "id": 1378991585,
+      "tags": {
+        "bicycle": "yes",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "shared_nodes": [
+        12769325482,
+        3533830193
+      ]
+    }
+  ],
+  "restriction_relations": []
+}

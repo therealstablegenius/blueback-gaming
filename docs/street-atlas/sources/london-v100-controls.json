@@ -1,0 +1,675 @@
+{
+  "nodes": {
+    "108896": {
+      "tags": {},
+      "coordinates": [
+        -0.1181265,
+        51.5129341
+      ]
+    },
+    "276518": {
+      "tags": {},
+      "coordinates": [
+        -0.0985977,
+        51.5008903
+      ]
+    },
+    "3431443": {
+      "tags": {},
+      "coordinates": [
+        -0.0863501,
+        51.5058302
+      ]
+    },
+    "247956796": {
+      "tags": {
+        "button_operated": "yes",
+        "crossing": "traffic_signals",
+        "crossing:island": "no",
+        "crossing:markings": "dots",
+        "crossing:signals": "yes",
+        "crossing_ref": "pelican",
+        "highway": "crossing",
+        "kerb": "lowered",
+        "tactile_paving": "yes",
+        "traffic_signals:sound": "yes",
+        "traffic_signals:vibration": "yes"
+      },
+      "coordinates": [
+        -0.0865231,
+        51.5058541
+      ]
+    },
+    "629543834": {
+      "tags": {},
+      "coordinates": [
+        -0.0988815,
+        51.5010126
+      ]
+    },
+    "4068974160": {
+      "tags": {
+        "bus": "yes",
+        "local_ref": "E",
+        "name": "Aldwych / Drury Lane",
+        "public_transport": "stop_position"
+      },
+      "coordinates": [
+        -0.1184583,
+        51.512723
+      ]
+    },
+    "4302887173": {
+      "tags": {},
+      "coordinates": [
+        -0.1183857,
+        51.5127795
+      ]
+    },
+    "7958025217": {
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "forward"
+      },
+      "coordinates": [
+        -0.0988295,
+        51.5009888
+      ]
+    },
+    "7958025218": {
+      "tags": {
+        "cycleway": "asl",
+        "direction": "forward"
+      },
+      "coordinates": [
+        -0.0987677,
+        51.500961
+      ]
+    },
+    "7958025244": {
+      "tags": {
+        "button_operated": "yes",
+        "crossing": "traffic_signals",
+        "crossing:island": "no",
+        "crossing:markings": "dots",
+        "crossing:signals": "yes",
+        "crossing_ref": "pelican",
+        "highway": "crossing",
+        "traffic_signals:sound": "no",
+        "traffic_signals:vibration": "yes"
+      },
+      "coordinates": [
+        -0.0987153,
+        51.5009395
+      ]
+    },
+    "8385470979": {
+      "tags": {},
+      "coordinates": [
+        -0.0868483,
+        51.5059032
+      ]
+    },
+    "8593935201": {
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "backward"
+      },
+      "coordinates": [
+        -0.0866085,
+        51.5058668
+      ]
+    },
+    "8593935202": {
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "forward"
+      },
+      "coordinates": [
+        -0.0864338,
+        51.505841
+      ]
+    },
+    "9023838190": {
+      "tags": {
+        "bus": "yes",
+        "local_ref": "R",
+        "name": "Aldwych / Drury Lane",
+        "public_transport": "stop_position"
+      },
+      "coordinates": [
+        -0.1183118,
+        51.5128236
+      ]
+    }
+  },
+  "ways": [
+    {
+      "id": 4236979,
+      "tags": {
+        "cycleway:left": "no",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Drury Lane",
+        "oneway": "yes",
+        "operator": "City of Westminster",
+        "sidewalk:both": "separate",
+        "source:maxspeed": "The City of Westminster (Speed Limit) (No. 1) Experimental Traffic Order 2017",
+        "surface": "asphalt",
+        "wikidata": "Q1261392"
+      },
+      "shared_nodes": [
+        108896
+      ]
+    },
+    {
+      "id": 19545033,
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "sign",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "parking:both": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        3431443
+      ]
+    },
+    {
+      "id": 75592620,
+      "tags": {
+        "alt_name": "Great Suffolk Street Parade",
+        "cycleway:both": "shared_lane",
+        "cycleway:both:lane": "pictogram",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Great Suffolk Street",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q65965558"
+      },
+      "shared_nodes": [
+        276518
+      ]
+    },
+    {
+      "id": 134630578,
+      "tags": {
+        "cycleway:both": "lane",
+        "cycleway:both:lane": "exclusive",
+        "cycleway:left:width": "1.25",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q7571130"
+      },
+      "shared_nodes": [
+        276518
+      ]
+    },
+    {
+      "id": 180377424,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Great Suffolk Street",
+        "old_name": "Gravel Lane",
+        "parking:both": "no",
+        "sidewalk": "both",
+        "surface": "asphalt",
+        "wikidata": "Q65965558"
+      },
+      "shared_nodes": [
+        629543834,
+        7958025217,
+        7958025218
+      ]
+    },
+    {
+      "id": 317711958,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q63952943"
+      },
+      "shared_nodes": [
+        8593935201,
+        8385470979
+      ]
+    },
+    {
+      "id": 431040155,
+      "tags": {
+        "cycleway:left": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "shared_nodes": [
+        108896
+      ]
+    },
+    {
+      "id": 697252314,
+      "tags": {
+        "cycleway:left": "no",
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "shared_nodes": [
+        4068974160
+      ]
+    },
+    {
+      "id": 853099397,
+      "tags": {
+        "cycleway:both": "lane",
+        "cycleway:both:lane": "exclusive",
+        "cycleway:left:width": "1.25",
+        "cycleway:right:width": "1.25",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q7571130"
+      },
+      "shared_nodes": [
+        276518
+      ]
+    },
+    {
+      "id": 902848239,
+      "tags": {
+        "cycleway:left": "track",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "excellent",
+        "surface": "asphalt",
+        "wikidata": "Q63952943"
+      },
+      "shared_nodes": [
+        8385470979
+      ]
+    },
+    {
+      "id": 902848240,
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        3431443
+      ]
+    },
+    {
+      "id": 975104461,
+      "tags": {
+        "cycleway:left": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "shared_nodes": [
+        4068974160,
+        4302887173,
+        9023838190
+      ]
+    },
+    {
+      "id": 976825076,
+      "tags": {
+        "cycleway:left": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q620182"
+      },
+      "shared_nodes": [
+        9023838190,
+        108896
+      ]
+    },
+    {
+      "id": 1067864774,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Great Suffolk Street",
+        "old_name": "Gravel Lane",
+        "parking:both": "no",
+        "sidewalk": "both",
+        "surface": "asphalt",
+        "wikidata": "Q65965558"
+      },
+      "shared_nodes": [
+        7958025218,
+        7958025244
+      ]
+    },
+    {
+      "id": 1069331415,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q63952943"
+      },
+      "shared_nodes": [
+        8593935202,
+        247956796
+      ]
+    },
+    {
+      "id": 1069331416,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q63952943"
+      },
+      "shared_nodes": [
+        3431443,
+        8593935202
+      ]
+    },
+    {
+      "id": 1080152425,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Webber Street",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "sidewalk": "both",
+        "surface": "asphalt",
+        "wikidata": "Q66809441"
+      },
+      "shared_nodes": [
+        629543834
+      ]
+    },
+    {
+      "id": 1080152430,
+      "tags": {
+        "foot": "yes",
+        "highway": "cycleway",
+        "lit": "yes",
+        "name": "Great Suffolk Street",
+        "oneway": "yes",
+        "oneway:foot": "no",
+        "sidewalk": "left",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        629543834
+      ]
+    },
+    {
+      "id": 1080152431,
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "separate",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Great Suffolk Street",
+        "old_name": "Gravel Lane",
+        "oneway": "yes",
+        "parking:both": "no",
+        "sidewalk": "left",
+        "surface": "asphalt",
+        "wikidata": "Q65965558"
+      },
+      "shared_nodes": [
+        629543834
+      ]
+    },
+    {
+      "id": 1164042493,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Duke Street Hill",
+        "name:etymology:wikidata": "Q131691",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both": "no",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q63952943"
+      },
+      "shared_nodes": [
+        247956796,
+        8593935201
+      ]
+    },
+    {
+      "id": 1380807366,
+      "tags": {
+        "crossing": "traffic_signals",
+        "crossing:markings": "dots",
+        "crossing:signals": "yes",
+        "footway": "crossing",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        247956796
+      ]
+    },
+    {
+      "id": 1457040939,
+      "tags": {
+        "crossing": "traffic_signals",
+        "crossing:markings": "dots",
+        "crossing:signals": "yes",
+        "footway": "crossing",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        7958025244
+      ]
+    },
+    {
+      "id": 1564039554,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Great Suffolk Street",
+        "old_name": "Gravel Lane",
+        "parking:both": "no",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q65965558"
+      },
+      "shared_nodes": [
+        7958025244,
+        276518
+      ]
+    }
+  ],
+  "restriction_relations": [
+    {
+      "id": 1809520,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "w",
+          "ref": 134630578,
+          "role": "from"
+        },
+        {
+          "type": "n",
+          "ref": 276518,
+          "role": "via"
+        },
+        {
+          "type": "w",
+          "ref": 1564039554,
+          "role": "to"
+        }
+      ]
+    },
+    {
+      "id": 13132058,
+      "tags": {
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "w",
+          "ref": 431040155,
+          "role": "from"
+        },
+        {
+          "type": "n",
+          "ref": 108896,
+          "role": "via"
+        },
+        {
+          "type": "w",
+          "ref": 4236979,
+          "role": "to"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,495 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0 \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "bundle_sha256": "f762bec77df9902b767aae68a782bb6ad2cc95b62bfe6a00f950b6257bb37e68",
+  "inventory_sha256": "f47469105dad55ed714afa5b7911d78b5ca85913c4bebde3317e879d64442fbc",
+  "bundle_count": 294,
+  "exact_ways": 288,
+  "drift": [
+    {
+      "id": 670612944,
+      "bundle_name": "TOWER BRIDGE ROAD",
+      "bundle_points": [
+        [
+          -0.0793709,
+          51.4985221
+        ],
+        [
+          -0.0793817,
+          51.4985
+        ]
+      ],
+      "exact_edges": 0,
+      "source": {
+        "id": 670612944,
+        "name": "Tower Bridge Road",
+        "timestamp": "2026-10-06 19:04:04+00:00",
+        "version": 10,
+        "nodes": [
+          [
+            104352476,
+            -0.0793709,
+            51.4985221
+          ],
+          [
+            5841745886,
+            -0.0795649,
+            51.4981244
+          ]
+        ],
+        "tags": {
+          "highway": "trunk"
+        }
+      }
+    },
+    {
+      "id": 241783928,
+      "bundle_name": "WESTMINSTER BRIDGE ROAD",
+      "bundle_points": [
+        [
+          -0.1116916,
+          51.4986068
+        ],
+        [
+          -0.1114989,
+          51.4985566
+        ],
+        [
+          -0.1114463,
+          51.4985421
+        ],
+        [
+          -0.1112975,
+          51.4985
+        ]
+      ],
+      "exact_edges": 2,
+      "source": {
+        "id": 241783928,
+        "name": "Westminster Bridge Road",
+        "timestamp": "2026-10-13 09:04:34+00:00",
+        "version": 20,
+        "nodes": [
+          [
+            264836658,
+            -0.1116916,
+            51.4986068
+          ],
+          [
+            6280097545,
+            -0.1114989,
+            51.4985566
+          ],
+          [
+            5424175767,
+            -0.1114463,
+            51.4985421
+          ],
+          [
+            5424175766,
+            -0.1111868,
+            51.4984687
+          ],
+          [
+            6280097547,
+            -0.1109817,
+            51.4984174
+          ],
+          [
+            264837596,
+            -0.1107557,
+            51.4983648
+          ],
+          [
+            9356469983,
+            -0.1105968,
+            51.4983354
+          ],
+          [
+            9356469984,
+            -0.1104646,
+            51.4983205
+          ],
+          [
+            6143363879,
+            -0.1102773,
+            51.4983128
+          ],
+          [
+            6367876329,
+            -0.1101108,
+            51.4983077
+          ]
+        ],
+        "tags": {
+          "highway": "primary"
+        }
+      }
+    },
+    {
+      "id": 967691103,
+      "bundle_name": "WESTMINSTER BRIDGE ROAD",
+      "bundle_points": [
+        [
+          -0.1074803,
+          51.4985
+        ],
+        [
+          -0.1074065,
+          51.4985052
+        ],
+        [
+          -0.1073779,
+          51.4985077
+        ],
+        [
+          -0.1072514,
+          51.4985176
+        ]
+      ],
+      "exact_edges": 2,
+      "source": {
+        "id": 967691103,
+        "name": "Westminster Bridge Road",
+        "timestamp": "2026-10-13 09:01:23+00:00",
+        "version": 7,
+        "nodes": [
+          [
+            8952591227,
+            -0.1074987,
+            51.4984987
+          ],
+          [
+            264838566,
+            -0.1074065,
+            51.4985052
+          ],
+          [
+            25499158,
+            -0.1073779,
+            51.4985077
+          ],
+          [
+            9803644605,
+            -0.1072514,
+            51.4985176
+          ]
+        ],
+        "tags": {
+          "highway": "primary",
+          "oneway": "yes"
+        }
+      }
+    },
+    {
+      "id": 4254120,
+      "bundle_name": "GOLDEN JUBILEE BRIDGES",
+      "bundle_points": [
+        [
+          -0.1180839,
+          51.5057589
+        ],
+        [
+          -0.121869,
+          51.506931
+        ],
+        [
+          -0.1222049,
+          51.50703
+        ]
+      ],
+      "exact_edges": 2,
+      "source": {
+        "id": 4254120,
+        "name": "Golden Jubilee Bridge",
+        "timestamp": "2025-05-04 17:37:48+00:00",
+        "version": 20,
+        "nodes": [
+          [
+            107728,
+            -0.1180839,
+            51.5057589
+          ],
+          [
+            1645813903,
+            -0.121869,
+            51.506931
+          ],
+          [
+            566201781,
+            -0.1222049,
+            51.50703
+          ]
+        ],
+        "tags": {
+          "highway": "footway",
+          "bridge": "yes",
+          "layer": "2",
+          "covered": "no"
+        }
+      }
+    },
+    {
+      "id": 4254123,
+      "bundle_name": "GOLDEN JUBILEE BRIDGES",
+      "bundle_points": [
+        [
+          -0.1225736,
+          51.5066531
+        ],
+        [
+          -0.1184063,
+          51.5053592
+        ],
+        [
+          -0.1183773,
+          51.5053927
+        ]
+      ],
+      "exact_edges": 2,
+      "source": {
+        "id": 4254123,
+        "name": "Golden Jubilee Bridge",
+        "timestamp": "2025-07-16 03:02:23+00:00",
+        "version": 17,
+        "nodes": [
+          [
+            25476059,
+            -0.1225736,
+            51.5066531
+          ],
+          [
+            25476061,
+            -0.1184063,
+            51.5053592
+          ],
+          [
+            8009659446,
+            -0.1183773,
+            51.5053927
+          ]
+        ],
+        "tags": {
+          "highway": "footway",
+          "bridge": "yes",
+          "layer": "1"
+        }
+      }
+    },
+    {
+      "id": 186931859,
+      "bundle_name": "GOLDEN JUBILEE BRIDGES",
+      "bundle_points": [
+        [
+          -0.1184246,
+          51.5053377
+        ],
+        [
+          -0.1184063,
+          51.5053592
+        ]
+      ],
+      "exact_edges": 1,
+      "source": {
+        "id": 186931859,
+        "name": "Golden Jubilee Bridge",
+        "timestamp": "2025-07-16 03:02:23+00:00",
+        "version": 4,
+        "nodes": [
+          [
+            1976807812,
+            -0.1184246,
+            51.5053377
+          ],
+          [
+            25476061,
+            -0.1184063,
+            51.5053592
+          ]
+        ],
+        "tags": {
+          "highway": "footway",
+          "bridge": "yes",
+          "layer": "1"
+        }
+      }
+    }
+  ],
+  "identity_missing": [
+    153173956,
+    153173957,
+    670612944,
+    1568077100
+  ],
+  "backfill_joins": [
+    {
+      "canonical_identity": "ldn-tower_bridge",
+      "source": {
+        "id": 153173956,
+        "name": "Tower Bridge",
+        "timestamp": "2025-05-04 17:37:48+00:00",
+        "version": 28,
+        "nodes": [
+          [
+            3715555372,
+            -0.0751054,
+            51.5059016
+          ],
+          [
+            3715555306,
+            -0.0751616,
+            51.5058156
+          ]
+        ],
+        "tags": {
+          "highway": "trunk",
+          "layer": "1",
+          "tunnel": "building_passage"
+        }
+      },
+      "neighbors": [
+        {
+          "id": 24951423,
+          "version": 74,
+          "timestamp": "2025-12-20 11:22:20+00:00",
+          "name": "Tower Bridge",
+          "shared_endpoint_nodes": [
+            [
+              3715555372,
+              -0.0751054,
+              51.5059016
+            ]
+          ]
+        },
+        {
+          "id": 153173958,
+          "version": 35,
+          "timestamp": "2025-12-20 11:22:20+00:00",
+          "name": "Tower Bridge",
+          "shared_endpoint_nodes": [
+            [
+              3715555306,
+              -0.0751616,
+              51.5058156
+            ]
+          ]
+        }
+      ],
+      "source_url": "https://www.openstreetmap.org/way/153173956"
+    },
+    {
+      "canonical_identity": "ldn-tower_bridge",
+      "source": {
+        "id": 153173957,
+        "name": "Tower Bridge",
+        "timestamp": "2025-05-04 17:37:48+00:00",
+        "version": 31,
+        "nodes": [
+          [
+            3715555228,
+            -0.0755671,
+            51.505216
+          ],
+          [
+            3715555161,
+            -0.0756241,
+            51.5051289
+          ]
+        ],
+        "tags": {
+          "highway": "trunk",
+          "layer": "1",
+          "tunnel": "building_passage"
+        }
+      },
+      "neighbors": [
+        {
+          "id": 97440715,
+          "version": 36,
+          "timestamp": "2025-12-20 11:22:20+00:00",
+          "name": "Tower Bridge",
+          "shared_endpoint_nodes": [
+            [
+              3715555228,
+              -0.0755671,
+              51.505216
+            ]
+          ]
+        },
+        {
+          "id": 153173959,
+          "version": 38,
+          "timestamp": "2025-12-20 11:22:20+00:00",
+          "name": "Tower Bridge",
+          "shared_endpoint_nodes": [
+            [
+              3715555161,
+              -0.0756241,
+              51.5051289
+            ]
+          ]
+        }
+      ],
+      "source_url": "https://www.openstreetmap.org/way/153173957"
+    },
+    {
+      "canonical_identity": "ldn-king_william_st",
+      "source": {
+        "id": 1568077100,
+        "name": "King William Street",
+        "timestamp": "2026-10-13 20:23:31+00:00",
+        "version": 1,
+        "nodes": [
+          [
+            14281746824,
+            -0.0868702,
+            51.5104379
+          ],
+          [
+            14281746827,
+            -0.0868614,
+            51.5104578
+          ]
+        ],
+        "tags": {
+          "highway": "primary",
+          "oneway": "yes"
+        }
+      },
+      "neighbors": [
+        {
+          "id": 849624792,
+          "version": 9,
+          "timestamp": "2026-10-13 20:23:31+00:00",
+          "name": "King William Street",
+          "shared_endpoint_nodes": [
+            [
+              14281746824,
+              -0.0868702,
+              51.5104379
+            ]
+          ]
+        },
+        {
+          "id": 1568077099,
+          "version": 1,
+          "timestamp": "2026-10-13 20:23:31+00:00",
+          "name": "King William Street",
+          "shared_endpoint_nodes": [
+            [
+              14281746827,
+              -0.0868614,
+              51.5104578
+            ]
+          ]
+        }
+      ],
+      "source_url": "https://www.openstreetmap.org/way/1568077100"
+    }
+  ],
+  "holds": [],
+  "new_playable_identities": 0
+}

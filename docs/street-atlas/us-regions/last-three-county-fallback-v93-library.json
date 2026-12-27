@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/Blueback-US-Last-3-County-2025-Fallback-v93.zip",
+  "file_id": "file_00000000031091f9889033860c568310",
+  "library_file_id": "libfile_fde3_f-fa1b5fe8e06c819189868f7a048cfd8f_5b02d22908b48191bfdd13f99fffdb44",
+  "file_name": "Blueback-US-Last-3-County-2025-Fallback-v93.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 2957460,
+  "external_connectors_accessed": false
+}

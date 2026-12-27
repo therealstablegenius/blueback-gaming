@@ -1,0 +1,148 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL, \u00a9 OpenStreetMap contributors",
+  "ways": [
+    {
+      "coordinates": [
+        [
+          -0.0940931,
+          51.5109631
+        ],
+        [
+          -0.0941064,
+          51.5109202
+        ],
+        [
+          -0.0941185,
+          51.5108867
+        ]
+      ],
+      "entire_way_inside_offline": true,
+      "gameplay_verified": false,
+      "identity_keys": [
+        "ldn-kennett_wharf_ln"
+      ],
+      "nodes": [
+        25505685,
+        11082107114,
+        1852996856
+      ],
+      "review_flags": [],
+      "runtime_mapped": false,
+      "source_free_text_review": false,
+      "source_id": 4256735,
+      "source_length_m": 8.676,
+      "source_timestamp": "2025-08-17 10:23:33+00:00",
+      "source_url": "https://www.openstreetmap.org/way/4256735",
+      "tags": {
+        "highway": "residential",
+        "name": "Kennett Wharf Lane",
+        "surface": "sett"
+      },
+      "version": 13
+    },
+    {
+      "coordinates": [
+        [
+          -0.1164407,
+          51.5023854
+        ],
+        [
+          -0.1163558,
+          51.5023414
+        ],
+        [
+          -0.1163285,
+          51.5023273
+        ],
+        [
+          -0.1161496,
+          51.5022357
+        ],
+        [
+          -0.1157996,
+          51.5020456
+        ],
+        [
+          -0.1156391,
+          51.5019499
+        ],
+        [
+          -0.115574,
+          51.5018856
+        ],
+        [
+          -0.1155611,
+          51.5018728
+        ]
+      ],
+      "entire_way_inside_offline": true,
+      "gameplay_verified": false,
+      "identity_keys": [
+        "ldn-leake_st"
+      ],
+      "nodes": [
+        107742,
+        14268682143,
+        13169580766,
+        1646381471,
+        25510336,
+        9082399301,
+        10283019273,
+        10283019272
+      ],
+      "review_flags": [],
+      "runtime_mapped": false,
+      "source_free_text_review": false,
+      "source_id": 4796301,
+      "source_length_m": 83.803,
+      "source_timestamp": "2026-10-09 18:27:44+00:00",
+      "source_url": "https://www.openstreetmap.org/way/4796301",
+      "tags": {
+        "highway": "unclassified",
+        "lanes": "2",
+        "name": "Leake Street",
+        "surface": "asphalt"
+      },
+      "version": 17
+    },
+    {
+      "coordinates": [
+        [
+          -0.0911908,
+          51.502144
+        ],
+        [
+          -0.0913429,
+          51.5021783
+        ]
+      ],
+      "entire_way_inside_offline": true,
+      "gameplay_verified": false,
+      "identity_keys": [
+        "ldn-chaloner_ct"
+      ],
+      "nodes": [
+        11747939727,
+        352929715
+      ],
+      "review_flags": [],
+      "runtime_mapped": false,
+      "source_free_text_review": false,
+      "source_id": 1264496223,
+      "source_length_m": 11.198,
+      "source_timestamp": "2024-03-20 12:23:49+00:00",
+      "source_url": "https://www.openstreetmap.org/way/1264496223",
+      "tags": {
+        "highway": "residential",
+        "name": "Chaloner Court",
+        "surface": "paving_stones"
+      },
+      "version": 1
+    }
+  ],
+  "status": "reserve candidate, no release or grade/route certification"
+}

@@ -1,0 +1,256 @@
+[
+  {
+    "name": "desktop",
+    "samples": [
+      {
+        "source": 24951423,
+        "expected": "TOWER BRIDGE",
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 61 m",
+          "lat": "51.506362",
+          "lon": "-0.074787",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3680.6504412101626,
+          "z": 115.51915524827432
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.506362°N, 0.074787°W"
+      },
+      {
+        "source": 971616048,
+        "expected": "TOWER BRIDGE APPROACH",
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE APPROACH",
+          "cross": "TOWER BRIDGE · 25 m",
+          "lat": "51.507068",
+          "lon": "-0.074291",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3715.104716655134,
+          "z": 36.99327662448108
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE APPROACH",
+        "gps": "51.507068°N, 0.074291°W"
+      },
+      {
+        "source": 971902662,
+        "expected": "TOWER BRIDGE ROAD",
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE ROAD",
+          "cross": "TOWER BRIDGE · 23 m",
+          "lat": "51.504024",
+          "lon": "-0.076365",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3571.077166636348,
+          "z": 375.62917456410605
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE ROAD",
+        "gps": "51.504024°N, 0.076365°W"
+      },
+      {
+        "source": 4066358,
+        "expected": "ST MARY AXE",
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ST MARY AXE",
+          "cross": "LEADENHALL STREET · 53 m",
+          "lat": "51.513981",
+          "lon": "-0.081267",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3230.765548339337,
+          "z": -732.1664806508799
+        },
+        "blocked": [],
+        "hud": "ST MARY AXE",
+        "gps": "51.513981°N, 0.081267°W"
+      },
+      {
+        "source": 23486238,
+        "expected": "DIBDIN ROW",
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "DIBDIN ROW",
+          "cross": "GERRIDGE STREET · 7 m",
+          "lat": "51.499022",
+          "lon": "-0.108508",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1339.4424337228525,
+          "z": 932.1526903770435
+        },
+        "blocked": [],
+        "hud": "DIBDIN ROW",
+        "gps": "51.499022°N, 0.108508°W"
+      },
+      {
+        "source": 8020674,
+        "expected": "LAURENCE POUNTNEY LANE",
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LAURENCE POUNTNEY LANE",
+          "cross": "CANNON STREET · 79 m",
+          "lat": "51.510498",
+          "lon": "-0.088307",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2741.97364808476,
+          "z": -344.6605172754109
+        },
+        "blocked": [],
+        "hud": "LAURENCE POUNTNEY LANE",
+        "gps": "51.510498°N, 0.088307°W"
+      }
+    ],
+    "movementM": 1.1691895873998333,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "samples": [
+      {
+        "source": 24951423,
+        "expected": "TOWER BRIDGE",
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 61 m",
+          "lat": "51.506362",
+          "lon": "-0.074787",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3680.6504412101626,
+          "z": 115.51915524827432
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.506362°N, 0.074787°W"
+      },
+      {
+        "source": 971616048,
+        "expected": "TOWER BRIDGE APPROACH",
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE APPROACH",
+          "cross": "TOWER BRIDGE · 25 m",
+          "lat": "51.507068",
+          "lon": "-0.074291",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3715.104716655134,
+          "z": 36.99327662448108
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE APPROACH",
+        "gps": "51.507068°N, 0.074291°W"
+      },
+      {
+        "source": 971902662,
+        "expected": "TOWER BRIDGE ROAD",
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE ROAD",
+          "cross": "TOWER BRIDGE · 23 m",
+          "lat": "51.504024",
+          "lon": "-0.076365",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3571.077166636348,
+          "z": 375.62917456410605
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE ROAD",
+        "gps": "51.504024°N, 0.076365°W"
+      },
+      {
+        "source": 4066358,
+        "expected": "ST MARY AXE",
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "ST MARY AXE",
+          "cross": "LEADENHALL STREET · 53 m",
+          "lat": "51.513981",
+          "lon": "-0.081267",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3230.765548339337,
+          "z": -732.1664806508799
+        },
+        "blocked": [],
+        "hud": "ST MARY AXE",
+        "gps": "51.513981°N, 0.081267°W"
+      },
+      {
+        "source": 23486238,
+        "expected": "DIBDIN ROW",
+        "roadSegments": 6,
+        "localOSM": true,
+        "location": {
+          "street": "DIBDIN ROW",
+          "cross": "GERRIDGE STREET · 7 m",
+          "lat": "51.499022",
+          "lon": "-0.108508",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1339.4424337228525,
+          "z": 932.1526903770435
+        },
+        "blocked": [],
+        "hud": "DIBDIN ROW",
+        "gps": "51.499022°N, 0.108508°W"
+      },
+      {
+        "source": 8020674,
+        "expected": "LAURENCE POUNTNEY LANE",
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LAURENCE POUNTNEY LANE",
+          "cross": "CANNON STREET · 79 m",
+          "lat": "51.510498",
+          "lon": "-0.088307",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2741.97364808476,
+          "z": -344.6605172754109
+        },
+        "blocked": [],
+        "hud": "LAURENCE POUNTNEY LANE",
+        "gps": "51.510498°N, 0.088307°W"
+      }
+    ],
+    "movementM": 1.1928739349675652,
+    "errors": []
+  }
+]

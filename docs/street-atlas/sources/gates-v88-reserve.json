@@ -1,0 +1,27 @@
+{
+  "date_cst": "2026-12-26",
+  "branch": "reserve/street-atlas-v88-20261226",
+  "release_clearance": false,
+  "main_at_end": "ba96773e71df427eec5fbccce22aaf24e4fe756c",
+  "tested_pre_drift": true,
+  "results": {
+    "npm test": {
+      "passed": 493,
+      "total": 494,
+      "known_failure": "530 lines wait for the voice worker"
+    },
+    "npm run test:release": {
+      "passed": 208,
+      "total": 217,
+      "known_failure": "nine temporary Prospect test fixture aero-models.js missing imports"
+    },
+    "npm run test:saas": {
+      "passed": 5,
+      "total": 5
+    },
+    "npm run build:casino": "pass",
+    "python deploy/check-audio.py": "pass (CHROMIUM_PATH=/tmp/chromium; browser signal only)",
+    "London desktop and mobile emulation": "pass, 9 source midpoint checks per viewport plus walking and collider checks",
+    "Genine": "20/20"
+  }
+}

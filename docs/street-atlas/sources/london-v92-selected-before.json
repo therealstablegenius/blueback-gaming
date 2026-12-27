@@ -1,0 +1,468 @@
+{
+  "totalRoadSegments": 7248,
+  "samples": 24,
+  "exactCanonicalSamples": 24,
+  "exactSourceMappedSamples": 0,
+  "sourceMappedNameMatches": 0,
+  "maxSourceMappedMidpointOffsetM": null,
+  "maxGPSRoundingErrorM": 0.06380005437776608,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 901407352,
+      "edge": 0,
+      "lat": 51.513897650000004,
+      "lon": -0.1019129,
+      "expected": "Ludgate Hill",
+      "reported": "LUDGATE HILL",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 2.418751490724463,
+      "nearestRenderedOffsetM": 2.418751490724463,
+      "coordinateErrorM": 0.039573105579691084,
+      "identityKeys": [
+        "ldn-ludgate_hill"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 901407352,
+      "edge": 1,
+      "lat": 51.513917250000006,
+      "lon": -0.10205605,
+      "expected": "Ludgate Hill",
+      "reported": "LUDGATE HILL",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 7.756617445354614,
+      "nearestRenderedOffsetM": 7.756617445354614,
+      "coordinateErrorM": 0.02804473666017582,
+      "identityKeys": [
+        "ldn-ludgate_hill"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 0,
+      "lat": 51.50110825,
+      "lon": -0.0920105,
+      "expected": "Long Lane",
+      "reported": "TABARD STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 28.886870362144005,
+      "nearestRenderedOffsetM": 2.092812047120249,
+      "coordinateErrorM": 0.044441142208507575,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 1,
+      "lat": 51.501110600000004,
+      "lon": -0.09194055000000001,
+      "expected": "Long Lane",
+      "reported": "WHEELER WAY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 33.55893483916266,
+      "nearestRenderedOffsetM": 2.156496468637866,
+      "coordinateErrorM": 0.05436131622359747,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 2,
+      "lat": 51.50111005,
+      "lon": -0.0918777,
+      "expected": "Long Lane",
+      "reported": "WHEELER WAY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 37.71592747465429,
+      "nearestRenderedOffsetM": 6.519410865619324,
+      "coordinateErrorM": 0.021521212044533986,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 3,
+      "lat": 51.50110665,
+      "lon": -0.09181885000000001,
+      "expected": "Long Lane",
+      "reported": "WHEELER WAY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 41.56885322320718,
+      "nearestRenderedOffsetM": 10.61226497333481,
+      "coordinateErrorM": 0.04032471966992623,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 4,
+      "lat": 51.50110115,
+      "lon": -0.09175515000000001,
+      "expected": "Long Lane",
+      "reported": "WHEELER WAY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 45.74666702316897,
+      "nearestRenderedOffsetM": 15.060919137630075,
+      "coordinateErrorM": 0.01966898043123107,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 5,
+      "lat": 51.5010966,
+      "lon": -0.09170244999999999,
+      "expected": "Long Lane",
+      "reported": "WHEELER WAY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 49.241127898817815,
+      "nearestRenderedOffsetM": 18.747152850703447,
+      "coordinateErrorM": 0.05436132236661202,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 6,
+      "lat": 51.50108645,
+      "lon": -0.09155255000000001,
+      "expected": "Long Lane",
+      "reported": "TABARD STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 59.35246284057871,
+      "nearestRenderedOffsetM": 27.09776699226563,
+      "coordinateErrorM": 0.05900694727978671,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 7,
+      "lat": 51.50105495,
+      "lon": -0.09104675000000001,
+      "expected": "Long Lane",
+      "reported": "TENNIS STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 94.06236328201588,
+      "nearestRenderedOffsetM": 25.945991006048942,
+      "coordinateErrorM": 0.018196362804406355,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 8,
+      "lat": 51.50100465,
+      "lon": -0.09047340000000001,
+      "expected": "Long Lane",
+      "reported": "TENNIS STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 129.34888179442996,
+      "nearestRenderedOffsetM": 14.31506261145027,
+      "coordinateErrorM": 0.04781594844525948,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 9,
+      "lat": 51.5009502,
+      "lon": -0.0901389,
+      "expected": "Long Lane",
+      "reported": "TENNIS STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 105.70959150540017,
+      "nearestRenderedOffsetM": 38.30931547871802,
+      "coordinateErrorM": 0.023317509610333784,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 10,
+      "lat": 51.50089695,
+      "lon": -0.0898755,
+      "expected": "Long Lane",
+      "reported": "EMPIRE SQUARE SOUTH",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 86.69784863460292,
+      "nearestRenderedOffsetM": 35.882355053606155,
+      "coordinateErrorM": 0.03509270177833765,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 11,
+      "lat": 51.500812499999995,
+      "lon": -0.0895493,
+      "expected": "Long Lane",
+      "reported": "EMPIRE SQUARE SOUTH",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 62.29926583290671,
+      "nearestRenderedOffsetM": 18.808890900531775,
+      "coordinateErrorM": 0.05941568266477768,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539536396,
+      "edge": 0,
+      "lat": 51.50074225,
+      "lon": -0.0893165,
+      "expected": "Long Lane",
+      "reported": "CROSBY ROW",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 44.39107789639561,
+      "nearestRenderedOffsetM": 2.895447317806404,
+      "coordinateErrorM": 0.04444135915257688,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539536396,
+      "edge": 1,
+      "lat": 51.500686599999995,
+      "lon": -0.08915590000000001,
+      "expected": "Long Lane",
+      "reported": "CROSBY ROW",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 31.64403069341906,
+      "nearestRenderedOffsetM": 9.858171005350226,
+      "coordinateErrorM": 0.04506399857867644,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 539536397,
+      "edge": 0,
+      "lat": 51.500591,
+      "lon": -0.0888993,
+      "expected": "Long Lane",
+      "reported": "PILGRIMAGE STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 10.896796752147386,
+      "nearestRenderedOffsetM": 10.895579241807354,
+      "coordinateErrorM": 0.020789229213746988,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1164020778,
+      "edge": 0,
+      "lat": 51.5010775,
+      "lon": -0.09223155,
+      "expected": "Long Lane",
+      "reported": "TABARD STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 13.489478894401337,
+      "nearestRenderedOffsetM": 13.048889815551155,
+      "coordinateErrorM": 0.06380005437776608,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1164020778,
+      "edge": 1,
+      "lat": 51.5010899,
+      "lon": -0.09217505,
+      "expected": "Long Lane",
+      "reported": "TABARD STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 17.595529961916878,
+      "nearestRenderedOffsetM": 8.914845837486107,
+      "coordinateErrorM": 0.01165875202605419,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1164020778,
+      "edge": 2,
+      "lat": 51.501097099999996,
+      "lon": -0.09213869999999999,
+      "expected": "Long Lane",
+      "reported": "TABARD STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 20.21032300514519,
+      "nearestRenderedOffsetM": 6.285779353795396,
+      "coordinateErrorM": 0.023581854500459506,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1164020778,
+      "edge": 3,
+      "lat": 51.501103099999995,
+      "lon": -0.09208720000000001,
+      "expected": "Long Lane",
+      "reported": "TABARD STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 23.73556275396006,
+      "nearestRenderedOffsetM": 2.649983798667476,
+      "coordinateErrorM": 0.01777645770849863,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 210112374,
+      "edge": 0,
+      "lat": 51.501032699999996,
+      "lon": -0.09236405,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 3.038928166224609,
+      "nearestRenderedOffsetM": 3.038928166224609,
+      "coordinateErrorM": 0.03357525791587944,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 210112374,
+      "edge": 1,
+      "lat": 51.50105885,
+      "lon": -0.09229665000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 8.547366724155994,
+      "nearestRenderedOffsetM": 8.547366724155994,
+      "coordinateErrorM": 0.02944609520268943,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1080157925,
+      "edge": 0,
+      "lat": 51.50666135,
+      "lon": -0.10324649999999999,
+      "expected": "Southwark Street",
+      "reported": "SOUTHWARK STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 2.077037119400768,
+      "nearestRenderedOffsetM": 2.077037119400768,
+      "coordinateErrorM": 0.05213684989435818,
+      "identityKeys": [
+        "ldn-southwark_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    }
+  ]
+}

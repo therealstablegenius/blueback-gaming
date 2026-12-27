@@ -1,0 +1,60 @@
+{
+  "version": 99,
+  "scope": "reference layer ledger, not additive across layers/states; roads source segment IDs are not street identities",
+  "source_ledgers": [
+    {
+      "filename": "state-coverage-v42.csv",
+      "sha256": "cf4c045a9111e582f70e6334d37356fe93b722f3d44bafb401d7112aa8d5f934"
+    },
+    {
+      "filename": "park-state-coverage-v94.csv",
+      "sha256": "f4485598cc6ed7ba1d8c395b94f1f0124321431cd7f452e9950e221a6cabf6fa"
+    },
+    {
+      "filename": "urban-state-coverage-v95.csv",
+      "sha256": "2a7929e5faebaeba2743a42a9247c08ef95f33708134abf2a5aae77fa8ee2c7b"
+    },
+    {
+      "filename": "rail-state-coverage-v96.csv",
+      "sha256": "305828818672db48ff603b4cb5d7e80b7e71980be3e4ecb502c9a43d180ab698"
+    },
+    {
+      "filename": "coastline-state-coverage-v97.csv",
+      "sha256": "cc98b26c152f079979fc06cef2da54de4eeec494ce33d5f4c76d8eb0c3e9b81d"
+    },
+    {
+      "filename": "cbsa-state-coverage-v98.csv",
+      "sha256": "29796508be58f7ca34c846e44d20c64aa363add5dcde72c03f89c5544b71df5e"
+    },
+    {
+      "filename": "mo-areawater-v99-county-coverage.csv",
+      "sha256": "18e86ffb23a64346bf88dcc27add28e44e5ff9968b34fc3193007301a7da9a0d"
+    }
+  ],
+  "rows": 56,
+  "states_dc": 51,
+  "territories": 5,
+  "mixed_vintage_county_archives": 3144,
+  "new_runtime_mapped": 0,
+  "new_gameplay_verified": 0,
+  "new_playable_street_ids": 0,
+  "mo_areawater_reference": {
+    "records": 151801,
+    "accepted": 151797,
+    "vertices": 3847180,
+    "polygon_parts": 151797,
+    "raw_water_area_m2": 2487336221,
+    "held": 4,
+    "county_archives": 115,
+    "unique_source_hydroids_all": 151801,
+    "unique_accepted_hydroids": 151797,
+    "hydroids_shared_across_counties": 0,
+    "i70_band_geometry_records": 926,
+    "i70_band_distinct_hydroids": 926,
+    "new_playable_street_ids": 0,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0,
+    "library_file_id": "libfile_fde3_f-cb69536d48ac8191abe5ce885b3e2d5a_5b02d22908b48191bfdd13f99fffdb44",
+    "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/"
+  }
+}

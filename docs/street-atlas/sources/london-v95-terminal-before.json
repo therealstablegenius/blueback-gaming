@@ -1,0 +1,202 @@
+{
+  "totalRoadSegments": 7276,
+  "samples": 10,
+  "exactCanonicalSamples": 10,
+  "exactSourceMappedSamples": 0,
+  "sourceMappedNameMatches": 0,
+  "maxSourceMappedMidpointOffsetM": null,
+  "maxGPSRoundingErrorM": 0.05300397235697594,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 3978932,
+      "edge": 0,
+      "lat": 51.5091287,
+      "lon": -0.08857345,
+      "expected": "Swan Lane",
+      "reported": "SWAN LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 6.9367075014586,
+      "nearestRenderedOffsetM": 6.9367075014586,
+      "coordinateErrorM": 0.04568764194101998,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 1,
+      "lat": 51.509370399999995,
+      "lon": -0.08847275,
+      "expected": "Swan Lane",
+      "reported": "SWAN LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 20.842653972051334,
+      "nearestRenderedOffsetM": 20.842653972051334,
+      "coordinateErrorM": 0.04777824293162678,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 2,
+      "lat": 51.509603999999996,
+      "lon": -0.0883709,
+      "expected": "Swan Lane",
+      "reported": "UPPER THAMES STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 47.76392550233691,
+      "nearestRenderedOffsetM": 24.01139381716326,
+      "coordinateErrorM": 0.006928372521085018,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 3,
+      "lat": 51.50967285,
+      "lon": -0.08834075,
+      "expected": "Swan Lane",
+      "reported": "UPPER THAMES STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 55.70066966105527,
+      "nearestRenderedOffsetM": 16.390013953025896,
+      "coordinateErrorM": 0.024059030565064282,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 4,
+      "lat": 51.5097139,
+      "lon": -0.08832275,
+      "expected": "Swan Lane",
+      "reported": "UPPER THAMES STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 60.43312862462231,
+      "nearestRenderedOffsetM": 12.044456445172516,
+      "coordinateErrorM": 0.02058967315540179,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3978932,
+      "edge": 5,
+      "lat": 51.509788549999996,
+      "lon": -0.08828925,
+      "expected": "Swan Lane",
+      "reported": "UPPER THAMES STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 69.0515197728835,
+      "nearestRenderedOffsetM": 4.793420050999898,
+      "coordinateErrorM": 0.05300397235697594,
+      "identityKeys": [
+        "ldn-swan_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3978940,
+      "edge": 0,
+      "lat": 51.5103148,
+      "lon": -0.09024850000000001,
+      "expected": "All Hallows Lane",
+      "reported": "UPPER THAMES STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": null,
+      "nearestRenderedOffsetM": 2.698579060237804,
+      "coordinateErrorM": 0.041178961514982564,
+      "identityKeys": [
+        "ldn-all_hallows_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3978940,
+      "edge": 1,
+      "lat": 51.5102832,
+      "lon": -0.09026325,
+      "expected": "All Hallows Lane",
+      "reported": "UPPER THAMES STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": null,
+      "nearestRenderedOffsetM": 6.36044148968416,
+      "coordinateErrorM": 0.02820800282841952,
+      "identityKeys": [
+        "ldn-all_hallows_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3978940,
+      "edge": 2,
+      "lat": 51.51020185,
+      "lon": -0.09030555000000001,
+      "expected": "All Hallows Lane",
+      "reported": "UPPER THAMES STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": null,
+      "nearestRenderedOffsetM": 15.872329816118047,
+      "coordinateErrorM": 0.03536728980698942,
+      "identityKeys": [
+        "ldn-all_hallows_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3978940,
+      "edge": 3,
+      "lat": 51.5097056,
+      "lon": -0.09055275,
+      "expected": "All Hallows Lane",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": null,
+      "nearestRenderedOffsetM": 73.68406329641769,
+      "coordinateErrorM": 0.04777819746918048,
+      "identityKeys": [
+        "ldn-all_hallows_ln"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    }
+  ]
+}

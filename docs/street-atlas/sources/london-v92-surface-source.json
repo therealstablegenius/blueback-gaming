@@ -1,0 +1,507 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "selected_review_candidates": 7
+  },
+  "ways": [
+    {
+      "source_id": 901407352,
+      "source_url": "https://www.openstreetmap.org/way/901407352",
+      "source_timestamp": "2025-07-24 11:36:03+00:00",
+      "version": 6,
+      "nodes": [
+        8373690842,
+        25503841,
+        8373690841
+      ],
+      "coordinates": [
+        [
+          -0.1018788,
+          51.5138932
+        ],
+        [
+          -0.101947,
+          51.5139021
+        ],
+        [
+          -0.1021651,
+          51.5139324
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Ludgate Hill",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "postal_code",
+        "sidewalk:both",
+        "smoothness",
+        "source:name",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-ludgate_hill"
+      ],
+      "source_length_m": 20.286,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v48 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 539534606,
+      "source_url": "https://www.openstreetmap.org/way/539534606",
+      "source_timestamp": "2025-09-26 06:22:41+00:00",
+      "version": 13,
+      "nodes": [
+        2217388361,
+        5220719449,
+        10825606709,
+        5220719471,
+        10825606711,
+        10825606710,
+        31349035,
+        5845422730,
+        276511,
+        1156687833,
+        5845422729,
+        1165436511,
+        287453575
+      ],
+      "coordinates": [
+        [
+          -0.0920494,
+          51.5011064
+        ],
+        [
+          -0.0919716,
+          51.5011101
+        ],
+        [
+          -0.0919095,
+          51.5011111
+        ],
+        [
+          -0.0918459,
+          51.501109
+        ],
+        [
+          -0.0917918,
+          51.5011043
+        ],
+        [
+          -0.0917185,
+          51.501098
+        ],
+        [
+          -0.0916864,
+          51.5010952
+        ],
+        [
+          -0.0914187,
+          51.5010777
+        ],
+        [
+          -0.0906748,
+          51.5010322
+        ],
+        [
+          -0.090272,
+          51.5009771
+        ],
+        [
+          -0.0900058,
+          51.5009233
+        ],
+        [
+          -0.0897452,
+          51.5008706
+        ],
+        [
+          -0.0893534,
+          51.5007544
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 192.555,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "not:name",
+        "note"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 539536396,
+      "source_url": "https://www.openstreetmap.org/way/539536396",
+      "source_timestamp": "2025-10-20 17:02:34+00:00",
+      "version": 5,
+      "nodes": [
+        287453575,
+        106292001,
+        4013171857
+      ],
+      "coordinates": [
+        [
+          -0.0893534,
+          51.5007544
+        ],
+        [
+          -0.0892796,
+          51.5007301
+        ],
+        [
+          -0.0890322,
+          51.5006431
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 25.447,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "not:name",
+        "note"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 539536397,
+      "source_url": "https://www.openstreetmap.org/way/539536397",
+      "source_timestamp": "2025-10-20 16:58:26+00:00",
+      "version": 6,
+      "nodes": [
+        4013171857,
+        1158989439
+      ],
+      "coordinates": [
+        [
+          -0.0890322,
+          51.5006431
+        ],
+        [
+          -0.0887664,
+          51.5005389
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 21.743,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "not:name",
+        "note"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1164020778,
+      "source_url": "https://www.openstreetmap.org/way/1164020778",
+      "source_timestamp": "2025-09-26 06:22:41+00:00",
+      "version": 6,
+      "nodes": [
+        5220719463,
+        10825606716,
+        10825606717,
+        10825563201,
+        2217388361
+      ],
+      "coordinates": [
+        [
+          -0.0922654,
+          51.5010696
+        ],
+        [
+          -0.0921977,
+          51.5010854
+        ],
+        [
+          -0.0921524,
+          51.5010944
+        ],
+        [
+          -0.092125,
+          51.5010998
+        ],
+        [
+          -0.0920494,
+          51.5011064
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 15.57,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "not:name",
+        "note",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 210112374,
+      "source_url": "https://www.openstreetmap.org/way/210112374",
+      "source_timestamp": "2025-09-26 06:22:41+00:00",
+      "version": 16,
+      "nodes": [
+        5220719428,
+        12796398943,
+        5220719463
+      ],
+      "coordinates": [
+        [
+          -0.0924002,
+          51.5010173
+        ],
+        [
+          -0.0923279,
+          51.5010481
+        ],
+        [
+          -0.0922654,
+          51.5010696
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Long Lane",
+        "ref": "A2198",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "not:name",
+        "note",
+        "operator",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-long_ln"
+      ],
+      "source_length_m": 11.007,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "not:name",
+        "note",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1080157925,
+      "source_url": "https://www.openstreetmap.org/way/1080157925",
+      "source_timestamp": "2025-04-24 13:19:07+00:00",
+      "version": 3,
+      "nodes": [
+        9900821906,
+        9900821907
+      ],
+      "coordinates": [
+        [
+          -0.1032723,
+          51.5066708
+        ],
+        [
+          -0.1032207,
+          51.5066519
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Southwark Street",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note",
+        "operator",
+        "ref",
+        "sidewalk:both",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-southwark_st"
+      ],
+      "source_length_m": 4.144,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "note"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    }
+  ],
+  "status": "Existing identified street continuity review, no new identity",
+  "selection": "Ludgate Hill, Southwark Street, Long Lane surface ways only, symmetric or unspecified lanes, no one-way, height or access restriction; hold other geometries."
+}

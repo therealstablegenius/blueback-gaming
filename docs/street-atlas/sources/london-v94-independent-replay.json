@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "independent_ogr_ways": 3,
+  "candidate_vertices": 2,
+  "exact_neighbor_endpoint_matches": 2,
+  "limitations": "source geometry only; no surveyed grade, lane or legal maneuver claims"
+}

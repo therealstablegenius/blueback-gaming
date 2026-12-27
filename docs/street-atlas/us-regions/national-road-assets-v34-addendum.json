@@ -1,0 +1,36 @@
+{
+  "version": 34,
+  "carried_forward_registry": "national-road-assets-v31.json plus v82/v83 separate receipts",
+  "items": [
+    {
+      "filename": "Blueback-North-Carolina-Final-41-Raw-Sources-v84-Source-Archives.zip",
+      "library_file_id": "libfile_fde3_f-c7ca16809e30819190cefb5e74b0ebb2_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 64025667,
+      "sha256": "98c9d53a569b9b23aaf26e8a0deb0fe1bd9f5d4e81fc306e3c1dd8002b239e5d",
+      "reference_only": true,
+      "county_coverage": "NC 41 remaining archives; prior 59 referenced separately",
+      "source": "US Census 2026 TIGER/Line, official October release",
+      "sourceTerms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "sourceCRS": "EPSG:4269",
+      "outputCRS": "EPSG:4326",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-North-Carolina-Final-41-Geometry-v84.zip",
+      "library_file_id": "libfile_fde3_f-acd19885d08c81919a9a33b59316d30a_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 39214297,
+      "sha256": "bbad6bfd622a9e4eeb6a2468f4235278266718c556f38a1baf7810864405373c",
+      "reference_only": true,
+      "county_coverage": "NC 41 remaining archives; prior 59 referenced separately",
+      "source": "US Census 2026 TIGER/Line, official October release",
+      "sourceTerms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "sourceCRS": "EPSG:4269",
+      "outputCRS": "EPSG:4326",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    }
+  ]
+}

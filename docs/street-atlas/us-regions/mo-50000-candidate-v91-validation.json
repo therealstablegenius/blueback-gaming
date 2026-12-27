@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "county_archives": 115,
+  "every_association_checked": 293859,
+  "candidate_groups_checked": 203276,
+  "maximum_source_distance_degrees": 7.043776796363464e-08,
+  "maximum_county_outside_degrees": 7.882764928842102e-15,
+  "maximum_census_place_outside_degrees": 6.262456638027055e-08,
+  "i70_graph_source_ids_crossmatched": 8012,
+  "i70_graph_linked_candidate_groups": 5763,
+  "i70_graph_source_ids": 11213,
+  "limitations": "Reference-point and candidate linkage validation, not whole clipped line validation or independent survey. County-residual scopes do not assert municipal status, navigability, or verified route topology. I-70 IDs crossmatch existing bounded graph; groups can include geometry outside corridor. Candidate counts are not playable identities."
+}

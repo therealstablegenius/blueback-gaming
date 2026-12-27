@@ -1,0 +1,4 @@
+street_key,v89_new_existing_source_ids,v89_source_urls,v89_source_date,v89_shared_source_nodes,v89_verification,v89_name_review
+ldn-golden_jubilee_bridges,,https://www.openstreetmap.org/way/4254120 | https://www.openstreetmap.org/way/4254123 | https://www.openstreetmap.org/way/186931859,2026-12-24,,"Exact geometry, source singular vs existing plural label; no rename",Golden Jubilee Bridge (source) / GOLDEN JUBILEE BRIDGES (existing runtime)
+ldn-king_william_st,1568077100,https://www.openstreetmap.org/way/1568077100,2026-12-24,14281746824 | 14281746827,Pinned source coordinates and same-name canonical shared nodes; no added street identity,
+ldn-tower_bridge,153173956 | 153173957,https://www.openstreetmap.org/way/153173956 | https://www.openstreetmap.org/way/153173957,2026-12-24,3715555161 | 3715555228 | 3715555306 | 3715555372,Pinned source coordinates and same-name canonical shared nodes; no added street identity,

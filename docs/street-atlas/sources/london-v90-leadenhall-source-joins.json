@@ -1,0 +1,437 @@
+{
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "source_url": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "anchors": [
+    107587,
+    1678245252,
+    2203268985,
+    3816097109,
+    9694087364,
+    13050873705
+  ],
+  "ways": [
+    {
+      "id": 3709269,
+      "timestamp": "2026-06-13 20:23:26+00:00",
+      "version": 39,
+      "tags": {
+        "bicycle": "yes",
+        "bus": "yes",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lanes:backward": "1",
+        "lanes:forward": "1",
+        "maxspeed": "20 mph",
+        "name": "Cornhill",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "vehicle:conditional": "no @ (Mo-Fr 07:00-19:00)"
+      },
+      "shared_nodes": [
+        107587
+      ],
+      "nodes": [
+        [
+          1782717878,
+          -0.0843112,
+          51.5134155
+        ],
+        [
+          12754694107,
+          -0.0842838,
+          51.5134156
+        ],
+        [
+          3381130090,
+          -0.0842731,
+          51.5134157
+        ],
+        [
+          107587,
+          -0.0841383,
+          51.5134164
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 210232381,
+      "timestamp": "2023-07-01 11:39:18+00:00",
+      "version": 4,
+      "tags": {
+        "highway": "footway",
+        "name": "Shafts Court",
+        "surface": "paving_stones"
+      },
+      "shared_nodes": [
+        2203268985
+      ],
+      "nodes": [
+        [
+          2203268985,
+          -0.0826986,
+          51.5134615
+        ],
+        [
+          6218501723,
+          -0.0826897,
+          51.5135171
+        ],
+        [
+          5342236726,
+          -0.0826868,
+          51.5135351
+        ],
+        [
+          5342236727,
+          -0.0826881,
+          51.5136451
+        ],
+        [
+          5342236728,
+          -0.0827122,
+          51.5136445
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 331069832,
+      "timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 18,
+      "tags": {
+        "cycleway:right": "lane",
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [],
+      "nodes": [
+        [
+          3381130089,
+          -0.0837469,
+          51.5134241
+        ],
+        [
+          3247932486,
+          -0.0836052,
+          51.5134279
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 475030774,
+      "timestamp": "2025-07-02 11:49:41+00:00",
+      "version": 9,
+      "tags": {
+        "footway": "crossing",
+        "highway": "footway",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        1678245252
+      ],
+      "nodes": [
+        [
+          12754625499,
+          -0.0838678,
+          51.5134672
+        ],
+        [
+          1678245252,
+          -0.0838688,
+          51.5134216
+        ],
+        [
+          12969412756,
+          -0.083867,
+          51.5133852
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 475030777,
+      "timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 14,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        13050873705
+      ],
+      "nodes": [
+        [
+          9694087365,
+          -0.0831831,
+          51.5134437
+        ],
+        [
+          1312454068,
+          -0.0829715,
+          51.5134515
+        ],
+        [
+          13050873705,
+          -0.0828347,
+          51.5134565
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 553436652,
+      "timestamp": "2025-05-10 17:47:02+00:00",
+      "version": 3,
+      "tags": {
+        "footway": "crossing",
+        "highway": "footway"
+      },
+      "shared_nodes": [
+        2203268985
+      ],
+      "nodes": [
+        [
+          5342236725,
+          -0.0826958,
+          51.5134325
+        ],
+        [
+          2203268985,
+          -0.0826986,
+          51.5134615
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1054959913,
+      "timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 7,
+      "tags": {
+        "cycleway": "lane",
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        9694087364
+      ],
+      "nodes": [
+        [
+          9694087364,
+          -0.082569,
+          51.5134661
+        ],
+        [
+          9694087363,
+          -0.0825028,
+          51.5134684
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 1065083431,
+      "timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 12,
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lanes:backward": "1",
+        "lanes:forward": "1",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        107587,
+        1678245252
+      ],
+      "nodes": [
+        [
+          107587,
+          -0.0841383,
+          51.5134164
+        ],
+        [
+          1678245252,
+          -0.0838688,
+          51.5134216
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 1065083433,
+      "timestamp": "2026-10-13 08:55:32+00:00",
+      "version": 8,
+      "tags": {
+        "bus": "yes",
+        "highway": "primary",
+        "lanes:backward": "1",
+        "lanes:forward": "1",
+        "maxspeed": "20 mph",
+        "motor_vehicle:conditional": "no @ (Mo-Fr 07:00-19:00)",
+        "name": "Gracechurch Street",
+        "name:etymology:wikidata": "Q7592649",
+        "ref": "A1213",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        107587
+      ],
+      "nodes": [
+        [
+          107587,
+          -0.0841383,
+          51.5134164
+        ],
+        [
+          4688513237,
+          -0.0841783,
+          51.5133297
+        ],
+        [
+          3381130087,
+          -0.0842379,
+          51.513214
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1276258938,
+      "timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 9,
+      "tags": {
+        "cycleway": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        1678245252
+      ],
+      "nodes": [
+        [
+          1678245252,
+          -0.0838688,
+          51.5134216
+        ],
+        [
+          1312454038,
+          -0.0838189,
+          51.5134226
+        ],
+        [
+          3381130089,
+          -0.0837469,
+          51.5134241
+        ]
+      ],
+      "bundled": true
+    },
+    {
+      "id": 1377485897,
+      "timestamp": "2026-06-13 20:23:26+00:00",
+      "version": 4,
+      "tags": {
+        "bicycle": "yes",
+        "bus": "yes",
+        "cycleway:right": "share_busway",
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:backward": "1",
+        "lanes:forward": "1",
+        "lanes:psv:backward": "1",
+        "maxspeed": "20 mph",
+        "name": "Bishopsgate",
+        "ref": "A1213",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "vehicle:backward:conditional": "no @ (Mo-Fr 07:00-19:00)",
+        "vehicle:forward:conditional": "no @ (Mo-Fr 00:00-07:00,19:00-24:00)"
+      },
+      "shared_nodes": [
+        107587
+      ],
+      "nodes": [
+        [
+          107587,
+          -0.0841383,
+          51.5134164
+        ],
+        [
+          3381130092,
+          -0.084084,
+          51.513558
+        ]
+      ],
+      "bundled": false
+    },
+    {
+      "id": 1420261254,
+      "timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 2,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        13050873705,
+        3816097109,
+        2203268985,
+        9694087364
+      ],
+      "nodes": [
+        [
+          13050873705,
+          -0.0828347,
+          51.5134565
+        ],
+        [
+          3816097109,
+          -0.0827214,
+          51.5134607
+        ],
+        [
+          2203268985,
+          -0.0826986,
+          51.5134615
+        ],
+        [
+          9694087364,
+          -0.082569,
+          51.5134661
+        ]
+      ],
+      "bundled": true
+    }
+  ],
+  "limitations": "Exact source-node adjacency only, not grade/access/turn permission."
+}

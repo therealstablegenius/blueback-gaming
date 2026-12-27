@@ -1,0 +1,198 @@
+{
+  "segments": 7224,
+  "meshes": 7224,
+  "expected": 21,
+  "exact": 21,
+  "hudCorrect": 21,
+  "probes": [
+    {
+      "way": 60273940,
+      "edge": 1,
+      "expected": "TOWER BRIDGE ROAD",
+      "hud": "TOWER BRIDGE ROAD",
+      "lengthM": 0.8527595614801866,
+      "offsetM": 1.4812872731649244e-14,
+      "exact": true
+    },
+    {
+      "way": 109067718,
+      "edge": 0,
+      "expected": "LONDON BRIDGE",
+      "hud": "LONDON BRIDGE",
+      "lengthM": 0.8135011288736251,
+      "offsetM": 2.2077515579934805e-13,
+      "exact": true
+    },
+    {
+      "way": 227374928,
+      "edge": 0,
+      "expected": "BLACKFRIARS BRIDGE",
+      "hud": "BLACKFRIARS BRIDGE",
+      "lengthM": 0.3004767559731879,
+      "offsetM": 1.1365671251074094e-13,
+      "exact": true
+    },
+    {
+      "way": 431794367,
+      "edge": 2,
+      "expected": "WESTMINSTER BRIDGE",
+      "hud": "WESTMINSTER BRIDGE",
+      "lengthM": 0.9899052220013359,
+      "offsetM": 5.661625999207728e-14,
+      "exact": true
+    },
+    {
+      "way": 437877199,
+      "edge": 0,
+      "expected": "LANCASTER PLACE",
+      "hud": "LANCASTER PLACE",
+      "lengthM": 0.41619853801837425,
+      "offsetM": 5.166594350052866e-14,
+      "exact": true
+    },
+    {
+      "way": 444829918,
+      "edge": 2,
+      "expected": "TOWER BRIDGE ROAD",
+      "hud": "TOWER BRIDGE ROAD",
+      "lengthM": 0.18075309571093698,
+      "offsetM": 2.0993253463070556e-13,
+      "exact": true
+    },
+    {
+      "way": 444829918,
+      "edge": 3,
+      "expected": "TOWER BRIDGE ROAD",
+      "hud": "TOWER BRIDGE ROAD",
+      "lengthM": 0.4208736964929513,
+      "offsetM": 2.2115157802198668e-13,
+      "exact": true
+    },
+    {
+      "way": 687867573,
+      "edge": 0,
+      "expected": "TOWER BRIDGE ROAD",
+      "hud": "TOWER BRIDGE ROAD",
+      "lengthM": 0.7925265913127558,
+      "offsetM": 2.339918493118509e-13,
+      "exact": true
+    },
+    {
+      "way": 838407396,
+      "edge": 0,
+      "expected": "QUEEN STREET PLACE",
+      "hud": "QUEEN STREET PLACE",
+      "lengthM": 0.5832056546286389,
+      "offsetM": 1.1711609104572433e-13,
+      "exact": true
+    },
+    {
+      "way": 838407396,
+      "edge": 1,
+      "expected": "QUEEN STREET PLACE",
+      "hud": "QUEEN STREET PLACE",
+      "lengthM": 0.512015497108243,
+      "offsetM": 1.5809093454245434e-13,
+      "exact": true
+    },
+    {
+      "way": 838407396,
+      "edge": 2,
+      "expected": "QUEEN STREET PLACE",
+      "hud": "QUEEN STREET PLACE",
+      "lengthM": 0.7300716182393714,
+      "offsetM": 1.6765838101425348e-14,
+      "exact": true
+    },
+    {
+      "way": 838407396,
+      "edge": 3,
+      "expected": "QUEEN STREET PLACE",
+      "hud": "QUEEN STREET PLACE",
+      "lengthM": 0.7607291455543799,
+      "offsetM": 2.073407008227995e-13,
+      "exact": true
+    },
+    {
+      "way": 838407396,
+      "edge": 4,
+      "expected": "QUEEN STREET PLACE",
+      "hud": "QUEEN STREET PLACE",
+      "lengthM": 0.7206642538985568,
+      "offsetM": 0,
+      "exact": true
+    },
+    {
+      "way": 838407396,
+      "edge": 7,
+      "expected": "QUEEN STREET PLACE",
+      "hud": "QUEEN STREET PLACE",
+      "lengthM": 0.5675855544400875,
+      "offsetM": 2.2661074387364755e-13,
+      "exact": true
+    },
+    {
+      "way": 838407396,
+      "edge": 8,
+      "expected": "QUEEN STREET PLACE",
+      "hud": "QUEEN STREET PLACE",
+      "lengthM": 0.5904585126438593,
+      "offsetM": 0,
+      "exact": true
+    },
+    {
+      "way": 971954889,
+      "edge": 0,
+      "expected": "TOWER BRIDGE ROAD",
+      "hud": "TOWER BRIDGE ROAD",
+      "lengthM": 0.4208736972240166,
+      "offsetM": 2.1036689039314107e-13,
+      "exact": true
+    },
+    {
+      "way": 971954889,
+      "edge": 1,
+      "expected": "TOWER BRIDGE ROAD",
+      "hud": "TOWER BRIDGE ROAD",
+      "lengthM": 0.5578795427014354,
+      "offsetM": 0,
+      "exact": true
+    },
+    {
+      "way": 974786028,
+      "edge": 3,
+      "expected": "LANCASTER PLACE",
+      "hud": "LANCASTER PLACE",
+      "lengthM": 0.28180210539538575,
+      "offsetM": 1.1910376415368407e-14,
+      "exact": true
+    },
+    {
+      "way": 1064845846,
+      "edge": 1,
+      "expected": "WESTMINSTER BRIDGE ROAD",
+      "hud": "WESTMINSTER BRIDGE ROAD",
+      "lengthM": 0.2638312275886392,
+      "offsetM": 2.7755575615628914e-17,
+      "exact": true
+    },
+    {
+      "way": 1379400804,
+      "edge": 0,
+      "expected": "TOWER BRIDGE ROAD",
+      "hud": "TOWER BRIDGE ROAD",
+      "lengthM": 0.9769579200919347,
+      "offsetM": 1.6557683955055453e-14,
+      "exact": true
+    },
+    {
+      "way": 1488992936,
+      "edge": 1,
+      "expected": "BOROUGH HIGH STREET",
+      "hud": "BOROUGH HIGH STREET",
+      "lengthM": 0.9379705903599724,
+      "offsetM": 1.806731835389113e-13,
+      "exact": true
+    }
+  ]
+}

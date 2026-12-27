@@ -1,0 +1,167 @@
+{
+  "adjacent_source_edges": 133854,
+  "county_connection_edges": 52,
+  "county_connection_traces": 13,
+  "distinct_road_source_ids": 11213,
+  "gameplay_verified": 0,
+  "inactive_pool_samples": 505,
+  "limitations": "20m and 10% are QA flags for raster sampling and terrain variability, not road-design thresholds. Bare earth and sampled raster cells do not establish road deck, bridge heights, safe spawn, clearance, road grade, or access. All candidates remain inactive. No new raw elevation download.",
+  "new_playable_identities": 0,
+  "output_sha256": {
+    "county-exit-terrain-review.jsonl": "04497898bbc982d74a3f1b749f13027331aae7754d948d7fd59337f80dbd3d6e",
+    "pool-terrain-references.jsonl": "dd00986b78f39538ae0b597c52d3ec10127ebc1ebea003fa3c52842de5b64c62"
+  },
+  "over_10pct_terrain_change_edges": 1339,
+  "profile_hashes": {
+    "n39w091.jsonl.gz": "3a41e8f94f5adc6b2bd80d7ee4a1bf978be1cf4eb28a95ffa82e3a8c1f2005ac",
+    "n39w092.jsonl.gz": "3ba5752f05b987af5c956c6caf956cb7aabc99373de8492216692f5162df6176",
+    "n39w093.jsonl.gz": "f71ae3a8486d04aa82211ba18a90c97c4b062fd98d5234f0551b50b096eeb337",
+    "n39w094.jsonl.gz": "a666294096a0229a55c4f2260bb78e6e2233f162d2b37ec75e81353cacbad1a6",
+    "n40w094.jsonl.gz": "e86fad90a32822e44c10b73c7327c186f1c30fd3e53b835c5f1c3eb228779715",
+    "n40w095.jsonl.gz": "1810295ed17375106677a762d2f0373b495ea60416ea1d68e923a3408fe3786c"
+  },
+  "profile_metadata": {
+    "n39w091.jsonl.gz": {
+      "count": 63221,
+      "geotransform": [
+        -91.00055555589358,
+        9.259259269220167e-05,
+        0.0,
+        39.00055555659458,
+        0.0,
+        -9.25925927753796e-05
+      ],
+      "independent_reads": 626,
+      "max_m": 224.63748168945312,
+      "min_m": 117.84809875488281,
+      "pool": 37,
+      "profile_sha256": "3a41e8f94f5adc6b2bd80d7ee4a1bf978be1cf4eb28a95ffa82e3a8c1f2005ac",
+      "retrieved": "2026-12-26",
+      "source_bytes": 475315763,
+      "source_crs": "EPSG:4269",
+      "source_last_modified": "Thu, 03 Sep 2026 19:41:57 GMT",
+      "source_sha256": "77b6f9c8c224f01d9a3623290e13f9b15dfffaee1307f82c92e131a888c3a674",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n39w091/USGS_13_n39w091.tif"
+    },
+    "n39w092.jsonl.gz": {
+      "count": 17189,
+      "geotransform": [
+        -92.00055555659304,
+        9.25925927753796e-05,
+        0.0,
+        39.00055555659458,
+        0.0,
+        -9.25925927753796e-05
+      ],
+      "independent_reads": 171,
+      "max_m": 278.5042724609375,
+      "min_m": 167.47738647460938,
+      "pool": 154,
+      "profile_sha256": "3ba5752f05b987af5c956c6caf956cb7aabc99373de8492216692f5162df6176",
+      "retrieved": "2026-12-26",
+      "source_bytes": 481121902,
+      "source_crs": "EPSG:4269",
+      "source_last_modified": "Mon, 08 Apr 2024 21:36:29 GMT",
+      "source_sha256": "6ca7675b40bb23aecf3c98831b5c0ebbdd982fc5494052438be02d221a42a2b4",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n39w092/USGS_13_n39w092.tif"
+    },
+    "n39w093.jsonl.gz": {
+      "count": 24559,
+      "geotransform": [
+        -93.00055555639318,
+        9.259259269220167e-05,
+        0.0,
+        39.00055555659458,
+        0.0,
+        -9.25925927753796e-05
+      ],
+      "independent_reads": 244,
+      "max_m": 280.3966979980469,
+      "min_m": 173.3747100830078,
+      "pool": 134,
+      "profile_sha256": "f71ae3a8486d04aa82211ba18a90c97c4b062fd98d5234f0551b50b096eeb337",
+      "retrieved": "2026-12-26",
+      "source_bytes": 473101799,
+      "source_crs": "EPSG:4269",
+      "source_last_modified": "Tue, 17 Jan 2023 21:56:45 GMT",
+      "source_sha256": "6aed89d9f2f5eafc11366c3ef850068441a2a130c3debd57d28e95966e7d01cc",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n39w093/USGS_13_n39w093.tif"
+    },
+    "n39w094.jsonl.gz": {
+      "count": 9786,
+      "geotransform": [
+        -94.00055555619332,
+        9.259259269220167e-05,
+        0.0,
+        39.00055555659458,
+        0.0,
+        -9.25925927753796e-05
+      ],
+      "independent_reads": 97,
+      "max_m": 308.6014709472656,
+      "min_m": 189.58905029296875,
+      "pool": 110,
+      "profile_sha256": "a666294096a0229a55c4f2260bb78e6e2233f162d2b37ec75e81353cacbad1a6",
+      "retrieved": "2026-12-26",
+      "source_bytes": 456207948,
+      "source_crs": "EPSG:4269",
+      "source_last_modified": "Mon, 08 Apr 2024 21:35:12 GMT",
+      "source_sha256": "30f4114e7d19646a1c5cc96ad661d243b54c1c44abf2f38ea10eb5de85fedb3b",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n39w094/USGS_13_n39w094.tif"
+    },
+    "n40w094.jsonl.gz": {
+      "count": 3634,
+      "geotransform": [
+        -94.00055555619332,
+        9.259259269220167e-05,
+        0.0,
+        40.000555556394715,
+        0.0,
+        -9.259259269220167e-05
+      ],
+      "independent_reads": 36,
+      "max_m": 314.29840087890625,
+      "min_m": 211.2219696044922,
+      "pool": 32,
+      "profile_sha256": "e86fad90a32822e44c10b73c7327c186f1c30fd3e53b835c5f1c3eb228779715",
+      "retrieved": "2026-12-26",
+      "source_bytes": 458949908,
+      "source_crs": "EPSG:4269",
+      "source_last_modified": "Fri, 22 Mar 2024 18:15:28 GMT",
+      "source_sha256": "497afd7baf8b32a81ba46847968e89a42c11bca2c21e450a2a1900554d063143",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n40w094/USGS_13_n40w094.tif"
+    },
+    "n40w095.jsonl.gz": {
+      "count": 27242,
+      "geotransform": [
+        -95.00055555599351,
+        9.259259269220167e-05,
+        0.0,
+        40.000555556394715,
+        0.0,
+        -9.259259269220167e-05
+      ],
+      "independent_reads": 270,
+      "max_m": 323.4961242675781,
+      "min_m": 219.83705139160156,
+      "pool": 38,
+      "profile_sha256": "1810295ed17375106677a762d2f0373b495ea60416ea1d68e923a3408fe3786c",
+      "retrieved": "2026-12-26",
+      "source_bytes": 463065148,
+      "source_crs": "EPSG:4269",
+      "source_last_modified": "Fri, 22 Mar 2024 18:13:32 GMT",
+      "source_sha256": "5e89bec5a4a12ed558be73365d53ddab04aea24e835d974b7bc0bf2d99e690e6",
+      "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n40w095/USGS_13_n40w095.tif"
+    }
+  },
+  "raster_seams": 71,
+  "runtime_mapped": 0,
+  "safe_spawn_verified": 0,
+  "same_raster_pixel_edges": 8656,
+  "source_trace_sha256": "4bb39c0ff510b9d89789ab966ab91ed99655e1c2bcd11278c43e7257f13ad544",
+  "source_vertex_samples": 145126,
+  "sources": "USGS 3DEP public-domain 1/3 arc-second bare earth; prior v81 profile hashes; TIGER/Line 2026 source references",
+  "terms": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+  "under_20m_edges": 61332,
+  "version": 83
+}

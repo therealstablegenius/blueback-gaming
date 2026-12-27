@@ -1,0 +1,23 @@
+{
+  "root": {
+    "pass": 493,
+    "total": 494,
+    "limitation": "existing 530 outstanding voice lines check"
+  },
+  "release_tests": {
+    "pass": 206,
+    "total": 215,
+    "limitation": "existing aero-models.js missing in temporary module fixture"
+  },
+  "saas": {
+    "pass": 5,
+    "total": 5
+  },
+  "build": "pass",
+  "audio": "initial missing Playwright wrapper binary; explicit Chromium retry passed, browser signal only",
+  "v85_london_regression": "desktop and mobile both passed",
+  "v86_london_seam": "desktop and mobile each six exact source HUD/GPS samples, no sampled obstructions, actual short walking input; clean retry after first concurrent dist rebuild",
+  "coordinate": "9,580 city records, 1,002 I-70 route point samples roundtrip passed",
+  "release_status": "held under freeze; no merge, push, deployment or production mutation",
+  "other_city_browser": "fresh city coordinate replays only; no new whole-route gameplay test or new runtime geometry."
+}

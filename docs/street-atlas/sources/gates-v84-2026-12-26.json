@@ -1,0 +1,25 @@
+{
+  "root": {
+    "passed": 493,
+    "total": 494,
+    "failure": "530 narration lines await recordings; previously reproduced"
+  },
+  "release": {
+    "passed": 174,
+    "total": 184,
+    "failures": "Nine missing aero-models.js fixture module; one missing local compiled three.module.js prerequisite before build"
+  },
+  "character_after_build": {
+    "passed": 32,
+    "total": 32
+  },
+  "saas": {
+    "passed": 5,
+    "total": 5
+  },
+  "build": "PASS",
+  "audio": "PASS browser-signal diagnostic only",
+  "london_browser": "PASS isolated desktop and mobile; 3 source way probes each, short actual walking input",
+  "deployed": false,
+  "main_pushed": false
+}

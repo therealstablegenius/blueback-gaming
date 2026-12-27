@@ -1,0 +1,32 @@
+{
+  "version": 36,
+  "carried_forward": "v31 registry and v82-v85 supplements",
+  "items": [
+    {
+      "filename": "Blueback-Virginia-Final-67-Raw-Road-Sources-v86.zip",
+      "library_file_id": "libfile_fde3_f-ec036c685a5c81919c6b66d094d7f900_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 71617649,
+      "sha256": "9c2a30a773ecce3bda4d7915a4bf4c6f5243d322b894070bc3aa633cc41abbd1",
+      "reference_only": true,
+      "counties": "Virginia final 67 county archives",
+      "source": "US Census 2026 TIGER/Line",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-Virginia-Final-67-County-Geometry-v86.zip",
+      "library_file_id": "libfile_fde3_f-92524d820b888191b7e5e3502f257126_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 41024550,
+      "sha256": "d05f1fbeb8ca575a9c82e74119072216666352afcf20d6faf06d54584075b38d",
+      "reference_only": true,
+      "counties": "Virginia final 67 county archives",
+      "source": "US Census 2026 TIGER/Line",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    }
+  ]
+}

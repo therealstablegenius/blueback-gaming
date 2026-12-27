@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "independent_ogr_ways": 507,
+  "full_way_vertices": 1651,
+  "exact_source_edges": 546,
+  "samples": 642,
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "limitations": "Geometry and explicit approach node/edge references only; not physical access or deck-height proof."
+}

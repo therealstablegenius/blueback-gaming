@@ -1,0 +1,31 @@
+{
+  "version": 87,
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "bounds": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "prior_boundary_sha256": "71082fc78ab1eb445ccad5e4131532f189330906e0ceb8d36963ef4183e54c10",
+  "inventory_sha256": "86e7c7415634819b5e037d8b8e8b6a91facfc93469f5a5b87b227b71f2390c0b",
+  "output_sha256": "db96b3c948fd847c513f8ebfbcd1520445cc3ef6003906022123420e02f4ae71",
+  "counts": {
+    "anchors": 214,
+    "multi_way_nodes": 120,
+    "different_name_nodes": 33,
+    "structure_or_grade_review_nodes": 8,
+    "non_boundary_adjacent_edges": 333,
+    "unique_incident_edges": 545,
+    "existing_identity_keys": 142,
+    "restricted_or_non_centerline": 10
+  },
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "limitations": "Exact source adjacency only at in-box nodes of boundary-crossing edges. Names and grade transitions are review flags, not turn permissions. Outside neighbor endpoints are opt-in references only."
+}

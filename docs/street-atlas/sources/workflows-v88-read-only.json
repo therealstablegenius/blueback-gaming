@@ -1,0 +1,26 @@
+{
+  "main": "1311fb41a9ef6afb390237bdf2ec875063a9bba3",
+  "runs": [
+    {
+      "id": 52048380910,
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/52048380910"
+    },
+    {
+      "id": 52048380994,
+      "name": "Deploy casino to Azure",
+      "status": "completed",
+      "conclusion": "failure",
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/52048380994"
+    }
+  ],
+  "production_triggers": [
+    "deploy-casino main or manual",
+    "deploy-azure main or azure-** or manual"
+  ],
+  "reserve_remote_push": false,
+  "rerun": false,
+  "rechecked": "2026-12-26 23:10 CST"
+}

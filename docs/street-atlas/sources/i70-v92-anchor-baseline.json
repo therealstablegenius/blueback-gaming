@@ -1,0 +1,283 @@
+{
+  "sourceMain": "f8b3d24fd4b2452a52dd4d591fd7f7dab0a33fdf",
+  "routeBlob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+  "corridorDataBlob": "6903c505228efd1de50791b56fb28f3d29378d90",
+  "lengthMi": 250.06,
+  "sourceRoutePoints": 1002,
+  "towns": 27,
+  "withinOneMetre": 24,
+  "maximumOffsetM": 2515.5006148175353,
+  "rows": [
+    {
+      "name": "Kansas City",
+      "mile": 2.94,
+      "exit": "3A",
+      "offset_m": 0.40277955940945315,
+      "reference": {
+        "lat": 39.096186972,
+        "lon": -94.564837448
+      }
+    },
+    {
+      "name": "Kansas City · 18th St",
+      "mile": 4.42,
+      "exit": "4B",
+      "offset_m": 174.30487221448445,
+      "reference": {
+        "lat": 39.091167995999996,
+        "lon": -94.542484
+      }
+    },
+    {
+      "name": "Independence",
+      "mile": 12.6,
+      "exit": "12",
+      "offset_m": 0.2825526107678508,
+      "reference": {
+        "lat": 39.04603114,
+        "lon": -94.41546292
+      }
+    },
+    {
+      "name": "Blue Springs",
+      "mile": 20.39,
+      "exit": "20",
+      "offset_m": 0.5469652032219513,
+      "reference": {
+        "lat": 39.030284508,
+        "lon": -94.272187484
+      }
+    },
+    {
+      "name": "Oak Grove",
+      "mile": 28.17,
+      "exit": "28",
+      "offset_m": 0.4515998978565783,
+      "reference": {
+        "lat": 39.016287208,
+        "lon": -94.129016212
+      }
+    },
+    {
+      "name": "Odessa",
+      "mile": 36.99,
+      "exit": "37",
+      "offset_m": 0.15163169198639803,
+      "reference": {
+        "lat": 39.008488788,
+        "lon": -93.96569079999999
+      }
+    },
+    {
+      "name": "Higginsville",
+      "mile": 49.39,
+      "exit": "49",
+      "offset_m": 0.03280418155020812,
+      "reference": {
+        "lat": 39.000859811999995,
+        "lon": -93.73548029199999
+      }
+    },
+    {
+      "name": "Concordia",
+      "mile": 58.57,
+      "exit": "58",
+      "offset_m": 0.4801112524981678,
+      "reference": {
+        "lat": 38.991932760000005,
+        "lon": -93.56793573600001
+      }
+    },
+    {
+      "name": "Sweet Springs",
+      "mile": 66.89,
+      "exit": "66",
+      "offset_m": 0.33590973514948286,
+      "reference": {
+        "lat": 38.977013008,
+        "lon": -93.415170308
+      }
+    },
+    {
+      "name": "Marshall Jct · Sedalia",
+      "mile": 78.17,
+      "exit": "78",
+      "offset_m": 0.38900003330507527,
+      "reference": {
+        "lat": 38.962006904,
+        "lon": -93.207547916
+      }
+    },
+    {
+      "name": "Arrow Rock",
+      "mile": 98,
+      "exit": "98",
+      "offset_m": 0.47243637462278953,
+      "reference": {
+        "lat": 38.9351572,
+        "lon": -92.8466741
+      }
+    },
+    {
+      "name": "Boonville",
+      "mile": 101.78,
+      "exit": "101",
+      "offset_m": 0.3694976515252534,
+      "reference": {
+        "lat": 38.935708659999996,
+        "lon": -92.776496096
+      }
+    },
+    {
+      "name": "Rocheport",
+      "mile": 115.51,
+      "exit": "115",
+      "offset_m": 0.19876344243396174,
+      "reference": {
+        "lat": 38.966991176,
+        "lon": -92.533618272
+      }
+    },
+    {
+      "name": "Columbia",
+      "mile": 126.55,
+      "exit": "126",
+      "offset_m": 0.28633333289257035,
+      "reference": {
+        "lat": 38.96906948,
+        "lon": -92.33362676
+      }
+    },
+    {
+      "name": "Jefferson City (US 63 S)",
+      "mile": 128.89,
+      "exit": "128A",
+      "offset_m": 1126.7133803316833,
+      "reference": {
+        "lat": 38.961874636000005,
+        "lon": -92.291939324
+      }
+    },
+    {
+      "name": "Kingdom City · Fulton",
+      "mile": 147.96,
+      "exit": "148",
+      "offset_m": 0.47295325576242303,
+      "reference": {
+        "lat": 38.944316568,
+        "lon": -91.94084678
+      }
+    },
+    {
+      "name": "Williamsburg",
+      "mile": 161.32,
+      "exit": "161",
+      "offset_m": 0.3128701222614295,
+      "reference": {
+        "lat": 38.911362652,
+        "lon": -91.700348804
+      }
+    },
+    {
+      "name": "Hermann turnoff · New Florence",
+      "mile": 174.98,
+      "exit": "175",
+      "offset_m": 0.23527096791437166,
+      "reference": {
+        "lat": 38.899448092,
+        "lon": -91.455951168
+      }
+    },
+    {
+      "name": "Warrenton",
+      "mile": 193.48,
+      "exit": "193",
+      "offset_m": 0.3345186562953637,
+      "reference": {
+        "lat": 38.821092372,
+        "lon": -91.13879763199999
+      }
+    },
+    {
+      "name": "Wright City",
+      "mile": 198.96,
+      "exit": "199",
+      "offset_m": 0.4296128818072298,
+      "reference": {
+        "lat": 38.828316432,
+        "lon": -91.03923811199999
+      }
+    },
+    {
+      "name": "Wentzville",
+      "mile": 208.23,
+      "exit": "208",
+      "offset_m": 0.019014541383979955,
+      "reference": {
+        "lat": 38.810000152,
+        "lon": -90.87526009999999
+      }
+    },
+    {
+      "name": "O'Fallon",
+      "mile": 217.76,
+      "exit": "217",
+      "offset_m": 0.6189939764123724,
+      "reference": {
+        "lat": 38.802424912,
+        "lon": -90.700593344
+      }
+    },
+    {
+      "name": "St. Peters",
+      "mile": 222.1,
+      "exit": "222",
+      "offset_m": 0.5460451457467028,
+      "reference": {
+        "lat": 38.79981554,
+        "lon": -90.62067262
+      }
+    },
+    {
+      "name": "St. Charles",
+      "mile": 228.28,
+      "exit": "228",
+      "offset_m": 0.13996724026989157,
+      "reference": {
+        "lat": 38.777000804,
+        "lon": -90.51214124
+      }
+    },
+    {
+      "name": "Lambert Airport · KSTL",
+      "mile": 235.63,
+      "exit": "235C",
+      "offset_m": 0.25262852068699654,
+      "reference": {
+        "lat": 38.743100628,
+        "lon": -90.386022796
+      }
+    },
+    {
+      "name": "St. Louis · Grand Blvd",
+      "mile": 247.22,
+      "exit": "247",
+      "offset_m": 2515.5006148175353,
+      "reference": {
+        "lat": 38.673353356,
+        "lon": -90.204533096
+      }
+    },
+    {
+      "name": "St. Louis · Downtown",
+      "mile": 249.34,
+      "exit": "249B",
+      "offset_m": 0.438333597031277,
+      "reference": {
+        "lat": 38.645162140000004,
+        "lon": -90.189714232
+      }
+    }
+  ],
+  "limits": "Internal coordinate consistency with shared averaged centerline, not independently surveyed town locations or road-legal spawns; no runtime claim."
+}

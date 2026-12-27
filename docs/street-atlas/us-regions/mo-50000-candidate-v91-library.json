@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/Blueback-Missouri-50000-Reference-Candidates-v91.zip",
+  "file_id": "file_00000000c00491f59f32db238ab9222f",
+  "library_file_id": "libfile_fde3_f-40e475702b0481919e000e0ab393b37d_5b02d22908b48191bfdd13f99fffdb44",
+  "file_name": "Blueback-Missouri-50000-Reference-Candidates-v91.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 23399659,
+  "external_connectors_accessed": false
+}

@@ -1,0 +1,11 @@
+{
+"type": "FeatureCollection",
+"name": "lines",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "osm_id": "317711958", "name": "Duke Street Hill" }, "geometry": { "type": "LineString", "coordinates": [ [ -0.0866085, 51.5058668 ], [ -0.0868483, 51.5059032 ] ] } },
+{ "type": "Feature", "properties": { "osm_id": "1069331415", "name": "Duke Street Hill" }, "geometry": { "type": "LineString", "coordinates": [ [ -0.0864338, 51.505841 ], [ -0.0865231, 51.5058541 ] ] } },
+{ "type": "Feature", "properties": { "osm_id": "1069331416", "name": "Duke Street Hill" }, "geometry": { "type": "LineString", "coordinates": [ [ -0.0863501, 51.5058302 ], [ -0.0864338, 51.505841 ] ] } },
+{ "type": "Feature", "properties": { "osm_id": "1164042493", "name": "Duke Street Hill" }, "geometry": { "type": "LineString", "coordinates": [ [ -0.0865231, 51.5058541 ], [ -0.0866085, 51.5058668 ] ] } }
+]
+}

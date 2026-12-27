@@ -1,0 +1,151 @@
+{
+  "29019": {
+    "distinct_source_ids": 1327,
+    "parts": 1331,
+    "source_edge_associations": 16251,
+    "classes": {
+      "S1400": 1218,
+      "S1630": 70,
+      "S1100": 7,
+      "S1200": 34,
+      "S1710": 2
+    }
+  },
+  "29027": {
+    "distinct_source_ids": 194,
+    "parts": 195,
+    "source_edge_associations": 4725,
+    "classes": {
+      "S1400": 171,
+      "S1200": 9,
+      "S1100": 4,
+      "S1630": 10,
+      "S1640": 1
+    }
+  },
+  "29047": {
+    "distinct_source_ids": 9,
+    "parts": 9,
+    "source_edge_associations": 74,
+    "classes": {
+      "S1400": 3,
+      "S1100": 4,
+      "S1630": 2
+    }
+  },
+  "29053": {
+    "distinct_source_ids": 241,
+    "parts": 244,
+    "source_edge_associations": 5947,
+    "classes": {
+      "S1400": 211,
+      "S1630": 17,
+      "S1710": 1,
+      "S1200": 11,
+      "S1100": 4
+    }
+  },
+  "29095": {
+    "distinct_source_ids": 2816,
+    "parts": 2832,
+    "source_edge_associations": 23057,
+    "classes": {
+      "S1400": 2549,
+      "S1630": 228,
+      "S1200": 22,
+      "S1100": 33
+    }
+  },
+  "29107": {
+    "distinct_source_ids": 430,
+    "parts": 431,
+    "source_edge_associations": 7771,
+    "classes": {
+      "S1400": 378,
+      "S1200": 14,
+      "S1100": 7,
+      "S1630": 25,
+      "S1500": 1,
+      "S1640": 5,
+      "S1730": 1
+    }
+  },
+  "29139": {
+    "distinct_source_ids": 318,
+    "parts": 319,
+    "source_edge_associations": 4388,
+    "classes": {
+      "S1400": 291,
+      "S1200": 4,
+      "S1100": 4,
+      "S1640": 3,
+      "S1500": 1,
+      "S1630": 16
+    }
+  },
+  "29183": {
+    "distinct_source_ids": 2925,
+    "parts": 2942,
+    "source_edge_associations": 34383,
+    "classes": {
+      "S1400": 2735,
+      "S1630": 159,
+      "S1200": 26,
+      "S1640": 3,
+      "S1730": 4,
+      "S1100": 15
+    }
+  },
+  "29189": {
+    "distinct_source_ids": 1056,
+    "parts": 1062,
+    "source_edge_associations": 13893,
+    "classes": {
+      "S1630": 164,
+      "S1400": 852,
+      "S1710": 1,
+      "S1200": 24,
+      "S1640": 15,
+      "S1100": 6
+    }
+  },
+  "29195": {
+    "distinct_source_ids": 313,
+    "parts": 313,
+    "source_edge_associations": 5547,
+    "classes": {
+      "S1400": 281,
+      "S1200": 8,
+      "S1100": 4,
+      "S1640": 1,
+      "S1630": 19
+    }
+  },
+  "29219": {
+    "distinct_source_ids": 625,
+    "parts": 631,
+    "source_edge_associations": 8344,
+    "classes": {
+      "S1400": 583,
+      "S1200": 2,
+      "S1100": 4,
+      "S1640": 31,
+      "S1730": 2,
+      "S1500": 1,
+      "S1630": 8
+    }
+  },
+  "29510": {
+    "distinct_source_ids": 959,
+    "parts": 963,
+    "source_edge_associations": 9474,
+    "classes": {
+      "S1400": 853,
+      "S1710": 6,
+      "S1730": 20,
+      "S1630": 64,
+      "S1200": 4,
+      "S1100": 16
+    }
+  }
+}

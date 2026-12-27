@@ -1,0 +1,73 @@
+{
+  "reserve_base": "785f82910406236bd7ad67e22e2d8986b2960722",
+  "tested": "2026-12-27",
+  "gates": [
+    {
+      "command": "npm test",
+      "exit": 1,
+      "counts": {
+        "tests": 494,
+        "pass": 493,
+        "fail": 1
+      },
+      "log_sha256": "a5aef0213f1bc5a8702c4f88d6fb8fbb96ed5849c589732ef077306e01fb0992",
+      "limitations": ""
+    },
+    {
+      "command": "npm run test:release",
+      "exit": 1,
+      "counts": {
+        "tests": 217,
+        "pass": 208,
+        "fail": 9
+      },
+      "log_sha256": "552861bef9ed2e97d9627bdbae4db6e19a37d9fc342f8c4a3ae99db0d76ba2e7",
+      "limitations": ""
+    },
+    {
+      "command": "npm run test:saas",
+      "exit": 0,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0
+      },
+      "log_sha256": "3d749e15c91d9507decbc784b0619108c691c1dcbcc85e73aa55951684bac104",
+      "limitations": ""
+    },
+    {
+      "command": "npm run build:casino",
+      "exit": 0,
+      "counts": {},
+      "log_sha256": "8195942992ecab3d27767e3b5ae5989567bf8cc2b78c31443607102d32d9297d",
+      "limitations": ""
+    },
+    {
+      "command": "python deploy/check-audio.py",
+      "exit": 0,
+      "counts": {},
+      "log_sha256": "48133d47742a851667b5921693c01381990f5dc7b65f61199bba33ba73619914",
+      "limitations": "Browser signal only; physical playback unverified"
+    },
+    {
+      "command": "London v89 desktop/mobile",
+      "exit": 0,
+      "counts": {},
+      "log_sha256": "9cc8c42fcdd4a72c47ca75e778a3baad21bd5ecca67be307f4b6c0a7983756ca",
+      "limitations": "Desktop and emulated touch only; no physical device"
+    },
+    {
+      "command": "Genine",
+      "exit": 0,
+      "counts": {
+        "tests": 20,
+        "pass": 20,
+        "fail": 0
+      },
+      "log_sha256": "0a34cae01473d012fe68999c17b208791d06836008943980bd5be44eab8850f6",
+      "limitations": ""
+    }
+  ],
+  "release_clearance": false,
+  "known_failures": "Root 530 pending narration lines; release nine existing temporary fixture imports missing aero-models.js; no new runtime changes in this pass."
+}

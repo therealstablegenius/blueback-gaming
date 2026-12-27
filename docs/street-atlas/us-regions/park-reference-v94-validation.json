@@ -1,0 +1,417 @@
+{
+  "states": [
+    {
+      "fips": "01",
+      "eligible": 52,
+      "verified": 51,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 8104,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "02",
+      "eligible": 27,
+      "verified": 27,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 68893,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "04",
+      "eligible": 55,
+      "verified": 55,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 30982,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "05",
+      "eligible": 99,
+      "verified": 97,
+      "excluded_invalid_or_missing": 2,
+      "vertices": 9479,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "06",
+      "eligible": 534,
+      "verified": 512,
+      "excluded_invalid_or_missing": 22,
+      "vertices": 90656,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "08",
+      "eligible": 55,
+      "verified": 55,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 11848,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "09",
+      "eligible": 17,
+      "verified": 17,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 2266,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "10",
+      "eligible": 22,
+      "verified": 22,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 4518,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "11",
+      "eligible": 36,
+      "verified": 35,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 7890,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "12",
+      "eligible": 256,
+      "verified": 248,
+      "excluded_invalid_or_missing": 8,
+      "vertices": 22581,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "13",
+      "eligible": 98,
+      "verified": 94,
+      "excluded_invalid_or_missing": 4,
+      "vertices": 14041,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "15",
+      "eligible": 38,
+      "verified": 38,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 12258,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "16",
+      "eligible": 49,
+      "verified": 48,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 5507,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "17",
+      "eligible": 296,
+      "verified": 295,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 44200,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "18",
+      "eligible": 209,
+      "verified": 207,
+      "excluded_invalid_or_missing": 2,
+      "vertices": 16528,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "19",
+      "eligible": 252,
+      "verified": 244,
+      "excluded_invalid_or_missing": 8,
+      "vertices": 18474,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "20",
+      "eligible": 65,
+      "verified": 63,
+      "excluded_invalid_or_missing": 2,
+      "vertices": 6501,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "21",
+      "eligible": 65,
+      "verified": 65,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 14453,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "22",
+      "eligible": 38,
+      "verified": 37,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 7921,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "23",
+      "eligible": 154,
+      "verified": 153,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 15119,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "24",
+      "eligible": 190,
+      "verified": 189,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 22484,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "25",
+      "eligible": 128,
+      "verified": 125,
+      "excluded_invalid_or_missing": 3,
+      "vertices": 12312,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "26",
+      "eligible": 132,
+      "verified": 129,
+      "excluded_invalid_or_missing": 3,
+      "vertices": 19094,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "27",
+      "eligible": 190,
+      "verified": 181,
+      "excluded_invalid_or_missing": 9,
+      "vertices": 29594,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "28",
+      "eligible": 29,
+      "verified": 28,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 6639,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "29",
+      "eligible": 148,
+      "verified": 146,
+      "excluded_invalid_or_missing": 2,
+      "vertices": 22828,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "30",
+      "eligible": 135,
+      "verified": 135,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 17352,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "31",
+      "eligible": 144,
+      "verified": 141,
+      "excluded_invalid_or_missing": 3,
+      "vertices": 8769,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "32",
+      "eligible": 25,
+      "verified": 25,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 5741,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "33",
+      "eligible": 33,
+      "verified": 33,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 2936,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "34",
+      "eligible": 85,
+      "verified": 84,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 13633,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "35",
+      "eligible": 94,
+      "verified": 94,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 17062,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "36",
+      "eligible": 251,
+      "verified": 243,
+      "excluded_invalid_or_missing": 8,
+      "vertices": 37515,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "37",
+      "eligible": 57,
+      "verified": 55,
+      "excluded_invalid_or_missing": 2,
+      "vertices": 30067,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "38",
+      "eligible": 28,
+      "verified": 25,
+      "excluded_invalid_or_missing": 3,
+      "vertices": 1987,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "39",
+      "eligible": 229,
+      "verified": 216,
+      "excluded_invalid_or_missing": 13,
+      "vertices": 22684,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "40",
+      "eligible": 46,
+      "verified": 42,
+      "excluded_invalid_or_missing": 4,
+      "vertices": 9861,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "41",
+      "eligible": 231,
+      "verified": 231,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 21029,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "42",
+      "eligible": 375,
+      "verified": 346,
+      "excluded_invalid_or_missing": 29,
+      "vertices": 49193,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "44",
+      "eligible": 6,
+      "verified": 5,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 369,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "45",
+      "eligible": 72,
+      "verified": 67,
+      "excluded_invalid_or_missing": 5,
+      "vertices": 15657,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "46",
+      "eligible": 28,
+      "verified": 27,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 4156,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "47",
+      "eligible": 95,
+      "verified": 93,
+      "excluded_invalid_or_missing": 2,
+      "vertices": 37918,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "48",
+      "eligible": 271,
+      "verified": 269,
+      "excluded_invalid_or_missing": 2,
+      "vertices": 38646,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "49",
+      "eligible": 271,
+      "verified": 271,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 39723,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "50",
+      "eligible": 29,
+      "verified": 28,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 2777,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "51",
+      "eligible": 159,
+      "verified": 157,
+      "excluded_invalid_or_missing": 2,
+      "vertices": 42466,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "53",
+      "eligible": 424,
+      "verified": 424,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 37777,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "54",
+      "eligible": 93,
+      "verified": 93,
+      "excluded_invalid_or_missing": 0,
+      "vertices": 14073,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "55",
+      "eligible": 337,
+      "verified": 328,
+      "excluded_invalid_or_missing": 9,
+      "vertices": 31789,
+      "max_abs_coordinate_error_deg": 0
+    },
+    {
+      "fips": "56",
+      "eligible": 23,
+      "verified": 22,
+      "excluded_invalid_or_missing": 1,
+      "vertices": 4775,
+      "max_abs_coordinate_error_deg": 0
+    }
+  ],
+  "total_verified": 6615,
+  "unique_area_ids": 6593,
+  "total_vertices": 1033125,
+  "max_abs_coordinate_error_deg": 0,
+  "status": "source replay passed; not claimed surveyed accuracy or public access"
+}

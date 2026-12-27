@@ -1,0 +1,52 @@
+{
+  "version": 82,
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "osm_license": "\u00a9 OpenStreetMap contributors, ODbL 1.0",
+  "osm_terms": "https://www.openstreetmap.org/copyright",
+  "borough_source": "https://data.london.gov.uk/dataset/statistical-gis-boundary-files-london",
+  "borough_license": "Open Government Licence v3.0",
+  "borough_terms": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "borough_boundary_sha256": "cf6ece69fbb91162e891a8b1685beeb0a0add20a9d7378f96e069ce6e2d8acbf",
+  "input_sha256": {
+    "Blueback-London-20000-Street-Expansion-Candidates.zip": "73c3ab3dd351759ea6860efcd778f616fd3545dbaf5a34ea62f0cafebff0937c",
+    "Blueback-London-Outer-Source-Tiles-v1.zip": "0ca33bd9548dfba2903e462c32ffa1392c17e31443addca2e2896943d8e3b1f8",
+    "Blueback-London-Source-Node-Topology-Reference-v1.zip": "54c128b62d1c89d8e75b3247884f1047e970f76ea121f24ab07039ca2b2aa7a1",
+    "Blueback-London-Outer-Alias-Reference-v1.zip": "06a0ce2742783eb7336fef5c0b1e74944833e9ad2e6be0408d4f47a34cdf0b0d"
+  },
+  "counts": {
+    "tiles": 1736,
+    "tile_way_associations": 142026,
+    "line_parts": 142913,
+    "vertices": 825904,
+    "name_groups": 34047,
+    "source_ways": 124714,
+    "review_ready": 21326,
+    "held": 12721
+  },
+  "hold_reasons": {
+    "multiple exact source-node components": 7201,
+    "multiple/unknown boroughs": 6653,
+    "directionality requires review": 5793,
+    "grade/structure requires review": 1373,
+    "repeated source node": 759,
+    "conditional tag requires review": 864,
+    "known alias observation": 694,
+    "alias tags require review": 587,
+    "mode-specific access tag": 115,
+    "junction direction requires review": 237
+  },
+  "review_csv_sha256": "72cba9bd7a68cd8bd2243d9a8b3850380ff029d35cceac7abd4da8f275dbe5a8",
+  "offline_box": [
+    -0.13,
+    51.4985,
+    -0.0725,
+    51.5145
+  ],
+  "output_crs": "WGS84 lon,lat; source tiles UTM 30N",
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "limitations": "Full cached screened source group coverage. Review-ready means single borough association and exact-node component and no known flag in prior evidence; not resolved legal street identity, permitted access, safe spawn, grade, collision, navigation, or activation. Pinned extract hash verified, prior independently source-validated geometry reused; not a fresh ground survey."
+}

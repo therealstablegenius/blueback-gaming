@@ -1,0 +1,360 @@
+{
+  "head": "197af95505d4ce03dbb482688b8a12bc87582d01",
+  "base": "f7c52fef278751d007eed6de5abd5264c886ea96",
+  "compare": {
+    "repository_full_name": "therealstablegenius/blueback-gaming",
+    "base": "f7c52fef278751d007eed6de5abd5264c886ea96",
+    "head": "197af95505d4ce03dbb482688b8a12bc87582d01",
+    "status": "ahead",
+    "ahead_by": 3,
+    "behind_by": 0,
+    "total_commits": 3,
+    "too_large": null,
+    "base_commit": {
+      "sha": "f7c52fef278751d007eed6de5abd5264c886ea96",
+      "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/f7c52fef278751d007eed6de5abd5264c886ea96",
+      "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/f7c52fef278751d007eed6de5abd5264c886ea96"
+    },
+    "merge_base_commit": {
+      "sha": "f7c52fef278751d007eed6de5abd5264c886ea96",
+      "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/f7c52fef278751d007eed6de5abd5264c886ea96",
+      "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/f7c52fef278751d007eed6de5abd5264c886ea96"
+    },
+    "files": [
+      {
+        "filename": "axiom0-casino/floor/speech/AerospaceSpeechEngine.v2.js",
+        "status": "added",
+        "additions": 471,
+        "deletions": 0,
+        "changes": 471,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/aviation-digits.js",
+        "status": "added",
+        "additions": 63,
+        "deletions": 0,
+        "changes": 63,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/pronunciation-overlay.js",
+        "status": "added",
+        "additions": 92,
+        "deletions": 0,
+        "changes": 92,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/speech-package.md",
+        "status": "added",
+        "additions": 127,
+        "deletions": 0,
+        "changes": 127,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/speech-voices.js",
+        "status": "added",
+        "additions": 61,
+        "deletions": 0,
+        "changes": 61,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/speech-wrapper.js",
+        "status": "added",
+        "additions": 213,
+        "deletions": 0,
+        "changes": 213,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/wiring/chamber-flight-wiring.js",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0,
+        "changes": 17,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/wiring/discovery-flight-wiring.js",
+        "status": "added",
+        "additions": 23,
+        "deletions": 0,
+        "changes": 23,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/wiring/helicopter-wiring.js",
+        "status": "added",
+        "additions": 27,
+        "deletions": 0,
+        "changes": 27,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/wiring/speech-wiring-core.js",
+        "status": "added",
+        "additions": 122,
+        "deletions": 0,
+        "changes": 122,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/.github/workflows/ci-determinism.yml",
+        "status": "added",
+        "additions": 28,
+        "deletions": 0,
+        "changes": 28,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/FIXLOG.md",
+        "status": "added",
+        "additions": 122,
+        "deletions": 0,
+        "changes": 122,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/README.md",
+        "status": "added",
+        "additions": 119,
+        "deletions": 0,
+        "changes": 119,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/demo/mission-control.html",
+        "status": "added",
+        "additions": 247,
+        "deletions": 0,
+        "changes": 247,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/deploy.config.json",
+        "status": "added",
+        "additions": 4,
+        "deletions": 0,
+        "changes": 4,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/docs/PACKAGE.md",
+        "status": "added",
+        "additions": 40,
+        "deletions": 0,
+        "changes": 40,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/docs/speech-wiring-chart.md",
+        "status": "added",
+        "additions": 93,
+        "deletions": 0,
+        "changes": 93,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/package.json",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0,
+        "changes": 1,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/public/workers/kokoro-adapter.js",
+        "status": "added",
+        "additions": 71,
+        "deletions": 0,
+        "changes": 71,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/scripts/build-cmu-trie.js",
+        "status": "added",
+        "additions": 81,
+        "deletions": 0,
+        "changes": 81,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/scripts/deploy-speech-suite.js",
+        "status": "added",
+        "additions": 145,
+        "deletions": 0,
+        "changes": 145,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/server/voice-signaling.js",
+        "status": "added",
+        "additions": 143,
+        "deletions": 0,
+        "changes": 143,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/ARKitFacialRigDriver.js",
+        "status": "added",
+        "additions": 84,
+        "deletions": 0,
+        "changes": 84,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/AerospaceAudioHUD.js",
+        "status": "added",
+        "additions": 117,
+        "deletions": 0,
+        "changes": 117,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/AerospaceSpeechSuite.js",
+        "status": "added",
+        "additions": 1128,
+        "deletions": 0,
+        "changes": 1128,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/AerospaceSpeechSuite.v4.js",
+        "status": "added",
+        "additions": 850,
+        "deletions": 0,
+        "changes": 850,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/AviationTextNormalizer.js",
+        "status": "added",
+        "additions": 115,
+        "deletions": 0,
+        "changes": 115,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/SpatialAcousticOcclusion.js",
+        "status": "added",
+        "additions": 193,
+        "deletions": 0,
+        "changes": 193,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/SpatialCrowdChatterDirector.js",
+        "status": "added",
+        "additions": 179,
+        "deletions": 0,
+        "changes": 179,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/SpeechArbitrator.js",
+        "status": "added",
+        "additions": 137,
+        "deletions": 0,
+        "changes": 137,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/TelemetryGestureBridge.js",
+        "status": "added",
+        "additions": 147,
+        "deletions": 0,
+        "changes": 147,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/VoiceCloneCalibrator.js",
+        "status": "added",
+        "additions": 233,
+        "deletions": 0,
+        "changes": 233,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/WebRTCMeshVoiceClient.js",
+        "status": "added",
+        "additions": 226,
+        "deletions": 0,
+        "changes": 226,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/WebRTCSpatialVoiceRelay.js",
+        "status": "added",
+        "additions": 164,
+        "deletions": 0,
+        "changes": 164,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/index.d.ts",
+        "status": "added",
+        "additions": 190,
+        "deletions": 0,
+        "changes": 190,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/src/index.js",
+        "status": "added",
+        "additions": 20,
+        "deletions": 0,
+        "changes": 20,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/tests/determinism-harness.js",
+        "status": "added",
+        "additions": 127,
+        "deletions": 0,
+        "changes": 127,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/tests/test-determinism.mjs",
+        "status": "added",
+        "additions": 128,
+        "deletions": 0,
+        "changes": 128,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/vite.config.js",
+        "status": "added",
+        "additions": 29,
+        "deletions": 0,
+        "changes": 29,
+        "previous_filename": null
+      },
+      {
+        "filename": "test-speech-wiring.mjs",
+        "status": "added",
+        "additions": 98,
+        "deletions": 0,
+        "changes": 98,
+        "previous_filename": null
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": 52073963460,
+      "name": "Deploy casino to Azure",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "id": 52073963442,
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ]
+}

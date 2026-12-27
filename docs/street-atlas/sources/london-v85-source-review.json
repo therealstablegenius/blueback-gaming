@@ -1,0 +1,146 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "named_ways_with_vertex_in_box": 5348,
+    "source_id_already_in_runtime": 2002,
+    "class_hold": 2888,
+    "boundary_hold": 145,
+    "policy_or_other_tags_hold": 311,
+    "exact_id_and_name_surface_candidates": 1,
+    "special_use_hold": 1
+  },
+  "ways": [
+    {
+      "source_id": 8020674,
+      "source_url": "https://www.openstreetmap.org/way/8020674",
+      "source_timestamp": "2023-08-07 15:12:11+00:00",
+      "version": 4,
+      "nodes": [
+        25067871,
+        11097273135,
+        25067933
+      ],
+      "coordinates": [
+        [
+          -0.0883743,
+          51.5105127
+        ],
+        [
+          -0.0883473,
+          51.5105067
+        ],
+        [
+          -0.0882666,
+          51.510489
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "20 mph",
+        "name": "Laurence Pountney Lane"
+      },
+      "identity_keys": [
+        "ldn-laurence_pountney_ln"
+      ],
+      "source_length_m": 7.906,
+      "baseline_mapping": "Bundled OSM public surface centerline",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "coordinates": [
+        [
+          -0.1199979,
+          51.5007986
+        ],
+        [
+          -0.1198088,
+          51.500799
+        ]
+      ],
+      "entire_way_inside_offline": true,
+      "gameplay_verified": false,
+      "identity_keys": [
+        "ldn-westminster_bridge_rd"
+      ],
+      "nodes": [
+        2263260231,
+        5106442096
+      ],
+      "review_flags": [],
+      "runtime_mapped": false,
+      "source_free_text_review": false,
+      "source_id": 27747227,
+      "source_length_m": 13.089,
+      "source_timestamp": "2026-10-13 09:04:34+00:00",
+      "source_url": "https://www.openstreetmap.org/way/27747227",
+      "tags": {
+        "highway": "primary",
+        "name": "Westminster Bridge Road",
+        "surface": "asphalt"
+      },
+      "version": 32
+    },
+    {
+      "coordinates": [
+        [
+          -0.1239538,
+          51.5009331
+        ],
+        [
+          -0.1237008,
+          51.5009199
+        ],
+        [
+          -0.123613,
+          51.500915
+        ],
+        [
+          -0.1235988,
+          51.5009142
+        ],
+        [
+          -0.123577,
+          51.5009134
+        ]
+      ],
+      "entire_way_inside_offline": true,
+      "gameplay_verified": false,
+      "identity_keys": [
+        "ldn-westminster_bridge"
+      ],
+      "nodes": [
+        4084403507,
+        4084403506,
+        8544994488,
+        8544994478,
+        338748184
+      ],
+      "review_flags": [],
+      "runtime_mapped": false,
+      "source_free_text_review": false,
+      "source_id": 431794367,
+      "source_length_m": 26.174,
+      "source_timestamp": "2025-07-23 13:06:44+00:00",
+      "source_url": "https://www.openstreetmap.org/way/431794367",
+      "tags": {
+        "highway": "primary",
+        "name": "Westminster Bridge",
+        "surface": "asphalt"
+      },
+      "version": 17
+    }
+  ]
+}

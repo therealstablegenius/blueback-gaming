@@ -1,0 +1,125 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "selected_ways": 1
+  },
+  "ways": [
+    {
+      "source_id": 60908712,
+      "source_url": "https://www.openstreetmap.org/way/60908712",
+      "source_timestamp": "2026-10-01 00:07:39+00:00",
+      "version": 15,
+      "nodes": [
+        20955466,
+        4972970387,
+        7575125876,
+        3130360455,
+        7575125873,
+        4972970388
+      ],
+      "coordinates": [
+        [
+          -0.0965054,
+          51.507294
+        ],
+        [
+          -0.0965041,
+          51.5073187
+        ],
+        [
+          -0.0963966,
+          51.5076899
+        ],
+        [
+          -0.0963698,
+          51.507845
+        ],
+        [
+          -0.096358,
+          51.5079106
+        ],
+        [
+          -0.0963565,
+          51.5079237
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "former_name": "Emerson Street",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "New Globe Walk",
+        "name:etymology:wikidata": "Q272434",
+        "note": "Old name is seen on OS Streetview.",
+        "postal_code": "SE1",
+        "ref:GB:usrn": "22503078",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "former_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "note",
+        "postal_code",
+        "ref:GB:usrn",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-new_globe_walk"
+      ],
+      "source_length_m": 70.835,
+      "baseline_mapping": "Identified only",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 20955466,
+          "bundled_surface_neighbors": [
+            {
+              "id": 4253886,
+              "name_norm": "emerson street",
+              "class": "unclassified"
+            }
+          ],
+          "same_name": [],
+          "all_highway_way_ids": [
+            4253886,
+            60908712,
+            1098414264,
+            1373130361
+          ]
+        },
+        {
+          "node": 4972970388,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            60908712,
+            507871336
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    }
+  ],
+  "limitations": "Exact-ID New Globe Walk public surface way connecting current Emerson Street name at source node; north endpoint continues as permit-restricted pedestrian way 507871336, excluded. No traffic, access, turns, or driving claim. Give-way node 4972970387 is source-tagged but not operationally simulated. Width 9 m inherited estimate. OGR independent exact vertex match."
+}

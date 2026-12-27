@@ -1,0 +1,42 @@
+[
+  {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/Blueback-Texas-97-County-Geometry-v92-Part-1.zip",
+    "file_id": "file_00000000634c923086b9e92277846c90",
+    "library_file_id": "libfile_fde3_f-93b63beccfe48191a5c06d5c9f36f409_5b02d22908b48191bfdd13f99fffdb44",
+    "file_name": "Blueback-Texas-97-County-Geometry-v92-Part-1.zip",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "personal-root:v1",
+    "mime_type": "application/zip",
+    "library_artifact_type": "other",
+    "file_size_bytes": 49385703
+  },
+  {
+    "operation": "create_library_file",
+    "status": "succeeded",
+    "path": "/Blueback-Texas-97-County-Geometry-v92-Part-2.zip",
+    "file_id": "file_00000000465892308aa51905510654ad",
+    "library_file_id": "libfile_fde3_f-0d421128fb08819184ff76b65cdd2446_5b02d22908b48191bfdd13f99fffdb44",
+    "file_name": "Blueback-Texas-97-County-Geometry-v92-Part-2.zip",
+    "current_version_number": 0,
+    "restored_from_version_number": null,
+    "xattrs": [
+      {
+        "name": "user.library-file-version",
+        "value": "0"
+      }
+    ],
+    "directory_id": "personal-root:v1",
+    "mime_type": "application/zip",
+    "library_artifact_type": "other",
+    "file_size_bytes": 16166345
+  }
+]

@@ -1,0 +1,139 @@
+{
+  "archive_index_sha256": "6e8b808cb141d74450a7acaa2768f4774253e42f3121d858106bd7e58caf8dcb",
+  "archive_index_url": "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/",
+  "boundary_sha256": "9c6e9d9076abce2670d1de255de3710c35ecca00a7005d88e012dec52d95f763",
+  "boundary_url": "https://www2.census.gov/geo/tiger/TIGER2025/COUNTY/tl_2025_us_county.zip",
+  "citation": "https://www.census.gov/about/policies/citation.html",
+  "classification": "https://www2.census.gov/geo/pdfs/reference/mtfccs2022.pdf",
+  "counties": {
+    "13303": {
+      "S1200": 75,
+      "S1400": 1813,
+      "S1500": 7,
+      "S1630": 1,
+      "associations": 1896,
+      "county": "Washington County",
+      "excluded_by_class": {
+        "S1740": 101,
+        "S1750": 4,
+        "S1780": 8
+      },
+      "gameplayVerified": 0,
+      "geometry_sha256": "385de49effad60fcd89f5e5d51705d0c9f5dde96f9ef97a14e0f1e0e2107ea4f",
+      "line_parts": 2437,
+      "runtimeMapped": 0,
+      "source_archive_index_modified": "2025-09-22 19:49",
+      "source_bytes": 550313,
+      "source_features": 2009,
+      "source_length_km": 2603.255766,
+      "source_sha256": "c1bb30a2c2a0ce031d7c93da064bf93b46492b81eda169f232656f3b027cf840",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_13303_roads.zip"
+    },
+    "32005": {
+      "S1200": 44,
+      "S1400": 3382,
+      "S1500": 66,
+      "S1630": 6,
+      "S1640": 10,
+      "S1710": 1,
+      "S1730": 4,
+      "S1820": 1,
+      "associations": 3514,
+      "county": "Douglas County",
+      "excluded_by_class": {
+        "S1740": 182,
+        "S1750": 1
+      },
+      "gameplayVerified": 0,
+      "geometry_sha256": "cdee08137d86a630dd888f8b72cf6989bd1e44fb62c35bd3fa29e9c07de5237c",
+      "line_parts": 3520,
+      "runtimeMapped": 0,
+      "source_archive_index_modified": "2025-09-22 19:49",
+      "source_bytes": 886818,
+      "source_features": 3697,
+      "source_length_km": 2542.398818,
+      "source_sha256": "2f95fbe45549c66450dc83fd7d42b8c426e00eded35ef39c34da328c339532d6",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_32005_roads.zip"
+    },
+    "40067": {
+      "S1200": 33,
+      "S1400": 1391,
+      "S1630": 2,
+      "associations": 1426,
+      "county": "Jefferson County",
+      "excluded_by_class": {
+        "S1740": 523,
+        "S1780": 2
+      },
+      "gameplayVerified": 0,
+      "geometry_sha256": "6e720323c96e88bcfb16771f7732815871a8db2a70d4a3618b78bcd316c8cc2b",
+      "line_parts": 1948,
+      "runtimeMapped": 0,
+      "source_archive_index_modified": "2025-09-22 19:49",
+      "source_bytes": 368792,
+      "source_features": 1951,
+      "source_length_km": 2384.023391,
+      "source_sha256": "521907bbe6b9f036c47bf7672874a19f735b531a073a4803f2a373c12bfb6832",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2025/ROADS/tl_2025_40067_roads.zip"
+    }
+  },
+  "county_count": 3,
+  "excluded_class_associations": {
+    "S1740": 806,
+    "S1750": 5,
+    "S1780": 10
+  },
+  "gameplay_verified": 0,
+  "held": [],
+  "included_classes": {
+    "S1100": "limited-access primary road",
+    "S1200": "secondary highway or connecting road",
+    "S1400": "local road",
+    "S1500": "vehicular trail, access unverified",
+    "S1630": "ramp",
+    "S1640": "highway service drive",
+    "S1710": "pedestrian trail, access unverified",
+    "S1730": "alley, access unverified",
+    "S1820": "bike path or trail, access unverified"
+  },
+  "limitations": "Batch-level deduplicated Census source IDs, not street names. Exact cross-batch union not yet verified; previous national count unchanged. No grade, access, routing or gameplay certification.",
+  "limits_vintage": "No mixed-vintage ID union claimed; 2026 gaps remain.",
+  "mtfcc_associations": {
+    "S1200": 152,
+    "S1400": 6586,
+    "S1500": 73,
+    "S1630": 9,
+    "S1640": 10,
+    "S1710": 1,
+    "S1730": 4,
+    "S1820": 1
+  },
+  "multi_county_ids": 0,
+  "national_union_status": "held pending exact cross-package membership intersection",
+  "new_playable_identities": 0,
+  "outputCRS": "EPSG:4326 longitude, latitude",
+  "per_state_batch_unique_ids": {
+    "13": 1896,
+    "32": 3514,
+    "40": 1426
+  },
+  "prior_confirmed_national_count": 11911234,
+  "region": "2025 fallback only: Washington GA, Douglas NV, Jefferson OK",
+  "requested_county_FIPS": [
+    "13303",
+    "32005",
+    "40067"
+  ],
+  "requested_county_count": 3,
+  "requested_missing_counties": [],
+  "retrieved": "2026-12-27",
+  "runtime_mapped": 0,
+  "sourceCRS": "EPSG:4269",
+  "source_date": "2025-09-22",
+  "source_date_qualification": "2025-09-22 is archive index modified date; fallback vintage not 2026.",
+  "source_membership_sha256": "55bf4612fb294d658dc99b8c1ef1ac498ff04224d332bfa4f9f350b2ec4971c7",
+  "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "unique_geometry_ids": 6836,
+  "unique_source_ids": 7657,
+  "version": 93
+}

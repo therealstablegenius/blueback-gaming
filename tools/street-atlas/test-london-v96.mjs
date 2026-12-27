@@ -1,0 +1,20 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {resolve} from 'node:path';
+const root=resolve(import.meta.dirname,'../..');
+const d=resolve(root,'docs/street-atlas/sources');
+test('Cheapside source continuity and exact runtime centerline',()=>{
+ const source=JSON.parse(readFileSync(resolve(d,'london-v96-chain-source.json')));
+ const controls=JSON.parse(readFileSync(resolve(d,'london-v96-chain-controls.json')));
+ assert.deepEqual(source.ways.map(w=>w.source_id),[958716470,1378991585]);
+ assert.deepEqual(source.ways[0].coordinates.at(-1),source.ways[1].coordinates[0]);
+ assert.deepEqual(controls.incidence['7836164764'],[112697637,958716470]);
+ assert.deepEqual(controls.incidence['12769325482'],[958716470,1378991585]);
+ assert.deepEqual(controls.incidence['3533830193'],[958716471,1378991585]);
+ assert.equal(controls.nodes['7836164764'].highway,'traffic_signals');
+ assert.equal(controls.nodes['3533830193'].public_transport,'stop_position');
+ const actual=JSON.parse(execFileSync(process.execPath,[resolve(root,'tools/street-atlas/replay-london-v92.mjs'),root,resolve(d,'london-v96-chain-probes.jsonl')],{encoding:'utf8'}));
+ assert.equal(actual.exactSourceMappedSamples,2);assert.equal(actual.sourceMappedNameMatches,2);assert.ok(actual.maxSourceMappedMidpointOffsetM<.001);assert.ok(actual.maxGPSRoundingErrorM<.1);
+});

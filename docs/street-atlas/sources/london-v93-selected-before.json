@@ -1,0 +1,69 @@
+{
+  "totalRoadSegments": 7272,
+  "samples": 3,
+  "exactCanonicalSamples": 3,
+  "exactSourceMappedSamples": 0,
+  "sourceMappedNameMatches": 0,
+  "maxSourceMappedMidpointOffsetM": null,
+  "maxGPSRoundingErrorM": 0.049140200538506026,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 35787904,
+      "edge": 0,
+      "lat": 51.501288,
+      "lon": -0.076293,
+      "expected": "Fair Street",
+      "reported": "FAIR STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 8.581549981376035,
+      "nearestRenderedOffsetM": 8.581549981376035,
+      "coordinateErrorM": 0,
+      "identityKeys": [
+        "ldn-fair_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1069331413,
+      "edge": 0,
+      "lat": 51.5098446,
+      "lon": -0.0781607,
+      "expected": "Trinity Square",
+      "reported": "MUSCOVY STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 9.373556308909043,
+      "nearestRenderedOffsetM": 8.029497700041453,
+      "coordinateErrorM": 0.049140200538506026,
+      "identityKeys": [
+        "ldn-trinity_square"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1069331414,
+      "edge": 0,
+      "lat": 51.509628,
+      "lon": -0.07836445,
+      "expected": "Trinity Square",
+      "reported": "TRINITY SQUARE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 4.024082433969292,
+      "nearestRenderedOffsetM": 4.024082433969292,
+      "coordinateErrorM": 0.031177659920007022,
+      "identityKeys": [
+        "ldn-trinity_square"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    }
+  ]
+}

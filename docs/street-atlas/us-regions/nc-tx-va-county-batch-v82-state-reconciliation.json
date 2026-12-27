@@ -1,0 +1,71 @@
+{
+  "version": 82,
+  "prior_registry_sha256": "c69343af07f83bf1c9fefac3f83208dfb6f68ed5d5046d2a540874e49572bbd8",
+  "prior_coverage_sha256": "f9888929fd39d3d9000e6110bebabcd4498734c9f0eb90f8ea322f377511a70b",
+  "prior_membership_packages": {
+    "Blueback-CA-NC-TX-VA-County-Road-Reference-v1.zip": "e4bdc64d4c69e7736e2ae19d4347f283f98930d3c99cbec32912bd886ad8a9a3",
+    "Blueback-CA-NC-TX-VA-County-Road-Reference-v2.zip": "dd296ef123676d8c6a97e055c6c0286eed14c485b422403d71189fc25392e6c4",
+    "Blueback-CA-NC-TX-VA-County-Road-Reference-v3.zip": "47ac2c38bff949acaeee25bb041dde0704c8a43a8f906ce19dc24140b67bea45",
+    "Blueback-Street-Reference-v77-Checkpoint.zip": "0bf40be7e6a317455b5b104789a444a7de7d9eb4cb1763ef780904a7aa8ceaa9",
+    "Blueback-North-Carolina-County-Road-Reference-v1.zip": "d9d4f4cc88410ad0943d644a74ce9ff7c0ebfac6ff340603ee3eb3625bde9661"
+  },
+  "states": {
+    "NC": {
+      "prior_state_ids": 177406,
+      "prior_counties": 40,
+      "batch_ids": 50596,
+      "batch_state_overlap": 32,
+      "net_new_state_ids": 50564,
+      "state_total": 227970,
+      "new_counties": [
+        "37081",
+        "37083",
+        "37085",
+        "37087",
+        "37089",
+        "37091",
+        "37093",
+        "37095",
+        "37097"
+      ],
+      "county_archive_total": 49
+    },
+    "TX": {
+      "prior_state_ids": 93597,
+      "prior_counties": 15,
+      "batch_ids": 15053,
+      "batch_state_overlap": 0,
+      "net_new_state_ids": 15053,
+      "state_total": 108650,
+      "new_counties": [
+        "48031",
+        "48033",
+        "48035",
+        "48037"
+      ],
+      "county_archive_total": 19
+    },
+    "VA": {
+      "prior_state_ids": 55580,
+      "prior_counties": 12,
+      "batch_ids": 18025,
+      "batch_state_overlap": 14,
+      "net_new_state_ids": 18011,
+      "state_total": 73591,
+      "new_counties": [
+        "51025",
+        "51027",
+        "51029",
+        "51031"
+      ],
+      "county_archive_total": 16
+    }
+  },
+  "previous_confirmed_national_ids": 11911234,
+  "new_distinct_county_archives": 17,
+  "county_archive_total": 2691,
+  "national_distinct_id_union": "not recomputed; across-state prior memberships not scanned",
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

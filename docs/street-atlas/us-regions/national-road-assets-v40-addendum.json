@@ -1,0 +1,43 @@
+{
+  "version": 40,
+  "carried_forward": "v31 registry and v82-v89 addenda",
+  "items": [
+    {
+      "filename": "Blueback-Texas-50-County-Raw-Road-Sources-v90.zip",
+      "library_file_id": "libfile_fde3_f-f27c947b1e708191b457f90e2c69080b_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 50400261,
+      "sha256": "6b1f20027a2528fee9df0ee8745ebae42ddbe9c34e93ffdbe4acb81b4eb39039",
+      "source": "US Census TIGER/Line 2026",
+      "reference_only": true,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-Texas-50-County-Geometry-v90.zip",
+      "library_file_id": "libfile_fde3_f-3816dfd14c788191a33bd06c4ce884d2_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 30231668,
+      "sha256": "e64eca0baf5d14dff1c927e8265f0b24e5ae992602fd522f69b3aad4e54292a3",
+      "source": "US Census TIGER/Line 2026",
+      "reference_only": true,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-Missouri-I70-Complete-Corridor-Reference-Graph-v90.zip",
+      "library_file_id": "libfile_fde3_f-34cc717902148191a4b172a9506bd27f_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 3547424,
+      "sha256": "c2d7a5a6bef1624af9092aecdf5f3fee915c0f99d87e23c0b1008dd547fdeb4e",
+      "source": "US Census TIGER/Line 2026; USGS 3DEP bare-earth reference for I-70 graph",
+      "reference_only": true,
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    }
+  ],
+  "county_count": 50,
+  "county_archive_total": 3044,
+  "new_playable_identities": 0,
+  "notes": "50 new TX county archives plus verified reference graph for already acquired I-70 corridor. GA/NV/OK missing archives retried, held. No grade/routing/activation."
+}

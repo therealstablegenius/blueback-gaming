@@ -1,0 +1,185 @@
+{
+  "nodes": {
+    "20955466": {
+      "tags": {},
+      "coordinates": [
+        -0.0965054,
+        51.507294
+      ]
+    },
+    "3130360455": {
+      "tags": {},
+      "coordinates": [
+        -0.0963698,
+        51.507845
+      ]
+    },
+    "4972970387": {
+      "tags": {
+        "direction": "backward",
+        "highway": "give_way"
+      },
+      "coordinates": [
+        -0.0965041,
+        51.5073187
+      ]
+    },
+    "4972970388": {
+      "tags": {},
+      "coordinates": [
+        -0.0963565,
+        51.5079237
+      ]
+    },
+    "7575125873": {
+      "tags": {},
+      "coordinates": [
+        -0.096358,
+        51.5079106
+      ]
+    },
+    "7575125876": {
+      "tags": {},
+      "coordinates": [
+        -0.0963966,
+        51.5076899
+      ]
+    }
+  },
+  "ways": [
+    {
+      "id": 4253886,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Emerson Street",
+        "note": "confirmed name as requested. signs show Emerson St.",
+        "parking:left": "lane",
+        "parking:left:orientation": "parallel",
+        "parking:right": "no",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        20955466
+      ]
+    },
+    {
+      "id": 60908712,
+      "tags": {
+        "cycleway:both": "no",
+        "former_name": "Emerson Street",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "New Globe Walk",
+        "name:etymology:wikidata": "Q272434",
+        "note": "Old name is seen on OS Streetview.",
+        "postal_code": "SE1",
+        "ref:GB:usrn": "22503078",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        20955466,
+        4972970387,
+        7575125876,
+        3130360455,
+        7575125873,
+        4972970388
+      ]
+    },
+    {
+      "id": 507871336,
+      "tags": {
+        "bicycle": "yes",
+        "foot": "yes",
+        "former_name": "Emerson Street",
+        "highway": "pedestrian",
+        "maxspeed": "20 mph",
+        "motor_vehicle": "permit",
+        "name": "New Globe Walk",
+        "name:etymology:wikidata": "Q272434",
+        "oneway": "no",
+        "postal_code": "SE1",
+        "ref:GB:usrn": "22503078",
+        "surface": "sett"
+      },
+      "shared_nodes": [
+        4972970388
+      ]
+    },
+    {
+      "id": 810225024,
+      "tags": {
+        "access": "private",
+        "highway": "service",
+        "service": "driveway"
+      },
+      "shared_nodes": [
+        7575125873
+      ]
+    },
+    {
+      "id": 1098414264,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Park Street",
+        "old_name": "Maiden Lane",
+        "parking:both": "no",
+        "postal_code": "SE1",
+        "ref:GB:usrn": "22501899",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "paving_stones",
+        "surface": "asphalt",
+        "traffic_calming": "cushion",
+        "wikidata": "Q23041988"
+      },
+      "shared_nodes": [
+        20955466
+      ]
+    },
+    {
+      "id": 1128027488,
+      "tags": {
+        "highway": "service",
+        "note": "stage door access to the Globe",
+        "source": "survey"
+      },
+      "shared_nodes": [
+        3130360455
+      ]
+    },
+    {
+      "id": 1373130361,
+      "tags": {
+        "cycleway:left": "no",
+        "cycleway:right": "lane",
+        "cycleway:right:lane": "advisory",
+        "cycleway:right:oneway": "-1",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Park Street",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "parking:both": "no",
+        "postal_code": "SE1",
+        "ref:GB:usrn": "22501899",
+        "sidewalk": "both",
+        "surface": "asphalt",
+        "traffic_calming": "cushion"
+      },
+      "shared_nodes": [
+        20955466
+      ]
+    }
+  ],
+  "restriction_relations": []
+}

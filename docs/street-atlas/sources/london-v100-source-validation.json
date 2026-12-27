@@ -1,0 +1,14 @@
+{
+  "source_pbf_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "ogr_matching_ways": 4,
+  "matched_vertices": 8,
+  "edges": 4,
+  "before_hud_matches": 1,
+  "after_hud_matches": 4,
+  "before_source_mapped": 0,
+  "after_source_mapped": 4,
+  "source_edge_midpoint_offset_m": 2.462497693875752e-13,
+  "gps_rounding_max_m": 0.059005225645808915,
+  "source_length_m": 35.426,
+  "scope": "same-source geometry replay; traffic signal, lane width, legal access and grade unverified"
+}

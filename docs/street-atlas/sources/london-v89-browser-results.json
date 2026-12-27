@@ -1,0 +1,310 @@
+[
+  {
+    "name": "desktop",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505172°N, 0.075596°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 241783928,
+        "expected": "WESTMINSTER BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "WESTMINSTER BRIDGE ROAD",
+          "cross": "",
+          "lat": "51.498582",
+          "lon": "-0.111595",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1125.0839698073835,
+          "z": 981.1061992945773
+        },
+        "blocked": [],
+        "hud": "WESTMINSTER BRIDGE ROAD",
+        "gps": "51.498582°N, 0.111595°W"
+      },
+      {
+        "source": 967691103,
+        "expected": "WESTMINSTER BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "WESTMINSTER BRIDGE ROAD",
+          "cross": "DODSON STREET · 82 m",
+          "lat": "51.498513",
+          "lon": "-0.107315",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1422.282904759018,
+          "z": 988.7885624562701
+        },
+        "blocked": [],
+        "hud": "WESTMINSTER BRIDGE ROAD",
+        "gps": "51.498513°N, 0.107315°W"
+      },
+      {
+        "source": 4254120,
+        "expected": "GOLDEN JUBILEE BRIDGES",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "GOLDEN JUBILEE BRIDGES",
+          "cross": "",
+          "lat": "51.506345",
+          "lon": "-0.119976",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 543.1833685793699,
+          "z": 117.38272632643348
+        },
+        "blocked": [],
+        "hud": "GOLDEN JUBILEE BRIDGES",
+        "gps": "51.506345°N, 0.119976°W"
+      },
+      {
+        "source": 8020674,
+        "expected": "LAURENCE POUNTNEY LANE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LAURENCE POUNTNEY LANE",
+          "cross": "CANNON STREET · 79 m",
+          "lat": "51.510498",
+          "lon": "-0.088307",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2741.97364808476,
+          "z": -344.6605172754109
+        },
+        "blocked": [],
+        "hud": "LAURENCE POUNTNEY LANE",
+        "gps": "51.510498°N, 0.088307°W"
+      }
+    ],
+    "movementM": 1.0392716434184308,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 241783928,
+        "expected": "WESTMINSTER BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "WESTMINSTER BRIDGE ROAD",
+          "cross": "",
+          "lat": "51.498582",
+          "lon": "-0.111595",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1125.0839698073835,
+          "z": 981.1061992945773
+        },
+        "blocked": [],
+        "hud": "WESTMINSTER BRIDGE ROAD",
+        "gps": "51.498582°N, 0.111595°W"
+      },
+      {
+        "source": 967691103,
+        "expected": "WESTMINSTER BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "WESTMINSTER BRIDGE ROAD",
+          "cross": "DODSON STREET · 82 m",
+          "lat": "51.498513",
+          "lon": "-0.107315",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1422.282904759018,
+          "z": 988.7885624562701
+        },
+        "blocked": [],
+        "hud": "WESTMINSTER BRIDGE ROAD",
+        "gps": "51.498582°N, 0.111595°W"
+      },
+      {
+        "source": 4254120,
+        "expected": "GOLDEN JUBILEE BRIDGES",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "GOLDEN JUBILEE BRIDGES",
+          "cross": "",
+          "lat": "51.506345",
+          "lon": "-0.119976",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 543.1833685793699,
+          "z": 117.38272632643348
+        },
+        "blocked": [],
+        "hud": "GOLDEN JUBILEE BRIDGES",
+        "gps": "51.506345°N, 0.119976°W"
+      },
+      {
+        "source": 8020674,
+        "expected": "LAURENCE POUNTNEY LANE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LAURENCE POUNTNEY LANE",
+          "cross": "CANNON STREET · 79 m",
+          "lat": "51.510498",
+          "lon": "-0.088307",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2741.97364808476,
+          "z": -344.6605172754109
+        },
+        "blocked": [],
+        "hud": "LAURENCE POUNTNEY LANE",
+        "gps": "51.510498°N, 0.088307°W"
+      }
+    ],
+    "movementM": 1.1928739349675652,
+    "errors": []
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "version": 87,
+  "source": "TIGER/Line 2026 existing 1km corridor geometry, retained USGS 3DEP bare-earth pixel samples",
+  "source_gate_sha256": "a9333433e53af11580bf524a427c6da13b62d0c14677fb5ea9471a05e084ba39",
+  "prior_traces_sha256": "bc5b170cc221dba291f8e4745606c437c82c3d90435d9817fcf6806b0b3d561f",
+  "prior_geometry_files": {
+    "repo/docs/street-atlas/us-regions/mo-i70-v82-county-connection-traces.jsonl": "4bb39c0ff510b9d89789ab966ab91ed99655e1c2bcd11278c43e7257f13ad544",
+    "v84/i70/county-road-continuation.jsonl": "e56fd53c49f97a79f91c6cfe270a42e4e5b688e14d4629aa847e7a372e80563b",
+    "v85/i70/county-road-continuation.jsonl": "5e7ee2cd6404b385dd0726c5e4e0d61ab647171e1dec902015b5a2b2cb016280",
+    "v86/i70/county-road-continuation.jsonl": "bc5b170cc221dba291f8e4745606c437c82c3d90435d9817fcf6806b0b3d561f"
+  },
+  "prior_unique_coordinate_edges": 223,
+  "duplicate_stops": 17,
+  "source_requests": 16,
+  "source_count": 12,
+  "traces": 15,
+  "vertices": 30,
+  "edges": 15,
+  "length_m": 1857.237,
+  "first_other_road_source_vertex": 14,
+  "held": [
+    [
+      "110424458764",
+      [
+        -91.70135,
+        38.917691
+      ]
+    ],
+    [
+      "110424464161",
+      [
+        -91.70135,
+        38.917691
+      ]
+    ]
+  ],
+  "output_sha256": "2c4523ca753e0a3720f20a27b9446e14154411d95c028c4593a1ae1d108b4094",
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "safe_spawn_verified": 0,
+  "limitations": "Exact source-subsequence centreline and bare-earth sample references only. Shared coordinate does not certify grade or intersection. Both geometric directions are not permissions to travel. Paths clipped by existing 1km reference corridor."
+}

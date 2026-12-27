@@ -1,0 +1,240 @@
+{
+  "totalRoadSegments": 7299,
+  "samples": 12,
+  "exactCanonicalSamples": 12,
+  "exactSourceMappedSamples": 0,
+  "sourceMappedNameMatches": 0,
+  "maxSourceMappedMidpointOffsetM": null,
+  "maxGPSRoundingErrorM": 0.059415138188144576,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 240228802,
+      "edge": 0,
+      "lat": 51.50404165,
+      "lon": -0.11705475,
+      "expected": "Belvedere Road",
+      "reported": "BELVEDERE ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 16.351990908178013,
+      "nearestRenderedOffsetM": 16.351990908178013,
+      "coordinateErrorM": 0.04263948134122354,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 240228802,
+      "edge": 1,
+      "lat": 51.504228499999996,
+      "lon": -0.1169427,
+      "expected": "Belvedere Road",
+      "reported": "BELVEDERE ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 38.54850669783556,
+      "nearestRenderedOffsetM": 38.54850669783556,
+      "coordinateErrorM": 0.059415138188144576,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 240228802,
+      "edge": 2,
+      "lat": 51.5043049,
+      "lon": -0.11689725,
+      "expected": "Belvedere Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 47.615422329959195,
+      "nearestRenderedOffsetM": 47.615422329959195,
+      "coordinateErrorM": 0.020591403061205778,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 240228802,
+      "edge": 3,
+      "lat": 51.5043747,
+      "lon": -0.11685085,
+      "expected": "Belvedere Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 56.01837882943131,
+      "nearestRenderedOffsetM": 56.01837882943131,
+      "coordinateErrorM": 0.03497603342619749,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 240228802,
+      "edge": 4,
+      "lat": 51.50446475,
+      "lon": -0.11678565,
+      "expected": "Belvedere Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 66.9950284653091,
+      "nearestRenderedOffsetM": 66.9950284653091,
+      "coordinateErrorM": 0.036914364978704456,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 240228802,
+      "edge": 5,
+      "lat": 51.50453625,
+      "lon": -0.11673145,
+      "expected": "Belvedere Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 75.77670825369361,
+      "nearestRenderedOffsetM": 75.77670825369361,
+      "coordinateErrorM": 0.04179440933660875,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 240228802,
+      "edge": 6,
+      "lat": 51.50461695,
+      "lon": -0.11666625,
+      "expected": "Belvedere Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 66.57096680804025,
+      "nearestRenderedOffsetM": 66.57096680804025,
+      "coordinateErrorM": 0.018195073627545508,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 240228802,
+      "edge": 7,
+      "lat": 51.5046904,
+      "lon": -0.11660815,
+      "expected": "Belvedere Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 57.47013940038845,
+      "nearestRenderedOffsetM": 57.47013940038845,
+      "coordinateErrorM": 0.0457249538612999,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 240228802,
+      "edge": 8,
+      "lat": 51.5048015,
+      "lon": -0.116512,
+      "expected": "Belvedere Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 43.4254992239193,
+      "nearestRenderedOffsetM": 43.4254992239193,
+      "coordinateErrorM": 0.05565999985947201,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 371146645,
+      "edge": 0,
+      "lat": 51.5050179,
+      "lon": -0.1163144,
+      "expected": "Belvedere Road",
+      "reported": "BELVEDERE ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 15.715213297755973,
+      "nearestRenderedOffsetM": 15.715213297755973,
+      "coordinateErrorM": 0.029868270565810134,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1336509875,
+      "edge": 0,
+      "lat": 51.50299435,
+      "lon": -0.11757725,
+      "expected": "Belvedere Road",
+      "reported": "CHICHELEY STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 6.967243136609444,
+      "nearestRenderedOffsetM": 6.967243136609444,
+      "coordinateErrorM": 0.04263964309063859,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1336509875,
+      "edge": 1,
+      "lat": 51.50307405,
+      "lon": -0.1175628,
+      "expected": "Belvedere Road",
+      "reported": "BELVEDERE ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 1.9625333513355885,
+      "nearestRenderedOffsetM": 1.9625333513355885,
+      "coordinateErrorM": 0.01493468400853179,
+      "identityKeys": [
+        "ldn-belvedere_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    }
+  ]
+}

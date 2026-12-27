@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "source_nodes": 730,
+  "incident_edge_associations": 554,
+  "exact_coordinate_mismatches": 0,
+  "unaccounted_eligible_incident_edges": 0,
+  "grade_or_turn_verified": false
+}

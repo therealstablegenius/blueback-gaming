@@ -1,0 +1,108 @@
+[
+  {
+    "name": "desktop",
+    "samples": [
+      {
+        "source": 902848240,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "DUKE STREET HILL · 6 m",
+          "lat": "51.505817",
+          "lon": "-0.086266",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2883.689203398624,
+          "z": 176.06574514163938
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.505817°N, 0.086266°W"
+      },
+      {
+        "source": 1069331416,
+        "expected": "DUKE STREET HILL",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "DUKE STREET HILL",
+          "cross": "TOOLEY STREET · 3 m",
+          "lat": "51.505836",
+          "lon": "-0.086392",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2874.930700935384,
+          "z": 174.0519757977035
+        },
+        "blocked": [],
+        "hud": "DUKE STREET HILL",
+        "gps": "51.505836°N, 0.086392°W"
+      }
+    ],
+    "transition": {
+      "street": "DUKE STREET HILL",
+      "gps": "51.505806°N, 0.086379°W"
+    },
+    "movementM": 4.921380906569984,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "samples": [
+      {
+        "source": 902848240,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "DUKE STREET HILL · 6 m",
+          "lat": "51.505817",
+          "lon": "-0.086266",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2883.689203398624,
+          "z": 176.06574514163938
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.505817°N, 0.086266°W"
+      },
+      {
+        "source": 1069331416,
+        "expected": "DUKE STREET HILL",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "DUKE STREET HILL",
+          "cross": "TOOLEY STREET · 3 m",
+          "lat": "51.505836",
+          "lon": "-0.086392",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2874.930700935384,
+          "z": 174.0519757977035
+        },
+        "blocked": [],
+        "hud": "DUKE STREET HILL",
+        "gps": "51.505836°N, 0.086392°W"
+      }
+    ],
+    "transition": {
+      "street": "DUKE STREET HILL",
+      "gps": "51.505831°N, 0.086361°W"
+    },
+    "movementM": 3.526041310141503,
+    "errors": []
+  }
+]

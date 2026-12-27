@@ -1,0 +1,52 @@
+{
+  "anc": {
+    "coordinateSamples": 61,
+    "maxRoundtripDegrees": 0,
+    "scope": "numerical city-frame round trip; not field or gameplay accuracy"
+  },
+  "como": {
+    "coordinateSamples": 149,
+    "maxRoundtripDegrees": 0,
+    "scope": "numerical city-frame round trip; not field or gameplay accuracy"
+  },
+  "cpt": {
+    "coordinateSamples": 224,
+    "maxRoundtripDegrees": 0,
+    "scope": "numerical city-frame round trip; not field or gameplay accuracy"
+  },
+  "dxb": {
+    "coordinateSamples": 132,
+    "maxRoundtripDegrees": 0,
+    "scope": "numerical city-frame round trip; not field or gameplay accuracy"
+  },
+  "jc": {
+    "coordinateSamples": 115,
+    "maxRoundtripDegrees": 0,
+    "scope": "numerical city-frame round trip; not field or gameplay accuracy"
+  },
+  "kc": {
+    "coordinateSamples": 7672,
+    "maxRoundtripDegrees": 0,
+    "scope": "numerical city-frame round trip; not field or gameplay accuracy"
+  },
+  "ldn": {
+    "coordinateSamples": 976,
+    "maxRoundtripDegrees": 1.3877787807814457e-17,
+    "scope": "numerical city-frame round trip; not field or gameplay accuracy"
+  },
+  "stl": {
+    "coordinateSamples": 168,
+    "maxRoundtripDegrees": 0,
+    "scope": "numerical city-frame round trip; not field or gameplay accuracy"
+  },
+  "tyo": {
+    "coordinateSamples": 83,
+    "maxRoundtripDegrees": 0,
+    "scope": "numerical city-frame round trip; not field or gameplay accuracy"
+  },
+  "i70": {
+    "coordinateSamples": 1002,
+    "maxRoundtripDegrees": 0,
+    "scope": "numerical KC frame only; not I-70 runtime geometry"
+  }
+}

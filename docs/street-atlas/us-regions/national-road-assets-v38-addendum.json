@@ -1,0 +1,35 @@
+{
+  "version": 38,
+  "carried_forward": "v31 registry and v82-v87 addenda",
+  "items": [
+    {
+      "filename": "Blueback-Texas-36-County-Raw-Road-Sources-v88.zip",
+      "library_file_id": "libfile_fde3_f-455d481390748191b06fb87ab4ac6dc5_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 42190470,
+      "sha256": "ada1226ce4f3bb4473f3017b3de93793656c31e9c08fddc67cf68aa98a4781c8",
+      "reference_only": true,
+      "source": "US Census TIGER/Line 2026",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-Texas-36-County-Geometry-v88.zip",
+      "library_file_id": "libfile_fde3_f-4eb84603bd448191b6dccb675dd1b37a_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 26263823,
+      "sha256": "58c5b35931c7a7a8b5ad5511d5416db67fe67ed4a0df40660793d8af0587ae04",
+      "reference_only": true,
+      "source": "US Census TIGER/Line 2026",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0,
+      "independent_geometry_validation": true
+    }
+  ],
+  "county_count": 36,
+  "county_archive_total": 2954,
+  "new_playable_identities": 0,
+  "notes": "Both packages together comprise 36 newly acquired Texas county reference archives. Three GA/NV/OK retries still unavailable. No geometry activation, routing, grade or playable claim."
+}

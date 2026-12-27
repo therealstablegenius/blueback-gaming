@@ -1,0 +1,53 @@
+{
+  "version": 90,
+  "new_playable_identities": 0,
+  "existing_identity": "ldn-leadenhall_st",
+  "source_ways": 3,
+  "source_edges": 6,
+  "runtimeRoadSegmentsBefore": 7228,
+  "runtimeRoadSegmentsAfter": 7234,
+  "rawSourceValidation": {
+    "passed": true,
+    "independent_ogr_ways": 3,
+    "full_way_vertices": 9,
+    "limitations": "Full raw geometry only; no road-deck, grade or access claims."
+  },
+  "preExistingSameNameCenterlineOffsetsM": [
+    17.82805414481532,
+    6.734844679418567,
+    2.5008462144438512,
+    3.940101561285795,
+    8.672943346141428,
+    4.506288148519951
+  ],
+  "afterSourceCenterlineOffsetsM": [
+    5.681568362391049e-14,
+    1.459231405488224e-14,
+    3.950122159957201e-10,
+    2.695585151514096e-14,
+    6.951843985578865e-14,
+    3.945815986358716e-10
+  ],
+  "afterGPSRoundingErrorMaxM": 0.04466252697430426,
+  "labelsCorrectAfter": 6,
+  "priorSamples": {
+    "runtime": {
+      "samples": 268,
+      "labelsCorrectBefore": 126,
+      "labelsCorrectAfter": 126,
+      "priorCorrectLost": 0
+    },
+    "seam": {
+      "samples": 159,
+      "labelsCorrectBefore": 117,
+      "labelsCorrectAfter": 117,
+      "priorCorrectLost": 0
+    }
+  },
+  "candidate_sha256": "995d76cc9e478504aa558e04890ce4236cf8c589c4a2c87b12ccba6efa9adccc",
+  "broadSourceScreen_sha256": "926f0b241190b6344dd51b38837c8603bbdcb95305d5b90c9d2b252f6f6eaa19",
+  "sourceScreenCount": 104,
+  "heldScreenWays": 102,
+  "sourceLengthM": 45.515941,
+  "limitations": "Source math alignment, not survey accuracy. No measured bridge deck, lane geometry, legal turning, full movement or safety claim."
+}

@@ -1,0 +1,270 @@
+{
+  "status": "source endpoint incidence and node tags verified; no legal access or traffic control certification",
+  "nodes": {
+    "109737": {},
+    "25161375": {},
+    "7911231384": {
+      "crossing": "traffic_signals",
+      "crossing:markings": "dots",
+      "crossing_ref": "pelican",
+      "highway": "crossing",
+      "kerb": "lowered",
+      "tactile_paving": "yes"
+    },
+    "7911267694": {
+      "crossing": "no",
+      "highway": "traffic_signals",
+      "traffic_signals": "traffic_lights",
+      "traffic_signals:direction": "forward"
+    },
+    "7911267695": {
+      "cycleway": "asl",
+      "direction": "forward"
+    },
+    "10543014344": {},
+    "11786815770": {
+      "direction": "backward",
+      "highway": "give_way"
+    },
+    "11786815776": {
+      "crossing": "unmarked",
+      "crossing:continuous": "no",
+      "crossing:island": "no",
+      "crossing:markings": "no",
+      "highway": "crossing",
+      "kerb": "lowered",
+      "tactile_paving": "yes"
+    },
+    "12894718387": {},
+    "12895578155": {},
+    "12922951937": {},
+    "13233337343": {}
+  },
+  "ways": {
+    "3978932": {
+      "tags": {
+        "highway": "unclassified",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Swan Lane",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q65961412"
+      },
+      "nodes": [
+        12894718387,
+        10543014344,
+        12922951937,
+        7911267694,
+        7911267695,
+        7911231384,
+        25161375
+      ]
+    },
+    "3978940": {
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "All Hallows Lane",
+        "ref:GB:usrn": "8100014",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "nodes": [
+        109737,
+        11786815770,
+        11786815776,
+        12895578155,
+        13233337343
+      ]
+    },
+    "60974940": {
+      "tags": {
+        "dual_carriageway": "yes",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Upper Thames Street",
+        "oneway": "yes",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:left:restriction": "no_stopping",
+        "postal_code": "EC3",
+        "ref": "A3211",
+        "ref:GB:usrn": "8100545;8100895",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "surface": "asphalt",
+        "wikidata": "Q21031140"
+      },
+      "nodes": [
+        25161375,
+        7911267692,
+        7911231380,
+        5141228834,
+        5141216740,
+        473219610,
+        9072449309,
+        1951372959,
+        7824803501,
+        7824803495
+      ]
+    },
+    "140267841": {
+      "tags": {
+        "cycleway:left": "separate",
+        "cycleway:left:oneway": "no",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "3",
+        "lanes:backward": "2",
+        "lanes:forward": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Upper Thames Street",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "overtaking": "no",
+        "parking:both": "no",
+        "parking:both:restriction": "no_stopping",
+        "parking:both:restriction:reason": "markings",
+        "postal_code": "EC3",
+        "ref": "A3211",
+        "ref:GB:usrn": "8100545;8100895",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q21031140"
+      },
+      "nodes": [
+        1536948541,
+        10542989463,
+        109737,
+        24952269,
+        5104314264,
+        7824803495
+      ]
+    },
+    "195555970": {
+      "tags": {
+        "highway": "unclassified",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Arthur Street",
+        "old_name": "Arthur Street West",
+        "surface": "asphalt"
+      },
+      "nodes": [
+        4085783105,
+        25161375
+      ]
+    },
+    "838414960": {
+      "tags": {
+        "cycleway:left": "separate",
+        "cycleway:left:oneway": "no",
+        "dual_carriageway": "yes",
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Upper Thames Street",
+        "oneway": "yes",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:left:restriction": "no_stopping",
+        "postal_code": "EC3",
+        "ref": "A3211",
+        "ref:GB:usrn": "8100545;8100895",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "surface": "asphalt",
+        "wikidata": "Q21031140"
+      },
+      "nodes": [
+        7824803495,
+        7824803494,
+        4166634957,
+        4085783103,
+        25067803,
+        5141216741,
+        10543080368,
+        25265023,
+        7911267688,
+        7911267696,
+        25161375
+      ]
+    },
+    "847806508": {
+      "tags": {
+        "cycleway:left": "separate",
+        "cycleway:left:oneway": "no",
+        "highway": "primary",
+        "lane_markings": "no",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Upper Thames Street",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "parking:both:restriction": "no_stopping",
+        "postal_code": "EC3",
+        "ref": "A3211",
+        "ref:GB:usrn": "8100545;8100895",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q21031140"
+      },
+      "nodes": [
+        25161375,
+        7911267687
+      ]
+    }
+  },
+  "incidence": {
+    "11786815776": [
+      3978940,
+      1269033271
+    ],
+    "12922951937": [
+      3978932
+    ],
+    "10543014344": [
+      3978932,
+      1392992669
+    ],
+    "109737": [
+      3978940,
+      140267841
+    ],
+    "12895578155": [
+      3978940
+    ],
+    "7911267694": [
+      3978932
+    ],
+    "7911267695": [
+      3978932
+    ],
+    "12894718387": [
+      3978932
+    ],
+    "7911231384": [
+      3978932,
+      1131169138
+    ],
+    "11786815770": [
+      3978940
+    ],
+    "13233337343": [
+      3978940
+    ],
+    "25161375": [
+      3978932,
+      60974940,
+      195555970,
+      838414960,
+      847806508
+    ]
+  }
+}

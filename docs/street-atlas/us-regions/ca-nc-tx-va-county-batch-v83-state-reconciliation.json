@@ -1,0 +1,106 @@
+{
+  "version": 83,
+  "prior_registry_sha256": "c69343af07f83bf1c9fefac3f83208dfb6f68ed5d5046d2a540874e49572bbd8",
+  "prior_coverage_sha256": "424726c64418ea123eb411bf334f49811b975cba8cd8955ff9fe8da0340a101a",
+  "prior_membership_packages": {
+    "Blueback-CA-NC-TX-VA-County-Road-Reference-v1.zip": "e4bdc64d4c69e7736e2ae19d4347f283f98930d3c99cbec32912bd886ad8a9a3",
+    "Blueback-CA-NC-TX-VA-County-Road-Reference-v2.zip": "dd296ef123676d8c6a97e055c6c0286eed14c485b422403d71189fc25392e6c4",
+    "Blueback-CA-NC-TX-VA-County-Road-Reference-v3.zip": "47ac2c38bff949acaeee25bb041dde0704c8a43a8f906ce19dc24140b67bea45",
+    "Blueback-Street-Reference-v77-Checkpoint.zip": "0bf40be7e6a317455b5b104789a444a7de7d9eb4cb1763ef780904a7aa8ceaa9",
+    "Blueback-North-Carolina-County-Road-Reference-v1.zip": "d9d4f4cc88410ad0943d644a74ce9ff7c0ebfac6ff340603ee3eb3625bde9661",
+    "v82-source-membership.csv": "f1452ba237ec59be23ce6a7ec6f8bfb5d7abbdcd4dc58b954865d82c3d20493d"
+  },
+  "states": {
+    "CA": {
+      "prior_state_ids": 122797,
+      "prior_counties": 11,
+      "batch_ids": 223173,
+      "batch_state_overlap": 55,
+      "net_new_state_ids": 223118,
+      "state_total": 345915,
+      "new_counties": [
+        "06023",
+        "06025",
+        "06027",
+        "06029",
+        "06031",
+        "06033",
+        "06035",
+        "06037"
+      ],
+      "county_archive_total": 19
+    },
+    "NC": {
+      "prior_state_ids": 227970,
+      "prior_counties": 49,
+      "batch_ids": 42626,
+      "batch_state_overlap": 38,
+      "net_new_state_ids": 42588,
+      "state_total": 270558,
+      "new_counties": [
+        "37099",
+        "37101",
+        "37103",
+        "37105",
+        "37107",
+        "37109",
+        "37111",
+        "37113",
+        "37115",
+        "37117"
+      ],
+      "county_archive_total": 59
+    },
+    "TX": {
+      "prior_state_ids": 108650,
+      "prior_counties": 19,
+      "batch_ids": 67209,
+      "batch_state_overlap": 9,
+      "net_new_state_ids": 67200,
+      "state_total": 175850,
+      "new_counties": [
+        "48039",
+        "48041",
+        "48043",
+        "48045",
+        "48047",
+        "48049",
+        "48051",
+        "48053",
+        "48055",
+        "48057",
+        "48059",
+        "48061"
+      ],
+      "county_archive_total": 31
+    },
+    "VA": {
+      "prior_state_ids": 73591,
+      "prior_counties": 16,
+      "batch_ids": 43254,
+      "batch_state_overlap": 4,
+      "net_new_state_ids": 43250,
+      "state_total": 116841,
+      "new_counties": [
+        "51033",
+        "51035",
+        "51036",
+        "51037",
+        "51041",
+        "51043",
+        "51045",
+        "51047",
+        "51049",
+        "51051"
+      ],
+      "county_archive_total": 26
+    }
+  },
+  "previous_confirmed_national_ids": 11911234,
+  "new_distinct_county_archives": 40,
+  "county_archive_total": 2731,
+  "national_distinct_id_union": "not recomputed; across-state prior memberships not scanned",
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

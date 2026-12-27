@@ -1,0 +1,68 @@
+{
+  "version": 98,
+  "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/CBSA/tl_2026_us_cbsa.zip",
+  "source_archive_date": "2026-10-06",
+  "source_public_release_date": "2026-10-14",
+  "source_terms": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+  "source_crs": "EPSG:4269",
+  "reference_bbox_crs": "EPSG:4326",
+  "attribution": "U.S. Census Bureau; TIGER/Line is a registered mark. Statistical geography, not a legal land description.",
+  "source_sha256": "b17f81bf843a384bac1f38272a1440c92bcf9262efc79c579c89c64b18ffa604",
+  "source_bytes": 34991980,
+  "state_source_sha256": "2e17ea40dff3e00163eec87a26efa0b0ff7e8fe364a191bf1a7754dcb49ea326",
+  "source_records": 935,
+  "geometry_storage": "Unmodified source shapefile with per-feature FID and WKB hash; full polygons retained in source ZIP. Index only, no runtime tiles.",
+  "summary": {
+    "vertices": 3428227,
+    "polygon_parts": 969,
+    "associated_state_territory_rows": 1002,
+    "metropolitan": 393,
+    "micropolitan": 542,
+    "geometry_reference_areas": 935,
+    "held": 0,
+    "states_dc_associated": 51,
+    "territories_associated": 5,
+    "mo_areas": 26,
+    "mo_i70_band_areas": 5,
+    "max_feature_vertices": 28264
+  },
+  "holds": [],
+  "i70": {
+    "route_evidence_sha256": "d40fa8ecc5cd2ce9afa6bf815d54e41f9c44786391886e823b796ecde76ae918",
+    "projection": "EPSG:26915",
+    "buffer_m": 1000,
+    "positive_area_overlaps": [
+      {
+        "geoid": "32180",
+        "name": "Marshall, MO Micro Area",
+        "source_fid": 492
+      },
+      {
+        "geoid": "41180",
+        "name": "St. Louis, MO-IL Metro Area",
+        "source_fid": 563
+      },
+      {
+        "geoid": "28140",
+        "name": "Kansas City, MO-KS Metro Area",
+        "source_fid": 579
+      },
+      {
+        "geoid": "27620",
+        "name": "Jefferson City, MO Metro Area",
+        "source_fid": 582
+      },
+      {
+        "geoid": "17860",
+        "name": "Columbia, MO Metro Area",
+        "source_fid": 730
+      }
+    ],
+    "limitation": "Reference centerline band, not a verified drive route."
+  },
+  "index_sha256": "6a868bfd6750a9f0f8f408d42c9d23b6d308aebf10e67f62dc11d5b2d5aebd02",
+  "state_coverage_sha256": "29796508be58f7ca34c846e44d20c64aa363add5dcde72c03f89c5544b71df5e",
+  "playable_additions": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

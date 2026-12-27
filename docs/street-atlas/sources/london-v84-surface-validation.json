@@ -1,0 +1,158 @@
+{
+  "version": 84,
+  "source_geometry_ways": 3,
+  "source_length_m": 103.677,
+  "new_rendered_segments": 10,
+  "source_vertices": 13,
+  "candidate_segment_midpoint_samples": 10,
+  "candidate_correct_labels_before": 1,
+  "candidate_correct_labels_after": 10,
+  "all_approach_samples": 642,
+  "all_approach_correct_before": 230,
+  "all_approach_correct_after": 233,
+  "previous_correct_labels_lost": 0,
+  "max_candidate_model_offset_m": 3.0587902098349605e-10,
+  "max_candidate_gps_rounding_residual_m": 0.05900339742670436,
+  "browser": [
+    {
+      "name": "desktop",
+      "samples": [
+        {
+          "source": 4256735,
+          "expected": "KENNETT WHARF LANE",
+          "roadSegments": 2,
+          "localOSM": true,
+          "location": {
+            "street": "KENNETT WHARF LANE",
+            "cross": "UPPER THAMES STREET \u00b7 2 m",
+            "lat": "51.510942",
+            "lon": "-0.094100",
+            "friction": 11.5
+          },
+          "center": {
+            "x": 2339.7837704069043,
+            "z": -394.0368064974322
+          },
+          "blocked": [],
+          "hud": "KENNETT WHARF LANE",
+          "gps": "51.510942\u00b0N, 0.094100\u00b0W"
+        },
+        {
+          "source": 4796301,
+          "expected": "LEAKE STREET",
+          "roadSegments": 7,
+          "localOSM": true,
+          "location": {
+            "street": "LEAKE STREET",
+            "cross": "YORK ROAD \u00b7 42 m",
+            "lat": "51.502141",
+            "lon": "-0.115975",
+            "friction": 11.5
+          },
+          "center": {
+            "x": 821.0288944019641,
+            "z": 585.1446298333094
+          },
+          "blocked": [],
+          "hud": "LEAKE STREET",
+          "gps": "51.502141\u00b0N, 0.115975\u00b0W"
+        },
+        {
+          "source": 1264496223,
+          "expected": "CHALONER COURT",
+          "roadSegments": 1,
+          "localOSM": true,
+          "location": {
+            "street": "CHALONER COURT",
+            "cross": "TENNIS STREET \u00b7 35 m",
+            "lat": "51.502161",
+            "lon": "-0.091267",
+            "friction": 11.5
+          },
+          "center": {
+            "x": 2536.4699505742838,
+            "z": 582.8638413498636
+          },
+          "blocked": [],
+          "hud": "CHALONER COURT",
+          "gps": "51.502161\u00b0N, 0.091267\u00b0W"
+        }
+      ],
+      "movementM": 1.12190772523536,
+      "errors": []
+    },
+    {
+      "name": "mobile",
+      "samples": [
+        {
+          "source": 4256735,
+          "expected": "KENNETT WHARF LANE",
+          "roadSegments": 2,
+          "localOSM": true,
+          "location": {
+            "street": "KENNETT WHARF LANE",
+            "cross": "UPPER THAMES STREET \u00b7 2 m",
+            "lat": "51.510942",
+            "lon": "-0.094100",
+            "friction": 11.5
+          },
+          "center": {
+            "x": 2339.7837704069043,
+            "z": -394.0368064974322
+          },
+          "blocked": [],
+          "hud": "KENNETT WHARF LANE",
+          "gps": "51.510942\u00b0N, 0.094100\u00b0W"
+        },
+        {
+          "source": 4796301,
+          "expected": "LEAKE STREET",
+          "roadSegments": 7,
+          "localOSM": true,
+          "location": {
+            "street": "LEAKE STREET",
+            "cross": "YORK ROAD \u00b7 42 m",
+            "lat": "51.502141",
+            "lon": "-0.115975",
+            "friction": 11.5
+          },
+          "center": {
+            "x": 821.0288944019641,
+            "z": 585.1446298333094
+          },
+          "blocked": [],
+          "hud": "LEAKE STREET",
+          "gps": "51.502141\u00b0N, 0.115975\u00b0W"
+        },
+        {
+          "source": 1264496223,
+          "expected": "CHALONER COURT",
+          "roadSegments": 1,
+          "localOSM": true,
+          "location": {
+            "street": "CHALONER COURT",
+            "cross": "TENNIS STREET \u00b7 35 m",
+            "lat": "51.502161",
+            "lon": "-0.091267",
+            "friction": 11.5
+          },
+          "center": {
+            "x": 2536.4699505742838,
+            "z": 582.8638413498636
+          },
+          "blocked": [],
+          "hud": "CHALONER COURT",
+          "gps": "51.502161\u00b0N, 0.091267\u00b0W"
+        }
+      ],
+      "movementM": 1.3209322868987101,
+      "errors": []
+    }
+  ],
+  "historical_bundle_identity_backfill": 1,
+  "reserve_new_gameplay_sample_identity": 1,
+  "new_distinct_playable_identities": 0,
+  "live_runtime_additions": 0,
+  "live_gameplay_verified_additions": 0,
+  "limitation": "Three source ways, not full-street, highway deck clearance, turn restrictions, legal access, collision traversal, vehicle lanes, full driving route or physical device certification. Widths estimated; actual game sampled longest edge per way, one short walking movement in each viewport; source edges all sampled in model."
+}

@@ -1,0 +1,748 @@
+{
+  "version": "v97",
+  "sources": {
+    "coastline": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/COASTLINE/tl_2026_us_coastline.zip",
+      "filename": "tl_2026_us_coastline.zip",
+      "sha256": "c4b114d3252d868af048d5067114014261800454a6ae3e23eb1137a09c70d397",
+      "bytes": 16506198,
+      "source_crs": "EPSG:4269",
+      "archive_index_date": "2026-10-06",
+      "dbf_date": "2026-10-01",
+      "records": 4244
+    },
+    "state": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/STATE/tl_2026_us_state.zip",
+      "filename": "tl_2026_us_state.zip",
+      "sha256": "2e17ea40dff3e00163eec87a26efa0b0ff7e8fe364a191bf1a7754dcb49ea326",
+      "bytes": 9957057,
+      "source_crs": "EPSG:4269",
+      "archive_index_date": "2026-10-06",
+      "dbf_date": "2026-10-01",
+      "records": 56
+    }
+  },
+  "terms": "https://www2.census.gov/geo/tiger/TIGER2026/Documentation/",
+  "license": "U.S. government public domain; U.S. Census Bureau 2026 TIGER/Line Shapefiles",
+  "geometry_crs": "EPSG:4326 longitude,latitude",
+  "identity": "pinned source archive SHA256:FID; not stable across editions; names not unique",
+  "length_method": "WGS84 geodesic line length; state association lengths nonadditive",
+  "state_join": "positive line overlap in source NAD83; boundary touch points excluded; unmatched lines retained explicitly without state assignment",
+  "summary": {
+    "source_records": 4244,
+    "geometry_ready_reference_records": 4244,
+    "held": 0,
+    "vertices": 1584403,
+    "national_unique_source_length_km": 64204.18841,
+    "state_territory_associations": 4269,
+    "states_dc_with_geometry": 30,
+    "territories_with_geometry": 5,
+    "unassociated_geometry_records": 3,
+    "missouri_associated_records": 0,
+    "new_playable_streets": 0,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0
+  },
+  "states": [
+    {
+      "fips": "01",
+      "name": "Alabama",
+      "abbr": "AL",
+      "state_or_dc": true,
+      "associated_source_records": 9,
+      "whole_source_association_length_km": 324.901505,
+      "chunks": [
+        "coastline-004.geojsonl.gz",
+        "coastline-005.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "02",
+      "name": "Alaska",
+      "abbr": "AK",
+      "state_or_dc": true,
+      "associated_source_records": 442,
+      "whole_source_association_length_km": 34016.693899,
+      "chunks": [
+        "coastline-000.geojsonl.gz",
+        "coastline-001.geojsonl.gz",
+        "coastline-002.geojsonl.gz",
+        "coastline-003.geojsonl.gz",
+        "coastline-004.geojsonl.gz",
+        "coastline-008.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "04",
+      "name": "Arizona",
+      "abbr": "AZ",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "05",
+      "name": "Arkansas",
+      "abbr": "AR",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "06",
+      "name": "California",
+      "abbr": "CA",
+      "state_or_dc": true,
+      "associated_source_records": 1060,
+      "whole_source_association_length_km": 2433.952217,
+      "chunks": [
+        "coastline-000.geojsonl.gz",
+        "coastline-001.geojsonl.gz",
+        "coastline-002.geojsonl.gz",
+        "coastline-003.geojsonl.gz",
+        "coastline-004.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "08",
+      "name": "Colorado",
+      "abbr": "CO",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "09",
+      "name": "Connecticut",
+      "abbr": "CT",
+      "state_or_dc": true,
+      "associated_source_records": 22,
+      "whole_source_association_length_km": 223.945765,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "10",
+      "name": "Delaware",
+      "abbr": "DE",
+      "state_or_dc": true,
+      "associated_source_records": 12,
+      "whole_source_association_length_km": 179.076974,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "11",
+      "name": "District of Columbia",
+      "abbr": "DC",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "12",
+      "name": "Florida",
+      "abbr": "FL",
+      "state_or_dc": true,
+      "associated_source_records": 317,
+      "whole_source_association_length_km": 3548.086104,
+      "chunks": [
+        "coastline-004.geojsonl.gz",
+        "coastline-005.geojsonl.gz",
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "13",
+      "name": "Georgia",
+      "abbr": "GA",
+      "state_or_dc": true,
+      "associated_source_records": 32,
+      "whole_source_association_length_km": 278.686022,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "15",
+      "name": "Hawaii",
+      "abbr": "HI",
+      "state_or_dc": true,
+      "associated_source_records": 90,
+      "whole_source_association_length_km": 1789.026689,
+      "chunks": [
+        "coastline-000.geojsonl.gz",
+        "coastline-002.geojsonl.gz",
+        "coastline-003.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "16",
+      "name": "Idaho",
+      "abbr": "ID",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "17",
+      "name": "Illinois",
+      "abbr": "IL",
+      "state_or_dc": true,
+      "associated_source_records": 2,
+      "whole_source_association_length_km": 116.332182,
+      "chunks": [
+        "coastline-005.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "18",
+      "name": "Indiana",
+      "abbr": "IN",
+      "state_or_dc": true,
+      "associated_source_records": 3,
+      "whole_source_association_length_km": 82.191491,
+      "chunks": [
+        "coastline-005.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "19",
+      "name": "Iowa",
+      "abbr": "IA",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "20",
+      "name": "Kansas",
+      "abbr": "KS",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "21",
+      "name": "Kentucky",
+      "abbr": "KY",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "22",
+      "name": "Louisiana",
+      "abbr": "LA",
+      "state_or_dc": true,
+      "associated_source_records": 337,
+      "whole_source_association_length_km": 2086.365752,
+      "chunks": [
+        "coastline-004.geojsonl.gz",
+        "coastline-005.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "23",
+      "name": "Maine",
+      "abbr": "ME",
+      "state_or_dc": true,
+      "associated_source_records": 498,
+      "whole_source_association_length_km": 1559.446257,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "24",
+      "name": "Maryland",
+      "abbr": "MD",
+      "state_or_dc": true,
+      "associated_source_records": 64,
+      "whole_source_association_length_km": 1299.248357,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "25",
+      "name": "Massachusetts",
+      "abbr": "MA",
+      "state_or_dc": true,
+      "associated_source_records": 111,
+      "whole_source_association_length_km": 932.449381,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "26",
+      "name": "Michigan",
+      "abbr": "MI",
+      "state_or_dc": true,
+      "associated_source_records": 266,
+      "whole_source_association_length_km": 4057.24061,
+      "chunks": [
+        "coastline-005.geojsonl.gz",
+        "coastline-006.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "27",
+      "name": "Minnesota",
+      "abbr": "MN",
+      "state_or_dc": true,
+      "associated_source_records": 15,
+      "whole_source_association_length_km": 310.419148,
+      "chunks": [
+        "coastline-005.geojsonl.gz",
+        "coastline-006.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "28",
+      "name": "Mississippi",
+      "abbr": "MS",
+      "state_or_dc": true,
+      "associated_source_records": 14,
+      "whole_source_association_length_km": 301.803561,
+      "chunks": [
+        "coastline-004.geojsonl.gz",
+        "coastline-005.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "29",
+      "name": "Missouri",
+      "abbr": "MO",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "30",
+      "name": "Montana",
+      "abbr": "MT",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "31",
+      "name": "Nebraska",
+      "abbr": "NE",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "32",
+      "name": "Nevada",
+      "abbr": "NV",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "33",
+      "name": "New Hampshire",
+      "abbr": "NH",
+      "state_or_dc": true,
+      "associated_source_records": 4,
+      "whole_source_association_length_km": 30.309534,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "34",
+      "name": "New Jersey",
+      "abbr": "NJ",
+      "state_or_dc": true,
+      "associated_source_records": 20,
+      "whole_source_association_length_km": 401.756656,
+      "chunks": [
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "35",
+      "name": "New Mexico",
+      "abbr": "NM",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "36",
+      "name": "New York",
+      "abbr": "NY",
+      "state_or_dc": true,
+      "associated_source_records": 44,
+      "whole_source_association_length_km": 1123.281115,
+      "chunks": [
+        "coastline-005.geojsonl.gz",
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "37",
+      "name": "North Carolina",
+      "abbr": "NC",
+      "state_or_dc": true,
+      "associated_source_records": 12,
+      "whole_source_association_length_km": 529.067746,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "38",
+      "name": "North Dakota",
+      "abbr": "ND",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "39",
+      "name": "Ohio",
+      "abbr": "OH",
+      "state_or_dc": true,
+      "associated_source_records": 15,
+      "whole_source_association_length_km": 375.860275,
+      "chunks": [
+        "coastline-005.geojsonl.gz",
+        "coastline-006.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "40",
+      "name": "Oklahoma",
+      "abbr": "OK",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "41",
+      "name": "Oregon",
+      "abbr": "OR",
+      "state_or_dc": true,
+      "associated_source_records": 106,
+      "whole_source_association_length_km": 671.070963,
+      "chunks": [
+        "coastline-000.geojsonl.gz",
+        "coastline-003.geojsonl.gz",
+        "coastline-004.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "42",
+      "name": "Pennsylvania",
+      "abbr": "PA",
+      "state_or_dc": true,
+      "associated_source_records": 1,
+      "whole_source_association_length_km": 82.98348,
+      "chunks": [
+        "coastline-006.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "44",
+      "name": "Rhode Island",
+      "abbr": "RI",
+      "state_or_dc": true,
+      "associated_source_records": 12,
+      "whole_source_association_length_km": 147.472103,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "45",
+      "name": "South Carolina",
+      "abbr": "SC",
+      "state_or_dc": true,
+      "associated_source_records": 29,
+      "whole_source_association_length_km": 448.349602,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "46",
+      "name": "South Dakota",
+      "abbr": "SD",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "47",
+      "name": "Tennessee",
+      "abbr": "TN",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "48",
+      "name": "Texas",
+      "abbr": "TX",
+      "state_or_dc": true,
+      "associated_source_records": 39,
+      "whole_source_association_length_km": 861.619485,
+      "chunks": [
+        "coastline-004.geojsonl.gz",
+        "coastline-005.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "49",
+      "name": "Utah",
+      "abbr": "UT",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "50",
+      "name": "Vermont",
+      "abbr": "VT",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "51",
+      "name": "Virginia",
+      "abbr": "VA",
+      "state_or_dc": true,
+      "associated_source_records": 77,
+      "whole_source_association_length_km": 940.834782,
+      "chunks": [
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "53",
+      "name": "Washington",
+      "abbr": "WA",
+      "state_or_dc": true,
+      "associated_source_records": 162,
+      "whole_source_association_length_km": 1898.849485,
+      "chunks": [
+        "coastline-000.geojsonl.gz",
+        "coastline-003.geojsonl.gz",
+        "coastline-004.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "54",
+      "name": "West Virginia",
+      "abbr": "WV",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "55",
+      "name": "Wisconsin",
+      "abbr": "WI",
+      "state_or_dc": true,
+      "associated_source_records": 60,
+      "whole_source_association_length_km": 1269.927051,
+      "chunks": [
+        "coastline-005.geojsonl.gz",
+        "coastline-006.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "56",
+      "name": "Wyoming",
+      "abbr": "WY",
+      "state_or_dc": true,
+      "associated_source_records": 0,
+      "whole_source_association_length_km": 0.0,
+      "chunks": []
+    },
+    {
+      "fips": "60",
+      "name": "American Samoa",
+      "abbr": "AS",
+      "state_or_dc": false,
+      "associated_source_records": 23,
+      "whole_source_association_length_km": 191.04989,
+      "chunks": [
+        "coastline-000.geojsonl.gz",
+        "coastline-001.geojsonl.gz",
+        "coastline-003.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "66",
+      "name": "Guam",
+      "abbr": "GU",
+      "state_or_dc": false,
+      "associated_source_records": 11,
+      "whole_source_association_length_km": 176.740176,
+      "chunks": [
+        "coastline-000.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "69",
+      "name": "Commonwealth of the Northern Mariana Islands",
+      "abbr": "MP",
+      "state_or_dc": false,
+      "associated_source_records": 49,
+      "whole_source_association_length_km": 434.335598,
+      "chunks": [
+        "coastline-000.geojsonl.gz",
+        "coastline-002.geojsonl.gz",
+        "coastline-003.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "72",
+      "name": "Puerto Rico",
+      "abbr": "PR",
+      "state_or_dc": false,
+      "associated_source_records": 197,
+      "whole_source_association_length_km": 827.655877,
+      "chunks": [
+        "coastline-006.geojsonl.gz"
+      ]
+    },
+    {
+      "fips": "78",
+      "name": "United States Virgin Islands",
+      "abbr": "VI",
+      "state_or_dc": false,
+      "associated_source_records": 114,
+      "whole_source_association_length_km": 302.291846,
+      "chunks": [
+        "coastline-005.geojsonl.gz",
+        "coastline-006.geojsonl.gz",
+        "coastline-007.geojsonl.gz"
+      ]
+    }
+  ],
+  "chunks": [
+    {
+      "filename": "coastline-000.geojsonl.gz",
+      "features": 325,
+      "vertices": 195831,
+      "state_territory_associations": 325,
+      "sha256": "190306e9eb4f36afb20d87a78af45c96f232677a9744a83459d4279a2072e495",
+      "bytes": 1534408
+    },
+    {
+      "filename": "coastline-001.geojsonl.gz",
+      "features": 71,
+      "vertices": 188618,
+      "state_territory_associations": 71,
+      "sha256": "3c83edc896a56115d18be7dfb650b202796d676ee7b8368a2600e0b25e1f663b",
+      "bytes": 1268404
+    },
+    {
+      "filename": "coastline-002.geojsonl.gz",
+      "features": 516,
+      "vertices": 176858,
+      "state_territory_associations": 516,
+      "sha256": "a3278b904f57801f8daf5af86014e3259184c254e9e9c465483f8ec6cb5f7bf8",
+      "bytes": 1487193
+    },
+    {
+      "filename": "coastline-003.geojsonl.gz",
+      "features": 891,
+      "vertices": 198409,
+      "state_territory_associations": 891,
+      "sha256": "e375ae7d1b9be4870626688e13c0e48a8fcb7e5dd1eeba38b401e0de94fbc942",
+      "bytes": 1529669
+    },
+    {
+      "filename": "coastline-004.geojsonl.gz",
+      "features": 532,
+      "vertices": 199341,
+      "state_territory_associations": 529,
+      "sha256": "842cec9ac31c4dbcf748b96175e20e7446273a0a5d62868156ab19cea91215f8",
+      "bytes": 1316877
+    },
+    {
+      "filename": "coastline-005.geojsonl.gz",
+      "features": 616,
+      "vertices": 199927,
+      "state_territory_associations": 616,
+      "sha256": "4f45b1561afe791980a12487c754c979fcc4433b1be15106b17de366209d03a7",
+      "bytes": 1321669
+    },
+    {
+      "filename": "coastline-006.geojsonl.gz",
+      "features": 461,
+      "vertices": 199956,
+      "state_territory_associations": 461,
+      "sha256": "8fdfb99c2d4aab57c35101ae6429b5409cd88a0254c5145fb4be5128f1ab16d4",
+      "bytes": 1327464
+    },
+    {
+      "filename": "coastline-007.geojsonl.gz",
+      "features": 793,
+      "vertices": 182278,
+      "state_territory_associations": 821,
+      "sha256": "5bb587fd77cae4e516a20d4820da1d41f338ae70c1eca31ec00896427fe1e43f",
+      "bytes": 1223111
+    },
+    {
+      "filename": "coastline-008.geojsonl.gz",
+      "features": 39,
+      "vertices": 43185,
+      "state_territory_associations": 39,
+      "sha256": "3ccda7036b009aa6b840f6dc85e3fecd3719fabe9392049d4f12d9537a8db52c",
+      "bytes": 310006
+    }
+  ],
+  "holds": [],
+  "unassociated_fids": [
+    1885,
+    1886,
+    1887
+  ],
+  "limitations": "Census coastline reference lines, not hydrographic survey, tidal datum, topology, elevation, safe navigation or gameplay. No inferred state membership, road identity or player location."
+}

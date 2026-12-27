@@ -1,0 +1,20 @@
+{
+  "version": 82,
+  "source": "US Census TIGER/Line 2026, USGS 3DEP v81 prior sampled terrain",
+  "source_terms": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+  "source_date": "2026-10-14",
+  "corridor_gate_sha256": "a9333433e53af11580bf524a427c6da13b62d0c14677fb5ea9471a05e084ba39",
+  "prior_join_sha256": "7ecd4ca3f5abba7c878842edbb1a0632104cd5e1205337a0a2de03b9f3a7e760",
+  "trace_sha256": "4bb39c0ff510b9d89789ab966ab91ed99655e1c2bcd11278c43e7257f13ad544",
+  "source_id_count": 13,
+  "distinct_county_road_labels": 11,
+  "source_edges": 52,
+  "vertices": 65,
+  "terrain_samples": 65,
+  "length_m": 3858.595,
+  "new_playable_identities": 0,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "safe_spawn_verified": 0,
+  "limitations": "Exact source vertex graph only; not playable county-road exits. Coincident 2D vertices do not imply intersection or legal access; lengths include overlapping references."
+}

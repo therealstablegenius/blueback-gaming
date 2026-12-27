@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "street": "MILCOTE STREET",
+  "lengthM": 0.9334132742897109,
+  "segments": 7203,
+  "sourceWay": 4255743,
+  "neighborWay": 588020745,
+  "before_failure": "KING JAMES STREET at 0.933413274 m Milcote source edge",
+  "before_log_sha256": "b675808639f43bdda2838ffc5b48d1aeb45f6fc8d97f7a5c9645378d24341959",
+  "after_log_sha256": "56ddd3948e7f4d0fe487abb57d25a94e7e6226e90e810ecb23c1ec83786f4af7",
+  "source_way_url": "https://www.openstreetmap.org/way/4255743",
+  "neighbor_way_url": "https://www.openstreetmap.org/way/588020745",
+  "source_date": "2026-12-24",
+  "runtime_scope": "London source-backed local surface emitter only; no street identity, bridge grade, routing or boundary change"
+}

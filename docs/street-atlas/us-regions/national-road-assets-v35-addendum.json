@@ -1,0 +1,32 @@
+{
+  "version": 35,
+  "carried_forward": "v31 registry plus v82-v84 supplements",
+  "items": [
+    {
+      "filename": "Blueback-Virginia-40-Raw-Road-Sources-v85.zip",
+      "library_file_id": "libfile_fde3_f-df446510f3908191971976eb21f484db_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 69197297,
+      "sha256": "12ba01f17dd70bb21682c259092f44fcd83868b76a508f91bbfea419edc3ff8f",
+      "reference_only": true,
+      "counties": "VA 40 selected new county archives",
+      "source": "US Census 2026 TIGER/Line",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-Virginia-40-County-Geometry-v85.zip",
+      "library_file_id": "libfile_fde3_f-de5d623660648191ada47fc5dd8b5222_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 38829263,
+      "sha256": "2f6e315c6f1e0e5103d7e4a6373b102d2a5c36912ef70661a757bb2fcb6a1bdb",
+      "reference_only": true,
+      "counties": "VA 40 selected new county archives",
+      "source": "US Census 2026 TIGER/Line",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    }
+  ]
+}

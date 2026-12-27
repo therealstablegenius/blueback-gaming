@@ -1,0 +1,750 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "selected_exact_existing_identity_ways": 11
+  },
+  "ways": [
+    {
+      "source_id": 583376197,
+      "source_url": "https://www.openstreetmap.org/way/583376197",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 14,
+      "nodes": [
+        8385470984,
+        130202844
+      ],
+      "coordinates": [
+        [
+          -0.0811116,
+          51.5038461
+        ],
+        [
+          -0.0808089,
+          51.5037212
+        ]
+      ],
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "sidewalk:both:surface": "paving_stones",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "proposed:cycleway:left",
+        "ref",
+        "sidewalk:both",
+        "sidewalk:both:surface",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 25.136,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "proposed:cycleway:left"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 902848248,
+      "source_url": "https://www.openstreetmap.org/way/902848248",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 5,
+      "nodes": [
+        8385470989,
+        368369106,
+        8385470990
+      ],
+      "coordinates": [
+        [
+          -0.0806451,
+          51.5036702
+        ],
+        [
+          -0.0805204,
+          51.5036387
+        ],
+        [
+          -0.08042,
+          51.5036136
+        ]
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:left:width": "1.25",
+        "cycleway:right": "shared",
+        "highway": "primary",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "cycleway:right",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "proposed:cycleway:left",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 16.803,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "cycleway:right",
+        "proposed:cycleway:left"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 902848247,
+      "source_url": "https://www.openstreetmap.org/way/902848247",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 5,
+      "nodes": [
+        130202844,
+        8385470988,
+        8385470989
+      ],
+      "coordinates": [
+        [
+          -0.0808089,
+          51.5037212
+        ],
+        [
+          -0.0807037,
+          51.5036876
+        ],
+        [
+          -0.0806451,
+          51.5036702
+        ]
+      ],
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:width": "1.25",
+        "cycleway:right": "shared",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:width",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "proposed:cycleway:left",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 12.678,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:width",
+        "cycleway:right",
+        "proposed:cycleway:left"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 902848240,
+      "source_url": "https://www.openstreetmap.org/way/902848240",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 10,
+      "nodes": [
+        8385470980,
+        3431443
+      ],
+      "coordinates": [
+        [
+          -0.0861815,
+          51.5058048
+        ],
+        [
+          -0.0863501,
+          51.5058302
+        ]
+      ],
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "smoothness",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 12.006,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:right",
+        "parking:both"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 902848251,
+      "source_url": "https://www.openstreetmap.org/way/902848251",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 10,
+      "nodes": [
+        8385470986,
+        5577418594,
+        8385470987
+      ],
+      "coordinates": [
+        [
+          -0.0794279,
+          51.5033308
+        ],
+        [
+          -0.0793543,
+          51.5033047
+        ],
+        [
+          -0.0792806,
+          51.5032786
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "parking:both:restriction",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 11.732,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "parking:both",
+        "parking:both:restriction"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 902848249,
+      "source_url": "https://www.openstreetmap.org/way/902848249",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "nodes": [
+        8385470991,
+        6711341063
+      ],
+      "coordinates": [
+        [
+          -0.0796453,
+          51.5034092
+        ],
+        [
+          -0.0795035,
+          51.5033581
+        ]
+      ],
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "parking:both:restriction",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 11.341,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "parking:both",
+        "parking:both:restriction"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 902848250,
+      "source_url": "https://www.openstreetmap.org/way/902848250",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "nodes": [
+        6711341063,
+        8385470986
+      ],
+      "coordinates": [
+        [
+          -0.0795035,
+          51.5033581
+        ],
+        [
+          -0.0794279,
+          51.5033308
+        ]
+      ],
+      "tags": {
+        "cycleway:left": "track",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "parking:both:restriction",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 6.049,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "parking:both",
+        "parking:both:restriction"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 902848245,
+      "source_url": "https://www.openstreetmap.org/way/902848245",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "nodes": [
+        8385470983,
+        5577419528
+      ],
+      "coordinates": [
+        [
+          -0.0812496,
+          51.5039068
+        ],
+        [
+          -0.0811784,
+          51.5038754
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 6.04,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 902848246,
+      "source_url": "https://www.openstreetmap.org/way/902848246",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 8,
+      "nodes": [
+        5577419528,
+        8385470984
+      ],
+      "coordinates": [
+        [
+          -0.0811784,
+          51.5038754
+        ],
+        [
+          -0.0811116,
+          51.5038461
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "primary",
+        "lanes": "1",
+        "maxspeed": "20 mph",
+        "name": "Tooley Street",
+        "name:etymology:wikidata": "Q208331",
+        "ref": "A200",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-tooley_st"
+      ],
+      "source_length_m": 5.656,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 1053451470,
+      "source_url": "https://www.openstreetmap.org/way/1053451470",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 7,
+      "nodes": [
+        25473388,
+        9681187726
+      ],
+      "coordinates": [
+        [
+          -0.0956892,
+          51.5044282
+        ],
+        [
+          -0.0956928,
+          51.5044657
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "lane",
+        "cycleway:left:lane": "advisory",
+        "cycleway:right:lane": "exclusive",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "cycleway:left:lane",
+        "cycleway:right:lane",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-southwark_bridge_rd"
+      ],
+      "source_length_m": 4.177,
+      "baseline_mapping": "Local OSM flattened crossing/approach; additional v53 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "cycleway:left:lane",
+        "cycleway:right:lane"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    },
+    {
+      "source_id": 853099408,
+      "source_url": "https://www.openstreetmap.org/way/853099408",
+      "source_timestamp": "2026-10-13 09:01:23+00:00",
+      "version": 8,
+      "nodes": [
+        892507694,
+        9803644610
+      ],
+      "coordinates": [
+        [
+          -0.0979224,
+          51.5017857
+        ],
+        [
+          -0.097903,
+          51.5018137
+        ]
+      ],
+      "tags": {
+        "cycleway:left": "lane",
+        "cycleway:left:lane": "exclusive",
+        "cycleway:left:width": "1.25",
+        "cycleway:right": "track",
+        "cycleway:right:width": "1.5",
+        "highway": "primary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Southwark Bridge Road",
+        "name:etymology:wikidata": "Q1324578",
+        "ref": "A300",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "cycleway:right",
+        "cycleway:right:width",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-southwark_bridge_rd"
+      ],
+      "source_length_m": 3.391,
+      "baseline_mapping": "Local OSM flattened crossing/approach; additional v53 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:lane",
+        "cycleway:left:width",
+        "cycleway:right",
+        "cycleway:right:width"
+      ],
+      "runtime_mapped": "v91 local reserve only",
+      "gameplay_verified": "Selected midpoint HUD/GPS logic and local desktop/mobile browser fixtures passed. Full lane, access, grade, turns and traversal unverified."
+    }
+  ],
+  "status": "11 exact existing-identity ways selected from the broad pinned source screen. Duke Street Hill maxheight and explicit one-way Tooley way held. Selected centerlines are reserve only; all other unmatched ways remain held.",
+  "selection": "Non-oneway surface Tooley Street and Southwark Bridge Road approaches; retain grade/access/turn/lane holds. Duke Street Hill held due maxheight; Tooley explicit oneway held."
+}

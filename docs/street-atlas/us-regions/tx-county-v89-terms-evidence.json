@@ -1,0 +1,19 @@
+{
+  "checked": "2026-12-26",
+  "status": "open-data 200 https://www.census.gov/topics/research/research-transparency-public-access/open-data.html\ncitation 200 https://www.census.gov/about/policies/citation.html\n",
+  "documents": {
+    "tiger-line.html": {
+      "sha256": "47cd24cb31760df9ebd762fdf1cd180803ab6b936738afcba1a1169c085f5fcc",
+      "bytes": 349138
+    },
+    "citation.html": {
+      "sha256": "b35e5b2c16ba88831d4fa04497d72851a769c90caca593f74d0f64139b8b6df4",
+      "bytes": 367741
+    },
+    "open-data.html": {
+      "sha256": "b685a3216f894865404eb65587641315a572b9ca5ee52d0ef6b459b5ddda6ea7",
+      "bytes": 333973
+    }
+  },
+  "scope": "Official Census public TIGER/Line source archives, publisher open-data and citation pages; no restricted data. No publisher web assets redistribute."
+}

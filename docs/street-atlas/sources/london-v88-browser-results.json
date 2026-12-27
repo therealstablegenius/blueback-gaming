@@ -1,0 +1,394 @@
+[
+  {
+    "name": "desktop",
+    "samples": [
+      {
+        "source": 971954889,
+        "expected": "TOWER BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE ROAD",
+          "cross": "QUEEN ELIZABETH STREET · 27 m",
+          "lat": "51.503025",
+          "lon": "-0.077030",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3524.944887907054,
+          "z": 486.78145430171077
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE ROAD",
+        "gps": "51.503025°N, 0.077030°W"
+      },
+      {
+        "source": 109067718,
+        "expected": "LONDON BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 5,
+        "localOSM": true,
+        "location": {
+          "street": "LONDON BRIDGE",
+          "cross": "BOROUGH HIGH STREET · 13 m",
+          "lat": "51.506300",
+          "lon": "-0.088230",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2747.316230443431,
+          "z": 122.34483200259004
+        },
+        "blocked": [],
+        "hud": "LONDON BRIDGE",
+        "gps": "51.506300°N, 0.088230°W"
+      },
+      {
+        "source": 227374928,
+        "expected": "BLACKFRIARS BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "BLACKFRIARS BRIDGE",
+          "cross": "BLACKFRIARS PASSAGE · 40 m",
+          "lat": "51.511131",
+          "lon": "-0.104262",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1634.2435244183748,
+          "z": -415.05343794018125
+        },
+        "blocked": [],
+        "hud": "BLACKFRIARS BRIDGE",
+        "gps": "51.511131°N, 0.104262°W"
+      },
+      {
+        "source": 431794367,
+        "expected": "WESTMINSTER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "WESTMINSTER BRIDGE",
+          "cross": "BRIDGE STREET / VICTORIA EMBANKMENT · 28 m",
+          "lat": "51.500915",
+          "lon": "-0.123606",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 291.1933030604703,
+          "z": 721.5524698529882
+        },
+        "blocked": [],
+        "hud": "WESTMINSTER BRIDGE",
+        "gps": "51.500915°N, 0.123606°W"
+      },
+      {
+        "source": 437877199,
+        "expected": "LANCASTER PLACE",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "LANCASTER PLACE",
+          "cross": "WATERLOO BRIDGE · 112 m",
+          "lat": "51.511139",
+          "lon": "-0.119141",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 601.184581086635,
+          "z": -416.01581942209907
+        },
+        "blocked": [],
+        "hud": "LANCASTER PLACE",
+        "gps": "51.511139°N, 0.119141°W"
+      },
+      {
+        "source": 838407396,
+        "expected": "QUEEN STREET PLACE",
+        "exactCenterline": true,
+        "roadSegments": 10,
+        "localOSM": true,
+        "location": {
+          "street": "QUEEN STREET PLACE",
+          "cross": "UPPER THAMES STREET · 36 m",
+          "lat": "51.510514",
+          "lon": "-0.093157",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2405.265986801717,
+          "z": -346.5073996575483
+        },
+        "blocked": [],
+        "hud": "QUEEN STREET PLACE",
+        "gps": "51.510514°N, 0.093157°W"
+      },
+      {
+        "source": 1064845846,
+        "expected": "WESTMINSTER BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "WESTMINSTER BRIDGE ROAD",
+          "cross": "LAMBETH PALACE ROAD · 84 m",
+          "lat": "51.500792",
+          "lon": "-0.117731",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 699.0972096937327,
+          "z": 735.181571767978
+        },
+        "blocked": [],
+        "hud": "WESTMINSTER BRIDGE ROAD",
+        "gps": "51.500792°N, 0.117731°W"
+      },
+      {
+        "source": 1488992936,
+        "expected": "BOROUGH HIGH STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "BOROUGH HIGH STREET",
+          "cross": "BEDALE STREET · 24 m",
+          "lat": "51.505342",
+          "lon": "-0.089280",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2674.408553577405,
+          "z": 228.97447506375704
+        },
+        "blocked": [],
+        "hud": "BOROUGH HIGH STREET",
+        "gps": "51.505342°N, 0.089280°W"
+      },
+      {
+        "source": 8020674,
+        "expected": "LAURENCE POUNTNEY LANE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LAURENCE POUNTNEY LANE",
+          "cross": "CANNON STREET · 79 m",
+          "lat": "51.510498",
+          "lon": "-0.088307",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2741.97364808476,
+          "z": -344.6605172754109
+        },
+        "blocked": [],
+        "hud": "LAURENCE POUNTNEY LANE",
+        "gps": "51.510498°N, 0.088307°W"
+      }
+    ],
+    "movementM": 1.0392716434189098,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "samples": [
+      {
+        "source": 971954889,
+        "expected": "TOWER BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE ROAD",
+          "cross": "QUEEN ELIZABETH STREET · 27 m",
+          "lat": "51.503025",
+          "lon": "-0.077030",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3524.944887907054,
+          "z": 486.78145430171077
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE ROAD",
+        "gps": "51.503025°N, 0.077030°W"
+      },
+      {
+        "source": 109067718,
+        "expected": "LONDON BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 5,
+        "localOSM": true,
+        "location": {
+          "street": "LONDON BRIDGE",
+          "cross": "BOROUGH HIGH STREET · 13 m",
+          "lat": "51.506300",
+          "lon": "-0.088230",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2747.316230443431,
+          "z": 122.34483200259004
+        },
+        "blocked": [],
+        "hud": "LONDON BRIDGE",
+        "gps": "51.506300°N, 0.088230°W"
+      },
+      {
+        "source": 227374928,
+        "expected": "BLACKFRIARS BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "BLACKFRIARS BRIDGE",
+          "cross": "BLACKFRIARS PASSAGE · 40 m",
+          "lat": "51.511131",
+          "lon": "-0.104262",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 1634.2435244183748,
+          "z": -415.05343794018125
+        },
+        "blocked": [],
+        "hud": "BLACKFRIARS BRIDGE",
+        "gps": "51.511131°N, 0.104262°W"
+      },
+      {
+        "source": 431794367,
+        "expected": "WESTMINSTER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 4,
+        "localOSM": true,
+        "location": {
+          "street": "WESTMINSTER BRIDGE",
+          "cross": "BRIDGE STREET / VICTORIA EMBANKMENT · 28 m",
+          "lat": "51.500915",
+          "lon": "-0.123606",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 291.1933030604703,
+          "z": 721.5524698529882
+        },
+        "blocked": [],
+        "hud": "WESTMINSTER BRIDGE",
+        "gps": "51.500915°N, 0.123606°W"
+      },
+      {
+        "source": 437877199,
+        "expected": "LANCASTER PLACE",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "LANCASTER PLACE",
+          "cross": "WATERLOO BRIDGE · 112 m",
+          "lat": "51.511139",
+          "lon": "-0.119141",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 601.184581086635,
+          "z": -416.01581942209907
+        },
+        "blocked": [],
+        "hud": "LANCASTER PLACE",
+        "gps": "51.511139°N, 0.119141°W"
+      },
+      {
+        "source": 838407396,
+        "expected": "QUEEN STREET PLACE",
+        "exactCenterline": true,
+        "roadSegments": 10,
+        "localOSM": true,
+        "location": {
+          "street": "QUEEN STREET PLACE",
+          "cross": "UPPER THAMES STREET · 36 m",
+          "lat": "51.510514",
+          "lon": "-0.093157",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2405.265986801717,
+          "z": -346.5073996575483
+        },
+        "blocked": [],
+        "hud": "QUEEN STREET PLACE",
+        "gps": "51.510514°N, 0.093157°W"
+      },
+      {
+        "source": 1064845846,
+        "expected": "WESTMINSTER BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "WESTMINSTER BRIDGE ROAD",
+          "cross": "LAMBETH PALACE ROAD · 84 m",
+          "lat": "51.500792",
+          "lon": "-0.117731",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 699.0972096937327,
+          "z": 735.181571767978
+        },
+        "blocked": [],
+        "hud": "WESTMINSTER BRIDGE ROAD",
+        "gps": "51.500792°N, 0.117731°W"
+      },
+      {
+        "source": 1488992936,
+        "expected": "BOROUGH HIGH STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "BOROUGH HIGH STREET",
+          "cross": "BEDALE STREET · 24 m",
+          "lat": "51.505342",
+          "lon": "-0.089280",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2674.408553577405,
+          "z": 228.97447506375704
+        },
+        "blocked": [],
+        "hud": "BOROUGH HIGH STREET",
+        "gps": "51.505342°N, 0.089280°W"
+      },
+      {
+        "source": 8020674,
+        "expected": "LAURENCE POUNTNEY LANE",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LAURENCE POUNTNEY LANE",
+          "cross": "CANNON STREET · 79 m",
+          "lat": "51.510498",
+          "lon": "-0.088307",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2741.97364808476,
+          "z": -344.6605172754109
+        },
+        "blocked": [],
+        "hud": "LAURENCE POUNTNEY LANE",
+        "gps": "51.510498°N, 0.088307°W"
+      }
+    ],
+    "movementM": 1.1051265744268335,
+    "errors": []
+  }
+]

@@ -1,0 +1,98 @@
+[
+  {
+    "coordinates": [
+      [
+        -0.0751054,
+        51.5059016
+      ],
+      [
+        -0.0751616,
+        51.5058156
+      ]
+    ],
+    "expected_runtime_name": "TOWER BRIDGE",
+    "source_id": 153173956
+  },
+  {
+    "coordinates": [
+      [
+        -0.0755671,
+        51.505216
+      ],
+      [
+        -0.0756241,
+        51.5051289
+      ]
+    ],
+    "expected_runtime_name": "TOWER BRIDGE",
+    "source_id": 153173957
+  },
+  {
+    "coordinates": [
+      [
+        -0.0868702,
+        51.5104379
+      ],
+      [
+        -0.0868614,
+        51.5104578
+      ]
+    ],
+    "expected_runtime_name": "KING WILLIAM STREET",
+    "source_id": 1568077100
+  },
+  {
+    "source_id": 1065083431,
+    "expected_runtime_name": "LEADENHALL STREET",
+    "coordinates": [
+      [
+        -0.0841383,
+        51.5134164
+      ],
+      [
+        -0.0838688,
+        51.5134216
+      ]
+    ]
+  },
+  {
+    "source_id": 1276258938,
+    "expected_runtime_name": "LEADENHALL STREET",
+    "coordinates": [
+      [
+        -0.0838688,
+        51.5134216
+      ],
+      [
+        -0.0838189,
+        51.5134226
+      ],
+      [
+        -0.0837469,
+        51.5134241
+      ]
+    ]
+  },
+  {
+    "source_id": 1420261254,
+    "expected_runtime_name": "LEADENHALL STREET",
+    "coordinates": [
+      [
+        -0.0828347,
+        51.5134565
+      ],
+      [
+        -0.0827214,
+        51.5134607
+      ],
+      [
+        -0.0826986,
+        51.5134615
+      ],
+      [
+        -0.082569,
+        51.5134661
+      ]
+    ]
+  }
+]

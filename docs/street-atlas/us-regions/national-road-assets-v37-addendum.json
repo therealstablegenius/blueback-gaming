@@ -1,0 +1,72 @@
+{
+  "version": 37,
+  "carried_forward": "v31 registry and v82-v86 addenda",
+  "items": [
+    {
+      "filename": "Blueback-California-Final-39-Raw-Road-Sources-v87-Part-1.zip",
+      "library_file_id": "libfile_fde3_f-9562d1c8aee88191a79ec8d3d7d056a2_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 68901411,
+      "sha256": "651e79b25bf52a8eca844b35aba2b3c450cd3965cdc21371892e073f1138ddb0",
+      "reference_only": true,
+      "source": "US Census TIGER/Line 2026",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-California-Final-39-Raw-Road-Sources-v87-Part-2.zip",
+      "library_file_id": "libfile_fde3_f-6e4ace6cc8708191a30f152034453afc_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 68260214,
+      "sha256": "bf826422e7624ffe905251c511fdbdb5dc0183d19fd1b0ff071c7e4f8ff44513",
+      "reference_only": true,
+      "source": "US Census TIGER/Line 2026",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-California-Final-39-Raw-Road-Sources-v87-Part-3.zip",
+      "library_file_id": "libfile_fde3_f-9691f9d9b7b88191ac7fd12b93ea2f86_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 52807614,
+      "sha256": "67b3382bf6914e36dbdf24f0f4fe4cba9c2012c3c4479b3ce34940b7a7dee6de",
+      "reference_only": true,
+      "source": "US Census TIGER/Line 2026",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-California-Final-39-County-Geometry-v87-Part-1.zip",
+      "library_file_id": "libfile_fde3_f-03633571683c81918a155bb862c081ff_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 66555304,
+      "sha256": "722204527ceb9857a555ef495eb15662d4728d5800394c7eb5ec4616c5b9ee7f",
+      "reference_only": true,
+      "source": "US Census TIGER/Line 2026",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0,
+      "independent_geometry_validation": true
+    },
+    {
+      "filename": "Blueback-California-Final-39-County-Geometry-v87-Part-2.zip",
+      "library_file_id": "libfile_fde3_f-45381da6485c81919d13bb4b3a4b8ef2_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 52823902,
+      "sha256": "423ffde6992b8310a74a80816cc990a8069e7dc347e2ad1660953d4e11be6f2a",
+      "reference_only": true,
+      "source": "US Census TIGER/Line 2026",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0,
+      "independent_geometry_validation": true
+    }
+  ],
+  "county_count": 39,
+  "county_archive_total": 2918,
+  "new_playable_identities": 0,
+  "notes": "All three raw archives and both geometry parts together comprise the final 39 California county reference batch. Geometry parts duplicate shared membership CSV; deduplicate across parts. No routing, grade or playable claim."
+}

@@ -1,0 +1,159 @@
+{
+  "version": 85,
+  "passed": true,
+  "source_way": 8020674,
+  "identity": "ldn-laurence_pountney_ln",
+  "new_source_ways": 1,
+  "source_length_m": 7.906,
+  "added_runtime_segments": 2,
+  "existing_identity_mapping_unchanged": true,
+  "model_midpoints": [
+    {
+      "way": 8020674,
+      "lon": -0.0883608,
+      "lat": 51.5105097,
+      "expected": "Laurence Pountney Lane",
+      "street": "LAURENCE POUNTNEY LANE",
+      "cross": "CANNON STREET \u00b7 79 m",
+      "match": true,
+      "sourceSegments": 2,
+      "offset": 7.628745051415303e-14,
+      "coordinateErrorM": 0.036156528294221967
+    },
+    {
+      "way": 8020674,
+      "lon": -0.08830695,
+      "lat": 51.51049785,
+      "expected": "Laurence Pountney Lane",
+      "street": "LAURENCE POUNTNEY LANE",
+      "cross": "CANNON STREET \u00b7 79 m",
+      "match": true,
+      "sourceSegments": 2,
+      "offset": 1.0210672327827974e-13,
+      "coordinateErrorM": 0.01705354253136988
+    }
+  ],
+  "westminster_approach_recheck": [
+    {
+      "way": 27747227,
+      "lon": -0.11990334999999999,
+      "lat": 51.5007988,
+      "expected": "Westminster Bridge Road",
+      "street": "WESTMINSTER BRIDGE ROAD",
+      "cross": "WESTMINSTER BRIDGE \u00b7 7 m",
+      "match": true,
+      "sourceSegments": 1,
+      "offset": 3.95345248923856e-10,
+      "coordinateErrorM": 0.03292327058909519
+    },
+    {
+      "way": 431794367,
+      "lon": -0.1238273,
+      "lat": 51.5009265,
+      "expected": "Westminster Bridge",
+      "street": "WESTMINSTER BRIDGE",
+      "cross": "BRIDGE STREET / VICTORIA EMBANKMENT \u00b7 12 m",
+      "match": true,
+      "sourceSegments": 3,
+      "offset": 5.6650537311356377e-14,
+      "coordinateErrorM": 0.059415665210381996
+    },
+    {
+      "way": 431794367,
+      "lon": -0.1236569,
+      "lat": 51.50091745,
+      "expected": "Westminster Bridge",
+      "street": "WESTMINSTER BRIDGE",
+      "cross": "BRIDGE STREET / VICTORIA EMBANKMENT \u00b7 24 m",
+      "match": true,
+      "sourceSegments": 3,
+      "offset": 3.9371780014945813e-10,
+      "coordinateErrorM": 0.05057103425981625
+    },
+    {
+      "way": 431794367,
+      "lon": -0.12360589999999999,
+      "lat": 51.5009146,
+      "expected": "Westminster Bridge",
+      "street": "WESTMINSTER BRIDGE",
+      "cross": "BRIDGE STREET / VICTORIA EMBANKMENT \u00b7 28 m",
+      "match": true,
+      "sourceSegments": 3,
+      "offset": 0.49495261096558396,
+      "coordinateErrorM": 0.04506399246611656
+    },
+    {
+      "way": 431794367,
+      "lon": -0.1235879,
+      "lat": 51.5009138,
+      "expected": "Westminster Bridge",
+      "street": "WESTMINSTER BRIDGE",
+      "cross": "BRIDGE STREET / VICTORIA EMBANKMENT \u00b7 29 m",
+      "match": true,
+      "sourceSegments": 3,
+      "offset": 5.507930340176458e-14,
+      "coordinateErrorM": 0.02331751201045056
+    }
+  ],
+  "previous_correct_labels_before": 233,
+  "previous_correct_labels_after": 233,
+  "all_approach_samples": 642,
+  "previous_correct_labels_lost": 0,
+  "browser": [
+    {
+      "name": "desktop",
+      "samples": [
+        {
+          "source": 8020674,
+          "expected": "LAURENCE POUNTNEY LANE",
+          "roadSegments": 2,
+          "localOSM": true,
+          "location": {
+            "street": "LAURENCE POUNTNEY LANE",
+            "cross": "CANNON STREET \u00b7 79 m",
+            "lat": "51.510498",
+            "lon": "-0.088307",
+            "friction": 11.5
+          },
+          "center": {
+            "x": 2741.97364808476,
+            "z": -344.6605172754109
+          },
+          "blocked": [],
+          "hud": "LAURENCE POUNTNEY LANE",
+          "gps": "51.510498\u00b0N, 0.088307\u00b0W"
+        }
+      ],
+      "movementM": 1.510314890005538,
+      "errors": []
+    },
+    {
+      "name": "mobile",
+      "samples": [
+        {
+          "source": 8020674,
+          "expected": "LAURENCE POUNTNEY LANE",
+          "roadSegments": 2,
+          "localOSM": true,
+          "location": {
+            "street": "LAURENCE POUNTNEY LANE",
+            "cross": "CANNON STREET \u00b7 79 m",
+            "lat": "51.510498",
+            "lon": "-0.088307",
+            "friction": 11.5
+          },
+          "center": {
+            "x": 2741.97364808476,
+            "z": -344.6605172754109
+          },
+          "blocked": [],
+          "hud": "LAURENCE POUNTNEY LANE",
+          "gps": "51.510498\u00b0N, 0.088307\u00b0W"
+        }
+      ],
+      "movementM": 1.4817598551691162,
+      "errors": []
+    }
+  ],
+  "limitations": "Simulated position and short local offline walking input. Existing Westminster sub-meter segment omission is intentional threshold; 0.495m source-model residual not surveyed offset. Estimated width. No bridge deck, turns, complete driving, physical device or legal access certification."
+}

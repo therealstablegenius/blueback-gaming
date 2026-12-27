@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "prior_trace_sha256": "2c4523ca753e0a3720f20a27b9446e14154411d95c028c4593a1ae1d108b4094",
+  "new_trace_sha256": "894fbf1d79c5aa8df4adc87af5ee3266219376583059d5bbbc1ae5a3978d1b6a",
+  "source_exact_distinct_edges": 17,
+  "prior_coordinate_edge_count": 238,
+  "prior_duplicate_edges": 0,
+  "batch_duplicate_edges": 0,
+  "new_length_m": 1222.925,
+  "source_vertices_verified": 32,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "safe_spawn_verified": 0,
+  "limitations": "Source geometry and NAVD88 bare-earth references, no road-deck grade or safe driving assertion."
+}

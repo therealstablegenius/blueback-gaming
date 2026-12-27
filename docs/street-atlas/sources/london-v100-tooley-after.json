@@ -1,0 +1,31 @@
+{
+  "totalRoadSegments": 7315,
+  "samples": 1,
+  "exactCanonicalSamples": 1,
+  "exactSourceMappedSamples": 1,
+  "sourceMappedNameMatches": 1,
+  "maxSourceMappedMidpointOffsetM": 6.70045119886645e-14,
+  "maxGPSRoundingErrorM": 0.05735919180255419,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 902848240,
+      "edge": 0,
+      "lat": 51.5058175,
+      "lon": -0.0862658,
+      "expected": "Tooley Street",
+      "reported": "TOOLEY STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 6.70045119886645e-14,
+      "sameNameOffsetM": 6.70045119886645e-14,
+      "nearestRenderedOffsetM": 6.70045119886645e-14,
+      "coordinateErrorM": 0.05735919180255419,
+      "identityKeys": [
+        "ldn-tooley_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ]
+}

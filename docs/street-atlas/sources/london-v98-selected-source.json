@@ -1,0 +1,401 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "selected_ways": 4
+  },
+  "ways": [
+    {
+      "source_id": 94469418,
+      "source_url": "https://www.openstreetmap.org/way/94469418",
+      "source_timestamp": "2026-10-13 09:29:38+00:00",
+      "version": 21,
+      "nodes": [
+        8992741631,
+        8992741640,
+        2527703263
+      ],
+      "coordinates": [
+        [
+          -0.0741288,
+          51.5069856
+        ],
+        [
+          -0.07409,
+          51.5072522
+        ],
+        [
+          -0.0740259,
+          51.507558
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St. Katharine's Way",
+        "name:etymology:wikidata": "Q7593886",
+        "old_name": "Little Tower Hill",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "intermediate",
+        "surface": "asphalt",
+        "wikidata": "Q98526754"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "old_name",
+        "postal_code",
+        "ref:GB:usrn",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_katharines_way"
+      ],
+      "source_length_m": 64.058,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 8992741631,
+          "bundled_surface_neighbors": [
+            {
+              "id": 1230519547,
+              "name_norm": "st katharines way",
+              "class": "unclassified"
+            }
+          ],
+          "same_name": [
+            1230519547
+          ],
+          "all_highway_way_ids": [
+            94469418,
+            1230519547
+          ]
+        },
+        {
+          "node": 2527703263,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            94469418,
+            971616060
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    },
+    {
+      "source_id": 971616059,
+      "source_url": "https://www.openstreetmap.org/way/971616059",
+      "source_timestamp": "2026-10-13 09:29:38+00:00",
+      "version": 12,
+      "nodes": [
+        8992741652,
+        259244477,
+        2164226798
+      ],
+      "coordinates": [
+        [
+          -0.0739909,
+          51.507729
+        ],
+        [
+          -0.0738838,
+          51.5082529
+        ],
+        [
+          -0.0737655,
+          51.5087408
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St. Katharine's Way",
+        "name:etymology:wikidata": "Q7593886",
+        "old_name": "Little Tower Hill",
+        "parking:both": "no",
+        "parking:both:restriction": "no_parking",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "wikidata": "Q98526754"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "old_name",
+        "parking:both",
+        "parking:both:restriction",
+        "postal_code",
+        "ref:GB:usrn",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_katharines_way"
+      ],
+      "source_length_m": 113.591,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 8992741652,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            971616059,
+            971616060
+          ]
+        },
+        {
+          "node": 2164226798,
+          "bundled_surface_neighbors": [
+            {
+              "id": 206417204,
+              "name_norm": "st katharines way",
+              "class": "unclassified"
+            }
+          ],
+          "same_name": [
+            206417204
+          ],
+          "all_highway_way_ids": [
+            206417204,
+            245601868,
+            971616059
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    },
+    {
+      "source_id": 971616060,
+      "source_url": "https://www.openstreetmap.org/way/971616060",
+      "source_timestamp": "2026-10-13 09:29:38+00:00",
+      "version": 12,
+      "nodes": [
+        2527703263,
+        8992741652
+      ],
+      "coordinates": [
+        [
+          -0.0740259,
+          51.507558
+        ],
+        [
+          -0.0739909,
+          51.507729
+        ]
+      ],
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "unclassified",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "St. Katharine's Way",
+        "name:etymology:wikidata": "Q7593886",
+        "old_name": "Little Tower Hill",
+        "parking:both": "no",
+        "parking:both:restriction": "no_parking",
+        "postal_code": "E1",
+        "ref:GB:usrn": "22701138",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "traffic_calming": "table",
+        "wikidata": "Q98526754"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "old_name",
+        "parking:both",
+        "parking:both:restriction",
+        "postal_code",
+        "ref:GB:usrn",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "surface",
+        "traffic_calming",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_katharines_way"
+      ],
+      "source_length_m": 19.168,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 2527703263,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            94469418,
+            971616060
+          ]
+        },
+        {
+          "node": 8992741652,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            971616059,
+            971616060
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    },
+    {
+      "source_id": 1240918752,
+      "source_url": "https://www.openstreetmap.org/way/1240918752",
+      "source_timestamp": "2026-10-09 13:58:41+00:00",
+      "version": 6,
+      "nodes": [
+        11529788042,
+        11529788040
+      ],
+      "coordinates": [
+        [
+          -0.1097192,
+          51.4999008
+        ],
+        [
+          -0.1094512,
+          51.4998362
+        ]
+      ],
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Frazier Street",
+        "proposed:cycleway:right": "lane",
+        "proposed:cycleway:right:oneway": "-1",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk": "both",
+        "surface": "asphalt",
+        "wikidata": "Q73554051"
+      },
+      "tag_keys": [
+        "highway",
+        "maxspeed",
+        "name",
+        "proposed:cycleway:right",
+        "proposed:cycleway:right:oneway",
+        "proposed:oneway",
+        "proposed:oneway:bicycle",
+        "sidewalk",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-frazier_st"
+      ],
+      "source_length_m": 19.893,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 11529788042,
+          "bundled_surface_neighbors": [
+            {
+              "id": 1240918754,
+              "name_norm": "frazier street",
+              "class": "unclassified"
+            }
+          ],
+          "same_name": [
+            1240918754
+          ],
+          "all_highway_way_ids": [
+            1240918752,
+            1240918754
+          ]
+        },
+        {
+          "node": 11529788040,
+          "bundled_surface_neighbors": [
+            {
+              "id": 1240918753,
+              "name_norm": "frazier street",
+              "class": "unclassified"
+            }
+          ],
+          "same_name": [
+            1240918753
+          ],
+          "all_highway_way_ids": [
+            1240918752,
+            1240918753
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    }
+  ],
+  "limitations": [
+    "St. Katharine's Way speed table and pedestrian crossing remain surface-only; no vertical height, traffic behavior or driving validation claimed.",
+    "Frazier proposed one-way tags are proposals, not operative restrictions; give-way control not implemented; no full-route claim."
+  ]
+}

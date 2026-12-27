@@ -1,0 +1,135 @@
+[
+  {
+    "coordinates": [
+      [
+        -0.0770283,
+        51.5030271
+      ],
+      [
+        -0.0770311,
+        51.5030224
+      ]
+    ],
+    "expected_runtime_name": "TOWER BRIDGE ROAD",
+    "source_id": 971954889
+  },
+  {
+    "coordinates": [
+      [
+        -0.0882286,
+        51.5063039
+      ],
+      [
+        -0.0882314,
+        51.5062968
+      ]
+    ],
+    "expected_runtime_name": "LONDON BRIDGE",
+    "source_id": 109067718
+  },
+  {
+    "coordinates": [
+      [
+        -0.1042617,
+        51.5111319
+      ],
+      [
+        -0.1042618,
+        51.5111292
+      ]
+    ],
+    "expected_runtime_name": "BLACKFRIARS BRIDGE",
+    "source_id": 227374928
+  },
+  {
+    "coordinates": [
+      [
+        -0.123613,
+        51.500915
+      ],
+      [
+        -0.1235988,
+        51.5009142
+      ]
+    ],
+    "expected_runtime_name": "WESTMINSTER BRIDGE",
+    "source_id": 431794367
+  },
+  {
+    "coordinates": [
+      [
+        -0.1191398,
+        51.5111375
+      ],
+      [
+        -0.1191423,
+        51.5111409
+      ]
+    ],
+    "expected_runtime_name": "LANCASTER PLACE",
+    "source_id": 437877199
+  },
+  {
+    "coordinates": [
+      [
+        -0.093153,
+        51.5105131
+      ],
+      [
+        -0.0931602,
+        51.5105158
+      ]
+    ],
+    "expected_runtime_name": "QUEEN STREET PLACE",
+    "source_id": 838407396
+  },
+  {
+    "coordinates": [
+      [
+        -0.1177327,
+        51.5007921
+      ],
+      [
+        -0.1177289,
+        51.5007921
+      ]
+    ],
+    "expected_runtime_name": "WESTMINSTER BRIDGE ROAD",
+    "source_id": 1064845846
+  },
+  {
+    "coordinates": [
+      [
+        -0.089276,
+        51.5053453
+      ],
+      [
+        -0.0892842,
+        51.5053386
+      ]
+    ],
+    "expected_runtime_name": "BOROUGH HIGH STREET",
+    "source_id": 1488992936
+  },
+  {
+    "source_id": 8020674,
+    "expected_runtime_name": "LAURENCE POUNTNEY LANE",
+    "raw_source_name": "Laurence Pountney Lane",
+    "source_url": "https://www.openstreetmap.org/way/8020674",
+    "source_date": "2026-12-24",
+    "coordinates": [
+      [
+        -0.0883743,
+        51.5105127
+      ],
+      [
+        -0.0883473,
+        51.5105067
+      ],
+      [
+        -0.0882666,
+        51.510489
+      ]
+    ]
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "version": 86,
+  "source": "TIGER/Line 2026 existing 1km corridor geometry, retained USGS 3DEP bare-earth pixel samples",
+  "source_gate_sha256": "a9333433e53af11580bf524a427c6da13b62d0c14677fb5ea9471a05e084ba39",
+  "prior_traces_sha256": "5e7ee2cd6404b385dd0726c5e4e0d61ab647171e1dec902015b5a2b2cb016280",
+  "prior_geometry_files": {
+    "repo/docs/street-atlas/us-regions/mo-i70-v82-county-connection-traces.jsonl": "4bb39c0ff510b9d89789ab966ab91ed99655e1c2bcd11278c43e7257f13ad544",
+    "v84/i70/county-road-continuation.jsonl": "e56fd53c49f97a79f91c6cfe270a42e4e5b688e14d4629aa847e7a372e80563b",
+    "v85/i70/county-road-continuation.jsonl": "5e7ee2cd6404b385dd0726c5e4e0d61ab647171e1dec902015b5a2b2cb016280"
+  },
+  "prior_unique_coordinate_edges": 205,
+  "duplicate_stops": 26,
+  "source_requests": 24,
+  "source_count": 13,
+  "traces": 15,
+  "vertices": 33,
+  "edges": 18,
+  "length_m": 1429.304,
+  "first_other_road_source_vertex": 14,
+  "held": [
+    [
+      "110424458675",
+      [
+        -92.008661,
+        38.95226
+      ]
+    ],
+    [
+      "110424458764",
+      [
+        -91.700934,
+        38.91766
+      ]
+    ],
+    [
+      "110424459637",
+      [
+        -92.008687,
+        38.95165
+      ]
+    ],
+    [
+      "110424459637",
+      [
+        -92.008661,
+        38.95226
+      ]
+    ],
+    [
+      "110424464161",
+      [
+        -91.700934,
+        38.91766
+      ]
+    ],
+    [
+      "110426479788",
+      [
+        -93.415036,
+        38.976381
+      ]
+    ],
+    [
+      "110426479788",
+      [
+        -93.413227,
+        38.976319
+      ]
+    ],
+    [
+      "110426479790",
+      [
+        -93.271881,
+        38.970933
+      ]
+    ],
+    [
+      "110426479790",
+      [
+        -93.271865,
+        38.971395
+      ]
+    ],
+    [
+      "1106087439117",
+      [
+        -93.271865,
+        38.971395
+      ]
+    ]
+  ],
+  "output_sha256": "bc5b170cc221dba291f8e4745606c437c82c3d90435d9817fcf6806b0b3d561f",
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "safe_spawn_verified": 0,
+  "limitations": "Exact source-subsequence centreline and bare-earth sample references only. Shared coordinate does not certify grade or intersection. Both geometric directions are not permissions to travel. Paths clipped by existing 1km reference corridor."
+}

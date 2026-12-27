@@ -1,0 +1,268 @@
+[
+  {
+    "name": "desktop",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505172°N, 0.075596°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 1065083431,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 161 m",
+          "lat": "51.513419",
+          "lon": "-0.084004",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3040.7555704019264,
+          "z": -669.661750400845
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 1276258938,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 145 m",
+          "lat": "51.513423",
+          "lon": "-0.083783",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3056.0751389196757,
+          "z": -670.1457225910092
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 1420261254,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 65 m",
+          "lat": "51.513464",
+          "lon": "-0.082634",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3135.856313557091,
+          "z": -674.6461076722243
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      }
+    ],
+    "movementM": 0.4566364346704147,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 1065083431,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 161 m",
+          "lat": "51.513419",
+          "lon": "-0.084004",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3040.7555704019264,
+          "z": -669.661750400845
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 1276258938,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 145 m",
+          "lat": "51.513423",
+          "lon": "-0.083783",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3056.0751389196757,
+          "z": -670.1457225910092
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 1420261254,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 65 m",
+          "lat": "51.513464",
+          "lon": "-0.082634",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3135.856313557091,
+          "z": -674.6461076722243
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      }
+    ],
+    "movementM": 1.1928739349675652,
+    "errors": []
+  }
+]

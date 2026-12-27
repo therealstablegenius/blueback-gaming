@@ -1,0 +1,21 @@
+{
+  "operation": "create_library_file",
+  "status": "succeeded",
+  "path": "/tl_2025_us_county.zip",
+  "file_id": "file_00000000de9491f98ad400494e1c8761",
+  "library_file_id": "libfile_fde3_f-afe6487a30448191ab5eac7f177927a9_5b02d22908b48191bfdd13f99fffdb44",
+  "file_name": "tl_2025_us_county.zip",
+  "current_version_number": 0,
+  "restored_from_version_number": null,
+  "xattrs": [
+    {
+      "name": "user.library-file-version",
+      "value": "0"
+    }
+  ],
+  "directory_id": "personal-root:v1",
+  "mime_type": "application/zip",
+  "library_artifact_type": "other",
+  "file_size_bytes": 83989800,
+  "external_connectors_accessed": false
+}

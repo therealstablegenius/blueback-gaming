@@ -1,0 +1,18 @@
+{
+  "source_way_count": 4,
+  "vertices_checked": 10,
+  "ogr_max_delta_degrees": 0,
+  "source_length_m": 216.71,
+  "before_matches": 1,
+  "after_matches": 6,
+  "broad_before_after": [
+    268,
+    149,
+    149
+  ],
+  "seams_before_after": [
+    159,
+    117,
+    117
+  ]
+}

@@ -1,0 +1,3647 @@
+{
+  "samples": 221,
+  "exactCanonicalSamples": 143,
+  "exactSourceMappedSamples": 101,
+  "sourceMappedNameMatches": 99,
+  "maxSourceMappedMidpointOffsetM": 0.3943856459522422,
+  "maxGPSRoundingErrorM": 0.06385574674371451,
+  "nonmatchingMapped": [
+    {
+      "way": 4066358,
+      "edge": 3,
+      "lat": 51.5139808,
+      "lon": -0.08126680832328018,
+      "expected": "Saint Mary Axe",
+      "reported": "ST MARY AXE",
+      "match": false,
+      "sourceSegments": 4,
+      "offsetM": 1.2702798667871685e-10,
+      "coordinateErrorM": 0.025923199514779057,
+      "identityKeys": [
+        "ldn-st_mary_axe"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 23486238,
+      "edge": 1,
+      "lat": 51.4990217,
+      "lon": -0.10850781349627941,
+      "expected": "Dibden Row",
+      "reported": "DIBDIN ROW",
+      "match": false,
+      "sourceSegments": 6,
+      "offsetM": 3.9790171714933936e-13,
+      "coordinateErrorM": 0.0358097749090369,
+      "identityKeys": [
+        "ldn-dibdin_row"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ],
+  "runs": [
+    {
+      "way": 2263981,
+      "edge": 6,
+      "lat": 51.50519240952782,
+      "lon": -0.12948985000000002,
+      "expected": "Horse Guards Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04675842197907892,
+      "identityKeys": [
+        "ldn-horse_guards_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 2424000,
+      "edge": 2,
+      "lat": 51.51394565,
+      "lon": -0.10433278828193843,
+      "expected": "New Bridge Street",
+      "reported": "NEW BRIDGE STREET",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 5.1988261881592415e-11,
+      "coordinateErrorM": 0.04163129514200047,
+      "identityKeys": [
+        "ldn-new_bridge_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 2731109,
+      "edge": 2,
+      "lat": 51.49901455,
+      "lon": -0.10463726534090909,
+      "expected": "Blackfriars Road",
+      "reported": "BLACKFRIARS ROAD",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 2.7512105700325654e-12,
+      "coordinateErrorM": 0.05336225552911274,
+      "identityKeys": [
+        "ldn-blackfriars_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3709268,
+      "edge": 2,
+      "lat": 51.51393205,
+      "lon": -0.0945619077458833,
+      "expected": "Bread Street",
+      "reported": "BREAD STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 2.06583240886956e-13,
+      "coordinateErrorM": 0.008475054068887076,
+      "identityKeys": [
+        "ldn-bread_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3712716,
+      "edge": 3,
+      "lat": 51.51399035,
+      "lon": -0.08934402605000161,
+      "expected": "Princes Street",
+      "reported": "PRINCES STREET",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 4.1696435527866733e-13,
+      "coordinateErrorM": 0.03900377254856565,
+      "identityKeys": [
+        "ldn-princes_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3959463,
+      "edge": 2,
+      "lat": 51.51398965,
+      "lon": -0.0873316283582091,
+      "expected": "Bartholomew Lane",
+      "reported": "BARTHOLOMEW LANE",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 0.000018390050676702626,
+      "coordinateErrorM": 0.04670017973160507,
+      "identityKeys": [
+        "ldn-bartholomew_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 3978893,
+      "edge": 0,
+      "lat": 51.51012267590461,
+      "lon": -0.07301189999999999,
+      "expected": "Shorter Street",
+      "reported": "MANSELL STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.036737513363527895,
+      "identityKeys": [
+        "ldn-shorter_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 3998353,
+      "edge": 2,
+      "lat": 51.5139969,
+      "lon": -0.09338214889299284,
+      "expected": "Cheapside",
+      "reported": "CHEAPSIDE",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 2.3331099126163403e-13,
+      "coordinateErrorM": 0.01517622805107681,
+      "identityKeys": [
+        "ldn-cheapside"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4066358,
+      "edge": 3,
+      "lat": 51.5139808,
+      "lon": -0.08126680832328018,
+      "expected": "Saint Mary Axe",
+      "reported": "ST MARY AXE",
+      "match": false,
+      "sourceSegments": 4,
+      "offsetM": 1.2702798667871685e-10,
+      "coordinateErrorM": 0.025923199514779057,
+      "identityKeys": [
+        "ldn-st_mary_axe"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4075116,
+      "edge": 2,
+      "lat": 51.5139974,
+      "lon": -0.11175107462686676,
+      "expected": "Bell Yard",
+      "reported": "FLEET STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04482712262517192,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4075810,
+      "edge": 1,
+      "lat": 51.5138901,
+      "lon": -0.11660158298886941,
+      "expected": "Houghton Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.030959924115202746,
+      "identityKeys": [
+        "ldn-houghton_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4082555,
+      "edge": 0,
+      "lat": 51.511855823552736,
+      "lon": -0.1294644,
+      "expected": "Newport Place",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03396725012996766,
+      "identityKeys": [
+        "ldn-newport_pl"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4082558,
+      "edge": 0,
+      "lat": 51.511733164648746,
+      "lon": -0.12947765,
+      "expected": "Lisle Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.030395969482894202,
+      "identityKeys": [
+        "ldn-lisle_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4082592,
+      "edge": 0,
+      "lat": 51.510996659680785,
+      "lon": -0.12916705,
+      "expected": "Bear Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03804238056040582,
+      "identityKeys": [
+        "ldn-bear_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4084013,
+      "edge": 2,
+      "lat": 51.51392065,
+      "lon": -0.10072186629913718,
+      "expected": "Ave Maria Lane",
+      "reported": "AVE MARIA LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 4.1778103990785103e-13,
+      "coordinateErrorM": 0.040047843904340234,
+      "identityKeys": [
+        "ldn-ave_maria_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4211205,
+      "edge": 0,
+      "lat": 51.513895700000006,
+      "lon": -0.09042717469931218,
+      "expected": "Grocers' Hall Court",
+      "reported": "GROCERS' HALL COURT",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 1.7665170065271646e-10,
+      "coordinateErrorM": 0.0355213685886755,
+      "identityKeys": [
+        "ldn-grocers_hall_ct"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4223930,
+      "edge": 0,
+      "lat": 51.5139768,
+      "lon": -0.09372327468354374,
+      "expected": "Bow Churchyard",
+      "reported": "BOW CHURCHYARD",
+      "match": true,
+      "sourceSegments": 7,
+      "offsetM": 1.4858422135170744e-13,
+      "coordinateErrorM": 0.029288203842410335,
+      "identityKeys": [
+        "ldn-bow_churchyard"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4231084,
+      "edge": 4,
+      "lat": 51.513944699999996,
+      "lon": -0.08579792001389795,
+      "expected": "Finch Lane",
+      "reported": "FINCH LANE",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 1.031318426763659e-10,
+      "coordinateErrorM": 0.0338525895356744,
+      "identityKeys": [
+        "ldn-finch_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4253274,
+      "edge": 1,
+      "lat": 51.5139911,
+      "lon": -0.10572695189189188,
+      "expected": "St. Bride's Avenue",
+      "reported": "SALISBURY COURT",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.011620193741285971,
+      "identityKeys": [
+        "ldn-st_brides_ave"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4253901,
+      "edge": 5,
+      "lat": 51.49907075,
+      "lon": -0.11634851529298043,
+      "expected": "Upper Marsh",
+      "reported": "UPPER MARSH",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 4.222410389346426e-14,
+      "coordinateErrorM": 0.04362111647352948,
+      "identityKeys": [
+        "ldn-upper_marsh"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4255356,
+      "edge": 1,
+      "lat": 51.5139547,
+      "lon": -0.11109832484143814,
+      "expected": "Chancery Lane",
+      "reported": "CHANCERY LANE",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 8.667984223420195e-11,
+      "coordinateErrorM": 0.040270662552694673,
+      "identityKeys": [
+        "ldn-chancery_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4255743,
+      "edge": 3,
+      "lat": 51.49909815,
+      "lon": -0.10301234787588527,
+      "expected": "Milcote Street",
+      "reported": "MILCOTE STREET",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 3.202372833989377e-14,
+      "coordinateErrorM": 0.02932582765677295,
+      "identityKeys": [
+        "ldn-milcote_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4255746,
+      "edge": 2,
+      "lat": 51.4990284,
+      "lon": -0.10835896720766089,
+      "expected": "Gerridge Street",
+      "reported": "GERRIDGE STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 5.770332237023639e-13,
+      "coordinateErrorM": 0.044585951023822235,
+      "identityKeys": [
+        "ldn-gerridge_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4256437,
+      "edge": 4,
+      "lat": 51.5139847,
+      "lon": -0.10267613835920142,
+      "expected": "Pageantmaster Court",
+      "reported": "PAGEANTMASTER COURT",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 1.921567711964154e-13,
+      "coordinateErrorM": 0.034744313174991145,
+      "identityKeys": [
+        "ldn-pageantmaster_ct"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4358414,
+      "edge": 4,
+      "lat": 51.5110954723966,
+      "lon": -0.1293318,
+      "expected": "Cranbourn Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.054382067937388034,
+      "identityKeys": [
+        "ldn-cranbourn_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4358457,
+      "edge": 0,
+      "lat": 51.510003548245614,
+      "lon": -0.12944365000000002,
+      "expected": "Irving Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.055830385715876625,
+      "identityKeys": [
+        "ldn-irving_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4360035,
+      "edge": 3,
+      "lat": 51.509532711631664,
+      "lon": -0.12931700000000002,
+      "expected": "Orange Street",
+      "reported": "ORANGE STREET",
+      "match": true,
+      "sourceSegments": 9,
+      "offsetM": 1.404770380934409e-10,
+      "coordinateErrorM": 0.03210116290262022,
+      "identityKeys": [
+        "ldn-orange_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4551647,
+      "edge": 0,
+      "lat": 51.513970900000004,
+      "lon": -0.07903064793069978,
+      "expected": "Creechurch Lane",
+      "reported": "CREECHURCH LANE",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 2.1002404904081725e-10,
+      "coordinateErrorM": 0.026810629005751166,
+      "identityKeys": [
+        "ldn-creechurch_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4615506,
+      "edge": 2,
+      "lat": 51.51388275,
+      "lon": -0.11992728730366331,
+      "expected": "Kemble Street",
+      "reported": "KEMBLE STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 3.10735538358669e-14,
+      "coordinateErrorM": 0.034214940187117966,
+      "identityKeys": [
+        "ldn-kemble_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4615509,
+      "edge": 1,
+      "lat": 51.5139645,
+      "lon": -0.1221677256927536,
+      "expected": "Broad Court",
+      "reported": "ARNE STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.058814603042979786,
+      "identityKeys": [
+        "ldn-broad_ct"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4894034,
+      "edge": 2,
+      "lat": 51.511171592784166,
+      "lon": -0.07301525,
+      "expected": "Goodman's Yard",
+      "reported": "CHAMBER STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04852749501903341,
+      "identityKeys": [
+        "ldn-goodmans_yard"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 4976009,
+      "edge": 2,
+      "lat": 51.4990366,
+      "lon": -0.07343470812029822,
+      "expected": "Sweeney Crescent",
+      "reported": "SWEENEY CRESCENT",
+      "match": true,
+      "sourceSegments": 11,
+      "offsetM": 2.7227510198018106e-10,
+      "coordinateErrorM": 0.04890687663794661,
+      "identityKeys": [
+        "ldn-sweeney_crescent"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4976009,
+      "edge": 3,
+      "lat": 51.499213047299044,
+      "lon": -0.07318944999999999,
+      "expected": "Sweeney Crescent",
+      "reported": "SWEENEY CRESCENT",
+      "match": true,
+      "sourceSegments": 11,
+      "offsetM": 1.8927490823178562e-11,
+      "coordinateErrorM": 0.03162616982680648,
+      "identityKeys": [
+        "ldn-sweeney_crescent"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 4976009,
+      "edge": 9,
+      "lat": 51.49986234512,
+      "lon": -0.0730268,
+      "expected": "Sweeney Crescent",
+      "reported": "SWEENEY CRESCENT",
+      "match": true,
+      "sourceSegments": 11,
+      "offsetM": 9.76639884723047e-12,
+      "coordinateErrorM": 0.040842288091316306,
+      "identityKeys": [
+        "ldn-sweeney_crescent"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 5030943,
+      "edge": 0,
+      "lat": 51.512843373126216,
+      "lon": -0.07307359999999999,
+      "expected": "Tenter Passage",
+      "reported": "WEST TENTER STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04993197108178821,
+      "identityKeys": [
+        "ldn-tenter_passage"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 5034982,
+      "edge": 12,
+      "lat": 51.4990703,
+      "lon": -0.09395623079167256,
+      "expected": "Trinity Church Square",
+      "reported": "TRINITY CHURCH SQUARE",
+      "match": true,
+      "sourceSegments": 9,
+      "offsetM": 6.635590424808934e-13,
+      "coordinateErrorM": 0.03702829381050623,
+      "identityKeys": [
+        "ldn-trinity_church_square"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 5130986,
+      "edge": 0,
+      "lat": 51.4991422,
+      "lon": -0.08795068519615114,
+      "expected": "Staple Street",
+      "reported": "STAPLE STREET",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 2.986393451986304e-13,
+      "coordinateErrorM": 0.03117073085354847,
+      "identityKeys": [
+        "ldn-staple_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 7998307,
+      "edge": 10,
+      "lat": 51.4990038,
+      "lon": -0.08846949330739612,
+      "expected": "Manciple Street",
+      "reported": "MANCIPLE STREET",
+      "match": true,
+      "sourceSegments": 13,
+      "offsetM": 3.022861109516339e-10,
+      "coordinateErrorM": 0.04079677553258003,
+      "identityKeys": [
+        "ldn-manciple_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 8114115,
+      "edge": 9,
+      "lat": 51.49904145,
+      "lon": -0.10377347124542144,
+      "expected": "Library Street",
+      "reported": "LIBRARY STREET",
+      "match": true,
+      "sourceSegments": 13,
+      "offsetM": 2.303518813306996e-14,
+      "coordinateErrorM": 0.05979884648428768,
+      "identityKeys": [
+        "ldn-library_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 11668396,
+      "edge": 6,
+      "lat": 51.499253550000006,
+      "lon": -0.0760569887181256,
+      "expected": "Maltby Street",
+      "reported": "MALTBY STREET",
+      "match": true,
+      "sourceSegments": 7,
+      "offsetM": 8.577973494828373e-11,
+      "coordinateErrorM": 0.05010010010540339,
+      "identityKeys": [
+        "ldn-maltby_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 11668442,
+      "edge": 4,
+      "lat": 51.49909195,
+      "lon": -0.0775677835185854,
+      "expected": "Riley Road",
+      "reported": "RILEY ROAD",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 9.565974336450907e-14,
+      "coordinateErrorM": 0.016001354151315112,
+      "identityKeys": [
+        "ldn-riley_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 13868825,
+      "edge": 4,
+      "lat": 51.50215108137451,
+      "lon": -0.07314105,
+      "expected": "Gainsford Street",
+      "reported": "GAINSFORD STREET",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 3.7336116116055393e-10,
+      "coordinateErrorM": 0.009698604744024354,
+      "identityKeys": [
+        "ldn-gainsford_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 23485810,
+      "edge": 0,
+      "lat": 51.49906295,
+      "lon": -0.11089211864664286,
+      "expected": "Burdett Street",
+      "reported": "BURDETT STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 0,
+      "coordinateErrorM": 0.009928980239008926,
+      "identityKeys": [
+        "ldn-burdett_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 23485831,
+      "edge": 2,
+      "lat": 51.4990268,
+      "lon": -0.10975337684210287,
+      "expected": "Emery Street",
+      "reported": "EMERY STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 4.782987168225454e-14,
+      "coordinateErrorM": 0.034317391779755076,
+      "identityKeys": [
+        "ldn-emery_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 23485871,
+      "edge": 2,
+      "lat": 51.4990268,
+      "lon": -0.10988388477366245,
+      "expected": "Pearman Street",
+      "reported": "PEARMAN STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 1.7261608201478713e-13,
+      "coordinateErrorM": 0.023652663774942715,
+      "identityKeys": [
+        "ldn-pearman_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 23486238,
+      "edge": 1,
+      "lat": 51.4990217,
+      "lon": -0.10850781349627941,
+      "expected": "Dibden Row",
+      "reported": "DIBDIN ROW",
+      "match": false,
+      "sourceSegments": 6,
+      "offsetM": 3.9790171714933936e-13,
+      "coordinateErrorM": 0.0358097749090369,
+      "identityKeys": [
+        "ldn-dibdin_row"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 23486242,
+      "edge": 0,
+      "lat": 51.49915555,
+      "lon": -0.1090676897580641,
+      "expected": "Morley Street",
+      "reported": "MORLEY STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 1.4178011299660466e-10,
+      "coordinateErrorM": 0.05451278420615028,
+      "identityKeys": [
+        "ldn-morley_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 24396782,
+      "edge": 6,
+      "lat": 51.49909165,
+      "lon": -0.09361117383367337,
+      "expected": "Trinity Street",
+      "reported": "TRINITY STREET",
+      "match": true,
+      "sourceSegments": 7,
+      "offsetM": 3.344442675906384e-10,
+      "coordinateErrorM": 0.04078184130477864,
+      "identityKeys": [
+        "ldn-trinity_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 24810169,
+      "edge": 0,
+      "lat": 51.513953,
+      "lon": -0.10140260877349978,
+      "expected": "Stationers Hall Court",
+      "reported": "LUDGATE HILL",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.027103041815597334,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 24841799,
+      "edge": 1,
+      "lat": 51.50118725110936,
+      "lon": -0.07307330000000001,
+      "expected": "Shad Thames",
+      "reported": "SHAD THAMES",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 2.9735613514750703e-10,
+      "coordinateErrorM": 0.03483645416858377,
+      "identityKeys": [
+        "ldn-shad_thames"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 25803160,
+      "edge": 0,
+      "lat": 51.513813999999996,
+      "lon": -0.11787983867495488,
+      "expected": "Kingsway",
+      "reported": "KINGSWAY",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.01117616721610188,
+      "identityKeys": [
+        "ldn-kingsway"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 25803163,
+      "edge": 1,
+      "lat": 51.51381765,
+      "lon": -0.11798105048699932,
+      "expected": "Kingsway",
+      "reported": "KINGSWAY",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 1.2600869930401046e-13,
+      "coordinateErrorM": 0.03911867433160249,
+      "identityKeys": [
+        "ldn-kingsway"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 26163261,
+      "edge": 0,
+      "lat": 51.499008,
+      "lon": -0.0738963147909984,
+      "expected": "Druid Street",
+      "reported": "DRUID STREET",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 2.9660276936360386e-10,
+      "coordinateErrorM": 0.021814965099844517,
+      "identityKeys": [
+        "ldn-druid_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 26248224,
+      "edge": 2,
+      "lat": 51.49904685,
+      "lon": -0.09031420310630489,
+      "expected": "Tabard Street",
+      "reported": "TABARD STREET",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 2.2552066571456259e-10,
+      "coordinateErrorM": 0.02183884316418369,
+      "identityKeys": [
+        "ldn-tabard_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 31476941,
+      "edge": 2,
+      "lat": 51.5139499,
+      "lon": -0.12299729821668606,
+      "expected": "Long Acre",
+      "reported": "LONG ACRE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 3.3977323198652504e-13,
+      "coordinateErrorM": 0.02346785391364285,
+      "identityKeys": [
+        "ldn-long_acre"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 32984563,
+      "edge": 1,
+      "lat": 51.51397865,
+      "lon": -0.12461571612284317,
+      "expected": "Odhams Walk",
+      "reported": "ODHAMS WALK",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.043643968869729176,
+      "identityKeys": [
+        "ldn-odhams_walk"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 35160763,
+      "edge": 2,
+      "lat": 51.4990067,
+      "lon": -0.08374212990430625,
+      "expected": "City Walk",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.034588076724561816,
+      "identityKeys": [
+        "ldn-city_walk"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 36918245,
+      "edge": 0,
+      "lat": 51.5139629,
+      "lon": -0.0776748186666643,
+      "expected": "St James's Passage",
+      "reported": "MITRE SQUARE",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.01678485799448229,
+      "identityKeys": [
+        "ldn-st_jamess_passage"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 36918249,
+      "edge": 1,
+      "lat": 51.51395345,
+      "lon": -0.07869456130167231,
+      "expected": "Sugar Bakers Court",
+      "reported": "MITRE STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.058592384153033056,
+      "identityKeys": [
+        "ldn-sugar_bakers_ct"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 37458970,
+      "edge": 1,
+      "lat": 51.5139834,
+      "lon": -0.12547157696031297,
+      "expected": "Cucumber Alley",
+      "reported": "EARLHAM STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.053307034785475764,
+      "identityKeys": [
+        "ldn-cucumber_alley"
+      ],
+      "sourceIDInBundle": false,
+      "structure": "building_passage"
+    },
+    {
+      "way": 39276071,
+      "edge": 0,
+      "lat": 51.51399845,
+      "lon": -0.10255180765920803,
+      "expected": "Old Bailey",
+      "reported": "LUDGATE HILL",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05183588700077525,
+      "identityKeys": [
+        "ldn-old_bailey"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 39348255,
+      "edge": 0,
+      "lat": 51.499042349999996,
+      "lon": -0.08032779883659381,
+      "expected": "Bell Yard Mews",
+      "reported": "BELL YARD MEWS",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 5.7197337202503786e-11,
+      "coordinateErrorM": 0.04138087943351742,
+      "identityKeys": [
+        "ldn-bell_yard_mews"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 44048199,
+      "edge": 8,
+      "lat": 51.503225262157414,
+      "lon": -0.07301545,
+      "expected": "Shad Thames",
+      "reported": "CURLEW STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04270817714794522,
+      "identityKeys": [
+        "ldn-shad_thames"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 52336854,
+      "edge": 0,
+      "lat": 51.49904715,
+      "lon": -0.07465189362656949,
+      "expected": "Millstream Road",
+      "reported": "MILLSTREAM ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.01825279494218843,
+      "identityKeys": [
+        "ldn-millstream_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 55964453,
+      "edge": 2,
+      "lat": 51.513896373216596,
+      "lon": -0.07318875,
+      "expected": "Braham Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.045011858436957874,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 75650480,
+      "edge": 0,
+      "lat": 51.499003450000004,
+      "lon": -0.08594129519230836,
+      "expected": "Weston Street",
+      "reported": "WESTON STREET",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 0.3943856459522422,
+      "coordinateErrorM": 0.054109969027421885,
+      "identityKeys": [
+        "ldn-weston_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 95100742,
+      "edge": 5,
+      "lat": 51.513026105291004,
+      "lon": -0.12944475,
+      "expected": "Shaftesbury Avenue",
+      "reported": "SHAFTESBURY AVENUE",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 3.0152316548935603e-14,
+      "coordinateErrorM": 0.020912945681919513,
+      "identityKeys": [
+        "ldn-shaftesbury_ave"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 122768812,
+      "edge": 3,
+      "lat": 51.513986349999996,
+      "lon": -0.09655897080882556,
+      "expected": "New Change",
+      "reported": "NEW CHANGE",
+      "match": true,
+      "sourceSegments": 9,
+      "offsetM": 2.1149883304946603e-10,
+      "coordinateErrorM": 0.03901444602217589,
+      "identityKeys": [
+        "ldn-new_change"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 129861228,
+      "edge": 4,
+      "lat": 51.49902365,
+      "lon": -0.12028960072098785,
+      "expected": "Albert Embankment",
+      "reported": "ALBERT EMBANKMENT",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 4.625518967120415e-11,
+      "coordinateErrorM": 0.04778769929247323,
+      "identityKeys": [
+        "ldn-albert_embankment"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 139732196,
+      "edge": 0,
+      "lat": 51.4990438,
+      "lon": -0.1259914386938774,
+      "expected": "Old Palace Yard",
+      "reported": "OLD PALACE YARD",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 9.09204197615561e-13,
+      "coordinateErrorM": 0.03768196152617786,
+      "identityKeys": [
+        "ldn-old_palace_yard"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 148386201,
+      "edge": 3,
+      "lat": 51.51376085,
+      "lon": -0.1186577074995252,
+      "expected": "Kean Street",
+      "reported": "KEAN STREET",
+      "match": true,
+      "sourceSegments": 8,
+      "offsetM": 1.5503967019288393e-10,
+      "coordinateErrorM": 0.02625718349109103,
+      "identityKeys": [
+        "ldn-kean_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 148519536,
+      "edge": 1,
+      "lat": 51.513918700000005,
+      "lon": -0.12368735648428546,
+      "expected": "Endell Street",
+      "reported": "ENDELL STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 2.6344190872975405e-10,
+      "coordinateErrorM": 0.04153547974932189,
+      "identityKeys": [
+        "ldn-endell_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 148519545,
+      "edge": 5,
+      "lat": 51.5139554,
+      "lon": -0.12486052329594316,
+      "expected": "Shelton Street",
+      "reported": "SHELTON STREET",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 1.9197807555011505e-13,
+      "coordinateErrorM": 0.05543800263032562,
+      "identityKeys": [
+        "ldn-shelton_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 148677460,
+      "edge": 1,
+      "lat": 51.5138862,
+      "lon": -0.10617945228650152,
+      "expected": "Salisbury Court",
+      "reported": "SALISBURY COURT",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 2.3579589788815693e-13,
+      "coordinateErrorM": 0.03843763635210739,
+      "identityKeys": [
+        "ldn-salisbury_ct"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 148685785,
+      "edge": 1,
+      "lat": 51.513983800000005,
+      "lon": -0.10792996759410817,
+      "expected": "Bouverie Street",
+      "reported": "BOUVERIE STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 2.7129303173426958e-11,
+      "coordinateErrorM": 0.022376899478662254,
+      "identityKeys": [
+        "ldn-bouverie_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 155450991,
+      "edge": 1,
+      "lat": 51.513955100000004,
+      "lon": -0.12105782134615188,
+      "expected": "Martlett Court",
+      "reported": "DRURY LANE",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.016646386934531247,
+      "identityKeys": [
+        "ldn-martlett_ct"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 156046868,
+      "edge": 0,
+      "lat": 51.50882287985049,
+      "lon": -0.07304864999999999,
+      "expected": "East Smithfield",
+      "reported": "ST. KATHARINE'S WAY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.02769369389186613,
+      "identityKeys": [
+        "ldn-east_smithfield"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 156731609,
+      "edge": 0,
+      "lat": 51.5139954,
+      "lon": -0.07810327586207053,
+      "expected": "Mitre Passage",
+      "reported": "MITRE SQUARE",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04845585233099061,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 158615405,
+      "edge": 0,
+      "lat": 51.513989,
+      "lon": -0.10508501035689252,
+      "expected": "Bride Lane",
+      "reported": "BRIDE LANE",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 4.291951627173458e-13,
+      "coordinateErrorM": 0.0007174950295327585,
+      "identityKeys": [
+        "ldn-bride_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 173705538,
+      "edge": 1,
+      "lat": 51.499158800000004,
+      "lon": -0.11453050020215579,
+      "expected": "Carlisle Lane",
+      "reported": "CARLISLE LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04117431189428747,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": "yes"
+    },
+    {
+      "way": 209060806,
+      "edge": 0,
+      "lat": 51.51396685,
+      "lon": -0.12513638593294563,
+      "expected": "Neal Street",
+      "reported": "EARLHAM STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.031522270711558394,
+      "identityKeys": [
+        "ldn-neal_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 217241358,
+      "edge": 1,
+      "lat": 51.5139923,
+      "lon": -0.12658837024584008,
+      "expected": "Shorts Gardens",
+      "reported": "SHORTS GARDENS",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 3.0525165762340723e-10,
+      "coordinateErrorM": 0.042109282819280704,
+      "identityKeys": [
+        "ldn-shorts_gardens"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 227778914,
+      "edge": 1,
+      "lat": 51.51136227370518,
+      "lon": -0.07300785,
+      "expected": "Mansell Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.032192366024464236,
+      "identityKeys": [
+        "ldn-mansell_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 236140104,
+      "edge": 1,
+      "lat": 51.5138067,
+      "lon": -0.11775563609320865,
+      "expected": "Kingsway",
+      "reported": "KINGSWAY",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 1.510002291461466e-10,
+      "coordinateErrorM": 0.04184329946112659,
+      "identityKeys": [
+        "ldn-kingsway"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 237130353,
+      "edge": 0,
+      "lat": 51.513929950000005,
+      "lon": -0.12728946683735154,
+      "expected": "Mercer Street",
+      "reported": "MERCER STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 2.684061943330184e-10,
+      "coordinateErrorM": 0.03281662616876711,
+      "identityKeys": [
+        "ldn-mercer_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 245703049,
+      "edge": 1,
+      "lat": 51.50677342549801,
+      "lon": -0.07329564999999999,
+      "expected": "St. Katharine's Way",
+      "reported": "ST KATHARINE WAY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05321354414937224,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": "building_passage"
+    },
+    {
+      "way": 245703052,
+      "edge": 0,
+      "lat": 51.506821281016485,
+      "lon": -0.0733223,
+      "expected": "Cloister Walk",
+      "reported": "CLOISTER WALK",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 3.4047104376233547e-10,
+      "coordinateErrorM": 0.03755908199879423,
+      "identityKeys": [
+        "ldn-cloister_walk"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 245866921,
+      "edge": 6,
+      "lat": 51.499129100000005,
+      "lon": -0.10626912146650092,
+      "expected": "Waterloo Road",
+      "reported": "WATERLOO ROAD",
+      "match": true,
+      "sourceSegments": 7,
+      "offsetM": 2.3884519331704754e-10,
+      "coordinateErrorM": 0.01395625982374558,
+      "identityKeys": [
+        "ldn-waterloo_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 246431957,
+      "edge": 1,
+      "lat": 51.50888642504546,
+      "lon": -0.0730317,
+      "expected": "East Smithfield",
+      "reported": "ST. KATHARINE'S WAY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05168021237918267,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 246431959,
+      "edge": 1,
+      "lat": 51.50875732591289,
+      "lon": -0.07313729999999999,
+      "expected": "East Smithfield",
+      "reported": "ST. KATHARINE'S WAY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.041812925469519195,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 256389404,
+      "edge": 2,
+      "lat": 51.501251915694354,
+      "lon": -0.12944245,
+      "expected": "Great George Street",
+      "reported": "OLD QUEEN STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03256501720701977,
+      "identityKeys": [
+        "ldn-great_george_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 264966078,
+      "edge": 2,
+      "lat": 51.51381229836829,
+      "lon": -0.1294861,
+      "expected": "Charing Cross Road",
+      "reported": "CHARING CROSS ROAD",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 1.212124132996567e-10,
+      "coordinateErrorM": 0.03392914782204287,
+      "identityKeys": [
+        "ldn-charing_cross_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 293352944,
+      "edge": 3,
+      "lat": 51.513988850000004,
+      "lon": -0.07673250558852927,
+      "expected": "Aldgate Square",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03810485074648639,
+      "identityKeys": [
+        "ldn-aldgate_square"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 331069828,
+      "edge": 4,
+      "lat": 51.5139268,
+      "lon": -0.08393854618144406,
+      "expected": "Bishopsgate",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03852418162945848,
+      "identityKeys": [
+        "ldn-bishopsgate"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 377346227,
+      "edge": 0,
+      "lat": 51.5075502341637,
+      "lon": -0.12942510000000002,
+      "expected": "Cockspur Street",
+      "reported": "COCKSPUR STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 5.276702373715077e-11,
+      "coordinateErrorM": 0.026972217867922237,
+      "identityKeys": [
+        "ldn-cockspur_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 409903515,
+      "edge": 5,
+      "lat": 51.51006808025552,
+      "lon": -0.0730107,
+      "expected": "Mansell Street",
+      "reported": "MANSELL STREET",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 3.5267307084137215e-10,
+      "coordinateErrorM": 0.022623648498723413,
+      "identityKeys": [
+        "ldn-mansell_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 415825301,
+      "edge": 0,
+      "lat": 51.513997200000006,
+      "lon": -0.07539706006005717,
+      "expected": "Aldgate High Street",
+      "reported": "ALDGATE HIGH STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 3.5468671471536967e-10,
+      "coordinateErrorM": 0.022649455284260826,
+      "identityKeys": [
+        "ldn-aldgate_high_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 419361751,
+      "edge": 2,
+      "lat": 51.50270974362881,
+      "lon": -0.12949175000000002,
+      "expected": "Horse Guards Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.033385531531546234,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 419361752,
+      "edge": 4,
+      "lat": 51.501299625534735,
+      "lon": -0.1289064,
+      "expected": "Great George Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.050059926325082535,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 435778605,
+      "edge": 0,
+      "lat": 51.5139792,
+      "lon": -0.07590050241763627,
+      "expected": "St. Botolph Row",
+      "reported": "ALDGATE HIGH STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04103582490861074,
+      "identityKeys": [
+        "ldn-st_botolph_row"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 474368741,
+      "edge": 0,
+      "lat": 51.49944749414557,
+      "lon": -0.12949905,
+      "expected": "Broad Sanctuary",
+      "reported": "THE SANCTUARY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05511730494579745,
+      "identityKeys": [
+        "ldn-broad_sanctuary"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 474718698,
+      "edge": 0,
+      "lat": 51.5139717,
+      "lon": -0.12268670075528837,
+      "expected": "Broad Court",
+      "reported": "LONG ACRE",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03930723775067532,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": "building_passage"
+    },
+    {
+      "way": 475189369,
+      "edge": 0,
+      "lat": 51.5139526,
+      "lon": -0.10845933451581999,
+      "expected": "Pleydell Court",
+      "reported": "PLEYDELL STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05019751460760269,
+      "identityKeys": [
+        "ldn-pleydell_ct"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 478293168,
+      "edge": 8,
+      "lat": 51.5139792,
+      "lon": -0.07581208037864937,
+      "expected": "Aldgate High Street",
+      "reported": "ALDGATE HIGH STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.022949787746748475,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 478293187,
+      "edge": 2,
+      "lat": 51.51391315,
+      "lon": -0.07726375992307717,
+      "expected": "Aldgate Square",
+      "reported": "MITRE SQUARE",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.02356780941240345,
+      "identityKeys": [
+        "ldn-aldgate_square"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 479911431,
+      "edge": 0,
+      "lat": 51.51399845,
+      "lon": -0.10256221704545693,
+      "expected": "Ludgate Hill",
+      "reported": "LUDGATE HILL",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 1.1554643461903894e-13,
+      "coordinateErrorM": 0.05230199029532081,
+      "identityKeys": [
+        "ldn-ludgate_hill"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 492882685,
+      "edge": 6,
+      "lat": 51.49903275,
+      "lon": -0.08113715904605297,
+      "expected": "Bermondsey Street",
+      "reported": "BERMONDSEY STREET",
+      "match": true,
+      "sourceSegments": 11,
+      "offsetM": 8.41845410809362e-11,
+      "coordinateErrorM": 0.029933096845135985,
+      "identityKeys": [
+        "ldn-bermondsey_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 497711859,
+      "edge": 3,
+      "lat": 51.49900555,
+      "lon": -0.10481876678571357,
+      "expected": "Blackfriars Road",
+      "reported": "BLACKFRIARS ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05263658256706734,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 497712883,
+      "edge": 3,
+      "lat": 51.49903615,
+      "lon": -0.1047231282722511,
+      "expected": "Blackfriars Road",
+      "reported": "BLACKFRIARS ROAD",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 2.335157337833884e-13,
+      "coordinateErrorM": 0.018916707531207548,
+      "identityKeys": [
+        "ldn-blackfriars_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 498958794,
+      "edge": 0,
+      "lat": 51.50130713819149,
+      "lon": -0.12947345,
+      "expected": "Great George Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03477143839362294,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 498958810,
+      "edge": 1,
+      "lat": 51.50825673605016,
+      "lon": -0.12948145,
+      "expected": "Pall Mall East",
+      "reported": "PALL MALL EAST",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 2.1518295130702088e-10,
+      "coordinateErrorM": 0.042842264208593585,
+      "identityKeys": [
+        "ldn-pall_mall_east"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 511856173,
+      "edge": 0,
+      "lat": 51.513990750000005,
+      "lon": -0.1100325514925341,
+      "expected": "Fleet Street",
+      "reported": "FLEET STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 3.3016410673608063e-10,
+      "coordinateErrorM": 0.04171250458068801,
+      "identityKeys": [
+        "ldn-fleet_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 511856174,
+      "edge": 2,
+      "lat": 51.51398275,
+      "lon": -0.11030075286884189,
+      "expected": "Fleet Street",
+      "reported": "FLEET STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 3.786624912753114e-10,
+      "coordinateErrorM": 0.03267447320349191,
+      "identityKeys": [
+        "ldn-fleet_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 515540038,
+      "edge": 0,
+      "lat": 51.506557901130435,
+      "lon": -0.12942455,
+      "expected": "The Mall",
+      "reported": "THE MALL",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.033065284496482064,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 537868877,
+      "edge": 1,
+      "lat": 51.4990205,
+      "lon": -0.07914443790283701,
+      "expected": "Tower Bridge Road",
+      "reported": "TOWER BRIDGE ROAD",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 1.2834485489160153e-13,
+      "coordinateErrorM": 0.06339519650411964,
+      "identityKeys": [
+        "ldn-tower_bridge_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539989779,
+      "edge": 0,
+      "lat": 51.5139497,
+      "lon": -0.09544092031481963,
+      "expected": "Cheapside Passage",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.0338491833168618,
+      "identityKeys": [
+        "ldn-cheapside_passage"
+      ],
+      "sourceIDInBundle": false,
+      "structure": "building_passage"
+    },
+    {
+      "way": 543416713,
+      "edge": 13,
+      "lat": 51.513892600000005,
+      "lon": -0.10441824237362644,
+      "expected": "New Bridge Street",
+      "reported": "NEW BRIDGE STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04758864708822194,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 544668959,
+      "edge": 0,
+      "lat": 51.499141,
+      "lon": -0.09473240984455687,
+      "expected": "Swan Street",
+      "reported": "SWAN STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 3.2673378855231533e-13,
+      "coordinateErrorM": 0.028402078394046112,
+      "identityKeys": [
+        "ldn-swan_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 553438227,
+      "edge": 3,
+      "lat": 51.5139794,
+      "lon": -0.10199022846034875,
+      "expected": "Ludgate Hill",
+      "reported": "LUDGATE HILL",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04725715511818189,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 559766160,
+      "edge": 0,
+      "lat": 51.51347282332269,
+      "lon": -0.12946560000000001,
+      "expected": "Moor Street",
+      "reported": "MOOR STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 2.6148983635102674e-10,
+      "coordinateErrorM": 0.03398126300670327,
+      "identityKeys": [
+        "ldn-moor_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 616199342,
+      "edge": 0,
+      "lat": 51.49962627402958,
+      "lon": -0.12948094999999998,
+      "expected": "Storey's Gate",
+      "reported": "STOREY'S GATE",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 1.9302037216387394e-10,
+      "coordinateErrorM": 0.03070112733810251,
+      "identityKeys": [
+        "ldn-storeys_gate"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 627823015,
+      "edge": 9,
+      "lat": 51.4991026,
+      "lon": -0.08554745116883294,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 10,
+      "offsetM": 2.1744958647683707e-13,
+      "coordinateErrorM": 0.05440861041051188,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 632689625,
+      "edge": 1,
+      "lat": 51.5139653,
+      "lon": -0.10937353906420026,
+      "expected": "Old Mitre Court",
+      "reported": "OLD MITRE COURT",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.0462056719539692,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": "building_passage"
+    },
+    {
+      "way": 645099809,
+      "edge": 0,
+      "lat": 51.50718188092783,
+      "lon": -0.1294805,
+      "expected": "Cockspur Court",
+      "reported": "SPRING GARDENS",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03709291426750477,
+      "identityKeys": [
+        "ldn-cockspur_ct"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 666149161,
+      "edge": 3,
+      "lat": 51.49901065,
+      "lon": -0.10671230606276777,
+      "expected": "Dodson Street",
+      "reported": "DODSON STREET",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 2.457944515776367e-13,
+      "coordinateErrorM": 0.044361083666285286,
+      "identityKeys": [
+        "ldn-dodson_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 705296134,
+      "edge": 0,
+      "lat": 51.49901405,
+      "lon": -0.11234095676328448,
+      "expected": "Baylis Road",
+      "reported": "BAYLIS ROAD",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 4.524846975063397e-13,
+      "coordinateErrorM": 0.0063212457518711076,
+      "identityKeys": [
+        "ldn-baylis_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 732964444,
+      "edge": 6,
+      "lat": 51.51396435,
+      "lon": -0.10990729196703608,
+      "expected": "Fleet Street",
+      "reported": "FLEET STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04389936129283524,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 734642866,
+      "edge": 1,
+      "lat": 51.499001050000004,
+      "lon": -0.10060088870964842,
+      "expected": "Borough Road",
+      "reported": "BOROUGH ROAD",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 3.9245820317321217e-10,
+      "coordinateErrorM": 0.009511127376051432,
+      "identityKeys": [
+        "ldn-borough_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 734646009,
+      "edge": 1,
+      "lat": 51.4990001,
+      "lon": -0.09674952006689388,
+      "expected": "Harper Road",
+      "reported": "HARPER ROAD",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 0.016728688422521874,
+      "coordinateErrorM": 0.03507280912310698,
+      "identityKeys": [
+        "ldn-harper_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 765558982,
+      "edge": 3,
+      "lat": 51.49900955,
+      "lon": -0.08589312822580522,
+      "expected": "Weston Street",
+      "reported": "WESTON STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05087602907302701,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 769163795,
+      "edge": 3,
+      "lat": 51.49900755,
+      "lon": -0.10489939360586978,
+      "expected": "Blackfriars Road",
+      "reported": "BLACKFRIARS ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05703888092325059,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 776630481,
+      "edge": 0,
+      "lat": 51.506392318241275,
+      "lon": -0.12949275,
+      "expected": "The Mall",
+      "reported": "THE MALL",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03943478528065657,
+      "identityKeys": [
+        "ldn-the_mall"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 778797468,
+      "edge": 0,
+      "lat": 51.5139799,
+      "lon": -0.10923157939698491,
+      "expected": "Hare Place",
+      "reported": "HARE PLACE",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 2.17139189102646e-13,
+      "coordinateErrorM": 0.031192192706973765,
+      "identityKeys": [
+        "ldn-hare_pl"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 796359336,
+      "edge": 4,
+      "lat": 51.5003243170424,
+      "lon": -0.07313895000000001,
+      "expected": "Jamaica Road",
+      "reported": "JAMAICA ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03546283422709306,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 819286445,
+      "edge": 1,
+      "lat": 51.4990076,
+      "lon": -0.11267357080745333,
+      "expected": "Westminster Bridge Road",
+      "reported": "WESTMINSTER BRIDGE ROAD",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 2.6943987064987387e-10,
+      "coordinateErrorM": 0.05354799098044438,
+      "identityKeys": [
+        "ldn-westminster_bridge_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 827528607,
+      "edge": 5,
+      "lat": 51.51395955,
+      "lon": -0.1269742590161688,
+      "expected": "Monmouth Street",
+      "reported": "MONMOUTH STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 1.0770422281078388e-13,
+      "coordinateErrorM": 0.05321082542152962,
+      "identityKeys": [
+        "ldn-monmouth_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 839767667,
+      "edge": 0,
+      "lat": 51.51396975,
+      "lon": -0.09232802210682459,
+      "expected": "King Street",
+      "reported": "KING STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 2.3170187617492624e-13,
+      "coordinateErrorM": 0.027872107513935058,
+      "identityKeys": [
+        "ldn-king_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 839773466,
+      "edge": 1,
+      "lat": 51.50020889604316,
+      "lon": -0.07305205000000001,
+      "expected": "Jamaica Road",
+      "reported": "JAMAICA ROAD",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 3.21023440111426e-13,
+      "coordinateErrorM": 0.012080054361961594,
+      "identityKeys": [
+        "ldn-jamaica_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 851962646,
+      "edge": 2,
+      "lat": 51.50025891797753,
+      "lon": -0.0730387,
+      "expected": "Jamaica Road",
+      "reported": "JAMAICA ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.02270613973294185,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 853090097,
+      "edge": 0,
+      "lat": 51.499025,
+      "lon": -0.09983867172061427,
+      "expected": "Southwark Bridge Road",
+      "reported": "SOUTHWARK BRIDGE ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.022749699667672166,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 853090100,
+      "edge": 0,
+      "lat": 51.499025,
+      "lon": -0.09986499859154882,
+      "expected": "Southwark Bridge Road",
+      "reported": "SOUTHWARK BRIDGE ROAD",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 7.832467515419025e-11,
+      "coordinateErrorM": 0.00009760540144653663,
+      "identityKeys": [
+        "ldn-southwark_bridge_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 907843910,
+      "edge": 5,
+      "lat": 51.513990050000004,
+      "lon": -0.07518351737451401,
+      "expected": "Aldgate High Street",
+      "reported": "ALDGATE HIGH STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03389500035780512,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 949065963,
+      "edge": 4,
+      "lat": 51.513935450000005,
+      "lon": -0.12072099483582752,
+      "expected": "Drury Lane",
+      "reported": "DRURY LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05009527847851297,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 958579203,
+      "edge": 3,
+      "lat": 51.5139591,
+      "lon": -0.09226404188707998,
+      "expected": "King Street",
+      "reported": "KING STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.011503997573961644,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 967121624,
+      "edge": 6,
+      "lat": 51.49914315,
+      "lon": -0.10456956831325302,
+      "expected": "Blackfriars Road",
+      "reported": "BLACKFRIARS ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03426038955362684,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1013566022,
+      "edge": 5,
+      "lat": 51.4990641,
+      "lon": -0.11630527295597448,
+      "expected": "Upper Marsh",
+      "reported": "UPPER MARSH",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.02194830778692902,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1018387286,
+      "edge": 0,
+      "lat": 51.513962250000006,
+      "lon": -0.07357928065994651,
+      "expected": "Mansell Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.033949243062002095,
+      "identityKeys": [
+        "ldn-mansell_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1018387289,
+      "edge": 0,
+      "lat": 51.51169932584135,
+      "lon": -0.07301915,
+      "expected": "Mansell Street",
+      "reported": "PORTSOKEN STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03773196428616472,
+      "identityKeys": [
+        "ldn-mansell_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1033559490,
+      "edge": 1,
+      "lat": 51.51397955,
+      "lon": -0.12817581847389414,
+      "expected": "Shaftesbury Avenue",
+      "reported": "SHAFTESBURY AVENUE",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 0,
+      "coordinateErrorM": 0.051648372807237844,
+      "identityKeys": [
+        "ldn-shaftesbury_ave"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1033679089,
+      "edge": 0,
+      "lat": 51.51399235,
+      "lon": -0.12519505880681742,
+      "expected": "Earlham Street",
+      "reported": "EARLHAM STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 8.080354954141696e-13,
+      "coordinateErrorM": 0.03917441285487273,
+      "identityKeys": [
+        "ldn-earlham_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1047531181,
+      "edge": 0,
+      "lat": 51.51398395,
+      "lon": -0.07342785775139744,
+      "expected": "Mansell Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.011317810032488584,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1050122789,
+      "edge": 0,
+      "lat": 51.499006449999996,
+      "lon": -0.11700214716749006,
+      "expected": "Lambeth Palace Road",
+      "reported": "LAMBETH PALACE ROAD",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 1.9980357413648713e-10,
+      "coordinateErrorM": 0.05112163848516335,
+      "identityKeys": [
+        "ldn-lambeth_palace_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1050122793,
+      "edge": 1,
+      "lat": 51.499006449999996,
+      "lon": -0.11702095712024774,
+      "expected": "Lambeth Palace Road",
+      "reported": "LAMBETH PALACE ROAD",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 3.074201807667348e-10,
+      "coordinateErrorM": 0.05018205799345407,
+      "identityKeys": [
+        "ldn-lambeth_palace_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1053164440,
+      "edge": 0,
+      "lat": 51.509988299999996,
+      "lon": -0.0730087,
+      "expected": "Mansell Street",
+      "reported": "MANSELL STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03933581844901252,
+      "identityKeys": [
+        "ldn-mansell_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1067864781,
+      "edge": 0,
+      "lat": 51.499006800000004,
+      "lon": -0.09140774754285991,
+      "expected": "Great Dover Street",
+      "reported": "GREAT DOVER STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 2.447697661601059e-10,
+      "coordinateErrorM": 0.028315527020010535,
+      "identityKeys": [
+        "ldn-great_dover_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1080574840,
+      "edge": 0,
+      "lat": 51.51398875,
+      "lon": -0.12834172173913092,
+      "expected": "Stacey Street",
+      "reported": "STACEY STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.0338543239828809,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1088102148,
+      "edge": 6,
+      "lat": 51.499002000000004,
+      "lon": -0.11688384396355561,
+      "expected": "Lambeth Palace Road",
+      "reported": "LAMBETH PALACE ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.010813301695948666,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1094378642,
+      "edge": 0,
+      "lat": 51.49900715,
+      "lon": -0.09212366636106917,
+      "expected": "Globe Street",
+      "reported": "GLOBE STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 3.044900883304965e-10,
+      "coordinateErrorM": 0.028520336272902222,
+      "identityKeys": [
+        "ldn-globe_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1094378643,
+      "edge": 1,
+      "lat": 51.4990065,
+      "lon": -0.09233487844827751,
+      "expected": "Cole Street",
+      "reported": "COLE STREET",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 4.848205518250188e-13,
+      "coordinateErrorM": 0.05629379351175552,
+      "identityKeys": [
+        "ldn-cole_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1127848226,
+      "edge": 0,
+      "lat": 51.50626887798043,
+      "lon": -0.1294339,
+      "expected": "The Mall",
+      "reported": "THE MALL",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.015248383636558407,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1138020835,
+      "edge": 3,
+      "lat": 51.50315550702341,
+      "lon": -0.1293021,
+      "expected": "Horse Guards Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05531390162313701,
+      "identityKeys": [
+        "ldn-horse_guards_rd"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1150983291,
+      "edge": 1,
+      "lat": 51.4990024,
+      "lon": -0.10164025777777824,
+      "expected": "Lancaster Street",
+      "reported": "LANCASTER STREET",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 6.092150774553543e-13,
+      "coordinateErrorM": 0.047977743915443384,
+      "identityKeys": [
+        "ldn-lancaster_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1163050945,
+      "edge": 3,
+      "lat": 51.499013700000006,
+      "lon": -0.0971061947712406,
+      "expected": "Newington Causeway",
+      "reported": "NEWINGTON CAUSEWAY",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 2.7024137097661704e-10,
+      "coordinateErrorM": 0.03602052698361506,
+      "identityKeys": [
+        "ldn-newington_causeway"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1193826480,
+      "edge": 1,
+      "lat": 51.5139602,
+      "lon": -0.0924434799999996,
+      "expected": "King Street",
+      "reported": "KING STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.040018099147713655,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1193831052,
+      "edge": 1,
+      "lat": 51.513937850000005,
+      "lon": -0.09206169187919411,
+      "expected": "Ironmonger Lane",
+      "reported": "IRONMONGER LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.027100982198557718,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1194037878,
+      "edge": 3,
+      "lat": 51.51375925000001,
+      "lon": -0.08925048890728664,
+      "expected": "Princes Street",
+      "reported": "PRINCES STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04383721393011114,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1194037879,
+      "edge": 3,
+      "lat": 51.5137874,
+      "lon": -0.08909619713989707,
+      "expected": "Princes Street",
+      "reported": "PRINCES STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.046575374223549015,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1196613715,
+      "edge": 7,
+      "lat": 51.5030808737435,
+      "lon": -0.1294613,
+      "expected": "Horse Guards Road",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.02509351122452749,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1233542549,
+      "edge": 2,
+      "lat": 51.4991258,
+      "lon": -0.10643501231985346,
+      "expected": "Waterloo Road",
+      "reported": "WATERLOO ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.02228036313213803,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1233592474,
+      "edge": 2,
+      "lat": 51.49907445,
+      "lon": -0.1163992945939332,
+      "expected": "Upper Marsh",
+      "reported": "UPPER MARSH",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.054094293543109344,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1253614667,
+      "edge": 4,
+      "lat": 51.513997450000005,
+      "lon": -0.07371439160584098,
+      "expected": "Mansell Street",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.056968478133846416,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1258910354,
+      "edge": 0,
+      "lat": 51.499548585133496,
+      "lon": -0.12946175,
+      "expected": "Broad Sanctuary",
+      "reported": "BROAD SANCTUARY",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 4.87379562098942e-13,
+      "coordinateErrorM": 0.04932556123128337,
+      "identityKeys": [
+        "ldn-broad_sanctuary"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1278889013,
+      "edge": 0,
+      "lat": 51.51399055,
+      "lon": -0.08681810499999895,
+      "expected": "Threadneedle Street",
+      "reported": "THREADNEEDLE STREET",
+      "match": true,
+      "sourceSegments": 6,
+      "offsetM": 1.6890590262369302e-13,
+      "coordinateErrorM": 0.05061937544216627,
+      "identityKeys": [
+        "ldn-threadneedle_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1298255715,
+      "edge": 0,
+      "lat": 51.51395925,
+      "lon": -0.09099766809169713,
+      "expected": "Old Jewry",
+      "reported": "OLD JEWRY",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 1.0892055752157292e-10,
+      "coordinateErrorM": 0.036100091692705796,
+      "identityKeys": [
+        "ldn-old_jewry"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1323650763,
+      "edge": 0,
+      "lat": 51.499345481829636,
+      "lon": -0.1293395,
+      "expected": "The Sanctuary",
+      "reported": "THE SANCTUARY",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.06385574674371451,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1323879686,
+      "edge": 7,
+      "lat": 51.513995300000005,
+      "lon": -0.12826785000000335,
+      "expected": "Stacey Street",
+      "reported": "STACEY STREET",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 3.0161561665924345e-10,
+      "coordinateErrorM": 0.03497538127312698,
+      "identityKeys": [
+        "ldn-stacey_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1340149842,
+      "edge": 0,
+      "lat": 51.5139159,
+      "lon": -0.1181319671290725,
+      "expected": "Kingsway",
+      "reported": "KINGSWAY",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.011362530018150397,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1340214130,
+      "edge": 3,
+      "lat": 51.51397215,
+      "lon": -0.12054897591304951,
+      "expected": "Drury Lane",
+      "reported": "DRURY LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.016781170074149403,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1344366178,
+      "edge": 3,
+      "lat": 51.51397095,
+      "lon": -0.12307576808510301,
+      "expected": "Long Acre",
+      "reported": "LONG ACRE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.017003210567241907,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1344366186,
+      "edge": 3,
+      "lat": 51.51393795,
+      "lon": -0.12290330454545487,
+      "expected": "Long Acre",
+      "reported": "LONG ACRE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.021819887699835696,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1351442618,
+      "edge": 0,
+      "lat": 51.499557800000005,
+      "lon": -0.07900384621008918,
+      "expected": "Tower Bridge Road",
+      "reported": "TOWER BRIDGE ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.024683348796663823,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1352962175,
+      "edge": 1,
+      "lat": 51.51112499049296,
+      "lon": -0.07302375,
+      "expected": "Goodman's Yard",
+      "reported": "CHAMBER STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.017352656241694617,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1353658501,
+      "edge": 3,
+      "lat": 51.51318142120137,
+      "lon": -0.0730436,
+      "expected": "Alie Street",
+      "reported": "ALIE STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.054464797774552084,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1353658503,
+      "edge": 0,
+      "lat": 51.51200019712714,
+      "lon": -0.07300845,
+      "expected": "Mansell Street",
+      "reported": "PORTSOKEN STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.038124701766677996,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1353670891,
+      "edge": 0,
+      "lat": 51.513998900000004,
+      "lon": -0.07478289171597818,
+      "expected": "Little Somerset Street",
+      "reported": "LITTLE SOMERSET STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.013423686602286475,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1353722377,
+      "edge": 3,
+      "lat": 51.513264939763786,
+      "lon": -0.0730837,
+      "expected": "Alie Street",
+      "reported": "ALIE STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.02183839155312723,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1353722380,
+      "edge": 1,
+      "lat": 51.513225791571486,
+      "lon": -0.0730728,
+      "expected": "Alie Street",
+      "reported": "ALIE STREET",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 1.8656398596771427e-13,
+      "coordinateErrorM": 0.027024504471788197,
+      "identityKeys": [
+        "ldn-alie_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1368850091,
+      "edge": 3,
+      "lat": 51.4995355,
+      "lon": -0.07879388770263793,
+      "expected": "Tower Bridge Road",
+      "reported": "TOWER BRIDGE ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.056201393644515193,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1377485900,
+      "edge": 2,
+      "lat": 51.513941,
+      "lon": -0.08403445327301748,
+      "expected": "Bishopsgate",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.0314014535732629,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1382171884,
+      "edge": 2,
+      "lat": 51.49900275,
+      "lon": -0.09944430352563258,
+      "expected": "Borough Road",
+      "reported": "BOROUGH ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03488480772716583,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1393312152,
+      "edge": 1,
+      "lat": 51.49904415,
+      "lon": -0.09725956326294644,
+      "expected": "Newington Causeway",
+      "reported": "NEWINGTON CAUSEWAY",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03456646987843106,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1394404270,
+      "edge": 7,
+      "lat": 51.49903865,
+      "lon": -0.11212425397849421,
+      "expected": "Baylis Road",
+      "reported": "BAYLIS ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04275301815272855,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1410985740,
+      "edge": 2,
+      "lat": 51.4991154,
+      "lon": -0.10902444167514325,
+      "expected": "Morley Street",
+      "reported": "MORLEY STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.05403322100792629,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1412486569,
+      "edge": 2,
+      "lat": 51.49904575,
+      "lon": -0.10827334848523149,
+      "expected": "Gerridge Street",
+      "reported": "GERRIDGE STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03684737412951376,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1415496964,
+      "edge": 1,
+      "lat": 51.51391275,
+      "lon": -0.10446331939461898,
+      "expected": "New Bridge Street",
+      "reported": "NEW BRIDGE STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03555421540454815,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1432367286,
+      "edge": 1,
+      "lat": 51.49941039010989,
+      "lon": -0.129476,
+      "expected": "Broad Sanctuary",
+      "reported": "THE SANCTUARY",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04342703287477434,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1432378740,
+      "edge": 2,
+      "lat": 51.499172,
+      "lon": -0.07404578235294351,
+      "expected": "Druid Street",
+      "reported": "DRUID STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.015082851418488759,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1432619394,
+      "edge": 2,
+      "lat": 51.5139923,
+      "lon": -0.10287440080000555,
+      "expected": "Ludgate Hill",
+      "reported": "PAGEANTMASTER COURT",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04343106054995533,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1432890522,
+      "edge": 2,
+      "lat": 51.49907335,
+      "lon": -0.09160994001718847,
+      "expected": "Great Dover Street",
+      "reported": "GREAT DOVER STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03918311342784769,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1436007164,
+      "edge": 4,
+      "lat": 51.49910965,
+      "lon": -0.08121708644688702,
+      "expected": "Bermonsdey Street",
+      "reported": "BERMONDSEY STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03941987362905828,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1436219047,
+      "edge": 0,
+      "lat": 51.513981,
+      "lon": -0.07975236810036121,
+      "expected": "Bury Street",
+      "reported": "BURY STREET",
+      "match": true,
+      "sourceSegments": 3,
+      "offsetM": 1.7987148056614107e-13,
+      "coordinateErrorM": 0.02550091403403415,
+      "identityKeys": [
+        "ldn-bury_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1442101167,
+      "edge": 0,
+      "lat": 51.5139883,
+      "lon": -0.09977546464645996,
+      "expected": "St Paul's Churchyard",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04638368706549374,
+      "identityKeys": [
+        "ldn-st_pauls_churchyard"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1443532555,
+      "edge": 0,
+      "lat": 51.49912135,
+      "lon": -0.08543172854899567,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04326555925294724,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1443532559,
+      "edge": 4,
+      "lat": 51.499030700000006,
+      "lon": -0.08546680211558497,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.036101922183341136,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1445283567,
+      "edge": 1,
+      "lat": 51.5139852,
+      "lon": -0.09201949999999928,
+      "expected": "Ironmonger Lane",
+      "reported": "IRONMONGER LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 0,
+      "coordinateErrorM": 0.04117661407745206,
+      "identityKeys": [
+        "ldn-ironmonger_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1457225155,
+      "edge": 3,
+      "lat": 51.4995019,
+      "lon": -0.10653790919571235,
+      "expected": "Waterloo Road",
+      "reported": "WATERLOO ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.012787451811528466,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1477901858,
+      "edge": 0,
+      "lat": 51.511974003700274,
+      "lon": -0.12947340000000002,
+      "expected": "Newport Court",
+      "reported": "LONDON GRID",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.027715109599725632,
+      "identityKeys": [
+        "ldn-newport_ct"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1489670825,
+      "edge": 6,
+      "lat": 51.513970650000005,
+      "lon": -0.11114799349565671,
+      "expected": "Chancery Lane",
+      "reported": "CHANCERY LANE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.03896460482455421,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1490231601,
+      "edge": 0,
+      "lat": 51.4990432,
+      "lon": -0.09665914074823077,
+      "expected": "Harper Road",
+      "reported": "HARPER ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.024306845774976337,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1498208822,
+      "edge": 1,
+      "lat": 51.4991125,
+      "lon": -0.09136065789473835,
+      "expected": "Great Dover Street",
+      "reported": "GREAT DOVER STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.06049871603770919,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1510572416,
+      "edge": 0,
+      "lat": 51.5139908,
+      "lon": -0.12669116305732558,
+      "expected": "Seven Dials Court",
+      "reported": "SHORTS GARDENS",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.02496574154291468,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1512329200,
+      "edge": 8,
+      "lat": 51.5139602,
+      "lon": -0.09269085217794884,
+      "expected": "Cheapside",
+      "reported": "CHEAPSIDE",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.024506270574997685,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1526056254,
+      "edge": 0,
+      "lat": 51.513998650000005,
+      "lon": -0.11040921228763359,
+      "expected": "Clifford's Inn Passage",
+      "reported": "FLEET STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04164520638126037,
+      "identityKeys": [
+        "ldn-cliffords_inn_passage"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1556748510,
+      "edge": 1,
+      "lat": 51.50009331260199,
+      "lon": -0.07304664999999999,
+      "expected": "Tanner Street",
+      "reported": "JAMAICA ROAD",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.04241738396102121,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1556854757,
+      "edge": 0,
+      "lat": 51.5138741,
+      "lon": -0.1041866206514659,
+      "expected": "New Bridge Street",
+      "reported": "NEW BRIDGE STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.028540693544405842,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1566748656,
+      "edge": 1,
+      "lat": 51.4990314,
+      "lon": -0.09961813607681805,
+      "expected": "Newington Court",
+      "reported": "NEWINGTON COURT",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 5.470849232661511e-13,
+      "coordinateErrorM": 0.045515596020708815,
+      "identityKeys": [
+        "ldn-newington_ct"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1566824860,
+      "edge": 1,
+      "lat": 51.4990138,
+      "lon": -0.10843070957297488,
+      "expected": "Gerridge Street",
+      "reported": "GERRIDGE STREET",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.030012721412072212,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1566824865,
+      "edge": 2,
+      "lat": 51.49901285,
+      "lon": -0.112857189407634,
+      "expected": "Westminster Bridge Road",
+      "reported": "WESTMINSTER BRIDGE ROAD",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.02123941834841134,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1566843581,
+      "edge": 1,
+      "lat": 51.49904295,
+      "lon": -0.12584136233183923,
+      "expected": "Old Palace Yard",
+      "reported": "ABINGDON STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "coordinateErrorM": 0.025719025381081884,
+      "identityKeys": [],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1575746153,
+      "edge": 1,
+      "lat": 51.51395505,
+      "lon": -0.12063081954689861,
+      "expected": "Drury Lane",
+      "reported": "DRURY LANE",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 2.854633628144434e-13,
+      "coordinateErrorM": 0.013684373562680579,
+      "identityKeys": [
+        "ldn-drury_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1594809826,
+      "edge": 0,
+      "lat": 51.500133774560545,
+      "lon": -0.07301674999999999,
+      "expected": "Jamaica Road",
+      "reported": "JAMAICA ROAD",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 1.4694085889896268e-13,
+      "coordinateErrorM": 0.03049499321852685,
+      "identityKeys": [
+        "ldn-jamaica_rd"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ]
+}

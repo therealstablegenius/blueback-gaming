@@ -1,0 +1,134 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "ways": [
+    {
+      "source_id": 1065083431,
+      "source_url": "https://www.openstreetmap.org/way/1065083431",
+      "source_timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 12,
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lanes:backward": "1",
+        "lanes:forward": "1",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "coordinates": [
+        [
+          -0.0841383,
+          51.5134164
+        ],
+        [
+          -0.0838688,
+          51.5134216
+        ]
+      ],
+      "nodes": [
+        107587,
+        1678245252
+      ],
+      "identity_keys": [
+        "ldn-leadenhall_st"
+      ],
+      "width_m_estimate": 9,
+      "reference_only": false,
+      "runtime_mapped": "reserve candidate",
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1276258938,
+      "source_url": "https://www.openstreetmap.org/way/1276258938",
+      "source_timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 9,
+      "tags": {
+        "cycleway": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "coordinates": [
+        [
+          -0.0838688,
+          51.5134216
+        ],
+        [
+          -0.0838189,
+          51.5134226
+        ],
+        [
+          -0.0837469,
+          51.5134241
+        ]
+      ],
+      "nodes": [
+        1678245252,
+        1312454038,
+        3381130089
+      ],
+      "identity_keys": [
+        "ldn-leadenhall_st"
+      ],
+      "width_m_estimate": 9,
+      "reference_only": false,
+      "runtime_mapped": "reserve candidate",
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1420261254,
+      "source_url": "https://www.openstreetmap.org/way/1420261254",
+      "source_timestamp": "2026-08-31 20:42:36+00:00",
+      "version": 2,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "20 mph",
+        "name": "Leadenhall Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt"
+      },
+      "coordinates": [
+        [
+          -0.0828347,
+          51.5134565
+        ],
+        [
+          -0.0827214,
+          51.5134607
+        ],
+        [
+          -0.0826986,
+          51.5134615
+        ],
+        [
+          -0.082569,
+          51.5134661
+        ]
+      ],
+      "nodes": [
+        13050873705,
+        3816097109,
+        2203268985,
+        9694087364
+      ],
+      "identity_keys": [
+        "ldn-leadenhall_st"
+      ],
+      "width_m_estimate": 9,
+      "reference_only": false,
+      "runtime_mapped": "reserve candidate",
+      "gameplay_verified": false
+    }
+  ],
+  "notes": "All IDs already in canonical inventory. Source centerline reconstruction; adjoining existing width 9m render estimate, not lane survey; no turn/access or full traversal claim, especially Cornhill/Gracechurch/Bishopsgate conditional vehicle access."
+}

@@ -1,0 +1,966 @@
+{
+  "nodes": {
+    "364280": {
+      "tags": {},
+      "coordinates": [
+        -0.1046158,
+        51.5009622
+      ]
+    },
+    "10572179": {
+      "tags": {},
+      "coordinates": [
+        -0.1026089,
+        51.5137273
+      ]
+    },
+    "10572180": {
+      "tags": {},
+      "coordinates": [
+        -0.1027576,
+        51.5134168
+      ]
+    },
+    "12354833": {
+      "tags": {
+        "highway": "turning_circle",
+        "source": "https://www.lambeth.gov.uk/sites/default/files/SouthBankSpineRoute_OnlineEngagement_VideoSlides.pdf#page=14"
+      },
+      "coordinates": [
+        -0.1175866,
+        51.502932
+      ]
+    },
+    "25472347": {
+      "tags": {
+        "ref:GB:tflcid": "RWG055261",
+        "traffic_calming": "table"
+      },
+      "coordinates": [
+        -0.1162006,
+        51.50514
+      ]
+    },
+    "25472682": {
+      "tags": {},
+      "coordinates": [
+        -0.1165958,
+        51.5047072
+      ]
+    },
+    "25499046": {
+      "tags": {
+        "surface": "paving_stones",
+        "traffic_calming": "table"
+      },
+      "coordinates": [
+        -0.1058765,
+        51.5010793
+      ]
+    },
+    "25503851": {
+      "tags": {},
+      "coordinates": [
+        -0.1026363,
+        51.5135994
+      ]
+    },
+    "514356662": {
+      "tags": {},
+      "coordinates": [
+        -0.105758,
+        51.5010675
+      ]
+    },
+    "538090949": {
+      "tags": {},
+      "coordinates": [
+        -0.1171373,
+        51.503904
+      ]
+    },
+    "1166455187": {
+      "tags": {},
+      "coordinates": [
+        -0.1175679,
+        51.5030567
+      ]
+    },
+    "1646306110": {
+      "tags": {},
+      "coordinates": [
+        -0.1169132,
+        51.5042777
+      ]
+    },
+    "1646306119": {
+      "tags": {},
+      "coordinates": [
+        -0.1168204,
+        51.5044173
+      ]
+    },
+    "1646306122": {
+      "tags": {},
+      "coordinates": [
+        -0.1167509,
+        51.5045122
+      ]
+    },
+    "1646306164": {
+      "tags": {},
+      "coordinates": [
+        -0.1164282,
+        51.5048958
+      ]
+    },
+    "2482745464": {
+      "tags": {
+        "button_operated": "yes",
+        "crossing": "traffic_signals",
+        "crossing:island": "no",
+        "crossing:markings": "dots",
+        "crossing:signals": "yes",
+        "crossing_ref": "pelican",
+        "highway": "crossing",
+        "kerb": "lowered",
+        "tactile_paving": "yes"
+      },
+      "coordinates": [
+        -0.1048323,
+        51.5009735
+      ]
+    },
+    "3933711350": {
+      "tags": {
+        "highway": "crossing"
+      },
+      "coordinates": [
+        -0.1047357,
+        51.5009685
+      ]
+    },
+    "4630855193": {
+      "tags": {},
+      "coordinates": [
+        -0.1027169,
+        51.5134497
+      ]
+    },
+    "4969460348": {
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:island": "no",
+        "crossing:markings": "zebra",
+        "crossing_ref": "zebra",
+        "flashing_lights": "always",
+        "highway": "crossing",
+        "tactile_paving": "yes"
+      },
+      "coordinates": [
+        -0.1175577,
+        51.5030914
+      ]
+    },
+    "6074519069": {
+      "tags": {
+        "bus": "yes",
+        "name": "London Eye",
+        "public_transport": "stop_position"
+      },
+      "coordinates": [
+        -0.1166205,
+        51.5046736
+      ]
+    },
+    "6074519071": {
+      "tags": {
+        "bus": "yes",
+        "name": "Jubilee Gardens",
+        "public_transport": "stop_position"
+      },
+      "coordinates": [
+        -0.1168813,
+        51.5043321
+      ]
+    },
+    "6795774946": {
+      "tags": {},
+      "coordinates": [
+        -0.1169722,
+        51.5041793
+      ]
+    },
+    "7882427821": {
+      "tags": {
+        "highway": "traffic_signals",
+        "traffic_signals:direction": "forward"
+      },
+      "coordinates": [
+        -0.1049968,
+        51.5009895
+      ]
+    },
+    "7882427822": {
+      "tags": {
+        "cycleway": "asl",
+        "direction": "forward"
+      },
+      "coordinates": [
+        -0.1048948,
+        51.5009768
+      ]
+    },
+    "8601368622": {
+      "tags": {},
+      "coordinates": [
+        -0.1055208,
+        51.5010509
+      ]
+    },
+    "9226543172": {
+      "tags": {},
+      "coordinates": [
+        -0.1052031,
+        51.5010144
+      ]
+    },
+    "10680799473": {
+      "tags": {},
+      "coordinates": [
+        -0.116712,
+        51.5045603
+      ]
+    },
+    "12806885030": {
+      "tags": {},
+      "coordinates": [
+        -0.0972685,
+        51.5122704
+      ]
+    },
+    "12806885032": {
+      "tags": {},
+      "coordinates": [
+        -0.0975127,
+        51.5122803
+      ]
+    },
+    "12844339580": {
+      "tags": {},
+      "coordinates": [
+        -0.102686,
+        51.5134868
+      ]
+    },
+    "12844339583": {
+      "tags": {},
+      "coordinates": [
+        -0.1026119,
+        51.5136715
+      ]
+    },
+    "12957319533": {
+      "tags": {},
+      "coordinates": [
+        -0.1053879,
+        51.501038
+      ]
+    }
+  },
+  "ways": [
+    {
+      "id": 2731434,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Belvedere Road",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "paving_stones",
+        "source:proposed:oneway": "https://www.lambeth.gov.uk/sites/default/files/SouthBankSpineRoute_OnlineEngagement_VideoSlides.pdf#page=23",
+        "surface": "asphalt",
+        "traffic_calming": "cushion",
+        "wikidata": "Q64364447"
+      },
+      "shared_nodes": [
+        4969460348,
+        538090949
+      ]
+    },
+    {
+      "id": 4253560,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Chicheley Street",
+        "name:etymology:wikidata": "Q2376957",
+        "postal_code": "SE1",
+        "sidewalk:left": "yes",
+        "sidewalk:left:surface": "paving_stones",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "width": "7.5",
+        "wikidata": "Q65971259"
+      },
+      "shared_nodes": [
+        12354833
+      ]
+    },
+    {
+      "id": 4255728,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Webber Row",
+        "oneway": "yes",
+        "sidewalk:both": "separate"
+      },
+      "shared_nodes": [
+        25499046
+      ]
+    },
+    {
+      "id": 38069235,
+      "tags": {
+        "highway": "footway",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        1646306119
+      ]
+    },
+    {
+      "id": 40498323,
+      "tags": {
+        "alt_name": "Blackfriars Lane",
+        "highway": "residential",
+        "maxspeed": "20 mph",
+        "name": "Black Friars Lane",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        10572180
+      ]
+    },
+    {
+      "id": 99951411,
+      "tags": {
+        "bicycle": "yes",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "maxspeed": "20 mph",
+        "name": "Pilgrim Street",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        10572179
+      ]
+    },
+    {
+      "id": 146971010,
+      "tags": {
+        "bicycle": "yes",
+        "cycleway": "opposite",
+        "highway": "pedestrian",
+        "maxspeed": "20 mph",
+        "motor_vehicle:conditional": "no @ (Mo-Fr 08:00-18:00)",
+        "name": "Carter Lane",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "source:name": "OS_OpenData_StreetView",
+        "surface": "paving_stones"
+      },
+      "shared_nodes": [
+        10572180
+      ]
+    },
+    {
+      "id": 151793293,
+      "tags": {
+        "access": "private",
+        "highway": "service",
+        "not:name": "College Street",
+        "service": "driveway",
+        "surface": "paved"
+      },
+      "shared_nodes": [
+        1646306110
+      ]
+    },
+    {
+      "id": 151793295,
+      "tags": {
+        "highway": "service",
+        "service": "parking_aisle",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        1646306122
+      ]
+    },
+    {
+      "id": 151793297,
+      "tags": {
+        "highway": "service",
+        "service": "driveway"
+      },
+      "shared_nodes": [
+        1646306164
+      ]
+    },
+    {
+      "id": 173539806,
+      "tags": {
+        "bicycle": "designated",
+        "highway": "living_street",
+        "maxspeed": "20 mph",
+        "name": "Ludgate Broadway",
+        "source": "bing",
+        "source:name": "OS_OpenData_Locator",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        10572179,
+        12844339583,
+        25503851,
+        12844339580,
+        4630855193,
+        10572180
+      ]
+    },
+    {
+      "id": 216773808,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "paving_stones"
+      },
+      "shared_nodes": [
+        538090949
+      ]
+    },
+    {
+      "id": 240228802,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Belvedere Road",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "paving_stones",
+        "source:proposed:oneway": "https://www.lambeth.gov.uk/sites/default/files/SouthBankSpineRoute_OnlineEngagement_VideoSlides.pdf#page=23",
+        "surface": "asphalt",
+        "wikidata": "Q64364447"
+      },
+      "shared_nodes": [
+        538090949,
+        6795774946,
+        1646306110,
+        6074519071,
+        1646306119,
+        1646306122,
+        10680799473,
+        6074519069,
+        25472682,
+        1646306164
+      ]
+    },
+    {
+      "id": 371146645,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Belvedere Road",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk": "both",
+        "source:proposed:oneway": "https://www.lambeth.gov.uk/sites/default/files/SouthBankSpineRoute_OnlineEngagement_VideoSlides.pdf#page=23",
+        "surface": "asphalt",
+        "wikidata": "Q64364447"
+      },
+      "shared_nodes": [
+        1646306164,
+        25472347
+      ]
+    },
+    {
+      "id": 376614608,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Belvedere Road",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "paving_stones",
+        "surface": "asphalt",
+        "wikidata": "Q64364447"
+      },
+      "shared_nodes": [
+        25472347
+      ]
+    },
+    {
+      "id": 407944600,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxweight": "7.5",
+        "name": "Webber Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q66809441"
+      },
+      "shared_nodes": [
+        25499046,
+        514356662,
+        8601368622,
+        12957319533,
+        9226543172
+      ]
+    },
+    {
+      "id": 468562249,
+      "tags": {
+        "highway": "footway",
+        "name": "Cobb's Court",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        25503851
+      ]
+    },
+    {
+      "id": 497711858,
+      "tags": {
+        "cycleway:left": "separate",
+        "cycleway:left:oneway": "no",
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Blackfriars Road",
+        "name:etymology:wikidata": "Q880843",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "ref": "A201",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q15030879"
+      },
+      "shared_nodes": [
+        364280
+      ]
+    },
+    {
+      "id": 524069779,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Belvedere Road",
+        "sidewalk:both:surface": "paving_stones",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "surface": "asphalt",
+        "traffic_calming": "cushion",
+        "wikidata": "Q64364447"
+      },
+      "shared_nodes": [
+        12354833
+      ]
+    },
+    {
+      "id": 724606713,
+      "tags": {
+        "highway": "footway",
+        "lit": "no",
+        "surface": "paving_stones"
+      },
+      "shared_nodes": [
+        6795774946
+      ]
+    },
+    {
+      "id": 874013944,
+      "tags": {
+        "access": "private",
+        "highway": "service"
+      },
+      "shared_nodes": [
+        1646306119
+      ]
+    },
+    {
+      "id": 921844536,
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Webber Street",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "sidewalk": "both",
+        "surface": "asphalt",
+        "wikidata": "Q66809441"
+      },
+      "shared_nodes": [
+        364280
+      ]
+    },
+    {
+      "id": 1054948046,
+      "tags": {
+        "cycleway": "opposite",
+        "highway": "unclassified",
+        "lane_markings": "no",
+        "maxspeed": "20 mph",
+        "name": "Pilgrim Street",
+        "note": "A very narrow road, one car width. There isn't a separate contraflow lane for bicycles, but signs/road markings indicate that bicycles can ignore the oneway restriction",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        10572179
+      ]
+    },
+    {
+      "id": 1069976316,
+      "tags": {
+        "cycleway:left": "lane",
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxweight": "7.5",
+        "name": "Webber Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q66809441"
+      },
+      "shared_nodes": [
+        9226543172,
+        7882427821
+      ]
+    },
+    {
+      "id": 1069976317,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxweight": "7.5",
+        "name": "Webber Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q66809441"
+      },
+      "shared_nodes": [
+        7882427821,
+        7882427822,
+        2482745464,
+        3933711350,
+        364280
+      ]
+    },
+    {
+      "id": 1087347194,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Webber Street",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q66809441"
+      },
+      "shared_nodes": [
+        25499046
+      ]
+    },
+    {
+      "id": 1144455513,
+      "tags": {
+        "crossing": "uncontrolled",
+        "crossing:markings": "zebra",
+        "flashing_lights": "always",
+        "footway": "crossing",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        4969460348
+      ]
+    },
+    {
+      "id": 1147935974,
+      "tags": {
+        "access": "private",
+        "highway": "service"
+      },
+      "shared_nodes": [
+        10680799473
+      ]
+    },
+    {
+      "id": 1256937721,
+      "tags": {
+        "cycleway:left": "separate",
+        "cycleway:right": "no",
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Blackfriars Road",
+        "name:etymology:wikidata": "Q880843",
+        "operator": "Transport for London",
+        "operator:wikidata": "Q682520",
+        "ref": "A201",
+        "sidewalk:left": "no",
+        "sidewalk:right": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q15030879"
+      },
+      "shared_nodes": [
+        364280
+      ]
+    },
+    {
+      "id": 1262632166,
+      "tags": {
+        "highway": "service",
+        "lit": "yes",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        12354833
+      ]
+    },
+    {
+      "id": 1336509875,
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Belvedere Road",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk:both:surface": "paving_stones",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "source:proposed:oneway": "https://www.lambeth.gov.uk/sites/default/files/SouthBankSpineRoute_OnlineEngagement_VideoSlides.pdf#page=23",
+        "surface": "asphalt",
+        "traffic_calming": "cushion",
+        "wikidata": "Q64364447"
+      },
+      "shared_nodes": [
+        12354833,
+        1166455187,
+        4969460348
+      ]
+    },
+    {
+      "id": 1383345646,
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Distaff Lane",
+        "ref:GB:usrn": "8100172",
+        "sidewalk": "both",
+        "surface": "paving_stones"
+      },
+      "shared_nodes": [
+        12806885032
+      ]
+    },
+    {
+      "id": 1383345647,
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Distaff Lane",
+        "ref:GB:usrn": "8100172",
+        "sidewalk": "both",
+        "surface": "paving_stones"
+      },
+      "shared_nodes": [
+        12806885030
+      ]
+    },
+    {
+      "id": 1383345649,
+      "tags": {
+        "highway": "unclassified",
+        "maxspeed": "20 mph",
+        "name": "Distaff Lane",
+        "ref:GB:usrn": "8100172",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        12806885032,
+        12806885030
+      ]
+    },
+    {
+      "id": 1409631127,
+      "tags": {
+        "highway": "pedestrian",
+        "lit": "yes",
+        "mapillary": "1890888714586708",
+        "maxspeed": "20 mph",
+        "motor_vehicle": "delivery",
+        "name": "Concert Hall Approach",
+        "name:etymology:wikidata": "Q647390",
+        "oneway": "yes",
+        "oneway:bicycle": "no",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "survey:date": "2023-01-01"
+      },
+      "shared_nodes": [
+        25472347
+      ]
+    },
+    {
+      "id": 1410171119,
+      "tags": {
+        "crossing": "traffic_signals",
+        "crossing:markings": "dots",
+        "crossing:signals": "yes",
+        "footway": "crossing",
+        "highway": "footway",
+        "lit": "yes",
+        "surface": "asphalt"
+      },
+      "shared_nodes": [
+        2482745464
+      ]
+    },
+    {
+      "id": 1410173353,
+      "tags": {
+        "check_date:width": "2016-01-08",
+        "cyclestreets_id": "73172",
+        "foot": "no",
+        "highway": "cycleway",
+        "is_sidepath": "yes",
+        "lanes": "2",
+        "lit": "yes",
+        "name": "Blackfriars Road",
+        "oneway": "no",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "no",
+        "surface": "asphalt",
+        "width": "3.75"
+      },
+      "shared_nodes": [
+        3933711350
+      ]
+    },
+    {
+      "id": 1566777343,
+      "tags": {
+        "highway": "service",
+        "lit": "yes",
+        "surface": "paved"
+      },
+      "shared_nodes": [
+        8601368622
+      ]
+    }
+  ],
+  "restriction_relations": [
+    {
+      "id": 6093452,
+      "tags": {
+        "except": "bicycle",
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "w",
+          "ref": 497711858,
+          "role": "from"
+        },
+        {
+          "type": "n",
+          "ref": 364280,
+          "role": "via"
+        },
+        {
+          "type": "w",
+          "ref": 921844536,
+          "role": "to"
+        }
+      ]
+    },
+    {
+      "id": 6093477,
+      "tags": {
+        "except": "bicycle",
+        "restriction": "no_right_turn",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "w",
+          "ref": 1256937721,
+          "role": "from"
+        },
+        {
+          "type": "n",
+          "ref": 364280,
+          "role": "via"
+        },
+        {
+          "type": "w",
+          "ref": 1069976317,
+          "role": "to"
+        }
+      ]
+    },
+    {
+      "id": 12463780,
+      "tags": {
+        "proposed:except": "bicycle",
+        "proposed:restriction": "only_right_turn",
+        "proposed:type": "restriction",
+        "source": "http://moderngov.southwark.gov.uk/documents/s94599/Report%20-%20Great%20Suffolk%20Street.pdf#page=6",
+        "type": "restriction"
+      },
+      "members": [
+        {
+          "type": "w",
+          "ref": 1069976317,
+          "role": "from"
+        },
+        {
+          "type": "n",
+          "ref": 364280,
+          "role": "via"
+        },
+        {
+          "type": "w",
+          "ref": 497711858,
+          "role": "to"
+        }
+      ]
+    }
+  ]
+}

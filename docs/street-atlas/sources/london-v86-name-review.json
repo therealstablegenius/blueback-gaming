@@ -1,0 +1,24 @@
+[
+  {
+    "identity_key": "ldn-st_mary_axe",
+    "source_way": 4066358,
+    "source_name": "Saint Mary Axe",
+    "runtime_name": "ST MARY AXE",
+    "offset_m": 1.2702798667871685e-10,
+    "independent_name_evidence_url": "https://www.cityoflondon.gov.uk/things-to-do/architecture/city-churches-and-religious-buildings/st-andrew-undershaft",
+    "review_date": "2026-12-26",
+    "decision": "Existing runtime spelling corroborated by municipal source; retain; alternate raw source spelling only, not a new identity",
+    "limitations": "Name corroboration only, not municipal centerline geometry or field-survey certification. No source map reproduced."
+  },
+  {
+    "identity_key": "ldn-dibdin_row",
+    "source_way": 23486238,
+    "source_name": "Dibden Row",
+    "runtime_name": "DIBDIN ROW",
+    "offset_m": 3.9790171714933936e-13,
+    "independent_name_evidence_url": "https://www.lambeth.gov.uk/sites/default/files/2021-07/pl-Local-Views-SPD-07092020-Part-4.pdf#page=2",
+    "review_date": "2026-12-26",
+    "decision": "Existing runtime spelling corroborated by municipal source; retain; alternate raw source spelling only, not a new identity",
+    "limitations": "Name corroboration only, not municipal centerline geometry or field-survey certification. No source map reproduced."
+  }
+]

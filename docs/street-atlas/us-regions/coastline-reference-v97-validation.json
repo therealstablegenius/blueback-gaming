@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "source_records_checked": 4244,
+  "features_replayed": 4244,
+  "held_rechecked": 0,
+  "vertices_replayed": 1584403,
+  "state_territory_associations_replayed": 4269,
+  "unassociated_replayed": 3,
+  "maximum_vertex_coordinate_difference_degrees": 2.842170943040401e-14,
+  "maximum_rounding_length_difference_m": 0.0004998412571950439,
+  "unique_geodesic_length_km": 64204.18841,
+  "source_files_checked": 2,
+  "chunks_checked": 9,
+  "runtime_mapped": 0,
+  "gameplay_verified": 0
+}

@@ -1,0 +1,107 @@
+{
+  "totalRoadSegments": 7293,
+  "samples": 5,
+  "exactCanonicalSamples": 5,
+  "exactSourceMappedSamples": 5,
+  "sourceMappedNameMatches": 5,
+  "maxSourceMappedMidpointOffsetM": 2.7491814614410088e-11,
+  "maxGPSRoundingErrorM": 0.051975318358949175,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 60908712,
+      "edge": 0,
+      "lat": 51.50730635,
+      "lon": -0.09650475,
+      "expected": "New Globe Walk",
+      "reported": "NEW GLOBE WALK",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 2.2722123814071055e-13,
+      "sameNameOffsetM": 2.2722123814071055e-13,
+      "nearestRenderedOffsetM": 2.2722123814071055e-13,
+      "coordinateErrorM": 0.04263897713045138,
+      "identityKeys": [
+        "ldn-new_globe_walk"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 60908712,
+      "edge": 1,
+      "lat": 51.5075043,
+      "lon": -0.09645034999999999,
+      "expected": "New Globe Walk",
+      "reported": "NEW GLOBE WALK",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 0,
+      "sameNameOffsetM": 0,
+      "nearestRenderedOffsetM": 0,
+      "coordinateErrorM": 0.04127197329217586,
+      "identityKeys": [
+        "ldn-new_globe_walk"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 60908712,
+      "edge": 2,
+      "lat": 51.50776745,
+      "lon": -0.0963832,
+      "expected": "New Globe Walk",
+      "reported": "NEW GLOBE WALK",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 2.2575005915566032e-13,
+      "sameNameOffsetM": 2.2575005915566032e-13,
+      "nearestRenderedOffsetM": 2.2575005915566032e-13,
+      "coordinateErrorM": 0.051975318358949175,
+      "identityKeys": [
+        "ldn-new_globe_walk"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 60908712,
+      "edge": 3,
+      "lat": 51.5078778,
+      "lon": -0.0963639,
+      "expected": "New Globe Walk",
+      "reported": "NEW GLOBE WALK",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 3.885780586188048e-16,
+      "sameNameOffsetM": 3.885780586188048e-16,
+      "nearestRenderedOffsetM": 3.885780586188048e-16,
+      "coordinateErrorM": 0.023317196566034502,
+      "identityKeys": [
+        "ldn-new_globe_walk"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 60908712,
+      "edge": 4,
+      "lat": 51.50791715,
+      "lon": -0.09635725,
+      "expected": "New Globe Walk",
+      "reported": "NEW GLOBE WALK",
+      "match": true,
+      "sourceSegments": 5,
+      "offsetM": 2.7491814614410088e-11,
+      "sameNameOffsetM": 2.7491814614410088e-11,
+      "nearestRenderedOffsetM": 2.7491814614410088e-11,
+      "coordinateErrorM": 0.024059511110838167,
+      "identityKeys": [
+        "ldn-new_globe_walk"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ]
+}

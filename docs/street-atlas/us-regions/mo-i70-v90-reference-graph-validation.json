@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "parts_replayed": 11272,
+  "vertices_replayed": 108166,
+  "exact_edges_replayed": 113937,
+  "associations_replayed": 133854,
+  "scipy_independent_components": 294,
+  "terrain_references_replayed": 145126,
+  "manifest_sha256": "24d51d2ffc794a5a4d4d20dd9a9cc027bf4bc577248e4f7d7ea5e625d32d22dd",
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "limits": "Graph matches source vertex equality; no proof of grade-aware connectivity, access or legal turn."
+}

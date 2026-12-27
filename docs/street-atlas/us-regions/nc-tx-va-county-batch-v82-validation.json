@@ -1,0 +1,94 @@
+{
+  "county_associations": 83674,
+  "county_count": 17,
+  "county_topology": {
+    "37081": {
+      "endpoint_components": 9642,
+      "exact_endpoint_nodes": 22314
+    },
+    "37083": {
+      "endpoint_components": 1506,
+      "exact_endpoint_nodes": 3577
+    },
+    "37085": {
+      "endpoint_components": 3796,
+      "exact_endpoint_nodes": 9217
+    },
+    "37087": {
+      "endpoint_components": 4927,
+      "exact_endpoint_nodes": 10774
+    },
+    "37089": {
+      "endpoint_components": 5327,
+      "exact_endpoint_nodes": 12047
+    },
+    "37091": {
+      "endpoint_components": 693,
+      "exact_endpoint_nodes": 1688
+    },
+    "37093": {
+      "endpoint_components": 1561,
+      "exact_endpoint_nodes": 4385
+    },
+    "37095": {
+      "endpoint_components": 327,
+      "exact_endpoint_nodes": 1275
+    },
+    "37097": {
+      "endpoint_components": 5300,
+      "exact_endpoint_nodes": 12475
+    },
+    "48031": {
+      "endpoint_components": 1428,
+      "exact_endpoint_nodes": 3730
+    },
+    "48033": {
+      "endpoint_components": 490,
+      "exact_endpoint_nodes": 3609
+    },
+    "48035": {
+      "endpoint_components": 1690,
+      "exact_endpoint_nodes": 5304
+    },
+    "48037": {
+      "endpoint_components": 2777,
+      "exact_endpoint_nodes": 8112
+    },
+    "51025": {
+      "endpoint_components": 2897,
+      "exact_endpoint_nodes": 8511
+    },
+    "51027": {
+      "endpoint_components": 2448,
+      "exact_endpoint_nodes": 9056
+    },
+    "51029": {
+      "endpoint_components": 1769,
+      "exact_endpoint_nodes": 5244
+    },
+    "51031": {
+      "endpoint_components": 1460,
+      "exact_endpoint_nodes": 3713
+    }
+  },
+  "endpoint_components_by_county_sum": 48038,
+  "exact_endpoint_nodes_by_county_sum": 125031,
+  "gameplay_verified": 0,
+  "held_count": 0,
+  "limitations": "Endpoint-only components summed by county; not a grade-aware navigation graph.",
+  "line_parts": 89965,
+  "missing_counties": [
+    "13303",
+    "32005",
+    "40067"
+  ],
+  "multi_county_ids": 0,
+  "national_union_status": "held pending prior membership replay",
+  "new_playable_identities": 0,
+  "passed": true,
+  "raw_geometry_replay": "archive checksum, CRC, source CRS, source attributes and every output vertex within 1e-9 degrees of independently intersected and transformed source geometry",
+  "runtime_mapped": 0,
+  "source_length_km": 69931.184019,
+  "unique_geometry_ids": 83674,
+  "unique_source_ids": 96640
+}

@@ -1,0 +1,342 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "selected_ways": 3
+  },
+  "ways": [
+    {
+      "source_id": 240228802,
+      "source_url": "https://www.openstreetmap.org/way/240228802",
+      "source_timestamp": "2025-08-17 10:41:49+00:00",
+      "version": 14,
+      "nodes": [
+        538090949,
+        6795774946,
+        1646306110,
+        6074519071,
+        1646306119,
+        1646306122,
+        10680799473,
+        6074519069,
+        25472682,
+        1646306164
+      ],
+      "coordinates": [
+        [
+          -0.1171373,
+          51.503904
+        ],
+        [
+          -0.1169722,
+          51.5041793
+        ],
+        [
+          -0.1169132,
+          51.5042777
+        ],
+        [
+          -0.1168813,
+          51.5043321
+        ],
+        [
+          -0.1168204,
+          51.5044173
+        ],
+        [
+          -0.1167509,
+          51.5045122
+        ],
+        [
+          -0.116712,
+          51.5045603
+        ],
+        [
+          -0.1166205,
+          51.5046736
+        ],
+        [
+          -0.1165958,
+          51.5047072
+        ],
+        [
+          -0.1164282,
+          51.5048958
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Belvedere Road",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "paving_stones",
+        "source:proposed:oneway": "https://www.lambeth.gov.uk/sites/default/files/SouthBankSpineRoute_OnlineEngagement_VideoSlides.pdf#page=23",
+        "surface": "asphalt",
+        "wikidata": "Q64364447"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "proposed:oneway",
+        "proposed:oneway:bicycle",
+        "sidewalk",
+        "sidewalk:both:surface",
+        "source:proposed:oneway",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-belvedere_rd"
+      ],
+      "source_length_m": 120.923,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 538090949,
+          "bundled_surface_neighbors": [
+            {
+              "id": 2731434,
+              "name_norm": "belvedere road",
+              "class": "residential"
+            }
+          ],
+          "same_name": [
+            2731434
+          ],
+          "all_highway_way_ids": [
+            2731434,
+            216773808,
+            240228802
+          ]
+        },
+        {
+          "node": 1646306164,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            151793297,
+            240228802,
+            371146645
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    },
+    {
+      "source_id": 371146645,
+      "source_url": "https://www.openstreetmap.org/way/371146645",
+      "source_timestamp": "2025-08-17 10:41:52+00:00",
+      "version": 9,
+      "nodes": [
+        1646306164,
+        25472347
+      ],
+      "coordinates": [
+        [
+          -0.1164282,
+          51.5048958
+        ],
+        [
+          -0.1162006,
+          51.50514
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxheight": "default",
+        "maxspeed": "20 mph",
+        "name": "Belvedere Road",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk": "both",
+        "source:proposed:oneway": "https://www.lambeth.gov.uk/sites/default/files/SouthBankSpineRoute_OnlineEngagement_VideoSlides.pdf#page=23",
+        "surface": "asphalt",
+        "wikidata": "Q64364447"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxheight",
+        "maxspeed",
+        "name",
+        "proposed:oneway",
+        "proposed:oneway:bicycle",
+        "sidewalk",
+        "source:proposed:oneway",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-belvedere_rd"
+      ],
+      "source_length_m": 31.392,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 1646306164,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            151793297,
+            240228802,
+            371146645
+          ]
+        },
+        {
+          "node": 25472347,
+          "bundled_surface_neighbors": [
+            {
+              "id": 376614608,
+              "name_norm": "belvedere road",
+              "class": "residential"
+            }
+          ],
+          "same_name": [
+            376614608
+          ],
+          "all_highway_way_ids": [
+            371146645,
+            376614608,
+            1409631127
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    },
+    {
+      "source_id": 1336509875,
+      "source_url": "https://www.openstreetmap.org/way/1336509875",
+      "source_timestamp": "2025-08-17 10:41:50+00:00",
+      "version": 3,
+      "nodes": [
+        12354833,
+        1166455187,
+        4969460348
+      ],
+      "coordinates": [
+        [
+          -0.1175866,
+          51.502932
+        ],
+        [
+          -0.1175679,
+          51.5030567
+        ],
+        [
+          -0.1175577,
+          51.5030914
+        ]
+      ],
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Belvedere Road",
+        "proposed:oneway": "yes",
+        "proposed:oneway:bicycle": "no",
+        "sidewalk:both:surface": "paving_stones",
+        "sidewalk:left": "separate",
+        "sidewalk:right": "yes",
+        "source:proposed:oneway": "https://www.lambeth.gov.uk/sites/default/files/SouthBankSpineRoute_OnlineEngagement_VideoSlides.pdf#page=23",
+        "surface": "asphalt",
+        "traffic_calming": "cushion",
+        "wikidata": "Q64364447"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "proposed:oneway",
+        "proposed:oneway:bicycle",
+        "sidewalk:both:surface",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:proposed:oneway",
+        "surface",
+        "traffic_calming",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-belvedere_rd"
+      ],
+      "source_length_m": 17.849,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v52 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 12354833,
+          "bundled_surface_neighbors": [
+            {
+              "id": 4253560,
+              "name_norm": "chicheley street",
+              "class": "residential"
+            },
+            {
+              "id": 524069779,
+              "name_norm": "belvedere road",
+              "class": "residential"
+            }
+          ],
+          "same_name": [
+            524069779
+          ],
+          "all_highway_way_ids": [
+            4253560,
+            524069779,
+            1262632166,
+            1336509875
+          ]
+        },
+        {
+          "node": 4969460348,
+          "bundled_surface_neighbors": [
+            {
+              "id": 2731434,
+              "name_norm": "belvedere road",
+              "class": "residential"
+            }
+          ],
+          "same_name": [
+            2731434
+          ],
+          "all_highway_way_ids": [
+            2731434,
+            1144455513,
+            1336509875
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    }
+  ],
+  "limitations": [
+    "Current public road geometry; proposed one-way tags are not operative source restrictions. Traffic calming cushions/tables, bus stops, crossing signals and turning circle not operational; no private service roads or delivery-only pedestrian branch added."
+  ]
+}

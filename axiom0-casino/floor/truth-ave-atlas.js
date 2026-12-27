@@ -2169,12 +2169,104 @@ const londonWays = [
   [1164020779,"WHEELER WAY",[[-0.0920437,51.5011755],[-0.0920659,51.501194],[-0.0921435,51.5012524]],3.2],
   [1164020780,"WHEELER WAY",[[-0.09201,51.5011463],[-0.0920155,51.5011517],[-0.0920246,51.5011608],[-0.0920437,51.5011755]],3.2],
 ];
+// v84 candidate: exact centreline vertices from Geofabrik Greater London, 2026-12-24.
+// © OpenStreetMap contributors, ODbL 1.0. Widths are conservative rendering estimates, not surveyed.
+// No grade, access, route or turn restriction assertion.
+const londonV84Ways = [
+  [4256735,"KENNETT WHARF LANE",[[-0.0940931,51.5109631],[-0.0941064,51.5109202],[-0.0941185,51.5108867]],4.5],
+  [4796301,"LEAKE STREET",[[-0.1164407,51.5023854],[-0.1163558,51.5023414],[-0.1163285,51.5023273],[-0.1161496,51.5022357],[-0.1157996,51.5020456],[-0.1156391,51.5019499],[-0.115574,51.5018856],[-0.1155611,51.5018728]],6],
+  [1264496223,"CHALONER COURT",[[-0.0911908,51.502144],[-0.0913429,51.5021783]],4.5],
+];
+// v85: exact missing surface way; same estimated width as the adjoining bundled way. ODbL 1.0.
+const londonV85Ways = [
+  [8020674,"LAURENCE POUNTNEY LANE",[[-0.0883743,51.5105127],[-0.0883473,51.5105067],[-0.0882666,51.510489]],9],
+];
+// v90: three existing identity source sections of Leadenhall Street (OSM 2026-12-24, ODbL 1.0).
+// Same 9 m estimated render width as adjacent bundled sections. No lane/grade/turn certification.
+const londonV90Ways = [
+  [1065083431,"LEADENHALL STREET",[[-0.0841383,51.5134164],[-0.0838688,51.5134216]],9],
+  [1276258938,"LEADENHALL STREET",[[-0.0838688,51.5134216],[-0.0838189,51.5134226],[-0.0837469,51.5134241]],9],
+  [1420261254,"LEADENHALL STREET",[[-0.0828347,51.5134565],[-0.0827214,51.5134607],[-0.0826986,51.5134615],[-0.082569,51.5134661]],9],
+];
+// v91: verified source-backed Tooley Street and Southwark Bridge Road surface approaches.
+// OSM 2026-12-24, ODbL 1.0. Estimated adjacent render width, not lane or access validation.
+const londonV91Ways = [
+  [583376197,"TOOLEY STREET",[[-0.0811116,51.5038461],[-0.0808089,51.5037212]],9],
+  [902848248,"TOOLEY STREET",[[-0.0806451,51.5036702],[-0.0805204,51.5036387],[-0.08042,51.5036136]],9],
+  [902848247,"TOOLEY STREET",[[-0.0808089,51.5037212],[-0.0807037,51.5036876],[-0.0806451,51.5036702]],9],
+  [902848240,"TOOLEY STREET",[[-0.0861815,51.5058048],[-0.0863501,51.5058302]],9],
+  [902848251,"TOOLEY STREET",[[-0.0794279,51.5033308],[-0.0793543,51.5033047],[-0.0792806,51.5032786]],9],
+  [902848249,"TOOLEY STREET",[[-0.0796453,51.5034092],[-0.0795035,51.5033581]],9],
+  [902848250,"TOOLEY STREET",[[-0.0795035,51.5033581],[-0.0794279,51.5033308]],9],
+  [902848245,"TOOLEY STREET",[[-0.0812496,51.5039068],[-0.0811784,51.5038754]],9],
+  [902848246,"TOOLEY STREET",[[-0.0811784,51.5038754],[-0.0811116,51.5038461]],9],
+  [1053451470,"SOUTHWARK BRIDGE ROAD",[[-0.0956892,51.5044282],[-0.0956928,51.5044657]],9],
+  [853099408,"SOUTHWARK BRIDGE ROAD",[[-0.0979224,51.5017857],[-0.097903,51.5018137]],9],
+];
+// v92: source-backed Ludgate Hill, Southwark Street and Long Lane surface continuity.
+// OSM Geofabrik 2026-12-24, ODbL; width is approximate, not surveyed.
+const londonV92Ways = [
+  [901407352,"LUDGATE HILL",[[-0.1018788,51.5138932],[-0.101947,51.5139021],[-0.1021651,51.5139324]],9],
+  [539534606,"LONG LANE",[[-0.0920494,51.5011064],[-0.0919716,51.5011101],[-0.0919095,51.5011111],[-0.0918459,51.501109],[-0.0917918,51.5011043],[-0.0917185,51.501098],[-0.0916864,51.5010952],[-0.0914187,51.5010777],[-0.0906748,51.5010322],[-0.090272,51.5009771],[-0.0900058,51.5009233],[-0.0897452,51.5008706],[-0.0893534,51.5007544]],9],
+  [539536396,"LONG LANE",[[-0.0893534,51.5007544],[-0.0892796,51.5007301],[-0.0890322,51.5006431]],9],
+  [539536397,"LONG LANE",[[-0.0890322,51.5006431],[-0.0887664,51.5005389]],9],
+  [1164020778,"LONG LANE",[[-0.0922654,51.5010696],[-0.0921977,51.5010854],[-0.0921524,51.5010944],[-0.092125,51.5010998],[-0.0920494,51.5011064]],9],
+  [210112374,"LONG LANE",[[-0.0924002,51.5010173],[-0.0923279,51.5010481],[-0.0922654,51.5010696]],9],
+  [1080157925,"SOUTHWARK STREET",[[-0.1032723,51.5066708],[-0.1032207,51.5066519]],9],
+];
+// Exact OSM surface connectors (2026-12-24); width inherited, not surveyed.
+const londonV93Ways = [
+  [35787904,"FAIR STREET",[[-0.0761842,51.5012514],[-0.0764018,51.5013246]],9],
+  [1069331413,"TRINITY SQUARE",[[-0.0782438,51.5097782],[-0.0780776,51.509911]],9],
+  [1069331414,"TRINITY SQUARE",[[-0.0783481,51.5096627],[-0.0783808,51.5095933]],9],
+];
+// Exact Arthur Street endpoint connector to Upper Thames Street (OSM 2026-12-24); width inherited, not surveyed.
+const londonV94Ways = [
+  [195555970,"ARTHUR STREET",[[-0.0882415,51.5099186],[-0.0882669,51.5098383]],9],
+];
+// Source-backed terminal waterfront centerlines (OSM 2026-12-24); no lane, signal or access validation.
+const londonV95Ways = [
+  [3978932,"SWAN LANE",[[-0.0885956,51.5090679],[-0.0885513,51.5091895],[-0.0883942,51.5095513],[-0.0883476,51.5096567],[-0.0883339,51.509689],[-0.0883116,51.5097388],[-0.0882669,51.5098383]],9],
+  [3978940,"ALL HALLOWS LANE",[[-0.0902377,51.5103381],[-0.0902593,51.5102915],[-0.0902672,51.5102749],[-0.0903439,51.5101288],[-0.0907616,51.5092824]],9],
+];
+// Exact source centerline continuity on Cheapside; existing signal/bus-stop seams are not operational controls.
+const londonV96Ways = [
+  [958716470,"CHEAPSIDE",[[-0.0920253,51.5137836],[-0.0916454,51.5137251]],9],
+  [1378991585,"CHEAPSIDE",[[-0.0916454,51.5137251],[-0.0914319,51.5136923]],9],
+];
+// New Globe Walk current source name starts at Emerson Street seam; permit-only pedestrian continuation excluded.
+const londonV97Ways = [
+  [60908712,"NEW GLOBE WALK",[[-0.0965054,51.507294],[-0.0965041,51.5073187],[-0.0963966,51.5076899],[-0.0963698,51.507845],[-0.096358,51.5079106],[-0.0963565,51.5079237]],9],
+];
+// Pinned Dec 24 OSM: restore St. Katharine's Way name near Tower Bridge and Frazier Street gap.
+// Centerline only: speed table, give-way and proposed controls are not operational simulation.
+const londonV98Ways = [
+  [94469418,"ST. KATHARINE'S WAY",[[-0.0741288,51.5069856],[-0.07409,51.5072522],[-0.0740259,51.507558]],9],
+  [971616059,"ST. KATHARINE'S WAY",[[-0.0739909,51.507729],[-0.0738838,51.5082529],[-0.0737655,51.5087408]],9],
+  [971616060,"ST. KATHARINE'S WAY",[[-0.0740259,51.507558],[-0.0739909,51.507729]],9],
+  [1240918752,"FRAZIER STREET",[[-0.1097192,51.4999008],[-0.1094512,51.4998362]],9],
+];
+// Pinned Dec 24 OSM: restore Belvedere Road centerline seams beside Waterloo Bridge and South Bank.
+// Surface-only geometry; proposed one-way, traffic calming, signs and transit stops are not simulated.
+const londonV99Ways = [
+  [240228802,"BELVEDERE ROAD",[[-0.1171373,51.503904],[-0.1169722,51.5041793],[-0.1169132,51.5042777],[-0.1168813,51.5043321],[-0.1168204,51.5044173],[-0.1167509,51.5045122],[-0.116712,51.5045603],[-0.1166205,51.5046736],[-0.1165958,51.5047072],[-0.1164282,51.5048958]],9],
+  [371146645,"BELVEDERE ROAD",[[-0.1164282,51.5048958],[-0.1162006,51.50514]],9],
+  [1336509875,"BELVEDERE ROAD",[[-0.1175866,51.502932],[-0.1175679,51.5030567],[-0.1175577,51.5030914]],9],
+];
+// Dec 24 OSM: restore missing A200 Duke Street Hill surface edges at the Tooley Street name seam.
+// Traffic signals, lane widths, access, and grade are unverified.
+const londonV100Ways = [
+  [317711958,"DUKE STREET HILL",[[-0.0866085,51.5058668],[-0.0868483,51.5059032]],9],
+  [1069331415,"DUKE STREET HILL",[[-0.0864338,51.505841],[-0.0865231,51.5058541]],9],
+  [1069331416,"DUKE STREET HILL",[[-0.0863501,51.5058302],[-0.0864338,51.505841]],9],
+  [1164042493,"DUKE STREET HILL",[[-0.0865231,51.5058541],[-0.0866085,51.5058668]],9],
+];
 // Earlier bundles use name suppression to avoid overlapping their legacy approximations.
 const londonLegacyStreetKeys = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways].map(([,name]) => streetKey(name)));
-const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways].map(([,name]) => streetKey(name)));
+const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways].map(([,name]) => streetKey(name)));
 const capeTownWayIds = new Set(localCityWays.cpt.map(([id]) => id));
 const londonCrossingWayIds = new Set([...sourceLondonCrossings,...sourceLondonFootbridges].map(([id])=>id));
-const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
+const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
 
 export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
@@ -2392,14 +2484,15 @@ export class KCMOStreetAtlasEngine {
   }
 
   _buildLondonStreets() {
-    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways].filter(([id])=>!londonCrossingWayIds.has(id)));
+    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways].filter(([id])=>!londonCrossingWayIds.has(id)));
     const beforeCrossings=this.roadSegments.length;
     for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
       const [sourceWayId,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
       for (let i=1;i<points.length;i++) {
         const a=this.latLonToMeters(points[i-1][1],points[i-1][0]), b=this.latLonToMeters(points[i][1],points[i][0]);
-        if (Math.hypot(b.x-a.x,b.z-a.z)<1) continue;
-        this.addStreetSegment(name,a.x,a.z,b.x,b.z,width,false);
+        // Keep exact short approach connectors just as for the local London source layer.
+        if (Math.hypot(b.x-a.x,b.z-a.z)<0.01) continue;
+        this.addStreetSegment(name,a.x,a.z,b.x,b.z,width,false,true);
         const road=this.roadSegments.at(-1);
         road.localOSM=true;road.sourceWayId=sourceWayId;road.sourceBridge=footbridge || width>9;
       }
@@ -2409,7 +2502,7 @@ export class KCMOStreetAtlasEngine {
     // A side street can end at an interior vertex of a through approach.
     // Never infer a junction merely because projected lines intersect.
     const sourceNodes = new Map();
-    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
+    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
       for (const [lon,lat] of points) {
         const key=lon+','+lat;
         if(!sourceNodes.has(key)) sourceNodes.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});
@@ -2421,6 +2514,7 @@ export class KCMOStreetAtlasEngine {
   }
 
   _buildLocalSurfaceStreets(ways) {
+    const retainShortSourceEdges = CITY.id === 'ldn';
     this.localStreetKeys = new Set(ways.map(([,name]) => streetKey(name)));
     if (CITY.id === 'stl' && this.localStreetKeys.has('phipps st')) this.localStreetKeys.add('ross pl');
     if (CITY.id === 'jc' && this.localStreetKeys.has('sullivan st')) this.localStreetKeys.add('sullivan');
@@ -2434,7 +2528,7 @@ export class KCMOStreetAtlasEngine {
         nodes.get(key).names.add(name);
         if (prev) {
           const before=this.roadSegments.length;
-          this.addStreetSegment(name, prev.x, prev.z, p.x, p.z, width, false);
+          this.addStreetSegment(name, prev.x, prev.z, p.x, p.z, width, false, retainShortSourceEdges);
           if(this.roadSegments.length>before) this.roadSegments.at(-1).sourceWayId=sourceWayId;
         }
         prev = p;
@@ -2466,9 +2560,11 @@ export class KCMOStreetAtlasEngine {
   }
 
   /** Asphalt roadbed, gold Axiom centreline, white lane dashes and curbed sidewalks. Merged at build time. */
-  addStreetSegment(streetName, x1, z1, x2, z2, width = 14, arterial = false) {
+  addStreetSegment(streetName, x1, z1, x2, z2, width = 14, arterial = false, retainShortSourceEdges = false) {
     const dx = x2 - x1, dz = z2 - z1, length = Math.hypot(dx, dz);
-    if (length < (this.kcMap ? 0.01 : 1)) return;
+    // A positive sub-metre source edge may carry the final part of a street-name
+    // transition (e.g. Milcote Street to King James Street in London).
+    if (length < (this.kcMap || retainShortSourceEdges ? 0.01 : 1)) return;
     const midX = (x1 + x2) / 2, midZ = (z1 + z2) / 2, angle = Math.atan2(dx, dz);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
     const place = (b, geo, ox, oy, oz, rx = 0, worldUV = 0) => {

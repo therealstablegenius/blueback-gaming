@@ -1,0 +1,20 @@
+{
+  "root": {
+    "passed": 493,
+    "total": 494,
+    "blocker": "530 lines wait for the voice worker"
+  },
+  "release": {
+    "passed": 206,
+    "total": 215,
+    "blocker": "9 pre-existing temporary fixture aero-models.js imports missing"
+  },
+  "saas": "5/5",
+  "casino_build": "PASS",
+  "audio_browser": "PASS, physical speakers untested",
+  "london_offline_desktop_mobile": "PASS",
+  "branch": "reserve/street-atlas-v85-20261226",
+  "release_cleared": false,
+  "main_push": false,
+  "production_deployed": false
+}

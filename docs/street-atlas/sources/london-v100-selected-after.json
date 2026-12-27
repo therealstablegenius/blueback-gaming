@@ -1,0 +1,88 @@
+{
+  "totalRoadSegments": 7315,
+  "samples": 4,
+  "exactCanonicalSamples": 4,
+  "exactSourceMappedSamples": 4,
+  "sourceMappedNameMatches": 4,
+  "maxSourceMappedMidpointOffsetM": 2.462497693875752e-13,
+  "maxGPSRoundingErrorM": 0.059005225645808915,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 317711958,
+      "edge": 0,
+      "lat": 51.505885,
+      "lon": -0.08672840000000001,
+      "expected": "Duke Street Hill",
+      "reported": "DUKE STREET HILL",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 1.8870865427614392e-13,
+      "sameNameOffsetM": 1.8870865427614392e-13,
+      "nearestRenderedOffsetM": 1.8870865427614392e-13,
+      "coordinateErrorM": 0.02771575226764202,
+      "identityKeys": [
+        "ldn-duke_st_hill"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1069331415,
+      "edge": 0,
+      "lat": 51.50584755,
+      "lon": -0.08647845000000001,
+      "expected": "Duke Street Hill",
+      "reported": "DUKE STREET HILL",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 2.462497693875752e-13,
+      "sameNameOffsetM": 2.462497693875752e-13,
+      "nearestRenderedOffsetM": 2.462497693875752e-13,
+      "coordinateErrorM": 0.059005225645808915,
+      "identityKeys": [
+        "ldn-duke_st_hill"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1069331416,
+      "edge": 0,
+      "lat": 51.5058356,
+      "lon": -0.08639195,
+      "expected": "Duke Street Hill",
+      "reported": "DUKE STREET HILL",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 7.816632414262308e-14,
+      "sameNameOffsetM": 7.816632414262308e-14,
+      "nearestRenderedOffsetM": 7.816632414262308e-14,
+      "coordinateErrorM": 0.044662572720903855,
+      "identityKeys": [
+        "ldn-duke_st_hill"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1164042493,
+      "edge": 0,
+      "lat": 51.50586045,
+      "lon": -0.0865658,
+      "expected": "Duke Street Hill",
+      "reported": "DUKE STREET HILL",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 1.0534425336847463e-13,
+      "sameNameOffsetM": 1.0534425336847463e-13,
+      "nearestRenderedOffsetM": 1.0534425336847463e-13,
+      "coordinateErrorM": 0.05197547299356478,
+      "identityKeys": [
+        "ldn-duke_st_hill"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ]
+}

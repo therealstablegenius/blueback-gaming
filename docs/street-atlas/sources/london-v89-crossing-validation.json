@@ -1,0 +1,87 @@
+{
+  "passed": true,
+  "bundle_ways_verified_geometry": 294,
+  "exact_geometry_and_name": 288,
+  "boundary_clip_records": [
+    {
+      "id": 670612944,
+      "name": "Tower Bridge Road",
+      "boundary": 51.4985,
+      "source_edge_index": 0,
+      "computed_boundary_point": [
+        -0.07938168048780606,
+        51.4985
+      ],
+      "bundle_boundary_point": [
+        -0.0793817,
+        51.4985
+      ],
+      "rounding_offset_m": 0.00135220694512138,
+      "runtime_geometry_change": false
+    },
+    {
+      "id": 241783928,
+      "name": "Westminster Bridge Road",
+      "boundary": 51.4985,
+      "source_edge_index": 2,
+      "computed_boundary_point": [
+        -0.11129745871935036,
+        51.4985
+      ],
+      "bundle_boundary_point": [
+        -0.1112975,
+        51.4985
+      ],
+      "rounding_offset_m": 0.0028607742058952414,
+      "runtime_geometry_change": false
+    },
+    {
+      "id": 967691103,
+      "name": "Westminster Bridge Road",
+      "boundary": 51.4985,
+      "source_edge_index": 0,
+      "computed_boundary_point": [
+        -0.10748025999997984,
+        51.4985
+      ],
+      "bundle_boundary_point": [
+        -0.1074803,
+        51.4985
+      ],
+      "rounding_offset_m": 0.002772025801767576,
+      "runtime_geometry_change": false
+    }
+  ],
+  "name_alias_records": [
+    {
+      "id": 4254120,
+      "runtime_name": "GOLDEN JUBILEE BRIDGES",
+      "pinned_source_name": "Golden Jubilee Bridge",
+      "name_review": "plural labels pair of pedestrian bridges; singular source label retained as evidence, no automatic rename"
+    },
+    {
+      "id": 4254123,
+      "runtime_name": "GOLDEN JUBILEE BRIDGES",
+      "pinned_source_name": "Golden Jubilee Bridge",
+      "name_review": "plural labels pair of pedestrian bridges; singular source label retained as evidence, no automatic rename"
+    },
+    {
+      "id": 186931859,
+      "runtime_name": "GOLDEN JUBILEE BRIDGES",
+      "pinned_source_name": "Golden Jubilee Bridge",
+      "name_review": "plural labels pair of pedestrian bridges; singular source label retained as evidence, no automatic rename"
+    }
+  ],
+  "max_clip_error_m": 0.0028607742058952414,
+  "canonical_id_backfills": 3,
+  "canonical_identities_affected": 2,
+  "held_fringe_id": [
+    {
+      "id": 670612944,
+      "reason": "already rendered in outer query fringe but no overlap with conservative offline playable box; no canonical ID backfill or count credit"
+    }
+  ],
+  "new_playable_identities": 0,
+  "runtime_geometry_change": false,
+  "grade_access_and_routing_verified": false
+}

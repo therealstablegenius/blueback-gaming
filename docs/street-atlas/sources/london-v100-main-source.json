@@ -1,0 +1,25 @@
+{
+  "main": "c0c40bb09dd47c06d5dc4af470c158252aa273b4",
+  "public": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "verified_main_public_matching_blobs": {
+    "axiom0-casino/floor/truth-ave-atlas.js": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+    "axiom0-casino/floor/truth-ave-city.js": "4f99b02f63b4cf029c5f8906493480ab1af2696b"
+  },
+  "main_workflow_runs": [
+    {
+      "id": 52129677455,
+      "conclusion": "failure"
+    },
+    {
+      "id": 52129677502,
+      "conclusion": "failure"
+    }
+  ],
+  "workflow_triggers": {
+    "deploy-casino.yml": "push main or manual dispatch",
+    "deploy-azure.yml": "push main or azure-** or manual dispatch; only main deploys",
+    "map-worker.yml": "schedule or manual dispatch"
+  },
+  "no_remote_mutation": true,
+  "local_base": "reserve v99 4b03070f3172a37037db50f44b8b3b60834b3c71"
+}

@@ -1,0 +1,10 @@
+{
+  "pass_": true,
+  "source_records": 935,
+  "wkb_hashes_checked": 935,
+  "vertices_replayed": 3428227,
+  "polygon_parts": 969,
+  "state_territory_associations_replayed": 1002,
+  "maximum_bbox_difference_degrees": 0.0,
+  "playable_credit": 0
+}

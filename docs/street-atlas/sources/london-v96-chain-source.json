@@ -1,0 +1,185 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "counts": {
+    "selected_ways": 2
+  },
+  "ways": [
+    {
+      "source_id": 958716470,
+      "source_url": "https://www.openstreetmap.org/way/958716470",
+      "source_timestamp": "2026-07-08 17:40:32+00:00",
+      "version": 8,
+      "nodes": [
+        7836164764,
+        12769325482
+      ],
+      "coordinates": [
+        [
+          -0.0920253,
+          51.5137836
+        ],
+        [
+          -0.0916454,
+          51.5137251
+        ]
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "tag_keys": [
+        "bicycle",
+        "cycleway:both",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "postal_code",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-cheapside"
+      ],
+      "source_length_m": 27.082,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 7836164764,
+          "bundled_surface_neighbors": [
+            {
+              "id": 112697637,
+              "name_norm": "cheapside",
+              "class": "tertiary"
+            }
+          ],
+          "same_name": [
+            112697637
+          ],
+          "all_highway_way_ids": [
+            112697637,
+            958716470
+          ]
+        },
+        {
+          "node": 12769325482,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            958716470,
+            1378991585
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    },
+    {
+      "source_id": 1378991585,
+      "source_url": "https://www.openstreetmap.org/way/1378991585",
+      "source_timestamp": "2025-07-23 12:55:57+00:00",
+      "version": 3,
+      "nodes": [
+        12769325482,
+        3533830193
+      ],
+      "coordinates": [
+        [
+          -0.0916454,
+          51.5137251
+        ],
+        [
+          -0.0914319,
+          51.5136923
+        ]
+      ],
+      "tags": {
+        "bicycle": "yes",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "tag_keys": [
+        "bicycle",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "postal_code",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-cheapside"
+      ],
+      "source_length_m": 15.218,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 12769325482,
+          "bundled_surface_neighbors": [],
+          "same_name": [],
+          "all_highway_way_ids": [
+            958716470,
+            1378991585
+          ]
+        },
+        {
+          "node": 3533830193,
+          "bundled_surface_neighbors": [
+            {
+              "id": 958716471,
+              "name_norm": "cheapside",
+              "class": "tertiary"
+            }
+          ],
+          "same_name": [
+            958716471
+          ],
+          "all_highway_way_ids": [
+            958716471,
+            1378991585
+          ]
+        }
+      ],
+      "terminal_candidate": false
+    }
+  ],
+  "limitations": "Exact-ID/name chain, centerline only; bicycle=yes is permission, not cycle lane or validated traffic controls. No new identity."
+}

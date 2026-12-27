@@ -1,0 +1,1184 @@
+{
+  "source": "Census TIGER/Line 2026",
+  "source_date": "2026-10-14",
+  "county_boundary_sha256": "b527c9ba7aeb8f17ef118f026eae5e5a938aa1d00b873bc32342d0dce59321c0",
+  "place_boundary_sha256": "be9b13d02046854c1e7900243191f0bc123a88a0be965c4f4b60008ad5b642e6",
+  "sourceCRS": "EPSG:4269",
+  "referenceCRS": "EPSG:4326",
+  "place_features": 1081,
+  "place_geometry_repaired": [],
+  "county_archives_processed": 115,
+  "expected_county_archives": 115,
+  "raw_feature_associations": 526118,
+  "raw_distinct_source_ids": 522996,
+  "eligible_geometry_distinct_source_ids": 432499,
+  "screened_named_source_ids": 275521,
+  "source_ids_with_named_spatial_association": 275520,
+  "named_spatial_associations": 293859,
+  "normalized_jurisdiction_groups_pre_shared_source_union": 218979,
+  "screened_candidate_groups_after_shared_source_union": 203276,
+  "held": {
+    "non_named_motor_class": 9147,
+    "blank_generic_or_ramp_name": 148165,
+    "county_overlap_under_1m": 2
+  },
+  "runtime_additions": 0,
+  "gameplay_verified_additions": 0,
+  "playable_identity_additions": 0,
+  "per_county": {
+    "29001": {
+      "raw": 3546,
+      "eligible_assocs": 2915,
+      "place_assocs": 705,
+      "county_assocs": 1268,
+      "raw_distinct_ids": 3546,
+      "eligible_distinct_ids": 2915,
+      "source_sha256": "29dd1b96ccf9bc3c59cdb078f480eccb9f3ea494fc5d7a47b02f9c5737df78fd",
+      "county": "Adair County"
+    },
+    "29003": {
+      "raw": 3178,
+      "eligible_assocs": 2244,
+      "place_assocs": 405,
+      "county_assocs": 778,
+      "raw_distinct_ids": 3178,
+      "eligible_distinct_ids": 2244,
+      "source_sha256": "56917885a347c02d078165050e28a9739dabd7be2b10e6a33d99d7192b284ab3",
+      "county": "Andrew County"
+    },
+    "29005": {
+      "raw": 1485,
+      "eligible_assocs": 1174,
+      "county_assocs": 432,
+      "place_assocs": 272,
+      "raw_distinct_ids": 1485,
+      "eligible_distinct_ids": 1174,
+      "source_sha256": "9a17bed0f7cba853b345acc31f330c6d264aa750d1d70100e7cf6b20f9af4f88",
+      "county": "Atchison County"
+    },
+    "29007": {
+      "raw": 4798,
+      "eligible_assocs": 3394,
+      "place_assocs": 715,
+      "county_assocs": 1207,
+      "raw_distinct_ids": 4798,
+      "eligible_distinct_ids": 3394,
+      "source_sha256": "25cf5b981aa23eddd2399ca2b957a7a89f235f38fd5d577aca61a38590e009e8",
+      "county": "Audrain County"
+    },
+    "29009": {
+      "raw": 6759,
+      "eligible_assocs": 5263,
+      "place_assocs": 1110,
+      "county_assocs": 1736,
+      "raw_distinct_ids": 6759,
+      "eligible_distinct_ids": 5263,
+      "source_sha256": "d9c1978a3974c1b8f2fe3f277134a379320549452b9a7b1e5a387a7fba5bb42d",
+      "county": "Barry County"
+    },
+    "29011": {
+      "raw": 2432,
+      "eligible_assocs": 1675,
+      "county_assocs": 542,
+      "place_assocs": 386,
+      "raw_distinct_ids": 2432,
+      "eligible_distinct_ids": 1675,
+      "source_sha256": "778b1213f87412030e7a7eed1f8e794113c0489b8e20a089688632ecc3dda44a",
+      "county": "Barton County"
+    },
+    "29013": {
+      "raw": 4636,
+      "eligible_assocs": 3160,
+      "place_assocs": 534,
+      "county_assocs": 1146,
+      "raw_distinct_ids": 4636,
+      "eligible_distinct_ids": 3160,
+      "source_sha256": "9663f0c25fdf9641d00546d98780fe5fc735e41f6de54eb1b7645205933fe0ec",
+      "county": "Bates County"
+    },
+    "29015": {
+      "raw": 6585,
+      "eligible_assocs": 5246,
+      "county_assocs": 3094,
+      "place_assocs": 543,
+      "raw_distinct_ids": 6585,
+      "eligible_distinct_ids": 5246,
+      "source_sha256": "8f28befd075d3b8150f97a8d80c999b05ce21cf9cf8ed3b2cf4b9bbc5d0b3e68",
+      "county": "Benton County"
+    },
+    "29017": {
+      "raw": 2290,
+      "eligible_assocs": 1580,
+      "place_assocs": 141,
+      "county_assocs": 467,
+      "raw_distinct_ids": 2290,
+      "eligible_distinct_ids": 1580,
+      "source_sha256": "7bbae9e961941e1a214453c83b6d6c2560f7a22d9f3881eec2269c8c7c54aab2",
+      "county": "Bollinger County"
+    },
+    "29019": {
+      "raw": 10056,
+      "eligible_assocs": 8793,
+      "county_assocs": 1957,
+      "place_assocs": 3582,
+      "raw_distinct_ids": 10056,
+      "eligible_distinct_ids": 8793,
+      "source_sha256": "6cee8f3e78cbe96895c63741b934327f8119f51af89e8df492a448422a2fe8b5",
+      "county": "Boone County"
+    },
+    "29021": {
+      "raw": 6733,
+      "eligible_assocs": 5395,
+      "place_assocs": 1998,
+      "county_assocs": 1151,
+      "raw_distinct_ids": 6733,
+      "eligible_distinct_ids": 5395,
+      "source_sha256": "ab486a3351bb8c24ab181e2d7dde7de1ec46bfab497dc8e1e9d3d3093bc0f51d",
+      "county": "Buchanan County"
+    },
+    "29023": {
+      "raw": 6693,
+      "eligible_assocs": 5056,
+      "place_assocs": 765,
+      "county_assocs": 1327,
+      "raw_distinct_ids": 6693,
+      "eligible_distinct_ids": 5056,
+      "source_sha256": "e48b3ec4a29a489c326943c9bfba19aba68c206bb19c94e2e62b38c530aaa83a",
+      "county": "Butler County"
+    },
+    "29025": {
+      "raw": 2701,
+      "eligible_assocs": 2008,
+      "place_assocs": 415,
+      "county_assocs": 1095,
+      "raw_distinct_ids": 2701,
+      "eligible_distinct_ids": 2008,
+      "source_sha256": "34c86849c99b8f36a3ae111d753ff8cdba5baaaf3b48d3e449748fa0462a2de9",
+      "county": "Caldwell County"
+    },
+    "29027": {
+      "raw": 5689,
+      "eligible_assocs": 3616,
+      "place_assocs": 747,
+      "county_assocs": 1792,
+      "raw_distinct_ids": 5689,
+      "eligible_distinct_ids": 3616,
+      "source_sha256": "a89b53fd8c3d9ea0f8093f21438837edf8f536fc0a593ec2bb408a4381ca6d5f",
+      "county": "Callaway County"
+    },
+    "29029": {
+      "raw": 9196,
+      "eligible_assocs": 8427,
+      "county_assocs": 5945,
+      "place_assocs": 1420,
+      "raw_distinct_ids": 9196,
+      "eligible_distinct_ids": 8427,
+      "source_sha256": "147916f9b92b3c892652cacca07b57512ef2f2c55ac8d09d9df96f6eb8aa41e9",
+      "county": "Camden County"
+    },
+    "29031": {
+      "raw": 5755,
+      "eligible_assocs": 4878,
+      "place_assocs": 1819,
+      "county_assocs": 1448,
+      "raw_distinct_ids": 5755,
+      "eligible_distinct_ids": 4878,
+      "source_sha256": "f543d6f9e411f717118a61a57d94073782cba2148c6dce6c8decf45c840b12bd",
+      "county": "Cape Girardeau County"
+    },
+    "29033": {
+      "raw": 3031,
+      "eligible_assocs": 2681,
+      "place_assocs": 401,
+      "county_assocs": 1518,
+      "raw_distinct_ids": 3031,
+      "eligible_distinct_ids": 2681,
+      "source_sha256": "576d8cadd1253cd1ff85be27fd7e55a9d988f50dcea62f0ba78f00b850f1b94c",
+      "county": "Carroll County"
+    },
+    "29035": {
+      "raw": 1597,
+      "eligible_assocs": 1444,
+      "county_assocs": 708,
+      "place_assocs": 220,
+      "raw_distinct_ids": 1597,
+      "eligible_distinct_ids": 1444,
+      "source_sha256": "7629d31370d5771fc3b6244947089b74e1a8a92a65139189a8e8d5db63da1944",
+      "county": "Carter County"
+    },
+    "29037": {
+      "raw": 5147,
+      "eligible_assocs": 4937,
+      "place_assocs": 3056,
+      "county_assocs": 1943,
+      "raw_distinct_ids": 5147,
+      "eligible_distinct_ids": 4937,
+      "source_sha256": "164058c28cd1b8f42d39448f872448233092da5bc582c8a712d99f18763425d0",
+      "county": "Cass County"
+    },
+    "29039": {
+      "raw": 3776,
+      "eligible_assocs": 2782,
+      "place_assocs": 459,
+      "county_assocs": 1626,
+      "raw_distinct_ids": 3776,
+      "eligible_distinct_ids": 2782,
+      "source_sha256": "2071bfb88a662b272081299c5880669868a980fa769d3f7fd129ef6d954a8201",
+      "county": "Cedar County"
+    },
+    "29041": {
+      "raw": 5049,
+      "eligible_assocs": 4120,
+      "county_assocs": 1352,
+      "place_assocs": 340,
+      "raw_distinct_ids": 5049,
+      "eligible_distinct_ids": 4120,
+      "source_sha256": "ca5e49987281dc49a38aa0a56fb7771255f4727def7da6820399487cd5983764",
+      "county": "Chariton County"
+    },
+    "29043": {
+      "raw": 7466,
+      "eligible_assocs": 5811,
+      "place_assocs": 2189,
+      "county_assocs": 2298,
+      "raw_distinct_ids": 7466,
+      "eligible_distinct_ids": 5811,
+      "source_sha256": "71738d41e81ff1a16679d2d61bb73f715cb14a162c1a15ef2bef4eb7eb93882f",
+      "county": "Christian County"
+    },
+    "29045": {
+      "raw": 2606,
+      "eligible_assocs": 1852,
+      "county_assocs": 288,
+      "place_assocs": 271,
+      "raw_distinct_ids": 2606,
+      "eligible_distinct_ids": 1852,
+      "source_sha256": "820bb318605749250ddb448ad4f0de4523cb190472872b7de47d5c028f40d1db",
+      "county": "Clark County"
+    },
+    "29047": {
+      "raw": 9061,
+      "eligible_assocs": 8615,
+      "place_assocs": 7352,
+      "county_assocs": 1075,
+      "raw_distinct_ids": 9061,
+      "eligible_distinct_ids": 8615,
+      "source_sha256": "7586fbbf8de2ac87367b2c350e9560b0959b1509e61be18d1852d55b68402531",
+      "county": "Clay County"
+    },
+    "29049": {
+      "raw": 3340,
+      "eligible_assocs": 2506,
+      "place_assocs": 689,
+      "county_assocs": 1051,
+      "raw_distinct_ids": 3340,
+      "eligible_distinct_ids": 2506,
+      "source_sha256": "ea07d2ef56f26d512cd6b2e0b8f6389d84c6d1977011f9764656e555cafd313d",
+      "county": "Clinton County"
+    },
+    "29051": {
+      "raw": 3294,
+      "eligible_assocs": 2957,
+      "place_assocs": 1399,
+      "county_assocs": 1146,
+      "raw_distinct_ids": 3294,
+      "eligible_distinct_ids": 2957,
+      "source_sha256": "9584de1fe901161158ec0a3f471b758090af5f03fb7e2b1bcbf9361e0e52b039",
+      "county": "Cole County"
+    },
+    "29053": {
+      "raw": 1986,
+      "eligible_assocs": 1573,
+      "county_assocs": 546,
+      "place_assocs": 432,
+      "raw_distinct_ids": 1986,
+      "eligible_distinct_ids": 1573,
+      "source_sha256": "bc18b86ca3b8bc9547f6e15a4481a690f286ab7cb46e7c08efe2aef2daad3509",
+      "county": "Cooper County"
+    },
+    "29055": {
+      "raw": 4706,
+      "eligible_assocs": 3793,
+      "county_assocs": 935,
+      "place_assocs": 548,
+      "raw_distinct_ids": 4706,
+      "eligible_distinct_ids": 3793,
+      "source_sha256": "06b16a64a4643b501fe9c1d86faec7bb8a891358f03b8d9e847b3d63df5b166a",
+      "county": "Crawford County"
+    },
+    "29057": {
+      "raw": 3175,
+      "eligible_assocs": 2427,
+      "place_assocs": 286,
+      "county_assocs": 987,
+      "raw_distinct_ids": 3175,
+      "eligible_distinct_ids": 2427,
+      "source_sha256": "57581dbd3bc3bcc11e50f5ecc85430972a0e2f8c80ba186d7ea4174ae7717970",
+      "county": "Dade County"
+    },
+    "29059": {
+      "raw": 4542,
+      "eligible_assocs": 3116,
+      "county_assocs": 1629,
+      "place_assocs": 249,
+      "raw_distinct_ids": 4542,
+      "eligible_distinct_ids": 3116,
+      "source_sha256": "2c30271130e6cb43b2b19b32c40d57b2747ad0f646eb621b225e219f646718b4",
+      "county": "Dallas County"
+    },
+    "29061": {
+      "raw": 3060,
+      "eligible_assocs": 2305,
+      "place_assocs": 450,
+      "county_assocs": 744,
+      "raw_distinct_ids": 3060,
+      "eligible_distinct_ids": 2305,
+      "source_sha256": "cbbcbe1587931fe50bdc52173286dbb9da3aa6243547e42e30cad47b98373b53",
+      "county": "Daviess County"
+    },
+    "29063": {
+      "raw": 2096,
+      "eligible_assocs": 1313,
+      "place_assocs": 348,
+      "county_assocs": 567,
+      "raw_distinct_ids": 2096,
+      "eligible_distinct_ids": 1313,
+      "source_sha256": "435eef8ea7027d88304470066da22548df3a07e3ac9599b322c400369c6028df",
+      "county": "DeKalb County"
+    },
+    "29065": {
+      "raw": 3454,
+      "eligible_assocs": 2504,
+      "county_assocs": 993,
+      "place_assocs": 296,
+      "raw_distinct_ids": 3454,
+      "eligible_distinct_ids": 2504,
+      "source_sha256": "80191235c892efa00bec0657705c02951e8d2b5c0e84e08b3b57330684036c79",
+      "county": "Dent County"
+    },
+    "29067": {
+      "raw": 3768,
+      "eligible_assocs": 2036,
+      "place_assocs": 184,
+      "county_assocs": 915,
+      "raw_distinct_ids": 3768,
+      "eligible_distinct_ids": 2036,
+      "source_sha256": "6203982a90e7fdb3fb7e910fc848a3669f599ab3f23f7a4440661eae14bfb429",
+      "county": "Douglas County"
+    },
+    "29069": {
+      "raw": 3252,
+      "eligible_assocs": 2800,
+      "place_assocs": 1096,
+      "county_assocs": 693,
+      "raw_distinct_ids": 3252,
+      "eligible_distinct_ids": 2800,
+      "source_sha256": "44e4ad51b28a9ba064f0639f40816a5954b122c3f4f1d0e52f94bc30a8924acc",
+      "county": "Dunklin County"
+    },
+    "29071": {
+      "raw": 10067,
+      "eligible_assocs": 8282,
+      "county_assocs": 3049,
+      "place_assocs": 2238,
+      "raw_distinct_ids": 10067,
+      "eligible_distinct_ids": 8282,
+      "source_sha256": "d3a7783d9df5a40fecbf4c0d56f8d5552b711fb51e06381a4f020246ad696454",
+      "county": "Franklin County"
+    },
+    "29073": {
+      "raw": 3836,
+      "eligible_assocs": 2425,
+      "county_assocs": 880,
+      "place_assocs": 429,
+      "raw_distinct_ids": 3836,
+      "eligible_distinct_ids": 2425,
+      "source_sha256": "b8d645de2fe5500f85152bd9fdd20370a762becad54e0567dd2ce0718dee0d4d",
+      "county": "Gasconade County"
+    },
+    "29075": {
+      "raw": 1378,
+      "eligible_assocs": 1252,
+      "place_assocs": 388,
+      "county_assocs": 653,
+      "raw_distinct_ids": 1378,
+      "eligible_distinct_ids": 1252,
+      "source_sha256": "1be1e8846d6d73ae21d9e1faa27b2344e1f6940be755fee21ac69977f33f7a47",
+      "county": "Gentry County"
+    },
+    "29077": {
+      "raw": 14214,
+      "eligible_assocs": 12760,
+      "place_assocs": 5138,
+      "county_assocs": 4242,
+      "raw_distinct_ids": 14214,
+      "eligible_distinct_ids": 12760,
+      "source_sha256": "e9aeef4359bc5975889a0c2ef656d829f29269c93d43c0765176171ee90e4038",
+      "county": "Greene County"
+    },
+    "29079": {
+      "raw": 2572,
+      "eligible_assocs": 2086,
+      "county_assocs": 605,
+      "place_assocs": 499,
+      "raw_distinct_ids": 2572,
+      "eligible_distinct_ids": 2086,
+      "source_sha256": "85756b4e09e09f7b64636bca76e66f3e47e79bd6c21d3a4c1da83b68d974b753",
+      "county": "Grundy County"
+    },
+    "29081": {
+      "raw": 2474,
+      "eligible_assocs": 1960,
+      "place_assocs": 433,
+      "county_assocs": 834,
+      "raw_distinct_ids": 2474,
+      "eligible_distinct_ids": 1960,
+      "source_sha256": "bdf18c7ed183d38129371724835eabe0b9dbb02d7e0ad0210ccefaa07f512625",
+      "county": "Harrison County"
+    },
+    "29083": {
+      "raw": 3873,
+      "eligible_assocs": 2954,
+      "place_assocs": 708,
+      "county_assocs": 977,
+      "raw_distinct_ids": 3873,
+      "eligible_distinct_ids": 2954,
+      "source_sha256": "7f28ef88a6b958357a4124a1586bb709c0bc80a6335ede0883045e6d1c4d0f42",
+      "county": "Henry County"
+    },
+    "29085": {
+      "raw": 2619,
+      "eligible_assocs": 1655,
+      "county_assocs": 658,
+      "place_assocs": 159,
+      "raw_distinct_ids": 2619,
+      "eligible_distinct_ids": 1655,
+      "source_sha256": "ad5374ad990c59ef4f0812ee3287878425d396d52c664c5afdb0d8816c065c2f",
+      "county": "Hickory County"
+    },
+    "29087": {
+      "raw": 1735,
+      "eligible_assocs": 1327,
+      "place_assocs": 280,
+      "county_assocs": 417,
+      "raw_distinct_ids": 1735,
+      "eligible_distinct_ids": 1327,
+      "source_sha256": "b53f9c82a1118ea179dc54cc1a8a50c0fed5cb502184938026fbb667b576f660",
+      "county": "Holt County"
+    },
+    "29089": {
+      "raw": 3414,
+      "eligible_assocs": 2477,
+      "county_assocs": 369,
+      "place_assocs": 302,
+      "raw_distinct_ids": 3414,
+      "eligible_distinct_ids": 2477,
+      "source_sha256": "6f1e2dbc8f0b565aebe0a948ce9b2dc196e8491482292d55f2ae4c52df9db872",
+      "county": "Howard County"
+    },
+    "29091": {
+      "raw": 3898,
+      "eligible_assocs": 3206,
+      "place_assocs": 1028,
+      "county_assocs": 1371,
+      "raw_distinct_ids": 3898,
+      "eligible_distinct_ids": 3206,
+      "source_sha256": "62e00291d264a3bb4ae0153889fd6ef4118b486a37e95fbd6e69a68d042ec755",
+      "county": "Howell County"
+    },
+    "29093": {
+      "raw": 2260,
+      "eligible_assocs": 2092,
+      "place_assocs": 332,
+      "county_assocs": 779,
+      "raw_distinct_ids": 2260,
+      "eligible_distinct_ids": 2092,
+      "source_sha256": "6d67d48ab325aa9bdbf53d6bc60202fc618bdcd31d7765bec24cbe4f1bf7443d",
+      "county": "Iron County"
+    },
+    "29095": {
+      "raw": 21522,
+      "eligible_assocs": 21162,
+      "county_assocs": 885,
+      "place_assocs": 19558,
+      "raw_distinct_ids": 21522,
+      "eligible_distinct_ids": 21162,
+      "source_sha256": "2d57afe1f0bd9932a86b234ac35a87449812c6dd5aaacc7b589a627fdbfa6a02",
+      "county": "Jackson County"
+    },
+    "29097": {
+      "raw": 5520,
+      "eligible_assocs": 5186,
+      "place_assocs": 2996,
+      "county_assocs": 2235,
+      "raw_distinct_ids": 5520,
+      "eligible_distinct_ids": 5186,
+      "source_sha256": "d0ac2623c443dd056d48b287a6d5a7dab228b7195be4e3c12e0bb2582046d87a",
+      "county": "Jasper County"
+    },
+    "29099": {
+      "raw": 14665,
+      "eligible_assocs": 13483,
+      "place_assocs": 4003,
+      "county_assocs": 6099,
+      "raw_distinct_ids": 14665,
+      "eligible_distinct_ids": 13483,
+      "source_sha256": "ede15eb2707f2773ed23926580381dfe845da8c94d9b248fa7349a17c7a4f564",
+      "county": "Jefferson County"
+    },
+    "29101": {
+      "raw": 7504,
+      "eligible_assocs": 4829,
+      "place_assocs": 955,
+      "county_assocs": 1483,
+      "raw_distinct_ids": 7504,
+      "eligible_distinct_ids": 4829,
+      "source_sha256": "ace36d7bc45f8416ae546d90d4f4ed8f1a1fce920f205e8511df5fdf1431293c",
+      "county": "Johnson County"
+    },
+    "29103": {
+      "raw": 1304,
+      "eligible_assocs": 1053,
+      "county_assocs": 513,
+      "place_assocs": 200,
+      "raw_distinct_ids": 1304,
+      "eligible_distinct_ids": 1053,
+      "source_sha256": "f86dfae4e0c2388491d71acd595e4b15f1d008e2ec31683c8a9a327f146cab40",
+      "county": "Knox County"
+    },
+    "29105": {
+      "raw": 5399,
+      "eligible_assocs": 3321,
+      "place_assocs": 694,
+      "county_assocs": 1123,
+      "raw_distinct_ids": 5399,
+      "eligible_distinct_ids": 3321,
+      "source_sha256": "dcd0681db1f6db7210c21ed939d09514b820426187d0c71a3ff99334addaa6a2",
+      "county": "Laclede County"
+    },
+    "29107": {
+      "raw": 3421,
+      "eligible_assocs": 2549,
+      "place_assocs": 1097,
+      "county_assocs": 997,
+      "raw_distinct_ids": 3421,
+      "eligible_distinct_ids": 2549,
+      "source_sha256": "3fcfad0fbfe2efaf20e461205707ad37aaf5e425b6851dcf71b49b55d796d320",
+      "county": "Lafayette County"
+    },
+    "29109": {
+      "raw": 4268,
+      "eligible_assocs": 3174,
+      "place_assocs": 1090,
+      "county_assocs": 1628,
+      "raw_distinct_ids": 4268,
+      "eligible_distinct_ids": 3174,
+      "source_sha256": "df9d0cff921778d83fbb0f82240b65cff47b33b8819f45542d867becdcad4f8e",
+      "county": "Lawrence County"
+    },
+    "29111": {
+      "raw": 2440,
+      "eligible_assocs": 1911,
+      "place_assocs": 432,
+      "county_assocs": 801,
+      "raw_distinct_ids": 2440,
+      "eligible_distinct_ids": 1911,
+      "source_sha256": "c48f92710ba982019dc3bb75f11897ac29e136972da4aec0981a2581f1995aa5",
+      "county": "Lewis County"
+    },
+    "29113": {
+      "raw": 5763,
+      "eligible_assocs": 4758,
+      "place_assocs": 940,
+      "county_assocs": 2475,
+      "raw_distinct_ids": 5763,
+      "eligible_distinct_ids": 4758,
+      "source_sha256": "d956928d2f467027e020d8be549e03deb2a6945eb014a225d2571e03a2903ea1",
+      "county": "Lincoln County"
+    },
+    "29115": {
+      "raw": 1636,
+      "eligible_assocs": 1566,
+      "place_assocs": 594,
+      "county_assocs": 640,
+      "raw_distinct_ids": 1636,
+      "eligible_distinct_ids": 1566,
+      "source_sha256": "12b52ae6fcc5b3cdeaa658c7602ee1e5042625574ed7eec19854c1eda0e51bd1",
+      "county": "Linn County"
+    },
+    "29117": {
+      "raw": 1525,
+      "eligible_assocs": 1467,
+      "place_assocs": 500,
+      "county_assocs": 675,
+      "raw_distinct_ids": 1525,
+      "eligible_distinct_ids": 1467,
+      "source_sha256": "96921f5ffb0276ed436945fd6b43e295dac0230592d07579189ad63602c71c96",
+      "county": "Livingston County"
+    },
+    "29119": {
+      "raw": 4101,
+      "eligible_assocs": 3183,
+      "place_assocs": 640,
+      "county_assocs": 1618,
+      "raw_distinct_ids": 4101,
+      "eligible_distinct_ids": 3183,
+      "source_sha256": "386e53d156f67175af533937e5125c9af9b23d4347ba3acde6f984315455ac61",
+      "county": "McDonald County"
+    },
+    "29121": {
+      "raw": 2160,
+      "eligible_assocs": 1885,
+      "place_assocs": 624,
+      "county_assocs": 905,
+      "raw_distinct_ids": 2160,
+      "eligible_distinct_ids": 1885,
+      "source_sha256": "0755b0f3569afc05362655cba5cdf4b6fc3cf5d76cd397edad5c262b115677ec",
+      "county": "Macon County"
+    },
+    "29123": {
+      "raw": 2537,
+      "eligible_assocs": 2216,
+      "place_assocs": 290,
+      "county_assocs": 741,
+      "raw_distinct_ids": 2537,
+      "eligible_distinct_ids": 2216,
+      "source_sha256": "dec53d42d50e430f251cb865ea03549ffc3243c99e441d86c06f12639143d52d",
+      "county": "Madison County"
+    },
+    "29125": {
+      "raw": 2087,
+      "eligible_assocs": 1379,
+      "county_assocs": 609,
+      "place_assocs": 139,
+      "raw_distinct_ids": 2087,
+      "eligible_distinct_ids": 1379,
+      "source_sha256": "1bbfe23bac79e9c2ae1f5c0036a6c6c750cf948c4c81bdd30a2c5d60b3260b87",
+      "county": "Maries County"
+    },
+    "29127": {
+      "raw": 2528,
+      "eligible_assocs": 2063,
+      "place_assocs": 858,
+      "county_assocs": 557,
+      "raw_distinct_ids": 2528,
+      "eligible_distinct_ids": 2063,
+      "source_sha256": "f3dcf64aac201a9ed357b13916495b1badcecceec51ba4ecd425bc03bcfe6daf",
+      "county": "Marion County"
+    },
+    "29129": {
+      "raw": 825,
+      "eligible_assocs": 790,
+      "county_assocs": 555,
+      "place_assocs": 166,
+      "raw_distinct_ids": 825,
+      "eligible_distinct_ids": 790,
+      "source_sha256": "b2786244f8cb6306196e33c8f8e1fe10df0b0f2b7ba16ebbc21c9d63c1669c4b",
+      "county": "Mercer County"
+    },
+    "29131": {
+      "raw": 4826,
+      "eligible_assocs": 3712,
+      "place_assocs": 650,
+      "county_assocs": 1621,
+      "raw_distinct_ids": 4826,
+      "eligible_distinct_ids": 3712,
+      "source_sha256": "f4f70243e24c3309e488fa0b08f1f989ca15aa709945853662a3202b9f052c87",
+      "county": "Miller County"
+    },
+    "29133": {
+      "raw": 1471,
+      "eligible_assocs": 1320,
+      "place_assocs": 566,
+      "county_assocs": 485,
+      "raw_distinct_ids": 1471,
+      "eligible_distinct_ids": 1320,
+      "source_sha256": "7391e7479dfe606efeef9132a268298e3ff457cd8774c6a0a9083a7079e0fa6a",
+      "county": "Mississippi County"
+    },
+    "29135": {
+      "raw": 1505,
+      "eligible_assocs": 1206,
+      "place_assocs": 422,
+      "county_assocs": 497,
+      "raw_distinct_ids": 1505,
+      "eligible_distinct_ids": 1206,
+      "source_sha256": "4b5f22d51bea16bfc6714d7c99a8328af41323e5b99e8c51c67bf10a653b663d",
+      "county": "Moniteau County"
+    },
+    "29137": {
+      "raw": 2702,
+      "eligible_assocs": 2328,
+      "place_assocs": 304,
+      "county_assocs": 988,
+      "raw_distinct_ids": 2702,
+      "eligible_distinct_ids": 2328,
+      "source_sha256": "631387997632312798b2325742b07cb73b517b3e6a88210385ad0eadaaf637be",
+      "county": "Monroe County"
+    },
+    "29139": {
+      "raw": 3000,
+      "eligible_assocs": 2276,
+      "place_assocs": 559,
+      "county_assocs": 984,
+      "raw_distinct_ids": 3000,
+      "eligible_distinct_ids": 2276,
+      "source_sha256": "ab229db8b6d49a86da330fdec982aaa38325bf864b4ae1bbfde355377c4e0d21",
+      "county": "Montgomery County"
+    },
+    "29141": {
+      "raw": 4194,
+      "eligible_assocs": 3626,
+      "county_assocs": 2039,
+      "place_assocs": 431,
+      "raw_distinct_ids": 4194,
+      "eligible_distinct_ids": 3626,
+      "source_sha256": "80181be82d147d69abefb3d28b830f5cded9c1287df5bf001d44c288ed9213ba",
+      "county": "Morgan County"
+    },
+    "29143": {
+      "raw": 2148,
+      "eligible_assocs": 1959,
+      "place_assocs": 780,
+      "county_assocs": 517,
+      "raw_distinct_ids": 2148,
+      "eligible_distinct_ids": 1959,
+      "source_sha256": "6db4fb84ed50f303e8e76ddae2e5788b933379d0b14955d4c7b3606fce0fc7b2",
+      "county": "New Madrid County"
+    },
+    "29145": {
+      "raw": 6348,
+      "eligible_assocs": 4499,
+      "place_assocs": 1588,
+      "county_assocs": 1696,
+      "raw_distinct_ids": 6348,
+      "eligible_distinct_ids": 4499,
+      "source_sha256": "062b70cee22b8287dc0093a7bcd7323da336b7d369705a0b8e87a5787d378c71",
+      "county": "Newton County"
+    },
+    "29147": {
+      "raw": 3435,
+      "eligible_assocs": 2952,
+      "place_assocs": 761,
+      "county_assocs": 944,
+      "raw_distinct_ids": 3435,
+      "eligible_distinct_ids": 2952,
+      "source_sha256": "df951902ec67d99caa3fead018c566b99cbbfbf67cbb001053d8351ad77fcc35",
+      "county": "Nodaway County"
+    },
+    "29149": {
+      "raw": 2328,
+      "eligible_assocs": 1665,
+      "place_assocs": 252,
+      "county_assocs": 788,
+      "raw_distinct_ids": 2328,
+      "eligible_distinct_ids": 1665,
+      "source_sha256": "86f4911d62de8cd80483dd1de18b0b6c3c9e5e08d34bb9fd2223a69b6ad2b999",
+      "county": "Oregon County"
+    },
+    "29151": {
+      "raw": 2978,
+      "eligible_assocs": 2458,
+      "county_assocs": 933,
+      "place_assocs": 316,
+      "raw_distinct_ids": 2978,
+      "eligible_distinct_ids": 2458,
+      "source_sha256": "9377f80a6f135a65f296a6e0da31cde57e628aa135810e5760ae7f6f5dfc5f9a",
+      "county": "Osage County"
+    },
+    "29153": {
+      "raw": 3656,
+      "eligible_assocs": 2592,
+      "place_assocs": 256,
+      "county_assocs": 882,
+      "raw_distinct_ids": 3656,
+      "eligible_distinct_ids": 2592,
+      "source_sha256": "18baaa72c76151376cf2e6817ae1f93ed2d869d39c4e96301ff8e55c39361d9e",
+      "county": "Ozark County"
+    },
+    "29155": {
+      "raw": 1794,
+      "eligible_assocs": 1639,
+      "county_assocs": 505,
+      "place_assocs": 619,
+      "raw_distinct_ids": 1794,
+      "eligible_distinct_ids": 1639,
+      "source_sha256": "ce5410be023351e885e653d272221180a5d81cf835853d5c6b484ea74eb6703f",
+      "county": "Pemiscot County"
+    },
+    "29157": {
+      "raw": 2641,
+      "eligible_assocs": 2081,
+      "county_assocs": 716,
+      "place_assocs": 471,
+      "raw_distinct_ids": 2641,
+      "eligible_distinct_ids": 2081,
+      "source_sha256": "72ad5a36aa77480daae28f5bb06a6229483e30162b66f591b518727a190d5572",
+      "county": "Perry County"
+    },
+    "29159": {
+      "raw": 5186,
+      "eligible_assocs": 3433,
+      "place_assocs": 702,
+      "county_assocs": 888,
+      "raw_distinct_ids": 5186,
+      "eligible_distinct_ids": 3433,
+      "source_sha256": "7e644c5da5780f85ece10e1602c87257dcd970d1fd30f66ffd92a7535c03fe72",
+      "county": "Pettis County"
+    },
+    "29161": {
+      "raw": 7052,
+      "eligible_assocs": 5761,
+      "place_assocs": 984,
+      "county_assocs": 1758,
+      "raw_distinct_ids": 7052,
+      "eligible_distinct_ids": 5761,
+      "source_sha256": "8de6d470df76fa547a6d2badf998b7a88a7131f362801a1d6b86a06f7aefd097",
+      "county": "Phelps County"
+    },
+    "29163": {
+      "raw": 5012,
+      "eligible_assocs": 3647,
+      "place_assocs": 644,
+      "county_assocs": 1170,
+      "raw_distinct_ids": 5012,
+      "eligible_distinct_ids": 3647,
+      "source_sha256": "7e404b7e68986b0aa79fe4599db3d4b90d572467918bf23f9ffcc5d0e2575cd1",
+      "county": "Pike County"
+    },
+    "29165": {
+      "raw": 5790,
+      "eligible_assocs": 5377,
+      "place_assocs": 3781,
+      "county_assocs": 1301,
+      "raw_distinct_ids": 5790,
+      "eligible_distinct_ids": 5377,
+      "source_sha256": "bb4b980d29076915af930158462a0803ab19f639572b95dac8a55194fc0a0c78",
+      "county": "Platte County"
+    },
+    "29167": {
+      "raw": 4714,
+      "eligible_assocs": 3455,
+      "place_assocs": 696,
+      "county_assocs": 1464,
+      "raw_distinct_ids": 4714,
+      "eligible_distinct_ids": 3455,
+      "source_sha256": "cdbb51b49ca16840c1e2caca804ff6a6744800a5cffae4d076c6d02221241241",
+      "county": "Polk County"
+    },
+    "29169": {
+      "raw": 5582,
+      "eligible_assocs": 4763,
+      "place_assocs": 980,
+      "county_assocs": 1246,
+      "raw_distinct_ids": 5582,
+      "eligible_distinct_ids": 4763,
+      "source_sha256": "fa655a3837dc260ed56fd6d6a0a75e59995e61a4c71d7790a1a3b721c9998c33",
+      "county": "Pulaski County"
+    },
+    "29171": {
+      "raw": 2009,
+      "eligible_assocs": 1748,
+      "county_assocs": 505,
+      "place_assocs": 210,
+      "raw_distinct_ids": 2009,
+      "eligible_distinct_ids": 1748,
+      "source_sha256": "ad3501eb47603aeb9ee458cc0dfd9dfd3dee4b20e09f3966af15d872ba94250d",
+      "county": "Putnam County"
+    },
+    "29173": {
+      "raw": 2184,
+      "eligible_assocs": 1547,
+      "county_assocs": 858,
+      "place_assocs": 282,
+      "raw_distinct_ids": 2184,
+      "eligible_distinct_ids": 1547,
+      "source_sha256": "3e8b0bd51c51ccda5e40f5f4c52d9bfd791ed0af6c99a30cfb91656a771faad4",
+      "county": "Ralls County"
+    },
+    "29175": {
+      "raw": 3737,
+      "eligible_assocs": 3117,
+      "place_assocs": 692,
+      "county_assocs": 1170,
+      "raw_distinct_ids": 3737,
+      "eligible_distinct_ids": 3117,
+      "source_sha256": "bf5a355e679e5d5223f810a0dfdc94da4fab4dbfb8e3450f3483f5b4ed526d7f",
+      "county": "Randolph County"
+    },
+    "29177": {
+      "raw": 2180,
+      "eligible_assocs": 1982,
+      "county_assocs": 1001,
+      "place_assocs": 728,
+      "raw_distinct_ids": 2180,
+      "eligible_distinct_ids": 1982,
+      "source_sha256": "82632d91493d60e22a0b9cb1358fcd8c081406299a19f2a7b7f3041314624c12",
+      "county": "Ray County"
+    },
+    "29179": {
+      "raw": 2679,
+      "eligible_assocs": 2442,
+      "county_assocs": 797,
+      "place_assocs": 132,
+      "raw_distinct_ids": 2679,
+      "eligible_distinct_ids": 2442,
+      "source_sha256": "2ba56327c9a44d064de062ba4fe6954ba6cffcdd66bccdb1ceaf47a9e5fc4a91",
+      "county": "Reynolds County"
+    },
+    "29181": {
+      "raw": 3073,
+      "eligible_assocs": 2282,
+      "place_assocs": 201,
+      "county_assocs": 605,
+      "raw_distinct_ids": 3073,
+      "eligible_distinct_ids": 2282,
+      "source_sha256": "9522b645bde9cba27c4b420f6685383ede939e8b8107143e56f8834583ea050b",
+      "county": "Ripley County"
+    },
+    "29183": {
+      "raw": 17009,
+      "eligible_assocs": 16156,
+      "place_assocs": 9558,
+      "county_assocs": 3052,
+      "raw_distinct_ids": 17009,
+      "eligible_distinct_ids": 16156,
+      "source_sha256": "8d5905ad218f4d6471cd0c452e40716b6f2fe262a7ffc2f3b0ecfbb9550f5bab",
+      "county": "St. Charles County"
+    },
+    "29185": {
+      "raw": 3357,
+      "eligible_assocs": 2215,
+      "place_assocs": 339,
+      "county_assocs": 1323,
+      "raw_distinct_ids": 3357,
+      "eligible_distinct_ids": 2215,
+      "source_sha256": "b24dbe5ca061f64f2cbba69246d4ecfbed63f9a99e4f7fa867f2251e114a3e4b",
+      "county": "St. Clair County"
+    },
+    "29186": {
+      "raw": 2432,
+      "eligible_assocs": 1716,
+      "county_assocs": 657,
+      "place_assocs": 376,
+      "raw_distinct_ids": 2432,
+      "eligible_distinct_ids": 1716,
+      "source_sha256": "7feb5b30cae3e83125c506beba72cd49035f0df272315fc8610118184ed3bbc2",
+      "county": "Ste. Genevieve County"
+    },
+    "29187": {
+      "raw": 4145,
+      "eligible_assocs": 3661,
+      "place_assocs": 2295,
+      "county_assocs": 1140,
+      "raw_distinct_ids": 4145,
+      "eligible_distinct_ids": 3661,
+      "source_sha256": "51a81620931504ed22b69012c80984e2fa85a47f8ae7244c358f82f143014657",
+      "county": "St. Francois County"
+    },
+    "29189": {
+      "raw": 25711,
+      "eligible_assocs": 25154,
+      "place_assocs": 21083,
+      "county_assocs": 3498,
+      "raw_distinct_ids": 25711,
+      "eligible_distinct_ids": 25154,
+      "source_sha256": "58dfbf100cd3315c7a7c63d9f2c8df3be1d865b4fcf60d6b2f068a52ae32d42d",
+      "county": "St. Louis County"
+    },
+    "29195": {
+      "raw": 4975,
+      "eligible_assocs": 3947,
+      "place_assocs": 755,
+      "county_assocs": 1558,
+      "raw_distinct_ids": 4975,
+      "eligible_distinct_ids": 3947,
+      "source_sha256": "346d80a838907be943e31a56f177d0ba35eb799e2d29ead9abe657a137365360",
+      "county": "Saline County"
+    },
+    "29197": {
+      "raw": 1004,
+      "eligible_assocs": 844,
+      "place_assocs": 215,
+      "county_assocs": 275,
+      "raw_distinct_ids": 1004,
+      "eligible_distinct_ids": 844,
+      "source_sha256": "f30b7d146b04ca48efd559e2e28be0b20dfd75ea453b407c8463e3a4499eb814",
+      "county": "Schuyler County"
+    },
+    "29199": {
+      "raw": 1316,
+      "eligible_assocs": 971,
+      "county_assocs": 290,
+      "place_assocs": 166,
+      "raw_distinct_ids": 1316,
+      "eligible_distinct_ids": 971,
+      "source_sha256": "cecdcaadbad058525230784c6a0dee993f995c4e578f8f76fd0c83e74b85145d",
+      "county": "Scotland County"
+    },
+    "29201": {
+      "raw": 3775,
+      "eligible_assocs": 3381,
+      "place_assocs": 1233,
+      "county_assocs": 789,
+      "raw_distinct_ids": 3775,
+      "eligible_distinct_ids": 3381,
+      "source_sha256": "4fe6072fa680aa93b0fb3bcddf4f5b21f14bbf9f1eb54688f05b3ebde119e8ca",
+      "county": "Scott County"
+    },
+    "29203": {
+      "raw": 3232,
+      "eligible_assocs": 2765,
+      "county_assocs": 873,
+      "place_assocs": 245,
+      "raw_distinct_ids": 3232,
+      "eligible_distinct_ids": 2765,
+      "source_sha256": "8756773db5ce6ed0d5c6b27480efbb7459b432e2f1b0f96c8bb9a5b4bce6be6e",
+      "county": "Shannon County"
+    },
+    "29205": {
+      "raw": 2068,
+      "eligible_assocs": 1824,
+      "place_assocs": 318,
+      "county_assocs": 945,
+      "raw_distinct_ids": 2068,
+      "eligible_distinct_ids": 1824,
+      "source_sha256": "6dcee917d6083cf80b1b539aafda6b5b30f9688b00e4067eeda8d1ebd839b980",
+      "county": "Shelby County"
+    },
+    "29207": {
+      "raw": 4332,
+      "eligible_assocs": 3357,
+      "place_assocs": 927,
+      "county_assocs": 1090,
+      "raw_distinct_ids": 4332,
+      "eligible_distinct_ids": 3357,
+      "source_sha256": "c5286ebb2d63551d7ef9d964ce144cc8b1b5fb4a5ad9a5343a415e9e6bb451f1",
+      "county": "Stoddard County"
+    },
+    "29209": {
+      "raw": 8467,
+      "eligible_assocs": 7367,
+      "county_assocs": 3054,
+      "place_assocs": 753,
+      "raw_distinct_ids": 8467,
+      "eligible_distinct_ids": 7367,
+      "source_sha256": "c7b9f7ccf9178c37e56720f56212d1a61cb9267c6b76b6c21b430d9bceb55d95",
+      "county": "Stone County"
+    },
+    "29211": {
+      "raw": 2639,
+      "eligible_assocs": 2407,
+      "county_assocs": 628,
+      "place_assocs": 317,
+      "raw_distinct_ids": 2639,
+      "eligible_distinct_ids": 2407,
+      "source_sha256": "08f4159a60e77628792a12d29bbc722e5f53b9f378eef41f52110d10ab3f8396",
+      "county": "Sullivan County"
+    },
+    "29213": {
+      "raw": 4732,
+      "eligible_assocs": 4344,
+      "county_assocs": 2191,
+      "place_assocs": 1470,
+      "raw_distinct_ids": 4732,
+      "eligible_distinct_ids": 4344,
+      "source_sha256": "cc7b84b5bd3f21532760bddd9b1fc42f2a70a18deee52d6d84d6b5e776d73c8e",
+      "county": "Taney County"
+    },
+    "29215": {
+      "raw": 7493,
+      "eligible_assocs": 6293,
+      "place_assocs": 546,
+      "county_assocs": 1675,
+      "raw_distinct_ids": 7493,
+      "eligible_distinct_ids": 6293,
+      "source_sha256": "f694a2406e5ce2cef99d9c8025cf5faee9785087fd23d0968f15d98997ea9ec4",
+      "county": "Texas County"
+    },
+    "29217": {
+      "raw": 6315,
+      "eligible_assocs": 4730,
+      "place_assocs": 618,
+      "county_assocs": 1915,
+      "raw_distinct_ids": 6315,
+      "eligible_distinct_ids": 4730,
+      "source_sha256": "f6db63c7288bb28c51958bedb210cd8747c978f85a770a629d5130171b2e7a43",
+      "county": "Vernon County"
+    },
+    "29219": {
+      "raw": 5732,
+      "eligible_assocs": 4179,
+      "place_assocs": 1073,
+      "county_assocs": 1532,
+      "raw_distinct_ids": 5732,
+      "eligible_distinct_ids": 4179,
+      "source_sha256": "cca9754de6ff3e0ab0d277d584bb1699f00499c9c585d37d3c2a69e8f4937f14",
+      "county": "Warren County"
+    },
+    "29221": {
+      "raw": 5698,
+      "eligible_assocs": 5139,
+      "county_assocs": 2026,
+      "place_assocs": 267,
+      "raw_distinct_ids": 5698,
+      "eligible_distinct_ids": 5139,
+      "source_sha256": "e25b4eeea05e905a48094a13a21293f49a7e49e7f4d68388e5a653a712744882",
+      "county": "Washington County"
+    },
+    "29223": {
+      "raw": 2279,
+      "eligible_assocs": 2092,
+      "place_assocs": 229,
+      "county_assocs": 917,
+      "raw_distinct_ids": 2279,
+      "eligible_distinct_ids": 2092,
+      "source_sha256": "914761d2e7bccf71763c9c8706f0006be4fc3e1be0458eeb0018d7d1dd347743",
+      "county": "Wayne County"
+    },
+    "29225": {
+      "raw": 7479,
+      "eligible_assocs": 6296,
+      "place_assocs": 800,
+      "county_assocs": 1558,
+      "raw_distinct_ids": 7479,
+      "eligible_distinct_ids": 6296,
+      "source_sha256": "a265c4e1e6e08dc381556345d007b4918f23f405e479fdb6c6718879f254f123",
+      "county": "Webster County"
+    },
+    "29227": {
+      "raw": 633,
+      "eligible_assocs": 599,
+      "place_assocs": 171,
+      "county_assocs": 419,
+      "raw_distinct_ids": 633,
+      "eligible_distinct_ids": 599,
+      "source_sha256": "ea9cffe1c49ce3da12677add899988cc408d8aa20f53ab0d194739256698a869",
+      "county": "Worth County"
+    },
+    "29229": {
+      "raw": 3962,
+      "eligible_assocs": 2834,
+      "place_assocs": 523,
+      "county_assocs": 1210,
+      "raw_distinct_ids": 3962,
+      "eligible_distinct_ids": 2834,
+      "source_sha256": "ec72f8dff6ef9ad04baaf6667ad4b710e2960cfb5808c36c7c49eb26e8c4589a",
+      "county": "Wright County"
+    },
+    "29510": {
+      "raw": 6626,
+      "eligible_assocs": 6592,
+      "place_assocs": 3298,
+      "raw_distinct_ids": 6626,
+      "eligible_distinct_ids": 6592,
+      "source_sha256": "fcb3afffd69c0e3593fb696f64a976623396cc6cf7e054ef3ed91657daceac9f",
+      "county": "St. Louis city"
+    }
+  },
+  "limitations": "Conservative normalized name+jurisdiction groups merged only on same exact LINEARID/name or explicit numeric I/US/MO route aliases; same-name disconnected streets may be collapsed; aliases or nonidentical source IDs across jurisdictions may remain duplicated; no route, access, lane, grade, or playable boundary validation. CDP not municipality. Approximate lengths are per association, not unique statewide lengths.",
+  "output_sha256": {
+    "candidate-groups.jsonl.gz": "831e85a103139772fed0a837a3a0e9aa7f6159693abd09db6ee215ce03a76a51",
+    "associations.csv.gz": "3a6d2f964836164ae982c5dcd9bfce921c02aee8dfef387fceb9e30d4067bfa8"
+  }
+}

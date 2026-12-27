@@ -1,0 +1,57 @@
+fips,name,abbr,state_or_dc,associated_source_records,whole_source_association_length_km,chunks
+01,Alabama,AL,True,9,324.901505,coastline-004.geojsonl.gz | coastline-005.geojsonl.gz
+02,Alaska,AK,True,442,34016.693899,coastline-000.geojsonl.gz | coastline-001.geojsonl.gz | coastline-002.geojsonl.gz | coastline-003.geojsonl.gz | coastline-004.geojsonl.gz | coastline-008.geojsonl.gz
+04,Arizona,AZ,True,0,0.0,
+05,Arkansas,AR,True,0,0.0,
+06,California,CA,True,1060,2433.952217,coastline-000.geojsonl.gz | coastline-001.geojsonl.gz | coastline-002.geojsonl.gz | coastline-003.geojsonl.gz | coastline-004.geojsonl.gz
+08,Colorado,CO,True,0,0.0,
+09,Connecticut,CT,True,22,223.945765,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+10,Delaware,DE,True,12,179.076974,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+11,District of Columbia,DC,True,0,0.0,
+12,Florida,FL,True,317,3548.086104,coastline-004.geojsonl.gz | coastline-005.geojsonl.gz | coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+13,Georgia,GA,True,32,278.686022,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+15,Hawaii,HI,True,90,1789.026689,coastline-000.geojsonl.gz | coastline-002.geojsonl.gz | coastline-003.geojsonl.gz
+16,Idaho,ID,True,0,0.0,
+17,Illinois,IL,True,2,116.332182,coastline-005.geojsonl.gz
+18,Indiana,IN,True,3,82.191491,coastline-005.geojsonl.gz
+19,Iowa,IA,True,0,0.0,
+20,Kansas,KS,True,0,0.0,
+21,Kentucky,KY,True,0,0.0,
+22,Louisiana,LA,True,337,2086.365752,coastline-004.geojsonl.gz | coastline-005.geojsonl.gz
+23,Maine,ME,True,498,1559.446257,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+24,Maryland,MD,True,64,1299.248357,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+25,Massachusetts,MA,True,111,932.449381,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+26,Michigan,MI,True,266,4057.24061,coastline-005.geojsonl.gz | coastline-006.geojsonl.gz
+27,Minnesota,MN,True,15,310.419148,coastline-005.geojsonl.gz | coastline-006.geojsonl.gz
+28,Mississippi,MS,True,14,301.803561,coastline-004.geojsonl.gz | coastline-005.geojsonl.gz
+29,Missouri,MO,True,0,0.0,
+30,Montana,MT,True,0,0.0,
+31,Nebraska,NE,True,0,0.0,
+32,Nevada,NV,True,0,0.0,
+33,New Hampshire,NH,True,4,30.309534,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+34,New Jersey,NJ,True,20,401.756656,coastline-007.geojsonl.gz
+35,New Mexico,NM,True,0,0.0,
+36,New York,NY,True,44,1123.281115,coastline-005.geojsonl.gz | coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+37,North Carolina,NC,True,12,529.067746,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+38,North Dakota,ND,True,0,0.0,
+39,Ohio,OH,True,15,375.860275,coastline-005.geojsonl.gz | coastline-006.geojsonl.gz
+40,Oklahoma,OK,True,0,0.0,
+41,Oregon,OR,True,106,671.070963,coastline-000.geojsonl.gz | coastline-003.geojsonl.gz | coastline-004.geojsonl.gz
+42,Pennsylvania,PA,True,1,82.98348,coastline-006.geojsonl.gz
+44,Rhode Island,RI,True,12,147.472103,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+45,South Carolina,SC,True,29,448.349602,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+46,South Dakota,SD,True,0,0.0,
+47,Tennessee,TN,True,0,0.0,
+48,Texas,TX,True,39,861.619485,coastline-004.geojsonl.gz | coastline-005.geojsonl.gz
+49,Utah,UT,True,0,0.0,
+50,Vermont,VT,True,0,0.0,
+51,Virginia,VA,True,77,940.834782,coastline-006.geojsonl.gz | coastline-007.geojsonl.gz
+53,Washington,WA,True,162,1898.849485,coastline-000.geojsonl.gz | coastline-003.geojsonl.gz | coastline-004.geojsonl.gz
+54,West Virginia,WV,True,0,0.0,
+55,Wisconsin,WI,True,60,1269.927051,coastline-005.geojsonl.gz | coastline-006.geojsonl.gz
+56,Wyoming,WY,True,0,0.0,
+60,American Samoa,AS,False,23,191.04989,coastline-000.geojsonl.gz | coastline-001.geojsonl.gz | coastline-003.geojsonl.gz
+66,Guam,GU,False,11,176.740176,coastline-000.geojsonl.gz
+69,Commonwealth of the Northern Mariana Islands,MP,False,49,434.335598,coastline-000.geojsonl.gz | coastline-002.geojsonl.gz | coastline-003.geojsonl.gz
+72,Puerto Rico,PR,False,197,827.655877,coastline-006.geojsonl.gz
+78,United States Virgin Islands,VI,False,114,302.291846,coastline-005.geojsonl.gz | coastline-006.geojsonl.gz | coastline-007.geojsonl.gz

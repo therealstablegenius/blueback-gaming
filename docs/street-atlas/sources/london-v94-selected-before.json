@@ -1,0 +1,31 @@
+{
+  "totalRoadSegments": 7275,
+  "samples": 1,
+  "exactCanonicalSamples": 1,
+  "exactSourceMappedSamples": 0,
+  "sourceMappedNameMatches": 0,
+  "maxSourceMappedMidpointOffsetM": null,
+  "maxGPSRoundingErrorM": 0.05197514718464132,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 195555970,
+      "edge": 0,
+      "lat": 51.50987845,
+      "lon": -0.0882542,
+      "expected": "Arthur Street",
+      "reported": "UPPER THAMES STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 4.553201490052341,
+      "nearestRenderedOffsetM": 3.3293379659171647,
+      "coordinateErrorM": 0.05197514718464132,
+      "identityKeys": [
+        "ldn-arthur_st"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    }
+  ]
+}

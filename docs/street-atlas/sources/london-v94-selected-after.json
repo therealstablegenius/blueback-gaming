@@ -1,0 +1,31 @@
+{
+  "totalRoadSegments": 7276,
+  "samples": 1,
+  "exactCanonicalSamples": 1,
+  "exactSourceMappedSamples": 1,
+  "sourceMappedNameMatches": 1,
+  "maxSourceMappedMidpointOffsetM": 7.721897575808839e-11,
+  "maxGPSRoundingErrorM": 0.05197514718464132,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 195555970,
+      "edge": 0,
+      "lat": 51.50987845,
+      "lon": -0.0882542,
+      "expected": "Arthur Street",
+      "reported": "ARTHUR STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 7.721897575808839e-11,
+      "sameNameOffsetM": 7.721897575808839e-11,
+      "nearestRenderedOffsetM": 7.721897575808839e-11,
+      "coordinateErrorM": 0.05197514718464132,
+      "identityKeys": [
+        "ldn-arthur_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "version": 85,
+  "source": "TIGER/Line 2026 existing 1km corridor geometry, retained USGS 3DEP bare-earth pixel samples",
+  "source_gate_sha256": "a9333433e53af11580bf524a427c6da13b62d0c14677fb5ea9471a05e084ba39",
+  "prior_traces_sha256": "e56fd53c49f97a79f91c6cfe270a42e4e5b688e14d4629aa847e7a372e80563b",
+  "source_requests": 23,
+  "source_count": 16,
+  "traces": 27,
+  "vertices": 156,
+  "edges": 129,
+  "length_m": 5103.259,
+  "first_other_road_source_vertex": 26,
+  "held": [
+    [
+      "110424458282",
+      [
+        -91.700322,
+        38.917602
+      ]
+    ],
+    [
+      "110424464161",
+      [
+        -91.700322,
+        38.917602
+      ]
+    ],
+    [
+      "110424464406",
+      [
+        -92.008734,
+        38.950508
+      ]
+    ],
+    [
+      "1106087439117",
+      [
+        -93.271861,
+        38.971578
+      ]
+    ]
+  ],
+  "output_sha256": "5e7ee2cd6404b385dd0726c5e4e0d61ab647171e1dec902015b5a2b2cb016280",
+  "runtime_mapped": 0,
+  "gameplay_verified": 0,
+  "safe_spawn_verified": 0,
+  "limitations": "Exact source-subsequence centreline and bare-earth sample references only. Shared coordinate does not certify grade or intersection. Both geometric directions are not permissions to travel. Paths clipped by existing 1km reference corridor."
+}

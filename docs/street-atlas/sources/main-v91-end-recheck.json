@@ -1,0 +1,23 @@
+{
+  "checkedMain": "6489e4ca4993f1bf9f62402b1e8b378f189de66c",
+  "previous": "42dfdb54dbba5fa7523639567e8375dc91afb455",
+  "files": [
+    "axiom0-casino/AGENTS.md",
+    "axiom0-casino/floor/i70-corridor/INTEGRATION.md",
+    "axiom0-casino/floor/i70-corridor/corridor-config.js",
+    "axiom0-casino/floor/i70-corridor/corridor-data.js",
+    "axiom0-casino/floor/simkit-dead-reckoning.js",
+    "axiom0-casino/floor/simkit-replay.js"
+  ],
+  "workflow": [
+    {
+      "name": "Azure",
+      "status": "pending"
+    },
+    {
+      "name": "Cloudflare casino",
+      "status": "in_progress"
+    }
+  ],
+  "notes": "Corridor integration source describes transcribed existing i70-route.js and i70-exits.js, future re-export, 27 town references; not new centerline provenance or validated distinct street identities. I-70 game wiring explicitly not finished in source note. No change to canonical street inventory CSV or existing road geometry module in this compared diff. Preserve contributor work, do not release. This later check is outside earlier test snapshot."
+}

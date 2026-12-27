@@ -1,0 +1,88 @@
+{
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "license": "ODbL 1.0; \u00a9 OpenStreetMap contributors",
+  "terms": "https://www.openstreetmap.org/copyright",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "ways": [
+    {
+      "source_id": 195555970,
+      "source_url": "https://www.openstreetmap.org/way/195555970",
+      "source_timestamp": "2022-04-12 04:11:30+00:00",
+      "version": 8,
+      "nodes": [
+        4085783105,
+        25161375
+      ],
+      "coordinates": [
+        [
+          -0.0882415,
+          51.5099186
+        ],
+        [
+          -0.0882669,
+          51.5098383
+        ]
+      ],
+      "tags": {
+        "highway": "unclassified",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Arthur Street",
+        "old_name": "Arthur Street West",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "old_name",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-arthur_st"
+      ],
+      "source_length_m": 9.1,
+      "baseline_mapping": "Bundled OSM public surface centerline",
+      "entire_way_inside_offline": true,
+      "review_flags": [],
+      "runtime_mapped": false,
+      "gameplay_verified": false,
+      "joins": [
+        {
+          "node": 4085783105,
+          "bundled_surface_neighbors": [
+            {
+              "id": 414475691,
+              "name_norm": "arthur street",
+              "class": "unclassified"
+            }
+          ],
+          "same_name": [
+            414475691
+          ]
+        },
+        {
+          "node": 25161375,
+          "bundled_surface_neighbors": [
+            {
+              "id": 847806508,
+              "name_norm": "upper thames street",
+              "class": "primary"
+            }
+          ],
+          "same_name": []
+        }
+      ]
+    }
+  ],
+  "limitations": "Exact shared source endpoints with surface neighbors, including street-name transitions; no lane, deck, access or turn or gameplay certification. Candidate geometry requires runtime regression before integration.",
+  "method": "Exact source node joins to Arthur Street and Upper Thames Street, source geometry only. Width inherited from same-name local way; no surveyed width, road access or legal maneuver claim."
+}

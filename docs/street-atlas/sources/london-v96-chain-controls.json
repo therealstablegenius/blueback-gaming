@@ -1,0 +1,108 @@
+{
+  "status": "source endpoint incidence and node tags verified; no legal access or traffic control certification",
+  "nodes": {
+    "3533830193": {
+      "bus": "yes",
+      "local_ref": "K",
+      "name": "Bank Station / Poultry",
+      "public_transport": "stop_position"
+    },
+    "7836164764": {
+      "highway": "traffic_signals",
+      "traffic_signals:direction": "backward"
+    },
+    "12769325482": {}
+  },
+  "ways": {
+    "112697637": {
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "nodes": [
+        104322,
+        1684511838,
+        7836164763,
+        25161368,
+        7836164764
+      ]
+    },
+    "958716470": {
+      "tags": {
+        "bicycle": "yes",
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "nodes": [
+        7836164764,
+        12769325482
+      ]
+    },
+    "958716471": {
+      "tags": {
+        "cycleway:both": "no",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "nodes": [
+        3533830193,
+        7553887392,
+        18382242
+      ]
+    },
+    "1378991585": {
+      "tags": {
+        "bicycle": "yes",
+        "highway": "tertiary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cheapside",
+        "postal_code": "EC2",
+        "sidewalk:both": "separate",
+        "surface": "asphalt",
+        "wikidata": "Q1068693"
+      },
+      "nodes": [
+        12769325482,
+        3533830193
+      ]
+    }
+  },
+  "incidence": {
+    "3533830193": [
+      958716471,
+      1378991585
+    ],
+    "12769325482": [
+      958716470,
+      1378991585
+    ],
+    "7836164764": [
+      112697637,
+      958716470
+    ]
+  }
+}

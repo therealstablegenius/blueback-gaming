@@ -1,0 +1,730 @@
+[
+  {
+    "name": "desktop",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505172°N, 0.075596°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 1065083431,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 161 m",
+          "lat": "51.513419",
+          "lon": "-0.084004",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3040.7555704019264,
+          "z": -669.661750400845
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 1276258938,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 145 m",
+          "lat": "51.513423",
+          "lon": "-0.083783",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3056.0751389196757,
+          "z": -670.1457225910092
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 1420261254,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 65 m",
+          "lat": "51.513464",
+          "lon": "-0.082634",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3135.856313557091,
+          "z": -674.6461076722243
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 583376197,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "SHAND STREET · 13 m",
+          "lat": "51.503784",
+          "lon": "-0.080960",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3252.049669065269,
+          "z": 402.3477772150743
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 902848248,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "SHAND STREET · 17 m",
+          "lat": "51.503654",
+          "lon": "-0.080583",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3278.259218648094,
+          "z": 416.7223075613278
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503654°N, 0.080583°W"
+      },
+      {
+        "source": 902848247,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "SHAND STREET · 4 m",
+          "lat": "51.503704",
+          "lon": "-0.080756",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3266.2097687670366,
+          "z": 411.16497171889375
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503704°N, 0.080756°W"
+      },
+      {
+        "source": 902848240,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "",
+          "lat": "51.505817",
+          "lon": "-0.086266",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2883.689203398624,
+          "z": 176.06574514163938
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503704°N, 0.080756°W"
+      },
+      {
+        "source": 902848251,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "DRUID STREET · 15 m",
+          "lat": "51.503292",
+          "lon": "-0.079317",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3366.1080745080903,
+          "z": 457.0867008233077
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.505817°N, 0.086266°W"
+      },
+      {
+        "source": 902848249,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "DRUID STREET · 6 m",
+          "lat": "51.503384",
+          "lon": "-0.079574",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3348.2682234741656,
+          "z": 446.85096714024877
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503384°N, 0.079574°W"
+      },
+      {
+        "source": 902848250,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "DRUID STREET · 3 m",
+          "lat": "51.503344",
+          "lon": "-0.079466",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3355.815185168611,
+          "z": 451.2122797532985
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503344°N, 0.079466°W"
+      },
+      {
+        "source": 902848245,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "MAGDALEN STREET · 19 m",
+          "lat": "51.503891",
+          "lon": "-0.081214",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3234.431991696681,
+          "z": 390.39310782122254
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503344°N, 0.079466°W"
+      },
+      {
+        "source": 902848246,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "MAGDALEN STREET · 25 m",
+          "lat": "51.503861",
+          "lon": "-0.081145",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3239.2226113555294,
+          "z": 393.7697873571317
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503344°N, 0.079466°W"
+      },
+      {
+        "source": 1053451470,
+        "expected": "SOUTHWARK BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "SOUTHWARK BRIDGE ROAD",
+          "cross": "FLAT IRON SQUARE · 30 m",
+          "lat": "51.504447",
+          "lon": "-0.095691",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2229.3044438541356,
+          "z": 328.55036252155224
+        },
+        "blocked": [],
+        "hud": "SOUTHWARK BRIDGE ROAD",
+        "gps": "51.504447°N, 0.095691°W"
+      },
+      {
+        "source": 853099408,
+        "expected": "SOUTHWARK BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "SOUTHWARK BRIDGE ROAD",
+          "cross": "LANT STREET / SAWYER STREET · 9 m",
+          "lat": "51.501800",
+          "lon": "-0.097913",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2075.053433766286,
+          "z": 623.0780363460667
+        },
+        "blocked": [],
+        "hud": "SOUTHWARK BRIDGE ROAD",
+        "gps": "51.504447°N, 0.095691°W"
+      }
+    ],
+    "movementM": 0.6610411922912948,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "samples": [
+      {
+        "source": 153173956,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE APPROACH · 122 m",
+          "lat": "51.505859",
+          "lon": "-0.075133",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3656.5966704738184,
+          "z": 171.49304237713642
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 153173957,
+        "expected": "TOWER BRIDGE",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOWER BRIDGE",
+          "cross": "TOWER BRIDGE ROAD · 116 m",
+          "lat": "51.505172",
+          "lon": "-0.075596",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3624.5134046136236,
+          "z": 247.83270179441334
+        },
+        "blocked": [],
+        "hud": "TOWER BRIDGE",
+        "gps": "51.505859°N, 0.075133°W"
+      },
+      {
+        "source": 1568077100,
+        "expected": "KING WILLIAM STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "KING WILLIAM STREET",
+          "cross": "GRACECHURCH STREET · 48 m",
+          "lat": "51.510448",
+          "lon": "-0.086866",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2842.031641147776,
+          "z": -339.09761853456644
+        },
+        "blocked": [],
+        "hud": "KING WILLIAM STREET",
+        "gps": "51.510448°N, 0.086866°W"
+      },
+      {
+        "source": 1065083431,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 161 m",
+          "lat": "51.513419",
+          "lon": "-0.084004",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3040.7555704019264,
+          "z": -669.661750400845
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 1276258938,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 145 m",
+          "lat": "51.513423",
+          "lon": "-0.083783",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3056.0751389196757,
+          "z": -670.1457225910092
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 1420261254,
+        "expected": "LEADENHALL STREET",
+        "exactCenterline": true,
+        "roadSegments": 3,
+        "localOSM": true,
+        "location": {
+          "street": "LEADENHALL STREET",
+          "cross": "LIME STREET · 65 m",
+          "lat": "51.513464",
+          "lon": "-0.082634",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3135.856313557091,
+          "z": -674.6461076722243
+        },
+        "blocked": [],
+        "hud": "LEADENHALL STREET",
+        "gps": "51.513419°N, 0.084004°W"
+      },
+      {
+        "source": 583376197,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "SHAND STREET · 13 m",
+          "lat": "51.503784",
+          "lon": "-0.080960",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3252.049669065269,
+          "z": 402.3477772150743
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 902848248,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "SHAND STREET · 17 m",
+          "lat": "51.503654",
+          "lon": "-0.080583",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3278.259218648094,
+          "z": 416.7223075613278
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 902848247,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "SHAND STREET · 4 m",
+          "lat": "51.503704",
+          "lon": "-0.080756",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3266.2097687670366,
+          "z": 411.16497171889375
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 902848240,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "",
+          "lat": "51.505817",
+          "lon": "-0.086266",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2883.689203398624,
+          "z": 176.06574514163938
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 902848251,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 2,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "DRUID STREET · 15 m",
+          "lat": "51.503292",
+          "lon": "-0.079317",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3366.1080745080903,
+          "z": 457.0867008233077
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 902848249,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "DRUID STREET · 6 m",
+          "lat": "51.503384",
+          "lon": "-0.079574",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3348.2682234741656,
+          "z": 446.85096714024877
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 902848250,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "DRUID STREET · 3 m",
+          "lat": "51.503344",
+          "lon": "-0.079466",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3355.815185168611,
+          "z": 451.2122797532985
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 902848245,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "MAGDALEN STREET · 19 m",
+          "lat": "51.503891",
+          "lon": "-0.081214",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3234.431991696681,
+          "z": 390.39310782122254
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 902848246,
+        "expected": "TOOLEY STREET",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "TOOLEY STREET",
+          "cross": "MAGDALEN STREET · 25 m",
+          "lat": "51.503861",
+          "lon": "-0.081145",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 3239.2226113555294,
+          "z": 393.7697873571317
+        },
+        "blocked": [],
+        "hud": "TOOLEY STREET",
+        "gps": "51.503784°N, 0.080960°W"
+      },
+      {
+        "source": 1053451470,
+        "expected": "SOUTHWARK BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "SOUTHWARK BRIDGE ROAD",
+          "cross": "FLAT IRON SQUARE · 30 m",
+          "lat": "51.504447",
+          "lon": "-0.095691",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2229.3044438541356,
+          "z": 328.55036252155224
+        },
+        "blocked": [],
+        "hud": "SOUTHWARK BRIDGE ROAD",
+        "gps": "51.504447°N, 0.095691°W"
+      },
+      {
+        "source": 853099408,
+        "expected": "SOUTHWARK BRIDGE ROAD",
+        "exactCenterline": true,
+        "roadSegments": 1,
+        "localOSM": true,
+        "location": {
+          "street": "SOUTHWARK BRIDGE ROAD",
+          "cross": "LANT STREET / SAWYER STREET · 9 m",
+          "lat": "51.501800",
+          "lon": "-0.097913",
+          "friction": 11.5
+        },
+        "center": {
+          "x": 2075.053433766286,
+          "z": 623.0780363460667
+        },
+        "blocked": [],
+        "hud": "SOUTHWARK BRIDGE ROAD",
+        "gps": "51.504447°N, 0.095691°W"
+      }
+    ],
+    "movementM": 1.1928739349675652,
+    "errors": []
+  }
+]

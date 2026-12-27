@@ -1,0 +1,50 @@
+{
+  "totalRoadSegments": 7288,
+  "samples": 2,
+  "exactCanonicalSamples": 2,
+  "exactSourceMappedSamples": 2,
+  "sourceMappedNameMatches": 2,
+  "maxSourceMappedMidpointOffsetM": 1.0813914212252787e-13,
+  "maxGPSRoundingErrorM": 0.04589072946177163,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 958716470,
+      "edge": 0,
+      "lat": 51.51375435,
+      "lon": -0.09183535000000001,
+      "expected": "Cheapside",
+      "reported": "CHEAPSIDE",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 1.0813914212252787e-13,
+      "sameNameOffsetM": 1.0813914212252787e-13,
+      "nearestRenderedOffsetM": 1.0813914212252787e-13,
+      "coordinateErrorM": 0.04589072946177163,
+      "identityKeys": [
+        "ldn-cheapside"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1378991585,
+      "edge": 0,
+      "lat": 51.5137087,
+      "lon": -0.09153865,
+      "expected": "Cheapside",
+      "reported": "CHEAPSIDE",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 0,
+      "sameNameOffsetM": 0,
+      "nearestRenderedOffsetM": 0,
+      "coordinateErrorM": 0.04127003234087452,
+      "identityKeys": [
+        "ldn-cheapside"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ]
+}

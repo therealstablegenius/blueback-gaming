@@ -1,0 +1,31 @@
+{
+  "gates": [
+    "npm test : 1",
+    "npm run test:release : 1",
+    "npm run test:saas : 0",
+    "npm run build:casino : 0",
+    "CHROMIUM_PATH=/tmp/chromium python deploy/check-audio.py : 0",
+    "London v92 desktop/mobile : 0",
+    "Genine : 0",
+    "character-motion post-build retry : 1",
+    "character-motion unit post-build retry : 0"
+  ],
+  "root": {
+    "passed": 493,
+    "total": 494,
+    "blocker": "known narration inventory"
+  },
+  "release": {
+    "passed": 179,
+    "total": 189,
+    "blocker": "nine earlier temporary aero-models.js module/fixture failures and unbuilt generated dependency in character-motion unit tests; unit retry passed 32/32 after build"
+  },
+  "character_visual_retry": "not executed: BASELINE_DIR not configured (separate optional visual harness)",
+  "saas": "passed",
+  "build": "passed",
+  "audio": "browser signal only; no physical device output",
+  "genine": "20/20",
+  "desktop_mobile": "10 fixtures each and actual walking; no browser errors",
+  "currentMainFullIntegration": false,
+  "productionMutated": false
+}

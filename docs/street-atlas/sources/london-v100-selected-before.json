@@ -1,0 +1,88 @@
+{
+  "totalRoadSegments": 7311,
+  "samples": 4,
+  "exactCanonicalSamples": 4,
+  "exactSourceMappedSamples": 0,
+  "sourceMappedNameMatches": 0,
+  "maxSourceMappedMidpointOffsetM": null,
+  "maxGPSRoundingErrorM": 0.059005225645808915,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 317711958,
+      "edge": 0,
+      "lat": 51.505885,
+      "lon": -0.08672840000000001,
+      "expected": "Duke Street Hill",
+      "reported": "DUKE STREET HILL",
+      "match": true,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 8.567301680204729,
+      "nearestRenderedOffsetM": 8.567301680204729,
+      "coordinateErrorM": 0.02771575226764202,
+      "identityKeys": [
+        "ldn-duke_st_hill"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1069331415,
+      "edge": 0,
+      "lat": 51.50584755,
+      "lon": -0.08647845000000001,
+      "expected": "Duke Street Hill",
+      "reported": "TOOLEY STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 26.41431016063883,
+      "nearestRenderedOffsetM": 9.117920733621835,
+      "coordinateErrorM": 0.059005225645808915,
+      "identityKeys": [
+        "ldn-duke_st_hill"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1069331416,
+      "edge": 0,
+      "lat": 51.5058356,
+      "lon": -0.08639195,
+      "expected": "Duke Street Hill",
+      "reported": "TOOLEY STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 32.56447295124391,
+      "nearestRenderedOffsetM": 2.967077795080634,
+      "coordinateErrorM": 0.044662572720903855,
+      "identityKeys": [
+        "ldn-duke_st_hill"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    },
+    {
+      "way": 1164042493,
+      "edge": 0,
+      "lat": 51.50586045,
+      "lon": -0.0865658,
+      "expected": "Duke Street Hill",
+      "reported": "TOOLEY STREET",
+      "match": false,
+      "sourceSegments": 0,
+      "offsetM": null,
+      "sameNameOffsetM": 20.1822227376082,
+      "nearestRenderedOffsetM": 15.349408521434075,
+      "coordinateErrorM": 0.05197547299356478,
+      "identityKeys": [
+        "ldn-duke_st_hill"
+      ],
+      "sourceIDInBundle": false,
+      "structure": null
+    }
+  ]
+}

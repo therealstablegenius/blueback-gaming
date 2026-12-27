@@ -1,0 +1,16 @@
+{
+  "pass_": true,
+  "county_archives": 115,
+  "source_records": 247499,
+  "indexed_geometry_records": 246358,
+  "held": 1141,
+  "wkb_hashes_replayed": 246358,
+  "vertices_replayed": 12129949,
+  "line_parts": 246358,
+  "unique_linearids": 245983,
+  "association_length_km": 240790.991291,
+  "max_bbox_delta_deg": 0,
+  "max_length_delta_mm": 0,
+  "i70_positive_length_records": 1003,
+  "new_playable_credit": 0
+}

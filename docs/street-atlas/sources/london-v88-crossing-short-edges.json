@@ -1,0 +1,604 @@
+[
+  {
+    "source_id": 60273940,
+    "expected_runtime_name": "TOWER BRIDGE ROAD",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0783608,
+        51.5007362
+      ],
+      [
+        -0.078364,
+        51.5007288
+      ]
+    ],
+    "bundle_edge_index": 1,
+    "node_ids": [
+      451698283,
+      12503307252
+    ],
+    "tags": {
+      "name": "Tower Bridge Road",
+      "highway": "trunk"
+    },
+    "source_version": 28,
+    "source_timestamp": "2026-10-08 09:56:49+00:00",
+    "source_edge_index": 1,
+    "source_url": "https://www.openstreetmap.org/way/60273940"
+  },
+  {
+    "source_id": 109067718,
+    "expected_runtime_name": "LONDON BRIDGE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0882286,
+        51.5063039
+      ],
+      [
+        -0.0882314,
+        51.5062968
+      ]
+    ],
+    "bundle_edge_index": 0,
+    "node_ids": [
+      1249708435,
+      3240063180
+    ],
+    "tags": {
+      "name": "London Bridge",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 19,
+    "source_timestamp": "2026-09-04 23:24:13+00:00",
+    "source_edge_index": 0,
+    "source_url": "https://www.openstreetmap.org/way/109067718"
+  },
+  {
+    "source_id": 227374928,
+    "expected_runtime_name": "BLACKFRIARS BRIDGE",
+    "width_m_approx": 12,
+    "source_coordinates": [
+      [
+        -0.1042617,
+        51.5111319
+      ],
+      [
+        -0.1042618,
+        51.5111292
+      ]
+    ],
+    "bundle_edge_index": 0,
+    "node_ids": [
+      419632906,
+      8620272571
+    ],
+    "tags": {
+      "name": "Blackfriars Bridge",
+      "highway": "primary",
+      "bridge": "yes",
+      "layer": "1",
+      "oneway": "yes"
+    },
+    "source_version": 18,
+    "source_timestamp": "2026-01-14 14:08:55+00:00",
+    "source_edge_index": 0,
+    "source_url": "https://www.openstreetmap.org/way/227374928"
+  },
+  {
+    "source_id": 431794367,
+    "expected_runtime_name": "WESTMINSTER BRIDGE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.123613,
+        51.500915
+      ],
+      [
+        -0.1235988,
+        51.5009142
+      ]
+    ],
+    "bundle_edge_index": 2,
+    "node_ids": [
+      8544994488,
+      8544994478
+    ],
+    "tags": {
+      "name": "Westminster Bridge",
+      "highway": "primary"
+    },
+    "source_version": 17,
+    "source_timestamp": "2025-07-23 13:06:44+00:00",
+    "source_edge_index": 2,
+    "source_url": "https://www.openstreetmap.org/way/431794367"
+  },
+  {
+    "source_id": 437877199,
+    "expected_runtime_name": "LANCASTER PLACE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.1191398,
+        51.5111375
+      ],
+      [
+        -0.1191423,
+        51.5111409
+      ]
+    ],
+    "bundle_edge_index": 0,
+    "node_ids": [
+      9781435142,
+      280339753
+    ],
+    "tags": {
+      "name": "Lancaster Place",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 35,
+    "source_timestamp": "2026-10-12 12:00:31+00:00",
+    "source_edge_index": 0,
+    "source_url": "https://www.openstreetmap.org/way/437877199"
+  },
+  {
+    "source_id": 444829918,
+    "expected_runtime_name": "TOWER BRIDGE ROAD",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0770227,
+        51.5030356
+      ],
+      [
+        -0.0770237,
+        51.5030341
+      ]
+    ],
+    "bundle_edge_index": 2,
+    "node_ids": [
+      11889353779,
+      8995849339
+    ],
+    "tags": {
+      "name": "Tower Bridge Road",
+      "highway": "trunk"
+    },
+    "source_version": 14,
+    "source_timestamp": "2026-05-17 18:20:53+00:00",
+    "source_edge_index": 2,
+    "source_url": "https://www.openstreetmap.org/way/444829918"
+  },
+  {
+    "source_id": 444829918,
+    "expected_runtime_name": "TOWER BRIDGE ROAD",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0770237,
+        51.5030341
+      ],
+      [
+        -0.077026,
+        51.5030306
+      ]
+    ],
+    "bundle_edge_index": 3,
+    "node_ids": [
+      8995849339,
+      8995849341
+    ],
+    "tags": {
+      "name": "Tower Bridge Road",
+      "highway": "trunk"
+    },
+    "source_version": 14,
+    "source_timestamp": "2026-05-17 18:20:53+00:00",
+    "source_edge_index": 3,
+    "source_url": "https://www.openstreetmap.org/way/444829918"
+  },
+  {
+    "source_id": 687867573,
+    "expected_runtime_name": "TOWER BRIDGE ROAD",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0777997,
+        51.5018572
+      ],
+      [
+        -0.0778031,
+        51.5018504
+      ]
+    ],
+    "bundle_edge_index": 0,
+    "node_ids": [
+      6448695829,
+      5841745889
+    ],
+    "tags": {
+      "name": "Tower Bridge Road",
+      "highway": "trunk"
+    },
+    "source_version": 9,
+    "source_timestamp": "2026-09-07 10:57:37+00:00",
+    "source_edge_index": 0,
+    "source_url": "https://www.openstreetmap.org/way/687867573"
+  },
+  {
+    "source_id": 838407396,
+    "expected_runtime_name": "QUEEN STREET PLACE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.093153,
+        51.5105131
+      ],
+      [
+        -0.0931602,
+        51.5105158
+      ]
+    ],
+    "bundle_edge_index": 0,
+    "node_ids": [
+      700774224,
+      9753609738
+    ],
+    "tags": {
+      "name": "Queen Street Place",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 6,
+    "source_timestamp": "2026-10-09 15:42:22+00:00",
+    "source_edge_index": 0,
+    "source_url": "https://www.openstreetmap.org/way/838407396"
+  },
+  {
+    "source_id": 838407396,
+    "expected_runtime_name": "QUEEN STREET PLACE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0931602,
+        51.5105158
+      ],
+      [
+        -0.0931655,
+        51.510519
+      ]
+    ],
+    "bundle_edge_index": 1,
+    "node_ids": [
+      9753609738,
+      9753609741
+    ],
+    "tags": {
+      "name": "Queen Street Place",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 6,
+    "source_timestamp": "2026-10-09 15:42:22+00:00",
+    "source_edge_index": 1,
+    "source_url": "https://www.openstreetmap.org/way/838407396"
+  },
+  {
+    "source_id": 838407396,
+    "expected_runtime_name": "QUEEN STREET PLACE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0931655,
+        51.510519
+      ],
+      [
+        -0.0931717,
+        51.5105243
+      ]
+    ],
+    "bundle_edge_index": 2,
+    "node_ids": [
+      9753609741,
+      9753609742
+    ],
+    "tags": {
+      "name": "Queen Street Place",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 6,
+    "source_timestamp": "2026-10-09 15:42:22+00:00",
+    "source_edge_index": 2,
+    "source_url": "https://www.openstreetmap.org/way/838407396"
+  },
+  {
+    "source_id": 838407396,
+    "expected_runtime_name": "QUEEN STREET PLACE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0931717,
+        51.5105243
+      ],
+      [
+        -0.0931751,
+        51.5105308
+      ]
+    ],
+    "bundle_edge_index": 3,
+    "node_ids": [
+      9753609742,
+      9753609740
+    ],
+    "tags": {
+      "name": "Queen Street Place",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 6,
+    "source_timestamp": "2026-10-09 15:42:22+00:00",
+    "source_edge_index": 3,
+    "source_url": "https://www.openstreetmap.org/way/838407396"
+  },
+  {
+    "source_id": 838407396,
+    "expected_runtime_name": "QUEEN STREET PLACE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0931751,
+        51.5105308
+      ],
+      [
+        -0.0931767,
+        51.5105372
+      ]
+    ],
+    "bundle_edge_index": 4,
+    "node_ids": [
+      9753609740,
+      7824747303
+    ],
+    "tags": {
+      "name": "Queen Street Place",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 6,
+    "source_timestamp": "2026-10-09 15:42:22+00:00",
+    "source_edge_index": 4,
+    "source_url": "https://www.openstreetmap.org/way/838407396"
+  },
+  {
+    "source_id": 838407396,
+    "expected_runtime_name": "QUEEN STREET PLACE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0931697,
+        51.5105982
+      ],
+      [
+        -0.0931699,
+        51.5106033
+      ]
+    ],
+    "bundle_edge_index": 7,
+    "node_ids": [
+      9753609745,
+      9753609743
+    ],
+    "tags": {
+      "name": "Queen Street Place",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 6,
+    "source_timestamp": "2026-10-09 15:42:22+00:00",
+    "source_edge_index": 7,
+    "source_url": "https://www.openstreetmap.org/way/838407396"
+  },
+  {
+    "source_id": 838407396,
+    "expected_runtime_name": "QUEEN STREET PLACE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0931699,
+        51.5106033
+      ],
+      [
+        -0.0931716,
+        51.5106085
+      ]
+    ],
+    "bundle_edge_index": 8,
+    "node_ids": [
+      9753609743,
+      9753609744
+    ],
+    "tags": {
+      "name": "Queen Street Place",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 6,
+    "source_timestamp": "2026-10-09 15:42:22+00:00",
+    "source_edge_index": 8,
+    "source_url": "https://www.openstreetmap.org/way/838407396"
+  },
+  {
+    "source_id": 971954889,
+    "expected_runtime_name": "TOWER BRIDGE ROAD",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.077026,
+        51.5030306
+      ],
+      [
+        -0.0770283,
+        51.5030271
+      ]
+    ],
+    "bundle_edge_index": 0,
+    "node_ids": [
+      8995849341,
+      8995849340
+    ],
+    "tags": {
+      "name": "Tower Bridge Road",
+      "highway": "trunk"
+    },
+    "source_version": 8,
+    "source_timestamp": "2026-10-08 10:53:35+00:00",
+    "source_edge_index": 0,
+    "source_url": "https://www.openstreetmap.org/way/971954889"
+  },
+  {
+    "source_id": 971954889,
+    "expected_runtime_name": "TOWER BRIDGE ROAD",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0770283,
+        51.5030271
+      ],
+      [
+        -0.0770311,
+        51.5030224
+      ]
+    ],
+    "bundle_edge_index": 1,
+    "node_ids": [
+      8995849340,
+      663645794
+    ],
+    "tags": {
+      "name": "Tower Bridge Road",
+      "highway": "trunk"
+    },
+    "source_version": 8,
+    "source_timestamp": "2026-10-08 10:53:35+00:00",
+    "source_edge_index": 1,
+    "source_url": "https://www.openstreetmap.org/way/971954889"
+  },
+  {
+    "source_id": 974786028,
+    "expected_runtime_name": "LANCASTER PLACE",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.1190087,
+        51.5111837
+      ],
+      [
+        -0.119007,
+        51.5111814
+      ]
+    ],
+    "bundle_edge_index": 3,
+    "node_ids": [
+      281454941,
+      9781435143
+    ],
+    "tags": {
+      "name": "Lancaster Place",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 10,
+    "source_timestamp": "2026-10-25 11:20:46+00:00",
+    "source_edge_index": 3,
+    "source_url": "https://www.openstreetmap.org/way/974786028"
+  },
+  {
+    "source_id": 1064845846,
+    "expected_runtime_name": "WESTMINSTER BRIDGE ROAD",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.1177327,
+        51.5007921
+      ],
+      [
+        -0.1177289,
+        51.5007921
+      ]
+    ],
+    "bundle_edge_index": 1,
+    "node_ids": [
+      12698908841,
+      8984209063
+    ],
+    "tags": {
+      "name": "Westminster Bridge Road",
+      "highway": "primary",
+      "oneway": "yes"
+    },
+    "source_version": 10,
+    "source_timestamp": "2026-04-24 20:06:24+00:00",
+    "source_edge_index": 1,
+    "source_url": "https://www.openstreetmap.org/way/1064845846"
+  },
+  {
+    "source_id": 1379400804,
+    "expected_runtime_name": "TOWER BRIDGE ROAD",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.0783293,
+        51.5008022
+      ],
+      [
+        -0.0783334,
+        51.5007938
+      ]
+    ],
+    "bundle_edge_index": 0,
+    "node_ids": [
+      12772934577,
+      5841745888
+    ],
+    "tags": {
+      "name": "Tower Bridge Road",
+      "highway": "trunk"
+    },
+    "source_version": 3,
+    "source_timestamp": "2026-10-08 09:56:49+00:00",
+    "source_edge_index": 0,
+    "source_url": "https://www.openstreetmap.org/way/1379400804"
+  },
+  {
+    "source_id": 1488992936,
+    "expected_runtime_name": "BOROUGH HIGH STREET",
+    "width_m_approx": 9,
+    "source_coordinates": [
+      [
+        -0.089276,
+        51.5053453
+      ],
+      [
+        -0.0892842,
+        51.5053386
+      ]
+    ],
+    "bundle_edge_index": 1,
+    "node_ids": [
+      7982777192,
+      13648664574
+    ],
+    "tags": {
+      "name": "Borough High Street",
+      "highway": "primary"
+    },
+    "source_version": 3,
+    "source_timestamp": "2026-10-08 11:22:53+00:00",
+    "source_edge_index": 1,
+    "source_url": "https://www.openstreetmap.org/way/1488992936"
+  }
+]

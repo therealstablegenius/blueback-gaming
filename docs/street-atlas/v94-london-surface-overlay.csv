@@ -1,0 +1,2 @@
+street_key,municipality,street,game_spaces,v94_source_ids,v94_source_urls,v94_source_date,v94_source_coordinates,v94_reserve_evidence,v94_gameplay_status
+ldn-arthur_st,London,Arthur Street,Kansas City Werewolf in London,195555970,https://www.openstreetmap.org/way/195555970,2026-12-24,"{""195555970"":[[-0.0882415,51.5099186],[-0.0882669,51.5098383]]}","Exact OSM source-node name transition from Arthur Street to Upper Thames Street; width estimated 9m, legal turn/grade/lanes/access not verified",Desktop and mobile emulated Chromium source sample and walking passed

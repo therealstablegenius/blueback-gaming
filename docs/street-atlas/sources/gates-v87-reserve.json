@@ -1,0 +1,77 @@
+{
+  "version": 87,
+  "commands": [
+    {
+      "command": "npm test",
+      "exit": 1,
+      "counts": {
+        "tests": 494,
+        "pass": 493,
+        "fail": 1
+      },
+      "sha256": "4fc3ecb4fe11c1171acb646ebb0bae1a5556486af6ca47087e56ae67467245a2"
+    },
+    {
+      "command": "npm run test:release",
+      "exit": 1,
+      "counts": {
+        "tests": 216,
+        "pass": 207,
+        "fail": 9
+      },
+      "sha256": "c5b8370815c2d59d529781c68ddf8d10a6ba5f63ceec4e1d332c2955a7a797dc"
+    },
+    {
+      "command": "npm run test:saas",
+      "exit": 0,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0
+      },
+      "sha256": "da358e6a0d1944d5522dbc3a7c61afe94e29dd777c3b0f3d30b979a0d1350fe1"
+    },
+    {
+      "command": "npm run build:casino",
+      "exit": 0,
+      "counts": {},
+      "sha256": "8195942992ecab3d27767e3b5ae5989567bf8cc2b78c31443607102d32d9297d"
+    },
+    {
+      "command": "python deploy/check-audio.py",
+      "exit": 0,
+      "counts": {},
+      "sha256": "bf749fa20442c8cbb2ca3e18d0a299d1ca8a5bb6102a5508dc4eaaea529c35db"
+    },
+    {
+      "command": "London v87 offline desktop/mobile",
+      "exit": 0,
+      "counts": {},
+      "sha256": "9cc8c42fcdd4a72c47ca75e778a3baad21bd5ecca67be307f4b6c0a7983756ca"
+    },
+    {
+      "command": "npm run test:genine",
+      "exit": 0,
+      "counts": {
+        "tests": 20,
+        "fail": 0,
+        "pass": 20
+      },
+      "sha256": "f0d6da9901813ea98f0ca09792b4238e6c24585fc4117844318e4187f1e7fd34"
+    }
+  ],
+  "known_failures": [
+    "root narrator pending recording backlog (530)",
+    "release 9 existing temp fixture import failures for aero-models.js"
+  ],
+  "new_regression_test_passed": true,
+  "local_browser": {
+    "desktop": 8,
+    "mobile": 8,
+    "short_walking_input": true,
+    "external_api_blocked": true,
+    "physical_device_audio_not_checked": true
+  },
+  "release_cleared": false,
+  "read_only_production": true
+}

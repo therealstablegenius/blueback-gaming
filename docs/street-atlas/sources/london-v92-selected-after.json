@@ -1,0 +1,468 @@
+{
+  "totalRoadSegments": 7272,
+  "samples": 24,
+  "exactCanonicalSamples": 24,
+  "exactSourceMappedSamples": 24,
+  "sourceMappedNameMatches": 24,
+  "maxSourceMappedMidpointOffsetM": 3.951634645427476e-10,
+  "maxGPSRoundingErrorM": 0.06380005437776608,
+  "nonmatchingMapped": [],
+  "runs": [
+    {
+      "way": 901407352,
+      "edge": 0,
+      "lat": 51.513897650000004,
+      "lon": -0.1019129,
+      "expected": "Ludgate Hill",
+      "reported": "LUDGATE HILL",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 3.869660681134767e-10,
+      "sameNameOffsetM": 3.869660681134767e-10,
+      "nearestRenderedOffsetM": 3.869660681134767e-10,
+      "coordinateErrorM": 0.039573105579691084,
+      "identityKeys": [
+        "ldn-ludgate_hill"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 901407352,
+      "edge": 1,
+      "lat": 51.513917250000006,
+      "lon": -0.10205605,
+      "expected": "Ludgate Hill",
+      "reported": "LUDGATE HILL",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 3.8586773775792426e-10,
+      "sameNameOffsetM": 3.8586773775792426e-10,
+      "nearestRenderedOffsetM": 3.8586773775792426e-10,
+      "coordinateErrorM": 0.02804473666017582,
+      "identityKeys": [
+        "ldn-ludgate_hill"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 0,
+      "lat": 51.50110825,
+      "lon": -0.0920105,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 3.9407226832039865e-10,
+      "sameNameOffsetM": 3.9407226832039865e-10,
+      "nearestRenderedOffsetM": 3.9407226832039865e-10,
+      "coordinateErrorM": 0.044441142208507575,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 1,
+      "lat": 51.501110600000004,
+      "lon": -0.09194055000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 3.951634645427476e-10,
+      "sameNameOffsetM": 3.951634645427476e-10,
+      "nearestRenderedOffsetM": 3.951634645427476e-10,
+      "coordinateErrorM": 0.05436131622359747,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 2,
+      "lat": 51.50111005,
+      "lon": -0.0918777,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 3.6042781773164607e-14,
+      "sameNameOffsetM": 3.6042781773164607e-14,
+      "nearestRenderedOffsetM": 3.6042781773164607e-14,
+      "coordinateErrorM": 0.021521212044533986,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 3,
+      "lat": 51.50110665,
+      "lon": -0.09181885000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 3.916323837577943e-10,
+      "sameNameOffsetM": 3.916323837577943e-10,
+      "nearestRenderedOffsetM": 3.916323837577943e-10,
+      "coordinateErrorM": 0.04032471966992623,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 4,
+      "lat": 51.50110115,
+      "lon": -0.09175515000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 3.916177348391775e-10,
+      "sameNameOffsetM": 3.916177348391775e-10,
+      "nearestRenderedOffsetM": 3.916177348391775e-10,
+      "coordinateErrorM": 0.01966898043123107,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 5,
+      "lat": 51.5010966,
+      "lon": -0.09170244999999999,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 3.9135732097023435e-10,
+      "sameNameOffsetM": 3.9135732097023435e-10,
+      "nearestRenderedOffsetM": 3.9135732097023435e-10,
+      "coordinateErrorM": 0.05436132236661202,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 6,
+      "lat": 51.50108645,
+      "lon": -0.09155255000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 9.485860130402047e-14,
+      "sameNameOffsetM": 9.485860130402047e-14,
+      "nearestRenderedOffsetM": 9.485860130402047e-14,
+      "coordinateErrorM": 0.05900694727978671,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 7,
+      "lat": 51.50105495,
+      "lon": -0.09104675000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 3.9339179160663976e-10,
+      "sameNameOffsetM": 3.9339179160663976e-10,
+      "nearestRenderedOffsetM": 3.9339179160663976e-10,
+      "coordinateErrorM": 0.018196362804406355,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 8,
+      "lat": 51.50100465,
+      "lon": -0.09047340000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 4.179396199674812e-14,
+      "sameNameOffsetM": 4.179396199674812e-14,
+      "nearestRenderedOffsetM": 4.179396199674812e-14,
+      "coordinateErrorM": 0.04781594844525948,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 9,
+      "lat": 51.5009502,
+      "lon": -0.0901389,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 2.0994901560939875e-13,
+      "sameNameOffsetM": 2.0994901560939875e-13,
+      "nearestRenderedOffsetM": 2.0994901560939875e-13,
+      "coordinateErrorM": 0.023317509610333784,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 10,
+      "lat": 51.50089695,
+      "lon": -0.0898755,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 1.0841599276764049e-13,
+      "sameNameOffsetM": 1.0841599276764049e-13,
+      "nearestRenderedOffsetM": 1.0841599276764049e-13,
+      "coordinateErrorM": 0.03509270177833765,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539534606,
+      "edge": 11,
+      "lat": 51.500812499999995,
+      "lon": -0.0895493,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 12,
+      "offsetM": 3.570200097650657e-10,
+      "sameNameOffsetM": 3.570200097650657e-10,
+      "nearestRenderedOffsetM": 3.570200097650657e-10,
+      "coordinateErrorM": 0.05941568266477768,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539536396,
+      "edge": 0,
+      "lat": 51.50074225,
+      "lon": -0.0893165,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 3.498699281105191e-10,
+      "sameNameOffsetM": 3.498699281105191e-10,
+      "nearestRenderedOffsetM": 3.498699281105191e-10,
+      "coordinateErrorM": 0.04444135915257688,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539536396,
+      "edge": 1,
+      "lat": 51.500686599999995,
+      "lon": -0.08915590000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 3.44759193674523e-10,
+      "sameNameOffsetM": 3.44759193674523e-10,
+      "nearestRenderedOffsetM": 3.44759193674523e-10,
+      "coordinateErrorM": 0.04506399857867644,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 539536397,
+      "edge": 0,
+      "lat": 51.500591,
+      "lon": -0.0888993,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 2.4677937896644063e-14,
+      "sameNameOffsetM": 2.4677937896644063e-14,
+      "nearestRenderedOffsetM": 2.4677937896644063e-14,
+      "coordinateErrorM": 0.020789229213746988,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1164020778,
+      "edge": 0,
+      "lat": 51.5010775,
+      "lon": -0.09223155,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 2.6407442894293542e-14,
+      "sameNameOffsetM": 2.6407442894293542e-14,
+      "nearestRenderedOffsetM": 2.6407442894293542e-14,
+      "coordinateErrorM": 0.06380005437776608,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1164020778,
+      "edge": 1,
+      "lat": 51.5010899,
+      "lon": -0.09217505,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 3.7653756085057515e-10,
+      "sameNameOffsetM": 3.7653756085057515e-10,
+      "nearestRenderedOffsetM": 3.7653756085057515e-10,
+      "coordinateErrorM": 0.01165875202605419,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1164020778,
+      "edge": 2,
+      "lat": 51.501097099999996,
+      "lon": -0.09213869999999999,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 3.7702092035202865e-10,
+      "sameNameOffsetM": 3.7702092035202865e-10,
+      "nearestRenderedOffsetM": 3.7702092035202865e-10,
+      "coordinateErrorM": 0.023581854500459506,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1164020778,
+      "edge": 3,
+      "lat": 51.501103099999995,
+      "lon": -0.09208720000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 4,
+      "offsetM": 3.9141381925525166e-10,
+      "sameNameOffsetM": 3.9141381925525166e-10,
+      "nearestRenderedOffsetM": 3.9141381925525166e-10,
+      "coordinateErrorM": 0.01777645770849863,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 210112374,
+      "edge": 0,
+      "lat": 51.501032699999996,
+      "lon": -0.09236405,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 3.266467105462302e-10,
+      "sameNameOffsetM": 3.266467105462302e-10,
+      "nearestRenderedOffsetM": 3.266467105462302e-10,
+      "coordinateErrorM": 0.03357525791587944,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 210112374,
+      "edge": 1,
+      "lat": 51.50105885,
+      "lon": -0.09229665000000001,
+      "expected": "Long Lane",
+      "reported": "LONG LANE",
+      "match": true,
+      "sourceSegments": 2,
+      "offsetM": 2.1944354995612043e-13,
+      "sameNameOffsetM": 2.1944354995612043e-13,
+      "nearestRenderedOffsetM": 2.1944354995612043e-13,
+      "coordinateErrorM": 0.02944609520268943,
+      "identityKeys": [
+        "ldn-long_ln"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    },
+    {
+      "way": 1080157925,
+      "edge": 0,
+      "lat": 51.50666135,
+      "lon": -0.10324649999999999,
+      "expected": "Southwark Street",
+      "reported": "SOUTHWARK STREET",
+      "match": true,
+      "sourceSegments": 1,
+      "offsetM": 2.302058618724176e-13,
+      "sameNameOffsetM": 2.302058618724176e-13,
+      "nearestRenderedOffsetM": 2.302058618724176e-13,
+      "coordinateErrorM": 0.05213684989435818,
+      "identityKeys": [
+        "ldn-southwark_st"
+      ],
+      "sourceIDInBundle": true,
+      "structure": null
+    }
+  ]
+}
