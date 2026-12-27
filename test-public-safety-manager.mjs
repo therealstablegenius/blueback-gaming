@@ -15,7 +15,7 @@ try {
 test.after(async()=>{await rm(moduleDir,{recursive:true,force:true});});
 const floor=name=>import(pathToFileURL(join(moduleDir,name+'.js')).href);
 
-const {PUBLIC_SAFETY_SOURCES,PublicSafetyCallManager,historicalContextLabel}=await floor('public-safety-manager');
+const {PUBLIC_SAFETY_SOURCES,PublicSafetyCallManager,historicalContextLabel,sourceAccessLabel,connectPublicSafetyPanel}=await floor('public-safety-manager');
 const {POPULATION,ageFor,occupation,staff,units,onDuty,onSafetyDuty,congregation,populationStats,churchEvent,PLACES,isOpen,PlayWallet}=await floor('kc-living-core');
 test('police fire and EMS all have external listening sources, not live incident feeds',()=>{
  for(const service of ['POLICE','FIRE','EMS']){
@@ -60,6 +60,41 @@ test('source catalog keeps official stations and monthly police records separate
  assert.notEqual(ems.url,fireAgency.url);assert.match(ems.url,/emergency-medical-services-ems$/);
 });
 
+
+test('all catalog entries are link-only, with explicit non-ingestion and visible access labels',()=>{
+ const previous=globalThis.document;
+ class Element extends EventTarget {
+  constructor(){super();this.children=[];this.textContent='';}
+  append(...children){this.children.push(...children);}
+  replaceChildren(){this.children=[];}
+ }
+ const parts=Object.fromEntries(['sources','queue','status','read','advance','auto','reset'].map(k=>[k,new Element()]));
+ const dialog=new Element(),launcher=new Element();
+ dialog.querySelector=sel=>parts[sel.match(/^\[data-safety-(.+)\]$/)?.[1]]??null;
+ dialog.querySelectorAll=()=>[];
+ globalThis.document={createElement:()=>new Element()};
+ try{
+  const manager=connectPublicSafetyPanel(dialog,launcher);
+  assert.deepEqual(manager.snapshot(),[]);
+  assert.equal(parts.sources.children.length,PUBLIC_SAFETY_SOURCES.length);
+  for(const [i,source] of PUBLIC_SAFETY_SOURCES.entries()){
+   assert.equal(source.access,'LINK_ONLY');assert.equal(source.liveFeedAuthorized,false);
+   assert.equal(source.replayEligible,false);
+   const [link,note,access]=parts.sources.children[i].children;
+   assert.equal(link.textContent,source.label);assert.equal(link.href,source.url);
+   assert.equal(link.target,'_blank');assert.equal(link.rel,'noopener noreferrer');
+   assert.equal(note.textContent,source.note);assert.equal(access.textContent,sourceAccessLabel(source));
+   if(source.kind==='EXTERNAL_AUDIO'){
+    assert.equal(source.availability,'UNVERIFIED');
+    assert.match(access.textContent,/Availability unverified/);
+    assert.match(access.textContent,/Commercial\/programmatic access not authorized/);
+    assert.equal(parts.sources.children[i].children.length,3);
+   }else if(source.kind==='OFFICIAL_RESOURCE')assert.match(access.textContent,/Not a telemetry feed/);
+   else assert.match(access.textContent,/HISTORICAL/);
+  }
+  assert.match(sourceAccessLabel({kind:'UNREVIEWED'}),/not authorized/);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous;}
+});
 
 test('historical municipal publications are dated link-only context, not EMS replay or live inputs',()=>{
  const context=PUBLIC_SAFETY_SOURCES.filter(s=>s.kind==='HISTORICAL_CONTEXT');

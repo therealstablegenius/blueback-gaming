@@ -3,19 +3,21 @@ import {MunicipalDocket} from './kc-municipal-justice.js';
 const sessionKey=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 // Read-only public listening links. No scanner ingestion, scraping, audio proxy, or live incident geocoding.
 // "reviewedAt" records a catalog-link review, not a data-as-of timestamp.
-const radio=(service,label,id,note)=>Object.freeze({service,label,url:'https://status.broadcastify.com/listen/feed/'+id,kind:'EXTERNAL_AUDIO',sourceTag:null,sourceVintage:null,reviewedAt:null,access:'LINK_ONLY',license:'Commercial/programmatic use not authorized',note});
+// A catalog link is never an ingestion authorization or replay input.
+const linkOnly=Object.freeze({access:'LINK_ONLY',replayEligible:false,liveFeedAuthorized:false});
+const radio=(service,label,id,note)=>Object.freeze({...linkOnly,service,label,url:'https://status.broadcastify.com/listen/feed/'+id,kind:'EXTERNAL_AUDIO',sourceTag:null,sourceVintage:null,reviewedAt:null,availability:'UNVERIFIED',license:'Commercial/programmatic use not authorized',note});
 const CITY_DATA_TERMS='https://data.kcmo.org/terms';
 const resource=(entry)=>{
  const cityDataset=entry.kind==='STATIC_GIS'||entry.kind==='HISTORICAL';
- return Object.freeze({...entry,access:'LINK_ONLY',license:cityDataset?'Open Data KC general terms reviewed; dataset-specific reuse not verified':'Public resource link only; no data reuse authorized here',reviewedAt:'2026-12-26',sourceVintage:entry.sourceVintage??null,sourceVintageKind:entry.sourceVintage?'PUBLISHER_DATA_LAST_UPDATED':null,metadataEvidence:entry.sourceVintage?'INDEXED_PUBLIC_CATALOG':null,termsUrl:cityDataset?CITY_DATA_TERMS:null,termsReviewedAt:cityDataset?'2026-12-26':null});
+ return Object.freeze({...entry,...linkOnly,license:cityDataset?'Open Data KC general terms reviewed; dataset-specific reuse not verified':'Public resource link only; no data reuse authorized here',reviewedAt:'2026-12-26',sourceVintage:entry.sourceVintage??null,sourceVintageKind:entry.sourceVintage?'PUBLISHER_DATA_LAST_UPDATED':null,metadataEvidence:entry.sourceVintage?'INDEXED_PUBLIC_CATALOG':null,termsUrl:cityDataset?CITY_DATA_TERMS:null,termsReviewedAt:cityDataset?'2026-12-26':null});
 };
 // Published reports are historical context, not Open Data KC datasets or
 // approved aggregate call waves. A report year is not a latest-record date.
 const historicalContext=entry=>Object.freeze({
- ...entry,kind:'HISTORICAL_CONTEXT',sourceTag:'HISTORICAL',access:'LINK_ONLY',
+ ...entry,...linkOnly,kind:'HISTORICAL_CONTEXT',sourceTag:'HISTORICAL',
  license:'Public document link only; reuse not verified',reviewedAt:'2026-12-27',
  metadataEvidence:'PUBLISHER_DOCUMENT',updateFrequency:'FIXED_PUBLICATION',
- termsUrl:null,termsReviewedAt:null,replayEligible:false
+ termsUrl:null,termsReviewedAt:null
 });
 export function historicalContextLabel(source){
  if(source.kind!=='HISTORICAL_CONTEXT')return null;
@@ -34,6 +36,18 @@ export const PUBLIC_SAFETY_SOURCES=Object.freeze([
  historicalContext({service:'FIRE',label:'KCFD 2021 annual report',url:'https://cdn.mediavalet.com/usil/kansascity/7OYrQRKKX0O2ixH5qbgcRQ/hLSbvusYoEWelzs-0u7gMA/Original/KCFD%20annual%20report%202021.pdf#page=18',sourceVintage:'2021',sourceVintageKind:'REPORT_YEAR',sourceScope:'MIXED_RESCUE_EMS_ANNUAL',note:'Official historical annual service statistics. The Rescue & EMS category combines rescue and medical calls; not an EMS-only wave, incident feed or current coverage measure.'}),
  historicalContext({service:'EMS',label:'Council Resolution 220405 — EMS Week',url:'https://clerk.kcmo.gov/LegislationDetail.aspx?GUID=04FB9C96-5A4D-425D-9072-83D13B058453&ID=5650100&Options=&Search=',sourceVintage:'2022-05-12',sourceVintageKind:'DOCUMENT_ADOPTION_DATE',sourceScope:'ANNUAL_MEDICAL_CALL_CONTEXT',note:'Historical city council statement about annual medical call volume, without a defined observation year or hourly/cell counts. Not a measured replay series or live service feed.'})
 ]);
+// Render the source category and actual permission status independently of the label.
+// This is a description of the catalog, not a network health probe.
+export function sourceAccessLabel(source){
+ switch(source.kind){
+  case 'EXTERNAL_AUDIO': return 'External listening only · Availability unverified · Commercial/programmatic access not authorized.';
+  case 'OFFICIAL_RESOURCE': return 'Official information link only · Not a telemetry feed.';
+  case 'STATIC_GIS': return 'HISTORICAL reference · Static facilities · Link only, no records imported.';
+  case 'HISTORICAL': return 'HISTORICAL reference · Police-dispatched records · Link only, no records imported.';
+  case 'HISTORICAL_CONTEXT': return historicalContextLabel(source);
+  default:return 'Source not authorized for ingestion or replay.';
+ }
+}
 const TYPES=Object.freeze({POLICE:'Community assistance exercise',FIRE:'Fire-service readiness exercise',EMS:'Medical-service readiness exercise'});
 const STAGES=Object.freeze(['QUEUED','ASSIGNED_SIM','COMPLETE_SIM']);
 export class PublicSafetyCallManager{
@@ -61,13 +75,12 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
  for(const source of PUBLIC_SAFETY_SOURCES){
   const item=document.createElement('li'),a=document.createElement('a'),note=document.createElement('small');
   a.textContent=source.label;a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';note.textContent=source.note;
-  item.append(a,note);
+  const access=document.createElement('small');access.textContent=sourceAccessLabel(source);
+  item.append(a,note,access);
   if(source.termsUrl){
    const terms=document.createElement('a');terms.href=source.termsUrl;terms.target='_blank';terms.rel='noopener noreferrer';terms.textContent='Open Data KC terms (link only)';
    const meta=document.createElement('small');meta.textContent='Publisher-reported data update (indexed catalog): '+(source.sourceVintage??'unverified')+'; not the latest record date. Update cadence: '+(source.updateFrequency==='MONTHLY'?'monthly':'as needed')+'. Dataset-specific reuse not verified. No records imported. ';
    meta.append(terms);item.append(meta);
-  }else if(source.kind==='HISTORICAL_CONTEXT'){
-   const meta=document.createElement('small');meta.textContent=historicalContextLabel(source);item.append(meta);
   }
   links.append(item);
  }

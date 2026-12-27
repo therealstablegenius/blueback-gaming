@@ -71,3 +71,17 @@ documents are ingested, converted into hourly/cell demand, extrapolated to the
 reference links only; do not redistribute data or repurpose the documents
 without separate permission and scope review. The still-missing input is
 authorized, delayed, EMS-only aggregate demand with a defined period.
+
+### December 27 — explicit catalog permission labels
+
+All catalog entries now carry `access: LINK_ONLY`, `liveFeedAuthorized: false`
+and `replayEligible: false`. These describe **this application's access**,
+not whether a provider offers a service commercially. External listening rows
+have `availability: UNVERIFIED`; no feed availability or metadata requests
+are made. The panel renders separate access labels for external radio,
+official agency links, historical static facility GIS, police-dispatched
+historical records, and historical document context. Publisher dates remain
+metadata rather than current incident dates. The links continue to open
+externally; no stream, network ingest, raw records or credential setup is
+added. A future separately reviewed aggregate dataset belongs in the GIS
+provenance review workflow and is not enabled by any catalog flag.
