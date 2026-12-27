@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Afrosphere Chamber of Commerce — Simulator Line</title>
+<link rel="stylesheet" href="chamber-sims.css">
+</head>
+<body>
+<header class="cs-head">
+  <div class="cs-seal">AFROSPHERE CHAMBER OF COMMERCE</div>
+  <div class="cs-sub">Blueback Simulator Line · real working sims — no quizzes, only machines</div>
+  <div class="cs-wallet">
+    <span>Guest wallet: <b id="cs-credits">500</b> play credits</span>
+    <label>Standing
+      <select id="cs-standing"><option value="0">0 — walk-in</option><option value="5">5 — regular</option><option value="30">30 — key jobs</option><option value="60">60 — vouched</option></select>
+    </label>
+    <span id="cs-ledger-note" class="cs-note"></span>
+  </div>
+  <nav id="cs-tabs" class="cs-tabs" aria-label="Simulators"></nav>
+</header>
+<main id="cs-main">
+  <section class="cs-stage">
+    <div class="cs-title"><h1 id="cs-name"></h1><span id="cs-grade" class="cs-grade"></span></div>
+    <p id="cs-blurb" class="cs-blurb"></p>
+    <div id="cs-bookbar" class="cs-bookbar"></div>
+    <canvas id="cs-canvas" width="720" height="440"></canvas>
+    <div id="cs-dom" class="cs-dom"></div>
+    <div id="cs-hud" class="cs-hud"></div>
+    <div id="cs-controls" class="cs-controls"></div>
+    <p id="cs-disclaimer" class="cs-disclaimer"></p>
+  </section>
+  <aside class="cs-side">
+    <h2>Report card</h2>
+    <div id="cs-report" class="cs-report">Run the machine. The card fills in from what your hands do.</div>
+    <h2>Session record</h2>
+    <div id="cs-session" class="cs-report">No session settled yet.</div>
+  </aside>
+</main>
+<script type="module" src="chamber-sims.js"></script>
+</body>
+</html>
