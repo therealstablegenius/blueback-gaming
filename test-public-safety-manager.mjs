@@ -50,7 +50,7 @@ test('source catalog keeps official stations and monthly police records separate
    assert.equal(source.termsUrl,'https://data.kcmo.org/terms');assert.equal(source.termsReviewedAt,'2026-12-26');assert.match(source.license,/dataset-specific reuse not verified/);
   }else if(source.kind==='HISTORICAL_CONTEXT'){
    assert.equal(source.sourceTag,'HISTORICAL');assert.equal(source.replayEligible,false);
-   assert.equal(source.metadataEvidence,'PUBLISHER_DOCUMENT');assert.equal(source.updateFrequency,'FIXED_PUBLICATION');
+   assert.ok(['PUBLISHER_DOCUMENT','INDEXED_PUBLIC_KPI'].includes(source.metadataEvidence));assert.equal(source.updateFrequency,'FIXED_PUBLICATION');
    assert.match(source.license,/reuse not verified/);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);
   }else{assert.equal(source.sourceVintage,null);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);}
   assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:source.kind==='HISTORICAL_CONTEXT'?'2026-12-27':'2026-12-26');
@@ -98,8 +98,8 @@ test('all catalog entries are link-only, with explicit non-ingestion and visible
 
 test('historical municipal publications are dated link-only context, not EMS replay or live inputs',()=>{
  const context=PUBLIC_SAFETY_SOURCES.filter(s=>s.kind==='HISTORICAL_CONTEXT');
- assert.equal(context.length,2);
- const [report,resolution]=context;
+ assert.equal(context.length,3);
+ const [report,resolution,budget]=context;
  assert.equal(report.service,'FIRE');assert.equal(report.sourceScope,'MIXED_RESCUE_EMS_ANNUAL');
  assert.equal(report.sourceVintage,'2021');assert.equal(report.sourceVintageKind,'REPORT_YEAR');
  assert.match(report.note,/not an EMS-only wave/);
@@ -108,6 +108,16 @@ test('historical municipal publications are dated link-only context, not EMS rep
  assert.match(resolution.note,/without a defined observation year/);
  assert.match(historicalContextLabel(report),/Report year: 2021/);
  assert.match(historicalContextLabel(resolution),/Document adoption date: 2022-05-12/);
+ assert.equal(budget.service,'EMS');assert.equal(budget.sourceScope,'AMBULANCE_BILLABLE_TRANSPORT_KPI');
+ assert.equal(budget.sourceVintage,'2022');assert.equal(budget.sourceVintageKind,'FISCAL_ACTUAL_YEAR');
+ assert.equal(budget.metadataEvidence,'INDEXED_PUBLIC_KPI');
+ assert.equal(budget.publicationPeriod,'FY 2023–24');assert.equal(budget.publisherTableUpdated,'2023-03-08');
+ assert.match(budget.note,/actual billable ambulance transports from FY 2023 adopted and FY 2024 submitted/);
+ assert.match(budget.note,/Not EMS-only dispatched calls/);
+ assert.match(historicalContextLabel(budget),/Fiscal year of reported actuals: 2022/);
+ assert.notEqual(budget.sourceVintage,budget.publisherTableUpdated);
+ assert.ok(!Object.hasOwn(budget,'count'));
+ assert.match(historicalContextLabel({...budget,sourceVintageKind:'UNKNOWN'}),/Reference period \(not verified\)/);
  for(const s of context){assert.equal(s.replayEligible,false);assert.match(historicalContextLabel(s),/Not a current record date or replay input/);assert.equal(s.access,'LINK_ONLY');assert.equal(s.termsUrl,null);}
  assert.equal(historicalContextLabel(PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='STATIC_GIS')),null);
 });

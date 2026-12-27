@@ -16,12 +16,13 @@ const resource=(entry)=>{
 const historicalContext=entry=>Object.freeze({
  ...entry,...linkOnly,kind:'HISTORICAL_CONTEXT',sourceTag:'HISTORICAL',
  license:'Public document link only; reuse not verified',reviewedAt:'2026-12-27',
- metadataEvidence:'PUBLISHER_DOCUMENT',updateFrequency:'FIXED_PUBLICATION',
+ metadataEvidence:entry.metadataEvidence??'PUBLISHER_DOCUMENT',updateFrequency:'FIXED_PUBLICATION',
  termsUrl:null,termsReviewedAt:null
 });
 export function historicalContextLabel(source){
  if(source.kind!=='HISTORICAL_CONTEXT')return null;
- const dateLabel=source.sourceVintageKind==='REPORT_YEAR'?'Report year':'Document adoption date';
+ const dateLabels={REPORT_YEAR:'Report year',DOCUMENT_ADOPTION_DATE:'Document adoption date',FISCAL_ACTUAL_YEAR:'Fiscal year of reported actuals'};
+ const dateLabel=dateLabels[source.sourceVintageKind]??'Reference period (not verified)';
  return 'HISTORICAL context · '+dateLabel+': '+source.sourceVintage+' · Not a current record date or replay input. Reuse not verified; no records imported.';
 }
 export const PUBLIC_SAFETY_SOURCES=Object.freeze([
@@ -34,7 +35,8 @@ export const PUBLIC_SAFETY_SOURCES=Object.freeze([
  resource({service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'STATIC_GIS',sourceTag:'HISTORICAL',sourceVintage:'2026-11-02',updateFrequency:'AS_NEEDED',note:'Official static GIS facilities, not live incidents.'}),
  resource({service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',sourceTag:'HISTORICAL',sourceVintage:'2026-12-07',updateFrequency:'MONTHLY',note:'Monthly KCPD-dispatched records, not EMS demand or live calls.'}),
  historicalContext({service:'FIRE',label:'KCFD 2021 annual report',url:'https://cdn.mediavalet.com/usil/kansascity/7OYrQRKKX0O2ixH5qbgcRQ/hLSbvusYoEWelzs-0u7gMA/Original/KCFD%20annual%20report%202021.pdf#page=18',sourceVintage:'2021',sourceVintageKind:'REPORT_YEAR',sourceScope:'MIXED_RESCUE_EMS_ANNUAL',note:'Official historical annual service statistics. The Rescue & EMS category combines rescue and medical calls; not an EMS-only wave, incident feed or current coverage measure.'}),
- historicalContext({service:'EMS',label:'Council Resolution 220405 — EMS Week',url:'https://clerk.kcmo.gov/LegislationDetail.aspx?GUID=04FB9C96-5A4D-425D-9072-83D13B058453&ID=5650100&Options=&Search=',sourceVintage:'2022-05-12',sourceVintageKind:'DOCUMENT_ADOPTION_DATE',sourceScope:'ANNUAL_MEDICAL_CALL_CONTEXT',note:'Historical city council statement about annual medical call volume, without a defined observation year or hourly/cell counts. Not a measured replay series or live service feed.'})
+ historicalContext({service:'EMS',label:'Council Resolution 220405 — EMS Week',url:'https://clerk.kcmo.gov/LegislationDetail.aspx?GUID=04FB9C96-5A4D-425D-9072-83D13B058453&ID=5650100&Options=&Search=',sourceVintage:'2022-05-12',sourceVintageKind:'DOCUMENT_ADOPTION_DATE',sourceScope:'ANNUAL_MEDICAL_CALL_CONTEXT',note:'Historical city council statement about annual medical call volume, without a defined observation year or hourly/cell counts. Not a measured replay series or live service feed.'}),
+ historicalContext({service:'EMS',label:'KCFD Technical Services Bureau — budget performance context',url:'https://stories.opengov.com/kansascitymo/published/d8ySkOYI4',sourceVintage:'2022',sourceVintageKind:'FISCAL_ACTUAL_YEAR',sourceScope:'AMBULANCE_BILLABLE_TRANSPORT_KPI',metadataEvidence:'INDEXED_PUBLIC_KPI',publicationPeriod:'FY 2023–24',publisherTableUpdated:'2023-03-08',note:'City budget performance reference: indexed KPI distinguishes FY 2022 actual billable ambulance transports from FY 2023 adopted and FY 2024 submitted figures. Not EMS-only dispatched calls, measured response coverage or an approved replay input; data values not imported.'})
 ]);
 // Render the source category and actual permission status independently of the label.
 // This is a description of the catalog, not a network health probe.

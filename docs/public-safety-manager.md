@@ -85,3 +85,28 @@ metadata rather than current incident dates. The links continue to open
 externally; no stream, network ingest, raw records or credential setup is
 added. A future separately reviewed aggregate dataset belongs in the GIS
 provenance review workflow and is not enabled by any catalog flag.
+
+
+### December 27 — budget KPI and EMS oversight context
+
+The official [KCFD Technical Services Bureau FY 2023–24 budget page](https://stories.opengov.com/kansascitymo/published/d8ySkOYI4)
+contains an indexed performance table for billable ambulance transports.
+Its columns distinguish FY 2022 actuals, FY 2023 adopted figures and FY 2024
+submitted figures. These are different categories, not three observed annual
+call counts. The table's publisher update date is March 8, 2023; the FY 2022
+actuals period is the historical reference vintage, not that update date.
+The page's text retrieval omits the embedded table, so the KPI evidence is
+explicitly marked `INDEXED_PUBLIC_KPI`. This is a link-only HISTORICAL context
+entry, not a complete count of EMS-dispatched calls, actual coverage, capacity,
+or an authorized replay input. No values are imported or converted to wave
+counts; commercial reuse permission has not been verified.
+
+The City's [Ordinance 260017](https://clerk.kcmo.gov/LegislationDetail.aspx?FullText=1&GUID=79628687-1636-439A-8532-0B9378CA5BAD&ID=7796456&Options=&Search=),
+passed as substituted January 15, 2026, documents an authorization for renewal
+of EMS medical-direction and education oversight. It supplements the official
+medical-director governance reference, but does not grant Blueback access to
+records, telemetry, audio or commercial use. No outreach or requests sent.
+
+The missing input remains an agency-approved historical EMS-only aggregate
+with a defined observation period, scope, suppression rules, and explicit
+commercial-use permission; a billing KPI or budget projection cannot substitute.
