@@ -4,6 +4,8 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 URL=os.getenv('THE_DON_BASE_URL','http://127.0.0.1:8784/the-don/index.html')
 SCREENSHOTS=os.getenv('THE_DON_SCREENSHOT_DIR')
+# Comma-separated subset for quick art regression; unset runs the full matrix.
+MODEL_FILTER=set(filter(None,os.getenv('THE_DON_MODEL_ID','').split(',')))
 with sync_playwright() as p:
     browser=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_EXECUTABLE']} if 'CHROMIUM_EXECUTABLE' in os.environ else {}),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     for label,options in [('desktop',dict(viewport={'width':1366,'height':768})),('mobile',dict(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2))]:
@@ -90,7 +92,7 @@ with sync_playwright() as p:
         print(json.dumps({'viewport':label,'preview_canvas_reused':True,'actual_context_loss_restore':has_extension}),flush=True)
         checked=model_ids if label=='desktop' else ['lumen-pulse','aegis-field','iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer','veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven']
         for id in checked:
-            if os.getenv('THE_DON_MODEL_ID') not in (None,id):continue
+            if MODEL_FILTER and id not in MODEL_FILTER:continue
             if id in ['lumen-pulse','aegis-field']:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='baseline'
@@ -112,11 +114,11 @@ with sync_playwright() as p:
             page.locator('#preview-quality').click()
             low=int(preview.get_attribute('data-triangles'));low_draws=int(preview.get_attribute('data-draws'))
             assert preview.get_attribute('data-lod')=='low' and 0<low<high and 0<low_draws<=high_draws,(id,high,low,high_draws,low_draws)
-            if id in ['veil-vest','dune-mask']:
-                # Protective concept upgrades must remain inspectable from
+            if id in ['veil-vest','dune-mask','trace-gloves','sable-kit']:
+                # Protective/support concept upgrades must remain inspectable from
                 # behind on small screens and preserve the low/high angle.
                 # Capture the real rear view when screenshot output is enabled.
-                assert (high,low)=={'veil-vest':(392,240),'dune-mask':(756,236)}[id]
+                assert (high,low)=={'veil-vest':(392,240),'dune-mask':(756,236),'trace-gloves':(336,216),'sable-kit':(404,152)}[id]
                 for _ in range(3):page.locator('#preview-turn').click()
                 assert preview.get_attribute('data-rotation')=='180'
                 assert preview.get_attribute('data-preview-state')=='ready'

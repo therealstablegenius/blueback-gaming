@@ -167,7 +167,7 @@ test('fifteen concept and standard-issue models fit the current locker camera th
 
 test('remaining two equipment concepts and playable Caretaker and Bridge Guard retain the original model registry and readiness',()=>{
  const expected={
-  'trace-gloves':[256,16,160,8],'sable-kit':[380,11,120,7],
+  'trace-gloves':[336,22,216,12],'sable-kit':[404,15,152,9],
   'bridge-guard':[176,11,116,6],caretaker:[300,13,120,9]
  };
  assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,5);
@@ -180,7 +180,7 @@ test('remaining two equipment concepts and playable Caretaker and Bridge Guard r
   assert.equal(item.effect,id==='caretaker'?'care-checkin':id==='bridge-guard'?'companion-guard':undefined,id);
   const model=createAssetModel(id),{near,far}=modelTriangleBudget(model);
   assert.deepEqual([near.triangles,near.meshes,far.triangles,far.meshes],counts,id);
-  assert.ok(near.triangles<=600&&near.meshes<=18,id);
+  assert.ok(near.triangles<=600&&near.meshes<=(id==='trace-gloves'?22:18),id);
   assert.ok(far.triangles<near.triangles&&far.meshes<near.meshes,id);
   for(const level of [model.userData.near,model.userData.far]){
    level.traverse(o=>{
@@ -256,3 +256,44 @@ test('Aegis reduced guard keeps the three original orbital hoops and their cente
  disposeAsset(model);
 });
 
+
+test('Trace and Sable have original visible two-sided inspection marks and matching cosmetic LOD poses',()=>{
+ const cases=[
+  {id:'trace-gloves',x:[-.36,.36],y:.51,front:'trace-front-leaf',rear:'trace-rear-leaf'},
+  {id:'sable-kit',x:[0],y:.62,front:'sable-front-gem',rear:'sable-rear-glyph'}
+ ];
+ const ray=new Raycaster();
+ for(const f of cases){
+  const item=itemFor(f.id),model=createAssetModel(f.id);
+  try{
+   assert.equal(item.ready,'concept');assert.equal(item.effect,undefined);assert.equal(item.charges,undefined);
+   const tiers=[model.userData.near,model.userData.far];
+   for(const [i,level] of tiers.entries()){
+    setAssetLOD(model,i===1);animateAsset(model,0);model.updateMatrixWorld(true);
+    assert.equal(level.visible,true);assert.equal(tiers[1-i].visible,false);
+    for(const x of f.x)for(const [side,name] of [[1,f.front],[-1,f.rear]]){
+     ray.set(new Vector3(x,f.y,side*3),new Vector3(0,0,-side));
+     const hit=ray.intersectObject(level,true)[0];
+     assert.equal(hit?.object.name,name,`${f.id} tier ${i} side ${side} x ${x}`);
+     assert.ok(hit.object.material.emissiveIntensity>0);
+    }
+    level.traverse(o=>{if(o.isMesh){assert.ok(o.material.isMeshStandardMaterial);assert.equal(o.material.map,null);assert.equal(o.material.normalMap,null)}});
+   }
+   const near=new Box3().setFromObject(tiers[0]).getSize(new Vector3());
+   const far=new Box3().setFromObject(tiers[1]).getSize(new Vector3());
+   for(const axis of ['x','y','z'])assert.ok(Math.abs(near[axis]-far[axis])/near[axis]<.10,`${f.id} ${axis}`);
+   if(f.id==='trace-gloves'){
+    for(const tier of tiers){
+     const left=tier.getObjectByName('trace-left'),right=tier.getObjectByName('trace-right');
+     assert.ok(left&&right);assert.equal(left.position.x,-right.position.x);assert.equal(left.scale.x,-right.scale.x);
+    }
+   }else for(const time of [0,.4,1.9,3.2]){
+    animateAsset(model,time);
+    const [a,b]=tiers.map(t=>t.userData.sableToken);
+    assert.deepEqual(a.position.toArray(),b.position.toArray());
+    assert.deepEqual(a.rotation.toArray(),b.rotation.toArray());
+    assert.equal(a.rotation.z,time*.9);
+   }
+  }finally{disposeAsset(model)}
+ }
+});

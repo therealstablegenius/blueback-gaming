@@ -354,29 +354,45 @@ function utility(id,high,m){
      for(const x of [-.62,.62]){b(g,glass,.055,.30,.55,x,.76,-.13);b(g,edge,.052,.045,.61,x,.54,-.13);}
      b(g,light,.38,.055,.04,0,.32,.71);b(g,edge,.59,.08,.05,0,.18,-.65);}
  }else if(id==='trace-gloves'){
-   // Pair of chunky, original inspection mitts: decorative status panels,
-   // simplified fingers and a soft-looking cuff. Not protective specifications.
+   // Mirrored relief-inspection mitts. Soft dark palms, ceramic dorsal
+   // inlays and fictional luminous leaf badges are purely cosmetic.
    for(const sign of [-1,1]){
-     const glove=new T.Group();glove.position.set(sign*.36,.06,0);glove.scale.x=sign;g.add(glove);
+     const glove=new T.Group(),side=sign<0?'left':'right';glove.name='trace-'+side;
+     glove.position.set(sign*.36,.06,0);glove.scale.x=sign;g.add(glove);
      const silhouette=[[-.22,0],[.22,0],[.25,.38],[.32,.51],[.26,.63],[.15,.53],[.14,.88],[.06,.98],[-.07,.95],[-.22,.74],[-.26,.36]];
-     plate(glove,shell,silhouette,.25);
-     b(glove,dark,.44,.18,.31,0,.12);
-     plate(glove,edge,[[-.19,.28],[.18,.28],[.17,.54],[0,.67],[-.18,.58]],.045,0,0,.14);
-     b(glove,light,.19,.06,.04,0,.44,.17);
-     if(high){for(const x of [-.12,0,.12])b(glove,dark,.045,.12,.07,x,.76,.14);
-       b(glove,edge,.32,.035,.055,0,.17,.17);}
+     plate(glove,shell,silhouette,.25).name='trace-shell';
+     b(glove,dark,.44,.18,.31,0,.12).name='trace-cuff';
+     plate(glove,edge,[[-.19,.28],[.18,.28],[.17,.54],[0,.67],[-.18,.58]],.045,0,0,.14).name='trace-dorsal-inlay';
+     plate(glove,dark,[[-.19,.29],[.17,.29],[.18,.56],[.03,.74],[-.17,.62]],.05,0,0,-.135).name='trace-palm-inlay';
+     const leaf=[[-.10,.44],[0,.56],[.10,.44],[0,.35]];
+     plate(glove,light,leaf,.035,0,0,.18).name='trace-front-leaf';
+     plate(glove,light,leaf,.035,0,0,-.18).name='trace-rear-leaf';
+     if(high){
+       for(const x of [-.12,0,.12])b(glove,dark,.042,.12,.07,x,.76,.14);
+       b(glove,edge,.32,.035,.055,0,.17,.17);
+       b(glove,edge,.32,.035,.055,0,.17,-.17);
+     }
    }
  }else if(id==='sable-kit'){
-   // Abstract synthetic-machine support pack, with a large illuminated token;
-   // no real weapon geometry, internal mechanisms or performance data.
-   plate(g,shell,[[-.42,.11],[-.55,.28],[-.51,.8],[-.33,1.05],[.33,1.05],[.51,.8],[.55,.28],[.42,.11]],.5);
-   b(g,dark,.76,.1,.56,0,.16);
-   b(g,dark,.76,.12,.55,0,1.02);
-   b(g,edge,.83,.38,.08,0,.58,.28);
-   c(g,light,.155,.155,.07,high?16:8,0,.6,.34,Math.PI/2);
+   // Original relief support pack: layered ceramic case and illuminated
+   // fictional status gem. No weapon parts, internals or functioning specs.
+   const outline=[[-.42,.11],[-.55,.28],[-.51,.8],[-.33,1.05],[.33,1.05],[.51,.8],[.55,.28],[.42,.11]];
+   plate(g,shell,outline,.5).name='sable-shell';
+   b(g,dark,.76,.1,.56,0,.16).name='sable-base';
+   b(g,dark,.76,.12,.55,0,1.02).name='sable-crown';
+   const rim=[[-.43,.45],[-.34,.37],[.34,.37],[.43,.45],[.43,.76],[.33,.86],[-.33,.86],[-.43,.76]];
+   plate(g,edge,rim,.075,0,0,.28).name='sable-front-bezel';
+   plate(g,dark,rim,.08,0,0,-.28).name='sable-rear-bezel';
+   const token=new T.Group();token.position.set(0,.62,.36);g.add(token);g.userData.sableToken=token;
+   mesh(token,new T.OctahedronGeometry(.16,0),light).name='sable-front-gem';
+   plate(g,light,[[-.13,.62],[0,.77],[.13,.62],[0,.49]],.04,0,0,-.35).name='sable-rear-glyph';
    for(const x of [-.48,.48])b(g,dark,.12,.43,.37,x,.61);
-   if(high){for(const x of [-.29,.29])b(g,light,.08,.21,.045,x,.62,.33);
-     ring(g,edge,.22,.026,16,0,.6,.345,0);b(g,edge,.31,.09,.19,0,1.11);}
+   if(high){
+     for(const x of [-.29,.29])b(g,light,.08,.21,.045,x,.62,.33);
+     ring(g,edge,.22,.026,16,0,.62,.34,0);
+     b(g,edge,.31,.09,.19,0,1.11);
+     for(const x of [-.27,.27])b(g,edge,.075,.38,.05,x,.62,-.35);
+   }
  }else if(id==='bridge-guard'){
    // Oversized escort prop with a luminous fictional field motif.
    // Purely cosmetic shield silhouette; no ballistic or material specification.
@@ -605,6 +621,7 @@ export function animateAsset(model,time){
    if(level.userData.lumenPrism){level.userData.lumenPrism.rotation.y=time*1.6;level.userData.lumenPrism.position.y=.80+.035*Math.sin(time*3);}
    if(level.userData.aegisOrbit)level.userData.aegisOrbit.rotation.y=time*.85;
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
+   if(level.userData.sableToken)level.userData.sableToken.rotation.z=time*.9;
    if(level.userData.bridgeGuardCore)level.userData.bridgeGuardCore.scale.y=1+.10*Math.sin(time*3);
    if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
    if(level.userData.wheels)for(const wheel of level.userData.wheels)wheel.rotation.x=-time*2.2;
