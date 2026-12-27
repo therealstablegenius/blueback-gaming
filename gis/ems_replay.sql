@@ -134,3 +134,13 @@ WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (
  SELECT 1 FROM ems_current_wave_reviews r WHERE r.dataset_id=NEW.dataset_id
 )
 BEGIN SELECT RAISE(ABORT,'current historical EMS source review required'); END;
+
+-- Foreign-key enforcement is connection-local in SQLite. Do not allow a
+-- mislabeled wave to bypass the historical suppression/delay/review triggers
+-- when a caller forgot to enable PRAGMA foreign_keys on a new connection.
+CREATE TRIGGER IF NOT EXISTS ems_wave_matches_dataset BEFORE INSERT ON ems_call_waves
+WHEN NOT EXISTS (
+ SELECT 1 FROM ems_datasets d WHERE d.dataset_id=NEW.dataset_id
+ AND d.source_tag=NEW.source_tag AND d.kind=NEW.kind AND d.kind='CALL_WAVES'
+)
+BEGIN SELECT RAISE(ABORT,'call wave provenance must match its dataset'); END;

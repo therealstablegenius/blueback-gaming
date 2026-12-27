@@ -30,3 +30,11 @@ This is link-only governance context, not an EMS demand data feed, not a
 license to ingest CAD, and not permission for in-game radio playback. No
 patient-level or live records are requested. The missing input remains
 agency-reviewed EMS-only delayed aggregates with verified reuse permission.
+
+### Connection-local SQLite provenance enforcement
+New inserts must match the registered call-wave dataset tag and kind even
+when a writer has not enabled SQLite foreign keys on its connection. Replay
+also revalidates the stored wave tags, hourly bucket, suppression threshold
+and seven-day publication delay before returning historical demand. Legacy
+datasets with inconsistent rows fail closed without deleting or relabeling
+them. The test uses invented records only; this is not real data ingestion.

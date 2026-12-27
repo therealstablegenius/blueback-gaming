@@ -102,3 +102,63 @@ try:
 except sqlite3.IntegrityError:pass
 print("EMS replay: source review, clock validity, provenance separation, suppression, coverage bands, staffing, diversion and congestion passed")
 
+
+# Connection-local FK enforcement: an old writer could bypass historical
+# privacy triggers by storing a SIM-tagged row under a reviewed dataset ID.
+# Reapplying the migration refuses new mismatches and replay rejects old ones,
+# including datasets containing both valid reviewed rows and mismatches.
+mismatch=sqlite3.connect(":memory:")
+mismatch.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+mismatch.executescript(full_sql.split("-- Foreign-key enforcement is connection-local",1)[0])
+mismatch.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("hist","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/fixture","fixture",900000000,None))
+mismatch.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("r","SIM","CELL_ROUTES","SYNTHETIC",None,"fixture",0,None))
+mismatch.execute(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",today))
+mismatch.execute(wave_sql,("hist","HISTORICAL","CALL_WAVES",cell,0,10))
+mismatch.commit()
+mismatch.execute("PRAGMA foreign_keys=OFF")
+assert mismatch.execute("PRAGMA foreign_keys").fetchone()[0] == 0
+mismatch.execute(wave_sql,("hist","SIM","CALL_WAVES",cell2,0,1))
+mismatch.commit()
+mismatch.executescript(full_sql)
+mismatch.executescript(full_sql)
+assert mismatch.execute("SELECT count(*) FROM ems_call_waves").fetchone()[0]==2
+try:
+    replay(mismatch,"hist","r",{},{});raise AssertionError("mismatched legacy source was replayed")
+except ValueError as err:
+    assert str(err)=="call-wave dataset provenance mismatch"
+mismatch.execute("PRAGMA foreign_keys=OFF")
+assert mismatch.execute("PRAGMA foreign_keys").fetchone()[0]==0
+for row in (("hist","SIM","CALL_WAVES",cell2,3600000,2),
+            ("r","SIM","CALL_WAVES",cell,0,3),
+            ("absent","SIM","CALL_WAVES",cell,0,1)):
+    try:
+        mismatch.execute(wave_sql,row);raise AssertionError("mismatched wave was accepted")
+    except sqlite3.IntegrityError as err:
+        assert "provenance" in str(err)
+# Rejection is dataset-local; a separate safe fixture can still replay.
+mismatch.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("safe","SIM","CALL_WAVES","SYNTHETIC",None,"fixture",0,None))
+mismatch.execute(wave_sql,("safe","SIM","CALL_WAVES",cell,0,1))
+assert replay(mismatch,"safe","r",{}, {})[0]["demand"]==1
+print("EMS replay: mismatched legacy wave refused; independent synthetic replay preserved")
+# Simulate old data written before equivalent constraints existed; historical
+# tags alone must not make a small or premature bucket eligible for output.
+for invalid_count,invalid_bucket in ((1,0),(10,864000000)):
+    invalid=sqlite3.connect(":memory:")
+    invalid.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+    invalid.executescript(full_sql.split("-- Human-reviewed licensing/reuse",1)[0])
+    invalid.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("hist","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/fixture","fixture",900000000,None))
+    invalid.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("r","SIM","CELL_ROUTES","SYNTHETIC",None,"fixture",0,None))
+    # Test fixture represents a pre-validation import; do not use on real data.
+    invalid.execute("DROP TRIGGER ems_wave_delay_insert")
+    invalid.execute("PRAGMA ignore_check_constraints=ON")
+    invalid.execute(wave_sql,("hist","HISTORICAL","CALL_WAVES",cell,invalid_bucket,invalid_count))
+    invalid.execute("PRAGMA ignore_check_constraints=OFF")
+    invalid.commit()
+    invalid.executescript(full_sql)
+    invalid.execute(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",today))
+    try:
+        replay(invalid,"hist","r",{},{});raise AssertionError("legacy privacy check bypassed")
+    except ValueError as err:
+        assert str(err)=="historical call-wave privacy constraints not met"
+    assert invalid.execute("SELECT count(*) FROM ems_call_waves").fetchone()[0]==1
+print("EMS replay: legacy unsuppressed or immature historical rows refused")

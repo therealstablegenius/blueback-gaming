@@ -35,7 +35,21 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
     for h,f,d,c in db.execute("SELECT h3_r8,facility_id,direction,drive_sec FROM ems_cell_routes WHERE dataset_id=? ORDER BY h3_r8,facility_id",(routes_id,)):
         routes[h][0 if d=="STATION_TO_CELL" else 1].append((c,f))
     waves=defaultdict(list)
-    for t,h,n in db.execute("SELECT bucket_ms,h3_r8,call_count FROM ems_call_waves WHERE dataset_id=? ORDER BY bucket_ms,h3_r8",(waves_id,)):
+    for t,h,n,tag,kind,published in db.execute(
+        "SELECT w.bucket_ms,w.h3_r8,w.call_count,w.source_tag,w.kind,d.published_at_ms "
+        "FROM ems_call_waves w JOIN ems_datasets d USING(dataset_id) "
+        "WHERE w.dataset_id=? ORDER BY w.bucket_ms,w.h3_r8",(waves_id,)
+    ):
+        # Older SQLite connections may have inserted mismatched rows with
+        # foreign_keys disabled. Reject the entire dataset, not just the row.
+        if tag != wave_tag or kind != "CALL_WAVES":
+            raise ValueError("call-wave dataset provenance mismatch")
+        if wave_tag == "HISTORICAL" and (
+            type(t) is not int or t < 0 or t % 3600000
+            or (n is not None and (type(n) is not int or n < 10))
+            or published < t + 3600000 + 604800000
+        ):
+            raise ValueError("historical call-wave privacy constraints not met")
         waves[t].append((h,n))
     result=[]
     for t,cells in sorted(waves.items()):
