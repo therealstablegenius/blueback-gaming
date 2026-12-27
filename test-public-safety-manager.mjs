@@ -137,3 +137,41 @@ test('public safety panel reopens with current auto status, queue and simulated 
   }
  }
 });
+
+test('shift turnover keeps FIFO fictional reservations from blocking older queued calls',()=>{
+ let minute=480;const q=new PublicSafetyCallManager(()=>minute);
+ const older=Array.from({length:12},()=>q.add('EMS'));
+ assert.equal(new Set(older.map(c=>c.unit)).size,12);
+ minute=1080;
+ for(let i=0;i<12;i++)assert.ok(q.add('EMS'));
+ const police=q.add('POLICE');
+ const first=q.advance();
+ assert.equal(first.id,older[0].id);
+ assert.equal(first.status,'ASSIGNED_SIM');
+ assert.ok(first.crew.every(id=>onDuty(id,minute)));
+ const assigned=q.snapshot().filter(c=>c.status!=='COMPLETE_SIM'&&c.unit);
+ assert.equal(new Set(assigned.map(c=>c.unit)).size,assigned.length);
+ assert.ok(assigned.every(c=>c.source==='SIM'&&c.crew.every(id=>onDuty(id,minute))));
+ assert.equal(q.advance().status,'COMPLETE_SIM');
+ assert.equal(q.advance().id,older[1].id);
+ // Finish every queued call, including a different service behind the old shift.
+ for(let i=0;i<49&&q.snapshot().some(c=>c.status!=='COMPLETE_SIM');i++){
+  const next=q.advance();assert.ok(next&&!next.waiting);
+ }
+ assert.equal(q.snapshot().find(c=>c.id===police.id).status,'COMPLETE_SIM');
+});
+
+test('an already assigned fictional unit completes unchanged across a shift boundary',()=>{
+ let minute=480;const q=new PublicSafetyCallManager(()=>minute);
+ q.add('EMS');q.add('EMS');
+ const old=q.advance();
+ minute=1080;
+ const pending=q.add('FIRE');
+ assert.deepEqual(q.activeVehicles(),[{id:old.id,asset:old.asset,unit:old.unit,source:'SIM'}]);
+ assert.equal(q.snapshot()[0].unit,old.unit);
+ assert.ok(q.snapshot()[0].crew.every(id=>!onDuty(id,minute)));
+ assert.ok(pending.crew.every(id=>onDuty(id,minute)));
+ const completed=q.advance();assert.equal(completed.unit,old.unit);
+ const next=q.advance();assert.ok(next.unit!==old.unit);
+ assert.ok(next.crew.every(id=>onDuty(id,minute)));
+});

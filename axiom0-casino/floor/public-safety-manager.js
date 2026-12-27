@@ -1,4 +1,4 @@
-import {SERVICES,eligibleUnit,onSafetyDuty,units,staff,ageFor} from './kc-living-core.js';
+import {SERVICES,eligibleUnit,staff,ageFor} from './kc-living-core.js';
 import {MunicipalDocket} from './kc-municipal-justice.js';
 const sessionKey=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 // Read-only public listening links. No scanner ingestion, scraping, audio proxy, or live incident geocoding.
@@ -23,16 +23,23 @@ const TYPES=Object.freeze({POLICE:'Community assistance exercise',FIRE:'Fire-ser
 const STAGES=Object.freeze(['QUEUED','ASSIGNED_SIM','COMPLETE_SIM']);
 export class PublicSafetyCallManager{
  constructor(clock=()=>480,{onAutoChange=()=>{}}={}){this.calls=[];this.sequence=0;this.clock=clock;this.session=sessionKey();this.auto=false;this.elapsed=0;this.cadence=0;this.onAutoChange=onAutoChange;}
- reserve(call){const u=eligibleUnit(call.service,this.clock(),new Set(this.calls.filter(c=>c!==call&&c.status!=='COMPLETE_SIM').map(c=>c.unit)));call.unit=u?.id||null;call.crew=u?[...u.crew]:[];return !!u;}
+ reserve(call,minute=this.clock()){const u=eligibleUnit(call.service,minute,new Set(this.calls.filter(c=>c!==call&&c.status!=='COMPLETE_SIM').map(c=>c.unit)));call.unit=u?.id||null;call.crew=u?[...u.crew]:[];return !!u;}
+ refreshQueued(){
+  const minute=this.clock(),queued=this.calls.filter(c=>c.status==='QUEUED');
+  // Reservations are provisional until assignment. Rebuild FIFO for the
+  // current fictional shift; keep already assigned units and their crews.
+  for(const c of queued){c.unit=null;c.crew=[];}
+  for(const c of queued)this.reserve(c,minute);
+ }
  add(service){
   if(!Object.hasOwn(TYPES,service)||this.calls.length>=30)return null;
   const call={id:'SIM-'+String(++this.sequence).padStart(3,'0'),service,exerciseKey:this.session+':'+this.sequence,description:TYPES[service],source:'SIM',status:STAGES[0],asset:SERVICES[service].asset,age:0};
-  this.reserve(call);this.calls.push(call);return {...call,crew:[...call.crew]};
+  this.calls.push(call);this.refreshQueued();return {...call,crew:[...call.crew]};
  }
  advance(){
   const active=this.calls.find(c=>c.status!==STAGES[2]);if(!active)return null;
-  if(active.status==='QUEUED'){const u=units.find(u=>u.id===active.unit);if((!u||!onSafetyDuty(u.shift,this.clock()))&&!this.reserve(active))return {...active,waiting:true,crew:[]};active.status='ASSIGNED_SIM';active.age=0;}
-  else{active.status='COMPLETE_SIM';active.age=0;}
+  if(active.status==='QUEUED'){this.refreshQueued();if(!active.unit)return {...active,waiting:true,crew:[]};active.status='ASSIGNED_SIM';active.age=0;}
+  else{active.status='COMPLETE_SIM';active.age=0;this.refreshQueued();}
   return {...active,crew:[...active.crew]};
  }
  activeVehicles(){return this.calls.filter(c=>c.status==='ASSIGNED_SIM').map(c=>({id:c.id,asset:c.asset,unit:c.unit,source:'SIM'}));}
