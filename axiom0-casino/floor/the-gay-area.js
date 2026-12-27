@@ -319,12 +319,12 @@ function draw(dt){
  beacon.visible=arrow.visible=!s.done;
  beacon.position.set(x,air?40:.7,z);arrow.position.set(x,(air?45:3.3)+Math.sin(clock*3)*.28,z);
  let back=air?13:s.driving?8:4.7;
- if(!air&&!wet)while(back>1&&!valid(s.x-sn*back,s.z+cs*back))back-=.3;
+ if(!air&&!wet&&valid(s.x,s.z))while(back>1&&!valid(s.x-sn*back,s.z+cs*back))back-=.3;
  cam.position.set(s.x-sn*back,(air?49:s.driving?4:2.65),s.z+cs*back);
  cam.lookAt(s.x+sn*3,air?40:1.25,s.z-cs*3);
  renderer.render(world,cam);radar(x,z);
  const d=dist(x,z),a=Math.atan2(x-s.x,s.z-z)-s.a;
- $('street').textContent=outdoors?(kc.offline?'KC · Compact TIGER map':'KC · Living City')+'   /   '+(city.locate(s.x,s.z).street||'Loading…'):'Story set';
+ $('street').textContent=outdoors?(kc.compactAt(s.x,s.z)?'KC · Compact TIGER map':'KC · Living City')+'   /   '+(city.locate(s.x,s.z).street||'Loading…'):'Story set';
  $('chapter').textContent=s.done?'Kansas City · Free roam':'Act '+BOOK.chapters[s.c].act+'  /  '+(s.c+1)+' of 9   •   '+BOOK.chapters[s.c].title;
  $('goal').textContent=s.done?'Find Larry’s keepsakes':label+'  '+(d<6?'· Interact':(Math.cos(a)>.97?'↑':Math.sin(a)>0?'↱':'↰')+' '+Math.round(d)+' m');
  $('info').textContent=clock<until?notice:(threat?(guard?'Protected · ':'Pursuit · '+Math.round(dist(threat.x,threat.z))+' m   '):'')+

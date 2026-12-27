@@ -21,7 +21,9 @@ test('the four games ship, each with a route, a door, a page and the engine', ()
   const build = read('deploy/build-casino.mjs'), routes = read('src/site-assets.ts'), uni = read(F + 'universe.js'), lobby = read('public/index.html');
   for (const f of ['story-engine.js', 'misfits.css', 'misfits-world.js']) assert.ok(build.includes(`'${f}'`), f);
   for (const id of LIVE) { for (const f of [id + '.html', id + '.js', id + '-book.js']) assert.ok(build.includes(`'${f}'`), f); assert.ok(routes.includes(`'/${id}':'/casino-floor/${id}.html'`)); assert.ok(uni.includes(`'/${id}'`)); assert.ok(lobby.includes(`href="/${id}"`)); assert.match(read(F + id + '.js'), /run\(\{ id: '/); }
-  assert.ok(!routes.includes("'/the-gay-area'"), 'The Gay Area waits for Howard\u2019s review');
+  assert.ok(routes.includes("'/the-gay-area':'/casino-floor/the-gay-area.html'"));
+  assert.ok(lobby.includes('href="/the-gay-area"'));
+  for(const ext of ['.html','.css','.js','-city.js','-book.js'])assert.ok(build.includes("'the-gay-area"+ext+"'"));
 });
 test('the saga: Slaughterhaus 8 reads the Crossroads choice and plays the branch that is true', () => {
   assert.match(read(F + 'slaughterhaus-8.js'), /reads: 'crossroads'/);

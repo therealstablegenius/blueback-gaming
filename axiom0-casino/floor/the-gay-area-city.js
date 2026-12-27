@@ -1,5 +1,5 @@
 import {LiveCity,kcMaterials,KC_CREDIT} from './kc-live.js';
-import {TileStore,tileSW,nearestOnStreets} from './kc-grid.js';
+import {TileStore,tileSW,tileAt,decodeTile,nearestOnStreets} from './kc-grid.js';
 import {makeGeodesic} from './truth-ave-core.js';
 import {KCLife} from './misfits-world.js';
 import {lines} from './kc-centerlines.js';
@@ -36,16 +36,31 @@ export async function loadCity(world,cam){
   const data=await res.json();if(data.v!==1||!data.s?.length)throw Error('No roads');
   return data;
  };
- const probe=await request('/api/kc/tile/46/68').catch(()=>null);
+ const origin=tileAt(39.0904,-94.551838),start=geo.toMeters(39.0904,-94.551838);
+ const probe=await request('/api/kc/tile/'+origin.c+'/'+origin.r).then(data=>{
+  const decoded=decodeTile(data,(lat,lon)=>geo.toMeters(lat,lon));
+  const n=nearestOnStreets(decoded.streets,start.x,start.z);
+  if(!n||n.d>6||!/^Prospect/i.test(n.street.name))return null;
+  return data;
+ }).catch(()=>null);
+ const compactTiles=new Set();
  const offline=!probe;
  const store=new TileStore((lat,lon)=>geo.toMeters(lat,lon),{fetcher:async u=>{
   const [c,r]=u.split('/').slice(-2).map(Number);
-  const data=offline?localTile(c,r):c===46&&r===68?probe:await request(u);
+  let data=c===origin.c&&r===origin.r?probe:null;
+  if(!offline&&!data)data=await request(u).catch(()=>null);
+  const id=c+','+r;
+  if(!data){
+   data=localTile(c,r);
+   if(!data.s.length)throw Error('Outside packaged streets');
+   compactTiles.add(id);
+  }else compactTiles.delete(id);
   return {ok:true,json:async()=>data};
  }});
  const low=innerWidth<850,city=new LiveCity(world,geo,{materials:kcMaterials(night),store,ring:low?1:2,detail:true});
  // Compact mode adds fictional scenery only on empty lots away from the road.
- if(offline)city.prepare=async tile=>{
+ city.prepare=async tile=>{
+  if(!compactTiles.has(tile.c+','+tile.r))return;
   for(let i=0;i<18;i++)for(let j=0;j<18;j++){
    const {lat,lon}=tileSW(tile.c,tile.r);
    const {x,z}=geo.toMeters(lat+.00011+j*.00022,lon+.00014+i*.00027);
@@ -90,7 +105,10 @@ export async function loadCity(world,cam){
   if(!tile?.streets.length)return false;
   return !city.near(x,z,35).some(q=>q.colliders?.some(b=>x>b.minX-radius&&x<b.maxX+radius&&z>b.minZ-radius&&z<b.maxZ+radius));
  }
- return {city,life,night,offline,points,clear,snap,prospect,
+ await store.load(origin.c,origin.r);
+ city.update(start.x,start.z);
+ const compactAt=(x,z)=>{const t=city.tileOf(x,z);return compactTiles.has(t.c+','+t.r)};
+ return {city,life,night,offline,compactAt,points,clear,snap,prospect,
   start:prospect(2400),backup:offline?eighteenth(7450):at(39.0566,-94.592),
   finds:[eighteenth(11200),twelfth(6300),truman(4700)]};
 }
