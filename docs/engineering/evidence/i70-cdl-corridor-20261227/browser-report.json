@@ -1,0 +1,79 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "initialStlFleet": 200,
+    "initialParked": 199,
+    "fleetOptions": 200,
+    "campusDrawCalls": "193",
+    "campusTriangles": "287850",
+    "terminalView": true,
+    "configurations": [
+      1,
+      2,
+      3
+    ],
+    "dispatchInitiallyDisabled": true,
+    "parts": 6,
+    "moved": true,
+    "speed": "10 mph",
+    "samples": 46,
+    "rAFms": {
+      "p50": 33.3,
+      "p95": 66.8,
+      "p99": 100
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "roadDrawCalls": "35",
+    "roadTriangles": "9508",
+    "braked": true,
+    "pauseFreezes": true,
+    "noHorizontalOverflow": true,
+    "localExport": true,
+    "restoredPaused": true,
+    "reducedMotion": false,
+    "errors": [],
+    "externalRequests": []
+  },
+  {
+    "profile": "mobile",
+    "browser": "158.0.8127.0",
+    "initialStlFleet": 200,
+    "initialParked": 199,
+    "fleetOptions": 200,
+    "campusDrawCalls": "193",
+    "campusTriangles": "287850",
+    "terminalView": true,
+    "configurations": [
+      1,
+      2,
+      3
+    ],
+    "kcFleet": 24,
+    "dispatchInitiallyDisabled": true,
+    "parts": 6,
+    "moved": true,
+    "speed": "10 mph",
+    "samples": 106,
+    "rAFms": {
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 16.8
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "roadDrawCalls": "26",
+    "roadTriangles": "5672",
+    "braked": true,
+    "pauseFreezes": true,
+    "noHorizontalOverflow": true,
+    "localExport": true,
+    "reducedMotion": true,
+    "errors": [],
+    "externalRequests": []
+  },
+  {
+    "profile": "no-WebGL",
+    "dispatchDisabled": true,
+    "instructions": "Complete the virtual walk-around and dispatch."
+  }
+]
