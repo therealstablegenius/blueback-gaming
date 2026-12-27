@@ -1,0 +1,14 @@
+motor-pool triangles standard 1144 ground minimum 0.004763696808367968
+motor-pool triangles low 1144 ground minimum 0.004763696808367968
+✔ existing Blueback original plane: finite geometry, wheels at ground and static transforms (124.636253ms)
+✔ four teaching regions compare reference and sample without changing aircraft; missing sample clearly distinct (3.364688ms)
+✔ camera presets finite, narrow aspect backs away, monotonic bounded easing (0.807757ms)
+✔ owned geometry and materials released once; shared vehicle material preserved (2.269659ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 421.768691

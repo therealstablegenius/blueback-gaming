@@ -1,0 +1,56 @@
+[
+  {
+    "profile": "desktop",
+    "ready_ms": 506,
+    "resolution": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "buffer": [
+      775,
+      520
+    ],
+    "draws": 3,
+    "triangles": 1146,
+    "scroll": 1280,
+    "width": 1280,
+    "reducedMotion": false,
+    "idle_frames_after_450ms": 0,
+    "selected_tag": {
+      "draws": 8,
+      "triangles": 1374
+    },
+    "camera_motion_started": true,
+    "checks": "keyboard/touch, all four comparisons, local record/reset, no idle rendering, no overflow, context loss+restore, state retained, return link attribute, no unexpected errors"
+  },
+  {
+    "profile": "mobile",
+    "ready_ms": 484,
+    "resolution": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "buffer": [
+      356,
+      289
+    ],
+    "draws": 3,
+    "triangles": 1146,
+    "scroll": 390,
+    "width": 390,
+    "reducedMotion": true,
+    "idle_frames_after_450ms": 0,
+    "selected_tag": {
+      "draws": 8,
+      "triangles": 1278
+    },
+    "camera_motion_started": false,
+    "checks": "keyboard/touch, all four comparisons, local record/reset, no idle rendering, no overflow, context loss+restore, state retained, return link attribute, no unexpected errors"
+  },
+  {
+    "profile": "no-webgl",
+    "checks": "written comparison works without graphics"
+  }
+]
