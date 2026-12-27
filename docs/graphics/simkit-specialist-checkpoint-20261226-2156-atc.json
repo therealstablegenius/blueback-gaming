@@ -1,0 +1,254 @@
+{
+  "schema": "simkit-graphics-checkpoint-v1",
+  "rosterCommit": "5653f869097be2e72c50605dae300e43dc44a756",
+  "baseMain": "1311fb41a9ef6afb390237bdf2ec875063a9bba3",
+  "lastPassLocal": "2026-12-26T21:56:00-06:00",
+  "entries": [
+    {
+      "id": "cdl",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Verify source-backed hazard map, route handoff, mobile controls",
+      "specialist": "CDL and route hazards specialist",
+      "candidateGameIntegrations": "I-70, Kansas City 3D, Start Yo Diesel"
+    },
+    {
+      "id": "yard",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Validate reversing, collision, and accessible controls",
+      "specialist": "Articulated driving yard specialist",
+      "candidateGameIntegrations": "I-70, Start Yo Diesel"
+    },
+    {
+      "id": "aircraft",
+      "lastWorkerPass": "2026-12-26",
+      "state": "prototype-tested-offline-not-integrated",
+      "blockers": "Host integration, actual WebGL/mobile/visual, shared syntax and full regression gates",
+      "next": "Opt-in classroom host integration in independent branch after review",
+      "specialist": "Fixed-wing aviation specialist",
+      "candidateGameIntegrations": "Sky Run, airport worlds"
+    },
+    {
+      "id": "atc",
+      "lastWorkerPass": "2026-12-26T21:56:00-06:00",
+      "state": "prototype-tested-webgl-standalone-not-menu-integrated",
+      "blockers": "Host entrance overlaps school #281 and airport #218/#274; actual devices/audio, full build, ordinary game interactions and issue #260 unresolved",
+      "next": "Coordinate opt-in entrance; instructor review of fictional evidence; compare actual hardware latency and recovery",
+      "specialist": "Tower decision lab specialist",
+      "candidateGameIntegrations": "Airport worlds, Sky Run"
+    },
+    {
+      "id": "dump",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Verify virtual interlock and new equipment models",
+      "specialist": "Heavy equipment and dump truck specialist",
+      "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D"
+    },
+    {
+      "id": "law",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand fictional case record and source-reviewed rubrics",
+      "specialist": "Law and moot court specialist",
+      "candidateGameIntegrations": "Courtroom, Kansas City 3D"
+    },
+    {
+      "id": "swim",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Verify lap counting, visual technique and accessible controls",
+      "specialist": "Swimming academy specialist",
+      "candidateGameIntegrations": "The Long Swim"
+    },
+    {
+      "id": "broker",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand deterministic replay and accounting reconciliation",
+      "specialist": "Paper market execution specialist",
+      "candidateGameIntegrations": "Universe finance rooms"
+    },
+    {
+      "id": "barber",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Improve mannequin rig and service progression",
+      "specialist": "Barber academy specialist",
+      "candidateGameIntegrations": "Truth Ave, Howard Mall"
+    },
+    {
+      "id": "blockchain",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Validate toy fork and settlement reconciliation",
+      "specialist": "Blockchain and ledger specialist",
+      "candidateGameIntegrations": "Universe finance rooms"
+    },
+    {
+      "id": "aircraft-engine",
+      "lastWorkerPass": "2026-12-26T19:52:00-06:00",
+      "state": "prototype-tested-webgl-standalone-not-menu-integrated",
+      "blockers": "Full build and regression blocked; instructor review, physical hardware, audio listening and menu integration pending",
+      "next": "Independent host entrance after overlap review; connect written prompts without replacing existing school/game behavior",
+      "specialist": "Aircraft Engine Maintenance Lab specialist",
+      "candidateGameIntegrations": "Airport worlds, Sky Run"
+    },
+    {
+      "id": "helicopter",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Build classroom rotorcraft visualization with instructor-reviewed dynamics",
+      "specialist": "Rotorcraft Safety & Decision Lab specialist",
+      "candidateGameIntegrations": "Airport worlds, Blueback Estates"
+    },
+    {
+      "id": "airplane-preflight",
+      "lastWorkerPass": "2026-12-26T20:53:00-06:00",
+      "state": "prototype-tested-webgl-standalone-not-menu-integrated",
+      "blockers": "Host menu, full build/graphics and ordinary-mode regression, instructor review, physical GPU/mobile, audio listening and screen-reader testing pending",
+      "next": "Coordinate school and MCI owners; check instructor-reviewed content and opt-in host entrance; keep normal gameplay untouched",
+      "specialist": "Airplane Preflight Academy specialist",
+      "candidateGameIntegrations": "Airport worlds, Sky Run"
+    },
+    {
+      "id": "tugboat",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop fictional harbor and bridge decision replay",
+      "specialist": "Tugboat Harbor Decision Lab specialist",
+      "candidateGameIntegrations": "Gulf Fleet, River Run"
+    },
+    {
+      "id": "maritime-duo",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop two-vessel harbor visualization",
+      "specialist": "Cruise & Cargo Bridge Academy specialist",
+      "candidateGameIntegrations": "Gulf Fleet, River Run"
+    },
+    {
+      "id": "forklift",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop guarded fictional warehouse model",
+      "specialist": "Small & Large Lift Academy specialist",
+      "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D, Prospect"
+    },
+    {
+      "id": "wind-turbine",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop virtual turbine component view",
+      "specialist": "Wind Turbine Energy-Isolation Lab specialist",
+      "candidateGameIntegrations": "I-70, Kansas City 3D"
+    },
+    {
+      "id": "blacksmith",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop nonweapon decorative project visualization",
+      "specialist": "Decorative Metalwork Heat & Safety Lab specialist",
+      "candidateGameIntegrations": "Kansas City 3D, Howard Mall"
+    },
+    {
+      "id": "construction",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop fictional site hazard observation scene",
+      "specialist": "Construction Site Safety Academy specialist",
+      "candidateGameIntegrations": "Kansas City 3D, Truth Ave"
+    },
+    {
+      "id": "bodywork",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand nonclinical consent and boundary scenarios",
+      "specialist": "Touch & Bodywork: Boundaries specialist",
+      "candidateGameIntegrations": "Adult vocational curriculum only"
+    },
+    {
+      "id": "zoo",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop fictional animal-care environment and welfare log",
+      "specialist": "Zoo Enclosure & Biosecurity specialist",
+      "candidateGameIntegrations": "Kansas City 3D, Truth Ave"
+    },
+    {
+      "id": "consent",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Keep nonexplicit adult communication separate from children’s courses",
+      "specialist": "Adult Consent & Pacing specialist",
+      "candidateGameIntegrations": "Adult curriculum only"
+    },
+    {
+      "id": "corrections",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop humane fictional record accountability and de-escalation",
+      "specialist": "Corrections: Humane Accountability specialist",
+      "candidateGameIntegrations": "Prison Sim, Courtroom"
+    },
+    {
+      "id": "range",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Maintain nonoperational safety and custody exercises",
+      "specialist": "Range Safety & Custody specialist",
+      "candidateGameIntegrations": "Adult vocational curriculum only"
+    },
+    {
+      "id": "vault",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Improve fictional reconciliation holds and accountability",
+      "specialist": "Vault Custody & Audit specialist",
+      "candidateGameIntegrations": "Adult vocational curriculum only"
+    },
+    {
+      "id": "metacognition",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Add optional evidence and learning reflection",
+      "specialist": "Metacognition: Evidence & Calibration specialist",
+      "candidateGameIntegrations": "University, suitable games"
+    },
+    {
+      "id": "metacognition_ops",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand uncertainty and evidence calibration",
+      "specialist": "Metacognition: Operational Reasoning specialist",
+      "candidateGameIntegrations": "University, suitable games"
+    }
+  ],
+  "nextEligible": "barber",
+  "previousEvidence": "https://github.com/therealstablegenius/blueback-gaming/pull/279",
+  "currentEvidence": "docs/graphics/simkit-atc-replay-2026-12-26.md"
+}
