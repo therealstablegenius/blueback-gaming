@@ -11,9 +11,30 @@ const pick = (l) => l[Math.floor(Math.random() * l.length)], say = (t) => { $('m
 const pickN = (l, group) => { const i = Math.floor(Math.random() * l.length); narrate(group + i); return l[i]; };
 const SUNK_CLIP = { 'Empress of the Vine': 'sunk-empress', 'Paseo Princess': 'sunk-paseo', 'Midnight Buffet': 'sunk-buffet', 'Second Seating': 'sunk-seating', 'Lido Deck': 'sunk-lido' };
 const cells = [$('foe'), $('me')].map((el, w) => Array.from({ length: 100 }, (_, i) => { const b = document.createElement('button'); b.addEventListener('click', () => (w ? spin(i) : shoot(i))); el.append(b); return b; }));
+// Presentation only: never attach an unrevealed opponent vessel's identity or shape.
+function fleetCellView(board, i, own) {
+  const shot = board.shots.get(i);
+  const ship = board.ships.find(q => q.cells.includes(i));
+  const cls = ship?.sunk ? 'sunk' : shot ? 'hit' : shot === false ? 'miss' : own && ship ? 'ship' : '';
+  let shape = '', name = '';
+  if (own && ship) {
+    const j = ship.cells.indexOf(i);
+    shape = (ship.down ? 'v' : 'h') + (j === 0 ? '-start' : j === ship.cells.length - 1 ? '-end' : '-mid');
+    name = ship.name;
+  }
+  return {cls, shape, name, mark: cls === 'sunk' ? '⊗' : cls === 'hit' ? '✕' : cls === 'miss' ? '•' : ''};
+}
 function draw() {
-  const mine = boards[turn], foe = boards[1 - turn]; [foe, mine].forEach((b, w) => cells[w].forEach((c, i) => { const shot = b.shots.get(i), s = b.ships.find((q) => q.cells.includes(i)), show = w === 1 && s, cls = s?.sunk ? 'sunk' : shot ? 'hit' : shot === false ? 'miss' : show ? 'ship' : ''; c.className = cls; c.textContent = s?.sunk || shot ? '✕' : shot === false ? '·' : ''; c.disabled = w ? phase !== 'setup' || !s : phase !== 'play' || b.shots.has(i); c.setAttribute('aria-label', F.label(i) + (cls ? ', ' + cls : '')); }));
-  $('setup').hidden = phase !== 'setup'; $('t-foe').textContent = two ? `Player ${2 - turn}\u2019s water` : 'Howard\u2019s water'; $('t-me').textContent = two ? `Player ${turn + 1}\u2019s ships` : 'Your water';
+  const mine = boards[turn], foe = boards[1 - turn];
+  [foe, mine].forEach((b, w) => cells[w].forEach((c, i) => {
+    const {cls, shape, name, mark} = fleetCellView(b, i, w === 1);
+    c.className = cls;
+    c.textContent = mark;
+    if (shape) c.dataset.hull = shape; else delete c.dataset.hull;
+    c.disabled = w ? phase !== 'setup' || !name : phase !== 'play' || b.shots.has(i);
+    c.setAttribute('aria-label', F.label(i) + (cls ? ', ' + cls : '') + (name ? ', ' + name : ''));
+  }));
+  $('setup').hidden = phase !== 'setup'; $('t-foe').textContent = two ? `Player ${2 - turn}’s water` : 'Howard’s water'; $('t-me').textContent = two ? `Player ${turn + 1}’s ships` : 'Your water';
 }
 function spin(i) { if (phase !== 'setup') return; const b = boards[turn], s = b.ships.find((q) => q.cells.includes(i)); if (!s) return; b.ships = b.ships.filter((q) => q !== s); for (let k = 0; k < s.cells.length; k++) for (const at of [s.cells[k] - k * (s.down ? 1 : 10), s.cells[0] - k * (s.down ? 1 : 10)]) if (b.put(s.k, at, !s.down)) return draw(); b.ships.push(s); say('No room to turn that one.'); narrate('noroom'); }
 function fresh(t) { two = t; boards = [new F.Board().random(), new F.Board().random()]; turn = 0; phase = 'setup'; facts = 0; $('fact').textContent = ''; say((two ? 'Player 1. ' : '') + TALK.open); narrate('intro'); draw(); }
