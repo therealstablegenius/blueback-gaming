@@ -1,0 +1,366 @@
+{
+  "desktop-before": {
+    "frames": {
+      "close": {
+        "calls": 8,
+        "triangles": 46440,
+        "camera": [
+          -5,
+          1.45,
+          -1.05
+        ],
+        "rotation": [
+          -0.4196508621351039,
+          0,
+          0,
+          "YXZ"
+        ],
+        "aspect": 1.5277777777777777,
+        "fov": 68
+      },
+      "wide": {
+        "calls": 97,
+        "triangles": 57110,
+        "camera": [
+          0,
+          3.1,
+          6.35
+        ],
+        "rotation": [
+          -0.3417478883697927,
+          0,
+          0,
+          "YXZ"
+        ],
+        "aspect": 1.5277777777777777,
+        "fov": 68
+      }
+    },
+    "prop": false,
+    "labels": 0,
+    "batches": [],
+    "goal": "Put four napkins on each table.",
+    "save": "2",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "spawn": {
+      "x": 0,
+      "z": 3.5
+    },
+    "spot": {
+      "label": "Put four napkins on each table.",
+      "x": -8.572527594031472e-16,
+      "z": 5.8,
+      "r": 2.4,
+      "act": null
+    },
+    "movement_end_z": 6.439579999999997,
+    "next_objective": "Count repeated groups: 4 + 4 + 4 = 12.",
+    "errors": [],
+    "unavailable_local_resources": [
+      "api/kc-today",
+      "api/kc/tile/39/67",
+      "api/kc/tile/39/68",
+      "api/kc/tile/39/69",
+      "api/kc/tile/39/70",
+      "api/kc/tile/39/71",
+      "api/kc/tile/40/67",
+      "api/kc/tile/40/68",
+      "api/kc/tile/40/69",
+      "api/kc/tile/40/70",
+      "api/kc/tile/40/71",
+      "api/kc/tile/41/67",
+      "api/kc/tile/41/68",
+      "api/kc/tile/41/69",
+      "api/kc/tile/41/70",
+      "api/kc/tile/41/71",
+      "api/kc/tile/42/67",
+      "api/kc/tile/42/68",
+      "api/kc/tile/42/69",
+      "api/kc/tile/42/70",
+      "api/kc/tile/42/71",
+      "api/kc/tile/43/67",
+      "api/kc/tile/43/68",
+      "api/kc/tile/43/69",
+      "api/kc/tile/43/70",
+      "api/kc/tile/43/71",
+      "campaign/pack.json",
+      "gltf.js"
+    ],
+    "blocked_external": []
+  },
+  "desktop-after": {
+    "frames": {
+      "close": {
+        "calls": 13,
+        "triangles": 47726,
+        "camera": [
+          -5,
+          1.45,
+          -1.05
+        ],
+        "rotation": [
+          -0.4196508621351039,
+          0,
+          0,
+          "YXZ"
+        ],
+        "aspect": 1.5277777777777777,
+        "fov": 68
+      },
+      "wide": {
+        "calls": 101,
+        "triangles": 58364,
+        "camera": [
+          0,
+          3.1,
+          6.35
+        ],
+        "rotation": [
+          -0.3417478883697927,
+          0,
+          0,
+          "YXZ"
+        ],
+        "aspect": 1.5277777777777777,
+        "fov": 68
+      }
+    },
+    "prop": true,
+    "labels": 3,
+    "batches": [
+      [
+        "doobe-cafeteria-laminate",
+        3
+      ],
+      [
+        "doobe-cafeteria-edge",
+        3
+      ],
+      [
+        "doobe-cafeteria-frame",
+        60
+      ],
+      [
+        "doobe-cafeteria-foot",
+        36
+      ],
+      [
+        "doobe-cafeteria-seat",
+        6
+      ]
+    ],
+    "goal": "Put four napkins on each table.",
+    "save": "2",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "spawn": {
+      "x": 0,
+      "z": 3.5
+    },
+    "spot": {
+      "label": "Put four napkins on each table.",
+      "x": -8.572527594031472e-16,
+      "z": 5.8,
+      "r": 2.4,
+      "act": null
+    },
+    "movement_end_z": 5.809579999999996,
+    "next_objective": "Count repeated groups: 4 + 4 + 4 = 12.",
+    "errors": [],
+    "unavailable_local_resources": [
+      "api/kc-today",
+      "api/kc/tile/39/67",
+      "api/kc/tile/39/68",
+      "api/kc/tile/39/69",
+      "api/kc/tile/39/70",
+      "api/kc/tile/39/71",
+      "api/kc/tile/40/67",
+      "api/kc/tile/40/68",
+      "api/kc/tile/40/69",
+      "api/kc/tile/40/70",
+      "api/kc/tile/40/71",
+      "api/kc/tile/41/67",
+      "api/kc/tile/41/68",
+      "api/kc/tile/41/69",
+      "api/kc/tile/41/70",
+      "api/kc/tile/41/71",
+      "api/kc/tile/42/67",
+      "api/kc/tile/42/68",
+      "api/kc/tile/42/69",
+      "api/kc/tile/42/70",
+      "api/kc/tile/42/71",
+      "api/kc/tile/43/67",
+      "api/kc/tile/43/68",
+      "api/kc/tile/43/69",
+      "api/kc/tile/43/70",
+      "api/kc/tile/43/71",
+      "campaign/pack.json",
+      "gltf.js"
+    ],
+    "blocked_external": []
+  },
+  "touch-before": {
+    "frames": {
+      "close": {
+        "calls": 9,
+        "triangles": 17652,
+        "camera": [
+          -5,
+          1.62,
+          0.7
+        ],
+        "rotation": [
+          -0.27401090760183916,
+          0,
+          0,
+          "YXZ"
+        ],
+        "aspect": 0.46208530805687204,
+        "fov": 80
+      },
+      "wide": {
+        "calls": 9,
+        "triangles": 17652,
+        "camera": [
+          -5,
+          3.1,
+          6.35
+        ],
+        "rotation": [
+          -0.3417478883697927,
+          0,
+          0,
+          "YXZ"
+        ],
+        "aspect": 0.46208530805687204,
+        "fov": 80
+      }
+    },
+    "prop": false,
+    "labels": 0,
+    "batches": [],
+    "goal": "Put four napkins on each table.",
+    "save": "2",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "spawn": {
+      "x": 0,
+      "z": 3.5
+    },
+    "spot": {
+      "label": "Put four napkins on each table.",
+      "x": -8.572527594031472e-16,
+      "z": 5.8,
+      "r": 2.4,
+      "act": null
+    },
+    "movement_end_z": 4.060280000000002,
+    "next_objective": "Count repeated groups: 4 + 4 + 4 = 12.",
+    "errors": [],
+    "unavailable_local_resources": [
+      "api/kc-today",
+      "api/kc/tile/40/68",
+      "api/kc/tile/40/69",
+      "api/kc/tile/40/70",
+      "api/kc/tile/41/68",
+      "api/kc/tile/41/69",
+      "api/kc/tile/41/70",
+      "api/kc/tile/42/68",
+      "api/kc/tile/42/69",
+      "api/kc/tile/42/70",
+      "campaign/pack.json"
+    ],
+    "blocked_external": []
+  },
+  "touch-after": {
+    "frames": {
+      "close": {
+        "calls": 13,
+        "triangles": 18782,
+        "camera": [
+          -5,
+          1.62,
+          0.7
+        ],
+        "rotation": [
+          -0.27401090760183916,
+          0,
+          0,
+          "YXZ"
+        ],
+        "aspect": 0.46208530805687204,
+        "fov": 80
+      },
+      "wide": {
+        "calls": 14,
+        "triangles": 18784,
+        "camera": [
+          -5,
+          3.1,
+          6.35
+        ],
+        "rotation": [
+          -0.3417478883697927,
+          0,
+          0,
+          "YXZ"
+        ],
+        "aspect": 0.46208530805687204,
+        "fov": 80
+      }
+    },
+    "prop": true,
+    "labels": 3,
+    "batches": [
+      [
+        "doobe-cafeteria-laminate",
+        3
+      ],
+      [
+        "doobe-cafeteria-edge",
+        3
+      ],
+      [
+        "doobe-cafeteria-frame",
+        48
+      ],
+      [
+        "doobe-cafeteria-foot",
+        36
+      ],
+      [
+        "doobe-cafeteria-seat",
+        6
+      ]
+    ],
+    "goal": "Put four napkins on each table.",
+    "save": "2",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "spawn": {
+      "x": 0,
+      "z": 3.5
+    },
+    "spot": {
+      "label": "Put four napkins on each table.",
+      "x": -8.572527594031472e-16,
+      "z": 5.8,
+      "r": 2.4,
+      "act": null
+    },
+    "movement_end_z": 4.130000000000001,
+    "next_objective": "Count repeated groups: 4 + 4 + 4 = 12.",
+    "errors": [],
+    "unavailable_local_resources": [
+      "api/kc-today",
+      "api/kc/tile/40/68",
+      "api/kc/tile/40/69",
+      "api/kc/tile/40/70",
+      "api/kc/tile/41/68",
+      "api/kc/tile/41/69",
+      "api/kc/tile/41/70",
+      "api/kc/tile/42/68",
+      "api/kc/tile/42/69",
+      "api/kc/tile/42/70",
+      "campaign/pack.json"
+    ],
+    "blocked_external": []
+  }
+}

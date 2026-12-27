@@ -12,6 +12,7 @@ import { LiveCity, kcMaterials, KC_CREDIT } from './kc-live.js';
 import { Wheels } from './ales-core.js';
 import { sedan, horse, helicopter } from './ales-models.js';
 import { KCLife, todayAir } from './misfits-world.js';
+import { makeDoobeCafeteria } from './doobe-cafeteria.js';
 
 /* ---------------- the saga: what each game leaves for the next ---------------- */
 export const SAGA = 'misfits.saga';
@@ -136,7 +137,8 @@ function buildSet(s) {
   if (P === 'class' && config.id === 'doobeflunkin') classroomDetails(g0, back);
   else if (P === 'class') { for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { box(0.9, 0.7, 0.6, std(0xc8a050), -3 + c * 2, 0.35, -1 + r * 1.8, g0); } box(5, 1.6, 0.05, std(0x1e3a2a, 0.9), 0, 1.7, back - 0.45, g0); }
   if (P === 'library') for (let i = 0; i < 6; i++) { box(2.2, 2.4, 0.5, wood, -6 + i * 2.4, 1.2, back - 0.2, g0); for (let k = 0; k < 4; k++) box(2, 0.3, 0.3, std([0x8a2a2a, 0x2a4a8a, 0x2a6a3a, 0x8a6a2a][(i + k) % 4]), -6 + i * 2.4, 0.4 + k * 0.55, back, g0); }
-  if (P === 'cafeteria') for (let i = 0; i < 4; i++) { box(5, 0.08, 1.2, std(0xd0c8b8), -5 + (i % 2) * 10, 0.76, -3 + Math.floor(i / 2) * 5, g0); }
+  if (P === 'cafeteria' && config.id === 'doobeflunkin') g0.add(makeDoobeCafeteria({ low: LOW }));
+  else if (P === 'cafeteria') for (let i = 0; i < 4; i++) { box(5, 0.08, 1.2, std(0xd0c8b8), -5 + (i % 2) * 10, 0.76, -3 + Math.floor(i / 2) * 5, g0); }
   if (P === 'garage') { box(4, 1.4, 2, std(0x2a3a5a, 0.4, 0.5), 0, 0.7, 0, g0); box(3, 1, 0.6, std(0xb83a2a), -4, 0.5, back, g0); }
   if (P === 'home' || P === 'basement') { box(2.4, 0.6, 0.9, std(0x5a2e2e, 0.95), -3, 0.3, back + 0.6, g0); box(1.4, 0.75, 0.9, wood, 2.5, 0.37, -0.5, g0); box(0.8, 1.6, 0.6, std(0xd8d4c8), 4.5, 0.8, back, g0); }
   if (P === 'clinic' || P === 'facility') { box(2, 0.6, 0.9, std(0xe8e8e8), -3, 0.5, back + 0.5, g0); box(1.2, 1.8, 0.5, std(0x9ab0b8), 3, 0.9, back, g0); box(s.w - 2, 0.05, 0.05, std(0x3a8a6a), 0, 1.0, back - 0.45, g0); }

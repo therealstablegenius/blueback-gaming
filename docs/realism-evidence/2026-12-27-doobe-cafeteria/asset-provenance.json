@@ -1,0 +1,20 @@
+{
+  "asset": "doobe-fictional-school-cafeteria",
+  "source": "axiom0-casino/floor/doobe-cafeteria.js",
+  "ownership": "Original Blueback procedural geometry and generated table labels; no imported third-party model, imagery, textures, sound or new dependency.",
+  "reference": {
+    "title": "Delaware Capital School District New Dover High School, 1012-FFE, dining furniture DN-12",
+    "url": "https://bidcondocs.delaware.gov/CSD/1012-DHS-FFE-specbook.pdf#page=136",
+    "use": "Factual nominal dimensions only: 96 x 30 x 29 inches (2.4384 x 0.762 x 0.7366 m). Public procurement PDF is a reference, not an asset license. No image, drawing, brand, or proprietary design copied or redistributed.",
+    "checked": "2026-12-27"
+  },
+  "fictional": true,
+  "metric": {"table": [2.44,0.74,0.76], "seat_height": 0.43, "stations": 3, "benches": 6, "ground_contact_feet": 36, "old_station_max_footprint": [5,1.2]},
+  "material_parameters": {"laminate":{"roughness":0.57,"metalness":0},"edge":{"roughness":0.82,"metalness":0},"painted_frame":{"roughness":0.48,"metalness":0.15},"rubber_feet":{"roughness":0.95,"metalness":0},"seat":{"roughness":0.72,"metalness":0}},
+  "label_textures": {"count":3,"resolution":[256,128],"generated":"CanvasTexture at runtime; cached; sRGB; original labels TABLE 1/2/3"},
+  "standard_and_high": {"boxes":108,"label_planes":3,"triangles":1302,"draw_batches_max":8},
+  "mobile_low": {"boxes":96,"label_planes":3,"triangles":1158,"draw_batches_max":8},
+  "lod": "Existing LOW device/query tier; low drops only 12 decorative bench-rail boxes; standard/high same supported profile, no distance-based LOD needed for this static room.",
+  "collision":"Verified authored floor contact and support coordinates; no new collision or seating interaction. Existing room bounds and marker interaction unchanged.",
+  "engine":"Existing story-kit/walk-kit Three 0.170.0 WebGL; no WebGPU migration; new geometry and instance buffers follow existing stage disposal, five materials and three label textures are reused."
+}

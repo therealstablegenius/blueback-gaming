@@ -1,0 +1,134 @@
+{
+  "base": "127a5cdd6cfeaf7d7ebcdef55ea1b9885a11e1a9",
+  "candidate_branch": "realism/doobe-cafeteria-20261227-0647",
+  "workflows": [
+    {
+      "path": ".github/workflows/anatomy-build.yml",
+      "name": "anatomy-build.yml",
+      "sha": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8"
+    },
+    {
+      "path": ".github/workflows/court-audit-gate.yml",
+      "name": "court-audit-gate.yml",
+      "sha": "11b43dd95d5930a7e26d24828931344681c924b2"
+    },
+    {
+      "path": ".github/workflows/deploy-azure.yml",
+      "name": "deploy-azure.yml",
+      "sha": "8f89adea795d554b68d193a7144aa66c1ebd32d0"
+    },
+    {
+      "path": ".github/workflows/deploy-casino.yml",
+      "name": "deploy-casino.yml",
+      "sha": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12"
+    },
+    {
+      "path": ".github/workflows/graphics-aerospace-npc.yml",
+      "name": "graphics-aerospace-npc.yml",
+      "sha": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363"
+    },
+    {
+      "path": ".github/workflows/graphics-bullet-cab.yml",
+      "name": "graphics-bullet-cab.yml",
+      "sha": "9d4060084b9c85c66b54759131eee8ccc0f1d47c"
+    },
+    {
+      "path": ".github/workflows/graphics-domino-inspect.yml",
+      "name": "graphics-domino-inspect.yml",
+      "sha": "aa402b827251de76e7f66a8a88dd323211a6db27"
+    },
+    {
+      "path": ".github/workflows/graphics-doobe-classroom.yml",
+      "name": "graphics-doobe-classroom.yml",
+      "sha": "b23b6e14a8df923534b71fe0dc5e7163d7223843"
+    },
+    {
+      "path": ".github/workflows/graphics-floor-domino.yml",
+      "name": "graphics-floor-domino.yml",
+      "sha": "90b368982dc91363e562cad2076cf7e3a426afcf"
+    },
+    {
+      "path": ".github/workflows/graphics-gate.yml",
+      "name": "graphics-gate.yml",
+      "sha": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d"
+    },
+    {
+      "path": ".github/workflows/graphics-i70-focus.yml",
+      "name": "graphics-i70-focus.yml",
+      "sha": "9d4edad576834d0174773690b7c9385691b56de6"
+    },
+    {
+      "path": ".github/workflows/graphics-i70-road-wear.yml",
+      "name": "graphics-i70-road-wear.yml",
+      "sha": "a620e38030de9ee5afc628d57fdcceb09b11d00c"
+    },
+    {
+      "path": ".github/workflows/graphics-live.yml",
+      "name": "graphics-live.yml",
+      "sha": "7368d73599b081af0e7db90e55d18ea04b60a140"
+    },
+    {
+      "path": ".github/workflows/graphics-truth-modal.yml",
+      "name": "graphics-truth-modal.yml",
+      "sha": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2"
+    },
+    {
+      "path": ".github/workflows/homes-worker.yml",
+      "name": "homes-worker.yml",
+      "sha": "0378bad464f202c505f68e24993bf690616f1ef3"
+    },
+    {
+      "path": ".github/workflows/in-the-margin.yml",
+      "name": "in-the-margin.yml",
+      "sha": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd"
+    },
+    {
+      "path": ".github/workflows/kc-municipal-release.yml",
+      "name": "kc-municipal-release.yml",
+      "sha": "0c88bcf067af0cabcf0b2632590ea341eaf32d46"
+    },
+    {
+      "path": ".github/workflows/london-gauge.yml",
+      "name": "london-gauge.yml",
+      "sha": "60e468263b51494354a56257ab5864f7ecf59d15"
+    },
+    {
+      "path": ".github/workflows/map-worker.yml",
+      "name": "map-worker.yml",
+      "sha": "9d29c694fd84960affbc27a524c3b67b81aa7daf"
+    },
+    {
+      "path": ".github/workflows/monitor.yml",
+      "name": "monitor.yml",
+      "sha": "cba2aa988240025d6a5998c5a45479cda78239a1"
+    },
+    {
+      "path": ".github/workflows/reserve-voices.yml",
+      "name": "reserve-voices.yml",
+      "sha": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae"
+    },
+    {
+      "path": ".github/workflows/the-don-release-gate.yml",
+      "name": "the-don-release-gate.yml",
+      "sha": "c6595d8d89a6e383b2e1029f70438503de25ab36"
+    },
+    {
+      "path": ".github/workflows/voice-worker.yml",
+      "name": "voice-worker.yml",
+      "sha": "d6973fbcb17abd0307ced6890545eca5500da073"
+    }
+  ],
+  "checked": "2026-12-27",
+  "push_matches_production": [],
+  "draft_pr_matching_test_workflows": [
+    "graphics-live.yml",
+    "graphics-doobe-classroom.yml (job condition excludes this branch)",
+    "kc-municipal-release.yml"
+  ],
+  "independent_schedule_risks": [
+    "map-worker.yml writes main; #314 reserve fix",
+    "monitor.yml has restore/rerun handling; #309 reserve fix",
+    "in-the-margin.yml scheduled separately; not invoked"
+  ],
+  "notes": "No workflow files altered, no workflow rerun or dispatch. No main push, gallery publication or deployment."
+}
