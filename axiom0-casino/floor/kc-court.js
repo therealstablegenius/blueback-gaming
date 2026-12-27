@@ -21,17 +21,18 @@ export const DISPUTES = Object.freeze([
 const first = (id) => soul(id).name.split(' ')[0];
 
 /** File a case from the residents' ties. Same day and seed, same case. Returns null if nobody fits. */
-export function fileCase(world, seed = world.day) {
+export function fileCase(world, seed = world.day, city='KC') {
+  const offset=city==='STL'?50000:0,size=offset?75000:50000;
   for (let k = 0; k < 40; k++) {
-    const plaintiff = Math.floor(roll(seed * 101 + k, 1) * POP), d = DISPUTES[Math.floor(roll(seed * 101 + k, 2) * DISPUTES.length)];
+    const plaintiff = offset+Math.floor(roll(seed * 101 + k, 1) * size), d = DISPUTES[Math.floor(roll(seed * 101 + k, 2) * DISPUTES.length)];
     const t = ties(plaintiff).filter((x) => d.ties.includes(x.kind)); if (!t.length) continue;
     const def = t[Math.floor(roll(seed * 101 + k, 3) * t.length)], defendant = def.id;
     const known = new Set([...ties(plaintiff).map((x) => x.id), ...ties(defendant).map((x) => x.id)]), both = ties(plaintiff).filter((x) => ties(defendant).some((y) => y.id === x.id) && x.id !== defendant);
     const witness = (both[0] || ties(plaintiff).find((x) => x.id !== defendant) || {}).id; if (witness === undefined) continue;
     const [lo, hi] = d.amount, amount = Math.round((lo + roll(seed * 101 + k, 4) * (hi - lo)) / 10) * 10;
     const jury = [], ban = new Set([plaintiff, defendant, witness, ...known]);
-    for (let j = 0; jury.length < 12 && j < 400; j++) { const id = Math.floor(roll(seed * 977 + k * 13 + j, 5) * POP); if (!ban.has(id) && !jury.includes(id) && soul(id).age >= 21) jury.push(id); }
-    const id = `KC-${world.day}-${(world.cases?.length || 0) + 1}`;
+    for (let j = 0; jury.length < 12 && j < 400; j++) { const id = offset+Math.floor(roll(seed * 977 + k * 13 + j, 5) * size); if (!ban.has(id) && !jury.includes(id) && soul(id).age >= 21) jury.push(id); }
+    const id = `${offset?'STL':'KC'}-${world.day}-${(world.cases?.length || 0) + 1}`;
     return { id, day: world.day, kind: d.kind, title: d.title, plaintiff, defendant, witness, relation: def.kind, amount, jury, leans: roll(seed * 101 + k, 6), lie: roll(seed * 101 + k, 7) < 0.5, status: 'filed' };
   }
   return null;

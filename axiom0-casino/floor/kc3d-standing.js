@@ -12,7 +12,7 @@
 // personal data — the citizens are the game's statistical semi-souls
 // (wake-on-talk profiles), and the player is a role, not a record.
 import { EventBus } from './simkit-core.js';
-import { DISTRICTS } from './kc-grid.js';
+import { ALL_DISTRICTS as DISTRICTS } from './kc-grid.js';
 
 export const STANDING_SCHEMA = 'blueback-simkit-1';
 export const STANDING_MIN = -100, STANDING_MAX = 100;

@@ -147,10 +147,10 @@ test('the 50,000: every one a lasting soul on a real block, ties both ways, home
   for (const n of ['kc-society','kc-living-core','kc-municipal-justice']) await floor(n);
   writeFileSync(join(dir, 'kc-souls.mjs'), readFileSync('axiom0-casino/floor/kc-souls.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'"));
   const K = await import(pathToFileURL(join(dir, 'kc-souls.mjs')).href);
-  assert.equal(K.POP, 50000); assert.equal(K.TILES.length, Math.ceil(50000 / K.PER_TILE)); assert.equal(new Set(K.TILES).size, K.TILES.length);
+  assert.equal(K.POP, 125000); assert.equal(K.TILES.length, Math.ceil(50000 / K.PER_TILE)+Math.ceil(75000 / K.PER_TILE)); assert.equal(new Set(K.TILES).size, K.TILES.length);
   const {c, r} = G.tileAt(39.0768, -94.5522); assert.deepEqual(K.blockOf(c, r), [0, K.PER_TILE], '27th & Prospect is home to the first 160');
-  let total = 0; for (const k of K.TILES) { const [a, b] = k.split(',').map(Number), [s0, s1] = K.blockOf(a, b); total += s1 - s0; } assert.equal(total, 50000, 'every resident has a square');
-  assert.deepEqual(K.soul(4321), K.soul(4321), 'same number, same person'); assert.equal(K.soul(50000), null); assert.equal(K.soul(-1), null);
+  let total = 0; for (const k of K.TILES) { const [a, b] = k.split(',').map(Number), [s0, s1] = K.blockOf(a, b); total += s1 - s0; } assert.equal(total, 125000, 'every resident has a square');
+  assert.deepEqual(K.soul(4321), K.soul(4321), 'same number, same person'); assert.equal(K.soul(50000).id, 50000); assert.equal(K.soul(125000), null); assert.equal(K.soul(-1), null);
   const names = new Set(); for (let i = 0; i < 2000; i++) { const s = K.soul(i); names.add(s.name); assert.ok(s.age >= 19 && s.age <= 88, 'adults only'); assert.ok(s.voice.pitch >= 0.82 && s.voice.pitch <= 1.24); assert.ok(s.oracle.line.includes('Oracle') || s.oracle.line.includes('Howard')); }
   assert.ok(names.size > 1000, 'plenty of different names: ' + names.size);
   for (const id of [0, 159, 777, 49999]) for (const t of K.ties(id)) if (['friend', 'rival', 'sibling across town'].includes(t.kind)) assert.ok(K.ties(t.id).some((u) => u.id === id && u.kind === t.kind), t.kind + ' both ways ' + id + '→' + t.id);
@@ -185,7 +185,7 @@ test('citizen mind: sell and move anywhere, money spent once, commuters replan a
   writeFileSync(join(dir, 'kc-home.mjs'), readFileSync('axiom0-casino/floor/kc-home.js', 'utf8').replace("'./kc-souls.js'", "'./kc-souls.mjs'"));
   writeFileSync(join(dir, 'kc-mind.mjs'), readFileSync('axiom0-casino/floor/kc-mind.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'").replace("'./kc-living-core.js'", "'./kc-living-core.mjs'").replace("'./kc-municipal-justice.js'", "'./kc-municipal-justice.mjs'"));
   const M = await import(pathToFileURL(join(dir, 'kc-mind.mjs')).href), K = await import(pathToFileURL(join(dir, 'kc-souls.mjs')).href);
-  assert.equal(M.focalIds().length, 100); assert.ok(M.isFocal(0) && M.isFocal(49500) && !M.isFocal(1));
+  assert.equal(M.focalIds().length, 250); assert.ok(M.isFocal(0) && M.isFocal(49500) && !M.isFocal(1));
   let saved = null; const w = new M.CitizenWorld(() => saved, (j) => { saved = JSON.parse(JSON.stringify(j)); });
   // moving: a far square on the map, with the household; residents lists follow
   const far = ['10,120', '12,118', '8,121', '11,125', '14,119', '9,117'].sort((a, b) => M.homeValue(a) - M.homeValue(b))[0];

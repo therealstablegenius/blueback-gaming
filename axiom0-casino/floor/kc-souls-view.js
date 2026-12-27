@@ -1,8 +1,8 @@
 /**
- * The 50,000 on the 3D map. Residents near you are drawn on their porches or out walking their block; click one to
+ * The 125,000 on the 3D map. Residents near you are drawn on their porches or out walking their block; click one to
  * open their soul: who they are, their story, the people tied to them, what they remember about you. Type to them
  * (live model through /api/street-talk when it is up, otherwise a scripted line that says it is scripted) and hear
- * them in their own voice. The Oracle panel is Howard's: find anyone among the 50,000, go to their block, bless them,
+ * them in their own voice. The Oracle panel is Howard's: find anyone among the 125,000, go to their block, bless them,
  * and speak as the Oracle. All of them are made-up characters; nothing leaves this browser but the words you type.
  */
 import * as THREE from './three.module.js';
@@ -67,7 +67,7 @@ export class SoulsView {
     if (this.open && this.t - (this.drawn || 0) > 2 && !this.el.contains(document.activeElement)) this.render();
   }
   countPlaced() { let n = 0; for (const e of this.city.live.values()) if (e.tile?.souls) n += e.tile.souls.length; return n; }
-  /** Click: was it one of the 50,000? */
+  /** Click: was it one of the 125,000? */
   pick(ray) { const h = ray.intersectObjects([this.bodies, this.heads], false)[0]; if (!h || this.where[h.instanceId] === undefined) return false; this.select(this.where[h.instanceId]); return true; }
   select(id) { if (this.sel !== id) this.chat = []; this.sel = id; this.tab = 'person'; if (!this.book.of(id).length) this.book.add(id, `We met on day ${this.day}.`, this.day); if (this.world.visited(id) === 'kept') this.chat.push({ from: 'them', text: 'You came back like you said. That means something.', scripted: true }); this.toggle(true); }
   /** The map square you're standing on. */
@@ -91,7 +91,7 @@ export class SoulsView {
     if (vs.length) u.voice = vs[s.voice.pick % vs.length]; u.pitch = s.voice.pitch; u.rate = s.voice.rate; speechSynthesis.speak(u);
   }
   panel() {
-    const el = this.el = document.createElement('section'); el.id = 'souls'; el.hidden = true; el.setAttribute('aria-label', 'The 50,000'); document.body.append(el);
+    const el = this.el = document.createElement('section'); el.id = 'souls'; el.hidden = true; el.setAttribute('aria-label', 'The 125,000'); document.body.append(el);
     el.addEventListener('click', (e) => {
       const b = e.target.closest('[data-do]'); if (!b) return; const [k, v] = b.dataset.do.split(':'), s = this.sel !== null ? soul(this.sel) : null;
       if (k === 'close') this.toggle(false); else if (k === 'tab') this.tab = v; else if (k === 'who') this.select(+v);
@@ -154,7 +154,7 @@ export class SoulsView {
         <h3>Their people</h3><div class="people">${tie.map((t) => `<button data-do="who:${t.id}" title="${esc(t.kind)}">${esc(soul(t.id).name.split(' ')[0])} <small>${esc(t.kind)}</small></button>`).join('')}</div>
         <h3>What they remember about you</h3><ul>${mem.slice(-5).map((m) => `<li>${esc(m.text)}</li>`).join('') || '<li>Nothing yet.</li>'}</ul>`;
     } else body = `<p>Click anyone on a porch or walking their block to meet them. Or open <b>The Oracle</b> to find anyone among the ${POP.toLocaleString()}.</p>`;
-    this.el.innerHTML = `<div class="dh"><b>The 50,000</b><span>Day ${this.day} · ${clock}</span><button data-do="close" aria-label="Close">×</button></div>${tabs}${body}
+    this.el.innerHTML = `<div class="dh"><b>The 125,000</b><span>Day ${this.day} · ${clock}</span><button data-do="close" aria-label="Close">×</button></div>${tabs}${body}
       <p class="note">Made-up people with lasting stories. Homes are shown by block, never a house number. Your memories with them stay in this browser.</p>`;
   }
 }

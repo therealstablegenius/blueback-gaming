@@ -372,13 +372,13 @@ const kcWorld = () => new CitizenWorld(() => { try { return JSON.parse(localStor
 const toNode = (l) => ({ state: l.verdict ? 'VERDICT' : { judge: 'BENCH', witness: 'TESTIMONY', jury: 'VERDICT' }[l.role] || 'ARGUMENT', speaker: l.role === 'defense' ? 'defendant' : l.role, name: l.name, cam: l.role, canObject: l.role === 'witness', isContradiction: !!l.lie, objectionReason: l.objection?.replace(/^Objection! /, ''), text: l.text, kcVerdict: !!l.verdict });
 let docketWorld = null, docketTimer = 0;
 const docketOut = document.createElement('div'); docketOut.id = 'docket-out'; docketOut.setAttribute('role', 'status');
-function openDocket() {
+function openDocket(city='KC') {
   $('sentence-panel').hidden=false;
-  clearTimeout(docketTimer); fsm.big = null; docketWorld = kcWorld(); const c = fileCase(docketWorld, docketWorld.day * 100 + docketWorld.cases.length + 1);
+  clearTimeout(docketTimer); fsm.big = null; docketWorld = kcWorld(); const c = fileCase(docketWorld, docketWorld.day * 100 + docketWorld.cases.length + 1, city);
   if (!c) { docketOut.textContent = 'No case on the docket today.'; return; }
   fsm.kc = c; fsm.struck = false; fsm.sub = []; fsm.index = 0; fsm.script = caseScript(c).map(toNode);
   fsm.onVerdict = (n) => { decide(docketWorld, c, { struck: fsm.struck }); const [fore, judge] = verdictLines(c); n.text = fore.text; fsm.script.push(toNode(judge)); };
-  fsm.onEnd = () => { docketOut.textContent = `Case ${c.id} decided: ${c.winner === 'plaintiff' ? 'plaintiff' : 'defendant'} wins, ${c.votes.plaintiff} to ${c.votes.defendant}. Everyone in it will remember, back in Kansas City.`; if (auto) docketTimer = setTimeout(openDocket, 7000); };
+  fsm.onEnd = () => { docketOut.textContent = `Case ${c.id} decided: ${c.winner === 'plaintiff' ? 'plaintiff' : 'defendant'} wins, ${c.votes.plaintiff} to ${c.votes.defendant}. Everyone in it will remember, back in ${city==='STL'?'St. Louis':'Kansas City'}.`; if (auto) docketTimer = setTimeout(()=>openDocket(city), 7000); };
   docketOut.textContent = `Now hearing ${c.id}: ${c.title}.`; showCase(`CASE ${c.id}`, c.title[0].toUpperCase() + c.title.slice(1), 'Small claims between neighbors'); fsm.render(fsm.script[0]);
 }
 /* THE BIG DOCKET: 1,000 cases, and you are the defendant. Guilty means the Prison Block (court-cases.js). */
@@ -402,8 +402,9 @@ const tallyOut = document.createElement('div'), tally = () => { tallyOut.textCon
 {
   const b = document.createElement('button'); b.className = 'cam-btn'; b.textContent = 'Kansas City docket'; b.title = 'Real cases between the 50,000 residents';
   const classic = document.createElement('button'); classic.className = 'cam-btn'; classic.textContent = 'Classic trial';
-  b.addEventListener('click', openDocket); classic.addEventListener('click', () => { stopCase(); $('sentence-panel').hidden=false; fsm.script = script; fsm.render(script[0]); });
-  $('court-tools').append(b, classic, docketOut);
+  const east=document.createElement('button');east.className='cam-btn';east.textContent='St. Louis docket';east.addEventListener('click',()=>openDocket('STL'));
+  b.addEventListener('click', ()=>openDocket('KC')); classic.addEventListener('click', () => { stopCase(); $('sentence-panel').hidden=false; fsm.script = script; fsm.render(script[0]); });
+  $('court-tools').append(b, east, classic, docketOut);
 }
 {
   caseBox.id = 'case-panel'; const sum = document.createElement('summary'), f = document.createElement('div'), btn = (text, go) => { const b = document.createElement('button'); b.className = 'cam-btn'; b.type = 'button'; b.textContent = text; b.addEventListener('click', go); return b; }, note = (text) => { const p = document.createElement('p'); p.textContent = text; return p; };

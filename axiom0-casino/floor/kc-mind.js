@@ -1,5 +1,5 @@
 import {isMunicipalHeld} from './kc-municipal-justice.js';
-import {onDuty} from './kc-living-core.js';
+import {onDuty,KC_POPULATION} from './kc-living-core.js';
 /**
  * Citizen Mind and the housing market for the 50,000.
  *
@@ -17,7 +17,7 @@ import {onDuty} from './kc-living-core.js';
  * These are rules a game runs, not minds: no one here is conscious or feels anything.
  */
 import { GRID, tileAt, tileSW, onGrid } from './kc-grid.js';
-import { POP, PER_TILE, TILES, soul, roll, whereNow } from './kc-souls.js';
+import { POP, PER_TILE, TILES, soul, roll, whereNow, blockOf, birthTileFor, KC_TILES, STL_TILES } from './kc-souls.js';
 import { fresh, live, ROUTINES } from './kc-home.js';
 
 export const FOCAL = 500, MAX_EVENTS = 32, VERSION = 1;
@@ -25,7 +25,7 @@ export const isFocal = (id) => Number.isInteger(id) && id >= 0 && id < POP && id
 export const focalIds = () => Array.from({ length: Math.ceil(POP / FOCAL) }, (_, i) => i * FOCAL);
 const key = (c, r) => c + ',' + r, parse = (k) => k.split(',').map(Number);
 /** Their original block, from their number. */
-export const birthTile = (id) => TILES[Math.floor(id / PER_TILE)];
+export const birthTile = (id) => birthTileFor(id);
 /** About how far apart two map squares are, in km (a square is about 0.44 km tall and 0.43 km wide). */
 export const km = (a, b) => { const [c1, r1] = parse(a), [c2, r2] = parse(b); return Math.hypot((c1 - c2) * 0.43, (r1 - r2) * 0.445); };
 /** What a house on a map square sells for, in play dollars. Same square, same price, for everyone. */
@@ -36,14 +36,15 @@ export const savings = (s) => Math.round((s.job === 'retired' ? 14000 : 3000) + 
 const PLACES = { hill: tileAt(39.0835, -94.5755), bottoms: tileAt(39.1175, -94.5395), downtown: tileAt(39.0997, -94.5786), plaza: tileAt(39.0410, -94.5930) };
 /** Where they work: a map square. Hospital jobs on Hospital Hill, warehouse jobs in the East Bottoms, the rest spread around town. */
 export function workTile(s) {
+  if(s.id>=KC_POPULATION)return STL_TILES[Math.floor(roll(s.id,62)*Math.min(STL_TILES.length,160))];
   if (/hospital|nurse|health/.test(s.job)) return key(PLACES.hill.c, PLACES.hill.r);
   if (/warehouse/.test(s.job)) return key(PLACES.bottoms.c, PLACES.bottoms.r);
   if (/clerk|mail|security/.test(s.job)) return key(PLACES.downtown.c, PLACES.downtown.r);
-  return TILES[Math.floor(roll(s.id, 62) * Math.min(TILES.length, 160))];
+  return TILES[Math.floor(roll(s.id, 62) * Math.min(KC_TILES.length, 160))];
 }
 /** The bus line nearest their block. Lines are named for the main street they run on. */
 const LINES = ['Prospect', 'Troost', 'Main', '31st Street', 'Linwood', 'Independence Ave', '39th Street', 'Indiana'];
-export const lineOf = (k) => { const [c, r] = parse(k); return LINES[Math.abs(c * 3 + Math.floor(r / 4)) % LINES.length]; };
+export const lineOf = (k) => { const [c, r] = parse(k); return (c>800?['Grand','Kingshighway','Delmar','Jefferson','Broadway','Gravois','Natural Bridge','South Grand']:LINES)[Math.abs(c * 3 + Math.floor(r / 4)) % LINES.length]; };
 /** How long the bus on a line actually takes to come on a given day, in minutes. Some days are bad. */
 export const busWait = (line, day) => { const r = roll(LINES.indexOf(line) * 1013 + day, 70); return Math.round(r < 0.62 ? 4 + r * 10 : r < 0.86 ? 12 + (r - 0.62) * 50 : 26 + (r - 0.86) * 120); };
 
@@ -75,8 +76,8 @@ export class CitizenWorld {
   tileOf(id) { return this.moves[id]?.tile || birthTile(id); }
   /** Residents who live on a map square now: the ones born there who haven't left, plus everyone who moved in. */
   residents(k) {
-    const out = [], i = TILES.indexOf(k);
-    if (i >= 0) for (let id = i * PER_TILE; id < Math.min(POP, (i + 1) * PER_TILE); id++) if (!this.moves[id] || this.moves[id].tile === k) out.push(id);
+    const out = [], range = blockOf(...parse(k));
+    if (range) for (let id = range[0]; id < range[1]; id++) if (!this.moves[id] || this.moves[id].tile === k) out.push(id);
     for (const [id, m] of Object.entries(this.moves)) if (m.tile === k && birthTile(+id) !== k) out.push(+id);
     return out;
   }

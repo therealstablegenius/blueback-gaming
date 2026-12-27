@@ -10,11 +10,11 @@
  * anyone who lives at those addresses, and not conscious.
  */
 import {isMunicipalHeld} from './kc-municipal-justice.js';
-import { GRID, tileAt, nearestOnStreets } from './kc-grid.js';
+import { GRID, tileAt, nearestOnStreets, onGrid, STL_DISTRICTS } from './kc-grid.js';
 import { SHOPS } from './kc-society.js';
-import {occupation,onDuty,churchEvent,congregation,ageFor} from './kc-living-core.js';
+import {occupation,onDuty,churchEvent,congregation,ageFor,KC_POPULATION,STL_POPULATION,POPULATION,residentCity} from './kc-living-core.js';
 
-export const POP = 50000, PER_TILE = 160, ORACLE = 'Howard, the Oracle';
+export const POP = POPULATION, PER_TILE = 160, ORACLE = 'Howard, the Oracle';
 const CENTER = tileAt(39.0768, -94.5522); // 27th & Prospect
 
 /** A number from a resident and a question: the same answer every time. */
@@ -23,20 +23,25 @@ const pick = (list, id, k) => list[Math.floor(roll(id * 7919 + 17, k) * list.len
 const score = (id, k) => Math.round(roll(id * 7919 + 17, k) * 100);
 
 /** Map squares spiralling out from 27th & Prospect, one block of 160 residents each. */
-export const TILES = (() => {
-  const out = [], n = Math.ceil(POP / PER_TILE);
-  for (let ring = 0; out.length < n; ring++) {
-    const ringTiles = [];
-    for (let dc = -ring; dc <= ring; dc++) for (let dr = -ring; dr <= ring; dr++) if (Math.max(Math.abs(dc), Math.abs(dr)) === ring) ringTiles.push({ c: CENTER.c + dc, r: CENTER.r + dr, a: Math.atan2(dr, dc) });
-    ringTiles.sort((p, q) => p.a - q.a);
-    for (const t of ringTiles) if (out.length < n && t.c >= 0 && t.r >= 0 && t.c < GRID.cols && t.r < GRID.rows) out.push(t.c + ',' + t.r);
-  }
-  return out;
-})();
-const TILE_INDEX = new Map(TILES.map((k, i) => [k, i]));
-/** Which residents live in a map square: [first, end) or null when the square is outside the 50,000's neighbourhood. */
-export const blockOf = (c, r) => { const i = TILE_INDEX.get(c + ',' + r); return i === undefined ? null : [i * PER_TILE, Math.min(POP, (i + 1) * PER_TILE)]; };
-const blockStart = (id) => id - (id % PER_TILE), blockSize = (id) => Math.min(PER_TILE, POP - blockStart(id));
+function spiral(center, count) {
+ const out=[], n=Math.ceil(count/PER_TILE);
+ for(let ring=0;out.length<n;ring++){
+  const ringTiles=[];
+  for(let dc=-ring;dc<=ring;dc++)for(let dr=-ring;dr<=ring;dr++)if(Math.max(Math.abs(dc),Math.abs(dr))===ring)ringTiles.push({c:center.c+dc,r:center.r+dr,a:Math.atan2(dr,dc)});
+  ringTiles.sort((p,q)=>p.a-q.a);
+  for(const t of ringTiles)if(out.length<n&&onGrid(t.c,t.r))out.push(t.c+','+t.r);
+ }
+ return out;
+}
+export const KC_TILES=Object.freeze(spiral(CENTER,KC_POPULATION));
+export const STL_TILES=Object.freeze(spiral(tileAt(38.645,-90.25),STL_POPULATION));
+export const TILES=Object.freeze([...KC_TILES,...STL_TILES]);
+const TILE_RANGES=new Map();
+for(const [tiles,offset,count] of [[KC_TILES,0,KC_POPULATION],[STL_TILES,KC_POPULATION,STL_POPULATION]])tiles.forEach((k,i)=>TILE_RANGES.set(k,[offset+i*PER_TILE,Math.min(offset+count,offset+(i+1)*PER_TILE)]));
+export const blockOf=(c,r)=>TILE_RANGES.get(c+','+r)||null;
+export const birthTileFor=id=>id<KC_POPULATION?KC_TILES[Math.floor(id/PER_TILE)]:STL_TILES[Math.floor((id-KC_POPULATION)/PER_TILE)];
+const blockStart=id=>id<KC_POPULATION?id-id%PER_TILE:KC_POPULATION+Math.floor((id-KC_POPULATION)/PER_TILE)*PER_TILE;
+const blockSize=id=>Math.min(PER_TILE,(id<KC_POPULATION?KC_POPULATION:POP)-blockStart(id));
 const inBlock = (id, step) => { const s = blockStart(id), n = blockSize(id); return s + (((id - s + step) % n) + n) % n; };
 
 const FIRST = ['Marcus', 'Keisha', 'Devon', 'Tasha', 'Darnell', 'Imani', 'Carlos', 'Simone', 'Jerome', 'Aaliyah', 'Malik', 'Nadia', 'Andre', 'Brianna', 'Tariq', 'Renee',
@@ -70,7 +75,7 @@ export function soul(id) {
   return {
     id, name: pick(FIRST, id, 0) + ' ' + pick(LAST, id, 1), age, job: role.job, workplace: role.place, shift: role.shift ?? role.offset,
     temperament: { warmth: score(id, 4), grit: score(id, 5), humor: score(id, 6), openness: score(id, 7), faith },
-    values: [v1, v2], from: pick(FROM, id, 11), moment: pick(MOMENT, id, 12), dream: pick(DREAM, id, 13), years: 1 + Math.floor(roll(id, 14) * Math.min(60, age - 17)),
+    values: [v1, v2], from: pick(id<KC_POPULATION?FROM:STL_DISTRICTS.map(d=>d.name.replace('St. Louis · ','')), id, 11), moment: pick(id<KC_POPULATION?MOMENT:MOMENT.filter(x=>!/Swope Park|Count Basie/.test(x)), id, 12), dream: pick(DREAM, id, 13), years: 1 + Math.floor(roll(id, 14) * Math.min(60, age - 17)),
     oracle: { stance: s[0], line: s[1] },
     voice: { pitch: +(0.82 + roll(id, 20) * 0.42).toFixed(2), rate: +(0.9 + roll(id, 21) * 0.22).toFixed(2), pick: Math.floor(roll(id, 22) * 1000) },
     look: { skin: Math.floor(roll(id, 23) * 8), top: Math.floor(roll(id, 24) * 10), height: +(0.92 + roll(id, 25) * 0.16).toFixed(2) },
@@ -80,7 +85,7 @@ export function soul(id) {
 export const describe = (s) => { const t = s.temperament, w = []; w.push(t.warmth > 66 ? 'warm' : t.warmth < 33 ? 'guarded' : 'easygoing'); if (t.humor > 70) w.push('funny'); if (t.grit > 70) w.push('tough'); if (t.openness > 75) w.push('curious'); return w.join(', '); };
 /** Their life in a few sentences. Never a house number. */
 export function story(s, home) {
-  const where = home ? `Lives on the ${home.block}` : 'Lives on the East Side';
+  const where = home ? `Lives on the ${home.block}` : (residentCity(s.id)==='STL'?'Lives in St. Louis':'Lives on the East Side');
   return `${s.name}, ${s.age}. ${where}, ${s.years} year${s.years === 1 ? '' : 's'} now; grew up in ${s.from}. ${s.job[0].toUpperCase() + s.job.slice(1)}. Once ${s.moment}. Wants to ${s.dream}. Cares most about ${s.values[0]} and ${s.values[1]}. About ${ORACLE}: ${s.oracle.line}.`;
 }
 
@@ -88,7 +93,7 @@ export function story(s, home) {
 export function ties(id, household = []) {
   const s = soul(id); if (!s) return null; const out = [];
   for (const m of household) if (m !== id) { const o = soul(m), gap = o.age - s.age; out.push({ id: m, kind: Math.abs(gap) < 14 ? (roll(Math.min(id, m) * 31 + Math.max(id, m), 1) < 0.6 ? 'partner' : 'roommate') : gap > 0 ? 'parent' : 'grown child' }); }
-  const sib = id ^ 4096; if (sib < POP && !household.includes(sib)) out.push({ id: sib, kind: 'sibling across town' });
+  const off=id<KC_POPULATION?0:KC_POPULATION, sib=off+((id-off)^4096); if (sib < (off?POP:KC_POPULATION) && !household.includes(sib)) out.push({ id: sib, kind: 'sibling across town' });
   for (const step of [7, -7, 31, -31]) { const f = inBlock(id, step); if (f !== id && !household.includes(f)) out.push({ id: f, kind: 'friend' }); }
   const job = s.job; for (let k = 1, n = 0; k < blockSize(id) && n < 2; k++) for (const sgn of [1, -1]) { const o = inBlock(id, k * sgn); if (n < 2 && o !== id && soul(o).job === job && !out.some((t) => t.id === o)) { out.push({ id: o, kind: 'coworker' }); n++; } }
   const riv = blockStart(id) + ((id - blockStart(id)) ^ 64); if (riv < blockStart(id) + blockSize(id) && riv !== id && !out.some((t) => t.id === riv)) out.push({ id: riv, kind: 'rival' });
@@ -124,14 +129,14 @@ export function whereNow(s,hour,day=1){
  const h=((hour%24)+24)%24,minute=(day-1)*1440+h*60;
  if(isMunicipalHeld(s.id,minute))return 'in simulated custody';
  if(onDuty(s.id,minute))return 'at work';
- if(churchEvent(minute)){const slot=Math.floor(minute/30);if(slot!==attendanceSlot){attendanceSlot=slot;attendanceIds=new Set(congregation(minute,id=>score(id,8)));}if(attendanceIds.has(s.id))return 'at church';}
+ if(churchEvent(minute)){const slot=Math.floor(minute/30);if(slot!==attendanceSlot){attendanceSlot=slot;attendanceIds=new Set([...congregation(minute,id=>score(id,8),'KC'),...congregation(minute,id=>score(id,8),'STL')]);}if(attendanceIds.has(s.id))return 'at church';}
  if(h<6||h>=23)return 'asleep';
  return roll(s.id*13+Math.floor(h*2),42)<(s.temperament.warmth/160+.2)?'out on the block':'home';
 }
 /** What they say when the live model isn't there: short, theirs, and marked as scripted by whoever shows it. */
 export function line(s, topic = '', asOracle = false, memories = []) {
   const q = String(topic).toLowerCase();
-  if (asOracle) return { devoted: `Oracle? Howard? I kept the candle lit. I knew you'd walk this block.`, grateful: `Howard. Thank you for this street. Thank you for these people.`, curious: `So you're him. Then tell me: why Kansas City, and why me?`, skeptic: `Howard the Oracle, in person. Fine. Fix the potholes and I'll believe.`, busy: `Oracle or not, Howard, I clock in at nine. Walk with me.` }[s.oracle.stance];
+  if (asOracle) return { devoted: `Oracle? Howard? I kept the candle lit. I knew you'd walk this block.`, grateful: `Howard. Thank you for this street. Thank you for these people.`, curious: `So you're him. Then tell me: why ${residentCity(s.id)==='STL'?'St. Louis':'Kansas City'}, and why me?`, skeptic: `Howard the Oracle, in person. Fine. Fix the potholes and I'll believe.`, busy: `Oracle or not, Howard, I clock in at nine. Walk with me.` }[s.oracle.stance];
   if (/god|oracle|howard|pray|creat|made/.test(q)) return `About ${ORACLE}? I ${s.oracle.line.replace(/^(\w+)s /, '$1 ')}.`;
   if (/work|job|shift/.test(q)) return s.job === 'retired' ? `Retired. I earned every morning I sleep in.` : `I'm a ${s.job.replace(/^works at /, 'hand at ')}. Pays the bills, mostly.`;
   if (/dream|want|hope/.test(q)) return `One day I'm going to ${s.dream}. Watch.`;

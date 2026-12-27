@@ -19,12 +19,12 @@
 // profiles with scripted/wake-on-talk lines — nothing here is or claims to
 // be a sentient person.
 import { EventBus } from './simkit-core.js';
-import { DISTRICTS } from './kc-grid.js';
+import { DISTRICTS, STL_DISTRICTS, ALL_DISTRICTS } from './kc-grid.js';
 import { soul, describe, line, whereNow, MemoryBook, roll, POP } from './kc-souls.js';
 
 const STREETS = ['Troost Ave', 'Prospect Ave', 'The Paseo', 'Independence Ave', 'Main St', 'Wornall Rd', 'Holmes St', 'Woodland Ave', 'E 31st St', 'E 63rd St', 'Swope Pkwy', 'Grand Blvd'];
-export const districtOf = (id) => DISTRICTS[Math.floor(roll(id, 77) * DISTRICTS.length)].id;
-export const streetOf = (id) => STREETS[Math.floor(roll(id, 78) * STREETS.length)];
+export const districtOf = (id) => {const list=id<50000?DISTRICTS:STL_DISTRICTS;return list[Math.floor(roll(id,77)*list.length)].id;};
+export const streetOf = (id) => {const list=id<50000?STREETS:['Grand Blvd','Kingshighway Blvd','Delmar Blvd','Jefferson Ave','Broadway','Gravois Ave','Natural Bridge Ave'];return list[Math.floor(roll(id,78)*list.length)];};
 
 export class CitizenLink {
   constructor({ standing = null, bus = new EventBus(), memory = new MemoryBook(), day = 1 } = {}) {
@@ -38,7 +38,7 @@ export class CitizenLink {
     const district = districtOf(id);
     return {
       id, soul: s, name: s.name, job: s.job, workplace: s.workplace,
-      district, districtName: (DISTRICTS.find((d) => d.id === district) || {}).name || district,
+      district, districtName: (ALL_DISTRICTS.find((d) => d.id === district) || {}).name || district,
       street: streetOf(id), describe: describe(s), where: whereNow(s, 12, this.day),
       memories: this.memory.of(id),
       standingHere: this.standing ? this.standing.of(district) : 0,
@@ -88,7 +88,7 @@ export class CitizenLink {
     const defendant = take(locals, 101);
     const witnessIds = Array.from({ length: witnesses }, (_, i) => take(locals, 202 + i));
     const citywide = [];
-    for (let i = 0; i < jurors; i++) citywide.push(take([...Array(POP).keys()], 303 + i));
+    const offset=district.startsWith('stl-')?50000:0, size=offset?75000:50000;const pool=Array.from({length:size},(_,i)=>i+offset);for (let i = 0; i < jurors; i++) citywide.push(take(pool, 303 + i));
     return { defendant, witnesses: witnessIds, jurors: citywide };
   }
   /**

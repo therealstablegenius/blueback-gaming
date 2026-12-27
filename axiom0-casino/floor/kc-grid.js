@@ -19,7 +19,15 @@ export const DISTRICTS = Object.freeze([
 ].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
 
 export function tileAt(lat, lon) { return { c: Math.floor((lon - GRID.lon0) / GRID.dLon + 1e-9), r: Math.floor((lat - GRID.lat0) / GRID.dLat + 1e-9) }; }
-export const onGrid = (c, r) => c >= 0 && r >= 0 && c < GRID.cols && r < GRID.rows;
+// Keep all original KC tile keys, projection, and cache IDs. Extend east in the same lattice.
+// The west leg joins the original grid; the east leg covers the I-70 corridor and STL metro.
+const inMissouriExtension = (c, r) => c >= 88 && c <= 950 && r >= (c <= 400 ? 5 : -105) && r < 145;
+export const onGrid = (c, r) => Number.isInteger(c) && Number.isInteger(r) && ((c >= 0 && r >= 0 && c < GRID.cols && r < GRID.rows) || inMissouriExtension(c, r));
+export const cityAt = (lat, lon) => lon >= -90.75 ? 'STL' : lon <= -94.344 ? 'KC' : 'CORRIDOR';
+export const STL_DISTRICTS = Object.freeze([
+ ['stl-downtown','St. Louis · Downtown',38.631,-90.196], ['stl-old-north','St. Louis · Old North',38.653,-90.200], ['stl-central-west-end','St. Louis · Central West End',38.644,-90.261], ['stl-grand-center','St. Louis · Grand Center',38.640,-90.231], ['stl-soulard','St. Louis · Soulard',38.610,-90.207], ['stl-tower-grove','St. Louis · Tower Grove',38.606,-90.251], ['stl-the-hill','St. Louis · The Hill',38.615,-90.274], ['stl-baden','St. Louis · Baden',38.706,-90.234], ['stl-the-ville','St. Louis · The Ville',38.662,-90.242], ['stl-carondelet','St. Louis · Carondelet',38.561,-90.249]
+].map(([id,name,lat,lon])=>Object.freeze({id,name,lat,lon})));
+export const ALL_DISTRICTS = Object.freeze([...DISTRICTS,...STL_DISTRICTS]);
 export const tileSW = (c, r) => ({ lat: GRID.lat0 + r * GRID.dLat, lon: GRID.lon0 + c * GRID.dLon });
 export function ringTiles(c, r, n) {
   const out = []; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) if (onGrid(c + i, r + j)) out.push({ c: c + i, r: r + j, d: i * i + j * j });

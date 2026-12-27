@@ -46,7 +46,7 @@ test('standing: journal tallies per district, bands and offers gate on it', () =
   assert.equal(offersFor(30).keyJobs, true);
   assert.equal(offersFor(-50).band, 'cold');
   assert.throws(() => s.apply({ district: 'nowhere', delta: 1, source: 'x', reason: 'y' }), /Unknown district/);
-  assert.equal(s.panel().length, 17);
+  assert.equal(s.panel().length, 27);
 });
 
 test('standing: serialize/restore round-trips the journal exactly', () => {

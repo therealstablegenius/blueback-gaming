@@ -6,6 +6,10 @@
 // Search uses the Census geocoder. Searches are never logged or stored here.
 // Coordinates are whole millionths of a degree from the tile's south-west corner.
 export const GRID = Object.freeze({lat0: 38.82, lon0: -94.784, dLat: 0.004, dLon: 0.005, rows: 145, cols: 88}); // same numbers as floor/kc-grid.js (tested)
+// Keep all original KC tile keys, projection, and cache IDs. Extend east in the same lattice.
+// The west leg joins the original grid; the east leg covers the I-70 corridor and STL metro.
+const inMissouriExtension = (c: number, r: number) => c >= 88 && c <= 950 && r >= (c <= 400 ? 5 : -105) && r < 145;
+export const onGrid = (c: number, r: number) => Number.isInteger(c) && Number.isInteger(r) && ((c >= 0 && r >= 0 && c < GRID.cols && r < GRID.rows) || inMissouriExtension(c, r));
 const TIGER = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer';
 const FEMA = 'https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0/query';
 const NAD = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/Address_Points_from_National_Address_Database_view/FeatureServer/0/query';
@@ -99,12 +103,13 @@ export async function buildTile(c: number, r: number, f: Fetch) {
 /** "2701 Prospect Ave" → the Census geocoder. "27th & Prospect" → a corner the two streets share. */
 export async function findPlace(raw: string, f: Fetch) {
   const text = String(raw || '').replace(/[^\p{L}\p{N} .,&/'#-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
-  const inKC = (x: number, y: number) => x >= GRID.lon0 && x < GRID.lon0 + GRID.cols * GRID.dLon && y >= GRID.lat0 && y < GRID.lat0 + GRID.rows * GRID.dLat;
-  const corner = text.split(/\s*(?:&|\/|\band\b|\bat\b)\s*/i).filter(Boolean);
+  const inKC = (x: number, y: number) => onGrid(Math.floor((x-GRID.lon0)/GRID.dLon+1e-9), Math.floor((y-GRID.lat0)/GRID.dLat+1e-9));
+  const stl = /(?:,\s*|\b)(?:st\.?\s*louis|saint louis)\b/i.test(text);
+  const corner = (stl?text.replace(/,\s*(?:st\.?\s*louis|saint louis).*$/i,''):text).split(/\s*(?:&|\/|\band\b|\bat\b)\s*/i).filter(Boolean);
   if (corner.length === 2 && !/^\d+\s+\D/.test(corner[0])) {
     const base = corner.map((s) => s.replace(/,.*$/, '').replace(/^(n|s|e|w|north|south|east|west|the)\.?\s+/i, '').replace(/\s+(st|street|ave|avenue|blvd|boulevard|rd|road|dr|drive|pl|place|ter|terrace|ct|court|ln|lane|pkwy|parkway|trfy|trafficway)\.?$/i, '').replace(/[^\p{L}\p{N} -]/gu, '').toUpperCase().trim());
     if (base.every(Boolean)) {
-      const d = await ask(f, `${TIGER}/8/query`, {where: `UPPER(BASENAME) IN ('${base[0]}','${base[1]}')`, geometry: [GRID.lon0, GRID.lat0, GRID.lon0 + GRID.cols * GRID.dLon, GRID.lat0 + GRID.rows * GRID.dLat].map((v) => v.toFixed(4)).join(','),
+      const d = await ask(f, `${TIGER}/8/query`, {where: `UPPER(BASENAME) IN ('${base[0]}','${base[1]}')`, geometry: (stl ? [-90.75,38.40,-90.10,39.00] : [GRID.lon0, GRID.lat0, GRID.lon0 + GRID.cols * GRID.dLon, GRID.lat0 + GRID.rows * GRID.dLat]).map((v) => v.toFixed(4)).join(','),
         geometryType: 'esriGeometryEnvelope', inSR: '4326', outSR: '4326', outFields: 'NAME,BASENAME', geometryPrecision: '6', f: 'json'});
       const first = new Map<string, string>(), hits: any[] = [], had = new Set();
       for (const x of d.features || []) if (x.attributes.BASENAME.toUpperCase() === base[0]) for (const p of x.geometry.paths) for (const v of p) first.set(v.join(), x.attributes.NAME);
@@ -133,8 +138,8 @@ const MONTH = 2592000;
 /** GET /api/kc/photo/:col/:row?w=1000|2000. One square's picture, asked of the state once a month at most and kept here. The size has the
  * square's own proportions (5 by 4), because the service widens the area it shows when they differ. */
 async function roofPhoto(request: Request, url: URL, f: Fetch, opt: {cache?: any, waitUntil?: (p: Promise<any>) => void}): Promise<Response> {
-  const m = /^\/api\/kc\/photo\/(\d{1,3})\/(\d{1,3})$/.exec(url.pathname), w = url.searchParams.get('w') === '2000' ? 2000 : 1000;
-  if (!m || +m[1] >= GRID.cols || +m[2] >= GRID.rows) return json({error: 'outside the Kansas City grid'}, 404);
+  const m = /^\/api\/kc\/photo\/(\d{1,3})\/(-?\d{1,3})$/.exec(url.pathname), w = url.searchParams.get('w') === '2000' ? 2000 : 1000;
+  if (!m || !onGrid(+m[1], +m[2])) return json({error: 'outside the Missouri map grid'}, 404);
   if (request.method !== 'GET') return json({error: 'method'}, 405);
   const key = `${url.origin}/api/kc/photo/${+m[1]}/${+m[2]}?w=${w}&v=1`, saved = await opt.cache?.match(key); if (saved) return saved;
   let job = pending.get(key);
@@ -167,8 +172,8 @@ export async function kcMap(request: Request, opt: {fetch?: Fetch, cache?: any, 
   // The browser key for Google's photo tiles. Google's own design puts it in the page; it is locked to this site and capped per day in Google Cloud.
   if (url.pathname === '/api/kc/real') return request.method === 'GET' ? json({key: /^AIza[\w-]{35}$/.test(opt.realKey || '') ? opt.realKey : null}) : json({error: 'method'}, 405);
   if (url.pathname.startsWith('/api/kc/photo/')) return roofPhoto(request, url, f, opt);
-  const m = /^\/api\/kc\/tile\/(\d{1,3})\/(\d{1,3})$/.exec(url.pathname);
-  if (!m || +m[1] >= GRID.cols || +m[2] >= GRID.rows) return json({error: 'outside the Kansas City grid'}, 404);
+  const m = /^\/api\/kc\/tile\/(\d{1,3})\/(-?\d{1,3})$/.exec(url.pathname);
+  if (!m || !onGrid(+m[1], +m[2])) return json({error: 'outside the Missouri map grid'}, 404);
   if (request.method !== 'GET') return json({error: 'method'}, 405);
   const key = `${url.origin}/api/kc/tile/${+m[1]}/${+m[2]}?v=1`, saved = await opt.cache?.match(key);
   if (saved) return saved;

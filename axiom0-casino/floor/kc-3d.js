@@ -35,7 +35,7 @@ import { buildCraft, DuctedCraft } from './aero-vehicles.js';
 import { KernelTrack } from './kc-flight.js';
 import { AerospaceTelemetryHUD } from './aerospace-hud.js';
 import { BRIDGE_SLOTS } from './aerospace-bridge-slots.js';
-import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
+import { GRID, tileSW, area, nearestOnStreets, STL_DISTRICTS, cityAt } from './kc-grid.js';
 import { CitySigns } from './kc-signs.js';
 import { RoofPhotos, photoOf, ROOF_CREDIT } from './kc-roofs.js';
 import { RealCity } from './kc-real.js';
@@ -283,17 +283,18 @@ function setMode(m) {
   $('keys').textContent = m === 'ride' ? (tour.mode === 'glide' ? 'A/D turn · Space motor · W speed bar · C brakes · drag to look around' : 'Drag to look around · Get off whenever you like') : m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : 'WASD to walk · drag to look · Shift to run · Space to jump';
 }
 async function go(lat, lon, label) {
-  const t = tileAt(lat, lon); if (!onGrid(t.c, t.r)) return say('That is outside the Kansas City map.');
+  const t = tileAt(lat, lon); if (!onGrid(t.c, t.r)) return say('That is outside the Missouri map.');
+  const before=geo.toLatLon(cam.x,cam.z);if(cityAt(before.lat,before.lon)!==cityAt(lat,lon)&&cam.mode!=='orbit')setMode('orbit');
   say('Loading ' + label + '…'); $('card').hidden = true; const p = geo.toMeters(lat, lon);
   cam.x = cam.px = p.x; cam.z = cam.pz = p.z; if (cam.mode === 'orbit') cam.dist = Math.min(cam.dist, 420); city.at = null;
   const tile = await city.store.load(t.c, t.r); if (!tile) return say(label + ' did not load. Check your connection and try again.');
   const next = new URL(location.href); next.searchParams.set('at', lat.toFixed(5) + ',' + lon.toFixed(5)); history.replaceState(null, '', next.pathname + next.search + next.hash);
   const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
 }
-for (const [i, d] of DISTRICTS.entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
+for (const [i, d] of [...DISTRICTS,...STL_DISTRICTS].entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => { if(d.id.startsWith('stl-')&&cam.mode!=='orbit')setMode('orbit');go(d.lat, d.lon, d.name); }); b.dataset.i = i; $('places').append(b); }
 $('find').addEventListener('submit', async (e) => {
   e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; $('found').hidden = true; say('Looking up ' + q + '…');
-  try { const hits = await findPlace(q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) { await go(hits[0].lat, hits[0].lon, hits[0].label); return; }
+  try { const loc=geo.toLatLon(cam.x,cam.z); const hits = await findPlace(cityAt(loc.lat,loc.lon)==='STL'&&!q.includes(',')?q+', St. Louis, MO':q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) { await go(hits[0].lat, hits[0].lon, hits[0].label); return; }
     $('found').replaceChildren(...hits.map((h) => { const b = document.createElement('button'); b.textContent = h.label; b.addEventListener('click', () => { $('found').hidden = true; go(h.lat, h.lon, h.label); }); return b; })); $('found').hidden = false; say('Pick one:'); } catch (err) { say(err.message); }
 });
 for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', (e) => { setMode(b.dataset.mode); if(e.detail) $('view').focus({preventScroll:true}); });
@@ -321,8 +322,8 @@ $('observed-air-btn').addEventListener('click',()=>{
 });
 $('observed-rail-btn').addEventListener('click',()=>{const on=!observedRail.enabled;observedRail.setEnabled(on);$('observed-rail-btn').setAttribute('aria-pressed',String(on));say(on?'Public streetcar locations · feed status on button.':'Observed rail off.');});
 $('transport-sound-btn').addEventListener('click',async()=>{const on=await transportAudio.toggle();$('transport-sound-btn').setAttribute('aria-pressed',String(on));});
-const callManager=connectPublicSafetyPanel($('public-safety'),$('public-safety-btn'),{clock:()=>souls.world.minute,onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
-const livingCity=connectLivingCity($('living-city'),$('living-city-btn'),{clock:()=>souls.world.minute,storefronts:()=>shops.all(),onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
+const callManager=connectPublicSafetyPanel($('public-safety'),$('public-safety-btn'),{clock:()=>souls.world.minute,city:()=>{const g=geo.toLatLon(cam.x,cam.z);return cityAt(g.lat,g.lon);},onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
+const livingCity=connectLivingCity($('living-city'),$('living-city-btn'),{clock:()=>souls.world.minute,city:()=>{const g=geo.toLatLon(cam.x,cam.z);return cityAt(g.lat,g.lon);},storefronts:()=>shops.all(),onOpen:()=>{clearInput();transportAudio.stopAll();},onClose:()=>clearInput()});
 $('kmkc-atc-btn').addEventListener('click',()=>{window.open('https://www.liveatc.net/search/?icao=KMKC','_blank','noopener,noreferrer');});
 function focusAirportTraffic(){
   if(cam.mode!=='orbit')setMode('orbit');
@@ -425,7 +426,7 @@ function enter(b) {
   if (b.kind <= 2) {
     const p = souls.people(c.x, c.z, 60).map((q) => ({ q, d: Math.hypot(q.home.x - c.x, q.home.z - c.z) })).filter((v) => v.d < 30).sort((a, v) => a.d - v.d)[0]?.q;
     const label = where ? where.street.replace(/^\d+\s*/, '') : 'this block', W = souls.world;
-    if (!p) return openInside({ kind: 'home', name: 'A house on ' + label, sub: 'nobody from the 50,000 lives here' }, { onExit: () => say('Back outside.') });
+    if (!p) return openInside({ kind: 'home', name: 'A house on ' + label, sub: 'no registered resident lives here' }, { onExit: () => say('Back outside.') });
     const s = soul(p.id), info = () => { const h = W.home(p.id), now = whereNow(s, W.hour, W.day), here = now === 'home' || now === 'asleep'; return { here, doing: here ? (ROUTINES[h.routine]?.label || 'home').toLowerCase() : now, at: ROUTINES[h.routine]?.at || 'sofa' }; };
     const b0 = { kind: 'home', name: `${s.name}\u2019s home`, sub: p.home.block, resident: { name: s.name, look: s.look, ...info() } };
     return openInside(b0, { use: (st) => {
@@ -507,7 +508,7 @@ function frame(now) {
   } else {
     if (cam.mode === 'drive') {
       const d = drive.update(dt, { ahead: f, turn: -s, brake: pressed('Space') }); cam.px = d.x; cam.pz = d.z;
-      const t = tileAt(...Object.values(geo.toLatLon(d.x, d.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { d.v = 0; say('That is the edge of the Kansas City map.'); }
+      const t = tileAt(...Object.values(geo.toLatLon(d.x, d.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { d.v = 0; say('That is the edge of the Missouri map.'); }
       const yaw = d.yaw + Math.PI + look.yaw, g = ground(d.x, d.z) ?? cam.py, want = V3.set(d.x + Math.sin(yaw) * 9, g + 3.6, d.z + Math.cos(yaw) * 9), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.5);
       camera.position.lerp(want, Math.min(1, dt * 6)); camera.lookAt(d.x, g + 1.4, d.z); cam.x = d.x; cam.z = d.z; cam.yaw = yaw; cam.py = g + 1.75;
     }
@@ -515,7 +516,7 @@ function frame(now) {
     else if (cam.mode === 'fly') {
       const g = ground(craft.x, craft.z), up = (pressed('Space') ? 1 : 0) - (pressed('KeyC') ? 1 : 0); if (g !== null) floorY = g;
       craft.step(dt, { ahead: f, turn: -s, side: (pressed('KeyE') ? 1 : 0) - (pressed('KeyQ') ? 1 : 0), up: up > 0 && craft.y > floorY + 900 ? 0 : up, jets: fast }, landing, wall);
-      const t = tileAt(...Object.values(geo.toLatLon(craft.x, craft.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { craft.x = cam.px; craft.z = cam.pz; craft.vx *= -0.3; craft.vz *= -0.3; say('That is the edge of the Kansas City map.'); }
+      const t = tileAt(...Object.values(geo.toLatLon(craft.x, craft.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { craft.x = cam.px; craft.z = cam.pz; craft.vx *= -0.3; craft.vz *= -0.3; say('That is the edge of the Missouri map.'); }
       ship.userData.aero.update(dt, craft); if (!fingers.size && now - (look.t || 0) > 1200) { look.yaw *= 1 - Math.min(1, dt * 2); look.pitch *= 1 - Math.min(1, dt * 2); }
       cam.px = craft.x; cam.pz = craft.z; cam.yaw = craft.yaw + Math.PI + look.yaw;
       const p = 0.24 + look.pitch, d = 13 + craft.speed * 0.045, k = Math.cos(p) * d, want = V3.set(craft.x + Math.sin(cam.yaw) * k, craft.y + 1.6 + Math.sin(p) * d, craft.z + Math.cos(cam.yaw) * k), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1);
