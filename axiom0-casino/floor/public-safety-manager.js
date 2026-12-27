@@ -22,7 +22,7 @@ export const PUBLIC_SAFETY_SOURCES=Object.freeze([
 const TYPES=Object.freeze({POLICE:'Community assistance exercise',FIRE:'Fire-service readiness exercise',EMS:'Medical-service readiness exercise'});
 const STAGES=Object.freeze(['QUEUED','ASSIGNED_SIM','COMPLETE_SIM']);
 export class PublicSafetyCallManager{
- constructor(clock=()=>480){this.calls=[];this.sequence=0;this.clock=clock;this.session=sessionKey();this.auto=false;this.elapsed=0;this.cadence=0;}
+ constructor(clock=()=>480,{onAutoChange=()=>{}}={}){this.calls=[];this.sequence=0;this.clock=clock;this.session=sessionKey();this.auto=false;this.elapsed=0;this.cadence=0;this.onAutoChange=onAutoChange;}
  reserve(call){const u=eligibleUnit(call.service,this.clock(),new Set(this.calls.filter(c=>c!==call&&c.status!=='COMPLETE_SIM').map(c=>c.unit)));call.unit=u?.id||null;call.crew=u?[...u.crew]:[];return !!u;}
  add(service){
   if(!Object.hasOwn(TYPES,service)||this.calls.length>=30)return null;
@@ -36,13 +36,29 @@ export class PublicSafetyCallManager{
   return {...active,crew:[...active.crew]};
  }
  activeVehicles(){return this.calls.filter(c=>c.status==='ASSIGNED_SIM').map(c=>({id:c.id,asset:c.asset,unit:c.unit,source:'SIM'}));}
- tick(dt){if(!this.auto||!Number.isFinite(dt)||dt<=0)return;this.cadence+=dt;for(const c of this.calls)c.age+=dt;this.calls=this.calls.filter(c=>c.status!=='COMPLETE_SIM'||c.age<8);if(this.cadence>=35){this.cadence=0;this.add(['EMS','POLICE','FIRE'][this.sequence%3]);}const active=this.calls.find(c=>c.status!=='COMPLETE_SIM');if(active&&active.age>=(active.status==='QUEUED'?3:25))this.advance();}
+ tick(dt){
+  if(!this.auto||!Number.isFinite(dt)||dt<=0)return;
+  this.cadence+=dt;
+  for(const c of this.calls)c.age+=dt;
+  const removed=this.calls.filter(c=>c.status==='COMPLETE_SIM'&&c.age>=8).map(c=>c.exerciseKey);
+  if(removed.length)this.calls=this.calls.filter(c=>c.status!=='COMPLETE_SIM'||c.age<8);
+  let created=null,advanced=null;
+  if(this.cadence>=35){this.cadence=0;created=this.add(['EMS','POLICE','FIRE'][this.sequence%3]);}
+  const active=this.calls.find(c=>c.status!=='COMPLETE_SIM');
+  if(active&&active.age>=(active.status==='QUEUED'?3:25)){
+   const previousUnit=active.unit;
+   const next=this.advance();
+   // An unchanged waiting call is not a new event; avoid per-frame UI work.
+   if(next&&(!next.waiting||previousUnit!==next.unit))advanced=next;
+  }
+  if(created||advanced||removed.length)this.onAutoChange({created,advanced,removed});
+ }
  reset(){this.session=sessionKey();this.calls=[];this.sequence=0;this.cadence=0;}
  snapshot(){return this.calls.map(c=>({...c,crew:[...c.crew]}));}
 }
 export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=()=>{},onClose=()=>{}}={}){
  const municipal=new MunicipalDocket({eligibleResident:id=>!staff.has(id)&&ageFor(id)>=21});
- const manager=new PublicSafetyCallManager(clock),links=dialog.querySelector('[data-safety-sources]'),board=dialog.querySelector('[data-safety-queue]');
+ const manager=new PublicSafetyCallManager(clock,{onAutoChange:syncAuto}),links=dialog.querySelector('[data-safety-sources]'),board=dialog.querySelector('[data-safety-queue]');
  for(const source of PUBLIC_SAFETY_SOURCES){
   const item=document.createElement('li'),a=document.createElement('a'),note=document.createElement('small');
   a.textContent=source.label;a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';note.textContent=source.note;
@@ -68,11 +84,24 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
   read.disabled=!recent;
  }
  function report(call){recent=call;if(call){status.textContent=call.id+' · '+call.status+' (simulation only)';}else status.textContent='No active simulated call.';render();}
+ // The city clock pauses while the modal is open. Maintain current speech and
+ // status during background SIM ticks, but rebuild the board only when visible.
+ function syncAuto({created,advanced,removed}){
+  const latest=advanced||created;
+  if(latest){
+   recent=latest;
+   status.textContent=latest.id+' · '+latest.status+(latest.waiting?' · waiting for on-duty unit':'')+' (simulation only)';
+  }else if(recent&&removed.includes(recent.exerciseKey)){
+   recent=null;status.textContent='Completed simulated calls cleared.';
+  }
+  read.disabled=!recent;
+  if(dialog.open)render();
+ }
  launcher.addEventListener('click',()=>{if(!dialog.open){onOpen();dialog.showModal();render();}});
  dialog.addEventListener('close',()=>onClose());
  for(const b of dialog.querySelectorAll('[data-safety-service]'))b.addEventListener('click',()=>{const call=manager.add(b.dataset.safetyService);if(call)report(call);else status.textContent='Simulation queue is full or invalid.';});
  dialog.querySelector('[data-safety-advance]').addEventListener('click',()=>report(manager.advance()));
- const auto=dialog.querySelector('[data-safety-auto]');auto?.addEventListener('click',()=>{manager.auto=!manager.auto;auto.setAttribute('aria-pressed',String(manager.auto));auto.textContent='Auto SIM '+(manager.auto?'on':'off');});
+ const auto=dialog.querySelector('[data-safety-auto]');if(auto)auto.title='Automatic fictional exercises advance while the city view is running. Use Advance SIM queue while this panel is open.';auto?.addEventListener('click',()=>{manager.auto=!manager.auto;auto.setAttribute('aria-pressed',String(manager.auto));auto.textContent='Auto SIM '+(manager.auto?'on':'off');if(manager.auto)status.textContent='Auto SIM on — close this panel to let the fictional city advance.';});
  dialog.querySelector('[data-safety-reset]').addEventListener('click',()=>{manager.reset();recent=null;status.textContent='Simulated queue cleared.';render();});
  read.addEventListener('click',()=>{
   if(!recent)return;
