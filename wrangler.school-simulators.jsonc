@@ -98,6 +98,10 @@
     {
       "pattern": "bluebackgaming.com/casino-floor/blockchain-school.html*",
       "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/diesel.html*",
+      "zone_name": "bluebackgaming.com"
     }
   ]
 }

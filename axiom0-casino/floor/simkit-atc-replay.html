@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SimKit | Fictional traffic replay</title><link rel="stylesheet" href="./simkit-atc-replay.css"></head>
+<body><main>
+<header><a href="/simulation-lab/">← Simulation laboratory</a><span>BLUEBACK SIMKIT</span></header>
+<h1>Traffic evidence lab</h1>
+<p class="intro">Explore an invented traffic record in a 3D replay. Missing observations stay missing. This classroom board is not a real airport, live ATC, or operational training.</p>
+<div class="layout"><section class="stage" aria-label="Replay view">
+<div class="stagebar"><label>View <select id="view"><option value="oblique">Angled board</option><option value="overview">Overhead</option></select></label><span id="render-state" role="status">Preparing view</span></div>
+<div class="viewport"><canvas id="board" aria-label="Abstract three-dimensional traffic sample board"></canvas><div id="fallback" hidden><h2>Written replay</h2><p>The sample evidence remains available without graphics.</p></div></div>
+<div class="legend"><span><i class="amber"></i> Amber · diamond</span><span><i class="azure"></i> Azure · circle</span><span>Past samples shown as lines</span></div>
+<div class="timeline"><label for="seek">Recorded sample <strong id="step-label">1 / 7</strong></label><input id="seek" type="range" min="0" max="6" step="1" value="0">
+<div class="controls"><button id="prev">Previous</button><button id="play">Play replay</button><button id="next">Next</button><button id="reset">Reset</button></div><p id="motion-note">Playback illustrates transitions only; it is not observed motion.</p></div></section>
+<aside><section class="panel"><label for="scenario">Scenario</label><select id="scenario"></select><p id="scenario-description"></p><h2>Sample evidence</h2><div id="evidence" role="status" aria-live="polite"></div><button id="narrate">Read sample aloud</button></section>
+<p id="record-note" hidden></p></aside></div>
+<footer>Original Blueback aircraft geometry on an abstract fictional board. No network data or stored personal information.</footer>
+</main><script type="module" src="./simkit-atc-replay.js"></script></body></html>

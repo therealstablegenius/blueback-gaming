@@ -24,4 +24,5 @@ function copy(name){
  for(const p of deps)copy(relative(out,resolve(dirname(to),p)));
 }
 for(const n of ['cdl','flight','dump','law','swim','broker','barber','blockchain','specialty'])copy(n+'-school.html');
+for(const n of ['vehicle-practice','practice3d','engine-study','preflight-study','simkit-atc-replay'])copy(n+'.html');
 console.log('School-only preview:',seen.size,'files, no restricted track assets.');

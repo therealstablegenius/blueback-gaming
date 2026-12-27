@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {handle,patchCampusHtml} from './worker.mjs';
+import {handle,patchCampusHtml,patchTruckHtml} from './worker.mjs';
 const origin='https://bluebackgaming.com';
 const calls=[];
 const env={ASSETS:{fetch:async r=>{calls.push(new URL(r.url).pathname);return new Response('asset',{headers:{'content-type':'text/html'}})}}};
@@ -12,7 +12,7 @@ test('legacy links preserve the simulator and query string',async()=>{
  const p=await handle(request('/barber-school'),env);assert.equal(p.headers.get('location'),origin+'/simulation-lab/barber-school.html');
 });
 test('canonical root and simulator asset map only to isolated assets',async()=>{
- for(const [path,file] of [['/simulation-lab/','index.html'],['/simulation-lab/specialty-school.html?track=aircraft-engine','specialty-school.html'],['/simulation-lab/simkit-aviation.js','simkit-aviation.js']]){
+ for(const [path,file] of [['/simulation-lab/','index.html'],['/simulation-lab/engine-study.html','engine-study.html'],['/simulation-lab/simkit-aviation.js','simkit-aviation.js']]){
   const r=await handle(request(path),env);assert.equal(r.status,200);assert.equal(calls.at(-1),'/casino-floor/'+file);assert.match(r.headers.get('content-security-policy'),/frame-ancestors 'none'/);
  }
 });
@@ -34,5 +34,14 @@ test('only the school HTML gets the simulator navigation script; existing school
 test('configuration overlays only intended school routes, not game or APIs',()=>{
  const config=JSON.parse(readFileSync(new URL('../wrangler.school-simulators.jsonc',import.meta.url)));
  assert.equal(config.name,'blueback-school-simulators');
- for(const route of config.routes)assert.match(route.pattern,/^bluebackgaming\.com\/(?:simulation-lab|university-directory\.html|truck-driving-school|simkit|(?:casino-floor\/)?(?:cdl|flight|dump|law|swim|broker|barber|specialty|blockchain)-school(?:\.html)?)\*$/);
+ for(const route of config.routes)assert.match(route.pattern,/^bluebackgaming\.com\/(?:simulation-lab|university-directory\.html|casino-floor\/diesel\.html|truck-driving-school|simkit|(?:casino-floor\/)?(?:cdl|flight|dump|law|swim|broker|barber|specialty|blockchain)-school(?:\.html)?)\*$/);
+});
+
+test('hands-on simulations become primary paths; Q&A routes redirect to action-based simulations',async()=>{
+ for(const [legacy,dest] of [['flight-school.html?lab=truck','vehicle-practice.html?vehicle=triples'],['flight-school.html','vehicle-practice.html?vehicle=aircraft'],['specialty-school.html?track=helicopter','vehicle-practice.html?vehicle=helicopter'],['specialty-school.html?track=aircraft-engine','practice3d.html?lab=aircraft-engine'],['specialty-school.html?track=airplane-preflight','practice3d.html?lab=airplane-preflight'],['cdl-school.html','practice3d.html?lab=cdl'],['swim-school.html','practice3d.html?lab=swim']]){
+  const r=await handle(request('/simulation-lab/'+legacy),env);assert.equal(r.status,302);assert.equal(r.headers.get('location'),origin+'/simulation-lab/'+dest);
+ }
+ const html='<body><div id="sd-setup"><button type="button" id="sd-start">START</button></div><script src="diesel.js"></script></body>';
+ const t=patchTruckHtml(html);assert(t.includes('id="blueback-fleet-mode"'));assert(t.includes('src="diesel.js"'));assert.equal(patchTruckHtml(t),t);
+ const r=await handle(request('/casino-floor/diesel.html'),env,async()=>new Response(html,{headers:{'content-type':'text/html'}}));assert.equal(await r.text(),t);
 });

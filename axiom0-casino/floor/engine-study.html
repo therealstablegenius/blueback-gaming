@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Engine inspection study | Blueback SimKit</title><link rel="stylesheet" href="./engine-study.css"></head>
+<body><header><a href="/simulation-lab/">← Simulation laboratory</a><span>Blueback SimKit · Classroom</span></header>
+<main><h1>Engine inspection study</h1><p class="intro">Explore an original, stationary fictional engine exhibit. Describe evidence, not repair actions. This is not an operating engine, certified maintenance training or clearance.</p>
+<div class="layout"><section class="stage" aria-label="Engine exhibit"><div class="stage-head"><strong>Fictional demonstrator A</strong><span id="render-state" role="status">Loading 3D…</span></div>
+<div id="viewport"><canvas id="engine" aria-label="Stationary fictional engine visual; use the region and camera buttons to explore." role="img"></canvas><p id="fallback" hidden>3D is unavailable. You can still use the written observation prompts.</p></div>
+<div class="view-actions" role="group" aria-label="Camera views"><button type="button" data-view="overview" aria-pressed="true">Overview</button><button type="button" data-view="front" aria-pressed="false">Front</button><button type="button" data-view="side" aria-pressed="false">Side</button><button id="reset" type="button">Reset view</button></div></section>
+<section class="panel" aria-labelledby="region-title"><h2 id="region-title">Observation regions</h2><p>Choose a region. Highlighting does not complete a task or reveal a correct answer.</p>
+<div class="regions" role="group" aria-label="Observation region"><button type="button" data-zone="shell" aria-pressed="false">Outer housing</button><button type="button" data-zone="front" aria-pressed="false">Front display</button><button type="button" data-zone="core" aria-pressed="false">Core display</button><button type="button" data-zone="record" aria-pressed="false">Record plate</button></div>
+<div class="note"><h3 id="region-name">Select a region</h3><p id="region-note" aria-live="polite">Compare the exhibit and any fictional record. No part is preselected.</p></div>
+<button id="listen" type="button" disabled>Read prompt aloud</button><p id="audio-state" role="status">Audio is optional; all prompts are written.</p></section></div>
+<noscript><p>JavaScript is needed for 3D and selection. Describe the outer housing, front display, core display and record plate; distinguish observations from assumptions. No real maintenance training.</p></noscript></main>
+<script type="module" src="./engine-study.js"></script></body></html>
