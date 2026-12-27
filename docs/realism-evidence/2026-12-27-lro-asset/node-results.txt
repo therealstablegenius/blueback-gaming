@@ -1,0 +1,13 @@
+✔ official source bytes, pin, and Draco-only compatibility defect (6.623042ms)
+✔ high tier digest, triangle cap, compatible compression and material schema (6.22954ms)
+✔ medium tier digest, triangle cap, compatible compression and material schema (4.073501ms)
+✔ low tier digest, triangle cap, compatible compression and material schema (5.51274ms)
+✔ monotonic tiers and educational-only/noncommercial hold (0.22534ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 245.381443

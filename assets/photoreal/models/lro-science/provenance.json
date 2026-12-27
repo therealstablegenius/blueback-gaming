@@ -1,0 +1,37 @@
+{
+  "id": "lro-science",
+  "asset": "Lunar Reconnaissance Orbiter (A)",
+  "origin": "NASA / Christopher R. Meaney",
+  "officialPage": "https://science.nasa.gov/3d-resources/lunar-reconnaissance-orbiter-a/",
+  "retrievalDate": "2026-12-27",
+  "sourceRepo": "https://github.com/nasa/NASA-3D-Resources",
+  "sourceCommit": "11ebb4ee043715aefbba6aeec8a61746fad67fa7",
+  "sourcePath": "3D Models/Lunar Reconnaissance Orbiter (A)/Lunar Reconnaissance Orbiter (A).glb",
+  "sourceGitBlob": "1f39b1d63fcaa1dbd9a2098ff4eb1d927558dca2",
+  "sourceFile": "original.glb",
+  "sourceBytes": 654500,
+  "sourceSha256": "b9547bc7c8c37c44675a80c3c3e27b647a9ff1293cf40030ef36f806b9c616b1",
+  "rights": {
+    "identifier": "LicenseRef-NASA-USGov-Media-Guidelines",
+    "upstreamNotice": "https://github.com/nasa/NASA-3D-Resources/blob/11ebb4ee043715aefbba6aeec8a61746fad67fa7/README.md",
+    "terms": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+    "basis": "NASA official model page credits NASA author; linked repository says assets free and without copyright subject to NASA usage guidelines. Educational/informational graphical simulation and source attribution only.",
+    "scope": "Reserve educational engineering and offline compatibility qualification; no live route",
+    "excluded": ["casino or wagering", "NFT or cryptocurrency promotion", "advertising", "implied endorsement", "branding/logo reuse", "commercial-facing integration before further review"],
+    "credit": "NASA / Christopher R. Meaney; metric calibration and LOD adaptation by Blueback Gaming. No affiliation or endorsement.",
+    "inspection": "No embedded or external texture images, no animations, no visible NASA insignia or identifiable person in inspected lit views; not a blanket legal clearance."
+  },
+  "coordinateSystem": "Y-up right-handed metres (calibrated approximation)",
+  "scale": {
+    "reference": "https://science.nasa.gov/wp-content/uploads/2024/01/tooley-scobjectives-51906.pdf#page=25",
+    "sourcePanelSpanUnits": 32.25800323486328,
+    "referencePanelSpanM": 4.2,
+    "factor": 0.130200248,
+    "caveat": "Approximate scale from 2006 deployed drawing and source panel. Reference width 2.8 m; derived width ~2.943 m. Source static pose is preserved; not engineering CAD or verified current in-flight configuration."
+  },
+  "material": "Source glTF base-color factors, metallic/roughness parameters and sidedness retained through import/export and deduplication, subject to quantization. No PBR image maps or normal/displacement maps; no invented material measurements.",
+  "lods": "high source topology; medium/low selective static simplification with solar pattern and small components preserved; meshopt compression, quantization; exact budgets and digests in manifest.json",
+  "collider": "Not included; static visual reference only. No contact, orbit dynamics, docking, flight controls or real telemetry integration.",
+  "status": "RESERVE_EDUCATION_ONLY_NOT_ACTIVATED",
+  "runtimeDependencies": "Existing AXIOM AssetLibrary / Three r170 Meshopt decoder. No additional project runtime dependency."
+}

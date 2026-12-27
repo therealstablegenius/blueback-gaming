@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lunar spacecraft • offline qualification</title>
+<style>body{margin:0;background:#09101b;color:#e1e7ef;font:15px system-ui}canvas{display:block;width:100%;height:100%;touch-action:none}header{position:absolute;z-index:1;top:12px;left:12px;pointer-events:none}header p{margin:4px 0;color:#b5c4dc;font-size:12px}</style>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script></head>
+<body><header><strong>Lunar spacecraft model qualification</strong><p>NASA / Christopher R. Meaney • Educational engineering review only</p></header>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import {AssetLibrary} from '/engine/axiom/src/assets.js';
+const params=new URLSearchParams(location.search),tier=params.get('tier')||'low',base='/assets/photoreal/models/lro-science/';
+const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=THREE.ACESFilmicToneMapping;document.body.append(renderer.domElement);
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x0b1221);
+const sun=new THREE.DirectionalLight(0xffffff,3);sun.position.set(8,13,10);scene.add(sun,new THREE.HemisphereLight(0xa7c8ff,0x10131c,.48));
+const camera=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,.01,100);const home=new THREE.Vector3(7,5.25,8.5).multiplyScalar(Math.max(1,.68/(innerWidth/innerHeight)));camera.position.copy(home);
+const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=false;controls.enablePan=false;controls.minDistance=6;controls.maxDistance=24;controls.update();
+const lib=new AssetLibrary({renderer,base,transcoder:'/three/examples/jsm/libs/basis/',tier});
+let rejection=null,handle,model,decoded=false,extra;
+const start=performance.now();
+if(tier==='source'){
+  try{await lib.gltf.loadAsync(base+'original.glb');}catch(e){rejection=String(e);}
+  const draco=new DRACOLoader().setDecoderPath('/three/examples/jsm/libs/draco/gltf/');
+  model=(await new GLTFLoader().setDRACOLoader(draco).loadAsync(base+'original.glb')).scene;draco.dispose();model.scale.setScalar(4.2/32.25800323486328);
+  decoded=true;
+}else{
+  await lib.init();handle=await lib.acquire('lro-science');model=handle.scene;
+  extra=await lib.acquire('lro-science');
+  if(extra.scene===model || lib.stats().loaded!==1)throw Error('share/refcount guard');
+  extra.release();
+}
+model.updateMatrixWorld(true);const bounds=new THREE.Box3().setFromObject(model);
+const size=bounds.getSize(new THREE.Vector3());model.position.sub(bounds.getCenter(new THREE.Vector3()));scene.add(model);
+const render=()=>renderer.render(scene,camera);controls.addEventListener('change',render);
+const materials=new Set(), meshes=[];let solar;
+model.traverse(o=>{if(o.isMesh){materials.add(o.material.name);meshes.push(o);
+ if(o.material.name==='LRO-solarpanel-bak'){solar=new THREE.Box3().setFromObject(o).getSize(new THREE.Vector3()).toArray()}
+}});
+render();
+const gl=renderer.getContext(), ext=gl.getExtension('WEBGL_debug_renderer_info');
+window.results={tier,sourceRejected:rejection,sourceDecoded:decoded,loadMs:performance.now()-start,bounds:size.toArray(),solar,materials:materials.size,meshCount:meshes.length,triangles:renderer.info.render.triangles,draws:renderer.info.render.calls,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),canvas:[renderer.domElement.width,renderer.domElement.height],camera:camera.position.toArray(),stats:lib.stats()};
+window.pose=()=>camera.position.toArray();
+window.reverse=()=>{camera.position.copy(home).negate();sun.position.set(-8,-13,-10);controls.update();render()};
+window.restore=()=>{camera.position.copy(home);sun.position.set(8,13,10);controls.update();render()};
+window.dense=()=>{let copies=[];const distances=[[-6,0,0],[6,0,0],[0,-5,0],[0,5,0]];for(const [x,y,z] of distances){let c=model.clone();c.position.add(new THREE.Vector3(x,y,z));scene.add(c);copies.push(c)};camera.position.set(0,0,25);controls.update();render();const r={triangles:renderer.info.render.triangles,draws:renderer.info.render.calls};copies.forEach(c=>scene.remove(c));window.restore();return r};
+window.release=()=>{scene.remove(model);handle?.release();return lib.stats()};
+window.ready=true;
+</script></body></html>
