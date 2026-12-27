@@ -14,14 +14,17 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const WORK = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FLOOR = join(WORK, 'floor');
+const WORK = dirname(fileURLToPath(import.meta.url));
+const FLOOR = join(WORK, 'axiom0-casino', 'floor');
 const dir = mkdtempSync(join(tmpdir(), 'discnarr-'));
 process.on('exit', () => rmSync(dir, { recursive: true, force: true }));
 const STAGE = ['discovery-flight.js', 'discovery-narration.js', 'narrator.js', 'kmkc-action.js',
   'chamber-flight.js', 'jet-core.js', 'aerospace-core.js', 'simkit-core.js', 'standards/isa-atmosphere.js'];
 for (const f of STAGE) cpSync(join(FLOOR, f), join(dir, f));
-cpSync(join(FLOOR, 'three.module.js'), join(dir, 'three.module.js'));
+// Match the canonical assembler and the house simulator test pattern.
+const three = join(WORK, 'node_modules', 'three', 'build', 'three.module.js');
+const bundledThree = join(WORK, 'in-the-margin', 'game', 'js', 'three.module.js');
+cpSync(existsSync(three) ? three : bundledThree, join(dir, 'three.module.js'));
 import { writeFileSync } from 'node:fs';
 writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
 const F = (f) => import(pathToFileURL(join(dir, f)).href);
@@ -31,11 +34,17 @@ const { DISCOVERY_SCRIPT, DISCOVERY_CLIPS, DiscoveryVoice, attachDiscoveryVoice,
 const { Narrator, name } = await F('narrator.js');
 const { STATIONS } = await F('kmkc-action.js');
 const DT = 1 / 60;
-const genManifest = JSON.parse(readFileSync(join(WORK, 'tools/narration-manifest.json'), 'utf8'));
-const clipManifest = JSON.parse(readFileSync(join(WORK, 'clip-manifest.json'), 'utf8'));
+// Read the recording manifests in the strict integrity test, so a missing
+// recording inventory cannot mask independent narration sequencing results.
 
 // ---------------------------------------------------------------- integrity
 test('script: every line has a clip, both manifest entries, and a unique hash name', () => {
+  const genPath = join(WORK, 'tools', 'narration-manifest.json');
+  const clipPath = join(WORK, 'clip-manifest.json');
+  assert.ok(existsSync(genPath), 'missing authored generation manifest: tools/narration-manifest.json');
+  assert.ok(existsSync(clipPath), 'missing measured clip manifest: clip-manifest.json');
+  const genManifest = JSON.parse(readFileSync(genPath, 'utf8'));
+  const clipManifest = JSON.parse(readFileSync(clipPath, 'utf8'));
   const hashes = new Set();
   for (const l of DISCOVERY_SCRIPT) {
     const rel = DISCOVERY_CLIPS[l.id];
