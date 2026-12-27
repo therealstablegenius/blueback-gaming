@@ -22,9 +22,9 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
     if wave_tag=="HISTORICAL":
         # Fail closed for legacy rows or revoked reviews. Reapply the additive
         # schema migration before using historical replay.
-        review=db.execute("SELECT 1 FROM ems_reviewed_wave_sources WHERE dataset_id=?", (waves_id,)).fetchone()
+        review=db.execute("SELECT 1 FROM ems_current_wave_reviews WHERE dataset_id=?", (waves_id,)).fetchone()
         if not review:
-            raise ValueError("historical EMS source review required")
+            raise ValueError("current historical EMS source review required")
     route_tag=_dataset(db,routes_id,"CELL_ROUTES")
     if not isfinite(traffic_factor) or not 1<=traffic_factor<=5:
         raise ValueError("invalid traffic scenario")

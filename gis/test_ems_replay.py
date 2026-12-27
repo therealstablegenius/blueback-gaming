@@ -40,7 +40,15 @@ reject_sql(review_sql,("hist","POLICE","EMS_AGGREGATE","fixture-reuse","fixture-
 reject_sql(review_sql,("hist","EMS","EMS_AGGREGATE"," ","fixture-aggregate","2026-12-25"))
 reject_sql(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","\t\n","2026-12-25"))
 reject_sql(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate","bad date"))
-db.execute(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate","2026-12-25"))
+# Clock/provenance boundaries: a future publication cannot be backdated into
+# historical demand, and review cannot predate the publication or lie in the future.
+today,tomorrow,future_ms=db.execute("SELECT date('now'),date('now','+1 day'),(CAST(strftime('%s','now') AS INTEGER)+86400)*1000").fetchone()
+for source_id,vintage,published in (("future","fixture",future_ms),("undated"," \t",900000000)):
+    db.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",(source_id,"HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/fixture",vintage,published,None))
+    reject_sql(review_sql,(source_id,"EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",today))
+for invalid_date in (tomorrow,"1970-01-01","2024-02-30"):
+    reject_sql(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",invalid_date))
+db.execute(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",today))
 for count,t in ((5,0),(10,900000000)):
     try:
         db.execute("INSERT INTO ems_call_waves VALUES(?,?,?,?,?,?)",("hist","HISTORICAL","CALL_WAVES",cell,t,count))
@@ -75,5 +83,22 @@ assert legacy.execute("SELECT count(*) FROM ems_call_waves").fetchone()[0]==1
 try:
     replay(legacy,"legacy","legacy-r",{},{});raise AssertionError("legacy unreviewed source admitted")
 except ValueError:pass
-print("EMS replay: source review, provenance separation, suppression, coverage bands, staffing, diversion and congestion passed")
+old_review=sqlite3.connect(":memory:")
+old_review.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+old_review.executescript(full_sql.split("-- Review dates must reflect",1)[0])
+old_review.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("future-reviewed","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/future","fixture",future_ms,None))
+old_review.execute("INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",("fixture-r","SIM","CELL_ROUTES","SYNTHETIC",None,"fixture",0,None))
+old_review.execute(review_sql,("future-reviewed","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",today))
+old_review.execute(wave_sql,("future-reviewed","HISTORICAL","CALL_WAVES",cell,0,10))
+old_review.executescript(full_sql)
+old_review.executescript(full_sql)
+assert old_review.execute("SELECT count(*) FROM ems_call_waves WHERE dataset_id='future-reviewed'").fetchone()[0]==1
+try:
+    replay(old_review,"future-reviewed","fixture-r",{},{});raise AssertionError("future-dated legacy source admitted")
+except ValueError:pass
+try:
+    old_review.execute(wave_sql,("future-reviewed","HISTORICAL","CALL_WAVES",cell2,0,10))
+    raise AssertionError("future-dated legacy source extended")
+except sqlite3.IntegrityError:pass
+print("EMS replay: source review, clock validity, provenance separation, suppression, coverage bands, staffing, diversion and congestion passed")
 

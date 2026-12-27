@@ -105,3 +105,32 @@ WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (
  SELECT 1 FROM ems_reviewed_wave_sources r WHERE r.dataset_id=NEW.dataset_id
 )
 BEGIN SELECT RAISE(ABORT,'historical EMS source review required'); END;
+
+-- Review dates must reflect an actual, already published dataset. Keep these
+-- guards additive so a database initialized by an older draft does not retain
+-- a stale view definition through CREATE VIEW IF NOT EXISTS.
+CREATE VIEW IF NOT EXISTS ems_currently_reviewable_wave_sources AS
+ SELECT d.dataset_id,d.published_at_ms FROM ems_datasets d
+ JOIN ems_reviewable_wave_sources s USING(dataset_id)
+ WHERE length(trim(d.source_vintage,char(9)||char(10)||char(13)||' '))>0
+ AND d.published_at_ms<=CAST(strftime('%s','now') AS INTEGER)*1000
+ AND date(d.published_at_ms/1000,'unixepoch') IS NOT NULL;
+CREATE VIEW IF NOT EXISTS ems_current_wave_reviews AS
+ SELECT r.dataset_id FROM ems_wave_source_reviews r
+ JOIN ems_currently_reviewable_wave_sources d USING(dataset_id)
+ WHERE r.service='EMS' AND r.source_scope='EMS_AGGREGATE'
+ AND date(r.reviewed_at,'+0 days')=r.reviewed_at
+ AND r.reviewed_at BETWEEN date(d.published_at_ms/1000,'unixepoch') AND date('now');
+CREATE TRIGGER IF NOT EXISTS ems_wave_review_clock_insert BEFORE INSERT ON ems_wave_source_reviews
+WHEN NOT EXISTS (
+ SELECT 1 FROM ems_currently_reviewable_wave_sources d
+ WHERE d.dataset_id=NEW.dataset_id
+ AND date(NEW.reviewed_at,'+0 days')=NEW.reviewed_at
+ AND NEW.reviewed_at BETWEEN date(d.published_at_ms/1000,'unixepoch') AND date('now')
+)
+BEGIN SELECT RAISE(ABORT,'EMS review requires a dated, already published source and a valid review date'); END;
+CREATE TRIGGER IF NOT EXISTS ems_wave_requires_current_review BEFORE INSERT ON ems_call_waves
+WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (
+ SELECT 1 FROM ems_current_wave_reviews r WHERE r.dataset_id=NEW.dataset_id
+)
+BEGIN SELECT RAISE(ABORT,'current historical EMS source review required'); END;

@@ -12,3 +12,21 @@ The Python gis/ems_replay.py module returns station-to-parcel network-time bands
 This additive migration also creates `ems_wave_source_reviews`. Before a historical EMS call-wave dataset can accept rows or enter replay, a human reviewer must verify the actual source measures EMS demand (not police-dispatched requests, fire-facility GIS, or mixed calls without agency-confirmed EMS-only aggregation), the reuse/license basis, the delayed/aggregate privacy review and the review date. Record nonempty references to both reviews with `service=EMS` and `source_scope=EMS_AGGREGATE`. The two known incompatible KCMO dataset identifiers (KCPD 4cef-rqti and Fire Stations h3f8-cpr4) are rejected even if mislabeled. Identifier checks are defense in depth, not proof of source meaning: the operator must verify the canonical source and terms outside the database. No real-source review has been supplied or seeded and no historical records are imported by this change.
 
 Reapplying the migration is additive; existing historical data without a valid review is retained but cannot be replayed or extended. To revoke a review, delete its review row (aggregate records remain); replay then fails closed. A new review requires a fresh verified decision. SIM fixtures still work, AUTHORIZED_LIVE remains excluded, and outputs remain SIM. Existing seven-day delay and low-count suppression checks remain in effect. No changes to game rendering, publishing, dispatch or radio integrations.
+
+### Review clock validity
+An approved historical source must have a nonblank source vintage, an actual
+publication timestamp no later than the SQLite UTC clock, and a valid calendar
+review date from the publication date through the current UTC date. The
+historical replay and additional inserts fail closed for older draft records
+with invalid review clocks; existing records are preserved, not relabeled or
+deleted. A timestamp check cannot prove publication or reuse rights; a human
+must still verify the source and document the permission/privacy evidence.
+Only fictional fixtures are used by the tests.
+
+Agency reference (checked December 26, 2026):
+[KCMO EMS Medical Director](https://www.kcmo.gov/city-hall/departments/city-manager-s-office/emergency-medical-services-ems)
+lists EMS protocols updated September 1, 2026 and explains clinical oversight.
+This is link-only governance context, not an EMS demand data feed, not a
+license to ingest CAD, and not permission for in-game radio playback. No
+patient-level or live records are requested. The missing input remains
+agency-reviewed EMS-only delayed aggregates with verified reuse permission.
