@@ -15,7 +15,7 @@ try {
 test.after(async()=>{await rm(moduleDir,{recursive:true,force:true});});
 const floor=name=>import(pathToFileURL(join(moduleDir,name+'.js')).href);
 
-const {PUBLIC_SAFETY_SOURCES,PublicSafetyCallManager}=await floor('public-safety-manager');
+const {PUBLIC_SAFETY_SOURCES,PublicSafetyCallManager,connectPublicSafetyPanel}=await floor('public-safety-manager');
 const {POPULATION,ageFor,occupation,staff,units,onDuty,onSafetyDuty,congregation,populationStats,churchEvent,PLACES,isOpen,PlayWallet}=await floor('kc-living-core');
 test('police fire and EMS all have external listening sources, not live incident feeds',()=>{
  for(const service of ['POLICE','FIRE','EMS']){
@@ -78,4 +78,148 @@ test('existing jail cells, NPC work and release use the same municipal docket',(
  localStorage.setItem('kc-world-v1',JSON.stringify({minute:480+2*1440}));assert.equal(cells().jail.some(p=>p?.municipalCaseId===c.id),false);assert.equal(municipalDocket.list().find(x=>x.id===c.id).status,'RELEASED_SIM');
  assert.equal(isMunicipalHeld(c.npcId,480+2*1440),false);
  }finally{if(previous===undefined)delete globalThis.localStorage;else globalThis.localStorage=previous;}
+});
+
+test('auto SIM publishes changes only for created, advanced or cleared calls',()=>{
+ const events=[],q=new PublicSafetyCallManager(()=>480,{onAutoChange:e=>events.push(e)});
+ q.add('EMS');q.tick(4);assert.equal(events.length,0);
+ q.auto=true;q.tick(1);assert.equal(events.length,0);
+ q.tick(3);assert.equal(events.length,1);assert.equal(events[0].advanced.status,'ASSIGNED_SIM');
+ q.tick(25);assert.equal(events.length,2);assert.equal(events[1].advanced.status,'COMPLETE_SIM');
+ const oldKey=events[1].advanced.exerciseKey;
+ q.tick(9);assert.equal(events.length,3);assert.deepEqual(events[2].removed,[oldKey]);assert.equal(events[2].created.source,'SIM');
+ q.tick(.01);assert.equal(events.length,3);
+ const waiting=new PublicSafetyCallManager(()=>480,{onAutoChange:e=>events.push(e)});
+ waiting.reserve=c=>{c.unit=null;c.crew=[];return false;};waiting.auto=true;waiting.add('FIRE');
+ waiting.tick(4);waiting.tick(1);assert.equal(events.length,3,'no repeated notifications for unchanged waiting calls');
+});
+
+test('public safety panel reopens with current auto status, queue and simulated speech',()=>{
+ // Minimal offline DOM fixture. No external URL is opened or audio fetched.
+ class Element {
+  constructor(){this.children=[];this.listeners={};this.dataset={};this.textContent='';this.open=false;this.rebuilds=0;}
+  append(...children){this.children.push(...children);}
+  replaceChildren(...children){this.children=children;this.rebuilds++;}
+  addEventListener(type,fn){this.listeners[type]=fn;}
+  click(){this.listeners.click?.();}
+  setAttribute(){}
+  showModal(){this.open=true;}
+ }
+ const selectors=new Map(), dialog=new Element(),launcher=new Element();
+ for(const s of ['sources','queue','status','read','advance','auto','reset'])selectors.set('[data-safety-'+s+']',new Element());
+ const ems=new Element();ems.dataset.safetyService='EMS';
+ dialog.querySelector=s=>selectors.get(s);dialog.querySelectorAll=()=>[ems];
+ const originalDoc=globalThis.document,originalSynth=globalThis.speechSynthesis,originalUtterance=globalThis.SpeechSynthesisUtterance;
+ const spoken=[];globalThis.document={createElement:()=>new Element()};
+ globalThis.speechSynthesis={speak:line=>spoken.push(line.text)};
+ globalThis.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
+ try{
+  let minute=480;
+  const manager=connectPublicSafetyPanel(dialog,launcher,{clock:()=>minute}),board=selectors.get('[data-safety-queue]'),status=selectors.get('[data-safety-status]'),read=selectors.get('[data-safety-read]');
+  launcher.click();ems.click();assert.match(status.textContent,/QUEUED/);selectors.get('[data-safety-auto]').click();assert.match(status.textContent,/close this panel/);
+  dialog.open=false;const initialRebuilds=board.rebuilds;
+  manager.tick(4);assert.equal(board.rebuilds,initialRebuilds);assert.match(status.textContent,/ASSIGNED_SIM/);assert.equal(spoken.length,0);
+  launcher.click();assert.match(board.children[0].textContent,/ASSIGNED_SIM/);read.click();assert.match(spoken[0],/ASSIGNED SIM/);
+  dialog.open=false;manager.tick(25);assert.match(status.textContent,/COMPLETE_SIM/);
+  launcher.click();assert.match(board.children[0].textContent,/COMPLETE_SIM/);read.click();assert.match(spoken[1],/COMPLETE SIM/);
+  dialog.open=false;manager.tick(9);
+  launcher.click();assert.ok(board.children.every(row=>!row.textContent.includes('COMPLETE_SIM')));assert.match(status.textContent,/QUEUED/);
+  read.click();assert.match(spoken[2],/QUEUED/);assert.equal(spoken.length,3);
+  selectors.get('[data-safety-reset]').click();assert.equal(read.disabled,true);read.click();assert.equal(spoken.length,3);
+  // A clearance without an automatic replacement must invalidate old speech.
+  ems.click();selectors.get('[data-safety-advance]').click();selectors.get('[data-safety-advance]').click();
+  dialog.open=false;manager.tick(8);launcher.click();
+  assert.match(status.textContent,/Completed simulated calls cleared/);
+  assert.match(board.children[0].textContent,/No simulated calls queued/);assert.equal(read.disabled,true);
+  read.click();assert.equal(spoken.length,3);
+  // Manual mode: the city clock advances while the dialog is closed.
+  selectors.get('[data-safety-auto]').click();assert.equal(manager.auto,false);
+  ems.click();ems.click();ems.click();selectors.get('[data-safety-advance]').click();
+  const [assigned,...queued]=manager.snapshot();
+  assert.equal(assigned.status,'ASSIGNED_SIM');
+  assert.ok(queued.every(c=>c.status==='QUEUED'&&c.crew.every(id=>onDuty(id,minute))));
+  dialog.open=false;minute=1080;
+  launcher.click();
+  const [stillAssigned,...updated]=manager.snapshot();
+  assert.deepEqual(stillAssigned,assigned,'in-progress exercise retains its original unit and crew');
+  assert.equal(updated.length,2);
+  assert.ok(updated.every((c,i)=>c.status==='QUEUED'&&c.id===queued[i].id&&c.unit!==queued[i].unit&&c.crew.length===2&&c.crew.every(id=>onDuty(id,minute))));
+  assert.equal(new Set(manager.snapshot().map(c=>c.unit)).size,3);
+  assert.ok(updated.every((c,i)=>board.children[i+1].textContent.includes(c.unit)&&board.children[i+1].textContent.includes(c.crew.join(', '))));
+  assert.equal(spoken.length,3,'reopening must not auto-play speech');
+  // Manual queue and readback must agree about unit availability after
+  // a provisional reservation is refreshed. No actual service is contacted.
+  selectors.get('[data-safety-reset]').click();
+  const originalReserve=manager.reserve.bind(manager);
+  let available=false;
+  manager.reserve=(call,m)=>{if(available)return originalReserve(call,m);call.unit=null;call.crew=[];return false;};
+  ems.click();
+  assert.match(board.children[0].textContent,/waiting for on-duty unit/);
+  assert.match(status.textContent,/QUEUED · waiting for on-duty unit/);
+  read.click();assert.match(spoken.at(-1),/waiting for on-duty unit/i);
+  selectors.get('[data-safety-advance]').click();
+  assert.equal(manager.snapshot()[0].status,'QUEUED');
+  assert.match(status.textContent,/QUEUED · waiting for on-duty unit/);
+  dialog.open=false;available=true;launcher.click();
+  assert.equal(manager.snapshot()[0].status,'QUEUED');
+  assert.ok(manager.snapshot()[0].unit);
+  assert.doesNotMatch(board.children[0].textContent,/waiting for on-duty unit/);
+  assert.doesNotMatch(status.textContent,/waiting for on-duty unit/);
+  assert.equal(spoken.length,4,'no spontaneous speech after reservation changes');
+  read.click();assert.doesNotMatch(spoken.at(-1),/waiting for on-duty unit/i);
+  dialog.open=false;available=false;launcher.click();
+  assert.match(status.textContent,/QUEUED · waiting for on-duty unit/);
+  assert.match(board.children[0].textContent,/waiting for on-duty unit/);
+  available=true;selectors.get('[data-safety-advance]').click();
+  assert.match(status.textContent,/ASSIGNED_SIM/);
+  assert.equal(manager.activeVehicles().length,1);
+  // Reopening must not replace a newer explicit Auto SIM instruction.
+  selectors.get('[data-safety-auto]').click();
+  dialog.open=false;launcher.click();
+  assert.match(status.textContent,/close this panel/);
+  assert.match(board.children[0].textContent,/ASSIGNED_SIM/);
+
+ }finally{
+  for(const [key,value] of [['document',originalDoc],['speechSynthesis',originalSynth],['SpeechSynthesisUtterance',originalUtterance]]){
+   if(value===undefined)delete globalThis[key];else globalThis[key]=value;
+  }
+ }
+});
+
+test('shift turnover keeps FIFO fictional reservations from blocking older queued calls',()=>{
+ let minute=480;const q=new PublicSafetyCallManager(()=>minute);
+ const older=Array.from({length:12},()=>q.add('EMS'));
+ assert.equal(new Set(older.map(c=>c.unit)).size,12);
+ minute=1080;
+ for(let i=0;i<12;i++)assert.ok(q.add('EMS'));
+ const police=q.add('POLICE');
+ const first=q.advance();
+ assert.equal(first.id,older[0].id);
+ assert.equal(first.status,'ASSIGNED_SIM');
+ assert.ok(first.crew.every(id=>onDuty(id,minute)));
+ const assigned=q.snapshot().filter(c=>c.status!=='COMPLETE_SIM'&&c.unit);
+ assert.equal(new Set(assigned.map(c=>c.unit)).size,assigned.length);
+ assert.ok(assigned.every(c=>c.source==='SIM'&&c.crew.every(id=>onDuty(id,minute))));
+ assert.equal(q.advance().status,'COMPLETE_SIM');
+ assert.equal(q.advance().id,older[1].id);
+ // Finish every queued call, including a different service behind the old shift.
+ for(let i=0;i<49&&q.snapshot().some(c=>c.status!=='COMPLETE_SIM');i++){
+  const next=q.advance();assert.ok(next&&!next.waiting);
+ }
+ assert.equal(q.snapshot().find(c=>c.id===police.id).status,'COMPLETE_SIM');
+});
+
+test('an already assigned fictional unit completes unchanged across a shift boundary',()=>{
+ let minute=480;const q=new PublicSafetyCallManager(()=>minute);
+ q.add('EMS');q.add('EMS');
+ const old=q.advance();
+ minute=1080;
+ const pending=q.add('FIRE');
+ assert.deepEqual(q.activeVehicles(),[{id:old.id,asset:old.asset,unit:old.unit,source:'SIM'}]);
+ assert.equal(q.snapshot()[0].unit,old.unit);
+ assert.ok(q.snapshot()[0].crew.every(id=>!onDuty(id,minute)));
+ assert.ok(pending.crew.every(id=>onDuty(id,minute)));
+ const completed=q.advance();assert.equal(completed.unit,old.unit);
+ const next=q.advance();assert.ok(next.unit!==old.unit);
+ assert.ok(next.crew.every(id=>onDuty(id,minute)));
 });

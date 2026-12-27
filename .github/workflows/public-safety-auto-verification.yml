@@ -1,0 +1,30 @@
+name: Public safety auto SIM dialog
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/public-safety-manager.js'
+      - 'axiom0-casino/floor/kc-3d.html'
+      - 'test-public-safety-manager.mjs'
+      - 'deploy/check-public-safety-auto.mjs'
+      - '.github/workflows/public-safety-auto-verification.yml'
+permissions:
+  contents: read
+jobs:
+  auto-sim-fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Existing municipal and new auto-SIM fixtures
+        run: node --test test-public-safety-manager.mjs
+      - name: Install test browser
+        run: |
+          npm install --no-save --no-package-lock --ignore-scripts playwright@1
+          npx playwright install --with-deps chromium
+      - name: Isolated desktop and mobile dialog checks
+        run: node deploy/check-public-safety-auto.mjs
