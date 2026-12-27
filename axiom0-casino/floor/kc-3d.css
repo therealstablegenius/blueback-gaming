@@ -192,3 +192,9 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
 #living-city .living-preview{position:relative}#living-city iframe.living-sermon-screen{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100%,316px);height:178px;aspect-ratio:16/9;background:#0d1420}
 
 #living-city .living-directory-table{width:100%;border-collapse:collapse;font-size:.9rem;overflow-wrap:anywhere}#living-city .living-directory-table th,#living-city .living-directory-table td{border:1px solid #41576a;padding:6px;text-align:left}#living-city .living-directory-table th{background:#213c52}#living-city select{max-width:100%;margin:3px;padding:6px;background:#203c52;color:#edf5fa;border:1px solid #88a1b5}#living-city meter{display:block;width:100%;height:18px}#living-city .living-preview canvas:focus{outline:2px solid #f7c95b;outline-offset:-2px}
+
+/* Keep the shared radio inside the existing Music panel; never a second floating dock. */
+#player .sx8-kc-owned { position: static; inset: auto; display: block; max-width: 100%; pointer-events: auto; }
+#player .sx8-kc-owned .sx8 { width: 100%; max-width: 100%; max-height: none; background: rgba(12,10,16,.55); }
+#player { top: auto; bottom: var(--hud-base); max-height: min(38dvh, 340px); background: rgba(11,15,24,.78); }
+@media (max-width: 720px) { #player { left: auto; right: max(8px,env(safe-area-inset-right)); width: min(300px,calc(100vw - 16px)); } }

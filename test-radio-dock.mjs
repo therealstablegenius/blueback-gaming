@@ -51,3 +51,13 @@ test('phone adopts the shared boombox into the Music tab; no radio-imposed layou
   assert.match(phone,/'MUSIC', '#car-radio,\.bb-jukebox,\.sx8-dock'/);
   assert.match(phone,/setExpanded\(false\)/);
 });
+
+test('KC3D shares the existing Music panel and follows its visibility',()=>{
+  const states=[],host={hidden:true,append(node){node.parentElement=this}},dock={parentElement:null};
+  const station={dockEl:dock,kcMusicHost:host,setExpanded(value){states.push(value)}};
+  Station.prototype.place.call(station);
+  assert.equal(dock.parentElement,host);assert.equal(states.at(-1),false);
+  host.hidden=false;Station.prototype.place.call(station);assert.equal(states.at(-1),true);
+  host.hidden=true;Station.prototype.place.call(station);assert.equal(states.at(-1),false);
+  dock.parentElement={};Station.prototype.place.call(station);assert.equal(dock.parentElement,host);
+});
