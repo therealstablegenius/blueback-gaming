@@ -1,0 +1,48 @@
+name: School simulation laboratory QA
+on:
+  push:
+    branches: ['school/simulation-laboratory-rooms-20261226']
+  pull_request:
+    paths:
+      - 'institute/**'
+      - 'axiom0-casino/floor/*-school.*'
+      - 'axiom0-casino/floor/simkit-*'
+      - 'deploy/build-casino.mjs'
+      - 'src/site-assets.ts'
+permissions:
+  contents: read
+jobs:
+  school-integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm --prefix institute run test:simkit
+      - run: npm --prefix institute test
+      - run: npm run test:azure
+      - run: npm run build:casino
+      - run: npm run test:genine && npm run test:release && npm run test:saas
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node institute/test/simkit-browser.mjs
+
+  isolated-school-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node institute/test/build-simkit-preview.mjs
+      - run: node --test institute/coursework/test/*.test.mjs
+      - run: node institute/test/simkit-browser.mjs
+        env:
+          SIMKIT_ASSET_DIR: dist-school-preview

@@ -1,0 +1,107 @@
+{
+  "name": "blueback-school-simulators",
+  "main": "school-simulators/worker.mjs",
+  "compatibility_date": "2026-12-18",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./dist-school-preview",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none",
+    "not_found_handling": "none"
+  },
+  "routes": [
+    {
+      "pattern": "bluebackgaming.com/simulation-lab*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/university-directory.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/truck-driving-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/simkit*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/cdl-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/flight-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/dump-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/law-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/swim-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/broker-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/barber-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/specialty-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/blockchain-school*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/cdl-school.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/flight-school.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/dump-school.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/law-school.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/swim-school.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/broker-school.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/barber-school.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/specialty-school.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/blockchain-school.html*",
+      "zone_name": "bluebackgaming.com"
+    },
+    {
+      "pattern": "bluebackgaming.com/casino-floor/diesel.html*",
+      "zone_name": "bluebackgaming.com"
+    }
+  ]
+}
