@@ -1,0 +1,43 @@
+name: AXIOM graphics engine restoration verification
+on:
+  pull_request:
+    paths:
+      - 'graphics/AxiomHyperEngine.js'
+      - '.github/workflows/axiom-engine-restore.yml'
+permissions:
+  contents: read
+jobs:
+  release:
+    name: Full release and Azure regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - run: node --input-type=module --check < graphics/AxiomHyperEngine.js
+      - run: npm test
+      - run: npm run test:azure
+      - run: npm run build:casino
+      - run: npm run test:genine
+      - run: npm run test:release
+      - run: npm run test:saas
+  graphics:
+    name: Graphics gate and visual regression
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: npm run test:engine
+      - run: npm run test:visual
