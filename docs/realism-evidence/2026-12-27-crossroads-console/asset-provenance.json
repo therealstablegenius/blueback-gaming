@@ -1,0 +1,12 @@
+{
+ "asset":"crossroads-original-studio-console",
+ "game":"Crossroads: The Ninth Frequency",
+ "creator":"Blueback project original procedural code, independently authored in this pass",
+ "license":"Original repository contribution; no third-party asset redistribution. No separate public asset license asserted.",
+ "referenceOnly":["https://www.yamaha.com/US/houseofworship/downloadables/Audio-System-How-to-Guides/Understanding-Basic-Audio-new.pdf#page=7","https://data.yamaha.com/files/download/other_assets/0/327680/mg12_4fxe.pdf#page=9"],
+ "meters":{"deckWidth":2.2,"deckDepth":0.7,"deckHeight":0.12,"baseY":0.9,"topY":1.02,"controlMaxY":1.046},
+ "materials":[{"part":"deck","colorHex":"23272b","roughness":0.58,"metalness":0.38},{"part":"tracks","colorHex":"111214","roughness":0.88,"metalness":0},{"part":"caps","colorHex":"a5abae","roughness":0.38,"metalness":0.25},{"part":"rotary","colorHex":"353c43","roughness":0.76,"metalness":0},{"part":"indicators","colorHex":"9ca7ac","roughness":0.83,"metalness":0}],
+ "textureMaps":[],"texturesBytes":0,"dependencies":["existing Three.js 0.170.0"],
+ "triangles":{"mobile":3468,"medium":4236,"high":5772},"batches":6,
+ "collision":"existing room boundary only; controls are decorative","attribution":"General audio mixer concepts, not copied manufacturer design."
+}

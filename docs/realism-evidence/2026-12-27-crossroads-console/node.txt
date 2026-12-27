@@ -1,0 +1,28 @@
+v24.24.0
+Syntax 3/3 PASS
+✔ nine acts, his titles, his order (1.219028ms)
+✔ every spoken line and stage direction in the script is in the game, word for word (0.852555ms)
+✔ the three choices are his, and the choice is saved for Slaughterhaus 8 (0.207833ms)
+✔ the rules: detector, photographs, the two years, nine witnesses, seven transmissions, the flood (2.617044ms)
+✔ Act V travels the nine districts his script names, on the shared Kansas City atlas (0.567455ms)
+✔ it ships, has a door on the causeway, and leads to the next game (1.00211ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 172.576756
+✔ metric footprint, connected controls and batch budget: mobile (20.37525ms)
+✔ metric footprint, connected controls and batch budget: medium (12.009802ms)
+✔ metric footprint, connected controls and batch budget: high (5.207499ms)
+✔ quality tier and shared story scene wiring (1.667853ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 278.061461
