@@ -1,5 +1,8 @@
 // Recorded narration only. No voice synthesis, external services, or generated audio fallback.
 import {speechEnvelope,speechDuration} from './speech-envelope.js';
+// Decoded original caption recordings, measured in reconciliation.json.
+const captionDurations=Object.freeze({"cue-0220.mp3":5.66,"cue-0214.mp3":3.68,"line-0020.mp3":6.68,"line-0021.mp3":6.66,"cue-0217.mp3":2.68,"cue-0221.mp3":5.68,"cue-0216.mp3":3.68,"cue-0215.mp3":5.68,"cue-0219.mp3":2.68});
+const captionKeys=message=>[...new Set(String(message).split(' · ').map(text=>'caption:'+text))];
 const safeFile=file=>typeof file==='string'&&/^[a-z0-9][a-z0-9-]*\.mp3$/.test(file);
 export function parseNarrationManifest(value){
  const files=new Set((Array.isArray(value?.files)?value.files:[]).filter(safeFile));
@@ -17,7 +20,7 @@ export function parseNarrationManifest(value){
 export class NarrationPlayer{
  constructor({makeAudio,onStatus=()=>{},enabled=true}){
   this.makeAudio=makeAudio;this.onStatus=onStatus;this.enabled=enabled;this.clips=new Map();
-  this.pending=[];this.waiting=[];this.loading=false;this.active=null;this.activeFile=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;
+  this.pending=[];this.waiting=[];this.loading=false;this.active=null;this.activeFile=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;this.gameplayCaption=null;
  }
  status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:!!this.active&&this.started&&!this.paused,problem:this.problem};}
  notify(){this.onStatus(this.status());}
@@ -39,7 +42,7 @@ export class NarrationPlayer{
  }
  setEnabled(value){this.enabled=!!value;if(!this.enabled)this.stop();this.notify();}
  stop(){
-  this.generation++;this.playAttempt++;this.started=false;this.pending=[];this.waiting=[];this.paused=false;
+  this.generation++;this.playAttempt++;this.started=false;this.pending=[];this.waiting=[];this.paused=false;this.gameplayCaption=null;
   const active=this.active;this.active=null;this.activeFile=null;
   if(active){active.onended=null;active.onerror=null;try{active.pause();active.currentTime=0;}catch{}}
   this.problem='';this.notify();
@@ -62,6 +65,29 @@ export class NarrationPlayer{
   return true;
  }
  enqueueCaption(message){return this.enqueue(String(message).split(' · ').map(text=>'caption:'+text));}
+ // Gameplay captions have latest-visible ownership. Briefings, endings and
+ // explicit replay keep their existing independent, sequential queue.
+ presentGameplayCaption(message){
+  const text=String(message);
+  if(this.gameplayCaption===text)return false;
+  this.stop();
+  if(!this.enabled||!text)return false;
+  this.gameplayCaption=text;
+  return this.enqueue(captionKeys(text));
+ }
+ clearGameplayCaption(){
+  if(this.gameplayCaption!==null)this.stop();
+ }
+ captionPlaybackDuration(message){
+  return captionKeys(message).reduce((sum,key)=>sum+(captionDurations[this.clips.get(key)]??0),0);
+ }
+ isPlayingGameplayCaption(message){
+  const a=this.active;
+  return !!(message&&message===this.gameplayCaption&&a&&this.started&&!this.paused
+    &&a.paused!==true&&a.ended!==true&&!a.seeking
+    &&(typeof a.readyState!=='number'||a.readyState>=2));
+ }
+
  // Only the exact currently displayed fictional Don caption may move his lips.
  // Narrator clips, stale captions, paused/buffering/ended audio, and unmatched
  // roles must never drive the companion's face.

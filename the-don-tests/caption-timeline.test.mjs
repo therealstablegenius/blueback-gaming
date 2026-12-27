@@ -16,7 +16,7 @@ function fixture(){
   let narrationEnabled=true,now=1000,screen='playing',playingBeforePause=false,last=0,captionUntil=0,context=null;
   const captions=new CaptionTimeline(),media=[],elements=new Map(),performance={now:()=>now},keys=new Set(),input={fire:false};
   const $=id=>{if(!elements.has(id))elements.set(id,{textContent:'',hidden:false});return elements.get(id)};
-  const narration={captionSpeechDuration:()=>0,enqueueCaption:text=>media.push(text),pause:()=>media.push('pause'),resume:()=>media.push('resume'),stop:()=>media.push('stop')};
+  const narration={captionPlaybackDuration:()=>0,isPlayingGameplayCaption:()=>false,clearGameplayCaption:()=>{},presentGameplayCaption:text=>media.push(text),pause:()=>media.push('pause'),resume:()=>media.push('resume'),stop:()=>media.push('stop')};
   const world={setDialogueContext:value=>{context=value}};
   const closeInspection=()=>{},stopAudio=()=>narration.stop(),panels=[],hud=$('hud'),touch=$('touch'),document={body:{toggleAttribute(){}}};
   ${handlers}

@@ -20,7 +20,7 @@ function fixture(ep,role){
   const state=createRun(episode,role),character=createCharacterSession(episode,role,{version:1,episodes:{}});
   const captions=new CaptionTimeline(),media=[],element={textContent:''},$=()=>element,performance={now:()=>now};
   let context=null;
-  const narration={captionSpeechDuration:()=>0,isSpeakingCaption:()=>false,speechLevel:()=>0,enqueueCaption:text=>media.push(text)};
+  const narration={captionPlaybackDuration:()=>0,clearGameplayCaption:()=>{},isPlayingGameplayCaption:()=>false,speechLevel:()=>0,presentGameplayCaption:text=>media.push(text)};
   const world={setDialogueContext:value=>{context=value},update(){}};
   const requestAnimationFrame=()=>1,keyInput=()=>({}),refreshHUD=()=>{},end=()=>{};
   const step=()=>{state.time=(now-1000)/1000;state.events.push(...nextEvents);nextEvents=[]};

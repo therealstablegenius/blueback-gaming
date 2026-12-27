@@ -1,0 +1,74 @@
+[
+  {
+    "profile": "desktop",
+    "opening": {
+      "file": "opening.mp3",
+      "t": 0.944,
+      "paused": false,
+      "ended": false,
+      "duration": 38,
+      "rms": 0.055467565815529286,
+      "volume": 0.75,
+      "ctx": "running",
+      "error": null,
+      "aperture": 0.004,
+      "caption": ""
+    },
+    "briefing": {
+      "file": "episode-1.mp3",
+      "t": 1.161358,
+      "paused": false,
+      "ended": false,
+      "duration": 38,
+      "rms": 0.06884909251253958,
+      "volume": 0.75,
+      "ctx": "running",
+      "error": null,
+      "aperture": 0.004,
+      "caption": ""
+    },
+    "speechSamples": 29,
+    "speechMaxRms": 0.19930258483440022,
+    "speechApertureMin": 0.004,
+    "speechApertureMax": 0.0137,
+    "pauseMediaTime": 5.408,
+    "resumeMediaTime": 5.55972,
+    "pageErrors": []
+  },
+  {
+    "profile": "mobile",
+    "opening": {
+      "file": "opening.mp3",
+      "t": 0.952309,
+      "paused": false,
+      "ended": false,
+      "duration": 38,
+      "rms": 0.03538821788863164,
+      "volume": 0.75,
+      "ctx": "running",
+      "error": null,
+      "aperture": 0.004,
+      "caption": ""
+    },
+    "briefing": {
+      "file": "episode-1.mp3",
+      "t": 1.056,
+      "paused": false,
+      "ended": false,
+      "duration": 38,
+      "rms": 0.05375582204803831,
+      "volume": 0.75,
+      "ctx": "running",
+      "error": null,
+      "aperture": 0.004,
+      "caption": ""
+    },
+    "speechSamples": 34,
+    "speechMaxRms": 0.24633171421961192,
+    "speechApertureMin": 0.004,
+    "speechApertureMax": 0.0135,
+    "pauseMediaTime": 3.490928,
+    "resumeMediaTime": 3.546802,
+    "pageErrors": []
+  }
+]

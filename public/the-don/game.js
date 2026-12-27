@@ -39,15 +39,16 @@ function showBrief(i,includeOpening=false){character=null;current=i;const ep=EPI
 function menu(){openPanel('catalog');$('episode-grid').replaceChildren();for(const [i,ep] of EPISODES.entries()){const b=document.createElement('button'),s=document.createElement('span'),n=document.createElement('b'),d=document.createElement('small');s.textContent='EPISODE '+ep.id+(save.completed.includes(ep.id)?' · COMPLETED':'');n.textContent=ep.name;d.textContent=ep.region;b.append(s,n,d);b.addEventListener('click',()=>showBrief(i));$('episode-grid').append(b)}}
 function paintCaption(active){$('caption').textContent=active?.text||'';world?.setDialogueContext(active?.context??null)}
 function caption(msg,dur=4,context=null){
- // Keep a verified spoken check-in visible for its measured recording length.
+ // Keep a verified spoken caption visible for its measured recording length.
  // Mission/recovery events can still replace it immediately under the existing priority.
- const voiced=screen==='playing'&&narrationEnabled?narration.captionSpeechDuration(msg):0;
+ const voiced=screen==='playing'&&narrationEnabled?narration.captionPlaybackDuration(msg):0;
  paintCaption(captions.show(msg,Math.max(dur,voiced?voiced+.15:0),context,performance.now()));
- if(screen==='playing')narration.enqueueCaption(msg)
+ if(screen==='playing')narration.presentGameplayCaption(msg)
 }
 function restorePlayingCaption(){
  const now=performance.now(),restored=captions.restore(now);
  // Resume the media independently; never queue the same fictional line twice.
+ if(!restored)narration.clearGameplayCaption();
  paintCaption(restored||captions.show('Resumed.',1,null,now));
 }
 function launch(){if(!world)return;stopAudio();const ep=EPISODES[current];state=createRun(ep,save.mode,difficulty);character=createCharacterSession(ep,save.mode,memory,save.completed);world.setup(ep,state);openPanel('playing');$('ally-name').textContent=save.mode==='ally'?'THE DON':'ALLY';$('mission-label').textContent='EPISODE '+ep.id+' · '+ep.name;caption(openingLine(character,ep),6,character.lastContext);last=performance.now();refreshHUD()}
@@ -60,7 +61,7 @@ function toggleGameplayCamera(){if(!['playing','paused'].includes(screen)||inspe
  const view=world.gameplayView==='close'?'wide':'close';input.fire=false;input.aim=null;world.setGameplayView(view,state);
  const b=$('gameplay-camera');b.textContent=view==='close'?'Wide view':'Close view';b.setAttribute('aria-pressed',String(view==='wide'));
 }
-function togglePause(){if(screen==='playing'){playingBeforePause=true;captions.suspend(performance.now());screen='paused';narration.pause();keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){closeInspection();$('inspect-character').hidden=true;screen='playing';narration.resume();$('pause').textContent='Pause';last=performance.now();restorePlayingCaption()}}
+function togglePause(){if(screen==='playing'){playingBeforePause=true;captions.suspend(performance.now(),{keepActive:narration.isPlayingGameplayCaption(captions.active?.text)});screen='paused';narration.pause();keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){closeInspection();$('inspect-character').hidden=true;screen='playing';narration.resume();$('pause').textContent='Pause';last=performance.now();restorePlayingCaption()}}
 function doInteraction(){
  if(screen!=='playing'||interact(state))return;
  const line=nextCharacterLine(character,state,{manual:true});
@@ -98,11 +99,11 @@ function updateGameplayCaption(t){
  const advisory='Stay near your partner. Use your protective field.';
  const events=state.events.splice(0),important=events.filter(message=>message!==advisory);
  if(important.length){caption(important.join(' · '));return}
- if(!captions.expired(t)||narration.isSpeakingCaption(captions.active?.text))return;
+ if(!captions.expired(t)||narration.isPlayingGameplayCaption(captions.active?.text))return;
  const line=nextCharacterLine(character,state);
  if(line){caption(line,5,character.lastContext);return}
  if(events.includes(advisory)){caption(advisory);return}
- if(captions.active){captions.clear();paintCaption(null)}
+ if(captions.active){narration.clearGameplayCaption();captions.clear();paintCaption(null)}
 }
 let hudTime=0;
 function tick(t){raf=requestAnimationFrame(tick);const dt=Math.min(.06,(t-last)/1000||.016);last=t;if(pad?.poll)try{pad.poll(dt)}catch{pad=null}if(screen==='playing'&&state){step(state,dt,keyInput());observeCharacter(character,state);updateGameplayCaption(t);hudTime+=dt;if(hudTime>.08){refreshHUD();hudTime=0}if(state.status!=='playing'){refreshHUD();end()}}if(world&&state&&screen!=='paused'){world.update(state,dt,false,screen==='playing'?narration.speechLevel(captions.active?.text):0)}}

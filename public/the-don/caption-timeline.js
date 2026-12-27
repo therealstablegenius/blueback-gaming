@@ -8,10 +8,10 @@ export class CaptionTimeline{
   return this.active;
  }
  expired(now){return !this.active||now>=this.active.until;}
- suspend(now){
+ suspend(now,{keepActive=false}={}){
   const active=this.active;
-  this.suspended=active&&active.text&&!this.expired(now)
-   ?{text:active.text,context:active.context,remaining:active.until-now}:null;
+  this.suspended=active&&active.text&&(keepActive||!this.expired(now))
+   ?{text:active.text,context:active.context,remaining:Math.max(keepActive?250:0,active.until-now)}:null;
   this.active=null;
  }
  restore(now){

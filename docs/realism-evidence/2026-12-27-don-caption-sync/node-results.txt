@@ -1,0 +1,50 @@
+baseline-node
+ℹ tests 96
+ℹ pass 96
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15013.270916
+
+baseline-new
+ℹ tests 7
+ℹ pass 0
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 220.413574
+✖ urgent mission cue preempts the actual spoken fictional caption, never queuing stale speech (4.119579ms)
+✖ grouped recorded captions budget the sum of their measured durations and play only those clips in displayed order (11.849168ms)
+✖ repeated important status does not restart a still displayed recording or queue a duplicate (0.621677ms)
+✖ an unrecorded caption is still displayed but immediately cancels the old recording and queued group (1.372619ms)
+✖ late manifest keeps only the latest visible caption; expiration discards deferred audio (1.330545ms)
+✖ actual media may hold current caption beyond nominal budget, but buffering stops holding it; pause resumes without duplication (0.51745ms)
+✖ gameplay duration metadata exactly matches local original recording reconciliation, including both fictional lines (0.557971ms)
+
+
+candidate-new
+ℹ tests 7
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 343.64916
+✔ urgent mission cue preempts the actual spoken fictional caption, never queuing stale speech (8.215713ms)
+✔ grouped recorded captions budget the sum of their measured durations and play only those clips in displayed order (2.911238ms)
+✔ repeated important status does not restart a still displayed recording or queue a duplicate (2.642051ms)
+✔ an unrecorded caption is still displayed but immediately cancels the old recording and queued group (0.783421ms)
+✔ late manifest keeps only the latest visible caption; expiration discards deferred audio (3.107374ms)
+✔ actual media may hold current caption beyond nominal budget, but buffering stops holding it; pause resumes without duplication (3.570611ms)
+✔ gameplay duration metadata exactly matches local original recording reconciliation, including both fictional lines (0.963201ms)
+
+candidate-node
+ℹ tests 103
+ℹ pass 103
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20621.500053

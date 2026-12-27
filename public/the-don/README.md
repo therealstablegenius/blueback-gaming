@@ -722,3 +722,6 @@ Existing isolated browser smoke also passed **4/4** independent desktop/mobile Ã
 
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
+
+## Latest-visible gameplay narration â€” 2026-12-27
+A new important or unrecorded gameplay caption now preempts obsolete recorded audio; repeating a visible caption does not restart or queue duplicates. All nine recorded gameplay cue durations are budgeted from the verified original decoded recordings. Pause/restore, exact media-clock facial articulation, briefings, ending and explicit replay remain distinct. Same 29/230 original installed recordings, 201 outstanding. Detailed original and paired actual desktop/touch regression evidence, current portfolio ledger and limitations: [caption-sync milestone](../../docs/realism-evidence/2026-12-27-don-caption-sync/README.md). Reserve only; no release.
