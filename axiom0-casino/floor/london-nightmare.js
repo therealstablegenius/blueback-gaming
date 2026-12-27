@@ -46,6 +46,73 @@ const FOE = {
   raven: (g) => { part(g, G.ball, M.steel, 0, 1.9, 0, 0.36, 0.34, 0.75); part(g, G.cone, M.brass, 0, 1.9, 0.48, 0.12, 0.3, 0.12, Math.PI / 2); g.wings = [-1, 1].map((s) => part(g, G.box, M.steel, s * 0.5, 1.95, 0, 0.9, 0.04, 0.4)); },
   beast: (g) => { g.add(wolf(1.7)); g.chain = part(g, G.cyl, M.steel, 0, 2.6, -4, 0.09, 8, 0.09, Math.PI / 2); }, // 12 ft at the ears
 };
+// Cape Town's fictional folded shebeen: original metre-scale service counter
+// under corrugated sheet. No photo/texture, site footprint or external model.
+let shebeenRoofGeometry, shebeenCupGeometry, shebeenMaterials;
+function shebeenRoof() {
+  if (shebeenRoofGeometry) return shebeenRoofGeometry;
+  const pitch = .0762, depth = .0175, steps = 20 * 8, width = 20 * pitch;
+  const slope = Math.tan(10 * Math.PI / 180), thickness = .0015;
+  const positions = [], indices = [];
+  // Samples run across the corrugations; the sheet slopes along Z.
+  for (let i = 0; i <= steps; i++) {
+    const x = -width / 2 + width * i / steps;
+    const crest = depth / 2 * Math.cos(2 * Math.PI * i / 8);
+    for (const z of [-.75, .75]) {
+      const y = 2.20 - slope * z + crest;
+      positions.push(x, y, z, x, y - thickness, z);
+    }
+  }
+  const quad = (a, b, c, d) => indices.push(a, b, c, a, c, d);
+  for (let i = 0; i < steps; i++) {
+    const a = i * 4, b = a + 4;
+    quad(a, a + 2, b + 2, b);                 // top, upward
+    quad(a + 1, b + 1, b + 3, a + 3);         // underside
+    quad(a, b, b + 1, a + 1);                 // back edge
+    quad(a + 2, a + 3, b + 3, b + 2);         // front edge
+  }
+  quad(0, 1, 3, 2);
+  const end = steps * 4; quad(end, end + 2, end + 3, end + 1);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setIndex(indices); geo.computeVertexNormals(); geo.computeBoundingBox();
+  return (shebeenRoofGeometry = geo);
+}
+function capeShebeen() {
+  const g = new THREE.Group(); g.name = 'cape-shebeen-counter';
+  const sm = shebeenMaterials ||= {
+    frame: std(0x44392c, 0, 0, { roughness: .91 }),
+    panel: std(0x254b47, 0, 0, { roughness: .79 }),
+    wood: std(0x815336, 0, 0, { roughness: .72 }),
+    zinc: std(0x899795, 0, 0, { metalness: .62, roughness: .54 }),
+    enamel: std(0xc8d2ce, 0, 0, { roughness: .33 }),
+  };
+  const named = (name, geo, mat, ...args) => { const mesh = part(g, geo, mat, ...args); mesh.name = name; return mesh; };
+  // Distinct rough timber, dark panel, weathered zinc; not emissive.
+  const angle = 10 * Math.PI / 180, slope = Math.tan(angle), cosine = Math.cos(angle);
+  for (const z of [-.56, .56]) {
+    const purlinTop = 2.20 - slope * z - .0175 / 2 - .0015;
+    // Align the upper face to the underside valley plane, not a horizontal
+    // beam that cuts through the sloping metal on its downhill edge.
+    named('purlin-' + z, G.box, sm.frame, 0, purlinTop - .045 / cosine, z, 1.43, .09, .07, angle);
+    for (const x of [-.65, .65]) {
+      const h = purlinTop - .09 / cosine;
+      named('post-' + x + '-' + z, G.box, sm.frame, x, h / 2, z, .075, h, .075);
+    }
+  }
+  named('roof', shebeenRoof(), sm.zinc, 0, 0, 0);
+  named('counter-plinth', G.box, sm.frame, 0, .05, .18, 1.37, .10, .51);
+  named('counter-cabinet', G.box, sm.panel, 0, .545, .18, 1.37, .89, .51);
+  named('countertop', G.box, sm.wood, 0, 1.015, .18, 1.48, .05, .60);
+  // Original hollow, unbranded enamel tumblers, open at the top.
+  shebeenCupGeometry ||= new THREE.LatheGeometry([
+    [0, 0], [.032, 0], [.039, .080], [.040, .085],
+    [.036, .085], [.032, .009], [0, .009],
+  ].map(([r, y]) => new THREE.Vector2(r, y)), 16);
+  for (const x of [-.30, .30]) named('cup-' + x, shebeenCupGeometry, sm.enamel, x, 1.04, .21);
+  return g;
+}
+
 const PROP = {
   pub: (g) => { part(g, G.cyl, M.wood, 0, 0.55, 0, 1.6, 1.1, 1.6); part(g, G.cyl, M.brass, 0, 1.2, 0, 0.2, 0.3, 0.2); },
   dishes: (g) => { part(g, G.cyl, M.stone, 0, 0.8, 0, 3.4, 1.6, 3.4); part(g, G.cyl, M.steel, 0, 2.6, 0, 0.5, 2.2, 0.5); part(g, G.ball, M.eyeSkin, 0, 9, 0, 6, 4, 6); for (let k = 0; k < 12; k++) part(g, G.ball, M.eye, Math.cos(k * 2.4) * 2.7, 8.4 + (k % 3) * 0.6, Math.sin(k * 2.4) * 2.7, 0.5); for (let k = 0; k < 6; k++) part(g, G.cyl, M.eyeSkin, Math.cos(k) * 1.8, 6.2, Math.sin(k) * 1.8, 0.3, 3.4, 0.3, 0.3, k); },
@@ -128,8 +195,10 @@ export class NightmareWorld {
   clear() { if (this.stage) { this.scene.remove(this.stage); this.stage.traverse((o) => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } }); } this.stage = null; this.light.intensity = 0; }
   build() {
     this.clear(); const a = this.run.active, s = a.s, root = this.stage = new THREE.Group(); this.scene.add(root);
-    const prop = new THREE.Group(); prop.position.set(s.x, 0, s.z); PROP[s.kind](prop); root.add(prop); this.prop = prop;
-    const sg = labelSprite(SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
+    const capeCounter = CITY.id === 'cpt' && s.id === 1 && s.kind === 'pub';
+    const prop = capeCounter ? (this.capeShebeen ||= capeShebeen()) : new THREE.Group();
+    prop.position.set(s.x, 0, s.z); if (!capeCounter) PROP[s.kind](prop); root.add(prop); this.prop = prop;
+    const sg = labelSprite(capeCounter ? s.title : SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
     this.nodes = a.nodes.map((n) => { const g = new THREE.Group(); NODE[n.kind](g); root.add(g); return g; }); this.foes = [];
     if (s.kind === 'dishes') { const f = new THREE.Mesh(new THREE.CircleGeometry(17, 20, -0.3, 0.6), M.gaze); f.rotation.x = -Math.PI / 2; this.gaze = new THREE.Group(); this.gaze.position.set(s.x, 0.45, s.z); this.gaze.add(f); root.add(this.gaze); }
     if (s.kind === 'gallery') { this.ring = new THREE.Mesh(G.ring, M.shock); this.ring.rotation.x = -Math.PI / 2; this.ring.position.set(s.x, 0.5, s.z); root.add(this.ring); }
