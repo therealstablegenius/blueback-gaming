@@ -1,0 +1,56 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "baselineRafMs": {
+      "p50": 16.7,
+      "p95": 16.8,
+      "p99": 116.7
+    },
+    "candidateRafMs": {
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.8
+    },
+    "samplesPerScene": 45,
+    "completed": true,
+    "touch": false,
+    "noOverflow": true,
+    "errors": [],
+    "externalRequests": []
+  },
+  {
+    "profile": "mobile",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "baselineRafMs": {
+      "p50": 16.7,
+      "p95": 16.7,
+      "p99": 16.7
+    },
+    "candidateRafMs": {
+      "p50": 16.7,
+      "p95": 33.4,
+      "p99": 49.9
+    },
+    "samplesPerScene": 45,
+    "completed": true,
+    "touch": true,
+    "noOverflow": true,
+    "errors": [],
+    "externalRequests": []
+  },
+  {
+    "profile": "no-WebGL",
+    "actionDisabled": true
+  }
+]
