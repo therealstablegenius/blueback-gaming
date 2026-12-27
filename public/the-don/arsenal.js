@@ -262,7 +262,7 @@ function archiveGuide(s){
  const last=a.entries.at(-1);
  const summary='Storybox '+a.entries.length+'/'+a.total+(last?' · Recorded: '+last.label:'');
  if(!a.next)return summary+' · Archive complete';
- const cue=!a.ready?'Awaiting: ':s.time<s.inventory.nextAt?'Unlocked, recharging: ':'Ready to record: ';
+ const cue=!a.ready?'Awaiting: ':s.time<s.inventory.nextAt?'Unlocked, on cooldown: ':'Ready to record: ';
  return summary+' · '+cue+a.next;
 }
 const GLYPHS=Object.freeze(['Sun','Wave','Leaf']);
@@ -407,8 +407,8 @@ export function utilityAvailability(s){
   // Starting a puzzle consumes a charge; matching its symbols does not.
   if(item.effect==='glyph'&&glyphState(s))return {available:true,code:'matching',reason:'',hint:''};
   if(item.effect==='care-checkin'){const care=caretakerStatus(s);if(care.checked>=care.limit)return caretakerReadiness(s);}
-  if(inv.charges<=0)return blocked('empty','No charges remaining.');
-  if(s.time<inv.nextAt)return blocked('cooldown','Utility recharging.');
+  if(inv.charges<=0)return blocked('empty','No charges remaining this attempt.');
+  if(s.time<inv.nextAt)return blocked('cooldown','Utility on cooldown.');
   if(item.effect==='companion-recovery')return medslingReadiness(s);
   if(item.effect==='companion-guard')return bridgeGuardReadiness(s);
   if(item.effect==='care-checkin')return caretakerReadiness(s);
@@ -530,7 +530,7 @@ export function utilityGuide(s) {
   if(s.inventory?.id==='caretaker'){
     const care=caretakerStatus(s),summary='Care '+care.checked+'/'+care.limit;
     if(care.checked>=care.limit)return summary+' · Complete';
-    if(s.time<s.inventory.nextAt)return summary+' · Recharging';
+    if(s.time<s.inventory.nextAt)return summary+' · Cooldown';
     return caretakerReadiness(s).hint;
   }
   const supply=nextSupply(s);

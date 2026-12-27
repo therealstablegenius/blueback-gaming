@@ -233,24 +233,24 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     const u=utilityStatus(s);
     if(!u)return;
     const item=itemFor(u.id),cool=Math.ceil(u.cooldown),readiness=utilityAvailability(s);
-    // The recharge is not the lifetime of the current protective/guide
+    // The cooldown is not the lifetime of the current protective/guide
     // effect. Both are measured in simulation time (and freeze on pause).
     // Glyph already displays its own countdown alongside its target.
     const active=u.effect!=='glyph'?Math.ceil(u.effectRemaining):0;
     // Caretaker's capacity depends on whether the episode has escorted
-    // survivors. Do not advertise a remaining charge or recharge after
+    // survivors. Do not advertise a remaining charge or cooldown after
     // every eligible check-in has already been recorded.
     const fit=utilityChapterFit(item,s.episode);
     const remaining=u.care?Math.max(0,u.care.limit-u.care.checked):u.charges;
-    const count=u.care?remaining+' check-in'+(remaining===1?'':'s')+' left':u.charges+'/'+item.charges;
+    const count=u.care?remaining+' check-in'+(remaining===1?'':'s')+' left':u.charges+'/'+item.charges+' charges left';
     // An incompatible selection is still saved for later episodes, but it
     // has no usable charges here. Once the last charge is spent, an active
-    // guide or glyph sequence can finish; no new activation will recharge.
+    // guide or glyph sequence can finish; cooldown never restores spent capacity.
     const depleted=remaining===0&&!u.care;
-    const recharging=fit.compatible&&cool&&remaining>0;
+    const onCooldown=fit.compatible&&cool&&remaining>0;
     const label=item.name+' · '+(!fit.compatible?'Not usable in this episode':count+
-      (depleted?(u.glyph?' · Final sequence':' · Depleted'):'')+
-      (recharging?' · '+cool+'s recharge':'')+(active?' · '+active+'s active':''));
+      (depleted?(u.glyph?' · Final sequence':' · Depleted this attempt'):'')+
+      (onCooldown?' · '+cool+'s '+(u.glyph?'until next start':'cooldown'):'')+(active?' · '+active+'s active':''));
     if(status.textContent!==label)status.textContent=label;
     const text=utilityGuide(s)||readiness.hint||(readiness.code==='empty'?readiness.reason:'');
     if(guide.textContent!==text)guide.textContent=text;

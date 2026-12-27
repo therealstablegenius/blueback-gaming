@@ -25,6 +25,7 @@ with sync_playwright() as p:
         page = context.new_page()
         errors = []
         page.on('pageerror', lambda e: errors.append(str(e)))
+        page.on('response', lambda r: errors.append('HTTP '+str(r.status)+' '+r.url) if r.status >= 400 else None)
         page.goto(URL, wait_until='domcontentloaded')
         page.wait_for_function("document.body.dataset.ready==='true'", timeout=45000)
         def press(selector):
@@ -53,34 +54,53 @@ with sync_playwright() as p:
         press('#equipment-toggle'); press('#launch')
         page.wait_for_function("TheDon.snapshot().screen==='playing'")
         action = page.locator('#utility-action')
+        status = page.locator('#utility-status')
+        def frames():
+            # A software-rendered frame can take longer than a fixed key delay.
+            # Observe two actual frames so the shared controller poll sees both
+            # pressed and released states; never inject inventory or game state.
+            page.evaluate('new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))')
+        def input_edge(kind):
+            if control == 'gamepad':
+                index = 1 if kind == 'shield' else 2
+                page.evaluate('(i) => testPad.buttons[i]={pressed:true,value:1}', index)
+                frames()
+                page.evaluate('(i) => testPad.buttons[i]={pressed:false,value:0}', index)
+                frames()
+            elif control == 'touch':
+                button = page.locator('#touch-shield' if kind == 'shield' else '#utility-action')
+                # The unavailable utility is aria-disabled but remains a real
+                # visible button. Tap it at its actual bounds to test rejection.
+                bounds = button.bounding_box()
+                page.touchscreen.tap(bounds['x']+bounds['width']/2, bounds['y']+bounds['height']/2)
+            else:
+                page.keyboard.press('q' if kind == 'shield' else 'v')
+
         assert action.get_attribute('aria-label') == 'Activate Field Grid emergency shield reserve'
         assert action.get_attribute('aria-disabled') == 'true'
         assert '25% shield or less' in page.locator('#utility-guide').inner_text()
-        page.keyboard.press('v')
+        assert '2/2 charges left' in status.inner_text()
+        input_edge('utility')
         assert page.evaluate("TheDon.snapshot().utility.charges") == 2
         # Spend only the normal in-game Aegis shield reserve. No state mutation.
+        shield_steps = []
         for _ in range(3):
-            if control == 'touch':
-                press('#touch-shield')
-            else:
-                page.keyboard.press('q')
-        page.wait_for_function("document.getElementById('shield').value<=25")
+            prior = page.locator('#shield').evaluate('(el) => el.value')
+            input_edge('shield')
+            page.wait_for_function("prior => document.getElementById('shield').value <= prior - 29", arg=prior, timeout=15000)
+            shield_steps.append(page.locator('#shield').evaluate('(el) => el.value'))
+        assert shield_steps[-1] <= 25, shield_steps
         assert action.get_attribute('aria-disabled') == 'true'
         assert 'active field to expire' in page.locator('#utility-guide').inner_text()
-        page.keyboard.press('v')
+        input_edge('utility')
         assert page.evaluate("TheDon.snapshot().utility.charges") == 2
-        page.wait_for_function("document.getElementById('utility-action').getAttribute('aria-disabled')==='false'", timeout=30000)
+        page.wait_for_function("document.getElementById('utility-action').getAttribute('aria-disabled')==='false'", timeout=60000)
         assert '+55 shield points' in page.locator('#utility-guide').inner_text()
         before = page.evaluate("({shield:document.getElementById('shield').value,s: TheDon.snapshot()})")
-        if control == 'gamepad':
-            page.evaluate("testPad.buttons[2]={pressed:true,value:1}")
-        elif control == 'touch':
-            press('#utility-action')
-        else:
-            page.keyboard.press('v')
-        page.wait_for_function("TheDon.snapshot().utility.charges===1 && document.getElementById('shield').value>=55", timeout=10000)
-        if control == 'gamepad':
-            page.evaluate("testPad.buttons[2]={pressed:false,value:0}")
+        input_edge('utility')
+        page.wait_for_function("TheDon.snapshot().utility.charges===1 && document.getElementById('shield').value>=55", timeout=15000)
+        assert '1/2 charges left' in status.inner_text() and 'cooldown' in status.inner_text()
+        assert action.get_attribute('title') == 'Utility on cooldown.'
         after = page.evaluate("({shield:document.getElementById('shield').value,s:TheDon.snapshot()})")
         # Ordinary simulation regeneration may advance while the real input
         # event and HUD update are delivered; exact gain is tested natively.
@@ -89,17 +109,21 @@ with sync_playwright() as p:
         assert after['s']['utility']['effect'] is None
         assert after['s']['episode'] == 1 and after['s']['mode'] == role
         assert after['s']['progress'] == before['s']['progress']
-        page.keyboard.press('v')
+        input_edge('utility')
         assert page.evaluate("TheDon.snapshot().utility.charges") == 1
+        assert '1/2 charges left' in status.inner_text()
         press('#pause')
         frozen = page.evaluate("TheDon.snapshot().utility")
+        frozen_status = status.inner_text()
         page.wait_for_timeout(400)
         assert page.evaluate("TheDon.snapshot().utility") == frozen
+        assert status.inner_text() == frozen_status
         page.reload(wait_until='domcontentloaded')
         page.wait_for_function("document.body.dataset.ready==='true'", timeout=45000)
         press('#continue')
         assert page.locator('#utility-select').input_value() == 'field-grid'
         assert not errors, errors
-        print(json.dumps({'input':control,'role':role,'episode':1,'preview_triangles':[high,low],'shield_before':before['shield'],'shield_after':after['shield'],'full_reserve_rejected':True,'live_field_rejected':True,'remaining_charges':1,'pause_frozen':True,'persisted':True,'errors':errors}),flush=True)
+        print(json.dumps({'input':control,'role':role,'episode':1,'preview_triangles':[high,low],'shield_steps':shield_steps,'shield_before':before['shield'],'shield_after':after['shield'],'full_reserve_rejected':True,'live_field_rejected':True,'remaining_charges':1,'cooldown_labeled':True,'pause_frozen':True,'persisted':True,'errors':errors}),flush=True)
         context.close()
         browser.close()
+

@@ -34,7 +34,7 @@ test('Caretaker is a bounded, proximity-based optional care check-in in all 18 c
   assert.deepEqual(s.inventory.checkIns,['companion']);assert.equal(s.score,30);assert.equal(s.inventory.charges,1);
   assert.equal(utilityStatus(s).cooldown,12);assert.equal(s.inventory.activatedAt,0);
   if(cap===1){deny('care-complete');assert.match(utilityGuide(s),/Care 1\/1 · Complete/);}
-  else{deny('cooldown');assert.match(utilityGuide(s),/Recharging/);}
+  else{deny('cooldown');assert.match(utilityGuide(s),/Cooldown/);}
   s.status='paused';const frozen=utilityStatus(s);step(s,.08);assert.deepEqual(utilityStatus(s),frozen);deny('inactive');
   s.status='playing';s.time=12;
   if(civilians.length){

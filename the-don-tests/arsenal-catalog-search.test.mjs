@@ -151,8 +151,8 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    expect(heal,true,'Needs an injured teammate in reach.','No injured teammate in reach.');
    assert.equal(ui.activate(heal).ok,false);assert.equal(messages.at(-1),'No injured teammate in reach.');
    heal.ally.hp=60;expect(heal,false,'','');assert.ok(ui.activate(heal).ok);
-   assert.equal(action.getAttribute('aria-disabled'),'true');assert.equal(action.title,'Utility recharging.');
-   assert.match(status.textContent,/2\/3 · 20s/);assert.equal(guide.textContent,'');
+   assert.equal(action.getAttribute('aria-disabled'),'true');assert.equal(action.title,'Utility on cooldown.');
+   assert.match(status.textContent,/2\/3 charges left · 20s cooldown/);assert.equal(guide.textContent,'');
    const relay=run('whisper');expect(relay,true,'Shield reserve full.','Shield energy is already full.');
    relay.shield=80;expect(relay,false,'','');assert.ok(ui.activate(relay).ok);
    const rendezvous=run('relay-tower');Object.assign(rendezvous.ally,rendezvous.player);
@@ -170,7 +170,7 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    expect(reserve,true,'Field Grid: wait for the active field to expire.','Wait for the active protective field to expire.');
    reserve.shieldActive=0;expect(reserve,false,'Field Grid ready · +55 shield points','');
    assert.ok(ui.activate(reserve).ok);assert.equal(reserve.shield,80);
-   expect(reserve,true,'','Utility recharging.');assert.match(status.textContent,/1\/2 · 24s/);
+   expect(reserve,true,'','Utility on cooldown.');assert.match(status.textContent,/1\/2 charges left · 24s cooldown/);
    const shelter=run('shelter');
    expect(shelter,true,'Shelter Arc · Staging pad · reserves full','Personal health and shield are full.');
    assert.equal(action.textContent,'Rest at shelter · V');
@@ -180,7 +180,7 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    shelter.player.z=31;shelter.player.hp=80;
    expect(shelter,false,'Shelter Arc · Staging pad · +18 health · +20 shield','');
    assert.ok(ui.activate(shelter).ok);
-   expect(shelter,true,'','Utility recharging.');assert.match(status.textContent,/1\/2 · 24s/);
+   expect(shelter,true,'','Utility on cooldown.');assert.match(status.textContent,/1\/2 charges left · 24s cooldown/);
    const medsling=run('medsling');
    expect(medsling,true,'MedSling: needs a downed companion.','Companion is not down.');
    assert.equal(action.textContent,'Recover companion · V');
@@ -192,7 +192,7 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    expect(medsling,false,'MedSling ready · Recover companion to 20 game health','');
    assert.ok(ui.activate(medsling).ok);assert.equal(medsling.ally.hp,20);
    assert.equal(messages.at(-1),'Companion +20 HP');
-   expect(medsling,true,'','Utility recharging.');assert.match(status.textContent,/1\/2 · 24s/);
+   expect(medsling,true,'','Utility on cooldown.');assert.match(status.textContent,/1\/2 charges left · 24s cooldown/);
    const petal=run('float');
    expect(petal,true,'Contact a survivor first.','Contact a survivor before activating Float Petal.');
    assert.equal(action.textContent,'Escort beacon · V');
@@ -202,10 +202,10 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    expect(petal,false,'Float Petal ready · 8s escort-group status','');
    assert.ok(ui.activate(petal).ok);assert.equal(petal.inventory.charges,1);
    assert.equal(guide.textContent,'Escort 1 · 1 separated · 0/3 safe');
-   assert.match(status.textContent,/16s recharge · 8s active/);
-   expect(petal,true,'Escort 1 · 1 separated · 0/3 safe','Utility recharging.');
+   assert.match(status.textContent,/16s cooldown · 8s active/);
+   expect(petal,true,'Escort 1 · 1 separated · 0/3 safe','Utility on cooldown.');
    survivor.x=petal.player.x+5;ui.update(petal);assert.match(guide.textContent,/Group together/);
-   petal.time=8;expect(petal,true,'','Utility recharging.');
+   petal.time=8;expect(petal,true,'','Utility on cooldown.');
    const wrongChapter=createRun(EPISODES[1],role,'runner','float');
    expect(wrongChapter,true,'Choose Float Petal for survivor chapters.','Float Petal is for rescue and escort chapters.');
    const care=run('caretaker');
@@ -217,7 +217,7 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    care.ally.x=care.player.x+4;
    expect(care,false,'Care 0/2 · Companion in reach · +30 pts','');
    assert.ok(ui.activate(care).ok);assert.equal(messages.at(-1),'Care check-in +30 pts');
-   expect(care,true,'Care 1/2 · Recharging','Utility recharging.');
+   expect(care,true,'Care 1/2 · Cooldown','Utility on cooldown.');
    care.time=12;expect(care,true,'Care 1/2 · Contact a survivor first','No unchecked living teammate or contacted survivor is available.');
    assert.equal(status.textContent,'Caretaker · 1 check-in left');
    const single=createRun(EPISODES[8],role,'runner','caretaker');
@@ -244,9 +244,9 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    assert.match(guide.textContent,/Ready to record:/);
    assert.ok(ui.activate(archive).ok);
    assert.match(guide.textContent,/Storybox 1\/2 · Recorded:/);
-   assert.match(status.textContent,/1\/2 · 8s/);
+   assert.match(status.textContent,/1\/2 charges left · 8s cooldown/);
    assert.equal(action.getAttribute('aria-disabled'),'true');
-   assert.equal(action.title,'Utility recharging.');
+   assert.equal(action.title,'Utility on cooldown.');
    const iris=run('iris');expect(iris,false,'','');assert.equal(action.textContent,'Utility · V');
   }
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
@@ -467,8 +467,8 @@ test('all 58 model triggers have distinct accessible names and provide their own
 });
 
 // The real locker HUD distinguishes a live timed effect from its much
-// longer recharge, and does not rewrite accessible names on every HUD tick.
-test('utility HUD distinguishes active time from recharge for both roles in all nine chapters',()=>{
+// longer cooldown, and does not rewrite accessible names on every HUD tick.
+test('utility HUD distinguishes active time from cooldown for both roles in all nine chapters',()=>{
  const previous=globalThis.document;
  globalThis.document={createElement:t=>new Element(t)};
  try{
@@ -480,10 +480,10 @@ test('utility HUD distinguishes active time from recharge for both roles in all 
   const timed=[['iris',6],['echo',1.5],['harbor',3],['glimpse',8],['lifeline',8],['relay-tower',10]];
   for(const ep of EPISODES)for(const role of ['don','ally'])for(const [id,duration] of timed){
    const run=createRun(ep,role,'runner',id);
-   ui.update(run);assert.doesNotMatch(status.textContent,/active|recharge/);
+   ui.update(run);assert.doesNotMatch(status.textContent,/active|cooldown/);
    assert.ok(ui.activate(run).ok,id);
-   const recharge=itemFor(id).cooldown;
-   assert.match(status.textContent,new RegExp(recharge+'s recharge · '+Math.ceil(duration)+'s active'),id);
+   const cooldown=itemFor(id).cooldown;
+   assert.match(status.textContent,new RegExp(cooldown+'s cooldown · '+Math.ceil(duration)+'s active'),id);
    const count=nameWrites;
    for(let tick=0;tick<20;tick++)ui.update(run);
    assert.equal(nameWrites,count,'unchanged HUD should not mutate its accessible name');
@@ -493,20 +493,20 @@ test('utility HUD distinguishes active time from recharge for both roles in all 
    assert.match(status.textContent,/1s active$/);
    run.time=duration;ui.update(run);
    assert.doesNotMatch(status.textContent,/active/);
-   assert.match(status.textContent,/recharge/);
-   run.time=recharge;run.shieldActive=0;ui.update(run);
-   assert.doesNotMatch(status.textContent,/active|recharge/);
+   assert.match(status.textContent,/cooldown/);
+   run.time=cooldown;run.shieldActive=0;ui.update(run);
+   assert.doesNotMatch(status.textContent,/active|cooldown/);
   }
   const glyph=createRun(EPISODES[0],'don','runner','glyph');
   assert.ok(ui.activate(glyph).ok);
-  assert.match(status.textContent,/24s recharge/);
+  assert.match(status.textContent,/24s until next start/);
   assert.doesNotMatch(status.textContent,/active/,'the live glyph target already has its own timer');
   assert.match(guide.textContent,/21s/);
   const mender=createRun(EPISODES[0],'ally','runner','mender');
   mender.player.hp=50;assert.ok(ui.activate(mender).ok);
-  assert.match(status.textContent,/20s recharge/);assert.doesNotMatch(status.textContent,/active/);
+  assert.match(status.textContent,/20s cooldown/);assert.doesNotMatch(status.textContent,/active/);
   const supply=createRun(EPISODES[0],'ally','runner','supply');
-  assert.ok(ui.activate(supply).ok);assert.match(status.textContent,/10s recharge/);
+  assert.ok(ui.activate(supply).ok);assert.match(status.textContent,/10s cooldown/);
   assert.doesNotMatch(status.textContent,/active/);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
@@ -586,21 +586,21 @@ test('HUD never promises incompatible or exhausted charges; a final active effec
    const escort=['rescue','escort'].includes(ep.mode);
    const petal=createRun(ep,role,'runner','float'),before=JSON.stringify(petal);
    ui.update(petal);
-   assert.equal(status.textContent,escort?'Float Petal · 2/2':'Float Petal · Not usable in this episode');
+   assert.equal(status.textContent,escort?'Float Petal · 2/2 charges left':'Float Petal · Not usable in this episode');
    assert.equal(JSON.stringify(petal),before);
    if(!escort){assert.equal(action.getAttribute('aria-disabled'),'true');assert.match(guide.textContent,/survivor chapters/);assert.equal(ui.activate(petal).ok,false);assert.equal(JSON.stringify(petal),before);}
    const iris=createRun(ep,role,'runner','iris');
    for(let i=0;i<3;i++){iris.time=i*8;assert.ok(ui.activate(iris).ok);}
-   assert.equal(status.textContent,'Iris Compass · 0/3 · Depleted · 6s active');
+   assert.equal(status.textContent,'Iris Compass · 0/3 charges left · Depleted this attempt · 6s active');
    assert.match(guide.textContent,/Objective/);assert.equal(action.getAttribute('aria-disabled'),'true');
    iris.time+=6;ui.update(iris);
-   assert.equal(status.textContent,'Iris Compass · 0/3 · Depleted');assert.equal(guide.textContent,'No charges remaining.');
+   assert.equal(status.textContent,'Iris Compass · 0/3 charges left · Depleted this attempt');assert.equal(guide.textContent,'No charges remaining this attempt.');
    assert.equal(ui.activate(iris).ok,false);
    const glyph=createRun(ep,role,'runner','glyph');
    assert.ok(ui.activate(glyph).ok);glyph.time=24;assert.ok(ui.activate(glyph).ok);
-   assert.equal(status.textContent,'Glyph Key · 0/2 · Final sequence');assert.match(guide.textContent,/Target:/);
+   assert.equal(status.textContent,'Glyph Key · 0/2 charges left · Final sequence');assert.match(guide.textContent,/Target:/);
    assert.equal(action.getAttribute('aria-disabled'),'false');
-   glyph.time=45;ui.update(glyph);assert.equal(status.textContent,'Glyph Key · 0/2 · Depleted');
+   glyph.time=45;ui.update(glyph);assert.equal(status.textContent,'Glyph Key · 0/2 charges left · Depleted this attempt');
    assert.equal(action.getAttribute('aria-disabled'),'true');assert.equal(ui.activate(glyph).ok,false);
   }
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
@@ -839,4 +839,35 @@ test('finite utility stock does not regenerate when cooldown ends, while a fresh
    const fresh=createRun(ep,role,'runner',ui.selection(role));assert.equal(fresh.inventory.charges,item.charges);assert.equal(fresh.inventory.nextAt,0);
   }
  }finally{globalThis.document=previous;}
+});
+
+// A live Glyph sequence can be operated while its next-start timer is still
+// running. Expiry must not confuse that timer with refilling a spent charge.
+test('Glyph HUD distinguishes current puzzle, cooldown after expiry, and permanent depletion in all role/chapter contexts',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:null,onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  for(const ep of EPISODES)for(const role of ['don','ally']){
+   const run=createRun(ep,role,'runner','glyph');ui.update(run);
+   assert.equal(status.textContent,'Glyph Key · 2/2 charges left');
+   assert.ok(ui.activate(run).ok);
+   assert.equal(status.textContent,'Glyph Key · 1/2 charges left · 24s until next start');
+   assert.equal(action.getAttribute('aria-disabled'),'false','matching remains available during next-start delay');
+   run.time=21;ui.update(run);
+   assert.equal(status.textContent,'Glyph Key · 1/2 charges left · 3s cooldown');
+   assert.equal(action.getAttribute('aria-disabled'),'true');assert.equal(action.title,'Utility on cooldown.');
+   run.time=24;ui.update(run);
+   assert.equal(status.textContent,'Glyph Key · 1/2 charges left');
+   assert.ok(ui.activate(run).ok);
+   assert.equal(status.textContent,'Glyph Key · 0/2 charges left · Final sequence');
+   run.time=100;ui.update(run);
+   assert.equal(status.textContent,'Glyph Key · 0/2 charges left · Depleted this attempt');
+   assert.equal(action.getAttribute('aria-disabled'),'true');assert.equal(action.title,'No charges remaining this attempt.');
+   assert.equal(ui.activate(run).ok,false);
+   const retry=createRun(ep,role,'runner','glyph');ui.update(retry);
+   assert.equal(status.textContent,'Glyph Key · 2/2 charges left');
+  }
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });

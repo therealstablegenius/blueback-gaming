@@ -148,7 +148,7 @@ test('shared utility readiness is read-only, agrees with blocked activation, and
   const heal=run('mender');deny(heal,'no-injury','No injured teammate in reach.');
   heal.ally.hp=50;heal.ally.x=30;deny(heal,'no-injury','No injured teammate in reach.');
   heal.ally.x=3;heal.ally.z=33;ready(heal);assert.ok(useUtility(heal).ok);
-  deny(heal,'cooldown','Utility recharging.');heal.time=20;ready(heal);
+  deny(heal,'cooldown','Utility on cooldown.');heal.time=20;ready(heal);
   const tie=run('mender');tie.player.hp=tie.ally.hp=60;ready(tie);assert.ok(useUtility(tie).ok);
   assert.equal(tie.player.hp,85);assert.equal(tie.ally.hp,60);
   const relay=run('whisper');deny(relay,'full-shield','Shield energy is already full.');
@@ -162,10 +162,10 @@ test('shared utility readiness is read-only, agrees with blocked activation, and
   Object.assign(supply.player,START);ready(supply);assert.ok(useUtility(supply).ok);
   const glyph=run('glyph');glyph.inventory.charges=1;ready(glyph);assert.ok(useUtility(glyph).ok);
   assert.equal(glyph.inventory.charges,0);ready(glyph,'matching');
-  glyph.time=21;deny(glyph,'empty','No charges remaining.');
+  glyph.time=21;deny(glyph,'empty','No charges remaining this attempt.');
   for(const id of ['iris','glimpse','lifeline']){
    const s=run(id);ready(s);s.status='paused';deny(s,'inactive','Utility unavailable.');
-   s.status='playing';s.inventory.charges=0;deny(s,'empty','No charges remaining.');
+   s.status='playing';s.inventory.charges=0;deny(s,'empty','No charges remaining this attempt.');
    s.inventory.charges=1;s.status='complete';deny(s,'inactive','Utility unavailable.');
   }
  }

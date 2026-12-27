@@ -90,7 +90,7 @@ test('both already attained milestones may be archived once each, but inaccessib
  }
  const s=createRun(EPISODES[2],'ally','runner','storybox');setup(s);
  s.objects.forEach(o=>o.state='secured');
- assert.ok(useUtility(s).ok);denied(s,'cooldown');assert.match(utilityGuide(s),/Unlocked, recharging:/);s.time=8;assert.match(utilityGuide(s),/Ready to record:/);
+ assert.ok(useUtility(s).ok);denied(s,'cooldown');assert.match(utilityGuide(s),/Unlocked, on cooldown:/);s.time=8;assert.match(utilityGuide(s),/Ready to record:/);
  assert.ok(useUtility(s).ok);assert.equal(s.score,100);
  assert.equal(new Set(utilityStatus(s).archive.entries.map(e=>e.id)).size,2);
  s.time=40;denied(s,'empty');
