@@ -82,7 +82,7 @@ const look = (x, y, z, tx, ty, tz) => { Object.assign(eye, { x, y, z }); eye.yaw
 function roll(a) { W.camera.rotation.z = a; } always(() => { if (Math.abs(tilt) > 1e-4) W.camera.rotation.z = tilt; }); let tilt = 0;
 
 /** Scene headings show the way a film's slug line would, and the narrator stays quiet for them. */
-async function slug(text) { const s = $('slug'); s.textContent = text; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); await pause(STILL ? 0.5 : 2.4); }
+async function slug(text) { const s = $('slug'); s.textContent = text; s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); await pause(2.4); s.classList.remove('on'); }
 /** Plays beats a..b of an act in his order. Lines are cards; stage directions are read; camera notes call cam(text). */
 async function play(beats, cam = async () => {}, on = {}) {
   for (const b of beats) {
@@ -96,7 +96,7 @@ async function play(beats, cam = async () => {}, on = {}) {
 const split = (act) => { const i = act.beats.findIndex((b) => b.k === 'cue' && /PLAYER CONTROL|ACTION SEQUENCE/.test(b.text)); if (i < 0) return { open: act.beats, cue: null, list: [], close: [] }; const after = act.beats.slice(i + 1), li = after.findIndex((b) => b.k === 'list'); return { open: act.beats.slice(0, i), cue: act.beats[i], list: li >= 0 ? after[li].items : [], pre: li >= 0 ? after.slice(0, li) : [], close: li >= 0 ? after.slice(li + 1) : after }; };
 /** The objectives, from his list, ticked off as they happen. */
 function tasks(items) { const ul = $('tasks'); ul.replaceChildren(...items.map((t) => { const li = document.createElement('li'); li.textContent = t; return li; })); ul.hidden = !items.length; let i = 0; const next = () => { ul.children[i]?.classList.add('done'); i++; ul.children[i]?.classList.add('now'); goal(items[i] || ''); }; ul.children[0]?.classList.add('now'); goal(items[0] || ''); return next; }
-const cueCard = async (text) => { const c = $('cue'); c.textContent = text; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); snd.hit(70, 0.2, 1.2); await pause(STILL ? 0.4 : 1.6); };
+const cueCard = async (text) => { const c = $('cue'); c.textContent = text; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); snd.hit(70, 0.2, 1.2); await pause(1.6); c.classList.remove('on'); };
 /** Where the story wants you next (the tests walk there). */
 const aim = (x, z) => { if (globalThis.crossroads) globalThis.crossroads.target = x == null ? null : { x, z }; };
 const near = (o, r) => Math.hypot(o.x - eye.x, o.z - eye.z) < r;
