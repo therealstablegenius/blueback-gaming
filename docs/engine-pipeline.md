@@ -1,8 +1,8 @@
 # AXIOM graphics pipeline status
 
 Shared foundation for [graphics-north-star.md](graphics-north-star.md) section 4. The package and its API
-are described in [engine/axiom/README.md](../engine/axiom/README.md). Everything is opt-in: no existing
-game imports it yet, so game visuals and behaviour are unchanged.
+are described in [engine/axiom/README.md](../engine/axiom/README.md). Everything is opt-in. I-70 is the first
+game to use part of it (the frame-time governor); no other game imports it yet.
 
 ## Milestones
 
@@ -23,6 +23,7 @@ game imports it yet, so game visuals and behaviour are unchanged.
 `npm run build:casino` adds these to `casino-floor/`. It needs only the root install: no KTX encoder and
 no `engine/axiom/node_modules`.
 
+- `axiom-quality.js`: tiers and the frame-time governor alone, about 5 KB, no three import. I-70 loads this.
 - `axiom.webgl.js`: the package API, sharing the games' `./three.module.js` (three pinned at 0.170.0).
 - `axiom.webgpu.js` + `three.webgpu.js`: the same API on three's WebGPU build.
 - `axiom-ktx2-worker.js`, `basis_transcoder.js`, `basis_transcoder.wasm`, `BASIS-LICENSE.txt`.
@@ -79,7 +80,9 @@ The lab gate is described in the package README. Neither blocks
 
 ## Not done
 
-- No game uses the modules yet.
+- I-70 uses the frame-time governor only (resolution, through `i70-pace.js`). It keeps its own road kit, tiers and
+  WebP assets: the KTX2 versions cut texture memory but are larger to download, so they need real-device numbers first.
+- No other game uses the modules yet.
 - WebGPU on real hardware; frame-time and memory measurements on real devices.
 - KTX2 under the WebGPU renderer.
 - Baked lighting, SSGI/SSR and other effects.
