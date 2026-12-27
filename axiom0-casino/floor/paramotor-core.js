@@ -54,7 +54,7 @@ export class Paramotor {
   integrate(dt, vx, vy, vz) {
     const c = this.aero, s = c.state, m = c.mass, inv = 1 / dt;
     s[0] = this.pos.x; s[1] = this.pos.y + this.msl0; s[2] = this.pos.z; this.attitude(s);
-    c.force[0] = m * (vx - s[3]) * inv; c.force[1] = m * ((vy - s[4]) * inv + ISA.G0); c.force[2] = m * (vz - s[5]) * inv;
+    c.externalForce[0] = m * (vx - s[3]) * inv; c.externalForce[1] = m * ((vy - s[4]) * inv + ISA.G0); c.externalForce[2] = m * (vz - s[5]) * inv; // externalForce channel (2026-12-26): c.force is overwritten by the kernel's own aero total inside _evalDerivative — writing it never moved the wing
     c.torque[0] = c.torque[1] = c.torque[2] = 0; c.dt = dt; c.step();
     this.pos.x = s[0]; this.pos.y = s[1] - this.msl0; this.pos.z = s[2]; this.aeroHash = c.telemetry[5];
   }

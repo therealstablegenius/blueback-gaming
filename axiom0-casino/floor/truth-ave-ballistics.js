@@ -33,7 +33,7 @@ export class KernelBallistics {
     const c = this.core, s = c.state, m = c.mass;
     s[0] = p.pos.x; s[1] = p.pos.y + this.msl; s[2] = p.pos.z; s[3] = p.vel.x; s[4] = p.vel.y; s[5] = p.vel.z;
     s[6] = 1; s[7] = s[8] = s[9] = s[10] = s[11] = s[12] = 0;
-    c.cd0 = p.cd0 || 0; c.force[0] = c.force[2] = 0; c.force[1] = -m * ((p.grav ?? G0) - G0);
+    c.cd0 = p.cd0 || 0; c.externalForce[0] = c.externalForce[2] = 0; c.externalForce[1] = -m * ((p.grav ?? G0) - G0); // externalForce channel (2026-12-26): c.force is overwritten inside _evalDerivative
     c.torque[0] = c.torque[1] = c.torque[2] = 0; c.dt = dt; c.step();
     p.pos.x = s[0]; p.pos.y = s[1] > 0 ? s[1] - this.msl : Math.min(-1e-3, -this.msl); // the kernel stops at sea level; the game retires rounds below its street
     p.pos.z = s[2]; p.vel.x = s[3]; p.vel.y = s[4]; p.vel.z = s[5];

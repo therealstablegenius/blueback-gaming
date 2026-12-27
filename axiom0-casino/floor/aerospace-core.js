@@ -310,6 +310,12 @@ export class HyperAerospaceCore {
 
     this.force = new Float64Array(3);
     this.torque = new Float64Array(3);
+    // Force applied by an outside flight model (JetCore.integrate): the
+    // kernel adds gravity and Coriolis; the host model owns aero + thrust.
+    // Added 2026-12-26 — _evalDerivative used to overwrite this.force with
+    // its own aero total, silently discarding the host's injected force and
+    // freezing every kernel-mode JetCore at zero speed.
+    this.externalForce = new Float64Array(3);
 
     // Deterministic mean wind in local ENU (m/s); zero-alloc, set externally for scenarios
     this.wind = new Float64Array(3); // [east, up, north]
@@ -531,10 +537,10 @@ export class HyperAerospaceCore {
     const r = WGS84.A + Math.max(0.0, s[1]);
     const gLocal = WGS84.GM / (r * r);
 
-    // Total force in ENU (aero + gravity + Coriolis + GNC command if engaged)
-    this.force[0] = fdx + this.mass * corX;
-    this.force[1] = fdy - this.mass * gLocal + this.mass * corY;
-    this.force[2] = fdz + this.mass * corZ;
+    // Total force in ENU (aero + gravity + Coriolis + host-model force + GNC command if engaged)
+    this.force[0] = fdx + this.mass * corX + this.externalForce[0];
+    this.force[1] = fdy - this.mass * gLocal + this.mass * corY + this.externalForce[1];
+    this.force[2] = fdz + this.mass * corZ + this.externalForce[2];
     if (this.autopilotEngaged) {
       this.gnc.computeGuidance(s, this.mass, this.maxThrust);
       this.force[0] += this.gnc.cmdForce[0];
@@ -568,11 +574,11 @@ export class HyperAerospaceCore {
     out[4] = this.force[1] * invM;
     out[5] = this.force[2] * invM;
     // Quaternion kinematics (Hamilton, zero-alloc)
-    const wx = s[10], wy = s[11], wz = s[12];
-    out[6] = 0.5 * (-qx * wx - qy * wy - qz * wz);
-    out[7] = 0.5 * ( qw * wx + qy * wz - qz * wy);
-    out[8] = 0.5 * ( qw * wy - qx * wz + qz * wx);
-    out[9] = 0.5 * ( qw * wz + qx * wy - qy * wx);
+    const omx = s[10], omy = s[11], omz = s[12]; // angular rates — renamed 2026-12-26: this scope already holds the wind wx/wy/wz above, and the duplicate declaration was a hard SyntaxError that kept the whole kernel (and every JetCore sim on it) from loading at HEAD
+    out[6] = 0.5 * (-qx * omx - qy * omy - qz * omz);
+    out[7] = 0.5 * ( qw * omx + qy * omz - qz * omy);
+    out[8] = 0.5 * ( qw * omy - qx * omz + qz * omx);
+    out[9] = 0.5 * ( qw * omz + qx * omy - qy * omx);
     out[10] = this.torque[0] * this.invInertia[0];
     out[11] = this.torque[1] * this.invInertia[1];
     out[12] = this.torque[2] * this.invInertia[2];
