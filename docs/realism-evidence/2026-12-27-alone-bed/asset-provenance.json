@@ -1,0 +1,21 @@
+{
+  "name":"alone-medical-bed",
+  "game":"ALONE",
+  "location":"fictional Level 3 medical room",
+  "assetPath":"axiom0-casino/floor/alone-medical-bed.js",
+  "source":"Original Blueback procedural geometry, original pixel weave and normal data. No third-party binary or copyrighted texture; no license inferred for reference photographs.",
+  "rights":"Original project-authored work for Howard's Blueback repository; no new third-party asset license or transfer asserted.",
+  "referenceOnly":[
+    {"source":"Curbell Medical mattress catalog p.13","url":"https://www.curbellmedical.com/wp-content/uploads/2022/06/map1618f_bed_and_stretcher_mattress_catalog.pdf#page=15","use":"Nominal 80 x 36 x 6 inch mattress size facts only; no model or visual copying."},
+    {"source":"Agiliti/Posey brochure p.7","url":"https://myagilitiimg.agilitihealth.com/userGuides/prod546_Posey-Bed-Family-Brochure.pdf#page=7","use":"Nominal 5 inch wheel-diameter fact only; no product geometry or operating procedure copied."}
+  ],
+  "scale":{"unit":"metre","axes":"Y-up, long axis X","footprint":[1.995,0.89],"maxHeight":1.015,"mattress":[1.86,0.15,0.86],"mattressTop":0.8,"wheelDiameter":0.125,"wheelContactCount":4},
+  "format":"procedural THREE.Mesh/InstancedMesh; three 0.170.0",
+  "materials":{"enamel":{"roughness":0.49,"metalness":0.06},"steel":{"roughness":0.39,"metalness":0.65},"molded":{"roughness":0.66,"metalness":0},"rubber":{"roughness":0.88,"metalness":0},"mattress":{"roughness":0.86,"metalness":0},"pillow":{"roughness":0.9,"metalness":0},"blanket":{"roughness":0.93,"metalness":0}},
+  "quality":[{"tier":"mobile","triangles":912,"drawBatches":8,"textureResolution":32,"baseRGBABytes":8192},{"tier":"medium","triangles":1616,"drawBatches":8,"textureResolution":64,"baseRGBABytes":32768},{"tier":"high","triangles":3276,"drawBatches":8,"textureResolution":128,"baseRGBABytes":131072}],
+  "textureChannels":"Original procedural sRGB albedo, linear normal, material roughness/metalness scalars; no AO/displacement texture. Mipmapped.",
+  "collision":"Existing rectangular room-perimeter collision unchanged. No furniture collision or dynamic physics added. Geometry contact only.",
+  "compression":"No binary download; procedural CPU-generated small textures, no KTX2/meshopt or streamed GLB needed.",
+  "style":"Original fictional neutral clinical room only; not a recreation or medical-device simulation.",
+  "licenseClearance":"No imported assets, photos, trademarks, paid materials, or new dependency."
+}

@@ -1,0 +1,466 @@
+[
+  {
+    "game": "alone",
+    "version": "before",
+    "mode": "desktop",
+    "tier": "placeholder",
+    "meshBatches": 1,
+    "detailTriangles": 12,
+    "groundedWheels": 0,
+    "bounds": {
+      "min": [
+        -4,
+        0.19999998807907104,
+        -4.849999988079071
+      ],
+      "max": [
+        -2,
+        0.800000011920929,
+        -3.9500000119209293
+      ]
+    },
+    "calls": 9,
+    "sceneTriangles": 46452,
+    "chapter": 2,
+    "camera": [
+      0,
+      1.65,
+      -1.65
+    ],
+    "movementDeltaM": 0.42,
+    "boundaryX": 6.45,
+    "objectiveTransition": "Learn accessible one-finger \u2192 Select yes/no",
+    "savedChapter": "2",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "externalRequests": [],
+    "offlineOrMissingPaths": [
+      "/api/kc-today",
+      "/api/kc/tile/44/62",
+      "/api/kc/tile/44/63",
+      "/api/kc/tile/44/64",
+      "/api/kc/tile/44/65",
+      "/api/kc/tile/44/66",
+      "/api/kc/tile/45/62",
+      "/api/kc/tile/45/63",
+      "/api/kc/tile/45/64",
+      "/api/kc/tile/45/65",
+      "/api/kc/tile/45/66",
+      "/api/kc/tile/46/62",
+      "/api/kc/tile/46/63",
+      "/api/kc/tile/46/64",
+      "/api/kc/tile/46/65",
+      "/api/kc/tile/46/66",
+      "/api/kc/tile/47/62",
+      "/api/kc/tile/47/63",
+      "/api/kc/tile/47/64",
+      "/api/kc/tile/47/65",
+      "/api/kc/tile/47/66",
+      "/api/kc/tile/48/62",
+      "/api/kc/tile/48/63",
+      "/api/kc/tile/48/64",
+      "/api/kc/tile/48/65",
+      "/api/kc/tile/48/66",
+      "/before/floor/campaign/pack.json"
+    ]
+  },
+  {
+    "game": "alone",
+    "version": "after",
+    "mode": "desktop",
+    "tier": "medium",
+    "meshBatches": 8,
+    "detailTriangles": 1616,
+    "groundedWheels": 4,
+    "bounds": {
+      "min": [
+        -3.997500028461218,
+        0,
+        -4.844999992847443
+      ],
+      "max": [
+        -2.002499971538782,
+        1.0149999856948853,
+        -3.9550000071525577
+      ]
+    },
+    "calls": 16,
+    "sceneTriangles": 48056,
+    "chapter": 2,
+    "camera": [
+      0,
+      1.65,
+      -1.65
+    ],
+    "movementDeltaM": 2.31,
+    "boundaryX": 6.45,
+    "objectiveTransition": "Learn accessible one-finger \u2192 Select yes/no",
+    "savedChapter": "2",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "externalRequests": [],
+    "offlineOrMissingPaths": [
+      "/api/kc-today",
+      "/api/kc/tile/44/62",
+      "/api/kc/tile/44/63",
+      "/api/kc/tile/44/64",
+      "/api/kc/tile/44/65",
+      "/api/kc/tile/44/66",
+      "/api/kc/tile/45/62",
+      "/api/kc/tile/45/63",
+      "/api/kc/tile/45/64",
+      "/api/kc/tile/45/65",
+      "/api/kc/tile/45/66",
+      "/api/kc/tile/46/62",
+      "/api/kc/tile/46/63",
+      "/api/kc/tile/46/64",
+      "/api/kc/tile/46/65",
+      "/api/kc/tile/46/66",
+      "/api/kc/tile/47/62",
+      "/api/kc/tile/47/63",
+      "/api/kc/tile/47/64",
+      "/api/kc/tile/47/65",
+      "/api/kc/tile/47/66",
+      "/api/kc/tile/48/62",
+      "/api/kc/tile/48/63",
+      "/api/kc/tile/48/64",
+      "/api/kc/tile/48/65",
+      "/api/kc/tile/48/66",
+      "/axiom0-casino/floor/campaign/pack.json"
+    ]
+  },
+  {
+    "game": "alone",
+    "version": "before",
+    "mode": "touch",
+    "tier": "placeholder",
+    "meshBatches": 1,
+    "detailTriangles": 12,
+    "groundedWheels": 0,
+    "bounds": {
+      "min": [
+        -4,
+        0.19999998807907104,
+        -4.849999988079071
+      ],
+      "max": [
+        -2,
+        0.800000011920929,
+        -3.9500000119209293
+      ]
+    },
+    "calls": 9,
+    "sceneTriangles": 17652,
+    "chapter": 2,
+    "camera": [
+      0,
+      1.65,
+      -1.65
+    ],
+    "movementDeltaM": 2.869,
+    "boundaryX": 6.45,
+    "objectiveTransition": "Learn accessible one-finger \u2192 Select yes/no",
+    "savedChapter": "2",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "externalRequests": [],
+    "offlineOrMissingPaths": [
+      "/api/kc-today",
+      "/api/kc/tile/45/63",
+      "/api/kc/tile/45/64",
+      "/api/kc/tile/45/65",
+      "/api/kc/tile/46/63",
+      "/api/kc/tile/46/64",
+      "/api/kc/tile/46/65",
+      "/api/kc/tile/47/63",
+      "/api/kc/tile/47/64",
+      "/api/kc/tile/47/65",
+      "/before/floor/campaign/pack.json"
+    ]
+  },
+  {
+    "game": "alone",
+    "version": "after",
+    "mode": "touch",
+    "tier": "mobile",
+    "meshBatches": 8,
+    "detailTriangles": 912,
+    "groundedWheels": 4,
+    "bounds": {
+      "min": [
+        -3.997500028461218,
+        0,
+        -4.844999992847443
+      ],
+      "max": [
+        -2.002499971538782,
+        1.0149999856948853,
+        -3.9550000071525577
+      ]
+    },
+    "calls": 16,
+    "sceneTriangles": 18552,
+    "chapter": 2,
+    "camera": [
+      0,
+      1.65,
+      -1.65
+    ],
+    "movementDeltaM": 1.679,
+    "boundaryX": 6.45,
+    "objectiveTransition": "Learn accessible one-finger \u2192 Select yes/no",
+    "savedChapter": "2",
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "externalRequests": [],
+    "offlineOrMissingPaths": [
+      "/api/kc-today",
+      "/api/kc/tile/45/63",
+      "/api/kc/tile/45/64",
+      "/api/kc/tile/45/65",
+      "/api/kc/tile/46/63",
+      "/api/kc/tile/46/64",
+      "/api/kc/tile/46/65",
+      "/api/kc/tile/47/63",
+      "/api/kc/tile/47/64",
+      "/api/kc/tile/47/65",
+      "/axiom0-casino/floor/campaign/pack.json"
+    ]
+  },
+  {
+    "game": "doobeflunkin",
+    "version": "before",
+    "mode": "desktop",
+    "classBatches": [
+      [
+        "doobe-classroom-board",
+        1
+      ],
+      [
+        "doobe-classroom-chalk",
+        1
+      ],
+      [
+        "doobe-classroom-frame",
+        173
+      ],
+      [
+        "doobe-classroom-rubber",
+        61
+      ],
+      [
+        "doobe-classroom-seat",
+        24
+      ],
+      [
+        "doobe-classroom-top",
+        12
+      ]
+    ],
+    "bed": false,
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "externalRequests": [],
+    "offlineOrMissingPaths": [
+      "/api/kc-today",
+      "/api/kc/tile/39/67",
+      "/api/kc/tile/39/68",
+      "/api/kc/tile/39/69",
+      "/api/kc/tile/39/70",
+      "/api/kc/tile/39/71",
+      "/api/kc/tile/40/67",
+      "/api/kc/tile/40/68",
+      "/api/kc/tile/40/69",
+      "/api/kc/tile/40/70",
+      "/api/kc/tile/40/71",
+      "/api/kc/tile/41/67",
+      "/api/kc/tile/41/68",
+      "/api/kc/tile/41/69",
+      "/api/kc/tile/41/70",
+      "/api/kc/tile/41/71",
+      "/api/kc/tile/42/67",
+      "/api/kc/tile/42/68",
+      "/api/kc/tile/42/69",
+      "/api/kc/tile/42/70",
+      "/api/kc/tile/42/71",
+      "/api/kc/tile/43/67",
+      "/api/kc/tile/43/68",
+      "/api/kc/tile/43/69",
+      "/api/kc/tile/43/70",
+      "/api/kc/tile/43/71",
+      "/before/floor/campaign/pack.json"
+    ]
+  },
+  {
+    "game": "doobeflunkin",
+    "version": "after",
+    "mode": "desktop",
+    "classBatches": [
+      [
+        "doobe-classroom-board",
+        1
+      ],
+      [
+        "doobe-classroom-chalk",
+        1
+      ],
+      [
+        "doobe-classroom-frame",
+        173
+      ],
+      [
+        "doobe-classroom-rubber",
+        61
+      ],
+      [
+        "doobe-classroom-seat",
+        24
+      ],
+      [
+        "doobe-classroom-top",
+        12
+      ]
+    ],
+    "bed": false,
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ],
+    "externalRequests": [],
+    "offlineOrMissingPaths": [
+      "/api/kc-today",
+      "/api/kc/tile/39/67",
+      "/api/kc/tile/39/68",
+      "/api/kc/tile/39/69",
+      "/api/kc/tile/39/70",
+      "/api/kc/tile/39/71",
+      "/api/kc/tile/40/67",
+      "/api/kc/tile/40/68",
+      "/api/kc/tile/40/69",
+      "/api/kc/tile/40/70",
+      "/api/kc/tile/40/71",
+      "/api/kc/tile/41/67",
+      "/api/kc/tile/41/68",
+      "/api/kc/tile/41/69",
+      "/api/kc/tile/41/70",
+      "/api/kc/tile/41/71",
+      "/api/kc/tile/42/67",
+      "/api/kc/tile/42/68",
+      "/api/kc/tile/42/69",
+      "/api/kc/tile/42/70",
+      "/api/kc/tile/42/71",
+      "/api/kc/tile/43/67",
+      "/api/kc/tile/43/68",
+      "/api/kc/tile/43/69",
+      "/api/kc/tile/43/70",
+      "/api/kc/tile/43/71",
+      "/axiom0-casino/floor/campaign/pack.json"
+    ]
+  }
+]

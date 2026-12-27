@@ -1,0 +1,120 @@
+{
+  "base": "6489e4ca4993f1bf9f62402b1e8b378f189de66c",
+  "files": {
+    "axiom0-casino/floor/ales-core.js": {
+      "gitBlob": "1f743a72a7b56e746d0fa67f0ef31f67d3a0832d"
+    },
+    "axiom0-casino/floor/ales-models.js": {
+      "gitBlob": "1215b8dd327c5d39fe8370f8d7c66a81863e8081"
+    },
+    "axiom0-casino/floor/alone-book.js": {
+      "gitBlob": "1952203bca3dbe0847e0d5f680ec0b13e47367b5"
+    },
+    "axiom0-casino/floor/alone.html": {
+      "gitBlob": "91a96e1baa4d0c8ea50661583a39fa063eb74a19"
+    },
+    "axiom0-casino/floor/alone.js": {
+      "gitBlob": "dc7f08893dfa35348b3e5e7560ef6238363b6b86"
+    },
+    "axiom0-casino/floor/bb-campaign.js": {
+      "gitBlob": "df3cd9c2c0bd28ea2fdcaef8da3eae90da90c8d8"
+    },
+    "axiom0-casino/floor/doobeflunkin-book.js": {
+      "gitBlob": "223171b8064d2f79be0578ea31f36a2509dfd326"
+    },
+    "axiom0-casino/floor/doobeflunkin.html": {
+      "gitBlob": "0e3a7cf2c46c9d7b069bee604a7dec3fb563c7ec"
+    },
+    "axiom0-casino/floor/doobeflunkin.js": {
+      "gitBlob": "a2735dae0e78cf9f0d4a6081c56637b2eedc7dd5"
+    },
+    "axiom0-casino/floor/i70-bike.js": {
+      "gitBlob": "b6a32046591ab5168ff3f509421875ac6ea974fa"
+    },
+    "axiom0-casino/floor/i70-car.js": {
+      "gitBlob": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1"
+    },
+    "axiom0-casino/floor/i70-fleet.js": {
+      "gitBlob": "085372ec0f841055499e7d022f4af438afc6b60a"
+    },
+    "axiom0-casino/floor/i70-light.js": {
+      "gitBlob": "106176cbae4e43fd6f0f5ef58e958403e82189d6"
+    },
+    "axiom0-casino/floor/i70-vehicle.js": {
+      "gitBlob": "10b978d0328bde035ce31d9b6c713b7b755920d0"
+    },
+    "axiom0-casino/floor/kc-grid.js": {
+      "gitBlob": "5dad32a701c5e63236f18e879f4c303e032fa380"
+    },
+    "axiom0-casino/floor/kc-live.js": {
+      "gitBlob": "97c3f41a5a16098817a19923899a8fe38e9025a6"
+    },
+    "axiom0-casino/floor/kc-people.js": {
+      "gitBlob": "24d8b66a0d578b3903f50d9b714f9a97e266a89a"
+    },
+    "axiom0-casino/floor/kc-shops.js": {
+      "gitBlob": "a75c9d0fe909bd41f4eadf1dc03ffffb20195b82"
+    },
+    "axiom0-casino/floor/kc-signs.js": {
+      "gitBlob": "c32cd45ca5dc7313145b4fe5757878e8c21d8781"
+    },
+    "axiom0-casino/floor/kc-today.js": {
+      "gitBlob": "35016782a12c8ee0b90a56d24fd9bab074851c0b"
+    },
+    "axiom0-casino/floor/kc-traffic.js": {
+      "gitBlob": "aa0c631770c360fb7aa4f71f774df745c38a47f9"
+    },
+    "axiom0-casino/floor/kc3d/humans.js": {
+      "gitBlob": "666ca51e47e1da28195227c3203f1f3fcfa7fe01"
+    },
+    "axiom0-casino/floor/magic-girl-black-book.js": {
+      "gitBlob": "dfad88f3bfa35977cfc68767520de411e45a5088"
+    },
+    "axiom0-casino/floor/magic-girl-black.js": {
+      "gitBlob": "3b6440f6c1c1916eb1a38b19aec9a0b87143666c"
+    },
+    "axiom0-casino/floor/misfits-world.js": {
+      "gitBlob": "87b1e77ad7ce0216ec8b8c2b2477f9f6ed91ba92"
+    },
+    "axiom0-casino/floor/misfits.css": {
+      "gitBlob": "6b5c6bdef436cd9c1621cd330ae2e70b2a084c02"
+    },
+    "axiom0-casino/floor/motor-pool.js": {
+      "gitBlob": "1ccf52151d3c2ad0f9b59886e985e42b3989e116"
+    },
+    "axiom0-casino/floor/slaughterhaus-8-book.js": {
+      "gitBlob": "45320df5b560a75b5fdd23d6f8854c419ef44494"
+    },
+    "axiom0-casino/floor/slaughterhaus-8.js": {
+      "gitBlob": "197726a84c31e096fbb0ddaede97a023209682b5"
+    },
+    "axiom0-casino/floor/story-engine.js": {
+      "gitBlob": "5ac8658239e235697448cd1bd76e20e1dadfcc89"
+    },
+    "axiom0-casino/floor/story-kit.js": {
+      "gitBlob": "80989a23618e9406441ebeb668beda7ac15d987a"
+    },
+    "axiom0-casino/floor/the-gay-area-book.js": {
+      "gitBlob": "a0840fbd091e7978cddc43190972e275c4ea0a4e"
+    },
+    "axiom0-casino/floor/three.module.js": {
+      "source": "npm three 0.170.0 build/three.module.js",
+      "sha256": "ce1fa418de16a19495a9f72495580e3015d7745c296d3ce0485897f902ddedfb"
+    },
+    "axiom0-casino/floor/truth-ave-core.js": {
+      "gitBlob": "c52e411b6b4d8e39513a25843b6818e22511d643"
+    },
+    "axiom0-casino/floor/truth-ave-humans.js": {
+      "gitBlob": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f"
+    },
+    "axiom0-casino/floor/universe.js": {
+      "gitBlob": "d2d02be400c4e2b2ec320c5b6349921770dbb25e"
+    },
+    "axiom0-casino/floor/walk-kit.css": {
+      "gitBlob": "3365852edb51e930a5fe57ddba7ab3871c70f809"
+    },
+    "axiom0-casino/floor/walk-kit.js": {
+      "gitBlob": "dc9bf3332161244efafc8c4e6ee6f47f38d87518"
+    }
+  }
+}

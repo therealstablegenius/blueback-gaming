@@ -1,0 +1,101 @@
+{
+  "main": "6489e4ca4993f1bf9f62402b1e8b378f189de66c",
+  "proposedBranch": "realism/alone-medical-bed-20261227-0247",
+  "workflowFiles": [
+    {
+      "path": ".github/workflows/anatomy-build.yml",
+      "blob": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8"
+    },
+    {
+      "path": ".github/workflows/court-audit-gate.yml",
+      "blob": "11b43dd95d5930a7e26d24828931344681c924b2"
+    },
+    {
+      "path": ".github/workflows/deploy-azure.yml",
+      "blob": "8f89adea795d554b68d193a7144aa66c1ebd32d0"
+    },
+    {
+      "path": ".github/workflows/deploy-casino.yml",
+      "blob": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12"
+    },
+    {
+      "path": ".github/workflows/graphics-aerospace-npc.yml",
+      "blob": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363"
+    },
+    {
+      "path": ".github/workflows/graphics-bullet-cab.yml",
+      "blob": "9d4060084b9c85c66b54759131eee8ccc0f1d47c"
+    },
+    {
+      "path": ".github/workflows/graphics-domino-inspect.yml",
+      "blob": "aa402b827251de76e7f66a8a88dd323211a6db27"
+    },
+    {
+      "path": ".github/workflows/graphics-doobe-classroom.yml",
+      "blob": "b23b6e14a8df923534b71fe0dc5e7163d7223843"
+    },
+    {
+      "path": ".github/workflows/graphics-floor-domino.yml",
+      "blob": "90b368982dc91363e562cad2076cf7e3a426afcf"
+    },
+    {
+      "path": ".github/workflows/graphics-gate.yml",
+      "blob": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d"
+    },
+    {
+      "path": ".github/workflows/graphics-i70-focus.yml",
+      "blob": "9d4edad576834d0174773690b7c9385691b56de6"
+    },
+    {
+      "path": ".github/workflows/graphics-i70-road-wear.yml",
+      "blob": "a620e38030de9ee5afc628d57fdcceb09b11d00c"
+    },
+    {
+      "path": ".github/workflows/graphics-live.yml",
+      "blob": "7368d73599b081af0e7db90e55d18ea04b60a140"
+    },
+    {
+      "path": ".github/workflows/graphics-truth-modal.yml",
+      "blob": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2"
+    },
+    {
+      "path": ".github/workflows/homes-worker.yml",
+      "blob": "0378bad464f202c505f68e24993bf690616f1ef3"
+    },
+    {
+      "path": ".github/workflows/in-the-margin.yml",
+      "blob": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd"
+    },
+    {
+      "path": ".github/workflows/kc-municipal-release.yml",
+      "blob": "0c88bcf067af0cabcf0b2632590ea341eaf32d46"
+    },
+    {
+      "path": ".github/workflows/london-gauge.yml",
+      "blob": "60e468263b51494354a56257ab5864f7ecf59d15"
+    },
+    {
+      "path": ".github/workflows/map-worker.yml",
+      "blob": "9d29c694fd84960affbc27a524c3b67b81aa7daf"
+    },
+    {
+      "path": ".github/workflows/monitor.yml",
+      "blob": "cba2aa988240025d6a5998c5a45479cda78239a1"
+    },
+    {
+      "path": ".github/workflows/reserve-voices.yml",
+      "blob": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae"
+    },
+    {
+      "path": ".github/workflows/the-don-release-gate.yml",
+      "blob": "c6595d8d89a6e383b2e1029f70438503de25ab36"
+    },
+    {
+      "path": ".github/workflows/voice-worker.yml",
+      "blob": "d6973fbcb17abd0307ced6890545eca5500da073"
+    }
+  ],
+  "checked": "2026-12-27",
+  "conclusion": "No create event or matching production push workflow. Cloudflare production main only; Azure main/azure-** (deploy main only); In the Margin main/path plus schedule/manual; reserve voices main/path plus manual; voice push voices only; THE DON release gate the-don-release only. Main schedule jobs remain independently configured; not triggered by reserve push. Draft PR triggers test-only graphics-live and KC municipal verification plus shared classroom path job skipped unless its dedicated head matches. No production trigger or workflow edits.",
+  "release": "HOLD; no live publication or merge."
+}
