@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="440" viewBox="0 0 720 440"><rect x="0" y="0" width="720" height="440" fill="#0b0b0f"/>
+<rect x="0" y="0" width="720" height="440" fill="#1d2c2b"/>
+<path d="M10,40 L10,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M60,40 L60,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M110,40 L110,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M160,40 L160,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M210,40 L210,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M260,40 L260,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M310,40 L310,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M360,40 L360,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M410,40 L410,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M460,40 L460,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M510,40 L510,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M560,40 L560,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M610,40 L610,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M660,40 L660,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M710,40 L710,400" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M0,70 L720,70" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M0,120 L720,120" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M0,170 L720,170" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M0,220 L720,220" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M0,270 L720,270" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M0,320 L720,320" fill="none" stroke="#314342" stroke-width="1"/>
+<path d="M0,370 L720,370" fill="none" stroke="#314342" stroke-width="1"/>
+<rect x="355.4" y="50" width="9.200000000000045" height="340" fill="#3d454c"/>
+<rect x="355.4" y="50" width="9.200000000000045" height="340" fill="none" stroke="#b4bcc0" stroke-width="0.75"/>
+<path d="M360,55 L360,385" fill="none" stroke="#ebefeb" stroke-width="0.8" stroke-dasharray="8 7"/>
+<rect x="0" y="0" width="720" height="40" fill="#101919"/>
+<rect x="0" y="400" width="720" height="40" fill="#101919"/>
+<text x="16" y="26" fill="#f3ead2" text-anchor="start" font-family="sans-serif" font-size="19" font-weight="bold">CHECKRIDE • MODEL MAP</text>
+<text x="704" y="26" fill="#f3ead2" text-anchor="end" font-family="sans-serif" font-size="15" font-weight="normal">Not an airport chart</text>
+<text x="16" y="423" fill="#f3ead2" text-anchor="start" font-family="sans-serif" font-size="15" font-weight="normal">N ↑</text>
+<path d="M62,426 L62,418 L112,418 L112,426" fill="none" stroke="#f3ead2" stroke-width="1.5"/>
+<text x="122" y="423" fill="#f3ead2" text-anchor="start" font-family="sans-serif" font-size="15" font-weight="normal">250 m</text>
+<text x="704" y="423" fill="#f3ead2" text-anchor="end" font-family="sans-serif" font-size="15" font-weight="normal">1700 × 46 m model strip</text>
+<path d="M0,-10 L7,7 L0,4 L-7,7 Z" fill="#d9a227" transform=" translate(360 378) rotate(0)"/>
+<path d="M0,-10 L7,7 L0,4 L-7,7 Z" fill="none" stroke="#111919" stroke-width="1.1" transform=" translate(360 378) rotate(0)"/></svg>

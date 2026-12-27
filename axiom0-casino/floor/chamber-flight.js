@@ -22,6 +22,73 @@ export function onStrip(pos) {
   return Math.abs(pos.x - RWY.x) <= RWY.width / 2 && Math.abs(pos.z - RWY.z) <= RWY.length / 2;
 }
 
+// Original model-space diagram, not a survey/airport chart. Both axes
+// use one pixels/metre value, so the drawn strip agrees with onStrip().
+export function checkrideMap(pos = null) {
+  const cx = 360, cy = 220, xLimit = 316, zLimit = 168;
+  const dx = Number.isFinite(pos?.x) ? pos.x - RWY.x : 0;
+  const dz = Number.isFinite(pos?.z) ? pos.z - RWY.z : 0;
+  let pxPerM = 0.20;
+  while (Math.abs(dx) * pxPerM > xLimit || Math.abs(dz) * pxPerM > zLimit) pxPerM /= 2;
+  const project = (x, z) => ({ x: cx + (x - RWY.x) * pxPerM, y: cy + (z - RWY.z) * pxPerM });
+  const a = project(RWY.x - RWY.width / 2, RWY.z - RWY.length / 2);
+  const b = project(RWY.x + RWY.width / 2, RWY.z + RWY.length / 2);
+  const scaleM = pxPerM >= 0.2 ? 250 : pxPerM >= 0.1 ? 500 : 50 / pxPerM;
+  return { pxPerM, project, strip: { x: a.x, y: a.y, width: b.x - a.x, height: b.y - a.y },
+    marker: pos && Number.isFinite(pos.x) && Number.isFinite(pos.z) ? project(pos.x, pos.z) : null, scaleM };
+}
+
+/** Paint the abstract checkride airfield at its actual simulated scale.
+ * All materials and markings are original illustrative geometry, not
+ * an assertion about KMKC's surveyed footprint or operational markings.
+ * Aircraft is a fixed-size map symbol, not a scaled aircraft model. */
+export function drawCheckrideMap(ctx, state, palette) {
+  const m = checkrideMap(state?.pos), r = m.strip;
+  const gold = palette.gold, cream = palette.cream;
+  ctx.save();
+  ctx.clearRect(0, 0, 720, 440);
+  ctx.fillStyle = '#1d2c2b'; ctx.fillRect(0, 0, 720, 440);
+  ctx.strokeStyle = '#314342'; ctx.lineWidth = 1;
+  // A local metric grid, never invented taxiways or geographic features.
+  const grid = m.scaleM * m.pxPerM;
+  for (let x = 360 % grid; x < 720; x += grid) {
+    ctx.beginPath(); ctx.moveTo(x, 40); ctx.lineTo(x, 400); ctx.stroke();
+  }
+  for (let y = 220 % grid; y < 400; y += grid) {
+    if (y < 40) continue;
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(720, y); ctx.stroke();
+  }
+  ctx.fillStyle = '#3d454c'; ctx.fillRect(r.x, r.y, r.width, r.height);
+  ctx.strokeStyle = '#b4bcc0'; ctx.lineWidth = 0.75; ctx.strokeRect(r.x, r.y, r.width, r.height);
+  // Stylized runway centreline shown only when its geometry is legible.
+  if (r.width >= 4 && r.height >= 24) {
+    ctx.strokeStyle = '#ebefeb'; ctx.lineWidth = 0.8; ctx.setLineDash([8, 7]);
+    ctx.beginPath(); ctx.moveTo(360, r.y + 5); ctx.lineTo(360, r.y + r.height - 5); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.fillStyle = '#101919'; ctx.fillRect(0, 0, 720, 40); ctx.fillRect(0, 400, 720, 40);
+  ctx.font = 'bold 19px system-ui'; ctx.fillStyle = cream;
+  ctx.fillText('CHECKRIDE • MODEL MAP', 16, 26);
+  ctx.font = '15px system-ui'; ctx.textAlign = 'right'; ctx.fillText('Not an airport chart', 704, 26);
+  ctx.textAlign = 'left'; ctx.fillText('N ↑', 16, 423);
+  const span = m.scaleM * m.pxPerM;
+  ctx.strokeStyle = cream; ctx.lineWidth = 1.5; ctx.beginPath();
+  ctx.moveTo(62, 426); ctx.lineTo(62, 418); ctx.lineTo(62 + span, 418); ctx.lineTo(62 + span, 426); ctx.stroke();
+  ctx.fillText(m.scaleM + ' m', 72 + span, 423);
+  ctx.textAlign = 'right'; ctx.fillText(RWY.length + ' × ' + RWY.width + ' m model strip', 704, 423);
+  ctx.textAlign = 'left';
+  if (m.marker && Number.isFinite(state.heading)) {
+    ctx.save(); ctx.translate(m.marker.x, m.marker.y); ctx.rotate(state.heading);
+    ctx.fillStyle = gold; ctx.strokeStyle = '#111919'; ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(0, -10); ctx.lineTo(7, 7); ctx.lineTo(0, 4); ctx.lineTo(-7, 7); ctx.closePath(); ctx.fill(); ctx.stroke(); ctx.restore();
+  } else {
+    ctx.fillStyle = cream; ctx.font = '17px system-ui';
+    ctx.fillText('Start the checkride to roll.', 395, 221);
+  }
+  ctx.restore();
+  return m;
+}
+
 /** A checkride session on one aircraft. Drive it with step(dt, input) —
  *  the same input shape JetCore takes — or hand it to the autopilot for a
  *  demonstration ride. Phases complete from what the aircraft does. */

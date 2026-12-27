@@ -1,0 +1,117 @@
+{
+  "state": {
+    "aircraft": "skylark",
+    "name": "SKYLARK 172",
+    "weather": "calm",
+    "phase": "takeoff",
+    "t": 0,
+    "pos": {
+      "x": 0,
+      "y": 1.1,
+      "z": 790
+    },
+    "kt": 0.5,
+    "gsKt": 0,
+    "aglFt": 0,
+    "heading": 0,
+    "pitch": 0,
+    "roll": 0,
+    "throttle": 0,
+    "n1": 0.22,
+    "flaps": 1,
+    "gear": true,
+    "stall": false,
+    "onGround": true,
+    "crashed": false,
+    "liftoffKt": null,
+    "rollM": null,
+    "maxAglFt": 0,
+    "touchdown": null,
+    "aeroHash": null
+  },
+  "before": [
+    [
+      "clearRect",
+      0,
+      0,
+      720,
+      440
+    ],
+    [
+      "fillRect",
+      348,
+      20,
+      24,
+      400
+    ],
+    [
+      "strokeRect",
+      348,
+      20,
+      24,
+      400
+    ],
+    [
+      "translate",
+      360,
+      285.8333333333333
+    ],
+    [
+      "rotate",
+      0
+    ]
+  ],
+  "after": [
+    [
+      "clearRect",
+      0,
+      0,
+      720,
+      440
+    ],
+    [
+      "fillRect",
+      0,
+      0,
+      720,
+      440
+    ],
+    [
+      "fillRect",
+      355.4,
+      50,
+      9.200000000000045,
+      340
+    ],
+    [
+      "strokeRect",
+      355.4,
+      50,
+      9.200000000000045,
+      340
+    ],
+    [
+      "fillRect",
+      0,
+      0,
+      720,
+      40
+    ],
+    [
+      "fillRect",
+      0,
+      400,
+      720,
+      40
+    ],
+    [
+      "translate",
+      360,
+      378
+    ],
+    [
+      "rotate",
+      0
+    ]
+  ]
+}

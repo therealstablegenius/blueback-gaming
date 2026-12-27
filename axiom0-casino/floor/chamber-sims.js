@@ -7,7 +7,7 @@
 import { fixedStepper } from './simkit-core.js';
 import { KenworthTriples, KENWORTH_DISCLAIMER } from './kenworth-triples.js';
 import { Helicopter, HELI_DISCLAIMER } from './heli-core.js';
-import { Checkride, WEATHERS, FLIGHT_DISCLAIMER } from './chamber-flight.js';
+import { Checkride, WEATHERS, FLIGHT_DISCLAIMER, drawCheckrideMap } from './chamber-flight.js';
 import { AIRCRAFT } from './jet-core.js';
 import { ChairSim, STYLES, GUARDS, CHAIR_DISCLAIMER } from './barber-chair.js';
 import { CrossingSim, UnderpassSim } from './truth-ave-action.js';
@@ -205,13 +205,9 @@ MOUNTS['chamber-flight'] = (m) => {
     };
   };
   const draw = () => {
-    ctx.clearRect(0, 0, 720, 440);
-    ctx.fillStyle = '#23232b'; ctx.fillRect(348, 20, 24, 400); ctx.strokeStyle = GOLD; ctx.strokeRect(348, 20, 24, 400);
-    ctx.fillStyle = GOLD; ctx.fillText('KMKC 01', 336, 14);
-    if (!ride) { ctx.fillStyle = CREAM; ctx.fillText('Start the checkride to roll.', 290, 220); hud([['Aircraft', sel.value]]); return; }
-    const s = ride.state();
-    const px = 360 + Math.max(-340, Math.min(340, s.pos.x / 6)), pz = 220 + Math.max(-200, Math.min(200, s.pos.z / 12));
-    ctx.save(); ctx.translate(px, pz); ctx.rotate(s.heading); ctx.fillStyle = GOLD; ctx.beginPath(); ctx.moveTo(0, -9); ctx.lineTo(6, 7); ctx.lineTo(-6, 7); ctx.closePath(); ctx.fill(); ctx.restore();
+    const s = ride?.state() || null;
+    drawCheckrideMap(ctx, s, { gold: GOLD, cream: CREAM });
+    if (!s) { hud([['Aircraft', sel.value]]); return; }
     hud([['Aircraft', s.name], ['Phase', s.phase], ['IAS', s.kt + ' kt'], ['AGL', s.aglFt + ' ft'], ['Throttle', s.throttle], ['Flaps', s.flaps], ['Gear', s.gear ? 'down' : 'up'], ['Stall', s.stall ? 'STALL' : '—'], ['Liftoff', s.liftoffKt ? s.liftoffKt + ' kt / ' + s.rollM + ' m' : '—']]);
     report('Chamber Flight checkride', ride.reportCard());
   };
