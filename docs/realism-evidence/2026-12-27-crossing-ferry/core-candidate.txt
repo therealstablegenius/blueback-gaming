@@ -1,0 +1,15 @@
+✔ a careful swimmer who dodges, dives under boats, feeds and rests aboard can finish (360.923307ms)
+✔ a careless swimmer who never steers does not finish (235.690656ms)
+✔ the tide carries a swimmer who never corrects past the landing (18.572192ms)
+✔ diving passes under a boat; surface contact hurts (1.177715ms)
+✔ facts arrive in order and the ship can be boarded only near its ladder (22.349945ms)
+✔ the 500 lb challenge: nine bars, windows narrow, a perfect lifter clears it, a sloppy one stalls (0.542388ms)
+✔ the ship: 300 cabins, 600 people with lives, crowds move through the day, three theaters, default queues are real links (2.697316ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 882.007951

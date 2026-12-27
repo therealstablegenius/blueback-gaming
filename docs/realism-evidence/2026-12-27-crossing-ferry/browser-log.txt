@@ -1,0 +1,80 @@
+127.0.0.1 - - [27/Dec/2026 09:55:20] "GET /before/crossing.html?quality=high HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:20] "GET /before/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:20] "GET /before/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:20] "GET /before/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:20] "GET /before/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:20] "GET /before/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:20] "GET /before/bb-store.js HTTP/1.1" 200 -
+high before heading [-1, 1] draws 65 triangles 24396 progress 0.78
+127.0.0.1 - - [27/Dec/2026 09:55:25] "GET /after/crossing.html?quality=high HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:25] "GET /after/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:25] "GET /after/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:25] "GET /after/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:25] "GET /after/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:25] "GET /after/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:25] "GET /after/bb-store.js HTTP/1.1" 200 -
+high after heading [1, 1] draws 67 triangles 24588 progress 0.78
+127.0.0.1 - - [27/Dec/2026 09:55:30] "GET /before/crossing.html?quality=medium HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:30] "GET /before/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:30] "GET /before/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:30] "GET /before/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:30] "GET /before/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:30] "GET /before/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:30] "GET /before/bb-store.js HTTP/1.1" 200 -
+medium before heading [-1, 1] draws 67 triangles 25866 progress 0.78
+127.0.0.1 - - [27/Dec/2026 09:55:32] "GET /after/crossing.html?quality=medium HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:32] "GET /after/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:32] "GET /after/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:32] "GET /after/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:32] "GET /after/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:32] "GET /after/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:32] "GET /after/bb-store.js HTTP/1.1" 200 -
+medium after heading [1, 1] draws 69 triangles 26058 progress 0.78
+127.0.0.1 - - [27/Dec/2026 09:55:33] "GET /before/crossing.html?quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:33] "GET /before/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:33] "GET /before/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:33] "GET /before/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:33] "GET /before/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:33] "GET /before/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:33] "GET /before/bb-store.js HTTP/1.1" 200 -
+low before heading [-1, 1] draws 66 triangles 20450 progress 0.78
+127.0.0.1 - - [27/Dec/2026 09:55:35] "GET /after/crossing.html?quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:35] "GET /after/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:35] "GET /after/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:35] "GET /after/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:35] "GET /after/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:35] "GET /after/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:35] "GET /after/bb-store.js HTTP/1.1" 200 -
+low after heading [1, 1] draws 68 triangles 20642 progress 0.78
+127.0.0.1 - - [27/Dec/2026 09:55:37] "GET /live-before/crossing.html?quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:37] "GET /live-before/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:37] "GET /live-before/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:37] "GET /live-before/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:37] "GET /live-before/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:37] "GET /live-before/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:37] "GET /live-before/bb-store.js HTTP/1.1" 200 -
+live-before desktop real RAF progress 0.1297399999961257
+127.0.0.1 - - [27/Dec/2026 09:55:38] "GET /live-after/crossing.html?quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:38] "GET /live-after/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:38] "GET /live-after/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:38] "GET /live-after/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:38] "GET /live-after/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:38] "GET /live-after/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:38] "GET /live-after/bb-store.js HTTP/1.1" 200 -
+live-after desktop real RAF progress 0.1141399999961257
+127.0.0.1 - - [27/Dec/2026 09:55:39] "GET /live-before/crossing.html?quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:39] "GET /live-before/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:39] "GET /live-before/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:39] "GET /live-before/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:39] "GET /live-before/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:39] "GET /live-before/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:39] "GET /live-before/bb-store.js HTTP/1.1" 200 -
+live-before touch real RAF progress 0.2722199999883771
+127.0.0.1 - - [27/Dec/2026 09:55:41] "GET /live-after/crossing.html?quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:41] "GET /live-after/crossing.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:41] "GET /live-after/crossing.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:41] "GET /live-after/crossing-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:41] "GET /live-after/truth-ave-radio.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:41] "GET /live-after/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 09:55:41] "GET /live-after/bb-store.js HTTP/1.1" 200 -
+live-after touch real RAF progress 0.2178799999922514
