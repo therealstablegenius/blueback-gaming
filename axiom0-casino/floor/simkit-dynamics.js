@@ -1,10 +1,12 @@
 // Bounded classroom kinematics. Not calibrated to any OEM truck or aircraft.
-import {rigLayout} from './simkit-rig.js';
+import {RIG_REGISTRY,RIG_CONFIGS} from './simkit-rig.js';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const offset=(p,d)=>({x:p.x+Math.sin(p.yaw)*d,z:p.z+Math.cos(p.yaw)*d});
 export function yardStart(kind){
- const l=rigLayout(kind),parts=[{kind:'tractor',x:0,z:2.5,yaw:0,front:5.53,back:.8,hitch:.25}];
+ // The yard's rig resolves through the shared RigRegistry (simkit-rig.js):
+ // the manifest's build() hands back the same layout rigLayout always made.
+ const l=RIG_REGISTRY.get(RIG_CONFIGS[kind]?kind:'single').build(),parts=[{kind:'tractor',x:0,z:2.5,yaw:0,front:5.53,back:.8,hitch:.25}];
  for(const tr of l.trailers){const z=tr.rear+1.75;parts.push({kind:'trailer',x:0,z,yaw:0,front:tr.front-z,back:1.75,hitch:tr.rear-.14-z,drawbar:tr.front-.55-z});const d=l.dollies[tr.n-1];if(d)parts.push({kind:'dolly',x:0,z:d.axle,yaw:0,front:d.hitch-d.axle,back:.8,hitch:0,drawbar:d.hitch-(.14)-d.axle});}
  return {kind,parts,speed:0,steer:0,psi:120,temp:140,distance:0,maxArt:0,collision:0,hit:[],stopped:false};
 }
