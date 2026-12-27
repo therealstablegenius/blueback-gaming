@@ -1,0 +1,8 @@
+desktop before spawn {'x': 0, 'z': 3.5} spot {'label': 'Put four napkins on each table.', 'x': -8.572527594031472e-16, 'z': 5.8, 'r': 2.4, 'act': None}
+desktop before: 8 calls / 46440 triangles; objective passed
+desktop after spawn {'x': 0, 'z': 3.5} spot {'label': 'Put four napkins on each table.', 'x': -8.572527594031472e-16, 'z': 5.8, 'r': 2.4, 'act': None}
+desktop after: 13 calls / 47726 triangles; objective passed
+touch before spawn {'x': 0, 'z': 3.5} spot {'label': 'Put four napkins on each table.', 'x': -8.572527594031472e-16, 'z': 5.8, 'r': 2.4, 'act': None}
+touch before: 9 calls / 17652 triangles; objective passed
+touch after spawn {'x': 0, 'z': 3.5} spot {'label': 'Put four napkins on each table.', 'x': -8.572527594031472e-16, 'z': 5.8, 'r': 2.4, 'act': None}
+touch after: 13 calls / 18782 triangles; objective passed

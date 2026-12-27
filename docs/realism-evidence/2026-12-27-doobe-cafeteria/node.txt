@@ -1,0 +1,12 @@
+✔ metric fit and grounded support: standard (4.287774ms)
+✔ metric fit and grounded support: mobile (1.076062ms)
+✔ quality tier removes only optional bench rails (2.955184ms)
+✔ actual game scoped wiring and packaging (1.172548ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 290.183072
