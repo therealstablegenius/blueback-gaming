@@ -1,0 +1,388 @@
+{
+  "unchangedScenePairs": 44,
+  "before": {
+    "meshes": 2,
+    "tri": 112,
+    "textures": 0,
+    "bounds": [
+      [
+        -0.7799423217773438,
+        0,
+        -0.8
+      ],
+      [
+        0.7799423217773438,
+        1.3499999999999999,
+        0.8
+      ]
+    ],
+    "all": {
+      "unnamed1": [
+        {
+          "min": [
+            -0.7799423217773438,
+            0,
+            -0.8
+          ],
+          "max": [
+            0.7799423217773438,
+            1.1,
+            0.8
+          ]
+        }
+      ],
+      "unnamed2": [
+        {
+          "min": [
+            -0.09749279022216797,
+            1.05,
+            -0.1
+          ],
+          "max": [
+            0.09749279022216797,
+            1.3499999999999999,
+            0.1
+          ]
+        }
+      ]
+    }
+  },
+  "after": {
+    "meshes": 12,
+    "tri": 1776,
+    "textures": 0,
+    "bounds": [
+      [
+        -0.7620000243186951,
+        0,
+        -0.75
+      ],
+      [
+        0.7620000243186951,
+        2.3409953117370605,
+        0.75
+      ]
+    ],
+    "all": {
+      "purlin--0.56": [
+        {
+          "min": [
+            -0.715,
+            2.19240487655799,
+            -0.6022824393504392
+          ],
+          "max": [
+            0.715,
+            2.293192946765774,
+            -0.5177175606495609
+          ]
+        }
+      ],
+      "post--0.65--0.56": [
+        {
+          "min": [
+            -0.6875,
+            0,
+            -0.5975
+          ],
+          "max": [
+            -0.6125,
+            2.1971047141270232,
+            -0.5225000000000001
+          ]
+        }
+      ],
+      "post-0.65--0.56": [
+        {
+          "min": [
+            0.6125,
+            0,
+            -0.5975
+          ],
+          "max": [
+            0.6875,
+            2.1971047141270232,
+            -0.5225000000000001
+          ]
+        }
+      ],
+      "purlin-0.56": [
+        {
+          "min": [
+            -0.715,
+            1.9949186581645095,
+            0.5177175606495609
+          ],
+          "max": [
+            0.715,
+            2.0957067283722934,
+            0.6022824393504392
+          ]
+        }
+      ],
+      "post--0.65-0.56": [
+        {
+          "min": [
+            -0.6875,
+            0,
+            0.5225000000000001
+          ],
+          "max": [
+            -0.6125,
+            1.9996184957335428,
+            0.5975
+          ]
+        }
+      ],
+      "post-0.65-0.56": [
+        {
+          "min": [
+            0.6125,
+            0,
+            0.5225000000000001
+          ],
+          "max": [
+            0.6875,
+            1.9996184957335428,
+            0.5975
+          ]
+        }
+      ],
+      "roof": [
+        {
+          "min": [
+            -0.7620000243186951,
+            2.057504653930664,
+            -0.75
+          ],
+          "max": [
+            0.7620000243186951,
+            2.3409953117370605,
+            0.75
+          ]
+        }
+      ],
+      "counter-plinth": [
+        {
+          "min": [
+            -0.685,
+            0,
+            -0.07500000000000001
+          ],
+          "max": [
+            0.685,
+            0.1,
+            0.435
+          ]
+        }
+      ],
+      "counter-cabinet": [
+        {
+          "min": [
+            -0.685,
+            0.10000000000000003,
+            -0.07500000000000001
+          ],
+          "max": [
+            0.685,
+            0.99,
+            0.435
+          ]
+        }
+      ],
+      "countertop": [
+        {
+          "min": [
+            -0.74,
+            0.9899999999999999,
+            -0.12
+          ],
+          "max": [
+            0.74,
+            1.0399999999999998,
+            0.48
+          ]
+        }
+      ],
+      "cup--0.3": [
+        {
+          "min": [
+            -0.3399999991059303,
+            1.04,
+            0.17000000089406966
+          ],
+          "max": [
+            -0.26000000089406966,
+            1.1250000008940697,
+            0.24999999910593032
+          ]
+        }
+      ],
+      "cup-0.3": [
+        {
+          "min": [
+            0.26000000089406966,
+            1.04,
+            0.17000000089406966
+          ],
+          "max": [
+            0.3399999991059303,
+            1.1250000008940697,
+            0.24999999910593032
+          ]
+        }
+      ]
+    },
+    "roofSpec": {
+      "corrugationPitchM": 0.0762,
+      "corrugationDepthM": 0.0175,
+      "thicknessM": 0.0015,
+      "slopeDeg": 10,
+      "metalness": 0.62,
+      "roughness": 0.54
+    }
+  },
+  "beforeSign": "THE SLAUGHTERED LAMB'S COUSIN",
+  "afterSign": "THE SHEBEEN AT THE END OF THE STREET",
+  "targetRulesParity": true,
+  "targetDoorMeshesParity": true,
+  "repeatEntryReuse": true,
+  "browser": [
+    {
+      "mode": "desktop",
+      "tag": "before",
+      "start": {
+        "calls": 10,
+        "triangles": 1342,
+        "label": "THE SLAUGHTERED LAMB'S COUSIN",
+        "steps": 0,
+        "done": false,
+        "stageCleared": false,
+        "events": [
+          "start"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "end": {
+        "calls": 2,
+        "triangles": 4,
+        "steps": 3,
+        "done": true,
+        "stageCleared": true,
+        "events": [
+          "start",
+          "good",
+          "fold",
+          "good",
+          "fold",
+          "win"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "mode": "desktop",
+      "tag": "after",
+      "start": {
+        "calls": 20,
+        "triangles": 3006,
+        "label": "THE SHEBEEN AT THE END OF THE STREET",
+        "steps": 0,
+        "done": false,
+        "stageCleared": false,
+        "events": [
+          "start"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "end": {
+        "calls": 2,
+        "triangles": 4,
+        "steps": 3,
+        "done": true,
+        "stageCleared": true,
+        "events": [
+          "start",
+          "good",
+          "fold",
+          "good",
+          "fold",
+          "win"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "mode": "touch",
+      "tag": "before",
+      "start": {
+        "calls": 10,
+        "triangles": 1342,
+        "label": "THE SLAUGHTERED LAMB'S COUSIN",
+        "steps": 0,
+        "done": false,
+        "stageCleared": false,
+        "events": [
+          "start"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "end": {
+        "calls": 2,
+        "triangles": 4,
+        "steps": 3,
+        "done": true,
+        "stageCleared": true,
+        "events": [
+          "start",
+          "good",
+          "fold",
+          "good",
+          "fold",
+          "win"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "mode": "touch",
+      "tag": "after",
+      "start": {
+        "calls": 20,
+        "triangles": 3006,
+        "label": "THE SHEBEEN AT THE END OF THE STREET",
+        "steps": 0,
+        "done": false,
+        "stageCleared": false,
+        "events": [
+          "start"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "end": {
+        "calls": 2,
+        "triangles": 4,
+        "steps": 3,
+        "done": true,
+        "stageCleared": true,
+        "events": [
+          "start",
+          "good",
+          "fold",
+          "good",
+          "fold",
+          "win"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "errors": [],
+      "passed": true
+    }
+  ]
+}

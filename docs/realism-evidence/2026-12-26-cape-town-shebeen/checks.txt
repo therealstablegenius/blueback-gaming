@@ -1,0 +1,83 @@
+Parent 1311fb41a9ef6afb390237bdf2ec875063a9bba3; no deployment.
+=== baseline exact-source ===
+a28fceb3b37d3633857873cd1c67b92ff6f2113c
+nightmare syntax PASS
+✔ four cities, in tour order, all werewolf games (1.492019ms)
+✔ dxb: stages, roads, Fold and nightmares fit the map (1.119127ms)
+✔ cpt: stages, roads, Fold and nightmares fit the map (0.34508ms)
+✔ tyo: stages, roads, Fold and nightmares fit the map (0.212791ms)
+✔ anc: stages, roads, Fold and nightmares fit the map (0.308855ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 149.27348
+Existing aerospace syntax blocker (expected fail, not modified):
+b21defbc38c2d418b50ce8219f6956832d61e2c9
+[stdin]:571
+    const wx = s[10], wy = s[11], wz = s[12];
+          ^
+
+SyntaxError: Identifier 'wx' has already been declared
+    at checkSyntax (node:internal/main/check_syntax:84:5)
+    at node:internal/main/check_syntax:45:5
+    at ReadStream.<anonymous> (node:internal/process/execution:205:5)
+    at ReadStream.emit (node:events:514:28)
+    at endReadableNT (node:internal/streams/readable:1965:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+Node.js v24.24.0
+=== candidate exact-source ===
+2e6478d7a34479c20bfe238616a485985d4520d9
+nightmare syntax PASS
+✔ four cities, in tour order, all werewolf games (1.657448ms)
+✔ dxb: stages, roads, Fold and nightmares fit the map (0.965925ms)
+✔ cpt: stages, roads, Fold and nightmares fit the map (0.367494ms)
+✔ tyo: stages, roads, Fold and nightmares fit the map (0.269126ms)
+✔ anc: stages, roads, Fold and nightmares fit the map (0.288666ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.302727
+Existing aerospace syntax blocker (expected fail, not modified):
+b21defbc38c2d418b50ce8219f6956832d61e2c9
+[stdin]:571
+    const wx = s[10], wy = s[11], wz = s[12];
+          ^
+
+SyntaxError: Identifier 'wx' has already been declared
+    at checkSyntax (node:internal/main/check_syntax:84:5)
+    at node:internal/main/check_syntax:45:5
+    at ReadStream.<anonymous> (node:internal/process/execution:205:5)
+    at ReadStream.emit (node:events:514:28)
+    at endReadableNT (node:internal/streams/readable:1965:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+Node.js v24.24.0
+Paired fixture checks:
+CPU: 44 non-target scenes identical; target rule/door parity; support posts, plinth, countertop, seated tumblers, roof width, footprint/triangle/texture budget; repeat entrance/cleanup pass.
+Browser source-component checks: [
+  [ 'desktop', 'before', true, undefined ],
+  [ 'desktop', 'after', true, undefined ],
+  [ 'touch', 'before', true, undefined ],
+  [ 'touch', 'after', true, undefined ]
+]
+Local AXIOM core subset:
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 253.73254
+Oriole witness over 16 exported records (5 settlements, final balance 970): SINGS
+Same export with one payout quietly raised by 500: Oracle is SILENT
+Review: six paired screenshot files inspected; no verified hardware FPS.
