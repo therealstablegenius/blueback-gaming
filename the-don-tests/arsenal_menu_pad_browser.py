@@ -105,12 +105,51 @@ def case(browser, mobile, role, chapter, utility):
     focus(page,"#briefing","#equipment-toggle")
     press(page,0)
     expect(page.locator("#equipment-controls")).to_be_visible()
+    # Shoulder buttons jump between visible equipment domains without
+    # activating an equip/link/preview action or changing the saved loadout.
+    expect(page.locator("#briefing > .panel > .menu-pad-help")).to_contain_text("LB/RB jumps")
+    visible_groups = page.evaluate("""() => [...document.querySelectorAll('#equipment-catalog section:not([hidden])')].map(s=>s.querySelector('h4').textContent)""")
+    assert len(visible_groups)==12,visible_groups
+    current_group = lambda:page.evaluate("document.activeElement.closest('#equipment-catalog section')?.querySelector('h4').textContent || null")
+    initial_choice = page.evaluate("localStorage.getItem('bb-the-don-loadout-v1')")
+    press(page,5)
+    assert current_group()==visible_groups[0],current_group()
+    next_frames(page,[5])
+    assert current_group()==visible_groups[1],current_group()
+    next_frames(page,[5])
+    assert current_group()==visible_groups[1],current_group()
+    next_frames(page,[])
+    press(page,4)
+    assert current_group()==visible_groups[0],current_group()
+    press(page,4,0)
+    assert current_group()==visible_groups[-1],current_group()
+    press(page,4,5,0)
+    assert current_group()==visible_groups[-1],current_group()
+    assert page.evaluate("localStorage.getItem('bb-the-don-loadout-v1')")==initial_choice
+    expect(preview).to_be_hidden()
+    assert page.evaluate("TheDon.snapshot().screen")=="briefing"
     choose(page,"#briefing","#equipment-filter","concept")
     choose(page,"#briefing","#equipment-domain","Protection")
+    expect(page.locator("#equipment-results")).to_have_text("3 of 58 equipment entries")
+    press(page,5)
+    assert current_group()=="Protection"
+    press(page,4)
+    assert current_group()=="Protection"
+    # An empty result set disables domain jumps and keeps focus on filter.
+    page.locator("#equipment-search").fill("no-catalog-result")
+    choose(page,"#briefing","#equipment-domain","Protection")
+    press(page,5)
+    assert page.evaluate("document.activeElement.id")=="equipment-domain"
+    expect(page.locator("#equipment-results")).to_contain_text("No equipment matches")
+    page.locator("#equipment-search").fill("")
     expect(page.locator("#equipment-results")).to_have_text("3 of 58 equipment entries")
     focus(page,"#briefing",'[data-preview="veil-vest"]')
     press(page,0)
     expect(preview).to_have_attribute("data-model-id","veil-vest")
+    assert page.evaluate("document.activeElement.id")=="preview-title"
+    press(page,5)
+    assert page.evaluate("document.activeElement.id")=="preview-title"
+    expect(preview).to_have_attribute("data-rotation","0")
     press(page,1)
     expect(preview).to_be_hidden()
     next_frames(page,[1])
@@ -141,7 +180,7 @@ def case(browser, mobile, role, chapter, utility):
     press(page,2)
     page.wait_for_function("TheDon.snapshot().utility.charges===1")
     assert not errors,errors
-    print(f"{'portrait touch viewport' if mobile else 'desktop'} {role} ep{chapter}: controller role/episode, equip {utility}, PBR reduced {high_low} triangles, filters, back/neutral/disconnect, deploy and X utility; zero page errors",flush=True)
+    print(f"{'portrait touch viewport' if mobile else 'desktop'} {role} ep{chapter}: controller role/episode, equip {utility}, PBR reduced {high_low} triangles, filters, domain jumps, back/neutral/disconnect, deploy and X utility; zero page errors",flush=True)
     context.close()
 
 if __name__=="__main__":

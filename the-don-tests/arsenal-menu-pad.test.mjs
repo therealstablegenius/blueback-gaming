@@ -64,3 +64,35 @@ test('menu uses fresh standard controller edges, neutral on scope changes, blur,
  device.mapping='unknown';set();assert.equal(inspection.dataset.menuController,undefined);
  f.scope(null);set(0);assert.equal(turn.clicks,3);assert.equal(inspection.dataset.menuController,undefined);
 });
+
+test('shoulder edges jump to first enabled action per visible locker domain without activating',()=>{
+ const f=fixture(),{main,doc,select,preview,link}=f;
+ const a={id:'Infantry'},b={id:'Protection'},c={id:'Air'};
+ const section=(control,group)=>{const prior=control.closest.bind(control);control.closest=selector=>selector==='#equipment-catalog section'?group:prior(selector);return control};
+ section(preview,a);
+ section(link,b);
+ const hidden=main.items[1],disabled=main.items[2],inert=main.items[4];
+ section(hidden,c);section(disabled,c);section(inert,c);
+ // Initial focus outside catalog: RB goes to first visible domain; held
+ // input must never repeat or click a link.
+ select.focus();
+ f.set();f.set(5);assert.equal(doc.activeElement,preview);
+ f.set(5);assert.equal(doc.activeElement,preview);
+ f.set();f.set(5,0);assert.equal(doc.activeElement,link);assert.equal(link.clicks,0);
+ f.set();f.set(5);assert.equal(doc.activeElement,preview);
+ f.set();f.set(4);assert.equal(doc.activeElement,link);
+ f.set();f.set(4,5,0);assert.equal(doc.activeElement,link);assert.equal(link.clicks,0);
+ f.set();f.set(1,4,0);assert.equal(main.backs,1);assert.equal(link.clicks,0);
+ // Filters hide the other matching domain: jumps stay in the sole group.
+ link.hidden=true;
+ select.focus();
+ f.set();f.set(4);assert.equal(doc.activeElement,preview);
+ f.set();f.set(5);assert.equal(doc.activeElement,preview);
+ preview.hidden=true;
+ select.focus();
+ f.set();f.set(5);assert.equal(doc.activeElement,select);
+ // Shoulder shortcuts do not hijack ordinary campaign or preview controls.
+ f.scope({root:f.inspection,back:()=>{}});
+ f.set();f.close.focus();f.set(5);assert.equal(doc.activeElement,f.close);
+ f.set();f.set(0);assert.equal(f.close.clicks,1);
+});
