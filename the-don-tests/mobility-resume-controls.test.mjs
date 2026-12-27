@@ -7,7 +7,7 @@ import * as core from '../public/the-don/mobility-core.js';
 import {MobilityInput,MobilityMotion} from '../public/the-don/mobility-input.js';
 import {suspendMobilityForGraphics} from '../public/the-don/mobility-graphics.js';
 import {createMobilityRecords} from '../public/the-don/mobility-records.js';
-import {orderedFleet,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison} from '../public/the-don/mobility-hangar.js';
+import {browseFleet,FLEET_PROGRESS_LABELS,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison} from '../public/the-don/mobility-hangar.js';
 
 const virtualPad=(buttons=[],axes=[0,0])=>[{index:0,id:'virtual',connected:true,mapping:'standard',axes,buttons:Array.from({length:16},(_,i)=>({pressed:buttons.includes(i),value:+buttons.includes(i)}))}];
 
@@ -64,8 +64,8 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  }
  const $=id=>{assert.ok(ids.has(id),'missing UI element '+id);return ids.get(id)};
  doc.getElementById=$;doc.createElement=tag=>new Element(tag);
- $('role').value='ally';$('quality').value='auto';$('fleet-order').value='catalog';
- $('hangar').append(...['role','episode','quality','categories','fleet-order','fleet','inspect-vehicle','start','vehicle-inspection'].map($));
+ $('role').value='ally';$('quality').value='auto';$('fleet-order').value='catalog';$('fleet-progress').value='all';$('fleet-progress').options=['all','untried','rings','support','complete'].map(value=>({value,textContent:''}));
+ $('hangar').append(...['role','episode','quality','categories','fleet-order','fleet-progress','fleet-reset-filters','fleet','inspect-vehicle','start','vehicle-inspection'].map($));
  $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-quality'].map($));
  $('result').append($('again'),$('retry'));
  const storage={getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(){}};
@@ -76,7 +76,7 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const renderer=class {canRender(){return graphicsReady}setup(){}render(){draws++}close(){}telemetry(){return {}}};
  // This test-only wrapper binds the real imported logic and runs the exact
  // mobility.js top-level code with a fake DOM instead of a browser.
- const bindings={...core,MobilityInput,MobilityMotion,suspendMobilityForGraphics,createMobilityRecords,orderedFleet,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison,
+ const bindings={...core,MobilityInput,MobilityMotion,suspendMobilityForGraphics,createMobilityRecords,browseFleet,FLEET_PROGRESS_LABELS,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison,
   MobilityRenderer:renderer,createAssetPreview:()=>({show(){$('vehicle-inspection').hidden=false;$('vehicle-preview-title').focus()},close(){$('vehicle-inspection').hidden=true}}),
   document:doc,window:win,localStorage:storage,location:{origin:'https://example.test',search:'?vehicle='+craft+'&episode='+chapter+'&role='+role+(embedded?'&embedded=1':'')},
   navigator:{getGamepads:()=>pads},performance:{now:()=>now},requestAnimationFrame:raf,cancelAnimationFrame(){}};
@@ -200,5 +200,22 @@ test('controller inspection navigation stays within the open turntable and never
   tap(13);assert.equal(active(),'vehicle-preview-close');
   tap(1);assert.equal(f.$('vehicle-inspection').hidden,true);
   assert.equal(active(),'inspect-vehicle');assert.equal(f.snap(),null);
+ }
+});
+
+test('embedded hangar reset restores only cave vehicles, preserving the campaign handoff and controller focus',()=>{
+ for(const [role,episode] of [['ally',1],['don',9]]){
+  const f=fixture(role,episode,'shieldkart',{embedded:true,autoStart:false}),$=f.$;
+  assert.deepEqual($('fleet').children.map(e=>e.dataset.craft),['dustkart','shieldkart']);
+  assert.deepEqual($('fleet-progress').options.map(o=>o.textContent.slice(-3)),['(2)','(2)','(0)','(0)','(0)']);
+  $('fleet-progress').value='complete';$('fleet-search').value='absent';$('categories').children[0].click();
+  assert.equal($('fleet').children.length,0);assert.equal($('start').disabled,true);assert.equal($('fleet-reset-filters').disabled,false);
+  $('fleet-reset-filters').focus();f.tick();f.set([0]);f.tick();f.set();f.tick();
+  assert.deepEqual($('fleet').children.map(e=>e.dataset.craft),['dustkart','shieldkart']);
+  assert.equal($('fleet-progress').value,'all');assert.equal($('fleet-search').value,'');
+  assert.equal($('fleet-reset-filters').disabled,true);assert.equal($('categories').children.length,1);
+  assert.equal($('categories').children[0].dataset.group,'land');assert.equal($('role').value,role);assert.equal($('episode').value,String(episode));
+  assert.equal($('role').disabled,true);assert.equal($('episode').disabled,true);assert.equal(f.snap(),null);
+  $('start').click();f.tick();assert.equal(f.snap().id,'shieldkart');assert.equal(f.snap().role,role);assert.equal(f.snap().episode,episode);
  }
 });

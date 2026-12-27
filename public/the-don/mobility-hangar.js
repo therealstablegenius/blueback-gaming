@@ -12,8 +12,8 @@ export function fleetRecord(craft,profile){
  return {attempted,rings,support,relief,
   goalsMet:attempted&&rings===5&&(!relief||support===5)};
 }
-function matchesProgress(craft,profile,progress){
- const record=fleetRecord(craft,profile);
+export const FLEET_PROGRESS_LABELS=Object.freeze({all:'All records',untried:'No available course record',rings:'Recorded · rings remaining',support:'Recorded · support remaining',complete:'Recorded · all bests maxed'});
+function matchesProgress(record,progress){
  switch(progress){
   case 'untried':return !record.attempted;
   case 'rings':return record.attempted&&record.rings<5;
@@ -25,11 +25,12 @@ function matchesProgress(craft,profile,progress){
 // Use existing fictional names, course descriptions and station labels. Alias
 // only broad domains so a player can find a craft without knowing its name.
 const domainWords=Object.freeze({air:'air aircraft flight',personal:'air personal flyer flight',surface:'sea marine water surface',ground:'land ground relief',land:'land ground cave',sub:'sea marine water underwater submarine'});
-export function orderedFleet({kind='all',order='catalog',embedded=false,profile,query='',progress='all'}={}){
+// Facet counts use the same category/search scope as the result list.
+// Rings and support can overlap: each count is an independent filter.
+export function browseFleet({kind='all',order='catalog',embedded=false,profile,query='',progress='all'}={}){
  const terms=String(query??'').trim().toLowerCase().split(/\s+/).filter(Boolean);
  const pool=FLEET.filter(c=>{
   if(!(embedded?c.kind==='land':kind==='relief'?Boolean(reliefInfo(c.id)):kind==='all'||c.kind===kind))return false;
-  if(!matchesProgress(c,profile,progress))return false;
   if(!terms.length)return true;
   const text=[c.id,c.name,c.kind,c.style,c.station,domainWords[c.kind],...(reliefInfo(c.id)??[])].join(' ').toLowerCase();
   return terms.every(term=>text.includes(term));
@@ -40,8 +41,17 @@ export function orderedFleet({kind='all',order='catalog',embedded=false,profile,
   untried:(a,b)=>Number(tried(profile,a.id))-Number(tried(profile,b.id))
  };
  const rank=Object.hasOwn(compare,order)?compare[order]:()=>0;
- return pool.sort((a,b)=>rank(a,b)||catalogIndex.get(a.id)-catalogIndex.get(b.id));
+ const counts=Object.fromEntries(Object.keys(FLEET_PROGRESS_LABELS).map(key=>[key,0]));
+ const available=[];
+ for(const craft of pool){
+  const record=fleetRecord(craft,profile);
+  for(const key of Object.keys(counts))if(matchesProgress(record,key))counts[key]++;
+  if(matchesProgress(record,progress))available.push(craft);
+ }
+ const crafts=available.sort((a,b)=>rank(a,b)||catalogIndex.get(a.id)-catalogIndex.get(b.id));
+ return {crafts,counts};
 }
+export function orderedFleet(options){return browseFleet(options).crafts;}
 export function fleetSelection(craft,profile,persistent=true){
  const checked=tried(profile,craft.id);
  const support=reliefInfo(craft.id);

@@ -36,8 +36,8 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
  doc.createElement=tag=>new Element(tag);
  doc.querySelectorAll=()=>[];
  const $=doc.getElementById;
- $('quality').value='auto';$('fleet-order').value='catalog';
- $('hangar').append($('inspect-vehicle'),$('start'),$('fleet-pin'),$('inspect-reference'),$('inspect-comparison-selection'),$('fleet-progress'),$('vehicle-inspection'));
+ $('quality').value='auto';$('fleet-order').value='catalog';$('fleet-progress').value='all';$('fleet-progress').options=['all','untried','rings','support','complete'].map(value=>({value,textContent:''}));
+ $('hangar').append($('inspect-vehicle'),$('start'),$('fleet-pin'),$('inspect-reference'),$('inspect-comparison-selection'),$('fleet-progress'),$('fleet-reset-filters'),$('categories'),$('vehicle-inspection'));
  $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-canvas','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-turn-reverse','vehicle-preview-turn-reset','vehicle-preview-quality','vehicle-preview-stats'].map($));
  const saved=new Map();let writes=0;
  const storage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>{writes++;saved.set(key,value)}};
@@ -197,8 +197,9 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   const beforeProgress=inspections.length;
   // This fixture supplies just the native select's value/index reflection,
   // then routes a standard D-pad edge through the actual menu/frame logic.
-  progress.options=['all','untried','rings','support','complete'].map(value=>({value}));
   Object.defineProperty(progress,'selectedIndex',{get(){return this.options.findIndex(o=>o.value===this.value)},set(i){this.value=this.options[i].value}});
+  const counts=()=>Object.fromEntries(progress.options.map(o=>[o.value,Number(o.textContent.match(/\((\d+)\)$/)?.[1])]));
+  assert.deepEqual(counts(),{all:33,untried:33,rings:0,support:0,complete:0});
   changeProgress('all');progress.focus();
   buttons=[15];tick();buttons=[];tick();assert.equal(progress.value,'untried');
   assert.equal(listIds().length,33);assert.equal(doc.activeElement,progress);
@@ -209,6 +210,7 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   const seeded=JSON.stringify({courses:{deepwatch:0,cairn:5,puffer:5,aster:4},support:{cairn:3,puffer:5}});
   saved.set(gardenKey,seeded);
   changeProgress('rings');assert.deepEqual(listIds(),['aster','deepwatch']);
+  assert.deepEqual(counts(),{all:33,untried:29,rings:2,support:1,complete:1});
   assert.equal($('selected-name').textContent,'Deepwatch Explorer Submarine');
   assert.match($('fleet').children[1].children.at(-1).textContent,/Best rings 0\/5/);
   changeProgress('support');assert.deepEqual(listIds(),['cairn']);
@@ -222,6 +224,21 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   assert.ok($('inspect-comparison-selection').disabled);assert.equal($('inspect-reference').disabled,false);
   $('start').onclick();assert.equal(snap(),null);assert.equal(writes,0);
   $('fleet-clear').click();assert.deepEqual(listIds(),['puffer'],'clear search retains the course record filter');
+  // Reset all discovery filters in one controller action, but never change
+  // the reference, current role/chapter, quality, or ordering.
+  $('categories').children.find(e=>e.dataset.group==='ground').click();
+  assert.deepEqual(listIds(),[]);assert.deepEqual(counts(),{all:6,untried:5,rings:0,support:1,complete:0});
+  search.value='not-a-craft';search.dispatchEvent(new Event('input'));
+  assert.deepEqual(counts(),{all:0,untried:0,rings:0,support:0,complete:0});
+  const resetFilters=$('fleet-reset-filters');assert.equal(resetFilters.disabled,false);
+  $('fleet-order').value='steering';$('fleet-order').dispatchEvent(new Event('change'));
+  resetFilters.focus();buttons=[0];tick();buttons=[];tick();
+  assert.equal(resetFilters.disabled,true);assert.equal(progress.value,'all');assert.equal(search.value,'');
+  assert.equal($('fleet-order').value,'steering');assert.equal($('role').value,'don');assert.equal($('episode').value,'9');assert.equal($('quality').value,'auto');
+  assert.equal(doc.activeElement.dataset.group,'all');assert.equal(doc.activeElement.getAttribute('aria-pressed'),'true');
+  assert.equal($('comparison-reference').textContent,'Cairn 6 Armored Transport (reference)');
+  assert.deepEqual(counts(),{all:33,untried:29,rings:2,support:1,complete:1});
+  assert.equal(inspections.length,beforeProgress);assert.equal(renders.length,0);assert.equal(writes,0);
   $('fleet-unpin').click();changeProgress('all');
   assert.equal(listIds().length,33);
   assert.equal(saved.get(gardenKey),seeded);assert.equal(writes,0);

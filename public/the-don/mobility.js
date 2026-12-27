@@ -3,7 +3,7 @@ import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {suspendMobilityForGraphics} from './mobility-graphics.js';
 import {createMobilityRecords} from './mobility-records.js';
-import {orderedFleet,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison} from './mobility-hangar.js';
+import {browseFleet,FLEET_PROGRESS_LABELS,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison} from './mobility-hangar.js';
 import {createAssetPreview} from './arsenal-preview.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
 const embedded=query.get('embedded')==='1'&&window.parent!==window;
@@ -77,7 +77,13 @@ $('fleet-unpin').onclick=()=>{
 };
 function select(id,record=hangarProfile()){if(state||!visibleCraftIds.has(id))return;if(chosen!==id)inspection.close();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id));updateComparison(record)}
 function list(){
- const record=hangarProfile(),query=$('fleet-search').value,crafts=orderedFleet({kind:category,order:$('fleet-order').value,embedded,profile:record.profile,query,progress:$('fleet-progress').value});
+ const record=hangarProfile(),query=$('fleet-search').value,progress=$('fleet-progress');
+ const {crafts,counts}=browseFleet({kind:category,order:$('fleet-order').value,embedded,profile:record.profile,query,progress:progress.value});
+ for(const option of progress.options){
+  const label=FLEET_PROGRESS_LABELS[option.value]+' ('+counts[option.value]+')';
+  if(option.textContent!==label)option.textContent=label;
+ }
+ $('fleet-reset-filters').disabled=category===(embedded?'land':'all')&&!query&&progress.value==='all';
  visibleCraftIds=new Set(crafts.map(c=>c.id));
  selectionAvailable=visibleCraftIds.size>0;
  if(!selectionAvailable){
@@ -96,11 +102,25 @@ function list(){
  if(selectionAvailable)select(chosen,record);else updateComparison(record);
 
 }
-for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
+function selectCategory(id){
+ category=id;
+ for(const button of $('categories').children)button.setAttribute('aria-pressed',String(button.dataset.group===id));
+}
+for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.type='button';b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{selectCategory(id);list()};$('categories').append(b)}
 $('fleet-order').addEventListener('change',list);
 $('fleet-progress').addEventListener('change',list);
 $('fleet-search').addEventListener('input',list);
 $('fleet-clear').onclick=()=>{$('fleet-search').value='';list();$('fleet-search').focus()};
+$('fleet-reset-filters').onclick=()=>{
+ if(state||$('fleet-reset-filters').disabled)return;
+ // Restore discovery only; preserve order, role, chapter, quality and
+ // comparison. Embedded cave mode never exposes other domains.
+ $('fleet-search').value='';$('fleet-progress').value='all';
+ selectCategory(embedded?'land':'all');list();
+ // The reset control disables itself. Move focus to a stable, visible
+ // category button, which belongs to the standard-controller menu.
+ for(const button of $('categories').children)if(button.dataset.group===category){button.focus();break;}
+};
 list();
 function clearGraphicsNotice(){
  staticRedraw=false;
@@ -275,7 +295,8 @@ function hangar(){
  const old=renderer;renderer=null;
  try{old?.close()}catch(e){console.warn('Vehicle renderer close failed',e)}
  $('scene').replaceChildren();
- list();const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus();
+ list();const choice=$('fleet').querySelector('[aria-pressed=true]');
+ (choice??$('fleet-reset-filters')).focus();
 }
 function pause(){if(state){if(state.status==='paused'&&!renderer?.canRender())return;toggleMobilityPause(state);held.clear();last=performance.now();if(state.status==='playing'){padInput.requireNeutral();clearGraphicsNotice()}else if(state.status==='paused')staticRedraw=true;hud()}}
 function camera(){if(state&&renderer?.canRender()){state.view=state.view==='station'?'chase':'station';hud();if(state.status==='paused')staticRedraw=true;else renderer.render(state)}}

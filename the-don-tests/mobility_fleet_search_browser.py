@@ -66,6 +66,27 @@ def run(target, embedded, role, touch):
     assert target.locator('#fleet [aria-pressed=true]').get_attribute('data-craft')==expected
     assert target.evaluate('document.documentElement.scrollWidth<=innerWidth')
     assert target.evaluate('JSON.stringify(localStorage)')==initial
+    # Combine a zero-result record facet with text and domain, then recover
+    # using the new reset button without losing role, episode, or ordering.
+    progress=target.locator('#fleet-progress')
+    reset=target.locator('#fleet-reset-filters')
+    assert progress.locator('option[value=all]').inner_text().endswith('(2)' if embedded else '(12)')
+    progress.select_option('complete')
+    assert ids(target)==[] and start.is_disabled() and reset.is_enabled()
+    search.fill('unmatched imaginary craft xyz')
+    assert progress.locator('option[value=all]').inner_text().endswith('(0)')
+    if touch:
+        reset.tap()
+    else:
+        reset.focus();set_pad(target,[]);set_pad(target,[0]);set_pad(target,[])
+    assert search.input_value()=='' and progress.input_value()=='all' and reset.is_disabled()
+    assert len(ids(target))==(2 if embedded else 33)
+    assert target.locator('#fleet [aria-pressed=true]').get_attribute('data-craft')==expected
+    assert target.locator('#categories [aria-pressed=true]').get_attribute('data-group')==('land' if embedded else 'all')
+    assert target.locator('#fleet-order').input_value()==('catalog' if embedded else 'pace')
+    assert target.locator('#role').input_value()==role and target.locator('#episode').input_value()=='9'
+    assert target.evaluate('document.documentElement.scrollWidth<=innerWidth')
+    assert target.evaluate('JSON.stringify(localStorage)')==initial
     start.click();target.wait_for_function('TheDonMobility.graphics()?.drawCalls>0',timeout=30000)
     snap=target.evaluate('TheDonMobility.snapshot()')
     assert (snap['id'],snap['role'],snap['episode'])==(expected,role,9)

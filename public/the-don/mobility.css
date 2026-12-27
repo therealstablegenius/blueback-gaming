@@ -109,3 +109,9 @@
 .fleet-progress-scope{font-size:.75rem;color:#b4c8c2;margin:0 0 8px}
 .fleet-record-source{font-size:.78rem;color:#ffe29b;margin:0 0 8px}
 @media(max-width:480px){.fleet-toolbar label{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:6px}.fleet-toolbar select{width:100%;font-size:.8rem}}
+
+/* Reset is separate from clear search; record counts stay within the native select. */
+.fleet-filter-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.fleet-filter-summary .fleet-progress-scope{margin:0;line-height:1.4;min-width:0}
+#fleet-reset-filters{font-size:.8rem;flex-shrink:0;white-space:nowrap}#fleet-reset-filters:disabled{opacity:.55;cursor:default}
+@media(max-width:480px){#fleet-reset-filters{padding:8px}}

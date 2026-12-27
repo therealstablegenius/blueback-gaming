@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {FLEET,reliefInfo} from '../public/the-don/mobility-core.js';
 import {normalizeGarden} from '../public/the-don/garden-profile.js';
-import {fleetRecord,orderedFleet,renderFleetList} from '../public/the-don/mobility-hangar.js';
+import {browseFleet,fleetRecord,orderedFleet,renderFleetList,FLEET_PROGRESS_LABELS} from '../public/the-don/mobility-hangar.js';
 
 const ids=list=>list.map(c=>c.id);
 test('all 33 craft distinguish unrecorded, zero-ring, partial and maxed bests',()=>{
@@ -57,4 +57,23 @@ test('list view exposes available score or absent record without pretending miss
  assert.equal(label('puffer'),'Best rings 5/5 · Support 0/5');
  assert.equal(cards.cairn.attrs['aria-pressed'],'true');cards.puffer.onclick();assert.equal(chosen,'puffer');
  assert.equal(JSON.stringify(profile),before);
+});
+
+test('availability facets reflect category and text before progress selection, including overlapping goals and embedded scope',()=>{
+ const profile=normalizeGarden({courses:{cairn:5,bastion:2,puffer:5,dustkart:0,shieldkart:5,albatross:5},support:{cairn:5,bastion:0,puffer:3}}),before=JSON.stringify(profile);
+ const fixtures=[
+  [{},{all:33,untried:27,rings:2,support:3,complete:2}],
+  [{kind:'relief'},{all:12,untried:8,rings:1,support:3,complete:1}],
+  [{kind:'relief',query:'supply deliveries'},{all:2,untried:0,rings:1,support:2,complete:0}],
+  [{embedded:true,kind:'air'},{all:2,untried:0,rings:1,support:0,complete:1}],
+  [{query:'no such craft'},{all:0,untried:0,rings:0,support:0,complete:0}]
+ ];
+ for(const [scope,counts] of fixtures)for(const order of ['catalog','pace','steering','untried'])for(const progress of Object.keys(FLEET_PROGRESS_LABELS)){
+  const view=browseFleet({...scope,order,progress,profile});
+  assert.deepEqual(view.counts,counts);
+  assert.equal(view.crafts.length,counts[progress]);
+  assert.deepEqual(view.crafts,orderedFleet({...scope,order,progress,profile}));
+ }
+ assert.equal(JSON.stringify(profile),before);
+ assert.deepEqual(browseFleet({}).counts,{all:33,untried:33,rings:0,support:0,complete:0});
 });
