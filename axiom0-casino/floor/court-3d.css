@@ -1,0 +1,12 @@
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#15181c;color:#f5f1e8;font:15px system-ui,sans-serif}
+#court,#court canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#score{position:fixed;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);display:flex;gap:16px;padding:8px 16px;border-radius:8px;background:#11161bd9;font-size:11px;letter-spacing:.05em;white-space:nowrap;pointer-events:none}
+#score span{display:flex;flex-direction:column;align-items:center}#score b{font-size:22px;line-height:1.1;font-variant-numeric:tabular-nums}
+#menu{position:fixed;left:max(10px,env(safe-area-inset-left));top:calc(max(10px,env(safe-area-inset-top)) + 62px);max-width:min(300px,calc(100vw - 20px))}
+summary,button,#menu a{font:600 14px system-ui,sans-serif;color:#f5f1e8;background:#232b33;border:1px solid #6d7983;border-radius:7px;padding:11px 14px;min-height:44px;cursor:pointer;text-decoration:none}
+summary{width:max-content;list-style:none}#menu>div{margin-top:6px;padding:12px;background:#151b21f2;border:1px solid #56616b;border-radius:9px;display:grid;gap:8px;max-height:60dvh;overflow:auto}#menu p{margin:0;line-height:1.45}#cams{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+footer{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none}
+#shoot{pointer-events:auto;min-width:150px;min-height:58px;font-size:18px;background:#c4501b;border-color:#ff9a62;touch-action:none;user-select:none;-webkit-user-select:none}
+#meter{position:relative;width:220px;height:12px;border-radius:6px;background:#0c1013cc;overflow:hidden;visibility:hidden}#meter.on{visibility:visible}#meter i{position:absolute;left:66%;width:12%;top:0;bottom:0;background:#e9b93a}#meter b{position:absolute;left:0;top:0;bottom:0;width:100%;background:#ffffffa6;transform-origin:left;transform:scaleX(0)}
+#toast{position:fixed;left:50%;top:24%;transform:translateX(-50%);font-size:clamp(24px,7vw,44px);font-weight:800;color:#ffd35c;text-shadow:0 2px 12px #000;opacity:0;transition:opacity .2s;pointer-events:none;white-space:nowrap}#toast.show{opacity:1}
+:focus-visible{outline:3px solid #ffd35c;outline-offset:2px}
