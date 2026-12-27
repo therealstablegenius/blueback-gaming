@@ -12,8 +12,7 @@
 //     for the recording of the exact words; words with no recording are
 //     left to the AudioEngine robot, exactly as the floor narrator leaves
 //     them. Clips are named by the narrator's own name(text) hash and
-//     live in discovery-voice/ beside this module — the same sibling-
-//     folder convention as said-voice/ and sexchun8-voice/.
+//     live in said-voice/ beside this module — the shared existing narration library used by the house player.
 //   - CLIPS: rendered by the house TTS pipeline (the one that produced
 //     the KC3D full narration): /opt/hatch/bin/tts speak in Ziggy's
 //     narration voice (avocado_v2:vdc_12430), ffmpeg-normalized to mono
@@ -110,10 +109,10 @@ export const DISCOVERY_SCRIPT = Object.freeze([
 export const lineById = (id) => DISCOVERY_SCRIPT.find(l => l.id === id);
 export const lineText = (id) => lineById(id)?.text;
 /** Clip file for a line, the narrator's own naming: name(text) in the
- *  sibling discovery-voice/ folder. */
+ *  sibling said-voice/ folder. */
 export const clipFile = (text) => name(text) + '.mp3';
 export const DISCOVERY_CLIPS = Object.freeze(Object.fromEntries(
-  DISCOVERY_SCRIPT.map(l => [l.id, 'discovery-voice/' + clipFile(l.text)])));
+  DISCOVERY_SCRIPT.map(l => [l.id, 'said-voice/' + clipFile(l.text)])));
 
 const HERE = /^http/.test(import.meta.url) ? new URL('./', import.meta.url).href : '';
 
@@ -125,7 +124,7 @@ export class DiscoveryVoice {
   constructor({ narrator, engine, makeUtterance, from } = {}) {
     this.narrator = narrator || new Narrator({
       have: new Set(DISCOVERY_SCRIPT.map(l => name(l.text))),
-      from: from !== undefined ? from : HERE + 'discovery-voice/',
+      from: from !== undefined ? from : HERE + 'said-voice/',
     });
     this.engine = engine || new AudioEngine();
     this.makeUtterance = makeUtterance || ((text) => {
