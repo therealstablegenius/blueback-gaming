@@ -15,7 +15,6 @@ on:
 permissions:
   contents: read
   issues: write
-  actions: write   # the live file guard may re-run the deploy
 
 concurrency:
   group: site-monitor
@@ -47,13 +46,10 @@ jobs:
         id: check
         continue-on-error: true
         run: node deploy/monitor.mjs ${{ github.event_name != 'schedule' && '--deep' || '' }}
-      - name: Live files (republishes main if a release dropped files)
+      - name: Report missing live files
         id: files
         continue-on-error: true
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-        run: node deploy/live-files.mjs --restore
+        run: node deploy/live-files.mjs
       - name: Real-browser smoke (games boot, styled, no errors)
         id: smoke
         if: github.event_name != 'schedule' || github.event.schedule == '7 * * * *'
