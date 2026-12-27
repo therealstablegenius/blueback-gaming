@@ -59,7 +59,9 @@ export async function handle(request,env,upstream=fetch){
  headers.set('x-content-type-options','nosniff');
  headers.set('x-frame-options','DENY');
  headers.set('referrer-policy','strict-origin-when-cross-origin');
- headers.set('cache-control','no-cache');
+ // Doctor Academy is for young learners: prevent edge HTML transformations,
+ // including Cloudflare's automatic RUM script injection. Do not change other rooms.
+ headers.set('cache-control',file==='doctor-academy.html'?'public, no-cache, no-transform':'no-cache');
  return new Response(response.body,{status:response.status,headers});
 }
 export default {fetch: (request,env) => handle(request,env)};

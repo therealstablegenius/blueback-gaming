@@ -27,3 +27,17 @@ Site's access, existing games, school registrar, or data collection.
 - Production gate: existing school-only workflow runs all legacy and new browser
   tests before independent Worker deployment and rechecks public routes afterward.
   No shared game or main release authorized by this change.
+
+## v1.0.1 release gate — 2026-12-27
+
+First public deployment completed (Worker version fb1ca16b-b045-4c20-832b-16dd2842013c).
+All pre-deploy tests passed, and 28 legacy production rooms passed. The Doctor
+Academy production test failed its strict external-request assertion when
+Cloudflare injected its existing RUM beacon; the game did not introduce it.
+Do not waive the assertion. This follow-up applies `Cache-Control: public,
+no-cache, no-transform` to Doctor Academy HTML only, per Cloudflare's FAQ:
+https://developers.cloudflare.com/web-analytics/faq/ .
+CSP remains unchanged; all other school/game routes retain their original headers.
+Verify the live header and zero external browser requests before declaring
+the privacy release gate passed. Platform/server traffic logs are separate
+from student progress and remain subject to authorization.

@@ -45,3 +45,10 @@ test('hands-on simulations become primary paths; Q&A routes redirect to action-b
  const t=patchTruckHtml(html);assert(t.includes('id="blueback-fleet-mode"'));assert(t.includes('src="diesel.js"'));assert.equal(patchTruckHtml(t),t);
  const r=await handle(request('/casino-floor/diesel.html'),env,async()=>new Response(html,{headers:{'content-type':'text/html'}}));assert.equal(await r.text(),t);
 });
+test('Doctor Academy HTML opts out of edge transforms without affecting other rooms',async()=>{
+ const doctor=await handle(request('/simulation-lab/doctor-academy.html'),env);
+ assert.equal(doctor.headers.get('cache-control'),'public, no-cache, no-transform');
+ assert.match(doctor.headers.get('content-security-policy'),/script-src 'self'/);
+ const other=await handle(request('/simulation-lab/practice3d.html'),env);
+ assert.equal(other.headers.get('cache-control'),'no-cache');
+});
