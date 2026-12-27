@@ -35,32 +35,42 @@ export function normalize(snapshot,now,attribution,registry=new Map()){
     tracks.push({id:t.public_id,lat:t.lat,lon:t.lon,alt_msl_m:t.alt_msl_m,heading_deg:t.heading_deg,speed_mps:t.speed_mps,ts_ms:t.ts_ms,on_ground:t.on_ground,kind:['jet','prop','helicopter'].includes(t.kind)?t.kind:'aircraft',...aircraftAsset(t,registry),airport_relation:t.destination_icao==='KMKC'&&t.origin_icao!=='KMKC'?'INBOUND':t.origin_icao==='KMKC'&&t.destination_icao!=='KMKC'?'OUTBOUND':'UNKNOWN',source:'OBSERVED'});
     if(tracks.length>=LIMIT)break;
   }
-  return {...status('AVAILABLE',now,attribution),tracks};
+  return {...status('AVAILABLE',now,attribution),at:snapshot.at,tracks};
 }
 const json=(body,head=false,code=200)=>new Response(head?null:JSON.stringify(body),{status:code,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
+// Cache the original observation timestamp, not the time it was served.
+export function freshAtDelivery(body,now){
+  if(body.state!=='AVAILABLE')return body;
+  if(!finite(body.at,now-MAX_AGE,now+2000))return status('STALE',now,body.attribution);
+  const tracks=body.tracks.filter(t=>finite(t.ts_ms,now-MAX_AGE,now+2000));
+  if(!tracks.length&&body.tracks.length)return status('STALE',now,body.attribution);
+  return {...body,tracks};
+}
 let held=null,pending=null;
 export function forgetAir(){held=null;pending=null;}
 export async function kmkcAir(request,env={},opt={}){
-  const now=opt.now??Date.now(),head=request.method==='HEAD';
+  const clock=opt.clock??(opt.now!==undefined?()=>opt.now:Date.now);
+  const now=clock(),head=request.method==='HEAD';
   if(request.method!=='GET'&&!head)return json({error:'method'},false,405);
   if(env.KMKC_FEED_ENABLED!=='true'||!env.KMKC_FEED_URL||!env.KMKC_FEED_TOKEN||!env.KMKC_FEED_ATTRIBUTION)return json(status('NOT_CONFIGURED',now),head);
   let url;try{url=new URL(env.KMKC_FEED_URL);if(url.protocol!=='https:'||url.username||url.password)throw Error();}catch{return json(status('NOT_CONFIGURED',now),head);}
   const attribution=String(env.KMKC_FEED_ATTRIBUTION).slice(0,250);
   const key=url.href+'|'+attribution;
-  if(held?.key===key&&now-held.at<POLL_MS&&now>=held.at)return json(held.body,head);
-  if(!pending||pending.key!==key){
+  const token=env.KMKC_FEED_TOKEN,registryKey=env.KMKC_TAIL_ASSET_REGISTRY??'';
+  if(held?.key===key&&held.token===token&&held.registryKey===registryKey&&now-held.at<POLL_MS&&now>=held.at)return json(freshAtDelivery(held.body,clock()),head);
+  if(!pending||pending.key!==key||pending.token!==token||pending.registryKey!==registryKey){
     const promise=(async()=>{
       let body;
       try {
         const res=await (opt.fetch??fetch)(url.href,{headers:{Accept:'application/json',Authorization:'Bearer '+env.KMKC_FEED_TOKEN},redirect:'error',signal:AbortSignal.timeout(5000)});
         if(!res.ok)throw Error('provider');
         const raw=await res.text();if(raw.length>500000)throw Error('size');
-        body=normalize(JSON.parse(raw),now,attribution,readTailRegistry(env.KMKC_TAIL_ASSET_REGISTRY));
+        body=normalize(JSON.parse(raw),clock(),attribution,readTailRegistry(env.KMKC_TAIL_ASSET_REGISTRY));
       } catch {body=status('UNAVAILABLE',now,attribution);}
-      held={key,at:now,body};return body;
+      held={key,token,registryKey,at:clock(),body};return body;
     })();
-    pending={key,promise};
+    pending={key,token,registryKey,promise};
     promise.finally(()=>{if(pending?.promise===promise)pending=null;});
   }
-  return json(await pending.promise,head);
+  return json(freshAtDelivery(await pending.promise,clock()),head);
 }
