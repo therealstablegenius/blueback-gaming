@@ -122,6 +122,14 @@ mismatch.commit()
 mismatch.executescript(full_sql)
 mismatch.executescript(full_sql)
 assert mismatch.execute("SELECT count(*) FROM ems_call_waves").fetchone()[0]==2
+# Legacy reviews predate the explicit source binding, so they fail closed.
+try:
+    replay(mismatch,"hist","r",{},{});raise AssertionError("unbound legacy review was accepted")
+except ValueError as err:
+    assert "review required" in str(err)
+mismatch.execute("DELETE FROM ems_wave_source_reviews WHERE dataset_id='hist'")
+mismatch.execute(review_sql,("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",today))
+mismatch.commit()
 try:
     replay(mismatch,"hist","r",{},{});raise AssertionError("mismatched legacy source was replayed")
 except ValueError as err:
@@ -227,3 +235,113 @@ for sql,args in (
     except sqlite3.IntegrityError as err:
         assert "provenance" in str(err)
 print("EMS routes: mismatched writes and legacy mislabeled/orphan rows refused; valid mixed-source scenario preserved")
+
+# Regression: INSERT OR REPLACE bypassed UPDATE immutability and could silently
+# rebind an old review to changed source metadata on a connection with FKs off.
+identity=sqlite3.connect(":memory:")
+identity.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+identity.executescript(full_sql)
+for facility,kind in (("s","station"),("h","hospital")):
+    identity.execute("INSERT INTO ems_facilities VALUES(?,?,?,?,?,?,?,?)",
+                     (facility,"Fixture",kind,39.1,-94.5,"8928308280fffff","https://example.test","2026-12-25"))
+dataset_sql="INSERT INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)"
+source=("hist","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/original","fixture-a",900000000,None)
+changed=("hist","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/changed","fixture-b",900000000,None)
+identity.execute(dataset_sql,source)
+identity.execute(dataset_sql,("r","SIM","CELL_ROUTES","SYNTHETIC",None,"fixture",0,None))
+identity.execute(dataset_sql,("p","SIM","PARCEL_ROUTES","SYNTHETIC",None,"fixture",0,None))
+review=("hist","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",today)
+identity.execute(review_sql,review)
+identity.execute(wave_sql,("hist","HISTORICAL","CALL_WAVES",cell,0,10))
+identity.execute(cell_sql,("r","SIM","CELL_ROUTES",cell,"s","STATION_TO_CELL",100,"fixture"))
+identity.execute(cell_sql,("r","SIM","CELL_ROUTES",cell,"h","CELL_TO_HOSPITAL",200,"fixture"))
+identity.execute(parcel_sql,("p","SIM","PARCEL_ROUTES","parcel","s","fixture",350))
+identity.commit()
+
+def refused(conn,sql,args=()):
+    try:
+        conn.execute(sql,args)
+    except sqlite3.IntegrityError:
+        return
+    raise AssertionError("unsafe revision admitted: "+sql)
+
+for fks in (0,1):
+    identity.execute("PRAGMA foreign_keys="+str(fks))
+    identity.execute("PRAGMA recursive_triggers=OFF")
+    assert identity.execute("PRAGMA foreign_keys").fetchone()[0]==fks
+    for sql,row in (
+        (dataset_sql,changed),
+        (review_sql,("hist","EMS","EMS_AGGREGATE","changed-review","fixture-aggregate",today)),
+        (wave_sql,("hist","HISTORICAL","CALL_WAVES",cell,0,11)),
+        (cell_sql,("r","SIM","CELL_ROUTES",cell,"s","STATION_TO_CELL",999,"changed")),
+        (parcel_sql,("p","SIM","PARCEL_ROUTES","parcel","s","changed",999)),
+    ):
+        refused(identity,sql.replace("INSERT INTO","INSERT OR REPLACE INTO",1),row)
+    refused(identity,"DELETE FROM ems_datasets WHERE dataset_id='hist'")
+    refused(identity,"DELETE FROM ems_datasets WHERE dataset_id='r'")
+    refused(identity,"DELETE FROM ems_datasets WHERE dataset_id='p'")
+    identity.commit()
+    assert identity.execute("SELECT source_url,source_vintage FROM ems_datasets WHERE dataset_id='hist'").fetchone()==(source[4],source[5])
+    assert replay(identity,"hist","r",{"s":10},{"h":10})[0]["demand"]==10
+    assert coverage_bands(identity,"p")[0]["drive_sec_est"]==350
+
+# Explicit revocation removes the source binding even when foreign keys are off;
+# no historical output, or new rows, until a new human review is recorded.
+identity.execute("PRAGMA foreign_keys=OFF")
+identity.execute("DELETE FROM ems_wave_source_reviews WHERE dataset_id='hist'")
+assert identity.execute("SELECT count(*) FROM ems_wave_review_bindings").fetchone()[0]==0
+try:
+    replay(identity,"hist","r",{},{});raise AssertionError("revoked binding replayed")
+except ValueError:pass
+refused(identity,wave_sql,("hist","HISTORICAL","CALL_WAVES",cell2,0,10))
+identity.execute(review_sql,review)
+assert replay(identity,"hist","r",{"s":10},{"h":10})[0]["demand"]==10
+# Register a distinct source version; it does not inherit an earlier review.
+identity.execute(dataset_sql,("hist-new",*changed[1:]))
+refused(identity,wave_sql,("hist-new","HISTORICAL","CALL_WAVES",cell,0,10))
+assert identity.execute("SELECT count(*) FROM ems_bound_wave_reviews WHERE dataset_id='hist-new'").fetchone()[0]==0
+# Direct replacement/update of an existing binding is not ordinary review.
+bound=identity.execute("SELECT * FROM ems_wave_review_bindings WHERE dataset_id='hist'").fetchone()
+refused(identity,"INSERT OR REPLACE INTO ems_wave_review_bindings VALUES(?,?,?,?,?,?,?,?,?)",bound)
+refused(identity,"UPDATE ems_wave_review_bindings SET source_vintage='changed' WHERE dataset_id='hist'")
+# Exercise the defensive read check for a corrupt source record, without
+# weakening any deployed schema. This is a disposable fictional database.
+identity.execute("DROP TRIGGER ems_dataset_immutable")
+identity.execute("UPDATE ems_datasets SET source_vintage='corrupt-fixture' WHERE dataset_id='hist'")
+try:
+    replay(identity,"hist","r",{},{});raise AssertionError("mismatched bound source replayed")
+except ValueError as err:
+    assert "source-bound historical EMS review required" in str(err)
+refused(identity,wave_sql,("hist","HISTORICAL","CALL_WAVES",cell2,0,10))
+
+
+# Simulate the earlier schema: the unbound review actually survived a source
+# replacement. Migration does not guess that it reviewed the changed version,
+# alter any historical records, or manufacture license evidence.
+old_identity=sqlite3.connect(":memory:")
+old_identity.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+old_identity.executescript(full_sql.split("-- Dataset identity must not be silently replaced.",1)[0])
+old_identity.execute(dataset_sql,source)
+old_identity.execute(dataset_sql,("r","SIM","CELL_ROUTES","SYNTHETIC",None,"fixture",0,None))
+old_identity.execute(review_sql,review)
+old_identity.execute(wave_sql,("hist","HISTORICAL","CALL_WAVES",cell,0,10))
+old_identity.commit()
+old_identity.execute("PRAGMA foreign_keys=OFF")
+old_identity.execute("PRAGMA recursive_triggers=OFF")
+old_identity.execute(dataset_sql.replace("INSERT INTO","INSERT OR REPLACE INTO",1),changed)
+# Also model a pre-migration orphan, then refuse to reattach its records to a
+# newly registered source with the same ID.
+old_identity.execute(dataset_sql,("orphan","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/orphan","fixture",900000000,None))
+old_identity.execute(review_sql,("orphan",*review[1:]))
+old_identity.execute(wave_sql,("orphan","HISTORICAL","CALL_WAVES",cell,0,10))
+old_identity.execute("DELETE FROM ems_datasets WHERE dataset_id='orphan'")
+old_identity.commit()
+old_identity.executescript(full_sql);old_identity.executescript(full_sql)
+assert old_identity.execute("SELECT count(*) FROM ems_wave_review_bindings").fetchone()[0]==0
+assert old_identity.execute("SELECT count(*) FROM ems_call_waves").fetchone()[0]==2
+try:
+    replay(old_identity,"hist","r",{},{});raise AssertionError("stale legacy review replayed")
+except ValueError:pass
+refused(old_identity,wave_sql,("hist","HISTORICAL","CALL_WAVES",cell2,0,10))
+refused(old_identity,dataset_sql,("orphan","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/different","fixture",900000000,None))
+print("EMS source identity: replacement, orphan rebinding and unbound legacy review refused; explicit revocation/re-review preserved")

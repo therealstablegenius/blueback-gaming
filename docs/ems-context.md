@@ -51,3 +51,31 @@ coverage. Other valid datasets remain usable, including a SIM wave using
 historical route estimates (outputs still SIM, with the distinct route source).
 Tests exercise only fictional facilities and routes. No actual road-network
 coverage, historical EMS demand, licensing or live feed is asserted.
+
+### Dataset version identity and review binding
+
+A SQLite writer can use `INSERT OR REPLACE` instead of `UPDATE`. With foreign
+keys and recursive triggers disabled, the older draft could replace a dataset's
+source URL/vintage while leaving the old EMS aggregate review and rows attached.
+The synthetic regression reproduces that case. The new additive schema rejects
+replacement of existing dataset IDs, reviews, call buckets and route keys even
+on such connections. It also rejects deletion of a dataset while referenced,
+and re-registration of an ID that has legacy orphan records. Register a new
+version for source changes; do not use upsert/replace to revise a source. If an
+entire unused dataset must be removed, its references must first be resolved
+explicitly. Existing migrations remain idempotent.
+
+A new review captures the registered source URL, vintage, publication time,
+origin, authorization reference and the actual review evidence in
+`ems_wave_review_bindings`; historical inserts and replay require a matching
+current review and binding. Revoking a review removes the binding without
+deleting the historical aggregate records, including when the writer has
+foreign keys disabled. Reviews from older migrations are intentionally not
+auto-bound: the operator must verify the source version and actual permissions,
+revoke the stale review and record a new decision. Legacy data remains present
+for audit but is not implicitly authorized. A distinct source version starts
+with no review. This is database consistency protection, not a replacement for
+trusted ingestion, operator access controls, verifying licenses and proper
+aggregate privacy review; it does not authenticate the contents of imported
+data or protect the database from arbitrary privileged SQL/schema edits.
+No real data was requested, imported, reviewed or activated.

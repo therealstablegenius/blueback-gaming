@@ -159,3 +159,82 @@ WHEN NOT EXISTS (
  AND d.source_tag=NEW.source_tag AND d.kind=NEW.kind AND d.kind='CELL_ROUTES'
 )
 BEGIN SELECT RAISE(ABORT,'cell route provenance must match its dataset'); END;
+
+-- Dataset identity must not be silently replaced. SQLite REPLACE is
+-- delete+insert, and ordinary UPDATE/DELETE triggers alone cannot protect it
+-- when recursive triggers or foreign keys are disabled on a writer.
+CREATE TRIGGER IF NOT EXISTS ems_dataset_no_replacement BEFORE INSERT ON ems_datasets
+WHEN NEW.dataset_id IS NULL OR length(trim(NEW.dataset_id,char(9)||char(10)||char(13)||' '))=0
+ OR EXISTS (SELECT 1 FROM ems_datasets WHERE dataset_id=NEW.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_wave_source_reviews WHERE dataset_id=NEW.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_call_waves WHERE dataset_id=NEW.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_cell_routes WHERE dataset_id=NEW.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_parcel_routes WHERE dataset_id=NEW.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_facility_provenance WHERE dataset_id=NEW.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_wave_review_bindings WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'dataset identity already used or referenced; register a new version'); END;
+CREATE TRIGGER IF NOT EXISTS ems_dataset_no_orphan_delete BEFORE DELETE ON ems_datasets
+WHEN EXISTS (SELECT 1 FROM ems_wave_source_reviews WHERE dataset_id=OLD.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_call_waves WHERE dataset_id=OLD.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_cell_routes WHERE dataset_id=OLD.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_parcel_routes WHERE dataset_id=OLD.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_facility_provenance WHERE dataset_id=OLD.dataset_id)
+ OR EXISTS (SELECT 1 FROM ems_wave_review_bindings WHERE dataset_id=OLD.dataset_id)
+BEGIN SELECT RAISE(ABORT,'dataset still referenced; do not orphan records'); END;
+
+-- A replacement cannot revise an immutable source review, bucket or route.
+-- Explicit review deletion (revocation) remains possible.
+CREATE TRIGGER IF NOT EXISTS ems_wave_review_no_replacement BEFORE INSERT ON ems_wave_source_reviews
+WHEN EXISTS (SELECT 1 FROM ems_wave_source_reviews WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'existing EMS review must be revoked before a new review'); END;
+CREATE TRIGGER IF NOT EXISTS ems_wave_no_replacement BEFORE INSERT ON ems_call_waves
+WHEN EXISTS (SELECT 1 FROM ems_call_waves WHERE dataset_id=NEW.dataset_id
+ AND h3_r8=NEW.h3_r8 AND bucket_ms=NEW.bucket_ms)
+BEGIN SELECT RAISE(ABORT,'call wave revisions require a new dataset'); END;
+CREATE TRIGGER IF NOT EXISTS ems_parcel_route_no_replacement BEFORE INSERT ON ems_parcel_routes
+WHEN EXISTS (SELECT 1 FROM ems_parcel_routes WHERE dataset_id=NEW.dataset_id
+ AND parcel_id=NEW.parcel_id AND station_id=NEW.station_id)
+BEGIN SELECT RAISE(ABORT,'route revisions require a new dataset'); END;
+CREATE TRIGGER IF NOT EXISTS ems_cell_route_no_replacement BEFORE INSERT ON ems_cell_routes
+WHEN EXISTS (SELECT 1 FROM ems_cell_routes WHERE dataset_id=NEW.dataset_id
+ AND h3_r8=NEW.h3_r8 AND facility_id=NEW.facility_id AND direction=NEW.direction)
+BEGIN SELECT RAISE(ABORT,'route revisions require a new dataset'); END;
+
+-- Bind a *new* human-reviewed decision to the actual registered source
+-- version. Earlier review rows lack that evidence and must be reviewed again;
+-- do not backfill a binding from possibly replaced legacy source metadata.
+CREATE TABLE IF NOT EXISTS ems_wave_review_bindings (
+ dataset_id TEXT PRIMARY KEY NOT NULL REFERENCES ems_wave_source_reviews(dataset_id) ON DELETE CASCADE,
+ source_url TEXT NOT NULL,source_vintage TEXT NOT NULL,published_at_ms INTEGER NOT NULL,
+ origin TEXT NOT NULL,authorization_ref TEXT,
+ reuse_review_ref TEXT NOT NULL,aggregate_review_ref TEXT NOT NULL,reviewed_at TEXT NOT NULL
+);
+CREATE TRIGGER IF NOT EXISTS ems_wave_review_bind_source AFTER INSERT ON ems_wave_source_reviews
+BEGIN
+ INSERT INTO ems_wave_review_bindings
+ SELECT d.dataset_id,d.source_url,d.source_vintage,d.published_at_ms,d.origin,d.authorization_ref,
+ NEW.reuse_review_ref,NEW.aggregate_review_ref,NEW.reviewed_at
+ FROM ems_datasets d WHERE d.dataset_id=NEW.dataset_id;
+END;
+CREATE TRIGGER IF NOT EXISTS ems_wave_review_unbind_source AFTER DELETE ON ems_wave_source_reviews
+BEGIN DELETE FROM ems_wave_review_bindings WHERE dataset_id=OLD.dataset_id; END;
+CREATE TRIGGER IF NOT EXISTS ems_wave_binding_no_replacement BEFORE INSERT ON ems_wave_review_bindings
+WHEN EXISTS (SELECT 1 FROM ems_wave_review_bindings WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'existing review binding cannot be replaced'); END;
+CREATE TRIGGER IF NOT EXISTS ems_wave_binding_immutable BEFORE UPDATE ON ems_wave_review_bindings
+BEGIN SELECT RAISE(ABORT,'review binding cannot be modified'); END;
+CREATE VIEW IF NOT EXISTS ems_bound_wave_reviews AS
+ SELECT r.dataset_id FROM ems_current_wave_reviews c
+ JOIN ems_wave_source_reviews r USING(dataset_id)
+ JOIN ems_datasets d USING(dataset_id)
+ JOIN ems_wave_review_bindings b USING(dataset_id)
+ WHERE b.source_url IS d.source_url AND b.source_vintage IS d.source_vintage
+ AND b.published_at_ms IS d.published_at_ms AND b.origin IS d.origin
+ AND b.authorization_ref IS d.authorization_ref
+ AND b.reuse_review_ref IS r.reuse_review_ref AND b.aggregate_review_ref IS r.aggregate_review_ref
+ AND b.reviewed_at IS r.reviewed_at;
+CREATE TRIGGER IF NOT EXISTS ems_wave_requires_bound_review BEFORE INSERT ON ems_call_waves
+WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (
+ SELECT 1 FROM ems_bound_wave_reviews r WHERE r.dataset_id=NEW.dataset_id
+)
+BEGIN SELECT RAISE(ABORT,'source-bound historical EMS review required'); END;

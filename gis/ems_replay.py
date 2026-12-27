@@ -28,11 +28,11 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
     """Deterministic hourly batch accounting. Capacity means hypothetical calls/hour, not crew dispatch."""
     wave_tag=_dataset(db,waves_id,"CALL_WAVES")
     if wave_tag=="HISTORICAL":
-        # Fail closed for legacy rows or revoked reviews. Reapply the additive
-        # schema migration before using historical replay.
-        review=db.execute("SELECT 1 FROM ems_current_wave_reviews WHERE dataset_id=?", (waves_id,)).fetchone()
+        # Fail closed for legacy, revoked, or source-mismatched reviews.
+        # Reapply the additive schema and explicitly re-review old sources.
+        review=db.execute("SELECT 1 FROM ems_bound_wave_reviews WHERE dataset_id=?", (waves_id,)).fetchone()
         if not review:
-            raise ValueError("current historical EMS source review required")
+            raise ValueError("current source-bound historical EMS review required")
     route_tag=_dataset(db,routes_id,"CELL_ROUTES")
     if not isfinite(traffic_factor) or not 1<=traffic_factor<=5:
         raise ValueError("invalid traffic scenario")
