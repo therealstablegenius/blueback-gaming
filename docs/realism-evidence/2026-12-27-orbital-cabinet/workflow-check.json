@@ -1,0 +1,367 @@
+{
+  "base": "e521f503136b91015325190365127b22e1858901",
+  "branch": "realism/orbital-cabinet-20261227",
+  "scopes": [
+    "orbital-slots/**",
+    "docs/realism-evidence/2026-12-27-orbital-cabinet/**"
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/anatomy-build.yml",
+      "events": {
+        "workflow_dispatch": {
+          "inputs": {
+            "mode": {
+              "description": "probe (list the data) or build",
+              "default": "probe"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/court-audit-gate.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "sim/court/**",
+            ".github/workflows/court-audit-gate.yml",
+            "package-lock.json",
+            "package.json"
+          ]
+        },
+        "push": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "sim/court/**",
+            ".github/workflows/court-audit-gate.yml",
+            "package-lock.json",
+            "package.json"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/deploy-azure.yml",
+      "events": {
+        "push": {
+          "branches": [
+            "main",
+            "azure-**"
+          ]
+        },
+        "workflow_dispatch": ""
+      }
+    },
+    {
+      "path": ".github/workflows/deploy-casino.yml",
+      "events": {
+        "push": {
+          "branches": [
+            "main"
+          ]
+        },
+        "workflow_dispatch": ""
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-aerospace-npc.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/npc-aerospace-core.js",
+            "axiom0-casino/floor/kc-air-npcs.js",
+            "axiom0-casino/floor/kc-3d.js",
+            "axiom0-casino/floor/kc-3d.html",
+            "deploy/check-kc-air-npcs.mjs",
+            ".github/workflows/graphics-aerospace-npc.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-bullet-cab.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/bullet-cab.js",
+            "deploy/bullet-cab-paired.mjs",
+            ".github/workflows/graphics-bullet-cab.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-domino-inspect.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "public/room.js",
+            "public/room.css",
+            "deploy/domino-inspect-pair.mjs",
+            ".github/workflows/graphics-domino-inspect.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-doobe-classroom.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/story-engine.js",
+            "axiom0-casino/floor/doobeflunkin.html",
+            "axiom0-casino/floor/misfits.css",
+            "deploy/check-doobe-classroom.mjs",
+            ".github/workflows/graphics-doobe-classroom.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-floor-domino.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/dominoes.js",
+            "axiom0-casino/floor/floor.css",
+            "deploy/check-floor-domino-*.mjs",
+            ".github/workflows/graphics-floor-domino.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-gate.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "engine/axiom/**",
+            "assets/photoreal/**",
+            "axiom0-casino/floor/kc3d/*.glb",
+            ".github/workflows/graphics-gate.yml"
+          ]
+        },
+        "workflow_dispatch": ""
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-i70-focus.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/i70.js",
+            "deploy/test-i70-focus.mjs",
+            "deploy/i70-focus-pair.mjs",
+            ".github/workflows/graphics-i70-focus.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-i70-road-wear.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/i70.js",
+            "deploy/check-i70-road-wear.mjs",
+            ".github/workflows/graphics-i70-road-wear.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-live.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/**",
+            "engine/axiom/**",
+            "deploy/build-*.mjs",
+            "deploy/basis-csp.mjs",
+            "src/site-assets.ts",
+            "local.mjs",
+            "package.json",
+            ".github/workflows/graphics-live.yml"
+          ]
+        },
+        "workflow_dispatch": ""
+      }
+    },
+    {
+      "path": ".github/workflows/graphics-truth-modal.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/truth-ave.*",
+            "axiom0-casino/floor/sexchun8.js",
+            "deploy/check-truth-modal-priority.mjs",
+            ".github/workflows/graphics-truth-modal.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/homes-worker.yml",
+      "events": {
+        "schedule": [
+          {
+            "cron": "17 * * * *"
+          }
+        ],
+        "workflow_dispatch": {
+          "inputs": {
+            "force": {
+              "description": "Load the drop even if it is unchanged or much smaller",
+              "type": "boolean",
+              "default": "false"
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/in-the-margin.yml",
+      "events": {
+        "push": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "in-the-margin/**",
+            ".github/workflows/in-the-margin.yml"
+          ]
+        },
+        "schedule": [
+          {
+            "cron": "17 11 * * *"
+          }
+        ],
+        "workflow_dispatch": ""
+      }
+    },
+    {
+      "path": ".github/workflows/kc-municipal-release.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/kc-*.js",
+            "axiom0-casino/floor/kc-*.html",
+            "axiom0-casino/floor/kc-*.css",
+            "axiom0-casino/floor/public-safety-manager.js",
+            "axiom0-casino/floor/courtroom.js",
+            "axiom0-casino/floor/underground-store.js",
+            "axiom0-casino/floor/prison-sim.js",
+            "test-kc-map.mjs",
+            "test-public-safety-manager.mjs",
+            "deploy/build-casino.mjs",
+            ".github/workflows/kc-municipal-release.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/london-gauge.yml",
+      "events": {
+        "pull_request": {
+          "paths": [
+            "axiom0-casino/floor/live-feeds.js",
+            "deploy/test-london-gauge.mjs",
+            "deploy/check-london-gauge.mjs",
+            "deploy/check-anchorage-gauge.mjs",
+            "deploy/check-stl-gauge.mjs",
+            ".github/workflows/london-gauge.yml"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/map-worker.yml",
+      "events": {
+        "schedule": [
+          {
+            "cron": "41 4 * * *"
+          }
+        ],
+        "workflow_dispatch": {
+          "inputs": {
+            "count": {
+              "description": "How many places",
+              "default": "8"
+            },
+            "only": {
+              "description": "Or just these ids, with commas",
+              "default": ""
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/monitor.yml",
+      "events": {
+        "schedule": [
+          {
+            "cron": "*/10 * * * *"
+          },
+          {
+            "cron": "7 * * * *"
+          }
+        ],
+        "workflow_run": {
+          "workflows": [
+            "Deploy casino (bluebackgaming worker)"
+          ],
+          "types": [
+            "completed"
+          ]
+        },
+        "workflow_dispatch": ""
+      }
+    },
+    {
+      "path": ".github/workflows/reserve-voices.yml",
+      "events": {
+        "push": {
+          "branches": [
+            "main"
+          ],
+          "paths": [
+            "reserve/**",
+            ".github/workflows/reserve-voices.yml"
+          ]
+        },
+        "workflow_dispatch": ""
+      }
+    },
+    {
+      "path": ".github/workflows/the-don-release-gate.yml",
+      "events": {
+        "push": {
+          "branches": [
+            "the-don-release"
+          ]
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/voice-worker.yml",
+      "events": {
+        "schedule": [
+          {
+            "cron": "23 9 * * *"
+          }
+        ],
+        "workflow_dispatch": "",
+        "push": {
+          "branches": [
+            "voices"
+          ]
+        }
+      }
+    }
+  ],
+  "assessment": "No matching push or pull_request path. Monitor workflow_run follows only production deploy workflow; no deploy invocation. Independent scheduled workflows were not invoked or modified."
+}

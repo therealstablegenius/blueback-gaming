@@ -1,0 +1,90 @@
+{
+  "cases": [
+    {
+      "case": "desktop",
+      "beforeClearancePx": 27.781,
+      "afterClearancePx": 26.945,
+      "sameExport": true,
+      "sameReceipt": true,
+      "errors": 0,
+      "network": 0,
+      "beforeGrid": {
+        "x": 146.765625,
+        "y": -0.4375,
+        "w": 558.453125,
+        "h": 400.375,
+        "right": 705.21875,
+        "bottom": 399.9375
+      },
+      "afterGrid": {
+        "x": 149.046875,
+        "y": 0.4375,
+        "w": 553.90625,
+        "h": 403.25,
+        "right": 702.953125,
+        "bottom": 403.6875
+      }
+    },
+    {
+      "case": "touch",
+      "beforeClearancePx": 7.945,
+      "afterClearancePx": 11.07,
+      "sameExport": true,
+      "sameReceipt": true,
+      "errors": 0,
+      "network": 0,
+      "beforeGrid": {
+        "x": 29,
+        "y": 0,
+        "w": 332,
+        "h": 235.46875,
+        "right": 361,
+        "bottom": 235.46875
+      },
+      "afterGrid": {
+        "x": 29,
+        "y": 0,
+        "w": 332,
+        "h": 241.875,
+        "right": 361,
+        "bottom": 241.875
+      }
+    },
+    {
+      "case": "narrow",
+      "beforeClearancePx": 0.945,
+      "afterClearancePx": 5.328,
+      "sameExport": true,
+      "sameReceipt": true,
+      "errors": 0,
+      "network": 0,
+      "beforeGrid": {
+        "x": 29,
+        "y": 0,
+        "w": 262,
+        "h": 184.28125,
+        "right": 291,
+        "bottom": 184.28125
+      },
+      "afterGrid": {
+        "x": 29,
+        "y": 0,
+        "w": 262,
+        "h": 190.6875,
+        "right": 291,
+        "bottom": 190.6875
+      }
+    }
+  ],
+  "scriptSha256": [
+    "26232b18651eb9c8f979442b38db14f01e57810f4cb2f7d62d599a6a6b2d6988",
+    "a384572ac50be2eeac229e1522b1bddd8cd14635862409ba5dcaf21f8bfcda15"
+  ],
+  "sizes": {
+    "before": 38939,
+    "after": 40038,
+    "newExternalAssets": 0,
+    "newScripts": 0,
+    "newRuntimeDependencies": 0
+  }
+}

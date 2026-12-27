@@ -12,3 +12,6 @@
 
 - 2026-12-18 — Cabinet upgrade: In Progress; bounded to presentation, honest last-settled receipts, mobile accessibility and regression verification. Existing math and settlement invariants unchanged.
 - 2026-12-18 — Cabinet upgrade complete locally for review. 12/12 engine tests passed including 300k spin simulation; receipt checks passed in root test-slot-receipts.mjs. Rebuilt single-file HTML; pending release approval.
+
+- 2026-12-27 — Orbital matte cabinet and generated-source parity: In Progress; presentation only under the release freeze.
+- 2026-12-27 — Reserve only: source template reconciled with existing wide layout/fit attributes/privacy link; original static recess/neutral cabinet material and narrow labels. 15/15 package checks, targeted receipt 1/1, six parent/candidate browser cases. No logic changes. Full site assembly, physical hardware and release gates open. See docs/realism-evidence/2026-12-27-orbital-cabinet/README.md.
