@@ -45,3 +45,29 @@ This candidate reconciles only the source metadata, catalog assertions and test-
 ### December 26, 2026 — reserve revalidation basis
 
 Use the most recent confirmed successful production source, `33fbaa3a7aae8c4e08dad7bd567b939c7b01eb9d` ([Worker run 52021059888](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52021059888)), as the isolated catalog validation base. The newer `933ebdfae554bdfdb3c16215f8d565af8a7132b2` main fails its module build at a duplicate aerospace declaration; it is not a validated release base. All four catalog candidate paths were compared against both bases; there were no overlapping source edits. The current candidate is a reserve-only source review, not an attempt to release a superseded build. Public source vintage from indexed Open Data KC catalog metadata was rechecked and unchanged. Neither new planning reference changes any source's authorization or live status.
+
+### December 27, 2026 — historical fire and medical volume context
+
+Two additional official publications were reviewed by their document text and
+cataloged as `HISTORICAL_CONTEXT` (source tag `HISTORICAL`), with distinct
+vintage semantics, `LINK_ONLY`, fixed publication, no data reuse permission
+verified, and `replayEligible: false`:
+
+- [KCFD 2021 annual report, printed p. 19](https://cdn.mediavalet.com/usil/kansascity/7OYrQRKKX0O2ixH5qbgcRQ/hLSbvusYoEWelzs-0u7gMA/Original/KCFD%20annual%20report%202021.pdf#page=18).
+  Published annual statistics distinguish fire incidents from a combined
+  Rescue & EMS category. Vintage is the report year (2021), not the PDF
+  host's indexing date or the latest incident date. The combined measure
+  cannot be substituted for EMS-only demand or current response coverage.
+- [City Council Resolution 220405 (adopted May 12, 2022)](https://clerk.kcmo.gov/LegislationDetail.aspx?GUID=04FB9C96-5A4D-425D-9072-83D13B058453&ID=5650100&Options=&Search=).
+  This historical statement describes approximate annual medical-call volume
+  without defining an observation year or providing a measured time series.
+  The adoption date is publication context, not an incident reporting date.
+
+The 2026 Missouri [HB 1733 fiscal note, February 24, 2026, p. 4](https://documents.house.mo.gov/billtracking/bills261/fiscal/fispdf/4539H.01I.ORG.pdf#page=4)
+also references KCFD statistics covering 2017–2021. A more recent document
+date does not make the historical figures current. No quantities from these
+documents are ingested, converted into hourly/cell demand, extrapolated to the
+50,000 fictional population, or treated as live telemetry. They are external
+reference links only; do not redistribute data or repurpose the documents
+without separate permission and scope review. The still-missing input is
+authorized, delayed, EMS-only aggregate demand with a defined period.

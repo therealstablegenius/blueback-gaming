@@ -9,6 +9,19 @@ const resource=(entry)=>{
  const cityDataset=entry.kind==='STATIC_GIS'||entry.kind==='HISTORICAL';
  return Object.freeze({...entry,access:'LINK_ONLY',license:cityDataset?'Open Data KC general terms reviewed; dataset-specific reuse not verified':'Public resource link only; no data reuse authorized here',reviewedAt:'2026-12-26',sourceVintage:entry.sourceVintage??null,sourceVintageKind:entry.sourceVintage?'PUBLISHER_DATA_LAST_UPDATED':null,metadataEvidence:entry.sourceVintage?'INDEXED_PUBLIC_CATALOG':null,termsUrl:cityDataset?CITY_DATA_TERMS:null,termsReviewedAt:cityDataset?'2026-12-26':null});
 };
+// Published reports are historical context, not Open Data KC datasets or
+// approved aggregate call waves. A report year is not a latest-record date.
+const historicalContext=entry=>Object.freeze({
+ ...entry,kind:'HISTORICAL_CONTEXT',sourceTag:'HISTORICAL',access:'LINK_ONLY',
+ license:'Public document link only; reuse not verified',reviewedAt:'2026-12-27',
+ metadataEvidence:'PUBLISHER_DOCUMENT',updateFrequency:'FIXED_PUBLICATION',
+ termsUrl:null,termsReviewedAt:null,replayEligible:false
+});
+export function historicalContextLabel(source){
+ if(source.kind!=='HISTORICAL_CONTEXT')return null;
+ const dateLabel=source.sourceVintageKind==='REPORT_YEAR'?'Report year':'Document adoption date';
+ return 'HISTORICAL context · '+dateLabel+': '+source.sourceVintage+' · Not a current record date or replay input. Reuse not verified; no records imported.';
+}
 export const PUBLIC_SAFETY_SOURCES=Object.freeze([
  resource({service:'POLICE',label:'KCPD official services',url:'https://www.kcpolice.org/',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Police department services and public information.'}),
  resource({service:'FIRE',label:'KCFD official services',url:'https://www.kcmo.gov/city-hall/departments/fire',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Fire prevention, department information and public resources.'}),
@@ -17,7 +30,9 @@ export const PUBLIC_SAFETY_SOURCES=Object.freeze([
  radio('FIRE','Kansas City Fire radio','36219','Shared KCFD fire/EMS audio; live status not verified.'),
  radio('EMS','Kansas City EMS / ambulance radio','36219','Same KCFD fire/EMS feed, not a vehicle-position API.'),
  resource({service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'STATIC_GIS',sourceTag:'HISTORICAL',sourceVintage:'2026-11-02',updateFrequency:'AS_NEEDED',note:'Official static GIS facilities, not live incidents.'}),
- resource({service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',sourceTag:'HISTORICAL',sourceVintage:'2026-12-07',updateFrequency:'MONTHLY',note:'Monthly KCPD-dispatched records, not EMS demand or live calls.'})
+ resource({service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',sourceTag:'HISTORICAL',sourceVintage:'2026-12-07',updateFrequency:'MONTHLY',note:'Monthly KCPD-dispatched records, not EMS demand or live calls.'}),
+ historicalContext({service:'FIRE',label:'KCFD 2021 annual report',url:'https://cdn.mediavalet.com/usil/kansascity/7OYrQRKKX0O2ixH5qbgcRQ/hLSbvusYoEWelzs-0u7gMA/Original/KCFD%20annual%20report%202021.pdf#page=18',sourceVintage:'2021',sourceVintageKind:'REPORT_YEAR',sourceScope:'MIXED_RESCUE_EMS_ANNUAL',note:'Official historical annual service statistics. The Rescue & EMS category combines rescue and medical calls; not an EMS-only wave, incident feed or current coverage measure.'}),
+ historicalContext({service:'EMS',label:'Council Resolution 220405 — EMS Week',url:'https://clerk.kcmo.gov/LegislationDetail.aspx?GUID=04FB9C96-5A4D-425D-9072-83D13B058453&ID=5650100&Options=&Search=',sourceVintage:'2022-05-12',sourceVintageKind:'DOCUMENT_ADOPTION_DATE',sourceScope:'ANNUAL_MEDICAL_CALL_CONTEXT',note:'Historical city council statement about annual medical call volume, without a defined observation year or hourly/cell counts. Not a measured replay series or live service feed.'})
 ]);
 const TYPES=Object.freeze({POLICE:'Community assistance exercise',FIRE:'Fire-service readiness exercise',EMS:'Medical-service readiness exercise'});
 const STAGES=Object.freeze(['QUEUED','ASSIGNED_SIM','COMPLETE_SIM']);
@@ -51,6 +66,8 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
    const terms=document.createElement('a');terms.href=source.termsUrl;terms.target='_blank';terms.rel='noopener noreferrer';terms.textContent='Open Data KC terms (link only)';
    const meta=document.createElement('small');meta.textContent='Publisher-reported data update (indexed catalog): '+(source.sourceVintage??'unverified')+'; not the latest record date. Update cadence: '+(source.updateFrequency==='MONTHLY'?'monthly':'as needed')+'. Dataset-specific reuse not verified. No records imported. ';
    meta.append(terms);item.append(meta);
+  }else if(source.kind==='HISTORICAL_CONTEXT'){
+   const meta=document.createElement('small');meta.textContent=historicalContextLabel(source);item.append(meta);
   }
   links.append(item);
  }

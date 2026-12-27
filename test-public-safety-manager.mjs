@@ -15,13 +15,13 @@ try {
 test.after(async()=>{await rm(moduleDir,{recursive:true,force:true});});
 const floor=name=>import(pathToFileURL(join(moduleDir,name+'.js')).href);
 
-const {PUBLIC_SAFETY_SOURCES,PublicSafetyCallManager}=await floor('public-safety-manager');
+const {PUBLIC_SAFETY_SOURCES,PublicSafetyCallManager,historicalContextLabel}=await floor('public-safety-manager');
 const {POPULATION,ageFor,occupation,staff,units,onDuty,onSafetyDuty,congregation,populationStats,churchEvent,PLACES,isOpen,PlayWallet}=await floor('kc-living-core');
 test('police fire and EMS all have external listening sources, not live incident feeds',()=>{
  for(const service of ['POLICE','FIRE','EMS']){
   const row=PUBLIC_SAFETY_SOURCES.find(x=>x.service===service&&x.kind==='EXTERNAL_AUDIO');assert.ok(row);assert.match(row.url,/^https:\/\/status\.broadcastify\.com\/listen\/feed\//);
  }
- assert.ok(PUBLIC_SAFETY_SOURCES.every(x=>['EXTERNAL_AUDIO','HISTORICAL','STATIC_GIS','OFFICIAL_RESOURCE'].includes(x.kind)));
+ assert.ok(PUBLIC_SAFETY_SOURCES.every(x=>['EXTERNAL_AUDIO','HISTORICAL','STATIC_GIS','OFFICIAL_RESOURCE','HISTORICAL_CONTEXT'].includes(x.kind)));
 });
 test('SIM calls progress deterministically, reject arbitrary service and do not expose GPS',()=>{
  const q=new PublicSafetyCallManager();assert.equal(q.add('LIVE'),null);
@@ -48,14 +48,34 @@ test('source catalog keeps official stations and monthly police records separate
   if(source.kind==='STATIC_GIS'||source.kind==='HISTORICAL'){
    assert.equal(source.sourceTag,'HISTORICAL');assert.equal(source.sourceVintageKind,'PUBLISHER_DATA_LAST_UPDATED');assert.equal(source.metadataEvidence,'INDEXED_PUBLIC_CATALOG');
    assert.equal(source.termsUrl,'https://data.kcmo.org/terms');assert.equal(source.termsReviewedAt,'2026-12-26');assert.match(source.license,/dataset-specific reuse not verified/);
+  }else if(source.kind==='HISTORICAL_CONTEXT'){
+   assert.equal(source.sourceTag,'HISTORICAL');assert.equal(source.replayEligible,false);
+   assert.equal(source.metadataEvidence,'PUBLISHER_DOCUMENT');assert.equal(source.updateFrequency,'FIXED_PUBLICATION');
+   assert.match(source.license,/reuse not verified/);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);
   }else{assert.equal(source.sourceVintage,null);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);}
-  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:'2026-12-26');
+  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:source.kind==='HISTORICAL_CONTEXT'?'2026-12-27':'2026-12-26');
  }
  for(const service of ['POLICE','FIRE','EMS'])assert.ok(PUBLIC_SAFETY_SOURCES.some(s=>s.kind==='OFFICIAL_RESOURCE'&&s.service===service));
  const ems=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='EMS'&&s.kind==='OFFICIAL_RESOURCE'),fireAgency=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='FIRE'&&s.kind==='OFFICIAL_RESOURCE');
  assert.notEqual(ems.url,fireAgency.url);assert.match(ems.url,/emergency-medical-services-ems$/);
 });
 
+
+test('historical municipal publications are dated link-only context, not EMS replay or live inputs',()=>{
+ const context=PUBLIC_SAFETY_SOURCES.filter(s=>s.kind==='HISTORICAL_CONTEXT');
+ assert.equal(context.length,2);
+ const [report,resolution]=context;
+ assert.equal(report.service,'FIRE');assert.equal(report.sourceScope,'MIXED_RESCUE_EMS_ANNUAL');
+ assert.equal(report.sourceVintage,'2021');assert.equal(report.sourceVintageKind,'REPORT_YEAR');
+ assert.match(report.note,/not an EMS-only wave/);
+ assert.equal(resolution.service,'EMS');assert.equal(resolution.sourceScope,'ANNUAL_MEDICAL_CALL_CONTEXT');
+ assert.equal(resolution.sourceVintage,'2022-05-12');assert.equal(resolution.sourceVintageKind,'DOCUMENT_ADOPTION_DATE');
+ assert.match(resolution.note,/without a defined observation year/);
+ assert.match(historicalContextLabel(report),/Report year: 2021/);
+ assert.match(historicalContextLabel(resolution),/Document adoption date: 2022-05-12/);
+ for(const s of context){assert.equal(s.replayEligible,false);assert.match(historicalContextLabel(s),/Not a current record date or replay input/);assert.equal(s.access,'LINK_ONLY');assert.equal(s.termsUrl,null);}
+ assert.equal(historicalContextLabel(PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='STATIC_GIS')),null);
+});
 
 const {MunicipalDocket,municipalDocket,municipalCustody,isMunicipalHeld}=await floor('kc-municipal-justice');
 const {admitMunicipalCase,cells}=await floor('underground-store');
