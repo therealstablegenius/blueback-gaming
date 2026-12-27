@@ -2,6 +2,7 @@
 /** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
 export const SITE_REDIRECTS: Record<string,string> = {
   '/level-zero':'/casino-floor/level-zero.html','/level-zero/':'/casino-floor/level-zero.html',
+  '/mystery-reels':'/casino-floor/mystery-reels.html','/mystery-reels/':'/casino-floor/mystery-reels.html',
   '/genine':'/genine/index.html','/genine/':'/genine/index.html',
   '/no-one-can-hear-you-scream':'/no-one-can-hear-you-scream/index.html','/no-one-can-hear-you-scream/':'/no-one-can-hear-you-scream/index.html','/no-one-can-hear-you-screaming':'/no-one-can-hear-you-scream/index.html',
   '/the-don':'/the-don/index.html','/the-don/':'/the-don/index.html',
@@ -70,6 +71,7 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/sexchun8-radio.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; media-src 'self' blob:";
   if(path==='/room.html')return ROOM;
   if(path==='/casino-floor/level-zero.html')return FLOOR;
+  if(path==='/casino-floor/mystery-reels.html')return "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/casino-floor/black-salt.html')return SEEN;
   if(path==='/casino-floor/bb-sight-worker.js')return SF_WORKER;
   if(path==='/casino-floor/kc-3d.html')return KC3D;
