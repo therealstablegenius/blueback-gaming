@@ -1,0 +1,310 @@
+{
+  "schema": "blueback-simkit-workforce-v1",
+  "releasePolicy": "reserve-only",
+  "note": "Named specialist workstreams, not separate scheduled automations. Game targets are proposed until tested.",
+  "coordinators": [
+    "Blueback University Engineer",
+    "Blueback Graphics Engineer",
+    "Audit and repair Blueback Gaming"
+  ],
+  "rotationPolicy": "Select least recently completed eligible workstream; ties by ID. Record actual tests and blockers, coordinate nonoverlapping edits, rotate fairly. No deployment, accreditation or operational clearance claims.",
+  "workstreams": [
+    {
+      "id": "cdl",
+      "specialist": "CDL and route hazards specialist",
+      "route": "/cdl-school",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "I-70, Kansas City 3D, Start Yo Diesel",
+      "nextDeliverable": "Verify source-backed hazard map, route handoff, mobile controls",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "yard",
+      "specialist": "Articulated driving yard specialist",
+      "route": "/casino-floor/flight-school.html?lab=truck",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "I-70, Start Yo Diesel",
+      "nextDeliverable": "Validate reversing, collision, and accessible controls",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "aircraft",
+      "specialist": "Fixed-wing aviation specialist",
+      "route": "/flight-school",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "Sky Run, airport worlds",
+      "nextDeliverable": "Improve fictional dynamics and original classroom rig",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "atc",
+      "specialist": "Tower decision lab specialist",
+      "route": "/casino-floor/flight-school.html?lab=atc",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "Airport worlds, Sky Run",
+      "nextDeliverable": "Expand fictional traffic scenarios and replay",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "dump",
+      "specialist": "Heavy equipment and dump truck specialist",
+      "route": "/dump-school",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D",
+      "nextDeliverable": "Verify virtual interlock and new equipment models",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "law",
+      "specialist": "Law and moot court specialist",
+      "route": "/law-school",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "Courtroom, Kansas City 3D",
+      "nextDeliverable": "Expand fictional case record and source-reviewed rubrics",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "swim",
+      "specialist": "Swimming academy specialist",
+      "route": "/swim-school",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "The Long Swim",
+      "nextDeliverable": "Verify lap counting, visual technique and accessible controls",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "broker",
+      "specialist": "Paper market execution specialist",
+      "route": "/broker-school",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "Universe finance rooms",
+      "nextDeliverable": "Expand deterministic replay and accounting reconciliation",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "barber",
+      "specialist": "Barber academy specialist",
+      "route": "/barber-school",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "Truth Ave, Howard Mall",
+      "nextDeliverable": "Improve mannequin rig and service progression",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "blockchain",
+      "specialist": "Blockchain and ledger specialist",
+      "route": "/blockchain-school",
+      "baseline": "interactive prototype",
+      "candidateGameIntegrations": "Universe finance rooms",
+      "nextDeliverable": "Validate toy fork and settlement reconciliation",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "aircraft-engine",
+      "specialist": "Aircraft Engine Maintenance Lab specialist",
+      "route": "/casino-floor/specialty-school.html?track=aircraft-engine",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Airport worlds, Sky Run",
+      "nextDeliverable": "Build original engine inspection visualization",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "helicopter",
+      "specialist": "Rotorcraft Safety & Decision Lab specialist",
+      "route": "/casino-floor/specialty-school.html?track=helicopter",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Airport worlds, Blueback Estates",
+      "nextDeliverable": "Build classroom rotorcraft visualization with instructor-reviewed dynamics",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "airplane-preflight",
+      "specialist": "Airplane Preflight Academy specialist",
+      "route": "/casino-floor/specialty-school.html?track=airplane-preflight",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Airport worlds, Sky Run",
+      "nextDeliverable": "Connect scenarios to existing classroom aircraft",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "tugboat",
+      "specialist": "Tugboat Harbor Decision Lab specialist",
+      "route": "/casino-floor/specialty-school.html?track=tugboat",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Gulf Fleet, River Run",
+      "nextDeliverable": "Develop fictional harbor and bridge decision replay",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "maritime-duo",
+      "specialist": "Cruise & Cargo Bridge Academy specialist",
+      "route": "/casino-floor/specialty-school.html?track=maritime-duo",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Gulf Fleet, River Run",
+      "nextDeliverable": "Develop two-vessel harbor visualization",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "forklift",
+      "specialist": "Small & Large Lift Academy specialist",
+      "route": "/casino-floor/specialty-school.html?track=forklift",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D, Prospect",
+      "nextDeliverable": "Develop guarded fictional warehouse model",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "wind-turbine",
+      "specialist": "Wind Turbine Energy-Isolation Lab specialist",
+      "route": "/casino-floor/specialty-school.html?track=wind-turbine",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "I-70, Kansas City 3D",
+      "nextDeliverable": "Develop virtual turbine component view",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "blacksmith",
+      "specialist": "Decorative Metalwork Heat & Safety Lab specialist",
+      "route": "/casino-floor/specialty-school.html?track=blacksmith",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Kansas City 3D, Howard Mall",
+      "nextDeliverable": "Develop nonweapon decorative project visualization",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "construction",
+      "specialist": "Construction Site Safety Academy specialist",
+      "route": "/casino-floor/specialty-school.html?track=construction",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Kansas City 3D, Truth Ave",
+      "nextDeliverable": "Develop fictional site hazard observation scene",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "bodywork",
+      "specialist": "Touch & Bodywork: Boundaries specialist",
+      "route": "/casino-floor/specialty-school.html?track=bodywork",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Adult vocational curriculum only",
+      "nextDeliverable": "Expand nonclinical consent and boundary scenarios",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "zoo",
+      "specialist": "Zoo Enclosure & Biosecurity specialist",
+      "route": "/casino-floor/specialty-school.html?track=zoo",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Kansas City 3D, Truth Ave",
+      "nextDeliverable": "Develop fictional animal-care environment and welfare log",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "consent",
+      "specialist": "Adult Consent & Pacing specialist",
+      "route": "/casino-floor/specialty-school.html?track=consent",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Adult curriculum only",
+      "nextDeliverable": "Keep nonexplicit adult communication separate from children’s courses",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "corrections",
+      "specialist": "Corrections: Humane Accountability specialist",
+      "route": "/casino-floor/specialty-school.html?track=corrections",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Prison Sim, Courtroom",
+      "nextDeliverable": "Develop humane fictional record accountability and de-escalation",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "range",
+      "specialist": "Range Safety & Custody specialist",
+      "route": "/casino-floor/specialty-school.html?track=range",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Adult vocational curriculum only",
+      "nextDeliverable": "Maintain nonoperational safety and custody exercises",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "vault",
+      "specialist": "Vault Custody & Audit specialist",
+      "route": "/casino-floor/specialty-school.html?track=vault",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "Adult vocational curriculum only",
+      "nextDeliverable": "Improve fictional reconciliation holds and accountability",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "metacognition",
+      "specialist": "Metacognition: Evidence & Calibration specialist",
+      "route": "/casino-floor/specialty-school.html?track=metacognition",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "University, suitable games",
+      "nextDeliverable": "Add optional evidence and learning reflection",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    },
+    {
+      "id": "metacognition_ops",
+      "specialist": "Metacognition: Operational Reasoning specialist",
+      "route": "/casino-floor/specialty-school.html?track=metacognition_ops",
+      "baseline": "decision lab",
+      "candidateGameIntegrations": "University, suitable games",
+      "nextDeliverable": "Expand uncertainty and evidence calibration",
+      "qa": "Browser/device and expert review pending",
+      "lastWorkerPass": null,
+      "state": "queued"
+    }
+  ]
+}
