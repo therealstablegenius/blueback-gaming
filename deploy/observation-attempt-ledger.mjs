@@ -6,6 +6,7 @@
 import {mkdir,readFile,rename,rmdir,open,stat} from 'node:fs/promises';
 import {join} from 'node:path';
 import {checkObservationBudget,qualificationRetryUntil} from './adsblol-observation-qualification.mjs';
+import {qualifyCurlResult} from './adsblol-curl-result.mjs';
 
 const H=3_600_000,D=24*H;
 const validTime=n=>Number.isSafeInteger(n)&&n>=1e12&&n<=1e15;
@@ -82,20 +83,23 @@ export async function reserveObservationAttempt(dir,{now,...opt}={}){
   return result(true,'reserved once; no retry or reuse',{rolling:b.rolling+1,daily:b.daily+1,reservedAt:now});
  });
 }
-// Finish the one pending request, even an HTTP/network failure. No retry is
-// granted; a caller must choose a different, independently reviewed service.
-// Unknown/crashed requests are never cleared automatically.
-export async function finishObservationAttempt(dir,{now,reservedAt,rateLimited,retryAfter,...opt}={}){
- if(!validTime(now)||!validTime(reservedAt)||typeof rateLimited!=='boolean'||!historyOk(opt))return result(false,'unverified completion');
+// Complete only through independently captured bounded curl metadata. A caller
+// cannot assert rateLimited:false to clear an unknown response; parse and decide
+// inside the same lock as the pending timestamp check and ledger persistence.
+// The source bytes are transient arguments and never written to disk.
+export async function finishObservationAttempt(dir,{now,reservedAt,stdout,stderr,exitCode,service,...opt}={}){
+ if(!validTime(now)||!validTime(reservedAt)||!historyOk(opt))return result(false,'unverified completion');
  return access(dir,async()=>{
   const s=await load(dir,now);
   if(s.pendingAt!==reservedAt)return result(false,'no matching pending reservation');
-  if(rateLimited){
-   const until=qualificationRetryUntil(retryAfter,now);
+  const parsed=qualifyCurlResult({stdout,stderr,exitCode,service,now});
+  if(parsed.ledgerAction==='hold')return result(false,'transport status unverified; reservation remains pending',{report:parsed.report});
+  if(parsed.ledgerAction==='backoff'){
+   const until=qualificationRetryUntil(parsed.retryAfter,now);
    if(!validDeadline(until))throw Error('invalid deadline');
    s.retryUntil=Math.max(s.retryUntil,until);
   }
   s.pendingAt=null;s.lastClock=now;
-  await save(dir,s);return result(true,rateLimited?'provider backoff recorded':'attempt closed; no retry',{retryUntil:s.retryUntil});
+  await save(dir,s);return result(true,parsed.ledgerAction==='backoff'?'provider backoff recorded':'attempt closed; no retry',{retryUntil:s.retryUntil,report:parsed.report});
  });
 }

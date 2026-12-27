@@ -4,9 +4,14 @@ import {mkdtemp,readFile,writeFile,mkdir,chmod,rm} from 'node:fs/promises';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {spawn} from 'node:child_process';
-import {initializeAttemptLedger as init,reserveObservationAttempt as reserve,finishObservationAttempt as finish} from './observation-attempt-ledger.mjs';
+import {initializeAttemptLedger as init,reserveObservationAttempt as reserve,finishObservationAttempt as completeTransport} from './observation-attempt-ledger.mjs';
 const D=86400000,H=3600000,now=Math.floor(1800000000000/D)*D+2*H;
+import {REVIEW_WRITE_OUT} from './adsblol-curl-result.mjs';
+const marker=REVIEW_WRITE_OUT.replace('%{stderr}','').split('%{http_code}')[0];
 const ok={solePoller:true,completeHistory:true,termsUnchanged:true};
+// Existing accounting tests now exercise the atomic transport completion API
+// with synthetic known 404/429 status instead of manually asserting booleans.
+const finish=(dir,{rateLimited,retryAfter,...args})=>completeTransport(dir,{...args,stdout:Buffer.alloc(0),stderr:Buffer.from(marker+(rateLimited?'429':'404')+'\n0\n0\n'+JSON.stringify(retryAfter?{'retry-after':[retryAfter]}:{})),exitCode:0});
 async function fixture(t){const dir=await mkdtemp(join(tmpdir(),'bb-observation-ledger-'));t.after(()=>rm(dir,{force:true,recursive:true}));return dir;}
 test('missing/malformed/unknown history and unsafe folder fail closed',async t=>{
  const dir=await fixture(t);
@@ -84,4 +89,21 @@ test('operator review marker blocks reservations without altering accounted hist
  await writeFile(join(dir,'review-required'),'previous transport status uncertain',{mode:0o600});
  assert.equal((await reserve(dir,{now:now+H,...ok})).reason,'independent transport review required');
  assert.equal(await readFile(join(dir,'attempts.json'),'utf8'),before);
+});
+test('legacy false assertion or forged stdout cannot complete unknown pending status',async t=>{
+ const dir=await fixture(t);await init(dir,{now,attemptTimes:[],...ok});await reserve(dir,{now,...ok});
+ const before=await readFile(join(dir,'attempts.json'),'utf8');
+ const fake=Buffer.from(marker+'200\n0\n0\n{}');
+ for(const args of [{rateLimited:false},{stdout:fake,stderr:Buffer.alloc(0),exitCode:23},{stdout:fake,stderr:Buffer.from('unexpected diagnostic'),exitCode:0}]){
+  const r=await completeTransport(dir,{...args,now:now+1,reservedAt:now,...ok});assert.equal(r.allowed,false);assert.match(r.reason,/remains pending/);
+  assert.equal(await readFile(join(dir,'attempts.json'),'utf8'),before);
+ }
+ assert.equal((await reserve(dir,{now:now+H,...ok})).reason,'unresolved reserved attempt');
+});
+test('atomic integrated 429 backoff uses metadata not caller boolean; no payload stored',async t=>{
+ const dir=await fixture(t);await init(dir,{now,attemptTimes:[],...ok});await reserve(dir,{now,...ok});
+ const r=await completeTransport(dir,{now:now+1,reservedAt:now,stdout:Buffer.from('PRIVATE_BODY'),stderr:Buffer.from(marker+'429\n0\n12\n{"retry-after":["7200"]}'),exitCode:23,rateLimited:false,...ok});
+ assert.equal(r.allowed,true);assert.equal(r.retryUntil,now+1+7200000);assert.equal(r.report.published,0);
+ const bytes=await readFile(join(dir,'attempts.json'),'utf8');assert.doesNotMatch(bytes,/PRIVATE|retry-after/);
+ assert.equal((await reserve(dir,{now:now+H,...ok})).reason,'provider backoff');
 });
