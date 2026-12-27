@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HyperAerospaceCore } from '../../axiom0-casino/floor/aerospace-core.js';
+import { readFileSync } from 'node:fs';
+const source=readFileSync(new URL('../../axiom0-casino/floor/aerospace-core.js',import.meta.url),'utf8');
+const {HyperAerospaceCore}=await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
 
 // Independent Hamilton product q ⊗ [0, ω]; wind (m/s) cannot become spin (rad/s).
 function hamilton(a,b){
