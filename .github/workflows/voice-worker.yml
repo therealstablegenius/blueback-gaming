@@ -5,9 +5,9 @@ on:
     - cron: '23 9 * * *'   # 3:23 AM Central
   workflow_dispatch:
   push:
-    branches: [voices]     # record there first, so nothing goes live half voiced
+    branches: [voices]     # allow recording runs from the voices branch
 permissions:
-  contents: write
+  contents: read
 concurrency: voice-worker-${{ github.ref_name }}
 jobs:
   record:
@@ -19,7 +19,9 @@ jobs:
         share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ github.ref_name }}' }
+        with:
+          ref: '${{ github.ref_name }}'
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm i --no-save --no-package-lock --ignore-scripts acorn@8 && node deploy/narrate-lines.mjs > /tmp/plan.json
@@ -43,7 +45,9 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-        with: { ref: '${{ github.ref_name }}' }
+        with:
+          ref: '${{ github.ref_name }}'
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: npm i --no-save --no-package-lock --ignore-scripts acorn@8 && node deploy/narrate-lines.mjs > /tmp/plan.json
@@ -51,12 +55,27 @@ jobs:
         with: { pattern: voices-*, path: /tmp/got, merge-multiple: true }
         continue-on-error: true
       - run: mkdir -p /tmp/got && python3 deploy/voice-worker.py /tmp/plan.json --gather /tmp/got
-      - name: Save the recordings (voice folders only)
+      - name: Stage recordings for reserve review
+        id: stage
         run: |
-          git add axiom0-casino/floor/*-voice axiom0-casino/floor/said.json deploy/voice-state.json
-          git diff --cached --quiet && exit 0
-          git config user.name "Howard Rice"
-          git config user.email "therealstablegenius@users.noreply.github.com"
-          git commit -qm "Voice worker: new recordings"
-          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 10; done
-          exit 1
+          voice_paths=(
+            ':(glob)axiom0-casino/floor/*-voice/**'
+            axiom0-casino/floor/said.json
+            deploy/voice-state.json
+          )
+          git add -A -- "${voice_paths[@]}"
+          if git diff --cached --quiet -- "${voice_paths[@]}"; then
+            exit 0
+          fi
+          reserve_dir="$RUNNER_TEMP/voice-reserve"
+          mkdir -p "$reserve_dir"
+          git rev-parse HEAD > "$reserve_dir/base-sha.txt"
+          git diff --cached --binary --full-index -- "${voice_paths[@]}" > "$reserve_dir/recordings.patch"
+          echo 'changed=true' >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: steps.stage.outputs.changed == 'true'
+        with:
+          name: voice-recordings-reserve
+          path: ${{ runner.temp }}/voice-reserve
+          if-no-files-found: error
+          retention-days: 14
