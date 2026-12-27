@@ -6,7 +6,7 @@ const S = (id, name, lesson, question, choices, answer, evidence) =>
   Object.freeze({ id, name, lesson, question, choices: Object.freeze(choices), answer, ...(evidence ? {evidence} : {}) });
 const track = (name, description, steps) => Object.freeze({ name, description, steps: Object.freeze(steps) });
 
-export const TECHNICAL_TRACKS = Object.freeze({
+const BASE_TECHNICAL_TRACKS = Object.freeze({
   'aircraft-engine': track('Aircraft Engine Maintenance Lab', 'Compare fictional piston and turbofan inspection records. Practice discrepancy recognition, documentation and referral; no maintenance authorization or airworthiness release.', [
     S('isolation','Energy-state briefing','An inspection record is not proof of isolation. Trained personnel must establish and verify the equipment-specific safe condition.','The trainer depicts a piston engine with an incomplete ignition-isolation record. What do you record?',
       ['Hold the inspection pending qualified verification.','Assume the ignition is isolated because the display is dark.','Treat the prior shift’s initials as current verification.'],0,'The engine status board says “verification pending.”'),
@@ -110,3 +110,143 @@ export const TECHNICAL_TRACKS = Object.freeze({
       ['Report all four as resolved.','Report the three closures and carry the unverified finding forward.','Exclude the unverified issue from the exported audit.'],1)
   ])
 });
+
+// Advanced cases: compare independent observations, distinguish scope and
+// provenance, state residual uncertainty, and explain the fictional hold.
+const A = (id, name, lesson, question, choices, answer, explanation, evidence) =>
+  Object.freeze({ ...S(id, 'Advanced • ' + name, lesson, question, choices, answer, evidence),
+    advanced: true, explanation });
+
+const ADVANCED_TECHNICAL_STEPS = {
+  'aircraft-engine': [
+    A('adv-engine-record-trace','Conflicting inspection provenance',
+      'Evaluate the scope and identity of evidence before drawing a conclusion; two reassuring records may concern different equipment.',
+      'Fictional case: the maintenance summary says a discrepancy is closed, the completion certificate names Engine B, and the current job is Engine A. The inspector reports the original visible symptom is still present. Which summary best supports review?',
+      ['Reopen the discrepancy and flag the certificate identity mismatch; retain both records and the present observation.','Classify Engine A as verified because the summary is marked closed; request a clerical correction.','Diagnose the symptom as recurring damage because a certificate already exists.'],0,
+      'A closure summary does not outweigh inconsistent asset identity and a continuing observation. Preserve every record, distinguish the symptom from a diagnosis, and keep the fictional release on hold for authorized evaluation.',
+      'The certificate refers to Engine B on its asset page; neither record confirms work on Engine A.'),
+    A('adv-engine-corroboration','Correlated readings and an independent check',
+      'Several dashboard indicators can look like independent corroboration even when they use a shared data source.',
+      'Fictional case: an engine trend display and a generated maintenance report show the same normal status. A separate inspection entry reports an unexplained fluid trace. Which next review is strongest?',
+      ['Accept the two normal records as a majority and leave the visual finding as a low-priority note.','Treat all three reports as independent and classify the suspected fluid trace as a verified system fault.','Check whether the normal reports share a source, retain the fluid observation as unconfirmed, and refer the discrepancy.'],2,
+      'Repeated outputs from one data source cannot establish independent agreement. The visual report also cannot establish a cause. The audit should distinguish those evidence types and leave the finding open.',
+      'The report was generated directly from the trend display; the visual observation came from a separate source.')
+  ],
+  'helicopter': [
+    A('adv-rotor-brief-update','Briefing superseded by a changed condition',
+      'A prior review establishes what was known then, not all conditions that may exist now.',
+      'Fictional case: the crew completed its exercise briefing, the weather status changes to unverified, and a second team member reports a new restriction in the training area. Which classroom status should the instructor see?',
+      ['Keep the original exercise readiness because the first briefing was signed.','Retain the original briefing but reopen readiness for the changed weather and area conditions.','Record an equipment malfunction as the reason the exercise cannot begin.'],1,
+      'The signed briefing remains part of the history. The changed environment requires a new readiness assessment; neither report establishes an equipment malfunction.',
+      'The change entries are newer than the briefing and no later instructor review is recorded.'),
+    A('adv-rotor-debrief-quality','Disagreement in the crew record',
+      'An after-action account is strongest when it describes uncertainty and conflicting observations rather than forcing consensus.',
+      'Fictional case: the instructor’s observation says the trainee recognized an alert; the trainee recalls a different alert; the recorded indicator was intermittent. What is the most useful debrief entry?',
+      ['Record the two accounts separately, include the intermittent indication, and identify a targeted instructor-led follow-up.','Select the instructor’s account as the sole record and mark recognition complete.','Combine both alerts into a single confirmed diagnosis to simplify the training record.'],0,
+      'These sources support a finding of uncertain recognition, not a verified diagnosis or a definite pass. A targeted review makes the discrepancy useful for future learning.',
+      'The replay confirms intermittent indications but cannot confirm which one was observed by the trainee.')
+  ],
+  'airplane-preflight': [
+    A('adv-preflight-loading-record','Loading record and changed assumptions',
+      'A planning document can become stale when its assumptions change; approval of a different configuration is not transferable.',
+      'Fictional high-wing case: the planning worksheet was reviewed before a baggage change. The virtual aircraft’s inspection status is otherwise clear. The updated loading worksheet is missing. What belongs in the exercise decision?',
+      ['Retain a general go status because the walkaround is complete.','Carry the original loading worksheet forward and characterize the baggage change as cosmetic.','Retain the walkaround result, reopen the loading decision, and refer missing aircraft-specific planning evidence for review.'],2,
+      'A valid walkaround result and a stale loading worksheet can coexist. Keep the completed inspection evidence, but hold the fictional readiness decision until the distinct planning requirement is reviewed.',
+      'The worksheet revision predates the baggage change, and the training log does not contain an updated review.'),
+    A('adv-preflight-ground-status','Condition report versus a completed checklist',
+      'Checklist completion and unresolved condition reports concern different aspects of readiness.',
+      'Fictional case: all seven basic inspection areas were recorded as reviewed. A ramp observer subsequently reports suspected contamination on a surface; a current photograph is inconclusive. Which record is best?',
+      ['Keep the completed checklist and add an open contamination discrepancy requiring qualified review before simulated release.','Convert the report into a confirmed contamination diagnosis based on the inconclusive image.','Keep the checklist pass unchanged and leave the observer’s report outside the readiness record.'],0,
+      'Preserve the completed reviews without treating them as conclusive evidence about a later observation. Neither the report nor the image confirms a diagnosis; the unresolved observation still affects readiness.',
+      'The observer’s report is newer than the checklist; the image does not show the entire surface.')
+  ],
+  'tugboat': [
+    A('adv-tug-line-event','Tow-event chronology',
+      'Temporally related records help define what happened, but not necessarily why.',
+      'Fictional tow exercise: the deck log reports an unexpected line movement, the bridge display records a brief load anomaly, and both later return to nominal. What is the strongest review record?',
+      ['Close the event because the final readings are nominal.','Retain the earlier anomaly and deck report, correlate their order, and leave the cause and line condition pending qualified review.','Classify a confirmed line defect because both observations occurred in the same exercise.'],1,
+      'The two observations warrant review even though the display recovered. Their timing may be informative, but does not prove a defect or establish current line condition; preserve uncertainty and hold the affected exercise.',
+      'The bridge anomaly and deck report share the same exercise event ID; no post-event review is recorded.'),
+    A('adv-tug-handoff-source','Berth handoff with incomplete context',
+      'A coordination record must identify who observed a condition and whether their acknowledgment applies to the current plan.',
+      'Fictional berth case: the shore team acknowledges Plan A, the bridge has switched to Plan B, and the training display shows “ready.” Which communication review is most defensible?',
+      ['Treat the shore acknowledgment as applicable to both plans.','Replace Plan A in the archive with Plan B so the two teams appear aligned.','Mark readiness unconfirmed for Plan B, retain both plan references, and seek shared confirmation.'],2,
+      'An acknowledgment must be tied to the plan it actually references. The display and older acknowledgment do not establish agreement on the changed plan.',
+      'The shore acknowledgment includes the Plan A identifier; no acknowledgment references Plan B.')
+  ],
+  'maritime-duo': [
+    A('adv-duo-source-conflict','Shared traffic picture provenance',
+      'Independent corroboration matters in a shared traffic picture; a duplicated display is not another measurement.',
+      'Fictional passing exercise: the cruise and cargo displays show identical range trends. A lookout reports a different trend, and both electronic displays are connected to the same simulation feed. Which assessment is best?',
+      ['Treat the two displays as one source, retain the lookout report as another observation, and hold the conflict decision pending verification.','Treat the two displays as independent votes and remove the inconsistent report.','Treat the lookout report as verified relative motion and declare both displays failed.'],0,
+      'Both displays may share an error, while the lookout report is not independently conclusive. The proper classroom outcome is an unresolved traffic picture and a documented review, not a declared navigation result.',
+      'Both electronic displays reference feed ID SIM-R1; the lookout report is independently entered.'),
+    A('adv-duo-plan-scope','Cargo draft and cruise berth plans',
+      'Do not transfer a valid decision or verification between different vessel roles or plan versions.',
+      'Fictional paired-vessel exercise: the cargo planning record has been reviewed; the cruise plan subsequently changes, and the acceptance record names only the cargo plan. Weather status also becomes unverified. What belongs in combined telemetry?',
+      ['Mark both plans reviewed because the ships share a channel.','Retain the reviewed cargo plan, explicitly identify the changed cruise plan and shared weather uncertainty, and hold the affected decisions.','Remove the cargo review and mark both plan documents missing.'],1,
+      'Existing evidence should not be discarded or generalized. The review scope and changed weather affect different elements of the paired decision; preserve them in one auditable record.',
+      'The acceptance record references cargo plan C-2 only; the cruise revision and weather update postdate that review.')
+  ],
+  'forklift': [
+    A('adv-lift-attachment-record','Equipment identity and attachment scope',
+      'Capacity information only applies to the equipment and configuration it actually describes.',
+      'Fictional warehouse case: the equipment label is readable, but the virtual attachment was changed after the reviewed configuration record. A load manifest supplies weight but omits relevant configuration details. What is the strongest record?',
+      ['Use the readable label alone to declare the fictional configuration acceptable.','Use the load manifest to establish equipment compatibility because a weight is provided.','Identify the configuration mismatch and incomplete load information; retain both documents and request authorized review before simulated movement.'],2,
+      'The label and manifest supply partial information, but neither establishes the applicable configuration. The exercise should keep the affected movement decision open rather than assuming compatibility.',
+      'The reviewed record names Attachment A; the current scenario names Attachment B and no updated assessment.'),
+    A('adv-lift-aisle-communication','Aisle control handoff',
+      'A route clearance record should be scoped to its actual time, area and reported conditions.',
+      'Fictional aisle case: a supervisor previously confirmed the walkway clear. A pedestrian observer now reports a possible person in the crossing, while a camera view is partly obscured. Which status is most appropriate?',
+      ['Retain the earlier clearance but record current occupancy as unverified and pause the fictional crossing.','Accept the supervisor confirmation because the image does not directly show a person.','Log the pedestrian as a confirmed obstruction even though the location is unverified.'],0,
+      'The earlier clearance is historical; the later observer report and incomplete view prevent confirmation of current clearance. Avoid declaring either a clear crossing or a confirmed location.',
+      'The observer’s entry is later than the clearance and the camera does not show the full crossing.')
+  ],
+  'wind-turbine': [
+    A('adv-turbine-scope-change','Energy record scope after job change',
+      'A verified record has an explicit work scope and equipment identity; changes can introduce unresolved conditions.',
+      'Fictional site case: the initial work plan was reviewed, a different component is added, and the training isolation record lists only the original scope. A status display still says “safe.” Which update is strongest?',
+      ['Hold the additional work scope, preserve the original review, and request authorized confirmation of the revised plan.','Extend the original work verification to all nearby components based on the same display.','Discard the original record and declare the entire site unsafe without further review.'],0,
+      'The original record retains its value for the scope it describes. The added scope is not covered by that evidence, and the display alone does not establish adequacy. Refer the changed scope.',
+      'The revised task list contains a new component; the isolation record has not been amended.'),
+    A('adv-turbine-accountability','Partial closeout evidence',
+      'Closeout records must distinguish completed checks from missing or conflicting confirmations.',
+      'Fictional case: electronic inventory says every tool is accounted for, the field log contains an unresolved missing-tool entry, and one crew member’s closeout confirmation is absent. Which debrief best represents the evidence?',
+      ['Use electronic inventory as definitive and mark all personnel accounted for.','Record the conflicting inventory and missing personnel confirmation separately; hold the affected fictional release for reconciliation.','Declare the missing tool confirmed lost and the crew member confirmed absent.'],1,
+      'Disagreeing inventory reports and missing confirmation are distinct unresolved issues, not proven loss or absence. Reconciliation by authorized personnel is necessary before a fictional release.',
+      'The electronic report derives from expected inventory, not a verified physical count; the personnel record is incomplete.')
+  ],
+  'blacksmith': [
+    A('adv-forge-provenance','Mixed decorative sample provenance',
+      'Appearance, intended project and a stock label may all describe the object without establishing its material or surface treatment.',
+      'Fictional decorative-metalwork case: a plant-marker sample resembles known stock, its tray label identifies a different batch, and a coating check is not recorded. What is the strongest shop decision?',
+      ['Use the visually matching reference sample as proof of the new sample’s identity.','Keep the sample on hold, document the batch mismatch and incomplete coating record, and refer it for instructor verification.','Classify the material as the labeled batch and leave the coating question for after the exercise.'],1,
+      'Visual similarity and a contradictory label cannot establish identity, and the missing coating review leaves a separate question. Preserve those uncertainties; do not substitute a game score for qualified verification.',
+      'The tray label predates a sample transfer, and no verified record connects the sample to the known batch.'),
+    A('adv-forge-completion-status','Shape progress versus handling status',
+      'An achievement metric and a safety status are separate claims requiring different evidence.',
+      'Fictional decorative scroll case: the shape target is met, the trainer display shows no visible glow, and the cooling/handling record is missing. The learner wants to close the lesson. What can be recorded responsibly?',
+      ['Record the shape target as met while keeping handling status unresolved and requesting instructor review.','Record both shape and handling status complete because no glow is visible.','Mark the entire project incomplete and remove evidence of the achieved shape.'],0,
+      'The lesson can recognize the shape achievement without implying safe handling. Keep the unresolved condition visible and require appropriate review; color alone is not sufficient evidence.',
+      'The shape metric and heat display derive from separate toy-model variables; neither is a verified physical measurement.')
+  ],
+  'construction': [
+    A('adv-site-plan-revision','Shared site-plan change',
+      'A shared site decision can depend on plan version, occupancy and the responsibilities of multiple teams.',
+      'Fictional steel-frame site: a reviewed exclusion-zone plan has been revised, the equipment team acknowledges the new plan, but the worker briefing roster cites the earlier revision. The visual occupancy report is incomplete. What should the supervisor’s exercise dashboard indicate?',
+      ['Record the newer equipment acknowledgment as sufficient for all teams.','Declare workers absent based on the incomplete visual report.','Retain the version-specific acknowledgments, mark occupancy and coordination unverified, and hold the affected fictional task.'],2,
+      'An updated plan acknowledgment from one group does not establish that every group shares that plan or that occupancy is clear. The preserved records identify the exact coordination gaps.',
+      'The roster references Revision 2; the equipment acknowledgment references Revision 3. The current area report has not been confirmed.'),
+    A('adv-site-excavation-handoff','Independent evidence in changed site conditions',
+      'An earlier inspection, a downstream dashboard and a new observation may refer to different times and sources.',
+      'Fictional excavation case: the dashboard reports the earlier review as complete, the paper summary repeats that same review, and a new field entry reports changed ground conditions. Which finding best supports the next authorized assessment?',
+      ['Treat the dashboard and paper summary as one historical source, retain the new condition observation, and reopen the affected entry decision.','Treat the two complete records as independent confirmation that the new observation is irrelevant.','Declare a specific ground-failure cause from the new entry before any assessment.'],0,
+      'The two historical records repeat the same review and do not supersede later changed-condition evidence. Reopen the affected decision, preserve the observed symptom and avoid an unsupported diagnosis.',
+      'The dashboard and paper summary cite the same inspection reference; the field entry is newer.')
+  ]
+};
+
+export const TECHNICAL_TRACKS = Object.freeze(Object.fromEntries(
+  Object.entries(BASE_TECHNICAL_TRACKS).map(([id, base]) =>
+    [id, track(base.name, base.description, [...base.steps, ...ADVANCED_TECHNICAL_STEPS[id]])])
+));
