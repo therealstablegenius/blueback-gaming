@@ -1,0 +1,59 @@
+(node:21) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/flight-reserve/dist-school-preview/casino-floor/flight-workshop-core.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/flight-reserve/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ fixed 60 Hz reproduces baseline step exactly across frame partitions (4.235215ms)
+✔ bounded gap discards 900ms and executes six ticks (0.128103ms)
+✔ pause drops substep remainder and gates motion until explicit resume (0.406139ms)
+✔ frozen attitude is isolated from dynamics and restores reference (0.387562ms)
+✔ rejects invalid time and clamps inputs (0.171087ms)
+✔ school envelope stops and blocks further advancement (3.416347ms)
+✔ trace bounded, export detached, no identity or position-feed fields (0.998358ms)
+✔ ready and stopped sessions cannot be restarted without reset (0.121462ms)
+✔ canvas horizon roll direction agrees with the actual camera projection (85.617264ms)
+✔ Physical workflow aircraft (1.489615ms)
+✔ Physical workflow yard (0.235763ms)
+✔ Physical workflow cdl (0.174632ms)
+✔ Physical workflow atc (0.235994ms)
+✔ Physical workflow dump (0.260731ms)
+✔ Physical workflow law (0.124176ms)
+✔ Physical workflow swim (0.121142ms)
+✔ Physical workflow broker (0.081963ms)
+✔ Physical workflow barber (0.125869ms)
+✔ Physical workflow blockchain (0.19364ms)
+✔ Physical workflow aircraft-engine (0.27361ms)
+✔ Physical workflow helicopter (0.07367ms)
+✔ Physical workflow airplane-preflight (0.048493ms)
+✔ Physical workflow tugboat (0.084106ms)
+✔ Physical workflow maritime-duo (0.052499ms)
+✔ Physical workflow forklift (0.09352ms)
+✔ Physical workflow wind-turbine (0.040381ms)
+✔ Physical workflow blacksmith (0.055644ms)
+✔ Physical workflow construction (0.043215ms)
+✔ Physical workflow zoo (0.045548ms)
+✔ Physical workflow corrections (0.04ms)
+✔ Physical workflow metacognition (0.03982ms)
+✔ Physical workflow metacognition_ops (0.08006ms)
+✔ Physical workflow anatomy (0.058427ms)
+✔ Physical workflow ekg (0.074862ms)
+✔ Physical workflow surgery (0.045659ms)
+✔ Physical workflow osats (0.043616ms)
+✔ Physical workflow city (0.047261ms)
+✔ Physical workflow diesel (0.042213ms)
+✔ Physical workflow riverboat (0.03979ms)
+✔ Physical workflow skyrun (0.041963ms)
+✔ Physical workflow courtroom (0.051437ms)
+✔ single real articulated movement and braking (3.461314ms)
+✔ doubles real articulated movement and braking (4.419612ms)
+✔ triples real articulated movement and braking (2.185269ms)
+✔ helicopter lifts, turns, translates and lands (1.054422ms)
+✔ fixed wing responds to pitch and bank (0.48613ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.123436ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 200.774747

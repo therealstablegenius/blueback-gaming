@@ -1,0 +1,57 @@
+[
+  {
+    "path": "/",
+    "result": "200 https://bluebackgaming.com/",
+    "exit": 0
+  },
+  {
+    "path": "/simulation-lab/",
+    "result": "200 https://bluebackgaming.com/simulation-lab/",
+    "exit": 0
+  },
+  {
+    "path": "/simulation-lab/vehicle-practice.html?vehicle=aircraft",
+    "result": "200 https://bluebackgaming.com/simulation-lab/vehicle-practice.html?vehicle=aircraft",
+    "exit": 0
+  },
+  {
+    "path": "/kc-3d",
+    "result": "200 https://bluebackgaming.com/casino-floor/kc-3d.html",
+    "exit": 0
+  },
+  {
+    "path": "/truth-ave",
+    "result": "200 https://bluebackgaming.com/casino-floor/truth-ave.html",
+    "exit": 0
+  },
+  {
+    "path": "/i70",
+    "result": "200 https://bluebackgaming.com/casino-floor/i70.html",
+    "exit": 0
+  },
+  {
+    "path": "/casino-floor/",
+    "result": "200 https://bluebackgaming.com/casino-floor/",
+    "exit": 0
+  },
+  {
+    "path": "/sky-run",
+    "result": "200 https://bluebackgaming.com/casino-floor/paramotor.html",
+    "exit": 0
+  },
+  {
+    "path": "/estates",
+    "result": "200 https://bluebackgaming.com/casino-floor/estates.html",
+    "exit": 0
+  },
+  {
+    "path": "/london",
+    "result": "200 https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn",
+    "exit": 0
+  },
+  {
+    "path": "/riverboat",
+    "result": "200 https://bluebackgaming.com/casino-floor/riverboat.html",
+    "exit": 0
+  }
+]
