@@ -1,0 +1,158 @@
+{"high":{"triangles":604,"batches":8,"materials":2},"low":{"triangles":604,"batches":8,"materials":2}}
+✖ high exactly grounded and same human-scale envelope (8.582894ms)
+✖ high named contact paths connected at actual geometry bounds (3.37112ms)
+✖ high conformal visor, seated rune, finite owned PBR geometry (2.266336ms)
+✖ low exactly grounded and same human-scale envelope (3.687588ms)
+✖ low named contact paths connected at actual geometry bounds (0.989471ms)
+✖ low conformal visor, seated rune, finite owned PBR geometry (0.872064ms)
+✖ quality levels bound geometry, materials and batch costs; low shares scale (14.043824ms)
+✔ existing encounter DOM handler preserves turn state, win/continue and cleanup (Node EventTarget fixture) (2.782413ms)
+✔ nine missions with unique scenes, rank and education-combat-mastery sequence (2.365685ms)
+✔ historical lessons and 18 questions with good answer indices and original source URLs (0.421466ms)
+✔ Howard and custom character validation (0.670401ms)
+✔ every level beatable in each role and difficulty with telegraphed choices (0.951814ms)
+✔ defeat and retry possible, illegal actions and resolved battles unchanged (0.262255ms)
+✔ mastery locked behind both answers and battle victory; retry does not inflate first-try scores (6.075445ms)
+✔ engine entry is opt-in and profile and encounter DOM hooks exist (2.041131ms)
+✔ production release packages every Level Zero asset, routes to its real folder and leaves its own audio in control (1.574603ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 9
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 243.820566
+
+✖ failing tests:
+
+test at test-level-zero-construct.mjs:43:3
+✖ high exactly grounded and same human-scale envelope (8.582894ms)
+  AssertionError [ERR_ASSERTION]: sole
+      at boxes (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:27:48)
+      at TestContext.<anonymous> (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:45:17)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test-level-zero-construct.mjs:52:3
+✖ high named contact paths connected at actual geometry bounds (3.37112ms)
+  AssertionError [ERR_ASSERTION]: sole
+      at boxes (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:27:48)
+      at TestContext.<anonymous> (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:57:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test-level-zero-construct.mjs:62:3
+✖ high conformal visor, seated rune, finite owned PBR geometry (2.266336ms)
+  AssertionError [ERR_ASSERTION]: named live rune
+      at TestContext.<anonymous> (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:64:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test-level-zero-construct.mjs:43:3
+✖ low exactly grounded and same human-scale envelope (3.687588ms)
+  AssertionError [ERR_ASSERTION]: sole
+      at boxes (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:27:48)
+      at TestContext.<anonymous> (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:45:17)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test-level-zero-construct.mjs:52:3
+✖ low named contact paths connected at actual geometry bounds (0.989471ms)
+  AssertionError [ERR_ASSERTION]: sole
+      at boxes (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:27:48)
+      at TestContext.<anonymous> (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:57:15)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test-level-zero-construct.mjs:62:3
+✖ low conformal visor, seated rune, finite owned PBR geometry (0.872064ms)
+  AssertionError [ERR_ASSERTION]: named live rune
+      at TestContext.<anonymous> (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:64:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test-level-zero-construct.mjs:77:1
+✖ quality levels bound geometry, materials and batch costs; low shares scale (14.043824ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(a.triangles<5500&&b.triangles<3000&&b.triangles<a.triangles*.70)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/76dff26cfc76/before/test-level-zero-construct.mjs:80:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
