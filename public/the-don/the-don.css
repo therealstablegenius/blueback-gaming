@@ -89,4 +89,11 @@
 .campaign-loadout-list li span{font-size:.8rem;color:var(--green)}
 .campaign-loadout-list li small{font-size:.75rem;color:var(--muted);line-height:1.4}
 .campaign-loadout-list li[data-compatible=false] small{color:var(--gold)}
+#utility-plan-edit{justify-self:start;min-height:44px}
+#utility-plan-editor{display:grid;gap:6px;min-width:0;padding:9px;border:1px solid #65745d;border-radius:4px}
+#utility-plan-editor label{font-size:.82rem;color:var(--muted)}
+#utility-plan-editor select{min-width:0;width:100%;min-height:44px}
+#utility-pin-review{margin:0;color:var(--muted);font-size:.82rem;overflow-wrap:anywhere}
+#utility-plan-editor button{min-width:0;min-height:44px;white-space:normal}
+#utility-plan-editor button:disabled{opacity:.6;cursor:default}
 @media(max-width:520px){.campaign-loadout-list{grid-template-columns:minmax(0,1fr)}}

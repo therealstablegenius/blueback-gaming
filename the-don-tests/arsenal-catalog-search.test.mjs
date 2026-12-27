@@ -948,7 +948,7 @@ test('optional campaign loadout plan stays read-only, refreshes on existing equi
   wrapper.append(select,description,catalogToggle,catalog,previewButton);
   let raw=JSON.stringify({don:'float',ally:'caretaker',episodeOverrides:{don:{2:'iris'},ally:{5:'harbor'}}}),writes=0;
   const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:(k,v)=>{writes++;raw=v}},onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
-  const toggle=wrapper.children.find(n=>n.id==='utility-plan-toggle'),plan=wrapper.children.find(n=>n.id==='utility-campaign-plan'),[summary,list]=plan.children;
+  const toggle=wrapper.children.find(n=>n.id==='utility-plan-toggle'),plan=wrapper.children.find(n=>n.id==='utility-campaign-plan'),summary=plan.children[0],list=plan.children.find(n=>n.id==='utility-campaign-list');
   const pin=wrapper.children.find(n=>n.id==='utility-scope').children[0];
   assert.equal(toggle.getAttribute('aria-controls'),plan.id);
   assert.equal(toggle.getAttribute('aria-expanded'),'false');assert.ok(plan.hidden);assert.equal(list.children.length,0);
@@ -975,5 +975,90 @@ test('optional campaign loadout plan stays read-only, refreshes on existing equi
   assert.match(current()[0].children[1].textContent,/Harbor Lens · Pinned/);
   assert.match(list.children[1].children[2].textContent,/1 check-in per attempt/);
   assert.equal(writes,2);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+test('campaign pin editor previews and explicitly saves a single role/episode, without changing defaults or launching',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let raw=JSON.stringify({don:'harbor',ally:'mender',episodeOverrides:{don:{2:'iris'},ally:{5:'harbor'}},future:true}),writes=0,denied=false;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:(k,v)=>{if(denied)throw Error('blocked');writes++;raw=v}},onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const find=(id,root=wrapper)=>root.id===id?root:root.children.map(child=>find(id,child)).find(Boolean);
+  const change=(node,value)=>{node.value=value;node.dispatchEvent(new Event('change'))};
+  const record=()=>JSON.parse(raw);
+  ui.setRole('don',2);find('utility-plan-toggle').click();
+  const edit=find('utility-plan-edit'),editor=find('utility-plan-editor'),chapter=find('utility-pin-episode'),candidate=find('utility-pin-choice'),info=find('utility-pin-review'),save=find('utility-pin-save'),reset=find('utility-pin-reset');
+  assert.ok(editor.hidden);assert.equal(edit.getAttribute('aria-expanded'),'false');
+  edit.click();assert.ok(!editor.hidden);assert.equal(edit.getAttribute('aria-expanded'),'true');
+  assert.equal(chapter.value,'2');assert.equal(candidate.value,'iris');assert.ok(save.disabled);assert.ok(!reset.disabled);
+  change(chapter,'4');assert.equal(candidate.value,'harbor');assert.ok(!save.disabled&&reset.disabled);
+  change(candidate,'float');assert.match(info.textContent,/Float Petal.*charges.*cooldown/);assert.equal(writes,0);
+  // Browsing and cancelling never writes the pending candidate.
+  edit.click();assert.ok(editor.hidden);assert.equal(writes,0);
+  edit.click();assert.equal(chapter.value,'2');assert.equal(candidate.value,'iris');
+  change(chapter,'3');change(candidate,'float');assert.match(info.textContent,/Not usable in this episode/);assert.ok(save.disabled);save.click();assert.equal(writes,0);
+  change(chapter,'4');change(candidate,'float');save.click();
+  assert.equal(writes,1);assert.deepEqual(record(),{don:'harbor',ally:'mender',episodeOverrides:{don:{2:'iris',4:'float'},ally:{5:'harbor'}},future:true});
+  assert.equal(select.value,'iris');assert.equal(ui.selection('don',4),'float');assert.ok(save.disabled);assert.ok(!reset.disabled);
+  assert.match(find('utility-campaign-list').children[3].children[1].textContent,/Float Petal · Pinned/);
+  assert.ok(candidate.focused,'after save, focus returns to the native selection');
+  // The active mission pin also synchronizes the main briefing, without a second write.
+  change(chapter,'2');change(candidate,'glyph');save.click();
+  assert.equal(writes,2);assert.equal(select.value,'glyph');assert.equal(ui.selection('don',2),'glyph');assert.equal(record().don,'harbor');
+  reset.click();assert.equal(writes,3);assert.equal(select.value,'harbor');assert.equal(record().episodeOverrides.don[2],undefined);
+  assert.equal(record().episodeOverrides.don[4],'float');
+  // Simulated concurrent tab updates survive the scoped write.
+  raw=JSON.stringify({...record(),episodeOverrides:{...record().episodeOverrides,ally:{5:'harbor',8:'glyph'}}});
+  change(chapter,'7');change(candidate,'caretaker');assert.match(info.textContent,/check-ins/);save.click();
+  assert.equal(writes,4);assert.equal(record().episodeOverrides.ally[8],'glyph');assert.equal(record().episodeOverrides.don[7],'caretaker');
+  find('utility-plan-toggle').click();assert.ok(editor.hidden);assert.equal(edit.getAttribute('aria-expanded'),'false');
+  ui.setRole('ally',5);find('utility-plan-toggle').click();edit.click();
+  assert.equal(chapter.value,'5');assert.equal(candidate.value,'harbor');assert.equal(select.value,'harbor');
+  // Controller A invokes the existing native save button, not a second input path.
+  change(chapter,'8');change(candidate,'mender');
+  save.tabIndex=0;save.closest=()=>null;save.getClientRects=()=>[{}];
+  const doc={activeElement:save};assert.ok(navigateMenu({ownerDocument:doc,querySelectorAll:()=>[save]},[0]));
+  assert.equal(writes,5);assert.equal(record().episodeOverrides.ally[8],'mender');assert.equal(record().episodeOverrides.don[7],'caretaker');
+  // Storage denial is an honest session-only pin, not a reported durable write.
+  denied=true;change(chapter,'9');change(candidate,'glyph');save.click();
+  assert.equal(writes,5);assert.equal(ui.selection('ally',9),'glyph');assert.equal(record().episodeOverrides.ally[9],undefined);
+  assert.match(find('utility-campaign-plan').children[0].textContent,/Session only/);
+  assert.match(info.textContent,/session only/i);
+  ui.setRole('don',9);assert.ok(editor.hidden);assert.ok(find('utility-campaign-plan').hidden);assert.equal(select.value,'harbor');
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+test('campaign pin editor checks all 324 role/chapter/utility previews without storage mutation',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let writes=0,cases=0;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>null,setItem:()=>writes++},onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const find=(id,root=wrapper)=>root.id===id?root:root.children.map(child=>find(id,child)).find(Boolean);
+  const set=(node,value)=>{node.value=value;node.dispatchEvent(new Event('change'))};
+  for(const role of ['don','ally']){
+   ui.setRole(role,1);find('utility-plan-toggle').click();find('utility-plan-edit').click();
+   const chapter=find('utility-pin-episode'),choice=find('utility-pin-choice'),info=find('utility-pin-review'),save=find('utility-pin-save');
+   for(const ep of EPISODES){
+    set(chapter,String(ep.id));
+    for(const item of UTILITY){
+     set(choice,item.id);
+     const fit=utilityChapterFit(item,ep);
+     assert.equal(save.disabled,!fit.compatible,role+'/'+ep.id+'/'+item.id);
+     assert.ok(info.textContent.includes(item.name));
+     if(fit.compatible){
+      const noun=item.effect==='care-checkin'?'check-in':'charge';
+      assert.ok(info.textContent.includes(fit.capacity+' '+noun+(fit.capacity===1?'':'s')+' per attempt · '+item.cooldown+'s cooldown'));
+     }else assert.ok(info.textContent.includes(fit.note));
+     cases++;
+    }
+   }
+  }
+  assert.equal(cases,324);assert.equal(writes,0);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });

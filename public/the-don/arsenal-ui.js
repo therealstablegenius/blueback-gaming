@@ -42,16 +42,90 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     describe();
     scopeButton.focus();
   });
-  // Optional read-only overview of the active role's nine briefing slots.
-  // Keep the list collapsed on chapter entry and outside the render loop.
+  // Optional overview of the active role's nine briefing slots. Browsing
+  // stays read-only; the separately opened editor requires an explicit
+  // scoped save or reset. No mission navigation or live inventory changes.
   const planToggle=document.createElement('button'),plan=document.createElement('section');
   const planSummary=document.createElement('p'),planList=document.createElement('ol');
   planToggle.id='utility-plan-toggle';planToggle.type='button';
   planToggle.setAttribute('aria-controls','utility-campaign-plan');
   plan.id='utility-campaign-plan';plan.hidden=true;
   plan.setAttribute('aria-label','Campaign loadout plan');
-  planSummary.setAttribute('role','status');planList.className='campaign-loadout-list';
-  plan.append(planSummary,planList);description.before(planToggle);description.before(plan);
+  planSummary.setAttribute('role','status');planList.id='utility-campaign-list';planList.className='campaign-loadout-list';
+  description.before(planToggle);description.before(plan);
+  const planEdit=document.createElement('button'),pinEditor=document.createElement('section');
+  const pinEpisodeLabel=document.createElement('label'),pinEpisode=document.createElement('select');
+  const pinChoiceLabel=document.createElement('label'),pinChoice=document.createElement('select');
+  const pinReview=document.createElement('p'),pinActions=document.createElement('div');
+  const pinSave=document.createElement('button'),pinReset=document.createElement('button');
+  planEdit.id='utility-plan-edit';planEdit.type='button';
+  planEdit.setAttribute('aria-controls','utility-plan-editor');
+  pinEditor.id='utility-plan-editor';pinEditor.setAttribute('aria-label','Edit one episode pin');
+  pinEpisode.id='utility-pin-episode';pinEpisodeLabel.htmlFor=pinEpisode.id;pinEpisodeLabel.textContent='Episode to edit';
+  pinChoice.id='utility-pin-choice';pinChoiceLabel.htmlFor=pinChoice.id;pinChoiceLabel.textContent='Utility to pin';
+  pinReview.id='utility-pin-review';pinReview.setAttribute('role','status');
+  pinChoice.setAttribute('aria-describedby',pinReview.id);
+  for(const ep of EPISODES){
+    const option=document.createElement('option');option.value=String(ep.id);option.textContent='Episode '+ep.id+' · '+ep.name;pinEpisode.append(option);
+  }
+  for(const item of UTILITY){
+    const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;pinChoice.append(option);
+  }
+  pinActions.className='loadout-actions';pinSave.id='utility-pin-save';pinReset.id='utility-pin-reset';
+  for(const button of [pinSave,pinReset]){button.type='button';button.setAttribute('aria-describedby',pinReview.id)}
+  pinActions.append(pinSave,pinReset);pinEditor.append(pinEpisodeLabel,pinEpisode,pinChoiceLabel,pinChoice,pinReview,pinActions);
+  plan.append(planSummary,planEdit,pinEditor,planList);
+  const editedChapter=()=>EPISODES.find(ep=>String(ep.id)===pinEpisode.value);
+  function reviewPin(){
+    const ep=editedChapter(),item=itemFor(pinChoice.value);
+    if(!ep||!validUtility(pinChoice.value)){pinSave.disabled=true;pinReset.disabled=true;pinReview.textContent='Choose an episode and utility.';return;}
+    const pinned=loadout.hasOverride(role,ep.id),selected=loadout.selection(role,ep.id);
+    const fit=utilityChapterFit(item,ep),allowance=fit.capacity+' '+(item.effect==='care-checkin'?'check-in':'charge')+(fit.capacity===1?'':'s');
+    const scope=(role==='don'?'The Don':'Companion')+' · Episode '+ep.id;
+    pinReview.textContent=scope+' · '+item.name+' · '+(fit.compatible?allowance+' per attempt · '+item.cooldown+'s cooldown. '+(fit.note||'Activation depends on mission conditions.'):fit.note||'Not usable in this episode.')+
+      ' Current: '+itemFor(selected).name+(pinned?' (pinned).':' (role default).')+(loadout.saved()?'':' Session only; local saving unavailable.');
+    pinSave.textContent='Pin for episode '+ep.id;
+    pinReset.textContent='Use role default for episode '+ep.id;
+    // Existing incompatible pins remain visible and removable; do not create
+    // a new one through this chapter-aware editor or skip disabled options.
+    pinSave.disabled=!fit.compatible||(pinned&&selected===item.id);
+    pinReset.disabled=!pinned;
+  }
+  function syncPinEditor(){
+    const ep=editedChapter();
+    if(ep)pinChoice.value=loadout.selection(role,ep.id);
+    reviewPin();
+  }
+  function showPinEditor(open){
+    pinEditor.hidden=!open;
+    planEdit.setAttribute('aria-expanded',String(open));
+    planEdit.textContent=open?'Close episode pin editor':'Edit episode pins';
+    if(open){pinEpisode.value=String(episode);syncPinEditor();pinEpisode.focus();}
+  }
+  function commitPin(clear){
+    const ep=editedChapter();
+    if(plan.hidden||pinEditor.hidden||!ep)return;
+    // Validate again at the explicit mutation boundary. The canonical
+    // loadout session merges scoped edits against the latest stored record.
+    if(clear){
+      if(!loadout.hasOverride(role,ep.id))return;
+      loadout.clearEpisode(role,ep.id);
+    }else{
+      const item=itemFor(pinChoice.value);
+      if(!utilityChapterFit(item,ep).compatible||(loadout.hasOverride(role,ep.id)&&loadout.selection(role,ep.id)===item.id))return;
+      loadout.equipEpisode(role,ep.id,item.id);
+    }
+    onClosePreview();comparisonOrigin=null;
+    select.value=loadout.selection(role,episode);
+    describe();
+    pinChoice.focus();
+  }
+  planEdit.addEventListener('click',()=>showPinEditor(pinEditor.hidden));
+  pinEpisode.addEventListener('change',syncPinEditor);
+  pinChoice.addEventListener('change',reviewPin);
+  pinSave.addEventListener('click',()=>commitPin(false));
+  pinReset.addEventListener('click',()=>commitPin(true));
+  showPinEditor(false);
   function renderPlan(){
     if(plan.hidden)return;
     const entries=campaignLoadoutPlan(loadout,role,EPISODES);
@@ -68,11 +142,12 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       if(entry.compatible&&entry.note&&entry.note!=='Activation still depends on mission conditions.')fit.textContent+=' · '+entry.note;
       row.append(heading,choice,fit);planList.append(row);
     }
+    if(!pinEditor.hidden)syncPinEditor();
   }
   function showPlan(open){
     plan.hidden=!open;planToggle.setAttribute('aria-expanded',String(open));
     planToggle.textContent=open?'Hide campaign loadout':'Review 9-episode loadout';
-    if(open)renderPlan();else planList.replaceChildren();
+    if(open)renderPlan();else{showPinEditor(false);planList.replaceChildren();}
   }
   planToggle.addEventListener('click',()=>showPlan(plan.hidden));
   showPlan(false);
