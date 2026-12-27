@@ -4,440 +4,440 @@
   "cat": "discovery",
   "text": "Fictional flight simulator on a game flight model. Numbers are the model’s own, tolerances are the house spec’s; no real flight instruction or operating guidance is given or implied.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/3d0rpwztaglc.mp3"
+  "out": "axiom0-casino/floor/said-voice/3d0rpwztaglc.mp3"
  },
  {
   "key": "df-g-welcome",
   "cat": "discovery",
   "text": "Welcome aboard. I’m your pilot out of Wheeler — first we walk her around together, then we go see the city.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/egdfhxup2xf9.mp3"
+  "out": "axiom0-casino/floor/said-voice/egdfhxup2xf9.mp3"
  },
  {
   "key": "df-l-welcome",
   "cat": "discovery",
   "text": "Welcome to your first lesson. You’ll work the walkaround, then the controls are yours — I’ll talk, and my hands stay close.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/auansp8qqpg9.mp3"
+  "out": "axiom0-casino/floor/said-voice/auansp8qqpg9.mp3"
  },
  {
   "key": "df-both-weather-calm",
   "cat": "discovery",
   "text": "Weather’s a gift this morning — calm air, clear sky. Kansas City will sit still for her portrait.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1rhzx0brfzov5.mp3"
+  "out": "axiom0-casino/floor/said-voice/1rhzx0brfzov5.mp3"
  },
  {
   "key": "df-both-weather-crosswind",
   "cat": "discovery",
   "text": "Weather note: a crosswind, twelve knots off the west. Nothing to fear — she’ll crab a little, and so will we.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/quw8031syv3ql.mp3"
+  "out": "axiom0-casino/floor/said-voice/quw8031syv3ql.mp3"
  },
  {
   "key": "df-both-weather-gusty",
   "cat": "discovery",
   "text": "Weather note: a gusty front, sixteen knots and restless. We’ll fly her firmly and keep the circuit snug.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/yx050etr4vnm.mp3"
+  "out": "axiom0-casino/floor/said-voice/yx050etr4vnm.mp3"
  },
  {
   "key": "df-st-prop",
   "cat": "discovery",
   "text": "Prop’s honest — smooth through the arc, spinner tight. Good hands make good flights.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1b71flw1yzvgyy.mp3"
+  "out": "axiom0-casino/floor/said-voice/1b71flw1yzvgyy.mp3"
  },
  {
   "key": "df-st-cowl",
   "cat": "discovery",
   "text": "Cowl’s open — that’s where you look before the engine ever has to prove itself.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/16tsvbscpizcu.mp3"
+  "out": "axiom0-casino/floor/said-voice/16tsvbscpizcu.mp3"
  },
  {
   "key": "df-find-nest",
   "cat": "discovery",
   "text": "A bird’s nest packed against the baffling.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/ooro4r15d460t.mp3"
+  "out": "axiom0-casino/floor/said-voice/ooro4r15d460t.mp3"
  },
  {
   "key": "df-remedy-nest",
   "cat": "discovery",
   "text": "Nest’s out, baffling clear. Birds build fast at Wheeler — we check every time.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/18e3353130vmdt.mp3"
+  "out": "axiom0-casino/floor/said-voice/18e3353130vmdt.mp3"
  },
  {
   "key": "df-st-wing-l",
   "cat": "discovery",
   "text": "Left wing walked — surfaces free, hinges honest, nothing hanging that shouldn’t.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/ac9ihz127mfy7.mp3"
+  "out": "axiom0-casino/floor/said-voice/ac9ihz127mfy7.mp3"
  },
  {
   "key": "df-st-tire",
   "cat": "discovery",
   "text": "Down at the tire — your thumb tells you more than the gauge sometimes.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/rt1jrl10qbqqd.mp3"
+  "out": "axiom0-casino/floor/said-voice/rt1jrl10qbqqd.mp3"
  },
  {
   "key": "df-find-soft-tire",
   "cat": "discovery",
   "text": "The left tire is soft — she’d pull on the roll.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/35fj9x7l3379.mp3"
+  "out": "axiom0-casino/floor/said-voice/35fj9x7l3379.mp3"
  },
  {
   "key": "df-remedy-soft-tire",
   "cat": "discovery",
   "text": "Tire’s pumped to pressure — she’ll roll straight now.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1v9udv61ms5qim.mp3"
+  "out": "axiom0-casino/floor/said-voice/1v9udv61ms5qim.mp3"
  },
  {
   "key": "df-st-sump",
   "cat": "discovery",
   "text": "Sump drained and read — fuel tells the truth in a clear cup.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1kgxcndn88oyn.mp3"
+  "out": "axiom0-casino/floor/said-voice/1kgxcndn88oyn.mp3"
  },
  {
   "key": "df-find-water",
   "cat": "discovery",
   "text": "Water beads in the sample. Drain her again.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1us8oxigxbavi.mp3"
+  "out": "axiom0-casino/floor/said-voice/1us8oxigxbavi.mp3"
  },
  {
   "key": "df-remedy-water",
   "cat": "discovery",
   "text": "Drained her again — now work the sump once more and read what comes out.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/hwmkect01sy.mp3"
+  "out": "axiom0-casino/floor/said-voice/hwmkect01sy.mp3"
  },
  {
   "key": "df-st-sump-clean",
   "cat": "discovery",
   "text": "Second drain runs clean — that’s how water leaves an aeroplane: patiently, before flight.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1v8jzpa8z3yjk.mp3"
+  "out": "axiom0-casino/floor/said-voice/1v8jzpa8z3yjk.mp3"
  },
  {
   "key": "df-st-tail",
   "cat": "discovery",
   "text": "Tail worked — rudder free stop to stop. She’ll steer where you point her.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/f1w4si26spbi.mp3"
+  "out": "axiom0-casino/floor/said-voice/f1w4si26spbi.mp3"
  },
  {
   "key": "df-both-preflight-done",
   "cat": "discovery",
   "text": "That’s the walkaround — every station worked, every finding handled. She’s ready. So are we.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/16wzlah4x3sz7.mp3"
+  "out": "axiom0-casino/floor/said-voice/16wzlah4x3sz7.mp3"
  },
  {
   "key": "df-both-refused",
   "cat": "discovery",
   "text": "Not yet — she doesn’t fly on a skipped inspection. Finish the walkaround, and then we’ll go see the city.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1g9jcwd1pzvs9z.mp3"
+  "out": "axiom0-casino/floor/said-voice/1g9jcwd1pzvs9z.mp3"
  },
  {
   "key": "df-g-runup",
   "cat": "discovery",
   "text": "Runup’s clean. Wheeler Tower, Discovery One is ready — and away we go.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/ae4pk0hdef90.mp3"
+  "out": "axiom0-casino/floor/said-voice/ae4pk0hdef90.mp3"
  },
  {
   "key": "df-l-runup",
   "cat": "discovery",
   "text": "Runup’s clean. Your controls: full power, ease her off at fifty-five, climb for three hundred metres. I’ll be right here.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/aq3qmn14nt44b.mp3"
+  "out": "axiom0-casino/floor/said-voice/aq3qmn14nt44b.mp3"
  },
  {
   "key": "df-leg-downtown",
   "cat": "discovery",
   "text": "First leg takes us downtown — watch the skyline stand up as we climb. This is the part where people fall for this city.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1h4vglp1wcohth.mp3"
+  "out": "axiom0-casino/floor/said-voice/1h4vglp1wcohth.mp3"
  },
  {
   "key": "df-both-rolling",
   "cat": "discovery",
   "text": "Rolling — power’s in, runway’s ours.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/uwaukx1dpg6fp.mp3"
+  "out": "axiom0-casino/floor/said-voice/uwaukx1dpg6fp.mp3"
  },
  {
   "key": "df-g-liftoff",
   "cat": "discovery",
   "text": "And we’re flying. Feel her lighten — that’s Wheeler falling away.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/qbgjdv6h2vzt.mp3"
+  "out": "axiom0-casino/floor/said-voice/qbgjdv6h2vzt.mp3"
  },
  {
   "key": "df-l-liftoff",
   "cat": "discovery",
   "text": "You’re flying her. That moment never gets old — climb on, gentle hands.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/vhrch7u301dx.mp3"
+  "out": "axiom0-casino/floor/said-voice/vhrch7u301dx.mp3"
  },
  {
   "key": "df-chat-downtown",
   "cat": "discovery",
   "text": "Downtown off the left wing — the Power & Light roof, the library’s bookshelf, City Hall where the tower cab gives us our clearances.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1b8k4731rp07st.mp3"
+  "out": "axiom0-casino/floor/said-voice/1b8k4731rp07st.mp3"
  },
  {
   "key": "df-next-riverfront",
   "cat": "discovery",
   "text": "Next: The Riverfront.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1au83341rhgn5i.mp3"
+  "out": "axiom0-casino/floor/said-voice/1au83341rhgn5i.mp3"
  },
  {
   "key": "df-chat-riverfront",
   "cat": "discovery",
   "text": "The Missouri riverfront — the river that named the town twice. Wheeler sits on its bank; we’ll be home over it.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1dt46jr14t78i3.mp3"
+  "out": "axiom0-casino/floor/said-voice/1dt46jr14t78i3.mp3"
  },
  {
   "key": "df-next-stadiums",
   "cat": "discovery",
   "text": "Next: The Stadiums District.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/gynz45hgl779.mp3"
+  "out": "axiom0-casino/floor/said-voice/gynz45hgl779.mp3"
  },
  {
   "key": "df-chat-stadiums",
   "cat": "discovery",
   "text": "East side now — the stadiums district. On a game night this whole bowl of parking lots glows.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/2pxj5sq4qfoo.mp3"
+  "out": "axiom0-casino/floor/said-voice/2pxj5sq4qfoo.mp3"
  },
  {
   "key": "df-next-truth-ave",
   "cat": "discovery",
   "text": "Next: The Truth Ave Corridor.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/3me62m8xz6d8.mp3"
+  "out": "axiom0-casino/floor/said-voice/3me62m8xz6d8.mp3"
  },
  {
   "key": "df-leg-eastside",
   "cat": "discovery",
   "text": "Now the long leg east and south — settle in. The stadiums behind us, Truth Ave ahead, and the whole East Side spread out like a map of where we’re from.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/4q22fxei8hj.mp3"
+  "out": "axiom0-casino/floor/said-voice/4q22fxei8hj.mp3"
  },
  {
   "key": "df-chat-truth-ave",
   "cat": "discovery",
   "text": "Troost Avenue running south under us — the Truth Ave corridor, straight as a ruled line through the East Side.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/l20wfn4q0vg9.mp3"
+  "out": "axiom0-casino/floor/said-voice/l20wfn4q0vg9.mp3"
  },
  {
   "key": "df-l-cue-drift-downtown",
   "cat": "discovery",
   "text": "Easy — Downtown Kansas City is the other way. Roll gently toward it and let her come around.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/8ivb1hhhdnz3.mp3"
+  "out": "axiom0-casino/floor/said-voice/8ivb1hhhdnz3.mp3"
  },
  {
   "key": "df-l-cue-drift-riverfront",
   "cat": "discovery",
   "text": "Easy — The Riverfront is the other way. Roll gently toward it and let her come around.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/iu5xjf1otipyv.mp3"
+  "out": "axiom0-casino/floor/said-voice/iu5xjf1otipyv.mp3"
  },
  {
   "key": "df-l-cue-drift-stadiums",
   "cat": "discovery",
   "text": "Easy — The Stadiums District is the other way. Roll gently toward it and let her come around.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/10xb4961bz8ppy.mp3"
+  "out": "axiom0-casino/floor/said-voice/10xb4961bz8ppy.mp3"
  },
  {
   "key": "df-l-cue-drift-truth-ave",
   "cat": "discovery",
   "text": "Easy — The Truth Ave Corridor is the other way. Roll gently toward it and let her come around.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/17mguv5ot2325.mp3"
+  "out": "axiom0-casino/floor/said-voice/17mguv5ot2325.mp3"
  },
  {
   "key": "df-l-cue-climb",
   "cat": "discovery",
   "text": "She wants to climb a touch — a little more power, nose easy.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/16jkqza10176ye.mp3"
+  "out": "axiom0-casino/floor/said-voice/16jkqza10176ye.mp3"
  },
  {
   "key": "df-l-cue-descend",
   "cat": "discovery",
   "text": "Ease her down toward the cruise band — no hurry, small hands.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/13od5tq1tw5vey.mp3"
+  "out": "axiom0-casino/floor/said-voice/13od5tq1tw5vey.mp3"
  },
  {
   "key": "df-g-final",
   "cat": "discovery",
   "text": "That’s the circuit — turning for home now. Wheeler’s runway is waiting, and I’ll bring her down the way we came up: gently.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1rew0wv59ay1h.mp3"
+  "out": "axiom0-casino/floor/said-voice/1rew0wv59ay1h.mp3"
  },
  {
   "key": "df-l-final",
   "cat": "discovery",
   "text": "That’s the circuit. Bring her home — line up for runway 01 at Wheeler, flaps as you need them, aim for sixty-five on final. I’ve got the tolerances; you’ve got the aeroplane.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/65qrvur6yp9.mp3"
+  "out": "axiom0-casino/floor/said-voice/65qrvur6yp9.mp3"
  },
  {
   "key": "df-l-takeover",
   "cat": "discovery",
   "text": "I have the controls — my aeroplane. Watch the hands, feel how she settles. The landing is mine this time; the next one is yours.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/ntv53c1f25uki.mp3"
+  "out": "axiom0-casino/floor/said-voice/ntv53c1f25uki.mp3"
  },
  {
   "key": "df-both-td-ok",
   "cat": "discovery",
   "text": "Welcome home. That’s a discovery flight in the logbook.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1e3wjqc1nzlc56.mp3"
+  "out": "axiom0-casino/floor/said-voice/1e3wjqc1nzlc56.mp3"
  },
  {
   "key": "df-both-td-firm",
   "cat": "discovery",
   "text": "We’re down — firmly. The debrief will be honest, and kind.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1dut0gk3ppm2m.mp3"
+  "out": "axiom0-casino/floor/said-voice/1dut0gk3ppm2m.mp3"
  },
  {
   "key": "df-both-crash",
   "cat": "discovery",
   "text": "We’re down — down hard. Sit still a moment. The debrief will be honest, and we’ll fly again.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1b1cc7o11j0338.mp3"
+  "out": "axiom0-casino/floor/said-voice/1b1cc7o11j0338.mp3"
  },
  {
   "key": "df-both-shutdown",
   "cat": "discovery",
   "text": "Engine’s off, mixture lean, mags cold. The aeroplane rests — and Kansas City keeps the memory.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/4c9gqplyiq2x.mp3"
+  "out": "axiom0-casino/floor/said-voice/4c9gqplyiq2x.mp3"
  },
  {
   "key": "df-db-intro-guest",
   "cat": "discovery",
   "text": "Now the debrief — the part where a flight becomes a lesson you keep. Here’s how it reads.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1tqb1l111zr0bn.mp3"
+  "out": "axiom0-casino/floor/said-voice/1tqb1l111zr0bn.mp3"
  },
  {
   "key": "df-db-intro-lesson",
   "cat": "discovery",
   "text": "Now the debrief — honest and kind, the way instruction should be. Here’s how your first lesson reads.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1tvnwdu1cbfmla.mp3"
+  "out": "axiom0-casino/floor/said-voice/1tvnwdu1cbfmla.mp3"
  },
  {
   "key": "df-db-d1-ok",
   "cat": "discovery",
   "text": "First, the walkaround: every station worked by hand, and every finding handled before the prop ever turned. That’s where safe flights are born.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/146t8blflkdeb.mp3"
+  "out": "axiom0-casino/floor/said-voice/146t8blflkdeb.mp3"
  },
  {
   "key": "df-db-d1-no",
   "cat": "discovery",
   "text": "First, the walkaround: it wasn’t complete — and everything after it inherits that. We walk her fully next time.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/b0qehnf0airv.mp3"
+  "out": "axiom0-casino/floor/said-voice/b0qehnf0airv.mp3"
  },
  {
   "key": "df-db-d2-ok",
   "cat": "discovery",
   "text": "The circuit: flown in order — downtown, the riverfront, the stadiums, Truth Ave — the whole tour, no shortcuts.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/fgfk3o1ukd9tk.mp3"
+  "out": "axiom0-casino/floor/said-voice/fgfk3o1ukd9tk.mp3"
  },
  {
   "key": "df-db-d2-no",
   "cat": "discovery",
   "text": "The circuit: not completed in order. Some of the city went unseen this time; the route keeps.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/19j93hc10g2a8o.mp3"
+  "out": "axiom0-casino/floor/said-voice/19j93hc10g2a8o.mp3"
  },
  {
   "key": "df-db-d3-ok",
   "cat": "discovery",
   "text": "Home again: down at Wheeler, on the strip, at a kindness of a descent rate. Textbook enough for the logbook.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/g2lonxjd8mv3.mp3"
+  "out": "axiom0-casino/floor/said-voice/g2lonxjd8mv3.mp3"
  },
  {
   "key": "df-db-d3-no",
   "cat": "discovery",
   "text": "The arrival: down, but not on the mark — firm, or off the strip. It’s in the log honestly, and it’s the first thing we polish.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/mc7stw12x4bs2.mp3"
+  "out": "axiom0-casino/floor/said-voice/mc7stw12x4bs2.mp3"
  },
  {
   "key": "df-db-d4-guest",
   "cat": "discovery",
   "text": "And the ride itself: the city from above, a pilot who loves it, and a guest who’ll never see Kansas City quite the same way.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1cxfm2x1eysu2d.mp3"
+  "out": "axiom0-casino/floor/said-voice/1cxfm2x1eysu2d.mp3"
  },
  {
   "key": "df-db-d4-lesson",
   "cat": "discovery",
   "text": "And the lesson: real time at the controls, cues when you drifted, help when you needed it — that’s how pilots are made.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1yydtjh1uqln1d.mp3"
+  "out": "axiom0-casino/floor/said-voice/1yydtjh1uqln1d.mp3"
  },
  {
   "key": "df-db-score-high",
   "cat": "discovery",
   "text": "The score: strong — the kind of flight that makes a pilot, or reminds one why they fly.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1al7nmc1bhbs6u.mp3"
+  "out": "axiom0-casino/floor/said-voice/1al7nmc1bhbs6u.mp3"
  },
  {
   "key": "df-db-score-mid",
   "cat": "discovery",
   "text": "The score: a fair middle — real flying, honestly graded, with clear things to polish.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/12cd6g41k32ae8.mp3"
+  "out": "axiom0-casino/floor/said-voice/12cd6g41k32ae8.mp3"
  },
  {
   "key": "df-db-score-low",
   "cat": "discovery",
   "text": "The score is low, and it stays in the log — because the next flight is where it gets answered.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/bcypmcb7pzlw.mp3"
+  "out": "axiom0-casino/floor/said-voice/bcypmcb7pzlw.mp3"
  },
  {
   "key": "df-db-close-guest",
   "cat": "discovery",
   "text": "Thank you for flying with the Chamber. Wheeler will be here when the sky calls again — and it will.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/wr6ibtd4mjk7.mp3"
+  "out": "axiom0-casino/floor/said-voice/wr6ibtd4mjk7.mp3"
  },
  {
   "key": "df-db-close-lesson",
   "cat": "discovery",
   "text": "Same time next lesson — the controls will be waiting, and so will I. Good flying, student.",
   "speed": 94,
-  "out": "axiom0-casino/floor/discovery-voice/1tbseyjakliar.mp3"
+  "out": "axiom0-casino/floor/said-voice/1tbseyjakliar.mp3"
  }
 ]
