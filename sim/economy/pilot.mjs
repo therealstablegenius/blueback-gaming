@@ -1,5 +1,6 @@
 // Blueback Living City #230 — isolated fictional economy, no real money or network.
-export const VERSION = 1;
+import { JOB_COMMANDS, initialWorkforce, normalizeJobCommand, applyJobCommand, projectWorkforce, assertWorkforce } from './workforce.mjs';
+export const VERSION = 1; // additive v1 command vocabulary; original receipt IDs and replay format unchanged
 export const MAX_COMMANDS = 4096;
 export const SCALE = 100; // integer hundredths of a non-redeemable play credit
 export const PRODUCT = Object.freeze({ id: 'chips', name: 'Chips', shopId: 'sim:corner-pilot', price: 200, salesTax: 10 });
@@ -9,7 +10,7 @@ const INITIAL_STOCK = Object.freeze({ supplierRaw: 100, manufacturerRaw: 0, manu
 const APPROPRIATION = 50;
 const MAX_SPEND_COMMAND = 500;
 const RATES = Object.freeze({ procure: 60, wholesale: 100, restock: 140 });
-const MODES = Object.freeze(['procure', 'produce', 'wholesale', 'restock', 'buy', 'spendSanitation']);
+const MODES = Object.freeze(['procure', 'produce', 'wholesale', 'restock', 'buy', 'spendSanitation', ...JOB_COMMANDS]);
 const sum = o => Object.values(o).reduce((a, b) => a + b, 0);
 const validInt = x => Number.isSafeInteger(x) && x >= 0;
 const ID = /^[a-zA-Z0-9_-]{1,64}$/;
@@ -25,7 +26,7 @@ function keys(o, expected) {
 }
 
 function genesis() {
-  return { balances: { ...OPEN }, stock: { ...INITIAL_STOCK }, budget: { salesTaxCollected: 0, sanitationSpent: 0, sanitationAppropriated: APPROPRIATION } };
+  return { workforce: initialWorkforce(), balances: { ...OPEN }, stock: { ...INITIAL_STOCK }, budget: { salesTaxCollected: 0, sanitationSpent: 0, sanitationAppropriated: APPROPRIATION } };
 }
 function invariant(s) {
   if (![...Object.values(s.balances), ...Object.values(s.stock), ...Object.values(s.budget)].every(validInt)
@@ -34,9 +35,11 @@ function invariant(s) {
     || s.balances.treasury !== OPEN.treasury + s.budget.salesTaxCollected - s.budget.sanitationSpent
     || s.balances.sanitation !== OPEN.sanitation + s.budget.sanitationSpent
     || s.budget.sanitationSpent > s.budget.sanitationAppropriated) throw new Error('Economy invariant violated');
+  assertWorkforce(s.workforce,s.balances);
 }
 function normalize(input) {
   if (!plain(input) || !cleanId(input.id) || typeof input.kind !== 'string' || !MODES.includes(input.kind)) throw new TypeError('Invalid pilot command');
+  if (JOB_COMMANDS.includes(input.kind)) return normalizeJobCommand(input);
   const field = input.kind === 'spendSanitation' ? 'amount' : 'quantity';
   if (!keys(input, ['id','kind',field]) || !Number.isSafeInteger(input[field]) || input[field] < 1 || input[field] > (field === 'amount' ? MAX_SPEND_COMMAND : 100)) {
     throw new TypeError('Invalid command fields or amount');
@@ -62,7 +65,7 @@ export class EconomyPilot {
   snapshot() {
     const s = copy(this.#state);
     return freeze({ version: VERSION, worldId: this.#world, fictional: true, realCheckoutEnabled: REAL_CHECKOUT_ENABLED,
-      ...s, totalCredits: sum(s.balances), totalUnits: sum(s.stock), commandCount: this.#journal.size,
+      ...s, workforce: projectWorkforce(s.workforce), totalCredits: sum(s.balances), totalUnits: sum(s.stock), commandCount: this.#journal.size,
       budgetReconciliation: s.balances.treasury - (OPEN.treasury + s.budget.salesTaxCollected - s.budget.sanitationSpent) });
   }
   execute(input) {
@@ -90,7 +93,7 @@ export class EconomyPilot {
       move(fromStock, toStock, q); transfer(buyer, seller, n, c.kind);
       return null;
     }
-    let error = null;
+    let error = null, employment = null;
     switch (c.kind) {
       case 'procure':
         error = paidMove('supplierRaw','manufacturerRaw','manufacturer','supplier',RATES.procure); break;
@@ -119,12 +122,17 @@ export class EconomyPilot {
         else { transfer('treasury','sanitation',n,'sanitation_allocation'); s.budget.sanitationSpent += n; }
         break;
       }
+      default: {
+        const outcome=applyJobCommand(s,c,{funded,transfer,shopId:PRODUCT.shopId});
+        error=outcome.error; employment=outcome.event; break;
+      }
     }
     // A refusal is a journal-only change, never a financial or stock change.
     if (!error) { invariant(s); this.#state = s; }
     const receipt = freeze({ id: 'economy:v1:' + this.#world + ':' + c.id, worldId: this.#world, fictional: true,
       status: error ? 'refused' : 'committed', reason: error, command: c,
       entries: error ? [] : entries, goods: error ? [] : goods,
+      ...(employment ? { employment } : {}),
       ...(c.kind === 'buy' ? { shopId: PRODUCT.shopId, productId: PRODUCT.id,
         charged: error ? 0 : (PRODUCT.price + PRODUCT.salesTax) * q, tax: error ? 0 : PRODUCT.salesTax * q } : {}) });
     this.#journal.set(c.id, receipt);
