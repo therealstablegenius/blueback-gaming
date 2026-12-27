@@ -1,0 +1,9 @@
+npm test : 1
+npm run test:release : 1
+npm run test:saas : 0
+npm run build:casino : 0
+CHROMIUM_PATH=/tmp/chromium python deploy/check-audio.py : 0
+character motion retry : 0
+desktop : 0
+mobile : 0
+Targeted civic tests 62/62; root 504/505 (known narration backlog); release 174/184 (9 pre-existing fixture imports plus missing generated dependency before build); character-motion unit retry 32/32. SaaS 5/5, build PASS, audio browser signal PASS. Desktop and mobile each 343 links plus exact new/prior search URLs, 58 stops and 14 map jumps with local terrain fixtures. Physical audio and handset performance not verified; no full release clearance.

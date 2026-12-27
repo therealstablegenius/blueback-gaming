@@ -1,0 +1,109 @@
+{
+  "version": 61,
+  "checked": "2026-12-27",
+  "references": [
+    {
+      "name": "Independence Plaza Park Playground",
+      "description": "Official Council District 3 public playground information; verify current access and conditions with KC Parks. Link only, not a road route.",
+      "url": "https://kcparks.org/places/independence-plaza-park-playground/",
+      "final_url": "https://kcparks.org/places/independence-plaza-park-playground/",
+      "http": 200,
+      "title": "Independence Plaza Park Playground - Kansas City Parks & Recreation",
+      "source_id": "official-url:2db7547969126c1eacfb",
+      "publisher": "Kansas City Parks & Recreation",
+      "checked": "2026-12-27",
+      "district": 3,
+      "parent_url": "https://kcparks.org/places/independence-plaza/",
+      "parent_district": 3,
+      "sha256": "0fd462c7a2b46bb6c27d8d0241f52522253cc01470bee3efc87be6b2eb85a9b7",
+      "parent_sha256": "96dbee296f682dba2bef670ab0661a5a9fa49cfddf42d34783cb791759bedd61",
+      "coverage": "KCMO Council District 3 (parent and amenity publisher fields agree)",
+      "terms": "Publisher footer: all rights reserved. Outbound link and original description only; no copied page, photo, coordinate or dataset. Separate parks privacy URL returned 404; city policy attempt returned 403. No third-party API integration.",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "integrated": true
+    },
+    {
+      "name": "Concourse Park Playground",
+      "description": "Official Council District 3 public playground information; verify current access and conditions with KC Parks. Link only, not a road route.",
+      "url": "https://kcparks.org/places/concourse-park-playground/",
+      "final_url": "https://kcparks.org/places/concourse-park-playground/",
+      "http": 200,
+      "title": "Concourse Park Playground - Kansas City Parks & Recreation",
+      "source_id": "official-url:7527f946d8419b3b4fec",
+      "publisher": "Kansas City Parks & Recreation",
+      "checked": "2026-12-27",
+      "district": 3,
+      "parent_url": "https://kcparks.org/places/the-concourse/",
+      "parent_district": 3,
+      "sha256": "c3f488e2230142e2955221e40fd7ea72481372125424a99142ccd31be70d858f",
+      "parent_sha256": "19293632ee878dc980bdfa9eb99468ad22393afc1917822bb34124449b42cd8b",
+      "coverage": "KCMO Council District 3 (parent and amenity publisher fields agree)",
+      "terms": "Publisher footer: all rights reserved. Outbound link and original description only; no copied page, photo, coordinate or dataset. Separate parks privacy URL returned 404; city policy attempt returned 403. No third-party API integration.",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "integrated": true
+    }
+  ],
+  "held": [
+    {
+      "url": "https://kcparks.org/places/benton-memorial/",
+      "title": "Sen. Thomas Hart Benton Memorial - Kansas City Parks & Recreation",
+      "http": 200,
+      "sha256": "954992904ca19e68129f2e3360022fad3a1b4c253be5b8688479800f4524c6fa",
+      "integrated": false,
+      "reason": "Publisher amenity Council District field blank; parent alone insufficient"
+    },
+    {
+      "url": "https://kcparks.org/places/constrained-chaos/",
+      "title": "Constrained Chaos - Kansas City Parks & Recreation",
+      "http": 200,
+      "sha256": "b77c43b8cb97a5684a816647afcbbee6215929b7931e12d896d64edd84e813af",
+      "integrated": false,
+      "reason": "Publisher amenity Council District field blank; parent alone insufficient"
+    },
+    {
+      "url": "https://kcparks.org/places/kennedy-john-f-memorial/",
+      "title": "John F. Kennedy Memorial - Kansas City Parks & Recreation",
+      "http": 200,
+      "sha256": "7073b59a5d91ecfe115da77f016f5df7121ba893ecd1da4602ee580f76dd6173",
+      "integrated": false,
+      "reason": "Publisher amenity Council District field blank; parent alone insufficient"
+    },
+    {
+      "url": "https://kcparks.org/places/richardson-graham-bridge-memorial/",
+      "title": "Richardson-Graham Bridge Memorial - Kansas City Parks & Recreation",
+      "http": 200,
+      "sha256": "28e3fe4b9a0755a46e6e8c02af6267998170a69cb1a42d7e350e3a5725390baf",
+      "integrated": false,
+      "reason": "Publisher amenity Council District field blank; parent alone insufficient"
+    },
+    {
+      "url": "https://kcparks.org/places/royster-william-r-memorial-2/",
+      "title": "William R. Royster Memorial - Kansas City Parks & Recreation",
+      "http": 200,
+      "sha256": "0f0c0ab14178e01ba17a31dd2a438f88e842934d2ec5fa9113822d83c8a59294",
+      "integrated": false,
+      "reason": "Publisher amenity Council District field blank; parent alone insufficient"
+    },
+    {
+      "url": "https://kcparks.org/places/the-colonnade/",
+      "title": "The Colonnade - Kansas City Parks & Recreation",
+      "http": 200,
+      "sha256": "1029c57ec16eb6c8d2a16c956201b857a2f71bdfd13e20a235daa3f286986708",
+      "integrated": false,
+      "reason": "Publisher Council District 4"
+    }
+  ],
+  "terms_checks": {
+    "park_copyright_footer_confirmed": true,
+    "privacy_policy_http": 404,
+    "city_privacy_attempt_http": 403,
+    "redistribution": false
+  },
+  "notes": "No stop coordinates or geometry changed. No service availability or endorsement."
+}

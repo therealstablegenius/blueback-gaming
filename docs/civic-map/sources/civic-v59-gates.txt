@@ -1,0 +1,8 @@
+npm test : 1
+npm run test:release : 1
+npm run test:saas : 0
+npm run build:casino : 0
+python deploy/check-audio.py : 0
+character-motion rebuilt : 0
+desktop : 0
+mobile : 0

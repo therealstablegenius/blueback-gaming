@@ -1,0 +1,26 @@
+{
+  "atlas_version": "v94",
+  "park_reference_summary": {
+    "states_acquired": 51,
+    "states_with_geometry": 51,
+    "unique_area_ids": 6593,
+    "state_area_id_associations": 6615,
+    "accepted_features": 6615,
+    "polygon_parts": 6846,
+    "invalid_or_missing": 160,
+    "new_playable_streets": 0,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0,
+    "mo_i70_1km_overlap_features": 2,
+    "mo_i70_1km_overlap_distinct_area_ids": 2
+  },
+  "park_reference_library_id": "libfile_fde3_f-13d19fddcbcc81919a7a24e553ee602d_5b02d22908b48191bfdd13f99fffdb44",
+  "source": "U.S. Census Bureau TIGER/Line 2026 AREALM",
+  "status": "geometry-ready reference; not integrated, no validated access, legal public boundaries, or route claim",
+  "county_road_archives": 3144,
+  "county_road_archives_2026": 3141,
+  "Missouri_mapped_area_street_identities": 7014,
+  "Missouri_benchmark": 50000,
+  "new_integrated_civic_resources_from_park_pack": 0,
+  "new_playable_street_identities": 0
+}

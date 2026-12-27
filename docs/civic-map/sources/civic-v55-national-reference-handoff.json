@@ -1,0 +1,54 @@
+{
+  "version": 55,
+  "date_cst": "2026-12-26",
+  "ownership": "Street Accuracy/GPS engineering owns geometry; civic consumes reference ledger only",
+  "atlas_reserve_commit": "fd6c540210b1283806ca75d8852797cafca70fcd",
+  "national_coverage": {
+    "source": "US Census 2026 TIGER/Line county road archives",
+    "state_ledger_version": 36,
+    "state_ledger_sha256": "9dd3c01cc5f14a0cb1e8df4dec7a32830d1ab9076645618e176c14f331a27589",
+    "states_represented": 50,
+    "dc_represented": true,
+    "county_archives_acquired": 2879,
+    "county_archives_expected": 3144,
+    "archive_complete_states": 45,
+    "dc_archive_complete": true,
+    "new_virginia_archives": 67,
+    "virginia_total_archives": 133,
+    "new_virginia_source_ids": 212777,
+    "new_civic_integrations_from_road_data": 0,
+    "new_map_stops": 0,
+    "new_playable_identities": 0
+  },
+  "reference_assets": [
+    {
+      "filename": "Blueback-Virginia-Final-67-Raw-Road-Sources-v86.zip",
+      "library_file_id": "libfile_fde3_f-ec036c685a5c81919c6b66d094d7f900_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 71617649,
+      "sha256": "9c2a30a773ecce3bda4d7915a4bf4c6f5243d322b894070bc3aa633cc41abbd1",
+      "reference_only": true,
+      "counties": "Virginia final 67 county archives",
+      "source": "US Census 2026 TIGER/Line",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    },
+    {
+      "filename": "Blueback-Virginia-Final-67-County-Geometry-v86.zip",
+      "library_file_id": "libfile_fde3_f-92524d820b888191b7e5e3502f257126_5b02d22908b48191bfdd13f99fffdb44",
+      "version": 0,
+      "bytes": 41024550,
+      "sha256": "d05f1fbeb8ca575a9c82e74119072216666352afcf20d6faf06d54584075b38d",
+      "reference_only": true,
+      "counties": "Virginia final 67 county archives",
+      "source": "US Census 2026 TIGER/Line",
+      "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+      "runtime_mapped": 0,
+      "gameplay_verified": 0
+    }
+  ],
+  "atlas_reference_only": true,
+  "national_unique_source_union_recomputed": false,
+  "note": "No raw road re-ingestion in civic work. No boundary activation, navigation claims or runtime geometry changes."
+}

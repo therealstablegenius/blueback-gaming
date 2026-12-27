@@ -1,0 +1,25 @@
+{
+  "version": 53,
+  "focused_unit": {
+    "passed": 54,
+    "total": 54
+  },
+  "desktop_mobile_browser": "PASS; 280 directory links, 7 new exact URL searches, 58 map labels, 14 actual map jumps; synthetic terrain fixture; no physical device test",
+  "root": {
+    "passed": 496,
+    "total": 497,
+    "failure": "Existing narration backlog (530 lines wait)"
+  },
+  "release": {
+    "passed": 206,
+    "total": 215,
+    "failures": "Nine fixture imports of aero-models.js absent in test temp directory"
+  },
+  "saas": {
+    "passed": 5,
+    "total": 5
+  },
+  "casino_build": "PASS",
+  "audio": "PASS; browser signal only; physical playback not tested",
+  "release_status": "held; freeze and incomplete root/release gates; no remote push or deployment"
+}

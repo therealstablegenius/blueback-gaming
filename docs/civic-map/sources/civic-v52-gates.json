@@ -1,0 +1,56 @@
+{
+  "version": 52,
+  "main": "933ebdfae554bdfdb3c16215f8d565af8a7132b2",
+  "local_base": "d9b1d818ca1341edf3a16491f9e0b0deeed03e8a",
+  "public_build": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "focused_unit": {
+    "passed": 53,
+    "failed": 0,
+    "exit": 0
+  },
+  "desktop_mobile": {
+    "assertions": "both pass logs, 273 links, 58 labels and 14 actual map jumps per viewport",
+    "exit": 124,
+    "limitation": "global 115-second timeout after both final assertion messages; no clean shutdown certified; local terrain fixtures only; no physical device"
+  },
+  "sequential_release_gates": {
+    "npm test": {
+      "exit": 124,
+      "pass": 485,
+      "fail": 1,
+      "cancelled": 1,
+      "limitation": "530 narration lines pending, Wicked test cancelled by timeout"
+    },
+    "npm run test:release": {
+      "exit": 1,
+      "pass": 206,
+      "fail": 9,
+      "limitation": "missing aero-models.js from existing temporary Truth Ave fixture"
+    },
+    "npm run test:saas": {
+      "exit": 0,
+      "pass": 5
+    },
+    "npm run build:casino": {
+      "exit": 0
+    },
+    "python deploy/check-audio.py": {
+      "exit": 1,
+      "limitation": "Python Playwright browser installation unavailable"
+    }
+  },
+  "logs_sha256": {
+    "unit-retry.log": "940fb46f8bb003c25249b46d709131ced7d13372d9b5049f846b2255f3474d1d",
+    "visual.log": "3014aa0ca51bdbce26d3dae7e416aba5e7591d42b152b0a0454ae139655e89a8",
+    "test-status.txt": "01266fab2a5d2d081f7759e8bba4c96a1596108a3df670cde57aed650940532a",
+    "build.log": "732e15e85338ef20fe32a492d4b6721378c5d1a73c1c0fab418a2b2a9c3348f4",
+    "gates/audio.log": "a7f82dca79b81f80724b9a78efdd80d838b141cca385f13d201f3e7cea0860e6",
+    "gates/build_casino.log": "732e15e85338ef20fe32a492d4b6721378c5d1a73c1c0fab418a2b2a9c3348f4",
+    "gates/status.txt": "6827ab9bbc632ea31351f480a3cd520d16fb4fa24d36bd20c1adc715b0f410b2",
+    "gates/test.log": "5eedc90b4e6cf7f5d98ac2b6621efa345ea56d18e46d4760596d156363beed25",
+    "gates/test_release.log": "dc9ef934a47b38c1090d5ade3788bf8bf02fe19012dfe0be002c3d21a47541d7",
+    "gates/test_saas.log": "b8f9049719bc7449eead2f3ab74fb32a6459275cdfe4de14813bd38102b1bfce"
+  },
+  "deployed": false,
+  "pushed": false
+}

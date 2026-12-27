@@ -1,0 +1,18 @@
+{
+  "atlas_reserve_version": 89,
+  "national_archive_coverage": {
+    "acquired": 2994,
+    "expected": 3144,
+    "complete_states_plus_dc": 47,
+    "texas_acquired": 107,
+    "texas_expected": 254,
+    "new_tx_net_state_geometry_ids": 261365,
+    "batch_source_length_km": 193050.776129
+  },
+  "i70_reference_edges_new": 71,
+  "i70_reference_edges_total": 326,
+  "national_geometry_runtime_mapped_new": 0,
+  "new_civic_resources_from_atlas": 0,
+  "source": "Street atlas v89 reserve; independently validated before handoff",
+  "notes": "Civic menu retains separate resources; no duplicated geometry acquisition, playable-boundary activation or identity count credit."
+}

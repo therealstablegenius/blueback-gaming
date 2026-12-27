@@ -1,0 +1,19 @@
+{
+  "source": "U.S. Census Bureau 2026 TIGER/Line RAILS/STATE",
+  "source_urls": [
+    "https://www2.census.gov/geo/tiger/TIGER2026/RAILS/tl_2026_us_rails.zip",
+    "https://www2.census.gov/geo/tiger/TIGER2026/STATE/tl_2026_us_state.zip"
+  ],
+  "source_date": "2026-10-06",
+  "crs": "EPSG:4269 to EPSG:4326",
+  "geometry_ready": 111781,
+  "missouri_associated": 3147,
+  "i70_reference_overlap": 193,
+  "state_dc_coverage": 51,
+  "reference_package": "Blueback-National-Rail-Reference-v96.zip",
+  "library_file_id": "libfile_fde3_f-4bda8edf6c548191a95bae0c28458c79_5b02d22908b48191bfdd13f99fffdb44",
+  "integrated_civic_resources": 0,
+  "new_map_stops": 0,
+  "playable_streets": 0,
+  "limitations": "Public rail reference only; not live operations, rail routing, navigation, accessibility, grade or safe crossing."
+}

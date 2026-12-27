@@ -34,9 +34,15 @@ try{
   const dialog=page.locator('#civic-map');
   // The modal intentionally pauses the 3D frame loop. Deep-link first, check
   // the visible directory, then close it so the initial terrain can render.
-  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),259);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
+  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),412);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
   await page.waitForFunction(()=>window.KC3D&&[...KC3D.city.live.values()].some(e=>e.tile.ground),null,{timeout:120000});
   await page.locator('#civic-btn').click();await dialog.waitFor({state:'visible'});
+  for(const r of [53,54].flatMap(v=>JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v'+v+'.json')).references)){
+    await dialog.getByRole('searchbox').fill(r.label);
+    assert.equal(await dialog.getByRole('link',{name:r.label,exact:true}).getAttribute('href'),r.url);
+  }
+  await dialog.getByRole('searchbox').fill('');
+
 
   for(const r of JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v50.json')).references){
     await dialog.getByRole('searchbox').fill(r.name);
@@ -107,11 +113,62 @@ try{
   }
   if(['1','latest'].includes(process.env.CIVIC_FOCUSED)){
     const latestOnly=process.env.CIVIC_FOCUSED==='latest';
+    const civic59=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v59.json'));
+    for(const {name,url} of civic59.references){await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);}
+    const civic63=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v63.json'));
+    for(const {name,url} of civic63.references){await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);}
+    const civic62=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v62.json'));
+    for(const {name,url} of civic62.references){await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);}
+    const civic61=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v61.json'));
+    for(const {name,url} of civic61.references){await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);}
+    const civic60=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v60.json'));
+    for(const {name,url} of civic60.references){await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);}
+    const civic58=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v58.json'));
+    for(const {name,url} of civic58.references){await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);}
+    const civic57=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v57.json'));
+    for(const {name,url} of civic57.references){await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);}
+    const civic56=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v56.json'));
+    for(const {name,url} of civic56.references){await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);}
+    await dialog.getByRole('searchbox').fill('');
+    for(const [name,url] of [["KC Library career and higher education", "https://kclibrary.org/learning/career"], ["KC Library community resources", "https://kclibrary.org/community-resources"], ["KC Library AmeriCorps opportunities", "https://kclibrary.org/jobs/americorps"], ["KC Library JobNow", "https://kclibrary.org/digital/jobnow"], ["KC Library community learning specialists", "https://kclibrary.org/learning"], ["KC Library Tech Access", "https://kclibrary.org/techaccess"], ["KC Library technology help", "https://kclibrary.org/techaccess/learn/tech-help"], ["KC Library legal learning resources", "https://kclibrary.org/learning/legal"], ["KC Library health and well-being resources", "https://kclibrary.org/learning/health"], ["KC Library nonprofit learning resources", "https://kclibrary.org/learning/nonprofit"], ["KC Library civic engagement resources", "https://kclibrary.org/learning/civic-engagement"]]){
+      await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
+    }
+    await dialog.getByRole('searchbox').fill('');
     for(const [name,url] of [['Palmer Park','https://kcparks.org/places/palmer-park/'],['Skiles Park','https://kcparks.org/places/skiles-park/'],['MARC caregiver support','https://marc.org/aging/aging-and-adult-services/caregiver-support'],['Census urban and rural classification','https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html'],['FTA National Transit Database','https://www.transit.dot.gov/ntd/ntd-data'],['HUD Open Data Portal','https://data.hud.gov/'],['Census geography glossary','https://www.census.gov/programs-surveys/geography/about/glossary.html']]){
       await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
     }
     await dialog.getByRole('searchbox').fill('');
-    assert.equal(await dialog.locator('.civic-links li').count(),259);
+    assert.equal(await dialog.locator('.civic-links li').count(),412);
+    for(const [name,url] of [["KC Parks membership and youth scholarship information", "https://kcparks.org/membership/"], ["KC Parks volunteering information", "https://kcparks.org/volunteering-with-kc-parks/"], ["KC Parks athletic field and court reservations", "https://kcparks.org/field-court-reservations/"], ["KC Parks public department contacts", "https://kcparks.org/contact-us/"], ["KC Parks shelter reservation information", "https://kcparks.org/shelter-reservations/"], ["KC Parks warming and cooling center information", "https://kcparks.org/places/kc-parks-warming-centers/"], ["KC Parks public event permit information", "https://kcparks.org/park-event-permit-info-and-contacts/"], ["Kansas City community gardens information", "https://kcparks.org/places/kansas-city-community-gardens/"], ["Southeast Community Center indoor pool information", "https://kcparks.org/places/southeast-community-center-pool/"], ["KC Parks recreation program catalog", "https://kcparks.org/programs/"]]){
+      await dialog.getByRole("searchbox").fill(name);assert.equal(await dialog.getByRole("link",{name,exact:true}).getAttribute("href"),url);
+    }
+    await dialog.getByRole("searchbox").fill("");
+    for(const [name,url] of [["Jackson County assistance programs", "https://www.jacksongov.org/Residents/Assistance-Programs"], ["Jackson County health services", "https://www.jacksongov.org/Residents/Health-Services"], ["Jackson County emergency preparedness", "https://www.jacksongov.org/Our-County/Public-Safety/Emergency-Preparedness"], ["Jackson County household hazardous waste disposal", "https://www.jacksongov.org/Residents/Home-and-Family/Household-Hazardous-Waste-Disposal"], ["Jackson County yard waste collection center", "https://www.jacksongov.org/Residents/Home-and-Family/Yard-Waste-Collection-Center"], ["Jackson County road maintenance requests", "https://www.jacksongov.org/Residents/Solve-a-Problem/Road-Maintenance-Request"], ["Jackson County illegal dumping resources", "https://www.jacksongov.org/Residents/Solve-a-Problem/Illegal-Dumping"], ["Jackson County website accessibility", "https://www.jacksongov.org/Website-Accessibility"], ["Jackson County career opportunities", "https://www.jacksongov.org/Government/Departments/Human-Resources/Careers"], ["Jackson County assessment department", "https://www.jacksongov.org/Government/Departments/Assessment"], ["Jackson County community mental health fund board", "https://www.jacksongov.org/Government/Boards-Commissions/Community-Mental-Health-Fund-Board"], ["Jackson County communities directory", "https://www.jacksongov.org/Our-County/About-Us/County-Communities"]]){
+      await dialog.getByRole("searchbox").fill(name);assert.equal(await dialog.getByRole("link",{name,exact:true}).getAttribute("href"),url);
+    }
+    await dialog.getByRole("searchbox").fill("");
+    for(const [name,url] of [["MARC transportation funding", "https://marc.org/transportation/transportation-funding"], ["MARC housing and transportation coordination plan", "https://marc.org/transportation/plans-and-studies/housing-and-transportation-coordination-plan"], ["MARC transportation public participation plan", "https://marc.org/transportation/plans-and-studies/public-participation-plan"], ["MARC transportation public input", "https://marc.org/transportation/metropolitan-planning/transportation-public-input"], ["MARC regional vision", "https://marc.org/about-marc/regional-vision"], ["MARC Complete Streets", "https://marc.org/transportation/plans-and-studies/complete-streets"], ["MARC Limited English Proficiency Plan", "https://marc.org/transportation/plans-and-studies/limited-english-proficiency-plan"], ["MARC Regional Pedestrian Policy Plan", "https://marc.org/transportation/plans-and-studies/regional-pedestrian-policy-plan"], ["MARC enhanced mobility for older adults and people with disabilities", "https://marc.org/transportation/funding/enhanced-mobility-older-adults-and-people-disabilities"], ["MARC guide to transportation decision making", "https://marc.org/transportation/metropolitan-planning/guide-transportation-decision-making"], ["MARC Regional Bikeway Plan", "https://marc.org/transportation/plans-and-studies/regional-bikeway-plan"], ["MARC Regional Wayfinding Plan", "https://marc.org/transportation/plans-and-studies/regional-wayfinding-plan"]]){
+      await dialog.getByRole("searchbox").fill(name);assert.equal(await dialog.getByRole("link",{name,exact:true}).getAttribute("href"),url);
+    }
+    await dialog.getByRole("searchbox").fill("");
+    for(const [name,url] of [["MARC climate resilience", "https://marc.org/environment/climate-resilience"], ["MARC energy resources", "https://marc.org/environment/energy"], ["MARC regional water resources", "https://marc.org/environment/water"], ["MARC environmental outreach", "https://marc.org/environment/environmental-outreach"], ["MARC SkyCast and Air Quality Index", "https://marc.org/environment/air-quality/skycast-and-air-quality-index"], ["MARC economic research and analysis", "https://marc.org/economy-housing/economic-research-and-analysis"], ["MARC economic development strategy", "https://marc.org/economy-housing/economic-development"], ["MARC regional prosperity", "https://marc.org/economy-housing/regional-prosperity"], ["MARC broadband and digital needs", "https://marc.org/economy-housing/broadband-and-digital-needs"], ["MARC workforce development", "https://marc.org/economy-housing/workforce-development"], ["MARC monthly workforce indicators", "https://marc.org/economy-housing/workforce-development/regional-monthly-workforce-indicators"]]){
+      await dialog.getByRole("searchbox").fill(name);assert.equal(await dialog.getByRole("link",{name,exact:true}).getAttribute("href"),url);
+    }
+    await dialog.getByRole("searchbox").fill("");
+    for(const [name,url] of [["Prepare Metro KC", "https://preparemetrokc.org/"], ["MARC Metropolitan Emergency Managers Committee", "https://marc.org/committees/metropolitan-emergency-managers-committee-memc"], ["MARC Community Disaster Resiliency Network", "https://marc.org/committees/community-disaster-resiliency-network"], ["Missouri SEMA winter weather preparedness", "https://sema.dps.mo.gov/plan_and_prepare/winter_weather.php"], ["Missouri SEMA flooding preparedness", "https://sema.dps.mo.gov/plan_and_prepare/flooding.php"], ["Missouri SEMA earthquake preparedness", "https://sema.dps.mo.gov/earthquake_preparedness/"], ["Missouri SEMA emergency human services", "https://sema.dps.mo.gov/programs/emergency-human-services.php"], ["Missouri SEMA maps and disasters", "https://sema.dps.mo.gov/maps_and_disasters/index.php"], ["Missouri SEMA floodplain management", "https://sema.dps.mo.gov/programs/floodplain/"], ["Missouri SEMA disaster assistance program", "https://sema.dps.mo.gov/programs/mdag/index.html"], ["Missouri SEMA GIS resources", "https://sema.dps.mo.gov/maps_and_disasters/gis.php"]]){
+      await dialog.getByRole("searchbox").fill(name);assert.equal(await dialog.getByRole("link",{name,exact:true}).getAttribute("href"),url);
+    }
+    await dialog.getByRole("searchbox").fill("");
+    for(const [name,url] of [["Dunbar Park Playground", "https://kcparks.org/places/dunbar-park-playground/"], ["Vineyard Park Playground", "https://kcparks.org/places/vineyard-park-playground/"], ["Kansas City Public Schools neighborhood school information", "https://www.kcpublicschools.org/o/kcps/page/neighborhood-schools"], ["Kansas City Public Schools enrollment information", "https://www.kcpublicschools.org/o/kcps/page/enrollment-registration"], ["Kansas City Public Schools contact directory", "https://www.kcpublicschools.org/o/kcps/page/contact-us"]]){
+      await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
+    }
+    await dialog.getByRole('searchbox').fill('');
+    for(const [name,url] of [["Dr. Johnston Lykins Square Playground", "https://kcparks.org/places/dr-johnston-lykins-square-playground/"], ["Dr. Johnston Lykins Square Soccer Field", "https://kcparks.org/places/dr-johnston-lykins-square-soccer/"], ["Lykins Square Sprayground", "https://kcparks.org/places/lykins-square-sprayground/"], ["Oak Park Playground", "https://kcparks.org/places/oak-park-playground/"], ["Parade Park Playground", "https://kcparks.org/places/parade-park-playground/"], ["Parade Park Sprayground", "https://kcparks.org/places/parade-park-sprayground-2/"], ["Prospect Plaza Park Playground", "https://kcparks.org/places/prospect-plaza-park-playground/"], ["Seven Oaks Park Playground", "https://kcparks.org/places/seven-oaks-park-playground/"], ["Skiles Park Playground", "https://kcparks.org/places/skiles-park-playground/"]]){
+      await dialog.getByRole('searchbox').fill(name);
+      assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
+    }
+    await dialog.getByRole('searchbox').fill('');
+
     for(const [name,url] of [["Census TIGERweb map viewer", "https://tigerweb.geo.census.gov/tigerweb/"], ["EPA How’s My Waterway", "https://www.epa.gov/waterdata/hows-my-waterway"], ["BTS National Transportation Atlas Database", "https://www.bts.gov/geospatial/national-transportation-atlas-database"]]){
       await dialog.getByRole('searchbox').fill(name);
       assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
@@ -173,12 +230,12 @@ try{
     }
     assert.ok(await next.isDisabled());assert.deepEqual(errors,[]);
     await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-bales-lake.png'});
-    console.log((mobile?'Mobile':'Desktop')+' focused civic v50: 259 links, prior and current search targets, 58 tour labels, '+(latestOnly?'fourteen actual map jumps':'twenty actual map jumps')+' and terrain fixtures PASS');
+    console.log((mobile?'Mobile':'Desktop')+' focused civic v68: 412 links, prior and current search targets, 58 tour labels, '+(latestOnly?'fourteen actual map jumps':'twenty actual map jumps')+' and terrain fixtures PASS');
     await ctx.close();continue;
   }
   await dialog.locator('img').first().evaluate(i=>i.decode());
   assert.match(await dialog.innerText(),/Simulated map position: 39\.07700, -94\.55220/);
-  assert.equal(await dialog.locator('.civic-links li').count(),259);
+  assert.equal(await dialog.locator('.civic-links li').count(),412);
   for (const [name,url] of [["Cleveland Park", "https://kcparks.org/places/cleveland-park/"], ["Blue Banks Park", "https://kcparks.org/places/blue-banks-park/"], ["Satchel Paige Memorial Stadium", "https://kcparks.org/places/paige-satchel-stadium/"], ["MARC Destination Safe", "https://marc.org/transportation/transportation-programs/destination-safe"], ["USA.gov state emergency management agencies", "https://www.usa.gov/state-emergency-management"], ["USA.gov state health departments", "https://www.usa.gov/state-health/"], ["USA.gov state social service agencies", "https://www.usa.gov/state-social-services"],["Blues Park", "https://kcparks.org/places/blues-park/"], ["Blues Park playground", "https://kcparks.org/places/blues-park-playground/"], ["MARC regional housing partnership", "https://marc.org/economy-housing/housing"], ["Seven Oaks Park tennis courts", "https://kcparks.org/places/seven-oaks-park-tennis-courts/"], ["MARC interactive data tools", "https://marc.org/data-maps/data-tools-and-interactive-maps"], ["MARC Population Explorer", "https://data.marc.org/populationexplorer/"], ["KC Water wastewater", "https://www.kcwater.us/about-us/wastewater/"], ["KC Water stormwater", "https://www.kcwater.us/about-us/stormwater/"], ["RecycleSpot · MARC", "https://recyclespot.org/"], ["MARC household hazardous waste", "https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste"], ["KC Water quality reports", "https://www.kcwater.us/about-us/reports/"], ["MARC Emergency Preparedness", "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"], ["MARC Regional Hazard Mitigation Plan", "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan"], ["MARC 2026 Regional Trails and Bikeways Map", "https://marc.org/regional-trails-bikeways-map"], ["Improve I-70 Kansas City", "https://www.modot.org/projects/improvei70kc"], ["MARC Smart Moves KC transit planning", "https://marc.org/transportation/transportation-plans-and-studies/smart-moves"], ["MARC food access", "https://marc.org/aging-health/food-access"], ["Missouri community mental health centers", "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers"]]) {
     await dialog.getByRole('searchbox').fill(name);
     const link=dialog.getByRole('link',{name,exact:true});

@@ -1,0 +1,31 @@
+{
+  "checked": "2026-12-27",
+  "sha": "127a5cdd6cfeaf7d7ebcdef55ea1b9885a11e1a9",
+  "message": "aerospace: v5.6 zero-GC deterministic rigid-body Euler rotational dynamics (gyroscopic omega × I·omega term) for higher 6DOF fidelity & dynamic stability; zero angular rates preserve bit-compatible prior lockstep & edge cases",
+  "files": [
+    "axiom0-casino/floor/aerospace-core.js"
+  ],
+  "workflow_runs": [
+    {
+      "id": 52108180591,
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 727,
+      "jobs_url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/actions/runs/52108180591/jobs",
+      "logs_url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/actions/runs/52108180591/logs",
+      "workflow_id": 459992389
+    },
+    {
+      "id": 52108180585,
+      "name": "Deploy casino to Azure",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 556,
+      "jobs_url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/actions/runs/52108180585/jobs",
+      "logs_url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/actions/runs/52108180585/logs",
+      "workflow_id": 464113633
+    }
+  ],
+  "release_freeze": "No main push or deployment initiated by this worker; concurrent remote writes observed."
+}

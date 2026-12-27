@@ -1,0 +1,84 @@
+{
+  "compare": {
+    "repository_full_name": "therealstablegenius/blueback-gaming",
+    "base": "919ef0d38b9bd7e240491a76cde5107e5bdff3ea",
+    "head": "42dfdb54dbba5fa7523639567e8375dc91afb455",
+    "status": "ahead",
+    "ahead_by": 2,
+    "behind_by": 0,
+    "total_commits": 2,
+    "too_large": null,
+    "base_commit": {
+      "sha": "919ef0d38b9bd7e240491a76cde5107e5bdff3ea",
+      "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/919ef0d38b9bd7e240491a76cde5107e5bdff3ea",
+      "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/919ef0d38b9bd7e240491a76cde5107e5bdff3ea"
+    },
+    "merge_base_commit": {
+      "sha": "919ef0d38b9bd7e240491a76cde5107e5bdff3ea",
+      "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/919ef0d38b9bd7e240491a76cde5107e5bdff3ea",
+      "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/919ef0d38b9bd7e240491a76cde5107e5bdff3ea"
+    },
+    "files": [
+      {
+        "filename": "axiom0-casino/floor/speech/ezmerelda.html",
+        "status": "added",
+        "additions": 186,
+        "deletions": 0,
+        "changes": 186,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/ezmerelda/corridor-cab.js",
+        "status": "added",
+        "additions": 135,
+        "deletions": 0,
+        "changes": 135,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/ezmerelda/kc3d-citizens.js",
+        "status": "added",
+        "additions": 122,
+        "deletions": 0,
+        "changes": 122,
+        "previous_filename": null
+      },
+      {
+        "filename": "axiom0-casino/floor/speech/ezmerelda/recorded-primary-layer.js",
+        "status": "added",
+        "additions": 90,
+        "deletions": 0,
+        "changes": 90,
+        "previous_filename": null
+      },
+      {
+        "filename": "packages/aerospace-speech-engine/docs/wiring-chart-amendment-ezmerelda-vox.md",
+        "status": "added",
+        "additions": 97,
+        "deletions": 0,
+        "changes": 97,
+        "previous_filename": null
+      },
+      {
+        "filename": "tests/test-ezmerelda-vox-integration.mjs",
+        "status": "added",
+        "additions": 424,
+        "deletions": 0,
+        "changes": 424,
+        "previous_filename": null
+      }
+    ]
+  },
+  "workflow": [
+    {
+      "name": "Deploy casino to Azure",
+      "status": "completed",
+      "conclusion": "failure"
+    },
+    {
+      "name": "Deploy casino (bluebackgaming worker)",
+      "status": "completed",
+      "conclusion": "failure"
+    }
+  ]
+}

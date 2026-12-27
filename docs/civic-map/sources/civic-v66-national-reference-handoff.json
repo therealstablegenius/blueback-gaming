@@ -1,0 +1,34 @@
+{
+  "date": "2026-12-27",
+  "street_atlas_version": 97,
+  "source": {
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/COASTLINE/tl_2026_us_coastline.zip",
+    "filename": "tl_2026_us_coastline.zip",
+    "sha256": "c4b114d3252d868af048d5067114014261800454a6ae3e23eb1137a09c70d397",
+    "bytes": 16506198,
+    "source_crs": "EPSG:4269",
+    "archive_index_date": "2026-10-06",
+    "dbf_date": "2026-10-01",
+    "records": 4244
+  },
+  "source_terms": "https://www2.census.gov/geo/tiger/TIGER2026/Documentation/",
+  "summary": {
+    "source_records": 4244,
+    "geometry_ready_reference_records": 4244,
+    "held": 0,
+    "vertices": 1584403,
+    "national_unique_source_length_km": 64204.18841,
+    "state_territory_associations": 4269,
+    "states_dc_with_geometry": 30,
+    "territories_with_geometry": 5,
+    "unassociated_geometry_records": 3,
+    "missouri_associated_records": 0,
+    "new_playable_streets": 0,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0
+  },
+  "library_id": "libfile_fde3_f-2f0026ba15748191813a0ce2bc70a1af_5b02d22908b48191bfdd13f99fffdb44",
+  "ledger": "national-layer-ledger-v97.csv (street-atlas reserve)",
+  "status": "geometry-ready reference only; zero playable streets, runtime or gameplay integration and zero civic resources added; three lines lack positive state association, no Missouri coastline source overlap.",
+  "coordination": "Read atlas handoff; civic worker does not duplicate road or coastline geometry."
+}

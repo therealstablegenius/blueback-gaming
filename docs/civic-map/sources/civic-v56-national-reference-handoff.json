@@ -1,0 +1,17 @@
+{
+  "version": 56,
+  "atlas_version": 87,
+  "role": "street worker owns geometry",
+  "county_archive_total": 2918,
+  "county_archive_expected": 3144,
+  "complete_states_and_dc": 47,
+  "ca_new_county_archives": 39,
+  "ca_state_eligible_source_ids": 970205,
+  "ca_net_new_state_ids": 624290,
+  "i70_additional_reference_edges": 15,
+  "new_civic_resources_from_road_assets": 0,
+  "road_geometry_integrated_into_civic_menu": 0,
+  "playable_identity_additions": 0,
+  "county_independent_validation": "pending",
+  "route_activation": false
+}

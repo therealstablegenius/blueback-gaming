@@ -1,0 +1,39 @@
+{
+  "date": "2026-12-27",
+  "owner": "street and GPS worker; civic consumes only reference metadata",
+  "street_reserve_commit": "4b03070f3172a37037db50f44b8b3b60834b3c71",
+  "missouri_areawater": {
+    "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/",
+    "source_release": "2026-10-14",
+    "source_crs": "EPSG:4269",
+    "reference_crs": "EPSG:4326",
+    "terms": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+    "records": 151801,
+    "accepted": 151797,
+    "vertices": 3847180,
+    "polygon_parts": 151797,
+    "raw_water_area_m2": 2487336221,
+    "held": 4,
+    "county_archives": 115,
+    "unique_source_hydroids_all": 151801,
+    "unique_accepted_hydroids": 151797,
+    "hydroids_shared_across_counties": 0,
+    "i70_band_geometry_records": 926,
+    "i70_band_distinct_hydroids": 926,
+    "new_playable_street_ids": 0,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0,
+    "library_file_id": "libfile_fde3_f-cb69536d48ac8191abe5ce885b3e2d5a_5b02d22908b48191bfdd13f99fffdb44",
+    "sha256": "37964e5079e9957add3b3ca26cb813dea0709468cbe36fe650ab0babb8f4e906",
+    "status": "geometry-ready reference; not deployed, imported into civic runtime, or gameplay verified"
+  },
+  "cbsa": {
+    "source": "Census TIGER/Line 2026 CBSA",
+    "coverage": "All 50 states and DC plus 5 territories; 935 reference polygons; 26 Missouri associations",
+    "status": "reference only, not imported to civic runtime"
+  },
+  "new_civic_resources_from_handoff": 0,
+  "new_civic_geometry_from_handoff": 0,
+  "new_playable_street_ids": 0,
+  "privacy": "no private records, player location, real-time feeds or sensitive coordinates acquired for this civic pass"
+}

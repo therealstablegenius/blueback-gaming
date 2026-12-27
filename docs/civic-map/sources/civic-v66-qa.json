@@ -1,0 +1,39 @@
+{
+  "version": "v66",
+  "tested_commit": "b68f2c8cc85755a0f5a5d5331439c87514241bfb",
+  "checked_date": "2026-12-27",
+  "targeted_tests": {
+    "passed": 67,
+    "total": 67
+  },
+  "root": {
+    "passed": 509,
+    "total": 510,
+    "known_failure": "narration backlog"
+  },
+  "release": {
+    "passed": 174,
+    "total": 184,
+    "known_failures": "nine missing aerospace fixture imports plus generated dependency; character-motion 32/32 after build"
+  },
+  "saas": {
+    "passed": 5,
+    "total": 5
+  },
+  "build": "pass",
+  "audio": "browser diagnostic pass, physical speakers not measured",
+  "character_motion_post_build": {
+    "passed": 32,
+    "total": 32
+  },
+  "browser": {
+    "desktop": "pass",
+    "mobile_emulated_390x844": "pass",
+    "links": 390,
+    "map_stop_labels": 58,
+    "actual_map_jumps": 14,
+    "terrain_fixtures": "local mocked provider terrain, not field survey"
+  },
+  "freeze": "no push, merge, deployment, dispatch, production writes",
+  "limitations": "links need connectivity; no route or field accuracy, no new coordinates, no actual device/speaker test. Full release blocked."
+}

@@ -1,0 +1,382 @@
+{
+  "repository_full_name": "therealstablegenius/blueback-gaming",
+  "base": "1311fb41a9ef6afb390237bdf2ec875063a9bba3",
+  "head": "ba96773e71df427eec5fbccce22aaf24e4fe756c",
+  "status": "ahead",
+  "ahead_by": 15,
+  "behind_by": 0,
+  "total_commits": 15,
+  "too_large": null,
+  "base_commit": {
+    "sha": "1311fb41a9ef6afb390237bdf2ec875063a9bba3",
+    "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/1311fb41a9ef6afb390237bdf2ec875063a9bba3",
+    "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/1311fb41a9ef6afb390237bdf2ec875063a9bba3"
+  },
+  "merge_base_commit": {
+    "sha": "1311fb41a9ef6afb390237bdf2ec875063a9bba3",
+    "url": "https://api.github.com/repos/therealstablegenius/blueback-gaming/commits/1311fb41a9ef6afb390237bdf2ec875063a9bba3",
+    "html_url": "https://github.com/therealstablegenius/blueback-gaming/commit/1311fb41a9ef6afb390237bdf2ec875063a9bba3"
+  },
+  "files": [
+    {
+      "filename": "axiom0-casino/context/06-progress-tracker.md",
+      "status": "modified",
+      "additions": 25,
+      "deletions": 0,
+      "changes": 25,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/court-3d.js",
+      "status": "modified",
+      "additions": 8,
+      "deletions": 2,
+      "changes": 10,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/court-evidence.html",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/court-evidence.js",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 0,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/court-law-cases.js",
+      "status": "added",
+      "additions": 47,
+      "deletions": 0,
+      "changes": 47,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/courtroom.js",
+      "status": "modified",
+      "additions": 11,
+      "deletions": 1,
+      "changes": 12,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/diesel.js",
+      "status": "modified",
+      "additions": 3,
+      "deletions": 1,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/howard-mall-scenario.js",
+      "status": "added",
+      "additions": 40,
+      "deletions": 0,
+      "changes": 40,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc-3d.css",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 0,
+      "changes": 4,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc-3d.html",
+      "status": "modified",
+      "additions": 2,
+      "deletions": 1,
+      "changes": 3,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc-3d.js",
+      "status": "modified",
+      "additions": 6,
+      "deletions": 2,
+      "changes": 8,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc3d-barber.js",
+      "status": "added",
+      "additions": 117,
+      "deletions": 0,
+      "changes": 117,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc3d-citizen-link.js",
+      "status": "added",
+      "additions": 128,
+      "deletions": 0,
+      "changes": 128,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc3d-court.js",
+      "status": "added",
+      "additions": 161,
+      "deletions": 0,
+      "changes": 161,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc3d-report.js",
+      "status": "added",
+      "additions": 78,
+      "deletions": 0,
+      "changes": 78,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc3d-simkit.js",
+      "status": "added",
+      "additions": 91,
+      "deletions": 0,
+      "changes": 91,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc3d-standing.js",
+      "status": "added",
+      "additions": 99,
+      "deletions": 0,
+      "changes": 99,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc3d-swim.js",
+      "status": "added",
+      "additions": 101,
+      "deletions": 0,
+      "changes": 101,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc3d-tunnels.js",
+      "status": "added",
+      "additions": 158,
+      "deletions": 0,
+      "changes": 158,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kc3d-works.js",
+      "status": "added",
+      "additions": 116,
+      "deletions": 0,
+      "changes": 116,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kmkc-ambience.js",
+      "status": "added",
+      "additions": 49,
+      "deletions": 0,
+      "changes": 49,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/kmkc-scenarios.js",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 3,
+      "changes": 7,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/simkit-barber.js",
+      "status": "added",
+      "additions": 95,
+      "deletions": 0,
+      "changes": 95,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/simkit-dump.js",
+      "status": "added",
+      "additions": 127,
+      "deletions": 0,
+      "changes": 127,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/simkit-dynamics.js",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/simkit-rig.js",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/simkit-swim.js",
+      "status": "added",
+      "additions": 72,
+      "deletions": 0,
+      "changes": 72,
+      "previous_filename": null
+    },
+    {
+      "filename": "axiom0-casino/floor/truth-ave-drills.js",
+      "status": "modified",
+      "additions": 14,
+      "deletions": 1,
+      "changes": 15,
+      "previous_filename": null
+    },
+    {
+      "filename": "package.json",
+      "status": "modified",
+      "additions": 1,
+      "deletions": 1,
+      "changes": 2,
+      "previous_filename": null
+    },
+    {
+      "filename": "riverboat/game/index.html",
+      "status": "modified",
+      "additions": 18,
+      "deletions": 0,
+      "changes": 18,
+      "previous_filename": null
+    },
+    {
+      "filename": "riverboat/game/river-run.js",
+      "status": "modified",
+      "additions": 24,
+      "deletions": 0,
+      "changes": 24,
+      "previous_filename": null
+    },
+    {
+      "filename": "riverboat/integration/simkit-dynamics.js",
+      "status": "modified",
+      "additions": 4,
+      "deletions": 2,
+      "changes": 6,
+      "previous_filename": null
+    },
+    {
+      "filename": "riverboat/integration/simkit-helm.js",
+      "status": "modified",
+      "additions": 36,
+      "deletions": 3,
+      "changes": 39,
+      "previous_filename": null
+    },
+    {
+      "filename": "riverboat/integration/simkit-presail.js",
+      "status": "added",
+      "additions": 41,
+      "deletions": 0,
+      "changes": 41,
+      "previous_filename": null
+    },
+    {
+      "filename": "riverboat/integration/simkit-rig.js",
+      "status": "modified",
+      "additions": 31,
+      "deletions": 0,
+      "changes": 31,
+      "previous_filename": null
+    },
+    {
+      "filename": "simkit/README.md",
+      "status": "added",
+      "additions": 67,
+      "deletions": 0,
+      "changes": 67,
+      "previous_filename": null
+    },
+    {
+      "filename": "simkit/manifest.json",
+      "status": "added",
+      "additions": 1,
+      "deletions": 0,
+      "changes": 1,
+      "previous_filename": null
+    },
+    {
+      "filename": "simkit/simkit-aviation.js",
+      "status": "added",
+      "additions": 30,
+      "deletions": 0,
+      "changes": 30,
+      "previous_filename": null
+    },
+    {
+      "filename": "simkit/simkit-core.js",
+      "status": "added",
+      "additions": 37,
+      "deletions": 0,
+      "changes": 37,
+      "previous_filename": null
+    },
+    {
+      "filename": "simkit/simkit-court-view.js",
+      "status": "added",
+      "additions": 20,
+      "deletions": 0,
+      "changes": 20,
+      "previous_filename": null
+    },
+    {
+      "filename": "simkit/simkit-dynamics.js",
+      "status": "added",
+      "additions": 45,
+      "deletions": 0,
+      "changes": 45,
+      "previous_filename": null
+    },
+    {
+      "filename": "simkit/simkit-law.js",
+      "status": "added",
+      "additions": 33,
+      "deletions": 0,
+      "changes": 33,
+      "previous_filename": null
+    },
+    {
+      "filename": "simkit/simkit-rig.js",
+      "status": "added",
+      "additions": 53,
+      "deletions": 0,
+      "changes": 53,
+      "previous_filename": null
+    },
+    {
+      "filename": "test-kc3d-simkit.mjs",
+      "status": "added",
+      "additions": 335,
+      "deletions": 0,
+      "changes": 335,
+      "previous_filename": null
+    },
+    {
+      "filename": "test-simkit.mjs",
+      "status": "added",
+      "additions": 117,
+      "deletions": 0,
+      "changes": 117,
+      "previous_filename": null
+    }
+  ]
+}

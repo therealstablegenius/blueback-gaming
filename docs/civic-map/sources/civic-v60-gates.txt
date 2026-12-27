@@ -1,0 +1,11 @@
+npm test : 1
+npm run test:release : 1
+npm run test:saas : 0
+npm run build:casino : 0
+CHROMIUM_PATH=/tmp/chromium python deploy/check-audio.py : 0
+character motion retry : 0
+desktop : 0
+mobile : 0
+Targeted civic tests 61/61 pass; root npm test 503/504, release 174/184. Known narration inventory and nine release fixture failures; character-motion after build 32/32 pass. Browser audio signal only; no physical playback.
+Desktop focused civic v60: 341 links, prior and current search targets, 58 tour labels, fourteen actual map jumps and terrain fixtures PASS
+Mobile focused civic v60: 341 links, prior and current search targets, 58 tour labels, fourteen actual map jumps and terrain fixtures PASS

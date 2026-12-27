@@ -1,0 +1,72 @@
+{
+  "reserve_commit": "304baa27d2daf8f9dbe4eec47c59ef50b63d2790",
+  "tested": "2026-12-27",
+  "focused_civic": {
+    "tests": 59,
+    "pass": 59,
+    "fail": 0,
+    "log_sha256": "8a945ab21d5348c738f78b0e4a0df87fb9e622fab47bf0577a5038055f40ef4a"
+  },
+  "gates": [
+    {
+      "command": "npm test",
+      "exit": 1,
+      "counts": {
+        "tests": 502,
+        "pass": 501,
+        "fail": 1
+      },
+      "log_sha256": "0740e92bb1fa634dd689a01981b1158d41451fa074d29ccefc1d229aaa035c74"
+    },
+    {
+      "command": "npm run test:release",
+      "exit": 1,
+      "counts": {
+        "tests": 184,
+        "pass": 174,
+        "fail": 10
+      },
+      "log_sha256": "f5c9a47d8192eefe983065dbf44f46268ff21a7fb44ffb42d79d3e08c49e42e7"
+    },
+    {
+      "command": "npm run test:saas",
+      "exit": 0,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0
+      },
+      "log_sha256": "29d02429d25aaf1c0cb326aa33eafd67d5cc0cf97ea24c90170130f404712156"
+    },
+    {
+      "command": "npm run build:casino",
+      "exit": 0,
+      "counts": {},
+      "log_sha256": "732e15e85338ef20fe32a492d4b6721378c5d1a73c1c0fab418a2b2a9c3348f4"
+    },
+    {
+      "command": "python deploy/check-audio.py",
+      "exit": 0,
+      "counts": {},
+      "log_sha256": "37a7c14638bfabea0be231bb30b145df769ec0e999b8da631f5485178af17f69"
+    },
+    {
+      "command": "Civic desktop/mobile",
+      "exit": 0,
+      "counts": {},
+      "log_sha256": "a6f21d43bf9b641db1fc28463c2859fc750fea270523da48018e0decdf6de358"
+    },
+    {
+      "command": "character-motion rebuilt fixture retry",
+      "exit": 0,
+      "counts": {
+        "tests": 32,
+        "pass": 32,
+        "fail": 0
+      },
+      "log_sha256": "9654dfc1239550217568d3b9aea1f7e1f72ae207c2bb9b5ab02ae43b7b9b8ba7"
+    }
+  ],
+  "release_clearance": false,
+  "known_failures": "Root 530 pending narration lines. Release nine existing temporary fixture imports missing aero-models.js. First release run also had a missing generated dist-casino three.module.js after old build cleanup; rebuilt and targeted character-motion suite passed 32/32. No full release clearance or claim of device playback."
+}

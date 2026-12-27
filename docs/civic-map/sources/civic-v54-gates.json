@@ -1,0 +1,25 @@
+{
+  "version": 54,
+  "focused_unit": {
+    "passed": 55,
+    "total": 55
+  },
+  "desktop_mobile_browser": "PASS, 285 resources, 58 stops, 14 actual jumps, provider/terrain fixtures; no physical device",
+  "root": {
+    "passed": 497,
+    "total": 498,
+    "blocker": "530 pending narration lines"
+  },
+  "release": {
+    "passed": 206,
+    "total": 215,
+    "blocker": "9 preexisting missing aero-models.js fixture imports"
+  },
+  "saas": "5/5",
+  "build": "PASS",
+  "audio": "PASS browser signals only; not physical playback",
+  "main_merge": false,
+  "main_push": false,
+  "production_deployed": false,
+  "release_cleared": false
+}

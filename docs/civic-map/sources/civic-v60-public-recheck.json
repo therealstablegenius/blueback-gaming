@@ -1,0 +1,17 @@
+{
+  "checked": "2026-12-27",
+  "main": "42dfdb54dbba5fa7523639567e8375dc91afb455",
+  "publicBuild": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "liveRouteStatus": 200,
+  "civicModuleSha256": "3c2e167fedc23e920f9d6a5cc94b10680de02c4e9882a7c1b46da22af3e9d991",
+  "matchesDeployedCommitSource": true,
+  "publicLinks": 259,
+  "reserveLinks": 341,
+  "kc3dSceneModuleDrift": {
+    "expected": "b7522acdaa2c67f94954b0255df6d081620d90107cb0a169724256880492f342",
+    "served": "3ac724bbe0117eaa3b26c9b5e8fdef8fa25ce0e72b4c69d7de58e59646ccdad9",
+    "diff": "SimKit fictional ATC/walkaround and civic lab wiring; not civic data or road change. Provenance conflict held."
+  },
+  "deploymentWorkflows": "both failed, not rerun",
+  "readOnly": true
+}

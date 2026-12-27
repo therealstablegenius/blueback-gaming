@@ -1,0 +1,87 @@
+{
+  "date_cst": "2026-12-26",
+  "branch": "reserve/civic-v55-20261226",
+  "main": "1311fb41a9ef6afb390237bdf2ec875063a9bba3",
+  "public_build": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "unit": {
+    "passed": 56,
+    "total": 56,
+    "exit": 0
+  },
+  "sequential_gates": [
+    {
+      "command": "npm test",
+      "passed": 498,
+      "total": 499,
+      "exit": 1,
+      "known_failure": "530 narrator lines awaiting voice worker"
+    },
+    {
+      "command": "npm run test:release",
+      "passed": 206,
+      "total": 215,
+      "exit": 1,
+      "known_failure": "9 missing aero-models.js imports from temporary release fixtures"
+    },
+    {
+      "command": "npm run test:saas",
+      "passed": 5,
+      "total": 5,
+      "exit": 0
+    },
+    {
+      "command": "npm run build:casino",
+      "exit": 0
+    },
+    {
+      "command": "CHROMIUM_PATH=/tmp/chromium python deploy/check-audio.py",
+      "exit": 0,
+      "limitation": "browser signal only; not physical playback"
+    }
+  ],
+  "focused_browser": {
+    "exit": 0,
+    "desktop": "pass",
+    "mobile_emulated": "pass",
+    "local_directory_links": 296,
+    "new_exact_href_checks": 11,
+    "tour_labels": 58,
+    "actual_local_map_jumps": 14,
+    "external_provider_calls": "blocked or fixture",
+    "physical_device_test": false
+  },
+  "logs": {
+    "CHROMIUM_PATH=_tmp_chromium_python_deploy_check-audio_py.log": {
+      "sha256": "e59af349bc798aaf16b7fae21a01f782b4880cd9eb18d429030eb9dd641c72d0",
+      "bytes": 2111
+    },
+    "npm_run_build_casino.log": {
+      "sha256": "732e15e85338ef20fe32a492d4b6721378c5d1a73c1c0fab418a2b2a9c3348f4",
+      "bytes": 369
+    },
+    "npm_run_test_saas.log": {
+      "sha256": "b504284c6607dc69acc91fdccc4d20c80fcdd83777c668c944ea0081ea2f9df2",
+      "bytes": 842
+    },
+    "npm_test.log": {
+      "sha256": "c0bfa51aa980c2d7748928846c3ef02dbaea8d85a742a87a3cc4475d98e27d0d",
+      "bytes": 53036
+    },
+    "npm_run_test_release.log": {
+      "sha256": "ed857a5a94f45993151c848602fe377d2dcae754a4e3d30e7a8af11f407ad218",
+      "bytes": 33054
+    },
+    "unit.log": {
+      "sha256": "4ebc534d1e99edba561a0474a8551207030320c1d11820e7eb2ebf30f6a1df90",
+      "bytes": 6240
+    },
+    "visual.log": {
+      "sha256": "0c965970ae4766896ef5b961b0ba64df5a6de18439a262cf0a62e4aef34ef5fa",
+      "bytes": 279
+    }
+  },
+  "release_gate_passed": false,
+  "production_mutations": 0,
+  "main_push": false,
+  "deployment": false
+}

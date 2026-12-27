@@ -1,0 +1,16 @@
+{
+  "street_atlas": "v91",
+  "local_atlas_commit": "e4b5ec4b18a8b4bf4286cdd6b3be11f7a2187500",
+  "missouri_benchmark_target": 50000,
+  "existing_playable_area_identified": 7014,
+  "gap": 42986,
+  "county_equivalents": 115,
+  "census_place_polygons": 1081,
+  "screened_reference_candidate_groups": 203276,
+  "associations_validated": 293859,
+  "reference_only_candidate_library_file": "Blueback-Missouri-50000-Reference-Candidates-v91.zip",
+  "new_playable_identities": 0,
+  "new_civic_links_counted_from_atlas": 0,
+  "national_county_coverage": "3044/3144 unchanged",
+  "limit": "Statewide candidate atlas not runtime-mapped or approved; no duplicate road acquisition. Civic menu links only."
+}

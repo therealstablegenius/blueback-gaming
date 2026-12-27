@@ -1,0 +1,26 @@
+{
+  "atlas_reserve_version": 90,
+  "atlas_reserve_commit": "a2fe89429df15d9ff14c03962e4bc387a90b8d10",
+  "national_archive_coverage": {
+    "acquired": 3044,
+    "expected": 3144,
+    "complete_states_plus_dc": 47,
+    "texas_acquired": 157,
+    "texas_expected": 254,
+    "new_tx_net_state_geometry_ids": 201402,
+    "batch_source_length_km": 201456.466026
+  },
+  "i70_existing_1km_reference_graph": {
+    "vertices": 108166,
+    "undirected_edges": 113937,
+    "source_ids": 11213,
+    "length_km": 4489.657349,
+    "grade_aware": false,
+    "runtime_mapped_new": 0
+  },
+  "i70_reference_edges_total_prior": 326,
+  "new_civic_resources_from_atlas": 0,
+  "source": "Street atlas v90 reserve package (no duplicate civic acquisition)",
+  "atlas_checkpoint_library_id": "libfile_fde3_f-907574480e548191a1e85a9e9f961ccd_5b02d22908b48191bfdd13f99fffdb44",
+  "notes": "Archive completion is not nationwide runtime coverage. I-70 exact-coordinate graph is not a validated road route. No new playable identity or civic resource credit."
+}

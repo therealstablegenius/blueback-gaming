@@ -1,0 +1,33 @@
+{
+  "version": "v68",
+  "date": "2026-12-27",
+  "owner": "Street Accuracy and GPS",
+  "source_id": "TIGER2026 LINEARWATER Missouri 115 county archives",
+  "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/",
+  "terms_url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+  "source_date": "2026-10-14",
+  "crs": "EPSG:4269",
+  "geography": "Missouri, 115 counties/county equivalents",
+  "source_summary": {
+    "records": 247499,
+    "accepted": 246358,
+    "vertices": 12129949,
+    "parts": 246358,
+    "length_mm": 240790991291,
+    "held": 1141,
+    "county_archives": 115,
+    "unique_source_linearids_all": 247121,
+    "unique_accepted_linearids": 245983,
+    "linearids_shared_across_counties": 375,
+    "i70_band_geometry_records": 1003,
+    "i70_band_distinct_linearids": 1002,
+    "new_playable_streets": 0,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0
+  },
+  "library_id": "libfile_fde3_f-4693685ee6e48191998efc0abaac526d_5b02d22908b48191bfdd13f99fffdb44",
+  "source_commit": "f09ada9c48eac9042d57adc0af7a6d7cb4089298",
+  "status": "geometry-ready reference only; no duplicate road or civic runtime import",
+  "new_civic_resources_counted": 0,
+  "new_civic_map_stops_counted": 0
+}

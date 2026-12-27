@@ -1,0 +1,218 @@
+{
+  "checked": "2026-12-27",
+  "publisher": "Kansas City Public Library",
+  "mode": "Original labels and outbound HTTPS links only; no registrations, forms, bookings, catalog/records, photos, copied publisher content, live tracks or user GPS.",
+  "terms": [
+    {
+      "url": "https://kclibrary.org/policies",
+      "http": 200,
+      "title": "Policies | Kansas City Public Library",
+      "sha256": "305a01a4ae219fa177970e12a45da2f9c90561d3bd665a0d1396c534dc75e681"
+    },
+    {
+      "url": "https://kclibrary.org/sites/default/files/2026-04/Privacy%20%26%20Access%20ADA.pdf",
+      "http": 200,
+      "publisher_document_date": "2026-02-20",
+      "sha256": "e7b9db52f6360f9c9ae3d746ba0852f7698d798e4c1ac84b032d22764d813fe6"
+    },
+    {
+      "url": "https://kclibrary.org/sites/default/files/2026-09/Policies%20ADA%202026.09.22.pdf",
+      "http": 200,
+      "publisher_document_date": "2026-09-22",
+      "sha256": "1f8ef1a90cc31edc621822623307646b38f414fe51e2c0fe992a37aabe966276"
+    }
+  ],
+  "terms_review": "Website privacy describes catalog cookies, limits outside-site privacy responsibility, patron record confidentiality. Public policies caution against unauthorized copying of copyrighted content. Link-only directory; destination requires network; no implied endorsement.",
+  "branch_context": [
+    {
+      "url": "https://kclibrary.org/locations/bluford",
+      "sha256": "9385097df74b0a5fb4943795c08100e9647c6715127efa911dd5d50003305153",
+      "title": "Lucile H. Bluford Branch | Kansas City Public Library",
+      "http": 200
+    },
+    {
+      "url": "https://kclibrary.org/locations/north-east",
+      "sha256": "db3f5906bdff02e105b28280460f1908fed9c67aff8a8acec812f97005f6e449",
+      "title": "North-East Branch | Kansas City Public Library",
+      "http": 200
+    }
+  ],
+  "references": [
+    {
+      "name": "KC Library Bookmobile",
+      "url": "https://kclibrary.org/locations/bookmobile",
+      "final_url": "https://kclibrary.org/locations/bookmobile",
+      "http": 200,
+      "description": "Official mobile library program information; check current service and locations with the Library. No live tracking.",
+      "title": "Bookmobile | Kansas City Public Library",
+      "source_id": "kclibrary:locations/bookmobile",
+      "source_date": "2026-12-27",
+      "publisher_update_date": null,
+      "sha256": "1b2d0448de4f8981c105fef0ab09681b477f6e183dbccff647485651913ff99a",
+      "geographic_coverage": "Kansas City Public Library service area; branch availability varies; District 3 relevance via Bluford and North-East branch pages",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "terms_sha256": "e7b9db52f6360f9c9ae3d746ba0852f7698d798e4c1ac84b032d22764d813fe6"
+    },
+    {
+      "name": "KC Library card information",
+      "url": "https://kclibrary.org/services/library-cards",
+      "final_url": "https://kclibrary.org/services/library-cards",
+      "http": 200,
+      "description": "Library card information; confirm requirements with the Library. Blueback does not register patrons.",
+      "title": "Library Cards | Kansas City Public Library",
+      "source_id": "kclibrary:services/library-cards",
+      "source_date": "2026-12-27",
+      "publisher_update_date": null,
+      "sha256": "eb3a2653f1f313e40b81ab048879f7f478578b318f23042b0c634cffc4a9a460",
+      "geographic_coverage": "Kansas City Public Library service area; branch availability varies; District 3 relevance via Bluford and North-East branch pages",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "terms_sha256": "e7b9db52f6360f9c9ae3d746ba0852f7698d798e4c1ac84b032d22764d813fe6"
+    },
+    {
+      "name": "KC Library borrowing materials",
+      "url": "https://kclibrary.org/services/borrowing",
+      "final_url": "https://kclibrary.org/services/borrowing",
+      "http": 200,
+      "description": "Official borrowing information; check library policies and material availability.",
+      "title": "Borrowing Materials | Kansas City Public Library",
+      "source_id": "kclibrary:services/borrowing",
+      "source_date": "2026-12-27",
+      "publisher_update_date": null,
+      "sha256": "35bea8d72a1c86d27d97bc560ac690965f29aca0d86a8c57ddecc246e07fabc2",
+      "geographic_coverage": "Kansas City Public Library service area; branch availability varies; District 3 relevance via Bluford and North-East branch pages",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "terms_sha256": "e7b9db52f6360f9c9ae3d746ba0852f7698d798e4c1ac84b032d22764d813fe6"
+    },
+    {
+      "name": "KC Library technology services",
+      "url": "https://kclibrary.org/services/technology",
+      "final_url": "https://kclibrary.org/services/technology",
+      "http": 200,
+      "description": "Public access technology information; confirm branch services and availability.",
+      "title": "Technology Services | Kansas City Public Library",
+      "source_id": "kclibrary:services/technology",
+      "source_date": "2026-12-27",
+      "publisher_update_date": null,
+      "sha256": "0a4cabc89aad0b9f45f3d05e45af357224431ab5cf0872d2b8ad3582daed868a",
+      "geographic_coverage": "Kansas City Public Library service area; branch availability varies; District 3 relevance via Bluford and North-East branch pages",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "terms_sha256": "e7b9db52f6360f9c9ae3d746ba0852f7698d798e4c1ac84b032d22764d813fe6"
+    },
+    {
+      "name": "KC Library printing",
+      "url": "https://kclibrary.org/services/technology/printing",
+      "final_url": "https://kclibrary.org/services/technology/printing",
+      "http": 200,
+      "description": "Public printing information; verify branch services and current procedures.",
+      "title": "Printing | Kansas City Public Library",
+      "source_id": "kclibrary:services/technology/printing",
+      "source_date": "2026-12-27",
+      "publisher_update_date": null,
+      "sha256": "8e393ff7d87947d4e075e337deef00c73d3cc1017d133c7be94872f0cc66b010",
+      "geographic_coverage": "Kansas City Public Library service area; branch availability varies; District 3 relevance via Bluford and North-East branch pages",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "terms_sha256": "e7b9db52f6360f9c9ae3d746ba0852f7698d798e4c1ac84b032d22764d813fe6"
+    },
+    {
+      "name": "KC Library assistive technology",
+      "url": "https://kclibrary.org/services/technology/assistive",
+      "final_url": "https://kclibrary.org/services/technology/assistive",
+      "http": 200,
+      "description": "Accessibility-related technology information; verify equipment and assistance with the Library.",
+      "title": "Assistive Technology | Kansas City Public Library",
+      "source_id": "kclibrary:services/technology/assistive",
+      "source_date": "2026-12-27",
+      "publisher_update_date": null,
+      "sha256": "bd19f0d6db7e3b27ab4a39cea93a3cf1608cfee700eca19e8aa71a4bd14df9b9",
+      "geographic_coverage": "Kansas City Public Library service area; branch availability varies; District 3 relevance via Bluford and North-East branch pages",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "terms_sha256": "e7b9db52f6360f9c9ae3d746ba0852f7698d798e4c1ac84b032d22764d813fe6"
+    },
+    {
+      "name": "KC Library notary information",
+      "url": "https://kclibrary.org/services/notary",
+      "final_url": "https://kclibrary.org/services/notary",
+      "http": 200,
+      "description": "Publisher notary information; confirm availability and requirements, no legal advice or booking.",
+      "title": "Notary Services | Kansas City Public Library",
+      "source_id": "kclibrary:services/notary",
+      "source_date": "2026-12-27",
+      "publisher_update_date": null,
+      "sha256": "d45ddd53a832dee789972141ae6e30004643b89131108e93e311893386675a04",
+      "geographic_coverage": "Kansas City Public Library service area; branch availability varies; District 3 relevance via Bluford and North-East branch pages",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "terms_sha256": "e7b9db52f6360f9c9ae3d746ba0852f7698d798e4c1ac84b032d22764d813fe6"
+    },
+    {
+      "name": "KC Library interlibrary loan",
+      "url": "https://kclibrary.org/services/interlibrary-loan",
+      "final_url": "https://kclibrary.org/services/interlibrary-loan",
+      "http": 200,
+      "description": "Official information about borrowing from other libraries; no requests or account actions from Blueback.",
+      "title": "Interlibrary Loan for Individuals | Kansas City Public Library",
+      "source_id": "kclibrary:services/interlibrary-loan",
+      "source_date": "2026-12-27",
+      "publisher_update_date": null,
+      "sha256": "a553cc2edd58b98263ef459251664c85d03709df3155e4ab7fffada115b4d15c",
+      "geographic_coverage": "Kansas City Public Library service area; branch availability varies; District 3 relevance via Bluford and North-East branch pages",
+      "dataset_id": null,
+      "crs": null,
+      "source_geometry_imported": false,
+      "private_records_imported": false,
+      "terms_sha256": "e7b9db52f6360f9c9ae3d746ba0852f7698d798e4c1ac84b032d22764d813fe6"
+    }
+  ],
+  "held": [
+    {
+      "url": "https://kclibrary.org/learn",
+      "http": "404",
+      "final_url": "https://kclibrary.org/learn",
+      "integrated": false,
+      "hold_reason": "Publisher HTTP inaccessible or noncanonical; no availability conclusion"
+    },
+    {
+      "url": "https://kclibrary.org/privacy",
+      "http": "404",
+      "final_url": "https://kclibrary.org/privacy",
+      "integrated": false,
+      "hold_reason": "Publisher HTTP inaccessible or noncanonical; no availability conclusion"
+    },
+    {
+      "url": "https://spaces.kclibrary.org/meeting-rooms",
+      "http": "403",
+      "final_url": "https://spaces.kclibrary.org/meeting-rooms",
+      "integrated": false,
+      "hold_reason": "Publisher HTTP inaccessible or noncanonical; no availability conclusion"
+    },
+    {
+      "url": "https://kclibrary.org/spaces",
+      "http": "403",
+      "final_url": "https://spaces.kclibrary.org/?RD-kclibrary/spaces",
+      "integrated": false,
+      "hold_reason": "Publisher HTTP inaccessible or noncanonical; no availability conclusion"
+    }
+  ],
+  "integrated_count": 8,
+  "tour_changes": 0
+}

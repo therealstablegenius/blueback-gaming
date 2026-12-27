@@ -1,0 +1,48 @@
+{
+  "main": "c0c40bb09dd47c06d5dc4af470c158252aa273b4",
+  "public_build": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "public_build_end": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "modules": [
+    {
+      "path": "/casino-floor/kc-3d.js",
+      "http": "200 text/javascript; charset=utf-8",
+      "source_sha256": "b7522acdaa2c67f94954b0255df6d081620d90107cb0a169724256880492f342",
+      "served_sha256": "3ac724bbe0117eaa3b26c9b5e8fdef8fa25ce0e72b4c69d7de58e59646ccdad9",
+      "matched": false
+    },
+    {
+      "path": "/casino-floor/kc-civic-data.js",
+      "http": "200 text/javascript; charset=utf-8",
+      "source_sha256": "3c2e167fedc23e920f9d6a5cc94b10680de02c4e9882a7c1b46da22af3e9d991",
+      "served_sha256": "3c2e167fedc23e920f9d6a5cc94b10680de02c4e9882a7c1b46da22af3e9d991",
+      "matched": true
+    },
+    {
+      "path": "/casino-floor/kc-civic.js",
+      "http": "200 text/javascript; charset=utf-8",
+      "source_sha256": "2651b3dc76c958b6ceb6b1632303b3147827f35dacd9a286454a30ddb5f7e707",
+      "served_sha256": "2651b3dc76c958b6ceb6b1632303b3147827f35dacd9a286454a30ddb5f7e707",
+      "matched": true
+    }
+  ],
+  "route_checks": [
+    {
+      "path": "/kc-3d",
+      "http": "200 text/html; charset=utf-8",
+      "ok": true
+    }
+  ],
+  "checked": "2026-12-27",
+  "read_only": true,
+  "no_deployment": true,
+  "main_push_workflow_runs": [
+    {
+      "id": 52129677455,
+      "conclusion": "failure"
+    },
+    {
+      "id": 52129677502,
+      "conclusion": "failure"
+    }
+  ]
+}

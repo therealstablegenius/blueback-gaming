@@ -1,0 +1,80 @@
+{
+  "atlas_version": "v95",
+  "summary": {
+    "unique_urban_areas": 2644,
+    "held": 0,
+    "states_dc_with_geometry": 51,
+    "territories_with_geometry": 5,
+    "state_territory_associations": 2779,
+    "mo_distinct_areas": 81,
+    "mo_i70_1km_overlaps": 6,
+    "vertices": 7172447,
+    "polygon_parts": 11605,
+    "new_playable_streets": 0,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0
+  },
+  "sources": {
+    "state": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/STATE/tl_2026_us_state.zip",
+      "filename": "tl_2026_us_state.zip",
+      "archive_date": "2026-10-06",
+      "sha256": "2e17ea40dff3e00163eec87a26efa0b0ff7e8fe364a191bf1a7754dcb49ea326",
+      "bytes": 9957057,
+      "source_crs": "EPSG:4269",
+      "source_records": 56
+    },
+    "uac20": {
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/UAC20/tl_2026_us_uac20.zip",
+      "filename": "tl_2026_us_uac20.zip",
+      "archive_date": "2026-10-06",
+      "sha256": "e054bb650a5d839e9051391275883335d4c277a3d32537d3b6e3d6c80a0d8310",
+      "bytes": 74053106,
+      "source_crs": "EPSG:4269",
+      "source_records": 2644
+    }
+  },
+  "i70_corridor": {
+    "route_evidence_sha256": "d40fa8ecc5cd2ce9afa6bf815d54e41f9c44786391886e823b796ecde76ae918",
+    "route_source_sha256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+    "projection": "EPSG:26915",
+    "buffer_m": 1000,
+    "overlaps": [
+      {
+        "geoid20": "18937",
+        "name20": "Columbia, MO",
+        "source_index": 521
+      },
+      {
+        "geoid20": "64837",
+        "name20": "Odessa, MO",
+        "source_index": 750
+      },
+      {
+        "geoid20": "77770",
+        "name20": "St. Louis, MO--IL",
+        "source_index": 1116
+      },
+      {
+        "geoid20": "43912",
+        "name20": "Kansas City, MO--KS",
+        "source_index": 1202
+      },
+      {
+        "geoid20": "09190",
+        "name20": "Boonville, MO",
+        "source_index": 2005
+      },
+      {
+        "geoid20": "91918",
+        "name20": "Warrenton, MO",
+        "source_index": 2481
+      }
+    ],
+    "limitation": "reference intersections with existing route sample buffer, not verified navigation or spawn"
+  },
+  "status": "geometry-ready reference only, not integrated civic resources, not playable",
+  "no_duplicate_atlas_road_work": true,
+  "missouri_mapped_area_streets": 7014,
+  "missouri_benchmark": 50000
+}

@@ -1,0 +1,28 @@
+{
+  "checked": "2026-12-27",
+  "street_atlas_reserve_commit": "42f4b9acda16fc34cc4b62d5163b3c75b5ef2763",
+  "county_archives": 3141,
+  "county_archive_target": 3144,
+  "Texas": {
+    "archives": 254,
+    "geometry_reference_ids": 1293166,
+    "net_new_geometry_reference_ids": 457000
+  },
+  "missouri": {
+    "counties": 115,
+    "screened_candidate_groups": 203276,
+    "mapped_area_identities": 7014,
+    "benchmark": 50000
+  },
+  "missing_counties": [
+    "13303",
+    "32005",
+    "40067"
+  ],
+  "civic_menu_addition_count": 2,
+  "geometry_ready_only": true,
+  "new_runtime_road_mapping": 0,
+  "new_playable_roads": 0,
+  "civic_geometry_added": 0,
+  "source": "Shared street atlas v92 source and geometry archives; not a duplicate civic acquisition."
+}

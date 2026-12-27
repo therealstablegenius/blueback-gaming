@@ -1,0 +1,32 @@
+{
+  "date_cst": "2026-12-26",
+  "tested_branch": "reserve/civic-v57-20261226",
+  "code_commit": "37a76fadc9e6fbd037686961617156c071da0551",
+  "tested_pre_drift": true,
+  "release_clearance": false,
+  "results": {
+    "focused_civic": {
+      "pass": 58,
+      "total": 58
+    },
+    "npm test": {
+      "pass": 500,
+      "total": 501,
+      "failure": "pre-existing 530 pending narration lines"
+    },
+    "npm run test:release": {
+      "pass": 206,
+      "total": 215,
+      "failure": "nine pre-existing fixture imports of aero-models.js"
+    },
+    "npm run test:saas": {
+      "pass": 5,
+      "total": 5
+    },
+    "npm run build:casino": "pass",
+    "python deploy/check-audio.py": "pass (browser signal only)",
+    "desktop and mobile emulation": "pass each; 316 links, 12 new href checks, 58 tour labels, 14 real map jumps, mocked terrain/provider responses"
+  },
+  "production_mutations": 0,
+  "physical_device": "not tested"
+}

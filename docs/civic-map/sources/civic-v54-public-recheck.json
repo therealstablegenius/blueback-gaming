@@ -1,0 +1,36 @@
+{
+  "main": "c54cb4338a5fbcc3d0813129f242d8aa22d1b2a6",
+  "build_start": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "build_end": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "stable": true,
+  "modules": [
+    {
+      "path": "kc-3d.js",
+      "status": 200,
+      "sha256": "b7522acdaa2c67f94954b0255df6d081620d90107cb0a169724256880492f342",
+      "matched": true
+    },
+    {
+      "path": "kc-civic.js",
+      "status": 200,
+      "sha256": "2651b3dc76c958b6ceb6b1632303b3147827f35dacd9a286454a30ddb5f7e707",
+      "matched": true
+    },
+    {
+      "path": "kc-civic-data.js",
+      "status": 200,
+      "sha256": "3c2e167fedc23e920f9d6a5cc94b10680de02c4e9882a7c1b46da22af3e9d991",
+      "matched": true
+    },
+    {
+      "path": "kc-third-tour.js",
+      "status": 200,
+      "sha256": "c24957e3373069fe0fd847aaa72ad68eb8b9a3081b0c83626111758ce6233759",
+      "matched": true
+    }
+  ],
+  "kc_3d_status": 200,
+  "page_sha256": "f645b5076fbba55ac5ed6130fd32494161e2a3d74235106148ec51c2ed254970",
+  "checked": "2026-12-27T02:18:07.754937+00:00",
+  "production_mutations": 0
+}

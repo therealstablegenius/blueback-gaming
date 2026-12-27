@@ -1,0 +1,39 @@
+{
+  "version": "v68",
+  "tested_code_commit": "1893e9fece9b892e2646e676a54de20561f34bdf",
+  "checked_date": "2026-12-27",
+  "targeted": {
+    "tests": 69,
+    "pass": 69,
+    "fail": 0
+  },
+  "root": {
+    "tests": 512,
+    "pass": 511,
+    "fail": 1
+  },
+  "root_failure": "602 lines wait for voice worker",
+  "release_tests": {
+    "tests": 184,
+    "pass": 174,
+    "fail": 10
+  },
+  "release_failure": "existing fixture errors including missing aero-models.js",
+  "saas": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0
+  },
+  "build": "pass",
+  "audio": "pass; browser signal only",
+  "character_motion_retry": {
+    "tests": 32,
+    "pass": 32,
+    "fail": 0
+  },
+  "desktop": "pass",
+  "mobile_emulated_390x844": "pass",
+  "browser_scope": "412 links, prior and v68 search targets, 58 tour labels, 14 actual simulated map jumps per viewport and terrain fixtures",
+  "release": "blocked; no remote push, main merge, publish, deploy, dispatch or production writes",
+  "limits": "No real GPS, new coordinates, actual routing, service eligibility, availability or physical-device measurement; external navigation needs internet."
+}

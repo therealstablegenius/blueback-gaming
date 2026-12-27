@@ -1,0 +1,17 @@
+{
+  "version":"v65",
+  "date":"2026-12-27",
+  "branch":"reserve/civic-v65-20261227",
+  "tested_commit":"da37c89263b337a565b24257c35091fd52ac06e2",
+  "targeted_civic":{"pass":66,"total":66},
+  "root":{"pass":508,"total":509,"blocker":"pre-existing narrator recording inventory mismatch"},
+  "release":{"pass":174,"total":184,"blocker":"pre-existing missing aerospace fixture imports and generated character-motion dependency before build"},
+  "saas":{"pass":5,"total":5},
+  "casino_build":"pass",
+  "audio_browser_diagnostic":"pass; browser signal only, not physical device playback",
+  "character_motion_after_build":{"pass":32,"total":32},
+  "desktop":"pass, 378 searchable links, prior/current search targets, 58 labeled stops, fourteen map jumps, terrain fixtures",
+  "emulated_mobile":"pass, same scope; not a physical device or real provider measurement",
+  "notes":"Full games release gate fails on known unrelated errors; no release. Source links verified externally; browser tests use local fixtures. No change to tour geometry or live feeds.",
+  "deployed":false
+}

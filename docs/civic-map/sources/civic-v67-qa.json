@@ -1,0 +1,40 @@
+{
+  "version": "v67",
+  "tested_code_commit": "4d2da6b3cf6719fd0b416f7b14adb3e895ac7948",
+  "evidence_head_before_QA": "456e4f8b4823017bcea550e9bf37d4f2ff70d02e",
+  "checked_date": "2026-12-27",
+  "targeted": {
+    "tests": 68,
+    "pass": 68,
+    "fail": 0
+  },
+  "root": {
+    "tests": 511,
+    "pass": 510,
+    "fail": 1
+  },
+  "root_failure": "592 lines wait for voice worker",
+  "release": "blocked; no push, deploy, main merge, dispatch or production writes",
+  "release_failure": "existing aerospace fixture imports plus generated dependency; separate retry after build",
+  "saas": {
+    "tests": 5,
+    "pass": 5,
+    "fail": 0
+  },
+  "build": "pass",
+  "audio": "pass; browser signal only, no physical speaker measurement",
+  "character_motion_retry": {
+    "tests": 32,
+    "pass": 32,
+    "fail": 0
+  },
+  "desktop": "pass",
+  "mobile_emulated_390x844": "pass",
+  "browser_scope": "402 links, prior and v67 search targets, 58 map stop labels, 14 actual local simulated map jumps per passed device; terrain fixtures not field survey",
+  "limits": "No real GPS or new coordinates, eligibility or service availability claims, external navigation needs connectivity. Other external/session redirects held.",
+  "release_tests": {
+    "tests": 184,
+    "pass": 174,
+    "fail": 10
+  }
+}

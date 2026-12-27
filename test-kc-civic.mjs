@@ -37,7 +37,7 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,259);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,412);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -703,4 +703,178 @@ test('v50 MoDOT archive filters by KC grid and I-70 route offset and direction',
   assert.ok(Math.hypot((r.lon-g.lon)*86400,(r.lat-g.lat)*111200)<75);
   assert.equal(r.road,'IS 70');assert.match(r.direction,/^(east|west)bound$/);
  }
+});
+
+test('v51 District 3 amenity links retain publisher provenance and exclude unresolved district entries',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v51.json'));
+ assert.equal(d.references.length,9);assert.equal(d.held.length,2);
+ assert.equal(THIRD_TOUR.length,58);
+ for(const r of d.references){
+  assert.equal(r.status,'200 '+r.url);assert.equal(r.parent_district,'3');assert.equal(r.publisher_amenity_district,'3');
+  assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.name).length,1);
+  assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));
+ }
+ for(const r of d.held)assert.ok(!RESOURCES.some(q=>q.url===r.url));
+});
+
+test('v52 verified park and KCPS links are unique and no unresolved location or attendance boundary is promoted',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v52.json'));
+ assert.equal(d.references.length,5);assert.equal(d.held.length,5);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ for(const r of d.references){
+  assert.equal(r.status,'200 '+r.url);assert.equal(r.integrated,true);
+  if(r.kind==='park'){assert.equal(r.parent_district,'3');assert.equal(r.amenity_district,'3');}
+  else {assert.match(r.title,/Kansas City Public Schools/);assert.match(r.coverage,/not a Council District/);}
+  assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.label).length,1);
+  assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));
+ }
+ for(const r of d.held)assert.ok(!RESOURCES.some(q=>q.url===r.url));
+});
+
+test('v53 District 3 amenities have two agreeing district observations, verified page title, unique public URL and no invented coordinates',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v53.json'));
+ assert.equal(d.references.length,7);assert.equal(d.held.length,5);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ for(const r of d.references){assert.equal(r.district,'3');assert.equal(r.parent_district,'3');assert.ok(r.status.startsWith('200 '));assert.ok(r.title.includes(r.label));assert.ok(r.sha256&&r.parent_sha256);assert.equal(r.CRS,null);assert.equal(r.datasetID,null);assert.equal(RESOURCES.filter(q=>q.url===r.url).length,1);}
+ for(const r of d.held){assert.equal(r.integrated,false);assert.ok(!RESOURCES.some(q=>q.url===r.url));}
+});
+
+test('v54 District 3 amenities are publisher verified and unique; held entries stay out',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v54.json'));
+ assert.equal(d.references.length,5);assert.equal(d.held.length,9);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ for(const r of d.references){assert.equal(r.district,'3');assert.equal(r.parent_district,'3');assert.ok(r.status.startsWith('200 '));assert.ok(r.title.includes(r.label));assert.ok(r.sha256&&r.parent_sha256);assert.equal(r.CRS,null);assert.equal(r.datasetID,null);assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.label).length,1);}
+ for(const r of d.held){assert.equal(r.integrated,false);assert.ok(!RESOURCES.some(q=>q.url===r.url));}
+});
+
+test('v55 public library links are official, policy-reviewed, unique and non-geospatial',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v55.json'));
+ assert.equal(d.references.length,11);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.equal(d.policies.status,'200 '+d.policies.url);
+ for(const r of d.references){assert.equal(r.status,'200 '+r.url);assert.match(r.title,/Kansas City Public Library/);assert.ok(r.page_sha256&&r.terms_page_sha256);assert.equal(r.geometry_imported,false);assert.equal(r.coordinates,null);assert.equal(r.datasetID,null);assert.equal(r.CRS,null);assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.label).length,1);assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));}
+ for(const r of d.held)assert.ok(!RESOURCES.some(q=>q.url===r.url));
+});
+
+test('v56 verifies eight canonical KC Water public pages, policy review and no data import',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v56.json'));
+ assert.equal(d.references.length,8);assert.equal(d.held.length,1);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.ok(d.terms.every(p=>p.ok&&p.http===200&&p.sha256.length===64));
+ for(const r of d.references){
+  assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.match(r.title,/KC Water/);
+  assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);
+  assert.ok(r.terms_sha256&&r.sha256);assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.name).length,1);assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));
+ }
+ assert.ok(RESOURCES.some(r=>r.url===d.held[0].final_url),'existing canonical water quality page retained');
+ assert.ok(!RESOURCES.some(r=>r.url===d.held[0].url),'redirect alias not added');
+});
+
+test('v57 official metropolitan transit and District 3 corridor links are standalone and policy-reviewed',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v57.json'));
+ assert.equal(d.references.length,12);assert.equal(d.held.length,7);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.equal(d.terms[0].http,200);assert.equal(d.terms[0].url,d.terms[0].final_url);assert.ok(d.terms[0].sha256);
+ for(const r of d.references){
+  assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.match(r.title,/RideKC/);assert.equal(r.terms_sha256,d.terms[0].sha256);
+  assert.ok(r.source_id&&r.sha256);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);
+  assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.name).length,1);assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));
+ }
+ for(const r of d.held){assert.equal(r.integrated,false);assert.equal(RESOURCES.some(q=>q.url===r.url),r.already_in_menu===true);}
+});
+
+test('v58 housing authority navigation has eleven distinct verified publisher links without imported records or geometry',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v58.json'));
+ assert.equal(d.references.length,11);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.equal(d.terms[0].http,200);assert.equal(d.terms[0].url,d.terms[0].final_url);
+ for(const r of d.references){
+  assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.equal(new URL(r.url).hostname,'www.hakc.org');
+  assert.match(r.title,/Housing Authority of Kansas City/);assert.equal(r.terms_sha256,d.terms[0].sha256);
+  assert.ok(r.source_id&&r.sha256);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);
+  assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);
+  assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.name).length,1);
+  assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));
+ }
+});
+
+test('v59 Jackson County official navigation, canonical local URLs, and no imported records',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v59.json'));
+ assert.equal(d.references.length,7);assert.equal(d.held.length,5);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ for(const t of d.terms){assert.equal(t.http,200);assert.equal(t.url,t.final_url);assert.ok(t.sha256);}
+ for(const r of d.references){
+  assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.equal(new URL(r.url).hostname,'www.jacksongov.org');
+  assert.match(r.title,/Jackson County MO/);assert.equal(r.terms_sha256,d.terms[0].sha256);
+  assert.ok(r.source_id&&r.sha256);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);
+  assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);
+  assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.name).length,1);assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));
+ }
+ for(const r of d.held){assert.equal(r.integrated,false);if(r.hold_reason!=='Already in menu')assert.ok(!RESOURCES.some(q=>q.name===r.name));}
+});
+
+test('v60 Missouri DNR official water/geology navigation links and privacy-safe static integration',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v60.json'));
+ assert.equal(d.references.length,7);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ for(const t of d.terms){assert.equal(t.http,200);assert.equal(t.url,t.final_url);assert.ok(t.sha256);}
+ for(const r of d.references){
+  assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.equal(new URL(r.url).hostname,'dnr.mo.gov');
+  assert.match(r.title,/Missouri Department of Natural Resources/);assert.equal(r.terms_sha256,d.terms[0].sha256);
+  assert.ok(r.source_id&&r.sha256);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);
+  assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);
+  assert.equal(RESOURCES.filter(q=>q.url===r.url&&q.name===r.name).length,1);assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));
+ }
+});
+
+
+test('v61 two parent-verified District 3 playground links, no guessed map stops',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v61.json'));
+ assert.equal(d.references.length,2);assert.equal(d.held.length,6);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ for(const r of d.references){assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.equal(new URL(r.url).hostname,'kcparks.org');assert.equal(r.district,3);assert.equal(r.parent_district,3);assert.ok(r.sha256&&r.parent_sha256&&r.source_id);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url).length,1);assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));}
+ for(const r of d.held){assert.equal(r.integrated,false);assert.ok(!RESOURCES.some(q=>q.url===r.url));}
+});
+
+test('v62 five District 3 parent-and-amenity verified resources, closure labeled, no guessed stops',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v62.json'));
+ assert.equal(d.references.length,5);assert.equal(d.held.length,12);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ for(const r of d.references){assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.equal(new URL(r.url).hostname,'kcparks.org');assert.equal(r.district,3);assert.equal(r.parent_district,3);assert.ok(r.sha256&&r.parent_sha256&&r.source_id);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);assert.equal(RESOURCES.filter(q=>q.name===r.name&&q.url===r.url).length,1);assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));}
+ for(const r of d.held){assert.equal(r.integrated,false);assert.ok(!RESOURCES.some(q=>q.url===r.url));}
+ const closed=d.references.find(r=>r.name.includes('CLOSED'));assert.ok(closed);assert.match(closed.description,/CLOSED/);assert.match(closed.description,/verification date/);
+});
+
+
+test('v63 eight official library service navigation links, local search and no private records/guessed coordinates',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v63.json'));
+ assert.equal(d.references.length,8);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.equal(d.terms.length,3);assert.ok(d.terms.every(t=>t.http===200&&t.sha256));assert.equal(d.branch_context.length,2);
+ for(const r of d.references){assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.equal(new URL(r.url).hostname,'kclibrary.org');assert.match(r.title,/Kansas City Public Library/);assert.ok(r.source_id&&r.sha256);assert.equal(r.terms_sha256,d.terms[1].sha256);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url).length,1);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
+ for(const r of d.held){assert.equal(r.integrated,false);assert.ok(!RESOURCES.some(x=>x.url===r.url));}
+});
+
+test('v64 verified emergency preparedness public navigation; regional and Missouri sources, no personal records or invented stops',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v64.json'));
+ assert.equal(d.references.length,11);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.equal(d.terms.length,2);assert.ok(d.terms.every(t=>t.http===200&&t.sha256));
+ for(const r of d.references){assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.ok(r.source_id&&r.sha256&&r.coverage);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);assert.ok(d.terms.some(t=>t.sha256===r.terms_sha256));assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url).length,1);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
+ for(const r of d.held){assert.equal(r.integrated,false);assert.ok(!RESOURCES.some(x=>x.url===r.url));}
+});
+
+test('v65 MARC public environment and economic resources: verified navigation, unchanged map stops',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v65.json'));
+ assert.equal(d.references.length,11);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.equal(d.terms.length,1);assert.ok(d.terms[0].http===200&&d.terms[0].sha256);
+ for(const r of d.references){assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.ok(r.source_id&&r.sha256&&r.coverage);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);assert.equal(d.terms[0].sha256,r.terms_sha256);assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url).length,1);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
+});
+
+test('v66 regional transportation public participation and accessibility resources; navigation only',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v66.json'));
+ assert.equal(d.references.length,12);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.equal(d.terms.length,1);assert.equal(d.existing_rechecked.length,2);assert.ok(d.terms[0].http===200&&d.terms[0].sha256);
+ for(const r of d.references){assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.ok(r.source_id&&r.sha256&&r.coverage);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);assert.equal(d.terms[0].sha256,r.terms_sha256);assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url).length,1);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
+});
+
+test('v67 Jackson County information resources support District 3 navigation only',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v67.json'));
+ assert.equal(d.references.length,12);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.equal(d.terms.length,1);assert.equal(d.redirects_held.length,5);
+ for(const r of d.references){assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.ok(r.source_id&&r.sha256&&r.coverage);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);assert.equal(d.terms[0].sha256,r.terms_sha256);assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url).length,1);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
+});
+
+test('v68 Kansas City Parks public program links remain link-only and deduplicated',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v68.json'));
+ assert.equal(d.references.length,10);assert.equal(RESOURCES.length,412);assert.equal(THIRD_TOUR.length,58);
+ assert.equal(d.terms.length,1);assert.equal(d.held.length,2);
+ for(const r of d.references){assert.equal(r.http,200);assert.equal(r.url,r.final_url);assert.ok(r.source_id&&r.sha256&&r.coverage);assert.equal(r.dataset_id,null);assert.equal(r.crs,null);assert.equal(r.source_geometry_imported,false);assert.equal(r.private_records_imported,false);assert.equal(d.terms[0].sha256,r.terms_sha256);assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url).length,1);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
 });

@@ -1,0 +1,62 @@
+{
+  "version": 56,
+  "unit": 57,
+  "unit_passed": 57,
+  "commands": [
+    {
+      "command": "npm test",
+      "exit": 1,
+      "counts": {
+        "tests": 500,
+        "pass": 499,
+        "fail": 1
+      },
+      "sha256": "b7f9941dbda4a424f8d223aeafcafc4d643f69f745216d3ab29a7ae856c286df"
+    },
+    {
+      "command": "npm run test:release",
+      "exit": 1,
+      "counts": {
+        "tests": 215,
+        "pass": 206,
+        "fail": 9
+      },
+      "sha256": "0482fa3acfa5d1492bb827af12c572e5d083fb8fa4ba4c7d93a7716d43561e0e"
+    },
+    {
+      "command": "npm run test:saas",
+      "exit": 0,
+      "counts": {
+        "tests": 5,
+        "pass": 5,
+        "fail": 0
+      },
+      "sha256": "30036aec9b81c6b9261c51773001659a1470c2c0a73000ca0408077934e67a56"
+    },
+    {
+      "command": "npm run build:casino",
+      "exit": 0,
+      "counts": {},
+      "sha256": "732e15e85338ef20fe32a492d4b6721378c5d1a73c1c0fab418a2b2a9c3348f4"
+    },
+    {
+      "command": "python deploy/check-audio.py",
+      "exit": 0,
+      "counts": {},
+      "sha256": "9db31ebf38f96f8e1acee830aeecce4e5cd3f427774ebb0ff448192c6d9fbc83"
+    }
+  ],
+  "local_menu_desktop": true,
+  "local_menu_mobile_emulated": true,
+  "menu_links": 304,
+  "tour_stops": 58,
+  "actual_map_jumps_each": 14,
+  "new_source_url_checks_each": 8,
+  "provider_geometry_fixtures": true,
+  "physical_audio_unverified": true,
+  "known_failures": [
+    "530-line narrator backlog",
+    "9 missing aero-models.js temporary import fixtures"
+  ],
+  "release_cleared": false
+}

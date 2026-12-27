@@ -1,0 +1,49 @@
+{
+  "base": "2b697dfa8c852c0348f28db04cdda2b4470ab0fb",
+  "date": "2026-12-26",
+  "target": "reserve/civic-v51-20261226",
+  "focused_unit": {
+    "passed": 52,
+    "failed": 0
+  },
+  "focused_component_smoke": {
+    "desktop": "1100x720 PASS",
+    "mobile": "390x844 PASS",
+    "network": "local fixtures; external blocked"
+  },
+  "focused_game_smoke": {
+    "desktop": "PASS",
+    "mobile": "PASS",
+    "checks": "268 links, 58 tour labels, fourteen actual map jumps, terrain fixtures"
+  },
+  "sequential_gates": [
+    {
+      "command": "npm test",
+      "passed": 494,
+      "total": 495,
+      "failure": "test-narrator.mjs: 530-line voice worker backlog also reproduced on unchanged base"
+    },
+    {
+      "command": "npm run test:release",
+      "passed": 206,
+      "total": 215,
+      "failure": "release fixture missing aero-models.js; unchanged harness and source"
+    },
+    {
+      "command": "npm run test:saas",
+      "passed": 5,
+      "total": 5
+    },
+    {
+      "command": "npm run build:casino",
+      "exit": 0
+    },
+    {
+      "command": "python3 deploy/check-audio.py",
+      "exit": 1,
+      "failure": "Python Playwright browser installation not available"
+    }
+  ],
+  "production": "GET only; four civic modules byte matched; no deployment, push or merge",
+  "disposition": "local reserve; full gates blocked"
+}

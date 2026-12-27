@@ -1,0 +1,27 @@
+{
+  "owner": "Street Accuracy and GPS",
+  "atlas_version": 88,
+  "source_ledger": "docs/street-atlas/us-regions/state-coverage-v38.csv",
+  "archive_coverage": 2954,
+  "archive_total": 3144,
+  "archive_complete_states_plus_dc": 47,
+  "new_texas_counties": 36,
+  "new_texas_distinct_geometry_ids": 197549,
+  "new_civic_resources": 0,
+  "status": "reference-only; no geometry duplication or activation",
+  "atlas_private_library_file_id": "libfile_fde3_f-28f937e2e9248191ad7e74af31fe7cc8_5b02d22908b48191bfdd13f99fffdb44",
+  "date_cst": "2026-12-26",
+  "state": "TX",
+  "state_county_archives": "67/254",
+  "geometry_ready_count_is_road_source_ids_not_civic_integrations": true,
+  "archive_incomplete": {
+    "TX": 187,
+    "GA": 1,
+    "NV": 1,
+    "OK": 1
+  },
+  "terms": "Census TIGER/Line; see atlas v88 source terms evidence and private raw/geometry pack receipts",
+  "geographic_coverage": "US county packs, Texas 36-batch; WGS84 compiled reference vertices",
+  "crs": "EPSG:4326; source NAD83 EPSG:4269",
+  "verification": "Independent replay of every output vertex; reference only; no playable credit"
+}
