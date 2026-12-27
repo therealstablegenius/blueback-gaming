@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Gay Area | Blueback Gaming</title>
+<meta name="description" content="Run Toward Freedom. A nine-level cerebral action game adapted from Howard Rice's three-act play: a grieving Kansas City teenager, a family that stopped listening, and a ward that should not exist. A Misfits Theater game by Howard Rice.">
+<meta name="theme-color" content="#07060c">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./misfits.css">
+</head>
+<body>
+<canvas id="view" aria-label="The Gay Area, 3D view"></canvas><div id="veil"></div>
+<div id="opening" style="position:fixed;inset:0;z-index:80;background:#050505;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;">
+  <div id="opening-stage" style="width:min(96vw,1100px);"></div>
+  <p style="color:#cfc8b8;font:15px/1.5 Georgia,serif;max-width:680px;text-align:center;margin:0;">Finance, Governance and Public Safety Committee — November 6, 2019. Ordinance 190902, read into the record.</p>
+  <div class="row"><button id="opening-play" hidden>Play the reading</button><button id="opening-sound" hidden>Sound on</button><button id="opening-skip">Skip</button></div>
+</div>
+<div id="hud" hidden><b id="act"></b><span id="goal" role="status"></span></div>
+<ol id="tasks" hidden aria-label="What to do"></ol>
+<div id="tools" hidden><button id="sound" aria-pressed="false">Sound off</button><a class="b" href="/causeway">Leave</a></div>
+<section id="intro" class="card mid">
+  <p class="kick">MISFITS THEATER · AN AMERICAN STORY IN THREE ACTS</p>
+  <h1>THE GAY AREA<small>Run Toward Freedom</small></h1>
+  <p class="tag">Before anybody called him a patient, before they called him a problem, he was somebody's child.</p>
+  <p>Jordan is seventeen, Black and gay, and grieving his Uncle Larry. His family, meaning to protect him, is steered to a conversion-therapy ward hidden inside an ordinary medical plaza outside Kansas City. Nine levels, nine different kinds of play — carrying, protecting, attending, infiltrating, escaping, rescuing, reconstructing, flying, testifying — and a record that is built by playing, and spoken at the end.</p>
+  <p id="carried" class="fine"></p><p id="today" class="fine"></p>
+  <p class="fine">Content: anti-gay harassment, coercive treatment, grief and non-graphic references to suicide. No depicted self-harm methods. The ward scenes include flashing strobe light; a reduced-flashing setting and a ward-scene skip are offered before play, and the escapes and consequences still play either way. Saves your place on this device.</p>
+  <div class="row"><button id="enter" class="go">Begin</button><button id="resume" hidden></button><a class="b" href="/causeway">Causeway</a></div>
+  <details><summary>The cast</summary><ul id="cast"></ul></details>
+  <p class="keys">WASD to move, mouse or drag to look, E to use. On a phone: the pad and USE.</p>
+</section>
+<section id="talk" class="card low" hidden aria-live="polite"><p id="who"></p><p id="line"></p><div class="row" id="picks"></div></section>
+<p id="slug" aria-live="polite"></p><p id="cue"></p><p id="camnote" aria-hidden="true"></p>
+<div id="meter" hidden><i></i><span></span></div>
+<section id="title-card" hidden><h2></h2><p></p></section>
+<section id="end" class="card mid" hidden><h2 id="end-t"></h2><p id="end-b"></p>
+  <nav class="row" id="shelf" aria-label="More from Misfits Theater"></nav>
+  <div class="row"><button id="again">Start over</button><a class="b" href="/causeway">Causeway</a></div>
+  <p class="keys">Story by Howard Rice. Misfits Theater. An all-Black cast, set in Kansas City, Missouri. <span id="credit"></span></p></section>
+<div id="pad"><button data-k="KeyW" aria-label="Forward">▲</button><button data-k="KeyA" aria-label="Left">◀</button><button data-k="KeyS" aria-label="Back">▼</button><button data-k="KeyD" aria-label="Right">▶</button></div>
+<button id="use">USE</button><div id="extra"></div>
+<p id="say" role="status"></p><p id="hint"></p>
+<script type="module" src="./the-gay-area.js"></script>
+</body>
+</html>

@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Protocol 04 // Code Re-Conditioning 3D Theater</title>
+  <!-- BUILD COPY for THE GAY AREA's ward scenes. The author's original module is
+       preserved untouched at docs/scripts/the-gay-area/protocol-04-conditioning-theater.html
+       and the cortex fragment at docs/scripts/the-gay-area/protocol-04-cortex-layer.js.
+       Adaptations for integration are marked [ADAPTED]; lines written to complete the
+       cortex fragment's truncated tail are marked [BUILD-COMPLETED] and are NOT the
+       author's code. Adaptation list:
+       A1. Importmap: unpkg CDN replaced — the theater and the staged tertiary
+           sandbox share ONE local vendor layout: "three" resolves to
+           ./vendor/three.module.js (the real vendored three r170 module) and
+           "three/addons/" to ./vendor/three-addons/ (vendored r170 addon files).
+           No outside server at runtime.
+       A2. The single screen is extended into Amendment 2's three-screen wall. The
+           author's telemetry canvas is retained as every screen's idle/under-layer;
+           at each screen's stagger offset (0s/+1s/+2s, from the game core) that
+           screen cuts to the author's own supplied clip (ward-screen/screen-1..3.mp4)
+           as a video texture.
+       A3. One RectAreaLight becomes three (one per screen); RectAreaLightUniformsLib
+           is initialized (required by three r170 for RectAreaLight to render — the
+           original omitted it).
+       A4. The cortex layer is merged onto this scaffold (its own floor/screen
+           scaffold not duplicated): the CortexBend shader + composer, the wireframe
+           cortex over the chair at the author's coordinates (0, 3.1, 1.2), and the
+           binaural pulse with the author's parameters (110 Hz / 114 Hz, gain 0.08).
+       A5. Amendment 2's strobe timeline (the game core's wardStrobeAt: 30-second
+           blocks, a beat of darkness between) drives the overhead spot and the
+           screen glow. With flash=reduced (the player's chosen setting) the lights
+           hold a steady dim pulse instead — the strobe never fires.
+       A6. HUD subject line: NPC-09 → JORDAN (the subject in the chair is Jordan).
+       A7. Staged cue texture: the telemetry layer also carries the staged/generated
+           1,000-cue bank (canonical floor file kc_meltdown_cues_1000.js) through
+           staged-theater-cue-wiring.js as ward PA/static/screen-bleed text only.
+           Under the wiring, the staged cue scheduler attaches its voice profile
+           (pan/rate/pitch/hold) to the packet the telemetry displays; no speech
+           is synthesized. This is not the author's dialogue or script. The
+           theater always calls the wiring with context "ward"; that allowlist
+           excludes the SEXY-family registers (SEXY, DEEP_SEXY), so no such cue
+           can be selected here.
+       A8. Staged rig telemetry prop (rig_telemetry_prop.js, staged/generated):
+           a secondary panel in the room — the control-bank monitor — fed by the
+           same meltdown index (the cortex uIntensity) and the active scheduler
+           cue packet. It is a draw-only cosmetic/diagnostic surface: the module
+           exposes only its factory, the factory returns only draw(), and
+           nothing in it can reach the rig, the lights, or the cortex.
+       A9. Staged KC district presets (kc_district_presets.js via
+           staged-district-preset-wiring.js, staged/generated): when the room
+           is opened with a ?district= key, the preset's fog color/density, the
+           cortex hue start, and an additive shear boost compose with the
+           meltdown layer. The boost adds to the shear input only — it never
+           overrides the meltdown index. An unknown or absent key means NO
+           preset: the room runs exactly as authored. The game passes no
+           district for the ward (the plaza is fictional), so the game path
+           runs preset-free.
+       A10. The staged tertiary meltdown kit (cortex_tertiary_meltdown.js,
+           [STAGED/GENERATED], attribution and release gate intact in its
+           file) is wired by the author's full-stack order (2026-12-27) as
+           the THIRD escalation tier, above the author's cortex layer: when
+           the meltdown index passes 0.82 it takes the frame through its own
+           composer and shader; below that, the author's cortex composer
+           renders exactly as before. Its own staged furniture (its screen
+           and cortex mesh) stays hidden — this room is the author's. Its
+           drone (92/98.5 Hz) arms separately on the same click as the
+           binaural pulse, in its own context; it never replaces or merges
+           with the author's 110/114 Hz bed.
+       A11. The run from hell, inside the room (staged/generated): the
+           escape-cable runner (escape_cable_runner.js) strains from the
+           chair, drawn by the cable spline rig (cable_spline_rig.js), with
+           the cable-strain audio (cable_tension_audio.js) as a third,
+           separate audio layer, armed on the same click. Surge is the
+           player's hold (pointer or Space). The runner's cable tension
+           feeds the A8 witness panel's chain-load readout (the panel reads
+           the greater of the meltdown index and the tension).
+       A12. The level table (kc_levels_9.js, staged/generated): this room is
+           its Level 9, L09_LUDOVICO_VAULT, and the runner and the cable rig
+           anchor at that level's anchorOffset, so the anchor the level
+           table names, the cable's anchor, and the physics agree. -->
+  <style>
+    body { margin: 0; overflow: hidden; background: #050708; font-family: monospace; }
+    #hud {
+      position: absolute; top: 16px; left: 16px; color: #7ef9c6;
+      background: rgba(10, 15, 18, 0.8); padding: 12px 16px;
+      border: 1px solid #2b4c43; pointer-events: none;
+    }
+    #hud h1 { margin: 0 0 6px; font-size: 14px; letter-spacing: 1px; }
+    #hud p { margin: 2px 0; font-size: 12px; color: #a3c2b8; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./vendor/three.module.js",
+        "three/addons/": "./vendor/three-addons/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <h1>PROTOCOL 04 // CODE RE-CONDITIONING</h1>
+    <p>CAMERA: Drag to Orbit | Scroll to Zoom</p>
+    <p>SUBJECT: JORDAN // STATUS: RESTRAINED & LOCKED</p>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    /* [ADAPTED A4] cortex-layer imports, merged onto this scaffold */
+    import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+    import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+    import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
+    /* [ADAPTED A3] required by three r170 for RectAreaLight to render */
+    import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
+    /* [ADAPTED A2/A5] the ward's own data of record: the screen schedule and the strobe timeline */
+    import { CAPTURE, wardScreenSchedule, wardStrobeAt } from './the-gay-area-core.js';
+    /* [STAGED TEXTURE A7] Generated cue bank wiring; ward context only. */
+    import { nextTheaterCue } from './staged-theater-cue-wiring.js';
+    /* [STAGED PROP A8] Draw-only rig telemetry panel. */
+    import { createRigTelemetryProp } from './rig_telemetry_prop.js';
+    /* [STAGED PRESETS A9] KC district preset composition (inputs only). */
+    import { resolveDistrictPreset, composeDistrictInputs } from './staged-district-preset-wiring.js';
+    /* [STAGED TIER A10] The tertiary meltdown kit — third escalation tier. */
+    import { createTertiaryMeltdownKit } from './cortex_tertiary_meltdown.js';
+    /* [STAGED RUN A11] The escape-cable runner, its spline rig, its audio. */
+    import { createEscapeCableRunner } from './escape_cable_runner.js';
+    import { createCableSplineRig } from './cable_spline_rig.js';
+    import { createCableTensionAudio } from './cable_tension_audio.js';
+    /* [STAGED LEVELS A12] The level table: this room is its Level 9. */
+    import { getLevelConfig } from './kc_levels_9.js';
+
+    /* [ADAPTED A5] staging settings handed down by the game (the player's choices) */
+    const params = new URLSearchParams(location.search);
+    const FLASH_REDUCED = params.get('flash') === 'reduced';
+    const SOUND_ON = params.get('sound') !== '0';
+    /* [ADAPTED A9] Null when the district key is absent or unknown — no preset. */
+    const DISTRICT_PRESET = resolveDistrictPreset(params.get('district'));
+
+    // 1. SCENE, CAMERA & RENDERER
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0f12);
+    scene.fog = new THREE.FogExp2(0x0b0f12, 0.032);
+    if (DISTRICT_PRESET) { // [ADAPTED A9] preset fog inputs, when a district is named
+      scene.background.set(DISTRICT_PRESET.fogColor);
+      scene.fog.color.set(DISTRICT_PRESET.fogColor);
+      scene.fog.density = DISTRICT_PRESET.fogDensity;
+    }
+
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(-5.5, 3.2, 6.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.8, -1.5);
+    controls.update();
+
+    // 2. MATERIALS
+    const concreteMat = new THREE.MeshStandardMaterial({ color: 0x262b2e, roughness: 0.9 });
+    const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x1a1e21, metalness: 0.8, roughness: 0.35 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0x6b747a, metalness: 0.9, roughness: 0.25 });
+    const leatherMat = new THREE.MeshStandardMaterial({ color: 0x2b1b12, roughness: 0.6 });
+    const jumpsuitMat = new THREE.MeshStandardMaterial({ color: 0xbcb7a8, roughness: 0.85 });
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0xc99e82, roughness: 0.6 });
+
+    // 3. BRUTALIST THEATER ARCHITECTURE
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), concreteMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(24, 12, 0.5), concreteMat);
+    backWall.position.set(0, 6, -8);
+    scene.add(backWall);
+
+    // Overhead Truss & Pulley System
+    const truss = new THREE.Mesh(new THREE.BoxGeometry(16, 0.4, 0.4), darkMetalMat);
+    truss.position.set(0, 7.2, 0.5);
+    scene.add(truss);
+
+    // 4. DYNAMIC CONDITIONING SCREENS (CANVAS TEXTURE)
+    // [ADAPTED A2] The author's telemetry canvas is retained whole — it is every
+    // screen's idle/under-layer. His single screen becomes the three-screen wall:
+    // same wall, same height, three panels across it.
+    const screenCanvas = document.createElement('canvas');
+    screenCanvas.width = 1024;
+    screenCanvas.height = 512;
+    const ctx = screenCanvas.getContext('2d');
+    const screenTex = new THREE.CanvasTexture(screenCanvas);
+    screenTex.colorSpace = THREE.SRGBColorSpace;
+
+    RectAreaLightUniformsLib.init(); // [ADAPTED A3]
+
+    const screens = wardScreenSchedule().map(({ file, delaySeconds }, i) => {
+      const x = (i - 1) * 7.9;
+      const mat = new THREE.MeshBasicMaterial({ map: screenTex });
+      const mesh = new THREE.Mesh(new THREE.PlaneGeometry(7.4, 3.7), mat);
+      mesh.position.set(x, 3.9, -7.6);
+      scene.add(mesh);
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(7.8, 4.1, 0.3), darkMetalMat);
+      frame.position.set(x, 3.9, -7.8);
+      scene.add(frame);
+      const glow = new THREE.RectAreaLight(0x7ef9c6, 4, 7.4, 3.7);
+      glow.position.set(x, 3.9, -7.4);
+      glow.lookAt(0, 1.8, 1.2);
+      scene.add(glow);
+      // The author's own clip for this screen, as a video texture.
+      const video = document.createElement('video');
+      video.src = file; video.loop = true; video.playsInline = true; video.preload = 'auto';
+      video.muted = !SOUND_ON;
+      const videoTex = new THREE.VideoTexture(video);
+      videoTex.colorSpace = THREE.SRGBColorSpace;
+      return { mesh, mat, glow, video, videoTex, delaySeconds, started: false };
+    });
+
+    // [STAGED PROP A8] The control-bank monitor: a secondary panel on a stand
+    // at the room's edge, carrying the rig telemetry prop's canvas. Draw-only —
+    // it displays the rig; it cannot drive anything.
+    const rigCanvas = document.createElement('canvas');
+    rigCanvas.width = 512; rigCanvas.height = 256;
+    const rigProp = createRigTelemetryProp(rigCanvas);
+    const rigTex = new THREE.CanvasTexture(rigCanvas);
+    rigTex.colorSpace = THREE.SRGBColorSpace;
+    const rigPanel = new THREE.Mesh(new THREE.PlaneGeometry(2.2, 1.1), new THREE.MeshBasicMaterial({ map: rigTex }));
+    rigPanel.position.set(5.8, 1.6, -2.2);
+    rigPanel.rotation.y = -0.42;
+    scene.add(rigPanel);
+    const rigFrame = new THREE.Mesh(new THREE.BoxGeometry(2.36, 1.26, 0.08), darkMetalMat);
+    rigFrame.position.set(5.82, 1.6, -2.24);
+    rigFrame.rotation.y = -0.42;
+    scene.add(rigFrame);
+    const rigStand = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 1.05, 10), darkMetalMat);
+    rigStand.position.set(5.86, 0.52, -2.12);
+    scene.add(rigStand);
+
+    // 5. INDUSTRIAL CHAIR, RIGGING & NPC SUBJECT
+    const rigGroup = new THREE.Group();
+    rigGroup.position.set(0, 0, 1.2);
+    scene.add(rigGroup);
+
+    // Chair Base & Seat
+    const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.6, 0.7, 16), darkMetalMat);
+    pedestal.position.y = 0.35;
+    rigGroup.add(pedestal);
+
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.2, 1.1), darkMetalMat);
+    seat.position.y = 0.8;
+    rigGroup.add(seat);
+
+    const backrest = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.6, 0.2), darkMetalMat);
+    backrest.position.set(0, 1.65, 0.45);
+    backrest.rotation.x = -0.12;
+    rigGroup.add(backrest);
+
+    // Armrests
+    [-0.6, 0.6].forEach(x => {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.12, 1.0), darkMetalMat);
+      arm.position.set(x, 1.35, 0.05);
+      rigGroup.add(arm);
+    });
+
+    // NPC Body (Seated in Jumpsuit)
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.35, 1.0, 12), jumpsuitMat);
+    torso.position.set(0, 1.4, 0.15);
+    torso.rotation.x = -0.12;
+    rigGroup.add(torso);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), skinMat);
+    head.position.set(0, 2.15, 0.05);
+    rigGroup.add(head);
+
+    // Legs & Arms
+    [-0.22, 0.22].forEach(x => {
+      const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.75, 10), jumpsuitMat);
+      thigh.rotation.x = Math.PI / 2;
+      thigh.position.set(x, 0.98, -0.25);
+      rigGroup.add(thigh);
+
+      const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.75, 10), jumpsuitMat);
+      calf.position.set(x, 0.55, -0.58);
+      rigGroup.add(calf);
+    });
+
+    [-0.48, 0.48].forEach(x => {
+      const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.09, 0.55, 10), jumpsuitMat);
+      upperArm.position.set(x, 1.6, 0.1);
+      rigGroup.add(upperArm);
+
+      const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.55, 10), jumpsuitMat);
+      forearm.rotation.x = Math.PI / 2;
+      forearm.position.set(x, 1.42, -0.15);
+      rigGroup.add(forearm);
+    });
+
+    // Leather Straps & Chain Links
+    const chestStrap = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.12, 0.55), leatherMat);
+    chestStrap.position.set(0, 1.5, 0.15);
+    rigGroup.add(chestStrap);
+
+    [-0.48, 0.48].forEach(x => {
+      const wristCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.14, 12), leatherMat);
+      wristCuff.rotation.x = Math.PI / 2;
+      wristCuff.position.set(x, 1.42, -0.28);
+      rigGroup.add(wristCuff);
+
+      // Hanging chain links
+      for (let i = 0; i < 6; i++) {
+        const link = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.012, 6, 12), steelMat);
+        link.position.set(x, 1.3 - i * 0.07, -0.28);
+        link.rotation.y = (i % 2) * (Math.PI / 2);
+        rigGroup.add(link);
+      }
+    });
+
+    // Ludovico Optical Head-Clamp & Overhead Cable Rig
+    const headHalo = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.03, 8, 24), steelMat);
+    headHalo.rotation.x = Math.PI / 2;
+    headHalo.position.set(0, 2.22, 0.05);
+    rigGroup.add(headHalo);
+
+    [-0.09, 0.09].forEach(x => {
+      const ocularTube = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.25, 12), darkMetalMat);
+      ocularTube.rotation.x = Math.PI / 2;
+      ocularTube.position.set(x, 2.15, -0.22);
+      rigGroup.add(ocularTube);
+    });
+
+    // Overhead Suspension Cables
+    [-0.15, 0.15].forEach(x => {
+      const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 5.0, 8), darkMetalMat);
+      cable.position.set(x, 4.7, 0.05);
+      rigGroup.add(cable);
+    });
+
+    // 6. LIGHTING
+    const ambientLight = new THREE.AmbientLight(0x283842, 1.2);
+    scene.add(ambientLight);
+
+    const overheadSpot = new THREE.SpotLight(0xdceeff, 18, 15, Math.PI / 5, 0.5);
+    overheadSpot.position.set(0, 6.8, 1.5);
+    overheadSpot.target = head;
+    overheadSpot.castShadow = true;
+    scene.add(overheadSpot);
+
+    // --- CORTEX LAYER (author-supplied, merged per A4) ---
+    // 2. CEREBRAL CORTEX BENDING POST-PROCESSING SHADER — the author's shader, verbatim.
+    const CortexBendShader = {
+    uniforms: {
+      tDiffuse: { value: null },
+      uTime: { value: 0.0 },
+      uIntensity: { value: 0.0 } // 0.0 = baseline, 1.0 = peak cortical warp
+    },
+    vertexShader: `
+      varying vec2 vUv;
+      void main() {
+        vUv = uv;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader: `
+      uniform sampler2D tDiffuse;
+      uniform float uTime;
+      uniform float uIntensity;
+      varying vec2 vUv;
+
+      void main() {
+        vec2 centered = vUv - 0.5;
+        float dist = length(centered);
+
+        // Barrel/vortex cortical warp
+        float angle = uIntensity * 0.35 * sin(dist * 10.0 - uTime * 4.0) * smoothstep(0.0, 0.8, dist);
+        float s = sin(angle);
+        float c = cos(angle);
+        vec2 warpedUv = vec2(
+          centered.x * c - centered.y * s,
+          centered.x * s + centered.y * c
+        ) * (1.0 - uIntensity * 0.12 * sin(uTime * 6.0)) + 0.5;
+
+        // Horizontal synaptic scanline tear
+        float tear = sin(vUv.y * 80.0 + uTime * 25.0) * 0.004 * uIntensity;
+        warpedUv.x += tear;
+
+        // Chromatic RGB split
+        float shift = 0.008 * uIntensity * dist;
+        float r = texture2D(tDiffuse, warpedUv + vec2(shift, 0.0)).r;
+        float g = texture2D(tDiffuse, warpedUv).g;
+        float b = texture2D(tDiffuse, warpedUv - vec2(shift, 0.0)).b;
+
+        gl_FragColor = vec4(r, g, b, 1.0);
+      }
+    `
+  };
+
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const cortexPass = new ShaderPass(CortexBendShader);
+  composer.addPass(cortexPass);
+
+  // --- 3. 3D DEFORMABLE CEREBRAL CORTEX WIREFRAME ASSET — the author's asset, verbatim ---
+  const cortexGeo = new THREE.IcosahedronGeometry(0.55, 4);
+  // Shape into dual cerebral hemispheres
+  const posAttr = cortexGeo.attributes.position;
+  const basePositions = new Float32Array(posAttr.array.length);
+  for (let i = 0; i < posAttr.count; i++) {
+    let x = posAttr.getX(i);
+    let y = posAttr.getY(i);
+    let z = posAttr.getZ(i);
+    // Longitudinal fissure groove down center
+    const fissure = Math.exp(-Math.pow(x * 8.0, 2.0)) * 0.18;
+    y -= fissure;
+    z *= 1.35; // Elongate front-to-back
+    x *= 1.1;
+    posAttr.setXYZ(i, x, y, z);
+  }
+  basePositions.set(posAttr.array);
+
+  const cortexMat = new THREE.MeshBasicMaterial({
+    color: 0x7ef9c6,
+    wireframe: true,
+    transparent: true,
+    opacity: 0.65
+  });
+  const cortexMesh = new THREE.Mesh(cortexGeo, cortexMat);
+  cortexMesh.position.set(0, 3.1, 1.2);
+  scene.add(cortexMesh);
+  if (DISTRICT_PRESET) cortexMat.color.setHSL(DISTRICT_PRESET.cortexHueStart, 0.85, 0.65); // [ADAPTED A9] preset hue start
+
+  // [STAGED TIER A10] The tertiary meltdown kit: the third escalation tier,
+  // above the author's cortex layer. Its own staged furniture stays hidden —
+  // this room is the author's; the tier contributes its shader pass over the
+  // whole frame at the peak and its own separate drone (armed on the click
+  // below). Below the peak it never renders.
+  const tertiary = createTertiaryMeltdownKit({ scene, camera, renderer, anchor: new THREE.Vector3(0, 3.1, 1.2) });
+  tertiary.screenMesh.visible = false;
+  tertiary.cortexMesh.visible = false;
+
+  // [STAGED RUN A11/A12] The run from hell, inside the room: the runner
+  // strains from the chair's own anchor — Level 9's anchorOffset in the
+  // level table (this room IS the table's Ludovico Vault), so the anchor
+  // the table names, the cable's anchor, and the physics agree. Surge is
+  // the player's hold: pointer held down, or Space held. No new controls
+  // are added to the game; the hold is read here, in the room.
+  const LEVEL9 = getLevelConfig(9);
+  const runner = createEscapeCableRunner({ anchorPos: LEVEL9.anchorOffset });
+  const cableRig = createCableSplineRig(scene, { anchor: new THREE.Vector3(LEVEL9.anchorOffset.x, LEVEL9.anchorOffset.y, LEVEL9.anchorOffset.z) });
+  const cableAudio = createCableTensionAudio({});
+  let surgeHeld = false;
+  window.addEventListener('pointerdown', () => { surgeHeld = true; });
+  window.addEventListener('pointerup', () => { surgeHeld = false; });
+  window.addEventListener('keydown', (e) => { if (e.code === 'Space') surgeHeld = true; });
+  window.addEventListener('keyup', (e) => { if (e.code === 'Space') surgeHeld = false; });
+
+  // --- 5. WEB AUDIO BINAURAL CORTEX PULSE (CLICK TO ACTIVATE) — the author's graph ---
+  let audioCtx, oscL, oscR, gainNode;
+  window.addEventListener('click', () => {
+    if (audioCtx) return;
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const merger = audioCtx.createChannelMerger(2);
+    gainNode = audioCtx.createGain();
+    gainNode.gain.value = 0.08;
+
+    oscL = audioCtx.createOscillator();
+    oscR = audioCtx.createOscillator();
+    oscL.frequency.value = 110; // Base carrier (Hz)
+    oscR.frequency.value = 114; // 4Hz Theta-wave offset
+
+    // [BUILD-COMPLETED] The author's paste ends mid-statement at "oscL.connect(merger;".
+    // The five lines below are the minimum standard completion of the graph he
+    // established (merger -> gain -> destination, one oscillator per channel,
+    // both started). They are build completions, NOT the author's code; if he
+    // re-pastes the tail, his lines replace these.
+    oscL.connect(merger, 0, 0);
+    oscR.connect(merger, 0, 1);
+    merger.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+    oscL.start(); oscR.start();
+    // [STAGED AUDIO A10/A11] Two more layers arm on the same click — each
+    // in its OWN context, never merged into the author's binaural graph:
+    // the tertiary drone (92/98.5 Hz) and the cable-strain audio. The
+    // author's 110/114 Hz pulse remains the room's bed, untouched above.
+    tertiary.armAudio().catch(() => {});
+    cableAudio.arm().catch(() => {});
+  });
+
+    // 7. ANIMATION LOOP (LIVE CODE & WAVEFORM SIMULATION) — the author's telemetry, verbatim
+    const codeLines = [
+      "INIT_SYNAPTIC_OVERRIDE(0x04);",
+      "LOCK_OPTIC_SPECULUM(TRUE);",
+      "VERIFY_RESTRAINT_TENSION: 98.4%",
+      "INJECT_STIMULUS_LOOP(PATTERN_OMEGA);",
+      "SUPPRESS_MOTOR_RESPONSE();"
+    ];
+
+    // [STAGED TEXTURE A7] One scheduler packet per six-second step and
+    // meltdown band: the scheduler's cursor advances when the step or band
+    // changes, not on every animation frame.
+    let cueKey = '', cuePacket = null;
+    function theaterCueAt(time, intensity) {
+      const step = Math.floor(time / 6);
+      const band = intensity > 0.82 ? 'DISGUSTING' : intensity > 0.65 ? 'HARD' : intensity > 0.45 ? 'DEEP' : 'COOL';
+      const key = `${step}|${band}`;
+      if (key !== cueKey) {
+        cuePacket = nextTheaterCue({ meltdownIndex: intensity, step, context: 'ward' });
+        cueKey = key;
+      }
+      return cuePacket;
+    }
+
+    function updateScreen(time) {
+      ctx.fillStyle = '#0d191a';
+      ctx.fillRect(0, 0, 1024, 512);
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(126, 249, 198, 0.12)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 1024; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 512); ctx.stroke(); }
+      for (let y = 0; y < 512; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1024, y); ctx.stroke(); }
+
+      // Header Banner
+      ctx.fillStyle = '#9efce0';
+      ctx.font = 'bold 24px monospace';
+      ctx.fillText('BEHAVIORAL SIMULATION // PROTOCOL 04 // CODE RE-CONDITIONING', 40, 160);
+
+      // Scrolling Code Block
+      ctx.font = '15px monospace';
+      ctx.fillStyle = '#5cd6b3';
+      for (let i = 0; i < 6; i++) {
+        const idx = (Math.floor(time * 3) + i) % codeLines.length;
+        ctx.fillText(`> [${(time + i).toFixed(2)}] ${codeLines[idx]}`, 45, 45 + i * 18);
+      }
+
+      // Live Neural Waveform
+      ctx.strokeStyle = '#7ef9c6';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 40; x < 640; x += 4) {
+        const amp = Math.sin(x * 0.05 + time * 10) * Math.cos(x * 0.02 - time * 4) * 35;
+        const y = 320 + amp;
+        if (x === 40) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Neural Node Graph (Right Side)
+      const layers = [3, 4, 3];
+      const nodes = [];
+      layers.forEach((count, lIdx) => {
+        const layerNodes = [];
+        for (let n = 0; n < count; n++) {
+          layerNodes.push({ x: 720 + lIdx * 110, y: 230 + (n - (count - 1) / 2) * 55 });
+        }
+        nodes.push(layerNodes);
+      });
+
+      ctx.strokeStyle = 'rgba(126, 249, 198, 0.35)';
+      for (let l = 0; l < nodes.length - 1; l++) {
+        nodes[l].forEach(a => {
+          nodes[l + 1].forEach(b => {
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          });
+        });
+      }
+      nodes.flat().forEach((pt, i) => {
+        ctx.fillStyle = (Math.floor(time * 6) % nodes.flat().length === i) ? '#ffffff' : '#7ef9c6';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // [STAGED TEXTURE A7] Ward PA/static/screen bleed, drawn into the same
+      // telemetry canvas the screens idle on. The cue is texture, never a line
+      // spoken by or to Jordan. Context is fixed to "ward" here; the wiring's
+      // allowlist therefore cannot select SEXY or DEEP_SEXY in this room.
+      const cueIntensity = CortexBendShader.uniforms.uIntensity.value;
+      const cue = theaterCueAt(time, cueIntensity);
+      ctx.fillStyle = 'rgba(3, 8, 9, 0.86)';
+      ctx.fillRect(36, 442, 952, 48);
+      ctx.strokeStyle = 'rgba(126, 249, 198, 0.45)';
+      ctx.strokeRect(36, 442, 952, 48);
+      ctx.fillStyle = '#9efce0';
+      ctx.font = 'bold 12px monospace';
+      ctx.fillText(`WARD PA // ${cue.cueId} // ${cue.register} // PAN ${cue.pan.toFixed(2)} RATE ${cue.rate.toFixed(2)} PITCH ${cue.pitch.toFixed(2)} HOLD ${cue.holdMs}MS // [STAGED TEXTURE]`, 48, 461);
+      ctx.fillStyle = '#a3c2b8';
+      ctx.font = '12px monospace';
+      const cueLine = cue.line.length > 118 ? cue.line.slice(0, 115) + '...' : cue.line;
+      ctx.fillText(cueLine, 48, 480);
+
+      screenTex.needsUpdate = true;
+    }
+
+    const clock = new THREE.Clock();
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const t = now * 0.001;
+      updateScreen(t);
+      // Subtle involuntary head/breathing tremor
+      head.rotation.z = Math.sin(t * 7) * 0.015;
+      torso.scale.y = 1 + Math.sin(t * 2.5) * 0.015;
+
+      // [BUILD-COMPLETED] The cortex fragment's own animation loop never arrived.
+      // Everything in this block is the minimum standard completion, NOT the
+      // author's code: the staggered screen starts (Amendment 2, from the game
+      // core's schedule), the strobe driving the room's lights (the core's
+      // wardStrobeAt), the cortex-bend intensity driver, the cortex deformation
+      // from the author's saved basePositions, and rendering through his
+      // composer so the shader he wrote is actually in the pipeline.
+      const dtFrame = Math.min(0.05, clock.getDelta());
+      const elapsed = clock.elapsedTime;
+      for (const s of screens) {
+        if (!s.started && elapsed >= s.delaySeconds) {
+          s.started = true;
+          s.video.play().then(() => { s.mat.map = s.videoTex; s.mat.needsUpdate = true; })
+            .catch(() => { s.video.muted = true; s.video.play().then(() => { s.mat.map = s.videoTex; s.mat.needsUpdate = true; }).catch(() => {}); });
+        }
+      }
+      const anyPlaying = screens.some((s) => s.started);
+      if (FLASH_REDUCED) {
+        const pulse = 0.85 + 0.15 * Math.sin(t * 2 * Math.PI / 1.6); // the sunken-town flicker tempo
+        overheadSpot.intensity = 6 * pulse;
+        for (const s of screens) s.glow.intensity = 2 * pulse;
+      } else if (wardStrobeAt(elapsed, elapsed + 1)) {
+        overheadSpot.intensity = 18;
+        for (const s of screens) s.glow.intensity = 4;
+      } else {
+        overheadSpot.intensity = 0;
+        for (const s of screens) s.glow.intensity = 0.15;
+      }
+      // Intensity: climbs as the screens take the room, peaks inside the strobe
+      // blocks, eases in the gaps between them; capped low when the player chose
+      // reduced flashing. It releases when the game removes this room (escape).
+      const ramp = Math.min(1, elapsed / 10);
+      const inBlock = !FLASH_REDUCED && wardStrobeAt(elapsed, elapsed + 1);
+      const target = FLASH_REDUCED ? 0.3 * ramp : (anyPlaying ? (inBlock ? 1.0 : 0.65) * (0.4 + 0.6 * ramp) : 0.25 * ramp);
+      const u = CortexBendShader.uniforms;
+      u.uTime.value = t;
+      u.uIntensity.value += (target - u.uIntensity.value) * 0.04;
+      // [STAGED RUN A11] The runner steps with the room: surge from the
+      // player's hold, meltdown from the cortex index. Its rig draws the
+      // tether; its tension feeds its audio here and the witness panel
+      // below — the same panel, a real source.
+      const runnerState = runner.step(dtFrame, { inputSurge: surgeHeld ? 1 : 0, meltdownIndex: u.uIntensity.value });
+      cableRig.update(runnerState);
+      cableAudio.update(runnerState.cableTension, dtFrame);
+      // [ADAPTED A9] The preset's shear boost is an additive INPUT to the
+      // shear the deformation feels; uIntensity (the meltdown index) itself
+      // is never overridden by the preset.
+      const districtInputs = composeDistrictInputs(DISTRICT_PRESET, u.uIntensity.value);
+      const amp = 0.02 + 0.05 * districtInputs.shearInput;
+      for (let i = 0; i < posAttr.count; i++) {
+        const bx = basePositions[i * 3], by = basePositions[i * 3 + 1], bz = basePositions[i * 3 + 2];
+        const d = Math.sin(t * 3 + bx * 6 + by * 4 + bz * 5) * amp;
+        const len = Math.hypot(bx, by, bz) || 1;
+        posAttr.setXYZ(i, bx + (bx / len) * d, by + (by / len) * d, bz + (bz / len) * d);
+      }
+      posAttr.needsUpdate = true;
+      cortexMesh.rotation.y = t * 0.15;
+      // [STAGED PROP A8] The control-bank monitor redraws from the same
+      // meltdown index and the active cue packet. Display only.
+      // [STAGED RUN A11] When the runner strains, his cable tension is the
+      // panel's chain-load source: the panel reads the greater of the
+      // meltdown index and the tension — same witness, real source.
+      rigProp.draw({ timeSec: t, meltdownIndex: Math.max(u.uIntensity.value, runnerState.cableTension), activeCue: cuePacket });
+      rigTex.needsUpdate = true;
+      // [STAGED TIER A10] At the peak the tertiary tier takes the frame
+      // through its own composer; below it, the author's cortex composer
+      // renders as it always has. Under reduced flashing the index is
+      // capped at 0.3, so the tier can never arm there.
+      if (u.uIntensity.value > 0.82) tertiary.update(t, u.uIntensity.value);
+      else composer.render();
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      composer.setSize(window.innerWidth, window.innerHeight); // [BUILD-COMPLETED] the cortex fragment's loop (and its resize tail) never arrived
+      tertiary.resize(window.innerWidth, window.innerHeight); // [STAGED TIER A10]
+    });
+
+    animate(0);
+  </script>
+</body>
+</html>
