@@ -23,3 +23,17 @@ export const SIMKIT_FLOOR_FILES = Object.freeze([
   'simkit-rig.js',
   'simkit-swim.js',
 ]);
+
+// Existing public route aliases already resolve to these entry pages. Include
+// their runtime closure, but leave unreferenced experiments/source-only files out.
+export const SIMKIT_ROUTE_FILES = Object.freeze([
+  'court-3d.html',
+  'court-3d.css',
+  'court-3d.js',
+  'court-3d-core.js',
+  'dump-sim.html',
+  'dump-sim-page.js',
+  'dump-sim.js',
+  'kc3d-tickets.js',
+  'kc3d-tickets-catalog.js',
+]);
