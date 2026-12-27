@@ -80,3 +80,17 @@ renders plus native model checks, not a new exhaustive 58-model GPU
 sweep. No physical phone/controller, real GPU frame-time measurement,
 screen reader/device audit, full nine-episode playthrough, integrated
 realism/arsenal build or full-repository release gate was executed.
+
+### Completed controller rerun (same runtime and tests)
+
+The atomic reconnect fixture completed **2/2** actual Chromium cases.
+Desktop Don episode 9 (Bridge Guard, 116 reduced rendered triangles) and
+390×844 portrait touch-emulated ally episode 4 (Caretaker, 120 reduced
+rendered triangles). Both used synthetic standard controller input for
+reverse/reset, detail selection, equipment domain jumps and filters,
+neutral/disconnect/reconnect, briefing launch and X utility activation.
+Both reported zero uncaught page errors. This resolves the earlier
+harness timing failure without a runtime change. All other release
+limitations above remain; physical controller and real-device testing
+were not performed. The verified runtime commit is
+`7187bb22619202a7ed5da5186f614deccbc6932a`.
