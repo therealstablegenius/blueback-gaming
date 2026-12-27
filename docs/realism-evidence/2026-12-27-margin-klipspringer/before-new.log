@@ -1,0 +1,67 @@
+✖ 36 animals have a small metric torso and 144 separate tiny hooves instead of floating cuboids (10.662026ms)
+✖ all 144 standing hoof soles touch flat ground and the sampled local sloped surface (3.723748ms)
+✔ flee, yaw, hop phase, nerve radius and counts preserve authored behavior (1.232646ms)
+✖ entire herd stays within four draw batches and 44k submitted triangles (1.1156ms)
+✖ real baked Mandingo terrain supports all hoof centers without overextended leg segments (131.592956ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 1
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 434.342262
+
+✖ failing tests:
+
+test at ../baseline-tests/in-the-margin/tests/klipspringer-contact.test.mjs:21:1
+✖ 36 animals have a small metric torso and 144 separate tiny hooves instead of floating cuboids (10.662026ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(torso.boundingBox.max.y<.82)
+  
+      at TestContext.<anonymous> (file:///dev/shm/bb-realism-1447/baseline-tests/in-the-margin/tests/klipspringer-contact.test.mjs:25:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at ../baseline-tests/in-the-margin/tests/klipspringer-contact.test.mjs:34:1
+✖ all 144 standing hoof soles touch flat ground and the sampled local sloped surface (3.723748ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'getMatrixAt')
+      at TestContext.<anonymous> (file:///dev/shm/bb-realism-1447/baseline-tests/in-the-margin/tests/klipspringer-contact.test.mjs:38:18)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at ../baseline-tests/in-the-margin/tests/klipspringer-contact.test.mjs:58:1
+✖ entire herd stays within four draw batches and 44k submitted triangles (1.1156ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'length')
+      at TestContext.<anonymous> (file:///dev/shm/bb-realism-1447/baseline-tests/in-the-margin/tests/klipspringer-contact.test.mjs:61:24)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)
+
+test at ../baseline-tests/in-the-margin/tests/klipspringer-contact.test.mjs:69:1
+✖ real baked Mandingo terrain supports all hoof centers without overextended leg segments (131.592956ms)
+  TypeError [Error]: Cannot read properties of undefined (reading 'getMatrixAt')
+      at TestContext.<anonymous> (file:///dev/shm/bb-realism-1447/baseline-tests/in-the-margin/tests/klipspringer-contact.test.mjs:75:16)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7)

@@ -1,0 +1,29 @@
+freewayrun.test.mjs — ALL PASS
+✔ in-the-margin/tests/freewayrun.test.mjs (141.483156ms)
+logic tests: ALL PASS
+✔ in-the-margin/tests/logic.test.mjs (137.932271ms)
+PASS queen branch registered in skills state
+PASS branch name present
+PASS registration persisted through _saveState
+PASS starts at tier 1
+PASS tier-1 wing sink 2.3 m/s
+PASS guru's way off by default
+PASS guru's way toggles on
+PASS crowns dedupe + sort
+PASS guru's way record reloads from store
+PASS wing glide engages on Space airborne
+PASS fall eased toward wing sink (vy=-2.30)
+PASS glide earns QUEEN XP
+PASS soft-walk engages on C
+PASS stalking earns QUEEN XP
+PASS guru's way drains stamina while moving
+ALL PASS
+✔ in-the-margin/tests/queen.test.mjs (128.965875ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.658867

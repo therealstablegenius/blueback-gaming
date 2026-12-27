@@ -1,0 +1,136 @@
+[
+  {
+    "variant": "before",
+    "profile": "desktop",
+    "rig": {
+      "calls": 3,
+      "triangles": 578,
+      "vertices": 864,
+      "batchTriangles": [
+        432
+      ],
+      "herdCount": 36,
+      "meshBatches": 1,
+      "hoofCount": 0
+    },
+    "play": {
+      "movement": 13.298963163959021,
+      "calls": 808,
+      "triangles": 820874,
+      "climbed": [
+        false,
+        false,
+        false
+      ],
+      "herd": 36,
+      "screen": "screen-game",
+      "activeInput": true,
+      "released": true
+    },
+    "result": "pass",
+    "pageErrors": [],
+    "blockedExternalCount": 0
+  },
+  {
+    "variant": "before",
+    "profile": "touch",
+    "rig": {
+      "calls": 3,
+      "triangles": 578,
+      "vertices": 864,
+      "batchTriangles": [
+        432
+      ],
+      "herdCount": 36,
+      "meshBatches": 1,
+      "hoofCount": 0
+    },
+    "play": {
+      "movement": 9.150228546363355,
+      "calls": 533,
+      "triangles": 737826,
+      "climbed": [
+        false,
+        false,
+        false
+      ],
+      "herd": 36,
+      "screen": "screen-game",
+      "activeInput": 0.6599998474121094,
+      "released": true
+    },
+    "result": "pass",
+    "pageErrors": [],
+    "blockedExternalCount": 0
+  },
+  {
+    "variant": "after",
+    "profile": "desktop",
+    "rig": {
+      "calls": 6,
+      "triangles": 43922,
+      "vertices": 115776,
+      "batchTriangles": [
+        32256,
+        3456,
+        3456,
+        4608
+      ],
+      "herdCount": 36,
+      "meshBatches": 4,
+      "hoofCount": 144
+    },
+    "play": {
+      "movement": 13.303692299527404,
+      "calls": 811,
+      "triangles": 864218,
+      "climbed": [
+        false,
+        false,
+        false
+      ],
+      "herd": 36,
+      "screen": "screen-game",
+      "activeInput": true,
+      "released": true
+    },
+    "result": "pass",
+    "pageErrors": [],
+    "blockedExternalCount": 0
+  },
+  {
+    "variant": "after",
+    "profile": "touch",
+    "rig": {
+      "calls": 6,
+      "triangles": 43922,
+      "vertices": 115776,
+      "batchTriangles": [
+        32256,
+        3456,
+        3456,
+        4608
+      ],
+      "herdCount": 36,
+      "meshBatches": 4,
+      "hoofCount": 144
+    },
+    "play": {
+      "movement": 9.151178741393727,
+      "calls": 536,
+      "triangles": 781170,
+      "climbed": [
+        false,
+        false,
+        false
+      ],
+      "herd": 36,
+      "screen": "screen-game",
+      "activeInput": 0.6599998474121094,
+      "released": true
+    },
+    "result": "pass",
+    "pageErrors": [],
+    "blockedExternalCount": 0
+  }
+]

@@ -1,0 +1,16 @@
+{
+  "asset": "margin-klipspringer-original-rig",
+  "source": "original procedural geometry authored in in-the-margin/game/js/range-wildlife.js",
+  "rights": "Original project geometry; no third-party image/model/texture or source code ingested. General factual reference only.",
+  "referenceUrls": ["https://animals.sandiegozoo.org/animals/klipspringer", "https://sdzwildlifeexplorers.org/animals/klipspringer"],
+  "referenceAccessDate": "2026-12-27",
+  "units": "meters in existing expedition scene",
+  "bodyShoulderDesignMeters": 0.504,
+  "hoofTipDiameterMeters": 0.024,
+  "geometryFormat": "Three.js procedural BufferGeometry + InstancedMesh",
+  "material": {"type":"MeshStandardMaterial","roughness":[0.85,0.88,0.76],"metalness":0,"vertexColors":true,"textureResolution":null},
+  "collision": "No new animal collision. Visual hoof sole center samples drawn terrain; not pressure solver.",
+  "lod": {"desktop":"same four batches","touch":"same four batches","separateQualityTiers":false,"maximumHerdTriangles":43776,"maximumInstanceTransformBytes":29952},
+  "intendedGame": "In the Margin only",
+  "limitations": ["stylized faceted anatomy", "no fur texture or full skeletal gait", "no exact natural mountain reconstruction", "hardware budget unverified"]
+}
