@@ -1,0 +1,81 @@
+// SIM-only aggregate planning exercise. No real geography, contacts, patient
+// records, public-safety dispatcher integration, or network data.
+const SECTORS = [
+  { sector: 'A', demand: [2, 4, 3], from: [4, 9], to: [6, 11] },
+  { sector: 'B', demand: [3, 6, 2], from: [7, 5], to: [9, 7] },
+  { sector: 'C', demand: [1, 3, 2], from: [12, 8], to: [14, 10] },
+];
+export const FIXTURE_VINTAGE = 'SIM illustrative fixture v1 (2026-12-27)';
+const valid = (value, options, name) => {
+  if (!options.includes(value)) throw new RangeError('Unknown SIM ' + name);
+  return value;
+};
+
+export function replayPlanningWave({ demand = 1, throughput = 5, traffic = 1, diversion = false } = {}) {
+  valid(demand, [1, 2], 'demand');
+  valid(throughput, [3, 5, 8], 'throughput');
+  valid(traffic, [1, 1.5, 2], 'traffic');
+  valid(diversion, [false, true], 'diversion');
+  const hours = [];
+  let routeMinutes = 0, served = 0, requested = 0;
+  for (let hour = 0; hour < 3; hour++) {
+    const station = [throughput, throughput];
+    const hospital = [6, diversion ? 0 : 6];
+    let hourlyDemand = 0, hourlyServed = 0;
+    // Stable alphabetical sector ordering is an accounting convention,
+    // not clinical prioritization. Unserved counts do not roll over.
+    for (const sector of SECTORS) {
+      const count = sector.demand[hour] * demand;
+      hourlyDemand += count;
+      let remaining = count;
+      const pairs = sector.from.flatMap((from, s) => sector.to.map((to, h) => ({
+        s, h, minutes: (from + to) * traffic,
+      }))).sort((a,b) => a.minutes-b.minutes || a.s-b.s || a.h-b.h);
+      for (const {s, h, minutes} of pairs) {
+        const n = Math.min(remaining, station[s], hospital[h]);
+        station[s] -= n; hospital[h] -= n; remaining -= n;
+        routeMinutes += n * minutes;
+        hourlyServed += n;
+      }
+    }
+    requested += hourlyDemand; served += hourlyServed;
+    hours.push({hour: hour + 1, requested: hourlyDemand, served: hourlyServed, unserved: hourlyDemand - hourlyServed});
+  }
+  // Nearest hypothetical station travel time only; not an arrival prediction.
+  const coverage = SECTORS.map(({sector, from}) => {
+    const minutes = Math.min(...from) * traffic;
+    return {sector, minutes, band: minutes <= 5 ? '0–5 min' : minutes <= 10 ? '>5–10 min' : '>10 min'};
+  });
+  return {source: 'SIM', vintage: FIXTURE_VINTAGE, hours, requested, served, unserved: requested-served,
+    meanRouteMinutes: served ? Math.round(routeMinutes / served * 10) / 10 : null, coverage};
+}
+
+export function mountPlanningPreview(panel) {
+  if (!panel || panel.dataset.emsMounted === 'true') return;
+  const form = panel.querySelector('[data-ems-form]');
+  const summary = panel.querySelector('[data-ems-summary]');
+  const detail = panel.querySelector('[data-ems-detail]');
+  if (!form || !summary || !detail) return;
+  function update(event) {
+    event?.preventDefault();
+    try {
+      const r = replayPlanningWave({
+        demand: Number(form.elements.namedItem('demand').value),
+        throughput: Number(form.elements.namedItem('throughput').value),
+        traffic: Number(form.elements.namedItem('traffic').value),
+        diversion: form.elements.namedItem('diversion').checked,
+      });
+      summary.textContent = 'SIM · ' + r.requested + ' hypothetical requests; ' + r.served + ' within modeled capacity; ' + r.unserved + ' above capacity.';
+      detail.textContent = r.hours.map(h => 'Hour ' + h.hour + ': ' + h.served + '/' + h.requested + ' within capacity').join(' · ') +
+        '. Nearest invented station travel: ' + r.coverage.map(c => 'Sector ' + c.sector + ': ' + c.minutes + ' min (' + c.band + ')').join('; ') +
+        '. Mean combined modeled route: ' + (r.meanRouteMinutes === null ? 'not available' : r.meanRouteMinutes + ' min') + '.';
+    } catch {
+      summary.textContent = 'SIM preview unavailable. Select a listed preset.';
+      detail.textContent = '';
+    }
+  }
+  panel.dataset.emsMounted = 'true';
+  form.addEventListener('submit', update);
+  update();
+}
+if (typeof document !== 'undefined') mountPlanningPreview(document.querySelector('[data-ems-planning]'));
