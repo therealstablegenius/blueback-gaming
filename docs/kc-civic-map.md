@@ -1,3 +1,27 @@
+# Civic map v50 • December 26, 2026
+
+## Find the archived work zones
+
+- Kansas City in 3D • Open Civic map and turn on MoDOT work zones. The six public schedule markers use loaded terrain within 600 game metres. They hide in flight and in the alternate real imagery view. The existing 50,000 fictional residents keep their own simulation.
+- I-70 Across Missouri • Start a drive, open LIVE and turn on MoDOT work zones. On phones open the menu and choose LIVE. Resume to see orange markers at the shoulder for your direction. The compressed game displays up to four route miles ahead and removes signs once 0.15 miles behind.
+- Both controls start off. The markers show approximate schedule starts from the December 26 archive. No road is closed by the game, no live incident or patrol status is asserted, and there are no chimes, location requests, autoplay or collision changes.
+
+[MoDOT WZDx 4.1 source](https://traveler.modot.org/timconfig/feed/desktop/mo_wzdx.json) • snapshot at 22:23:37 UTC. The publisher declares CC0. The game uses only local static data. Of 328 directional LineStrings, the first coordinates of 22 IS 70 schedules projected within 75 m of the existing route. Two also appear in KC. One private overpass was excluded. The [source ledger](civic-map/sources/civic-reference-v50.json) records all 26 distinct source IDs, dates, direction and verification flags. Times and positions are unconfirmed. The centreline projection and side placement are illustrative. No road or deck matching for navigation.
+
+## District 3
+
+[Central Park](https://kcparks.org/places/central-park-2-2/) lists five facilities. The directory now links to the separate KC Parks playground, ball diamond, tennis, soccer and football pages. The existing approximate Central Park stop points to the Civic map search. Its Census address reference stays at TIGER line 91450288. It does not locate each amenity. Availability, hours and access depend on the publisher. The local catalog contains 259 links and the tour retains 58 stops.
+
+## National reference
+
+[2025 Census county portions within the 119th Congress](civic-map/sources/civic-county-congress-v1.json) includes per-state counts, checksums, terms, geographic scope and the three Jackson County, MO reference IDs. Recheck the linked ZIP with `python3 tools/civic-atlas/check-county-congress-v1.py cb_2025_us_county_within_cd119_500k.zip` using GDAL. 3,854 generalized features passed CRC, ID, geometry and CRS checks. Coverage is for statistical reference only. No boundaries or source polygons are activated in the games.
+
+## Regression checks
+
+The desktop Music button intercepted LIVE clicks because the I-70 selector still targeted the old radio class. The I-70 stylesheet now places the current top-right dock below LIVE and hides the dock while that panel is open. The other games retain their styles. After building, use `CIVIC_FOCUSED=zones node deploy/test-kc-civic-visual.mjs` with local Chromium. The test uses disposable terrain and local services. It checks KC drive mode, all resident IDs, five publisher links, both highway directions, actual LIVE button access and overlay removal. This checks game integration only.
+
+---
+
 # Civic map v48 • December 26, 2026 CST (isolated candidate)
 
 District 3 priority: two verified official publisher links. **Linwood Green Park** is a new approximate map stop, sourced to KCMO Open Data park object 434 (dataset 6mtg-8522) and full council district 3 polygon 5qar-bf4m, both freshly retrieved with WGS84 coordinates, terms HTTP 200, and checked against game-grid and bounded current tile 51/61 (15 road features, 43 building features, none intersecting the map point; no missing layer). Publisher identifies Council District 3. **Belvidere Park closure notice** is a link only, not a map stop: the current KC Parks page expressly reports closed/no trespassing. The menu does not imply access or encourage visitation. Other candidate pages returning 404/503/timeout held, no service availability inferred. [v48 source ledger](civic-map/sources/civic-reference-v48.json) · [candidate link probe](civic-map/sources/civic-v48-candidate-probe-2026-12-26.json).

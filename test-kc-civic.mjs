@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { sitePagePolicy } from './src/site-assets.ts';
 const dir=mkdtempSync(join(tmpdir(),'kc-civic-'));
 writeFileSync(join(dir,'package.json'),'{"type":"module"}');
-for(const f of ['nasa-regional','kc-grid','kc-district','kc-third-tour','kc-civic-data','truth-ave-core'])writeFileSync(join(dir,f+'.js'),readFileSync('axiom0-casino/floor/'+f+'.js'));
+for(const f of ['nasa-regional','kc-grid','kc-district','kc-third-tour','kc-civic-data','mo-work-zones','i70-route','truth-ave-core'])writeFileSync(join(dir,f+'.js'),readFileSync('axiom0-casino/floor/'+f+'.js'));
 const floor=f=>import(pathToFileURL(join(dir,f+'.js')));
 const {KC_TILE,nasaPath,radarURL,markerAt,cropRect}=await floor('nasa-regional');
 const {inThird}=await floor('kc-district'),{onGrid,tileAt}=await floor('kc-grid'),{THIRD_TOUR}=await floor('kc-third-tour'),{RESOURCES}=await floor('kc-civic-data');
@@ -37,7 +37,7 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,254);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,259);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -670,4 +670,37 @@ test('v48 official Linwood Green map stop and Belvidere closure link without vis
  const w=d.newStops[0],s=THIRD_TOUR.find(q=>q.id===w.id);assert.ok(s);assert.equal(s.lat,w.lat);assert.equal(s.lon,w.lon);assert.equal(s.boundaryObjectId,'434');assert.match(s.name,/approximate park map stop/);assert.ok(inThird(s.lat,s.lon)&&w.pointInsideFullDistrict&&w.pointWithinHistoricalPark&&w.districtAreaOverlapFraction>.999999);
  assert.equal(w.pointIntersectedMappedBuildingCount,0);assert.ok(w.tileRoadFeatures>0);assert.deepEqual(w.tileMissing,[]);assert.equal(s.tileURL,'https://bluebackgaming.com/api/kc/tile/51/61');
  const closure=RESOURCES.find(q=>q.name==='Belvidere Park closure notice');assert.match(closure.description,/closed and no trespassing/);assert.ok(!THIRD_TOUR.some(q=>/Belvidere/i.test(q.name)));
+});
+
+test('v50 Central Park amenities use one existing District 3 address reference',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v50.json'));
+ const park=THIRD_TOUR.find(s=>s.id==='central-park');
+ assert.equal(park.tigerLineId,'91450288');
+ assert.equal(park.source,d.parent.url);
+ assert.match(park.name,/approximate map stop/);
+ assert.equal(d.references.length,5);
+ for(const r of d.references){
+  assert.equal(r.status,'200 '+r.url);
+  assert.ok(RESOURCES.some(q=>q.name===r.name&&q.url===r.url));
+  assert.ok(!THIRD_TOUR.some(q=>q.source===r.url));
+ }
+});
+
+test('v50 MoDOT archive filters by KC grid and I-70 route offset and direction',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v50.json'));
+ const {kcStarts,i70Starts}=await floor('mo-work-zones');
+ const {routeAtMile}=await floor('i70-route');
+ assert.equal(d.feed.license,'https://creativecommons.org/publicdomain/zero/1.0/');
+ assert.equal(new Set([...d.kc,...d.i70].map(x=>x.id)).size,26);
+ assert.deepEqual(kcStarts,d.kc.map(r=>[r.id,r.lon,r.lat]));
+ assert.deepEqual(i70Starts,d.i70.map(r=>[r.id,r.mile,r.direction]));
+ for(const r of d.kc){
+  const t=tileAt(r.lat,r.lon);assert.ok(onGrid(t.c,t.r));
+  assert.doesNotMatch(r.road,/PVT/);
+ }
+ for(const r of d.i70){
+  const g=routeAtMile(r.mile);
+  assert.ok(Math.hypot((r.lon-g.lon)*86400,(r.lat-g.lat)*111200)<75);
+  assert.equal(r.road,'IS 70');assert.match(r.direction,/^(east|west)bound$/);
+ }
 });

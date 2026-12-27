@@ -1,5 +1,12 @@
 # 06 — Progress Tracker
 
+## 2026-12-26 — Shared flight kernel recovery (verified locally)
+
+The v5.4 file ended after WGS84. Eight aerospace checks failed. Restored the implementation from 94339e15 and added v5.4 body-axis relative velocity for angle-dependent coefficients. The regression test checks required exports, a rotated aircraft and wind, calm air and disabled coefficients. Relative to the prior working kernel, 7,200 default simulation ticks and 1,000 identity-attitude derivative samples matched exactly.
+
+- Combined with the mobile Studio Music fix and offline Geo Lab tools. Node 24 passed 492 root, 22 mock adapter, 215 release, 5 SaaS and 51 nested tests. Casino build, sandbox demo and Chromium audio probe passed. Browser audio signals do not establish device playback.
+- Geo Lab remains offline. No live feed, map expansion, player data or payment changes.
+
 ## 2026-12-25 — Keeper Crossroads street-name transition (tested candidate)
 
 - The original HUD retained W 19th St past Main Street. The shared 3D orientation and simulated GPS now trace the first East 19th leg, with the HUD changing names at the published TIGER/Line junction. At the sampled checkpoints, the maximum distance to the indicated centerline fell from 88.23 m to 0.80 m. OpenStreetMap independently corroborates the junction within 2.01 m. Desktop and touch inputs crossed and returned.
@@ -823,3 +830,8 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Census 2026 Gazetteer cache contains 16 CRC-valid source archives and 212,110 distinct fully qualified public geographic IDs across geography layers; 13,351 school district records. Lower chamber link points to a 2025 archive and is held. No coordinates treated as entrances or new stops, no runtime or playable identity credit.
 - Live build 7ce50ae KC3D and exact civic/tour hashes checked read-only; isolated candidate not live.
 - Sequential gates on 7ce50ae: 436 root + 22 mock-only adapter, 210 release, five SaaS, build, browser signal, 51 nested, sandbox tamper refusal; local restart/retry and Solitaire passed. No production player interactions. Both base workflows completed successfully at release review.
+
+## 2026-12-26 • Civic v50 (verified candidate)
+- District 3 Central Park resource links and optional archived MoDOT schedule markers in KC 3D and I-70. Gate on isolated desktop/mobile map checks, source reconciliation and full release checks. No traffic authority, route, population, sound or settlement changes.
+- Reproduced the top-right Music button intercepting I-70 LIVE. Fixed the scoped dock selectors. The rebuilt candidate passed desktop and touch Chromium tests in both games, including KC drive, all 50,000 resident IDs, the five new links, highway direction switching and marker removal.
+- Civic 51/51, root 494/494 plus 22 mock checks, release 215/215, SaaS 5/5, casino build, audio diagnostic, nested 51/51 and disposable demo passed. Browser audio signals only. No physical playback claim. Census county/congressional coverage is reference only.

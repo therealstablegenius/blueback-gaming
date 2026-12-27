@@ -34,10 +34,14 @@ try{
   const dialog=page.locator('#civic-map');
   // The modal intentionally pauses the 3D frame loop. Deep-link first, check
   // the visible directory, then close it so the initial terrain can render.
-  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),254);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
+  if(mobile){await dialog.waitFor({state:'visible'});assert.equal(await dialog.locator('.civic-links li').count(),259);await dialog.getByRole('button',{name:'Close',exact:true}).click();}
   await page.waitForFunction(()=>window.KC3D&&[...KC3D.city.live.values()].some(e=>e.tile.ground),null,{timeout:120000});
   await page.locator('#civic-btn').click();await dialog.waitFor({state:'visible'});
 
+  for(const r of JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v50.json')).references){
+    await dialog.getByRole('searchbox').fill(r.name);
+    assert.equal(await dialog.getByRole('link',{name:r.name,exact:true}).getAttribute('href'),r.url);
+  }
   for(const r of JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v30.json')).references){await dialog.getByRole('searchbox').fill(r.name);assert.equal(await dialog.getByRole('link',{name:r.name,exact:true}).getAttribute('href'),r.url);}
   for(const r of JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v33.json')).references){
     await dialog.getByRole('searchbox').fill(r.name);assert.equal(await dialog.getByRole('link',{name:r.name,exact:true}).getAttribute('href'),r.url);
@@ -48,13 +52,66 @@ try{
   for(const r of [40,41].flatMap(v=>JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v'+v+'.json')).references)){await dialog.getByRole('searchbox').fill(r.name);assert.equal(await dialog.getByRole('link',{name:r.name,exact:true}).getAttribute('href'),r.url);}
   for(const r of [...civic44.references,...civic45.references,...civic46.references,...civic47.references,...civic48.references]){await dialog.getByRole('searchbox').fill(r.name);assert.equal(await dialog.getByRole('link',{name:r.name,exact:true}).getAttribute('href'),r.url);}
   await dialog.getByRole('searchbox').fill('');
+  if(process.env.CIVIC_FOCUSED==='zones'){
+    const toggle=page.getByRole('button',{name:/MoDOT work zones/});
+    const press=async locator=>mobile?locator.tap():locator.click();
+    assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+    await press(toggle);
+    await press(dialog.getByRole('button',{name:'Close',exact:true}));
+    await page.evaluate(()=>KC3D.go(39.09458548,-94.54471172,'Benton Blvd'));
+    await page.waitForFunction(()=>KC3D.scene.getObjectByName('MoDOT archive 533982')?.visible);
+    assert.equal(await page.evaluate(async()=>{
+      const {POP,soul}=await import('/casino-floor/kc-souls.js');
+      if(!KC3D.souls||soul(POP)!==null)return 0;
+      for(let id=0;id<POP;id++)if(soul(id)?.id!==id)return id;
+      return POP;
+    }),50000);
+    await page.evaluate(()=>KC3D.setMode('drive'));
+    await page.waitForFunction(()=>KC3D.cam.mode==='drive'&&KC3D.scene.getObjectByName('MoDOT archive 533982').visible);
+    await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-kc-zones.png'});
+    await page.evaluate(()=>KC3D.setMode('orbit'));
+    await press(page.locator('#civic-btn'));await press(toggle);
+    assert.equal(await page.evaluate(()=>KC3D.scene.children.filter(m=>m.name.startsWith('MoDOT archive')&&m.visible).length),0);
+    console.log('KC drive, 50,000 IDs, optional markers and five park links passed',mobile);
+    // Inspect the private scene in this test page only.
+    await page.route('**/i70.js',async r=>{
+      const res=await r.fetch();
+      await r.fulfill({response:res,body:(await res.text()).replace('window.I70 = {','window.I70 = { scene,')});
+    });
+    await page.goto(origin+'/casino-floor/i70.html?quality=low',{waitUntil:'domcontentloaded'});
+    await page.waitForFunction(()=>window.I70);
+    await press(page.locator('#i70-go'));
+    const openHighway=async()=>{
+      if(await page.locator('body.ph-on').count()){
+        await press(page.locator('#ph-menu'));
+        await press(page.locator('#ph-tabs').getByRole('button',{name:'LIVE',exact:true}));
+      }else{
+        const music=page.locator('.sx8-dock-tr .sx8-anchor');
+        await music.click({trial:true});
+        await press(page.locator('#i70-live-btn'));
+      }
+    };
+    await openHighway();
+    assert.equal(await toggle.getAttribute('aria-pressed'),'false');
+    await press(toggle);
+    await press(page.locator('#i70-live-close'));
+    await page.waitForFunction(()=>I70.scene.getObjectByName('MoDOT archive 536930')?.visible);
+    await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-i70-zones.png'});
+    await page.evaluate(()=>{I70.st.dir=-1;I70.st.s=8*I70.S;});
+    await page.waitForFunction(()=>I70.scene.getObjectByName('MoDOT archive 536929').visible&&!I70.scene.getObjectByName('MoDOT archive 536930').visible);
+    await openHighway();await press(toggle);
+    assert.equal(await page.evaluate(()=>I70.scene.children.some(m=>m.visible&&m.name.startsWith('MoDOT archive'))),false);
+    assert.deepEqual(errors,[]);
+    console.log('I-70 archive eastbound/westbound, pause/resume and hide passed',mobile);
+    await ctx.close();continue;
+  }
   if(['1','latest'].includes(process.env.CIVIC_FOCUSED)){
     const latestOnly=process.env.CIVIC_FOCUSED==='latest';
     for(const [name,url] of [['Palmer Park','https://kcparks.org/places/palmer-park/'],['Skiles Park','https://kcparks.org/places/skiles-park/'],['MARC caregiver support','https://marc.org/aging/aging-and-adult-services/caregiver-support'],['Census urban and rural classification','https://www.census.gov/programs-surveys/geography/guidance/geo-areas/urban-rural.html'],['FTA National Transit Database','https://www.transit.dot.gov/ntd/ntd-data'],['HUD Open Data Portal','https://data.hud.gov/'],['Census geography glossary','https://www.census.gov/programs-surveys/geography/about/glossary.html']]){
       await dialog.getByRole('searchbox').fill(name);assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
     }
     await dialog.getByRole('searchbox').fill('');
-    assert.equal(await dialog.locator('.civic-links li').count(),254);
+    assert.equal(await dialog.locator('.civic-links li').count(),259);
     for(const [name,url] of [["Census TIGERweb map viewer", "https://tigerweb.geo.census.gov/tigerweb/"], ["EPA How’s My Waterway", "https://www.epa.gov/waterdata/hows-my-waterway"], ["BTS National Transportation Atlas Database", "https://www.bts.gov/geospatial/national-transportation-atlas-database"]]){
       await dialog.getByRole('searchbox').fill(name);
       assert.equal(await dialog.getByRole('link',{name,exact:true}).getAttribute('href'),url);
@@ -116,12 +173,12 @@ try{
     }
     assert.ok(await next.isDisabled());assert.deepEqual(errors,[]);
     await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-bales-lake.png'});
-    console.log((mobile?'Mobile':'Desktop')+' focused civic v48: 254 links, prior and current search targets, 58 tour labels, '+(latestOnly?'fourteen actual map jumps':'twenty actual map jumps')+' and terrain fixtures PASS');
+    console.log((mobile?'Mobile':'Desktop')+' focused civic v50: 259 links, prior and current search targets, 58 tour labels, '+(latestOnly?'fourteen actual map jumps':'twenty actual map jumps')+' and terrain fixtures PASS');
     await ctx.close();continue;
   }
   await dialog.locator('img').first().evaluate(i=>i.decode());
   assert.match(await dialog.innerText(),/Simulated map position: 39\.07700, -94\.55220/);
-  assert.equal(await dialog.locator('.civic-links li').count(),254);
+  assert.equal(await dialog.locator('.civic-links li').count(),259);
   for (const [name,url] of [["Cleveland Park", "https://kcparks.org/places/cleveland-park/"], ["Blue Banks Park", "https://kcparks.org/places/blue-banks-park/"], ["Satchel Paige Memorial Stadium", "https://kcparks.org/places/paige-satchel-stadium/"], ["MARC Destination Safe", "https://marc.org/transportation/transportation-programs/destination-safe"], ["USA.gov state emergency management agencies", "https://www.usa.gov/state-emergency-management"], ["USA.gov state health departments", "https://www.usa.gov/state-health/"], ["USA.gov state social service agencies", "https://www.usa.gov/state-social-services"],["Blues Park", "https://kcparks.org/places/blues-park/"], ["Blues Park playground", "https://kcparks.org/places/blues-park-playground/"], ["MARC regional housing partnership", "https://marc.org/economy-housing/housing"], ["Seven Oaks Park tennis courts", "https://kcparks.org/places/seven-oaks-park-tennis-courts/"], ["MARC interactive data tools", "https://marc.org/data-maps/data-tools-and-interactive-maps"], ["MARC Population Explorer", "https://data.marc.org/populationexplorer/"], ["KC Water wastewater", "https://www.kcwater.us/about-us/wastewater/"], ["KC Water stormwater", "https://www.kcwater.us/about-us/stormwater/"], ["RecycleSpot · MARC", "https://recyclespot.org/"], ["MARC household hazardous waste", "https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste"], ["KC Water quality reports", "https://www.kcwater.us/about-us/reports/"], ["MARC Emergency Preparedness", "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"], ["MARC Regional Hazard Mitigation Plan", "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan"], ["MARC 2026 Regional Trails and Bikeways Map", "https://marc.org/regional-trails-bikeways-map"], ["Improve I-70 Kansas City", "https://www.modot.org/projects/improvei70kc"], ["MARC Smart Moves KC transit planning", "https://marc.org/transportation/transportation-plans-and-studies/smart-moves"], ["MARC food access", "https://marc.org/aging-health/food-access"], ["Missouri community mental health centers", "https://dmh.mo.gov/behavioral-health/treatment-services/locating-services-treatment/community-mental-health-centers"]]) {
     await dialog.getByRole('searchbox').fill(name);
     const link=dialog.getByRole('link',{name,exact:true});

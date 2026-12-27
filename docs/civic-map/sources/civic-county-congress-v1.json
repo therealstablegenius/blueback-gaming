@@ -1,0 +1,250 @@
+{
+  "version": 1,
+  "sourceID": "cb_2025_us_county_within_cd119_500k",
+  "agency": "U.S. Census Bureau",
+  "url": "https://www2.census.gov/geo/tiger/GENZ2025/shp/cb_2025_us_county_within_cd119_500k.zip",
+  "terms": "https://www.census.gov/topics/research/research-transparency-public-access/open-data.html",
+  "use": "Public statistical reference. Only coverage counts and identifiers distributed.",
+  "vintage": "2025, 119th Congress, generalized 1:500,000",
+  "publishedIndexDate": "2026-04-23",
+  "reviewDate": "2026-12-26",
+  "sha256": "5a904c6511ec7e279622702e2cb555f9a94db706e7f375fee699444610d04365",
+  "sourceCRS": "EPSG:4269",
+  "checkCRS": "EPSG:4326",
+  "coverage": "US and included territories by state FIPS. No district assignment for addresses.",
+  "validatedCountyDistrictParts": 3854,
+  "jacksonCountyMO": [
+    "2904095",
+    "2905095",
+    "2906095"
+  ],
+  "catalogOnly": true,
+  "runtimeIntegrated": 0,
+  "gameplayVerified": 0,
+  "byState": {
+    "01": {
+      "parts": 73,
+      "counties": 67
+    },
+    "02": {
+      "parts": 30,
+      "counties": 30
+    },
+    "04": {
+      "parts": 30,
+      "counties": 15
+    },
+    "05": {
+      "parts": 78,
+      "counties": 75
+    },
+    "06": {
+      "parts": 130,
+      "counties": 58
+    },
+    "08": {
+      "parts": 84,
+      "counties": 64
+    },
+    "09": {
+      "parts": 21,
+      "counties": 9
+    },
+    "10": {
+      "parts": 3,
+      "counties": 3
+    },
+    "11": {
+      "parts": 1,
+      "counties": 1
+    },
+    "12": {
+      "parts": 98,
+      "counties": 67
+    },
+    "13": {
+      "parts": 182,
+      "counties": 159
+    },
+    "15": {
+      "parts": 6,
+      "counties": 5
+    },
+    "16": {
+      "parts": 45,
+      "counties": 44
+    },
+    "17": {
+      "parts": 155,
+      "counties": 102
+    },
+    "18": {
+      "parts": 100,
+      "counties": 92
+    },
+    "19": {
+      "parts": 99,
+      "counties": 99
+    },
+    "20": {
+      "parts": 109,
+      "counties": 105
+    },
+    "21": {
+      "parts": 126,
+      "counties": 120
+    },
+    "22": {
+      "parts": 82,
+      "counties": 64
+    },
+    "23": {
+      "parts": 17,
+      "counties": 16
+    },
+    "24": {
+      "parts": 33,
+      "counties": 24
+    },
+    "25": {
+      "parts": 36,
+      "counties": 14
+    },
+    "26": {
+      "parts": 104,
+      "counties": 83
+    },
+    "27": {
+      "parts": 99,
+      "counties": 87
+    },
+    "28": {
+      "parts": 86,
+      "counties": 82
+    },
+    "29": {
+      "parts": 125,
+      "counties": 115
+    },
+    "30": {
+      "parts": 57,
+      "counties": 56
+    },
+    "31": {
+      "parts": 95,
+      "counties": 93
+    },
+    "32": {
+      "parts": 22,
+      "counties": 17
+    },
+    "33": {
+      "parts": 15,
+      "counties": 10
+    },
+    "34": {
+      "parts": 41,
+      "counties": 21
+    },
+    "35": {
+      "parts": 43,
+      "counties": 33
+    },
+    "36": {
+      "parts": 95,
+      "counties": 62
+    },
+    "37": {
+      "parts": 114,
+      "counties": 100
+    },
+    "38": {
+      "parts": 53,
+      "counties": 53
+    },
+    "39": {
+      "parts": 102,
+      "counties": 88
+    },
+    "40": {
+      "parts": 84,
+      "counties": 77
+    },
+    "41": {
+      "parts": 52,
+      "counties": 36
+    },
+    "42": {
+      "parts": 84,
+      "counties": 67
+    },
+    "44": {
+      "parts": 6,
+      "counties": 5
+    },
+    "45": {
+      "parts": 56,
+      "counties": 46
+    },
+    "46": {
+      "parts": 66,
+      "counties": 66
+    },
+    "47": {
+      "parts": 106,
+      "counties": 95
+    },
+    "48": {
+      "parts": 313,
+      "counties": 254
+    },
+    "49": {
+      "parts": 36,
+      "counties": 29
+    },
+    "50": {
+      "parts": 14,
+      "counties": 14
+    },
+    "51": {
+      "parts": 144,
+      "counties": 133
+    },
+    "53": {
+      "parts": 50,
+      "counties": 39
+    },
+    "54": {
+      "parts": 55,
+      "counties": 55
+    },
+    "55": {
+      "parts": 85,
+      "counties": 72
+    },
+    "56": {
+      "parts": 23,
+      "counties": 23
+    },
+    "60": {
+      "parts": 5,
+      "counties": 5
+    },
+    "66": {
+      "parts": 1,
+      "counties": 1
+    },
+    "69": {
+      "parts": 4,
+      "counties": 4
+    },
+    "72": {
+      "parts": 78,
+      "counties": 78
+    },
+    "78": {
+      "parts": 3,
+      "counties": 3
+    }
+  }
+}

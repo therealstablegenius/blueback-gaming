@@ -24,6 +24,7 @@ COPY src ./src
 COPY aws/server.mjs ./aws/server.mjs
 COPY azure/server.mjs azure/realtime.mjs azure/backup.mjs azure/institute.mjs ./azure/
 COPY institute/src ./institute/src
+COPY institute/coursework ./institute/coursework
 COPY institute/migrations ./institute/migrations
 RUN mkdir -p /data && chown node:node /data
 USER node

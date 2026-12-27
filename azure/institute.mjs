@@ -3,6 +3,7 @@
 // for "/api"; its records live in <dataDir>/institute.sqlite, separate from
 // the casino ledger, and are backed up with it (backup.mjs copies every .sqlite).
 import path from 'node:path';
+import {openCampus} from '../institute/coursework/campus.mjs';
 import registrar from '../institute/src/worker.mjs';
 import { openRegistrarDb } from '../institute/src/sqlite-d1.mjs';
 
@@ -19,6 +20,7 @@ export function mountInstitute({ dataDir, env = process.env, origin }) {
     ASSETS: { fetch: async () => new Response('Not found', { status: 404 }) },
   };
 
+  let campus;
   async function handle(req, res) {
     try {
       const chunks = [];
@@ -33,7 +35,15 @@ export function mountInstitute({ dataDir, env = process.env, origin }) {
       const headers = new Headers();
       for (const [k, v] of Object.entries(req.headers)) if (typeof v === 'string') headers.set(k, v);
       const hasBody = !['GET', 'HEAD'].includes(req.method);
-      const out = await registrar.fetch(new Request(url, { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined }), workerEnv);
+      const request = new Request(url, { method: req.method, headers, body: hasBody ? Buffer.concat(chunks) : undefined });
+      let out;
+      if (new URL(url).pathname.startsWith('/api/campus/')) {
+        campus ??= openCampus({dataDir, registrar:DB, env});
+        const client = headers.get('x-forwarded-for')?.split(',').at(-1).trim() || req.socket.remoteAddress;
+        out = await campus.handle(request, client);
+      } else {
+        out = await registrar.fetch(request, workerEnv);
+      }
       const head = {};
       out.headers.forEach((v, k) => { head[k] = v; });
       const cookie = out.headers.get('set-cookie');
@@ -47,5 +57,5 @@ export function mountInstitute({ dataDir, env = process.env, origin }) {
     }
   }
 
-  return { handle, matches: url => url === PREFIX || url.startsWith(PREFIX + '/'), close: () => DB.close() };
+  return { handle, matches: url => url === PREFIX || url.startsWith(PREFIX + '/'), close: () => { campus?.close(); DB.close(); } };
 }
