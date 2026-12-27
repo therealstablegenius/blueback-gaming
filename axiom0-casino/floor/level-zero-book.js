@@ -1,4 +1,4 @@
-// Original draft scenario book for Howard Rice's Level Zero. All incidents and antagonists are fictional.
+// Original Level Zero game: all modern incidents and antagonists are fictional.
 export const BOOK = {
   "title": "LEVEL ZERO: THE VEILED ARCHITECT",
   "subtitle": "The Avenger of Truth",
@@ -61,6 +61,10 @@ export const BOOK = {
           "text": "A neighborhood watch sends a distress call. A fictional crew called the Ash Circle is intimidating local residents."
         },
         {
+          "k": "lesson",
+          "level": 1
+        },
+        {
           "k": "line",
           "who": "MARA",
           "text": "They want us to stop talking. Will you listen before you act?"
@@ -71,6 +75,10 @@ export const BOOK = {
           "text": "The oath begins with listening."
         },
         {
+          "k": "hero",
+          "text": "I will listen first. Everyone deserves to be heard."
+        },
+        {
           "k": "list",
           "items": [
             "Interview three residents",
@@ -79,8 +87,16 @@ export const BOOK = {
           ]
         },
         {
+          "k": "combat",
+          "level": 1
+        },
+        {
           "k": "stage",
           "text": "The first witness is safe. Three accounts point to a common emblem."
+        },
+        {
+          "k": "quiz",
+          "level": 1
         },
         {
           "k": "choice",
@@ -91,6 +107,10 @@ export const BOOK = {
           "k": "choice",
           "name": "Preserve anonymous testimony",
           "text": ""
+        },
+        {
+          "k": "rank",
+          "level": 1
         }
       ]
     },
@@ -115,6 +135,10 @@ export const BOOK = {
           "text": "A whistleblower has delivered records from a fictional public-contracting network. The Architect must distinguish evidence from accusation."
         },
         {
+          "k": "lesson",
+          "level": 2
+        },
+        {
           "k": "line",
           "who": "JONAH",
           "text": "A missing signature is a question, not a conviction. Follow the evidence."
@@ -125,6 +149,10 @@ export const BOOK = {
           "text": "Truth requires proof."
         },
         {
+          "k": "hero",
+          "text": "No title outweighs a verified record."
+        },
+        {
           "k": "list",
           "items": [
             "Compare the contract records at the review station",
@@ -133,8 +161,16 @@ export const BOOK = {
           ]
         },
         {
+          "k": "combat",
+          "level": 2
+        },
+        {
           "k": "stage",
           "text": "The ledger links the fictional network to an organization named the Hollow Circle."
+        },
+        {
+          "k": "quiz",
+          "level": 2
         },
         {
           "k": "choice",
@@ -145,6 +181,10 @@ export const BOOK = {
           "k": "choice",
           "name": "Prepare a protected disclosure",
           "text": ""
+        },
+        {
+          "k": "rank",
+          "level": 2
         }
       ]
     },
@@ -169,6 +209,10 @@ export const BOOK = {
           "text": "Three young people need shelter after escaping a fictional criminal organization. A volunteer requests help in reuniting them with trusted caregivers."
         },
         {
+          "k": "lesson",
+          "level": 3
+        },
+        {
           "k": "line",
           "who": "MARA",
           "text": "They are frightened. Let them decide when they are ready to speak."
@@ -179,6 +223,10 @@ export const BOOK = {
           "text": "Nobody gets left behind."
         },
         {
+          "k": "hero",
+          "text": "Every person deserves dignity and a safe place to land."
+        },
+        {
           "k": "list",
           "items": [
             "Locate three safe-room supplies",
@@ -187,8 +235,16 @@ export const BOOK = {
           ]
         },
         {
+          "k": "combat",
+          "level": 3
+        },
+        {
           "k": "stage",
           "text": "Three families are reunited; their private information stays protected."
+        },
+        {
+          "k": "quiz",
+          "level": 3
         },
         {
           "k": "choice",
@@ -199,6 +255,10 @@ export const BOOK = {
           "k": "choice",
           "name": "Request independent victim support",
           "text": ""
+        },
+        {
+          "k": "rank",
+          "level": 3
         }
       ]
     },
@@ -223,6 +283,10 @@ export const BOOK = {
           "text": "A fictional venue owner is threatened by the Ash Circle. The Architect agrees to carry evidence to safety instead of pursuing the aggressors."
         },
         {
+          "k": "lesson",
+          "level": 4
+        },
+        {
           "k": "line",
           "who": "ELIAS",
           "text": "Get the record out. I will wait for the neighborhood support team."
@@ -233,6 +297,10 @@ export const BOOK = {
           "text": "We protect people, not our pride."
         },
         {
+          "k": "hero",
+          "text": "Getting the evidence to safety is how we win tonight."
+        },
+        {
           "k": "list",
           "items": [
             "Collect two evidence packets",
@@ -241,8 +309,16 @@ export const BOOK = {
           ]
         },
         {
+          "k": "combat",
+          "level": 4
+        },
+        {
           "k": "stage",
           "text": "The evidence arrives intact. The local business owners organize together."
+        },
+        {
+          "k": "quiz",
+          "level": 4
         },
         {
           "k": "choice",
@@ -253,6 +329,10 @@ export const BOOK = {
           "k": "choice",
           "name": "Request a community response",
           "text": ""
+        },
+        {
+          "k": "rank",
+          "level": 4
         }
       ]
     },
@@ -277,6 +357,10 @@ export const BOOK = {
           "text": "A fictional property company is using forged game-world ownership documents. Howard must separate genuine residents from the company's fabricated claims."
         },
         {
+          "k": "lesson",
+          "level": 5
+        },
+        {
           "k": "line",
           "who": "MISS ADA",
           "text": "This house held three generations. A fake file should never erase that."
@@ -287,6 +371,10 @@ export const BOOK = {
           "text": "A home is more than a deed."
         },
         {
+          "k": "hero",
+          "text": "These homes are people's lives, not somebody else's prize."
+        },
+        {
           "k": "list",
           "items": [
             "Interview three fictional homeowners",
@@ -295,8 +383,16 @@ export const BOOK = {
           ]
         },
         {
+          "k": "combat",
+          "level": 5
+        },
+        {
           "k": "stage",
           "text": "Verified fictional records expose the fraud, and independent housing advocates take the case."
+        },
+        {
+          "k": "quiz",
+          "level": 5
         },
         {
           "k": "choice",
@@ -307,6 +403,10 @@ export const BOOK = {
           "k": "choice",
           "name": "Prioritize document restoration",
           "text": ""
+        },
+        {
+          "k": "rank",
+          "level": 5
         }
       ]
     },
@@ -331,6 +431,10 @@ export const BOOK = {
           "text": "A storm threatens the fictional relief depot. A floating emergency beacon carries data tied to the Hollow Circle's diverted relief supplies."
         },
         {
+          "k": "lesson",
+          "level": 6
+        },
+        {
           "k": "line",
           "who": "CAPTAIN REED",
           "text": "Forget the crate if the storm worsens. People come first."
@@ -341,6 +445,10 @@ export const BOOK = {
           "text": "Lives before evidence."
         },
         {
+          "k": "hero",
+          "text": "The cargo can wait. Not a life."
+        },
+        {
           "k": "list",
           "items": [
             "Locate three emergency supply markers",
@@ -349,8 +457,16 @@ export const BOOK = {
           ]
         },
         {
+          "k": "combat",
+          "level": 6
+        },
+        {
           "k": "stage",
           "text": "The relief inventory is accounted for, and the depot is secured."
+        },
+        {
+          "k": "quiz",
+          "level": 6
         },
         {
           "k": "choice",
@@ -361,6 +477,10 @@ export const BOOK = {
           "k": "choice",
           "name": "Request replacement supplies",
           "text": ""
+        },
+        {
+          "k": "rank",
+          "level": 6
         }
       ]
     },
@@ -385,6 +505,10 @@ export const BOOK = {
           "text": "The Hollow Circle's fictional AI, Null, is falsifying simulated city alerts. The Architect enters a game-only diagnostic system to restore integrity."
         },
         {
+          "k": "lesson",
+          "level": 7
+        },
+        {
           "k": "line",
           "who": "NULL (ON SCREEN)",
           "text": "If I control the record, I control reality."
@@ -395,6 +519,10 @@ export const BOOK = {
           "text": "Truth cannot be overwritten."
         },
         {
+          "k": "hero",
+          "text": "A system is only as trustworthy as its evidence."
+        },
+        {
           "k": "list",
           "items": [
             "Diagnose the simulated alert pattern",
@@ -403,8 +531,16 @@ export const BOOK = {
           ]
         },
         {
+          "k": "combat",
+          "level": 7
+        },
+        {
           "k": "stage",
           "text": "The simulated alert system returns to its signed baseline. No real infrastructure is accessed."
+        },
+        {
+          "k": "quiz",
+          "level": 7
         },
         {
           "k": "choice",
@@ -415,6 +551,10 @@ export const BOOK = {
           "k": "choice",
           "name": "Archive the simulated audit",
           "text": ""
+        },
+        {
+          "k": "rank",
+          "level": 7
         }
       ]
     },
@@ -439,6 +579,10 @@ export const BOOK = {
           "text": "Nine fictional enforcers have left behind evidence of their alliance. A trusted witness needs an escorted handoff to the community's investigative panel."
         },
         {
+          "k": "lesson",
+          "level": 8
+        },
+        {
           "k": "line",
           "who": "JONAH",
           "text": "The nine names are in here. A name is not enough; we still need proof."
@@ -449,6 +593,10 @@ export const BOOK = {
           "text": "We answer to evidence, not vengeance."
         },
         {
+          "k": "hero",
+          "text": "Nine names, nine tests of proof. No shortcuts."
+        },
+        {
           "k": "list",
           "items": [
             "Collect nine fictional evidence tokens",
@@ -457,8 +605,16 @@ export const BOOK = {
           ]
         },
         {
+          "k": "combat",
+          "level": 8
+        },
+        {
           "k": "stage",
           "text": "The entire evidence chain is delivered without targeting a real person."
+        },
+        {
+          "k": "quiz",
+          "level": 8
         },
         {
           "k": "choice",
@@ -469,6 +625,10 @@ export const BOOK = {
           "k": "choice",
           "name": "Request independent corroboration",
           "text": ""
+        },
+        {
+          "k": "rank",
+          "level": 8
         }
       ]
     },
@@ -493,6 +653,10 @@ export const BOOK = {
           "text": "The Hollow Sovereign offers Howard control of the nine levels in exchange for silence. A fictional system threatens to erase the evidence unless the Architect restores the record."
         },
         {
+          "k": "lesson",
+          "level": 9
+        },
+        {
           "k": "line",
           "who": "HOLLOW SOVEREIGN",
           "text": "Take the throne. You can decide what Kansas City is allowed to know."
@@ -503,6 +667,10 @@ export const BOOK = {
           "text": "I will not take the throne. I keep the oath."
         },
         {
+          "k": "hero",
+          "text": "No throne. No secret rule. The truth belongs to everyone."
+        },
+        {
           "k": "list",
           "items": [
             "Recover three truth seals",
@@ -511,8 +679,16 @@ export const BOOK = {
           ]
         },
         {
+          "k": "combat",
+          "level": 9
+        },
+        {
           "k": "stage",
           "text": "The Sovereign loses control of the fabricated system. The truth survives, and the community—not the Architect—holds the power."
+        },
+        {
+          "k": "quiz",
+          "level": 9
         },
         {
           "k": "choice",
@@ -523,6 +699,10 @@ export const BOOK = {
           "k": "choice",
           "name": "Dedicate the archive to the people",
           "text": ""
+        },
+        {
+          "k": "rank",
+          "level": 9
         }
       ]
     }
