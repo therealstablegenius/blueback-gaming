@@ -61,6 +61,12 @@ test('planning remains independent of fictional calls and fails closed when unav
           assert.match(await status.innerText(),/26 hypothetical requests; 23 within modeled capacity; 3 above capacity/);
           assert.match(await planning.locator('[data-ems-detail]').innerText(),/Sector C: 3\/6 within capacity, 3 above/);
           assert.match(await planning.locator('[data-ems-detail]').innerText(),/A–C accounting order/);
+          const details=planning.locator('[data-ems-detail]');
+          assert.match(await details.innerText(),/88.5% of fictional requests within capacity \(not actual service coverage\)/);
+          assert.match(await details.innerText(),/10 station slots · 12 hospital slots · 10 effective slots per hour/);
+          assert.match(await details.innerText(),/Ceiling limited by stations/);
+          assert.match(await details.innerText(),/Peak hourly shortfall: 3 fictional requests/);
+
           await planning.getByLabel('Three-hour call wave').selectOption('2');
           await run.click();
           assert.match(await status.innerText(),/52 hypothetical requests; 30 within modeled capacity; 22 above capacity/);
@@ -69,6 +75,11 @@ test('planning remains independent of fictional calls and fails closed when unav
           await planning.getByLabel('One invented hospital unavailable').check();
           await run.focus();await page.keyboard.press('Enter');
           assert.match(await status.innerText(),/26 hypothetical requests; 18 within modeled capacity; 8 above capacity/);
+          assert.match(await details.innerText(),/69.2% of fictional requests within capacity/);
+          assert.match(await details.innerText(),/Ceiling limited by hospitals/);
+          assert.match(await details.innerText(),/Peak hourly shortfall: 7 fictional requests/);
+          assert.match(await details.innerText(),/Travel-time multiplier affects modeled travel time only/);
+
           assert.match(await planning.locator('[data-ems-detail]').innerText(),/Sector C: 2\/6 within capacity, 4 above/);
           assert.match(await planning.locator('[data-ems-detail]').innerText(),/Sector C: 16 min/);
           assert.deepEqual(errors,[]);

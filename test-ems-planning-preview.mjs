@@ -19,6 +19,10 @@ test('baseline gives exact deterministic synthetic hourly accounting', () => {
     {hour:3,requested:7,served:7,unserved:0},
   ]);
   assert.equal(baseline.meanRouteMinutes,12.1);
+  assert.equal(baseline.withinCapacityPercent,88.5);
+  assert.deepEqual(baseline.capacity,{stationSlotsPerHour:10,hospitalSlotsPerHour:12,effectiveSlotsPerHour:10,ceilingLimitedBy:'STATIONS'});
+  assert.equal(baseline.peakHourlyShortfall,3);
+
   assert.deepEqual(baseline.sectorTotals, [
     {sector:'A',requested:9,served:9,unserved:0},
     {sector:'B',requested:11,served:11,unserved:0},
@@ -31,6 +35,14 @@ test('all 36 supported presets conserve demand and respect aggregate capacity', 
       const r = replay({demand,throughput,traffic,diversion});
       assert.equal(r.requested,26*demand);
       assert.equal(r.served+r.unserved,r.requested);
+      const hospitalSlots=diversion?6:12,stationSlots=throughput*2;
+      const ceiling=Math.min(stationSlots,hospitalSlots);
+      assert.deepEqual(r.capacity,{stationSlotsPerHour:stationSlots,hospitalSlotsPerHour:hospitalSlots,effectiveSlotsPerHour:ceiling,
+        ceilingLimitedBy:stationSlots===hospitalSlots?'BOTH':stationSlots<hospitalSlots?'STATIONS':'HOSPITALS'});
+      assert.equal(r.withinCapacityPercent,Math.round(r.served/r.requested*1000)/10);
+      assert.equal(r.peakHourlyShortfall,Math.max(...r.hours.map(h=>h.unserved)));
+      assert.ok(r.hours.every(h=>h.served===Math.min(h.requested,ceiling)));
+
       for (const h of r.hours) {
         assert.equal(h.served+h.unserved,h.requested);
         assert.ok(h.served<=Math.min(throughput*2,diversion?6:12));
@@ -74,11 +86,23 @@ test('UI mount is idempotent, reruns only its own fictional form and clears stal
   assert.match(summary.textContent,/26 hypothetical requests; 23 within modeled capacity; 3 above capacity/);
   assert.match(detail.textContent,/Sector C: 3\/6 within capacity, 3 above/);
   assert.match(detail.textContent,/A–C accounting order/);
+  assert.match(detail.textContent,/88.5% of fictional requests within capacity/);
+  assert.match(detail.textContent,/10 station slots · 12 hospital slots · 10 effective slots per hour/);
+  assert.match(detail.textContent,/Ceiling limited by stations/);
+  assert.match(detail.textContent,/Peak hourly shortfall: 3 fictional requests/);
+  assert.match(detail.textContent,/No carryover between hours/);
+  assert.match(detail.textContent,/not actual service coverage/);
+
   inputs.diversion.checked=true;submit({preventDefault(){prevented++;}});
   assert.equal(prevented,1);
   assert.match(summary.textContent,/18 within modeled capacity; 8 above capacity/);
   assert.match(detail.textContent,/Sector C: 8 min/);
   assert.match(detail.textContent,/Sector C: 2\/6 within capacity, 4 above/);
+  assert.match(detail.textContent,/69.2% of fictional requests within capacity/);
+  assert.match(detail.textContent,/10 station slots · 6 hospital slots · 6 effective slots per hour/);
+  assert.match(detail.textContent,/Ceiling limited by hospitals/);
+  assert.match(detail.textContent,/Peak hourly shortfall: 7 fictional requests/);
+
   inputs.traffic.value='bad';submit({preventDefault(){}});
   assert.match(summary.textContent,/unavailable/);
   assert.equal(detail.textContent,'');

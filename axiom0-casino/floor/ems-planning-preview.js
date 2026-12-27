@@ -18,6 +18,14 @@ export function replayPlanningWave({ demand = 1, throughput = 5, traffic = 1, di
   valid(diversion, [false, true], 'diversion');
   const hours = [];
   const sectorTotals = SECTORS.map(({sector}) => ({sector, requested:0, served:0, unserved:0}));
+  const stationSlotsPerHour = 2 * throughput;
+  const hospitalSlotsPerHour = diversion ? 6 : 12;
+  const capacity = {
+    stationSlotsPerHour, hospitalSlotsPerHour,
+    effectiveSlotsPerHour: Math.min(stationSlotsPerHour, hospitalSlotsPerHour),
+    ceilingLimitedBy: stationSlotsPerHour === hospitalSlotsPerHour ? 'BOTH'
+      : stationSlotsPerHour < hospitalSlotsPerHour ? 'STATIONS' : 'HOSPITALS',
+  };
   let routeMinutes = 0, served = 0, requested = 0;
   for (let hour = 0; hour < 3; hour++) {
     const station = [throughput, throughput];
@@ -52,6 +60,8 @@ export function replayPlanningWave({ demand = 1, throughput = 5, traffic = 1, di
     return {sector, minutes, band: minutes <= 5 ? '0–5 min' : minutes <= 10 ? '>5–10 min' : '>10 min'};
   });
   return {source: 'SIM', vintage: FIXTURE_VINTAGE, hours, sectorTotals, requested, served, unserved: requested-served,
+    capacity, withinCapacityPercent: requested ? Math.round(served / requested * 1000) / 10 : null,
+    peakHourlyShortfall: Math.max(...hours.map(h => h.unserved)),
     meanRouteMinutes: served ? Math.round(routeMinutes / served * 10) / 10 : null, coverage};
 }
 
@@ -72,7 +82,13 @@ export function mountPlanningPreview(panel) {
         diversion: form.elements.namedItem('diversion').checked,
       });
       summary.textContent = 'SIM · ' + r.requested + ' hypothetical requests; ' + r.served + ' within modeled capacity; ' + r.unserved + ' above capacity.';
-      detail.textContent = r.hours.map(h => 'Hour ' + h.hour + ': ' + h.served + '/' + h.requested + ' within capacity').join(' · ') +
+      const c = r.capacity;
+      const limiter = {STATIONS:'stations', HOSPITALS:'hospitals', BOTH:'both stations and hospitals'}[c.ceilingLimitedBy];
+      detail.textContent = r.withinCapacityPercent + '% of fictional requests within capacity (not actual service coverage). ' +
+        c.stationSlotsPerHour + ' station slots · ' + c.hospitalSlotsPerHour + ' hospital slots · ' + c.effectiveSlotsPerHour +
+        ' effective slots per hour. Ceiling limited by ' + limiter + '. Peak hourly shortfall: ' + r.peakHourlyShortfall +
+        ' fictional requests. No carryover between hours. Travel-time multiplier affects modeled travel time only, not capacity. ' +
+        r.hours.map(h => 'Hour ' + h.hour + ': ' + h.served + '/' + h.requested + ' within capacity').join(' · ') +
         '. Invented sector totals: ' + r.sectorTotals.map(s => 'Sector ' + s.sector + ': ' + s.served + '/' + s.requested + ' within capacity, ' + s.unserved + ' above').join('; ') +
         '. Totals depend on the A–C accounting order, not clinical priority or geographic equity. Nearest invented station travel: ' + r.coverage.map(c => 'Sector ' + c.sector + ': ' + c.minutes + ' min (' + c.band + ')').join('; ') +
         '. Mean combined modeled route: ' + (r.meanRouteMinutes === null ? 'not available' : r.meanRouteMinutes + ' min') + '.';
