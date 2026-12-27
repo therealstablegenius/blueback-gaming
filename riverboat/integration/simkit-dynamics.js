@@ -10,12 +10,15 @@ export function yardStart(kind){
  for(const tr of l.trailers){const z=tr.rear+1.75;parts.push({kind:'trailer',x:0,z,yaw:0,front:tr.front-z,back:1.75,hitch:tr.rear-.14-z,drawbar:tr.front-.55-z});const d=l.dollies[tr.n-1];if(d)parts.push({kind:'dolly',x:0,z:d.axle,yaw:0,front:d.hitch-d.axle,back:.8,hitch:0,drawbar:d.hitch-(.14)-d.axle});}
  return {kind,parts,speed:0,steer:0,psi:120,temp:140,distance:0,maxArt:0,collision:0,hit:[],stopped:false};
 }
-export function yardStep(s,input,dt,cones=[]){
+export function yardStep(s,input,dt,cones=[],opts={}){
  if(s.stopped)return s;
+ // opts.massFactor (default 1 = the classroom numbers, bit-identical): a host
+ // sim with real loads aboard scales tractive effort and brake decel by it.
+ const mf=opts&&opts.massFactor>0?opts.massFactor:1;
  const cmd=clamp(input.throttle||0,-1,1),brake=!!input.brake;
  s.steer+= (clamp(input.steer||0,-1,1)*.42-s.steer)*Math.min(1,dt*6);
- const old=s.speed,acc=cmd*2.3;let speed=old+acc*dt;
- if(brake)speed=Math.sign(speed)*Math.max(0,Math.abs(speed)-5.5*dt);
+ const old=s.speed,acc=cmd*2.3/mf;let speed=old+acc*dt;
+ if(brake)speed=Math.sign(speed)*Math.max(0,Math.abs(speed)-(5.5/mf)*dt);
  speed*=Math.exp(-dt*.15);s.speed=clamp(speed,-2.8,11.2);
  if(cmd===0&&Math.abs(s.speed)<.07)s.speed=0;
  s.psi=clamp(s.psi+(brake&&Math.abs(old)>.3?-4:1.5)*dt,0,125);

@@ -22,7 +22,7 @@ const complete = (engine) => { while (!engine.complete) { const s = engine.steps
 
 test('rig registry: yard kinds build the layouts rigLayout always made, and the boat is registered', async () => {
   const rig = await F('simkit-rig.js'), dyn = await F('simkit-dynamics.js');
-  assert.deepEqual(rig.RIG_REGISTRY.list(), ['single', 'doubles', 'triples', 'river-run-boat']);
+  assert.deepEqual(rig.RIG_REGISTRY.list(), ['single', 'doubles', 'triples', 'river-run-boat', 'kenworth-triples', 'afrosphere-one']);
   for (const kind of ['single', 'doubles', 'triples']) assert.deepEqual(rig.rigFor(kind).build(), rig.rigLayout(kind), kind);
   const boat = rig.rigFor('river-run-boat');
   assert.equal(boat.build().name, 'The Blueback Runner'); assert.equal(boat.build().tankGal, 120);
