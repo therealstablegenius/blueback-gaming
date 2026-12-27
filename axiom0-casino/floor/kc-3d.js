@@ -20,6 +20,8 @@ import { KCRailView } from './kc-rail-view.js';
 import { TransportAudio } from './transport-audio.js';
 import { connectPublicSafetyPanel } from './public-safety-manager.js';
 import { KMKC, airportScenery } from './kmkc-airport.js';
+import { KMCI, airportFetcher } from './kc3d/kmci-reference.js';
+import { mciScenery } from './kc3d/kmci-airport.js';
 import { SoulsView } from './kc-souls-view.js';
 import { Drive, GARAGE } from './kc-drive.js';
 import { ShopsView, assignShops } from './kc-shops.js';
@@ -174,6 +176,7 @@ const people = new StreetPeople(scene, city, { max: LOW ? 70 : 260, reach: LOW ?
 const dash = new Dash(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t) });
 const airNPC = new KCAirNPCs(scene, geo.toMeters(DISTRICTS[0].lat, DISTRICTS[0].lon), {low: LOW});
 const airport = airportScenery(scene, geo, BASE);
+const mciAirport = mciScenery(scene,geo,BASE);
 const airportTraffic = new AirportTrafficView(scene,geo,BASE,{onPhase:phase=>{
   const b=$('kmkc-demo-btn');b.textContent='SIM airport · '+phase.toLowerCase().replaceAll('_',' ');
   b.title='Fictional airport traffic: '+phase;
@@ -186,7 +189,17 @@ function setAirportTraffic(on){
 }
 const transportAudio=new TransportAudio({onStatus:t=>{$('transport-sound-btn').title=t;$('transport-sound-btn').textContent=t;}});
 const statusButton=(id,base)=>(t)=>{const b=$(id);b.title=t;b.textContent=t==='Observed traffic off'||t==='Rail off'?base:t;b.setAttribute('aria-label',base+' — '+t);};
-const observedAir = new ObservedAirView(scene,geo,BASE,{low:LOW,onStatus:statusButton('observed-air-btn','Observed aircraft')});
+let selectedAirport='KMKC';
+const observedAir = new ObservedAirView(scene,geo,BASE,{low:LOW,fetcher:airportFetcher(()=>selectedAirport),onStatus:t=>statusButton('observed-air-btn','Observed '+selectedAirport)(t==='Observed traffic off'?t:selectedAirport+' · '+t)});
+function selectObservedAirport(scope){
+  if(scope===selectedAirport)return;
+  const active=observedAir.enabled;
+  observedAir.setEnabled(false); // invalidate in-flight poll, clear old aircraft and models
+  selectedAirport=scope;
+  if(active)observedAir.setEnabled(true);
+  else statusButton('observed-air-btn','Observed '+scope)('Observed traffic off');
+  $('observed-air-btn').setAttribute('aria-pressed',String(active));
+}
 const observedRail = new KCRailView(scene,geo,ground,{low:LOW,onStatus:statusButton('observed-rail-btn','Observed streetcars')});
 const traffic = new Traffic(scene, city, { max: LOW ? 16 : 40, reach: LOW ? 180 : 260, height: (x, z) => ground(x, z), night, fleet: () => dash.society?.citizens.filter((c) => c.at === 'fleet').length || 0 });
 const shops = new ShopsView(scene, city, { ground: (x, z) => ground(x, z) });
@@ -313,7 +326,7 @@ $('sim-air-btn').addEventListener('click', () => {
 $('observed-air-btn').addEventListener('click',()=>{
   const on=!observedAir.enabled;if(on){airNPC.setEnabled(false);setAirportTraffic(false);$('sim-air-btn').setAttribute('aria-pressed','false');}
   observedAir.setEnabled(on);$('observed-air-btn').setAttribute('aria-pressed',String(on));
-  say(on?'Observed civil aircraft · requires a licensed feed · Map and Fly only.':'Observed air traffic off.');
+  say(on?selectedAirport+' · observed civil aircraft within 15 km · requires authorized feed · Map and Fly only.':'Observed air traffic off.');
 });
 $('observed-rail-btn').addEventListener('click',()=>{const on=!observedRail.enabled;observedRail.setEnabled(on);$('observed-rail-btn').setAttribute('aria-pressed',String(on));say(on?'Public streetcar locations · feed status on button.':'Observed rail off.');});
 $('transport-sound-btn').addEventListener('click',async()=>{const on=await transportAudio.toggle();$('transport-sound-btn').setAttribute('aria-pressed',String(on));});
@@ -327,13 +340,21 @@ function focusAirportTraffic(){
   cam.dist=580;cam.pitch=.57;cam.yaw=Math.atan2(b.x-a.x,-(b.z-a.z))+Math.PI/2;
 }
 function startAirportTraffic(){
-  observedAir.setEnabled(false);$('observed-air-btn').setAttribute('aria-pressed','false');
+  observedAir.setEnabled(false);selectObservedAirport('KMKC');$('observed-air-btn').setAttribute('aria-pressed','false');
   airNPC.setEnabled(false);$('sim-air-btn').setAttribute('aria-pressed','false');
   setAirportTraffic(true);focusAirportTraffic();
 }
 $('kmkc-btn').addEventListener('click',()=>{
+  selectObservedAirport('KMKC');
   if(observedAir.enabled){if(cam.mode!=='orbit')setMode('orbit');go(KMKC.lat,KMKC.lon,'Wheeler Field · observed aircraft');}
   else startAirportTraffic();
+});
+$('kmci-btn').addEventListener('click',()=>{
+  setAirportTraffic(false);airNPC.setEnabled(false);$('sim-air-btn').setAttribute('aria-pressed','false');
+  selectObservedAirport('KMCI');
+  if(cam.mode!=='orbit')setMode('orbit');
+  go(KMCI.lat,KMCI.lon,'Kansas City International Airport (MCI) · geographic scenery');
+  cam.dist=1200;cam.pitch=.65;
 });
 $('kmkc-demo-btn').addEventListener('click',()=>{if(airportTraffic.enabled){setAirportTraffic(false);say('Fictional airport traffic off.');}else startAirportTraffic();});
 // Public FlightAware page stays on the provider's site, not embedded, proxied or scraped.
@@ -568,7 +589,7 @@ function aeroHud(off) {
   if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = 'auto'; V.after(telemetry.hud.canvas); } // right over the 3D view, under every panel, button and toast
   telemetry.hud.canvas.style.display = ''; telemetry.hud.render(track.snapshot(telemetry.snap));
 }
-window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, hold: false };
+window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, mciAirport, get observedAirport(){return selectedAirport;}, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
