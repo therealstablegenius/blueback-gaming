@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tertiary Meltdown Sandbox [STAGED]</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #070b0d; overflow: hidden; }
+      #controls {
+        position: fixed; top: 12px; left: 12px; z-index: 10;
+        display: flex; gap: 8px; align-items: center;
+        font: 12px/1.2 monospace; color: #c7efe2;
+        background: rgba(7, 11, 13, 0.85); padding: 8px 10px; border: 1px solid #294c44;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="controls">
+      <button id="armAudio" type="button">Arm Audio (Local)</button>
+      <label>Meltdown <input id="meltdownSlider" type="range" min="0" max="1" step="0.01" value="0.65" /></label>
+      <span>STATUS: STAGED / NO ROUTE</span>
+    </div>
+    <script type="module">
+      import * as THREE from './vendor/three.module.js';
+      import { createTertiaryMeltdownKit } from './cortex_tertiary_meltdown.js';
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      document.body.appendChild(renderer.domElement);
+
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x090e11);
+      scene.add(new THREE.AmbientLight(0x52737a, 1.4));
+
+      const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.set(0, 2.8, 5.2);
+      camera.lookAt(0, 2.7, -2.0);
+
+      const kit = createTertiaryMeltdownKit({ scene, camera, renderer });
+      const slider = document.getElementById('meltdownSlider');
+      let manual = Number(slider.value);
+
+      slider.addEventListener('input', () => { manual = Number(slider.value); });
+      document.getElementById('armAudio').addEventListener('click', () => kit.armAudio());
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        kit.resize(window.innerWidth, window.innerHeight);
+      });
+
+      const start = performance.now();
+      function loop(now) {
+        requestAnimationFrame(loop);
+        kit.update((now - start) * 0.001, manual);
+      }
+      requestAnimationFrame(loop);
+    </script>
+  </body>
+</html>
