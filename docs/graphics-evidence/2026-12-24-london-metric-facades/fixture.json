@@ -1,0 +1,174 @@
+[
+  {
+    "profile": "full",
+    "version": "before",
+    "browser": "158.0.8127.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "resolution": [
+      480,
+      408
+    ],
+    "front": {
+      "mae120": 35.72452178030303,
+      "mae204": 33.29873241669549,
+      "mae240": 0.00015445402298850573,
+      "calls": 1,
+      "triangles": 12
+    },
+    "side": {
+      "mae160": 32.13178418803419,
+      "mae204": 28.320048570275567
+    },
+    "samples": [
+      43.600000001490116,
+      41.5,
+      36,
+      28.399999998509884,
+      30.700000001117587,
+      34.69999999925494,
+      52.5,
+      30.90000000037253,
+      26.40000000037253,
+      24.199999999254942
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "material": "MeshLambertMaterial",
+    "tex": [
+      512,
+      512
+    ],
+    "memory": {
+      "geometries": 1,
+      "textures": 2
+    }
+  },
+  {
+    "profile": "full",
+    "version": "after",
+    "browser": "158.0.8127.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "resolution": [
+      480,
+      408
+    ],
+    "front": {
+      "mae120": 0.00008759469696969696,
+      "mae204": 0.00017295053614666206,
+      "mae240": 0.00015445402298850573,
+      "calls": 1,
+      "triangles": 12
+    },
+    "side": {
+      "mae160": 0.00008547008547008547,
+      "mae204": 0.00016934739997693992
+    },
+    "samples": [
+      57.30000000074506,
+      61.5,
+      56.80000000074506,
+      47.79999999888241,
+      43.70000000111759,
+      44.5,
+      50.69999999925494,
+      46.09999999962747,
+      46.30000000074506,
+      69.19999999925494
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "material": "MeshLambertMaterial",
+    "tex": [
+      512,
+      512
+    ],
+    "memory": {
+      "geometries": 1,
+      "textures": 2
+    }
+  },
+  {
+    "profile": "low",
+    "version": "before",
+    "browser": "158.0.8127.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "resolution": [
+      480,
+      408
+    ],
+    "front": {
+      "mae120": 35.47350852272727,
+      "mae204": 33.195416090164876,
+      "mae240": 0.00007183908045977011,
+      "calls": 1,
+      "triangles": 12
+    },
+    "side": {
+      "mae160": 31.97420405982906,
+      "mae204": 28.229299982704948
+    },
+    "samples": [
+      34.69999999925494,
+      33.40000000037253,
+      35,
+      44.30000000074506,
+      48.90000000037253,
+      26.299999998882413,
+      31.59999999962747,
+      40,
+      24.5,
+      52.69999999925494
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "material": "MeshLambertMaterial",
+    "tex": [
+      256,
+      256
+    ],
+    "memory": {
+      "geometries": 1,
+      "textures": 2
+    }
+  },
+  {
+    "profile": "low",
+    "version": "after",
+    "browser": "158.0.8127.0",
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "resolution": [
+      480,
+      408
+    ],
+    "front": {
+      "mae120": 0.00030303030303030303,
+      "mae204": 0.0004684077020638764,
+      "mae240": 0.0003879310344827586,
+      "calls": 1,
+      "triangles": 12
+    },
+    "side": {
+      "mae160": 0.0003311965811965812,
+      "mae204": 0.0004359794765363773
+    },
+    "samples": [
+      19.40000000037253,
+      26.09999999962747,
+      22,
+      25.800000000745058,
+      17.399999998509884,
+      18,
+      85.59999999962747,
+      45.69999999925494,
+      42.30000000074506,
+      44.59999999962747
+    ],
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "material": "MeshLambertMaterial",
+    "tex": [
+      256,
+      256
+    ],
+    "memory": {
+      "geometries": 1,
+      "textures": 2
+    }
+  }
+]

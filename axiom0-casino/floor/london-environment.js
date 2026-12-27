@@ -65,6 +65,27 @@ export async function installLondonEnvironment(atlas, { low=false, wet=false }={
       const [base,glow]=await Promise.all([tex(id,'basecolor'),tex(id,'emissive')]);
       if(!base||!glow)return null;
       const mat=new THREE.MeshLambertMaterial({map:base,emissive:0xffffff,emissiveMap:glow,emissiveIntensity:.45});
+      // The authored atlas is a six-metre, three-storey bay. A fixed UV
+      // repeat stretches windows into giant panes on taller/wider blocks.
+      // Derive whole-bay repeats from each existing instance's metric scale.
+      // Vertex-only: same geometry, textures, material model and draw batches.
+      mat.onBeforeCompile=shader=>{
+        shader.vertexShader=shader.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+          #ifdef USE_INSTANCING
+          if (abs(normal.y)<0.5) {
+            float facadeWidth=abs(normal.x)>0.5 ? length(instanceMatrix[2].xyz) : length(instanceMatrix[0].xyz);
+            float facadeHeight=length(instanceMatrix[1].xyz);
+            vec2 bays=max(vec2(1.0),floor(vec2(facadeWidth/6.0,facadeHeight/10.2)+0.5));
+            #ifdef USE_MAP
+            vMapUv *= bays;
+            #endif
+            #ifdef USE_EMISSIVEMAP
+            vEmissiveMapUv *= bays;
+            #endif
+          }
+          #endif`);
+      };
+      mat.customProgramCacheKey=()=> 'london-facade-metric-bays-v1';
       emissive.add(mat);return mat;
     })());
     return facadeMaterials.get(id);
@@ -77,7 +98,7 @@ export async function installLondonEnvironment(atlas, { low=false, wet=false }={
       // UV-only modification on cloned geometry: no window patterns on roof/ground.
       const g=batch.mesh.geometry.clone(),a=g.attributes.uv,n=g.attributes.normal;
       for(let i=0;i<a.count;i++){
-        if(Math.abs(n.getY(i))>.5)a.setXY(i,.02,.02);else a.setXY(i,a.getX(i)*2,a.getY(i));
+        if(Math.abs(n.getY(i))>.5)a.setXY(i,.02,.02);
       }
       a.needsUpdate=true;batch.mesh.geometry=g;batch.mesh.material=mat;
     })]);
