@@ -1,0 +1,39 @@
+world-boot pass
+sound-muted pass
+oracle-reading pass
+open-menu pass
+analysis-board pass
+top-view pass
+reduced-director-disabled pass
+camera-settled page.waitForFunction: Timeout 60000ms exceeded.
+move-input camera not settled
+exit locator.click: Target crashed 
+Call log:
+[2m  - waiting for locator('#ocExit')[22m
+
+no-pageerrors pass
+desktop {
+  'world-boot': true,
+  'sound-muted': true,
+  'oracle-reading': true,
+  'open-menu': true,
+  'analysis-board': true,
+  'top-view': true,
+  'reduced-director-disabled': true,
+  'camera-settled': false,
+  'move-input': false,
+  exit: false,
+  'no-pageerrors': true
+} []
+AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+  assert.ok(results.every(r=>Object.values(r.checks).every(Boolean)))
+
+    at /tmp/bbg36/desktop-only.cjs:53:27 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}

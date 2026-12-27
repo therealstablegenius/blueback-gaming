@@ -295,7 +295,7 @@ export function buildArena(scene, { LOW = false } = {}) {
   const shardGeo = new THREE.TetrahedronGeometry(.08);
   const shardMesh = new THREE.InstancedMesh(shardGeo, new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: .6, roughness: .25, emissive: 0x3a2400 }), SHARDS);
   shardMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage); shardMesh.count = 0; shardMesh.frustumCulled = false; root.add(shardMesh);
-  const shards = []; let shardHead = 0;
+  const shards = [], shardColours = []; let shardHead = 0;
   const dustGeo = new THREE.BufferGeometry(); const dustPos = new Float32Array(240 * 3); dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
   const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xffc860, size: .07, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false })); dust.frustumCulled = false; root.add(dust);
   const dustVel = new Float32Array(240 * 3); let dustLife = 0;
@@ -307,9 +307,8 @@ export function buildArena(scene, { LOW = false } = {}) {
     for (let i = 0; i < n; i++) {
       const k = shardHead++ % SHARDS, a = Math.random() * Math.PI * 2, up = 1.5 + Math.random() * 3.5, out = 1 + Math.random() * 2.6;
       shards[k] = { p: new THREE.Vector3(at.x + (Math.random() - .5) * .3, TOP + Math.random() * .8, at.z + (Math.random() - .5) * .3), v: new THREE.Vector3(Math.cos(a) * out, up, Math.sin(a) * out), r: new THREE.Vector3(Math.random() * 6, Math.random() * 6, 0), life: 1.4 + Math.random() * .6 };
-      shardMesh.setColorAt(k, i % 5 === 0 ? GOLD : shardCol[p.color]);
+      shards[k].colour = i % 5 === 0 ? GOLD : shardCol[p.color];
     }
-    if (shardMesh.instanceColor) shardMesh.instanceColor.needsUpdate = true;
     for (let i = 0; i < 240; i++) { dustPos[i * 3] = at.x; dustPos[i * 3 + 1] = TOP + .4; dustPos[i * 3 + 2] = at.z; const a = Math.random() * 6.283, s = Math.random() * 3; dustVel[i * 3] = Math.cos(a) * s; dustVel[i * 3 + 1] = Math.random() * 3; dustVel[i * 3 + 2] = Math.sin(a) * s; }
     dustLife = 1.6; juice.hitstop(45); juice.addTrauma(.45);
   }
@@ -467,19 +466,38 @@ export function buildArena(scene, { LOW = false } = {}) {
       const sq = Math.sin(p.squash * Math.PI) * .16;
       p.mesh.position.copy(p.pos); p.mesh.scale.set(1 + sq * .6, 1 - sq, 1 + sq * .6);
     }
-    let shCount=0;
-    for(const p of pieces){const lift=Math.max(0,p.pos.y-TOP),scale=1+Math.min(.35,lift*.2);shadowMatrix.makeScale(scale,1,scale);shadowMatrix.setPosition(p.pos.x,TOP+.006,p.pos.z);shadows.setMatrixAt(shCount++,shadowMatrix);}
-    shadows.count=shCount;shadows.instanceMatrix.needsUpdate=true;
-    let alive = 0;
+    // Only invalidate contact-shadow matrices when a GPU-visible (float32)
+    // transform changes. Count changes alone do not require a buffer upload.
+    let shCount=0, shadowsChanged=false;
+    const matrices=shadows.instanceMatrix.array;
+    for(const p of pieces){
+      const lift=Math.max(0,p.pos.y-TOP),scale=1+Math.min(.35,lift*.2);
+      const o=shCount*16;
+      if(matrices[o]!==Math.fround(scale)||matrices[o+5]!==1||matrices[o+10]!==Math.fround(scale)||
+         matrices[o+12]!==Math.fround(p.pos.x)||matrices[o+13]!==Math.fround(TOP+.006)||matrices[o+14]!==Math.fround(p.pos.z)){
+        shadowMatrix.makeScale(scale,1,scale);shadowMatrix.setPosition(p.pos.x,TOP+.006,p.pos.z);
+        shadows.setMatrixAt(shCount,shadowMatrix);shadowsChanged=true;
+      }
+      shCount++;
+    }
+    shadows.count=shCount;if(shadowsChanged)shadows.instanceMatrix.needsUpdate=true;
+    // The simulation is a ring buffer, but the renderer needs a dense prefix.
+    // Expired slots must never retain their previous visible transforms.
+    let alive = 0, coloursChanged=false;
     for (let k = 0; k < SHARDS; k++) {
       const s = shards[k]; if (!s || s.life <= 0) continue;
-      s.life -= dt; s.v.y -= 9 * dt; s.p.addScaledVector(s.v, dt);
+      s.life -= dt; if(s.life<=0)continue;
+      s.v.y -= 9 * dt; s.p.addScaledVector(s.v, dt);
       if (s.p.y < TOP) { s.p.y = TOP; s.v.y *= -.35; s.v.x *= .7; s.v.z *= .7; }
       s.r.x += dt * 8; s.r.y += dt * 6;
       tmpQ.setFromEuler(tmpE.set(s.r.x, s.r.y, 0)); tmpS.setScalar(Math.max(0, Math.min(1, s.life)));
-      tmpM.compose(s.p, tmpQ, tmpS); shardMesh.setMatrixAt(k, tmpM); alive = Math.max(alive, k + 1);
+      tmpM.compose(s.p, tmpQ, tmpS); shardMesh.setMatrixAt(alive, tmpM);
+      if(shardColours[alive]!==s.colour){shardMesh.setColorAt(alive,s.colour);shardColours[alive]=s.colour;coloursChanged=true;}
+      alive++;
     }
-    shardMesh.count = alive; shardMesh.instanceMatrix.needsUpdate = true;
+    shardMesh.count = alive;
+    if(alive)shardMesh.instanceMatrix.needsUpdate = true;
+    if(coloursChanged)shardMesh.instanceColor.needsUpdate = true;
     if (dustLife > 0) {
       dustLife -= dt; dust.material.opacity = Math.max(0, dustLife / 1.6);
       for (let i = 0; i < 240; i++) { dustVel[i * 3 + 1] -= 2.5 * dt; for (let a = 0; a < 3; a++) dustPos[i * 3 + a] += dustVel[i * 3 + a] * dt; }

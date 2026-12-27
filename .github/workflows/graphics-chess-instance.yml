@@ -1,0 +1,81 @@
+name: Pinnacle Chess instance lifecycle gate
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/chess-arena.js'
+      - 'deploy/check-chess-instance.cjs'
+      - 'deploy/check-chess-route-instance.cjs'
+      - 'deploy/check-oracle-drawer.cjs'
+      - '.github/workflows/graphics-chess-instance.yml'
+permissions:
+  contents: read
+concurrency:
+  group: chess-instance-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/pinnacle-instance-lifecycle-20261226'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Exact-head build and existing tests
+        run: |
+          npm run build:casino
+          npm test
+          npm run test:release
+          npm run test:portals
+          npm run test:engine
+          npm run test:saas
+          npm run test:genine
+      - name: Prepare source-matched baseline of unchanged direct-copy module
+        run: |
+          set -euo pipefail
+          BASE=b94cec40609e96d68541e60171d65d223a67f301
+          git fetch --depth=1 --no-tags origin "$BASE"
+          mkdir -p /tmp/chess-before
+          git show "$BASE:axiom0-casino/floor/chess-arena.js" > /tmp/chess-before/chess-arena.js
+          cp dist-casino/casino-floor/{three.module.js,chess-rules.js} /tmp/chess-before/
+          cmp axiom0-casino/floor/chess-arena.js dist-casino/casino-floor/chess-arena.js
+      - name: Paired renderer component checks
+        env:
+          NODE_PATH: ${{ github.workspace }}/engine/axiom/node_modules
+          EVIDENCE: engine/axiom/visual-output/chess-instance
+        run: |
+          lscpu
+          ASSET_ROOT=/tmp/chess-before MODE=before node deploy/check-chess-instance.cjs
+          ASSET_ROOT=dist-casino/casino-floor MODE=after node deploy/check-chess-instance.cjs
+      - name: Oracle phone drawer DOM-only regression
+        env:
+          NODE_PATH: ${{ github.workspace }}/engine/axiom/node_modules
+          EVIDENCE: engine/axiom/visual-output/chess-instance/drawer
+        run: node deploy/check-oracle-drawer.cjs
+      - name: Paired actual built route interaction smoke
+        if: always()
+        env:
+          NODE_PATH: ${{ github.workspace }}/engine/axiom/node_modules
+          EVIDENCE: engine/axiom/visual-output/chess-instance
+          DIST_ROOT: dist-casino
+        run: |
+          before_status=0; after_status=0
+          ARENA_FILE=/tmp/chess-before/chess-arena.js MODE=before node deploy/check-chess-route-instance.cjs || before_status=$?
+          ARENA_FILE=dist-casino/casino-floor/chess-arena.js MODE=after node deploy/check-chess-route-instance.cjs || after_status=$?
+          echo "Route smoke: before=$before_status after=$after_status"
+          test "$before_status" -eq 0 && test "$after_status" -eq 0
+      - name: Existing visual gate
+        if: always()
+        run: npm --prefix engine/axiom run visual:live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chess-instance
+          path: engine/axiom/visual-output
+          if-no-files-found: ignore

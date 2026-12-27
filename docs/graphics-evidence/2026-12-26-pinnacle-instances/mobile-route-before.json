@@ -1,0 +1,22 @@
+[
+  {
+    "name": "portrait",
+    "w": 390,
+    "h": 844,
+    "touch": true,
+    "checks": {
+      "world-boot": true,
+      "sound-muted": true,
+      "oracle-reading": true,
+      "open-menu": true,
+      "analysis-board": true,
+      "top-view": true,
+      "reduced-director-disabled": true,
+      "camera-settled": true,
+      "move-input": true,
+      "exit": true,
+      "no-pageerrors": true
+    },
+    "errors": []
+  }
+]
