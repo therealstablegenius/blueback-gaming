@@ -1,0 +1,90 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "baselineIdleRafMs": [
+      16.7,
+      16.8,
+      1233.2
+    ],
+    "candidateIdleRafMs": [
+      16.7,
+      16.7,
+      33.4
+    ],
+    "candidateActiveRafMs": [
+      33.3,
+      83.4,
+      150
+    ],
+    "sampleCount": 60,
+    "actualWebGL": true,
+    "complete": true,
+    "contextLossBlockedExport": true,
+    "log": {
+      "trainingOnly": true,
+      "model": "fictional tabletop trolley v1",
+      "ticks": 358,
+      "positionM": 1.965476190476186,
+      "velocityMps": 0,
+      "signedTravelM": 4.9654761904761795,
+      "barrier": false,
+      "clearanceM": null,
+      "interlock": false,
+      "guardContact": false,
+      "complete": true
+    },
+    "errors": [],
+    "external": []
+  },
+  {
+    "profile": "mobile-reduced-motion",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "baselineIdleRafMs": [
+      16.7,
+      33.3,
+      133.3
+    ],
+    "candidateIdleRafMs": [
+      16.7,
+      16.8,
+      66.7
+    ],
+    "candidateActiveRafMs": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "sampleCount": 60,
+    "actualWebGL": true,
+    "complete": true,
+    "contextLossBlockedExport": true,
+    "log": {
+      "trainingOnly": true,
+      "model": "fictional tabletop trolley v1",
+      "ticks": 362,
+      "positionM": 2.0488095238095188,
+      "velocityMps": 0,
+      "signedTravelM": 5.0488095238095125,
+      "barrier": false,
+      "clearanceM": null,
+      "interlock": false,
+      "guardContact": false,
+      "complete": true
+    },
+    "errors": [],
+    "external": []
+  }
+]
