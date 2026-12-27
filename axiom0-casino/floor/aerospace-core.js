@@ -611,6 +611,17 @@ export class HyperAerospaceCore {
       this.state[i] += sDt * (this._k1[i] + 2.0 * this._k2[i] + 2.0 * this._k3[i] + this._k4[i]);
     }
 
+    // Resolve contact with the local simulation ground plane before publishing
+    // fixed-point state and telemetry. Clear residual carry on constrained axes.
+    if (this.state[1] <= 0.0) {
+      this.state[1] = 0.0;
+      this.residualFixed[1] = 0n;
+      if (this.state[4] < 0.0) {
+        this.state[4] = 0.0;
+        this.residualFixed[4] = 0n;
+      }
+    }
+
     // Quaternion renormalization (zero-alloc)
     const qn = Math.hypot(this.state[6], this.state[7], this.state[8], this.state[9]);
     if (qn > 1e-12) {
