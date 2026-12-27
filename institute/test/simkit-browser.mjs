@@ -110,6 +110,8 @@ async function runAircraft(mobile) {
     assert.equal(hasExtension, true);
     await page.evaluate(() => window.simKitLossExtension.loseContext());
     await page.waitForFunction(() => document.querySelector('#sim-view').getContext('webgl2').isContextLost());
+    // Context-loss notification is asynchronous in Chromium. Wait for the actual handler before asserting UI state.
+    await page.waitForFunction(() => document.querySelector('#scene-note')?.textContent.includes('3D paused while graphics recover'));
     const paused = await page.locator('#pause').isDisabled();
     const lost = await downloadJson(page, '#json');
     await page.waitForTimeout(450);
