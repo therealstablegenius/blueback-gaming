@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Protocol 04 // Code Re-Conditioning 3D Theater</title>
+  <style>
+    body { margin: 0; overflow: hidden; background: #050708; font-family: monospace; }
+    #hud {
+      position: absolute; top: 16px; left: 16px; color: #7ef9c6;
+      background: rgba(10, 15, 18, 0.8); padding: 12px 16px;
+      border: 1px solid #2b4c43; pointer-events: none;
+    }
+    #hud h1 { margin: 0 0 6px; font-size: 14px; letter-spacing: 1px; }
+    #hud p { margin: 2px 0; font-size: 12px; color: #a3c2b8; }
+  </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="hud">
+    <h1>PROTOCOL 04 // CODE RE-CONDITIONING</h1>
+    <p>CAMERA: Drag to Orbit | Scroll to Zoom</p>
+    <p>SUBJECT: NPC-09 // STATUS: RESTRAINED & LOCKED</p>
+  </div>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // 1. SCENE, CAMERA & RENDERER
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x0b0f12);
+    scene.fog = new THREE.FogExp2(0x0b0f12, 0.032);
+
+    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(-5.5, 3.2, 6.5);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    document.body.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 1.8, -1.5);
+    controls.update();
+
+    // 2. MATERIALS
+    const concreteMat = new THREE.MeshStandardMaterial({ color: 0x262b2e, roughness: 0.9 });
+    const darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x1a1e21, metalness: 0.8, roughness: 0.35 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0x6b747a, metalness: 0.9, roughness: 0.25 });
+    const leatherMat = new THREE.MeshStandardMaterial({ color: 0x2b1b12, roughness: 0.6 });
+    const jumpsuitMat = new THREE.MeshStandardMaterial({ color: 0xbcb7a8, roughness: 0.85 });
+    const skinMat = new THREE.MeshStandardMaterial({ color: 0xc99e82, roughness: 0.6 });
+
+    // 3. BRUTALIST THEATER ARCHITECTURE
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), concreteMat);
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const backWall = new THREE.Mesh(new THREE.BoxGeometry(24, 12, 0.5), concreteMat);
+    backWall.position.set(0, 6, -8);
+    scene.add(backWall);
+
+    // Overhead Truss & Pulley System
+    const truss = new THREE.Mesh(new THREE.BoxGeometry(16, 0.4, 0.4), darkMetalMat);
+    truss.position.set(0, 7.2, 0.5);
+    scene.add(truss);
+
+    // 4. DYNAMIC CONDITIONING SCREEN (CANVAS TEXTURE)
+    const screenCanvas = document.createElement('canvas');
+    screenCanvas.width = 1024;
+    screenCanvas.height = 512;
+    const ctx = screenCanvas.getContext('2d');
+    const screenTex = new THREE.CanvasTexture(screenCanvas);
+
+    const screenGeo = new THREE.PlaneGeometry(11, 5.5);
+    const screenMat = new THREE.MeshBasicMaterial({ map: screenTex });
+    const screenMesh = new THREE.Mesh(screenGeo, screenMat);
+    screenMesh.position.set(0, 3.6, -7.6);
+    scene.add(screenMesh);
+
+    // Screen Frame
+    const screenFrame = new THREE.Mesh(new THREE.BoxGeometry(11.4, 5.9, 0.3), darkMetalMat);
+    screenFrame.position.set(0, 3.6, -7.8);
+    scene.add(screenFrame);
+
+    // 5. INDUSTRIAL CHAIR, RIGGING & NPC SUBJECT
+    const rigGroup = new THREE.Group();
+    rigGroup.position.set(0, 0, 1.2);
+    scene.add(rigGroup);
+
+    // Chair Base & Seat
+    const pedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.6, 0.7, 16), darkMetalMat);
+    pedestal.position.y = 0.35;
+    rigGroup.add(pedestal);
+
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.2, 1.1), darkMetalMat);
+    seat.position.y = 0.8;
+    rigGroup.add(seat);
+
+    const backrest = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.6, 0.2), darkMetalMat);
+    backrest.position.set(0, 1.65, 0.45);
+    backrest.rotation.x = -0.12;
+    rigGroup.add(backrest);
+
+    // Armrests
+    [-0.6, 0.6].forEach(x => {
+      const arm = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.12, 1.0), darkMetalMat);
+      arm.position.set(x, 1.35, 0.05);
+      rigGroup.add(arm);
+    });
+
+    // NPC Body (Seated in Jumpsuit)
+    const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.35, 1.0, 12), jumpsuitMat);
+    torso.position.set(0, 1.4, 0.15);
+    torso.rotation.x = -0.12;
+    rigGroup.add(torso);
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 16, 16), skinMat);
+    head.position.set(0, 2.15, 0.05);
+    rigGroup.add(head);
+
+    // Legs & Arms
+    [-0.22, 0.22].forEach(x => {
+      const thigh = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.75, 10), jumpsuitMat);
+      thigh.rotation.x = Math.PI / 2;
+      thigh.position.set(x, 0.98, -0.25);
+      rigGroup.add(thigh);
+
+      const calf = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.11, 0.75, 10), jumpsuitMat);
+      calf.position.set(x, 0.55, -0.58);
+      rigGroup.add(calf);
+    });
+
+    [-0.48, 0.48].forEach(x => {
+      const upperArm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.09, 0.55, 10), jumpsuitMat);
+      upperArm.position.set(x, 1.6, 0.1);
+      rigGroup.add(upperArm);
+
+      const forearm = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.08, 0.55, 10), jumpsuitMat);
+      forearm.rotation.x = Math.PI / 2;
+      forearm.position.set(x, 1.42, -0.15);
+      rigGroup.add(forearm);
+    });
+
+    // Leather Straps & Chain Links
+    const chestStrap = new THREE.Mesh(new THREE.BoxGeometry(0.75, 0.12, 0.55), leatherMat);
+    chestStrap.position.set(0, 1.5, 0.15);
+    rigGroup.add(chestStrap);
+
+    [-0.48, 0.48].forEach(x => {
+      const wristCuff = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.14, 12), leatherMat);
+      wristCuff.rotation.x = Math.PI / 2;
+      wristCuff.position.set(x, 1.42, -0.28);
+      rigGroup.add(wristCuff);
+
+      // Hanging chain links
+      for (let i = 0; i < 6; i++) {
+        const link = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.012, 6, 12), steelMat);
+        link.position.set(x, 1.3 - i * 0.07, -0.28);
+        link.rotation.y = (i % 2) * (Math.PI / 2);
+        rigGroup.add(link);
+      }
+    });
+
+    // Ludovico Optical Head-Clamp & Overhead Cable Rig
+    const headHalo = new THREE.Mesh(new THREE.TorusGeometry(0.32, 0.03, 8, 24), steelMat);
+    headHalo.rotation.x = Math.PI / 2;
+    headHalo.position.set(0, 2.22, 0.05);
+    rigGroup.add(headHalo);
+
+    [-0.09, 0.09].forEach(x => {
+      const ocularTube = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.25, 12), darkMetalMat);
+      ocularTube.rotation.x = Math.PI / 2;
+      ocularTube.position.set(x, 2.15, -0.22);
+      rigGroup.add(ocularTube);
+    });
+
+    // Overhead Suspension Cables
+    [-0.15, 0.15].forEach(x => {
+      const cable = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 5.0, 8), darkMetalMat);
+      cable.position.set(x, 4.7, 0.05);
+      rigGroup.add(cable);
+    });
+
+    // 6. LIGHTING
+    const ambientLight = new THREE.AmbientLight(0x283842, 1.2);
+    scene.add(ambientLight);
+
+    const screenGlow = new THREE.RectAreaLight(0x7ef9c6, 4, 11, 5.5);
+    screenGlow.position.set(0, 3.6, -7.4);
+    screenGlow.lookAt(0, 1.8, 1.2);
+    scene.add(screenGlow);
+
+    const overheadSpot = new THREE.SpotLight(0xdceeff, 18, 15, Math.PI / 5, 0.5);
+    overheadSpot.position.set(0, 6.8, 1.5);
+    overheadSpot.target = head;
+    overheadSpot.castShadow = true;
+    scene.add(overheadSpot);
+
+    // 7. ANIMATION LOOP (LIVE CODE & WAVEFORM SIMULATION)
+    const codeLines = [
+      "INIT_SYNAPTIC_OVERRIDE(0x04);",
+      "LOCK_OPTIC_SPECULUM(TRUE);",
+      "VERIFY_RESTRAINT_TENSION: 98.4%",
+      "INJECT_STIMULUS_LOOP(PATTERN_OMEGA);",
+      "SUPPRESS_MOTOR_RESPONSE();"
+    ];
+
+    function updateScreen(time) {
+      ctx.fillStyle = '#0d191a';
+      ctx.fillRect(0, 0, 1024, 512);
+
+      // Grid lines
+      ctx.strokeStyle = 'rgba(126, 249, 198, 0.12)';
+      ctx.lineWidth = 1;
+      for (let x = 0; x < 1024; x += 32) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, 512); ctx.stroke(); }
+      for (let y = 0; y < 512; y += 32) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(1024, y); ctx.stroke(); }
+
+      // Header Banner
+      ctx.fillStyle = '#9efce0';
+      ctx.font = 'bold 24px monospace';
+      ctx.fillText('BEHAVIORAL SIMULATION // PROTOCOL 04 // CODE RE-CONDITIONING', 40, 160);
+
+      // Scrolling Code Block
+      ctx.font = '15px monospace';
+      ctx.fillStyle = '#5cd6b3';
+      for (let i = 0; i < 6; i++) {
+        const idx = (Math.floor(time * 3) + i) % codeLines.length;
+        ctx.fillText(`> [${(time + i).toFixed(2)}] ${codeLines[idx]}`, 45, 45 + i * 18);
+      }
+
+      // Live Neural Waveform
+      ctx.strokeStyle = '#7ef9c6';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let x = 40; x < 640; x += 4) {
+        const amp = Math.sin(x * 0.05 + time * 10) * Math.cos(x * 0.02 - time * 4) * 35;
+        const y = 320 + amp;
+        if (x === 40) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+
+      // Neural Node Graph (Right Side)
+      const layers = [3, 4, 3];
+      const nodes = [];
+      layers.forEach((count, lIdx) => {
+        const layerNodes = [];
+        for (let n = 0; n < count; n++) {
+          layerNodes.push({ x: 720 + lIdx * 110, y: 230 + (n - (count - 1) / 2) * 55 });
+        }
+        nodes.push(layerNodes);
+      });
+
+      ctx.strokeStyle = 'rgba(126, 249, 198, 0.35)';
+      for (let l = 0; l < nodes.length - 1; l++) {
+        nodes[l].forEach(a => {
+          nodes[l + 1].forEach(b => {
+            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          });
+        });
+      }
+      nodes.flat().forEach((pt, i) => {
+        ctx.fillStyle = (Math.floor(time * 6) % nodes.flat().length === i) ? '#ffffff' : '#7ef9c6';
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, 7, 0, Math.PI * 2); ctx.fill();
+      });
+
+      screenTex.needsUpdate = true;
+    }
+
+    function animate(now) {
+      requestAnimationFrame(animate);
+      const t = now * 0.001;
+      updateScreen(t);
+      // Subtle involuntary head/breathing tremor
+      head.rotation.z = Math.sin(t * 7) * 0.015;
+      torso.scale.y = 1 + Math.sin(t * 2.5) * 0.015;
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener('resize', () => {
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    });
+
+    animate(0);
+  </script>
+</body>
+</html>
