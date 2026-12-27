@@ -22,9 +22,13 @@ for(const r of rooms) test('room: '+r.name,()=>{
   run(r.id);
   assert(html.includes(ctx.esc(r.name)));
   assert(html.includes('href="#labs"'));
-  assert.equal((html.match(/class="lab-status live"/g)||[]).length,r.open.length);
+  const accessible=(r.reserve||[]).filter(x=>x[3]&&!['bodywork','consent','range','vault'].includes(x[4]));
+  assert.equal((html.match(/class="lab-status live"/g)||[]).length,r.open.length+accessible.length);
+  assert.equal((html.match(/Launch practice lab/g)||[]).length,accessible.length);
+  for(const x of accessible)assert(html.includes('href="'+ctx.esc(x[3])+'"'));
+  for(const x of (r.reserve||[]).filter(x=>['bodywork','consent','range','vault'].includes(x[4])))assert(!html.includes('href="'+ctx.esc(x[3])+'"'));
   assert.equal((html.match(/class="lab-status planned"/g)||[]).length,r.planned.length);
-  assert.equal((html.match(/class="lab-status reserve"/g)||[]).length,r.reserve?.length||0);
+  assert.equal((html.match(/class="lab-status reserve"/g)||[]).length,(r.reserve?.length||0)-accessible.length);
   assert.equal((html.match(/Launch simulator/g)||[]).length,r.open.length);
   for(const i of r.open){const [,route,id]=labs[i];assert(html.includes('href="'+route+'"'));assert(html.includes('href="#course/'+id+'"'));}
 });

@@ -1,5 +1,5 @@
 // Bounded classroom kinematics. Not calibrated to any OEM truck or aircraft.
-import {rigLayout} from './simkit-rig.js';
+import {rigLayout} from './cdl-training-core.js';
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const wrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const offset=(p,d)=>({x:p.x+Math.sin(p.yaw)*d,z:p.z+Math.cos(p.yaw)*d});

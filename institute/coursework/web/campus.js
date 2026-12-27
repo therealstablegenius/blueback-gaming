@@ -625,11 +625,16 @@ const simulationRooms=[
   }
 ];
 const roomLink=(r)=>'#labs/'+r.id;
-const roomTotals=(r)=>({live:r.open.length,planned:r.planned?.length||0,reserve:r.reserve?.length||0});
+const restrictedSimKit=new Set(['bodywork','consent','range','vault']);
+const canLaunchSpecialist=x=>Boolean(x[3])&&!restrictedSimKit.has(x[4]);
+const roomTotals=(r)=>({live:r.open.length+(r.reserve||[]).filter(canLaunchSpecialist).length,planned:r.planned?.length||0,reserve:(r.reserve||[]).filter(x=>!canLaunchSpecialist(x)).length,newLabs:(r.reserve||[]).filter(canLaunchSpecialist).length});
 function simulationCard([name,path,id,challenge]){
   return '<article class="lab-station"><div class="lab-meta"><span class="lab-status live">Available</span><span class="eyebrow">'+esc(id)+' · '+esc(trackName(course(id)?.track))+'</span></div><h3>'+esc(name)+'</h3><p>'+esc(challenge)+'</p><div class="row"><a class="btn" href="'+esc(path)+'" target="_blank" rel="noopener">Launch simulator ↗</a><a href="#course/'+esc(id)+'">Assignment</a></div></article>';
 }
-function pendingStation([name,description,id],stage){
+function pendingStation(entry,stage){
+  const [name,description,id,path,key]=entry;
+  if(stage==='reserve'&&canLaunchSpecialist(entry)){return '<article class="lab-station"><div class="lab-meta"><span class="lab-status live">Practice lab</span></div><h3>'+esc(name)+'</h3><p>'+esc(description.replace('Browser/device and expert review pending.','Device and instructor review pending.'))+'</p><div class="row"><a class="btn" href="'+esc(path)+'" target="_blank" rel="noopener">Launch practice lab ↗</a></div></article>'; }
+  if(stage==='reserve'&&restrictedSimKit.has(key))return '<article class="lab-station"><div class="lab-meta"><span class="lab-status reserve">Restricted · not open</span></div><h3>'+esc(name)+'</h3><p>Not available in the public school. Requires verified adult access and separate review.</p></article>';
   return '<article class="lab-station"><div class="lab-meta"><span class="lab-status '+stage+'">'+(stage==='planned'?'Planned':'Reserve / verify')+'</span>'+(id?'<span class="eyebrow">'+esc(id)+'</span>':'')+'</div><h3>'+esc(name)+'</h3><p>'+esc(description)+'</p>'+(id&&course(id)?'<a href="#course/'+esc(id)+'">Related course</a>':'')+'</article>';
 }
 function simulations(roomId){
@@ -638,14 +643,15 @@ function simulations(roomId){
   const intro='<section class="lab-hero"><div><p class="eyebrow">Blueback University · Virtual campus</p><h1>Blueback Simulation Laboratory</h1><p>One laboratory. Multiple training rooms. Learn by doing with virtual environments, guided exercises, and evidence-based coursework.</p></div><div class="lab-counts" aria-label="Laboratory inventory"><div><strong>'+total.live+'</strong><span>Available entrances</span></div><div><strong>'+simulationRooms.length+'</strong><span>Training rooms</span></div><div><strong>'+total.planned+'</strong><span>Planned modules</span></div><div><strong>27</strong><span>SimKit specialist tracks</span></div></div></section>';
   if(room){
     const counts=roomTotals(room);
-    view('<div class="lab-shell"><a class="lab-back" href="#labs">← All training rooms</a><section class="lab-room-head tone-'+esc(room.tone)+'"><p class="eyebrow">Blueback Simulation Laboratory</p><h1>'+esc(room.name)+'</h1><p>'+esc(room.description)+'</p><div class="lab-pills"><span>'+counts.live+' available</span><span>'+counts.planned+' planned</span>'+(counts.reserve?'<span>'+counts.reserve+' reserve / verify</span>':'')+'</div></section>'+
-      (counts.live?'<h2 class="lab-heading">Available simulators</h2><div class="lab-stations">'+room.open.map(i=>simulationCard(labs[i])).join('')+'</div>':'')+
-      (counts.reserve?'<h2 class="lab-heading">Specialist inventory · not launched here</h2><div class="lab-stations">'+room.reserve.map(x=>pendingStation(x,'reserve')).join('')+'</div>':'')+
+    view('<div class="lab-shell"><a class="lab-back" href="#labs">← All training rooms</a><section class="lab-room-head tone-'+esc(room.tone)+'"><p class="eyebrow">Blueback Simulation Laboratory</p><h1>'+esc(room.name)+'</h1><p>'+esc(room.description)+'</p><div class="lab-pills"><span>'+counts.live+' available</span><span>'+counts.planned+' planned</span>'+(counts.reserve?'<span>'+counts.reserve+' restricted / pending</span>':'')+'</div></section>'+
+      (room.open.length?'<h2 class="lab-heading">Available simulators</h2><div class="lab-stations">'+room.open.map(i=>simulationCard(labs[i])).join('')+'</div>':'')+
+      (counts.newLabs?'<h2 class="lab-heading">Specialist practice labs</h2><div class="lab-stations">'+room.reserve.filter(canLaunchSpecialist).map(x=>pendingStation(x,'reserve')).join('')+'</div>':'')+
+      (counts.reserve?'<h2 class="lab-heading">Restricted or awaiting integration</h2><div class="lab-stations">'+room.reserve.filter(x=>!canLaunchSpecialist(x)).map(x=>pendingStation(x,'reserve')).join('')+'</div>':'')+
       (counts.planned?'<h2 class="lab-heading">In development</h2><div class="lab-stations">'+room.planned.map(x=>pendingStation(x,'planned')).join('')+'</div>':'')+
-      '<p class="muted">These are educational models. Launch controls appear only for existing campus entrances; reserve and planned entries are not playable from this directory. Simulation results do not automatically award grades or professional credit.</p></div>');
+      '<p class="muted">These are educational models. Interactive prototypes and decision labs are formative practice; restricted and planned entries are not playable from this directory. Simulation results do not automatically award grades or professional credit.</p></div>');
     return;
   }
-  view('<div class="lab-shell">'+intro+'<div class="lab-room-grid">'+simulationRooms.map(r=>{const t=roomTotals(r);return '<a class="lab-room tone-'+esc(r.tone)+'" href="'+roomLink(r)+'"><div class="lab-rule"></div><h2>'+esc(r.name)+'</h2><p>'+esc(r.description)+'</p><div class="lab-pills"><span>'+t.live+' available</span><span>'+t.planned+' planned</span>'+(t.reserve?'<span>'+t.reserve+' reserve / verify</span>':'')+'</div><span class="lab-enter">Enter room →</span></a>'}).join('')+'</div><section class="lab-note"><h2>From simulation to coursework</h2><p>Start with a prediction, run a virtual exercise, change one condition, and bring your measurements back to the course assignment. Use fictional data. The 27 specialist entries are recovered from the saved SimKit workforce manifest. Reserve and planned modules remain labeled until ready.</p><p class="muted">Anatomical models use BodyParts3D, © The Database Center for Life Science, under CC BY 4.0. See individual labs for acknowledgments. No professional licence, accredited degree or clinical hours are conferred.</p></section></div>');
+  view('<div class="lab-shell">'+intro+'<div class="lab-room-grid">'+simulationRooms.map(r=>{const t=roomTotals(r);return '<a class="lab-room tone-'+esc(r.tone)+'" href="'+roomLink(r)+'"><div class="lab-rule"></div><h2>'+esc(r.name)+'</h2><p>'+esc(r.description)+'</p><div class="lab-pills"><span>'+t.live+' available</span><span>'+t.planned+' planned</span>'+(t.reserve?'<span>'+t.reserve+' restricted / pending</span>':'')+'</div><span class="lab-enter">Enter room →</span></a>'}).join('')+'</div><section class="lab-note"><h2>From simulation to coursework</h2><p>Start with a prediction, run a virtual exercise, change one condition, and bring your measurements back to the course assignment. Use fictional data. Explore the 23 connected specialist practice labs alongside the nine existing campus simulators. Restricted and planned modules are clearly marked.</p><p class="muted">Anatomical models use BodyParts3D, © The Database Center for Life Science, under CC BY 4.0. See individual labs for acknowledgments. No professional licence, accredited degree or clinical hours are conferred.</p></section></div>');
 }
 
 function services(data){

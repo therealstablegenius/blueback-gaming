@@ -1,6 +1,7 @@
 // Shared routing for the premium static assets. APIs are routed before this.
 /** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
 export const SITE_REDIRECTS: Record<string,string> = {
+  '/cdl-school':'/casino-floor/cdl-school.html','/flight-school':'/casino-floor/flight-school.html','/dump-school':'/casino-floor/dump-school.html','/law-school':'/casino-floor/law-school.html','/swim-school':'/casino-floor/swim-school.html','/broker-school':'/casino-floor/broker-school.html','/barber-school':'/casino-floor/barber-school.html','/specialty-school':'/casino-floor/specialty-school.html','/blockchain-school':'/casino-floor/blockchain-school.html','/truck-driving-school':'/casino-floor/cdl-school.html','/simkit':'/casino-floor/flight-school.html',
   '/genine':'/genine/index.html','/genine/':'/genine/index.html',
   '/the-don':'/the-don/index.html','/the-don/':'/the-don/index.html',
   '/slaughterhouse9':'/slaughterhouse9/index.html','/slaughterhouse9/':'/slaughterhouse9/index.html',
@@ -58,6 +59,7 @@ export function siteFrameOptions(path:string): string | undefined {
   return path==='/the-don/mobility.html'?'SAMEORIGIN':undefined;
 }
 export function sitePagePolicy(path: string): string | undefined {
+  if(['/casino-floor/cdl-school.html','/casino-floor/flight-school.html','/casino-floor/dump-school.html','/casino-floor/law-school.html','/casino-floor/swim-school.html','/casino-floor/broker-school.html','/casino-floor/barber-school.html','/casino-floor/specialty-school.html','/casino-floor/blockchain-school.html'].includes(path))return FLOOR;
   if(path==='/university-directory.html')return "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
   if(path==='/genine/index.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/the-don/index.html')return DON.replace("frame-src 'none'","frame-src 'self'");
