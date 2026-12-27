@@ -7,7 +7,7 @@
 // resolveJob() checks the episode index first, then the drill index, so
 // Episodes 1–26 (ep001–ep026) resolve exactly as before.
 import { STREET_JOBS, jobById } from './prospect-core.js';
-import { ScenarioEngine, EventBus, Telemetry } from './simkit-core.js';
+import { ScenarioEngine, EventBus, Telemetry, downloadLog } from './simkit-core.js';
 
 const S = (id, name, role, lesson, question, choices, answer = 0, fault = false) => ({ id, name, role, lesson, question, choices, answer, fault });
 
@@ -47,4 +47,17 @@ export function startDrill(id) {
   const telemetry = new Telemetry(bus);
   const engine = new ScenarioEngine(job.scenario, bus);
   return { job, engine, bus, telemetry, log: (meta = {}) => telemetry.json({ game: 'truth-ave-drills', drill: id, ...meta }) };
+}
+
+/**
+ * The player's own practice log for a drill session: the run's decisions and
+ * dwell, as a downloaded JSON or CSV file (schema blueback-simkit-1). Local
+ * only — the log is written by the browser to the player's machine; nothing
+ * is uploaded and it holds no personal data.
+ */
+export function downloadDrillLog(session, format = 'json') {
+  if (!session?.telemetry) return false;
+  const meta = { game: 'truth-ave-drills', drill: session.job.id };
+  downloadLog(format === 'csv' ? session.telemetry.csv(meta) : session.telemetry.json(meta), format, 'truth-ave-drill-log');
+  return true;
 }
