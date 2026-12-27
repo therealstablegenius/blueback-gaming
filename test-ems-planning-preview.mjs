@@ -19,6 +19,11 @@ test('baseline gives exact deterministic synthetic hourly accounting', () => {
     {hour:3,requested:7,served:7,unserved:0},
   ]);
   assert.equal(baseline.meanRouteMinutes,12.1);
+  assert.deepEqual(baseline.sectorTotals, [
+    {sector:'A',requested:9,served:9,unserved:0},
+    {sector:'B',requested:11,served:11,unserved:0},
+    {sector:'C',requested:6,served:3,unserved:3},
+  ]);
 });
 test('all 36 supported presets conserve demand and respect aggregate capacity', () => {
   for (const demand of [1,2]) for (const throughput of [3,5,8])
@@ -32,12 +37,21 @@ test('all 36 supported presets conserve demand and respect aggregate capacity', 
         assert.ok(h.unserved>=0);
       }
       assert.equal(r.served,r.hours.reduce((n,h)=>n+h.served,0));
+      assert.deepEqual(r.sectorTotals.map(s=>s.sector),['A','B','C']);
+      assert.deepEqual(r.sectorTotals.map(s=>s.requested),[9,11,6].map(n=>n*demand));
+      for(const s of r.sectorTotals){
+        assert.ok(s.served>=0&&s.unserved>=0);
+        assert.equal(s.served+s.unserved,s.requested);
+      }
+      for(const key of ['requested','served','unserved'])
+        assert.equal(r[key],r.sectorTotals.reduce((n,s)=>n+s[key],0));
     }
 });
 test('surge, reduced capacity, diversion and traffic have separate effects', () => {
   const base = replay();
   assert.equal(replay({demand:2}).unserved,22);
   assert.equal(replay({diversion:true}).unserved,8);
+  assert.deepEqual(replay({diversion:true}).sectorTotals.map(s=>s.unserved),[0,4,4]);
   assert.ok(replay({throughput:3}).unserved>base.unserved);
   const slow = replay({traffic:2});
   assert.equal(slow.served,base.served);
@@ -58,10 +72,13 @@ test('UI mount is idempotent, reruns only its own fictional form and clears stal
   assert.equal(mounts,1);
   assert.equal(run.disabled,false);
   assert.match(summary.textContent,/26 hypothetical requests; 23 within modeled capacity; 3 above capacity/);
+  assert.match(detail.textContent,/Sector C: 3\/6 within capacity, 3 above/);
+  assert.match(detail.textContent,/A–C accounting order/);
   inputs.diversion.checked=true;submit({preventDefault(){prevented++;}});
   assert.equal(prevented,1);
   assert.match(summary.textContent,/18 within modeled capacity; 8 above capacity/);
   assert.match(detail.textContent,/Sector C: 8 min/);
+  assert.match(detail.textContent,/Sector C: 2\/6 within capacity, 4 above/);
   inputs.traffic.value='bad';submit({preventDefault(){}});
   assert.match(summary.textContent,/unavailable/);
   assert.equal(detail.textContent,'');

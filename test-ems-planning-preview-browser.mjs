@@ -59,6 +59,8 @@ test('planning remains independent of fictional calls and fails closed when unav
         if(mode==='normal'){
           assert.equal(await run.isEnabled(),true);
           assert.match(await status.innerText(),/26 hypothetical requests; 23 within modeled capacity; 3 above capacity/);
+          assert.match(await planning.locator('[data-ems-detail]').innerText(),/Sector C: 3\/6 within capacity, 3 above/);
+          assert.match(await planning.locator('[data-ems-detail]').innerText(),/A–C accounting order/);
           await planning.getByLabel('Three-hour call wave').selectOption('2');
           await run.click();
           assert.match(await status.innerText(),/52 hypothetical requests; 30 within modeled capacity; 22 above capacity/);
@@ -67,6 +69,7 @@ test('planning remains independent of fictional calls and fails closed when unav
           await planning.getByLabel('One invented hospital unavailable').check();
           await run.focus();await page.keyboard.press('Enter');
           assert.match(await status.innerText(),/26 hypothetical requests; 18 within modeled capacity; 8 above capacity/);
+          assert.match(await planning.locator('[data-ems-detail]').innerText(),/Sector C: 2\/6 within capacity, 4 above/);
           assert.match(await planning.locator('[data-ems-detail]').innerText(),/Sector C: 16 min/);
           assert.deepEqual(errors,[]);
         }else{

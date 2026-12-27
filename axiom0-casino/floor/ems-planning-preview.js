@@ -17,6 +17,7 @@ export function replayPlanningWave({ demand = 1, throughput = 5, traffic = 1, di
   valid(traffic, [1, 1.5, 2], 'traffic');
   valid(diversion, [false, true], 'diversion');
   const hours = [];
+  const sectorTotals = SECTORS.map(({sector}) => ({sector, requested:0, served:0, unserved:0}));
   let routeMinutes = 0, served = 0, requested = 0;
   for (let hour = 0; hour < 3; hour++) {
     const station = [throughput, throughput];
@@ -24,8 +25,10 @@ export function replayPlanningWave({ demand = 1, throughput = 5, traffic = 1, di
     let hourlyDemand = 0, hourlyServed = 0;
     // Stable alphabetical sector ordering is an accounting convention,
     // not clinical prioritization. Unserved counts do not roll over.
-    for (const sector of SECTORS) {
+    for (const [index, sector] of SECTORS.entries()) {
+      const total = sectorTotals[index];
       const count = sector.demand[hour] * demand;
+      total.requested += count;
       hourlyDemand += count;
       let remaining = count;
       const pairs = sector.from.flatMap((from, s) => sector.to.map((to, h) => ({
@@ -37,6 +40,8 @@ export function replayPlanningWave({ demand = 1, throughput = 5, traffic = 1, di
         routeMinutes += n * minutes;
         hourlyServed += n;
       }
+      total.served += count - remaining;
+      total.unserved += remaining;
     }
     requested += hourlyDemand; served += hourlyServed;
     hours.push({hour: hour + 1, requested: hourlyDemand, served: hourlyServed, unserved: hourlyDemand - hourlyServed});
@@ -46,7 +51,7 @@ export function replayPlanningWave({ demand = 1, throughput = 5, traffic = 1, di
     const minutes = Math.min(...from) * traffic;
     return {sector, minutes, band: minutes <= 5 ? '0–5 min' : minutes <= 10 ? '>5–10 min' : '>10 min'};
   });
-  return {source: 'SIM', vintage: FIXTURE_VINTAGE, hours, requested, served, unserved: requested-served,
+  return {source: 'SIM', vintage: FIXTURE_VINTAGE, hours, sectorTotals, requested, served, unserved: requested-served,
     meanRouteMinutes: served ? Math.round(routeMinutes / served * 10) / 10 : null, coverage};
 }
 
@@ -68,7 +73,8 @@ export function mountPlanningPreview(panel) {
       });
       summary.textContent = 'SIM · ' + r.requested + ' hypothetical requests; ' + r.served + ' within modeled capacity; ' + r.unserved + ' above capacity.';
       detail.textContent = r.hours.map(h => 'Hour ' + h.hour + ': ' + h.served + '/' + h.requested + ' within capacity').join(' · ') +
-        '. Nearest invented station travel: ' + r.coverage.map(c => 'Sector ' + c.sector + ': ' + c.minutes + ' min (' + c.band + ')').join('; ') +
+        '. Invented sector totals: ' + r.sectorTotals.map(s => 'Sector ' + s.sector + ': ' + s.served + '/' + s.requested + ' within capacity, ' + s.unserved + ' above').join('; ') +
+        '. Totals depend on the A–C accounting order, not clinical priority or geographic equity. Nearest invented station travel: ' + r.coverage.map(c => 'Sector ' + c.sector + ': ' + c.minutes + ' min (' + c.band + ')').join('; ') +
         '. Mean combined modeled route: ' + (r.meanRouteMinutes === null ? 'not available' : r.meanRouteMinutes + ' min') + '.';
     } catch {
       summary.textContent = 'SIM preview unavailable. Select a listed preset.';
