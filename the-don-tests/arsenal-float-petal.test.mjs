@@ -24,7 +24,7 @@ const mission=s=>JSON.stringify({...s,inventory:undefined});
 test('Float Petal promotes one existing original Rescue identity, not a new asset or vehicle',()=>{
  const item=itemFor('float');
  assert.deepEqual([item.ready,item.domain,item.effect,item.charges,item.cooldown],['utility','Rescue','escort-beacon',2,16]);
- assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,18);
+ assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,19);
  assert.ok(catalogMatches(item,'utility','float rescue','Rescue',MODEL_IDS));
  assert.equal(catalogMatches(item,'prototype','float','Rescue',MODEL_IDS),false);
  assert.ok(MODEL_IDS.includes('float'));

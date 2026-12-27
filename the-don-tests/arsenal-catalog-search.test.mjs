@@ -10,10 +10,10 @@ test('equipment search matches case-insensitive words across name, domain and de
  assert.deepEqual(matching('utility','Float rescue'),['float']);
  assert.deepEqual(matching('all','neverexists'),[]);
  assert.deepEqual(matching('vehicle','glyph'),[]);
- assert.equal(matching('utility','').length,18);
+ assert.equal(matching('utility','').length,19);
  assert.equal(matching('vehicle','').length,33);
  assert.equal(matching('baseline','').length,2);
- assert.equal(matching('concept','').length,5);
+ assert.equal(matching('concept','').length,4);
 });
 test('every equipment identity is searchable with its own readiness, and unknown values fail closed',()=>{
  for(const item of ARSENAL){
@@ -36,7 +36,7 @@ test('equipment facet counts predict actual results across all chapters, searche
   assert.equal(view.ids.length,view.readinessCounts[readiness]);assert.equal(view.ids.length,view.domainCounts[domain]);
  }
  const unavailable=browseEquipment({readiness:'unmodeled',modelIds:[],chapter:EPISODES[0]});
- assert.equal(unavailable.ids.length,5);assert.equal(unavailable.readinessCounts.prototype,0);
+ assert.equal(unavailable.ids.length,4);assert.equal(unavailable.readinessCounts.prototype,0);
  assert.equal(browseEquipment({readiness:'chapter-utility'}).ids.length,0);
  assert.equal(browseEquipment({domain:'invalid'}).ids.length,0);
  assert.equal(browseEquipment({readiness:'invalid'}).ids.length,0);
@@ -80,7 +80,7 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
-  const support=['veil-vest','dune-mask','lightbridge','trace-gloves','sable-kit'];
+  const support=['veil-vest','dune-mask','lightbridge','sable-kit'];
   assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,58);
   filter.value='baseline';filter.dispatchEvent(new Event('change'));
   assert.deepEqual(visible(),['lumen-pulse','aegis-field']);
@@ -260,7 +260,7 @@ test('domain and inspection filters partition the catalog without inventing play
  const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
  const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
  const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
- for(const [mode,count] of [['all',58],['vehicle',33],['utility',18],['baseline',2],['concept',5],['inspectable',58],['prototype',5],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
+ for(const [mode,count] of [['all',58],['vehicle',33],['utility',19],['baseline',2],['concept',4],['inspectable',58],['prototype',4],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
  for(const d of domains)for(const m of modes){
   const expected=ARSENAL.filter(item=>item.domain===d&&(
    m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||
@@ -348,7 +348,7 @@ test('locker updates both facet labels in place without equipping, persisting or
   const chapterOption=option(filter,'chapter-utility'),allDomains=option(domain,'all');
   for(const role of ['don','ally'])for(const ep of EPISODES){
    ui.setRole(role,ep.id);catalogToggle.click();
-   const count=['rescue','escort'].includes(ep.mode)?18:17;
+   const count=['rescue','escort','collect'].includes(ep.mode)?18:17;
    assert.equal(chapterOption.textContent,`Chapter-compatible utilities (${count})`);
    assert.equal(allDomains.textContent,'All domains (58)');
    change(domain,'Medical');assert.equal(option(filter,'utility').textContent,'Playable utilities (2)');
@@ -517,7 +517,7 @@ test('chapter-compatible filter uses real chapter modes and never promises insta
  for(const ep of EPISODES)for(const role of ['don','ally']){
   const escort=['rescue','escort'].includes(ep.mode);
   const compatible=ARSENAL.filter(item=>catalogMatches(item,'chapter-utility','','all',MODEL_IDS,ep));
-  assert.equal(compatible.length,escort?18:17);
+  assert.equal(compatible.length,escort||ep.mode==='collect'?18:17);
   assert.ok(compatible.every(item=>item.ready==='utility'));
   assert.equal(compatible.some(item=>item.id==='float'),escort);
   assert.equal(catalogMatches(itemFor('float'),'chapter-utility','float rescue','Rescue',MODEL_IDS,ep),escort);
@@ -526,8 +526,8 @@ test('chapter-compatible filter uses real chapter modes and never promises insta
    const s=createRun(ep,role,'runner',item.id);
    const before=JSON.stringify(s);
    const fit=utilityChapterFit(item,ep);
-   assert.equal(fit.compatible,item.id!=='float'||escort);
-   assert.equal(fit.capacity,item.id==='float'&&!escort?0:item.id==='caretaker'&&!escort?1:item.charges);
+   assert.equal(fit.compatible,(item.id!=='float'||escort)&&(item.id!=='trace-gloves'||ep.mode==='collect'));
+   assert.equal(fit.capacity,(item.id==='float'&&!escort||item.id==='trace-gloves'&&ep.mode!=='collect')?0:item.id==='caretaker'&&!escort?1:item.charges);
    if(item.id==='float')assert.equal(utilityAvailability(s).code,escort?'no-escort':'escort-only');
    if(item.id==='caretaker')assert.equal(utilityStatus(s).care.limit,fit.capacity);
    assert.equal(JSON.stringify(s),before);
@@ -561,7 +561,7 @@ test('briefing and locker warn of a chapter-incompatible utility, retain role pr
    filter.value='chapter-utility';filter.dispatchEvent(new Event('change'));
    assert.equal(rows.filter(n=>!n.hidden).length,17);assert.ok(row('float').hidden);
    filter.value='utility';filter.dispatchEvent(new Event('change'));
-   assert.equal(rows.filter(n=>!n.hidden).length,18);assert.equal(row('float').hidden,false);
+   assert.equal(rows.filter(n=>!n.hidden).length,19);assert.equal(row('float').hidden,false);
    equip('caretaker').click();
    assert.match(description.textContent,/1 available check-in per attempt · 12s cooldown/);
    assert.match(detail('caretaker'),/Only the companion is eligible/);
@@ -621,7 +621,7 @@ test('briefing comparison is chapter-aware, read-only until explicitly equipped,
   const compareWith=id=>{compare.value=id;compare.dispatchEvent(new Event('change'))};
   ui.setRole('don',9);
   assert.equal(select.value,'harbor');assert.ok(body.hidden);
-  assert.equal(compare.children.length,18);assert.ok(!compare.children.some(n=>n.value==='harbor'));
+  assert.equal(compare.children.length,19);assert.ok(!compare.children.some(n=>n.value==='harbor'));
   compareWith('float');
   assert.equal(body.hidden,false);assert.equal(writes,0);assert.equal(ui.selection('don'),'harbor');
   assert.equal(cards.children[0].dataset.utilityId,'harbor');assert.equal(cards.children[1].dataset.compatible,'false');
@@ -1031,7 +1031,7 @@ test('campaign pin editor previews and explicitly saves a single role/episode, w
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
 
-test('campaign pin editor checks all 324 role/chapter/utility previews without storage mutation',()=>{
+test('campaign pin editor checks all 342 role/chapter/utility previews without storage mutation',()=>{
  const previous=globalThis.document;
  globalThis.document={createElement:t=>new Element(t)};
  try{
@@ -1059,6 +1059,33 @@ test('campaign pin editor checks all 324 role/chapter/utility previews without s
     }
    }
   }
-  assert.equal(cases,324);assert.equal(writes,0);
+  assert.equal(cases,342);assert.equal(writes,0);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+test('Trace Gloves exposes the collection-only fit, model and live HUD through the existing role/episode UI',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const store={},opened=[];
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},onPreview:id=>opened.push(id),onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const row=()=>catalog.querySelectorAll('[data-asset-id]').find(n=>n.dataset.assetId==='trace-gloves');
+  for(const role of ['don','ally']){
+   ui.setRole(role,3);catalogToggle.click();
+   row().children.find(n=>n.dataset.preview).click();assert.equal(opened.at(-1),'trace-gloves');
+   row().children.find(n=>n.dataset.equip).click();
+   assert.equal(select.value,'trace-gloves');assert.match(description.textContent,/Secure a fictional data module first/);
+   const state=createRun(EPISODES[2],role,'runner',ui.selection(role,3));
+   ui.update(state);
+   assert.equal(action.textContent,'Inspect module · V');assert.match(action.getAttribute('aria-label'),/already-secured fictional data module/);
+   assert.equal(action.getAttribute('aria-disabled'),'true');assert.match(guide.textContent,/Secure a module first/);
+   const target=state.objects[0];target.state='secured';Object.assign(state.player,{x:target.x,z:target.z});
+   ui.update(state);assert.equal(action.getAttribute('aria-disabled'),'false');assert.ok(ui.activate(state).ok);
+   assert.match(status.textContent,/1\/2 charges left · 10s cooldown/);assert.match(guide.textContent,/1\/2 · Cooldown/);
+   ui.setRole(role,9);assert.equal(select.value,'trace-gloves');assert.match(description.textContent,/Collection chapters only/);
+   const incompatible=createRun(EPISODES[8],role,'runner',ui.selection(role,9));
+   ui.update(incompatible);assert.match(status.textContent,/Not usable in this episode/);assert.equal(action.getAttribute('aria-disabled'),'true');
+  }
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });

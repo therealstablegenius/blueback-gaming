@@ -28,7 +28,13 @@ with sync_playwright() as p:
         page.keyboard.press('Tab')
         assert page.evaluate("document.activeElement.id==='preview-close'")
         page.keyboard.press('Tab')
+        assert page.evaluate("document.activeElement.id==='preview-turn-reverse'")
+        page.keyboard.press('Tab')
         assert page.evaluate("document.activeElement.id==='preview-turn'")
+        page.keyboard.press('Tab')
+        assert page.evaluate("document.activeElement.id==='preview-turn-reset'")
+        page.keyboard.press('Tab')
+        assert page.evaluate("document.activeElement.id==='preview-quality'")
         page.keyboard.press('Escape')
         assert page.locator('#asset-preview').is_hidden()
         assert selected.get_attribute('aria-expanded')=='false'
@@ -97,10 +103,14 @@ with sync_playwright() as p:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='baseline'
                 assert row.locator('[data-equip],[data-vehicle]').count()==0
-            if id in ['trace-gloves','sable-kit','veil-vest','dune-mask','lightbridge']:
+            if id in ['sable-kit','veil-vest','dune-mask','lightbridge']:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='concept'
                 assert row.locator('[data-equip],[data-vehicle]').count()==0
+            if id=='trace-gloves':
+                row=page.locator('[data-asset-id='+id+']')
+                assert row.get_attribute('data-readiness')=='utility'
+                assert row.locator('[data-equip]').count()==1
             page.locator('[data-preview='+id+']').click()
             preview=page.locator('#asset-preview')
             page.wait_for_function("id=>document.getElementById('asset-preview').dataset.modelId===id",arg=id,timeout=30000)

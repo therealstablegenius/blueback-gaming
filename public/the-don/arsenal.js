@@ -20,7 +20,7 @@ const baseCatalog = [
   active('glyph','Glyph Key','Espionage','Recover a fictional archive pattern. Match three rotating symbols for an optional 100-point bonus; never unlocks real devices or skips objectives.','ivory ceramic dial with three glyphs',2,24,'glyph'),
   make('veil-vest','Veil Vest','Protection','Civilian-rescue armor class with game-balanced protection.','layered slate vest'),
   make('dune-mask','Dune Mask','Protection','Environmental face protection class.','sand-colored visor'),
-  make('trace-gloves','Trace Gloves','Protection','Engineer grip and inspection class.','graphite gloves'),
+  active('trace-gloves','Trace Gloves','Protection','Inspect two distinct already-secured fictional data modules in reach for 45 optional points each. Collection episodes only; no change to objectives or device access.','graphite gloves',2,10,'module-check'),
   make('sable-kit','Sable Kit','Infantry','Compact support load for machine-only encounters.','short pulse pack'),
   active('bridge-guard','Bridge Guard','Infantry','Give a living companion within five arena units a four-second fictional protective shimmer that halves incoming synthetic pulse damage. Does not protect or heal the player.','large protective panel',2,20,'companion-guard'),
   active('caretaker','Caretaker','Infantry','Check in with your living companion or a survivor already following you for 30 optional points each. Two distinct recipients per attempt (one in chapters without survivors); no healing or mission progress.','white utility pack',2,12,'care-checkin'),
@@ -106,6 +106,9 @@ export function utilityChapterFit(item,chapter){
  if(item.effect==='escort-beacon')return survivors
   ?{compatible:true,capacity:item.charges,note:'Contact a survivor first.'}
   :{compatible:false,capacity:0,note:'Not usable in this episode. Rescue and escort chapters only.'};
+ if(item.effect==='module-check')return mode==='collect'
+  ?{compatible:true,capacity:item.charges,note:'Secure a fictional data module first; remain nearby to inspect it.'}
+  :{compatible:false,capacity:0,note:'Not usable in this episode. Collection chapters only.'};
  if(item.effect==='care-checkin'){
   const capacity=survivors?item.charges:1;
   return {compatible:true,capacity,note:survivors?'Check in with distinct recipients.':'Only the companion is eligible in this episode.'};
@@ -249,7 +252,7 @@ export function createLoadoutSession(storage) {
 }
 export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
-  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,receipt:{playerHealth:0,companionHealth:0,shield:0,points:0,patterns:0,recoveries:0},...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {}),...(item.effect==='care-checkin'?{checkIns:[]}: {})};
+  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,receipt:{playerHealth:0,companionHealth:0,shield:0,points:0,patterns:0,recoveries:0},...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {}),...(item.effect==='care-checkin'?{checkIns:[]}: {}),...(item.effect==='module-check'?{moduleChecks:[]}: {})};
 }
 // Two existing fictional arena landmarks, never geographic coordinates.
 const SUPPLY_SITES=Object.freeze([
@@ -330,7 +333,7 @@ function glyphState(s) {
 export function utilityStatus(s) {
   const inv=s.inventory;if(!inv)return null;
   const effectRemaining=Math.max(0,(inv.effect?.until??s.time)-s.time);
-  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s),archive:archiveStatus(s),care:caretakerStatus(s)};
+  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s),archive:archiveStatus(s),care:caretakerStatus(s),inspection:traceStatus(s)};
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function objectivePoint(s) {
@@ -344,6 +347,30 @@ function boundedDirection(from,to){
   const dx=to.x-from.x,dz=to.z-from.z;
   if(Math.hypot(dx,dz)<1)return 'here';
   return ['N','NE','E','SE','S','SW','W','NW'][((Math.round(Math.atan2(dx,-dz)/(Math.PI/4))%8)+8)%8];
+}
+// Trace Gloves performs optional inspection of already-secured fictional
+// arena objects. It reads only game state, never real devices or data;
+// inspection does not affect access, objectives, actors or extraction.
+const TRACE_RANGE=4, TRACE_REWARD=45;
+function traceStatus(s){
+ if(s.inventory?.id!=='trace-gloves')return null;
+ const inv=s.inventory,compatible=s.episode.mode==='collect';
+ const eligible=compatible?s.objects.filter(o=>o.kind==='data'&&o.state==='secured'&&!inv.moduleChecks.includes(o.id)):[];
+ const nearest=eligible.reduce((best,o)=>!best||distance(s.player,o)<distance(s.player,best)?o:best,null);
+ const range=nearest?distance(s.player,nearest):null;
+ return {compatible,checked:inv.moduleChecks.length,total:compatible?itemFor(inv.id).charges:0,
+  target:nearest?.id??null,inRange:range!==null&&range<=TRACE_RANGE,
+  range:range===null?null:Math.ceil(range),direction:nearest?boundedDirection(s.player,nearest):null};
+}
+function traceReadiness(s){
+ const v=traceStatus(s);
+ const blocked=(code,reason,hint)=>({available:false,code,reason,hint});
+ if(!v.compatible)return blocked('collection-only','Trace Gloves are usable only in collection episodes.','Trace Gloves · Collection chapters only');
+ if(!(s.player.hp>0))return blocked('player-down','Trace Gloves require an active player.','Trace Gloves · Player down');
+ const summary='Trace inspections '+v.checked+'/'+v.total;
+ if(!v.target)return blocked('no-module','Secure another fictional module first.',summary+' · Secure a module first');
+ if(!v.inRange)return blocked('module-range','Move within four arena units of a secured module.',summary+' · Secured module · '+v.direction+' · '+v.range+' arena units');
+ return {available:true,code:'ready',reason:'',hint:summary+' · Inspection ready'};
 }
 // Only the two existing fictional team actors are involved. This is a
 // text alternative to interpreting the arena radar, not a locator network.
@@ -461,12 +488,14 @@ export function utilityAvailability(s){
   // Starting a puzzle consumes a charge; matching its symbols does not.
   if(item.effect==='glyph'&&glyphState(s))return {available:true,code:'matching',reason:'',hint:''};
   if(item.effect==='care-checkin'){const care=caretakerStatus(s);if(care.checked>=care.limit)return caretakerReadiness(s);}
+  if(item.effect==='module-check'&&s.episode.mode!=='collect')return traceReadiness(s);
   if(inv.charges<=0)return blocked('empty','No charges remaining this attempt.');
   if(s.time<inv.nextAt)return blocked('cooldown','Utility on cooldown.');
   if(item.effect==='companion-recovery')return medslingReadiness(s);
   if(item.effect==='companion-guard')return bridgeGuardReadiness(s);
   if(item.effect==='care-checkin')return caretakerReadiness(s);
   if(item.effect==='escort-beacon')return petalReadiness(s);
+  if(item.effect==='module-check')return traceReadiness(s);
   if(item.effect==='heal'&&!healingTarget(s))return blocked('no-injury','No injured teammate in reach.','Needs an injured teammate in reach.');
   if(item.effect==='triage'){
     const targets=triageRestorations(s);
@@ -530,6 +559,7 @@ export function utilityDebrief(s){
   if(receipt.shield>0)benefits.push('Shield restored: '+receiptAmount(receipt.shield));
   if(receipt.recoveries>0)benefits.push('Companion recoveries: '+receipt.recoveries);
   if(item.effect==='glyph'&&used>0)benefits.push('Archive patterns completed: '+receipt.patterns);
+  if(item.effect==='module-check'&&used>0)benefits.push('Fictional module inspections: '+inv.moduleChecks.length);
   if(receipt.points>0)benefits.push('Optional utility points: +'+receipt.points);
   // The active effect, if any, ends with the attempt. A spent charge is not
   // proof of an objective cleared or of damage actually prevented.
@@ -555,7 +585,11 @@ export function useUtility(s) {
   }
   const before=utilityImpact(s);
   let message='',effect=null;
-  if(item.effect==='care-checkin'){
+  if(item.effect==='module-check'){
+    const v=traceStatus(s);
+    inv.moduleChecks.push(v.target);s.score+=TRACE_REWARD;
+    message='Trace Gloves: fictional module inspected · +'+TRACE_REWARD+' points.';
+  }else if(item.effect==='care-checkin'){
     const care=caretakerStatus(s);
     inv.checkIns.push(care.target);s.score+=CARE_REWARD;
     message='Care check-in +'+CARE_REWARD+' pts';
@@ -639,6 +673,13 @@ function glimpseReport(s){
 }
 export function utilityGuide(s) {
   if(s.inventory?.id==='storybox')return archiveGuide(s);
+  if(s.inventory?.id==='trace-gloves'){
+    const v=traceStatus(s),summary='Trace inspections '+v.checked+'/'+v.total;
+    if(!v.compatible)return traceReadiness(s).hint;
+    if(v.checked>=v.total)return summary+' · Complete';
+    if(s.time<s.inventory.nextAt)return summary+' · Cooldown';
+    return traceReadiness(s).hint;
+  }
   if(s.inventory?.id==='caretaker'){
     const care=caretakerStatus(s),summary='Care '+care.checked+'/'+care.limit;
     if(care.checked>=care.limit)return summary+' · Complete';

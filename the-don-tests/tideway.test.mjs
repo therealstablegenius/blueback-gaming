@@ -22,7 +22,7 @@ test('Tideway is one promoted Sea asset, supported by the catalog, searchable ha
  const item=itemFor(id);
  assert.deepEqual([item.name,item.domain,item.ready],['Tideway Shoreline Carrier','Sea','vehicle']);
  assert.match(item.description,/surface-water course only; no land\/water transitions/);
- assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,18);assert.equal(FLEET.length,33);assert.equal(CAVES.length,9);
+ assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,19);assert.equal(FLEET.length,33);assert.equal(CAVES.length,9);
  assert.equal(ARSENAL.filter(a=>a.id===id).length,1);assert.equal(validUtility(id),false);
  assert.deepEqual([craft.kind,craft.station],['surface','bridge']);
  assert.equal(catalogMatches(item,'prototype',''),false);assert.equal(catalogMatches(item,'vehicle','tideway','Sea'),true);

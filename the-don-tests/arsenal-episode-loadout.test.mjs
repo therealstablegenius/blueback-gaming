@@ -23,7 +23,7 @@ test('legacy role defaults remain unpinned, and reading any of the nine briefing
  assert.deepEqual(disk.record,{don:'glyph',ally:'lifeline',future:{epoch:1}});
 });
 
-test('all 324 utility / episode / role combinations can pin, launch a fresh slot and unpin without altering role defaults',()=>{
+test('all 342 utility / episode / role combinations can pin, launch a fresh slot and unpin without altering role defaults',()=>{
  for(const role of ['don','ally'])for(const ep of EPISODES)for(const item of UTILITY){
   const disk=store(),locker=createLoadoutSession(disk),other=role==='don'?'ally':'don';
   assert.ok(locker.equipEpisode(role,ep.id,item.id));

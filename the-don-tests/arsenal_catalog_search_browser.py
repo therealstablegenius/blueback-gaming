@@ -35,7 +35,7 @@ with sync_playwright() as p:
     assert option_text(readiness,'chapter-utility')=='Chapter-compatible utilities (17)'
     assert option_text(readiness,'inspectable')=='All 3D previews (58)'
     assert option_text(domain,'all')=='All domains (58)'
-    for choice,count in [('inspectable',58),('prototype',5),('unmodeled',0)]:
+    for choice,count in [('inspectable',58),('prototype',4),('unmodeled',0)]:
       readiness.select_option(choice)
       assert visible.count()==count
       if choice=='unmodeled':
@@ -50,7 +50,7 @@ with sync_playwright() as p:
     assert visible.count()==17
     assert not page.locator('[data-asset-id=float]').is_visible()
     readiness.select_option('utility')
-    assert visible.count()==18
+    assert visible.count()==19
     page.locator('[data-equip=float]').click()
     assert page.locator('#utility-select').input_value()=='float'
     assert 'Not usable in this episode' in page.locator('#utility-description').inner_text()
@@ -64,7 +64,7 @@ with sync_playwright() as p:
     readiness.select_option('prototype');domain.select_option('Medical')
     assert visible.count()==0
     assert option_text(readiness,'all')=='All (2)' and option_text(readiness,'prototype')=='Prototype concepts (0)'
-    assert option_text(domain,'Medical')=='Medical (0)' and option_text(domain,'all')=='All domains (5)'
+    assert option_text(domain,'Medical')=='Medical (0)' and option_text(domain,'all')=='All domains (4)'
     readiness.select_option('utility');search.fill('triage');assert visible.count()==1
     assert visible.first.get_attribute('data-asset-id')=='triage'
     assert visible.locator('[data-equip=triage]').count()==1
@@ -126,6 +126,6 @@ with sync_playwright() as p:
     page.locator('#continue').click()
     assert page.locator('#utility-select').input_value()==utility
     assert not errors,errors
-    print(json.dumps({'viewport':label,'role':role,'episode':9,'model_filter_counts':[58,5,0],'domain_filter':True,'facet_counts':True,'no_filter_writes':True,'filter_results':[58,1,0,58,1],'direct_equip':utility,'preview_released':True,'activated':True,'persisted':True,'errors':errors}),flush=True)
+    print(json.dumps({'viewport':label,'role':role,'episode':9,'model_filter_counts':[58,4,0],'domain_filter':True,'facet_counts':True,'no_filter_writes':True,'filter_results':[58,1,0,58,1],'direct_equip':utility,'preview_released':True,'activated':True,'persisted':True,'errors':errors}),flush=True)
     browser.close()
 

@@ -16,7 +16,7 @@ const {itemFor,ARSENAL,UTILITY}=await import('../public/the-don/arsenal.js');
 
 test('Lightbridge is original inspection-only art with sculpted panels and visible luminous identity at both detail tiers',()=>{
  const item=itemFor('lightbridge');assert.equal(item.ready,'concept');assert.equal(item.effect,undefined);assert.equal(item.charges,undefined);assert.equal(item.cooldown,undefined);
- assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,18);assert.equal(ARSENAL.filter(x=>x.ready==='concept').length,5);
+ assert.equal(ARSENAL.length,58);assert.equal(UTILITY.length,19);assert.equal(ARSENAL.filter(x=>x.ready==='concept').length,4);
  const model=createAssetModel(item.id);
  try{
   const {near,far}=modelTriangleBudget(model);
