@@ -1,0 +1,53 @@
+✔ Don ears are two closed, mirrored, outward-wound original skin surfaces; no shell gaps or separate dark inserts (126.290328ms)
+ℹ {"name":"don-ear-left","triangles":640,"vertices":322,"edges":960,"volume":0.0010056929860862783,"minArea":0.000012509655420929035,"bounds":[[-0.33421579003334045,-0.09700000286102295,-0.06312166899442673],[-0.2101731151342392,0.08900000154972076,0.06261642277240753]]}
+ℹ {"name":"don-ear-right","triangles":640,"vertices":322,"edges":960,"volume":0.0010056929860862783,"minArea":0.000012509655420929035,"bounds":[[0.2101731151342392,-0.09700000286102295,-0.06312166899442673],[0.33421579003334045,0.08900000154972076,0.06261642277240753]]}
+✔ cartilage ridges and bowl are measurable geometry with medial attachment and outer projection, across existing face poses (193.169154ms)
+ℹ [{"side":-1,"helixAboveBowl":0.03699999253290892,"internalRidge":0.015000084342457351,"buried":-0.07384517089218345,"exposed":0.04011197865090388},{"side":1,"helixAboveBowl":0.03699999253290892,"internalRidge":0.015000084342457351,"buried":-0.07363714044564063,"exposed":0.040165620010212066}]
+✔ paused captions preserve the exact remaining duration, including repeated inspection overlays (1.120329ms)
+✔ the actual game pause/resume handlers restore the exact fictional caption and facial context in all 18 role/chapter fixtures, without queuing it twice (5.426898ms)
+✔ expired captions and panel transitions cannot resurrect a prior speaker or queue a bogus resume recording (0.334784ms)
+✔ nine distinct episodes, both protagonist roles, valid initial state (11.137534ms)
+✔ movement, shield, independent companion and deterministic drone population (8.159325ms)
+✔ collect, rescue, escort, defense and boss missions all support completion (15.152984ms)
+✔ failure, storage reset fallback, no invalid mode (0.664211ms)
+✔ recurring advice cannot cut off opening dialogue or starve context-aware responses in all nine episodes and both roles (22.35711ms)
+✔ objective and recovery events still immediately supersede dialogue, even alongside a repeated advisory (8.686209ms)
+✔ an isolated advice remains visible at idle; repeat advice cannot prolong it or interrupt a manual check-in (0.667025ms)
+✔ urgent mission cue preempts the actual spoken fictional caption, never queuing stale speech (8.465977ms)
+✔ grouped recorded captions budget the sum of their measured durations and play only those clips in displayed order (1.426189ms)
+✔ repeated important status does not restart a still displayed recording or queue a duplicate (0.434095ms)
+✔ an unrecorded caption is still displayed but immediately cancels the old recording and queued group (0.548767ms)
+✔ late manifest keeps only the latest visible caption; expiration discards deferred audio (0.601726ms)
+✔ actual media may hold current caption beyond nominal budget, but buffering stops holding it; pause resumes without duplication (0.509598ms)
+✔ gameplay duration metadata exactly matches local original recording reconciliation, including both fictional lines (0.394475ms)
+✔ both hero outfits replace rigid segments with four closed, normalized two-bone PBR surfaces (180.656002ms)
+✔ real gait poses continuously bend the weighted cloth while cuffs remain attached under world transforms (173.184103ms)
+✔ Don iris and circular pupil have shallow continuous indexed relief, radial color and lower triangle count (119.599539ms)
+ℹ [{"triangles":288,"vertices":193,"pupilAspect":1,"colorVertices":160},{"triangles":288,"vertices":193,"pupilAspect":1,"colorVertices":160}]
+✔ actual sclera ray contact across neutral, gaze extremes and expression pairs: no iris gap or bead protrusion (581.542416ms)
+ℹ {"minLift":0.000649303145861424,"maxLift":0.001384279893153817,"misses":0,"samples":2520,"maxGaze":0.019562330516028653}
+✔ both recorded fictional lines go neutral during HAVE_CURRENT_DATA and resume at the exact unchanged media time (3.23186ms)
+ℹ [{"file":"line-0020.mp3","mediaTime":0.4,"playing":0.71,"waiting":0,"status":false,"captionHeld":false},{"file":"line-0021.mp3","mediaTime":0.44,"playing":0.8,"waiting":0,"status":false,"captionHeld":false}]
+✔ notice states agree on readiness without changing explicit replay, pause, seeking or wrong caption ownership (0.48444ms)
+✔ a superseded buffered cue is still cancelled; the next exact recording alone plays (0.328024ms)
+✔ recordings are explicitly installed, safe, local and not invented on missing audio (2.690855ms)
+✔ opening, episode briefing, dialogue, mission cue and ending play sequentially without overlap (0.54357ms)
+✔ pause, resume, scene interruption, disabled preference and explicit replay are independent (0.307243ms)
+✔ playback failures are surfaced and pending recordings are not played as if successful (0.253783ms)
+✔ recording catalog has unique exact keys, all nine chapter briefings/endings, both fictional roles and no archival quotation audio (0.625372ms)
+✔ pause invalidates an interrupted media play promise without discarding either role’s queued dialogue (0.631702ms)
+✔ late rejection from an older attempt cannot interrupt a successful resume in either role (1.663918ms)
+✔ play status waits for media confirmation and a genuine current resume failure still surfaces (0.37806ms)
+✔ scene changes and repeated pauses suppress obsolete media resolutions and rejections (0.242125ms)
+✔ a pending manifest retains opening and chapter narration for all nine briefings (0.579883ms)
+✔ scene transitions discard stale briefings, retain the current role and respect pause while loading (0.669328ms)
+✔ mute and explicit replay are respected before the manifest resolves (0.177357ms)
+✔ manifest failure is truthful and deferred requests cannot grow without bound (0.283357ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1036.65251

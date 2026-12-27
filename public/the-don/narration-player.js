@@ -17,12 +17,17 @@ export function parseNarrationManifest(value){
  }
  return clips;
 }
+// HAVE_CURRENT_DATA (2) means a frame is available at the current playhead,
+// not enough future data to advance. Keep status and facial amplitude silent
+// until the media has future data. Test doubles without readyState are allowed.
+const mediaCanAdvance=a=>!!(a&&a.paused!==true&&a.ended!==true&&!a.seeking
+ &&(typeof a.readyState!=='number'||a.readyState>=3));
 export class NarrationPlayer{
  constructor({makeAudio,onStatus=()=>{},enabled=true}){
   this.makeAudio=makeAudio;this.onStatus=onStatus;this.enabled=enabled;this.clips=new Map();
   this.pending=[];this.waiting=[];this.loading=false;this.active=null;this.activeFile=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;this.gameplayCaption=null;
  }
- status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:!!this.active&&this.started&&!this.paused,problem:this.problem};}
+ status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:this.started&&!this.paused&&mediaCanAdvance(this.active),problem:this.problem};}
  notify(){this.onStatus(this.status());}
  beginLoad(){
   if(this.loading)return;
@@ -84,8 +89,7 @@ export class NarrationPlayer{
  isPlayingGameplayCaption(message){
   const a=this.active;
   return !!(message&&message===this.gameplayCaption&&a&&this.started&&!this.paused
-    &&a.paused!==true&&a.ended!==true&&!a.seeking
-    &&(typeof a.readyState!=='number'||a.readyState>=2));
+    &&mediaCanAdvance(a));
  }
 
  // Only the exact currently displayed fictional Don caption may move his lips.
@@ -97,8 +101,7 @@ export class NarrationPlayer{
  isSpeakingCaption(message){
   const a=this.active,file=this.clips.get('caption:'+message);
   return !!(file&&file===this.activeFile&&speechDuration(file)>0&&a&&this.started&&!this.paused
-    &&a.paused!==true&&a.ended!==true&&!a.seeking
-    &&(typeof a.readyState!=='number'||a.readyState>=2));
+    &&mediaCanAdvance(a));
  }
  speechLevel(message){
   return this.isSpeakingCaption(message)?speechEnvelope(this.activeFile,this.active.currentTime):0;

@@ -1,0 +1,41 @@
+# THE DON — playback readiness and facial synchronization (December 27, 2026 CST)
+
+**Reserve only.** Parent `b18c3d7caa3b27059e15eb212aaa05865f8f714d` on dedicated `the-don-production`; main separately pinned at `9bf2373db22ee3baba8caef0148b3544141f71ba`. No new narration, music, models, fictional dialogue, historical quotes, mission mechanics, other games, shared engine, save/input, financial logic or geographic data changed.
+
+## Verified defect and fix
+
+After a media play promise resolves, the prior player treated readyState 2 as advancing speech, and status could continue reporting playback even on a paused, ended, seeking or under-buffered element. At the two original Don check-ins' energized media-clock samples (.40 s and .44 s), the old energy envelope can remain held at .71 and .80 even when the next data is not available. In actual playing Episode 1 with a controlled current-data-only fault, the old face held open at .0111 even though the audio was paused by the diagnostic.
+
+[MDN's media readyState reference](https://developer.mozilla.org/en-US/docs/Web/API/HTMLMediaElement/readyState), checked December 27, 2026, distinguishes HAVE_CURRENT_DATA (2) from HAVE_FUTURE_DATA (3). The latter has data beyond the current position. Use one local predicate for queried playback status, current caption playback and measured speech amplitude: no paused/ended/seeking media; require numeric readyState >=3 instead of >=2. Existing synchronous test doubles without readyState remain compatible. Keep the exact existing media time and energy envelope, so ordinary playback resumes at its own position without generating speech, adding timing oscillator, changing the queue or restarting sound. Existing play-promise generation, caption preemption, mute, pause/resume, expiry, and role guards unchanged. Status query is accurate; this change does not add media readiness event subscriptions or any new user-interface message. Input and appearance outside articulation unchanged.
+
+## Measured evidence
+
+| Test observation | Baseline | Candidate |
+|---|---:|---:|
+| Original line-0020 energy at .40 s, injected current-data-only state | .71 | 0 |
+| Original line-0021 energy at .44 s, injected current-data-only state | .80 | 0 |
+| Desktop held mouth aperture, actual game with injected state | .0111 | .0040 |
+| Touch held mouth aperture, actual game with injected state | .0111 | .0040 |
+| New focused Node regression groups | 0/3 | 3/3 |
+| Inherited scoped Node groups, both snapshots | 36/36 | 36/36 |
+
+Node 24.24.0: parent 36/39, candidate **39/39**. Scoped tests include core, narration, gameplay-caption preemption, dialogue priority, pause timeline, original iris/auricle/garment geometry and new readiness cases. No claim of rerunning all 107 existing branch tests or repository-wide suites. The prior seven gameplay-caption tests pass unchanged, including late-manifest expiry and buffering cancellation. New groups also confirm ordinary HAVE_FUTURE_DATA progression, no media replacement, mute/forced replay, wrong-caption protection and preemption of a buffered line by a priority cue.
+
+Downloaded exact branch source/scene files and all 29 original recordings through repository connector; all 61 fetched source/test/asset blobs verified by Git blob-hash comparison before edits (including separately fetched additional tests; see source fixtures listed below). Three 0.170.0 from cached project tarball SHA-512 `1502be2c4a587347c10fe27c83aa12132c8dce3a7e43b2acd42e7af1659aa0c44b5be4e434d5a67a759e1a0263575d3919dfa9ff6aa5d5972362f3623d9061b9`. Exact shared game-input module staged in the loopback fixture. The prior source recording catalog and manifest unchanged; FFmpeg independently recomputed all **29/29** decoded waveform checks. 29 of 230 exact catalog clips installed, 201 absent. Main manifest remains empty; inspected audio branch unchanged. No new rights-cleared media identified in those inspected refs, no acquired copyrighted music, generated replacement or new voice.
+
+Actual Chromium 158.0.8127.0 / software WebGL, desktop 1366×768 and emulated touch 390×844. Baseline and candidate actually loaded Episode 1, clicked existing opening/briefing playback, entered alongside mode, and invoked original check-in with keyboard E / touch Interact. Diagnostic intercepted the audio constructor solely for a local Web Audio analyzer and controlled fault: pause native audio, report unpaused / readyState=2 and freeze reported media time at .40 s. Both rendered two game frames before taking the sample. Restore real properties and native play, then test actual resumed speech, in-game pause/resume, mute and actual keyboard/touch input. The real native readyState remained 4 during injection; **not an actual network outage** or new media data. The analyzer may retain samples during a pause; no speaker microphone listening. An initial attempt timed out after screenshot capture consumed the cue; final harness omits fault screenshot during playback and all four diagnostic cases passed to completion. Candidate asserts neutral articulation. The final screenshot after muting/movement documents actual playable UI, not a matched-camera face render.
+
+| Profile | Candidate original opening RMS | Original briefing RMS | Check-in RMS before fault | Aperture restored on actual speech | Movement X after mute |
+|---|---:|---:|---:|---:|---:|
+| Desktop | .20406 | .10764 | .26862 | .0089 | .5 |
+| Emulated touch | .11917 | .19042 | .24700 | .0140 | 1.8 |
+
+All four paired sessions had zero uncaught page errors, preserved same caption and same media element during transient simulated fault. Independent existing iris browser test passed both candidate desktop alongside and touch play-as-Don: actual movement 1.2 units each, pause/inspection preserved progress, both inspected faces on screen, restored play, zero uncaught page errors. No geometry change, no new render-tier or asset; no environment or identical-camera environment claim. Captures [desktop baseline](before-desktop-played.jpg), [desktop candidate](after-desktop-played.jpg), [touch baseline](before-touch-played.jpg), [touch candidate](after-touch-played.jpg) visually inspected for retained controls; moving poses and game state differ, not image-matched for geometry. This is software rendering, actual device audio, physical mobile/controllers, GPU FPS, phoneme/viseme alignment, full nine-chapter playback, CI and full build remain HOLD.
+
+## Reproduce
+
+Stage exact Don branch files, the original MP3s, pinned Three at public/casino-floor/three.module.js, exact shared game-input.js and root ESM package setting. Run selected Node tests: core, narration, caption-timeline, dialogue-priority, gameplay-caption-audio, iris-contact, garment, auricle and media-readiness under the-don-tests/*.test.mjs. Run python the-don-tests/verify_reconciled_audio.py. Serve each exact public folder on loopback and run THE_DON_BASE_URL=http://127.0.0.1:8754 THE_DON_VARIANT=before THE_DON_EVIDENCE=/tmp/don-ready CHROMIUM_EXECUTABLE=/path/to/chromium python the-don-tests/media_readiness_browser.py. For candidate use THE_DON_VARIANT=after and candidate port. No outside requests needed. The browser was extracted from existing cached @sparticuz/chromium 158.0.1 tarball SHA-512 `0e47bee3d11584765316268d57ae55efe53458240cbd0a757034acd78cf2e6548fbb9850824bf4675dcbf493827d328c18898712137d47f0653ae80b13e1b957`; no new repo dependencies or third-party code imported.
+
+## Release and next step
+
+All six dedicated workflow definitions and 24 main definitions re-read (23 unchanged main, one new Scream gate; six unchanged Don). Cloudflare main only, Azure main/azure-* only, voices branch only, Scream PR-only; no deployment trigger on dedicated Don ref. No PR against main for diverged dedicated branch. Main's unrelated workflow results: Cloudflare 52183278583 successful, Azure 52183278543 failed. No production action. Coverage ledger records 60 door IDs and new Scream V4 route separately. Prior NASA LRO #322 and code SDK #292 still reserve, no newly acquired space model or SDK this pass. Next: missing approved exact voice clips first; otherwise independent original hair/neck refinement or next distinct portfolio environment once conflicts clear. 

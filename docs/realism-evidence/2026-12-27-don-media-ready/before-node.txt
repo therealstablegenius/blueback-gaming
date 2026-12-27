@@ -1,0 +1,115 @@
+✔ Don ears are two closed, mirrored, outward-wound original skin surfaces; no shell gaps or separate dark inserts (148.659342ms)
+ℹ {"name":"don-ear-left","triangles":640,"vertices":322,"edges":960,"volume":0.0010056929860862783,"minArea":0.000012509655420929035,"bounds":[[-0.33421579003334045,-0.09700000286102295,-0.06312166899442673],[-0.2101731151342392,0.08900000154972076,0.06261642277240753]]}
+ℹ {"name":"don-ear-right","triangles":640,"vertices":322,"edges":960,"volume":0.0010056929860862783,"minArea":0.000012509655420929035,"bounds":[[0.2101731151342392,-0.09700000286102295,-0.06312166899442673],[0.33421579003334045,0.08900000154972076,0.06261642277240753]]}
+✔ cartilage ridges and bowl are measurable geometry with medial attachment and outer projection, across existing face poses (123.087075ms)
+ℹ [{"side":-1,"helixAboveBowl":0.03699999253290892,"internalRidge":0.015000084342457351,"buried":-0.07384517089218345,"exposed":0.04011197865090388},{"side":1,"helixAboveBowl":0.03699999253290892,"internalRidge":0.015000084342457351,"buried":-0.07363714044564063,"exposed":0.040165620010212066}]
+✔ paused captions preserve the exact remaining duration, including repeated inspection overlays (2.258193ms)
+✔ the actual game pause/resume handlers restore the exact fictional caption and facial context in all 18 role/chapter fixtures, without queuing it twice (8.698968ms)
+✔ expired captions and panel transitions cannot resurrect a prior speaker or queue a bogus resume recording (0.640064ms)
+✔ nine distinct episodes, both protagonist roles, valid initial state (7.235352ms)
+✔ movement, shield, independent companion and deterministic drone population (16.625661ms)
+✔ collect, rescue, escort, defense and boss missions all support completion (29.729546ms)
+✔ failure, storage reset fallback, no invalid mode (4.806622ms)
+✔ recurring advice cannot cut off opening dialogue or starve context-aware responses in all nine episodes and both roles (13.08083ms)
+✔ objective and recovery events still immediately supersede dialogue, even alongside a repeated advisory (0.661376ms)
+✔ an isolated advice remains visible at idle; repeat advice cannot prolong it or interrupt a manual check-in (0.699044ms)
+✔ urgent mission cue preempts the actual spoken fictional caption, never queuing stale speech (3.426253ms)
+✔ grouped recorded captions budget the sum of their measured durations and play only those clips in displayed order (1.581983ms)
+✔ repeated important status does not restart a still displayed recording or queue a duplicate (0.51772ms)
+✔ an unrecorded caption is still displayed but immediately cancels the old recording and queued group (0.47098ms)
+✔ late manifest keeps only the latest visible caption; expiration discards deferred audio (0.851193ms)
+✔ actual media may hold current caption beyond nominal budget, but buffering stops holding it; pause resumes without duplication (0.720756ms)
+✔ gameplay duration metadata exactly matches local original recording reconciliation, including both fictional lines (0.509928ms)
+✔ both hero outfits replace rigid segments with four closed, normalized two-bone PBR surfaces (257.992248ms)
+✔ real gait poses continuously bend the weighted cloth while cuffs remain attached under world transforms (137.613363ms)
+✔ Don iris and circular pupil have shallow continuous indexed relief, radial color and lower triangle count (194.011823ms)
+ℹ [{"triangles":288,"vertices":193,"pupilAspect":1,"colorVertices":160},{"triangles":288,"vertices":193,"pupilAspect":1,"colorVertices":160}]
+✔ actual sclera ray contact across neutral, gaze extremes and expression pairs: no iris gap or bead protrusion (630.395447ms)
+ℹ {"minLift":0.000649303145861424,"maxLift":0.001384279893153817,"misses":0,"samples":2520,"maxGaze":0.019562330516028653}
+✖ both recorded fictional lines go neutral during HAVE_CURRENT_DATA and resume at the exact unchanged media time (11.187387ms)
+✖ notice states agree on readiness without changing explicit replay, pause, seeking or wrong caption ownership (1.16126ms)
+✖ a superseded buffered cue is still cancelled; the next exact recording alone plays (0.629619ms)
+✔ recordings are explicitly installed, safe, local and not invented on missing audio (1.782145ms)
+✔ opening, episode briefing, dialogue, mission cue and ending play sequentially without overlap (0.47813ms)
+✔ pause, resume, scene interruption, disabled preference and explicit replay are independent (0.608847ms)
+✔ playback failures are surfaced and pending recordings are not played as if successful (0.249536ms)
+✔ recording catalog has unique exact keys, all nine chapter briefings/endings, both fictional roles and no archival quotation audio (0.833306ms)
+✔ pause invalidates an interrupted media play promise without discarding either role’s queued dialogue (0.580154ms)
+✔ late rejection from an older attempt cannot interrupt a successful resume in either role (1.512519ms)
+✔ play status waits for media confirmation and a genuine current resume failure still surfaces (0.430939ms)
+✔ scene changes and repeated pauses suppress obsolete media resolutions and rejections (0.576408ms)
+✔ a pending manifest retains opening and chapter narration for all nine briefings (1.011965ms)
+✔ scene transitions discard stale briefings, retain the current role and respect pause while loading (0.878613ms)
+✔ mute and explicit replay are respected before the manifest resolves (0.197418ms)
+✔ manifest failure is truthful and deferred requests cannot grow without bound (0.197788ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 36
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1217.660265
+
+✖ failing tests:
+
+test at the-don-tests/media-readiness.test.mjs:21:1
+✖ both recorded fictional lines go neutral during HAVE_CURRENT_DATA and resume at the exact unchanged media time (11.187387ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0.71 !== 0
+  
+      at TestContext.<anonymous> (file://<baseline>/the-don-tests/media-readiness.test.mjs:30:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0.71,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/media-readiness.test.mjs:37:1
+✖ notice states agree on readiness without changing explicit replay, pause, seeking or wrong caption ownership (1.16126ms)
+  AssertionError [ERR_ASSERTION]: readyState
+  
+  true !== false
+  
+      at TestContext.<anonymous> (file://<baseline>/the-don-tests/media-readiness.test.mjs:41:26)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/media-readiness.test.mjs:51:1
+✖ a superseded buffered cue is still cancelled; the next exact recording alone plays (0.629619ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  0.71 !== 0
+  
+      at TestContext.<anonymous> (file://<baseline>/the-don-tests/media-readiness.test.mjs:54:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0.71,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
