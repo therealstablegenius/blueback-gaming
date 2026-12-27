@@ -56,6 +56,82 @@ const PROP = {
   forms: (g) => { part(g, G.box, M.wood, 0, 0.55, 0, 3, 1.1, 1.4); part(g, G.cap, M.dark, 0, 1.4, -0.9, 0.9); part(g, G.ball, M.clay, 0, 2.3, -0.9, 0.44); part(g, G.cyl, M.dark, 0, 2.68, -0.9, 0.4, 0.4, 0.4); for (let k = 0; k < 4; k++) part(g, G.box, M.bone, -1 + k * 0.6, 1.3 + (k % 2) * 0.12, 0, 0.45, 0.4 + (k % 3) * 0.2, 0.6); },
   bridge: () => {}, beast: () => {},
 };
+// Dubai's first nightmare is a fictional coffee house, not a London pub.
+// The original, metre-scale prop is cached once: stage teardown detaches the
+// clone, just like the existing shared G/M resources. Each world retains
+// one clone, including its instance buffers, across repeated entrances.
+let dubaiCoffeehouseModel;
+function dubaiCoffeehouseProp() {
+  if (!dubaiCoffeehouseModel) {
+    const g = new THREE.Group(); g.name = 'dxb-fictional-coffeehouse';
+    const timber = std(0x503322, 0, 0, { roughness: 0.78 });
+    const edge = std(0x372318, 0, 0, { roughness: 0.66 });
+    const brass = std(0xb88b46, 0, 0, { metalness: 0.82, roughness: 0.34 });
+    const ceramic = std(0xe5d5ad, 0, 0, { roughness: 0.4 });
+    const add = (name, geo, mat, x=0, y=0, z=0) => {
+      const m = new THREE.Mesh(geo, mat); m.name = name; m.position.set(x,y,z); g.add(m); return m;
+    };
+    const revolve = (profile, segments=24) =>
+      new THREE.LatheGeometry(profile.map(([r,y]) => new THREE.Vector2(r,y)), segments);
+    // A 1.60 m round tabletop, 0.78 m high; all four legs bear on the
+    // existing flat nightmare plane. The apron's solid rim overlaps the top.
+    add('tabletop', new THREE.CylinderGeometry(0.8,0.8,0.07,32), timber,0,0.745,0);
+    add('apron', new THREE.CylinderGeometry(0.60,0.60,0.1,24), edge,0,0.665,0);
+    const legGeo = new THREE.CylinderGeometry(0.055,0.042,0.62,12);
+    const legs = new THREE.InstancedMesh(legGeo,timber,4); legs.name='legs';
+    let i=0;
+    for (const x of [-0.39,0.39]) for (const z of [-0.39,0.39])
+      legs.setMatrixAt(i++,new THREE.Matrix4().makeTranslation(x,0.31,z));
+    legs.instanceMatrix.needsUpdate=true; g.add(legs);
+    // Low brass serving tray with a turned rim. Cup and pot foot planes
+    // sit on the tray's 0.798 m usable surface, not inside it.
+    add('tray',revolve([[0,0],[0.249,0],[0.265,0.008],[0.28,0.025],[0.28,0.033],
+      [0.26,0.033],[0.249,0.018],[0,0.018]]),brass,0,0.78,0);
+    const y=0.798, px=-0.045;
+    add('dallah-body',revolve([[0,0],[0.045,0],[0.05,0.01],[0.058,0.035],
+      [0.059,0.073],[0.052,0.102],[0.039,0.144],[0.042,0.17],
+      [0.054,0.195],[0.054,0.2],[0.045,0.219],[0.019,0.236],
+      [0.012,0.25],[0.006,0.26],[0,0.26]]),brass,px,y,0);
+    // A curved handle returns into the vessel at both ends.
+    const handle = new THREE.CatmullRomCurve3([
+      [-0.039,0.174],[-0.088,0.181],[-0.105,0.123],[-0.087,0.065],[-0.053,0.055]
+    ].map(([x,h])=>new THREE.Vector3(x,h,0)));
+    add('dallah-handle',new THREE.TubeGeometry(handle,16,0.009,8,false),brass,px,y,0);
+    // Original tapered, upturned spout; the last two rings form a short
+    // return into its mouth, rather than a solid decorative cone.
+    const curve = new THREE.CatmullRomCurve3([
+      [0.046,0.085],[0.084,0.107],[0.108,0.152],[0.121,0.187],[0.14,0.205]
+    ].map(([x,h])=>new THREE.Vector3(x,h,0)));
+    const pos=[], idx=[], rings=14, sides=10;
+    const ring=(t,r,back=0)=>{
+      const p=curve.getPoint(t), d=curve.getTangent(t).normalize();
+      p.addScaledVector(d,-back);
+      for(let k=0;k<sides;k++) {
+        const a=k*2*Math.PI/sides, c=Math.cos(a)*r;
+        pos.push(p.x-d.y*c,p.y+d.x*c,p.z+Math.sin(a)*r);
+      }
+    };
+    for(let k=0;k<=rings;k++) ring(k/rings,0.017-0.009*k/rings);
+    ring(1,0.0055); ring(1,0.0055,0.012);
+    for(let j=0;j<rings+2;j++) for(let k=0;k<sides;k++){
+      const a=j*sides+k,b=j*sides+(k+1)%sides,c=a+sides,d=b+sides;
+      idx.push(a,b,c,b,d,c);
+    }
+    const spout=new THREE.BufferGeometry();
+    spout.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));spout.setIndex(idx);spout.computeVertexNormals();
+    add('dallah-spout',spout,brass,px,y,0);
+    // Two small, open handleless cups with closed bases and hollow bowls.
+    const cupGeo=revolve([[0,0],[0.024,0],[0.024,0.006],[0.036,0.053],
+      [0.036,0.064],[0.032,0.064],[0.029,0.047],[0.019,0.008],[0,0.008]],20);
+    const cups=new THREE.InstancedMesh(cupGeo,ceramic,2); cups.name='cups';
+    cups.setMatrixAt(0,new THREE.Matrix4().makeTranslation(0.11,y,0.10));
+    cups.setMatrixAt(1,new THREE.Matrix4().makeTranslation(0.12,y,-0.095));
+    cups.instanceMatrix.needsUpdate=true; g.add(cups);
+    dubaiCoffeehouseModel=g;
+  }
+  return dubaiCoffeehouseModel.clone(true);
+}
+
 /** The moon over London: one sprite, drawn once on a small canvas (disc, soft glow, a few seas). No texture download. */
 function moonSprite() {
   const n = 128, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), h = n / 2;
@@ -128,8 +204,11 @@ export class NightmareWorld {
   clear() { if (this.stage) { this.scene.remove(this.stage); this.stage.traverse((o) => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } }); } this.stage = null; this.light.intensity = 0; }
   build() {
     this.clear(); const a = this.run.active, s = a.s, root = this.stage = new THREE.Group(); this.scene.add(root);
-    const prop = new THREE.Group(); prop.position.set(s.x, 0, s.z); PROP[s.kind](prop); root.add(prop); this.prop = prop;
-    const sg = labelSprite(SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
+    const prop = new THREE.Group(); prop.position.set(s.x, 0, s.z);
+    const dubaiCoffeehouse = CITY.id === 'dxb' && s.id === 1 && s.kind === 'pub';
+    if (dubaiCoffeehouse) prop.add(this.dubaiCoffeehouse ||= dubaiCoffeehouseProp()); else PROP[s.kind](prop);
+    root.add(prop); this.prop = prop;
+    const sg = labelSprite(dubaiCoffeehouse ? s.title : SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
     this.nodes = a.nodes.map((n) => { const g = new THREE.Group(); NODE[n.kind](g); root.add(g); return g; }); this.foes = [];
     if (s.kind === 'dishes') { const f = new THREE.Mesh(new THREE.CircleGeometry(17, 20, -0.3, 0.6), M.gaze); f.rotation.x = -Math.PI / 2; this.gaze = new THREE.Group(); this.gaze.position.set(s.x, 0.45, s.z); this.gaze.add(f); root.add(this.gaze); }
     if (s.kind === 'gallery') { this.ring = new THREE.Mesh(G.ring, M.shock); this.ring.rotation.x = -Math.PI / 2; this.ring.position.set(s.x, 0.5, s.z); root.add(this.ring); }

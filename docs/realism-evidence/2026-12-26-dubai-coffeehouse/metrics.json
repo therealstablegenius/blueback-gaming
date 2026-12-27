@@ -1,0 +1,372 @@
+{
+  "unchangedScenePairs": 44,
+  "before": {
+    "meshes": 2,
+    "tri": 112,
+    "textures": 0,
+    "bounds": [
+      [
+        -0.7799423217773438,
+        0,
+        -0.8
+      ],
+      [
+        0.7799423217773438,
+        1.3499999999999999,
+        0.8
+      ]
+    ],
+    "all": {
+      "unnamed1": [
+        {
+          "min": [
+            -0.7799423217773438,
+            0,
+            -0.8
+          ],
+          "max": [
+            0.7799423217773438,
+            1.1,
+            0.8
+          ]
+        }
+      ],
+      "unnamed2": [
+        {
+          "min": [
+            -0.09749279022216797,
+            1.05,
+            -0.1
+          ],
+          "max": [
+            0.09749279022216797,
+            1.3499999999999999,
+            0.1
+          ]
+        }
+      ]
+    }
+  },
+  "after": {
+    "meshes": 8,
+    "tri": 2640,
+    "textures": 0,
+    "bounds": [
+      [
+        -0.800000011920929,
+        0,
+        -0.800000011920929
+      ],
+      [
+        0.800000011920929,
+        1.0579999904632569,
+        0.800000011920929
+      ]
+    ],
+    "all": {
+      "tabletop": [
+        {
+          "min": [
+            -0.800000011920929,
+            0.7099999998509884,
+            -0.800000011920929
+          ],
+          "max": [
+            0.800000011920929,
+            0.7800000001490116,
+            0.800000011920929
+          ]
+        }
+      ],
+      "apron": [
+        {
+          "min": [
+            -0.6000000238418579,
+            0.614999999254942,
+            -0.6000000238418579
+          ],
+          "max": [
+            0.6000000238418579,
+            0.7150000007450581,
+            0.6000000238418579
+          ]
+        }
+      ],
+      "legs": [
+        {
+          "min": [
+            -0.44499998539686203,
+            0,
+            -0.44499998539686203
+          ],
+          "max": [
+            -0.3349999859929085,
+            0.6200000047683716,
+            -0.3349999859929085
+          ]
+        },
+        {
+          "min": [
+            -0.44499998539686203,
+            0,
+            0.3349999859929085
+          ],
+          "max": [
+            -0.3349999859929085,
+            0.6200000047683716,
+            0.44499998539686203
+          ]
+        },
+        {
+          "min": [
+            0.3349999859929085,
+            0,
+            -0.44499998539686203
+          ],
+          "max": [
+            0.44499998539686203,
+            0.6200000047683716,
+            -0.3349999859929085
+          ]
+        },
+        {
+          "min": [
+            0.3349999859929085,
+            0,
+            0.3349999859929085
+          ],
+          "max": [
+            0.44499998539686203,
+            0.6200000047683716,
+            0.44499998539686203
+          ]
+        }
+      ],
+      "tray": [
+        {
+          "min": [
+            -0.2800000011920929,
+            0.78,
+            -0.2800000011920929
+          ],
+          "max": [
+            0.2800000011920929,
+            0.8129999998211861,
+            0.2800000011920929
+          ]
+        }
+      ],
+      "dallah-body": [
+        {
+          "min": [
+            -0.10400000035762787,
+            0.798,
+            -0.05900000035762787
+          ],
+          "max": [
+            0.01400000035762787,
+            1.0579999904632569,
+            0.05900000035762787
+          ]
+        }
+      ],
+      "dallah-handle": [
+        {
+          "min": [
+            -0.15881555348634718,
+            0.8443652312755585,
+            -0.008999999612569809
+          ],
+          "max": [
+            -0.08272535547614097,
+            0.9901771466732026,
+            0.008999999612569809
+          ]
+        }
+      ],
+      "dallah-spout": [
+        {
+          "min": [
+            -0.00751600608229637,
+            0.8682868178486824,
+            -0.016167961061000824
+          ],
+          "max": [
+            0.10050140500068665,
+            1.0088081430196763,
+            0.016167961061000824
+          ]
+        }
+      ],
+      "cups": [
+        {
+          "min": [
+            0.07400000095367432,
+            0.7979999780654907,
+            0.06400000303983688
+          ],
+          "max": [
+            0.1459999978542328,
+            0.8619999811053276,
+            0.13599999994039536
+          ]
+        },
+        {
+          "min": [
+            0.08399999886751175,
+            0.7979999780654907,
+            -0.13099999725818634
+          ],
+          "max": [
+            0.15599999576807022,
+            0.8619999811053276,
+            -0.05900000035762787
+          ]
+        }
+      ]
+    }
+  },
+  "beforeSign": "THE SLAUGHTERED LAMB'S COUSIN",
+  "afterSign": "THE COFFEE HOUSE THAT NEVER CLOSED",
+  "targetRulesParity": true,
+  "targetDoorMeshesParity": true,
+  "repeatEntryReuse": true,
+  "browser": [
+    {
+      "mode": "desktop",
+      "tag": "before",
+      "start": {
+        "calls": 9,
+        "triangles": 946,
+        "label": "THE SLAUGHTERED LAMB'S COUSIN",
+        "steps": 0,
+        "done": false,
+        "stageCleared": false,
+        "events": [
+          "start"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "end": {
+        "calls": 2,
+        "triangles": 4,
+        "steps": 3,
+        "done": true,
+        "stageCleared": true,
+        "events": [
+          "start",
+          "good",
+          "fold",
+          "good",
+          "fold",
+          "win"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "mode": "desktop",
+      "tag": "after",
+      "start": {
+        "calls": 15,
+        "triangles": 3474,
+        "label": "THE COFFEE HOUSE THAT NEVER CLOSED",
+        "steps": 0,
+        "done": false,
+        "stageCleared": false,
+        "events": [
+          "start"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "end": {
+        "calls": 2,
+        "triangles": 4,
+        "steps": 3,
+        "done": true,
+        "stageCleared": true,
+        "events": [
+          "start",
+          "good",
+          "fold",
+          "good",
+          "fold",
+          "win"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "mode": "touch",
+      "tag": "before",
+      "start": {
+        "calls": 10,
+        "triangles": 1342,
+        "label": "THE SLAUGHTERED LAMB'S COUSIN",
+        "steps": 0,
+        "done": false,
+        "stageCleared": false,
+        "events": [
+          "start"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "end": {
+        "calls": 2,
+        "triangles": 4,
+        "steps": 3,
+        "done": true,
+        "stageCleared": true,
+        "events": [
+          "start",
+          "good",
+          "fold",
+          "good",
+          "fold",
+          "win"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "errors": [],
+      "passed": true
+    },
+    {
+      "mode": "touch",
+      "tag": "after",
+      "start": {
+        "calls": 16,
+        "triangles": 3870,
+        "label": "THE COFFEE HOUSE THAT NEVER CLOSED",
+        "steps": 0,
+        "done": false,
+        "stageCleared": false,
+        "events": [
+          "start"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "end": {
+        "calls": 2,
+        "triangles": 4,
+        "steps": 3,
+        "done": true,
+        "stageCleared": true,
+        "events": [
+          "start",
+          "good",
+          "fold",
+          "good",
+          "fold",
+          "win"
+        ],
+        "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      },
+      "errors": [],
+      "passed": true
+    }
+  ]
+}
