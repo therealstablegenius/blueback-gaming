@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blueback · Federal Highway &amp; Waterways Concept</title>
+<style>
+:root{color-scheme:light;font-family:system-ui,sans-serif;background:#eef2f5;color:#182a3a}
+*{box-sizing:border-box}body{margin:0;overflow:hidden}canvas{display:block;touch-action:none}
+#panel{position:absolute;top:12px;left:12px;max-width:min(365px,calc(100vw - 24px));background:rgba(255,255,255,.96);padding:14px;border-radius:12px;box-shadow:0 4px 20px #162c3e26;z-index:1}
+h1{font-size:17px;margin:0 0 7px}p{margin:6px 0;font-size:13px;line-height:1.4}.status{color:#516375}button{font:inherit;font-size:13px;padding:8px 12px;margin:6px 4px 0 0;border:1px solid #c9d4dd;color:#20374e;background:white;border-radius:7px;cursor:pointer;min-height:42px}button:focus-visible{outline:3px solid #1274a4;outline-offset:2px}button:disabled{opacity:.5;cursor:default}
+#legend{display:flex;gap:9px;flex-wrap:wrap;font-size:12px;margin-top:10px}.dot{display:inline-block;width:9px;height:9px;border-radius:100%;margin-right:4px}
+#notice{color:#7a4319;font-weight:600}
+</style>
+<script type="importmap">{"imports":{"three":"../../node_modules/three/build/three.module.js","three/addons/":"../../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="panel" aria-label="Transportation scene controls">
+<h1>Highway &amp; Waterways · 3D concept</h1>
+<p id="notice">Synthetic demonstration — not a real federal map.</p>
+<p>Drag or use touch to orbit. Scroll or pinch to zoom. Right-click to pan.</p>
+<button id="pause" type="button" aria-pressed="false" disabled>Pause barges</button>
+<button id="reset" type="button" disabled>Reset view</button>
+<p id="status" class="status" role="status">Loading the 3D scene…</p>
+<div id="legend" aria-label="Map legend"><span><i class="dot" style="background:#475569"></i>Road</span><span><i class="dot" style="background:#3a82a8"></i>Water</span><span><i class="dot" style="background:#6b9a53"></i>Land</span><span><i class="dot" style="background:#cbd5e1"></i>Structures</span></div>
+</section>
+<script type="module" src="./scene.mjs"></script>
+</body>
+</html>
