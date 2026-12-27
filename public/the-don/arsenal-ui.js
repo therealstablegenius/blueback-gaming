@@ -1,5 +1,5 @@
 import {EPISODES} from './campaign.js';
-import {utilityComparison} from './arsenal-compare.js';
+import {utilityComparison,campaignLoadoutPlan} from './arsenal-compare.js';
 import {MODEL_IDS} from './arsenal-models.js';
 import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,browseEquipment,catalogCanInspect,CATALOG_DOMAINS,CATALOG_READINESS_LABELS,validUtility,utilityChapterFit,utilityDebrief} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
@@ -42,6 +42,40 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     describe();
     scopeButton.focus();
   });
+  // Optional read-only overview of the active role's nine briefing slots.
+  // Keep the list collapsed on chapter entry and outside the render loop.
+  const planToggle=document.createElement('button'),plan=document.createElement('section');
+  const planSummary=document.createElement('p'),planList=document.createElement('ol');
+  planToggle.id='utility-plan-toggle';planToggle.type='button';
+  planToggle.setAttribute('aria-controls','utility-campaign-plan');
+  plan.id='utility-campaign-plan';plan.hidden=true;
+  plan.setAttribute('aria-label','Campaign loadout plan');
+  planSummary.setAttribute('role','status');planList.className='campaign-loadout-list';
+  plan.append(planSummary,planList);description.before(planToggle);description.before(plan);
+  function renderPlan(){
+    if(plan.hidden)return;
+    const entries=campaignLoadoutPlan(loadout,role,EPISODES);
+    const pins=entries.filter(entry=>entry.pinned).length,unavailable=entries.filter(entry=>!entry.compatible).length;
+    planSummary.textContent=(role==='don'?'The Don':'Companion')+' · '+pins+' pinned · '+unavailable+' incompatible episode'+(unavailable===1?'':'s')+(loadout.saved()?'':' · Session only; local saving unavailable');
+    planList.replaceChildren();
+    for(const entry of entries){
+      const row=document.createElement('li'),heading=document.createElement('b'),choice=document.createElement('span'),fit=document.createElement('small');
+      row.dataset.episode=String(entry.episode);row.dataset.compatible=String(entry.compatible);
+      if(entry.episode===episode)row.setAttribute('aria-current','step');
+      heading.textContent='Episode '+entry.episode+' · '+entry.chapter+(entry.episode===episode?' (current)':'');
+      choice.textContent=entry.name+' · '+(entry.pinned?'Pinned':'Role default');
+      fit.textContent=entry.compatible?entry.allowance+' per attempt · '+entry.recharge+' cooldown':entry.note||'Not usable in this episode';
+      if(entry.compatible&&entry.note&&entry.note!=='Activation still depends on mission conditions.')fit.textContent+=' · '+entry.note;
+      row.append(heading,choice,fit);planList.append(row);
+    }
+  }
+  function showPlan(open){
+    plan.hidden=!open;planToggle.setAttribute('aria-expanded',String(open));
+    planToggle.textContent=open?'Hide campaign loadout':'Review 9-episode loadout';
+    if(open)renderPlan();else planList.replaceChildren();
+  }
+  planToggle.addEventListener('click',()=>showPlan(plan.hidden));
+  showPlan(false);
   // The comparison is briefing-only. The candidate is never written to the
   // loadout until a player explicitly selects Equip comparison.
   const comparison=document.createElement('section'),compareLabel=document.createElement('label'),compareSelect=document.createElement('select');
@@ -148,6 +182,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       compareButtons.get(id).disabled=equipped;
     }
     updateComparisonOptions(resetComparison,comparisonCandidate);
+    renderPlan();
   }
   function equip(id,comparisonCandidate){
     if(!validUtility(id))return;
@@ -251,7 +286,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   catalogToggle.addEventListener('click',()=>expand(controls.hidden));
   previewButton.addEventListener('click',()=>onPreview(select.value,previewButton));
-  const setRole=(mode,chapter=1)=>{onClosePreview();comparisonOrigin=null;role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role,episode);describe(true);expand(false)};
+  const setRole=(mode,chapter=1)=>{onClosePreview();comparisonOrigin=null;showPlan(false);role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role,episode);describe(true);expand(false)};
   function update(s){
     const u=utilityStatus(s);
     if(!u)return;

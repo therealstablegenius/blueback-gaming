@@ -27,3 +27,27 @@ test('non-utility IDs, duplicate IDs and unknown IDs do not create misleading co
  }
  assert.equal(utilityComparison('iris','iris',chapter),null);
 });
+
+import {campaignLoadoutPlan} from '../public/the-don/arsenal-compare.js';
+import {createLoadoutSession,STORE_KEY} from '../public/the-don/arsenal.js';
+test('campaign plan reports actual pinned/default utility, chapter-fit and capacity for every utility/role/chapter without writing or refreshing',()=>{
+ let reads=0,writes=0,raw=null;
+ const locker=createLoadoutSession({getItem:key=>{assert.equal(key,STORE_KEY);reads++;return raw},setItem:(key,value)=>{assert.equal(key,STORE_KEY);writes++;raw=value}});
+ for(const role of ['don','ally'])for(const item of UTILITY){
+  assert.ok(locker.equip(role,item.id));
+  for(const ep of EPISODES)assert.ok(locker.equipEpisode(role,ep.id,item.id));
+  const before=[reads,writes,raw];
+  const rows=campaignLoadoutPlan(locker,role,EPISODES);
+  assert.equal(rows.length,9);
+  for(const [i,entry] of rows.entries()){
+   const chapter=EPISODES[i],fit=utilityChapterFit(item,chapter);
+   assert.equal(entry.episode,chapter.id);assert.equal(entry.chapter,chapter.name);
+   assert.equal(entry.id,item.id);assert.equal(entry.pinned,true);
+   assert.equal(entry.compatible,fit.compatible);assert.equal(entry.capacity,fit.capacity);
+   assert.equal(entry.recharge,fit.compatible?item.cooldown+'s':'Not applicable');
+  }
+  assert.deepEqual([reads,writes,raw],before);
+  for(const ep of EPISODES)assert.ok(locker.clearEpisode(role,ep.id));
+  assert.ok(campaignLoadoutPlan(locker,role,EPISODES).every(entry=>!entry.pinned&&entry.id===item.id));
+ }
+});

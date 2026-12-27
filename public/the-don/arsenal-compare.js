@@ -20,3 +20,12 @@ export function utilityComparison(equippedId,candidateId,chapter){
  if(!equipped||!candidate)return null;
  return {equipped,candidate};
 }
+
+// Read-only campaign plan. Use the same briefing snapshot and compatibility
+// contract as the actual equipped utility. Never refresh or persist from here.
+export function campaignLoadoutPlan(loadout,role,chapters){
+ return chapters.map(chapter=>{
+  const entry=summary(loadout.selection(role,chapter.id),chapter);
+  return {...entry,episode:chapter.id,chapter:chapter.name,pinned:loadout.hasOverride(role,chapter.id)};
+ });
+}

@@ -939,3 +939,41 @@ test('briefing pin button scopes dropdown, compare and catalog equip to one epis
   assert.equal(pin.textContent,'Pin to episode 9');
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+test('optional campaign loadout plan stays read-only, refreshes on existing equip/pin actions and follows role/chapter without hidden rows',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let raw=JSON.stringify({don:'float',ally:'caretaker',episodeOverrides:{don:{2:'iris'},ally:{5:'harbor'}}}),writes=0;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:(k,v)=>{writes++;raw=v}},onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const toggle=wrapper.children.find(n=>n.id==='utility-plan-toggle'),plan=wrapper.children.find(n=>n.id==='utility-campaign-plan'),[summary,list]=plan.children;
+  const pin=wrapper.children.find(n=>n.id==='utility-scope').children[0];
+  assert.equal(toggle.getAttribute('aria-controls'),plan.id);
+  assert.equal(toggle.getAttribute('aria-expanded'),'false');assert.ok(plan.hidden);assert.equal(list.children.length,0);
+  ui.setRole('don',2);assert.equal(select.value,'iris');
+  const initial=raw;toggle.click();assert.equal(raw,initial);assert.equal(writes,0);
+  assert.equal(toggle.getAttribute('aria-expanded'),'true');assert.equal(plan.hidden,false);assert.equal(list.children.length,9);
+  const current=()=>list.children.filter(row=>row.getAttribute('aria-current')==='step');
+  assert.equal(current().length,1);assert.equal(current()[0].dataset.episode,'2');
+  assert.match(current()[0].children[1].textContent,/Iris Compass · Pinned/);
+  assert.match(summary.textContent,/The Don · 1 pinned · \d+ incompatible episodes/);
+  assert.match(list.children[2].children[2].textContent,/Not usable in this episode/);
+  assert.equal(list.children[2].dataset.compatible,'false');
+  select.value='mender';select.dispatchEvent(new Event('change'));
+  assert.match(current()[0].children[1].textContent,/Mender Pod · Pinned/);
+  assert.equal(JSON.parse(raw).don,'float');assert.equal(writes,1);
+  pin.click();assert.match(current()[0].children[1].textContent,/Float Petal · Role default/);
+  assert.equal(current()[0].dataset.compatible,'false');assert.equal(writes,2);
+  assert.match(summary.textContent,/0 pinned/);
+  toggle.click();assert.ok(plan.hidden);assert.equal(list.children.length,0);assert.equal(writes,2);
+  const doc={activeElement:toggle};toggle.tabIndex=0;toggle.closest=()=>null;toggle.getClientRects=()=>[{}];
+  assert.ok(navigateMenu({ownerDocument:doc,querySelectorAll:()=>[toggle]},[0]));assert.ok(!plan.hidden);assert.equal(writes,2);
+  ui.setRole('ally',5);assert.ok(plan.hidden);assert.equal(list.children.length,0);assert.equal(select.value,'harbor');
+  toggle.click();assert.match(summary.textContent,/Companion · 1 pinned · 0 incompatible episodes/);
+  assert.match(current()[0].children[1].textContent,/Harbor Lens · Pinned/);
+  assert.match(list.children[1].children[2].textContent,/1 check-in per attempt/);
+  assert.equal(writes,2);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});

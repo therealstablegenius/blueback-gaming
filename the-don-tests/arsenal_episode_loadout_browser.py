@@ -46,6 +46,18 @@ with sync_playwright() as p:
         briefing(1, role)
         assert selected.input_value() == defaults[role]
         assert scope.inner_text() == 'Pin to episode 1'
+        # The plan uses the existing role snapshot. Reading it never writes.
+        plan = page.locator('#utility-campaign-plan')
+        before = stored()
+        press('#utility-plan-toggle')
+        assert plan.is_visible() and plan.locator('li').count() == 9
+        assert plan.locator('li[aria-current=step]').get_attribute('data-episode') == '1'
+        assert '0 pinned' in plan.inner_text() and stored() == before
+        assert page.locator('#utility-plan-toggle').get_attribute('aria-expanded') == 'true'
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        if mobile:
+            boxes = plan.locator('li').evaluate_all('(rows)=>rows.slice(0,2).map(r=>r.getBoundingClientRect().top)')
+            assert boxes[1] > boxes[0], 'portrait plan should use one column'
         if mobile:
             scope.tap()
         else:
@@ -56,7 +68,11 @@ with sync_playwright() as p:
         assert stored()[role] == defaults[role]
         assert stored()['episodeOverrides'][role]['1'] == 'float'
         assert '2 charges' in page.locator('#utility-description').inner_text()
+        assert 'Float Petal · Pinned' in plan.locator('li[aria-current=step]').inner_text()
+        assert '1 pinned' in plan.inner_text()
         briefing(2)
+        assert not plan.is_visible()
+        assert plan.locator('li').count() == 0
         assert scope.inner_text() == 'Pin to episode 2'
         assert selected.input_value() == defaults[role]
         selected.select_option('iris')  # Explicitly updates role default, not episode 1.

@@ -77,3 +77,16 @@
 #result-utility h3{font-size:1rem;color:var(--green);margin:0 0 5px}
 #result-utility p{margin:3px 0;font-size:.88rem;line-height:1.45}
 #result-utility-detail{color:var(--muted)}
+
+/* Optional campaign loadout: nine compact rows, no horizontal scrolling or
+   extra graphics contexts. Current and unavailable states also use text. */
+#utility-plan-toggle{justify-self:start;min-height:44px}
+#utility-campaign-plan{display:grid;gap:6px;min-width:0;padding:9px;border:1px solid #65745d;border-radius:4px}
+.campaign-loadout-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.campaign-loadout-list li{display:grid;gap:3px;min-width:0;padding:7px;border:1px solid #414d46;border-radius:4px;overflow-wrap:anywhere}
+.campaign-loadout-list li[aria-current=step]{border-color:var(--green)}
+.campaign-loadout-list li b{font-size:.76rem;color:var(--text)}
+.campaign-loadout-list li span{font-size:.8rem;color:var(--green)}
+.campaign-loadout-list li small{font-size:.75rem;color:var(--muted);line-height:1.4}
+.campaign-loadout-list li[data-compatible=false] small{color:var(--gold)}
+@media(max-width:520px){.campaign-loadout-list{grid-template-columns:minmax(0,1fr)}}

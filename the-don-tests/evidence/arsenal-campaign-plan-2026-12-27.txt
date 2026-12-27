@@ -1,0 +1,40 @@
+THE DON reserve milestone — December 27, 2026
+Parent: 99cc6d93cb36bcbe291732472f16b588c0acd562
+Command: node --test --test-concurrency=1 the-don-tests/*.test.mjs
+BASELINE
+ℹ tests 230
+ℹ suites 0
+ℹ pass 230
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 23130.035056
+CANDIDATE
+ℹ tests 232
+ℹ suites 0
+ℹ pass 232
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 14895.470025
+FOCUSED
+ℹ tests 28
+ℹ suites 0
+ℹ pass 28
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 973.475125
+BROWSER
+[pid=21][err] /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found
+No browser was launched. No deployment.
+Tested change blob IDs:
+24dfee0d21b03f0558da5be06fe65458e2b78e79 public/the-don/arsenal-compare.js
+b77a72be80a698899eeff140bb1ba756d1458ea3 public/the-don/arsenal-ui.js
+cd6d194fd341edabc2c56bdfe85f4f62be5e2a79 public/the-don/the-don.css
+5ac944e7e4ce0ed07b1f9233a8de934670ad52ff the-don-tests/arsenal-compare.test.mjs
+c4f6cd60913492f2d0e37f87744e6c367f92bcaa the-don-tests/arsenal-catalog-search.test.mjs
+11dc14af174cfca310433fd83a576c0089d58d84 the-don-tests/arsenal_episode_loadout_browser.py
