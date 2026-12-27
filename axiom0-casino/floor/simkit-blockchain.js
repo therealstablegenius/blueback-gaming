@@ -105,3 +105,40 @@ export class LedgerLab{
  }
  restore(){this.#guard();if(!this.#fault)throw Error('There is no exercise fault to restore.');const {index,original}=this.#fault;this.#chain[index]=original;this.#fault=null;return index}
 }
+
+// Competing-branch exercise: fixed-target toy PoW, at most 3 blocks per peer
+// after a common exercise genesis. No network, peer messages, or actual consensus.
+export const FORK_SCENARIOS=Object.freeze({longer:'Longer honest branch',tampered:'Longer altered branch',tie:'Equal-length honest branches'});
+const FORK_CAP=4,FORK_DIFFICULTY=1;
+export async function compareToyBranches(a,b,subtle=globalThis.crypto?.subtle){
+ const check=async(chain,label)=>{
+  if(!Array.isArray(chain)||chain.length>FORK_CAP||!chain.length)return {label,valid:false,height:0,tip:null,errors:[{index:0,reason:'Outside bounded branch exercise'}]};
+  const verified=await validateChain(chain,subtle),errors=[...verified.errors];
+  for(let i=1;i<chain.length;i++)if(chain[i]?.mode!=='pow'||chain[i]?.difficulty!==FORK_DIFFICULTY)errors.push({index:i,reason:'Exercise requires an equal one-zero proof target'});
+  return {label,valid:!errors.length,height:chain.length-1,tip:chain.at(-1)?.hash??null,errors};
+ };
+ const peers=[await check(a,'A'),await check(b,'B')];
+ if(Array.isArray(a)&&Array.isArray(b)&&a[0]?.hash!==b[0]?.hash)return {peers,winner:null,reason:'No common genesis; not comparable.'};
+ const valid=peers.filter(p=>p.valid);
+ if(!valid.length)return {peers,winner:null,reason:'Neither branch passes validation.'};
+ if(valid.length===1)return {peers,winner:valid[0].label,reason:'Only this branch passes validation.'};
+ if(valid[0].height===valid[1].height)return {peers,winner:null,reason:valid[0].tip===valid[1].tip?'Peers share the same tip. No competing branch.':'Equal-length valid branches. Hold the tie; this exercise does not resolve it.'};
+ const winner=valid[0].height>valid[1].height?'A':'B';
+ return {peers,winner,reason:'Greater valid block count at the same toy proof target.'};
+}
+export async function runForkExercise(scenario,{subtle=globalThis.crypto?.subtle}={}){
+ if(!Object.hasOwn(FORK_SCENARIOS,scenario))throw Error('Unknown fork exercise.');
+ const genesis=await makeBlock(0,ZERO,[],'authority',0,{subtle});
+ const branch=async(quantity,height)=>{
+  const blocks=[genesis];
+  for(let i=1;i<=height;i++){
+   const mark=10000+i*10,fill=mark+slipFor(mark),tx={id:i,side:'BUY',quantity,mark,fill,fee:feeFor(quantity,fill)};
+   blocks.push(await makeBlock(i,blocks.at(-1).hash,[tx],'pow',FORK_DIFFICULTY,{subtle,maxNonce:4096}));
+  }
+  return blocks;
+ };
+ const a=await branch(1,2),b=await branch(2,scenario==='tie'?2:3);
+ if(scenario==='tampered'){const first=b[1];b[1]=frozenBlock({...first,txs:[{...first.txs[0],quantity:first.txs[0].quantity+1}]})}
+ const decision=await compareToyBranches(a,b,subtle);
+ return {scenario,rule:'Validate all SHA-256 payloads, common genesis, links, transactions and equal toy proof targets first; prefer the greater valid height; hold equal-height ties.',branches:{A:a,B:b},...decision};
+}
