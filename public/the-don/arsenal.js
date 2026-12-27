@@ -10,13 +10,13 @@ const active=(id,name,domain,description,silhouette,charges,cooldown,effect)=>
 const baseCatalog = [
   make('lumen-pulse','Lumen Pulse','Infantry','Baseline fictional machine-disabling emitter.','cyan emitter','baseline'),
   make('aegis-field','Aegis Field','Protection','Baseline rechargeable personal field.','blue sphere','baseline'),
-  active('iris','Iris Compass','Reconnaissance','Displays direction and distance to the nearest unresolved arena objective.','prismatic scanner',3,8,'scan'),
+  active('iris','Iris Compass','Reconnaissance','Six-second fictional objective guide with context-specific contact, escort, relief relay and extraction cues.','prismatic scanner',3,8,'scan'),
   active('echo','Echo Veil','Espionage','A brief phase shimmer that dissipates incoming synthetic pulses.','violet decoy prism',2,18,'decoy'),
   active('whisper','Whisper Bead','Communications','Recharge a portion of the fictional shield energy via a team relay.','gold compact communicator',3,16,'relay'),
   active('mender','Mender Pod','Medical','Restore up to 25 simulated health to the more injured living teammate in reach.','white relief capsule',3,20,'heal'),
   active('harbor','Harbor Lens','Protection','Momentary fictional protective field; does not stack with Aegis.','teal hexagonal lens',2,24,'barrier'),
   active('glimpse','Glimpse Tile','Espionage','An eight-second fictional scene report: survivor status, secured modules, relief relay or automaton status, according to the chapter. No real camera access.','amber optical tile',3,12,'survey'),
-  active('lifeline','Lifeline Beacon','Rescue','A short rescue marker that guides players toward the evacuation zone.','green beacon',3,10,'guide'),
+  active('lifeline','Lifeline Beacon','Rescue','Eight-second fictional evacuation guide showing gate direction, range and whether the chapter still needs an objective completed.','green beacon',3,10,'guide'),
   active('glyph','Glyph Key','Espionage','Recover a fictional archive pattern. Match three rotating symbols for an optional 100-point bonus; never unlocks real devices or skips objectives.','ivory ceramic dial with three glyphs',2,24,'glyph'),
   make('veil-vest','Veil Vest','Protection','Civilian-rescue armor class with game-balanced protection.','layered slate vest'),
   make('dune-mask','Dune Mask','Protection','Environmental face protection class.','sand-colored visor'),
@@ -336,15 +336,41 @@ function glyphState(s) {
 export function utilityStatus(s) {
   const inv=s.inventory;if(!inv)return null;
   const effectRemaining=Math.max(0,(inv.effect?.until??s.time)-s.time);
-  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s),archive:archiveStatus(s),care:caretakerStatus(s),inspection:traceStatus(s),repair:relayRepairStatus(s)};
+  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s),archive:archiveStatus(s),care:caretakerStatus(s),inspection:traceStatus(s),repair:relayRepairStatus(s),navigation:navigationStatus(s)};
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
-function objectivePoint(s) {
-  const list=s.objects.filter(o=>o.state==='waiting');
-  if(list.length)return list.reduce((a,b)=>distance(s.player,a)<distance(s.player,b)?a:b);
-  if(s.episode.mode==='defend')return s.beacon;
-  if(s.episode.mode==='boss'&&s.boss?.hp>0)return s.boss;
-  return {x:0,z:-34};
+// Navigation describes only the active fictional arena. The gate is the
+// same existing game-space landmark; never expose coordinates or derive a
+// real-world route. Priority favors delivering the survivor already in care
+// before suggesting another contact. Text cues do not move any actor.
+function navigationStatus(s){
+  const e=s.inventory?.effect;
+  if(!['playing','paused'].includes(s.status)||!['scan','guide'].includes(e?.kind)||!(e.until>s.time))return null;
+  const mode=s.episode.mode,gate={x:0,z:-34};
+  const escort=mode==='rescue'||mode==='escort';
+  const following=escort&&s.objects.some(o=>o.kind==='civilian'&&o.state==='following');
+  let target=gate,label='Extraction gate',kind='gate',threshold=5;
+  if(e.kind==='guide'){
+    if(mode==='defend'){label='Gate not required · Relief relay objective';}
+    else if(s.extraction){label='Extraction gate open';}
+    else if(following){label='Escort to evacuation gate';}
+    else{label='Gate · Objective pending';}
+  }else if(mode==='defend'){
+    target=s.beacon;kind='relay';label='Relief beacon';threshold=11;
+  }else if(mode==='boss'&&s.boss?.hp>0){
+    target=s.boss;kind='challenge';label='Fictional automaton objective';threshold=null;
+  }else if(following){
+    label='Escort to evacuation gate';
+  }else if(!s.extraction){
+    const waiting=s.objects.filter(o=>o.state==='waiting'&&o.kind===(mode==='collect'?'data':'civilian'));
+    if(waiting.length){
+      target=waiting.reduce((a,b)=>distance(s.player,a)<=distance(s.player,b)?a:b);
+      kind=mode==='collect'?'module':'contact';label=mode==='collect'?'Data module':'Survivor contact';threshold=4;
+    }
+  }
+  const range=distance(s.player,target);
+  return {kind,label,direction:boundedDirection(s.player,target),range:Math.ceil(range),
+    inReach:threshold===null?null:range<threshold};
 }
 function boundedDirection(from,to){
   const dx=to.x-from.x,dz=to.z-from.z;
@@ -745,8 +771,10 @@ export function utilityGuide(s) {
   if(effect.kind==='companion-guard')return companionGuardActive(s)?'Companion guard · Half pulse damage · '+Math.ceil(effect.until-s.time)+'s':'';
   if(effect.kind==='survey')return glimpseReport(s);
   if(effect.kind==='scan'||effect.kind==='guide'){
-    const target=effect.kind==='guide'?{x:0,z:-34}:objectivePoint(s);
-    return (effect.kind==='guide'?'Evacuation':'Objective')+': '+boundedDirection(s.player,target)+' · '+Math.round(distance(s.player,target))+' arena units';
+    const nav=navigationStatus(s);
+    if(!nav)return '';
+    return (effect.kind==='guide'?'Evacuation':'Objective')+' · '+nav.label+' · '+nav.direction+' · '+nav.range+' arena unit'+(nav.range===1?'':'s')+
+      (nav.inReach?' · In reach':'');
   }
   return '';
 }

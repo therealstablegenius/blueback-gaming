@@ -1,0 +1,36 @@
+THE DON navigation native verification — 2026-12-27
+v24.24.0
+Exact parent 56be11c1eaa75b44ff5e32fce237c7d73504bc38
+ℹ tests 241
+ℹ suites 0
+ℹ pass 241
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20037.951998
+New tests against parent (expected regression failure)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.603772
+Candidate full scoped native tests
+✔ Iris and Lifeline report distinct existing arena objectives in all 36 chapter/role/item contexts (11.785217ms)
+✔ Iris follows real contact and escort state transitions across all survivor chapters and both roles (15.185376ms)
+✔ Iris exact reach boundary matches existing contact/collection and relay rules; extraction and pending gates differ (0.788188ms)
+✔ navigation is attempt-local, pauses and expires on game time, and never shows stale terminal cues (0.374915ms)
+ℹ tests 245
+ℹ suites 0
+ℹ pass 245
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 15534.950523
+Verified all 107 staged source/test Git blob hashes; additionally verified shared input and Three.js fixture hashes.
+JS syntax and Python compile passed; asset geometry: Iris 432/120 triangles 12/8 meshes, Lifeline 428/140 triangles 15/8 meshes.
+Browser launch attempted, exit 1: /usr/bin/chromium: 153: exec: /usr/lib/chromium/chromium: not found. No browser page reached. No GPU/FPS, physical device or full integrated release verification.

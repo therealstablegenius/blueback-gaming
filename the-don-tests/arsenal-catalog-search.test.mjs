@@ -248,7 +248,12 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    assert.match(status.textContent,/1\/2 charges left · 8s cooldown/);
    assert.equal(action.getAttribute('aria-disabled'),'true');
    assert.equal(action.title,'Utility on cooldown.');
-   const iris=run('iris');expect(iris,false,'','');assert.equal(action.textContent,'Utility · V');
+   const iris=run('iris');expect(iris,false,'','');assert.equal(action.textContent,'Guide objective · V');
+   assert.equal(action.getAttribute('aria-label'),'Activate Iris Compass fictional objective guide');
+   assert.ok(ui.activate(iris).ok);assert.match(guide.textContent,/Objective · Survivor contact/);
+   const lifeline=run('lifeline');expect(lifeline,false,'','');assert.equal(action.textContent,'Guide evacuation · V');
+   assert.equal(action.getAttribute('aria-label'),'Activate Lifeline Beacon fictional evacuation guide');
+   assert.ok(ui.activate(lifeline).ok);assert.match(guide.textContent,/Evacuation · Gate · Objective pending/);
   }
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
