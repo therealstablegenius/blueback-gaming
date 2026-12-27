@@ -91,8 +91,45 @@
   function say(line) { $('domEz').textContent = line;
     if(document.body.dataset.room==='dominoes'&&document.body.dataset.view==='room')window.BBAudio?.speak(line,line===EZ.win?'won':line===EZ.lose?'lost':line===EZ.blocked?'tie':line===EZ.start?'dominoes':EZ.ai.includes(line)?'turn':''); }
   function status(t) { $('domStatus').textContent = t; }
+  // Keep focus in the room when a render replaces the player's controls.
+  // The hand itself is a temporary focus target while the house takes its turn.
   function render() {
-    if (mode === 'fives') return fivesRender();
+    const handEl = $('domHand'), endPick = $('domEndPick'), armPick = $('domArmPick');
+    const previous = document.activeElement;
+    const inHand = handEl.contains(previous);
+    const inChoice = endPick.contains(previous) || armPick.contains(previous);
+    const persistent = ['domDraw', 'domPause', 'domResume', 'domStop'].some(id => previous === $(id));
+    const label = inHand ? previous.getAttribute('aria-label') : null;
+    const choiceText = inChoice ? previous.textContent : null;
+    if (mode === 'fives') fivesRender();
+    else classicRender();
+
+    if ((!inHand && !inChoice && !persistent) ||
+        document.body.dataset.room !== 'dominoes' || document.body.dataset.view !== 'room') return;
+
+    const available = el => el && !el.disabled && !el.closest('[hidden]') && el.getClientRects().length > 0;
+    const choices = [...endPick.querySelectorAll('button'), ...armPick.querySelectorAll('button')].filter(available);
+    const tiles = [...handEl.querySelectorAll('button')].filter(available);
+    let next = null;
+    if (over) next = $('domNew');
+    else if (paused) next = $('domPause');
+    else if (inHand && choices.length) next = choices[0];
+    else if (inChoice && choices.length) next = choices.find(el => el.textContent === choiceText) || choices[0];
+    else if (inHand && previous !== handEl) {
+      next = tiles.find(el => el.getAttribute('aria-label') === label);
+    } else if (previous === handEl || previous === $('domDraw')) {
+      next = available(previous) && previous !== handEl ? previous : tiles[0] || $('domDraw');
+    } else if (persistent && available(previous)) return;
+    else if (persistent) next = $('domPause');
+
+    if (!available(next)) {
+      handEl.setAttribute('role', 'group');
+      handEl.tabIndex = -1;
+      next = handEl;
+    }
+    if (available(next) && next !== document.activeElement) next.focus();
+  }
+  function classicRender() {
     const b = $('domBoard'); b.textContent = '';
     if (!board.length) { const s = document.createElement('span'); s.className = 'dom-empty'; s.textContent = 'Tap a tile to open the board'; b.appendChild(s); }
     board.forEach((t) => b.appendChild(tileEl(t, 'on-board' + (t[0] === t[1] ? ' double' : ''))));
