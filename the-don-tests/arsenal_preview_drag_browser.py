@@ -98,8 +98,29 @@ with sync_playwright() as p:
             swipe(page,session,canvas,45,76)
             assert panel.get_attribute('data-rotation')=='90'
             assert canvas.count()==1
+            retained=canvas.element_handle()
+            # The exact existing canvas, orientation and reduced model stay
+            # selected when re-opening the same live inspection.
+            trigger.click()
+            assert panel.get_attribute('data-rotation')=='90'
+            assert panel.get_attribute('data-lod')=='low'
+            assert int(panel.get_attribute('data-triangles'))==low
+            assert canvas.evaluate('(el, old)=>el===old',retained)
+            latest=trigger
+            if route=='locker':
+                page.locator('#equipment-toggle').click()
+                latest=page.locator('[data-preview="iris"]')
+                latest.click()
+                assert trigger.get_attribute('aria-expanded')=='false'
+                assert latest.get_attribute('aria-expanded')=='true'
+                assert panel.get_attribute('data-rotation')=='90'
+                assert panel.get_attribute('data-lod')=='low'
+                assert int(panel.get_attribute('data-triangles'))==low
+                assert canvas.evaluate('(el, old)=>el===old',retained)
             close.click()
             assert panel.is_hidden() and canvas.count()==0
+            assert latest.get_attribute('aria-expanded')=='false'
+            assert latest.evaluate('(el)=>document.activeElement===el')
             assert trigger.get_attribute('aria-expanded')=='false'
             trigger.click()
             assert panel.get_attribute('data-rotation')=='0'
@@ -110,6 +131,6 @@ with sync_playwright() as p:
             else:
                 snap=page.evaluate('TheDon.snapshot()')
                 assert (snap['mode'],snap['episode'],snap['screen'])==(role,9,'briefing')
-            print(json.dumps({'viewport':viewport,'role':role,'route':route,'model':expected,'triangles':[high,low],'pointer_turns':True,'scroll_intent':True,'keyboard_turns':viewport=='desktop','cleanup':True}),flush=True)
+            print(json.dumps({'viewport':viewport,'role':role,'route':route,'model':expected,'triangles':[high,low],'pointer_turns':True,'scroll_intent':True,'keyboard_turns':viewport=='desktop','cleanup':True,'same_model_reopen':True}),flush=True)
             ctx.close()
     browser.close()

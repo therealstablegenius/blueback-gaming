@@ -302,12 +302,14 @@ test('each selected model fits at most eight headings; repeated turns skip both 
    }
   }
   assert.equal(r.draws-before,18,id+' unchanged draw count');
-  // A recovered context can use the cached CPU camera; changing model
-  // invalidates every heading, even when the new model has the same id.
+  // A recovered context can use the cached CPU camera; switching to a
+  // different model invalidates every heading, including when we revisit
+  // the first model later. Reopening an already visible model is idempotent.
   const last=r.camera;r.lose();traversals=0;r.restore();
   assert.equal(r.camera,last);assert.equal(traversals,1);
+  h.preview.show(ARSENAL.find(item=>item.id!==id).id);
   h.preview.show(id);
-  assert.notEqual(r.camera,cameras[0],id+' new session camera');
+  assert.notEqual(r.camera,cameras[0],id+' new model camera');
   assert.equal(h.renderers.length,1);
  }
  h.preview.close();
@@ -357,4 +359,54 @@ test('focused preview offers reversible keyboard turns and a reset without distu
  r.restore();assert.equal(view.panel.dataset.rotation,'0');
  assert.equal(key('Escape'),true);assert.equal(view.panel.hidden,true);assert.equal(doc.activeElement,trigger);
  assert.equal(key('ArrowRight'),false);
+});
+
+test('reselecting an already open asset from either opener retains its exact pose, LOD, resources and frame cache',()=>{
+ const h=harness(),{view,doc}=h,first=h.trigger(),second=h.trigger();
+ let avoided=0;
+ for(const {id} of ARSENAL){
+  h.preview.show(id,first);
+  const r=h.renderers[0],root=r.scene.children.at(-1),disposal=watchResources(root);
+  view.turn.click();view.quality.click();
+  const frame=r.camera,metrics={...view.panel.dataset},draws=r.draws;
+  assert.equal(metrics.rotation,'45');assert.equal(metrics.lod,'low');
+  for(const opener of [first,second,second]){
+   h.preview.show(id,opener);
+   assert.ok(r.scene.children.at(-1)===root,id+' should keep the existing Three model');
+   assert.ok(r.camera===frame);assert.deepEqual(view.panel.dataset,metrics);
+   assert.equal(r.draws,draws,id+' repeat should not draw');
+   assert.equal(doc.activeElement,view.title);assert.equal(opener.attrs['aria-expanded'],'true');
+   avoided++;
+  }
+  assert.equal(first.attrs['aria-expanded'],'false');
+  assert.equal(view.host.children.length,1);assert.equal(h.renderers.length,1);
+  // Retain the previous camera when revisiting that detent.
+  view.turn.click();for(let i=0;i<7;i++)view.turn.click();
+  assert.equal(r.camera,frame,id);
+  // Explicit closing still releases resources and returns focus.
+  view.close.click();disposal();
+  assert.equal(doc.activeElement,second);
+  assert.equal(view.host.children.length,0);assert.equal(second.attrs['aria-expanded'],'false');
+  h.renderers.length=0;
+ }
+ assert.equal(avoided,174);
+});
+
+test('redundant model open during a context interruption does not restore stale metrics or rebuild before recovery',()=>{
+ const h=harness(),{view,doc}=h,first=h.trigger(),second=h.trigger();
+ h.preview.show('deepwatch',first);const r=h.renderers[0];
+ view.turn.click();view.quality.click();const root=r.scene.children.at(-1),camera=r.camera,draws=r.draws;
+ // The GL flag can precede its DOM notification.
+ r.lost=true;h.preview.show('deepwatch',second);
+ assert.deepEqual(view.panel.dataset,{previewState:'context-lost'});
+ assert.ok(r.scene.children.at(-1)===root);assert.equal(r.draws,draws);
+ assert.equal(doc.activeElement,view.title);assert.equal(first.attrs['aria-expanded'],'false');
+ assert.ok(view.turn.disabled&&view.quality.disabled);
+ r.lose();h.preview.show('deepwatch',second);assert.equal(r.draws,draws);
+ r.restore();assert.equal(r.draws,draws+1);assert.ok(r.camera===camera);
+ assert.equal(view.panel.dataset.rotation,'45');assert.equal(view.panel.dataset.lod,'low');
+ view.close.click();assert.equal(doc.activeElement,second);
+ h.preview.show('deepwatch',first);ready(h,'deepwatch');
+ assert.equal(h.renderers.length,2);assert.equal(view.panel.dataset.rotation,'0');
+ h.preview.close();
 });

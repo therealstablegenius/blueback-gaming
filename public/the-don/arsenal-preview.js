@@ -143,8 +143,26 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     canvas.addEventListener('webglcontextrestored',contextRestored);
     host.append(canvas);
   }
+  function reveal(trigger){
+    if(!panel.hidden){
+      if(trigger)focusTitle();
+      panel.scrollIntoView({block:'nearest'});
+    }
+  }
   function show(id,trigger=null){
-    setOpener(trigger);releaseModel();clearMetrics();controls(false);
+    setOpener(trigger);
+    // The locker and briefing both offer inspection of an equipped asset.
+    // A second open of the *same* live model only transfers the opener.
+    // Keep the player's chosen detail/heading and all cached camera frames,
+    // without disposing resources, scanning vertices or touching the GPU.
+    // A closed/unavailable preview still builds afresh on the next open.
+    if(model?.id===id&&renderer&&!panel.hidden){
+      endDrag();
+      try{if(!lost&&renderer.getContext().isContextLost())contextLost();}
+      catch{unavailable();}
+      reveal(trigger);return;
+    }
+    releaseModel();clearMetrics();controls(false);
     try{
       model=createDisplayModel(id);if(!model){release();return;}
       if(!renderer)initRenderer();
@@ -156,10 +174,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
       heading=0;low=false;quality.textContent='Reduced model';title.textContent=itemFor(id).name;panel.hidden=false;
       if(lost)contextLost();else render();
     }catch(e){unavailable();}
-    if(!panel.hidden){
-      if(trigger)focusTitle();
-      panel.scrollIntoView({block:'nearest'});
-    }
+    reveal(trigger);
   }
   turn.addEventListener('click',()=>{endDrag();rotate(1)});
   quality.addEventListener('click',()=>{endDrag();if(!model||lost)return;low=!low;render()});
