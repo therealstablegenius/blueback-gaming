@@ -12,6 +12,7 @@ import { LiveCity, kcMaterials, KC_CREDIT } from './kc-live.js';
 import { Wheels } from './ales-core.js';
 import { sedan, horse, helicopter } from './ales-models.js';
 import { KCLife, todayAir } from './misfits-world.js';
+import { buildMgbRoundtable, roundtableTier } from './mgb-roundtable.js';
 
 /* ---------------- the saga: what each game leaves for the next ---------------- */
 export const SAGA = 'misfits.saga';
@@ -132,7 +133,7 @@ function buildSet(s) {
   for (const [x, z, sw, sd] of [[0, -s.d / 2, s.w, 0.2], [0, s.d / 2, s.w, 0.2], [-s.w / 2, 0, 0.2, s.d], [s.w / 2, 0, 0.2, s.d]]) box(sw, h, sd, std(s.wall, 0.9), x, h / 2, z, g0);
   const L = new THREE.PointLight(s.light, 14, Math.max(s.w, s.d) * 1.4, 1.2); L.position.set(0, h - 0.3, 0); g0.add(L, new THREE.AmbientLight(s.light, 0.35));
   const wood = std(0x4a3020, 0.7), dark = std(0x1c1a1e, 0.5), P = s.props, back = -s.d / 2 + 0.6;
-  if (P === 'studio') { box(3.2, 0.9, 1.1, wood, 0, 0.45, -1.2, g0); box(2.2, 0.12, 0.7, dark, 0, 0.96, -1.2, g0); const on = label('ON AIR', 0.4, '#6a0a0a', '#ffdada'); on.position.set(0, 2.6, -s.d / 2 + 0.12); g0.add(on); }
+  if (P === 'studio') { if (config.id === 'magic-girl-black') g0.add(buildMgbRoundtable(THREE, roundtableTier(LOW, new URLSearchParams(location.search).get('quality')))); else { box(3.2, 0.9, 1.1, wood, 0, 0.45, -1.2, g0); box(2.2, 0.12, 0.7, dark, 0, 0.96, -1.2, g0); } const on = label('ON AIR', 0.4, '#6a0a0a', '#ffdada'); on.position.set(0, 2.6, -s.d / 2 + 0.12); g0.add(on); }
   if (P === 'class' && config.id === 'doobeflunkin') classroomDetails(g0, back);
   else if (P === 'class') { for (let r = 0; r < 3; r++) for (let c = 0; c < 4; c++) { box(0.9, 0.7, 0.6, std(0xc8a050), -3 + c * 2, 0.35, -1 + r * 1.8, g0); } box(5, 1.6, 0.05, std(0x1e3a2a, 0.9), 0, 1.7, back - 0.45, g0); }
   if (P === 'library') for (let i = 0; i < 6; i++) { box(2.2, 2.4, 0.5, wood, -6 + i * 2.4, 1.2, back - 0.2, g0); for (let k = 0; k < 4; k++) box(2, 0.3, 0.3, std([0x8a2a2a, 0x2a4a8a, 0x2a6a3a, 0x8a6a2a][(i + k) % 4]), -6 + i * 2.4, 0.4 + k * 0.55, back, g0); }

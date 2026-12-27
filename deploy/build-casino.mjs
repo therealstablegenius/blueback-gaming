@@ -14,6 +14,7 @@ floorFiles.push('mo-work-zones.js','kc-flight.js','kc-civic.js','kc-third-tour.j
 floorFiles.push('keeper.html','keeper.css','keeper.js','keeper-core.js','keeper-levels.js','keeper-book.js','keeper-art.js','keeper-view.js','keeper-gps.js','keeper-places.js','keeper-sound.js','keeper-say.js','keeper-city.json','keeper-floor.mp4','keeper-floor.jpg','keeper-share.jpg');
 floorFiles.push('river-stage.js','kmkc-air-core.js','kmkc-air-view.js','kmkc-airport.js','kc-rail-view.js','transport-audio.js','public-safety-manager.js','kc-living-core.js','kc-living-view.js','kc-municipal-justice.js','kc-community-core.js','kc-station-view.js','kc-community-view.js');
 floorFiles.push('kc-roofs.js','kc-real.js');
+floorFiles.push('mgb-roundtable.js'); // Magic Girl Black Level 8 original six-seat roundtable.
 floorFiles.push('homes.html','homes.js','homes.css','homes-core.js','homes-list.js','homes-signs.js','homes-photos.js','homes-tour.js','homes-commute.js'); // homes for sale, on the live Kansas City map
 floorFiles.push('discovery-narration.js','simkit-core.js'); // R7: the Discovery Flight, fully narrated — its narration module, and the SimKit core it and chamber-sims.js import
 const i70ExitIndex=floorFiles.indexOf('i70-exits.js');

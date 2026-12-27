@@ -1,0 +1,32 @@
+{
+  "baseline": "f8b3d24fd4b2452a52dd4d591fd7f7dab0a33fdf",
+  "branch": "realism/mgb-roundtable-20261227-0347",
+  "reviewed_workflows": {
+    "anatomy-build.yml": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8",
+    "court-audit-gate.yml": "11b43dd95d5930a7e26d24828931344681c924b2",
+    "deploy-azure.yml": "8f89adea795d554b68d193a7144aa66c1ebd32d0",
+    "deploy-casino.yml": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12",
+    "graphics-aerospace-npc.yml": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363",
+    "graphics-bullet-cab.yml": "9d4060084b9c85c66b54759131eee8ccc0f1d47c",
+    "graphics-domino-inspect.yml": "aa402b827251de76e7f66a8a88dd323211a6db27",
+    "graphics-doobe-classroom.yml": "b23b6e14a8df923534b71fe0dc5e7163d7223843",
+    "graphics-floor-domino.yml": "90b368982dc91363e562cad2076cf7e3a426afcf",
+    "graphics-gate.yml": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d",
+    "graphics-i70-focus.yml": "9d4edad576834d0174773690b7c9385691b56de6",
+    "graphics-i70-road-wear.yml": "a620e38030de9ee5afc628d57fdcceb09b11d00c",
+    "graphics-live.yml": "7368d73599b081af0e7db90e55d18ea04b60a140",
+    "graphics-truth-modal.yml": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2",
+    "homes-worker.yml": "0378bad464f202c505f68e24993bf690616f1ef3",
+    "in-the-margin.yml": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd",
+    "kc-municipal-release.yml": "0c88bcf067af0cabcf0b2632590ea341eaf32d46",
+    "london-gauge.yml": "60e468263b51494354a56257ab5864f7ecf59d15",
+    "map-worker.yml": "9d29c694fd84960affbc27a524c3b67b81aa7daf",
+    "monitor.yml": "cba2aa988240025d6a5998c5a45479cda78239a1",
+    "reserve-voices.yml": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae",
+    "the-don-release-gate.yml": "c6595d8d89a6e383b2e1029f70438503de25ab36",
+    "voice-worker.yml": "d6973fbcb17abd0307ced6890545eca5500da073"
+  },
+  "push_production_filters": "deploy-casino main; deploy-azure main (azure-* build only); in-the-margin main; other branch-specific or dispatch/schedule",
+  "draft_pr": "graphics-live, kc-municipal-release tests only, graphics-doobe job head filter not this branch; no production workflow matching branch/PR. External hosting hooks not independently inspected.",
+  "production": "HOLD"
+}

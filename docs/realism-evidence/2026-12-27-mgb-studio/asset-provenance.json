@@ -1,0 +1,19 @@
+{
+  "asset":"mgb-radio-panel-original",
+  "game":"Magic Girl Black",
+  "level":8,
+  "scope":"fictional studio, not a real radio studio or equipment specification",
+  "creator":"Blueback Gaming original procedural model",
+  "license":"original repository contribution; no third-party geometry, textures, photographs, logos, music or code imported",
+  "reference_dimensions":[
+    {"source":"OFS Beck specifications, 60 inch round table","url":"https://assets.ofs.com/s3fs-public/OFS_Beck_CafeDining.pdf?VersionId=VDNvhrRliOU1AZhg3scfNTz7gs3fy7lg","factual_m":{"diameter":1.5113,"height":0.7366}},
+    {"source":"Columbia Silhoflex brochure, chair height","url":"https://www.columbiamfginc.com/wp-content/uploads/2025/09/Silhoflex-Stacking-Chair.pdf","factual_m":{"seat_height":0.4572,"seat_width":0.4318},"use":"dimensional reference only, no model or product appearance copied"}
+  ],
+  "scale":"metres, +Y up, original scene",
+  "model":"procedural Three.js 0.170.0 InstancedMesh; no GLB imported",
+  "dimensions_m":{"table_diameter":1.60,"table_height":0.74,"seat_height":0.46,"seat_width":0.46,"seat_depth":0.46,"chair_outer_bounds_x":2.74,"chair_outer_bounds_z":2.593,"grounded_glides":24},
+  "lod":{"mobile":{"triangles":3304,"texture_px":32,"base_texture_bytes":16384},"medium":{"triangles":5160,"texture_px":64,"base_texture_bytes":65536},"high":{"triangles":8104,"texture_px":128,"base_texture_bytes":262144}},
+  "materials":{"wood":{"roughness":0.54,"metalness":0,"maps":["albedo sRGB","normal linear"]},"cloth":{"roughness":0.88,"metalness":0,"maps":["albedo sRGB","normal linear"]},"steel":{"roughness":0.48,"metalness":0.28},"rubber":{"roughness":0.9,"metalness":0},"grille":{"roughness":0.55,"metalness":0.48}},
+  "collision":"existing room boundaries only; static visual contact, no furniture collision, seated NPC or functional microphones claimed",
+  "quality":"metric geometry, per-tier materials shared, geometries per room, existing renderer and lighting unchanged"
+}
