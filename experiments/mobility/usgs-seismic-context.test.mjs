@@ -33,6 +33,43 @@ test('invalid and overlarge body bounds including multibyte',()=>{for(const body
 test('duplicate IDs fail closed',()=>assert.equal(run(frame(f(),f())).state,'INVALID_RECORD'));
 test('reject malformed point, nonfinite and swapped out-of-bounds',()=>{for(const coords of [[-149,61],[150,100,1],[-181,61,1],[null,61,1]])assert.equal(run(frame(f('x',{},coords))).state,'INVALID_RECORD');});
 test('event origin controls day range and rejects future origin or update',()=>{for(const p of [{time:t-86400001},{time:t+1},{updated:t+1},{updated:t-3600001}])assert.equal(run(frame(f('x',p))).state,'INVALID_RECORD');assert.equal(run(frame(f('x',{time:t-86400000}))).state,'FRESH_REVIEW');});
-test('reject unrecognized quality status, missing magnitude, out-of-range magnitude',()=>{for(const p of [{status:'deleted'},{mag:null},{mag:2.49},{mag:11},{net:null}])assert.equal(run(frame(f('x',p))).state,'INVALID_RECORD');});
+test('reject unrecognized quality status, missing magnitude, out-of-range magnitude',()=>{for(const p of [{status:'deleted'},{mag:null},{mag:-1.01},{mag:11},{net:null}])assert.equal(run(frame(f('x',p))).state,'INVALID_RECORD');});
 test('non-earthquake catalog items not counted and boundary inclusive',()=>{const r=run(frame(f('x',{type:'quarry blast'}),f('y',{},[-152,59,3])));assert.equal(r.regions[0].preferredUSNetworkCount,1);});
 test('failure diagnostic discloses reason but no record details',()=>{const r=run(frame(f('fictional-private',{status:'unknown'})));assert.equal(r.reason,'REVIEW_STATUS');assert.equal(r.regions,null);assert.equal(r.generatedAt,new Date(t).toISOString());assert.ok(!JSON.stringify(r).includes('fictional-private'));});
+
+test('well-formed subthreshold estimates are excluded, not counted or proof of quiet/safe conditions',()=>{
+  const r=run(frame(f('old-mag',{mag:2.49}),f('min',{mag:-1}),f('exact',{mag:2.5}),f('other',{type:'quarry blast'})));
+  assert.equal(r.state,'FRESH_REVIEW');assert.equal(r.publicDisplayEligible,false);
+  assert.deepEqual(r.exclusions,{belowMagnitudeThreshold:2,nonEarthquake:1});
+  assert.equal(r.regions[0].preferredUSNetworkCount,1);
+  assert.equal(r.regions[0].maxMagnitude,2.5);
+  assert.equal(r.regions[1].preferredUSNetworkCount,0);
+  assert.match(r.caveat,/not completeness/);
+  assert.ok(!JSON.stringify(r).includes('old-mag'));
+});
+test('a subthreshold record still has to pass structural, time and reviewed-status checks',()=>{
+  for(const patch of [{mag:2.49,status:'deleted'},{mag:2.49,time:t+1},{mag:2.49,time:t-86400001},{mag:2.49,net:null}]){
+    const r=run(frame(f('valid'),f('bad',patch)));
+    assert.equal(r.state,'INVALID_RECORD');assert.equal(r.regions,null);assert.equal(r.exclusions,null);
+  }
+  const r=run(frame(f('valid'),f('bad',{mag:2.49},[190,61,2])));
+  assert.equal(r.reason,'INVALID_POINT');assert.equal(r.regions,null);
+});
+test('separate invalid magnitude diagnostics do not leak IDs or values or silently skip missing magnitudes',()=>{
+  for(const mag of [null,'2.49',undefined]){
+    const r=run(frame(f('private-id',{mag})));
+    assert.equal(r.reason,'MISSING_OR_NONNUMERIC_MAGNITUDE');assert.equal(r.exclusions,null);
+    assert.ok(!JSON.stringify(r).includes('private-id'));
+  }
+  for(const mag of [-1.01,10.01]){
+    const r=run(frame(f('private-id',{mag})));
+    assert.equal(r.reason,'MAGNITUDE_OUTSIDE_REVIEW_ENVELOPE');assert.equal(r.regions,null);
+  }
+});
+test('all records below threshold may only produce a labeled filtered review and expiry removes even exclusion counts',()=>{
+  const d=frame(f('lower',{mag:0}),f('low',{mag:2.49},[140,35,3]));
+  const r=run(d);assert.equal(r.exclusions.belowMagnitudeThreshold,2);
+  assert.deepEqual(r.regions.map(x=>x.maxMagnitude),[null,null]);
+  assert.equal(r.publicDisplayEligible,false);
+  assert.equal(run(d,t+3600001).exclusions,null);
+});

@@ -3,6 +3,11 @@ export const SOURCE_URL = 'https://earthquake.usgs.gov/earthquakes/feed/v1.0/sum
 export const MAX_BYTES = 2_000_000;
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
+const MIN_MAG = 2.5;
+// USGS ComCat documents typical magnitudes [-1.0, 10.0]. This conservative
+// review envelope is not a bound on physical seismic events or a QC claim.
+const REVIEW_MAG_MIN = -1;
+const REVIEW_MAG_MAX = 10;
 const REGIONS = Object.freeze([
   Object.freeze({ name: 'Anchorage regional envelope', minLon: -152, maxLon: -145, minLat: 59, maxLat: 63 }),
   Object.freeze({ name: 'Tokyo / Kanto regional envelope', minLon: 138, maxLon: 142, minLat: 34, maxLat: 37 }),
@@ -11,7 +16,7 @@ const time = n => Number.isSafeInteger(n) && n > 0 && n <= 8.64e15;
 const inBox = (r, lon, lat) => lon >= r.minLon && lon <= r.maxLon && lat >= r.minLat && lat <= r.maxLat;
 const base = state => ({
   state, source: 'USGS ComCat summary', sourceClass: 'CATALOG_REVIEW_ONLY',
-  publicDisplayEligible: false, generatedAt: null, ageSeconds: null, regions: null,
+  publicDisplayEligible: false, generatedAt: null, ageSeconds: null, regions: null, exclusions: null,
 });
 export function reviewSeismicContext({ body, finalUrl, now } = {}) {
   if (finalUrl !== SOURCE_URL) return base('SOURCE_MISMATCH');
@@ -33,6 +38,7 @@ export function reviewSeismicContext({ body, finalUrl, now } = {}) {
     reviewedCount: 0, automaticCount: 0, newestEventAt: null, maxMagnitude: null,
   }));
   const seen = new Set();
+  const exclusions = { belowMagnitudeThreshold: 0, nonEarthquake: 0 };
   const invalid = reason => ({ ...base('INVALID_RECORD'), generatedAt, ageSeconds, reason });
   for (const f of data.features) {
     const p = f?.properties;
@@ -49,11 +55,16 @@ export function reviewSeismicContext({ body, finalUrl, now } = {}) {
     if (!time(p.time) || !time(p.updated) || p.time > meta.generated ||
         p.updated < p.time || p.updated > meta.generated) return invalid('EVENT_TIME_ORDER');
     seen.add(f.id);
-    if (p.type !== 'earthquake') continue;
-    if (!Number.isFinite(p.mag) || p.mag < 2.5 || p.mag > 10)
-      return invalid('MAGNITUDE');
+    if (p.type !== 'earthquake') { exclusions.nonEarthquake++; continue; }
+    if (!Number.isFinite(p.mag)) return invalid('MISSING_OR_NONNUMERIC_MAGNITUDE');
+    if (p.mag < REVIEW_MAG_MIN || p.mag > REVIEW_MAG_MAX)
+      return invalid('MAGNITUDE_OUTSIDE_REVIEW_ENVELOPE');
     if (!['reviewed', 'automatic'].includes(p.status)) return invalid('REVIEW_STATUS');
     if (p.time < meta.generated - DAY) return invalid('OUTSIDE_CATALOG_WINDOW');
+    // Magnitude estimates can change: a well-formed event under this product's
+    // review threshold must never be counted as M2.5+. Exclude explicitly,
+    // rather than accepting it or allowing a malformed record to be skipped.
+    if (p.mag < MIN_MAG) { exclusions.belowMagnitudeThreshold++; continue; }
     const [lon, lat] = coords;
     REGIONS.forEach((r, i) => {
       if (!inBox(r, lon, lat)) return;
@@ -69,7 +80,7 @@ export function reviewSeismicContext({ body, finalUrl, now } = {}) {
   }
   return {
     ...base(ageSeconds <= 900 ? 'FRESH_REVIEW' : 'DELAYED_REVIEW'),
-    generatedAt, ageSeconds, regions,
-    caveat: 'Filtered catalog subset, not completeness, shaking, damage, warning, transport status or safety.',
+    generatedAt, ageSeconds, regions, exclusions,
+    caveat: 'Filtered catalog subset (reported magnitude numbers, not calibrated cross-scale comparison), not completeness, shaking, damage, warning, transport status or safety.',
   };
 }
