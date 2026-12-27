@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blueback | Virtual barber contact lab</title><link rel="stylesheet" href="simkit-barber-sweep.css"></head><body>
+<header><a href="../kc-3d.html">← Kansas City 3D</a><span>BLUEBACK · SIMKIT</span></header>
+<main><section class="heading"><h1>Virtual barber contact lab</h1><p>Practice controlled sweeps on an original mannequin. Fictional equipment and abstract lengths; not a professional qualification.</p></section>
+<section class="layout"><div class="scene"><div class="viewport"><canvas id="view" aria-label="3D mannequin and virtual clipper" role="img"></canvas><p id="fallback" hidden>3D rendering unavailable. Written segment exercise remains usable.</p><div id="viewlabel">Front view</div></div><div class="under"><strong id="totals">—</strong><span id="render-status" role="status">Loading 3D view…</span></div></div>
+<section class="panel" aria-label="Virtual clipper controls"><label for="preset">Finish pattern</label><select id="preset"><option value="contrast">Contrast · crown retained</option><option value="even">Even · all medium</option></select>
+<label>Work area</label><div class="zones" id="zones" role="group" aria-label="Work area"></div>
+<div class="task"><strong id="target">—</strong><div class="cells" id="cells" aria-label="Segment progress"></div><p id="coverage">—</p></div>
+<div class="actions"><button id="prepare">Prepare virtual station</button><button id="power" aria-pressed="false" disabled>Tool off</button></div>
+<label for="grade">Virtual finish length</label><select id="grade"><option value="1">Short</option><option value="2" selected>Medium</option><option value="3">Long</option></select>
+<label for="position">Sweep position <output id="position-value">0%</output></label><input id="position" type="range" min="0" max="100" value="0" step="1"><div class="actions"><button id="left-step" aria-label="Move tool left 5 percent">− Step</button><button id="right-step" aria-label="Move tool right 5 percent">+ Step</button></div>
+<p class="hint">Each sweep crosses abstract scalp segments. Drag gradually or use the step buttons. Large jumps reposition without cutting. Shortened segments cannot grow back until reset.</p><p id="status" role="status" aria-live="polite">Prepare the virtual station to begin.</p><button class="quiet" id="reset">Reset mannequin</button>
+</section></section></main><script type="module" src="simkit-barber-sweep.js"></script></body></html>
