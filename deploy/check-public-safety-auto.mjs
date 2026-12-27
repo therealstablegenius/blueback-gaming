@@ -14,9 +14,10 @@ assert.ok(dialog,'KC public safety dialog exists');
 const html=`<!doctype html><meta charset="utf-8"><button id="public-safety-btn">Public safety calls</button>${dialog}<script type="module">
 import {connectPublicSafetyPanel} from './axiom0-casino/floor/public-safety-manager.js';
 window.spoken=[];
+window.simMinute=480;
 Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class{constructor(text){this.text=text}},configurable:true});
 Object.defineProperty(window,'speechSynthesis',{value:{speak:line=>spoken.push(line.text)},configurable:true});
-window.manager=connectPublicSafetyPanel(document.getElementById('public-safety'),document.getElementById('public-safety-btn'),{clock:()=>480});
+window.manager=connectPublicSafetyPanel(document.getElementById('public-safety'),document.getElementById('public-safety-btn'),{clock:()=>window.simMinute});
 </script>`;
 const server=createServer(async(req,res)=>{
  try{
@@ -52,8 +53,24 @@ try{
   await close();await page.evaluate(()=>manager.tick(9));await open();
   assert.doesNotMatch(await queue.innerText(),/COMPLETE_SIM/);assert.match(await status.innerText(),/QUEUED/);
   await page.getByRole('button',{name:'Clear',exact:true}).click();
-  assert.equal(await hear.isDisabled(),true);assert.equal(errors.length,0,errors.join('; '));
-  console.log(viewport.width+'x'+viewport.height+': actual dialog, background SIM tick, speech mock, reset passed');
+  assert.equal(await hear.isDisabled(),true);
+  await page.getByRole('button',{name:'Auto SIM on'}).click();
+  for(let i=0;i<3;i++)await page.getByRole('button',{name:'EMS exercise'}).click();
+  await page.getByRole('button',{name:'Advance SIM queue'}).click();
+  const before=await page.evaluate(()=>manager.snapshot());
+  await close();await page.evaluate(()=>{window.simMinute=1080;});await open();
+  const after=await page.evaluate(()=>manager.snapshot());
+  assert.deepEqual(after[0],before[0]);
+  assert.equal(after.length,3);assert.equal(new Set(after.map(c=>c.unit)).size,3);
+  const rows=await queue.locator('li').allTextContents();
+  for(let i=1;i<after.length;i++){
+   assert.equal(after[i].status,'QUEUED');assert.equal(after[i].id,before[i].id);
+   assert.ok(after[i].unit&&after[i].unit!==before[i].unit);
+   assert.equal(after[i].crew.length,2);assert.ok(rows[i].includes(after[i].unit)&&rows[i].includes(after[i].crew.join(', ')));
+  }
+  assert.equal(await page.evaluate(()=>spoken.length),2);
+  assert.equal(errors.length,0,errors.join('; '));
+  console.log(viewport.width+'x'+viewport.height+': actual dialog, background SIM tick, speech mock, reset and manual shift refresh passed');
   await page.close();
  }
 }finally{

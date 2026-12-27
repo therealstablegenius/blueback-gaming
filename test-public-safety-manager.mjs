@@ -114,7 +114,8 @@ test('public safety panel reopens with current auto status, queue and simulated 
  globalThis.speechSynthesis={speak:line=>spoken.push(line.text)};
  globalThis.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
  try{
-  const manager=connectPublicSafetyPanel(dialog,launcher,{clock:()=>480}),board=selectors.get('[data-safety-queue]'),status=selectors.get('[data-safety-status]'),read=selectors.get('[data-safety-read]');
+  let minute=480;
+  const manager=connectPublicSafetyPanel(dialog,launcher,{clock:()=>minute}),board=selectors.get('[data-safety-queue]'),status=selectors.get('[data-safety-status]'),read=selectors.get('[data-safety-read]');
   launcher.click();ems.click();assert.match(status.textContent,/QUEUED/);selectors.get('[data-safety-auto]').click();assert.match(status.textContent,/close this panel/);
   dialog.open=false;const initialRebuilds=board.rebuilds;
   manager.tick(4);assert.equal(board.rebuilds,initialRebuilds);assert.match(status.textContent,/ASSIGNED_SIM/);assert.equal(spoken.length,0);
@@ -131,6 +132,21 @@ test('public safety panel reopens with current auto status, queue and simulated 
   assert.match(status.textContent,/Completed simulated calls cleared/);
   assert.match(board.children[0].textContent,/No simulated calls queued/);assert.equal(read.disabled,true);
   read.click();assert.equal(spoken.length,3);
+  // Manual mode: the city clock advances while the dialog is closed.
+  selectors.get('[data-safety-auto]').click();assert.equal(manager.auto,false);
+  ems.click();ems.click();ems.click();selectors.get('[data-safety-advance]').click();
+  const [assigned,...queued]=manager.snapshot();
+  assert.equal(assigned.status,'ASSIGNED_SIM');
+  assert.ok(queued.every(c=>c.status==='QUEUED'&&c.crew.every(id=>onDuty(id,minute))));
+  dialog.open=false;minute=1080;
+  launcher.click();
+  const [stillAssigned,...updated]=manager.snapshot();
+  assert.deepEqual(stillAssigned,assigned,'in-progress exercise retains its original unit and crew');
+  assert.equal(updated.length,2);
+  assert.ok(updated.every((c,i)=>c.status==='QUEUED'&&c.id===queued[i].id&&c.unit!==queued[i].unit&&c.crew.length===2&&c.crew.every(id=>onDuty(id,minute))));
+  assert.equal(new Set(manager.snapshot().map(c=>c.unit)).size,3);
+  assert.ok(updated.every((c,i)=>board.children[i+1].textContent.includes(c.unit)&&board.children[i+1].textContent.includes(c.crew.join(', '))));
+  assert.equal(spoken.length,3,'reopening must not auto-play speech');
  }finally{
   for(const [key,value] of [['document',originalDoc],['speechSynthesis',originalSynth],['SpeechSynthesisUtterance',originalUtterance]]){
    if(value===undefined)delete globalThis[key];else globalThis[key]=value;

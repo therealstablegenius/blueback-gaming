@@ -104,7 +104,9 @@ export function connectPublicSafetyPanel(dialog,launcher,{clock=()=>480,onOpen=(
   read.disabled=!recent;
   if(dialog.open)render();
  }
- launcher.addEventListener('click',()=>{if(!dialog.open){onOpen();dialog.showModal();render();}});
+ // A closed panel does not receive manual-mode clock updates. Refresh only
+ // provisional reservations when reopening; assigned crews remain unchanged.
+ launcher.addEventListener('click',()=>{if(!dialog.open){onOpen();manager.refreshQueued();dialog.showModal();render();}});
  dialog.addEventListener('close',()=>onClose());
  for(const b of dialog.querySelectorAll('[data-safety-service]'))b.addEventListener('click',()=>{const call=manager.add(b.dataset.safetyService);if(call)report(call);else status.textContent='Simulation queue is full or invalid.';});
  dialog.querySelector('[data-safety-advance]').addEventListener('click',()=>report(manager.advance()));
