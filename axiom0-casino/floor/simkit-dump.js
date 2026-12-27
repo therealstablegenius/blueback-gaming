@@ -1,5 +1,11 @@
 // Generic heavy-equipment classroom module; no military/OEM specification claims.
 // Source: NIOSH 2023-137 and OSHA SHIB 09-18-2006; use manufacturer instructions in reality.
+// v2 adds the working week around the yard cycle: load planning with weight
+// distribution, route order across named fictional sites with their own
+// rules, and equipment condition that degrades with use and is restored only
+// by maintenance the schedule has to make room for. A defect found on
+// Monday's inspection is still there on Thursday if nobody booked the fix —
+// the week remembers, which is the lesson.
 const S=(id,name,pos,lesson,question,choices,answer=0)=>({id,name,pos,lesson,question,choices,answer});
 export const DUMP_STEPS=Object.freeze([
  S('secure','Staging and safety controls',[0,2,5.8],'Review vehicle status, site traffic plan, inspection area and securing procedure before inspection. Do not approach moving equipment.','A worker is within the intended moving path.',['Hold until the area is confirmed clear.','Proceed slowly.']),
@@ -46,4 +52,76 @@ export function dumpStep(s,input,dt){
   if(Math.abs(s.x)>38||s.z<-24||s.z>65){s.x=clamp(s.x,-38,38);s.z=clamp(s.z,-24,65);s.speed=0;s.parking=true;s.hold='Yard boundary reached; reposition safely.';}
  }
  return s;
+}
+
+// ---------------------------------------------------------------------------
+// v2 — the working week. Five fictional days of runs. Planning is graded
+// before a wheel turns: load distribution across the body, route order
+// against site windows, and each site's own rules. Condition is a budget
+// the week spends: every run wears tyres, brakes, hoist and gate; defects
+// seeded by wear appear in later inspections; maintenance restores
+// condition but consumes a day's runs. All quantities are classroom
+// abstractions — no real payload, capacity, or maintenance values.
+// ---------------------------------------------------------------------------
+export const SITES=Object.freeze([
+ {id:'north-yard',name:'North Yard (fictional)',window:[7,11],ground:'firm',rules:['Spotter required for every raise.','No queuing on the public lane.']},
+ {id:'river-pad',name:'River Pad (fictional)',window:[9,15],ground:'soft after rain',rules:['Soft-ground profile only.','Overhead lines on the east edge — raise on the west mark only.']},
+ {id:'depot',name:'Central Depot (fictional)',window:[6,18],ground:'firm',rules:['Body-down check at the gate, both directions.']}
+]);
+export const MATERIALS=Object.freeze([
+ {id:'gravel',name:'Fictional gravel',density:1.0},{id:'soil',name:'Fictional wet soil',density:1.25},{id:'rubble',name:'Fictional rubble',density:1.1},{id:'sand',name:'Fictional sand',density:0.9}
+]);
+// Plan a load: units placed front/middle/rear of the body. Returns balance
+// metrics; a rear-heavy or grossly uneven plan is flagged, not forbidden —
+// the week will demonstrate why at the hoist.
+export function planLoad(materialId,units){
+ const m=MATERIALS.find(x=>x.id===materialId);if(!m)return{ok:false,note:'Unknown fictional material.'};
+ if(!Array.isArray(units)||units.length!==3||units.some(u=>!Number.isFinite(u)||u<0))return{ok:false,note:'Give front, middle and rear units.'};
+ const total=units.reduce((a,b)=>a+b,0),weighted=total*m.density;
+ const centre=total?(units[0]*0+units[1]*1+units[2]*2)/total:1; // 0 front … 2 rear
+ const balance=Math.abs(centre-1); // 0 = perfectly centred
+ return {ok:true,material:m.id,total,weighted:Math.round(weighted*100)/100,centre:Math.round(centre*100)/100,balance:Math.round(balance*100)/100,
+  verdict:balance<=0.18?'Centred — the hoist will lift it evenly.':balance<=0.4?'Off-centre — expect a list and a slower, watched raise.':'Badly distributed — the week will charge for this at the hoist, or at the gate.'};
+}
+export class DumpWeek{
+ constructor({days=5}={}){this.days=days;this.day=0;this.condition={tyres:100,brakes:100,hoist:100,gate:100};this.defects=[];this.runs=[];this.earnings=0;this.holds=0}
+ inspect(){
+  // Wear becomes findings: any system under 45 shows up in the walkaround.
+  const found=Object.entries(this.condition).filter(([,v])=>v<45).map(([k])=>({system:k,note:`Fictional ${k} wear is now visible on inspection — book maintenance or accept a hold.`}));
+  for(const f of found)if(!this.defects.some(d=>d.system===f.system))this.defects.push(f);
+  return found;
+ }
+ // Run one job: plan (load + site + arrival hour) against the week's state.
+ run({siteId,materialId,units,arriveHour=8,spotter=true}={}){
+  const site=SITES.find(s=>s.id===siteId);if(!site)return{ok:false,note:'Unknown fictional site.'};
+  const plan=planLoad(materialId,units);if(!plan.ok)return plan;
+  const day=this.day+1;
+  if(this.defects.length){this.holds++;const rec={day,site:siteId,result:'hold',reason:'Open defect(s): '+this.defects.map(d=>d.system).join(', ')+'. The truck does not roll on a known defect in this classroom.'};this.runs.push(rec);this.day++;return{ok:true,...rec}}
+  const problems=[];
+  if(arriveHour<site.window[0]||arriveHour>site.window[1])problems.push(`Arrived outside the site window (${site.window[0]}:00–${site.window[1]}:00) — turned away at the gate.`);
+  if(site.id==='north-yard'&&!spotter)problems.push('North Yard rule: no spotter, no raise. The load came back.');
+  if(site.id==='river-pad'&&plan.balance>0.4)problems.push('River Pad soft ground plus a badly distributed load: the truck settled and the raise was aborted by the spotter.');
+  const wear={tyres:4+plan.weighted*.4,brakes:3+plan.weighted*.3,hoist:2+plan.balance*14,gate:2};
+  for(const k of Object.keys(this.condition))this.condition[k]=Math.max(0,Math.round((this.condition[k]-wear[k])*10)/10);
+  const completed=problems.length===0;
+  const pay=completed?Math.round(42000*plan.weighted/10):0; // fictional play-money cents
+  this.earnings+=pay;
+  const rec={day,site:siteId,result:completed?'completed':'failed',problems,plan,pay,condition:{...this.condition}};
+  this.runs.push(rec);this.day++;
+  return {ok:true,...rec};
+ }
+ maintain(systems=[]){
+  // A maintenance day: no runs, chosen systems restored, defects cleared.
+  for(const k of systems)if(k in this.condition)this.condition[k]=100;
+  this.defects=this.defects.filter(d=>!systems.includes(d.system));
+  const rec={day:this.day+1,result:'maintenance',systems,condition:{...this.condition}};
+  this.runs.push(rec);this.day++;return rec;
+ }
+ report(){
+  const completed=this.runs.filter(r=>r.result==='completed').length,failed=this.runs.filter(r=>r.result==='failed').length;
+  return {schema:'blueback-dump-week-2',educationalOnly:true,days:this.runs.length,completed,failed,holds:this.holds,earningsCents:this.earnings,finalCondition:{...this.condition},openDefects:this.defects,
+   band:this.holds===0&&failed===0?'clean-week':completed>=3?'working-week':'hard-week',
+   history:this.runs,
+   note:'Fictional working week. Loads, rates, wear and site rules are classroom abstractions; earnings are play money. No real payload, capacity, or maintenance guidance is given or implied.'};
+ }
 }
