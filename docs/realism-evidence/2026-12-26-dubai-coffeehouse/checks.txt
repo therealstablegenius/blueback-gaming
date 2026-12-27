@@ -1,0 +1,50 @@
+Node:
+v24.24.0
+Chromium:
+Chromium 158.0.8127.0
+Source parser:
+Exact main known blocker:
+/workspace/scratch/d6260f3d7f77/local-check/baseline/axiom0-casino/floor/aerospace-core.js:571
+    const wx = s[10], wy = s[11], wz = s[12];
+          ^
+
+SyntaxError: Identifier 'wx' has already been declared
+    at checkSyntax (node:internal/main/check_syntax:84:5)
+
+Node.js v24.24.0
+Baseline tour tests:
+✔ four cities, in tour order, all werewolf games (1.497728ms)
+✔ dxb: stages, roads, Fold and nightmares fit the map (1.568355ms)
+✔ cpt: stages, roads, Fold and nightmares fit the map (0.349237ms)
+✔ tyo: stages, roads, Fold and nightmares fit the map (0.407925ms)
+✔ anc: stages, roads, Fold and nightmares fit the map (1.033879ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 320.419536
+Candidate tour tests:
+✔ four cities, in tour order, all werewolf games (1.695156ms)
+✔ dxb: stages, roads, Fold and nightmares fit the map (0.556098ms)
+✔ cpt: stages, roads, Fold and nightmares fit the map (0.179941ms)
+✔ tyo: stages, roads, Fold and nightmares fit the map (0.097417ms)
+✔ anc: stages, roads, Fold and nightmares fit the map (0.177768ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 113.433324
+Paired test:
+CPU: 44 non-target scenes identical; target rule/door parity; seated legs, tray, cups, pot, footprint/triangle/texture budget; repeat entrance/cleanup pass.
+Browser source-component checks: [
+  [ 'desktop', 'before', true, undefined ],
+  [ 'desktop', 'after', true, undefined ],
+  [ 'touch', 'before', true, undefined ],
+  [ 'touch', 'after', true, undefined ]
+]
