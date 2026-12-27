@@ -59,7 +59,58 @@ def run(browser,mobile):
     }""")
     a,b=first.bounding_box(),second.bounding_box()
     assert (b['y']>a['y']+a['height']-1) if mobile else (abs(a['y']-b['y'])<2 and b['x']>a['x'])
+    if not mobile:
+        buttons=pane.locator('[data-compare-preview]')
+        left,right=buttons.nth(0).bounding_box(),buttons.nth(1).bounding_box()
+        assert abs((left['y']+left['height'])-(right['y']+right['height']))<2
     page.screenshot(path='compare-mobile.png' if mobile else 'compare-desktop.png',full_page=True)
+    # The cards use the same single static turntable. Inspection is read-only
+    # even for the chapter-incompatible utility model.
+    preview=page.locator('#asset-preview')
+    models=[]
+    for asset in [current,'caretaker' if mobile else 'float']:
+        selector=f'[data-compare-preview="{asset}"]'
+        inspect=pane.locator(selector)
+        expect(inspect).to_have_attribute('aria-expanded','false')
+        if mobile:
+            inspect.tap()
+        else:
+            focus(page,'#briefing',selector);press(page,0)
+        expect(preview).to_have_attribute('data-preview-state','ready')
+        expect(preview).to_have_attribute('data-model-id',asset)
+        expect(inspect).to_have_attribute('aria-expanded','true')
+        expect(page.locator('#preview-canvas canvas')).to_have_count(1)
+        expect(page.locator('#preview-title')).to_be_focused()
+        detailed=int(preview.get_attribute('data-triangles'))
+        if mobile:
+            page.locator('#preview-quality').tap()
+        else:
+            focus(page,'#asset-preview','#preview-quality');press(page,0)
+        expect(preview).to_have_attribute('data-lod','low')
+        reduced=int(preview.get_attribute('data-triangles'))
+        assert 0<reduced<detailed
+        models.append((asset,detailed,reduced))
+        if mobile:
+            page.locator('#preview-close').tap()
+        else:
+            press(page,1)
+        expect(preview).to_be_hidden()
+        expect(page.locator('#preview-canvas canvas')).to_have_count(0)
+        expect(inspect).to_have_attribute('aria-expanded','false')
+        expect(inspect).to_be_focused()
+        assert page.evaluate("localStorage.getItem('bb-the-don-loadout-v1')")==prior
+    # Open from comparison, then change that select as a pointer/keyboard user
+    # can on the nonmodal briefing. The old opener is removed only after close.
+    pane.locator(f'[data-compare-preview="{current}"]').click()
+    expect(preview).to_have_attribute('data-preview-state','ready')
+    compare.select_option('iris')
+    expect(preview).to_be_hidden()
+    expect(page.locator('#preview-canvas canvas')).to_have_count(0)
+    expect(pane.locator('[data-compare-preview="iris"]')).to_have_attribute('aria-expanded','false')
+    assert page.evaluate("localStorage.getItem('bb-the-don-loadout-v1')")==prior
+    print('Verified inspection triangles (detailed, reduced):',models)
+    if mobile:
+        compare.select_option('caretaker')
     if not mobile:
         choose(page,'#briefing','#utility-compare-select','iris')
         focus(page,'#briefing','#utility-compare-equip');press(page,0)
@@ -79,7 +130,7 @@ def run(browser,mobile):
     page.wait_for_function("TheDon.snapshot()?.screen==='playing'")
     assert page.evaluate('TheDon.snapshot().utility.id')==candidate
     assert not errors,errors
-    print(f'PASS {role}: comparison layout, chapter fit, no implicit writes, deliberate equip, launch; page errors={len(errors)}')
+    print(f'PASS {role}: comparison layout, chapter fit, two inspected models, focus/LOD, no implicit writes, deliberate equip, launch; page errors={len(errors)}')
     context.close()
 
 if __name__=='__main__':

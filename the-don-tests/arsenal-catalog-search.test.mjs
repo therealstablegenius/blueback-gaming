@@ -591,3 +591,46 @@ test('briefing comparison is chapter-aware, read-only until explicitly equipped,
   assert.equal(ui.selection('ally'),'whisper');assert.equal(ui.selection('don'),'float');
  }finally{globalThis.document=previous;}
 });
+
+test('comparison inspection reuses canonical preview, closes before replacing openers, and never equips implicitly',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const store={};let writes=0,opener=null,opened=[],closed=[];
+  const storage={getItem:k=>store[k],setItem:(k,v)=>{writes++;store[k]=v}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,
+   onPreview:(id,trigger)=>{opener?.setAttribute('aria-expanded','false');opener=trigger;trigger.setAttribute('aria-expanded','true');opened.push(id)},
+   onClosePreview:()=>{if(opener){assert.ok(opener.parent?.parent?.parent,'close occurs before card removal');opener.setAttribute('aria-expanded','false');closed.push(opener.dataset.comparePreview);opener=null}},
+   onMessage:()=>{},previewButton});
+  const section=wrapper.children.find(n=>n.id==='utility-compare'),compare=section.children.find(n=>n.id==='utility-compare-select'),body=section.children.find(n=>n.id==='utility-compare-body'),cards=body.children[0];
+  const choose=id=>{compare.value=id;compare.dispatchEvent(new Event('change'))};
+  const button=index=>cards.children[index].children.find(n=>n.dataset.comparePreview);
+  // Every distinct utility has a model and can be inspected independently,
+  // including Float Petal when incompatible in the final chapter.
+  for(const [role,chapter] of [['don',9],['ally',1]]){
+   ui.setRole(role,chapter);
+   const equipped=select.value;
+   for(const item of UTILITY.filter(i=>i.id!==equipped)){
+    choose(item.id);
+    const current=button(0),candidate=button(1);
+    assert.ok(current&&candidate,'comparison cards expose both model controls');
+    assert.equal(current.dataset.comparePreview,equipped);
+    assert.equal(candidate.dataset.comparePreview,item.id);
+    assert.equal(candidate.getAttribute('aria-controls'),'asset-preview');
+    assert.equal(candidate.getAttribute('aria-label'),'Inspect '+item.name+' 3D model');
+    current.click();assert.equal(opened.at(-1),equipped);
+    candidate.click();assert.equal(opened.at(-1),item.id);
+    assert.equal(current.getAttribute('aria-expanded'),'false');
+    assert.equal(candidate.getAttribute('aria-expanded'),'true');
+    choose('');
+    assert.equal(candidate.getAttribute('aria-expanded'),'false');
+    assert.equal(closed.at(-1),item.id);
+    assert.equal(body.hidden,true);
+    assert.equal(ui.selection(role),equipped);
+   }
+  }
+  assert.equal(writes,0);
+ }finally{globalThis.document=previous;}
+});

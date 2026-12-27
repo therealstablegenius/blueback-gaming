@@ -41,7 +41,18 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     ready.textContent=entry.domain+' · '+(entry.compatible?'Chapter-compatible':'Not usable in this episode');
     stats.textContent=entry.allowance+' · Recharge: '+entry.recharge;
     detail.textContent=entry.description;note.textContent=entry.note;
-    card.append(heading,ready,stats,detail,note);return card;
+    card.append(heading,ready,stats,detail,note);
+    // Inspect either candidate without equipping it. Reuse the existing
+    // lazy single-model turntable (including its opener/focus lifecycle).
+    const item=itemFor(entry.id);
+    if(catalogCanInspect(item,MODEL_IDS)){
+      const inspect=document.createElement('button');inspect.type='button';
+      inspect.textContent='Inspect 3D model';inspect.dataset.comparePreview=entry.id;
+      namePreview(inspect,item);
+      inspect.addEventListener('click',()=>onPreview(entry.id,inspect));
+      card.append(inspect);
+    }
+    return card;
   }
   function showComparison(){
     const view=utilityComparison(select.value,compareSelect.value,chapter());
@@ -62,7 +73,11 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     compareSelect.value=prior!==select.value&&validUtility(prior)?prior:'';
     showComparison();
   }
-  compareSelect.addEventListener('change',showComparison);
+  compareSelect.addEventListener('change',()=>{
+    // Close before removing the previous comparison opener. No detached
+    // button can retain aria-expanded or receive focus on a later dismissal.
+    onClosePreview();showComparison();
+  });
   compareAction.addEventListener('click',()=>{
     const view=utilityComparison(select.value,compareSelect.value,chapter());
     if(!view)return;
