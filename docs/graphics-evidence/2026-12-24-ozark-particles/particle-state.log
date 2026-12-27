@@ -1,0 +1,13 @@
+✔ all three moving position buffers use dynamic usage and never rely on static culling spheres (5.482259ms)
+✔ surface idle does not upload empty pools or draw particles (13.640534ms)
+✔ arbitrary camera relocation wraps all 1600 particles into a 30m camera-centered cube in one step (8.410191ms)
+✔ reduced motion stationary marine snow and empty pools skip unchanged uploads (15.602472ms)
+✔ spawned, naturally expired and re-used bubble and silt slots update only while needed (7.735822ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.710757
