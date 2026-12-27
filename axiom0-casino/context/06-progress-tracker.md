@@ -1,5 +1,11 @@
 # 06 — Progress Tracker
 
+## 2026-12-27 — Pinnacle Chess stage contact (scoped verification; isolated reserve)
+
+Presentation-only unit under the December 26 freeze. Gate: exact support and board contact, unchanged chess square picking and rules, paired local desktop/touch rendering, nested sandbox tests/demo. No settlement, account, odds, ledger or production changes.
+
+- Added four original contact meshes in the existing chess-arena module only: backer under the play surface and three plinth courses under the eval column; 48 triangles, existing scale and style preserved. Gaps verified on actual Three geometry. Four local software-WebGL paired desktop/touch analysis component cases, 256/256 pick centers and identical three-move FEN; nested 51/51, sandbox demo witnessed/refused tamper. Full build, full route, hardware, and release gates not qualified. [Evidence](../../docs/realism-evidence/2026-12-27-pinnacle-contact/README.md). #241 remains independently held.
+
 ## 2026-12-26 — Shared flight kernel recovery (verified locally)
 
 The v5.4 file ended after WGS84. Eight aerospace checks failed. Restored the implementation from 94339e15 and added v5.4 body-axis relative velocity for angle-dependent coefficients. The regression test checks required exports, a rotated aircraft and wind, calm air and disabled coefficients. Relative to the prior working kernel, 7,200 default simulation ticks and 1,000 identity-attitude derivative samples matched exactly.

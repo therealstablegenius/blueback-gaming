@@ -1,0 +1,26 @@
+{
+  "asset": "pinnacle-stage-contact",
+  "game": "Pinnacle Chess",
+  "source": "Original Blueback geometry authored in chess-arena.js; existing source stage proportions",
+  "rights": "Original contribution; no downloaded geometry, textures, artwork, brand, audio, or third-party asset redistributed",
+  "referenceUse": [
+    {"reference": "Cornell Intypes, Plinth | Showroom", "url": "https://www.intypes.cornell.edu/expanded.cfm?erID=193", "use": "General raised rectangular display support concept only; no copied visual"},
+    {"reference": "National Park Service Museum Handbook, Appendix P", "url": "https://www.nps.gov/museum/publications/mhi/appendp.pdf", "use": "Factual concept of stable mount/deck and support; not an engineering certification or copied model"}
+  ],
+  "units": "Nominal meters if one authored scene unit is interpreted as one meter for scenery. Oversized floating chess stage is fictional, not a measured real chess set.",
+  "geometry": [
+    {"name": "pinnacle-board-backing", "width": 8, "depth": 8, "height": 0.01, "localBaseY": 0.19, "localTopY": 0.20, "triangles": 12},
+    {"name": "base", "width": 0.94, "depth": 0.94, "height": 0.12, "localBaseY": -0.10, "localTopY": 0.02, "triangles": 12},
+    {"name": "band", "width": 0.76, "depth": 0.76, "height": 0.04, "localBaseY": 0.02, "localTopY": 0.06, "triangles": 12},
+    {"name": "cap", "width": 0.58, "depth": 0.58, "height": 0.14, "localBaseY": 0.06, "localTopY": 0.20, "triangles": 12}
+  ],
+  "materials": [
+    {"name": "contactStone", "baseColorSRGB": "#25232a", "roughness": 0.57, "metalness": 0.03},
+    {"name": "brass", "baseColorSRGB": "#b58a49", "roughness": 0.43, "metalness": 0.72}
+  ],
+  "textureResolution": null,
+  "normalDisplacementAO": "No new texture or shader; original prior stone shader and lighting remain",
+  "qualityTiers": {"standard": {"triangles":48,"meshes":4},"low": {"triangles":48,"meshes":4},"high": {"triangles":48,"meshes":4}},
+  "collision": "Decorative contact only; existing logical square plane and picking retained; no physical collision or structural-force simulation",
+  "interoperability": "Existing Three.js r170 direct-copy module; no cross-game integration or AXIOM renderer migration"
+}
