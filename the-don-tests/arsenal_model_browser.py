@@ -103,11 +103,11 @@ with sync_playwright() as p:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='baseline'
                 assert row.locator('[data-equip],[data-vehicle]').count()==0
-            if id in ['sable-kit','veil-vest','dune-mask','lightbridge']:
+            if id in ['veil-vest','dune-mask','lightbridge']:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='concept'
                 assert row.locator('[data-equip],[data-vehicle]').count()==0
-            if id=='trace-gloves':
+            if id in ['trace-gloves','sable-kit']:
                 row=page.locator('[data-asset-id='+id+']')
                 assert row.get_attribute('data-readiness')=='utility'
                 assert row.locator('[data-equip]').count()==1

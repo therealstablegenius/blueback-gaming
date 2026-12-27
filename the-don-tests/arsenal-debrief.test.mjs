@@ -16,7 +16,7 @@ test('every utility and chapter in both roles has a clean terminal receipt, with
   s.status='paused';assert.equal(utilityDebrief(s),null);
   const r=end(s,'failed');
   assert.equal(r.name,item.name);assert.equal(r.used,0);assert.equal(r.detail,'');
-  assert.equal(r.capacity,(item.effect==='escort-beacon'&&!['rescue','escort'].includes(ep.mode)||item.effect==='module-check'&&ep.mode!=='collect')?0:
+  assert.equal(r.capacity,(item.effect==='escort-beacon'&&!['rescue','escort'].includes(ep.mode)||item.effect==='module-check'&&ep.mode!=='collect'||item.effect==='relay-repair'&&ep.mode!=='defend')?0:
    item.effect==='care-checkin'&&!['rescue','escort'].includes(ep.mode)?1:item.charges);
   if(!r.compatible)assert.match(r.summary,/Not usable in this episode/);
   else assert.match(r.summary,/0\//);

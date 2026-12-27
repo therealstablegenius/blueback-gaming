@@ -165,19 +165,19 @@ test('fifteen concept and standard-issue models fit the current locker camera th
  }
 });
 
-test('Sable concept and playable Trace, Caretaker and Bridge Guard retain the original model registry and readiness',()=>{
+test('Playable Sable, Trace, Caretaker and Bridge Guard retain the original model registry and readiness',()=>{
  const expected={
   'trace-gloves':[336,22,216,12],'sable-kit':[404,15,152,9],
   'bridge-guard':[176,11,116,6],caretaker:[300,13,120,9]
  };
- assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,4);
+ assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,3);
  assert.equal(ARSENAL.filter(a=>a.ready==='concept'&&!catalogCanInspect(a,MODEL_IDS)).length,0);
- assert.equal(UTILITY.length,19);
+ assert.equal(UTILITY.length,20);
  for(const [id,counts] of Object.entries(expected)){
   const item=itemFor(id);
-  assert.equal(item.ready,['caretaker','bridge-guard','trace-gloves'].includes(id)?'utility':'concept',id);
-  assert.equal(item.charges,['caretaker','bridge-guard','trace-gloves'].includes(id)?2:undefined,id);
-  assert.equal(item.effect,id==='caretaker'?'care-checkin':id==='bridge-guard'?'companion-guard':id==='trace-gloves'?'module-check':undefined,id);
+  assert.equal(item.ready,'utility',id);
+  assert.equal(item.charges,2,id);
+  assert.equal(item.effect,id==='caretaker'?'care-checkin':id==='bridge-guard'?'companion-guard':id==='trace-gloves'?'module-check':'relay-repair',id);
   const model=createAssetModel(id),{near,far}=modelTriangleBudget(model);
   assert.deepEqual([near.triangles,near.meshes,far.triangles,far.meshes],counts,id);
   assert.ok(near.triangles<=600&&near.meshes<=(id==='trace-gloves'?22:18),id);
@@ -266,7 +266,7 @@ test('Trace and Sable have original visible two-sided inspection marks and match
  for(const f of cases){
   const item=itemFor(f.id),model=createAssetModel(f.id);
   try{
-   assert.equal(item.ready,f.id==='trace-gloves'?'utility':'concept');assert.equal(item.effect,f.id==='trace-gloves'?'module-check':undefined);assert.equal(item.charges,f.id==='trace-gloves'?2:undefined);
+   assert.equal(item.ready,'utility');assert.equal(item.effect,f.id==='trace-gloves'?'module-check':'relay-repair');assert.equal(item.charges,2);
    const tiers=[model.userData.near,model.userData.far];
    for(const [i,level] of tiers.entries()){
     setAssetLOD(model,i===1);animateAsset(model,0);model.updateMatrixWorld(true);

@@ -21,7 +21,7 @@ const baseCatalog = [
   make('veil-vest','Veil Vest','Protection','Civilian-rescue armor class with game-balanced protection.','layered slate vest'),
   make('dune-mask','Dune Mask','Protection','Environmental face protection class.','sand-colored visor'),
   active('trace-gloves','Trace Gloves','Protection','Inspect two distinct already-secured fictional data modules in reach for 45 optional points each. Collection episodes only; no change to objectives or device access.','graphite gloves',2,10,'module-check'),
-  make('sable-kit','Sable Kit','Infantry','Compact support load for machine-only encounters.','short pulse pack'),
+  active('sable-kit','Sable Kit','Infantry','Restore up to 24 game integrity points to a damaged, still-operating fictional relief beacon within five arena units. Relay episodes only.','ceramic relief support pack',2,18,'relay-repair'),
   active('bridge-guard','Bridge Guard','Infantry','Give a living companion within five arena units a four-second fictional protective shimmer that halves incoming synthetic pulse damage. Does not protect or heal the player.','large protective panel',2,20,'companion-guard'),
   active('caretaker','Caretaker','Infantry','Check in with your living companion or a survivor already following you for 30 optional points each. Two distinct recipients per attempt (one in chapters without survivors); no healing or mission progress.','white utility pack',2,12,'care-checkin'),
   make('cairn','Cairn 6','Land','Armored transport for coalition evacuation.','six-wheel angular hull'),
@@ -109,6 +109,9 @@ export function utilityChapterFit(item,chapter){
  if(item.effect==='module-check')return mode==='collect'
   ?{compatible:true,capacity:item.charges,note:'Secure a fictional data module first; remain nearby to inspect it.'}
   :{compatible:false,capacity:0,note:'Not usable in this episode. Collection chapters only.'};
+ if(item.effect==='relay-repair')return mode==='defend'
+  ?{compatible:true,capacity:item.charges,note:'Restore a damaged, still-operating fictional relief beacon in reach.'}
+  :{compatible:false,capacity:0,note:'Not usable in this episode. Relief relay chapters only.'};
  if(item.effect==='care-checkin'){
   const capacity=survivors?item.charges:1;
   return {compatible:true,capacity,note:survivors?'Check in with distinct recipients.':'Only the companion is eligible in this episode.'};
@@ -252,7 +255,7 @@ export function createLoadoutSession(storage) {
 }
 export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
-  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,receipt:{playerHealth:0,companionHealth:0,shield:0,points:0,patterns:0,recoveries:0},...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {}),...(item.effect==='care-checkin'?{checkIns:[]}: {}),...(item.effect==='module-check'?{moduleChecks:[]}: {})};
+  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,receipt:{playerHealth:0,companionHealth:0,shield:0,points:0,patterns:0,recoveries:0,...(item.effect==='relay-repair'?{relayIntegrity:0}:{})},...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {}),...(item.effect==='care-checkin'?{checkIns:[]}: {}),...(item.effect==='module-check'?{moduleChecks:[]}: {})};
 }
 // Two existing fictional arena landmarks, never geographic coordinates.
 const SUPPLY_SITES=Object.freeze([
@@ -333,7 +336,7 @@ function glyphState(s) {
 export function utilityStatus(s) {
   const inv=s.inventory;if(!inv)return null;
   const effectRemaining=Math.max(0,(inv.effect?.until??s.time)-s.time);
-  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s),archive:archiveStatus(s),care:caretakerStatus(s),inspection:traceStatus(s)};
+  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:effectRemaining>0?inv.effect.kind:null,effectRemaining,glyph:glyphState(s),supply:nextSupply(s),archive:archiveStatus(s),care:caretakerStatus(s),inspection:traceStatus(s),repair:relayRepairStatus(s)};
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function objectivePoint(s) {
@@ -371,6 +374,29 @@ function traceReadiness(s){
  if(!v.target)return blocked('no-module','Secure another fictional module first.',summary+' · Secure a module first');
  if(!v.inRange)return blocked('module-range','Move within four arena units of a secured module.',summary+' · Secured module · '+v.direction+' · '+v.range+' arena units');
  return {available:true,code:'ready',reason:'',hint:summary+' · Inspection ready'};
+}
+// Sable Kit affects only the authored relief beacon's game integrity
+// counter. No real infrastructure, tools, repair procedure or access.
+const RELAY_REPAIR_RANGE=5, RELAY_REPAIR_GAIN=24;
+function relayRepairStatus(s){
+ if(s.inventory?.id!=='sable-kit')return null;
+ const compatible=s.episode.mode==='defend',relay=compatible?s.beacon:null;
+ const integrity=Number.isFinite(relay?.hp)?relay.hp:null;
+ const range=relay?distance(s.player,relay):null;
+ return {compatible,integrity,range:range===null?null:Math.ceil(range),
+  direction:relay?boundedDirection(s.player,relay):null,inRange:range!==null&&range<=RELAY_REPAIR_RANGE,
+  restoration:integrity>0&&integrity<100?Math.min(RELAY_REPAIR_GAIN,100-integrity):0};
+}
+function relayRepairReadiness(s){
+ const r=relayRepairStatus(s),blocked=(code,reason,hint=reason)=>({available:false,code,reason,hint});
+ if(!r.compatible)return blocked('relay-only','Sable Kit is usable only in relief relay chapters.');
+ if(!(s.player.hp>0))return blocked('player-down','Sable Kit requires an active player.');
+ if(!(r.integrity>0))return blocked('relay-offline','A failed relief beacon cannot be restored.');
+ if(!r.restoration)return blocked('relay-full','Relief beacon integrity is already full.');
+ const label='Relief beacon · '+Math.ceil(r.integrity)+'% integrity';
+ if(!r.inRange)return blocked('relay-range','Move within five arena units of the relief beacon.',
+  label+' · '+r.direction+' · '+r.range+' arena units');
+ return {available:true,code:'ready',reason:'',hint:label+' · Restore '+receiptAmount(r.restoration)+' game integrity'};
 }
 // Only the two existing fictional team actors are involved. This is a
 // text alternative to interpreting the arena radar, not a locator network.
@@ -489,6 +515,7 @@ export function utilityAvailability(s){
   if(item.effect==='glyph'&&glyphState(s))return {available:true,code:'matching',reason:'',hint:''};
   if(item.effect==='care-checkin'){const care=caretakerStatus(s);if(care.checked>=care.limit)return caretakerReadiness(s);}
   if(item.effect==='module-check'&&s.episode.mode!=='collect')return traceReadiness(s);
+  if(item.effect==='relay-repair'&&s.episode.mode!=='defend')return relayRepairReadiness(s);
   if(inv.charges<=0)return blocked('empty','No charges remaining this attempt.');
   if(s.time<inv.nextAt)return blocked('cooldown','Utility on cooldown.');
   if(item.effect==='companion-recovery')return medslingReadiness(s);
@@ -496,6 +523,7 @@ export function utilityAvailability(s){
   if(item.effect==='care-checkin')return caretakerReadiness(s);
   if(item.effect==='escort-beacon')return petalReadiness(s);
   if(item.effect==='module-check')return traceReadiness(s);
+  if(item.effect==='relay-repair')return relayRepairReadiness(s);
   if(item.effect==='heal'&&!healingTarget(s))return blocked('no-injury','No injured teammate in reach.','Needs an injured teammate in reach.');
   if(item.effect==='triage'){
     const targets=triageRestorations(s);
@@ -556,6 +584,7 @@ export function utilityDebrief(s){
   const receipt=inv.receipt,benefits=[];
   if(receipt.playerHealth>0)benefits.push('Your health restored: '+receiptAmount(receipt.playerHealth));
   if(receipt.companionHealth>0)benefits.push('Companion health restored: '+receiptAmount(receipt.companionHealth));
+  if(receipt.relayIntegrity>0)benefits.push('Relief beacon integrity restored: '+receiptAmount(receipt.relayIntegrity));
   if(receipt.shield>0)benefits.push('Shield restored: '+receiptAmount(receipt.shield));
   if(receipt.recoveries>0)benefits.push('Companion recoveries: '+receipt.recoveries);
   if(item.effect==='glyph'&&used>0)benefits.push('Archive patterns completed: '+receipt.patterns);
@@ -585,7 +614,13 @@ export function useUtility(s) {
   }
   const before=utilityImpact(s);
   let message='',effect=null;
-  if(item.effect==='module-check'){
+  if(item.effect==='relay-repair'){
+    const gain=relayRepairStatus(s).restoration,old=s.beacon.hp;
+    s.beacon.hp=Math.min(100,old+gain);
+    const restored=s.beacon.hp-old;
+    inv.receipt.relayIntegrity+=restored;
+    message='Sable Kit: +'+receiptAmount(restored)+' relief beacon integrity.';
+  }else if(item.effect==='module-check'){
     const v=traceStatus(s);
     inv.moduleChecks.push(v.target);s.score+=TRACE_REWARD;
     message='Trace Gloves: fictional module inspected · +'+TRACE_REWARD+' points.';
@@ -673,6 +708,13 @@ function glimpseReport(s){
 }
 export function utilityGuide(s) {
   if(s.inventory?.id==='storybox')return archiveGuide(s);
+  if(s.inventory?.id==='sable-kit'){
+    const r=relayRepairStatus(s);
+    if(!r.compatible)return relayRepairReadiness(s).hint;
+    if(s.inventory.charges<=0)return 'Sable Kit · Repair capacity used';
+    if(s.time<s.inventory.nextAt)return 'Sable Kit · Relief beacon '+Math.ceil(r.integrity??0)+'% · Cooldown';
+    return relayRepairReadiness(s).hint;
+  }
   if(s.inventory?.id==='trace-gloves'){
     const v=traceStatus(s),summary='Trace inspections '+v.checked+'/'+v.total;
     if(!v.compatible)return traceReadiness(s).hint;
