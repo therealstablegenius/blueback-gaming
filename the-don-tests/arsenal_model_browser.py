@@ -114,11 +114,11 @@ with sync_playwright() as p:
             page.locator('#preview-quality').click()
             low=int(preview.get_attribute('data-triangles'));low_draws=int(preview.get_attribute('data-draws'))
             assert preview.get_attribute('data-lod')=='low' and 0<low<high and 0<low_draws<=high_draws,(id,high,low,high_draws,low_draws)
-            if id in ['veil-vest','dune-mask','trace-gloves','sable-kit']:
-                # Protective/support concept upgrades must remain inspectable from
+            if id in ['veil-vest','dune-mask','trace-gloves','sable-kit','lightbridge']:
+                # Protective/support/engineering concept upgrades must remain inspectable from
                 # behind on small screens and preserve the low/high angle.
                 # Capture the real rear view when screenshot output is enabled.
-                assert (high,low)=={'veil-vest':(392,240),'dune-mask':(756,236),'trace-gloves':(336,216),'sable-kit':(404,152)}[id]
+                assert (high,low)=={'veil-vest':(392,240),'dune-mask':(756,236),'trace-gloves':(336,216),'sable-kit':(404,152),'lightbridge':(432,300)}[id]
                 for _ in range(3):page.locator('#preview-turn').click()
                 assert preview.get_attribute('data-rotation')=='180'
                 assert preview.get_attribute('data-preview-state')=='ready'

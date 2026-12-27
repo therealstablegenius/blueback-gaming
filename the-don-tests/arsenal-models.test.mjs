@@ -105,7 +105,7 @@ test('story, energy, shelter, traversal and relief equipment use bounded PBR geo
   storybox:{near:[452,16],far:[188,8],pose:['storyDial','z',1.35]},
   'field-grid':{near:[348,17],far:[132,10],pose:['fieldCore','y',1.5]},
   shelter:{near:[204,17],far:[108,9]},
-  lightbridge:{near:[300,25],far:[132,11]},
+  lightbridge:{near:[432,25],far:[300,14],pose:['lightbridgePulse','y',1.1]},
   triage:{near:[368,16],far:[104,9],pose:['triageMarker','y',1.2]}
  };
  for(const [id,expect] of Object.entries(expected)){

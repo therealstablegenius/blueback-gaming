@@ -328,17 +328,33 @@ function utility(id,high,m){
    if(high){for(const z of [-.82,0,.82])for(const sign of [-1,1])b(g,edge,.79,.075,.045,sign*.35,1.19,z,0,0,-sign*.33);
      for(const x of [-.66,.66])b(g,dark,.16,.07,1.59,x,.065);}
  }else if(id==='lightbridge'){
-   // Futuristic illuminated traversal prop for scripted game stages only.
-   // The glowing bands and segmented silhouette are not a structural design.
-   for(const z of [-.75,0,.75]){
-     b(g,dark,.99,.14,.70,0,.15,z);
-     b(g,shell,.86,.075,.58,0,.26,z);
-     b(g,light,.07,.035,.49,0,.32,z);
-     if(high){for(const x of [-.42,.42])b(g,edge,.065,.085,.55,x,.29,z);
-       for(const x of [-.23,.23])b(g,dark,.15,.025,.07,x,.31,z);}
+   // Original impossible-light relief span: chamfered graphite floating tiles,
+   // luminous ceramic inlays and a decorative traveling status crystal.
+   // This is a static inspection sculpture, not a buildable bridge design.
+   const tile=[[-.45,-.34],[.45,-.34],[.53,-.25],[.53,.25],[.45,.34],[-.45,.34],[-.53,.25],[-.53,-.25]];
+   const inset=tile.map(([x,z])=>[x*.82,z*.82]);
+   const leaf=[[-.115,-.09],[0,-.17],[.115,-.09],[.055,.045],[0,.16],[-.055,.045]];
+   for(let i=0;i<3;i++){
+     const z=(i-1)*.76;
+     shape(g,dark,tile,.17,0,.15,z).name='lightbridge-shell-'+i;
+     shape(g,shell,inset,.075,0,.275,z).name='lightbridge-inset-'+i;
+     shape(g,light,leaf,.035,0,.332,z).name='lightbridge-leaf-'+i;
+     if(high){
+       for(const x of [-.43,.43])b(g,edge,.052,.045,.37,x,.272,z);
+       b(g,glass,.44,.022,.045,0,.326,z+.235);
+     }
    }
-   for(const z of [-1.18,1.18])b(g,edge,1.08,.095,.15,0,.18,z);
-   if(high)for(const x of [-.55,.55])b(g,light,.035,.065,1.9,x,.26);
+   // Symmetric edge ribbons and ceramic endcaps retain identity in the
+   // reduced tier. The light crystal depicts purely imaginary energy.
+   b(g,light,.047,.06,2.14,-.565,.16).name='lightbridge-port';
+   b(g,light,.047,.06,2.14,.565,.16).name='lightbridge-starboard';
+   for(const sign of [-1,1]){
+     shape(g,edge,[[-.45,-.08],[.45,-.08],[.53,0],[.45,.08],[-.45,.08],[-.53,0]],.09,0,.17,sign*1.15);
+     if(high)b(g,light,.34,.026,.055,0,.233,sign*1.15);
+   }
+   const pulse=new T.Group();pulse.position.set(.565,.42,0);pulse.name='lightbridge-status';
+   g.add(pulse);g.userData.lightbridgePulse=pulse;
+   const crystal=mesh(pulse,new T.OctahedronGeometry(.095,0),light);crystal.scale.set(.63,1,.63);
  }else if(id==='triage'){
    // Compact fictional relief kiosk, not medical equipment or a clinic plan.
    b(g,dark,1.35,.12,1.45,0,.11);
@@ -622,6 +638,7 @@ export function animateAsset(model,time){
    if(level.userData.aegisOrbit)level.userData.aegisOrbit.rotation.y=time*.85;
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
    if(level.userData.sableToken)level.userData.sableToken.rotation.z=time*.9;
+   if(level.userData.lightbridgePulse){level.userData.lightbridgePulse.position.z=.48*Math.sin(time*1.4);level.userData.lightbridgePulse.rotation.y=time*1.1;}
    if(level.userData.bridgeGuardCore)level.userData.bridgeGuardCore.scale.y=1+.10*Math.sin(time*3);
    if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
    if(level.userData.wheels)for(const wheel of level.userData.wheels)wheel.rotation.x=-time*2.2;
