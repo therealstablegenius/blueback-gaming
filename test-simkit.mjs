@@ -61,7 +61,14 @@ test('truth ave drills: both decks completable at full score, telemetry holds, t
     const snap = JSON.parse(s.log()); assert.equal(snap.schema, 'blueback-simkit-1'); assert.equal(snap.educationalOnly, true);
   }
   assert.equal(drills.downloadDrillLog(null), false);
-  assert.equal(drills.allStreetJobs().length, 34, '32 street jobs + 2 drills');
+  const { STREET_JOBS } = await F('prospect-core.js');
+  const combined = drills.allStreetJobs();
+  assert.equal(STREET_JOBS.length, 34, 'six street jobs and 28 existing episodes');
+  assert.equal(drills.DRILL_JOBS.length, 2, 'two drills');
+  assert.deepEqual(combined.map(j => j.id), [...STREET_JOBS, ...drills.DRILL_JOBS].map(j => j.id), 'preserve every job and drill in order');
+  assert.equal(new Set(combined.map(j => j.id)).size, 36, 'no duplicate or missing job ids');
+  assert.ok(drills.resolveJob('ep027-the-closing-window'));
+  assert.ok(drills.resolveJob('ep028-the-empty-seat'));
   assert.ok(drills.resolveJob('ep026-the-leftover-evergreen'), 'episodes still resolve first');
   assert.ok(drills.resolveJob('drill-lowbridge'));
 });

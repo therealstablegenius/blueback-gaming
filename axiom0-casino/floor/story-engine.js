@@ -265,6 +265,8 @@ async function chapter(c, i) {
   if (!c.beats.some((b) => b.k === 'place')) await setScene(i ? 'EXT. KANSAS CITY' : 'EXT. KANSAS CITY — NIGHT');
   const B = c.beats; for (let k = 0; k < B.length; k++) {
     const b = B[k];
+    // Opt-in custom beats; only games supplying a handler use this extension.
+    if (config.handleBeat && await config.handleBeat(b, c, { line: async (speaker,text) => { who = speaker; await talk([[speaker === 'NARRATOR' ? '' : speaker, text]]); }, ask })) continue;
     if (b.k === 'place') { await fade(() => setScene(b.text)); await slug(b.text); }
     else if (b.k === 'title') await slug(b.text);
     else if (b.k === 'camera') await camera(b.text);

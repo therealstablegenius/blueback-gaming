@@ -14,14 +14,14 @@ import { tmpdir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-const WORK = join(dirname(fileURLToPath(import.meta.url)), '..');
-const FLOOR = join(WORK, 'floor');
+const WORK = dirname(fileURLToPath(import.meta.url));
+const FLOOR = join(WORK, 'axiom0-casino', 'floor');
 const dir = mkdtempSync(join(tmpdir(), 'discnarr-'));
 process.on('exit', () => rmSync(dir, { recursive: true, force: true }));
 const STAGE = ['discovery-flight.js', 'discovery-narration.js', 'narrator.js', 'kmkc-action.js',
   'chamber-flight.js', 'jet-core.js', 'aerospace-core.js', 'simkit-core.js', 'standards/isa-atmosphere.js'];
 for (const f of STAGE) cpSync(join(FLOOR, f), join(dir, f));
-cpSync(join(FLOOR, 'three.module.js'), join(dir, 'three.module.js'));
+cpSync(join(WORK, 'node_modules', 'three', 'build', 'three.module.js'), join(dir, 'three.module.js'));
 import { writeFileSync } from 'node:fs';
 writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
 const F = (f) => import(pathToFileURL(join(dir, f)).href);
@@ -31,8 +31,8 @@ const { DISCOVERY_SCRIPT, DISCOVERY_CLIPS, DiscoveryVoice, attachDiscoveryVoice,
 const { Narrator, name } = await F('narrator.js');
 const { STATIONS } = await F('kmkc-action.js');
 const DT = 1 / 60;
-const genManifest = JSON.parse(readFileSync(join(WORK, 'tools/narration-manifest.json'), 'utf8'));
-const clipManifest = JSON.parse(readFileSync(join(WORK, 'clip-manifest.json'), 'utf8'));
+const genManifest = JSON.parse(readFileSync(join(WORK, 'tools/discovery-narration/narration-manifest.json'), 'utf8'));
+const clipManifest = JSON.parse(readFileSync(join(WORK, 'tools/discovery-narration/clip-manifest.json'), 'utf8'));
 
 // ---------------------------------------------------------------- integrity
 test('script: every line has a clip, both manifest entries, and a unique hash name', () => {
@@ -43,13 +43,13 @@ test('script: every line has a clip, both manifest entries, and a unique hash na
     const p = join(FLOOR, rel);
     assert.ok(existsSync(p), `${l.id} clip exists (${rel})`);
     assert.ok(statSync(p).size > 3000, `${l.id} clip is non-trivial (${statSync(p).size} B)`);
-    assert.equal(rel, 'discovery-voice/' + name(l.text) + '.mp3', `${l.id} clip follows the narrator name(text) convention`);
+    assert.equal(rel, 'said-voice/' + name(l.text) + '.mp3', `${l.id} clip follows the narrator name(text) convention`);
     assert.ok(!hashes.has(name(l.text)), `${l.id} text is unique (no shared clip)`);
     hashes.add(name(l.text));
     const g = genManifest.find(m => m.key === l.id);
-    assert.ok(g && g.text === l.text, `${l.id} in the generation manifest, verbatim`);
+    assert.ok(g && g.text === l.text && g.out === 'axiom0-casino/floor/' + rel, `${l.id} in the generation manifest, verbatim`);
     const c = clipManifest.clips.find(m => m.id === l.id);
-    assert.ok(c && c.duration_s > 0.8 && c.voiced_thirds >= 2, `${l.id} in the clip manifest with measured speech (${c?.duration_s}s)`);
+    assert.ok(c && c.file === rel && c.bytes === statSync(p).size && c.duration_s > 0.8 && c.voiced_thirds >= 2, `${l.id} in the clip manifest with measured speech (${c?.duration_s}s)`);
   }
   assert.equal(clipManifest.lines, DISCOVERY_SCRIPT.length);
 });

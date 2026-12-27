@@ -15,7 +15,10 @@ floorFiles.push('keeper.html','keeper.css','keeper.js','keeper-core.js','keeper-
 floorFiles.push('river-stage.js','kmkc-air-core.js','kmkc-air-view.js','kmkc-airport.js','kc-rail-view.js','transport-audio.js','public-safety-manager.js','kc-living-core.js','kc-living-view.js','kc-municipal-justice.js','kc-community-core.js','kc-station-view.js','kc-community-view.js');
 floorFiles.push('kc-roofs.js','kc-real.js');
 floorFiles.push('homes.html','homes.js','homes.css','homes-core.js','homes-list.js','homes-signs.js','homes-photos.js','homes-tour.js','homes-commute.js'); // homes for sale, on the live Kansas City map
+floorFiles.push('level-zero-book.js','level-zero-core.js','level-zero-lessons.js','level-zero-ui.js','level-zero.css','level-zero.html','level-zero.js'); // Level Zero — isolated new game release
 floorFiles.push('discovery-narration.js','simkit-core.js'); // R7: the Discovery Flight, fully narrated — its narration module, and the SimKit core it and chamber-sims.js import
+// Existing floor modules needed by the barber, court, truck, KC3D and airport imports.
+floorFiles.push('simkit-barber.js','court-cases.js','court-people.js','simkit-dynamics.js','simkit-rig.js','kc3d-simkit.js','kmkc-scenarios.js','court-offences.js','kc3d-standing.js','kc3d-citizen-link.js','kc3d-barber.js','kc3d-works.js','kc3d-swim.js','kc3d-court.js','kc3d-tunnels.js','kmkc-ambience.js','simkit-aviation.js','kc3d-report.js','simkit-dump.js','simkit-swim.js');
 const i70ExitIndex=floorFiles.indexOf('i70-exits.js');
 if(i70ExitIndex<0) throw new Error('i70-exits.js missing from casino floor build');
 floorFiles.splice(i70ExitIndex + 1, 0, 'i70-route.js', 'i70-scenery.js', 'i70-buildings.js', 'i70-car.js', 'i70-vehicle.js', 'i70-bike.js', 'i70-fleet.js', 'i70-trees.js', 'i70-towers.js', 'i70-sun.js', 'i70-light.js', 'i70-skyline.js', 'i70-downtown.js', 'i70-season.js', 'i70-snow.js', 'i70-snowfall.js');
@@ -24,7 +27,7 @@ export const streetKit=Object.fromEntries(['atlas-color','atlas-normal','atlas-o
 export const i70Kit={'i70-kit-road.glb':'models/i70-road-segment-40ft/i70-road-segment-40ft.glb','i70-kit-guardrail.glb':'models/i70-guardrail-mgs/i70-guardrail-mgs_lod0.glb','i70-kit-guardrail-lod1.glb':'derived/i70/guardrail-lod1.glb','i70-kit-sign-kc.glb':'models/i70-guide-sign-kansas-city/i70-guide-sign-kansas-city_lod0.glb','i70-kit-grass-base.webp':'derived/i70/grass-base.webp','i70-kit-grass-normal.webp':'derived/i70/grass-normal.webp','i70-kit-night-env.webp':'derived/i70/night-env.webp'};
 // Sexchun 8 Radio goes on every game page. [page, options]; corner: 0 bottom left, 1 top left, 2 top right, 3 bottom right, 4 right side.
 // Black Salt can use the camera, so nothing outside this site loads there: he plays his own beat instead of YouTube.
-const QUIET=new Set(['homes.html','manual.html','truth-ave-privacy.html','truth-ave-terms.html','npc-reactions.html','book-tour.html','truthave.html','werewolf.html','truth-ave-store.html','truth-ave-store-ldn.html']);
+const QUIET=new Set(['level-zero.html','homes.html','manual.html','truth-ave-privacy.html','truth-ave-terms.html','npc-reactions.html','book-tour.html','truthave.html','werewolf.html','truth-ave-store.html','truth-ave-store-ldn.html']);
 export const RADIO_CORNER={'truth-ave.html':4,'room.html':3,'paseo.html':0,'she-devil.html':0,'bullet-train.html':0,'black-salt.html':0};
 /** Games with their own player for recorded lines, and pages that aren't games. Everything else gets the narrator (narrator.js). */
 const OWN_VOICE=new Set(['heavell.html','stl-nights.html','badly-broken.html','fleet.html','wicked.html']);
