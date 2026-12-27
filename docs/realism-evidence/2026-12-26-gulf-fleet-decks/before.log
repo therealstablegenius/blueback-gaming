@@ -1,0 +1,21 @@
+{"compact":false,"shipTriangles":934,"shipVertices":1710,"waterTriangles":4608,"skyTriangles":440,"textureBytes":65536}
+{"compact":true,"shipTriangles":934,"shipVertices":1710,"waterTriangles":1568,"skyTriangles":440,"textureBytes":65536}
+{"probes":990,"unsupported":990,"maxGap":0.41959167461800506,"minOverlap":-0.41959167461800506,"interfaces":{"hull/first":{"probes":210,"unsupported":210,"maxGap":0.41959167461800506,"minOverlap":-0.41959167461800506},"first/second":{"probes":210,"unsupported":210,"maxGap":0.09000015258789151,"minOverlap":-0.09000015258789151},"second/third":{"probes":210,"unsupported":210,"maxGap":0.09000015258789062,"minOverlap":-0.09000015258789062},"third/fourth":{"probes":210,"unsupported":210,"maxGap":0.09000015258789151,"minOverlap":-0.09000015258789151},"fourth/bridge":{"probes":150,"unsupported":150,"maxGap":0.049999713897705966,"minOverlap":-0.049999713897705966}}}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: visible deckhouse separation > 1 mm
+
+990 !== 0
+
+    at file:///workspace/scratch/66bd6ef55ee2/deploy/test-fleet-model.mjs:63:8 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: 990,
+  expected: 0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.24.0
