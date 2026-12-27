@@ -1,0 +1,116 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "baselineIdleRafMs": [
+      16.7,
+      83.3,
+      150
+    ],
+    "candidateIdleRafMs": [
+      16.7,
+      16.8,
+      33.4
+    ],
+    "sampleCount": 60,
+    "actualWebGL": true,
+    "controls": 12,
+    "receiptFaultRejected": true,
+    "contextLossBlockedExport": true,
+    "log": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "seed": 42,
+      "profile": "guarded",
+      "replayTicks": 3,
+      "receipt": {
+        "cash": 2500000,
+        "qty": 0,
+        "basis": 0,
+        "pnl": 0
+      },
+      "equityCents": 2500000,
+      "trades": [
+        {
+          "side": "BUY",
+          "q": 2,
+          "fill": 5013,
+          "idx": 40,
+          "pnl": null
+        },
+        {
+          "side": "SELL",
+          "q": 2,
+          "fill": 5013,
+          "idx": 43,
+          "pnl": 0
+        }
+      ]
+    },
+    "errors": [],
+    "external": []
+  },
+  {
+    "profile": "mobile-reduced-motion",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "baselineIdleRafMs": [
+      16.7,
+      16.8,
+      466.6
+    ],
+    "candidateIdleRafMs": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "sampleCount": 60,
+    "actualWebGL": true,
+    "controls": 12,
+    "receiptFaultRejected": true,
+    "contextLossBlockedExport": true,
+    "log": {
+      "trainingOnly": true,
+      "synthetic": true,
+      "seed": 42,
+      "profile": "guarded",
+      "replayTicks": 3,
+      "receipt": {
+        "cash": 2500000,
+        "qty": 0,
+        "basis": 0,
+        "pnl": 0
+      },
+      "equityCents": 2500000,
+      "trades": [
+        {
+          "side": "BUY",
+          "q": 2,
+          "fill": 5013,
+          "idx": 40,
+          "pnl": null
+        },
+        {
+          "side": "SELL",
+          "q": 2,
+          "fill": 5013,
+          "idx": 43,
+          "pnl": 0
+        }
+      ]
+    },
+    "errors": [],
+    "external": []
+  }
+]
