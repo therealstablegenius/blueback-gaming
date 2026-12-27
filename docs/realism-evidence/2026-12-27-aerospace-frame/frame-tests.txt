@@ -1,0 +1,19 @@
+768 position cases max roundtrip metres 1.9893058914033534e-9
+synthetic unrotated comparison displacement metres 9606323.766651789
+81 existing-engine local comparisons max metres 0
+✔ independent J2000 mean sidereal angle and solar-day drift (1.264887ms)
+✔ approximate UT1 offset rotates the Earth in correct direction (0.136306ms)
+✔ inertial conversion roundtrip preserves distance, handedness and axial component (15.661385ms)
+✔ fixed inertial demonstration shows Earth-fixed longitude moves west approximately 90.246 degrees after six hours (0.621807ms)
+✔ rotating Earth state correction, inertial inverse, and central finite difference (0.323307ms)
+✔ right-handed Y-up scaled globe roundtrip (0.815238ms)
+✔ compatible with pinned Blueback GeodesyFrame at 81 combinations; axes are East Up South (1.407171ms)
+✔ invalid time, DUT1, vector and render scale reject instead of silent NaN (0.486042ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 216.390666

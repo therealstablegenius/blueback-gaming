@@ -1,0 +1,20 @@
+{
+  "name": "satellite.js",
+  "spdx": "MIT",
+  "version": "5.0.0",
+  "tagObject": "7abee5f09dc6962a1e46739045d4545a4640c441",
+  "commit": "8a6aada761d41b2dafd3c627fbe265a031d45579",
+  "repository": "https://github.com/shashwatak/satellite-js",
+  "retrieved": "2026-12-27",
+  "upstreamFiles": [
+    {"path":"LICENSE.md","gitBlob":"a2d06db2aa2dd1e9859015d9e0ce801ffae23a1a","sha256":"68f09159260abc93ae30985052af180e38cc62d16b4ba1f58a98d576fbaa0859"},
+    {"path":"src/propagation/gstime.js","gitBlob":"02e8b41c92b0c64e39e354fe426a23773e1ea626","sha256":"5c226aba8a1d13900992aeb587a2103ed400c5d8b3b17a1c3f84176fc14a99a6"},
+    {"path":"src/transforms.js","gitBlob":"fb028d709a3095de168ac90d48e09c2bacc1018b","sha256":"a1b77e7831bc599235b19cca85726928eb06d689952b7f7d4b0bcf618150e265"}
+  ],
+  "vendoredFile":"satellite-js-frame.mjs",
+  "vendoredSha256":"3b68e7fe5054453c235116de5a035aeb2918161f54feaf55c5591b475d717857",
+  "modifications":"Extracted gstimeInternal, ecfToEci, eciToEcf and their arithmetic constants; kept function bodies/comments; exported helper, removed unrelated functions/imports and added SPDX/provenance header.",
+  "runtimeDependencies":[],
+  "excluded":"No SGP4, TLE/OMM, catalog or real observations, live tracking, ephemerides, binaries, network code, assets, trademarks or entire npm package.",
+  "obligations":"Preserve adjacent upstream MIT LICENSE.md and attribution in any redistribution including bundled versions. No endorsement implied."
+}
