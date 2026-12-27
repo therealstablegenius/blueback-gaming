@@ -1,0 +1,7 @@
+#state{font-variant-numeric:tabular-nums}
+#feedback{min-height:3.5em}
+[data-input]{min-height:48px;min-width:74px}
+[data-input][aria-pressed="true"]{background:#73ead4;color:#062921;border-color:#73ead4}
+#pause{margin-left:auto}
+@media(max-width:450px){[data-input]{flex:1 0 30%}.metrics strong{font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}

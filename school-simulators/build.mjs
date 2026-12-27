@@ -18,7 +18,7 @@ const escape=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 const entries=groups.flatMap(g=>g[1]);
 if(entries.length!==23||new Set(entries.map(x=>x[0])).size!==23)throw Error('Wrong public lab count');
 const oldRoute=id=>{const path=roster.find(e=>e.id===id)?.route;if(!path)throw Error('Missing roster route '+id);const u=new URL(path,'https://bluebackgaming.com');const file=u.pathname.startsWith('/casino-floor/')?u.pathname.split('/').pop():u.pathname.slice(1)+'.html';return '/simulation-lab/'+file+u.search};
-const primary={aircraft:'/simulation-lab/vehicle-practice.html?vehicle=aircraft',yard:'/simulation-lab/vehicle-practice.html?vehicle=triples',helicopter:'/simulation-lab/vehicle-practice.html?vehicle=helicopter'};
+const primary={dump:'/simulation-lab/dump-practice.html',aircraft:'/simulation-lab/vehicle-practice.html?vehicle=aircraft',yard:'/simulation-lab/vehicle-practice.html?vehicle=triples',helicopter:'/simulation-lab/vehicle-practice.html?vehicle=helicopter'};
 const route=id=>primary[id]||'/simulation-lab/practice3d.html?lab='+id;
 const extras=[['Single-trailer truck','/simulation-lab/vehicle-practice.html?vehicle=single'],['Double-bottom truck','/simulation-lab/vehicle-practice.html?vehicle=doubles'],['ATC traffic replay','/simulation-lab/simkit-atc-replay.html'],['Detailed engine cutaway','/simulation-lab/engine-study.html'],['Detailed airframe observation','/simulation-lab/preflight-study.html']];
 const cards=groups.map(([heading,rows])=>'<section><h2>'+escape(heading)+'</h2><div class="grid">'+rows.map(([id,title])=>'<a class="card" href="'+escape(route(id))+'"><span>'+escape(title)+'</span><span class="arrow" aria-hidden="true">↗</span></a>').join('')+'</div></section>').join('');

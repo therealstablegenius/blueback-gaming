@@ -1,0 +1,1 @@
+Mobile reduced-motion emulation, WebGL disabled: UI reports unavailable, motion/parking controls disabled, zero page errors.

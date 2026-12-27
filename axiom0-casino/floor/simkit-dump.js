@@ -24,20 +24,20 @@ const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 export const DUMP_ZONE=Object.freeze({x:0,z:38,halfX:5,halfZ:7});
 export function dumpStart(){return{x:0,z:0,yaw:0,speed:0,steer:0,bed:0,payload:1,parking:true,profile:'road',hydraulic:'ready',clearance:false,gate:false,hold:'',distance:0,completed:false,blocked:0,bedMax:0};}
 export function inDumpZone(s){return Math.abs(s.x-DUMP_ZONE.x)<=DUMP_ZONE.halfX&&Math.abs(s.z-DUMP_ZONE.z)<=DUMP_ZONE.halfZ}
-export function dumpClearance(s){return inDumpZone(s)&&s.parking&&Math.abs(s.speed)<.08&&s.bed<.01}
-export function dumpSetParking(s,on){if(!on&&(s.bed>.01||s.gate)){s.hold='Lower and secure the body before releasing parking hold.';return false;}if(on&&Math.abs(s.speed)>.15){s.hold='Bring the simulated truck to rest first.';return false;}s.parking=on;s.clearance=false;s.hold='';return true}
-export function dumpProfile(s,profile){if(!['road','soft'].includes(profile)||Math.abs(s.speed)>.08||!s.parking||s.bed>.01)return false;s.profile=profile;return true}
+export function dumpClearance(s){return inDumpZone(s)&&s.parking&&Math.abs(s.speed)<.08&&s.bed===0}
+export function dumpSetParking(s,on){if(!on&&(s.bed>0||s.gate)){s.hold='Lower and secure the body before releasing parking hold.';return false;}if(on&&Math.abs(s.speed)>.15){s.hold='Bring the simulated truck to rest first.';return false;}s.parking=on;s.clearance=false;s.hold='';return true}
+export function dumpProfile(s,profile){if(!['road','soft'].includes(profile)||Math.abs(s.speed)>.08||!s.parking||s.bed>0)return false;s.profile=profile;return true}
 export function dumpVerify(s){if(!dumpClearance(s)){s.hold='Stop in the marked dump area, apply parking hold, and keep the body down.';return false;}s.clearance=true;s.hold='Site verified for this virtual exercise only.';return true}
 export function dumpStep(s,input,dt){
  if(s.completed)return s; const throttle=clamp(Number(input.throttle)||0,-1,1),brake=!!input.brake,raise=!!input.raise,lower=!!input.lower;
  s.hold='';const canRaise=inDumpZone(s)&&s.clearance&&s.parking&&Math.abs(s.speed)<.08;
  if(raise&&!lower){if(canRaise){s.bed=clamp(s.bed+dt*.25,0,.78);s.hydraulic='lifting';}else{s.hold='Hoist blocked: verify a stationary, secured truck in the designated zone.';}}
- else if(lower){s.bed=Math.max(0,s.bed-dt*.32);s.hydraulic=s.bed>.01?'lowering':'ready';}
- else s.hydraulic=s.bed>.01?'holding':'ready';
+ else if(lower){s.bed=Math.max(0,s.bed-dt*.32);s.hydraulic=s.bed>0?'lowering':'ready';}
+ else s.hydraulic=s.bed>0?'holding':'ready';
  if(s.bed>.52&&canRaise){s.gate=true;s.payload=Math.max(0,s.payload-dt*.30);}
- if(s.bed<=.01){s.bed=0;s.gate=false;if(s.payload<=.001&&s.parking&&inDumpZone(s)){s.completed=true;s.hydraulic='ready';s.hold='Virtual dump cycle complete. Review your practice report.';}}
+ if(s.bed===0){s.gate=false;if(s.payload<=.001&&s.parking&&inDumpZone(s)){s.completed=true;s.hydraulic='ready';s.hold='Virtual dump cycle complete. Review your practice report.';}}
  s.bedMax=Math.max(s.bedMax,s.bed);
- if(s.parking||s.bed>.01||s.gate){if(throttle){s.hold='Motion blocked: secure body down and release parking hold only when safe.';}s.speed=0;}
+ if(s.parking||s.bed>0||s.gate){if(throttle){s.hold='Motion blocked: secure body down and release parking hold only when safe.';}s.speed=0;}
  else{
   if(throttle||Math.abs(s.speed)>.08)s.clearance=false;
   s.steer+=(clamp(Number(input.steer)||0,-1,1)*.38-s.steer)*Math.min(1,dt*6);
