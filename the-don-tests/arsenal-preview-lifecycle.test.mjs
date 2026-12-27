@@ -20,11 +20,11 @@ class Element extends EventTarget{
   click(){if(!this.disabled)this.dispatchEvent(new Event('click'))}
 }
 function harness(){
-  const view=Object.fromEntries(['panel','host','title','turn','quality','stats','close'].map(k=>[k,new Element()]));
-  const doc={activeElement:null};
+  const view=Object.fromEntries(['panel','host','title','turn','reverse','reset','quality','stats','close'].map(k=>[k,new Element()]));
+  const doc={activeElement:null,getElementById:id=>Object.values(view).find(el=>el.id===id)??null};
   for(const el of Object.values(view)){el.ownerDocument=doc;el.hidden=false;}
-  view.title.id='preview-title';view.panel.hidden=true;
-  view.panel.append(view.title,view.host,view.turn,view.quality,view.stats,view.close);
+  view.title.id='preview-title';view.turn.id='preview-turn';view.reverse.id='preview-turn-reverse';view.reset.id='preview-turn-reset';view.panel.hidden=true;
+  view.panel.append(view.title,view.host,view.turn,view.reverse,view.reset,view.quality,view.stats,view.close);
   const trigger=()=>{const e=new Element();e.ownerDocument=doc;e.hidden=false;e.setAttribute('aria-expanded','false');return e};
   const renderers=[];
   let failFactory=false;
@@ -409,4 +409,32 @@ test('redundant model open during a context interruption does not restore stale 
  h.preview.show('deepwatch',first);ready(h,'deepwatch');
  assert.equal(h.renderers.length,2);assert.equal(view.panel.dataset.rotation,'0');
  h.preview.close();
+});
+
+
+test('explicit reverse and reset buttons preserve pose cache, LOD and focus, including interruption',()=>{
+ const h=harness(),{view,doc}=h,opener=h.trigger();
+ assert.ok(view.reverse.disabled&&view.reset.disabled);
+ for(const {id} of ARSENAL){
+  h.preview.show(id,opener);const r=h.renderers[0],start=r.camera,first=r.draws;
+  assert.equal(view.reverse.disabled,false);assert.equal(view.reset.disabled,false);
+  view.reset.click();assert.equal(r.draws,first,'zero reset must not render');
+  view.quality.click();view.reverse.click();assert.equal(view.panel.dataset.rotation,'315');
+  assert.equal(view.panel.dataset.lod,'low');const reverse=r.camera;
+  view.turn.click();assert.equal(r.camera,start);
+  view.reverse.click();assert.equal(r.camera,reverse,'same reverse detent reuses cached view');
+  view.reset.click();assert.equal(r.camera,start);assert.equal(view.panel.dataset.rotation,'0');
+  assert.equal(view.panel.dataset.lod,'low');
+  const draws=r.draws;
+  view.reset.focus();r.lose();
+  assert.equal(doc.activeElement,view.title);assert.ok(view.reverse.disabled&&view.reset.disabled);
+  view.reverse.click();view.reset.click();assert.equal(r.draws,draws);
+  r.restore();assert.equal(view.panel.dataset.rotation,'0');assert.ok(!view.reverse.disabled&&!view.reset.disabled);
+  view.reverse.focus();r.failDraw=true;view.reverse.click();
+  assert.equal(doc.activeElement,view.title);assert.ok(view.reverse.disabled&&view.reset.disabled);
+  assert.equal(view.panel.dataset.previewState,'unavailable');
+  view.close.click();assert.equal(doc.activeElement,opener);
+  assert.equal(view.host.children.length,0);assert.equal(r.disposals,1);
+  h.renderers.length=0;
+ }
 });

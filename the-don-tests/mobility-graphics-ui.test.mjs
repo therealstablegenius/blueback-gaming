@@ -38,7 +38,7 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
  const $=doc.getElementById;
  $('quality').value='auto';$('fleet-order').value='catalog';
  $('hangar').append($('inspect-vehicle'),$('start'),$('fleet-pin'),$('vehicle-inspection'));
- $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-canvas','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-quality','vehicle-preview-stats'].map($));
+ $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-canvas','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-turn-reverse','vehicle-preview-turn-reset','vehicle-preview-quality','vehicle-preview-stats'].map($));
  const saved=new Map();let writes=0;
  const storage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>{writes++;saved.set(key,value)}};
  let buttons=[],axes=[0,0];
@@ -97,6 +97,15 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   const released=[...watches].map(watch);
   const high=Number(panel.dataset.triangles);$('vehicle-preview-quality').click();assert.ok(Number(panel.dataset.triangles)<high);
   $('vehicle-preview-turn').click();assert.ok(preview.draws===3);tick(4);assert.equal(preview.draws,3,'no continuous hangar preview draws');assert.equal(writes,0);
+  // Standard virtual controller activates the new preview controls without
+  // leaking the interaction into the hangar or changing the selected LOD.
+  $('vehicle-preview-turn-reverse').focus();buttons=[0];tick();buttons=[];tick();
+  assert.equal(panel.dataset.rotation,'0');assert.equal(panel.dataset.lod,'low');
+  $('vehicle-preview-turn-reverse').focus();buttons=[0];tick();buttons=[];tick();
+  assert.equal(panel.dataset.rotation,'315');
+  $('vehicle-preview-turn-reset').focus();buttons=[0];tick();buttons=[];tick();
+  assert.equal(panel.dataset.rotation,'0');assert.equal(panel.dataset.lod,'low');
+  assert.equal(preview.draws,6);assert.equal(snap(),null);assert.equal(writes,0);
   // Sorting the same selection retains the context; selecting another closes it.
   $('fleet-order').value='pace';$('fleet-order').dispatchEvent(new Event('change'));assert.equal(inspections.length,1);assert.equal(panel.dataset.modelId,'deepwatch');
   $('fleet').children.find(e=>e.dataset.craft==='cairn').click();assert.ok(panel.hidden&&preview.closed&&preview.lost);assert.equal(canvas.children.length,0);released.forEach(check=>check());

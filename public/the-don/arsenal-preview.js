@@ -16,7 +16,12 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
   // Cache CPU-only cameras lazily by detent: a revisit avoids traversing both
   // tiers of geometry again. Never share a camera between model selections.
   const frames=new Array(8).fill(null);
-  const controls=enabled=>{turn.disabled=!enabled;quality.disabled=!enabled};
+  // Both the locker and hangar provide the same explicit pose controls.
+  // Older host markup can omit the added buttons without losing keyboard turns.
+  const reverse=panel.ownerDocument?.getElementById?.(turn.id+'-reverse');
+  const reset=panel.ownerDocument?.getElementById?.(turn.id+'-reset');
+  const poseControls=[turn,reverse,reset,quality].filter(Boolean);
+  const controls=enabled=>{for(const button of poseControls)button.disabled=!enabled};
   const clearMetrics=()=>{for(const key of ['modelId','triangles','draws','lod','rotation','previewState'])delete panel.dataset[key]};
   stats.setAttribute('aria-live','polite');
   // Nonmodal inspection region: name the target, enter it on an explicit
@@ -24,7 +29,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
   title.setAttribute('tabindex','-1');
   panel.setAttribute('aria-labelledby',title.id);
   const focusTitle=()=>title.focus({preventScroll:true});
-  const focusedControls=()=>[turn,quality].includes(panel.ownerDocument?.activeElement);
+  const focusedControls=()=>poseControls.includes(panel.ownerDocument?.activeElement);
   function setOpener(trigger){
     if(opener===trigger)return;
     opener?.setAttribute('aria-expanded','false');
@@ -123,7 +128,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
       renderer.render(scene,camera);
       if(renderer.getContext().isContextLost()){contextLost();return;}
       const b=model.budget(low);
-      stats.textContent=(low?'Reduced':'Detailed')+' · '+b.triangles+' model triangles · '+renderer.info.render.calls+' rendered draws · View '+(heading*45)+'° · Drag sideways or use left/right arrows. Home resets view.';
+      stats.textContent=(low?'Reduced':'Detailed')+' · '+b.triangles+' model triangles · '+renderer.info.render.calls+' rendered draws · View '+(heading*45)+'° · Rotate either way or drag sideways. Reset view returns to 0°.';
       panel.dataset.modelId=model.id;panel.dataset.triangles=String(renderer.info.render.triangles);
       panel.dataset.draws=String(renderer.info.render.calls);panel.dataset.lod=low?'low':'high';panel.dataset.rotation=String(heading*45);panel.dataset.previewState='ready';
       quality.textContent=low?'Detailed model':'Reduced model';
@@ -135,7 +140,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     renderer.setPixelRatio(1);renderer.setSize(320,190,false);renderer.outputColorSpace=T.SRGBColorSpace;
     renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.4;
     const canvas=renderer.domElement;
-    canvas.setAttribute('aria-label','3D equipment model. Drag sideways, use the turn button or left/right arrow keys. Home resets the view.');
+    canvas.setAttribute('aria-label','3D equipment model. Rotate left or right, drag sideways or use the arrow keys. Reset view or Home returns to the initial angle.');
     for(const [type,handler] of pointerEvents)canvas.addEventListener(type,handler);
     // Three.js registers its own handlers during construction. Restore our
     // static draw only after the renderer has re-created its internal state.
@@ -177,6 +182,8 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     reveal(trigger);
   }
   turn.addEventListener('click',()=>{endDrag();rotate(1)});
+  reverse?.addEventListener('click',()=>{endDrag();rotate(-1)});
+  reset?.addEventListener('click',()=>{endDrag();rotate(-heading)});
   quality.addEventListener('click',()=>{endDrag();if(!model||lost)return;low=!low;render()});
   close.addEventListener('click',dismiss);
   panel.addEventListener('keydown',event=>{

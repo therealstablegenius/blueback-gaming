@@ -33,20 +33,24 @@ with sync_playwright() as p:
         first=contained(page,['.hangar-panel','.configure','#role','#episode','#quality','.fleet-toolbar','#fleet-order','#inspect-vehicle','#start'])
         press('#inspect-vehicle');page.locator('#vehicle-preview-canvas canvas').wait_for()
         page.wait_for_function("document.querySelector('#vehicle-preview-stats').textContent.startsWith('Detailed')")
-        selectors=['.hangar-panel','#vehicle-inspection','#vehicle-preview-canvas','#vehicle-preview-canvas canvas','#vehicle-preview-close','#vehicle-preview-turn','#vehicle-preview-quality','#vehicle-preview-stats']
+        selectors=['.hangar-panel','#vehicle-inspection','#vehicle-preview-canvas','#vehicle-preview-canvas canvas','#vehicle-preview-close','#vehicle-preview-turn','#vehicle-preview-turn-reverse','#vehicle-preview-turn-reset','#vehicle-preview-quality','#vehicle-preview-stats']
         opened=contained(page,selectors)
         for node in opened['nodes']:
-            if node['selector'] in ['#vehicle-preview-close','#vehicle-preview-turn','#vehicle-preview-quality']:
+            if node['selector'] in ['#vehicle-preview-close','#vehicle-preview-turn','#vehicle-preview-turn-reverse','#vehicle-preview-turn-reset','#vehicle-preview-quality']:
                 assert node['height']>=44,node
         press('#vehicle-preview-quality');page.wait_for_function("document.querySelector('#vehicle-preview-stats').textContent.startsWith('Reduced')")
         press('#vehicle-preview-turn');contained(page,selectors)
+        press('#vehicle-preview-turn-reverse');assert page.locator('#vehicle-inspection').get_attribute('data-rotation')=='0'
+        press('#vehicle-preview-turn-reverse');assert page.locator('#vehicle-inspection').get_attribute('data-rotation')=='315'
+        press('#vehicle-preview-turn-reset');assert page.locator('#vehicle-inspection').get_attribute('data-rotation')=='0'
+        contained(page,selectors)
         if os.getenv('THE_DON_SCREENSHOT_DIR'):
             folder=Path(os.environ['THE_DON_SCREENSHOT_DIR']);folder.mkdir(parents=True,exist_ok=True)
             page.locator('#vehicle-inspection').screenshot(path=str(folder/f'{viewport}-fixed.png'))
         press('#vehicle-preview-close');assert page.locator('#vehicle-preview-canvas canvas').count()==0
         press('#categories button[data-group=relief]')
         assert page.locator('#categories button[data-group=relief]').get_attribute('aria-pressed')=='true'
-        assert page.locator('#fleet-count').inner_text()=='10 craft'
+        assert page.locator('#fleet-count').inner_text()=='12 craft'
         strip=page.locator('#categories').evaluate("e=>({client:e.clientWidth,scroll:e.scrollWidth,left:e.scrollLeft})")
         if width<=390: assert strip['scroll']>strip['client'] and strip['left']>0,strip
         press('#fleet button[data-craft=silt]')

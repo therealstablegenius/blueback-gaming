@@ -89,6 +89,15 @@ def case(browser, mobile, role, chapter, utility):
     focus(page,"#asset-preview","#preview-turn")
     press(page,0)
     expect(preview).to_have_attribute("data-rotation","45")
+    focus(page,"#asset-preview","#preview-turn-reverse")
+    press(page,0)
+    expect(preview).to_have_attribute("data-rotation","0")
+    focus(page,"#asset-preview","#preview-turn-reverse")
+    press(page,0)
+    expect(preview).to_have_attribute("data-rotation","315")
+    focus(page,"#asset-preview","#preview-turn-reset")
+    press(page,0)
+    expect(preview).to_have_attribute("data-rotation","0")
     focus(page,"#asset-preview","#preview-quality")
     press(page,0)
     expect(preview).to_have_attribute("data-lod","low")
@@ -162,7 +171,12 @@ def case(browser, mobile, role, chapter, utility):
     page.evaluate("window.menuTestPad.connected=false")
     next_frames(page,[])
     expect(page.locator("#briefing > .panel > .menu-pad-help")).to_have_count(0)
-    page.evaluate("window.menuTestPad.connected=true")
+    # Set the held A and reconnection atomically. Two separate evaluate
+    # calls allow a slow browser to poll a neutral controller between them.
+    page.evaluate("""() => {
+      const p=window.menuTestPad;p.buttons.forEach((b,i)=>{b.pressed=i===0;b.value=Number(i===0)});
+      p.connected=true;
+    }""")
     next_frames(page,[0])
     expect(page.locator("#briefing > .panel > .menu-pad-help")).to_contain_text("Release controller")
     expect(page.locator("#equipment-controls")).to_be_hidden()

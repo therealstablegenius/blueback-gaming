@@ -79,6 +79,15 @@ with sync_playwright() as p:
                 assert panel.get_attribute('data-rotation')=='45'
                 page.keyboard.press('Home')
                 assert panel.get_attribute('data-rotation')=='0'
+            reverse=panel.locator('button[id$="-turn-reverse"]')
+            reset=panel.locator('button[id$="-turn-reset"]')
+            action = lambda button: button.tap() if viewport=='touch' else button.click()
+            action(reverse)
+            assert panel.get_attribute('data-rotation')=='315'
+            action(reset)
+            assert panel.get_attribute('data-rotation')=='0'
+            # Same canvas and exact geometry counters while changing view.
+            assert canvas.count()==1 and int(panel.get_attribute('data-triangles'))==high
             swipe(page,session,canvas,79)
             assert panel.get_attribute('data-rotation')=='90'
             assert int(panel.get_attribute('data-triangles'))==high
@@ -131,6 +140,6 @@ with sync_playwright() as p:
             else:
                 snap=page.evaluate('TheDon.snapshot()')
                 assert (snap['mode'],snap['episode'],snap['screen'])==(role,9,'briefing')
-            print(json.dumps({'viewport':viewport,'role':role,'route':route,'model':expected,'triangles':[high,low],'pointer_turns':True,'scroll_intent':True,'keyboard_turns':viewport=='desktop','cleanup':True,'same_model_reopen':True}),flush=True)
+            print(json.dumps({'viewport':viewport,'role':role,'route':route,'model':expected,'triangles':[high,low],'pointer_turns':True,'explicit_reverse_reset':True,'scroll_intent':True,'keyboard_turns':viewport=='desktop','cleanup':True,'same_model_reopen':True}),flush=True)
             ctx.close()
     browser.close()
