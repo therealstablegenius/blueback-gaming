@@ -4,9 +4,65 @@ export function createRun(spec){
 }
 const near=(a,b,r)=>Math.hypot(a.x-b.x,a.z-b.z,a.y-b.y)<=r;
 const record=(r,e)=>{r.actions.push({step:r.step,...e});if(r.actions.length>1000)r.actions.shift()};
+// Fictional harbor units match the original tug's 3.0 x 1.6 planar hull.
+const TUG_RADIUS = 0.8;
+const TUG_HALF_SEGMENT = 0.7;
+const BUOY_RADIUS = 0.46;
+const SWEEP_SPACING = 0.12;
+
+function tugContact(objects, start, end) {
+ const headingChange = end.heading - start.heading;
+ const distance = Math.hypot(end.x - start.x, end.z - start.z);
+ // Translation and endpoint arc length bound motion over each sample interval.
+ const travel = distance + TUG_HALF_SEGMENT * Math.abs(headingChange);
+ const intervals = Math.max(1, Math.ceil(travel / SWEEP_SPACING));
+ const padding = travel / (2 * intervals) + 1e-9;
+ const buoys = Object.values(objects).filter(object => object.obstacle && object.model === 'buoy');
+ for (let i = 0; i < intervals; i++) {
+  const fraction = (i + 0.5) / intervals;
+  const centerX = start.x + (end.x - start.x) * fraction;
+  const centerZ = start.z + (end.z - start.z) * fraction;
+  const heading = start.heading + headingChange * fraction;
+  const axisX = Math.sin(heading);
+  const axisZ = Math.cos(heading);
+  const hullRadius = TUG_RADIUS + padding;
+  if (centerX + Math.abs(axisX) * TUG_HALF_SEGMENT + hullRadius >= 10.5) return 'East quay';
+  if (centerZ - Math.abs(axisZ) * TUG_HALF_SEGMENT - hullRadius <= -11) return 'North quay';
+  for (const buoy of buoys) {
+   const dx = buoy.x - centerX;
+   const dz = buoy.z - centerZ;
+   const along = clamp(dx * axisX + dz * axisZ, -TUG_HALF_SEGMENT, TUG_HALF_SEGMENT);
+   if (Math.hypot(dx - along * axisX, dz - along * axisZ) <= hullRadius + BUOY_RADIUS) return buoy.label;
+  }
+ }
+ return null;
+}
+
+function checkTugMove(run, vessel, end) {
+ const boundary = tugContact(run.objects, vessel, end);
+ if (!boundary) return null;
+ const note = 'Hull clearance blocked by ' + boundary + '.';
+ run.collisions++;
+ record(run, {type:'contact', id:vessel.id, boundary, note});
+ return {ok:false, note};
+}
+
 export function moveObject(r,id,direction,amount=.5,spec){
  const o=r.objects[id];if(!o?.movable||o.placed||r.completed)return {ok:false,note:'Select an unlocked movable object.'};
- if(direction==='leftTurn'||direction==='rightTurn'){o.heading+=amount*(direction==='leftTurn'?1:-1);return{ok:true}}
+ const tug = spec?.tugClearance === true && o.model === 'tug';
+ const turning = direction === 'leftTurn' || direction === 'rightTurn';
+ if (tug && (!Number.isFinite(amount) || amount < 0 || amount > (turning ? 2 * Math.PI : 36))) {
+  return {ok:false, note:'Invalid harbor movement.'};
+ }
+ if (turning) {
+  const heading = o.heading + amount * (direction === 'leftTurn' ? 1 : -1);
+  if (tug) {
+   const blocked = checkTugMove(r, o, {x:o.x, z:o.z, heading});
+   if (blocked) return blocked;
+  }
+  o.heading = heading;
+  return {ok:true};
+ }
  let dx=0,dz=0,dy=0;
  if(direction==='forward'){dx=-Math.sin(o.heading)*amount;dz=-Math.cos(o.heading)*amount}
  else if(direction==='back'){dx=Math.sin(o.heading)*amount;dz=Math.cos(o.heading)*amount}
@@ -18,7 +74,10 @@ export function moveObject(r,id,direction,amount=.5,spec){
  else if(direction==='down')dy=-amount;
  else return{ok:false,note:'Unknown movement.'};
  const next={x:clamp(o.x+dx,-12,12),z:clamp(o.z+dz,-12,12),y:clamp(o.y+dy,0,spec?.flight?9:o.vehicle?0:4)};
- if(o.vehicle&&Object.values(r.objects).some(x=>x.obstacle&&near(next,x,1.35))){
+ if (tug) {
+  const blocked = checkTugMove(r, o, {...next, heading:o.heading});
+  if (blocked) return blocked;
+ } else if(o.vehicle&&Object.values(r.objects).some(x=>x.obstacle&&near(next,x,1.35))){
   r.collisions++;record(r,{type:'contact',id});return {ok:false,note:'Contact boundary. Change direction and try again.'};
  }
  const d=Math.hypot(next.x-o.x,next.z-o.z,next.y-o.y);r.distance+=d;Object.assign(o,next);
