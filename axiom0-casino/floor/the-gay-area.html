@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Gay Area | Misfits Theater</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#15132a;color:#fff;font:16px system-ui;overflow:hidden;touch-action:none;user-select:none}
+canvas{display:block}#hud,#panel,#touch{position:fixed;inset:0;pointer-events:none}
+#hud{padding:max(14px,env(safe-area-inset-top)) 16px;background:linear-gradient(#090928a6,transparent 22%,transparent 74%,#08091bc9)}
+button{pointer-events:auto;background:#19192ef2;color:white;border:1px solid #ffffff50;padding:12px;border-radius:8px;font:bold 14px system-ui;touch-action:none;cursor:pointer}
+button:active,button:hover,button.primary{background:#ffe197;color:#17152b}
+#map{float:right;border:2px solid #fff9;border-radius:50%;width:min(24vw,158px);background:#101127da}
+#goal{max-width:65vw;font-weight:750;font-size:clamp(16px,2vw,23px);text-shadow:0 1px 4px black}
+small,#chapter{display:block;font:bold 11px system-ui;letter-spacing:2px;color:#ffdd95;margin-bottom:6px;text-transform:uppercase}
+#info{font-size:13px;margin:6px 0}#keys{position:absolute;bottom:20px;width:95%;text-align:center}
+#panel{background:linear-gradient(90deg,#100d25f5, #100d25ba 44%,transparent);display:flex;align-items:center;padding:5vw;pointer-events:auto}
+article{width:min(490px,100%);max-height:91dvh;overflow:auto;touch-action:pan-y;padding:15px 18px;background:#100d2570;border-left:3px solid #ffbd86}
+h1{font:900 clamp(30px,5vw,65px)/.94 system-ui;letter-spacing:-.045em;margin:12px 0}
+p{line-height:1.45;white-space:pre-line}article button{margin:3px}
+[hidden]{display:none!important}
+#touch{display:none;align-items:end;justify-content:space-between;padding:12px 3vw max(14px,env(safe-area-inset-bottom))}
+#touch div{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}#touch button{min-height:47px;min-width:44px;padding:7px;background:#161633ba}
+@media(pointer:coarse),(max-width:800px){#touch{display:flex}#keys{display:none}#panel{background:#100d2599}p{font-size:15px}article{background:#100d25be}}
+</style>
+<body>
+<div id="hud"><canvas id="map" width="300" height="300"></canvas><div id="chapter"></div><div id="goal"></div><div id="street" style="font-size:12px"></div><div id="info"></div><button id="pause">Ⅱ &nbsp; Phone</button>
+<div id="keys">WASD / arrows · Shift sprint · Space vault / guard / brake · F car · E interact · P phone</div></div>
+<div id="touch"><div><i></i><button data-k="w">▲</button><i></i><button data-k="a">◀</button><button data-k="s">▼</button><button data-k="d">▶</button></div>
+<div><button data-k="shift">Run</button><button data-k=" ">Guard<br>Brake</button><button data-k="f">Car</button><button data-k="e" style="grid-column:1/4">Interact</button></div></div>
+<div id="panel"><article>Opening Kansas City…</article></div>
+<script type="module" src="./the-gay-area.js"></script></body></html>
