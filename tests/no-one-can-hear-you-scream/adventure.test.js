@@ -1,0 +1,14 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {createRun,activate,objectivePositions,move,enemyDecision} from '../src/systems/Adventure.js';
+import {createAirState,stepAirExposure,replaceFilter} from '../src/systems/AirSimulation.js';
+import {LEVELS} from '../src/levels.js';import {CHAPTERS} from '../src/story.js';
+test('original nine locations and matching narrated chapters',()=>{assert.equal(LEVELS.length,9);assert.equal(CHAPTERS.length,9);assert.equal(new Set(LEVELS.map(l=>l.theme)).size,9);});
+test('every chapter enforces clue, puzzle, exit and ends correctly',()=>{for(let i=0;i<9;i++){const run=createRun(i);assert.equal(activate(run,2),'Complete both objectives first');assert.equal(activate(run,1),'Recover the first clue');activate(run,0);activate(run,1,!!CHAPTERS[i].climb);activate(run,2);assert.equal(run.phase,i===8?'won':'complete');}});
+test('objective coordinates are reachable and separated',()=>{for(let i=0;i<9;i++){const p=objectivePositions(i);assert.equal(p.length,3);for(const q of p){assert.ok(Math.abs(q.x)<12);assert.ok(Math.abs(q.z)<20);}}});
+test('wall bounds and ground-level barrier collisions',()=>{const p={x:0,z:0,y:0};move(p,1,0,[{x:1,z:0,w:1,d:1,h:.65}]);assert.equal(p.x,0);p.y=1;move(p,1,0,[{x:1,z:0,w:1,d:1,h:.65}]);assert.equal(p.x,1);move(p,100,100);assert.ok(p.x<12&&p.z<20);});
+test('enemy pursues, searches and returns to patrol',()=>{const r=createRun(),p={x:0,z:0},e={x:4,z:0};assert.equal(enemyDecision(r,e,p,.1),'pursuit');assert.equal(enemyDecision(r,e,{x:11,z:12},.1),'search');enemyDecision(r,e,{x:11,z:12},10);assert.equal(enemyDecision(r,e,{x:11,z:12},.1),'patrol');});
+test('crouch reduces exposure, sanctuary recovers, filters finite',()=>{const a=createAirState(5),b=createAirState(5);b.isCrouching=true;for(let i=0;i<80;i++){stepAirExposure(a,.25);stepAirExposure(b,.25);}assert.ok(a.toxicity>b.toxicity);assert.equal(replaceFilter(a),true);assert.equal(a.cartridges,1);assert.equal(replaceFilter(a),false);const old=b.toxicity;stepAirExposure(b,.25,true);assert.ok(b.toxicity<old);});
+import {createEscape,startEscape,tickEscape,pressEscape} from '../src/systems/MedicalEscape.js';
+test('fictional restraint challenge requires four spaced inputs and supports timeout',()=>{let s=startEscape(createEscape());assert.equal(pressEscape(s),true);assert.equal(pressEscape(s),false);for(let i=0;i<3;i++){tickEscape(s,.5);assert.equal(pressEscape(s),true);}assert.equal(s.escaped,true);assert.equal(s.active,false);s=startEscape(s);tickEscape(s,16);assert.equal(pressEscape(s),false);});
+import {getCipher,checkCipher} from '../src/systems/Adventure.js';
+test('symbol locks accept only exact ordered sequences',()=>{for(const i of [4,6,7]){const s=getCipher(i);assert.equal(checkCipher(i,s),true);assert.equal(checkCipher(i,[...s].reverse()),false);assert.equal(checkCipher(i,[...s,'EYE']),false);}});
