@@ -32,3 +32,5 @@
 .lab-note{border:0;border-radius:14px;background:#eaf0f4}.lab-note p:last-child{margin-bottom:0}
 @media(max-width:720px){.lab-hero{grid-template-columns:1fr;gap:14px;padding:24px}.lab-counts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.lab-counts>div{display:block;padding:9px 8px}.lab-counts strong{display:block;font-size:1.5rem}.lab-counts span{font-size:.75rem}.lab-room{min-height:0;padding:18px}.lab-shell .lab-room-grid,.lab-shell .lab-stations{gap:12px}}
 @media(prefers-reduced-motion:reduce){.lab-room{transition:none}}
+
+@media(max-width:720px){.lab-counts{grid-template-columns:repeat(2,minmax(0,1fr))}}

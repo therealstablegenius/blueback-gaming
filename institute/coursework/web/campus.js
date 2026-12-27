@@ -269,16 +269,32 @@ const simulationRooms=[
     ],
     "reserve": [
       [
-        "Articulated trailers",
-        "Specialist vehicle training inventory."
+        "CDL and route hazards",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/cdl-school",
+        "cdl"
       ],
       [
-        "Forklift & warehouse",
-        "Specialist equipment training inventory."
+        "Articulated driving yard",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/flight-school.html?lab=truck",
+        "yard"
       ],
       [
-        "Dump trucks",
-        "Specialist equipment training inventory."
+        "Heavy equipment and dump truck",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/dump-school",
+        "dump"
+      ],
+      [
+        "Small & Large Lift Academy",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=forklift",
+        "forklift"
       ]
     ]
   },
@@ -299,24 +315,25 @@ const simulationRooms=[
     ],
     "reserve": [
       [
+        "Tugboat Harbor Decision Lab",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=tugboat",
+        "tugboat"
+      ],
+      [
+        "Cruise & Cargo Bridge Academy",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=maritime-duo",
+        "maritime-duo"
+      ],
+      [
         "Sailing laboratory",
-        "Owner-reported existing sailing lab; exact launch route and station inventory still to be verified."
-      ],
-      [
-        "Tugboats",
-        "Reported SimKit maritime specialty."
-      ],
-      [
-        "Cruise ships",
-        "Reported SimKit maritime specialty."
-      ],
-      [
-        "Cargo ships",
-        "Reported SimKit maritime specialty."
-      ],
-      [
-        "Swimming",
-        "Reported SimKit aquatic specialty."
+        "Owner-reported existing lab; detailed manifest and launch route still to be verified.",
+        null,
+        null,
+        "owner-sailing"
       ]
     ]
   },
@@ -337,16 +354,39 @@ const simulationRooms=[
     ],
     "reserve": [
       [
-        "Aircraft engine inspection",
-        "Reserve aircraft engine classroom; source branch identified."
+        "Fixed-wing aviation",
+        "Interactive prototype. Partial browser QA recorded; physical device and instructor review remain open.",
+        null,
+        "/flight-school",
+        "aircraft"
       ],
       [
-        "Airplane preflight academy",
-        "Previously reported as next specialist rotation."
+        "Tower decision lab",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/flight-school.html?lab=atc",
+        "atc"
       ],
       [
-        "Drone / remote pilot",
-        "Specialist training inventory."
+        "Aircraft Engine Maintenance Lab",
+        "Decision lab. Partial browser QA recorded; physical device and instructor review remain open.",
+        null,
+        "/casino-floor/specialty-school.html?track=aircraft-engine",
+        "aircraft-engine"
+      ],
+      [
+        "Rotorcraft Safety & Decision Lab",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=helicopter",
+        "helicopter"
+      ],
+      [
+        "Airplane Preflight Academy",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=airplane-preflight",
+        "airplane-preflight"
       ]
     ]
   },
@@ -364,6 +404,15 @@ const simulationRooms=[
         "Practice freight decisions with simulated loads.",
         "BRK-101"
       ]
+    ],
+    "reserve": [
+      [
+        "Blueback Earth Geo Lab",
+        "Verified saved offline package with 40 demonstration activities; campus integration pending.",
+        null,
+        null,
+        "earth-geo"
+      ]
     ]
   },
   {
@@ -378,6 +427,22 @@ const simulationRooms=[
       [
         "Courtroom objections",
         "Mock-trial drills: hearsay, leading questions and relevance."
+      ]
+    ],
+    "reserve": [
+      [
+        "Law and moot court",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/law-school",
+        "law"
+      ],
+      [
+        "Corrections: Humane Accountability",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=corrections",
+        "corrections"
       ]
     ]
   },
@@ -399,12 +464,162 @@ const simulationRooms=[
     ],
     "reserve": [
       [
-        "Wind turbines",
-        "Reported SimKit specialist engineering track."
+        "Wind Turbine Energy-Isolation Lab",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=wind-turbine",
+        "wind-turbine"
       ],
       [
-        "Blockchain",
-        "Reported SimKit specialist training track."
+        "Decorative Metalwork Heat & Safety Lab",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=blacksmith",
+        "blacksmith"
+      ],
+      [
+        "Construction Site Safety Academy",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=construction",
+        "construction"
+      ]
+    ]
+  },
+  {
+    "id": "barber",
+    "name": "Barber Academy",
+    "description": "Practice barber services using the previously developed mannequin-based training prototype.",
+    "tone": "rose",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Barber academy",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/barber-school",
+        "barber"
+      ]
+    ]
+  },
+  {
+    "id": "aquatics",
+    "name": "Swimming Academy",
+    "description": "Explore the school's documented virtual swimming and technique exercises.",
+    "tone": "ocean",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Swimming academy",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/swim-school",
+        "swim"
+      ]
+    ]
+  },
+  {
+    "id": "finance",
+    "name": "Finance & Blockchain",
+    "description": "Practice paper-market decisions and educational ledger verification without real funds.",
+    "tone": "green",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Paper market execution",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/broker-school",
+        "broker"
+      ],
+      [
+        "Blockchain and ledger",
+        "Interactive prototype. Browser/device and expert review pending.",
+        null,
+        "/blockchain-school",
+        "blockchain"
+      ]
+    ]
+  },
+  {
+    "id": "animal",
+    "name": "Animal Care & Biosecurity",
+    "description": "Explore fictional zoo enclosure observation and animal welfare decisions.",
+    "tone": "teal",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Zoo Enclosure & Biosecurity",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=zoo",
+        "zoo"
+      ]
+    ]
+  },
+  {
+    "id": "adult",
+    "name": "Adult Vocational Safety & Ethics",
+    "description": "Restricted adult curriculum inventory: consent, boundaries, safety and custody. No launch access from this public page.",
+    "tone": "charcoal",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Touch & Bodywork: Boundaries",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=bodywork",
+        "bodywork"
+      ],
+      [
+        "Adult Consent & Pacing",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=consent",
+        "consent"
+      ],
+      [
+        "Range Safety & Custody",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=range",
+        "range"
+      ],
+      [
+        "Vault Custody & Audit",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=vault",
+        "vault"
+      ]
+    ]
+  },
+  {
+    "id": "learning",
+    "name": "Metacognition & Operational Reasoning",
+    "description": "Practice evidence evaluation, uncertainty and calibrated decision-making.",
+    "tone": "indigo",
+    "open": [],
+    "planned": [],
+    "reserve": [
+      [
+        "Metacognition: Evidence & Calibration",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=metacognition",
+        "metacognition"
+      ],
+      [
+        "Metacognition: Operational Reasoning",
+        "Decision lab. Browser/device and expert review pending.",
+        null,
+        "/casino-floor/specialty-school.html?track=metacognition_ops",
+        "metacognition_ops"
       ]
     ]
   }
@@ -420,7 +635,7 @@ function pendingStation([name,description,id],stage){
 function simulations(roomId){
   const room=simulationRooms.find(r=>r.id===roomId);
   const total=simulationRooms.reduce((a,r)=>{const v=roomTotals(r);return {live:a.live+v.live,planned:a.planned+v.planned,reserve:a.reserve+v.reserve}},{live:0,planned:0,reserve:0});
-  const intro='<section class="lab-hero"><div><p class="eyebrow">Blueback University · Virtual campus</p><h1>Blueback Simulation Laboratory</h1><p>One laboratory. Multiple training rooms. Learn by doing with virtual environments, guided exercises, and evidence-based coursework.</p></div><div class="lab-counts" aria-label="Laboratory inventory"><div><strong>'+total.live+'</strong><span>Available entrances</span></div><div><strong>'+simulationRooms.length+'</strong><span>Training rooms</span></div><div><strong>'+total.planned+'</strong><span>Planned modules</span></div></div></section>';
+  const intro='<section class="lab-hero"><div><p class="eyebrow">Blueback University · Virtual campus</p><h1>Blueback Simulation Laboratory</h1><p>One laboratory. Multiple training rooms. Learn by doing with virtual environments, guided exercises, and evidence-based coursework.</p></div><div class="lab-counts" aria-label="Laboratory inventory"><div><strong>'+total.live+'</strong><span>Available entrances</span></div><div><strong>'+simulationRooms.length+'</strong><span>Training rooms</span></div><div><strong>'+total.planned+'</strong><span>Planned modules</span></div><div><strong>27</strong><span>SimKit specialist tracks</span></div></div></section>';
   if(room){
     const counts=roomTotals(room);
     view('<div class="lab-shell"><a class="lab-back" href="#labs">← All training rooms</a><section class="lab-room-head tone-'+esc(room.tone)+'"><p class="eyebrow">Blueback Simulation Laboratory</p><h1>'+esc(room.name)+'</h1><p>'+esc(room.description)+'</p><div class="lab-pills"><span>'+counts.live+' available</span><span>'+counts.planned+' planned</span>'+(counts.reserve?'<span>'+counts.reserve+' reserve / verify</span>':'')+'</div></section>'+
@@ -430,7 +645,7 @@ function simulations(roomId){
       '<p class="muted">These are educational models. Launch controls appear only for existing campus entrances; reserve and planned entries are not playable from this directory. Simulation results do not automatically award grades or professional credit.</p></div>');
     return;
   }
-  view('<div class="lab-shell">'+intro+'<div class="lab-room-grid">'+simulationRooms.map(r=>{const t=roomTotals(r);return '<a class="lab-room tone-'+esc(r.tone)+'" href="'+roomLink(r)+'"><div class="lab-rule"></div><h2>'+esc(r.name)+'</h2><p>'+esc(r.description)+'</p><div class="lab-pills"><span>'+t.live+' available</span><span>'+t.planned+' planned</span>'+(t.reserve?'<span>'+t.reserve+' reserve / verify</span>':'')+'</div><span class="lab-enter">Enter room →</span></a>'}).join('')+'</div><section class="lab-note"><h2>From simulation to coursework</h2><p>Start with a prediction, run a virtual exercise, change one condition, and bring your measurements back to the course assignment. Use fictional data. Reserve and planned modules remain labeled until ready.</p><p class="muted">Anatomical models use BodyParts3D, © The Database Center for Life Science, under CC BY 4.0. See individual labs for acknowledgments. No professional licence, accredited degree or clinical hours are conferred.</p></section></div>');
+  view('<div class="lab-shell">'+intro+'<div class="lab-room-grid">'+simulationRooms.map(r=>{const t=roomTotals(r);return '<a class="lab-room tone-'+esc(r.tone)+'" href="'+roomLink(r)+'"><div class="lab-rule"></div><h2>'+esc(r.name)+'</h2><p>'+esc(r.description)+'</p><div class="lab-pills"><span>'+t.live+' available</span><span>'+t.planned+' planned</span>'+(t.reserve?'<span>'+t.reserve+' reserve / verify</span>':'')+'</div><span class="lab-enter">Enter room →</span></a>'}).join('')+'</div><section class="lab-note"><h2>From simulation to coursework</h2><p>Start with a prediction, run a virtual exercise, change one condition, and bring your measurements back to the course assignment. Use fictional data. The 27 specialist entries are recovered from the saved SimKit workforce manifest. Reserve and planned modules remain labeled until ready.</p><p class="muted">Anatomical models use BodyParts3D, © The Database Center for Life Science, under CC BY 4.0. See individual labs for acknowledgments. No professional licence, accredited degree or clinical hours are conferred.</p></section></div>');
 }
 
 function services(data){

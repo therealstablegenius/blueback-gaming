@@ -10,12 +10,13 @@ vm.createContext(ctx);
 vm.runInContext(block+'\nthis.run=simulations;this.rooms=simulationRooms;this.labs=labs;',ctx);
 const {rooms,labs,run}=ctx;
 test('simulation laboratory lists each existing entrance once, and planned work separately',()=>{
-  assert.equal(rooms.length,9);
+  assert.equal(rooms.length,15);
   assert.deepEqual([...rooms.flatMap(r=>r.open)].sort((a,b)=>a-b),[0,1,2,3,4,5,6,7,8]);
   assert.equal(rooms.flatMap(r=>r.planned).length,14);
-  assert.equal(rooms.flatMap(r=>r.reserve||[]).length,13);
+  assert.equal(rooms.flatMap(r=>r.reserve||[]).length,29);
+  const reserve=rooms.flatMap(r=>r.reserve||[]);assert.equal(reserve.filter(x=>x[3]).length,27);assert.equal(new Set(reserve.map(x=>x[4])).size,29);assert(reserve.some(x=>x[4]==='barber'&&x[3]==='/barber-school'));
   run();assert.match(html,/Blueback Simulation Laboratory/);
-  assert.equal((html.match(/class="lab-room tone-/g)||[]).length,9);
+  assert.equal((html.match(/class="lab-room tone-/g)||[]).length,15);
 });
 for(const r of rooms) test('room: '+r.name,()=>{
   run(r.id);
@@ -29,7 +30,7 @@ for(const r of rooms) test('room: '+r.name,()=>{
 });
 test('invalid room ID safely returns the directory and school has lab entry',()=>{
   run('unknown');assert.match(html,/Blueback Simulation Laboratory/);
-  assert.equal((html.match(/class="lab-room tone-/g)||[]).length,9);
+  assert.equal((html.match(/class="lab-room tone-/g)||[]).length,15);
   const school=readFileSync(new URL('../../../axiom0-casino/floor/institute.html',import.meta.url),'utf8');
   assert((school.match(/href="\/university-directory.html#labs"/g)||[]).length>=3);
 });
