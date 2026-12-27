@@ -5,28 +5,43 @@
 <title>Level Zero: The Veiled Architect | Blueback Gaming</title>
 <meta name="description" content="Howard Rice is the Veiled Architect in an original nine-mission Kansas City adventure. Fictional story.">
 <meta name="theme-color" content="#07060c">
-<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./misfits.css">
-<style>
-:root{color-scheme:dark} #intro{border-top:3px solid #d9b56e} #intro .kick{color:#d9b56e;letter-spacing:.14em} #intro h1{color:#f3e4c1} #intro .tag{color:#dfc18c} #intro .go{background:#ddb66c;color:#18130d} #intro details{margin-top:1rem}
-</style>
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./misfits.css"><link rel="stylesheet" href="./level-zero.css">
+
 </head>
 <body>
 <canvas id="view" aria-label="Level Zero, 3D view"></canvas><div id="veil"></div>
-<div id="hud" hidden><b id="act"></b><span id="goal" role="status"></span></div>
+<div id="hud" hidden><b id="act"></b><span id="goal" role="status"></span><span id="lz-hud-hero"></span><span id="lz-degree"></span><span id="lz-hud-progress"></span></div>
 <ol id="tasks" hidden aria-label="What to do"></ol>
 <div id="tools" hidden><button id="sound" aria-pressed="false">Sound off</button><a class="b" href="/causeway">Leave</a></div>
 <section id="intro" class="card mid">
   <p class="kick">BLUEBACK GAMING · LEVEL ZERO</p>
   <h1>THE VEILED ARCHITECT<small>Howard Rice · Avenger of Truth</small></h1>
   <p class="tag">Protect the Hood. Reveal the Truth. Keep the Oath.</p>
-  <p>Nine missions across Kansas City. Investigate, protect, navigate, recover evidence and confront the fictional Hollow Circle. The city is real; the incidents, villains and private facilities are fictional.</p>
-  <p>Three acts: The Oath, The Reckoning and Truth Above Power. Your choices and chapter progress are saved on this device.</p>
+  <p>Nine degrees. Nine Kansas City missions. Play as Howard or create your own guardian and fight beside him. Explore the history of the Bavarian Illuminati, then confront the fictional Hollow Circle.</p>
+  <p class="fine">The city and documented history are real. Level Zero, the Hollow Circle and its crimes are fictional. Narration uses your device's voice.</p>
+  <section class="lz-builder" aria-label="Choose your character">
+    <div class="lz-portrait"><div id="lz-preview" aria-label="3D character preview"></div><b id="lz-profile-name"></b><small id="lz-role-summary"></small></div>
+    <div class="lz-fields">
+      <label>Play as<select id="lz-mode"><option value="howard">Howard Rice — Level Zero</option><option value="custom">Create my character</option></select></label>
+      <div id="lz-custom" class="lz-fields" hidden>
+        <label>Hero name<input id="lz-name" maxlength="28" autocomplete="off" value="The Architect"></label>
+        <label>Specialty<select id="lz-role"><option value="guardian">Guardian</option><option value="investigator">Investigator</option><option value="sentinel">Sentinel</option></select></label>
+        <label>Skin tone<select id="lz-skin"><option value="deep">Deep</option><option value="warm">Warm</option><option value="bronze">Bronze</option><option value="tan">Tan</option><option value="light">Light</option></select></label>
+        <label>Build<select id="lz-build"><option value="lean">Lean</option><option value="sturdy">Sturdy</option><option value="strong">Strong</option><option value="muscular">Muscular</option></select></label>
+        <label>Hair<select id="lz-hair"><option value="black">Black</option><option value="brown">Brown</option><option value="gray">Gray</option><option value="bald">Bald</option></select></label>
+        <label>Suit<select id="lz-suit"><option value="onyx">Onyx</option><option value="indigo">Indigo</option><option value="burgundy">Burgundy</option><option value="forest">Forest</option></select></label>
+        <label>Height (cm)<input id="lz-height" type="number" min="150" max="200" value="178"></label>
+      </div>
+      <label>Combat difficulty<select id="lz-difficulty"><option value="standard">Standard</option><option value="assist">Story assist</option></select></label>
+    </div>
+  </section>
   <p id="carried" class="fine"></p><p id="today" class="fine"></p>
-  <p class="fine">Fictional threats and suspense. No real people or businesses are accused. Narration is available using the device voice when sound is enabled.</p>
+  <details><summary>Degree record and sources</summary><p id="lz-record"></p><p id="lz-combat-record"></p><ol id="lz-rank-list" style="list-style:none;padding:0"></ol><h3>Historical reading</h3><ul id="lz-sources"></ul><p class="fine">A simplified nine-degree reconstruction; historical schemes included intervening Masonic grades, and the highest degrees were proposed. No modern membership is implied.</p></details>
   <div class="row"><button id="enter" class="go">Begin</button><button id="resume" hidden></button><a class="b" href="/causeway">Causeway</a></div>
   <details><summary>The cast</summary><ul id="cast"></ul></details>
   <p class="keys">WASD to move, mouse or drag to look, E to use. On a phone: the pad and USE.</p>
 </section>
+<section id="lz-battle" class="card mid" hidden role="dialog" aria-labelledby="lz-battle-title" aria-modal="true"><div class="lz-battle-head"><p class="kick">FICTIONAL OATH TRIAL</p><h2 id="lz-battle-title">The construct: <span id="lz-opponent"></span></h2></div><div id="lz-combat-stage" aria-label="3D encounter"></div><div class="lz-meters"><div><b id="lz-combat-hero"></b><div>Resolve <span id="lz-resolve-label"></span></div><progress id="lz-resolve" aria-label="Hero resolve" max="10" value="10"></progress></div><div><b>Construct</b><div>Integrity <span id="lz-integrity-label"></span></div><progress id="lz-integrity" aria-label="Construct integrity" max="10" value="10"></progress></div></div><p id="lz-intent" class="lz-intent" role="status"></p><p id="lz-combat-log" aria-live="polite"></p><div class="row lz-actions"><button type="button" data-action="strike">Light strike</button><button type="button" data-action="guard">Guard</button><button type="button" data-action="focus">Focus</button><button type="button" id="lz-retry" hidden>Retry encounter</button><button type="button" id="lz-continue" class="go" hidden>Recover oath seal</button></div></section>
 <section id="talk" class="card low" hidden aria-live="polite"><p id="who"></p><p id="line"></p><div class="row" id="picks"></div></section>
 <p id="slug" aria-live="polite"></p><p id="cue"></p><p id="camnote" aria-hidden="true"></p>
 <div id="meter" hidden><i></i><span></span></div>
