@@ -195,10 +195,41 @@ function hazardMesh(h){
  if(h.kind==='shark'){part(g,sphereGeo,sharkMat,0,-.30,0,.62,.49,2.15);part(g,finGeo,finMat,0,.08,.06,1,1,1);part(g,finGeo,finMat,0,-.26,2.02,1,.9,.74);const f=part(g,finGeo,finMat,.45,-.25,.3,1,.9,.6);f.rotation.z=-Math.PI/2;const f2=part(g,finGeo,finMat,-.45,-.25,.3,1,.9,.6);f2.rotation.z=Math.PI/2;}
  else if(h.kind==='gator'){part(g,sphereGeo,gatorMat,0,.13,.25,.71,.33,1.76);part(g,sphereGeo,gatorMat,0,.17,-1.52,.47,.26,.93);part(g,sphereGeo,gatorMat,0,.05,2.38,.37,.19,1.45);for(const x of [-.38,.38]){part(g,sphereGeo,gatorMat,x,.36,-1.85,.21,.19,.30);part(g,sphereGeo,eyeMat,x,.49,-2.02,.08,.055,.06);}}
  else if(h.kind==='jelly'){part(g,sphereGeo,jellyMat,0,.14,0,1.02,.58,1.02);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;part(g,tentGeo,tentacleMat,Math.cos(a)*.6,-.96,Math.sin(a)*.6,1,1,1);}}
- else {const hu=new THREE.Mesh(ferryGeo,hullMat);hu.rotation.y=Math.PI/2;hu.scale.z=h.len/12;g.add(hu);part(g,boxGeo,h.lane?red:white,0,3.0,0,h.len*.43,1.8,3.6);part(g,boxGeo,glass,0,3.35,0,h.len*.45,.65,3.65);}
+ else {
+  // The original loft's longer tapered end (-Z) is its bow. After rotating
+  // the hull it faces local -X. The whole ferry (including its wheelhouse)
+  // turns with lateral motion; collision and lane coordinates stay in core.
+  const hu=new THREE.Mesh(ferryGeo,hullMat);hu.rotation.y=Math.PI/2;hu.scale.z=h.len/12;g.add(hu);
+  const len=h.len, bridgeX=-len*.10, bridgeLength=len*.21;
+  // Main deckhouse overlaps the deck by .20 visual units. A forward
+  // wheelhouse rests on its roof, with separate front and side glazing.
+  part(g,boxGeo,h.lane?red:white,0,3,0,len*.43,1.8,3.6);
+  function boxBatch(material,rows){
+   const mesh=new THREE.InstancedMesh(boxGeo,material,rows.length);
+   rows.forEach(([x,y,z,sx,sy,sz],i)=>{dummy.position.set(x,y,z);dummy.scale.set(sx,sy,sz);dummy.rotation.set(0,0,0);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});
+   mesh.computeBoundingSphere();g.add(mesh);
+  }
+  boxBatch(white,[
+   [bridgeX,4.18,0,bridgeLength,.56,3.20],
+   [bridgeX,4.51,0,bridgeLength+.14,.10,3.32]
+  ]);
+  // One glazing batch per ferry; low and medium use existing Lambert
+  // materials and high uses existing PBR glass. No textures or new shaders.
+  boxBatch(glass,[
+   [bridgeX-bridgeLength/2-.025,4.18,0,.05,.38,2.84],
+   [bridgeX,4.18,-1.625,bridgeLength-.22,.38,.05],
+   [bridgeX,4.18, 1.625,bridgeLength-.22,.38,.05],
+   // Passenger deck glazing, inset visually between the solid deck and roof.
+   [-len*.215-.025,3.38,0,.05,.54,3.22],
+   [ len*.215+.025,3.38,0,.05,.54,3.22],
+   [0,3.38,-1.825,len*.38,.54,.05],
+   [0,3.38, 1.825,len*.38,.54,.05]
+  ]);
+  g.rotation.y=h.vx>0?Math.PI:0;
+ }
  g.position.set(h.x,0,-h.d);g.visible=false;scene.add(g);return g;
 }
-function resetWorld(){hazMeshes.forEach(m=>scene.remove(m));swim=new C.Swim(Math.floor(Math.random()*9999)+1);hazMeshes=swim.hazards.map(hazardMesh);shipT=0;}
+function resetWorld(){hazMeshes.forEach(m=>{m.traverse(o=>{if(o.isInstancedMesh)o.dispose();});scene.remove(m);});swim=new C.Swim(Math.floor(Math.random()*9999)+1);hazMeshes=swim.hazards.map(hazardMesh);shipT=0;}
 
 // ---------- audio: original synth beat (no recordings)
 let actx = null, beatOn = false, beatTimer = 0, step = 0;
@@ -390,7 +421,7 @@ function simulateFrame(dt){tt+=dt;
     swimmer.position.set(swim.x,swim.diving?-1.6:.22,-swim.d);
     poseSwimmer(dt,stroke,keys.ShiftLeft||keys.ShiftRight,swim.diving,steer);
     pilot.position.set(swim.x+7,motion.matches?0:.08*Math.sin(tt*1.2),-swim.d+4);pilot.rotation.z=motion.matches?0:.025*Math.sin(tt*1.1);
-    swim.hazards.forEach((h, i) => { const m = hazMeshes[i]; m.position.set(h.x, h.kind === 'jelly' ? -.12+(motion.matches?0:Math.sin(tt*2+i)*.18) : 0, -h.d); m.visible = Math.abs(h.d - swim.d) < 300; if (h.kind === 'boat') m.rotation.y = h.vx > 0 ? 0 : 0; if (h.kind === 'shark' || h.kind === 'gator') m.rotation.y = Math.atan2(-h.vx, -h.vd) + Math.PI; });
+    swim.hazards.forEach((h, i) => { const m = hazMeshes[i]; m.position.set(h.x, h.kind === 'jelly' ? -.12+(motion.matches?0:Math.sin(tt*2+i)*.18) : 0, -h.d); m.visible = Math.abs(h.d - swim.d) < 300; if (h.kind === 'boat' && h.vx !== 0) m.rotation.y = h.vx > 0 ? Math.PI : 0; if (h.kind === 'shark' || h.kind === 'gator') m.rotation.y = Math.atan2(-h.vx, -h.vd) + Math.PI; });
   }
   if (factTimer > 0) { factTimer -= dt; if (factTimer <= 0) $('fact').classList.add('hidden'); }
   const px=swimmer.position.x,pz=swimmer.position.z,under=mode==='swim'&&swim.diving;
