@@ -159,6 +159,29 @@ function startDive(THREE) {
   const line = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.065, 122, 8), M(0xd6b563,{emissive:0x85672e,emissiveIntensity:.45})); line.position.set(0,-60,0);scene.add(line);
   const buoy = new THREE.Mesh(new THREE.SphereGeometry(.9,16,12),M(0xd65731));buoy.scale.set(1,.8,1);buoy.position.set(0,1,0);scene.add(buoy);
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(600,600),ground);floor.rotation.x=-Math.PI/2;floor.position.y=-120;scene.add(floor);
+  // Original local contact-occlusion decals: soft sediment darkening around
+  // foundations only, not simulated global illumination or a cast shadow.
+  // One bounded instanced draw and a 64x64 alpha texture at both quality tiers.
+  const contacts=[];
+  function contact(x,z,w,d,pad=2.4){contacts.push([x,z,w+pad,d+pad]);}
+  function flushContacts(){
+    const n=64,data=new Uint8Array(n*n*4);
+    for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+      const u=Math.max(0,Math.abs((x+.5)/n-.5)-.38),v=Math.max(0,Math.abs((y+.5)/n-.5)-.38);
+      const edge=Math.min(1,Math.hypot(u,v)/.112),a=1-edge*edge*(3-2*edge),i=4*(y*n+x);
+      data[i]=data[i+1]=data[i+2]=255;data[i+3]=Math.round(255*a);
+    }
+    const map=new THREE.DataTexture(data,n,n,THREE.RGBAFormat);
+    map.magFilter=THREE.LinearFilter;map.minFilter=THREE.LinearMipmapLinearFilter;map.generateMipmaps=true;map.needsUpdate=true;textures.add(map);
+    const material=new THREE.MeshBasicMaterial({color:0x101918,map,opacity:.48,transparent:true,depthWrite:false,fog:true,polygonOffset:true,polygonOffsetFactor:-1,polygonOffsetUnits:-1});
+    const mesh=new THREE.InstancedMesh(new THREE.PlaneGeometry(1,1),material,contacts.length);
+    mesh.name='town-contact-occlusion';
+    contacts.forEach(([x,z,w,d],i)=>{
+      dummy.position.set(x,-119.975,z);dummy.rotation.set(-Math.PI/2,0,0);dummy.scale.set(w,d,1);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);
+    });
+    mesh.computeBoundingSphere();scene.add(mesh);
+  }
+
   // Main street and raised stone footpaths.
   box(9,.12,95,silt,0,-119.96,34);
   box(.8,.25,92,paleStone,-5,-119.86,34);box(.8,.25,92,paleStone,5,-119.86,34);
@@ -187,6 +210,7 @@ function startDive(THREE) {
   }
   function building(x,z,w,d,h,mat,name) {
     const y=-120+h/2, front=z-d/2-.10;
+    contact(x,z,w+.25,d+.25);
     box(w,h,d,mat,x,y,z);box(w+.25,.33,d+.25,paleStone,x,-119.84,z);
     roof(w,d,x,-120+h,z,h*.38,mat);
     box(1.25,2.65,.24,trim,x,-118.55,front);box(.97,2.36,.32,darkWood,x,-118.57,front-.12);
@@ -209,6 +233,7 @@ function startDive(THREE) {
   }
   for(const site of sites)building(...site);
   // Church nave, open belfry (the cipher remains in its original position).
+  contact(0,72,11,17); contact(0,62.5,3.7,3.7,1.5);
   box(11,7,17,paleStone,0,-116.5,72);roof(11,17,0,-113,72,3.6,paleStone);
   for(const side of [-1,1]) {
     for(const z of [67,73,79]){windowAt(side*5.6,-115.8,z,1.45,3.1,true);box(.38,6.4,.75,trim,side*5.65,-116.8,z+2.6);}
@@ -220,7 +245,7 @@ function startDive(THREE) {
   const bell=new THREE.Mesh(new THREE.CylinderGeometry(.40,.74,.9,14),iron);bell.position.set(0,-108.35,62.5);scene.add(bell);
   box(1.7,3.6,.34,darkWood,0,-118.1,60.68);
   // Water tower with actual cross braces and hoops.
-  for(const x of [-28,-22])for(const z of [52,58])beam([x,-120,z],[x,-103,z],.19,iron);
+  for(const x of [-28,-22])for(const z of [52,58]){beam([x,-120,z],[x,-103,z],.19,iron);contact(x,z,.45,.45,.8);}
   for(const z of [52,58])for(const y of [-120,-111.5]){beam([-28,y,z],[-22,y+8.5,z],.13,iron);beam([-22,y,z],[-28,y+8.5,z],.13,iron);}
   for(const x of [-28,-22]){beam([x,-120,52],[x,-111.5,58],.12,iron);beam([x,-111.5,52],[x,-103,58],.12,iron);}
   const tank=new THREE.Mesh(new THREE.CylinderGeometry(4.25,4.25,6,24),iron);tank.position.set(-25,-100,55);scene.add(tank);
@@ -250,7 +275,7 @@ function startDive(THREE) {
   // Exact squeeze and altar dimensions/positions retained.
   const altar = new THREE.Mesh(new THREE.CylinderGeometry(3.4,4,1.2,18),paleStone);altar.position.set(0,-119.4,120);scene.add(altar);
   const squeezeSlab = new THREE.Mesh(new THREE.BoxGeometry(13,1.4,6,10),rock);squeezeSlab.position.set(0,-114.4,107.5);scene.add(squeezeSlab);
-  flush();
+  flush(); flushContacts();
 
   // The 8 golden ciphers — swim to them
   const cipherGeo = new THREE.TorusGeometry(0.85, 0.3, 10, 22);

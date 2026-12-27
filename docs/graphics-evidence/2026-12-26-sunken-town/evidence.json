@@ -1,0 +1,458 @@
+[
+  {
+    "variant": "before",
+    "profile": "desktop-low",
+    "resolution": [
+      1024,
+      640
+    ],
+    "quality": "low",
+    "checks": {
+      "boot": true,
+      "stage_inert": true,
+      "hit_d3exit": true,
+      "hit_d3up": true,
+      "hit_d3fwd": true,
+      "hit_d3down": true,
+      "sink_release": true,
+      "return_story": true
+    },
+    "errors": [],
+    "static": {
+      "h": 3023682524,
+      "count": 81,
+      "inst": 856
+    },
+    "surface": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        665,
+        416
+      ],
+      "calls": 14,
+      "triangles": 6588,
+      "geometries": 10,
+      "textures": 4,
+      "shadowCount": 0
+    },
+    "move": [
+      -2,
+      -4.625,
+      -4.625
+    ],
+    "bank": {
+      "calls": 58,
+      "triangles": 13144,
+      "geometries": 20,
+      "textures": 8,
+      "count": 0,
+      "camera": [
+        -5.5,
+        -117.5,
+        21
+      ],
+      "shadow": null
+    },
+    "street": {
+      "calls": 80,
+      "triangles": 22606,
+      "geometries": 30,
+      "textures": 9,
+      "count": 0,
+      "camera": [
+        0,
+        -113,
+        21
+      ],
+      "shadow": null
+    }
+  },
+  {
+    "variant": "before",
+    "profile": "mobile-low",
+    "resolution": [
+      390,
+      844
+    ],
+    "quality": "low",
+    "checks": {
+      "boot": true,
+      "stage_inert": true,
+      "hit_d3exit": true,
+      "hit_d3up": true,
+      "hit_d3fwd": true,
+      "hit_d3down": true,
+      "sink_release": true,
+      "return_story": true
+    },
+    "errors": [],
+    "static": {
+      "h": 3023682524,
+      "count": 81,
+      "inst": 856
+    },
+    "surface": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        253,
+        548
+      ],
+      "calls": 14,
+      "triangles": 6588,
+      "geometries": 10,
+      "textures": 4,
+      "shadowCount": 0
+    },
+    "move": [
+      -2,
+      -4.25,
+      -4.25
+    ],
+    "bank": {
+      "calls": 41,
+      "triangles": 7599,
+      "geometries": 15,
+      "textures": 8,
+      "count": 0,
+      "camera": [
+        -5.5,
+        -117.5,
+        21
+      ],
+      "shadow": null
+    },
+    "street": {
+      "calls": 62,
+      "triangles": 18183,
+      "geometries": 22,
+      "textures": 8,
+      "count": 0,
+      "camera": [
+        0,
+        -113,
+        21
+      ],
+      "shadow": null
+    }
+  },
+  {
+    "variant": "before",
+    "profile": "desktop-high",
+    "resolution": [
+      800,
+      480
+    ],
+    "quality": "high",
+    "checks": {
+      "boot": true,
+      "stage_inert": true,
+      "hit_d3exit": true,
+      "hit_d3up": true,
+      "hit_d3fwd": true,
+      "hit_d3down": true,
+      "sink_release": true,
+      "return_story": true
+    },
+    "errors": [],
+    "static": {
+      "h": 4283985396,
+      "count": 82,
+      "inst": 984
+    },
+    "surface": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        680,
+        408
+      ],
+      "calls": 13,
+      "triangles": 6268,
+      "geometries": 10,
+      "textures": 8,
+      "shadowCount": 0
+    },
+    "move": [
+      -2,
+      -4.625,
+      -4.625
+    ],
+    "bank": {
+      "calls": 58,
+      "triangles": 26097,
+      "geometries": 19,
+      "textures": 15,
+      "count": 0,
+      "camera": [
+        -5.5,
+        -117.5,
+        21
+      ],
+      "shadow": null
+    },
+    "street": {
+      "calls": 80,
+      "triangles": 48086,
+      "geometries": 29,
+      "textures": 16,
+      "count": 0,
+      "camera": [
+        0,
+        -113,
+        21
+      ],
+      "shadow": null
+    }
+  },
+  {
+    "variant": "after",
+    "profile": "desktop-low",
+    "resolution": [
+      1024,
+      640
+    ],
+    "quality": "low",
+    "checks": {
+      "boot": true,
+      "stage_inert": true,
+      "hit_d3exit": true,
+      "hit_d3up": true,
+      "hit_d3fwd": true,
+      "hit_d3down": true,
+      "sink_release": true,
+      "return_story": true
+    },
+    "errors": [],
+    "static": {
+      "h": 3023682524,
+      "count": 81,
+      "inst": 856
+    },
+    "surface": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        665,
+        416
+      ],
+      "calls": 14,
+      "triangles": 6588,
+      "geometries": 10,
+      "textures": 4,
+      "shadowCount": 17
+    },
+    "move": [
+      -2,
+      -4.625,
+      -4.625
+    ],
+    "bank": {
+      "calls": 59,
+      "triangles": 13178,
+      "geometries": 21,
+      "textures": 9,
+      "count": 17,
+      "camera": [
+        -5.5,
+        -117.5,
+        21
+      ],
+      "shadow": {
+        "depthWrite": false,
+        "texture": [
+          64,
+          64
+        ],
+        "opacity": 0.48,
+        "visible": true
+      }
+    },
+    "street": {
+      "calls": 81,
+      "triangles": 22640,
+      "geometries": 31,
+      "textures": 10,
+      "count": 17,
+      "camera": [
+        0,
+        -113,
+        21
+      ],
+      "shadow": {
+        "depthWrite": false,
+        "texture": [
+          64,
+          64
+        ],
+        "opacity": 0.48,
+        "visible": true
+      }
+    }
+  },
+  {
+    "variant": "after",
+    "profile": "mobile-low",
+    "resolution": [
+      390,
+      844
+    ],
+    "quality": "low",
+    "checks": {
+      "boot": true,
+      "stage_inert": true,
+      "hit_d3exit": true,
+      "hit_d3up": true,
+      "hit_d3fwd": true,
+      "hit_d3down": true,
+      "sink_release": true,
+      "return_story": true
+    },
+    "errors": [],
+    "static": {
+      "h": 3023682524,
+      "count": 81,
+      "inst": 856
+    },
+    "surface": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        253,
+        548
+      ],
+      "calls": 14,
+      "triangles": 6588,
+      "geometries": 10,
+      "textures": 4,
+      "shadowCount": 17
+    },
+    "move": [
+      -2,
+      -4.25,
+      -4.25
+    ],
+    "bank": {
+      "calls": 42,
+      "triangles": 7633,
+      "geometries": 16,
+      "textures": 9,
+      "count": 17,
+      "camera": [
+        -5.5,
+        -117.5,
+        21
+      ],
+      "shadow": {
+        "depthWrite": false,
+        "texture": [
+          64,
+          64
+        ],
+        "opacity": 0.48,
+        "visible": true
+      }
+    },
+    "street": {
+      "calls": 63,
+      "triangles": 18217,
+      "geometries": 23,
+      "textures": 9,
+      "count": 17,
+      "camera": [
+        0,
+        -113,
+        21
+      ],
+      "shadow": {
+        "depthWrite": false,
+        "texture": [
+          64,
+          64
+        ],
+        "opacity": 0.48,
+        "visible": true
+      }
+    }
+  },
+  {
+    "variant": "after",
+    "profile": "desktop-high",
+    "resolution": [
+      800,
+      480
+    ],
+    "quality": "high",
+    "checks": {
+      "boot": true,
+      "stage_inert": true,
+      "hit_d3exit": true,
+      "hit_d3up": true,
+      "hit_d3fwd": true,
+      "hit_d3down": true,
+      "sink_release": true,
+      "return_story": true
+    },
+    "errors": [],
+    "static": {
+      "h": 4283985396,
+      "count": 82,
+      "inst": 984
+    },
+    "surface": {
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        680,
+        408
+      ],
+      "calls": 13,
+      "triangles": 6268,
+      "geometries": 10,
+      "textures": 8,
+      "shadowCount": 17
+    },
+    "move": [
+      -2,
+      -4.25,
+      -4.25
+    ],
+    "bank": {
+      "calls": 59,
+      "triangles": 26131,
+      "geometries": 20,
+      "textures": 16,
+      "count": 17,
+      "camera": [
+        -5.5,
+        -117.5,
+        21
+      ],
+      "shadow": {
+        "depthWrite": false,
+        "texture": [
+          64,
+          64
+        ],
+        "opacity": 0.48,
+        "visible": true
+      }
+    },
+    "street": {
+      "calls": 81,
+      "triangles": 48120,
+      "geometries": 30,
+      "textures": 17,
+      "count": 17,
+      "camera": [
+        0,
+        -113,
+        21
+      ],
+      "shadow": {
+        "depthWrite": false,
+        "texture": [
+          64,
+          64
+        ],
+        "opacity": 0.48,
+        "visible": true
+      }
+    }
+  }
+]
