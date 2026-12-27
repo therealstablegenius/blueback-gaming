@@ -7,6 +7,18 @@
  aside.textContent='♥ Ez';aside.setAttribute('aria-label','Ezmerelda after hours');
  nav.append(aside);BBAudio.banter(aside);
  body.prepend(nav);
+ // Only cabinet keyboard focus in the independently scrolling deck. Keep the
+ // entire focused control and its outline in view without moving the page or
+ // reflowing the deck during pointer/touch activation.
+ if(cab)nav.addEventListener('focusin',event=>{
+  const target=event.target;
+  if(target.parentElement!==nav||!target.matches(':focus-visible')||nav.scrollWidth<=nav.clientWidth)return;
+  const deckRect=nav.getBoundingClientRect(),rect=target.getBoundingClientRect();
+  const left=deckRect.left+nav.clientLeft+4,right=deckRect.left+nav.clientLeft+nav.clientWidth-4;
+  if(rect.width>right-left)return;
+  if(rect.left<left)nav.scrollLeft+=rect.left-left;
+  else if(rect.right>right)nav.scrollLeft+=rect.right-right;
+ });
  const select=nav.querySelector('select'),mode=$('game-select');
  const machines={royale:'Blueback Royale · 97.50%',classic:'Classic 777',single:'5 reels · 1 line',five:'5 reels · 5 lines',slots:'777 duel',blackjack:'Blackjack',poker:'Five-card draw',baccarat:'Baccarat',roulette:'Roulette',dominoes:'Dominoes',craps:'Craps',solitaire:'Solitaire',tunk:'Tunk','pitty-pat':'Pitty Pat',spades:'Spades','bid-whist':'Bid Whist',holdem:'Texas Hold’em','video-poker':'Video poker','three-card':'Three Card Poker','pai-gow':'Pai Gow Poker',bingo:'Bingo','trucker-bingo':'Trucker Bingo'};
  const isMachine=k=>['classic','single','five','royale'].includes(k);
