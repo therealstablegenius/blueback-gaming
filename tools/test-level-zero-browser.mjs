@@ -6,7 +6,8 @@ const require=createRequire(import.meta.url);
 let playwright;try{playwright=require('playwright');}catch{playwright=createRequire(new URL('../engine/axiom/package.json',import.meta.url))('playwright');}
 const { chromium }=playwright;
 import { createLevelZeroPreview } from './serve-level-zero.mjs';
-import { LESSONS } from '../axiom0-casino/floor/level-zero-lessons.js';
+import { readFileSync } from 'node:fs';
+const { LESSONS } = await import('data:text/javascript;base64,' + readFileSync(new URL('../axiom0-casino/floor/level-zero-lessons.js',import.meta.url)).toString('base64'));
 const launch=()=>chromium.launch({headless:true,executablePath:process.env.CHROMIUM_EXECUTABLE||undefined,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const checks=LESSONS.flatMap(l=>l.questions);
 test('custom hero, nine scripted scenes and fights, incorrect answer retry, final record and ending', {timeout:240000},async()=>{
