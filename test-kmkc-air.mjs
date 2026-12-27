@@ -64,3 +64,6 @@ test('airport controls retain separate SIM and observed modes, with an external 
   assert.ok(js.includes("window.open('https://www.flightaware.com/live/airport/KMKC','_blank','noopener,noreferrer,width=950,height=760')"));
   assert.ok(js.includes('else startAirportTraffic();'));assert.ok(js.includes('setAirportTraffic(false);'));assert.ok(js.includes('airportTraffic.update(dt'));
 });
+
+// Run readiness regressions through the existing KMKC test entrypoint.
+import "./test-kmkc-readiness.mjs";
