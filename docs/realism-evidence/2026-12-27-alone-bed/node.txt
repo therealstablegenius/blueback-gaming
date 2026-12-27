@@ -1,0 +1,12 @@
+tier triangles: 912, 1616, 3276
+✔ all tiers stay inside prior footprint and have four genuinely grounded wheels (28.389487ms)
+✔ tiered geometry and procedural PBR textures have bounded cost and stage-safe material reuse (12.232477ms)
+✔ only ALONE clinic dispatch opts into the new module; original placeholder remains for other games (0.496109ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 255.639177

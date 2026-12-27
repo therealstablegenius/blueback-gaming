@@ -139,7 +139,10 @@ function buildSet(s) {
   if (P === 'cafeteria') for (let i = 0; i < 4; i++) { box(5, 0.08, 1.2, std(0xd0c8b8), -5 + (i % 2) * 10, 0.76, -3 + Math.floor(i / 2) * 5, g0); }
   if (P === 'garage') { box(4, 1.4, 2, std(0x2a3a5a, 0.4, 0.5), 0, 0.7, 0, g0); box(3, 1, 0.6, std(0xb83a2a), -4, 0.5, back, g0); }
   if (P === 'home' || P === 'basement') { box(2.4, 0.6, 0.9, std(0x5a2e2e, 0.95), -3, 0.3, back + 0.6, g0); box(1.4, 0.75, 0.9, wood, 2.5, 0.37, -0.5, g0); box(0.8, 1.6, 0.6, std(0xd8d4c8), 4.5, 0.8, back, g0); }
-  if (P === 'clinic' || P === 'facility') { box(2, 0.6, 0.9, std(0xe8e8e8), -3, 0.5, back + 0.5, g0); box(1.2, 1.8, 0.5, std(0x9ab0b8), 3, 0.9, back, g0); box(s.w - 2, 0.05, 0.05, std(0x3a8a6a), 0, 1.0, back - 0.45, g0); }
+  if (P === 'clinic' || P === 'facility') {
+    // ALONE provides its own original prop; all other clinic/facility sets retain their existing bed.
+    if (P === 'clinic' && config.id === 'alone' && config.medicalBed) { const bed = config.medicalBed(); bed.position.set(-3, 0, back + 0.5); g0.add(bed); }
+    else box(2, 0.6, 0.9, std(0xe8e8e8), -3, 0.5, back + 0.5, g0); box(1.2, 1.8, 0.5, std(0x9ab0b8), 3, 0.9, back, g0); box(s.w - 2, 0.05, 0.05, std(0x3a8a6a), 0, 1.0, back - 0.45, g0); }
   if (P === 'office') { box(3, 0.8, 1.2, wood, 0, 0.4, -2, g0); for (let i = 0; i < 6; i++) box(0.5, 0.5, 0.5, std(0x3a3a4a), -3 + i * 1.2, 0.25, 1.5, g0); box(1.6, 1, 0.05, std(0x2a4a8a), 0, 2.2, back - 0.45, g0); }
   if (P === 'cave') { for (let i = 0; i < 30; i++) box(0.5, 0.32, 0.25, std([0x5a3a22, 0x3a3a3a, 0x7a5a3a][i % 3], 0.6, 0.3), (i % 2 ? 1 : -1) * (s.w / 2 - 0.4), 0.6 + (i % 5) * 0.5, -s.d / 2 + 2 + Math.floor(i / 2) * 2, g0); L.intensity = 12; g0.add(new THREE.AmbientLight(0x6a6250, 0.6)); }
   if (P === 'estate') { box(3, 0.8, 1.4, wood, 0, 0.4, -1.5, g0); box(1.8, 2.6, 0.5, wood, -5, 1.3, back, g0); const f = new THREE.PointLight(0xff8a40, 4, 8); f.position.set(5, 0.8, back); g0.add(f); }
