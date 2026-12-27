@@ -1,11 +1,15 @@
 import * as THREE from '../vendor/three.module.js';
 import {LEVELS} from './levels.js';
+import {AxiomResourceTracker} from './graphics/AxiomResourceTracker.js';
+import {createLevelSurreal} from './graphics/SceneSurreal.js';
+import {SCENARIOS,createScenario,stepScenario,hazardZones} from './systems/Scenario.js';
 import {CHAPTERS,ENDING} from './story.js';
 import {createAirState,stepAirExposure,replaceFilter} from './systems/AirSimulation.js';
 import {createRun,objectivePositions,activate,move,distance,enemyDecision,clamp,getCipher,checkCipher} from './systems/Adventure.js';
 import {SurgicalPanel} from './systems/SurgicalPanel.js';
 import {GameAudio} from './systems/Audio.js';
 import {makeWorld,makeActor,animateActor,disposeWorld} from './world.js';
+const params=new URLSearchParams(location.search),continuous=params.get('action')==='1',requestedChapter=Math.max(0,Math.min(8,Number(params.get('chapter'))||0));
 const $=id=>document.getElementById(id),audio=new GameAudio();
 const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(65,innerWidth/innerHeight,.1,100);
 let renderer;
@@ -15,6 +19,8 @@ const ambient=new THREE.HemisphereLight(0xb8ceed,0x42352d,1.6);scene.add(ambient
 const key=new THREE.DirectionalLight(0xffcfab,1.7);key.position.set(4,9,6);scene.add(key);
 const torch=new THREE.SpotLight(0xffe3bc,75,22,.52,.7,1.3);scene.add(torch,torch.target);
 const player=makeActor(),enemy=makeActor({enemy:true}),rescue=makeActor({rescue:true});scene.add(player.group,enemy.group,rescue.group);
+const surrealOwner=new AxiomResourceTracker();let surrealScene;
+let scenario,scenarioMeshes=[];
 const keys=new Set();let world,run,air,positions,index=0,body={x:0,y:0,z:15},foe={x:7,y:0,z:-10},rescued={x:0,y:0,z:0},yaw=0,pitch=.24,vertical=0,velocity=0,started=false,paused=true,menuMode='start',last=performance.now(),time=0,subtitleUntil=0,noticeUntil=0,cooldown=0,enemyStun=0,hitCooldown=0,strike=0,dodge=0,stepTimer=0,climbTime=0,climbBase=0,escapeTrial=false,cipherOpen=false,cipherInput=[],drag=null,latestTarget=0,raf=0;
 function stopSimulationSpeech(){try{window.speechSynthesis?.cancel();}catch{}}
 const surgical=new SurgicalPanel({
@@ -40,20 +46,37 @@ const surgical=new SurgicalPanel({
 $('surgicalPractice').onclick=async()=>{if(surgical.active)return;await audio.unlock();audio.stopVoice();keys.clear();surgical.open('lab');};
 const readSave=()=>{try{const n=JSON.parse(localStorage.getItem('blueback-scream-v2')||'null');return Number.isInteger(n?.chapter)&&n.chapter>=0&&n.chapter<9?n.chapter:null;}catch{return null;}};
 const save=()=>{try{localStorage.setItem('blueback-scream-v2',JSON.stringify({chapter:index}));}catch{}};
-function size(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio($('quality').value==='high'?Math.min(devicePixelRatio,1.7):$('quality').value==='low'?1:Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);}
-window.addEventListener('resize',size);$('quality').onchange=size;size();
+let cinematic=null;
+async function selectGraphics(){
+ if($('quality').value!=='cinematic'){cinematic?.dispose();cinematic=null;size();return;}
+ try{
+  const {AxiomHighFidelityPipeline}=await import('./graphics/Cinematic.js');
+  if($('quality').value!=='cinematic'||cinematic)return;
+  cinematic=new AxiomHighFidelityPipeline({renderer,scene,camera},new AxiomResourceTracker()).init();
+  size();
+ }catch(error){console.warn('Cinematic renderer unavailable',error);cinematic?.dispose();cinematic=null;$('quality').value='auto';size();}
+}
+function size(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setPixelRatio($('quality').value==='high'?Math.min(devicePixelRatio,1.7):$('quality').value==='low'?1:Math.min(devicePixelRatio,1.35));renderer.setSize(innerWidth,innerHeight);cinematic?.resize(innerWidth,innerHeight);}
+window.addEventListener('resize',size);$('quality').onchange=selectGraphics;size();
 function say(txt,voice){$('subtitle').textContent=txt;subtitleUntil=time+Math.max(8,txt.length/12);if(voice!==undefined)audio.playVoice(voice);}
 function notice(txt){$('prompt').textContent=txt;noticeUntil=time+2.4;}
 function screen(mode,title,desc,primary){menuMode=mode;paused=true;keys.clear();audio.pause(true);$('overlay').hidden=false;$('hud').hidden=true;$('eyebrow').textContent=mode==='start'?'KANSAS CITY, MISSOURI':CHAPTERS[index].title.toUpperCase();$('overlayTitle').textContent=title;$('overlayText').textContent=desc;$('primary').textContent=primary;$('primary').disabled=false;$('continue').hidden=mode!=='start'||readSave()===null;$('explore').hidden=mode!=='start'&&mode!=='pause';$('chapters').hidden=true;$('warning').hidden=mode!=='start';$('surgicalPractice').hidden=mode!=='start'&&mode!=='pause';}
+$('cityEntry').onclick=()=>{location.href='./city.html';};
 function load(i,play=true){
- index=clamp(i,0,8);const lvl=LEVELS[index];if(world){scene.remove(world.group);disposeWorld(world);}
- positions=objectivePositions(index);world=makeWorld(lvl,positions);scene.add(world.group);scene.background=new THREE.Color(lvl.bg);scene.fog=new THREE.FogExp2(lvl.fogColor,lvl.fogDensity*.72);ambient.color.setHex(lvl.fillLight).lerp(new THREE.Color(0xb8ceed),.65);key.color.setHex(lvl.keyLight).lerp(new THREE.Color(0xffe3c8),.65);
- run=createRun(index);air=createAirState(lvl.valves);body={x:0,y:0,z:15};foe={x:7,y:0,z:-10};rescued={x:positions[1].x,y:0,z:positions[1].z};yaw=0;pitch=.23;vertical=velocity=cooldown=enemyStun=hitCooldown=strike=dodge=climbTime=0;climbBase=0;escapeTrial=false;cipherOpen=false;cipherInput=[];$('cipherPanel').hidden=true;enemy.group.visible=CHAPTERS[index].enemy;rescue.group.visible=index===8;player.group.position.set(body.x,body.y,body.z);player.group.rotation.y=Math.PI;enemy.group.position.set(foe.x,0,foe.z);rescue.group.position.set(rescued.x,0,rescued.z);camera.position.set(0,3.8,19);camera.lookAt(0,1.1,15);$('chapter').textContent='CHAPTER '+String(index+1).padStart(2,'0')+' / 09 · '+CHAPTERS[index].title.toUpperCase();$('location').textContent=lvl.name;$('goal').textContent=CHAPTERS[index].goal;
- $('subtitle').textContent='';$('prompt').textContent='';noticeUntil=0;subtitleUntil=0;keys.clear();if(play){started=true;paused=false;audio.pause(false);$('overlay').hidden=true;$('hud').hidden=false;save();say(CHAPTERS[index].voice,index+1);}updateHUD();
+ index=clamp(i,0,8);const lvl=LEVELS[index];if(surrealScene){surrealScene.dispose();surrealScene=null;}if(world){scene.remove(world.group);disposeWorld(world);}
+ positions=objectivePositions(index);world=makeWorld(lvl,positions);scene.add(world.group);surrealScene=createLevelSurreal(surrealOwner,index);scene.add(surrealScene.bank.group);scene.background=new THREE.Color(lvl.bg);scene.fog=new THREE.FogExp2(lvl.fogColor,lvl.fogDensity*.72);ambient.color.setHex(lvl.fillLight).lerp(new THREE.Color(0xb8ceed),.65);key.color.setHex(lvl.keyLight).lerp(new THREE.Color(0xffe3c8),.65);
+ scenario=createScenario(index);scenarioMeshes=[];if(continuous){for(const zone of hazardZones(index,0)){const mesh=new THREE.Mesh(new THREE.PlaneGeometry(zone.w,zone.d),new THREE.MeshBasicMaterial({color:0xf9aa42,transparent:true,opacity:.2,depthWrite:false}));mesh.rotation.x=-Math.PI/2;mesh.position.set(zone.x,.12,zone.z);world.group.add(mesh);scenarioMeshes.push(mesh);}}run=createRun(index);air=createAirState(lvl.valves);body={x:0,y:0,z:15};foe={x:7,y:0,z:-10};rescued={x:positions[1].x,y:0,z:positions[1].z};yaw=0;pitch=.23;vertical=velocity=cooldown=enemyStun=hitCooldown=strike=dodge=climbTime=0;climbBase=0;escapeTrial=false;cipherOpen=false;cipherInput=[];$('cipherPanel').hidden=true;enemy.group.visible=CHAPTERS[index].enemy;rescue.group.visible=index===8;player.group.position.set(body.x,body.y,body.z);player.group.rotation.y=Math.PI;enemy.group.position.set(foe.x,0,foe.z);rescue.group.position.set(rescued.x,0,rescued.z);camera.position.set(0,3.8,19);camera.lookAt(0,1.1,15);$('chapter').textContent='CHAPTER '+String(index+1).padStart(2,'0')+' / 09 · '+CHAPTERS[index].title.toUpperCase();$('location').textContent=lvl.name;$('goal').textContent=continuous?SCENARIOS[index].tip:CHAPTERS[index].goal;
+ $('subtitle').textContent='';$('prompt').textContent='';noticeUntil=0;subtitleUntil=0;keys.clear();
+ renderer.compile(scene,camera);
+ const gl=renderer.getContext();
+ if(renderer.info.programs.some(p=>p.program&&!gl.getProgramParameter(p.program,gl.LINK_STATUS))){
+  screen('pause','GRAPHICS ERROR','Reload to retry this scene. Your checkpoint is preserved.','Resume');$('primary').disabled=true;return;
+ }
+ if(play){started=true;paused=false;audio.pause(false);$('overlay').hidden=true;$('hud').hidden=false;save();say(CHAPTERS[index].voice,index+1);}updateHUD();
 }
 function pause(){if(!started||paused)return;if(cipherOpen)closeCipher();screen('pause','PAUSED','Take a breath. Your current chapter remains active.','Resume');}
 function resume(){paused=false;$('overlay').hidden=true;$('hud').hidden=false;audio.pause(false);}
-$('primary').onclick=async()=>{await audio.unlock();if(menuMode==='pause')resume();else if(menuMode==='complete')load(index+1);else if(menuMode==='dead')load(index);else if(menuMode==='won')load(0);else load(0);};
+$('primary').onclick=async()=>{await audio.unlock();if(menuMode==='pause')resume();else if(menuMode==='complete')load(index+1);else if(menuMode==='dead')load(index);else if(menuMode==='won')load(0);else load(continuous?requestedChapter:0);};
 $('continue').onclick=async()=>{await audio.unlock();load(readSave()??0);};
 $('explore').onclick=()=>{$('chapters').hidden=!$('chapters').hidden;};
 CHAPTERS.forEach((c,i)=>{const b=document.createElement('button');b.textContent=String(i+1).padStart(2,'0')+' · '+c.title;b.onclick=async()=>{await audio.unlock();load(i);};$('chapters').append(b);});
@@ -79,7 +102,7 @@ function interact(){
  const was=run.collected[i];const result=activate(run,i,!!CHAPTERS[index].climb);notice(result);
  if(i===0&&!was&&run.collected[0]){audio.effect('collect');say(CHAPTERS[index].clue+([4,6,7].includes(index)?' Inscription: '+getCipher(index).join(', ')+'.':''));}
  if(i===1&&!was&&run.puzzle){audio.effect('door');if(CHAPTERS[index].climb){climbTime=1.5;climbBase=body.y;notice('Climbing to the service landing');}}
- if(run.phase==='complete'){audio.stopVoice();screen('complete','CHAPTER COMPLETE',CHAPTERS[index].clue,'Continue to chapter '+(index+2));}
+ if(run.phase==='complete'){audio.stopVoice();try{localStorage.setItem('blueback-scream-city-progress',String(Math.max(index+1,Number(localStorage.getItem('blueback-scream-city-progress'))||0)));}catch{}if(continuous){load(index+1);notice('New location · '+LEVELS[index].name);}else screen('complete','CHAPTER COMPLETE',CHAPTERS[index].clue,'Continue to chapter '+(index+2));}
  if(run.phase==='won'){audio.stopVoice();screen('won','DAWN.',ENDING,'Start another run');audio.pause(false);audio.playVoice('ending');}
 }
 window.addEventListener('keydown',e=>{if(surgical.active)return;const k=e.key.toLowerCase();if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k)&&e.target.tagName!=='INPUT'&&e.target.tagName!=='SELECT')e.preventDefault();if(['INPUT','SELECT','BUTTON'].includes(e.target.tagName)&&paused)return;if(k==='escape'||k==='p'){if(!e.repeat){paused&&menuMode==='pause'?resume():pause();}return;}keys.add(k);if(!e.repeat)action(k);});
@@ -113,17 +136,19 @@ function update(dt){
  if(enemy.group.visible&&!escapeTrial&&!cipherOpen){const mode=enemyDecision(run,foe,body,dt,{hidden:air.isCrouching,sprinting:air.isSprinting,visible:lineClear(foe,body)});let target=mode==='patrol'?{x:Math.sin(time*.24)*7,z:-4+Math.cos(time*.24)*8}:body;const d=Math.max(.01,distance(foe,target));if(enemyStun<=0){const s=mode==='pursuit'?3.3+index*.095:mode==='search'?2.1:1.3;move(foe,(target.x-foe.x)/d*s*dt,(target.z-foe.z)/d*s*dt,world.obstacles);enemy.group.rotation.y=Math.atan2(target.x-foe.x,target.z-foe.z);animateActor(enemy,time,s);if(distance(body,foe)<1.25&&hitCooldown<=0){run.health=Math.max(0,run.health-12);hitCooldown=1.5;audio.effect('hit');notice('Fight back or evade!');}}}
  enemy.group.position.set(foe.x,0,foe.z);
  if(index===8&&run.puzzle){const d=distance(rescued,body);if(d>1.45){move(rescued,(body.x-rescued.x)/d*5.4*dt,(body.z-rescued.z)/d*5.4*dt,world.obstacles.filter(o=>o.h>1.2));rescue.group.rotation.y=Math.atan2(body.x-rescued.x,body.z-rescued.z);animateActor(rescue,time,4);}rescue.group.position.set(rescued.x,0,rescued.z);}
+ if(continuous){const hazard=stepScenario(scenario,dt,body,run.stamina);run.stamina=hazard.stamina;run.health=Math.max(0,run.health-hazard.damage);ambient.intensity=hazard.dark?.35:1.6;key.intensity=hazard.dark?.3:1.7;for(let i=0;i<hazard.zones.length;i++){const z=hazard.zones[i],m=scenarioMeshes[i];m.material.opacity=z.active?.65:z.warning?.4:.08;m.material.color.setHex(z.active?0xff3b35:0xffbc4b);}}
  const sanctuary=body.z>13||run.puzzle;stepAirExposure(air,dt,sanctuary);if(air.toxicity>.85)run.health=Math.max(0,run.health-dt*5);if(run.health<=0){run.phase='dead';screen('dead','LOST IN THE DARK','You can retry this chapter from its checkpoint.','Retry chapter');}
  if(time>noticeUntil){if(escapeTrial)$('prompt').textContent='The Choker’s examination';else{const i=positions.findIndex((p,i)=>distance(body,p)<2.05&&(i===2||!run.collected[i]));$('prompt').textContent=i>=0?'E / Use · '+(i===2?'Exit':CHAPTERS[index].props[i]):'';}}
  if(time>subtitleUntil)$('subtitle').textContent='';
  const targetCam=new THREE.Vector3(body.x+Math.sin(yaw)*4.7,body.y+2.3+pitch*2.1,body.z+Math.cos(yaw)*4.7);targetCam.x=clamp(targetCam.x,-11.4,11.4);targetCam.z=clamp(targetCam.z,-19.1,19.1);camera.position.lerp(targetCam,$('reduced').checked?1:Math.min(1,dt*9));camera.lookAt(body.x-Math.sin(yaw)*3.2,body.y+1.1+pitch*.6,body.z-Math.cos(yaw)*3.2);
  torch.position.set(body.x,body.y+1.5,body.z);torch.target.position.set(body.x-Math.sin(yaw)*8,body.y+0.6,body.z-Math.cos(yaw)*8);
  if(!$('reduced').checked){world.moving.forEach((o,i)=>o.position.y=4+Math.sin(time*1.7+i)*.28);world.gas.rotation.y=Math.sin(time*.035)*.025;}
+ surrealScene?.update(dt,$('reduced').checked,run.puzzle ? 1 : run.collected[0] ? .55 : 0);
  updateHUD();
 }
-function tick(now){raf=requestAnimationFrame(tick);const realDt=Math.max(.001,(now-last)/1000),dt=Math.min(.05,realDt);last=now;if(surgical.active){surgical.tick(realDt);}else{if(!paused)update(dt);renderer.render(scene,camera);}}
+function tick(now){raf=requestAnimationFrame(tick);const realDt=Math.max(.001,(now-last)/1000),dt=Math.min(.05,realDt);last=now;if(surgical.active){surgical.tick(realDt);}else{if(!paused)update(dt);if(cinematic)cinematic.render(paused?0:dt,$('reduced').checked?0:time);else renderer.render(scene,camera);}}
 renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();screen('pause','GRAPHICS INTERRUPTED','Reload the page to restore graphics. Your checkpoint is preserved.','Resume');$('primary').disabled=true;cancelAnimationFrame(raf);});
 renderer.domElement.addEventListener('webglcontextrestored',()=>location.reload());
-load(0,false);raf=requestAnimationFrame(tick);
+load(continuous?requestedChapter:0,false);if(continuous){$('primary').textContent='Enter '+CHAPTERS[requestedChapter].title;$('overlayText').textContent=CHAPTERS[requestedChapter].voice;}raf=requestAnimationFrame(tick);
 // Read-only snapshot for diagnostic automation.
-window.bluebackDiagnostics=()=>({chapter:index+1,phase:run.phase,paused,health:run.health,player:{...body},enemyMode:run.enemyMode,objectives:[...run.collected],escapeTrial,escapeProgress:surgical.diagnostics()?.correct??(run.puzzle?6:0),simulation:surgical.diagnostics(),rescue:{...rescued},frameCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,contextLost:renderer.getContext().isContextLost()});
+window.bluebackDiagnostics=()=>({chapter:index+1,scenario:continuous?SCENARIOS[index].name:null,phase:run.phase,paused,health:run.health,player:{...body},enemyMode:run.enemyMode,objectives:[...run.collected],escapeTrial,escapeProgress:surgical.diagnostics()?.correct??(run.puzzle?6:0),simulation:surgical.diagnostics(),rescue:{...rescued},frameCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,surreal:surrealScene?.bank.diagnostics,trackedSurrealResources:surrealOwner.trackedResourceCount,gpuObjects:{geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,programs:renderer.info.programs?.length??0},contextLost:renderer.getContext().isContextLost()});
