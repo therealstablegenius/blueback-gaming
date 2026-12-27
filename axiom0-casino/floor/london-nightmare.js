@@ -21,6 +21,59 @@ const M = {
 const G = { box: new THREE.BoxGeometry(1, 1, 1), cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 14), ball: new THREE.SphereGeometry(0.5, 18, 12), cone: new THREE.ConeGeometry(0.5, 1, 14), oct: new THREE.OctahedronGeometry(0.5, 0), cap: new THREE.CapsuleGeometry(0.35, 1, 4, 12), ring: new THREE.RingGeometry(0.965, 1, 64) };
 function part(g, geo, mat, x, y, z, sx = 1, sy = sx, sz = sx, rx = 0, ry = 0, rz = 0) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz); g.add(m); return m; }
 
+/** Original fictional izakaya vignette, not a surveyed Tokyo establishment. Metres.
+ * Six grounded seats, counter and supported paper lantern; no textures or new lights.
+ * Shares the existing Three geometry; cache one group per NightmareWorld. */
+function tokyoIzakaya() {
+  const g = new THREE.Group();
+  const timber = std(0x563522, 0, 1, { roughness: .83 });
+  const top = std(0x8b5533, 0, 1, { roughness: .68 });
+  const seat = std(0x4a2720, 0, 1, { roughness: .78 });
+  const steel = std(0x444248, 0, 1, { roughness: .56, metalness: .65 });
+  const paper = std(0xa91816, 0xb11b09, .42, { roughness: .92 });
+  const trim = std(0x241a18, 0, 1, { roughness: .79 });
+  const box = (name, mat, x, y, z, sx, sy, sz) => {
+    const m = part(g, G.box, mat, x, y, z, sx, sy, sz); m.name = name; return m;
+  };
+  box('countertop', top, 0, .93, 0, 1.5, .06, .54);
+  for (const x of [-.62, .62]) for (const z of [-.19, .19])
+    box('counter-leg-'+x+'-'+z, timber, x, .45, z, .08, .90, .08);
+  for (const z of [-.19, .19]) box('counter-apron-'+z, timber, 0, .85, z, 1.16, .10, .05);
+  // One cantilever over the counter, so the lantern does not float or hang over a seat.
+  box('lantern-post', timber, -.68, 1.49, 0, .07, 1.06, .07);
+  box('lantern-arm', timber, -.34, 2.055, 0, .75, .07, .07);
+  box('lantern-hanger', steel, 0, 1.99, 0, .016, .06, .016);
+  // Ribbed lathed washi-paper silhouette: 0.24 m diameter and 0.47 m paper body.
+  // Profile rises from lower ring to upper ring; 16 facets, 12 original pleats.
+  const points = [new THREE.Vector2(.065, 0)];
+  for (let i = 0; i <= 24; i++) {
+    const t = i / 24;
+    const radius = .065 + .055 * Math.pow(Math.sin(Math.PI*t), .58) - (i % 2 ? .003 : 0);
+    points.push(new THREE.Vector2(radius, .005 + .46*t));
+  }
+  points.push(new THREE.Vector2(.065, .47)); // closed at each end by the separate solid trim rings
+  const shade = part(g, new THREE.LatheGeometry(points, 16), paper, 0, 1.48, 0);
+  shade.name='lantern-paper';
+  for (const y of [1.47, 1.955]) {
+    const ring = part(g, G.cyl, trim, 0, y, 0, .145, .02, .145);
+    ring.name=y<1.5?'lantern-lower-ring':'lantern-upper-ring';
+  }
+  // Shared instanced stools support the six seats described in this nightmare.
+  const poses = [-.49, 0, .49].flatMap(x => [-.575, .575].map(z => [x,z]));
+  const instances = (name, geo, mat, transforms) => {
+    const m = new THREE.InstancedMesh(geo, mat, transforms.length);
+    const o = new THREE.Object3D();
+    transforms.forEach(([x,y,z,sx,sy,sz],i) => {
+      o.position.set(x,y,z); o.scale.set(sx,sy,sz); o.updateMatrix(); m.setMatrixAt(i,o.matrix);
+    });
+    m.name=name; m.instanceMatrix.needsUpdate=true; m.computeBoundingBox(); m.computeBoundingSphere(); g.add(m);
+  };
+  instances('stool-seats', G.cyl, seat, poses.map(([x,z])=>[x,.57,z,.32,.06,.32]));
+  instances('stool-legs', G.box, steel, poses.flatMap(([x,z])=>[-.10,.10].flatMap(dx=>[-.10,.10].map(dz=>[x+dx,.27,z+dz,.035,.54,.035]))));
+  instances('stool-stretchers', G.box, steel, poses.flatMap(([x,z])=>[-.10,.10].map(dz=>[x,.22,z+dz,.20,.03,.03])));
+  return g;
+}
+
 function wolf(scale, mat = M.fur) { // upright werewolf, built at 2 m and scaled
   const g = new THREE.Group();
   part(g, G.cap, mat, 0, 1.15, 0, 1.15, 0.75, 0.95, 0.2); part(g, G.ball, mat, 0, 1.55, 0.05, 0.95, 0.7, 0.7);
@@ -128,8 +181,10 @@ export class NightmareWorld {
   clear() { if (this.stage) { this.scene.remove(this.stage); this.stage.traverse((o) => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } }); } this.stage = null; this.light.intensity = 0; }
   build() {
     this.clear(); const a = this.run.active, s = a.s, root = this.stage = new THREE.Group(); this.scene.add(root);
-    const prop = new THREE.Group(); prop.position.set(s.x, 0, s.z); PROP[s.kind](prop); root.add(prop); this.prop = prop;
-    const sg = labelSprite(SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
+    const isTokyoIzakaya = CITY.id === 'tyo' && s.id === 1 && s.kind === 'pub';
+    const prop = isTokyoIzakaya ? (this.tokyoIzakaya ??= tokyoIzakaya()) : new THREE.Group();
+    prop.position.set(s.x, 0, s.z); if (!isTokyoIzakaya) PROP[s.kind](prop); root.add(prop); this.prop = prop;
+    const sg = labelSprite(isTokyoIzakaya ? s.title : SIGN[s.kind], s.kind === 'cart' ? '#ff5a5a' : '#d8b4fe', 60, s.kind === 'cart' ? 0.7 : 1); sg.position.set(s.x, s.kind === 'dishes' ? 13 : 5.2, s.kind === 'beast' ? this.run.fold.southZ - 36 : s.z); root.add(sg);
     this.nodes = a.nodes.map((n) => { const g = new THREE.Group(); NODE[n.kind](g); root.add(g); return g; }); this.foes = [];
     if (s.kind === 'dishes') { const f = new THREE.Mesh(new THREE.CircleGeometry(17, 20, -0.3, 0.6), M.gaze); f.rotation.x = -Math.PI / 2; this.gaze = new THREE.Group(); this.gaze.position.set(s.x, 0.45, s.z); this.gaze.add(f); root.add(this.gaze); }
     if (s.kind === 'gallery') { this.ring = new THREE.Mesh(G.ring, M.shock); this.ring.rotation.x = -Math.PI / 2; this.ring.position.set(s.x, 0.5, s.z); root.add(this.ring); }

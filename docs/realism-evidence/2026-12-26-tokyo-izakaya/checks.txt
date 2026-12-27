@@ -1,0 +1,70 @@
+Node: v24.24.0; Chromium: Chromium 158.0.8127.0; Three: 0.170.0; Playwright: 1.66.1
+=== baseline ===
+a28fceb3b37d3633857873cd1c67b92ff6f2113c
+✔ four cities, in tour order, all werewolf games (1.963657ms)
+✔ dxb: stages, roads, Fold and nightmares fit the map (0.627811ms)
+✔ cpt: stages, roads, Fold and nightmares fit the map (0.181856ms)
+✔ tyo: stages, roads, Fold and nightmares fit the map (0.106471ms)
+✔ anc: stages, roads, Fold and nightmares fit the map (0.190529ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 151.566836
+Aerospace module syntax gate (expected known baseline failure):
+b21defbc38c2d418b50ce8219f6956832d61e2c9
+[stdin]:571
+    const wx = s[10], wy = s[11], wz = s[12];
+          ^
+
+SyntaxError: Identifier 'wx' has already been declared
+    at checkSyntax (node:internal/main/check_syntax:84:5)
+    at node:internal/main/check_syntax:45:5
+    at ReadStream.<anonymous> (node:internal/process/execution:205:5)
+    at ReadStream.emit (node:events:514:28)
+    at endReadableNT (node:internal/streams/readable:1965:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+Node.js v24.24.0
+=== candidate ===
+093ae6827f4e07c1dbc47de49712f014cd110f59
+✔ four cities, in tour order, all werewolf games (1.14821ms)
+✔ dxb: stages, roads, Fold and nightmares fit the map (0.7653ms)
+✔ cpt: stages, roads, Fold and nightmares fit the map (0.585817ms)
+✔ tyo: stages, roads, Fold and nightmares fit the map (0.103397ms)
+✔ anc: stages, roads, Fold and nightmares fit the map (0.274265ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 147.530392
+Aerospace module syntax gate (expected known baseline failure):
+b21defbc38c2d418b50ce8219f6956832d61e2c9
+[stdin]:571
+    const wx = s[10], wy = s[11], wz = s[12];
+          ^
+
+SyntaxError: Identifier 'wx' has already been declared
+    at checkSyntax (node:internal/main/check_syntax:84:5)
+    at node:internal/main/check_syntax:45:5
+    at ReadStream.<anonymous> (node:internal/process/execution:205:5)
+    at ReadStream.emit (node:events:514:28)
+    at endReadableNT (node:internal/streams/readable:1965:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+
+Node.js v24.24.0
+=== paired scene regression ===
+CPU: 44 non-target scenes identical; target rule/door parity; 4 counter legs, 24 stool legs, 6 seats, supported lantern and footprint/triangle/texture budget; repeat entrance/cleanup pass.
+Browser source-component checks: [
+  [ 'desktop', 'before', true, undefined ],
+  [ 'desktop', 'after', true, undefined ],
+  [ 'touch', 'before', true, undefined ],
+  [ 'touch', 'after', true, undefined ]
+]
+Exact 3-door event sequence parity passed on desktop and touch.
