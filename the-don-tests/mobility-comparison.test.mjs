@@ -11,7 +11,9 @@ test('comparison reads exact fictional fleet and existing course records for eve
  for(const reference of FLEET)for(const selected of FLEET){
   const view=fleetComparison(reference.id,selected.id,{profile});
   assert.equal(view.reference,reference.name);
+  assert.equal(view.referenceId,reference.id);
   assert.equal(view.selected,reference===selected?null:selected.name);
+  assert.equal(view.selectedId,reference===selected?null:selected.id);
   const rows=Object.fromEntries(view.rows.map(([k,...values])=>[k,values]));
   for(const [i,craft] of [reference,selected].entries()){
    if(i===1&&craft===reference){assert.ok(view.rows.every(row=>row[2]==='—'));continue}
@@ -34,11 +36,13 @@ test('comparison cannot admit non-cave craft to an embedded operation or invent 
   if(reference.kind!=='land'){assert.equal(view,null);continue}
   assert.equal(view.reference,reference.name);
   assert.equal(view.selected,selected.kind==='land'&&selected!==reference?selected.name:null);
+  assert.equal(view.referenceId,reference.id);
+  assert.equal(view.selectedId,selected.kind==='land'&&selected!==reference?selected.id:null);
   if(view.selected===null)assert.ok(view.rows.every(row=>row[2]==='—'));
   assert.match(view.note,/local save unavailable/);
  }
  const empty=fleetComparison('puffer',null);
- assert.equal(empty.selected,null);assert.ok(empty.rows.every(row=>row[2]==='—'));
+ assert.equal(empty.selected,null);assert.equal(empty.selectedId,null);assert.ok(empty.rows.every(row=>row[2]==='—'));
 });
 
 test('comparison markup uses scoped row headers and clears old data rather than retaining a stale candidate',()=>{

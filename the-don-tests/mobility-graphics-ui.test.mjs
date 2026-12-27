@@ -37,7 +37,7 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
  doc.querySelectorAll=()=>[];
  const $=doc.getElementById;
  $('quality').value='auto';$('fleet-order').value='catalog';
- $('hangar').append($('inspect-vehicle'),$('start'),$('fleet-pin'),$('vehicle-inspection'));
+ $('hangar').append($('inspect-vehicle'),$('start'),$('fleet-pin'),$('inspect-reference'),$('inspect-comparison-selection'),$('vehicle-inspection'));
  $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-canvas','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-turn-reverse','vehicle-preview-turn-reset','vehicle-preview-quality','vehicle-preview-stats'].map($));
  const saved=new Map();let writes=0;
  const storage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>{writes++;saved.set(key,value)}};
@@ -134,6 +134,24 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   assert.deepEqual(rows()['Best support'],['Not applicable','Not recorded']);
   assert.equal($('comparison-reference').textContent,'Deepwatch Explorer Submarine (reference)');
   assert.equal(inspections.length,previewAllocations);assert.equal(renders.length,0);assert.equal(writes,0);
+  // Inspect either pinned or selected craft without replacing the selection.
+  const refButton=$('inspect-reference'),candidateButton=$('inspect-comparison-selection');
+  assert.equal(refButton.getAttribute('aria-label'),'Inspect 3D model: Deepwatch Explorer Submarine');
+  assert.equal(candidateButton.getAttribute('aria-label'),'Inspect 3D model: Cairn 6 Armored Transport');
+  refButton.focus();buttons=[0];tick();buttons=[];tick();
+  assert.equal(panel.dataset.modelId,'deepwatch');assert.equal(refButton.getAttribute('aria-expanded'),'true');
+  const comparisonPreview=inspections.at(-1),refHigh=Number(panel.dataset.triangles);
+  $('vehicle-preview-quality').click();assert.ok(Number(panel.dataset.triangles)<refHigh);
+  $('vehicle-preview-turn').click();assert.equal(panel.dataset.rotation,'45');
+  $('fleet-order').value='steering';$('fleet-order').dispatchEvent(new Event('change'));
+  assert.equal(panel.dataset.rotation,'45');assert.equal(inspections.at(-1),comparisonPreview);
+  candidateButton.click();assert.equal(inspections.at(-1),comparisonPreview);
+  assert.equal(panel.dataset.modelId,'cairn');assert.equal(refButton.getAttribute('aria-expanded'),'false');
+  assert.equal(candidateButton.getAttribute('aria-expanded'),'true');assert.equal(canvas.children.length,1);
+  assert.equal($('selected-name').textContent,'Cairn 6 Armored Transport');assert.equal(snap(),null);
+  buttons=[1];tick();buttons=[];tick();assert.ok(panel.hidden);assert.equal(doc.activeElement,candidateButton);
+  assert.equal(candidateButton.getAttribute('aria-expanded'),'false');assert.equal(canvas.children.length,0);
+  assert.equal(writes,0);assert.equal(renders.length,0);
   $('fleet').children.find(e=>e.dataset.craft==='deepwatch').click();
   trigger.click();assert.equal(panel.dataset.modelId,'deepwatch');
   // Search with a retained selection must keep the real preview context;
@@ -154,7 +172,15 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   assert.equal($('fleet-pin').disabled,true);assert.equal($('fleet-comparison').hidden,false);
   assert.ok(Object.values(rows()).every(values=>values[1]==='—'));
   $('fleet-pin').onclick();assert.match($('comparison-reference').textContent,/Deepwatch/);
+  // A pinned reference remains available even when zero craft match. The
+  // unavailable candidate cannot open a stale model, including direct callbacks.
+  assert.equal(refButton.disabled,false);assert.ok(candidateButton.disabled&&candidateButton.hidden);
+  candidateButton.onclick();assert.ok(panel.hidden);
+  refButton.click();assert.equal(panel.dataset.modelId,'deepwatch');assert.equal(canvas.children.length,1);
+  const emptyPreview=inspections.at(-1);$('fleet-order').value='catalog';$('fleet-order').dispatchEvent(new Event('change'));
+  assert.equal(panel.dataset.modelId,'deepwatch');assert.equal(inspections.at(-1),emptyPreview);assert.equal(emptyPreview.closed,false);
   $('fleet-unpin').onclick();assert.equal($('fleet-comparison').hidden,true);
+  assert.ok(refButton.disabled&&refButton.hidden);assert.equal(refButton.getAttribute('aria-expanded'),'false');
   assert.equal($('comparison-rows').children.length,0);assert.equal(doc.activeElement,search);
   assert.ok(beforeSearch.closed&&panel.hidden&&canvas.children.length===0);
   $('start').onclick();trigger.onclick();assert.equal(snap(),null);assert.equal(renders.length,0);
@@ -169,6 +195,7 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   $('fleet').children.find(e=>e.dataset.craft==='deepwatch').click();
   assert.match($('comparison-reference').textContent,/Cairn/);
   assert.match($('comparison-selected').textContent,/Deepwatch/);
+  refButton.click();assert.equal(panel.dataset.modelId,'cairn');assert.equal(snap(),null);
   $('start').click();assert.ok(panel.hidden);assert.equal(canvas.children.length,0);tick(3);assert.equal(snap().status,'playing');assert.equal(snap().id,'deepwatch');assert.equal(snap().role,'don');assert.equal(snap().episode,9);
   const renderer=renders[0];assert.equal(renders.length,1);
   buttons=[0];axes=[1,-1];tick();const before=snap();

@@ -100,3 +100,6 @@
 .comparison-table td{color:#edf4ec}
 #fleet-pin:disabled{opacity:.55;cursor:default}
 @media(max-width:480px){#fleet-comparison{padding:8px}.comparison-table{font-size:.72rem}.comparison-table th,.comparison-table td{padding:6px 4px}.comparison-header button{font-size:.75rem}}
+
+/* Both comparison columns reuse the single on-demand vehicle turntable. */
+.comparison-table tfoot button{width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:6px 4px;font-size:inherit}

@@ -17,6 +17,26 @@ const records=createMobilityRecords(()=>window.localStorage);
 // before acquiring the live operation renderer.
 const inspection=createAssetPreview({panel:$('vehicle-inspection'),host:$('vehicle-preview-canvas'),title:$('vehicle-preview-title'),turn:$('vehicle-preview-turn'),quality:$('vehicle-preview-quality'),stats:$('vehicle-preview-stats'),close:$('vehicle-preview-close')});
 $('inspect-vehicle').onclick=()=>{if(!state&&selectionAvailable)inspection.show(chosen,$('inspect-vehicle'))};
+// Comparison is a read-only inspection route, not an alternate selection.
+// Both buttons share the original turntable, and retain their own focus return.
+const comparisonControls=[['referenceId','reference',$('inspect-reference')],['selectedId','selected',$('inspect-comparison-selection')]];
+let comparisonView=null;
+for(const [idKey,,button] of comparisonControls)button.onclick=()=>{
+ const id=comparisonView?.[idKey];
+ if(!state&&id&&!button.hidden&&!button.disabled)inspection.show(id,button);
+};
+function updateComparisonInspection(view){
+ // If the active comparison changes, release the model before an opener is
+ // hidden or relabelled. Unchanged sort/record refreshes preserve the pose.
+ const changed=comparisonControls.some(([idKey])=>comparisonView?.[idKey]!==view?.[idKey]);
+ if(changed&&comparisonControls.some(([, ,button])=>button.getAttribute('aria-expanded')==='true'))inspection.close();
+ comparisonView=view;
+ for(const [idKey,nameKey,button] of comparisonControls){
+  const available=Boolean(view?.[idKey]);
+  button.hidden=button.disabled=!available;
+  button.setAttribute('aria-label',available?'Inspect 3D model: '+view[nameKey]:'Inspect unavailable model');
+ }
+}
 
 let padStatus='',visible=!document.hidden,previousAttempt=null,staticRedraw=false;
 let savedRole='ally';
@@ -29,6 +49,7 @@ function hangarProfile(){return records.read()}
 function updateComparison(record=hangarProfile()){
  const pin=$('fleet-pin'),panel=$('fleet-comparison');
  const view=fleetComparison(referenceCraft,selectionAvailable?chosen:null,{...record,embedded});
+ updateComparisonInspection(view);
  pin.disabled=!selectionAvailable;
  const pinned=selectionAvailable&&referenceCraft===chosen;
  pin.setAttribute('aria-pressed',String(pinned));
@@ -59,7 +80,11 @@ function list(){
  const record=hangarProfile(),query=$('fleet-search').value,crafts=orderedFleet({kind:category,order:$('fleet-order').value,embedded,profile:record.profile,query});
  visibleCraftIds=new Set(crafts.map(c=>c.id));
  selectionAvailable=visibleCraftIds.size>0;
- if(!selectionAvailable)inspection.close();
+ if(!selectionAvailable){
+  // An explicitly inspected pinned reference remains meaningful even when
+  // no craft match. The comparison updater closes it if its context changes.
+  if($('inspect-reference').getAttribute('aria-expanded')!=='true')inspection.close();
+ }
  else if(!crafts.some(c=>c.id===chosen)){inspection.close();chosen=crafts[0].id;}
  renderFleetList($('fleet'),crafts,chosen,id=>select(id));
  $('fleet-count').textContent=crafts.length+' craft';

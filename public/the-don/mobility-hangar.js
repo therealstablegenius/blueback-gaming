@@ -46,7 +46,7 @@ export function fleetComparison(referenceId,selectedId,{profile,persistent=true,
   ['Best rings',c=>tried(profile,c.id)?profile.courses[c.id]+'/5':'Not recorded'],
   ['Best support',c=>!reliefInfo(c.id)?'Not applicable':Object.hasOwn(profile?.support??{},c.id)?profile.support[c.id]+'/5':'Not recorded']
  ];
- return {reference:reference.name,selected:selected?.name??null,
+ return {referenceId:reference.id,selectedId:selected?.id??null,reference:reference.name,selected:selected?.name??null,
   rows:fields.map(([label,value])=>[label,value(reference),selected?value(selected):'—']),
   note:persistent?'Course bests across all roles and episodes. Fictional arcade values, not actual vehicle specifications.':'Course bests include this session; local save unavailable. Fictional arcade values, not actual vehicle specifications.'};
 }

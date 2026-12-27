@@ -59,6 +59,46 @@ def run(target, embedded, role, touch):
     assert row('Best rings')==(['2/5','5/5'] if embedded else ['0/5','4/5'])
     assert row('Best support')==(['Not applicable','Not applicable'] if embedded else ['0/5','3/5'])
     assert pin.inner_text()=='Replace reference'
+    # Both cards open the SAME canonical, on-demand 3D turntable. Inspection
+    # is not selection; switching the model keeps one renderer/context.
+    ref_inspect=target.locator('#inspect-reference')
+    selected_inspect=target.locator('#inspect-comparison-selection')
+    preview=target.locator('#vehicle-inspection')
+    def open_model(button, model):
+        activate(button)
+        target.wait_for_function("document.querySelector('#vehicle-inspection').dataset.previewState==='ready'")
+        assert preview.get_attribute('data-model-id')==model
+        assert button.get_attribute('aria-expanded')=='true'
+        assert target.locator('canvas').count()==1
+        high=int(preview.get_attribute('data-triangles'))
+        target.locator('#vehicle-preview-quality').click()
+        low=int(preview.get_attribute('data-triangles'))
+        assert 0<low<high
+        return [high,low]
+    assert ref_inspect.get_attribute('aria-label')=='Inspect 3D model: '+reference_name
+    assert selected_inspect.get_attribute('aria-label')=='Inspect 3D model: '+candidate_name
+    ref_triangles=open_model(ref_inspect,reference)
+    target.locator('#vehicle-preview-turn').click()
+    target.locator('#fleet-order').select_option('steering')
+    assert preview.get_attribute('data-rotation')=='45'
+    # Click rather than controller here: an open preview scopes controller focus.
+    selected_inspect.click()
+    target.wait_for_function("document.querySelector('#vehicle-inspection').dataset.modelId==="+json.dumps(candidate))
+    assert target.locator('canvas').count()==1
+    assert ref_inspect.get_attribute('aria-expanded')=='false'
+    assert selected_inspect.get_attribute('aria-expanded')=='true'
+    selected_high=int(preview.get_attribute('data-triangles'))
+    target.locator('#vehicle-preview-quality').click()
+    selected_low=int(preview.get_attribute('data-triangles'))
+    assert 0<selected_low<selected_high
+    if touch:
+        target.locator('#vehicle-preview-close').tap()
+    else:
+        press(target,1)
+    assert preview.is_hidden() and target.locator('canvas').count()==0
+    assert target.evaluate('document.activeElement.id')=='inspect-comparison-selection'
+    assert target.locator('#selected-name').inner_text()==candidate_name
+    assert target.evaluate('JSON.stringify(localStorage)')==before
     # Search and order must not create a second 3D renderer or change the reference.
     target.locator('#fleet-order').select_option('steering')
     assert target.locator('#comparison-selected').inner_text()==candidate_name
@@ -70,6 +110,11 @@ def run(target, embedded, role, touch):
     assert target.locator('#comparison-selected').inner_text()=='No other craft'
     assert row('Best rings')[1]=='—'
     assert target.locator('canvas').count()==0
+    assert selected_inspect.is_hidden() and selected_inspect.is_disabled()
+    ref_triangles=open_model(ref_inspect,reference)
+    target.locator('#fleet-order').select_option('catalog')
+    assert preview.get_attribute('data-model-id')==reference
+    target.locator('#vehicle-preview-close').click()
     target.evaluate("document.getElementById('fleet-pin').dispatchEvent(new MouseEvent('click'))")
     assert target.locator('#comparison-reference').inner_text()==reference_name+' (reference)'
     activate(target.locator('#fleet-clear'))
@@ -101,7 +146,7 @@ def run(target, embedded, role, touch):
     # A pinned reference can also be toggled off directly.
     activate(pin);assert panel.is_visible()
     activate(pin);assert panel.is_hidden()
-    return {'role':role,'touch_emulation':touch,'embedded':embedded,'reference':reference,'selected':candidate,'draw_calls':draws,'storage_unchanged':True,'single_renderer':True}
+    return {'role':role,'touch_emulation':touch,'embedded':embedded,'reference':reference,'selected':candidate,'draw_calls':draws,'storage_unchanged':True,'single_renderer':True,'reference_triangles':ref_triangles,'selected_triangles':[selected_high,selected_low]}
 
 with sync_playwright() as p:
     browser=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_EXECUTABLE']} if 'CHROMIUM_EXECUTABLE' in os.environ else {}),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
