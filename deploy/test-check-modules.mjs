@@ -1,5 +1,6 @@
 // The build must refuse code that cannot load, and must not complain about code that can. See check-modules.mjs.
 import test from 'node:test';
+import './test-simkit-packaging.mjs';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
