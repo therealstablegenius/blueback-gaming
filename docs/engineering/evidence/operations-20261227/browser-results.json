@@ -1,0 +1,338 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "baselineIdleRafMs": [
+      16.7,
+      33.4,
+      333.4
+    ],
+    "candidateIdleRafMs": [
+      16.7,
+      16.8,
+      16.8
+    ],
+    "sampleCount": 60,
+    "activePeriodRafMs": [
+      33.3,
+      50,
+      66.7
+    ],
+    "actualWebGL": true,
+    "raycastControls": true,
+    "pauseVerified": true,
+    "contextLossBlockedExport": true,
+    "record": {
+      "schema": "blueback-fictional-operations-v1",
+      "ticks": 620,
+      "completed": [
+        "A",
+        "B",
+        "C"
+      ],
+      "faultInjected": true,
+      "recoveries": 1,
+      "toolInventory": {
+        "online": 2,
+        "faulted": 0,
+        "spare": 0,
+        "reserved": 0,
+        "quarantined": 1
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "select",
+          "detail": "A"
+        },
+        {
+          "tick": 0,
+          "action": "inbound",
+          "detail": "A"
+        },
+        {
+          "tick": 3,
+          "action": "pause",
+          "detail": null
+        },
+        {
+          "tick": 3,
+          "action": "resume",
+          "detail": null
+        },
+        {
+          "tick": 6,
+          "action": "select",
+          "detail": "B"
+        },
+        {
+          "tick": 45,
+          "action": "dock",
+          "detail": "A"
+        },
+        {
+          "tick": 48,
+          "action": "inbound",
+          "detail": "B"
+        },
+        {
+          "tick": 93,
+          "action": "dock",
+          "detail": "B"
+        },
+        {
+          "tick": 138,
+          "action": "fault",
+          "detail": "B"
+        },
+        {
+          "tick": 165,
+          "action": "work-complete",
+          "detail": "A"
+        },
+        {
+          "tick": 165,
+          "action": "outbound",
+          "detail": "A"
+        },
+        {
+          "tick": 210,
+          "action": "delivered",
+          "detail": "A"
+        },
+        {
+          "tick": 210,
+          "action": "repair",
+          "detail": "B"
+        },
+        {
+          "tick": 270,
+          "action": "recovered",
+          "detail": "B"
+        },
+        {
+          "tick": 385,
+          "action": "work-complete",
+          "detail": "B"
+        },
+        {
+          "tick": 385,
+          "action": "outbound",
+          "detail": "B"
+        },
+        {
+          "tick": 430,
+          "action": "delivered",
+          "detail": "B"
+        },
+        {
+          "tick": 430,
+          "action": "select",
+          "detail": "C"
+        },
+        {
+          "tick": 430,
+          "action": "inbound",
+          "detail": "C"
+        },
+        {
+          "tick": 475,
+          "action": "dock",
+          "detail": "C"
+        },
+        {
+          "tick": 575,
+          "action": "work-complete",
+          "detail": "C"
+        },
+        {
+          "tick": 575,
+          "action": "outbound",
+          "detail": "C"
+        },
+        {
+          "tick": 620,
+          "action": "delivered",
+          "detail": "C"
+        }
+      ],
+      "dropped": 0
+    },
+    "errors": [],
+    "external": []
+  },
+  {
+    "profile": "mobile-reduced-motion",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "baselineIdleRafMs": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "candidateIdleRafMs": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "sampleCount": 60,
+    "activePeriodRafMs": [
+      16.7,
+      16.8,
+      16.8
+    ],
+    "actualWebGL": true,
+    "raycastControls": true,
+    "pauseVerified": true,
+    "contextLossBlockedExport": true,
+    "record": {
+      "schema": "blueback-fictional-operations-v1",
+      "ticks": 562,
+      "completed": [
+        "A",
+        "B",
+        "C"
+      ],
+      "faultInjected": true,
+      "recoveries": 1,
+      "toolInventory": {
+        "online": 2,
+        "faulted": 0,
+        "spare": 0,
+        "reserved": 0,
+        "quarantined": 1
+      },
+      "events": [
+        {
+          "tick": 0,
+          "action": "select",
+          "detail": "A"
+        },
+        {
+          "tick": 0,
+          "action": "inbound",
+          "detail": "A"
+        },
+        {
+          "tick": 4,
+          "action": "pause",
+          "detail": null
+        },
+        {
+          "tick": 4,
+          "action": "resume",
+          "detail": null
+        },
+        {
+          "tick": 8,
+          "action": "select",
+          "detail": "B"
+        },
+        {
+          "tick": 45,
+          "action": "dock",
+          "detail": "A"
+        },
+        {
+          "tick": 49,
+          "action": "inbound",
+          "detail": "B"
+        },
+        {
+          "tick": 94,
+          "action": "dock",
+          "detail": "B"
+        },
+        {
+          "tick": 139,
+          "action": "fault",
+          "detail": "B"
+        },
+        {
+          "tick": 152,
+          "action": "repair",
+          "detail": "B"
+        },
+        {
+          "tick": 165,
+          "action": "work-complete",
+          "detail": "A"
+        },
+        {
+          "tick": 212,
+          "action": "recovered",
+          "detail": "B"
+        },
+        {
+          "tick": 212,
+          "action": "outbound",
+          "detail": "A"
+        },
+        {
+          "tick": 257,
+          "action": "delivered",
+          "detail": "A"
+        },
+        {
+          "tick": 327,
+          "action": "work-complete",
+          "detail": "B"
+        },
+        {
+          "tick": 327,
+          "action": "outbound",
+          "detail": "B"
+        },
+        {
+          "tick": 372,
+          "action": "delivered",
+          "detail": "B"
+        },
+        {
+          "tick": 372,
+          "action": "select",
+          "detail": "C"
+        },
+        {
+          "tick": 372,
+          "action": "inbound",
+          "detail": "C"
+        },
+        {
+          "tick": 417,
+          "action": "dock",
+          "detail": "C"
+        },
+        {
+          "tick": 517,
+          "action": "work-complete",
+          "detail": "C"
+        },
+        {
+          "tick": 517,
+          "action": "outbound",
+          "detail": "C"
+        },
+        {
+          "tick": 562,
+          "action": "delivered",
+          "detail": "C"
+        }
+      ],
+      "dropped": 0
+    },
+    "errors": [],
+    "external": []
+  }
+]

@@ -1,0 +1,13 @@
+desktop [16.7, 33.4, 333.4] [16.7, 16.8, 16.8] [33.3, 50, 66.7] PASS
+mobile-reduced-motion [16.7, 16.7, 16.8] [16.7, 16.7, 16.8] [16.7, 16.8, 16.8] PASS
+No WebGL: controls/export disabled
+✔ pallet lift path keeps authored clearance and docks (0.541827ms)
+✔ bounded trace and export only after finish (0.410439ms)
+ℹ tests 47
+ℹ suites 0
+ℹ pass 47
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 224.635014
