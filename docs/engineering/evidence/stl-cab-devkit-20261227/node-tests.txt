@@ -1,0 +1,67 @@
+✔ telemetry is derived from simulated state with explicit units and bounds (1.275883ms)
+✔ history uses six-tick sampling, measured change of speed and bounded memory (0.767196ms)
+✔ invalid values fail to bounded display defaults (0.227603ms)
+{"origin":"kc","kind":"single","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.7486475333708,"maxArt":16.91529824811726}
+{"origin":"kc","kind":"doubles","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.7486475333708,"maxArt":8.208944051800493}
+{"origin":"kc","kind":"triples","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.7486475333708,"maxArt":8.208944051800493}
+{"origin":"stl","kind":"single","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.74864753306235,"maxArt":16.91529824811726}
+{"origin":"stl","kind":"doubles","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.74864753306235,"maxArt":8.208944051800493}
+{"origin":"stl","kind":"triples","ticks":123133,"virtualSeconds":2052.2166666651865,"mapMiles":489.74864753306235,"maxArt":8.208944051800493}
+✔ 200 individual triple-ready St Louis fleet slots, 24 KC teaching slots, spacing and exact models (19.499617ms)
+✔ both campuses attached to existing map exits, reversed bearings and distinct endpoints (0.666964ms)
+✔ all three physical configurations construct and articulate original geometry and exact chain constraints (467.808212ms)
+✔ inspection gates, controls, stationary and wrong-lane checkpoint rejection (1.101029ms)
+✔ determinism across frame groupings, bounded stall and invalid input (2.331953ms)
+✔ missed checkpoint cannot silently count; retry restores one approach without completing it (0.443519ms)
+✔ kc single full deterministically driven outbound and return (114.468088ms)
+✔ kc doubles full deterministically driven outbound and return (81.550946ms)
+✔ kc triples full deterministically driven outbound and return (105.34758ms)
+✔ stl single full deterministically driven outbound and return (50.027728ms)
+✔ stl doubles full deterministically driven outbound and return (74.546852ms)
+✔ stl triples full deterministically driven outbound and return (100.674179ms)
+✔ Physical workflow aircraft (2.432885ms)
+✔ Physical workflow yard (0.348395ms)
+✔ Physical workflow cdl (0.273862ms)
+✔ Physical workflow atc (0.61082ms)
+✔ Physical workflow dump (0.476718ms)
+✔ Physical workflow law (0.193181ms)
+✔ Physical workflow swim (0.185379ms)
+✔ Physical workflow broker (0.140422ms)
+✔ Physical workflow barber (0.241163ms)
+✔ Physical workflow blockchain (0.290818ms)
+✔ Physical workflow aircraft-engine (0.163216ms)
+✔ Physical workflow helicopter (0.088534ms)
+✔ Physical workflow airplane-preflight (0.154282ms)
+✔ Physical workflow tugboat (0.144759ms)
+✔ Physical workflow maritime-duo (0.095133ms)
+✔ Physical workflow forklift (0.168514ms)
+✔ Physical workflow wind-turbine (0.083957ms)
+✔ Physical workflow blacksmith (0.097166ms)
+✔ Physical workflow construction (0.081693ms)
+✔ Physical workflow zoo (0.070025ms)
+✔ Physical workflow corrections (0.11286ms)
+✔ Physical workflow metacognition (0.074291ms)
+✔ Physical workflow metacognition_ops (0.064687ms)
+✔ Physical workflow anatomy (0.094312ms)
+✔ Physical workflow ekg (0.058127ms)
+✔ Physical workflow surgery (0.076034ms)
+✔ Physical workflow osats (0.069805ms)
+✔ Physical workflow city (0.092118ms)
+✔ Physical workflow diesel (0.075424ms)
+✔ Physical workflow riverboat (0.07362ms)
+✔ Physical workflow skyrun (0.122625ms)
+✔ Physical workflow courtroom (0.083136ms)
+✔ single real articulated movement and braking (2.52901ms)
+✔ doubles real articulated movement and braking (2.151752ms)
+✔ triples real articulated movement and braking (4.02862ms)
+✔ helicopter lifts, turns, translates and lands (3.208494ms)
+✔ fixed wing responds to pitch and bank (1.353459ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.232921ms)
+ℹ tests 53
+ℹ suites 0
+ℹ pass 53
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1307.579162

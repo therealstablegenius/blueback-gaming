@@ -1,0 +1,36 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "fleet": 200,
+    "trailers": 3,
+    "displays": 6,
+    "speedStartMph": 0.0,
+    "speedAfterThrottleMph": 2.7,
+    "mirrorFrames": 14,
+    "pauseFrozen": true,
+    "originalCabAndChase": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "overflow": false,
+    "standaloneBraked": true,
+    "errors": [],
+    "externalRequests": []
+  },
+  {
+    "profile": "mobile",
+    "browser": "158.0.8127.0",
+    "fleet": 200,
+    "trailers": 3,
+    "displays": 6,
+    "speedStartMph": 0.0,
+    "speedAfterThrottleMph": 2.6,
+    "mirrorFrames": 13,
+    "pauseFrozen": true,
+    "originalCabAndChase": true,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "overflow": false,
+    "standaloneBraked": true,
+    "errors": [],
+    "externalRequests": []
+  }
+]

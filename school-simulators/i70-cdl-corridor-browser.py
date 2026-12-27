@@ -49,7 +49,7 @@ with sync_playwright() as p:
    result['dispatchInitiallyDisabled']=page.locator('#advance').is_disabled()
    for check in ['tractor','couplings','rear']:page.locator('[data-check="'+check+'"]').click()
    snapshot(page,f'{profile}-inspection.png')
-   page.locator('#advance').click();page.wait_for_function("document.querySelector('#scene').dataset.phase==='drive' && document.querySelector('#view').value==='cab' && Number(document.querySelector('#scene').dataset.drawCalls)>0")
+   page.locator('#advance').click();page.wait_for_function("document.querySelector('#scene').dataset.phase==='drive' && ['cab','devkit'].includes(document.querySelector('#view').value) && Number(document.querySelector('#scene').dataset.drawCalls)>0")
    result['parts']=int(page.locator('#scene').get_attribute('data-parts'))
    m0=float(page.locator('#scene').get_attribute('data-mile'))
    hold(page,ctx,'KeyW','[data-key=KeyW]',mobile,2400)
