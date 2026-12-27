@@ -37,7 +37,7 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
  doc.querySelectorAll=()=>[];
  const $=doc.getElementById;
  $('quality').value='auto';$('fleet-order').value='catalog';
- $('hangar').append($('inspect-vehicle'),$('start'),$('fleet-pin'),$('inspect-reference'),$('inspect-comparison-selection'),$('vehicle-inspection'));
+ $('hangar').append($('inspect-vehicle'),$('start'),$('fleet-pin'),$('inspect-reference'),$('inspect-comparison-selection'),$('fleet-progress'),$('vehicle-inspection'));
  $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-canvas','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-turn-reverse','vehicle-preview-turn-reset','vehicle-preview-quality','vehicle-preview-stats'].map($));
  const saved=new Map();let writes=0;
  const storage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>{writes++;saved.set(key,value)}};
@@ -189,6 +189,48 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   assert.equal($('start').disabled,false);assert.equal(trigger.disabled,false);
   assert.equal($('fleet').children.find(e=>e.attrs['aria-pressed']==='true').dataset.craft,'deepwatch');
   assert.equal(writes,0);assert.equal(renders.length,0);
+  // Course-record filters intersect search/category and cannot start a
+  // hidden selection, allocate another preview, or change saved scores.
+  const progress=$('fleet-progress'),gardenKey='bb-the-don-living-garden-v1';
+  const changeProgress=value=>{progress.value=value;progress.dispatchEvent(new Event('change'))};
+  const listIds=()=>$('fleet').children.map(e=>e.dataset.craft);
+  const beforeProgress=inspections.length;
+  // This fixture supplies just the native select's value/index reflection,
+  // then routes a standard D-pad edge through the actual menu/frame logic.
+  progress.options=['all','untried','rings','support','complete'].map(value=>({value}));
+  Object.defineProperty(progress,'selectedIndex',{get(){return this.options.findIndex(o=>o.value===this.value)},set(i){this.value=this.options[i].value}});
+  changeProgress('all');progress.focus();
+  buttons=[15];tick();buttons=[];tick();assert.equal(progress.value,'untried');
+  assert.equal(listIds().length,33);assert.equal(doc.activeElement,progress);
+  buttons=[15];tick();buttons=[];tick();assert.equal(progress.value,'rings');
+  assert.deepEqual(listIds(),[]);assert.equal($('start').disabled,true);
+  changeProgress('complete');assert.deepEqual(listIds(),[]);assert.equal($('start').disabled,true);
+  $('start').onclick();assert.equal(snap(),null);assert.equal(inspections.length,beforeProgress);
+  const seeded=JSON.stringify({courses:{deepwatch:0,cairn:5,puffer:5,aster:4},support:{cairn:3,puffer:5}});
+  saved.set(gardenKey,seeded);
+  changeProgress('rings');assert.deepEqual(listIds(),['aster','deepwatch']);
+  assert.equal($('selected-name').textContent,'Deepwatch Explorer Submarine');
+  assert.match($('fleet').children[1].children.at(-1).textContent,/Best rings 0\/5/);
+  changeProgress('support');assert.deepEqual(listIds(),['cairn']);
+  assert.match($('fleet').children[0].children.at(-1).textContent,/Best rings 5\/5 · Support 3\/5/);
+  const supportChoice=$('fleet').children[0];$('fleet-pin').click();
+  changeProgress('complete');assert.deepEqual(listIds(),['puffer']);
+  assert.equal($('comparison-reference').textContent,'Cairn 6 Armored Transport (reference)');
+  assert.equal($('comparison-selected').textContent,'Puffer Survey Catamaran');
+  supportChoice.onclick();assert.equal($('selected-name').textContent,'Puffer Survey Catamaran');
+  search.value='ground';search.dispatchEvent(new Event('input'));assert.deepEqual(listIds(),[]);
+  assert.ok($('inspect-comparison-selection').disabled);assert.equal($('inspect-reference').disabled,false);
+  $('start').onclick();assert.equal(snap(),null);assert.equal(writes,0);
+  $('fleet-clear').click();assert.deepEqual(listIds(),['puffer'],'clear search retains the course record filter');
+  $('fleet-unpin').click();changeProgress('all');
+  assert.equal(listIds().length,33);
+  assert.equal(saved.get(gardenKey),seeded);assert.equal(writes,0);
+  assert.equal($('fleet-record-source').hidden,true);assert.equal(inspections.length,beforeProgress);
+  // Invalid storage stays read-only and discloses the limited record view.
+  saved.set(gardenKey,'{bad');changeProgress('complete');assert.deepEqual(listIds(),[]);
+  assert.equal($('fleet-record-source').hidden,false);assert.equal(saved.get(gardenKey),'{bad');
+  saved.delete(gardenKey);changeProgress('all');assert.equal($('fleet-record-source').hidden,true);
+  assert.equal(listIds().length,33);assert.equal(writes,0);
   // Another reference persists across sorting and launching a different
   // selection; it cannot substitute itself for the selected course.
   $('fleet').children.find(e=>e.dataset.craft==='cairn').click();$('fleet-pin').click();

@@ -103,3 +103,9 @@
 
 /* Both comparison columns reuse the single on-demand vehicle turntable. */
 .comparison-table tfoot button{width:100%;min-height:44px;white-space:normal;overflow-wrap:anywhere;padding:6px 4px;font-size:inherit}
+
+/* Course records are read-only, with no extra model or GPU work. */
+.fleet button .fleet-record{color:#cbd9d4;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.fleet-progress-scope{font-size:.75rem;color:#b4c8c2;margin:0 0 8px}
+.fleet-record-source{font-size:.78rem;color:#ffe29b;margin:0 0 8px}
+@media(max-width:480px){.fleet-toolbar label{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:6px}.fleet-toolbar select{width:100%;font-size:.8rem}}

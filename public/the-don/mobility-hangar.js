@@ -3,13 +3,33 @@ import {FLEET,reliefInfo} from './mobility-core.js';
 
 const catalogIndex=new Map(FLEET.map((craft,index)=>[craft.id,index]));
 const tried=(profile,id)=>Object.hasOwn(profile?.courses??{},id);
+// Read only the available per-craft best scores, across roles and chapters.
+// A zero-ring attempt is a real record; missing relief data is not a zero.
+export function fleetRecord(craft,profile){
+ const id=craft.id,attempted=tried(profile,id),relief=Boolean(reliefInfo(id));
+ const rings=attempted?profile.courses[id]:null;
+ const support=relief&&Object.hasOwn(profile?.support??{},id)?profile.support[id]:null;
+ return {attempted,rings,support,relief,
+  goalsMet:attempted&&rings===5&&(!relief||support===5)};
+}
+function matchesProgress(craft,profile,progress){
+ const record=fleetRecord(craft,profile);
+ switch(progress){
+  case 'untried':return !record.attempted;
+  case 'rings':return record.attempted&&record.rings<5;
+  case 'support':return record.attempted&&record.relief&&record.support!==5;
+  case 'complete':return record.goalsMet;
+  default:return true;
+ }
+}
 // Use existing fictional names, course descriptions and station labels. Alias
 // only broad domains so a player can find a craft without knowing its name.
 const domainWords=Object.freeze({air:'air aircraft flight',personal:'air personal flyer flight',surface:'sea marine water surface',ground:'land ground relief',land:'land ground cave',sub:'sea marine water underwater submarine'});
-export function orderedFleet({kind='all',order='catalog',embedded=false,profile,query=''}={}){
+export function orderedFleet({kind='all',order='catalog',embedded=false,profile,query='',progress='all'}={}){
  const terms=String(query??'').trim().toLowerCase().split(/\s+/).filter(Boolean);
  const pool=FLEET.filter(c=>{
   if(!(embedded?c.kind==='land':kind==='relief'?Boolean(reliefInfo(c.id)):kind==='all'||c.kind===kind))return false;
+  if(!matchesProgress(c,profile,progress))return false;
   if(!terms.length)return true;
   const text=[c.id,c.name,c.kind,c.style,c.station,domainWords[c.kind],...(reliefInfo(c.id)??[])].join(' ').toLowerCase();
   return terms.every(term=>text.includes(term));
@@ -60,7 +80,7 @@ export function renderFleetComparison(body,view){
   row.append(name,a,b);body.append(row);
  }
 }
-export function renderFleetList(host,crafts,chosen,onSelect){
+export function renderFleetList(host,crafts,chosen,onSelect,profile){
  const doc=host.ownerDocument;
  host.replaceChildren();
  for(const craft of crafts){
@@ -73,6 +93,13 @@ export function renderFleetList(host,crafts,chosen,onSelect){
   button.append(name,station,stats);
   const relief=reliefInfo(craft.id);
   if(relief){const support=doc.createElement('small');support.className='fleet-support';support.textContent=relief[2];button.append(support)}
+  if(profile){
+   const record=fleetRecord(craft,profile),label=doc.createElement('small');
+   label.className='fleet-record';
+   label.textContent=!record.attempted?'No available course record':
+    'Best rings '+record.rings+'/5'+(record.relief?' · Support '+(record.support===null?'not recorded':record.support+'/5'):'');
+   button.append(label);
+  }
   button.onclick=()=>onSelect(craft.id);
   host.append(button);
  }
