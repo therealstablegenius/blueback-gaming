@@ -21,6 +21,7 @@ import { KCRailView } from './kc-rail-view.js';
 import { TransportAudio } from './transport-audio.js';
 import { connectPublicSafetyPanel } from './public-safety-manager.js';
 import { KMKC, airportScenery } from './kmkc-airport.js';
+import { loadGroundPack } from './kmkc-ground-geometry.js';
 import { SoulsView } from './kc-souls-view.js';
 import { Drive, GARAGE } from './kc-drive.js';
 import { ShopsView, assignShops } from './kc-shops.js';
@@ -175,6 +176,35 @@ const people = new StreetPeople(scene, city, { max: LOW ? 70 : 260, reach: LOW ?
 const dash = new Dash(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t) });
 const airNPC = new KCAirNPCs(scene, geo.toMeters(DISTRICTS[0].lat, DISTRICTS[0].lon), {low: LOW});
 const airport = airportScenery(scene, geo, BASE);
+let airportGroundPending=false,kmkcVisual=null;
+const airportAnchor=geo.toMeters(KMKC.lat,KMKC.lon);
+window.addEventListener('kmkc-metar-visual',e=>{kmkcVisual=e.detail;});
+function applyAirportWeather(){
+  const o=kmkcVisual,age=o?Date.now()-o.observedAt:Infinity;
+  const active=age>=-120000&&age<=90*60000&&Math.hypot(camera.position.x-airportAnchor.x,camera.position.z-airportAnchor.z)<2400;
+  let shade=1;
+  if(active){
+    if(o.visibility&&Number.isFinite(o.visibility.miles)&&o.visibility.miles>=0&&!o.visibility.atLeast){
+      const distance=Math.max(100,o.visibility.miles*1609.344);
+      scene.fog.far=Math.min(scene.fog.far,distance);
+      scene.fog.near=Math.min(scene.fog.near,scene.fog.far*.55);
+    }
+    const cloudShade={SKC:1,CLR:1,FEW:.96,SCT:.86,BKN:.66,OVC:.48,VV:.4};
+    for(const c of o.clouds??[]) shade=Math.min(shade,cloudShade[c.cover]??1);
+  }
+  sun.intensity=TIMES[time][3]*shade;
+}
+
+function loadAirportGround(){
+  if(airportGroundPending)return;
+  airportGroundPending=true;
+  loadGroundPack(scene,geo,BASE).then(({counts})=>{
+    $('kmkc-ground-status').textContent=counts.taxiway+counts.apron+counts.hangar
+      ? 'Reviewed scenery: '+counts.taxiway+' taxiways, '+counts.apron+' aprons, '+counts.hangar+' hangar footprints. Completeness not established.'
+      : 'Taxiway and hangar geometry not yet source verified.';
+  }).catch(()=>{airportGroundPending=false;$('kmkc-ground-status').textContent='Airport ground pack unavailable or rejected.';});
+}
+
 const airportTraffic = new AirportTrafficView(scene,geo,BASE,{onPhase:phase=>{
   const b=$('kmkc-demo-btn');b.textContent='SIM airport · '+phase.toLowerCase().replaceAll('_',' ');
   b.title='Fictional airport traffic: '+phase;
@@ -336,6 +366,7 @@ function startAirportTraffic(){
   setAirportTraffic(true);focusAirportTraffic();
 }
 $('kmkc-btn').addEventListener('click',()=>{
+  loadAirportGround();
   if(observedAir.enabled){if(cam.mode!=='orbit')setMode('orbit');go(KMKC.lat,KMKC.lon,'Wheeler Field · observed aircraft');}
   else startAirportTraffic();
 });
@@ -377,7 +408,7 @@ $('city-news-btn').addEventListener('click', async () => {
 $('city-news').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('living-city').open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('living-city').open || $('kmkc-briefing').open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) {clearInput();transportAudio.stopAll();} });
@@ -495,7 +526,7 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0;
 function frame(now) {
-  if ($('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if ($('kmkc-briefing').open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
@@ -550,7 +581,7 @@ function frame(now) {
   if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
   tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); worldMap.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
-  const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
+  const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); applyAirportWeather();
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
   if (now - hud > 220) { hud = now;
     workZones.update({ x, z, hide:real.active || cam.mode === 'fly' });
