@@ -21,6 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
-      - run: node --test sim/life/lifecycle.test.mjs
+      - run: node --test sim/life/*.test.mjs
       - run: node --test --test-name-pattern='the 50,000|citizen mind:|Kansas City Dash:' test-kc-map.mjs
       - run: node sim/life/demo.mjs 188
