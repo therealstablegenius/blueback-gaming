@@ -16,6 +16,7 @@ try{
 }catch(err){await rm(moduleDir,{recursive:true,force:true});throw err;}
 test.after(()=>rm(moduleDir,{recursive:true,force:true}));
 const {mountPublicSafetyFallback}=await import(pathToFileURL(join(moduleDir,'public-safety-fallback.js')).href);
+const {PUBLIC_SAFETY_SOURCES}=await import(pathToFileURL(join(moduleDir,'public-safety-manager.js')).href);
 
 class Element extends EventTarget {
   constructor(){super();this.dataset={};this.children=[];this.disabled=false;this.open=false;this.textContent='';this.attrs={};}
@@ -45,7 +46,10 @@ test('renderer-independent fallback mounts one manual queue for all three servic
     assert.match(f.parts['map-status'].textContent,/No vehicle animation or automatic SIM calls/);
     assert.equal(mountPublicSafetyFallback(f.doc),null);
     f.launcher.click();assert.equal(f.dialog.open,true);
-    assert.equal(f.parts.sources.children.length,8);
+    // Assert ordered complete catalog contents, not a fixed source count: a
+    // separately reviewed catalog may gain link-only historical references.
+    assert.deepEqual(f.parts.sources.children.map(li=>[li.children[0].textContent,li.children[0].href]),
+                     PUBLIC_SAFETY_SOURCES.map(s=>[s.label,s.url]));
     for(const service of f.services)service.click();
     assert.deepEqual(manager.snapshot().map(c=>c.source),['SIM','SIM','SIM']);
     assert.deepEqual(manager.snapshot().map(c=>c.asset),['police','fire','ambulance']);

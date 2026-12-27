@@ -51,7 +51,16 @@ test('actual public safety HTML and independent modules survive graphics boot er
         assert.equal(await auto.isDisabled(),mode!=='healthy');
         const note=panel.locator('[data-safety-map-status]');
         assert.match(await note.innerText(),mode==='healthy'?/Assigned SIM vehicles drive/:/No vehicle animation or automatic SIM calls/);
-        assert.equal(await panel.locator('[data-safety-sources] > li').count(),8);
+        // Read the actual locally served module, never follow external links.
+        // The module has already been loaded by the fallback or healthy owner.
+        const expectedSources=await page.evaluate(async()=>{
+          const {PUBLIC_SAFETY_SOURCES}=await import(new URL('public-safety-manager.js',location.href).href);
+          return PUBLIC_SAFETY_SOURCES.map(s=>[s.label,s.url]);
+        });
+        const actualSources=await panel.locator('[data-safety-sources] > li').evaluateAll(rows=>rows.map(row=>{
+          const a=row.querySelector('a');return [a?.textContent,a?.getAttribute('href')];
+        }));
+        assert.deepEqual(actualSources,expectedSources);
         for(const name of ['Police exercise','Fire exercise','EMS exercise'])
           await panel.getByRole('button',{name,exact:true}).click();
         const board=panel.locator('[data-safety-queue] > li');
