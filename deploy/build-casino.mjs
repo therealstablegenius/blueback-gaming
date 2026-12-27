@@ -1,4 +1,5 @@
 import {stamp} from './stamp.mjs';
+import {copyI70Corridor,writeI70Manifest} from './i70-release-guard.mjs';
 import {createRequire} from 'node:module';
 import {orDelete,refuseBrokenBuild} from './check-modules.mjs';
 import {writePolicies} from './policies.mjs';
@@ -68,6 +69,7 @@ function assemble(out) {
   const target=join(out,'casino-floor');mkdirSync(target);
   cpSync(join(repo,'node_modules/three/build/three.module.js'),join(target,'three.module.js'));
   for(const name of floorFiles)cpSync(join(floor,name),join(target,name));
+  copyI70Corridor(floor,target); // preserve and publish existing runtime corridor package
   // The existing standalone Klondike rules run entirely in the browser.
   // Ship the plain-web edition, without marketplace SDKs or test files.
   const soloDir=join(target,'solitaire');mkdirSync(soloDir);
@@ -177,6 +179,7 @@ function assemble(out) {
   writePolicies(repo,out); // /privacy/<game>: one privacy policy per game
   createRequire(import.meta.url)('../institute/coursework/build.mjs').buildCampus(out);
   stamp(repo,out);
+  writeI70Manifest(floor,out); // fail closed on any missing or altered I-70 asset
   refuseBrokenBuild(repo,out); // last: throws if any game code in it cannot load
   return {out,preservedOpening};
 }

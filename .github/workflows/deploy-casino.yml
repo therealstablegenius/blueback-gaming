@@ -11,6 +11,7 @@ concurrency:
 
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -44,8 +45,26 @@ jobs:
           cargo build --release --target wasm32-unknown-unknown --lib
           ls -l target/wasm32-unknown-unknown/release/sovereign.wasm
 
-      - name: Build, test and deploy
+      - name: Build and run existing release tests
+        run: |
+          npm run build:casino
+          npm run test:genine
+          npm run test:release
+          npm run test:saas
+          node --test test-i70-release-guard.mjs
+      - name: Refuse stale or superseded production build
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+      - name: Deploy the tested build
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WRANGLER_SEND_METRICS: "false"
-        run: npm run deploy:casino
+        run: npx --no-install wrangler deploy --config wrangler.production.jsonc
+      - name: Verify exact I-70 production bytes
+        run: |
+          for attempt in 1 2 3 4 5; do
+            node deploy/i70-release-guard.mjs --live && exit 0
+            sleep 8
+          done
+          exit 1
