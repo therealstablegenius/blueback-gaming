@@ -87,3 +87,23 @@ test('account usage nearing budget or unavailable blocks all paid flight request
  assert.equal(paid,0);assert.equal(f.ledger.stats(now).estimated_month_cents,0);
  }finally{f.dispose();}
 });
+
+test('bridge does not return expired individual track from a recently polled snapshot',async()=>{
+ const f=ledgerFixture();try{
+ let t=now,n=0;
+ const ancient={...flight,last_position:{...flight.last_position,timestamp:new Date(now-44000).toISOString()}};
+ const bridge=createBridge({apiKey:'fixture-api-key-never-real',token,pseudonymKey:key,registry,altitudeReference:config.altitudeReference,ledger:f.ledger,enabled:true,clock:()=>t,
+ fetchImpl:async(u)=>{if(u.pathname.endsWith('/account/usage'))return new Response(JSON.stringify({total_cost:0}));n++;return new Response(JSON.stringify(response([ancient])));}});
+ assert.equal((await (await bridge(req())).json()).tracks.length,1);
+ t+=5000;const out=await bridge(req());assert.equal(out.status,503);assert.deepEqual((await out.json()).tracks,[]);assert.equal(n,1);
+ }finally{f.dispose();}
+});
+test('Worker on FlightAware branch also expires cached tracks and preserves verified asset match when fresh',async()=>{
+ const {kmkcAir,forgetAir}=await import('./src/kmkc-air.mjs');forgetAir();
+ const rq=new Request('https://example.com/api/kmkc-air'),env={KMKC_FEED_ENABLED:'true',KMKC_FEED_URL:'https://bridge.example/normalized',KMKC_FEED_TOKEN:'fixture',KMKC_FEED_ATTRIBUTION:'Fixture',KMKC_TAIL_ASSET_REGISTRY:'{"N123AB":"C172"}'};
+ const ancient={...flight,last_position:{...flight.last_position,timestamp:new Date(now-44000).toISOString()}};
+ let t=now,n=0;const fetch=async()=>{n++;return new Response(JSON.stringify(normalizeSearch(response([ancient]),config)));};
+ const get=async()=>(await (await kmkcAir(rq,env,{clock:()=>t,fetch})).json());
+ assert.equal((await get()).tracks[0].asset_match,'TAIL_REGISTRY');t+=5000;
+ const out=await get();assert.equal(out.state,'STALE');assert.deepEqual(out.tracks,[]);assert.equal(n,1);
+});
