@@ -12,6 +12,7 @@ import { LiveCity, kcMaterials, KC_CREDIT } from './kc-live.js';
 import { Wheels } from './ales-core.js';
 import { sedan, horse, helicopter } from './ales-models.js';
 import { KCLife, todayAir } from './misfits-world.js';
+import { buildLimestoneLining, limestoneTier } from './slaughterhaus-8-cave.js';
 
 /* ---------------- the saga: what each game leaves for the next ---------------- */
 export const SAGA = 'misfits.saga';
@@ -141,7 +142,7 @@ function buildSet(s) {
   if (P === 'home' || P === 'basement') { box(2.4, 0.6, 0.9, std(0x5a2e2e, 0.95), -3, 0.3, back + 0.6, g0); box(1.4, 0.75, 0.9, wood, 2.5, 0.37, -0.5, g0); box(0.8, 1.6, 0.6, std(0xd8d4c8), 4.5, 0.8, back, g0); }
   if (P === 'clinic' || P === 'facility') { box(2, 0.6, 0.9, std(0xe8e8e8), -3, 0.5, back + 0.5, g0); box(1.2, 1.8, 0.5, std(0x9ab0b8), 3, 0.9, back, g0); box(s.w - 2, 0.05, 0.05, std(0x3a8a6a), 0, 1.0, back - 0.45, g0); }
   if (P === 'office') { box(3, 0.8, 1.2, wood, 0, 0.4, -2, g0); for (let i = 0; i < 6; i++) box(0.5, 0.5, 0.5, std(0x3a3a4a), -3 + i * 1.2, 0.25, 1.5, g0); box(1.6, 1, 0.05, std(0x2a4a8a), 0, 2.2, back - 0.45, g0); }
-  if (P === 'cave') { for (let i = 0; i < 30; i++) box(0.5, 0.32, 0.25, std([0x5a3a22, 0x3a3a3a, 0x7a5a3a][i % 3], 0.6, 0.3), (i % 2 ? 1 : -1) * (s.w / 2 - 0.4), 0.6 + (i % 5) * 0.5, -s.d / 2 + 2 + Math.floor(i / 2) * 2, g0); L.intensity = 12; g0.add(new THREE.AmbientLight(0x6a6250, 0.6)); }
+  if (P === 'cave') { if (config.id === 'slaughterhaus-8') g0.add(buildLimestoneLining({ w: s.w, d: s.d, h }, limestoneTier(LOW, new URLSearchParams(location.search).get('quality')))); else for (let i = 0; i < 30; i++) box(0.5, 0.32, 0.25, std([0x5a3a22, 0x3a3a3a, 0x7a5a3a][i % 3], 0.6, 0.3), (i % 2 ? 1 : -1) * (s.w / 2 - 0.4), 0.6 + (i % 5) * 0.5, -s.d / 2 + 2 + Math.floor(i / 2) * 2, g0); L.intensity = 12; g0.add(new THREE.AmbientLight(0x6a6250, 0.6)); }
   if (P === 'estate') { box(3, 0.8, 1.4, wood, 0, 0.4, -1.5, g0); box(1.8, 2.6, 0.5, wood, -5, 1.3, back, g0); const f = new THREE.PointLight(0xff8a40, 4, 8); f.position.set(5, 0.8, back); g0.add(f); }
   if (P === 'theater') { box(s.w - 2, 0.8, 6, std(0x3a2a1e), 0, 0.4, back + 3, g0); const sp = new THREE.SpotLight(0xffe8c0, 60, 20, 0.4, 0.5); sp.position.set(0, h - 0.2, 2); sp.target.position.set(0, 0.8, back + 3); g0.add(sp, sp.target); L.intensity = 3; }
   if (P === 'church') for (let r = 0; r < 6; r++) for (const sd of [-1, 1]) box(5, 0.9, 0.6, wood, sd * 4, 0.45, -5 + r * 2.4, g0);
