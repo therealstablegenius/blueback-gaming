@@ -1,0 +1,279 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blueback Earth • Geo Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#081420;color:#ecf2f8;font:16px/1.5 system-ui}main,header{max-width:1300px;margin:auto;padding:16px 3%}header,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}header{border-bottom:1px solid #294253}b,small,label{color:#70e4ce}small,label{font-size:12px;font-weight:bold;letter-spacing:1px}h1{font-size:clamp(24px,3vw,40px);margin:4px 0 16px}h2{font-size:20px;margin:5px 0}p{margin:8px 0 14px}button,select,input{font:inherit;max-width:100%;color:inherit;background:#193349;border:1px solid #426077;padding:10px;border-radius:8px;min-height:44px}select{width:100%}button{cursor:pointer}button:hover,button:focus-visible,select:focus{border-color:#ffcb72}button.primary{background:#70e4ce;color:#082229;font-weight:bold}section{background:#102334;padding:18px;border-radius:14px;border:1px solid #284358}.grid{display:grid;grid-template-columns:1.9fr minmax(320px,1fr);gap:16px}canvas{display:block;width:100%;height:clamp(310px,47vw,560px);touch-action:manipulation;border-radius:10px;background:#071420;margin:12px 0;cursor:crosshair}aside,footer{color:#afc3d1;font-size:14px}output{display:block;white-space:pre-line;padding:13px;background:#081824;border-left:3px solid #ffc777;margin:12px 0;overflow-wrap:anywhere}input[type=range]{width:100%;accent-color:#70e4ce}summary{cursor:pointer;color:#81dfd2;padding:12px 0}footer{padding:18px 0}a{color:#8ee6de}#city{width:auto}#options{display:flex;gap:6px;flex-wrap:wrap} @media(max-width:800px){.grid{grid-template-columns:1fr}section{padding:12px}main{padding:12px}canvas{height:335px}h1{margin-bottom:8px}}
+</style>
+<header><strong>BLUEBACK <b>EARTH</b>　/　GEO LAB</strong><small>OFFLINE PREVIEW　01</small></header>
+<main><div class=row><h1 id=title></h1><select aria-label="Map window" id=city></select></div>
+<div class=grid><section><div class=row><small id=stats></small><button id=reset>Reset map</button></div>
+<canvas width=860 height=560 id=map aria-label="Road reference preview. Use the two point selectors below to change the simulated path."></canvas>
+<div class=row><b id=next></b><span id=length></span></div>
+<aside>Choose two points on the map or use the selectors. Teal marks the simulation path. Gold marks the moving position.</aside>
+<details><summary>Choose points by street</summary><label for=start>START</label><select id=start></select><label for=end>END</label><select id=end></select></details>
+</section><section><label for=group>WORKSPACE</label><select id=group></select><label for=mode>ACTIVITY</label><select id=mode></select>
+<p id=desc></p><label for=adjust id=caption></label><input id=adjust type=range min=1 max=100 value=50>
+<div id=options></div><output id=result aria-live=polite></output>
+<div class=row><button class=primary id=play>Play preview</button><button id=save>Save report</button></div>
+<label for=time>SIMULATION POSITION</label><input type=range id=time min=0 max=1000 value=0>
+<aside id=position></aside><aside>Training sandbox only. Paths assume shared vertices and two-way movement. Directions, access, grade and safety are unverified. Never use for travel or emergency response.</aside>
+</section></div>
+<details><summary>National inventory · 50 states + DC · 28 packages</summary><select id=state aria-label="State coverage"></select><output id=coverage></output><button id=inventory>Export asset manifest</button></details>
+<footer>U.S. Census Bureau · TIGER/Line 2026 · WGS84 preview windows · <a id=source>County source ZIP</a>. All scenario costs, incidents, people, heights and workloads are simulated. No live traffic, physical GPS, certification or official endorsement.</footer>
+</main><script>
+const cities=__ROADS__, assets=__ASSETS__, states=__STATES__;
+const $=id=>document.getElementById(id), C=$('map'), ctx=C.getContext('2d');
+const groups=['Gaming','Transportation','Blueback University','Municipal systems','Emergency training','Real estate','AI movement','Media production','Developer tools','Economic development'];
+const activities=[
+['Open-world explorer','Move the timeline to explore streets around a moving point.','View radius · m',500],
+['Street race','Set a target time and compare your virtual pace against a 40 km/h ghost.','Target time · s',400],
+['Horror environment','Scrub through a night scene to reveal a limited field of view.','Light radius · m',400],
+['Driving mission','Visit four checkpoints in sequence before the timer expires.','Time budget · s',500],
+['Truck simulator','Model a truck run and estimate fuel use.','Consumption · L/100 km',60],
+['Delivery simulation','Use evenly spaced simulated drops and two minutes per stop.','Delivery stops',12],
+['Freight planning','Compare loaded and empty return costs over the selected path.','Loaded cost · cents/km',500],
+['Driver training','Practice reading street changes. Predict the street at the gold marker.','Checkpoint · %',100],
+['Geography practice','Identify the approximate compass direction from start to finish.','Compass sectors',8],
+['GIS skills assessment','Choose the source identifier of the highlighted road. Practice only.','Sample position · %',100],
+['Logistics exercise','Calculate how many trips a 20-unit vehicle needs.','Shipment units',200],
+['Urban planning exercise','Compare the baseline with a hypothetical street segment closure.','Closure position · %',100],
+['Digital twin preview','Inspect a synchronized simulated position and road record.','Position · %',100],
+['Public works','Estimate resurfacing material for a uniform hypothetical pavement strip.','Strip width · m',15],
+['Sanitation planning','Estimate collection time at 15 km/h plus 30 seconds per pickup.','Pickup count',100],
+['Neighborhood analysis','Measure the local sample around the selected start.','Study radius · m',700],
+['Dispatch drill','Compare three simulated units by graph distance to the end point.','Unit speed · km/h',60],
+['Evacuation exercise','Estimate shuttle waves for a hypothetical group and 20-seat buses.','People',500],
+['Disaster scenario','Remove sample nodes within a hypothetical impact circle at path midpoint.','Impact radius · m',350],
+['First-responder exercise','Practice identifying the incident road using a simulated call location.','Incident position · %',100],
+['Neighborhood visualization','Highlight named street samples near the start point.','Radius · m',600],
+['Development massing','Explore a hypothetical building height at the start point. No parcel or zoning model.','Illustrative height · m',100],
+['Property context','Inspect nearby road classes around a hypothetical site.','Radius · m',600],
+['Access screening','Measure graph reach from the start using a walking-distance proxy. No ADA determination.','Distance budget · m',1200],
+['NPC navigation','Watch agents follow the selected path at staggered intervals.','Agents',25],
+['Commuting','Model departures spread over one hour at a fixed speed.','Hourly departures',100],
+['Pedestrian behavior','Simulate a group moving along the centerline with varying strides.','Walkers',30],
+['Vehicle movement','Model vehicle spacing along the path.','Headway · seconds',12],
+['Film location scouting','Frame a road location and export a still.','Camera position · %',100],
+['Cinematic drive','Follow a moving point through a map shot.','Zoom · %',300],
+['Historical scene study','Produce a dated storyboard using modern geometry as a placeholder.','Story year offset from 1900',126],
+['Virtual tourism','Step through named streets along your preview.','Tour position · %',100],
+['Mapping API','Query the nearest feature at a point along the preview.','Query position · %',100],
+['Offline map package','Export a local GeoJSON subset with source identifiers.','Selection radius · m',1000],
+['Simulation SDK','Sample a moving path into a downloadable coordinate track.','Samples',100],
+['Enterprise dashboard','Inspect county coverage and package sizes across the national inventory.','Coverage threshold · %',100],
+['Business site comparison','Compare unique nearby street names at both endpoints.','Study radius · m',600],
+['Transportation study','Estimate vehicle-kilometers under hypothetical demand.','Trips per hour',1000],
+['Infrastructure model','Estimate maintenance costs using the selected path length.','Illustrative dollars per meter',200],
+['Community planning','Compare a hypothetical catchment at each endpoint and their overlap.','Catchment radius · m',900]
+];
+function fill(id,items){$(id).replaceChildren(...items.map((s,i)=>new Option(s,i)))}
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y), unique=a=>[...new Set(a)], fmt=n=>n.toFixed(2);
+let city,nodes,edges,A,B,route,mode=0,playing=false,progress=0,chooseA=true,extra,focus,quiz,scale,origin,last,period,answer;
+function load(){
+ city=cities[+$('city').value]; $('source').href=city.source;
+ const [lon,lat]=city.center,index=new Map();nodes=[];edges=[];
+ function node(p){
+  const key=p.join(',');
+  if(!index.has(key)){const n={id:nodes.length,p,x:(p[0]-lon)*111320*Math.cos(lat*Math.PI/180),y:(lat-p[1])*111132,links:[]};index.set(key,n);nodes.push(n)}
+  return index.get(key)
+ }
+ for(const [name,id,kind,pts] of city.roads){
+  let a=node(pts[0]);
+  for(const p of pts.slice(1)){
+   const b=node(p);
+   if(a!==b){const e={a,b,name:name||'Unnamed',id,kind,d:dist(a,b)};a.links.push(e);b.links.push(e);edges.push(e)}a=b
+  }
+ }
+ let largest=[],seen=new Set();
+ for(const n of nodes)if(!seen.has(n)){
+  const part=[n];seen.add(n);
+  for(const v of part)for(const e of v.links)for(const w of [e.a,e.b])if(!seen.has(w)){seen.add(w);part.push(w)}
+  if(part.length>largest.length)largest=part
+ }
+ city.active=largest;
+ const choices=largest.filter(n=>n.links.length>2).sort((a,b)=>a.x-b.x);
+ city.options=choices.length>5?choices:largest;
+ for(const key of ['start','end'])fill(key,city.options.map(n=>unique(n.links.map(e=>e.name)).join(' / ')+' · '+n.id));
+ A=city.options[Math.floor(city.options.length*.2)];B=city.options[Math.floor(city.options.length*.8)];
+ $('stats').textContent=city.city.toUpperCase()+' · '+city.roads.length+' LINE FEATURES';
+ chooseA=true;update()
+}
+function paths(start,block=()=>false){
+ const costs=new Map([[start,0]]),prev=new Map(),q=[start];
+ while(q.length){
+  q.sort((a,b)=>costs.get(b)-costs.get(a));const n=q.pop();
+  for(const e of n.links){
+   const v=e.a===n?e.b:e.a,c=costs.get(n)+e.d;
+   if(block(e)||c>=(costs.get(v)??Infinity))continue;
+   costs.set(v,c);prev.set(v,{n,e});if(!q.includes(v))q.push(v)
+  }
+ }
+ return {costs,path(end){
+  if(!prev.has(end))return null;
+  const steps=[];let v=end;
+  while(v!==start){const {n,e}=prev.get(v);steps.push({a:n,b:v,e,s:costs.get(n)});v=n}
+  return {steps:steps.reverse(),d:costs.get(end)}
+ }}
+}
+function sample(t,r=route){
+ const d=Math.max(0,Math.min(1,t))*r.d;
+ const step=r.steps.find(s=>s.s+s.e.d>=d)||r.steps.at(-1),f=(d-step.s)/step.e.d;
+ const mix=(a,b)=>a+(b-a)*f;
+ return {x:mix(step.a.x,step.b.x),y:mix(step.a.y,step.b.y),p:step.a.p.map((v,i)=>mix(v,step.b.p[i])),e:step.e}
+}
+function near(n,r){return edges.filter(e=>dist(e.a,n)<=r||dist(e.b,n)<=r)}
+function names(es){return unique(es.map(e=>e.name).filter(x=>x!=='Unnamed'))}
+function geo(es){return {type:'FeatureCollection',source:city.source,features:es.map(e=>({type:'Feature',properties:{name:e.name,LINEARID:e.id,MTFCC:e.kind,referenceOnly:true},geometry:{type:'LineString',coordinates:[e.a.p,e.b.p]}}))}}
+function download(name,obj){const a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)}
+function action(label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;$('options').append(b)}
+function ask(question,right,choices){
+ quiz=question;answer=String(right);
+ const items=unique([answer,...choices.map(String)]).slice(0,4).sort();
+ for(const item of items)action(item,()=>{$('result').textContent=question+'\n'+(item===answer?'Correct.':'Try again.')});
+ return question
+}
+let v,target,alt,zone,agents,blocked;
+function stop(){playing=false;$('play').textContent='Play preview'}
+function update(){
+ stop();progress=0;extra=[];alt=null;zone=null;agents=[];blocked=[];quiz='';answer='';
+ if(A===B)B=city.options[(city.options.indexOf(A)+1)%city.options.length];
+ $('start').value=city.options.indexOf(A);$('end').value=city.options.indexOf(B);
+ $('next').textContent=chooseA?'Next point · start':'Next point · finish';
+ route=paths(A).path(B);
+ const [name,desc,label,max]=activities[mode];
+ $('title').textContent=name;$('desc').textContent=desc;$('options').replaceChildren();
+ $('adjust').max=max;$('adjust').min=mode===8?4:1;$('adjust').step=mode===8?4:1;
+ v=+$('adjust').value;$('caption').textContent=label+'　'+v;
+ const km=route.d/1000,sec=km*90,p=sample(v/100),roads=names(route.steps.map(s=>s.e));
+ period=18;target=p;
+ const around=(n=A)=>{zone={n,r:v};extra=near(n,v);return names(extra)};
+ const compare=()=>alt?'Alternative '+fmt(alt.d/1000)+' km · '+fmt((alt.d-route.d)/1000)+' km added':'No alternative within this sample';
+ const locate=()=>{progress=v/100;return p.e.name+' · '+p.p.map(x=>x.toFixed(6)).join(', ')};
+ const sites=()=>[names(near(A,v)),names(near(B,v))];
+ const summary=(()=>{
+ switch(mode){
+ case 0:return roads.length+' named streets along the path. Follow the moving view.';
+ case 1:period=v/10;return 'Required average '+fmt(km*3600/v)+' km/h · ghost time '+fmt(sec)+' s. Preview at 10×.';
+ case 2:return 'Night scene · '+v+' m of visibility around your marker.';
+ case 3:period=v/10;return 'At 40 km/h the run takes '+fmt(sec)+' s. '+(sec<=v?'Within budget.':'Over budget.')+' Preview at 10×.';
+ case 4:return fmt(km*v/100)+' liters one way · '+fmt(km*2*v/100)+' liters round trip';
+ case 5:return v+' stops · '+fmt(km*2+v*2)+' minutes including travel at 30 km/h';
+ case 6:return 'Loaded $'+fmt(km*v/100)+' · empty at 70% $'+fmt(km*v*.007)+' · total $'+fmt(km*v*.017);
+ case 7:case 19:progress=v/100;return ask(mode===7?'Which street is marked?':'Identify the incident street.',p.e.name,names(edges));
+ case 8:{let a=(Math.atan2(B.x-A.x,A.y-B.y)*180/Math.PI+360)%360;
+ const dirs=v===4?['N','E','S','W']:['N','NE','E','SE','S','SW','W','NW'];return ask('Nearest direction from A to B?',dirs[Math.round(a*v/360)%v],dirs)}
+ case 9:progress=v/100;return ask('Match the marker to its LINEARID. Use the road record below.',p.e.id,edges.map(e=>e.id));
+ case 10:{let n=Math.ceil(v/20);return ask('How many trips are needed?',n,[n+1,n+2,Math.max(0,n-1)])}
+ case 11:blocked=[p.e];alt=paths(A,e=>e===p.e).path(B);return 'Close '+p.e.name+' at the red mark. '+compare();
+ case 12:return locate()+'\n'+p.e.kind+' · '+p.e.id;
+ case 13:return fmt(route.d*v)+' m² · '+fmt(route.d*v*.05)+' m³ at 5 cm depth';
+ case 14:return fmt(km*4+v*.5)+' minutes including '+v+' collections';
+ case 15:return around().length+' named streets · '+unique(extra.map(e=>e.id)).length+' source IDs with vertices in radius';
+ case 16:{const costs=paths(B).costs;agents=[A,...[.25,.65].map(t=>city.options[Math.floor(t*city.options.length)])];return agents.map((n,i)=>[costs.get(n),i+1]).sort((a,b)=>a[0]-b[0]).map(([m,i])=>'Unit '+i+' · '+fmt(m*.06/v)+' min').join('\n')}
+ case 17:return Math.ceil(v/20)+' waves with one bus · '+fmt((2*Math.ceil(v/20)-1)*km)+' km including returns between waves';
+ case 18:{let n=sample(.5);zone={n,r:v};blocked=near(n,v);let set=new Set(blocked);alt=paths(A,e=>set.has(e)).path(B);return blocked.length+' segments affected. '+compare()}
+ case 20:return around().slice(0,8).join(' · ')||'No named streets in radius';
+ case 21:return 'Concept only · '+fmt(v*400)+' m³ for a 20 × 20 m footprint. Height diagram exaggerated.';
+ case 22:around();return unique(extra.map(e=>e.kind)).map(k=>k+' · '+unique(extra.filter(e=>e.kind===k).map(e=>e.id)).length+' IDs').join('\n');
+ case 23:{const cost=paths(A).costs;extra=edges.filter(e=>cost.get(e.a)<=v&&cost.get(e.b)<=v);return names(extra).length+' named streets with both segment endpoints within budget'}
+ case 24:return v+' agents · '+fmt(km*v)+' aggregate km per cycle';
+ case 25:return 'One departure every '+fmt(3600/v)+' s · '+fmt(km*2)+' min each at 30 km/h';
+ case 26:period=route.d/14;return '1.0–1.8 m/s simulated walkers · 10× time · '+fmt(route.d/1.4/60)+' min at 1.4 m/s';
+ case 27:return fmt(v*40/3.6)+' m spacing at 40 km/h · '+Math.floor(3600/v)+' vehicles/hour theoretical flow';
+ case 28:action('Export PNG',()=>{let a=document.createElement('a');a.download='Blueback-shot.png';a.href=C.toDataURL();a.click()});return locate();
+ case 29:return '18-second tracking shot · '+roads.length+' named streets';
+ case 30:return 'Storyboard · '+(1900+v)+' · '+city.city+'\n2026 road geometry only. Historical alignment unverified.';
+ case 31:return locate()+'\n'+roads.slice(0,6).join(' → ');
+ case 32:locate();return JSON.stringify(window.BluebackGeo.nearest(...p.p));
+ case 33:around();action('Export GeoJSON',()=>download('Blueback-roads.geojson',geo(extra)));return extra.length+' segments with at least one vertex in the circle';
+ case 34:action('Export track',()=>download('Blueback-track.json',window.BluebackGeo.track(v)));return v+' samples · WGS84 longitude, latitude';
+ case 35:return states.filter(s=>100*s.acquired_unique_county_archives/s.expected_county_archives>=v).length+' of 51 jurisdictions at or above '+v+'% · '+assets.assets.length+' packages · '+fmt(assets.assets.reduce((s,x)=>s+x.bytes,0)/1e9)+' GB';
+ case 36:{const [a,b]=sites();return 'Nearby named streets · A '+a.length+' / B '+b.length+'\nNo customer or sales data.'}
+ case 37:return fmt(km*v)+' vehicle-km per hour · '+fmt(km*v*8)+' over eight hours';
+ case 38:return '$'+fmt(route.d*v)+' baseline · $'+fmt(route.d*v*1.15)+' with 15% reserve';
+ case 39:{const [a,b]=sites();return a.filter(x=>b.includes(x)).length+' names in both areas · '+unique([...a,...b]).length+' total distinct names'}
+ }
+ })();
+ $('result').textContent=summary;$('length').textContent=fmt(km)+' km baseline';draw()
+}
+function draw(){
+ const w=C.clientWidth,h=C.clientHeight,dpr=Math.min(devicePixelRatio,2);
+ if(C.width!==Math.round(w*dpr)||C.height!==Math.round(h*dpr)){C.width=Math.round(w*dpr);C.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+ const now=sample(progress);
+ origin=[0,29].includes(mode)?now:{x:0,y:0};
+ scale=mode===0?Math.min(w,h)/(2*v):Math.min(w/2900,h/2800)*(mode===29?v/100:1);
+ const xy=n=>[w/2+(n.x-origin.x)*scale,h/2+(n.y-origin.y)*scale];
+ function line(es,color,width){
+ ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();
+ for(const e of es){ctx.moveTo(...xy(e.a));ctx.lineTo(...xy(e.b))}ctx.stroke()
+ }
+ function dot(n,r,color,label=''){
+ const [x,y]=xy(n);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
+ if(label){ctx.fillStyle='#0a1522';ctx.textAlign='center';ctx.font='bold 12px system-ui';ctx.fillText(label,x,y+4)}
+ }
+ line(edges,'#36526a',1.3);line(edges.filter(e=>['S1100','S1200'].includes(e.kind)),'#557e99',3);
+ if(zone)dot(zone.n,zone.r*scale,'#73e8e32b');
+ if([36,39].includes(mode))for(const n of [A,B])dot(n,v*scale,'#73e8e333');
+ line(extra,'#b2a0ff',3);line(route.steps,'#58e5ca',4);if(alt)line(alt.steps,'#c99aff',4);
+ line(blocked,'#ff655a',6);if(mode===11)dot(target,7,'#ff655a');
+ let labels=new Set(),spots=[];
+ ctx.textAlign='center';ctx.font='12px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#091521';ctx.fillStyle='#c8dbea';
+ for(const e of edges){
+ if(!e.name||e.name==='Unnamed'||labels.has(e.name))continue;
+ let [x,y]=xy(e.a);if(x<55||x>w-55||y<25||y>h-20||spots.some(([a,b])=>Math.abs(a-x)<115&&Math.abs(b-y)<48))continue;
+ labels.add(e.name);spots.push([x,y]);ctx.strokeText(e.name,x,y);ctx.fillText(e.name,x,y)
+ }
+ if(mode===21){let [x,y]=xy(A);ctx.fillStyle='#ffbd76';ctx.fillRect(x-12,y-v,24,v)}
+ if(mode===1)dot(sample(Math.min(1,progress*v/(route.d*.09))),7,'#cec1ff');
+ if([3,5].includes(mode)){let count=mode===3?4:v;for(let i=1;i<=count;i++){let t=i/(count+1);dot(sample(t),6,progress>=t?'#fff':'#ff9865')}}
+ agents.forEach((n,i)=>dot(n,12,'#ff9865',i+1));
+ if(mode>=24&&mode<=27){
+ const count=mode===27?Math.ceil(route.d/(v*40/3.6)):v;
+ for(let i=0;i<count;i++){
+ let t=mode===26?progress*(1+(.8*i/Math.max(1,count-1)))/1.4:mode===25?(progress*3600-i*3600/v)/(route.d*.12):mode===27?progress-i*v*40/3.6/route.d:(progress+i/count)%1;
+ if(t>=0&&t<=1)dot(sample(t),4,'#ed9cfd')
+ }}
+ dot(A,11,'#84efdc','A');dot(B,11,'#fff','B');
+ if(mode===2){let [x,y]=xy(now);let g=ctx.createRadialGradient(x,y,0,x,y,v*scale);g.addColorStop(0,'#00000000');g.addColorStop(1,'#01020aee');ctx.fillStyle=g;ctx.fillRect(0,0,w,h)}
+ dot(now,6,'#ffc560');ctx.textAlign='left';ctx.fillStyle='#f1f5fc';ctx.font='12px system-ui';
+ ctx.fillText(mode===30?'Story '+(1900+v)+' · modern geometry':'N ↑   '+city.city+' · TIGER/Line 2026',10,17);
+ if(mode===28){ctx.strokeStyle='white';ctx.lineWidth=1;ctx.strokeRect(18,26,w-36,h-52)}
+ $('time').value=Math.round(progress*1000);
+ $('position').textContent=([7,19].includes(mode)?'Exercise':now.e.name)+' · '+now.p.map(x=>x.toFixed(5)).join(', ')+' · ID '+now.e.id+(mode===3?' · '+Math.min(4,Math.floor(progress*5))+'/4 markers':'')
+}
+window.BluebackGeo=Object.freeze({
+ nearest(lon,lat){
+ const [x,y]=city.center,q={x:(lon-x)*111320*Math.cos(y*Math.PI/180),y:(y-lat)*111132};
+ if(!Number.isFinite(q.x+q.y)||Math.abs(lon-x)>.016||Math.abs(lat-y)>.012)return null;
+ let best=Infinity,result;
+ for(const {a,b,d,name,id,kind} of edges){
+ const dx=b.x-a.x,dy=b.y-a.y,t=Math.max(0,Math.min(1,((q.x-a.x)*dx+(q.y-a.y)*dy)/(d*d)));
+ const m=dist(q,{x:a.x+t*dx,y:a.y+t*dy});
+ if(m<best){best=m;result={name,id,kind,meters:+fmt(m)}}
+ }return result
+ },
+ track(count){if(!Number.isInteger(count)||count<1||count>5000)throw RangeError();
+ return Array.from({length:count},(_,i)=>{let s=sample(i/Math.max(1,count-1));return {coordinates:s.p,id:s.e.id,referenceOnly:true}})},
+ features:()=>structuredClone(geo(edges))
+});
+function tick(t){
+ if(!playing)return;progress=Math.min(1,progress+(t-last)/(period*1000));last=t;draw();
+ if(progress===1)stop();else requestAnimationFrame(tick)
+}
+$('play').onclick=()=>{if(playing)return stop();if(progress>=1)progress=0;playing=true;$('play').textContent='Pause';last=performance.now();requestAnimationFrame(tick)};
+$('time').oninput=()=>{stop();progress=$('time').value/1000;draw()};
+$('adjust').oninput=update;
+$('save').onclick=()=>download('Blueback-report.json',{activity:activities[mode][0],city:city.city,source:city.source,sha256:city.sha256,parameter:activities[mode][2],value:v,result:$('result').textContent,baselineMeters:route.d,baseline:geo(route.steps.map(s=>s.e)),simulationOnly:true});
+$('inventory').onclick=()=>download('national-road-assets-v31.json',assets);
+fill('state',states.map(s=>s.name));$('state').onchange=()=>{const r=states[$('state').value];$('coverage').textContent=r.acquired_unique_county_archives+' / '+r.expected_county_archives+' archives · '+r.distinct_state_eligible_LINEARIDs+' eligible state IDs\n'+r.reference_packs};$('state').onchange();
+fill('group',groups);fill('city',cities.map(c=>c.city));
+$('group').onchange=()=>{let offset=4*$('group').value;fill('mode',activities.slice(offset,offset+4).map((a,i)=>(offset+i+1)+' · '+a[0]));$('mode').onchange()};
+$('mode').onchange=()=>{mode=4*$('group').value+Number($('mode').value);$('adjust').step=1;$('adjust').min=1;$('adjust').max=activities[mode][3];$('adjust').value=Math.ceil(activities[mode][3]/2);update()};
+$('city').onchange=load;$('reset').onclick=load;
+$('start').onchange=()=>{A=city.options[$('start').value];chooseA=false;update()};
+$('end').onchange=()=>{B=city.options[$('end').value];chooseA=true;update()};
+C.onclick=e=>{const q={x:origin.x+(e.offsetX-C.clientWidth/2)/scale,y:origin.y+(e.offsetY-C.clientHeight/2)/scale};
+ const n=city.options.reduce((a,b)=>dist(a,q)<dist(b,q)?a:b);
+ if(chooseA)A=n;else B=n;chooseA=!chooseA;update()};
+window.onresize=()=>draw();load();$('group').onchange()
+</script></html>

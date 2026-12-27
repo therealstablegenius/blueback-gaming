@@ -159,6 +159,30 @@ test('Truth Ave rounds fly on the kernel: each round steps a HyperAerospaceCore,
   assert.doesNotMatch(G + K + R, /from 'three'/); assert.doesNotMatch(K + R, /NASA[- ]certified|flight[- ]ready|endorsed by NASA/i);
 });
 
+test('flight kernel exports its public API and resolves relative wind in body axes', () => {
+  for (const name of ['ISA', 'WGS84', 'AtmosphereAeroSolver', 'GeodesyFrame', 'HyperAerospaceCore', 'AerospaceGNC', 'FixedQ32']) {
+    assert.ok(A[name], 'missing flight export ' + name);
+  }
+  function moments(q, velocity, enabled = true) {
+    const core = new A.HyperAerospaceCore(1 / 120);
+    core.wind.set([3, 4, 5]);
+    core.state.set(velocity.map((v, i) => v + core.wind[i]), 3);
+    core.state.set(q, 6);
+    if (enabled) core.cmAlpha = core.cnBeta = core.clBeta = 0.1;
+    const out = new Float64Array(13);
+    core._evalDerivative(core.state, out);
+    return Array.from(out.slice(10));
+  }
+  const identity = [1, 0, 0, 0], roll = [Math.SQRT1_2, 0, 0, Math.SQRT1_2];
+  const expected = moments(identity, [20, 10, 80]);
+  assert.ok(expected.every(v => Number.isFinite(v) && v !== 0));
+  // Rotate both the air-relative vector and the aircraft 90 degrees about Z.
+  const rotated = moments(roll, [-10, 20, 80]);
+  rotated.forEach((v, i) => assert.ok(Math.abs(v - expected[i]) < 1e-10));
+  assert.deepEqual(moments(roll, [0, 0, 0]), [0, 0, 0]);
+  assert.deepEqual(moments(roll, [20, 10, 80], false), moments(identity, [20, 10, 80], false));
+});
+
 
 function windScenario(altitude = 2000) {
   const flight = new A.HyperAerospaceCore();

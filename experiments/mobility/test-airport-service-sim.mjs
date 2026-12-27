@@ -130,3 +130,55 @@ test('wheel roll uses distance along the grade and stays fixed at each stop', ()
   changed.wheels[0].contact.y -= 100;
   assert.deepEqual(sim.sample(22), reference);
 });
+
+test('compound apron slope preserves ground contact and rigid wheel track', () => {
+  const delta = (a, b) => [a.x - b.x, a.y - b.y, a.z - b.z];
+  const dot = (a, b) => a.reduce((sum, value, i) => sum + value * b[i], 0);
+  for (const [grade, crossfall] of [[0, .04], [.03, .04], [-.03, -.04], [.03, -.04]]) {
+    for (const headingRadians of [0, Math.PI / 2, Math.PI, -Math.PI / 2, .61]) {
+      const fixture = createAirportServiceSim({origin, headingRadians, grade, crossfall});
+      const east = Math.sin(headingRadians);
+      const south = -Math.cos(headingRadians);
+      const travel = [east, grade, south];
+      const normal = [-grade * east + crossfall * south, 1, -grade * south - crossfall * east];
+      for (const time of [0, 8, ...boundaries.slice(1), 90]) {
+        const state = fixture.sample(time);
+        assert.equal(state.source, 'SIM');
+        assert.equal(Math.sign(state.bankRadians), Math.sign(crossfall));
+        assert.ok(Math.abs(state.bankRadians) < .05);
+        const [, left, right] = state.wheels;
+        const track = delta(right.contact, left.contact);
+        assert.ok(Math.abs(Math.hypot(...track) - 2.3) < 1e-11);
+        assert.ok(Math.abs(dot(track, travel)) < 1e-11);
+        assert.equal(Math.sign(track[1]), Math.sign(crossfall));
+        for (const wheel of state.wheels) {
+          assert.ok(Math.abs(dot(delta(wheel.contact, origin), normal)) < 1e-11);
+          const unitNormal = normal.map(value => value / Math.hypot(...normal));
+          const offset = delta(wheel.center, wheel.contact);
+          offset.forEach((value, i) => assert.ok(Math.abs(value - unitNormal[i] * wheel.radius) < 1e-11));
+        }
+      }
+    }
+  }
+});
+
+test('crossfall affects only ground pose and supports exact zero-slope replay', () => {
+  const options = {origin, headingRadians: .61, grade: .03};
+  const crowned = createAirportServiceSim({...options, crossfall: -.04});
+  const flat = createAirportServiceSim(options);
+  const zero = createAirportServiceSim({...options, crossfall: 0});
+  const repeat = createAirportServiceSim({...options, crossfall: -.04});
+  const travelState = ({wheels, bankRadians, ...state}) => state;
+  for (const time of [61, 8, 12, 67, 29, 0, 8]) {
+    assert.deepEqual(flat.sample(time), zero.sample(time));
+    const state = crowned.sample(time);
+    assert.deepEqual(state, repeat.sample(time));
+    assert.deepEqual(travelState(state), travelState(flat.sample(time)));
+    assert.deepEqual(state.wheels.map(wheel => wheel.rollRadians),
+      flat.sample(time).wheels.map(wheel => wheel.rollRadians));
+  }
+  assert.equal(flat.sample(8).bankRadians, 0);
+  for (const crossfall of [NaN, Infinity, '0.04', .051, .041]) {
+    assert.throws(() => createAirportServiceSim({...options, crossfall}), RangeError);
+  }
+});

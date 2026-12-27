@@ -13,10 +13,10 @@ const WHEELS = [
   {name: 'right-main', forward: -0.7, right: 1.15, radius: 0.36},
 ];
 
-export function createAirportServiceSim({origin, headingRadians, grade = 0}) {
-  if (!origin || ![origin.x, origin.y, origin.z, headingRadians, grade].every(Number.isFinite)
-      || Math.abs(grade) > 0.05) {
-    throw new RangeError('Expected a finite fictional apron origin, heading and grade within 5%');
+export function createAirportServiceSim({origin, headingRadians, grade = 0, crossfall = 0}) {
+  if (!origin || ![origin.x, origin.y, origin.z, headingRadians, grade, crossfall].every(Number.isFinite)
+      || Math.hypot(grade, crossfall) > 0.05) {
+    throw new RangeError('Expected a finite fictional apron origin, heading and slope within 5%');
   }
   const {x, y, z} = origin;
   const east = Math.sin(headingRadians);
@@ -25,8 +25,22 @@ export function createAirportServiceSim({origin, headingRadians, grade = 0}) {
   const cosPitch = Math.cos(pitchRadians);
   const sinPitch = Math.sin(pitchRadians);
   const tangent = {x: east * cosPitch, y: sinPitch, z: south * cosPitch};
+  const flatRight = {x: -south, z: east};
   const normal = {x: -east * sinPitch, y: cosPitch, z: -south * sinPitch};
-  const right = {x: -south, z: east};
+  const right = {x: flatRight.x, y: 0, z: flatRight.z};
+  if (crossfall !== 0) {
+    // The plane rises with along-track grade and rightward crossfall.
+    // Cross the unit travel tangent with the unit plane normal so the
+    // wheel track stays perpendicular to travel on a compound slope.
+    const scale = 1 / Math.hypot(1, grade, crossfall);
+    normal.x = (-east * grade - flatRight.x * crossfall) * scale;
+    normal.y = scale;
+    normal.z = (-south * grade - flatRight.z * crossfall) * scale;
+    right.x = tangent.y * normal.z - tangent.z * normal.y;
+    right.y = tangent.z * normal.x - tangent.x * normal.z;
+    right.z = tangent.x * normal.y - tangent.y * normal.x;
+  }
+  const bankRadians = Math.atan2(right.y, Math.hypot(right.x, right.z));
   const phases = [
     {name: 'TAXI_TO_FUEL', start: 0, end: 32},
     {name: 'FUELING', start: 32, end: 32, seconds: FUEL_SECONDS},
@@ -61,7 +75,7 @@ export function createAirportServiceSim({origin, headingRadians, grade = 0}) {
     const wheels = WHEELS.map(wheel => {
       const contact = {
         x: pavement.x + tangent.x * wheel.forward + right.x * wheel.right,
-        y: pavement.y + tangent.y * wheel.forward,
+        y: pavement.y + tangent.y * wheel.forward + right.y * wheel.right,
         z: pavement.z + tangent.z * wheel.forward + right.z * wheel.right,
       };
       return {
@@ -82,6 +96,7 @@ export function createAirportServiceSim({origin, headingRadians, grade = 0}) {
       ...pavement,
       headingRadians,
       pitchRadians,
+      bankRadians,
       wheels,
       speedMps,
       fuelFraction: START_FUEL_FRACTION + (1 - START_FUEL_FRACTION) * fuelProgress,
