@@ -61,12 +61,25 @@ export class KC3DWorksYard {
    * plan, window, site rules and defects; the outcome writes back to the
    * crew and to standing in the district served.
    */
-  runJob({ siteId, materialId, units, routeId, departHour = 7 } = {}) {
+  runJob({ siteId, materialId, units, routeId, departHour = 7, arriveHour: drivenHour, failedNote } = {}) {
     const routes = ROUTES[siteId]; if (!routes) return { ok: false, note: 'Unknown fictional site.' };
     const route = routes.find((r) => r.id === routeId) || routes[0];
-    const arriveHour = Math.round((departHour + route.hours) * 10) / 10;
+    const arriveHour = Number.isFinite(drivenHour) ? Math.round(drivenHour * 10) / 10 : Math.round((departHour + route.hours) * 10) / 10;
     const r = this.week.run({ siteId, materialId, units, arriveHour, spotter: this.crewIds.length >= 2 });
     if (!r.ok) return r;
+    // A driven shift (the dump sim) can fail on the ground in ways the
+    // plan never sees — the load came back, the load never left the bed.
+    // When it reports one, the yard's record follows the ground truth:
+    // the week's own entry is amended, the pay comes back, and standing
+    // is charged as a failure, exactly as a planned failure would be.
+    if (failedNote && r.result === 'completed') {
+      const rec = this.week.runs.at(-1);
+      if (rec && rec.site === siteId && rec.result === 'completed') {
+        this.week.earnings -= rec.pay; rec.pay = 0; rec.result = 'failed';
+        rec.problems = [...(rec.problems || []), String(failedNote)];
+      }
+      r.result = 'failed'; r.problems = [...(r.problems || []), String(failedNote)];
+    }
     const district = SITE_DISTRICTS[siteId];
     const held = r.result === 'completed';
     this.decisions.push({
