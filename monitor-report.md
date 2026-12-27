@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-27T03:06Z · Incident #83 dedicated verification
+2026-12-27T06:10Z · Incident #83 dedicated verification
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -22,6 +22,6 @@ Live verification continues to confirm stability under current load. Production 
 
 ### Verification performed this run
 - Live endpoints: /health, /game-rules, lobby
-- Source: src/index.ts (health/game-rules early returns), src/outage.ts, src/machine.ts (in-memory polls)
+- Source: src/index.ts (health/game-rules early returns + try/catch), src/outage.ts, src/machine.ts (in-memory polls)
 - wrangler.jsonc: SQLite-backed Machine DO confirmed
 - Updated this report only. All clear.
