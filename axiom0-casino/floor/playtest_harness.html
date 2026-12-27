@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The Gay Area — Staged Playtest Rig [UNREGISTERED]</title>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; overflow: hidden; background: #06090c; font-family: monospace; color: #cdeee3; }
+      #hud {
+        position: fixed; inset: 14px 14px auto 14px; z-index: 20;
+        display: flex; justify-content: space-between; gap: 12px; pointer-events: none;
+      }
+      .panel {
+        background: rgba(7, 12, 15, 0.82); border: 1px solid #284942;
+        padding: 10px 12px; max-width: 440px; pointer-events: auto;
+      }
+      .panel h2 { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.08em; color: #7ef9c6; }
+      .row { font-size: 11px; line-height: 1.45; color: #a7cbc0; }
+      #subtitle {
+        position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%); z-index: 20;
+        background: rgba(6, 10, 13, 0.88); border: 1px solid #2f574e;
+        padding: 10px 16px; max-width: 780px; width: calc(100% - 32px);
+        font-size: 13px; line-height: 1.4; color: #e8fbf4; text-align: center;
+      }
+      button {
+        background: #102421; color: #7ef9c6; border: 1px solid #35665b;
+        padding: 5px 9px; font: 11px monospace; cursor: pointer; margin-top: 6px; margin-right: 4px;
+      }
+      button:hover { background: #183631; }
+    </style>
+  </head>
+  <body>
+    <div id="hud">
+      <div class="panel">
+        <h2>STAGED PLAYTEST // GATE LOCKED</h2>
+        <div class="row" id="telemetry">Initializing local rig...</div>
+        <div>
+          <button id="btnAudio" type="button">Arm Audio</button>
+          <button id="btnCue" type="button">Next Cue [C]</button>
+          <button id="btnExportLog" type="button">Export Session Log</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h2>CONTROLS</h2>
+        <div class="row">WASD / Arrows: Move &amp; Surge | Shift: Sprint</div>
+        <div class="row">Space: Dodge Roll | Right-Click: Aim Lock</div>
+        <div class="row">Keys 1–9: Switch KC Level | Q/E: Meltdown -/+</div>
+      </div>
+    </div>
+
+    <div id="subtitle">Awaiting playtest input — route unregistered, script book untouched.</div>
+
+    <script type="module">
+      import { createOverTheMoonDirector } from './game_director_over_the_moon.js';
+
+      const director = createOverTheMoonDirector();
+      const telemetryEl = document.getElementById('telemetry');
+      const subtitleEl = document.getElementById('subtitle');
+
+      const keys = new Set();
+      let aiming = false;
+      let dodgeQueued = false;
+      let cueQueued = false;
+      const sessionLog = [];
+
+      window.addEventListener('keydown', (e) => {
+        const k = e.key.toLowerCase();
+        keys.add(k);
+        if (k === ' ') dodgeQueued = true;
+        if (k === 'c') cueQueued = true;
+        if (k >= '1' && k <= '9') {
+          const cfg = director.switchLevel(Number(k));
+          sessionLog.push({ t: performance.now(), event: 'LEVEL_SWITCH', level: cfg.id });
+        }
+      });
+      window.addEventListener('keyup', (e) => keys.delete(e.key.toLowerCase()));
+      window.addEventListener('mousedown', (e) => { if (e.button === 2) aiming = true; });
+      window.addEventListener('mouseup', (e) => { if (e.button === 2) aiming = false; });
+      window.addEventListener('contextmenu', (e) => e.preventDefault());
+      window.addEventListener('resize', () => director.resize());
+
+      document.getElementById('btnAudio').addEventListener('click', () => director.armAllAudio());
+      document.getElementById('btnCue').addEventListener('click', () => { cueQueued = true; });
+      document.getElementById('btnExportLog').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(sessionLog, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `kc_staged_playtest_${Date.now()}.json`;
+        a.click();
+      });
+
+      function pollInput() {
+        let moveX = (keys.has('d') || keys.has('arrowright') ? 1 : 0) - (keys.has('a') || keys.has('arrowleft') ? 1 : 0);
+        let moveZ = (keys.has('s') || keys.has('arrowdown') ? 1 : 0) - (keys.has('w') || keys.has('arrowup') ? 1 : 0);
+
+        const gp = navigator.getGamepads?.()[0];
+        if (gp) {
+          if (Math.abs(gp.axes[0]) > 0.15) moveX = gp.axes[0];
+          if (Math.abs(gp.axes[1]) > 0.15) moveZ = gp.axes[1];
+          if (gp.buttons[0]?.pressed) dodgeQueued = true;
+          if (gp.buttons[6]?.pressed) aiming = true;
+        }
+
+        const meltdownDelta = (keys.has('e') ? 0.35 : 0) - (keys.has('q') ? 0.35 : 0);
+        const input = {
+          moveX,
+          moveZ,
+          sprint: keys.has('shift'),
+          aiming,
+          dodgePressed: dodgeQueued,
+          forceCue: cueQueued,
+          meltdownDelta,
+        };
+        dodgeQueued = false;
+        cueQueued = false;
+        return input;
+      }
+
+      let last = performance.now();
+      let frameCount = 0;
+      function frame(now) {
+        requestAnimationFrame(frame);
+        const dt = (now - last) * 0.001;
+        last = now;
+        frameCount++;
+
+        const state = director.step(dt, pollInput());
+        if (!state) return;
+
+        if (frameCount % 6 === 0) {
+          const rs = state.actionState.runnerState;
+          telemetryEl.textContent =
+            `LVL ${state.level}/9 | PHASE ${rs.phase} | SPD ${state.actionState.velocity.speed.toFixed(1)}m/s | ` +
+            `CABLE ${(rs.cableTension * 100).toFixed(0)}% | ACC ${(state.actionState.shot.accuracyScore * 100).toFixed(0)}% | ` +
+            `CORTEX ${(state.meltdownIndex * 100).toFixed(0)}%`;
+
+          if (state.activeCue) {
+            subtitleEl.textContent = `[${state.activeCue.cueId} // ${state.activeCue.register}] ${state.activeCue.line}`;
+          }
+        }
+      }
+      requestAnimationFrame(frame);
+    </script>
+  </body>
+</html>
