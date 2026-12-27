@@ -6,6 +6,7 @@ on:
       - 'axiom0-casino/floor/ems-planning-preview.js'
       - 'axiom0-casino/floor/kc-3d.html'
       - 'test-ems-planning-preview.mjs'
+      - 'test-ems-planning-preview-browser.mjs'
       - 'package.json'
       - 'deploy/build-casino.mjs'
       - '.github/workflows/ems-planning-preview-verification.yml'
@@ -24,6 +25,22 @@ jobs:
         with:
           node-version: '24'
       - run: node --test test-ems-planning-preview.mjs test-public-safety-manager.mjs
+  browser-preview:
+    name: Isolated EMS planning and call-manager browser
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: node --test test-ems-planning-preview-browser.mjs
   release-regression:
     name: Existing games and release regression
     runs-on: ubuntu-latest

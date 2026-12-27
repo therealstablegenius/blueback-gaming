@@ -55,7 +55,8 @@ export function mountPlanningPreview(panel) {
   const form = panel.querySelector('[data-ems-form]');
   const summary = panel.querySelector('[data-ems-summary]');
   const detail = panel.querySelector('[data-ems-detail]');
-  if (!form || !summary || !detail) return;
+  const run = panel.querySelector('[data-ems-run]');
+  if (!form || !summary || !detail || !run) return;
   function update(event) {
     event?.preventDefault();
     try {
@@ -77,5 +78,6 @@ export function mountPlanningPreview(panel) {
   panel.dataset.emsMounted = 'true';
   form.addEventListener('submit', update);
   update();
+  run.disabled = false;
 }
 if (typeof document !== 'undefined') mountPlanningPreview(document.querySelector('[data-ems-planning]'));

@@ -51,11 +51,12 @@ test('unsupported inputs never silently become a live or unbounded scenario', ()
 });
 test('UI mount is idempotent, reruns only its own fictional form and clears stale results', () => {
   const inputs={demand:{value:'1'},throughput:{value:'5'},traffic:{value:'1'},diversion:{checked:false}};
-  const summary={},detail={}; let submit, mounts=0, prevented=0;
+  const summary={},detail={},run={disabled:true}; let submit, mounts=0, prevented=0;
   const form={elements:{namedItem:k=>inputs[k]},addEventListener:(event,fn)=>{assert.equal(event,'submit');submit=fn;mounts++;}};
-  const panel={dataset:{},querySelector:k=>({'[data-ems-form]':form,'[data-ems-summary]':summary,'[data-ems-detail]':detail}[k])};
+  const panel={dataset:{},querySelector:k=>({'[data-ems-form]':form,'[data-ems-summary]':summary,'[data-ems-detail]':detail,'[data-ems-run]':run}[k])};
   mount(null); mount(panel);mount(panel);
   assert.equal(mounts,1);
+  assert.equal(run.disabled,false);
   assert.match(summary.textContent,/26 hypothetical requests; 23 within modeled capacity; 3 above capacity/);
   inputs.diversion.checked=true;submit({preventDefault(){prevented++;}});
   assert.equal(prevented,1);
@@ -71,6 +72,8 @@ test('actual map and assembly include accessible SIM-only preview without replac
   assert.match(html,/<details data-ems-planning>/);
   assert.match(html,/not Kansas City coverage or operational guidance/);
   assert.match(html,/data-ems-summary role="status"/);
+  assert.match(html,/<form data-ems-form method="dialog">/);
+  assert.match(html,/data-ems-run disabled/);
   assert.match(html,/src="\.\/ems-planning-preview\.js"/);
   assert.match(html,/data-safety-service="EMS"/);
   assert.match(build,/'public-safety-manager\.js','ems-planning-preview\.js'/);

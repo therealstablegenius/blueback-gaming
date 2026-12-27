@@ -50,14 +50,14 @@
  <details data-ems-planning>
   <summary>Fictional EMS capacity planning</summary>
   <p>SIM only · illustrative fixture v1 (2026-12-27). Invented sectors, demand and travel times; not Kansas City coverage or operational guidance.</p>
-  <form data-ems-form>
+  <form data-ems-form method="dialog">
    <p><label>Three-hour call wave <select name="demand"><option value="1">Baseline</option><option value="2">Double demand</option></select></label></p>
    <p><label>Hypothetical capacity per station per hour <select name="throughput"><option value="3">3</option><option value="5" selected>5</option><option value="8">8</option></select></label></p>
    <p><label>Travel-time multiplier <select name="traffic"><option value="1">1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label></p>
    <p><label><input name="diversion" type="checkbox"> One invented hospital unavailable</label></p>
-   <button type="submit">Run fictional wave</button>
+   <button type="submit" data-ems-run disabled>Run fictional wave</button>
   </form>
-  <p data-ems-summary role="status">SIM preview loading.</p>
+  <p data-ems-summary role="status">SIM preview unavailable until the local planning module loads.</p>
   <p data-ems-detail></p>
   <p>Two invented stations and hospitals; each modeled request uses one slot at both. Capacity resets hourly. No carryover, clinical prioritization or dispatch; travel time excludes all other response intervals.</p>
  </details>
