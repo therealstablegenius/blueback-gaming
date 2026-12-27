@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blueback | Triple-bottom clearance lab</title><link rel="stylesheet" href="yard-clearance.css"></head>
+<body><header><a href="/simulation-lab/">Blueback University</a><a href="vehicle-practice.html?vehicle=triples">Vehicle lab</a></header>
+<main><h1>Triple-bottom clearance lab</h1><p class="lead">Move the original six-part classroom rig through the marked gate without touching a cone boundary. Fictional local yard; no real driving limits or certification.</p>
+<div class="layout"><section class="stage"><div class="stagebar"><span id="graphics" role="status">Initializing 3D</span><label><input id="envelopes" type="checkbox" checked> Footprints</label></div><canvas id="scene" aria-label="3D yard and articulated rig" tabindex="0"></canvas>
+<p id="status" role="status">Ready. Inspect all six footprint boundaries.</p>
+<div class="controls" aria-label="Driving controls"><button data-key="KeyW">Accelerate (W)</button><button data-key="KeyA">Left (A)</button><button data-key="KeyD">Right (D)</button><button data-key="Space">Brake (Space)</button></div>
+<p class="hint">Hold a control by touch, mouse or keyboard. Use W/A/D/Space with the canvas focused. All six footprints must pass the gate.</p></section>
+<aside><label>Scenario<select id="scenario"><option value="clear">Clear gate</option><option value="obstructed">Center obstruction</option></select></label>
+<div class="actions"><button id="start">Start exercise</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
+
+<dl><div><dt>Speed</dt><dd id="speed">0.0 m/s</dd></div><div><dt>Closest part</dt><dd id="closest">—</dd></div><div><dt>Current clearance</dt><dd id="margin">—</dd></div><div><dt>Last part progress</dt><dd id="rear">—</dd></div><div><dt>Articulation</dt><dd id="angle">0°</dd></div><div><dt>Simulation tick</dt><dd id="tick">0</dd></div></dl>
+<div class="actions"><button id="narrate">Narrate instructions</button><button id="export">Export local result</button></div>
+<p class="hint">Contact uses rectangular teaching footprints and circular cone-base bounds, sampled at 120 Hz. It is not collision validation of a real truck. Contact or a yard limit stops the exercise. Reduced motion uses a fixed wide view.</p></aside></div>
+</main><script type="module" src="yard-clearance.js"></script></body></html>
