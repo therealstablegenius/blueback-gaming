@@ -1,0 +1,1305 @@
+{
+  "schema": "blueback-simulation-standards-coverage-v1",
+  "asOf": "2026-12-27T02:56:00-06:00",
+  "rosterSource": "5653f869097be2e72c50605dae300e43dc44a756",
+  "baseSchool": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "baseMain": "6489e4ca4993f1bf9f62402b1e8b378f189de66c",
+  "statusLegend": {
+    "partial": "specific tested capability only, not standards conformance",
+    "unverified": "not checked this pass",
+    "not applicable": "outside selected room use case",
+    "researched": "official reference reviewed, no implementation or conformance",
+    "blocked": "specific unmet gate or unavailable evidence"
+  },
+  "domains": {
+    "physics": {
+      "specs": "ASAM OpenDRIVE, OpenSCENARIO, OpenCRG; ITTC; Featherstone; MLS-MPM, XPBD, LBM, SPH",
+      "revisionLicense": "ASAM OpenDRIVE 1.9.0 (2026-05-19) and OpenSCENARIO XML 1.4.0 (2026-05-08) official descriptions consulted; no schema/library adoption or redistribution, others not independently checked. ITTC 7.5-02-06-03 rev 05 (effective 2024) reviewed as public documentation only. No procedure or data adoption.",
+      "source": [
+        "https://www.asam.net/standards/detail/opendrive/",
+        "https://www.asam.net/standards/detail/openscenario-xml/",
+        "https://www.ittc.info/media/11868/75-02-06-03.pdf"
+      ]
+    },
+    "spatial": {
+      "specs": "OpenUSD/UsdPhysics, OGC 3D Tiles 1.1/CDB, glTF 2.0, WGS84/ECEF/ENU",
+      "revisionLicense": "requested version only; maturity and license not checked"
+    },
+    "distributed": {
+      "specs": "IEEE 1516 HLA, IEEE 1278 DIS, SISO RPR FOM, OMG DDS",
+      "revisionLicense": "not checked"
+    },
+    "syntheticSensorRender": {
+      "specs": "ASAM OSI, Khronos ANARI, EMVA 1288, PBRT",
+      "revisionLicense": "not checked"
+    },
+    "agents": {
+      "specs": "Recast/Detour, RVO2/ORCA, Behavior Trees, GOAP and JSON Schema memory",
+      "revisionLicense": "not checked"
+    },
+    "atmosphereOcean": {
+      "specs": "ISO 2533, US Standard Atmosphere, NRLMSISE-00, JONSWAP/Pierson-Moskowitz, WMM, EGM2008",
+      "revisionLicense": "reference density only; other revisions/licenses not checked"
+    },
+    "vva": {
+      "specs": "NASA-STD-7009B Change 1 active 2024-03-05; NASA-HDBK-7009B active 2026-02-03; IEEE 1730 DSEEP, ASME V&V 10/20/40",
+      "revisionLicense": "NASA official public docs consulted, equations/principles only; other revisions/licenses not checked",
+      "source": [
+        "https://standards.nasa.gov/standard/nasa/nasa-std-7009",
+        "https://standards.nasa.gov/standard/nasa/nasa-hdbk-7009"
+      ]
+    },
+    "hardware": {
+      "specs": "Structure-of-arrays, NASA/JPL Power of Ten, MISRA C++:2023, SAB/Atomics, Q32.32 or IEEE-754 tolerances",
+      "revisionLicense": "not checked; no language-specific compliance, no new external libraries"
+    }
+  },
+  "entries": [
+    {
+      "id": "cdl",
+      "lastWorkerPass": "2026-12-27",
+      "state": "tested reserve drafts #294–296",
+      "blockers": "City-world docking, shared Graphics gate and actual hardware.",
+      "next": "Verify source-backed hazard map, route handoff, mobile controls",
+      "specialist": "CDL and route hazards specialist",
+      "candidateGameIntegrations": "I-70, Kansas City 3D, Start Yo Diesel",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only",
+      "evidence": "https://github.com/therealstablegenius/blueback-gaming/pull/296"
+    },
+    {
+      "id": "yard",
+      "lastWorkerPass": "2026-12-27T00:56:22-06:00",
+      "state": "verified bounded reserve room; no production release",
+      "blockers": "Full school QA fails inherited Azure duplicate wx, main build missing modules; browser software only; no continuous swept collision, validated OEM dimensions or integration/entry link; existing solver hitch snap and low desktop frame pacing.",
+      "next": "Coordinate canonical shared geometry reserve; test actual hardware, source-backed articulation/envelopes, swept contact and accessibility; approved opt-in school entrance only after release gate.",
+      "specialist": "Articulated driving yard specialist",
+      "candidateGameIntegrations": "I-70, Start Yo Diesel",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "120 Hz inherited articulated solver plus analytic rotated rectangle/circular-cone sampled clearance; 90 angle cases, 6 footprints, halt and replay; actual contact and solver dynamics unvalidated. ASAM researched only."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Explicit local teaching metres X/Z; assumed footprints and cone circumscription; no WGS84, georeferenced road data or interchange implementation."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Local isolated single-user room; no HLA/DIS/RPR/DDS or network synchronization."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Actual Three.js scene reused original vehicle groups, visual bounds, materials and instanced static geometry. No sensor simulation, ANARI, OSI, EMVA or photometric validation."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No NPCs or agent behaviors in this room."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Fictional static yard; no weather, water or live feeds."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "2026-12-27 Node 45/45, Chromium software browser controls, contact, screenshots, no-WebGL, context loss/recovery. NASA public credibility guidance; no independent physical validation or certification."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Bounded 12 substeps with explicit IEEE-754 tolerance; final software desktop p50/p95/p99 33.4/100.1/116.6 ms, mobile emulation 16.7/16.8/66.6 ms; actual hardware and memory/latency unverified."
+        }
+      },
+      "ordinaryGameIntegration": "None. Standalone school URL in reserve; ordinary vehicle-practice, I-70, KC, Diesel, Truth Ave, multiplayer untouched; full interaction regressions unverified.",
+      "evidence": "docs/engineering/yard-clearance-2026-12-27.md",
+      "code": [
+        "axiom0-casino/floor/yard-clearance-core.js",
+        "axiom0-casino/floor/yard-clearance.js"
+      ],
+      "tests": [
+        "school-simulators/yard-clearance.test.mjs",
+        "school-simulators/test-yard-clearance-browser.py"
+      ],
+      "owner": "Simulation Standards & Graphics / Yard specialist"
+    },
+    {
+      "id": "aircraft",
+      "lastWorkerPass": "2026-12-26",
+      "state": "prototype-tested-offline-not-integrated",
+      "blockers": "Host integration, actual WebGL/mobile/visual, shared syntax and full regression gates",
+      "next": "Opt-in classroom host integration in independent branch after review",
+      "specialist": "Fixed-wing aviation specialist",
+      "candidateGameIntegrations": "Sky Run, airport worlds",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "atc",
+      "lastWorkerPass": "2026-12-26T21:56:00-06:00",
+      "state": "prototype-tested-webgl-standalone-not-menu-integrated",
+      "blockers": "Host entrance overlaps school #281 and airport #218/#274; actual devices/audio, full build, ordinary game interactions and issue #260 unresolved",
+      "next": "Coordinate opt-in entrance; instructor review of fictional evidence; compare actual hardware latency and recovery",
+      "specialist": "Tower decision lab specialist",
+      "candidateGameIntegrations": "Airport worlds, Sky Run",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "dump",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Verify virtual interlock and new equipment models",
+      "specialist": "Heavy equipment and dump truck specialist",
+      "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "law",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand fictional case record and source-reviewed rubrics",
+      "specialist": "Law and moot court specialist",
+      "candidateGameIntegrations": "Courtroom, Kansas City 3D",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "swim",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Verify lap counting, visual technique and accessible controls",
+      "specialist": "Swimming academy specialist",
+      "candidateGameIntegrations": "The Long Swim",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "broker",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand deterministic replay and accounting reconciliation",
+      "specialist": "Paper market execution specialist",
+      "candidateGameIntegrations": "Universe finance rooms",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "barber",
+      "lastWorkerPass": "2026-12-26T23:00:00-06:00",
+      "state": "prototype-tested-webgl-standalone-not-menu-integrated",
+      "blockers": "Stylized mannequin; segment contact is abstract, not actual tool physics. Existing live school workflow and draft #281 overlap; actual hardware, audio, instructor review, game host integration and main #260/full gates unresolved.",
+      "next": "Coordinate optional barber entrance with Truth Ave/Howard Mall and school owner; add multi-view service progression, geometry detail and actual hardware tests without replacing live school service workflow.",
+      "specialist": "Barber academy specialist",
+      "candidateGameIntegrations": "Truth Ave, Howard Mall",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "blockchain",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Validate toy fork and settlement reconciliation",
+      "specialist": "Blockchain and ledger specialist",
+      "candidateGameIntegrations": "Universe finance rooms",
+      "priorRosterBaseline": "interactive prototype",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "aircraft-engine",
+      "lastWorkerPass": "2026-12-26T19:52:00-06:00",
+      "state": "prototype-tested-webgl-standalone-not-menu-integrated",
+      "blockers": "Full build and regression blocked; instructor review, physical hardware, audio listening and menu integration pending",
+      "next": "Independent host entrance after overlap review; connect written prompts without replacing existing school/game behavior",
+      "specialist": "Aircraft Engine Maintenance Lab specialist",
+      "candidateGameIntegrations": "Airport worlds, Sky Run",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "helicopter",
+      "lastWorkerPass": "2026-12-26T23:56:00-06:00",
+      "state": "reserve-tested-physical-3d-school-host",
+      "blockers": "Full school QA duplicate wx, actual hardware and instructor review; ordinary game integration unverified",
+      "next": "Convergence/ground envelope, blade dynamics, detailed cockpit and shadows; opt-in host compatibility after rotation.",
+      "specialist": "Rotorcraft Safety & Decision Lab specialist",
+      "candidateGameIntegrations": "Airport worlds, Blueback Estates",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "120 Hz SI rigid translation, virtual pitch/roll/yaw response, vector thrust, gravity, linear damping, flat skid-plane; no Featherstone or validated 6-DOF/rotor aerodynamics."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Local +Y up, metres; original 3D local scene, no WGS84/ENU/OGC/USD/glTF exchange validated."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Offline single-user room; local fixed tick, no HLA/DIS/DDS or network."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Original Three r170 real WebGL render, no calibrated synthetic sensor/OSI/ANARI/EMVA or PBRT conformance."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Manual controls; no NPC navigation or external dialogue."
+        },
+        "atmosphereOcean": {
+          "status": "partial",
+          "note": "Constant standard sea-level density assumption 1.225 kg/m³; no atmosphere profile, geodesy or live observations."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "NASA-STD-7009B and HDBK-7009B reviewed; 10 tests including analytic freefall/hover, replay, limits, fault, skid contact; no independent physical validation."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Bounded 12 substeps, float arithmetic deterministic same runtime/tick commands; software desktop/mobile render and timing only, no actual GPU/cross-platform determinism."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "airplane-preflight",
+      "lastWorkerPass": "2026-12-26T20:53:00-06:00",
+      "state": "prototype-tested-webgl-standalone-not-menu-integrated",
+      "blockers": "Host menu, full build/graphics and ordinary-mode regression, instructor review, physical GPU/mobile, audio listening and screen-reader testing pending",
+      "next": "Coordinate school and MCI owners; check instructor-reviewed content and opt-in host entrance; keep normal gameplay untouched",
+      "specialist": "Airplane Preflight Academy specialist",
+      "candidateGameIntegrations": "Airport worlds, Sky Run",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "tugboat",
+      "lastWorkerPass": "2026-12-27T02:56:00-06:00",
+      "state": "tested reserve",
+      "blockers": "No hydrodynamic or real-hull validation, physical device or audio check. Full shared graphics and regression gates open.",
+      "next": "Measure physical-device rendering and control response. Expand berth alignment and engage an instructor for a fictional vessel-motion review.",
+      "specialist": "Tugboat Harbor Decision Lab specialist",
+      "candidateGameIntegrations": "Gulf Fleet, River Run",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Oriented planar capsule and swept clearance against buoys and quays. ITTC 2024 revision 05 reference reviewed."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Original local hull and harbor dimensions. No surveying or spatial interchange."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Isolated local room."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Existing original 3D models, verified software WebGL. Sensor and photometric accuracy unverified."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "Manual tug control and static objects."
+        },
+        "atmosphereOcean": {
+          "status": "researched",
+          "note": "ITTC context reviewed. The room has a static water plane."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "45/45 Node, 2/2 assembled preview browser profiles. Physical validation pending."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "Bounded sweep intervals, software requestAnimationFrame samples. Real device performance unverified."
+        }
+      },
+      "ordinaryGameIntegration": "School preview only. Gulf Fleet and River Run are potential game integrations.",
+      "evidence": "docs/engineering/tug-clearance-2026-12-27.md",
+      "code": [
+        "axiom0-casino/floor/practice3d-core.js",
+        "axiom0-casino/floor/practice3d-specs.js"
+      ]
+    },
+    {
+      "id": "maritime-duo",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop two-vessel harbor visualization",
+      "specialist": "Cruise & Cargo Bridge Academy specialist",
+      "candidateGameIntegrations": "Gulf Fleet, River Run",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "forklift",
+      "lastWorkerPass": "2026-12-27T01:47:30-06:00",
+      "state": "tested reserve exercise",
+      "blockers": "Shared gates red, physical validation, real hardware, recovery and cargo geometry still open.",
+      "next": "Verify swept cargo footprint and real-device controls in an isolated pass.",
+      "specialist": "Small & Large Lift Academy specialist",
+      "candidateGameIntegrations": "Start Yo Diesel, Kansas City 3D, Prospect",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "partial",
+          "note": "Discrete kinematic fork offset, height and alignment constraints, bounded travel."
+        },
+        "spatial": {
+          "status": "partial",
+          "note": "Local model-space metres. No geographic or interchange reference."
+        },
+        "distributed": {
+          "status": "not applicable",
+          "note": "Local single-user exercise."
+        },
+        "syntheticSensorRender": {
+          "status": "partial",
+          "note": "Original mesh and articulated carriage. No sensor rendering or photometric calibration."
+        },
+        "agents": {
+          "status": "not applicable",
+          "note": "No agents in this exercise."
+        },
+        "atmosphereOcean": {
+          "status": "not applicable",
+          "note": "Static fictional enclosure."
+        },
+        "vva": {
+          "status": "partial",
+          "note": "41 Node cases and two software browser profiles. ASME V&V 10 2019 (R2025) researched from official page. No conformance."
+        },
+        "hardware": {
+          "status": "partial",
+          "note": "SwiftShader rAF sample with software baseline and touch emulation. No physical GPU or memory measurement."
+        }
+      },
+      "ordinaryGameIntegration": "School room opt-in; no game integration exercised.",
+      "owner": "Simulation Standards & Graphics / Forklift specialist",
+      "evidence": "docs/engineering/forklift-lift-2026-12-27.md",
+      "code": [
+        "axiom0-casino/floor/practice3d-forklift.js"
+      ],
+      "tests": [
+        "school-simulators/forklift-lift.test.mjs",
+        "school-simulators/forklift-lift-browser.py"
+      ]
+    },
+    {
+      "id": "wind-turbine",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop virtual turbine component view",
+      "specialist": "Wind Turbine Energy-Isolation Lab specialist",
+      "candidateGameIntegrations": "I-70, Kansas City 3D",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "blacksmith",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop nonweapon decorative project visualization",
+      "specialist": "Decorative Metalwork Heat & Safety Lab specialist",
+      "candidateGameIntegrations": "Kansas City 3D, Howard Mall",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "construction",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop fictional site hazard observation scene",
+      "specialist": "Construction Site Safety Academy specialist",
+      "candidateGameIntegrations": "Kansas City 3D, Truth Ave",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "bodywork",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand nonclinical consent and boundary scenarios",
+      "specialist": "Touch & Bodywork: Boundaries specialist",
+      "candidateGameIntegrations": "Adult vocational curriculum only",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "zoo",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop fictional animal-care environment and welfare log",
+      "specialist": "Zoo Enclosure & Biosecurity specialist",
+      "candidateGameIntegrations": "Kansas City 3D, Truth Ave",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "consent",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Keep nonexplicit adult communication separate from children’s courses",
+      "specialist": "Adult Consent & Pacing specialist",
+      "candidateGameIntegrations": "Adult curriculum only",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "corrections",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop humane fictional record accountability and de-escalation",
+      "specialist": "Corrections: Humane Accountability specialist",
+      "candidateGameIntegrations": "Prison Sim, Courtroom",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "range",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Maintain nonoperational safety and custody exercises",
+      "specialist": "Range Safety & Custody specialist",
+      "candidateGameIntegrations": "Adult vocational curriculum only",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "vault",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Improve fictional reconciliation holds and accountability",
+      "specialist": "Vault Custody & Audit specialist",
+      "candidateGameIntegrations": "Adult vocational curriculum only",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "metacognition",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Add optional evidence and learning reflection",
+      "specialist": "Metacognition: Evidence & Calibration specialist",
+      "candidateGameIntegrations": "University, suitable games",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    },
+    {
+      "id": "metacognition_ops",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand uncertainty and evidence calibration",
+      "specialist": "Metacognition: Operational Reasoning specialist",
+      "candidateGameIntegrations": "University, suitable games",
+      "priorRosterBaseline": "decision lab",
+      "standards": {
+        "physics": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "spatial": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "distributed": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "syntheticSensorRender": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "agents": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "atmosphereOcean": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "vva": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        },
+        "hardware": {
+          "status": "unverified",
+          "note": "Not assessed for this specialist this pass; no conformance claim."
+        }
+      },
+      "ordinaryGameIntegration": "unverified; candidate targets only"
+    }
+  ],
+  "nextEligible": "dump",
+  "reason": "CDL covered by PRs 294–296. Forklift selected among unworked equipment labs for a bounded real interaction upgrade. Check dump and maritime for overlap before next pass.",
+  "previousEvidence": "https://github.com/therealstablegenius/blueback-gaming/pull/297",
+  "portfolioBaseline": "https://github.com/therealstablegenius/blueback-gaming/pull/272",
+  "currentEvidence": "docs/engineering/tug-clearance-2026-12-27.md",
+  "carryForward": "The 26 other specialist rows carry forward the prior documented coverage and limitations."
+}

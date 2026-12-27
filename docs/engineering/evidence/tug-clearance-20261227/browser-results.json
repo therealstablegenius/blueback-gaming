@@ -1,0 +1,66 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "samples": 60,
+    "idleRafMsP50P95P99": {
+      "harbor-base": [
+        16.7,
+        33.3,
+        283.4
+      ],
+      "harbor-reserve": [
+        16.7,
+        16.8,
+        100.1
+      ]
+    },
+    "bowContactCount": {
+      "harbor-base": 0,
+      "harbor-reserve": 1
+    },
+    "checkpoints": 3,
+    "routeContacts": 0,
+    "localJsonExport": true,
+    "pageErrors": [],
+    "externalRequests": []
+  },
+  {
+    "profile": "mobile-reduced-motion",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "samples": 60,
+    "idleRafMsP50P95P99": {
+      "harbor-base": [
+        16.7,
+        16.7,
+        16.8
+      ],
+      "harbor-reserve": [
+        16.7,
+        16.7,
+        16.8
+      ]
+    },
+    "bowContactCount": {
+      "harbor-base": 0,
+      "harbor-reserve": 1
+    },
+    "checkpoints": 3,
+    "routeContacts": 0,
+    "localJsonExport": true,
+    "pageErrors": [],
+    "externalRequests": []
+  }
+]
