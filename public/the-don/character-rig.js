@@ -94,6 +94,66 @@ function sculptHead(parent,skin,don,civilian){
   }
   return mesh(parent,geo,skin,0,.02,0);
 }
+// Don-only iris and pupil: low-profile indexed surfaces bound to the existing
+// sclera, rather than nested ellipsoids that protrude like beads. Original
+// radial vertex coloration adds a limbal ring without a texture or new draw.
+const IRIS_SAMPLES=32;
+const SCLERA_X=.059,SCLERA_Y=.021,SCLERA_Z=.013;
+function buildDonEyeDisk(gaze,material,radius,rings,name,palette=null){
+  const g=new T.BufferGeometry(),xy=[],indices=[],colors=[];
+  for(let row=0;row<rings.length;row++){
+    const r=rings[row],count=r===0?1:IRIS_SAMPLES;
+    for(let i=0;i<count;i++){
+      const a=i*2*Math.PI/IRIS_SAMPLES;xy.push(r*Math.cos(a),r*Math.sin(a));
+      if(palette){
+        const c=new T.Color(palette[row]);
+        const fiber=.92+.12*Math.sin(a*13+row*.3)+.06*Math.cos(a*23-row*.55);
+        c.multiplyScalar(fiber);colors.push(c.r,c.g,c.b);
+      }
+    }
+  }
+  if(rings[0]===0){
+    for(let i=0;i<IRIS_SAMPLES;i++)indices.push(0,1+i,1+(i+1)%IRIS_SAMPLES);
+  }else for(let row=0;row<rings.length-1;row++){
+    for(let i=0;i<IRIS_SAMPLES;i++){
+      const a=row*IRIS_SAMPLES+i,b=row*IRIS_SAMPLES+(i+1)%IRIS_SAMPLES;
+      const c=a+IRIS_SAMPLES,d=b+IRIS_SAMPLES;
+      indices.push(a,c,d,a,d,b);
+    }
+  }
+  const pos=new T.Float32BufferAttribute(new Float32Array(xy.length/2*3),3);
+  pos.setUsage(T.DynamicDrawUsage);
+  g.setAttribute('position',pos);g.setIndex(indices);
+  if(palette)g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  const disk=mesh(gaze,g,material);disk.name=name;
+  disk.scale.set(radius,radius,1);disk.userData={xy,lift:palette ? .00065 : .0011};
+  // All surface points track the sclera. The two layers share an overlapping
+  // circular edge; the small pupil offset prevents coplanar z fighting.
+  updateDonEyeDisk(disk,0,0);return disk;
+}
+function updateDonEyeDisk(disk,offset,depthOffset){
+  const {xy,lift}=disk.userData,p=disk.geometry.attributes.position,r=disk.scale.x;
+  for(let i=0;i<p.count;i++){
+    const x=xy[i*2],y=xy[i*2+1];
+    const z=SCLERA_Z*Math.sqrt(Math.max(0,1-((offset+x*r)/SCLERA_X)**2-((y*r)/SCLERA_Y)**2));
+    p.setXYZ(i,x,y,z-depthOffset+lift);
+  }
+  p.needsUpdate=true;disk.geometry.computeVertexNormals();
+  disk.geometry.computeBoundingBox();disk.geometry.computeBoundingSphere();
+}
+function buildDonIris(gaze,dark){
+  const irisMat=mat(0xffffff,.37);irisMat.vertexColors=true;
+  buildDonEyeDisk(gaze,irisMat,.018,[.49,.60,.74,.91,1],'don-iris-surface',
+    [0x52635f,0x7e9a9c,0x668891,0x506c76,0x30474f]);
+  const pupilMat=dark.clone();pupilMat.color.setHex(0x11191d);pupilMat.roughness=.36;
+  buildDonEyeDisk(gaze,pupilMat,.0094,[0,1],'don-pupil-surface');
+  gaze.userData.donEyeOffset=0;
+}
+function updateDonIris(gaze){
+  if(gaze.userData.donEyeOffset===gaze.position.x)return;
+  gaze.userData.donEyeOffset=gaze.position.x;
+  for(const disk of gaze.children)updateDonEyeDisk(disk,gaze.position.x,gaze.position.z);
+}
 // Don-only eyelid surfaces: the outer edge is buried in the original
 // sculpt, while the inner edge tracks the existing expressive eye aperture.
 // No detached socket disc or floating capsule over the upper eyelid.
@@ -556,10 +616,13 @@ export function buildCharacterRig(don=false,civilian=false){
     const opening=group(eye,0,0,.019);
     ell(opening,white,0,0,0,.059,.021,.013);
     // Keep iris and pupil on the same gaze carrier, separate from the eyelids.
-    // At neutral the existing geometry and eye depth are unchanged.
+    // Other characters retain the original geometry and eye depth.
     const gaze=group(opening);
-    ell(gaze,mat(don?0x64818d:0x584637,.43),0,0,.011,.018,.018,.006);
-    ell(gaze,dark,0,0,.016,.009,.012,.003);
+    if(don)buildDonIris(gaze,dark);
+    else{
+      ell(gaze,mat(0x584637,.43),0,0,.011,.018,.018,.006);
+      ell(gaze,dark,0,0,.016,.009,.012,.003);
+    }
     // The Don has attached deforming lids; the other rigs keep their original cover.
     const lids=don?buildDonLids(eye,skin):null;
     const lid=lids?null:ell(eye,skin,0,.023,.018,.064,.012,.015);
@@ -769,6 +832,7 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
     gaze.position.x=u.gazeX;
     // Follow the shallow ellipsoid's surface instead of floating the iris above it.
     gaze.position.z=.013*(Math.sqrt(1-(u.gazeX/.059)**2)-1);
+    if(u.don)updateDonIris(gaze);
     u.eyes[i].opening.scale.y=Math.max(u.eyes[i].lids ? .006 : .045,(1+face.eye-u.hurt*.22)*(1-blink*(u.eyes[i].lids ? .999 : .96)));
     if(u.eyes[i].lids)updateDonLids(u.eyes[i].lids,u.eyes[i].opening.scale.y);
     else u.eyes[i].lid.position.y=.023-blink*.017;

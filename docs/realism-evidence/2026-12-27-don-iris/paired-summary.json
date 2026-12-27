@@ -1,0 +1,128 @@
+{
+  "variantCount": 4,
+  "sameCamera": true,
+  "noUncaughtPageErrors": true,
+  "profiles": [
+    {
+      "profile": "desktop",
+      "role": "ally",
+      "camera": [
+        0.12500393694587583,
+        2.4041679789819583,
+        1.0416994745489654
+      ],
+      "target": [
+        0,
+        2.3625,
+        0
+      ],
+      "before": {
+        "meshCount": 4,
+        "vertices": 884,
+        "triangles": 1408,
+        "camera": [
+          0.12500393694587583,
+          2.4041679789819583,
+          1.0416994745489654
+        ],
+        "target": [
+          0,
+          2.3625,
+          0
+        ],
+        "calls": 41,
+        "renderedTriangles": 16544,
+        "three": "170"
+      },
+      "after": {
+        "meshCount": 4,
+        "vertices": 386,
+        "triangles": 576,
+        "camera": [
+          0.12500393694587583,
+          2.4041679789819583,
+          1.0416994745489654
+        ],
+        "target": [
+          0,
+          2.3625,
+          0
+        ],
+        "calls": 41,
+        "renderedTriangles": 15712,
+        "three": "170"
+      },
+      "movementBefore": 1.2,
+      "movementAfter": 0.7670000000000072,
+      "inspectionBefore": {
+        "height": 213,
+        "onScreen": true
+      },
+      "inspectionAfter": {
+        "height": 212,
+        "onScreen": true
+      }
+    },
+    {
+      "profile": "touch",
+      "role": "don",
+      "camera": [
+        0.20833989490979304,
+        2.4319466316365976,
+        1.7361657909149422
+      ],
+      "target": [
+        0,
+        2.3625,
+        0
+      ],
+      "before": {
+        "meshCount": 4,
+        "vertices": 884,
+        "triangles": 1408,
+        "camera": [
+          0.20833989490979304,
+          2.4319466316365976,
+          1.7361657909149422
+        ],
+        "target": [
+          0,
+          2.3625,
+          0
+        ],
+        "calls": 44,
+        "renderedTriangles": 17184,
+        "three": "170"
+      },
+      "after": {
+        "meshCount": 4,
+        "vertices": 386,
+        "triangles": 576,
+        "camera": [
+          0.20833989490979304,
+          2.4319466316365976,
+          1.7361657909149422
+        ],
+        "target": [
+          0,
+          2.3625,
+          0
+        ],
+        "calls": 44,
+        "renderedTriangles": 16352,
+        "three": "170"
+      },
+      "movementBefore": 1.2,
+      "movementAfter": 1.1669999999999983,
+      "inspectionBefore": {
+        "height": 212,
+        "onScreen": true
+      },
+      "inspectionAfter": {
+        "height": 212,
+        "onScreen": true
+      }
+    }
+  ],
+  "scope": "Software WebGL; not frame-time or physical-device benchmark"
+}

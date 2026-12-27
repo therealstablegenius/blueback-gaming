@@ -1,0 +1,12 @@
+✔ Don iris and circular pupil have shallow continuous indexed relief, radial color and lower triangle count (195.827252ms)
+ℹ [{"triangles":288,"vertices":193,"pupilAspect":1,"colorVertices":160},{"triangles":288,"vertices":193,"pupilAspect":1,"colorVertices":160}]
+✔ actual sclera ray contact across neutral, gaze extremes and expression pairs: no iris gap or bead protrusion (1019.021341ms)
+ℹ {"minLift":0.000649303145861424,"maxLift":0.001384279893153817,"misses":0,"samples":2520,"maxGaze":0.019562330516028653}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1524.185937

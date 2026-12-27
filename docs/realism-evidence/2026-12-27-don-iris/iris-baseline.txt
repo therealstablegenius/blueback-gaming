@@ -1,0 +1,53 @@
+✖ Don iris and circular pupil have shallow continuous indexed relief, radial color and lower triangle count (185.050861ms)
+ℹ [{"triangles":704,"vertices":442,"pupilAspect":0.7499999999999999,"colorVertices":0},{"triangles":704,"vertices":442,"pupilAspect":0.7499999999999999,"colorVertices":0}]
+✖ actual sclera ray contact across neutral, gaze extremes and expression pairs: no iris gap or bead protrusion (1022.919347ms)
+ℹ {"minLift":-0.0018071009924067755,"maxLift":0.006439605655924829,"misses":0,"samples":2520,"maxGaze":0.019562330516028653}
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1843.729666
+
+✖ failing tests:
+
+test at the-don-tests/iris-contact.test.mjs:20:1
+✖ Don iris and circular pupil have shallow continuous indexed relief, radial color and lower triangle count (185.050861ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'don-iris-surface'
+  
+      at TestContext.<anonymous> (file:///tmp/blueback-don-eye-20261227/baseline/the-don-tests/iris-contact.test.mjs:27:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'don-iris-surface',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/iris-contact.test.mjs:48:1
+✖ actual sclera ray contact across neutral, gaze extremes and expression pairs: no iris gap or bead protrusion (1022.919347ms)
+  AssertionError [ERR_ASSERTION]: colored surfaces overlap and follow the actual sclera rather than projecting as detached beads
+      at TestContext.<anonymous> (file:///tmp/blueback-don-eye-20261227/baseline/the-don-tests/iris-contact.test.mjs:71:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
