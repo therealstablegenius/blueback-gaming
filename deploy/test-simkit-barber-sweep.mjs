@@ -1,0 +1,20 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+const fixture=resolve(process.env.SIMKIT_FIXTURE||'dist-casino/casino-floor');
+const T=await import(pathToFileURL(resolve(fixture,'three.module.js')));
+const {initial,prepare,power,select,move,summary,allSummary,createBarberScene,clipPose,COUNT}=await import(pathToFileURL(resolve(fixture,'kc3d/simkit-barber-sweep-model.js')));
+const active=()=>power(prepare(initial()),true);
+function sweep(s,grade,reverse=false){for(let i=0;i<=100;i+=5)move(s,reverse?100-i:i,grade);}
+test('initial contrast targets and bounds',()=>{const s=initial();assert.deepEqual(allSummary(s),{match:12,long:48,short:0});assert.equal(COUNT,12);assert.equal(s.values.length,5);assert.equal(initial('invalid').preset,'contrast');});
+test('station interlock and tool-off movement',()=>{let s=initial();power(s,true);assert.equal(s.enabled,false);sweep(s,1);assert.deepEqual(allSummary(s),{match:12,long:48,short:0});});
+test('gradual forward contact completes only selected region',()=>{const s=active();sweep(s,2);assert.deepEqual(summary(s),{match:12,long:0,short:0,target:2});assert.equal(summary(s,1).long,12);});
+test('reverse sweep is deterministic',()=>{const s=active();move(s,100,2);sweep(s,2,true);assert.equal(summary(s).match,12);});
+test('large jumps do not shorten',()=>{const s=active();assert.deepEqual(move(s,100,1),{changed:0,contact:false});assert.equal(summary(s).long,12);});
+test('overtrim cannot be reversed by longer setting',()=>{const s=active();sweep(s,1);sweep(s,3,true);assert.equal(summary(s).short,12);assert.equal(summary(initial()).short,0);});
+test('zone selection disables power, resets position',()=>{const s=active();move(s,100,1);select(s,1);assert.equal(s.enabled,false);assert.equal(s.position,0);sweep(s,1);assert.equal(summary(s).long,12);power(s,true);move(s,0,1);sweep(s,1);assert.equal(summary(s).match,12);});
+test('invalid grade or position cannot shorten',()=>{const s=active();for(const x of [NaN,Infinity,-2,101])assert.equal(move(s,x,1).changed,0);assert.equal(s.position,0);move(s,5,4);assert.equal(summary(s).long,12);});
+test('both geometry tiers have finite matrices and bounded instance count',()=>{for(const low of [false,true]){const m=createBarberScene(T,{low});m.sync(initial());assert.equal(m.hair.count,low?480:960);assert.equal(m.anchors.length,m.hair.count);const matrix=new T.Matrix4();for(let i=0;i<m.hair.count;i++){m.hair.getMatrixAt(i,matrix);assert.ok(matrix.elements.every(Number.isFinite));}for(const a of m.anchors)assert.ok(Math.abs(a.normal.length()-1)<1e-8);m.dispose();}});
+test('contact updates hair height and tool pose, no replacement geometry',()=>{const m=createBarberScene(T),s=active(),matrix=new T.Matrix4();m.sync(s);m.hair.getMatrixAt(0,matrix);const before=new T.Vector3().setFromMatrixScale(matrix).y;move(s,5,1);m.sync(s);m.hair.getMatrixAt(0,matrix);assert.ok(new T.Vector3().setFromMatrixScale(matrix).y<before);assert.ok(m.clip.position.distanceTo(clipPose(T,0,5).position)<1e-10);m.dispose();});
+test('all poses normalized and geometries dispose once',()=>{const m=createBarberScene(T);for(let z=0;z<5;z++)for(let p=0;p<=100;p+=5){const v=clipPose(T,z,p);assert.ok(v.position.toArray().every(Number.isFinite));assert.ok(Math.abs(v.quaternion.length()-1)<1e-8);}let n=0;m.hair.geometry.addEventListener('dispose',()=>n++);m.dispose();m.dispose();assert.equal(n,1);});
