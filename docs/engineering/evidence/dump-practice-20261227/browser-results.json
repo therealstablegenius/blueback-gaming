@@ -1,0 +1,58 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "baselineRafMs": [
+      16.7,
+      49.9,
+      1183.3
+    ],
+    "candidateRafMs": [
+      16.7,
+      16.8,
+      16.8
+    ],
+    "sampleCount": 60,
+    "distance": 36.82928594055908,
+    "ticks": 1070,
+    "peakDegrees": 44.69070802020421,
+    "complete": true,
+    "obstructionCleared": true,
+    "errors": [],
+    "external": []
+  },
+  {
+    "profile": "mobile-reduced-motion",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "baselineRafMs": [
+      16.7,
+      16.7,
+      1083.3
+    ],
+    "candidateRafMs": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "sampleCount": 60,
+    "distance": 37.517288972278294,
+    "ticks": 1083,
+    "peakDegrees": 44.69070802020421,
+    "complete": true,
+    "obstructionCleared": true,
+    "errors": [],
+    "external": []
+  }
+]
