@@ -179,3 +179,17 @@ The browser tests use a disposable loopback demo and block external media. Physi
 The patched UI passed locally, including opening Music in the 3D walk drawer and reopening it in Studio after the transition. The initial release was held. The main revision used for this candidate, `a4211711`, already lacks the `HyperAerospaceCore` and `ISA` exports used by several bundled games. The deployed revision `e1307e14` still provides them.
 
 After the flight kernel repair, the combined candidate passed the full local browser audio check, including the 3D exit. Physical speakers and third-party playback remain unverified.
+
+## December 27, 2026 — HRM opening media recovery (reserve)
+
+On main c0c40bb09dd47c06d5dc4af470c158252aa273b4 the lobby and floor each used a single child source. A loopback 404 for the opening MP4 left the introductory screen up until Skip. Desktop and emulated 390px touch reproduced the issue on both pages. The available local checkout matches main's two opening scripts and both HTML source blobs. This is a local failure injection, with no production media outage established.
+
+Both players now give the sole MP4 URL directly to the video element so its error persists even when the browser discovers the failure before the scripts load. An unavailable intro returns visitors to the lobby or hallway, with the floor route guard preserving room deep links. A lobby replay retries the failed source and restores focus to its trigger if the retry also fails. Autoplay refusal still leaves the normal controls available. The floor bundle retains the original source path and existing fallback substitution.
+
+Build the casino and run `CHROMIUM_PATH=/path/to/chromium python deploy/check-intro-media-recovery.py`. The loopback test forces the media 404, checks fallback and replay focus, and checks ordinary Skip on both surfaces at desktop and emulated mobile widths. It blocks all nonlocal traffic and mutes Chromium output. Physical playback, other browsers and independent provider availability remain outside this check.
+
+## December 27, 2026 — independent ELI Studio interruption regression coverage (reserve)
+
+The current Studio and mixer source blobs match GitHub main `9050710a16fed8f7226a78e29a153c77e9d34714`. Added `deploy/check-studio-interruptions.py`: in a disposable loopback casino, deny wake-lock requests until explicitly allowed, verify a manual retry and release, use keyboard Escape or touch to close the Studio menu, close the real Chromium audio context, then verify a genuine tap creates a replacement context. A sampled replacement-bus signal exceeds the threshold in both desktop and 390px touch emulation. Continue the pattern, leave Studio, and require its pattern state and the simulated wake lock to be released. External requests and WebSockets are blocked; Chromium is muted. This establishes browser signals and recovery behavior, not audible speakers or actual OS wake-lock permissions.
+
+The test passed in both viewports without page errors. No new runtime regression was reproduced in this supplemental check; the previously diagnosed intro media and graphics issues remain reserved. No production player actions, data, payments, odds, pushes or deployments were performed. The current hosted Cloudflare run fails on the existing missing AxiomHyperEngine export, and the Azure check fails before deployment. The root and release gates remain blocked. Do not release.

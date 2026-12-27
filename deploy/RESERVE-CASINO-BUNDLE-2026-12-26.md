@@ -1,0 +1,9 @@
+# Casino bundle QA for December 26, 2026
+
+Current main at `c54cb4338a5fbcc3d0813129f242d8aa22d1b2a6` failed the full casino module-closure gate. The bundler reported missing imports from Courtroom (`court-cases.js` and `court-people.js`), Start Yo Diesel (`simkit-dynamics.js`), and Kansas City in 3D (`kmkc-scenarios.js`). The duplicate `wx` declaration in the aircraft module was a separate existing blocker. The already-tested reserve fix `58f0676ea91a0c692cbd2e6a7d80f12d2d6db362` was carried forward with its original attribution.
+
+The packaging fix adds the existing entry-point files and their local imports to the explicit floor list, including the two court pages already registered in the router. No course, scene, odds, payment, or authentication logic is changed. The full module check remains enabled. The regression test builds the bundle, resolves both existing court aliases and checks the bytes of the packaged entries and dependencies over loopback. The focused test passed after correcting the test to call the existing redirect resolver.
+
+Production audit used read-only requests on stable public build `2b697dfa8c852c0348f28db04cdda2b4470ab0fb`. It matched all 93 asset hashes, served 26 route shells, and returned DEMO_ONLY. Mobile Chromium rendered all ten table entries, the 16-pad Studio menu, Classic 777 controls and the TV guide. The public diagnostic measured an Ezmerelda welcome signal and a persisted mute. Desktop and mobile layout were checked in isolated Chromium and the matching local build exercised receipt failures, gameplay with disposable demo data, verified narration and 3D audio controls. Live provider playback and physical phone audio are pending. The source has a shared lobby opening video and poster. A separate HRM cut remains unavailable in Git.
+
+Branch is held in reserve. Main and production received no changes. Evaluate the full gates against this branch before any release decision.

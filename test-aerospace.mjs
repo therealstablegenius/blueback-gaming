@@ -182,3 +182,15 @@ test('flight kernel exports its public API and resolves relative wind in body ax
   assert.deepEqual(moments(roll, [0, 0, 0]), [0, 0, 0]);
   assert.deepEqual(moments(roll, [20, 10, 80], false), moments(identity, [20, 10, 80], false));
 });
+
+test('wind and angular-rate vectors remain distinct in quaternion integration', () => {
+  const c = new A.HyperAerospaceCore(1 / 120);
+  c.setWind(23, -11, 7);
+  c.state[6] = 1;
+  c.state[7] = c.state[8] = c.state[9] = 0;
+  c.state[10] = 0.4; c.state[11] = -0.6; c.state[12] = 0.8;
+  const derivative = new Float64Array(13);
+  c._evalDerivative(c.state, derivative);
+  assert.ok(Math.abs(derivative[6]) < 1e-12);
+  assert.deepEqual([...derivative.slice(7, 10)], [0.2, -0.3, 0.4]);
+});

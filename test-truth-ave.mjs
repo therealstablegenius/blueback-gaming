@@ -15,7 +15,7 @@ const three = pathToFileURL(resolve('node_modules/three/build/three.module.js'))
 async function floor(name) {
  const src = readFileSync(join('axiom0-casino/floor', name), 'utf8')
    .replaceAll("'../../truth-ave-episodes/", "'" + pathToFileURL(resolve('truth-ave-episodes')).href + '/')
-   .replaceAll("'./three.module.js'", `'${three}'`).replace(/from '\.\/([\w-]+)\.js'/g, (m, n) => `from './${n}.mjs'`);
+   .replaceAll("'./three.module.js'", `'${three}'`).replace(/from (['"])\.\/([\w-]+)\.js\1/g, (m, quote, n) => `from ${quote}./${n}.mjs${quote}`);
  writeFileSync(join(dir, name.replace(/\.js$/, '.mjs')), src);
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }

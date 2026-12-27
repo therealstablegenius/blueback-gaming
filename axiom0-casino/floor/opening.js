@@ -65,6 +65,12 @@
   $('openingEnter').addEventListener('click', enterHallway);
   if (video) {
     video.addEventListener('ended', enterHallway);
+    function recoverUnavailableOpening() {
+      if (parseRoute(window.location.hash).view === 'opening') enterHallway();
+    }
+    video.addEventListener('error', recoverUnavailableOpening);
+    // The video can fail before this script runs.
+    if (video.error) recoverUnavailableOpening();
     BBAudio.media($('openingSound'),video);
     if (reducedMotion) {
       // Final seal frame (poster) + Enter; no motion forced.

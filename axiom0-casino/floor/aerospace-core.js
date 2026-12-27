@@ -568,11 +568,11 @@ export class HyperAerospaceCore {
     out[4] = this.force[1] * invM;
     out[5] = this.force[2] * invM;
     // Quaternion kinematics (Hamilton, zero-alloc)
-    const wx = s[10], wy = s[11], wz = s[12];
-    out[6] = 0.5 * (-qx * wx - qy * wy - qz * wz);
-    out[7] = 0.5 * ( qw * wx + qy * wz - qz * wy);
-    out[8] = 0.5 * ( qw * wy - qx * wz + qz * wx);
-    out[9] = 0.5 * ( qw * wz + qx * wy - qy * wx);
+    const omegaX = s[10], omegaY = s[11], omegaZ = s[12];
+    out[6] = 0.5 * (-qx * omegaX - qy * omegaY - qz * omegaZ);
+    out[7] = 0.5 * ( qw * omegaX + qy * omegaZ - qz * omegaY);
+    out[8] = 0.5 * ( qw * omegaY - qx * omegaZ + qz * omegaX);
+    out[9] = 0.5 * ( qw * omegaZ + qx * omegaY - qy * omegaX);
     out[10] = this.torque[0] * this.invInertia[0];
     out[11] = this.torque[1] * this.invInertia[1];
     out[12] = this.torque[2] * this.invInertia[2];

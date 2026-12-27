@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {buildCasino} from './deploy/build-casino.mjs';
-import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
+import {siteAssetPath,sitePagePolicy,siteRedirect} from './src/site-assets.ts';
 import {GAMES} from './src/table-games.ts';
 import {RULES} from './src/slot-engine.ts';
 import {MachineCore,SECURITY} from './src/machine.ts';
@@ -26,6 +26,32 @@ test('full casino build contains real media, game links, all cabinets and 3D por
  assert.ok(walk.includes('ray.intersectObjects(portals)'));
  assert.deepEqual(readFileSync(join(out,'media/rooms.webp')),readFileSync('public/media/rooms.webp'));
  assert.equal(readFileSync(join(out,'media/blueback-opening.mp4')).subarray(4,8).toString(),'ftyp');
+});
+test('existing court, KC 3D and diesel entry points ship their local modules', async () => {
+  assert.equal(siteRedirect('/court-3d'), '/casino-floor/court-3d.html');
+  assert.equal(siteRedirect('/court-evidence'), '/casino-floor/court-evidence.html');
+  const entries = {
+    'courtroom.js': ['court-cases.js', 'court-people.js', 'court-offences.js'],
+    'court-3d.html': ['court-3d.css', 'court-3d.js', 'court-3d-core.js'],
+    'court-evidence.html': ['court-evidence.js', 'simkit-court-view.js', 'simkit-law.js', 'simkit-rig.js'],
+    'kc-3d.js': ['kmkc-scenarios.js', 'simkit-aviation.js', 'simkit-core.js'],
+    'diesel.js': ['simkit-dynamics.js'],
+  };
+  const server = localServer(new MachineCore(openStore()), { assetsDir: out });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  try {
+    const origin = 'http://127.0.0.1:' + server.address().port;
+    const bundledFiles = Object.entries(entries).flatMap(([entry, dependencies]) => [entry, ...dependencies]);
+    for (const file of bundledFiles) {
+      const path = '/casino-floor/' + file;
+      const response = await fetch(origin + path);
+      assert.equal(response.status, 200, path);
+      assert.deepEqual(Buffer.from(await response.arrayBuffer()), readFileSync(join(out, path.slice(1))), path);
+    }
+  } finally {
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+  }
 });
 test('scope CSP only to pages requiring the existing 3D or standalone rendering',()=>{
  assert.equal(siteAssetPath('/casino-floor/'),'/casino-floor/index.html');
