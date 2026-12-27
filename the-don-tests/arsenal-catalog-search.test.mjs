@@ -682,3 +682,53 @@ test('comparison inspection reuses canonical preview, closes before replacing op
   assert.equal(writes,0);
  }finally{globalThis.document=previous;}
 });
+
+test('catalog utility shortcuts compare all other utilities in every role and chapter without changing loadouts',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const store={};let writes=0,opener=null,closed=0;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:k=>store[k],setItem:(k,v)=>{writes++;store[k]=v}},
+    onPreview:(id,trigger)=>{opener=trigger;trigger.setAttribute('aria-expanded','true')},
+    onClosePreview:()=>{if(opener){assert.ok(opener.parent?.parent?.parent,'preview closes before comparison card removal');opener.setAttribute('aria-expanded','false');opener=null;closed++}},
+    onMessage:()=>{},previewButton});
+  const section=wrapper.children.find(n=>n.id==='utility-compare'),compare=section.children.find(n=>n.id==='utility-compare-select'),body=section.children.find(n=>n.id==='utility-compare-body'),cards=body.children[0];
+  const controls=wrapper.children.find(n=>n.id==='equipment-controls');
+  const search=controls.children.find(n=>n.id==='equipment-search'),filter=controls.children.find(n=>n.id==='equipment-filter'),domain=controls.children.find(n=>n.id==='equipment-domain');
+  const rows=catalog.querySelectorAll('[data-asset-id]');
+  const direct=id=>rows.find(r=>r.dataset.assetId===id).children.find(n=>n.dataset.compareUtility===id);
+  assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.compareUtility)).length,UTILITY.length);
+  for(const role of ['don','ally'])for(const chapter of EPISODES){
+   ui.setRole(role,chapter.id);catalogToggle.click();
+   const equipped=ui.selection(role);
+   assert.ok(direct(equipped).disabled);
+   assert.equal(compare.value,'');assert.ok(body.hidden);
+   for(const item of UTILITY.filter(i=>i.id!==equipped)){
+    search.value=item.name;search.dispatchEvent(new Event('input'));
+    filter.value='utility';filter.dispatchEvent(new Event('change'));
+    domain.value=item.domain;domain.dispatchEvent(new Event('change'));
+    const button=direct(item.id);
+    assert.ok(!button.disabled);
+    assert.equal(button.getAttribute('aria-label'),'Compare '+item.name+' with equipped utility');
+    assert.equal(button.getAttribute('aria-controls'),'utility-compare-body');
+    button.click();
+    assert.equal(compare.value,item.id);assert.ok(compare.focused&&!body.hidden);
+    assert.equal(cards.children[0].dataset.utilityId,equipped);
+    assert.equal(cards.children[1].dataset.utilityId,item.id);
+    assert.equal(cards.children[1].dataset.compatible,String(utilityChapterFit(item,chapter).compatible));
+    assert.equal(search.value,item.name);assert.equal(filter.value,'utility');assert.equal(domain.value,item.domain);
+    assert.equal(select.value,equipped);assert.equal(ui.selection(role),equipped);assert.equal(writes,0);
+    const preview=cards.children[1].children.find(n=>n.dataset.comparePreview===item.id);
+    preview.click();assert.equal(preview.getAttribute('aria-expanded'),'true');
+    const before=closed;button.click();assert.equal(closed,before+1);assert.equal(preview.getAttribute('aria-expanded'),'false');
+   }
+  }
+  ui.setRole('don',9);catalogToggle.click();direct('float').click();
+  body.children[1].click();assert.equal(writes,1);
+  assert.equal(ui.selection('don'),'float');assert.equal(ui.selection('ally'),'mender');
+  assert.equal(compare.value,'');assert.ok(body.hidden);
+  assert.ok(direct('float').disabled);assert.ok(!direct('harbor').disabled);
+ }finally{globalThis.document=previous;}
+});

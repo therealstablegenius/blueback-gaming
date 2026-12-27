@@ -7,7 +7,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   let role='ally',episode=1;
   const labels={baseline:'Standard issue',utility:'Playable utility',concept:'Design concept only',vehicle:'Playable in vehicle operations'};
   for(const item of UTILITY){const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;select.append(option)}
-  const equipButtons=new Map(),utilityDetails=new Map();
+  const equipButtons=new Map(),compareButtons=new Map(),utilityDetails=new Map();
   const chapter=()=>EPISODES.find(ep=>ep.id===episode);
   const chapterFit=item=>utilityChapterFit(item,chapter());
   function utilityDetail(item){
@@ -73,11 +73,16 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     compareSelect.value=prior!==select.value&&validUtility(prior)?prior:'';
     showComparison();
   }
-  compareSelect.addEventListener('change',()=>{
+  function chooseComparison(id,focus=false){
+    // Catalog shortcuts and the native select share the same read-only path.
     // Close before removing the previous comparison opener. No detached
     // button can retain aria-expanded or receive focus on a later dismissal.
-    onClosePreview();showComparison();
-  });
+    onClosePreview();
+    compareSelect.value=validUtility(id)&&id!==select.value?id:'';
+    showComparison();
+    if(focus)compareSelect.focus();
+  }
+  compareSelect.addEventListener('change',()=>chooseComparison(compareSelect.value));
   compareAction.addEventListener('click',()=>{
     const view=utilityComparison(select.value,compareSelect.value,chapter());
     if(!view)return;
@@ -94,6 +99,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       b.setAttribute('aria-pressed',String(equipped));
       b.setAttribute('aria-label','Equip '+itemFor(id).name+' for '+(role==='don'?'The Don':'ally'));
       b.textContent=equipped?'Equipped':'Equip utility';
+      compareButtons.get(id).disabled=equipped;
     }
     updateComparisonOptions(resetComparison);
   }
@@ -138,6 +144,12 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
         utilityDetails.set(item.id,details);
         const b=document.createElement('button');b.type='button';b.dataset.equip=item.id;
         b.addEventListener('click',()=>equip(item.id));equipButtons.set(item.id,b);row.append(b);
+        const compare=document.createElement('button');compare.type='button';compare.dataset.compareUtility=item.id;
+        compare.textContent='Compare utility';
+        compare.setAttribute('aria-label','Compare '+item.name+' with equipped utility');
+        compare.setAttribute('aria-controls','utility-compare-body');
+        compare.addEventListener('click',()=>{if(item.id!==select.value)chooseComparison(item.id,true)});
+        compareButtons.set(item.id,compare);row.append(compare);
       }
       if(item.ready==='vehicle'){
         const link=document.createElement('a');link.textContent='Open vehicle operations';link.dataset.vehicle=item.id;

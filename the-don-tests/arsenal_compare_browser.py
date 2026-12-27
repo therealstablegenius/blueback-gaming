@@ -35,10 +35,26 @@ def run(browser,mobile):
     expect(select).to_have_value(current)
     expect(pane).to_be_hidden()
     prior=page.evaluate("localStorage.getItem('bb-the-don-loadout-v1')")
+    # Start with the actual locker, not the standalone comparison select.
+    # Narrow the list, open the candidate comparison without equipping, and
+    # verify the filter context survives the jump to the comparison controls.
+    candidate='caretaker' if mobile else 'float'
+    page.locator('#equipment-toggle').click()
+    page.locator('#equipment-filter').select_option('utility')
+    domain='Infantry' if mobile else 'Rescue'
+    page.locator('#equipment-domain').select_option(domain)
+    shortcut=page.locator(f'[data-compare-utility="{candidate}"]')
+    expect(shortcut).to_be_visible()
+    expect(page.locator(f'[data-compare-utility="{current}"]')).to_be_disabled()
     if mobile:
-        compare.select_option('caretaker')
+        shortcut.tap()
     else:
-        choose(page,'#briefing','#utility-compare-select','float')
+        focus(page,'#briefing',f'[data-compare-utility="{candidate}"]');press(page,0)
+    expect(compare).to_be_focused()
+    expect(compare).to_have_value(candidate)
+    expect(page.locator('#equipment-domain')).to_have_value(domain)
+    expect(page.locator('#equipment-filter')).to_have_value('utility')
+    expect(page.locator('#equipment-controls')).to_be_visible()
     expect(pane).to_be_visible()
     expect(first).to_have_attribute('data-utility-id',current)
     if mobile:
@@ -120,6 +136,8 @@ def run(browser,mobile):
         candidate='caretaker'
     expect(select).to_have_value(candidate)
     expect(pane).to_be_hidden()
+    expect(page.locator(f'[data-compare-utility="{candidate}"]')).to_be_disabled()
+    expect(page.locator(f'[data-compare-utility="{current}"]')).to_be_enabled()
     role='ally' if mobile else 'don'
     assert page.evaluate("JSON.parse(localStorage.getItem('bb-the-don-loadout-v1'))")[role]==candidate
     assert page.evaluate("document.activeElement.id")=='utility-select'
