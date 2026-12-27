@@ -331,28 +331,38 @@ function renderLeaderboard(rows) {
     d.append(a, b); box.append(d);
   });
 }
+// HUD values are sampled at the existing cadence. Write only actual changes; keep
+// tactical nodes stable so unchanged frames do not tear down accessible text.
+function hudText(el, value) {
+  const text = String(value);
+  if (el.textContent !== text) el.textContent = text;
+}
 function updateHud() {
   const A = save.armory, hp = Math.max(0, Math.round(state.health)), ar = Math.round(A.armor || 0);
-  $('txt-hp').textContent = `${hp} / 100`; $('bar-hp').style.width = hp + '%'; $('bar-hp').classList.toggle('low', hp < 35);
-  $('txt-armor').textContent = `${ar} / 100`; $('bar-armor').style.width = ar + '%';
-  $('hud-wave').textContent = state.wave; $('hud-kills').textContent = state.kills; $('hud-afk2').textContent = Math.floor(save.afk).toLocaleString();
+  hudText($('txt-hp'), `${hp} / 100`); $('bar-hp').style.width = hp + '%'; $('bar-hp').classList.toggle('low', hp < 35);
+  hudText($('txt-armor'), `${ar} / 100`); $('bar-armor').style.width = ar + '%';
+  hudText($('hud-wave'), state.wave); hudText($('hud-kills'), state.kills); hudText($('hud-afk2'), Math.floor(save.afk).toLocaleString());
   const w = armory.equippedWeapon;
-  $('wp-name').textContent = w ? w.name : 'UNARMED';
-  $('wp-ammo').textContent = !w ? '—' : w.ballistics.melee ? 'MELEE' : armory.reloadTimer > 0 ? 'RELOADING…' : `${armory.ammoInMag} / ${armory.rounds(w.id)}`;
-  $('wp-atts').textContent = w && !w.ballistics.melee ? Object.values(armory.fit || {}).filter((k) => ATTACHMENTS[k] && ATTACHMENTS[k].cost > 0).map((k) => ATTACHMENTS[k].name).join(' · ') : '';
-  const belt = $('tac-belt'); belt.textContent = '';
+  hudText($('wp-name'), w ? w.name : 'UNARMED');
+  hudText($('wp-ammo'), !w ? '—' : w.ballistics.melee ? 'MELEE' : armory.reloadTimer > 0 ? 'RELOADING…' : `${armory.ammoInMag} / ${armory.rounds(w.id)}`);
+  hudText($('wp-atts'), w && !w.ballistics.melee ? Object.values(armory.fit || {}).filter((k) => ATTACHMENTS[k] && ATTACHMENTS[k].cost > 0).map((k) => ATTACHMENTS[k].name).join(' · ') : '');
+  const belt = $('tac-belt'); let slot = 0;
   for (const [key, id] of Object.entries(TAC_KEYS)) {
     if (!tactical.owned.includes(id)) continue;
-    const e = tactical.equipment[id], s = document.createElement('span'); s.className = 'tac' + (e.charges ? '' : ' empty');
-    s.textContent = `[${key.slice(3)}] ${TACTICAL_CATALOG[id].name.split(' ').slice(-1)[0]} ×${e.charges}`; belt.append(s);
+    const e = tactical.equipment[id], s = belt.children[slot++] || belt.appendChild(document.createElement('span'));
+    const cls = 'tac' + (e.charges ? '' : ' empty');
+    if (s.className !== cls) s.className = cls;
+    hudText(s, `[${key.slice(3)}] ${TACTICAL_CATALOG[id].name.split(' ').slice(-1)[0]} ×${e.charges}`);
   }
+  while (belt.children.length > slot) belt.lastElementChild.remove();
   const unlocked = extractUnlocked(), t = $('kc-extract-title');
-  t.className = state.extracted ? 'done' : unlocked ? 'on' : '';
-  t.textContent = state.extracted ? 'EXTRACTED — PAYOUT BANKED' : unlocked ? (state.zone > 0 ? `HOLDING THE FOLD… ${Math.max(0, EXTRACT.hold - state.zone).toFixed(1)} s` : 'TRUTH AVE EXTRACTION OPEN — GET TO THE GOLD COLUMN (NORTH)') : `TRUTH AVE EXTRACTION LOCKED (${Math.min(state.kills, EXTRACT.unlockKills)} / ${EXTRACT.unlockKills} ELIMS)`;
+  const cls = state.extracted ? 'done' : unlocked ? 'on' : '';
+  if (t.className !== cls || !t.hasAttribute('class')) t.className = cls;
+  hudText(t, state.extracted ? 'EXTRACTED — PAYOUT BANKED' : unlocked ? (state.zone > 0 ? `HOLDING THE FOLD… ${Math.max(0, EXTRACT.hold - state.zone).toFixed(1)} s` : 'TRUTH AVE EXTRACTION OPEN — GET TO THE GOLD COLUMN (NORTH)') : `TRUTH AVE EXTRACTION LOCKED (${Math.min(state.kills, EXTRACT.unlockKills)} / ${EXTRACT.unlockKills} ELIMS)`);
   $('kc-extract-bar').style.width = (unlocked ? Math.min(100, state.zone / EXTRACT.hold * 100) : Math.min(100, state.kills / EXTRACT.unlockKills * 100)) + '%';
   const boss = combat.crew.find((c) => c.spec.boss && !c.down);
-  $('kc-boss').hidden = !boss; if (boss) $('kc-boss-hp').textContent = Math.max(0, Math.round(boss.hp));
-  $('kc-net').textContent = state.online ? `CO-OP ONLINE · ${remotes.size + 1} RUNNER${remotes.size ? 'S' : ''} · ${badge()}` : `SOLO · ${badge()}`;
+  const bossEl = $('kc-boss'); if (bossEl.hidden !== !boss) bossEl.hidden = !boss; if (boss) hudText($('kc-boss-hp'), Math.max(0, Math.round(boss.hp)));
+  hudText($('kc-net'), state.online ? `CO-OP ONLINE · ${remotes.size + 1} RUNNER${remotes.size ? 'S' : ''} · ${badge()}` : `SOLO · ${badge()}`);
   const spread = armory.stats ? (armory.stats.hipSpread + (armory.stats.adsSpread - armory.stats.hipSpread) * armory.ads) : 0.02;
   $('crosshair').style.setProperty('--gap', `${Math.round(6 + spread * 420)}px`);
 }
