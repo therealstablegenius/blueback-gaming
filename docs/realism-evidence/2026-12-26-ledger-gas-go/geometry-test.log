@@ -1,0 +1,69 @@
+non-gas shop parity: 37
+[
+  {
+    "id": "stl",
+    "baseline": {
+      "draws": 7,
+      "triangles": 124,
+      "textures": 0
+    },
+    "candidate": {
+      "draws": 12,
+      "triangles": 676,
+      "textures": 0
+    },
+    "oldFaces": 0,
+    "newFaces": 4,
+    "oldIslands": 0,
+    "newIslands": 2,
+    "hoseEndpointVerticesVerified": 28
+  },
+  {
+    "id": "como",
+    "baseline": {
+      "draws": 7,
+      "triangles": 124,
+      "textures": 0
+    },
+    "candidate": {
+      "draws": 12,
+      "triangles": 676,
+      "textures": 0
+    },
+    "oldFaces": 0,
+    "newFaces": 4,
+    "oldIslands": 0,
+    "newIslands": 2,
+    "hoseEndpointVerticesVerified": 28
+  },
+  {
+    "id": "jc",
+    "baseline": {
+      "draws": 7,
+      "triangles": 124,
+      "textures": 0
+    },
+    "candidate": {
+      "draws": 12,
+      "triangles": 676,
+      "textures": 0
+    },
+    "oldFaces": 0,
+    "newFaces": 4,
+    "oldIslands": 0,
+    "newIslands": 2,
+    "hoseEndpointVerticesVerified": 28
+  }
+]
+✔ three exact routed ledger profiles, one fictional gas shop each; keep real route and source road clearance (13.20109ms)
+✔ only original gas branch changed; every other authored shop is identical including London (30.258554ms)
+✔ original island/face/nozzle contacts, no footprint or collision changes, bounded geometry on every station (16.116625ms)
+✔ materials and quality compatibility: primitive Three standard materials only, no textures or new APIs (5.296203ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 470.203701

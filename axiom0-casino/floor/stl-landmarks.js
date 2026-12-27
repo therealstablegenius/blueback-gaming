@@ -69,7 +69,45 @@ export function shop(atlas, p, f) {
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(new THREE.CylinderGeometry(1, 1, STYLE.h + 2.4, 10), body, sx * STYLE.w / 2, (STYLE.h + 2.4) / 2, sz * STYLE.d / 2);
   } else if (f.kind === 'gas') { // canopy over the pumps out front
     add(new THREE.BoxGeometry(STYLE.w + 4, 0.6, 7), new THREE.MeshStandardMaterial({ color: STYLE.trim, emissive: 0xffffff, emissiveIntensity: 0.12 }), 0, 5.4, STYLE.d / 2 + 5);
-    for (const sx of [-1, 1]) { add(new THREE.CylinderGeometry(0.22, 0.22, 5.2, 8), body, sx * (STYLE.w / 2), 2.6, STYLE.d / 2 + 5); add(new THREE.BoxGeometry(0.8, 1.6, 0.6), new THREE.MeshStandardMaterial({ color: 0xd62e2e, roughness: 0.5 }), sx * 2.6, 0.8, STYLE.d / 2 + 5); }
+    // Original fictional Howard's Gas & Go: two seated islands and readable two-sided
+    // dispenser cabinets. Keep the authored canopy, coordinates and decorative collision policy.
+    const z = STYLE.d / 2 + 5, unit = new THREE.BoxGeometry(1, 1, 1), node = new THREE.Object3D();
+    const concrete = new THREE.MeshStandardMaterial({ color: 0x96918a, roughness: 0.94, metalness: 0 });
+    const enamel = new THREE.MeshStandardMaterial({ color: 0xd62e2e, roughness: 0.38, metalness: 0.12 });
+    const steel = new THREE.MeshStandardMaterial({ color: 0x43494b, roughness: 0.48, metalness: 0.65 });
+    const panel = new THREE.MeshStandardMaterial({ color: 0x17252c, roughness: 0.32, metalness: 0.1 });
+    const display = new THREE.MeshStandardMaterial({ color: 0x94c2c0, emissive: 0x335c59, emissiveIntensity: 0.18, roughness: 0.24 });
+    const rubber = new THREE.MeshStandardMaterial({ color: 0x17191b, roughness: 0.84, metalness: 0 });
+    const parts = { island: [], cabinet: [], steel: [], panel: [], display: [] };
+    for (const sx of [-1, 1]) {
+      add(new THREE.CylinderGeometry(0.22, 0.22, 5.2, 8), body, sx * (STYLE.w / 2), 2.6, z);
+      const x = sx * 2.6;
+      parts.island.push([x, 0.06, z, 1.8, 0.16, 1.45]); // 20 mm grade embed; top at 0.14 m
+      parts.cabinet.push([x, 0.94, z, 0.8, 1.6, 0.6]); // original cabinet dimensions; bottom seated at 0.14 m
+      parts.steel.push([x, 0.19, z, 0.86, 0.14, 0.66]); // skirt overlaps island and cabinet
+      for (const side of [-1, 1]) {
+        parts.panel.push([x, 1.40, z + side * 0.303, 0.68, 0.52, 0.046]); // panel embeds 20 mm into enamel
+        parts.display.push([x, 1.50, z + side * 0.329, 0.44, 0.22, 0.022]); // 8 mm overlap into panel
+      }
+      // A parked hose/nozzle, not an interactive fuel system. Both tube ends enter solid housings.
+      const side = sx, gripX = x + side * 0.44;
+      parts.steel.push([gripX, 1.20, z, 0.12, 0.24, 0.14]);
+      const path = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(x + side * 0.35, 1.30, -0.12), new THREE.Vector3(x + side * 0.61, 1.10, -0.12),
+        new THREE.Vector3(x + side * 0.69, 0.40, 0), new THREE.Vector3(x + side * 0.59, 0.43, 0.12),
+        new THREE.Vector3(gripX, 1.13, 0.02),
+      ]);
+      const hose = add(new THREE.TubeGeometry(path, 16, 0.027, 6, false), rubber, 0, 0, z);
+      hose.name = 'gas-go-hose';
+    }
+    for (const [name, mat] of Object.entries({ island: concrete, cabinet: enamel, steel, panel, display })) {
+      const rows = parts[name], mesh = new THREE.InstancedMesh(unit, mat, rows.length);
+      mesh.name = 'gas-go-' + name;
+      rows.forEach(([x, y, dz, w, h, d], i) => {
+        node.position.set(p.x + x, y, p.z + dz); node.scale.set(w, h, d); node.updateMatrix(); mesh.setMatrixAt(i, node.matrix);
+      });
+      mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); W.add(mesh);
+    }
   } else if (f.kind === 'liquorlaw') { // second floor: the lawyer's windows over the shop
     add(new THREE.BoxGeometry(STYLE.w + 0.2, 0.3, STYLE.d + 0.2), trim, 0, 4.4, 0); add(new THREE.BoxGeometry(STYLE.w - 1, 0.4, 2), trim, 0, 3.2, STYLE.d / 2 + 1);
     for (const i of [-1, 0, 1]) add(new THREE.BoxGeometry(2, 2.2, 0.1), new THREE.MeshStandardMaterial({ color: 0xffe9b0, emissive: 0xffd27a, emissiveIntensity: 0.35 }), i * 3.2, 6.4, STYLE.d / 2 + 0.06);
