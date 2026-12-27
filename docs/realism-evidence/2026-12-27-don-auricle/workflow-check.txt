@@ -1,0 +1,272 @@
+Isolated parent aecbccbda24260a2f3296b598fa829b47f1b0773; main reviewed 4a203f218e3bb26363b57901980b734403e69b11, refreshed e521f503136b91015325190365127b22e1858901.
+Main workflow files unchanged across both inspected SHAs; six isolated workflows reviewed. Neither isolated push triggers nor main definitions target the-don-production.
+--- isolated deploy-azure.yml
+on:
+  push:
+    branches: [main, 'azure-**']
+  workflow_dispatch:
+
+concurrency:
+--- isolated deploy-casino.yml
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+--- isolated in-the-margin.yml
+on:
+  push:
+    branches: [main]
+    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']
+  schedule:
+    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)
+  workflow_dispatch:
+permissions:
+--- isolated map-worker.yml
+on:
+  schedule:
+    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made
+  workflow_dispatch:
+    inputs:
+      count: { description: 'How many places', default: '8' }
+      only: { description: 'Or just these ids, with commas', default: '' }
+permissions:
+--- isolated monitor.yml
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'   # hourly: real-browser game boot test
+  workflow_run:
+    workflows: ['Deploy casino (bluebackgaming worker)']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+--- isolated voice-worker.yml
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 3:23 AM Central
+  workflow_dispatch:
+  push:
+    branches: [voices]     # record there first, so nothing goes live half voiced
+permissions:
+--- main anatomy-build.yml
+on:
+  workflow_dispatch:
+    inputs:
+      mode: {description: 'probe (list the data) or build', default: 'probe'}
+permissions:
+--- main court-audit-gate.yml
+on:
+  pull_request:
+    paths:
+      - "sim/court/**"
+      - ".github/workflows/court-audit-gate.yml"
+      - "package-lock.json"
+      - "package.json"
+  push:
+    branches: [main]
+    paths:
+      - "sim/court/**"
+      - ".github/workflows/court-audit-gate.yml"
+      - "package-lock.json"
+      - "package.json"
+permissions:
+--- main deploy-azure.yml
+on:
+  push:
+    branches: [main, 'azure-**']
+  workflow_dispatch:
+
+concurrency:
+--- main deploy-casino.yml
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+--- main graphics-aerospace-npc.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/npc-aerospace-core.js'
+      - 'axiom0-casino/floor/kc-air-npcs.js'
+      - 'axiom0-casino/floor/kc-3d.js'
+      - 'axiom0-casino/floor/kc-3d.html'
+      - 'deploy/check-kc-air-npcs.mjs'
+      - '.github/workflows/graphics-aerospace-npc.yml'
+permissions:
+--- main graphics-bullet-cab.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/bullet-cab.js'
+      - 'deploy/bullet-cab-paired.mjs'
+      - '.github/workflows/graphics-bullet-cab.yml'
+permissions:
+--- main graphics-domino-inspect.yml
+on:
+  pull_request:
+    paths:
+      - 'public/room.js'
+      - 'public/room.css'
+      - 'deploy/domino-inspect-pair.mjs'
+      - '.github/workflows/graphics-domino-inspect.yml'
+permissions:
+--- main graphics-doobe-classroom.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/story-engine.js'
+      - 'axiom0-casino/floor/doobeflunkin.html'
+      - 'axiom0-casino/floor/misfits.css'
+      - 'deploy/check-doobe-classroom.mjs'
+      - '.github/workflows/graphics-doobe-classroom.yml'
+permissions:
+--- main graphics-floor-domino.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/dominoes.js'
+      - 'axiom0-casino/floor/floor.css'
+      - 'deploy/check-floor-domino-*.mjs'
+      - '.github/workflows/graphics-floor-domino.yml'
+permissions:
+--- main graphics-gate.yml
+on:
+  pull_request:
+    paths:
+      - 'engine/axiom/**'
+      - 'assets/photoreal/**'
+      - 'axiom0-casino/floor/kc3d/*.glb'
+      - '.github/workflows/graphics-gate.yml'
+  workflow_dispatch:
+
+permissions:
+--- main graphics-i70-focus.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/i70.js'
+      - 'deploy/test-i70-focus.mjs'
+      - 'deploy/i70-focus-pair.mjs'
+      - '.github/workflows/graphics-i70-focus.yml'
+permissions:
+--- main graphics-i70-road-wear.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/i70.js'
+      - 'deploy/check-i70-road-wear.mjs'
+      - '.github/workflows/graphics-i70-road-wear.yml'
+permissions:
+--- main graphics-live.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/**'
+      - 'engine/axiom/**'
+      - 'deploy/build-*.mjs'
+      - 'deploy/basis-csp.mjs'
+      - 'src/site-assets.ts'
+      - 'local.mjs'
+      - 'package.json'
+      - '.github/workflows/graphics-live.yml'
+  workflow_dispatch:
+
+permissions:
+--- main graphics-truth-modal.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/truth-ave.*'
+      - 'axiom0-casino/floor/sexchun8.js'
+      - 'deploy/check-truth-modal-priority.mjs'
+      - '.github/workflows/graphics-truth-modal.yml'
+permissions:
+--- main homes-worker.yml
+on:
+  schedule:
+    - cron: '17 * * * *'   # every hour, all day, every day
+  workflow_dispatch:
+    inputs:
+      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }
+permissions:
+--- main in-the-margin.yml
+on:
+  push:
+    branches: [main]
+    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']
+  schedule:
+    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)
+  workflow_dispatch:
+permissions:
+--- main kc-municipal-release.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/kc-*.js'
+      - 'axiom0-casino/floor/kc-*.html'
+      - 'axiom0-casino/floor/kc-*.css'
+      - 'axiom0-casino/floor/public-safety-manager.js'
+      - 'axiom0-casino/floor/courtroom.js'
+      - 'axiom0-casino/floor/underground-store.js'
+      - 'axiom0-casino/floor/prison-sim.js'
+      - 'test-kc-map.mjs'
+      - 'test-public-safety-manager.mjs'
+      - 'deploy/build-casino.mjs'
+      - '.github/workflows/kc-municipal-release.yml'
+permissions:
+--- main london-gauge.yml
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/live-feeds.js'
+      - 'deploy/test-london-gauge.mjs'
+      - 'deploy/check-london-gauge.mjs'
+      - 'deploy/check-anchorage-gauge.mjs'
+      - 'deploy/check-stl-gauge.mjs'
+      - '.github/workflows/london-gauge.yml'
+permissions:
+--- main map-worker.yml
+on:
+  schedule:
+    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made
+  workflow_dispatch:
+    inputs:
+      count: { description: 'How many places', default: '8' }
+      only: { description: 'Or just these ids, with commas', default: '' }
+permissions:
+--- main monitor.yml
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+    - cron: '7 * * * *'   # hourly: real-browser game boot test
+  workflow_run:
+    workflows: ['Deploy casino (bluebackgaming worker)']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+--- main reserve-voices.yml
+on:
+  push:
+    branches: [main]
+    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']
+  workflow_dispatch:
+permissions:
+--- main the-don-release-gate.yml
+on:
+  push:
+    branches: [the-don-release]
+concurrency:
+--- main voice-worker.yml
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 3:23 AM Central
+  workflow_dispatch:
+  push:
+    branches: [voices]     # record there first, so nothing goes live half voiced
+permissions:

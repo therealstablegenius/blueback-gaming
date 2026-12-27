@@ -120,3 +120,7 @@ Status: **Q** = source/gateway confirmed, realism baseline and local play check 
 
 ## 2026-12-27 — dedicated narration synchronization
 Full current 59-door inventory, inherited non-door/casino coverage and current evidence are in [the December 27 caption-sync rotation](realism-evidence/2026-12-27-don-caption-sync/coverage.md). This pass preserves all 29 original installed cues, eliminates stale gameplay captions' queued audio, and leaves 201 recordings outstanding. See the linked evidence README for measured tests and open gates. No release authorization; isolated branch only.
+
+## 2026-12-27 — dedicated Don auricle geometry
+
+[Current rotating inventory and evidence](realism-evidence/2026-12-27-don-auricle/coverage.md) carries forward the independent Long Swim rotation and updates THE DON only. Original stylized pinna surfaces replace four intersecting ear shells with two closed mirrored surfaces; existing animation, original narration, partner/civilians and gameplay unchanged. See the scoped [test and visual evidence](realism-evidence/2026-12-27-don-auricle/README.md). No release authorization.

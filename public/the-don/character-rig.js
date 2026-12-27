@@ -467,6 +467,66 @@ function buildSuitFront(chest,cloth,white,tie){
     [.799,-.029,.029,.025],[.782,-.041,.041,.029],[.75,-.031,.031,.033],[.724,-.019,.019,.028]
   ]);
 }
+// Original stylized auricle, based on general anatomical landmarks (helix,
+// antihelix, concha, tragus, lobule). A single closed skin surface per ear
+// replaces the two intersecting ellipsoids. The medial rim intersects the
+// existing head; no moving parts, texture, separate dark insert or new material.
+function buildDonEar(head,skin,side){
+  const segments=32,positions=[],indices=[];
+  function point(r,angle,depth){
+    const nx=r*Math.cos(angle),ny=r*Math.sin(angle);
+    // A gently swept outline, a narrower lower lobule and asymmetric width
+    // keep the ear within the existing stylized head's scale envelope.
+    const width=nx>=0?.036:.082;
+    const u=nx*width*(1-.22*Math.max(0,-ny))+.009*ny;
+    const y=-.004+ny*.093;
+    // Rotate the relief outward to face the three-quarter inspection view.
+    // Keep the medial part beneath the skin rather than a detached cup.
+    const x=.280+.819152*u+.573576*depth;
+    const z=-.018-.573576*u+.819152*depth;
+    positions.push(side*x,y,z);
+  }
+  const front=[0,.20,.40,.58,.73,.86,.94,1],frontDepth=[.012,.012,.027,.039,.024,.049,.031,.007];
+  // Vertices share all seams. Reverse exactly once on the mirrored ear.
+  const tri=(a,b,c)=>{if(side>0)indices.push(a,b,c);else indices.push(a,c,b)};
+  point(0,0,frontDepth[0]);let previous=0;
+  for(let k=1;k<front.length;k++){
+    const start=positions.length/3,r=front[k];
+    for(let i=0;i<segments;i++){
+      const a=i/segments*Math.PI*2,nx=r*Math.cos(a),ny=r*Math.sin(a);
+      // Sculpt the anterior tragus and softer inferior lobule into the same
+      // surface. Lower cartilage relief toward the attached medial margin.
+      const tragus=.025*bump(nx,ny,-.45,-.20,.19,.21);
+      const lobule=.013*bump(nx,ny,.05,-.72,.47,.23);
+      const rimFade=(1-r)**.5;
+      point(r,a,frontDepth[k]+(tragus+lobule)*rimFade);
+    }
+    for(let i=0;i<segments;i++){
+      const j=(i+1)%segments;
+      if(k===1)tri(0,start+i,start+j);
+      else{tri(previous+i,start+i,start+j);tri(previous+i,start+j,previous+j);}
+    }
+    previous=start;
+  }
+  // Back of the pinna tapers continuously to the attachment. All radial
+  // rings are welded to the same outer boundary; no coincident caps.
+  for(const [r,d] of [[.92,-.014],[.72,-.034],[.35,-.046]]){
+    const start=positions.length/3;
+    for(let i=0;i<segments;i++)point(r,i/segments*Math.PI*2,d);
+    for(let i=0;i<segments;i++){
+      const j=(i+1)%segments;
+      tri(previous+i,start+i,previous+j);tri(previous+j,start+i,start+j);
+    }
+    previous=start;
+  }
+  const cap=positions.length/3;point(0,0,-.047);
+  for(let i=0;i<segments;i++)tri(previous+i,cap,previous+(i+1)%segments);
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
+  const ear=mesh(head,geo,skin);ear.name=side<0?'don-ear-left':'don-ear-right';
+  return ear;
+}
 export function buildCharacterRig(don=false,civilian=false){
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
   // Normalize the visual silhouette to the prior standing height while reducing
@@ -480,7 +540,7 @@ export function buildCharacterRig(don=false,civilian=false){
   if(don)buildSuitFront(chest,cloth,white,tie);
   const head=group(chest,0,1.10,0);head.scale.set(.60,.58,.60);
   const headSkin=sculptHead(head,skin,don,civilian);
-  for(const side of [-1,1]){ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}
+  for(const side of [-1,1]){if(don)buildDonEar(head,skin,side);else{ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}}
   // The Don's nose is part of his indexed skin, so every expression deforms
   // it along with the cheeks and forehead. Keep other rigs' original noses.
   if(!don){
