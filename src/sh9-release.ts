@@ -18,6 +18,7 @@ export function sh9Release(path: string, now = Date.now()) {
     'index.html': 1, 'player.js': 1, 'sound.js': 1, 'screen.css': 1,'crew.js':1,'crew.css':1,
     'geo.js':1, 'corridor.js':1, 'kc-data.json':1, 'atlas.js':1, 'radio.js':1,
     'fight.js':1,'infected.js':1,'people.js':1,'pool.js':1,'people.json':1,
+    'estate-ledger.js':9,'manor.js':9,'manor-world.js':9,'manor-tv.js':9,'manor-lineup.js':9,'manor-program.mp4':9,'manor-roads.js':9,'manor.css':9,
     'estate.js':9,'estate.css':9,'wildlife.js':1,'wildlife.json':1,'fauna.js':1,'blueback.js':1,'cinema.js':1,
     'street.js': 1, 'run.js': 1, 'cave-kit.js': 2, 'hangar-kit.js': 1, 'hangar-flight.js': 9
   };

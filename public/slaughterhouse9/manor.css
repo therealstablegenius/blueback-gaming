@@ -1,0 +1,124 @@
+#manor {
+  --leaf:#10221f;--pine:#0b1717;--rule:#ffffff29;--sand:#f4c580;--paper:#fff7e7;
+  --bar:74px;--foot:76px;--rail:0px;--gap:clamp(16px,3vw,56px);
+  position:fixed;inset:0;z-index:30;isolation:isolate;overflow:hidden;
+  color:var(--paper);font:16px/1.4 Arial,sans-serif;text-align:left;
+}
+#manor.mh-split{--rail:clamp(330px,27vw,414px)}
+#manor :is(h2,h3,h4,p){margin:0;text-transform:none;letter-spacing:normal}
+#manor button,#manor select{
+  font:600 14px/1.25 Arial,sans-serif;letter-spacing:normal;text-transform:none;white-space:normal;
+  color:var(--paper);background:#132421ed;min-height:44px;border:1px solid #c1d5c34d;
+  border-radius:6px;padding:10px 16px;display:inline-flex;align-items:center;justify-content:center;gap:9px;cursor:pointer
+}
+#manor select{display:block;width:100%;margin-top:4px;font-size:16px;appearance:none;padding-right:29px;
+  background:#1a2d28 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='8'%3E%3Cpath d='M1 1l5.5 5L12 1' fill='none' stroke='%23f1dfbd' stroke-width='1.8'/%3E%3C/svg%3E") right 10px center no-repeat}
+#manor button:hover:not(:disabled),#manor button[aria-pressed=true]{background:#354035;color:var(--sand);border-color:var(--sand)}
+#manor button:disabled{opacity:.65;cursor:default}
+#manor :focus-visible{outline:3px solid #8fe6d5;outline-offset:2px}
+#manor .mh-stage:focus-visible{outline-offset:-4px}
+#manor button svg{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;width:21px;height:21px;flex:none}
+#manor .mh-stage{position:absolute;inset:var(--bar) var(--rail) var(--foot) 0;cursor:grab;touch-action:none}
+#manor .mh-stage:active{cursor:grabbing}
+#manor .mh-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(transparent 67%,#0612108c 86%,#050e0eeb)}
+#manor .mh-bar,#manor .mh-nav{position:absolute;left:0;right:0;display:flex;align-items:center;background:var(--pine)}
+#manor .mh-bar{top:0;height:var(--bar);padding:0 var(--gap);gap:17px;border-bottom:1px solid #bd985a7d}
+#manor .mh-stamp{width:44px;height:44px;display:grid;place-items:center;letter-spacing:-.13em;font:22px/1 Georgia,serif;color:var(--sand);border:1px solid #d5a966;border-radius:50%;padding-right:3px}
+#manor .mh-brand{text-transform:uppercase;font:900 16px/1.18 Arial,sans-serif;letter-spacing:.092em}
+#manor .mh-brand b{color:var(--sand)}
+#manor small{display:block;color:var(--sand);font:600 12px/1.35 Arial,sans-serif;letter-spacing:.164em;text-transform:uppercase}
+#manor .mh-brand small{font-size:10px;letter-spacing:.233em;margin-top:4px}
+#manor .mh-bal{margin-left:auto;font:600 14px/1.3 Consolas,monospace;color:var(--sand);text-align:right}
+#manor .mh-nav{bottom:0;height:var(--foot);justify-content:center;gap:6px;padding:0 max(10px,env(safe-area-inset-right)) env(safe-area-inset-bottom) max(10px,env(safe-area-inset-left));border-top:1px solid #bd985a7d}
+#manor .mh-nav button{background:none;border:none;padding:0 clamp(14px,2.8vw,58px);height:100%;border-radius:0;position:relative;font-size:16px;font-weight:500;color:#ccdcda}
+#manor .mh-nav button:hover,#manor .mh-nav button[aria-pressed=true]{color:var(--sand);background:linear-gradient(#cf9d511c,transparent)}
+#manor .mh-nav button[aria-pressed=true]::before{content:"";position:absolute;inset:0 11px auto;height:3px;background:var(--sand)}
+#manor .mh-tools{position:absolute;display:flex;gap:3px;top:calc(var(--bar) + 14px);right:calc(var(--rail) + var(--gap));background:#0b1818d9;border:1px solid #fff4d83b;border-radius:8px}
+#manor .mh-tools button{min-width:43px;padding:7px;background:transparent;border-color:transparent}
+#manor .mh-tools [data-act=full]{border-left-color:var(--rule)}
+#manor .mh-bottom{display:flex;align-items:end;justify-content:space-between;position:absolute;bottom:calc(var(--foot) + 25px);left:var(--gap);right:calc(var(--rail) + var(--gap));gap:10px;pointer-events:none;text-shadow:0 1px 9px #0a1412}
+#manor h2{font:normal clamp(28px,4.1vw,72px)/1.05 Georgia,serif;letter-spacing:-.045em;margin-top:6px;text-wrap:balance}
+#manor .mh-actions{pointer-events:auto;display:flex;flex-wrap:wrap;justify-content:end;gap:7px}
+#manor .mh-actions button{background:#0c1919e6}
+#manor .mh-primary,#manor .mh-actions .mh-primary{background:var(--sand);border-color:var(--sand);color:#191910}
+#manor .mh-primary:hover:not(:disabled){background:#ffe1ab;color:#18180e}
+#manor .mh-side{position:absolute;right:0;top:var(--bar);bottom:var(--foot);width:var(--rail);background:var(--leaf);padding:clamp(15px,2vw,30px);overflow:auto;overscroll-behavior:contain;border-left:1px solid var(--rule);scrollbar-color:#6e826e transparent}
+#manor .mh-side h3{font:normal clamp(26px,2.1vw,36px)/1.08 Georgia,serif;margin:9px 0 14px;letter-spacing:-.026em}
+#manor .mh-side p{color:#e3e9de;margin:12px 0;font-size:16px;line-height:1.43}
+#manor .mh-side .mh-muted{color:#c8d4ce;font-size:14px}
+#manor .mh-question{color:var(--sand);border-top:1px solid var(--rule);padding-top:13px}
+#manor .mh-side .mh-primary,#manor .mh-wide{width:100%;margin:6px 0}
+#manor .mh-list{display:grid;gap:6px;margin:14px 0}
+#manor .mh-list button{display:flex;justify-content:space-between;text-align:left;padding:13px 10px;min-height:51px;width:100%;font-weight:500;font-size:15px;background:#0714118a}
+#manor .mh-list button b{color:var(--sand);font-size:13px;text-align:right}
+#manor .mh-row{display:flex;gap:8px;margin-top:8px}
+#manor .mh-row button{flex:1;margin:0}
+#manor .mh-side label,#manor h4{display:block;font-size:15px;margin-top:13px}
+#manor h4{margin-top:21px;padding-top:16px;border-top:1px solid var(--rule)}
+#manor .mh-side .mh-period{display:flex;align-items:center;gap:8px;justify-content:space-between;font-size:14px;margin:6px 0}
+#manor .mh-period select{width:56%;margin:0;font-size:14px;padding-left:8px}
+#manor .mh-alert:not(:empty){margin:12px 0;padding:10px;display:block;background:#17352d;color:#a7ebce;font-size:15px}
+#manor .mh-plan{width:100%;min-height:110px;max-height:min(21vh,212px);display:block;background:#071613;margin:15px 0;border-radius:6px}
+#manor .mh-plan :is(polyline,circle){stroke:#90b9aa;stroke-linejoin:round;fill:none;stroke-width:2.2}
+#manor .mh-plan circle{fill:var(--pine)}
+#manor .mh-plan text{fill:#f7eace;font:10px Arial;text-anchor:middle}
+#manor .mh-plan .mh-route{stroke:var(--sand);stroke-width:3}
+#manor #mh-pin{fill:var(--sand);stroke:var(--leaf)}
+#manor progress{position:static;display:block;width:100%;height:8px;accent-color:var(--sand)}
+#manor.mh-clear .mh-stage{inset:0}
+#manor.mh-clear .mh-tools{top:14px;right:12px}
+#manor.mh-clear :is(.mh-bottom,.mh-bar,.mh-side,.mh-nav),#manor.mh-clear .mh-tools button:not([data-act=full]),#manor.mh-clear .mh-stage::after{display:none}
+@media(max-width:1040px){
+ #manor .mh-bottom{flex-wrap:wrap}
+ #manor .mh-actions{justify-content:start}
+ #manor .mh-actions button{padding:8px 11px}
+ #manor .mh-side{padding:16px}
+}
+@media(max-width:740px) and (orientation:portrait),(max-width:610px){
+ #manor{--bar:66px;--foot:calc(65px + env(safe-area-inset-bottom));--gap:12px}
+ #manor.mh-split{--rail:0px}
+ #manor .mh-bar{gap:8px}
+ #manor .mh-stamp{display:none}
+ #manor .mh-brand{font-size:12px;letter-spacing:.03em}
+ #manor .mh-brand small{font-size:9px;letter-spacing:.08em}
+ #manor .mh-bal{font:600 12px/1.4 Arial;max-width:102px}
+ #manor .mh-bar button{font-size:12px;max-width:74px;padding:6px}
+ #manor .mh-nav{gap:0;padding-left:4px;padding-right:4px}
+ #manor .mh-nav button{font-size:13px;padding:3px;flex:1;gap:4px;flex-direction:column}
+ #manor .mh-tools{top:calc(var(--bar) + 7px);gap:0}
+ #manor .mh-tools button{min-width:41px;min-height:40px}
+ #manor .mh-bottom{bottom:calc(var(--foot) + 14px)}
+ #manor .mh-bottom h2{font-size:clamp(28px,9vw,46px)}
+ #manor .mh-bottom small{font-size:11px}
+ #manor .mh-stage::after{background:linear-gradient(transparent 55%,#091212ef 100%)}
+ #manor .mh-side{top:calc(var(--bar) + 31dvh);width:100%;border-left:none;border-top:1px solid var(--rule);padding:15px 20px}
+ #manor.mh-split:not(.mh-clear) .mh-stage{bottom:auto;height:31dvh}
+ #manor.mh-split .mh-bottom,#manor.mh-split .mh-stage::after{display:none}
+ #manor.mh-split .mh-tools{right:6px;top:calc(var(--bar) + 4px)}
+ #manor.mh-split .mh-tools button:not([data-act=full]){display:none}
+ #manor .mh-side h3{margin:5px 0}
+ #manor .mh-plan{height:130px}
+ #manor .mh-actions{gap:4px}
+ #manor .mh-actions button{font-size:13px;padding:7px 9px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ #manor{--bar:48px;--foot:47px;--gap:11px}
+ #manor .mh-stamp{display:none}
+ #manor .mh-brand{font-size:13px}
+ #manor .mh-bar{gap:9px}
+ #manor .mh-nav button{font-size:14px;padding-inline:15px}
+ #manor .mh-bar button,#manor .mh-tools button{min-height:38px}
+ #manor .mh-tools{top:calc(var(--bar) + 4px);gap:0}
+ #manor .mh-bottom{bottom:calc(var(--foot) + 6px)}
+ #manor .mh-bottom h2{font-size:26px}
+ #manor .mh-actions button{padding:7px;min-height:38px}
+ #manor.mh-split .mh-bottom{display:none}
+ #manor.mh-split .mh-tools button:not([data-act=full]){display:none}
+ #manor.mh-split{--rail:min(42vw,310px)}
+ #manor .mh-side{padding:11px}
+}
+
+#manor .mh-file{font-weight:600}
+#manor #mh-film{display:block;max-width:100%;font-size:14px;margin:5px 0}
+#manor #mh-film::file-selector-button{min-height:39px;background:#182f2a;color:var(--paper);border:1px solid var(--rule);border-radius:4px;cursor:pointer}
+#manor #mh-file-name{font-size:13px;color:#ccd8cd;overflow-wrap:anywhere}
