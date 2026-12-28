@@ -107,7 +107,7 @@ test('anatomical silhouette preserves standing scale, grounded feet and neck att
   assert.ok(height>2.58&&height<2.65);
   assert.ok(headHeight/height>.15&&headHeight/height<.19);
   assert.ok(overall.min.y>=0&&overall.min.y<.025);
-  const neck=chest.children.find(o=>o.isMesh&&o.geometry.type==='CylinderGeometry'&&Math.abs(o.position.y-.92)<.001);
+  const neck=don?chest.getObjectByName('don-supported-neck'):chest.children.find(o=>o.isMesh&&o.geometry.type==='CylinderGeometry'&&Math.abs(o.position.y-.92)<.001);
   assert.ok(neck,'neck mesh is required');
   const neckBounds=new T.Box3().setFromObject(neck,true);
   assert.ok(neckBounds.max.y-neckBounds.min.y<headHeight*.45,'short neck silhouette');

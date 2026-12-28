@@ -1,0 +1,77 @@
+{"lowerSamples":12,"lowerOutside":6,"lowerMax":0.022814180782524063}
+{"lowerSamples":12,"lowerOutside":6,"lowerMax":0.022814180782524063,"upperSamples":12,"upperOutside":0,"upperMax":-0.01769361852383189}
+✖ actual lower rim buried in jacket and upper rim inside skull; quantify rest contact (81.969099ms)
+✖ one welded, finite outward-facing PBR neck; same mesh count and unchanged other rig types (27.194295ms)
+✖ root stays fixed and upper ring follows actual head pose through check-in, gait and recovery (20.765879ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 298.610516
+
+✖ failing tests:
+
+test at the-don-tests/neck-contact.test.mjs:33:1
+✖ actual lower rim buried in jacket and upper rim inside skull; quantify rest contact (81.969099ms)
+  AssertionError [ERR_ASSERTION]: lower neck boundary protrudes beyond jacket
+      at TestContext.<anonymous> (file:///workspace/scratch/d9238c0428b4/work/before/the-don-tests/neck-contact.test.mjs:46:9)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at the-don-tests/neck-contact.test.mjs:49:1
+✖ one welded, finite outward-facing PBR neck; same mesh count and unchanged other rig types (27.194295ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'don-supported-neck'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/d9238c0428b4/work/before/the-don-tests/neck-contact.test.mjs:50:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'don-supported-neck',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at the-don-tests/neck-contact.test.mjs:69:1
+✖ root stays fixed and upper ring follows actual head pose through check-in, gait and recovery (20.765879ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + ''
+  - 'don-supported-neck'
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/d9238c0428b4/work/before/the-don-tests/neck-contact.test.mjs:70:53)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '',
+    expected: 'don-supported-neck',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

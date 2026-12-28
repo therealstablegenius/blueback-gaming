@@ -636,6 +636,62 @@ function buildDonHair(head,hair,hairLight){
   cap.userData={columns,rings};
   return cap;
 }
+// Don-only original neck contour. The lower ring is inside the jacket,
+// and the upper ring follows the existing head pivot. A small, continuous
+// bilateral relief suggests the two lateral muscle paths without stacked
+// primitives or a literal anatomical scan. All coordinates are arena units.
+const NECK_RINGS=Object.freeze([
+  [.820,.106,.087,-.004,0],
+  [.845,.128,.125,-.002,0],
+  [.884,.124,.119,-.003,.035],
+  [.923,.117,.113,-.004,.14],
+  [.950,.104,.091,-.007,.38],
+  [.975,.101,.085,-.008,.65],
+  [.995,.092,.078,-.009,1]
+]);
+function buildDonNeck(chest,head,skin){
+  const segments=24,rest=[],weights=[],indices=[];
+  for(const [row,[y,rx,rz,cz,w]] of NECK_RINGS.entries()){
+    for(let i=0;i<segments;i++){
+      const a=2*Math.PI*i/segments,sin=Math.sin(a),cos=Math.cos(a);
+      // Modest anterior throat and paired diagonal relief, fading into both roots.
+      const t=row/(NECK_RINGS.length-1),fade=Math.sin(Math.PI*t)**2;
+      const line=Math.exp(-(((Math.abs(a-Math.PI)-(.31+.58*t))/.21)**2));
+      const lift=fade*(.004*line+.003*Math.max(0,-cos)**12);
+      rest.push((rx+lift)*sin,y,cz-(rz+lift)*cos);weights.push(w);
+    }
+  }
+  // Shared ring boundaries and welded caps; the endpoints are buried.
+  for(let r=0;r<NECK_RINGS.length-1;r++)for(let i=0;i<segments;i++){
+    const a=r*segments+i,b=r*segments+(i+1)%segments,c=a+segments,d=b+segments;
+    indices.push(a,c,b,b,c,d);
+  }
+  for(const [row,reverse] of [[0,false],[NECK_RINGS.length-1,true]]){
+    const cap=rest.length/3,[y,,,cz,w]=NECK_RINGS[row];rest.push(0,y,cz);weights.push(w);
+    for(let i=0;i<segments;i++){
+      const a=row*segments+i,b=row*segments+(i+1)%segments;
+      if(reverse)indices.push(cap,b,a);else indices.push(cap,a,b);
+    }
+  }
+  const geo=new T.BufferGeometry(),p=new T.Float32BufferAttribute(rest,3);
+  p.setUsage(T.DynamicDrawUsage);geo.setAttribute('position',p);geo.setIndex(indices);
+  const neck=mesh(chest,geo,skin);neck.name='don-supported-neck';
+  neck.userData={segments,rings:NECK_RINGS.length,rest:new Float32Array(rest),weights:new Float32Array(weights),
+    last:new T.Quaternion(),scratch:new T.Vector3(),initialized:false};
+  updateDonNeck(neck,head);return neck;
+}
+function updateDonNeck(neck,head){
+  const d=neck.userData,p=neck.geometry.attributes.position,q=head.quaternion;
+  if(d.initialized&&d.last.equals(q))return;
+  d.last.copy(q);d.initialized=true;
+  for(let i=0;i<p.count;i++){
+    const j=i*3,x=d.rest[j],y=d.rest[j+1],z=d.rest[j+2],w=d.weights[i];
+    const v=d.scratch.set(x-head.position.x,y-head.position.y,z-head.position.z).applyQuaternion(q).add(head.position);
+    p.setXYZ(i,x+(v.x-x)*w,y+(v.y-y)*w,z+(v.z-z)*w);
+  }
+  p.needsUpdate=true;neck.geometry.computeVertexNormals();
+  neck.geometry.computeBoundingBox();neck.geometry.computeBoundingSphere();
+}
 export function buildCharacterRig(don=false,civilian=false){
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
   // Normalize the visual silhouette to the prior standing height while reducing
@@ -645,10 +701,11 @@ export function buildCharacterRig(don=false,civilian=false){
   const torso=ell(chest,cloth,0,.39,0,.39,.51,.224,20);torso.scale.z=.245;
   ell(chest,don?cloth:armor,0,.39,.075,.338,.35,.19);
   block(chest,boot,0,.0,.01,.61,.15,.43);
-  taper(chest,skin,0,.92,0,.105,.132,.15);
+  if(!don)taper(chest,skin,0,.92,0,.105,.132,.15);
   if(don)buildSuitFront(chest,cloth,white,tie);
   const head=group(chest,0,1.10,0);head.scale.set(.60,.58,.60);
   const headSkin=sculptHead(head,skin,don,civilian);
+  const donNeck=don?buildDonNeck(chest,head,skin):null;
   for(const side of [-1,1]){if(don)buildDonEar(head,skin,side);else{ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}}
   // The Don's nose is part of his indexed skin, so every expression deforms
   // it along with the cheeks and forehead. Keep other rigs' original noses.
@@ -724,7 +781,7 @@ export function buildCharacterRig(don=false,civilian=false){
   root.updateMatrixWorld(true);
   for(const {garment,bones} of garments)garment.bind(new T.Skeleton(bones));
   for(const {hand,bones} of hands)hand.bind(new T.Skeleton(bones));
-  root.userData={don,civilian,hands,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,donMouth,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,gazeX:0,pace:0,hurt:0,recoveryBlend:0,placed:false,lastX:0,lastZ:0};
+  root.userData={don,civilian,hands,body,chest,head,headSkin,donNeck,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,donMouth,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,gazeX:0,pace:0,hurt:0,recoveryBlend:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
 // Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
@@ -902,6 +959,7 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
     u.body.position.y=Math.max(support,lerp(u.body.position.y,support,grounding));
   }
   blendRecovery(u,u.recoveryBlend);
+  if(u.donNeck)updateDonNeck(u.donNeck,u.head);
   return root;
 }
 export function rigSnapshot(root){
