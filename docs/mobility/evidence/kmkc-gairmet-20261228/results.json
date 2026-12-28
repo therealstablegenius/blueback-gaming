@@ -1,0 +1,253 @@
+{
+  "date": "2026-12-28",
+  "base": "74402c737b3d229c5400cc56a6031f1d62712f78",
+  "source": "synthetic normalized fixtures only",
+  "runtime": "V8 isolate; ESM declarations stripped; synchronous test/assert shims",
+  "nativeNode": false,
+  "build": false,
+  "browser": false,
+  "livePayload": false,
+  "tests": [
+    {
+      "name": "matching forecast: exact limited output, not observed",
+      "pass": true
+    },
+    {
+      "name": "closed and clockwise ring",
+      "pass": true
+    },
+    {
+      "name": "disjoint polygons count only matching candidates",
+      "pass": true
+    },
+    {
+      "name": "outside never implies clear",
+      "pass": true
+    },
+    {
+      "name": "station on edge is ambiguous",
+      "pass": true
+    },
+    {
+      "name": "self-crossing ring rejected",
+      "pass": true
+    },
+    {
+      "name": "duplicate vertex rejected",
+      "pass": true
+    },
+    {
+      "name": "unsupported geographic extent rejected",
+      "pass": true
+    },
+    {
+      "name": "oversize geometry rejected",
+      "pass": true
+    },
+    {
+      "name": "unavailable transport statuses",
+      "pass": true
+    },
+    {
+      "name": "unexpected URL/redirect/MIME",
+      "pass": true
+    },
+    {
+      "name": "unknown, negative or stale HTTP age",
+      "pass": true
+    },
+    {
+      "name": "staleness aggregates received and upstream age",
+      "pass": true
+    },
+    {
+      "name": "future received time",
+      "pass": true
+    },
+    {
+      "name": "empty or oversize records",
+      "pass": true
+    },
+    {
+      "name": "unexpected type or missing fixture ID",
+      "pass": true
+    },
+    {
+      "name": "duplicate record",
+      "pass": true
+    },
+    {
+      "name": "timestamp ordering",
+      "pass": true
+    },
+    {
+      "name": "missing/epoch-second time rejected",
+      "pass": true
+    },
+    {
+      "name": "expired, already valid, off-grid and wrong horizon rejected",
+      "pass": true
+    },
+    {
+      "name": "mixed issuance rejected",
+      "pass": true
+    },
+    {
+      "name": "a bad record cannot be ignored after a match",
+      "pass": true
+    },
+    {
+      "name": "no identifiers or geometry returned",
+      "pass": true
+    },
+    {
+      "name": "out-of-envelope clock rejected",
+      "pass": true
+    }
+  ],
+  "mutations": [
+    {
+      "name": "transport age",
+      "detected": [
+        "unknown, negative or stale HTTP age",
+        "staleness aggregates received and upstream age"
+      ]
+    },
+    {
+      "name": "record type",
+      "detected": [
+        "unexpected type or missing fixture ID"
+      ]
+    },
+    {
+      "name": "expired",
+      "detected": [
+        "expired, already valid, off-grid and wrong horizon rejected"
+      ]
+    },
+    {
+      "name": "duplicate",
+      "detected": [
+        "duplicate record"
+      ]
+    },
+    {
+      "name": "geometry scope",
+      "detected": [
+        "disjoint polygons count only matching candidates",
+        "outside never implies clear"
+      ]
+    },
+    {
+      "name": "snapshot",
+      "detected": [
+        "mixed issuance rejected"
+      ]
+    }
+  ],
+  "productionWorkflowAudit": [
+    {
+      "path": ".github/workflows/anatomy-build.yml",
+      "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      mode: {description: 'probe (list the data) or build', default: 'probe'}"
+    },
+    {
+      "path": ".github/workflows/court-audit-gate.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"\n  push:\n    branches: [main]\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\""
+    },
+    {
+      "path": ".github/workflows/deploy-azure.yml",
+      "trigger": "on:\n  push:\n    branches: [main, 'azure-**']\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/deploy-casino.yml",
+      "trigger": "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/graphics-aerospace-npc.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/npc-aerospace-core.js'\n      - 'axiom0-casino/floor/kc-air-npcs.js'\n      - 'axiom0-casino/floor/kc-3d.js'\n      - 'axiom0-casino/floor/kc-3d.html'\n      - 'deploy/check-kc-air-npcs.mjs'\n      - '.github/workflows/graphics-aerospace-npc.yml'"
+    },
+    {
+      "path": ".github/workflows/graphics-bullet-cab.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/bullet-cab.js'\n      - 'deploy/bullet-cab-paired.mjs'\n      - '.github/workflows/graphics-bullet-cab.yml'"
+    },
+    {
+      "path": ".github/workflows/graphics-domino-inspect.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'public/room.js'\n      - 'public/room.css'\n      - 'deploy/domino-inspect-pair.mjs'\n      - '.github/workflows/graphics-domino-inspect.yml'"
+    },
+    {
+      "path": ".github/workflows/graphics-doobe-classroom.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/story-engine.js'\n      - 'axiom0-casino/floor/doobeflunkin.html'\n      - 'axiom0-casino/floor/misfits.css'\n      - 'deploy/check-doobe-classroom.mjs'\n      - '.github/workflows/graphics-doobe-classroom.yml'"
+    },
+    {
+      "path": ".github/workflows/graphics-floor-domino.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/dominoes.js'\n      - 'axiom0-casino/floor/floor.css'\n      - 'deploy/check-floor-domino-*.mjs'\n      - '.github/workflows/graphics-floor-domino.yml'"
+    },
+    {
+      "path": ".github/workflows/graphics-gate.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'engine/axiom/**'\n      - 'assets/photoreal/**'\n      - 'axiom0-casino/floor/kc3d/*.glb'\n      - '.github/workflows/graphics-gate.yml'\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/graphics-i70-focus.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/test-i70-focus.mjs'\n      - 'deploy/i70-focus-pair.mjs'\n      - '.github/workflows/graphics-i70-focus.yml'"
+    },
+    {
+      "path": ".github/workflows/graphics-i70-road-wear.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/check-i70-road-wear.mjs'\n      - '.github/workflows/graphics-i70-road-wear.yml'"
+    },
+    {
+      "path": ".github/workflows/graphics-live.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/**'\n      - 'engine/axiom/**'\n      - 'deploy/build-*.mjs'\n      - 'deploy/basis-csp.mjs'\n      - 'src/site-assets.ts'\n      - 'local.mjs'\n      - 'package.json'\n      - '.github/workflows/graphics-live.yml'\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/graphics-truth-modal.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/truth-ave.*'\n      - 'axiom0-casino/floor/sexchun8.js'\n      - 'deploy/check-truth-modal-priority.mjs'\n      - '.github/workflows/graphics-truth-modal.yml'"
+    },
+    {
+      "path": ".github/workflows/homes-worker.yml",
+      "trigger": "on:\n  schedule:\n    - cron: '17 * * * *'   # every hour, all day, every day\n  workflow_dispatch:\n    inputs:\n      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }"
+    },
+    {
+      "path": ".github/workflows/in-the-margin.yml",
+      "trigger": "on:\n  push:\n    branches: [main]\n    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']\n  schedule:\n    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/kc-municipal-release.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/kc-*.js'\n      - 'axiom0-casino/floor/kc-*.html'\n      - 'axiom0-casino/floor/kc-*.css'\n      - 'axiom0-casino/floor/public-safety-manager.js'\n      - 'axiom0-casino/floor/courtroom.js'\n      - 'axiom0-casino/floor/underground-store.js'\n      - 'axiom0-casino/floor/prison-sim.js'\n      - 'test-kc-map.mjs'\n      - 'test-public-safety-manager.mjs'\n      - 'deploy/build-casino.mjs'\n      - '.github/workflows/kc-municipal-release.yml'"
+    },
+    {
+      "path": ".github/workflows/london-gauge.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/live-feeds.js'\n      - 'deploy/test-london-gauge.mjs'\n      - 'deploy/check-london-gauge.mjs'\n      - 'deploy/check-anchorage-gauge.mjs'\n      - 'deploy/check-stl-gauge.mjs'\n      - '.github/workflows/london-gauge.yml'"
+    },
+    {
+      "path": ".github/workflows/map-worker.yml",
+      "trigger": "on:\n  schedule:\n    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made\n  workflow_dispatch:\n    inputs:\n      count: { description: 'How many places', default: '8' }\n      only: { description: 'Or just these ids, with commas', default: '' }"
+    },
+    {
+      "path": ".github/workflows/monitor.yml",
+      "trigger": "on:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n"
+    },
+    {
+      "path": ".github/workflows/reserve-voices.yml",
+      "trigger": "on:\n  push:\n    branches: [main]\n    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']\n  workflow_dispatch:"
+    },
+    {
+      "path": ".github/workflows/scream-release-gate.yml",
+      "trigger": "on:\n  pull_request:\n    paths:\n      - 'public/no-one-can-hear-you-scream/**'\n      - 'tests/no-one-can-hear-you-scream/**'\n      - '.github/workflows/scream-release-gate.yml'"
+    },
+    {
+      "path": ".github/workflows/the-don-release-gate.yml",
+      "trigger": "on:\n  push:\n    branches: [the-don-release]"
+    },
+    {
+      "path": ".github/workflows/voice-worker.yml",
+      "trigger": "on:\n  schedule:\n    - cron: '23 9 * * *'   # 3:23 AM Central\n  workflow_dispatch:\n  push:\n    branches: [voices]     # record there first, so nothing goes live half voiced"
+    }
+  ],
+  "sourceRequests": {
+    "candidateAttempt": 1,
+    "verifiedHttpStatus": null,
+    "qualifiedForecasts": 0,
+    "adsbCalls": 0,
+    "qualifiedAircraftObservations": 0
+  }
+}
