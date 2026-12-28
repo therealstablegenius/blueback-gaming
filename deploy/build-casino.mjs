@@ -20,6 +20,7 @@ floorFiles.push('homes.html','homes.js','homes.css','homes-core.js','homes-list.
 floorFiles.push('level-zero-book.js','level-zero-core.js','level-zero-lessons.js','level-zero-ui.js','level-zero.css','level-zero.html','level-zero.js'); // Level Zero — isolated new game release
 floorFiles.push('kc-stl-landmarks.js','kc-terrain-physics.js'); // Missouri extension of KC-3D: St. Louis/corridor set pieces + world-wide terrain physics
 floorFiles.push('kc-expansion-landmarks.js','i55-route.js','i35-route.js','i44-route.js'); // Chicago + Oklahoma extensions of KC-3D: set pieces and the interstate centerlines
+floorFiles.push('kc-balloon.js','kc-boat.js'); // the balloon and boat modes of KC-3D (Howard, 2026-12-27)
 floorFiles.push('discovery-narration.js','simkit-core.js'); // R7: the Discovery Flight, fully narrated — its narration module, and the SimKit core it and chamber-sims.js import
 // Existing floor modules needed by the barber, court, truck, KC3D and airport imports.
 floorFiles.push('simkit-barber.js','court-cases.js','court-people.js','simkit-dynamics.js','simkit-rig.js','kc3d-simkit.js','kmkc-scenarios.js','court-offences.js','kc3d-standing.js','kc3d-citizen-link.js','kc3d-barber.js','kc3d-works.js','kc3d-swim.js','kc3d-court.js','kc3d-tunnels.js','kmkc-ambience.js','simkit-aviation.js','kc3d-report.js','simkit-dump.js','simkit-swim.js');
