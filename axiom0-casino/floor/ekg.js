@@ -7,6 +7,7 @@ const ids = Object.keys(RHYTHMS);
 
 // ---------- tabs ----------
 document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
+  if (b.dataset.tab !== 'leads') { cancelDrag(); selectChip(null); }
   document.querySelectorAll('.tab').forEach(x => x.classList.toggle('on', x === b));
   document.querySelectorAll('.pane').forEach(p => { p.hidden = p.id !== b.dataset.tab; });
   if (b.dataset.tab === 'learn') learn.draw(); else if (b.dataset.tab === 'read') quiz.strip.draw();
@@ -162,33 +163,109 @@ svg.innerHTML = `
   <line x1="73" y1="26" x2="73" y2="70" stroke="#7a5442" stroke-width=".25" stroke-dasharray="1 1"/>
   <line x1="79" y1="30" x2="79" y2="70" stroke="#7a5442" stroke-width=".25" stroke-dasharray="1 1"/>
   <text x="2" y="98" font-size="2.6" fill="#94a5bd">Dashed lines: midclavicular, anterior axillary, midaxillary (left). Ribs drawn faintly.</text>
-  <g id="placed"></g>`;
+  <g id="placed"></g><g id="leadCursor" aria-hidden="true" visibility="hidden" pointer-events="none"><circle r="3" fill="none" stroke="#fff" stroke-width=".8"/><circle r="2.3" fill="none" stroke="#38bdf8" stroke-width=".6"/></g>`;
 const placed = new Map();
-function trayReset() {
-  placed.clear(); $('#placed').innerHTML = ''; $('#lfeedback').textContent = ''; $('#lscore').textContent = '';
-  $('#tray').innerHTML = ELECTRODES.map(e => `<div class="chip" data-id="${e.id}">${e.id}</div>`).join('');
-  $('#tray').querySelectorAll('.chip').forEach(ch => ch.addEventListener('pointerdown', startDrag));
+let drag = null, selected = null;
+const cursor = { x: 50, y: 50 };
+function drawCursor() {
+  const marker = $('#leadCursor');
+  marker.setAttribute('transform', 'translate(' + cursor.x + ' ' + cursor.y + ')');
+  marker.setAttribute('visibility', selected ? 'visible' : 'hidden');
 }
-let drag = null;
-function startDrag(e) {
-  const ch = e.currentTarget; if (ch.classList.contains('placed')) return;
-  e.preventDefault();
-  const ghost = ch.cloneNode(true); Object.assign(ghost.style, { position: 'fixed', left: e.clientX - 22 + 'px', top: e.clientY - 22 + 'px', pointerEvents: 'none', zIndex: 9 });
-  document.body.append(ghost); drag = { ch, ghost };
+function selectChip(ch) {
+  if (selected) selected.setAttribute('aria-pressed', 'false');
+  selected = ch && !ch.disabled ? ch : null;
+  if (selected) selected.setAttribute('aria-pressed', 'true');
+  svg.classList.toggle('selecting', !!selected);
+  drawCursor();
 }
-addEventListener('pointermove', e => { if (drag) { drag.ghost.style.left = e.clientX - 22 + 'px'; drag.ghost.style.top = e.clientY - 22 + 'px'; } });
-addEventListener('pointerup', e => {
+function cancelDrag() {
   if (!drag) return;
-  const { ch, ghost } = drag; drag = null; ghost.remove();
-  const r = svg.getBoundingClientRect();
-  if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) return;
-  const x = (e.clientX - r.left) / r.width * 100, y = (e.clientY - r.top) / r.height * 100, id = ch.dataset.id;
+  const { ch, ghost, pointerId } = drag;
+  drag = null;
+  ghost?.remove();
+  if (ch.hasPointerCapture(pointerId)) ch.releasePointerCapture(pointerId);
+}
+function trayReset() {
+  cancelDrag(); selectChip(null);
+  cursor.x = cursor.y = 50;
+  placed.clear(); $('#placed').innerHTML = ''; $('#lfeedback').textContent = ''; $('#lscore').textContent = '';
+  $('#tray').innerHTML = ELECTRODES.map(e => `<button type="button" class="chip" data-id="${e.id}" aria-pressed="false">${e.id}</button>`).join('');
+  $('#tray').querySelectorAll('.chip').forEach(ch => {
+    ch.addEventListener('pointerdown', startDrag);
+    ch.addEventListener('lostpointercapture', e => { if (drag?.pointerId === e.pointerId) cancelDrag(); });
+    ch.addEventListener('click', e => {
+      if (e.detail === 0) { selectChip(ch); svg.focus(); }
+    });
+  });
+}
+function startDrag(e) {
+  const ch = e.currentTarget;
+  if (ch.disabled || drag || e.button !== 0 || !e.isPrimary) return;
+  e.preventDefault();
+  ch.setPointerCapture(e.pointerId);
+  drag = { ch, ghost: null, pointerId: e.pointerId, x: e.clientX, y: e.clientY };
+}
+function pointFromClient(clientX, clientY) {
+  const transform = svg.getScreenCTM();
+  if (!transform) return null;
+  const { x, y } = new DOMPoint(clientX, clientY).matrixTransform(transform.inverse());
+  const box = svg.viewBox.baseVal;
+  return Number.isFinite(x) && Number.isFinite(y) && x >= box.x && y >= box.y &&
+    x <= box.x + box.width && y <= box.y + box.height ? { x, y } : null;
+}
+function placeChip(ch, point) {
+  if (!ch || ch.disabled || !point) return;
+  const { x, y } = point, id = ch.dataset.id;
   const res = checkPlacement(id, x, y);
-  placed.set(id, res.ok); ch.classList.add('placed');
+  placed.set(id, res.ok); ch.classList.add('placed'); ch.disabled = true;
+  selectChip(null);
   $('#placed').insertAdjacentHTML('beforeend', `<g><circle cx="${x}" cy="${y}" r="2.6" fill="${res.ok ? '#22c55e' : '#ef4444'}" stroke="#fff" stroke-width=".4"/><text x="${x}" y="${y + 0.9}" font-size="2.4" text-anchor="middle" fill="#fff" font-weight="700">${id}</text></g>`);
   $('#lfeedback').innerHTML = `${res.ok ? 'Good placement.' : 'Not quite.'} <strong>${id}</strong>: ${res.where}.`;
   const good = [...placed.values()].filter(Boolean).length;
   $('#lscore').textContent = `${good} of ${placed.size} placed correctly (${ELECTRODES.length} in all).`;
+}
+addEventListener('pointermove', e => {
+  if (drag?.pointerId !== e.pointerId) return;
+  if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4) {
+    const ghost = drag.ch.cloneNode(true);
+    ghost.disabled = true; ghost.setAttribute('aria-hidden', 'true'); ghost.tabIndex = -1;
+    Object.assign(ghost.style, { position: 'fixed', pointerEvents: 'none', zIndex: 9 });
+    document.body.append(ghost); drag.ghost = ghost;
+  }
+  if (drag.ghost) {
+    drag.ghost.style.left = e.clientX - 22 + 'px';
+    drag.ghost.style.top = e.clientY - 22 + 'px';
+  }
+});
+addEventListener('pointerup', e => {
+  if (drag?.pointerId !== e.pointerId) return;
+  const { ch, ghost } = drag;
+  const moved = !!ghost || Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 4;
+  cancelDrag();
+  if (moved) {
+    const target = document.elementFromPoint(e.clientX, e.clientY);
+    if (target && svg.contains(target)) placeChip(ch, pointFromClient(e.clientX, e.clientY));
+  } else selectChip(ch);
+});
+addEventListener('pointercancel', e => { if (drag?.pointerId === e.pointerId) cancelDrag(); });
+addEventListener('blur', cancelDrag);
+svg.addEventListener('click', e => { if (selected && !drag) placeChip(selected, pointFromClient(e.clientX, e.clientY)); });
+svg.addEventListener('keydown', e => {
+  if (!selected) return;
+  const step = e.shiftKey ? 5 : 1;
+  switch (e.key) {
+    case 'ArrowLeft': cursor.x -= step; break;
+    case 'ArrowRight': cursor.x += step; break;
+    case 'ArrowUp': cursor.y -= step; break;
+    case 'ArrowDown': cursor.y += step; break;
+    case 'Enter': case ' ': placeChip(selected, cursor); break;
+    case 'Escape': selectChip(null); break;
+    default: return;
+  }
+  e.preventDefault();
+  cursor.x = Math.max(0, Math.min(100, cursor.x));
+  cursor.y = Math.max(0, Math.min(100, cursor.y)); drawCursor();
 });
 $('#lreset').onclick = trayReset;
 $('#lshow').onclick = () => { $('#placed').insertAdjacentHTML('beforeend', ELECTRODES.map(e => `<g opacity=".7"><circle cx="${e.x}" cy="${e.y}" r="2.2" fill="none" stroke="#38bdf8" stroke-width=".5"/><text x="${e.x}" y="${e.y - 3}" font-size="2.2" text-anchor="middle" fill="#7dd3fc">${e.id}</text></g>`).join('')); };
@@ -199,3 +276,4 @@ const tab = location.hash.slice(1); if (tab) document.querySelector(`.tab[data-t
 let last = performance.now();
 (function loop(now) { const dt = Math.min(0.05, (now - last) / 1000); last = now; monitorFrame(dt); requestAnimationFrame(loop); })(last);
 globalThis.ekgLab = { quiz, learn, mon };
+

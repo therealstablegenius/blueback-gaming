@@ -1,0 +1,68 @@
+name: EKG input geometry and accessibility gate
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/ekg.*'
+      - 'deploy/check-ekg-input.cjs'
+      - '.github/workflows/graphics-ekg-input.yml'
+permissions:
+  contents: read
+concurrency:
+  group: ekg-input-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/ekg-coordinate-input-20261226'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Build pinned baseline
+        run: |
+          set -euo pipefail
+          BASE=2f2b684628d2eb5f9a90d3cdaea19cac44d05d55
+          git fetch --depth=1 --no-tags origin "$BASE"
+          mkdir -p /tmp/ekg-source /tmp/ekg-baseline
+          files=(ekg.html ekg.js ekg.css)
+          for f in "${files[@]}"; do cp "axiom0-casino/floor/$f" "/tmp/ekg-source/$f"; git show "$BASE:axiom0-casino/floor/$f" > "axiom0-casino/floor/$f"; done
+          restore() { for f in "${files[@]}"; do cp "/tmp/ekg-source/$f" "axiom0-casino/floor/$f"; done; }
+          trap restore EXIT
+          npm run build:casino
+          for f in "${files[@]}" ekg-core.js narrator.js sexchun8.js sexchun8.css bb-music.js sexchun8-lines.js; do cp "dist-casino/casino-floor/$f" "/tmp/ekg-baseline/$f"; done
+          restore
+      - name: Exact head build and existing tests
+        run: |
+          npm run build:casino
+          npm test
+          npm run test:release
+          npm run test:portals
+          npm run test:engine
+          npm run test:saas
+          npm run test:genine
+      - name: Paired browser EKG checks
+        env:
+          NODE_PATH: ${{ github.workspace }}/engine/axiom/node_modules
+          ASSET_ROOT: /tmp/ekg-baseline
+          CANDIDATE_ASSET_DIR: dist-casino/casino-floor
+          EVIDENCE: engine/axiom/visual-output/ekg
+        run: |
+          lscpu
+          MODE=before node deploy/check-ekg-input.cjs
+          MODE=after node deploy/check-ekg-input.cjs
+      - name: Existing visual gate
+        if: always()
+        run: npm --prefix engine/axiom run visual:live
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ekg-input
+          path: engine/axiom/visual-output
+          if-no-files-found: ignore

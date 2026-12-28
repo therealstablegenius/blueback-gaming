@@ -57,10 +57,10 @@
   </section>
 
   <section id="leads" class="pane" hidden>
-    <p class="notes">Drag each electrode to its place on the chest. <span id="lscore"></span></p>
+    <p class="notes"><span id="leadHint">Drag an electrode or select it and tap its place. Keyboard: select a chip, move the marker with arrow keys (Shift for larger steps), then Enter to place. Escape cancels.</span> <span id="lscore"></span></p>
     <div class="leadwrap">
       <div id="tray" class="tray"></div>
-      <svg id="torso" viewBox="0 0 100 100" aria-label="Torso for electrode placement"></svg>
+      <svg id="torso" viewBox="0 0 100 100" tabindex="0" aria-label="Torso for electrode placement" aria-describedby="leadHint"></svg>
     </div>
     <p id="lfeedback" class="notes" role="status"></p>
     <div class="row"><button id="lreset" class="b">Start over</button><button id="lshow" class="b small">Show answers</button></div>
@@ -68,3 +68,4 @@
 </main>
 </body>
 </html>
+

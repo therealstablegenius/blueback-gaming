@@ -32,6 +32,11 @@ select, input { font: inherit; color: var(--ink); background: #071226; border: 1
 #torso { max-height: 70vh; }
 #torso { width: 100%; background: #0b1422; border-radius: 12px; border: 1px solid var(--line); touch-action: none; }
 .tray { display: flex; flex-wrap: wrap; gap: 8px; align-content: flex-start; }
-.chip { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 13px; background: var(--gold); color: #05090f; cursor: grab; touch-action: none; user-select: none; }
+.chip { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; font: 800 13px/1 system-ui, sans-serif; border: 2px solid transparent; padding: 0; background: var(--gold); color: #05090f; cursor: grab; touch-action: none; user-select: none; }
 .chip.placed { opacity: .35; cursor: default; }
 @media (max-width: 700px) { .paper canvas, .mon canvas { height: 180px; } .bar h1 { display: none; } }
+
+
+.chip[aria-pressed="true"] { background: #38bdf8; border-color: #fff; }
+.chip:focus-visible, #torso:focus-visible { outline: 3px solid #7cc4ff; outline-offset: 2px; }
+#torso.selecting { cursor: crosshair; }
