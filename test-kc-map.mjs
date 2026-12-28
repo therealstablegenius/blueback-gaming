@@ -380,3 +380,56 @@ test('Olathe South Carriage Road retains one display name through the source-bac
  assert.equal(elsewhere.streets.filter(road=>road.name==='S Carraige Rd').length,1);
 });
 
+
+
+// Gameplay records and court overlays must not resemble actual agency actions.
+test('KC enforcement HUD, citation and record surfaces are explicitly fictional', async () => {
+  const floorPath = 'axiom0-casino/floor/';
+  const asModule = source => 'data:text/javascript;base64,' + Buffer.from(source).toString('base64');
+  const guard = asModule(readFileSync(floorPath+'kc-law-link-guard.js','utf8'));
+  const source = readFileSync(floorPath+'kc-enforcement-ui.js','utf8').replace('./kc-law-link-guard.js',guard);
+  const {EnforcementUI} = await import(asModule(source));
+  class FakeNode {
+    constructor(tag = '') { this.tag = tag; this.children = []; this.dataset = {}; this.style = {}; this.attrs = {}; this.open = false; this.handlers = {}; this._text = ''; }
+    set textContent(v) { this._text = String(v); this.children = []; }
+    get textContent() { return this._text + this.children.map(c => c.textContent).join(' '); }
+    append(...kids) { this.children.push(...kids); }
+    replaceChildren(...kids) { this._text = ''; this.children = kids; }
+    setAttribute(k, v) { this.attrs[k] = v; }
+    addEventListener(k, fn) { this.handlers[k] = fn; }
+    showModal() { this.open = true; }
+    close() { this.open = false; this.handlers.close?.(); }
+  }
+  const document = { body: new FakeNode('body'), createElement: tag => new FakeNode(tag), createTextNode: text => { const n = new FakeNode(); n.textContent = text; return n; } };
+  const localStorage = { getItem: () => null, setItem() {} };
+  const descriptors = new Map(['document','Node','localStorage'].map(k => [k,Object.getOwnPropertyDescriptor(globalThis,k)]));
+  let ui;
+  try {
+    for (const [k,v] of Object.entries({document,Node:FakeNode,localStorage})) Object.defineProperty(globalThis,k,{value:v,configurable:true,writable:true});
+    ui = new EnforcementUI();
+    const officer = { department: 'Example SIM agency', name: 'Fictional officer', badge: 'SIM-1' };
+    const notice = /SIM — Fictional game exercise\. No real police or court action\./;
+    ui.showBanner('Example jurisdiction');
+    assert.match(ui.banner.textContent, /^SIM — /);
+    ui.showPullOver(officer);
+    assert.match(ui.pullover.textContent, /^SIM — PULL OVER/);
+    ui.showCitation({ department: officer.department, officer, type:'TICKET', violation:'Fictional exercise', fine:5, points:1, voiceLine:'Exercise only.' });
+    assert.match(ui.officerDlg.textContent, notice);
+    assert.match(ui.officerDlg.textContent, /SIM — Example SIM agency/);
+    assert.match(ui.officerDlg.textContent, /5 play credits/);
+    assert.equal(ui.officerDlg.attrs['aria-label'], 'Simulated officer encounter');
+    const record = {warnings:0,tickets:0,points:0,totalFinesPaid:0,history:[],docket:[]};
+    ui.openDrawer(record,[{name:'Example member',role:'Member'}]);
+    assert.match(ui.drawerDlg.textContent, /Example member/);
+    assert.doesNotMatch(ui.drawerDlg.textContent, notice);
+    for (const tab of ['RECORD','COURT']) {
+      ui.tab = tab; ui.renderDrawer();
+      assert.match(ui.drawerDlg.textContent, notice);
+      assert.match(ui.drawerDlg.textContent, /SIM RECORD/);
+      assert.match(ui.drawerDlg.textContent, /SIM COURT/);
+    }
+  } finally {
+    if (ui) clearTimeout(ui.bannerTimer);
+    for (const [k,d] of descriptors) { if (d) Object.defineProperty(globalThis,k,d); else delete globalThis[k]; }
+  }
+});
