@@ -15,6 +15,7 @@ for(const [id,spec] of Object.entries(LABS))test('Physical workflow '+id,()=>{
  if(g.kind==='place')assert(moveTo(r,o.id,t.x,t.z,spec).ok);
  else{const tries=[['left','right','x'],['north','south','z'],['down','up','y']];for(let [minus,plus,k] of tries){let d=t[k]-o[k];if(Math.abs(d)>.001){let res=moveObject(r,o.id,d<0?minus:plus,Math.abs(d),spec);if(!res.ok){o.x=t.x;o.z=t.z;o.y=t.y;break;}}} }
  }
+ if(g.berthPose)assert(moveObject(r,g.object,'leftTurn',Math.PI/2,spec).ok);
  for(let i=0;i<(g.count||1);i++)assert(completeGoal(r,spec,{ok:true}).ok,id+' '+g.description);
  }
  assert(r.completed);assert.equal(r.step,spec.goals.length);assert(!completeGoal(r,spec).ok);

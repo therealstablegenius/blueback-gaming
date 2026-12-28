@@ -1,3 +1,29 @@
+// Fictional model-space berth geometry, not a navigational or real docking tolerance.
+// Existing tug planar hull capsule: radius .8 and half-axis .7. Bow points local -Z.
+export const TUG_BERTH = Object.freeze({
+ heading: Math.PI/2, maxHeadingError: .22, maxAlong: .7, maxAcross: .5,
+ halfLength: 2.2, halfWidth: 1.55, radius: .8, halfAxis: .7
+});
+const EPS=1e-9;
+export function berthAlignment(pose,target){
+ const b=TUG_BERTH;
+ if(!pose||!target||![pose.x,pose.z,pose.y,pose.heading,target.x,target.z,target.y].every(Number.isFinite))
+  return {ready:false,valid:false,reason:'Invalid berth pose.'};
+ if(Math.abs(pose.y-target.y)>EPS)return {ready:false,valid:false,reason:'Vessel must remain on the model water plane.'};
+ // Signed center offsets in target-local axes. Heading from -Z, positive rotates bow west.
+ const dx=pose.x-target.x,dz=pose.z-target.z,s=Math.sin(b.heading),c=Math.cos(b.heading);
+ const along=-s*dx-c*dz,across=c*dx-s*dz;
+ const headingError=Math.atan2(Math.sin(pose.heading-b.heading),Math.cos(pose.heading-b.heading));
+ const extentAlong=b.radius+b.halfAxis*Math.abs(Math.cos(headingError));
+ const extentAcross=b.radius+b.halfAxis*Math.abs(Math.sin(headingError));
+ const fits=Math.abs(along)+extentAlong<=b.halfLength+EPS && Math.abs(across)+extentAcross<=b.halfWidth+EPS;
+ const centered=Math.abs(along)<=b.maxAlong+EPS&&Math.abs(across)<=b.maxAcross+EPS;
+ const aligned=Math.abs(headingError)<=b.maxHeadingError+EPS;
+ const ready=centered&&aligned&&fits;
+ return {ready,valid:true,along,across,headingError,extentAlong,extentAcross,fits,centered,aligned,
+  reason:ready?'Berth pose verified.':!centered?'Center the hull inside the berth guides.':!aligned?'Turn the bow toward the marked arrow.':'Keep the full hull inside the berth guides.'};
+}
+
 export const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 export function createRun(spec){
  return {step:0,objects:Object.fromEntries(spec.objects.map(o=>[o.id,{...o,y:o.y||0,heading:0,inspected:false,reported:false,placed:false,state:'idle'}])),selected:null,distance:0,collisions:0,actions:[],counts:{},cargo:null,completed:false};
@@ -5,8 +31,8 @@ export function createRun(spec){
 const near=(a,b,r)=>Math.hypot(a.x-b.x,a.z-b.z,a.y-b.y)<=r;
 const record=(r,e)=>{r.actions.push({step:r.step,...e});if(r.actions.length>1000)r.actions.shift()};
 // Fictional harbor units match the original tug's 3.0 x 1.6 planar hull.
-const TUG_RADIUS = 0.8;
-const TUG_HALF_SEGMENT = 0.7;
+const TUG_RADIUS = TUG_BERTH.radius;
+const TUG_HALF_SEGMENT = TUG_BERTH.halfAxis;
 const BUOY_RADIUS = 0.46;
 const SWEEP_SPACING = 0.12;
 
@@ -96,9 +122,17 @@ export function completeGoal(r,spec,external){
  let note='',success=false;
  if(goal.kind==='drive'||goal.kind==='place'){
   const target=r.objects[goal.target];
+  let berth=null;
+  if(spec.tugClearance===true&&goal.berthPose===true){
+   berth=berthAlignment(o,target);
+   if(!berth.ready)return {ok:false,note:berth.reason};
+   // Final pose must also satisfy the unchanged conservative hull contact oracle.
+   const boundary=tugContact(r.objects,o,o);
+   if(boundary)return {ok:false,note:'Berth hull clearance blocked by '+boundary+'.'};
+  }
   if(!near(o,target,goal.radius||1.5))return{ok:false,note:'Move '+o.label+' closer to '+target.label+'.'};
   if(goal.kind==='place'){Object.assign(o,{x:target.x,y:target.y+.35,z:target.z,placed:true,state:'placed'});}
-  target.state='complete';success=true;note=goal.kind==='drive'?'Checkpoint reached.':'Placement verified.';
+  target.state='complete';success=true;note=berth?'Berth pose verified.':goal.kind==='drive'?'Checkpoint reached.':'Placement verified.';
  }else if(goal.kind==='inspect'){
   o.inspected=true;o.state='inspected';success=true;note=o.condition||'Model observed.';
  }else if(goal.kind==='report'){
@@ -115,7 +149,7 @@ export function completeGoal(r,spec,external){
  }else return{ok:false,note:'Unsupported operation.'};
  if(success){
   const key=r.step;r.counts[key]=(r.counts[key]||0)+1;
-  record(r,{type:goal.kind,id:o.id,target:goal.target,operation:goal.operation,x:o.x,y:o.y,z:o.z,note});
+  record(r,{type:goal.kind,id:o.id,target:goal.target,operation:goal.operation,x:o.x,y:o.y,z:o.z,...(spec.tugClearance===true&&goal.berthPose===true?{heading:o.heading,berth:berthAlignment(o,r.objects[goal.target])}:{}),note});
   if(r.counts[key]>=(goal.count||1))r.step++;
   r.completed=r.step===spec.goals.length;
   if(r.completed)note+=' Exercise complete.';

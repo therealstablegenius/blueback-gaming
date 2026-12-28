@@ -1,0 +1,19 @@
+{
+  "node": "v24.24.0",
+  "hostCPU": "AMD EPYC 9V74 80-Core Processor",
+  "method": "500 warmups + 3000 paired alternating calls per version; wall elapsed ms per completeGoal of identical aligned pose; state setup excluded; no graphics/input",
+  "baseline": {
+    "n": 3000,
+    "p50": 0.0004299999999943793,
+    "p95": 0.0007710000000002992,
+    "p99": 0.001110999999994533,
+    "max": 0.08708099999999774
+  },
+  "candidate": {
+    "n": 3000,
+    "p50": 0.0014220000000051414,
+    "p95": 0.0019929999999988013,
+    "p99": 0.005408000000002744,
+    "max": 0.14090300000000866
+  }
+}

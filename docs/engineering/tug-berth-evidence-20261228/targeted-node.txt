@@ -1,0 +1,26 @@
+✔ a previously creditable centered but perpendicular or reversed hull is rejected without mutation (2.486847ms)
+✔ both center offsets independently reject old radial-only near misses (0.554195ms)
+✔ inclusive limits and tolerance policy; beyond epsilon fails (0.247303ms)
+✔ heading wraps through whole revolutions, preserves sign and rejects reverse (0.190427ms)
+✔ nonfinite pose/target and off-water pose fail closed (0.836461ms)
+✔ aligned confirmation independently rejects actual moved fixture contact (0.296627ms)
+✔ confirmed pose records heading/local geometry and does not snap the hull (0.356397ms)
+✔ original waterline mesh fits the guide for seeded accepted poses; separate geometry oracle (17.958503ms)
+✔ guide bounds sit inside both original quay planes; no actual mapping claim (0.327834ms)
+✔ ordinary cruise/cargo and riverboat final checkpoint remains radial and orientation-independent (0.327984ms)
+✔ first two tug objectives retain their existing radial contract (0.194834ms)
+✔ bow near a buoy has less clearance than the beam (1.4404ms)
+✔ bow sweep detects a buoy between clear translation or turn endpoints (0.334864ms)
+✔ the rendered east and north quay faces reject hull penetration (0.246682ms)
+✔ subdivision catches contacts at varying phases and headings (2.879624ms)
+✔ ordinary controls can complete all three checkpoints reproducibly (3.481236ms)
+✔ invalid amounts do not mutate harbor state or award credit (0.421205ms)
+✔ cruise/cargo and riverboat retain the existing movement contract (0.222135ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 154.655167
