@@ -1,0 +1,33 @@
+name: Scream city reserve lamp evidence
+on:
+  pull_request:
+    paths:
+      - 'public/no-one-can-hear-you-scream/src/city.js'
+      - 'public/no-one-can-hear-you-scream/src/systems/CityLamps.js'
+      - 'tests/realism/scream-city-lamps-*'
+      - '.github/workflows/realism-scream-city-lamps.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --check public/no-one-can-hear-you-scream/src/city.js && node --check public/no-one-can-hear-you-scream/src/systems/CityLamps.js
+      - run: node --test tests/realism/scream-city-lamps-geometry.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tests/realism/scream-city-lamps-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scream-city-lamps-paired
+          path: artifacts/scream-city-lamps
+          if-no-files-found: ignore
