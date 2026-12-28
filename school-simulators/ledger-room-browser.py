@@ -1,17 +1,17 @@
-"""Compare local original school preview and isolated ledger room. No external requests."""
+"""Compare exact parent replica room and isolated integrity revision. No external requests."""
 import json,os,threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-out=Path('ledger-reserve/docs/engineering/evidence/ledger-20261227');out.mkdir(exist_ok=True,parents=True)
+out=Path('ledger-integrity-reserve/docs/engineering/evidence/ledger-integrity-20261228');out.mkdir(exist_ok=True,parents=True)
 class Handler(SimpleHTTPRequestHandler):
  def do_GET(self):
   self.path=self.path.replace('/simulation-lab/','/casino-floor/',1);super().do_GET()
  def log_message(self,*args):pass
 def server(d):
  s=ThreadingHTTPServer(('127.0.0.1',0),partial(Handler,directory=d));threading.Thread(target=s.serve_forever,daemon=True).start();return f'http://127.0.0.1:{s.server_port}'
-base=server('harbor-base/dist-school-preview');cand=server('ledger-reserve/dist-school-preview')
+base=server('ledger-parent/dist-school-preview');cand=server('ledger-integrity-reserve/dist-school-preview')
 def timing(p):
  return p.evaluate("""() => new Promise(resolve=>{const a=[];let prev,skip=12;function f(t){if(skip-->0){requestAnimationFrame(f);return}if(prev!==undefined)a.push(t-prev);prev=t;if(a.length<60)requestAnimationFrame(f);else{a.sort((x,y)=>x-y);resolve([.5,.95,.99].map(q=>+a[Math.ceil(q*a.length)-1].toFixed(1)))}}requestAnimationFrame(f)})""")
 def shot(p,n):p.evaluate('scrollTo(0,0)');p.screenshot(path=out/(n+'.jpg'),quality=70,full_page=True)
@@ -23,10 +23,14 @@ with sync_playwright() as w:
   ctx=browser.new_context(viewport=size,device_scale_factor=1,has_touch=mobile,is_mobile=mobile,reduced_motion='reduce' if mobile else 'no-preference',accept_downloads=True)
   p=ctx.new_page();p.set_default_timeout(60000);errs=[];ext=[]
   p.on('pageerror',lambda e:errs.append(str(e)));p.on('request',lambda r:ext.append(r.url) if not r.url.startswith((base,cand)) else None)
-  p.goto(base+'/simulation-lab/');p.get_by_text('Blockchain and ledger',exact=True).click();p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace ready'");assert 'practice3d.html?lab=blockchain' in p.url
+  p.goto(base+'/simulation-lab/');p.get_by_text('Blockchain and ledger',exact=True).click();p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace ready'");assert 'ledger-room.html' in p.url
   a=timing(p);shot(p,name+'-baseline')
   p.goto(cand+'/simulation-lab/');p.get_by_text('Blockchain and ledger',exact=True).click();p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace ready'");assert 'ledger-room.html' in p.url
   b=timing(p);shot(p,name+'-candidate')
+  assert p.locator('#activeScenario').inner_text()=='Loaded: Altered longer replica'
+  p.locator('#scenario').select_option('tie')
+  assert p.locator('#activeScenario').inner_text()=='Loaded: Altered longer replica'
+  p.locator('#scenario').select_option('tampered')
   def press(id):
    if mobile:p.locator(id).tap()
    else:p.locator(id).focus();p.keyboard.press('Space')
@@ -52,12 +56,15 @@ with sync_playwright() as w:
   press('#quarantine');assert p.locator('#stateB').inner_text()=='QUARANTINED';press('#restore');assert p.locator('#record').is_disabled()
   press('#audit');p.wait_for_function("document.querySelector('#stateB').textContent==='VALID'");assert p.locator('#decision').inner_text()=='Replica B'
   press('#record');assert p.locator('#export').is_enabled()
+  # The pending dropdown must not relabel the recorded room or export.
+  p.locator('#scenario').select_option('tie')
+  assert p.locator('#activeScenario').inner_text()=='Loaded: Altered longer replica'
   with p.expect_download() as e:press('#export')
-  log=json.loads(Path(e.value.path()).read_text());assert log['trainingOnly'] and log['synthetic'] and log['ticks']==228 and log['initialAudit']['winner']=='A' and log['finalAudit']['winner']=='B' and log['restored']
+  log=json.loads(Path(e.value.path()).read_text());assert log['scenario']=='tampered' and log['trainingOnly'] and log['synthetic'] and log['ticks']==228 and log['initialAudit']['winner']=='A' and log['finalAudit']['winner']=='B' and log['restored']
   shot(p,name+'-verified');assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   # Exercise the equal-height hold in the actual desktop browser.
   if not mobile:
-   p.locator('#scenario').select_option('tie');press('#reset');p.wait_for_function("document.querySelector('#stateA').textContent.startsWith('AT RACK')")
+   p.locator('#scenario').select_option('tie');press('#reset');p.wait_for_function("document.querySelector('#stateA').textContent.startsWith('AT RACK')");assert p.locator('#activeScenario').inner_text()=='Loaded: Equal-height tie'
    press('#transferA');dock('A');press('#transferB');dock('B');press('#audit');p.wait_for_function("document.querySelector('#decision').textContent==='Hold tie'");press('#record');assert p.locator('#export').is_enabled();shot(p,name+'-tie')
   renderer=p.locator('#view').evaluate("c=>{const gl=c.getContext('webgl2');return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)}")
   p.locator('#view').evaluate("c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()");p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace unavailable'");assert p.locator('#export').is_disabled() and p.locator('#reset').is_disabled()

@@ -1,0 +1,1986 @@
+{
+  "asOf": "2026-12-28T11:50:00-06:00",
+  "sourceCommit": "db42bba452495098fc4282635059fd46f3248aab",
+  "sourceBlob": "0fd9a1d5899444dd9f100b9cefc1cfc7d4c25792",
+  "source": "public/index.html exact main navigation inventory, regex anchor scan (not full HTML parser); current live page unreachable in this environment",
+  "anchorOccurrences": 213,
+  "uniqueDestinations": 121,
+  "note": "Navigation destinations include support, aliases, fragment links and external links; not unique game count. Source inventory only; previous 07:59 CST shell evidence remains historical, current live shell and game metrics unverified. New routes require separate actual playthrough. Three new saga HTML files discovered in main commit diff; not linked as individual paths on the main index and not verified live. Old alias/support checks carried forward as historical only. Dec 28 09:47 CST exact landing blob reverified unchanged; latest two main commits change monitor-report.md only. No new source paths from those commits. Live direct web access unavailable; latest monitor commit reports healthy endpoints, not a game/render verification. 10:51 CST exact main unchanged since 09:47 CST, landing blob identical. Direct current school, Universe and root unavailable through web tool; no outage inferred. No additional source route changes. 11:50 CST exact main navigation blob still identical; two new main commits add original Howidian sanctuary/church inside existing KC 3D route. Source integration identified only, no new independent game route or live/render verification. Existing 133 rows retained; current direct retrieval unavailable.",
+  "historicalInventory": "https://github.com/therealstablegenius/blueback-gaming/blob/f6bee44f94e30a21a0a1bdb5090ecd524d275547/docs/engineering/evidence/law-dock-20261228/portfolio-navigation.json",
+  "entries": [
+    {
+      "route": "/",
+      "labels": [
+        "B ◆ BLUEBACK G A M I N G"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200
+    },
+    {
+      "route": "/admin",
+      "labels": [
+        "Administration"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/ales-circle",
+      "labels": [
+        "ALES CIRCLE"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/alone",
+      "labels": [
+        "ALONE Nine chapters",
+        "ALONE"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/anatomy",
+      "labels": [
+        "MEDICINE · 3D The Human Body 2,234 structures in 3D: every bone, muscle, vessel and nerve. Search anything, or fly the bloodstream. Start ▸",
+        "THE HUMAN BODY"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/anchorage",
+      "labels": [
+        "WEREWOLF IN ANCHORAGE"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/badly-broken",
+      "labels": [
+        "BADLY BROKEN"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/black-salt",
+      "labels": [
+        "Black Salt The river bargain",
+        "BLACK SALT"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/black-salt-2",
+      "labels": [
+        "Black Salt II Part two",
+        "BLACK SALT: THE DARKER CUT"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/black-salt-3",
+      "labels": [
+        "Black Salt III Part three",
+        "BLACK SALT: NO NAME LEFT"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/build.json",
+      "labels": [
+        "Build manifest"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200,
+      "sourceOnly": false,
+      "historicalAliasOnly": true
+    },
+    {
+      "route": "/cabinet",
+      "labels": [
+        "AXIOM VLT",
+        "AXIOM VLT cabinet"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/cabinet?mode=classic",
+      "labels": [
+        "Classic 777",
+        "777 Classic 777 ENTER Playable now · Both · Solo"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/cabinet?mode=royale",
+      "labels": [
+        "Play Blueback Royale · RTP 97.50% →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/cape-town",
+      "labels": [
+        "WEREWOLF IN CAPE TOWN"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/",
+      "labels": [
+        "Casino floor"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200,
+      "sourceOnly": false,
+      "historicalAliasOnly": true
+    },
+    {
+      "route": "/casino-floor/#/chess",
+      "labels": [
+        "PINNACLE CHESS"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/#/dominoes",
+      "labels": [
+        "House AI practice"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/#/floor",
+      "labels": [
+        "Oracle Classic"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/#/hallway",
+      "labels": [
+        "Hallway"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/#/walk",
+      "labels": [
+        "3D walkthrough",
+        "Walk the floor →",
+        "The Oracle City A chessboard floats above the Sanctum, and Howard has already seen your opening.",
+        "THE ORACLE CITY",
+        "◆ 3D floor ENTER Playable now · Desktop · Solo"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/cosmetic-shop.html",
+      "labels": [
+        "✦ The Vanity Shop ENTER Play credits · Both · Card sales gated"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/sunken-town.html",
+      "labels": [
+        "Dive →",
+        "THE SUNKEN TOWN"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/the-things-we-keep.html",
+      "labels": [
+        "Enter the room →"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/truth-ave.html",
+      "labels": [
+        "PLAY NOW IN BROWSER"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/truthave.html",
+      "labels": [
+        "Truth Ave Enter the Afrosphere",
+        "The story so far →",
+        "Enter Kansas City →",
+        "Truth Ave Nine tasks stand between you and your own soul.",
+        "Enter the Afrosphere →",
+        "TRUTH AVE"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/casino-floor/university-commercial.mp4",
+      "labels": [
+        "▶ Watch the commercial"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/causeway",
+      "labels": [
+        "Causeway",
+        "Walk the Chroma Toxic Causeway"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/cave-kit",
+      "labels": [
+        "CAVE EXPEDITION"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/cave-world",
+      "labels": [
+        "THE CATHEDRALS"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/columbia",
+      "labels": [
+        "THE ASH LEDGER"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/courtroom",
+      "labels": [
+        "PRE-LAW Courtroom Step into court with Judge Howard presiding. The start of the pre-law track. Enter court ▸",
+        "COURTROOM"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/crossing",
+      "labels": [
+        "THE LONG SWIM"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/crossroads",
+      "labels": [
+        "Crossroads Every street remembers something",
+        "Crossroads The Ninth Frequency",
+        "Crossroads: The Ninth Frequency",
+        "CROSSROADS: THE NINTH FREQUENCY"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/diesel",
+      "labels": [
+        "Diesel alias"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200,
+      "sourceOnly": false,
+      "historicalAliasOnly": true
+    },
+    {
+      "route": "/display",
+      "labels": [
+        "Progressive display"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/dive",
+      "labels": [
+        "Ozark Deep A drowned town, eight golden ciphers, and things that heard you coming.",
+        "OZARK DEEP"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/doobeflunkin",
+      "labels": [
+        "Mr. DooBeFlunkin The Third-Grade Challenge",
+        "LEARNING · COMEDY Mr. DooBeFlunkin A 54-year-old third grader who knows everything except how to pass. Learning, the funny way. Play ▸",
+        "Mr. DooBeFlunkin",
+        "MR. DOOBEFLUNKIN"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/drag",
+      "labels": [
+        "DRAG HOWARD AGAINST THE WORLD"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/dubai",
+      "labels": [
+        "WEREWOLF IN DUBAI"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/dungeon",
+      "labels": [
+        "DUNGEON CHAMBER"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/ekg",
+      "labels": [
+        "MEDICINE · SIMULATOR EKG Lab Read 14 heart rhythms on real-scale paper, measure with calipers, run a code on the monitor, place all 12 leads. Start ▸",
+        "EKG LAB"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/estates",
+      "labels": [
+        "Claim a deed →",
+        "Blueback Estates Stallions, a private airstrip, and neighbors who want your ranch.",
+        "BLUEBACK ESTATES"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/fleet",
+      "labels": [
+        "GULF FLEET"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/genine",
+      "labels": [
+        "NEW Genine The haunted Impala",
+        "Enter Genine →"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/health",
+      "labels": [
+        "Health"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200,
+      "sourceOnly": false,
+      "historicalAliasOnly": true
+    },
+    {
+      "route": "/heavell",
+      "labels": [
+        "Heavell The Veil",
+        "HEAVELL: THE VEIL"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/heist",
+      "labels": [
+        "Plan a heist →",
+        "Blueback Heist His vault under 18th & Vine. Your crew on the clock.",
+        "BLUEBACK HEIST"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/hells-half-acre",
+      "labels": [
+        "NEW Hell’s Half Acre West Bottoms survival horror • 23 sequences"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200
+    },
+    {
+      "route": "/i70",
+      "labels": [
+        "Hit the highway →",
+        "The three ledgers Hidden in St. Louis, Columbia and Jefferson City, with I-70 running between them like a vein.",
+        "I-70 ACROSS MISSOURI"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200
+    },
+    {
+      "route": "/infinite-queen",
+      "labels": [
+        "INFINITE QUEEN"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/institute",
+      "labels": [
+        "THE SCHOOL · ENROLL FREE Blueback Institute Seven tracks and 37 courses: Start Here, Medicine, CDL, boat captain, pilot and drone, freight broker, and youth. Learn how to learn fir",
+        "BLUEBACK INSTITUTE"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/jefferson-city",
+      "labels": [
+        "THE WALLS LEDGER"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/kc-3d",
+      "labels": [
+        "Kansas City in 3D Explore the city",
+        "Explore the cities →",
+        "Enter the city →",
+        "Kansas City in 3D Walk, drive or fly through the city.",
+        "KANSAS CITY IN 3D"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200,
+      "currentSourceChange": "Howidian church/sanctuary modules wired into existing KC 3D as of db42bba; no render or behavior verification"
+    },
+    {
+      "route": "/keeper-of-the-rage",
+      "labels": [
+        "Keeper of the Rage Nine places in Kansas City",
+        "KEEPER OF THE RAGE"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/killa-city",
+      "labels": [
+        "Deploy →",
+        "KILLA CITY ARENA"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/last-exit",
+      "labels": [
+        "THE LAST EXIT"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/level-zero",
+      "labels": [
+        "Level Zero The Veiled Architect",
+        "NEW Level Zero The Veiled Architect"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/london",
+      "labels": [
+        "Kansas City Werewolf in London Bitten back home, hunted by the Thames, with one bell that can break the curse.",
+        "WEREWOLF IN LONDON",
+        "Play London →"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200
+    },
+    {
+      "route": "/magic-girl-black",
+      "labels": [
+        "Magic Girl Black The Analog System",
+        "Magic Girl Black",
+        "MAGIC GIRL BLACK"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/mall",
+      "labels": [
+        "THE HOWARD MALL"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/mandingo-wave-radio",
+      "labels": [
+        "Mandingo Wave Radio",
+        "Mandingo Wave Radio Requests & shout-outs",
+        "♫ Mandingo Wave Radio OPEN PLAYER",
+        "Open radio player →"
+      ],
+      "group": "audio player",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/mystery-reels",
+      "labels": [
+        "NEW Mystery Reels KC Vault • Play credits only"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/nasa-maps/index.html",
+      "labels": [
+        "Regional satellite atlas"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/no-one-can-hear-you-scream",
+      "labels": [
+        "NEW They Can’t Hear You Scream Survival horror • City investigation",
+        "NO ONE CAN HEAR YOU SCREAM"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/operating-room",
+      "labels": [
+        "MEDICINE · SIMULATOR Operating Room Seven procedures on soft tissue that moves and bleeds: incisions, bleeding control, cortex exposure, open abdomen, beating heart. Start ▸",
+        "OPERATING ROOM"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/orbital.html",
+      "labels": [
+        "Orbital Slots"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/osats",
+      "labels": [
+        "MEDICINE · SKILLS Surgical Skills Scoring Score a practice session on the standard surgical skills sheet and see where to improve. Score a session ▸"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/pair",
+      "labels": [
+        "Pair a device"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/paseo",
+      "labels": [
+        "Start the date →",
+        "Paseo The Oracle would like a word with your date.",
+        "PASEO"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/practice",
+      "labels": [
+        "Practice tests",
+        "EVERY COURSE Practice Tests Questions for every course, with read-aloud, a confidence check and an 80% mastery bar. Take a test ▸",
+        "PRACTICE TESTS"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/prison-sim",
+      "labels": [
+        "PRISON BLOCK"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/prison-werewolf",
+      "labels": [
+        "PRISON BREAKOUT"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/privacy",
+      "labels": [
+        "Privacy policies"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/prospect",
+      "labels": [
+        "PROSPECT"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/river-run",
+      "labels": [
+        "Run the river →",
+        "RIVER RUN"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200
+    },
+    {
+      "route": "/room?game=baccarat",
+      "labels": [
+        "9♥ Baccarat ENTER Playable now · Both · Solo vs AI · Invite",
+        "Baccarat →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=bid-whist",
+      "labels": [
+        "Bid Whist →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=bingo",
+      "labels": [
+        "Play bingo →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=blackjack",
+      "labels": [
+        "Take a seat →",
+        "A♠ Blackjack ENTER Playable now · Both · Solo vs AI · Invite",
+        "Blackjack →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=craps",
+      "labels": [
+        "⚄ Craps ENTER Playable now · Both · Solo vs AI · Invite",
+        "Enter craps →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=dominoes",
+      "labels": [
+        "⚅ Dominoes ENTER Playable now · Both · Solo vs AI · Invite",
+        "Enter dominoes →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=holdem",
+      "labels": [
+        "Texas Hold’em →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=pai-gow",
+      "labels": [
+        "Pai Gow Poker →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=pitty-pat",
+      "labels": [
+        "J♥ Pitty Pat ENTER Playable now · Both · Solo vs AI · Invite",
+        "Pitty Pat →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=poker",
+      "labels": [
+        "K♣ Poker ENTER Playable now · Both · Solo vs AI · Invite",
+        "Five-card draw →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=roulette",
+      "labels": [
+        "◎ Roulette ENTER Playable now · Both · Solo vs AI · Invite",
+        "Roulette →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=slots",
+      "labels": [
+        "7× 777 Duel ENTER Playable now · Both · Solo vs AI · Invite",
+        "Enter slots →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=solitaire",
+      "labels": [
+        "A♦ Solitaire ENTER Playable now · Both · Solo vs AI · Invite",
+        "Solitaire · alone or vs AI →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=spades",
+      "labels": [
+        "Spades →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=three-card",
+      "labels": [
+        "Three Card Poker →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=trucker-bingo",
+      "labels": [
+        "Trucker Bingo →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=tunk",
+      "labels": [
+        "Q♦ Tunk ENTER Playable now · Both · Solo vs AI · Invite",
+        "Tunk →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/room?game=video-poker",
+      "labels": [
+        "Video poker →"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/rtp",
+      "labels": [
+        "Every RTP, exactly"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/she-devil",
+      "labels": [
+        "She Devil She has your car, your boat and your TV, and she is coming for the mansion.",
+        "SHE DEVIL"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/simulation-lab/",
+      "labels": [
+        "School lab directory"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200,
+      "sourceOnly": false,
+      "historicalAliasOnly": true
+    },
+    {
+      "route": "/simulation-lab/practice3d.html?lab=zoo",
+      "labels": [
+        "Live generic zoo room"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200,
+      "sourceOnly": false,
+      "historicalAliasOnly": true
+    },
+    {
+      "route": "/simulation-lab/zoo-room.html",
+      "labels": [
+        "Zoo reserve classroom"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "reserve actual software WebGL; stylized",
+      "gameFeel": "reserve action tested",
+      "performance": "reserve 96→53 draw calls; matched software RAF samples",
+      "accessibility": "reserve keyboard/touch/emulated reduced motion; screen reader U",
+      "benchmarkRelation": "below released title feature breadth; matched metric U",
+      "previousShellStatus": 404,
+      "sourceOnly": false,
+      "historicalAliasOnly": true
+    },
+    {
+      "route": "/sky-run",
+      "labels": [
+        "Take the sky →",
+        "SKY RUN"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/slaughterhaus-8",
+      "labels": [
+        "Slaughterhaus 8 The Eighth Door",
+        "Slaughterhaus 8",
+        "SLAUGHTERHAUS 8: THE EIGHTH DOOR"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/slaughterhouse9",
+      "labels": [
+        "NEW Slaughterhouse 9 Follow Howard’s radio",
+        "SLAUGHTERHOUSE 9"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/slots.html",
+      "labels": [
+        "THE SLOTS",
+        "Five cabinets"
+      ],
+      "group": "casino/game-mode",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/st-louis",
+      "labels": [
+        "THE RIVER LEDGER"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/start-yo-diesel",
+      "labels": [
+        "Start the rig →",
+        "CAREERS · TRUCKING Start Yo Diesel Drive an 18-wheeler, take the broker's call and back it into the dock. Pairs with the CDL and broker tracks. Drive ▸",
+        "START YO DIESEL",
+        "Play Start Yo Diesel ▸"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/stl-nights",
+      "labels": [
+        "SHOW ME THE DARK"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/terms.html",
+      "labels": [
+        "Terms of play"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/the-don",
+      "labels": [
+        "The Don Warrior in the Garden",
+        "NEW The Don Flight campaign",
+        "The Don: Warrior in the Garden Nine episodes in a fictional action campaign.",
+        "THE DON: WARRIOR IN THE GARDEN",
+        "Enter the series →"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/the-don-saga/",
+      "labels": [
+        "The Don Saga — gallery"
+      ],
+      "sourcePath": "public/the-don-saga/index.html",
+      "group": "new original saga source routes, not independently live verified",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "sourceDiscoveredNotOnLanding": true
+    },
+    {
+      "route": "/the-don-saga/cuban-smoke/",
+      "labels": [
+        "Cuban Smoke"
+      ],
+      "sourcePath": "public/the-don-saga/cuban-smoke/index.html",
+      "group": "new original saga source routes, not independently live verified",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "sourceDiscoveredNotOnLanding": true
+    },
+    {
+      "route": "/the-don-saga/truth-after-cuba/",
+      "labels": [
+        "Truth After Cuba"
+      ],
+      "sourcePath": "public/the-don-saga/truth-after-cuba/index.html",
+      "group": "new original saga source routes, not independently live verified",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "sourceDiscoveredNotOnLanding": true
+    },
+    {
+      "route": "/the-don/director-cam.html",
+      "labels": [
+        "Director Cam →"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/the-don/garden.html",
+      "labels": [
+        "The Living Garden →"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/the-don/mobility.html",
+      "labels": [
+        "Vehicle operations →"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/the-don/skyshield.html",
+      "labels": [
+        "Skyshield →"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/the-gay-area",
+      "labels": [
+        "NEW The Gay Area Jordan’s Kansas City • 9 chapters"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/the-holler",
+      "labels": [
+        "NEW The Holler 666: The Fight for Your Soul • 54 scenes"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/the-things-we-keep",
+      "labels": [
+        "The Things We Keep 13 tales with Chestnut Morris",
+        "THE THINGS WE KEEP"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/tokyo",
+      "labels": [
+        "WEREWOLF IN TOKYO"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/train",
+      "labels": [
+        "Board the Bullet →",
+        "Show-Me Bullet A 600 mph train that gets faster and hotter when you don't know your history.",
+        "SHOW-ME BULLET"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200
+    },
+    {
+      "route": "/truth-ave",
+      "labels": [
+        "Truth Ave alias"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200,
+      "sourceOnly": false,
+      "historicalAliasOnly": true
+    },
+    {
+      "route": "/underground",
+      "labels": [
+        "THE UNDERGROUND"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/university",
+      "labels": [
+        "Enroll free →"
+      ],
+      "group": "school/content",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": 200
+    },
+    {
+      "route": "/verify-audio.html",
+      "labels": [
+        "Build audio verification"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified",
+      "sourceOnly": false,
+      "historicalAliasOnly": true
+    },
+    {
+      "route": "/werewolf",
+      "labels": [
+        "EVERY WEREWOLF",
+        "All werewolf games →"
+      ],
+      "group": "georeferenced/transport or world",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "/wicked-cricket",
+      "labels": [
+        "Wicked Cricket The Twisted One • Adults only",
+        "WICKED CRICKET: THE TWISTED ONE"
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "#invitation",
+      "labels": [
+        "Invitation"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "#misfits-theatre",
+      "labels": [
+        "Misfits Theatre",
+        "Misfits Theatre New releases"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "#rooms",
+      "labels": [
+        "Game doors",
+        "All games"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "#tables",
+      "labels": [
+        "Open tables"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "#university",
+      "labels": [
+        "Blueback University",
+        "Blueback University Learn, train, get certified"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "https://inthemargin.bluebackgaming.com/",
+      "labels": [
+        "In the Margin Climb the nine Mandingo Mountains, reach the Keeper of the Ledger, and write your name in the margin next to your soul."
+      ],
+      "group": "game/world or ancillary experience",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    },
+    {
+      "route": "https://truckitup.io/",
+      "labels": [
+        "Truck It Up site ↗",
+        "Visit Truck It Up ↗"
+      ],
+      "group": "navigation/support/external",
+      "shellStatus": "unverified this pass",
+      "visual": "unverified this pass",
+      "gameFeel": "unverified this pass",
+      "performance": "unverified this pass",
+      "accessibility": "unverified this pass",
+      "benchmarkRelation": "unverified this pass",
+      "previousShellStatus": "unverified"
+    }
+  ]
+}
