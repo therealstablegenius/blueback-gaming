@@ -80,7 +80,7 @@ test('source catalog keeps official stations and monthly police records separate
    assert.ok(['PUBLISHER_DOCUMENT','INDEXED_PUBLIC_KPI'].includes(source.metadataEvidence));assert.equal(source.updateFrequency,'FIXED_PUBLICATION');
    assert.match(source.license,/reuse not verified/);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);
   }else{assert.equal(source.sourceVintage,null);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);}
-  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:source.kind==='HISTORICAL_CONTEXT'?'2026-12-27':source.sourceScope?.startsWith('MO_')?'2026-12-28':'2026-12-26');
+  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:source.kind==='HISTORICAL_CONTEXT'?(source.sourceScope==='KCPD_CALL_CENTER_ANNUAL_CONTEXT'?'2026-12-28':'2026-12-27'):source.sourceScope?.startsWith('MO_')?'2026-12-28':'2026-12-26');
  }
  for(const service of ['POLICE','FIRE','EMS'])assert.ok(PUBLIC_SAFETY_SOURCES.some(s=>s.kind==='OFFICIAL_RESOURCE'&&s.service===service));
  const ems=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='EMS'&&s.kind==='OFFICIAL_RESOURCE'),fireAgency=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='FIRE'&&s.kind==='OFFICIAL_RESOURCE');
@@ -152,8 +152,8 @@ test('all catalog entries are link-only, with explicit non-ingestion and visible
 
 test('historical municipal publications are dated link-only context, not EMS replay or live inputs',()=>{
  const context=PUBLIC_SAFETY_SOURCES.filter(s=>s.kind==='HISTORICAL_CONTEXT');
- assert.equal(context.length,3);
- const [report,resolution,budget]=context;
+ assert.equal(context.length,4);
+ const [report,resolution,budget,policeReport]=context;
  assert.equal(report.service,'FIRE');assert.equal(report.sourceScope,'MIXED_RESCUE_EMS_ANNUAL');
  assert.equal(report.sourceVintage,'2021');assert.equal(report.sourceVintageKind,'REPORT_YEAR');
  assert.match(report.note,/not an EMS-only wave/);
@@ -171,6 +171,14 @@ test('historical municipal publications are dated link-only context, not EMS rep
  assert.match(historicalContextLabel(budget),/Fiscal year of reported actuals: 2022/);
  assert.notEqual(budget.sourceVintage,budget.publisherTableUpdated);
  assert.ok(!Object.hasOwn(budget,'count'));
+ assert.equal(policeReport.service,'POLICE');assert.equal(policeReport.sourceScope,'KCPD_CALL_CENTER_ANNUAL_CONTEXT');
+ assert.equal(policeReport.sourceVintage,'2023');assert.equal(policeReport.sourceVintageKind,'REPORT_YEAR');
+ assert.equal(policeReport.reviewedAt,'2026-12-28');assert.equal(policeReport.metadataEvidence,'PUBLISHER_DOCUMENT');
+ assert.equal(policeReport.coverageStatus,'UNVERIFIED');assert.equal(policeReport.coverageEstimate,null);
+ assert.match(policeReport.note,/distinguishing police calls for service from ambulance and fire intake categories/);
+ assert.match(policeReport.note,/Not verified KCFD-dispatched incidents, unique patient counts, EMS demand or replay input/);
+ assert.match(historicalContextLabel(policeReport),/Report year: 2023/);
+ assert.ok(!Object.hasOwn(policeReport,'count'));
  assert.match(historicalContextLabel({...budget,sourceVintageKind:'UNKNOWN'}),/Reference period \(not verified\)/);
  for(const s of context){assert.equal(s.replayEligible,false);assert.match(historicalContextLabel(s),/Not a current record date or replay input/);assert.equal(s.access,'LINK_ONLY');assert.equal(s.termsUrl,null);}
  assert.equal(historicalContextLabel(PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='STATIC_GIS')),null);

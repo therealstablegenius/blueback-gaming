@@ -46,6 +46,9 @@ try {
   assert.match(label, /Official static GIS facilities, not live incidents/);
   assert.match(label, /2026-12-07/);
   assert.match(label, /2026-11-02/);
+  assert.match(label, /KCPD 2023 annual report/);
+  assert.match(label, /ambulance and fire intake categories/);
+  assert.match(label, /Not verified KCFD-dispatched incidents, unique patient counts, EMS demand or replay input/);
   const listening = await dialog.locator('a[href*="broadcastify.com"]').evaluateAll(links =>
     links.map(a => ({ href: a.href, target: a.target, rel: a.rel })));
   assert.equal(listening.length, 3, 'three service labels');
