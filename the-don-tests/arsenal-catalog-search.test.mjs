@@ -1450,3 +1450,51 @@ test('plan row pin shortcuts open the exact chapter editor without writing, rest
   assert.equal(writes,2);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+test('pin editor inspects uncommitted candidates for every role and episode without saving or retaining stale previews',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const raw=JSON.stringify({don:'harbor',ally:'mender',episodeOverrides:{don:{2:'glyph'},ally:{4:'float'}},future:true});
+  let writes=0,opener=null,opens=[];
+  const close=()=>{if(opener){opener.setAttribute('aria-expanded','false');opener=null}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:()=>writes++},onPreview:(id,button)=>{close();opener=button;button.setAttribute('aria-expanded','true');opens.push(id)},onClosePreview:close,onMessage:()=>{},previewButton});
+  const find=(id,root=wrapper)=>root.id===id?root:root.children.map(child=>find(id,child)).find(Boolean);
+  const change=(el,value)=>{el.value=value;el.dispatchEvent(new Event('change'))};
+  const plan=find('utility-campaign-plan'),toggle=find('utility-plan-toggle'),edit=find('utility-plan-edit'),editor=find('utility-plan-editor'),ep=find('utility-pin-episode'),choice=find('utility-pin-choice'),inspect=find('utility-pin-inspect'),save=find('utility-pin-save'),back=find('utility-pin-close');
+  assert.ok(inspect,'episode candidates must have their own inspection action');
+  assert.equal(inspect.getAttribute('aria-controls'),'asset-preview');
+  let checked=0;
+  for(const role of ['don','ally']){
+   ui.setRole(role,1);toggle.click();edit.click();
+   const active=select.value;
+   for(const chapter of EPISODES){
+    change(ep,String(chapter.id));
+    for(const item of UTILITY){
+     change(choice,item.id);
+     assert.equal(opener,null,'changing the candidate releases its previous preview');
+     assert.equal(inspect.disabled,false);
+     assert.match(inspect.getAttribute('aria-label'),new RegExp('Episode '+chapter.id+'$'));
+     assert.ok(inspect.getAttribute('aria-label').includes(item.name));
+     inspect.click();
+     assert.equal(opener,inspect);assert.equal(opens.at(-1),item.id);
+     assert.equal(select.value,active);assert.equal(writes,0);
+     checked++;
+    }
+   }
+   change(ep,'3');change(choice,'float');assert.equal(save.disabled,true);
+   inspect.click();assert.equal(opens.at(-1),'float','unavailable chapter choice is still inspectable');
+   change(choice,'invalid-id');assert.equal(inspect.disabled,true);assert.equal(opener,null);
+   const rejected=opens.length;inspect.dispatchEvent(new Event('click'));save.dispatchEvent(new Event('click'));
+   assert.equal(opens.length,rejected);assert.equal(writes,0,'invalid input is non-mutating');
+   change(choice,'iris');inspect.click();back.click();
+   assert.ok(editor.hidden&&!plan.hidden);assert.equal(opener,null);
+   const closed=opens.length;inspect.dispatchEvent(new Event('click'));assert.equal(opens.length,closed);
+   edit.click();inspect.click();toggle.click();assert.equal(opener,null);
+   inspect.dispatchEvent(new Event('click'));assert.equal(opens.length,closed+1);
+   assert.ok(plan.hidden&&editor.hidden);
+  }
+  assert.equal(checked,2*EPISODES.length*UTILITY.length);assert.equal(writes,0);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});

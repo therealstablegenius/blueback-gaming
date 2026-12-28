@@ -89,7 +89,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   const pinEpisodeLabel=document.createElement('label'),pinEpisode=document.createElement('select');
   const pinChoiceLabel=document.createElement('label'),pinChoice=document.createElement('select');
   const pinReview=document.createElement('p'),pinActions=document.createElement('div');
-  const pinSave=document.createElement('button'),pinReset=document.createElement('button'),pinClose=document.createElement('button');
+  const pinSave=document.createElement('button'),pinReset=document.createElement('button'),pinClose=document.createElement('button'),pinInspect=document.createElement('button');
   const planEdits=new Map();
   let pinOrigin=null;
   planEdit.id='utility-plan-edit';planEdit.type='button';
@@ -108,11 +108,22 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   pinActions.className='loadout-actions';pinSave.id='utility-pin-save';pinReset.id='utility-pin-reset';
   for(const button of [pinSave,pinReset]){button.type='button';button.setAttribute('aria-describedby',pinReview.id)}
   pinClose.id='utility-pin-close';pinClose.type='button';pinClose.textContent='Close editor';
-  pinActions.append(pinSave,pinReset,pinClose);pinEditor.append(pinEpisodeLabel,pinEpisode,pinChoiceLabel,pinChoice,pinReview,pinActions);
+  pinInspect.id='utility-pin-inspect';pinInspect.type='button';pinInspect.textContent='Inspect candidate model';
+  pinInspect.setAttribute('aria-controls','asset-preview');
+  pinInspect.setAttribute('aria-expanded','false');
+  pinActions.append(pinInspect,pinSave,pinReset,pinClose);pinEditor.append(pinEpisodeLabel,pinEpisode,pinChoiceLabel,pinChoice,pinReview,pinActions);
   plan.append(planSummary,planEdit,pinEditor,planList);
   const editedChapter=()=>EPISODES.find(ep=>String(ep.id)===pinEpisode.value);
+  function closePinInspection(){
+    if(pinInspect.getAttribute('aria-expanded')==='true')onClosePreview();
+  }
   function reviewPin(){
+    // The shared turntable must never display an obsolete uncommitted
+    // candidate when the native selects move to another chapter or item.
+    closePinInspection();
     const ep=editedChapter(),item=itemFor(pinChoice.value);
+    pinInspect.disabled=!ep||!validUtility(pinChoice.value)||!catalogCanInspect(item,MODEL_IDS);
+    pinInspect.setAttribute('aria-label',pinInspect.disabled?'Inspect candidate model':'Inspect '+item.name+' 3D model · Episode '+ep.id);
     if(!ep||!validUtility(pinChoice.value)){pinSave.disabled=true;pinReset.disabled=true;pinReview.textContent='Choose an episode and utility.';return;}
     const pinned=loadout.hasOverride(role,ep.id),selected=loadout.selection(role,ep.id);
     const fit=utilityChapterFit(item,ep),allowance=fit.capacity+' '+(item.effect==='care-checkin'?'check-in':'charge')+(fit.capacity===1?'':'s');
@@ -136,6 +147,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     reviewPin();
   }
   function showPinEditor(open,targetEpisode=episode,origin=null,returnFocus=false){
+    closePinInspection();
     pinEditor.hidden=!open;
     planEdit.setAttribute('aria-expanded',String(open));
     planEdit.textContent=open?'Close episode pin editor':'Edit episode pins';
@@ -161,7 +173,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       loadout.clearEpisode(role,ep.id);
     }else{
       const item=itemFor(pinChoice.value);
-      if(!utilityChapterFit(item,ep).compatible||(loadout.hasOverride(role,ep.id)&&loadout.selection(role,ep.id)===item.id))return;
+      if(!validUtility(pinChoice.value)||!utilityChapterFit(item,ep).compatible||(loadout.hasOverride(role,ep.id)&&loadout.selection(role,ep.id)===item.id))return;
       loadout.equipEpisode(role,ep.id,item.id);
     }
     onClosePreview();comparisonOrigin=null;
@@ -175,6 +187,12 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   pinClose.addEventListener('click',()=>{if(!plan.hidden&&!pinEditor.hidden)showPinEditor(false,episode,null,true)});
   pinEpisode.addEventListener('change',syncPinEditor);
   pinChoice.addEventListener('change',reviewPin);
+  pinInspect.addEventListener('click',()=>{
+    const ep=editedChapter(),item=itemFor(pinChoice.value);
+    // Inspect is read-only, even when the item is chapter-incompatible.
+    if(plan.hidden||pinEditor.hidden||pinInspect.disabled||!ep||!validUtility(pinChoice.value)||!catalogCanInspect(item,MODEL_IDS))return;
+    onPreview(item.id,pinInspect);
+  });
   pinSave.addEventListener('click',()=>commitPin(false));
   pinReset.addEventListener('click',()=>commitPin(true));
   showPinEditor(false);
