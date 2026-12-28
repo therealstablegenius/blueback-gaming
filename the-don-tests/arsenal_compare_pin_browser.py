@@ -46,6 +46,8 @@ def run(browser, mobile):
         choose(page,'#briefing','#utility-compare-select','float')
         expect(pin).to_be_disabled()
         expect(scope).to_contain_text('chapter-compatible')
+        expect(scope).to_contain_text('Not usable in affected episodes 3, 5, 6, 8, 9.')
+        expect(scope).to_contain_text('5 newly unavailable.')
     if mobile:
         compare.select_option(candidate)
     else:
@@ -53,6 +55,11 @@ def run(browser, mobile):
     expect(pin).to_be_enabled()
     expect(pin).to_contain_text(f'episode {episode} only')
     expect(scope).to_contain_text('8 unpinned episodes')
+    if mobile:
+        expect(scope).to_contain_text('Not usable in affected episodes 3, 5, 6, 8, 9.')
+        expect(scope).to_contain_text('5 newly unavailable.')
+    else:
+        expect(scope).to_contain_text('Usable in all affected episodes.')
     assert record()==seed
     box = page.evaluate("""() => {
       const b=document.querySelector('#utility-compare').getBoundingClientRect();
@@ -69,6 +76,7 @@ def run(browser, mobile):
     expect(pin).to_be_hidden()
     expect(compare).to_have_value(defaults[role])
     expect(scope).to_contain_text(f'existing episode {episode} pin')
+    expect(scope).to_contain_text('Usable in all affected episodes.')
     saved=record()
     assert all(saved[r]==defaults[r] for r in defaults)
     assert saved['episodeOverrides'][role]=={**seed['episodeOverrides'][role],str(episode):candidate}

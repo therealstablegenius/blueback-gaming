@@ -1161,6 +1161,10 @@ test('comparison offers a deliberate compatible episode-only pin without replaci
   assert.equal(examined,18*(UTILITY.length-1));
   assert.equal(writes,0);assert.equal(raw,starting);
   ui.setRole('don',3);choose('trace-gloves');
+  const affected=EPISODES.filter(ep=>ep.id!==9),unavailable=affected.filter(ep=>!utilityChapterFit(itemFor('trace-gloves'),ep).compatible).map(ep=>ep.id);
+  assert.ok(scope.textContent.includes('Not usable in affected episodes '+unavailable.join(', ')+'.'));
+  assert.ok(scope.textContent.includes(unavailable.length+' newly unavailable'));
+  assert.equal(writes,0);
   assert.equal(pin.disabled,false);assert.equal(pin.hidden,false);
   // Preserve a later unrelated edit from another tab.
   raw=JSON.stringify({...record(),episodeOverrides:{...record().episodeOverrides,ally:{9:'glyph',6:'iris'}}});
@@ -1170,6 +1174,11 @@ test('comparison offers a deliberate compatible episode-only pin without replaci
   assert.equal(writes,1);assert.equal(select.value,'trace-gloves');assert.equal(compare.value,'harbor');
   assert.deepEqual(record(),{don:'harbor',ally:'mender',episodeOverrides:{don:{3:'trace-gloves',9:'supply'},ally:{6:'iris',9:'glyph'}},future:true});
   assert.ok(pin.hidden);assert.match(scope.textContent,/existing episode 3 pin/);assert.ok(select.focused);
+  assert.match(scope.textContent,/Usable in all affected episodes/);
+  assert.doesNotMatch(scope.textContent,/Not usable in affected episodes/);
+  choose('float');assert.match(scope.textContent,/Not usable in affected episode 3\./);
+  assert.match(scope.textContent,/1 newly unavailable/);
+  choose('harbor');
   assert.equal(ui.selection('don',2),'harbor');assert.equal(ui.selection('ally',3),'mender');
   // Existing compare/revert path now edits only the pinned episode.
   equip.click();assert.equal(writes,2);assert.equal(record().episodeOverrides.don[3],'harbor');assert.equal(record().don,'harbor');

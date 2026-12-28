@@ -29,3 +29,23 @@ export function campaignLoadoutPlan(loadout,role,chapters){
   return {...entry,episode:chapter.id,chapter:chapter.name,pinned:loadout.hasOverride(role,chapter.id)};
  });
 }
+
+// Forecast the existing Equip action, not the episode-only Pin action.
+// Read only the current briefing session: pending unsaved edits and pins
+// count, but neither storage nor the other role is refreshed or written.
+export function comparisonEquipImpact(loadout,role,episode,candidateId,chapters){
+ if(!['don','ally'].includes(role)||!chapters.some(chapter=>chapter.id===episode))return null;
+ const candidate=itemFor(candidateId);
+ if(candidate?.ready!=='utility'||loadout.selection(role,episode)===candidateId)return null;
+ const pinned=loadout.hasOverride(role,episode);
+ const affected=chapters.filter(chapter=>pinned?chapter.id===episode:!loadout.hasOverride(role,chapter.id)).map(chapter=>({
+  episode:chapter.id,
+  before:utilityChapterFit(itemFor(loadout.selection(role,chapter.id)),chapter).compatible,
+  after:utilityChapterFit(candidate,chapter).compatible
+ }));
+ return {pinned,affected,
+  unavailable:affected.filter(row=>!row.after).map(row=>row.episode),
+  newlyUnavailable:affected.filter(row=>row.before&&!row.after).map(row=>row.episode),
+  newlyAvailable:affected.filter(row=>!row.before&&row.after).map(row=>row.episode)
+ };
+}

@@ -1,5 +1,5 @@
 import {EPISODES} from './campaign.js';
-import {utilityComparison,campaignLoadoutPlan} from './arsenal-compare.js';
+import {utilityComparison,campaignLoadoutPlan,comparisonEquipImpact} from './arsenal-compare.js';
 import {MODEL_IDS} from './arsenal-models.js';
 import {ARSENAL,UTILITY,itemFor,createLoadoutSession,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,browseEquipment,catalogCanInspect,CATALOG_DOMAINS,CATALOG_READINESS_LABELS,validUtility,utilityChapterFit,utilityDebrief} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
@@ -211,13 +211,19 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     compareCards.append(comparisonCard(view.equipped,'Equipped'),comparisonCard(view.candidate,'Comparison'));
     compareAction.textContent='Equip '+view.candidate.name;
     compareAction.setAttribute('aria-label','Equip '+view.candidate.name+' for '+(role==='don'?'The Don':'ally'));
-    const pinned=loadout.hasOverride(role,episode);
-    const unpinned=EPISODES.filter(ep=>!loadout.hasOverride(role,ep.id)).length;
+    const impact=comparisonEquipImpact(loadout,role,episode,view.candidate.id,EPISODES);
+    const pinned=impact.pinned,unpinned=impact.affected.length;
     comparePin.hidden=pinned;comparePin.disabled=pinned||!view.candidate.compatible;
     comparePin.textContent='Pin '+view.candidate.name+' to episode '+episode+' only';
     compareScope.textContent=pinned
       ?'Equip replaces the existing episode '+episode+' pin. Other episodes and the other role stay unchanged.'
       :'Equip changes the role default for '+unpinned+' unpinned episode'+(unpinned===1?'':'s')+'. '+(view.candidate.compatible?'Pin changes only episode '+episode+'.':'Pin requires a chapter-compatible utility.');
+    const {unavailable,newlyUnavailable,newlyAvailable}=impact;
+    compareScope.textContent+=' After Equip: '+(unavailable.length
+      ?'Not usable in affected episode'+(unavailable.length===1?' ':'s ')+unavailable.join(', ')+'.'
+      :'Usable in all affected episodes.');
+    if(newlyUnavailable.length)compareScope.textContent+=' '+newlyUnavailable.length+' newly unavailable.';
+    if(newlyAvailable.length)compareScope.textContent+=' '+newlyAvailable.length+' newly compatible.';
     refreshComparisonReturn();
   }
   function updateComparisonOptions(reset=false,preferred){
