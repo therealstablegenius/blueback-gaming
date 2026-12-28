@@ -42,9 +42,11 @@ export function stepCar(car, spec, dt, { ahead = 0, turn = 0, brake = false } = 
 }
 
 export class Drive {
-  /** blocked(x, z, r) → true where the car can't go; cars() → [{x, z}] other vehicles. */
-  constructor(scene, { ground, blocked, cars = () => [] }) {
-    Object.assign(this, { scene, ground, blocked, cars }); this.pick = 0; this.car = null; this.state = { x: 0, z: 0, yaw: 0, v: 0 };
+  /** blocked(x, z, r) → true where the car can't go; cars() → [{x, z}] other vehicles.
+   *  surface(x, z, spec) → the terrain-physics response under the vehicle (kc-terrain-physics.js):
+   *  the same ground rules in Kansas City, on the corridor and in St. Louis. */
+  constructor(scene, { ground, blocked, cars = () => [], surface = null }) {
+    Object.assign(this, { scene, ground, blocked, cars, surface }); this.pick = 0; this.car = null; this.state = { x: 0, z: 0, yaw: 0, v: 0 }; this.terrain = null;
   }
   get spec() { return GARAGE[this.pick]; }
   choose(i) { this.pick = ((i % GARAGE.length) + GARAGE.length) % GARAGE.length; if (this.car) this.enter(this.state.x, this.state.z, this.state.yaw); }
@@ -53,10 +55,15 @@ export class Drive {
     this.car = this.spec.mine ? rideMesh(this.spec.kind, { seed: 5 }) : makeVehicle(this.spec.kind, this.spec.color); if (this.spec.mine && !this.spec.small) sitter(this.car, 'driver', 5); if (this.spec.bike) (this.car.userData.body || this.car).add(rider()); this.scene.add(this.car); Object.assign(this.state, { x, z, yaw, v: 0 }); this.place(); return this.car;
   }
   leave() { if (this.car) this.scene.remove(this.car); this.car = null; this.state.v = 0; }
-  place() { const s = this.state, g = this.ground(s.x, s.z); this.car.position.set(s.x, g ?? 0, s.z); this.car.rotation.y = s.yaw; }
+  place() { const s = this.state, g = this.ground(s.x, s.z); this.car.position.set(s.x, (g ?? 0) - (this.terrain?.sink || 0), s.z); this.car.rotation.y = s.yaw; }
   /** input: { ahead, turn, brake }. Returns the car's pose. */
   update(dt, input) {
-    if (!this.car) return null; const s = this.state, n = stepCar(s, this.spec, dt, input), r = this.spec.bike || this.spec.small ? 0.7 : 1.3;
+    if (!this.car) return null; const s = this.state;
+    const terr = this.surface ? this.surface(s.x, s.z, this.spec) : null; this.terrain = terr;
+    const spec = terr ? { ...this.spec, accel: this.spec.accel * terr.traction, top: this.spec.top * terr.top, steer: this.spec.steer * terr.steer } : this.spec;
+    let n = stepCar(s, spec, dt, input);
+    if (terr && terr.rollDrag) n = { ...n, v: n.v * Math.exp(-dt * terr.rollDrag * Math.min(1, Math.abs(n.v) / 6)) }; // granular rolling resistance, worst at working speeds
+    const r = this.spec.bike || this.spec.small ? 0.7 : 1.3;
     let hit = this.blocked(n.x, n.z, r);
     if (!hit) for (const o of this.cars()) { const dx = o.x - n.x, dz = o.z - n.z; if (Math.hypot(dx, dz) < 4 && (dx * Math.sin(n.yaw) + dz * Math.cos(n.yaw)) * Math.sign(n.v || 1) > 0) { hit = true; break; } }
     if (hit) { s.v = 0; s.yaw = n.yaw; } else Object.assign(s, n);

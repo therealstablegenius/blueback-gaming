@@ -35,7 +35,10 @@ import { buildCraft, DuctedCraft } from './aero-vehicles.js';
 import { KernelTrack } from './kc-flight.js';
 import { AerospaceTelemetryHUD } from './aerospace-hud.js';
 import { BRIDGE_SLOTS } from './aerospace-bridge-slots.js';
-import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
+import { GRID, tileSW, area, nearestOnStreets, STL_DISTRICTS, CORRIDOR_TOWNS, CHI_DISTRICTS, I55_TOWNS, OKC_DISTRICTS, WICHITA_DISTRICTS, TULSA_DISTRICTS, I35_TOWNS, I44_TOWNS, cityAt } from './kc-grid.js';
+import { buildWorldSets } from './kc-stl-landmarks.js';
+import { buildExpansionSets } from './kc-expansion-landmarks.js';
+import { groundResponse } from './kc-terrain-physics.js';
 import { CitySigns } from './kc-signs.js';
 import { RoofPhotos, photoOf, ROOF_CREDIT } from './kc-roofs.js';
 import { RealCity } from './kc-real.js';
@@ -237,8 +240,10 @@ hallNav.addEventListener('click',()=>{
   setMode('orbit');focusMap=false;focusHall=true;go(CITY_HALL.lat,CITY_HALL.lon,CITY_HALL.name);
 });
 
-const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
-const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars });
+const worldSets = buildWorldSets(scene, geo, { shadows: !LOW }); // St. Louis + corridor set pieces: Arch, Old Courthouse, Busch, Union Station, the bridge, Mizzou Columns
+const expansionSets = buildExpansionSets(scene, geo, { shadows: !LOW }); // Chicago + Oklahoma set pieces: Willis Tower, the Hancock, Devon Tower, the Keeper, the Driller and the rest
+const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
+const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars, surface: (x, z, spec) => groundResponse(city, x, z, spec) });
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
 const ship = buildCraft(), craft = new DuctedCraft().withTrack(new KernelTrack({ mass: 1450, msl0: BASE })), look = { yaw: 0, pitch: 0 }; // flies on the aerospace kernel (kc-flight.js)
@@ -283,17 +288,46 @@ function setMode(m) {
   $('keys').textContent = m === 'ride' ? (tour.mode === 'glide' ? 'A/D turn · Space motor · W speed bar · C brakes · drag to look around' : 'Drag to look around · Get off whenever you like') : m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : 'WASD to walk · drag to look · Shift to run · Space to jump';
 }
 async function go(lat, lon, label) {
-  const t = tileAt(lat, lon); if (!onGrid(t.c, t.r)) return say('That is outside the Kansas City map.');
+  const t = tileAt(lat, lon); if (!onGrid(t.c, t.r)) return say('That is outside the map.');
+  const before = geo.toLatLon(cam.x, cam.z); if (cityAt(before.lat, before.lon) !== cityAt(lat, lon) && cam.mode !== 'orbit') setMode('orbit'); // a jump between cities starts from the air, never mid-drive
   say('Loading ' + label + '…'); $('card').hidden = true; const p = geo.toMeters(lat, lon);
   cam.x = cam.px = p.x; cam.z = cam.pz = p.z; if (cam.mode === 'orbit') cam.dist = Math.min(cam.dist, 420); city.at = null;
   const tile = await city.store.load(t.c, t.r); if (!tile) return say(label + ' did not load. Check your connection and try again.');
   const next = new URL(location.href); next.searchParams.set('at', lat.toFixed(5) + ',' + lon.toFixed(5)); history.replaceState(null, '', next.pathname + next.search + next.hash);
   const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
 }
-for (const [i, d] of DISTRICTS.entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
+for (const [i, d] of [...DISTRICTS, ...CORRIDOR_TOWNS, ...STL_DISTRICTS, ...I55_TOWNS, ...CHI_DISTRICTS, ...I35_TOWNS, ...WICHITA_DISTRICTS, ...OKC_DISTRICTS, ...I44_TOWNS, ...TULSA_DISTRICTS].entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
+// Companies (Howard, 2026-12-27): "Both these go in the same menu." The living map's two companies —
+// Truth Logistics (trucking) and Howard Rice Aerospace (flight school) — share the one Companies
+// dialog; neither gets a menu of its own. Anchors are the company builds' own placement records
+// (truth-logistics-data.js hub anchors; howard-rice-aerospace.js field anchors), all on the map
+// since the Chicago/Oklahoma extension. When their layers land, their surfaces hang off this
+// same menu.
+const COMPANIES = [
+  { name: 'Truth Logistics', blurb: 'Trucking — 200 Freightliners in Truth livery (singles, doubles and triples) running I-35, I-70, I-55 and I-44 between the four terminals.', sites: [
+    { label: 'HQ — Oklahoma City', go: 'Truth Logistics HQ — Oklahoma City', lat: 35.4089, lon: -97.4847 },
+    { label: 'Kansas City hub — Fairfax', go: 'Truth Logistics — Kansas City hub', lat: 39.1492, lon: -94.6118 },
+    { label: 'St. Louis hub — Earth City', go: 'Truth Logistics — St. Louis hub', lat: 38.7783, lon: -90.4783 },
+    { label: 'Chicago hub — Joliet', go: 'Truth Logistics — Chicago hub', lat: 41.4910, lon: -88.1527 } ] },
+  { name: 'Howard Rice Aerospace', blurb: 'Flight school — hands-on pilot lessons on the Discovery Flight stack, with instructor citizens at every field.', sites: [
+    { label: 'KMKC — Wheeler Downtown, Kansas City', go: 'Howard Rice Aerospace — KMKC Wheeler Downtown', lat: 39.1232, lon: -94.5928 },
+    { label: 'KCPS — St. Louis Downtown (Cahokia)', go: 'Howard Rice Aerospace — KCPS St. Louis Downtown', lat: 38.5706, lon: -90.1017 },
+    { label: 'KPWK — Chicago Executive (Wheeling)', go: 'Howard Rice Aerospace — KPWK Chicago Executive', lat: 42.1142, lon: -87.9015 },
+    { label: 'KPWA — Wiley Post, Oklahoma City', go: 'Howard Rice Aerospace — KPWA Wiley Post', lat: 35.5344, lon: -97.6472 } ] },
+];
+{
+  const body = $('companies').querySelector('[data-companies-body]');
+  for (const co of COMPANIES) {
+    const h = document.createElement('h3'); h.textContent = co.name;
+    const p = document.createElement('p'); p.textContent = co.blurb;
+    const sites = document.createElement('div'); sites.className = 'sites';
+    for (const s of co.sites) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.addEventListener('click', () => { $('companies').close(); go(s.lat, s.lon, s.go); }); sites.append(b); }
+    body.append(h, p, sites);
+  }
+}
 $('find').addEventListener('submit', async (e) => {
   e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; $('found').hidden = true; say('Looking up ' + q + '…');
-  try { const hits = await findPlace(q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) { await go(hits[0].lat, hits[0].lon, hits[0].label); return; }
+  try { const loc = geo.toLatLon(cam.x, cam.z); const CITY_SUFFIX = { STL: 'St. Louis, MO', CHI: 'Chicago, IL', OKC: 'Oklahoma City, OK', TULSA: 'Tulsa, OK', WICHITA: 'Wichita, KS' }; const suffix = CITY_SUFFIX[cityAt(loc.lat, loc.lon)]; const hits = await findPlace(suffix && !q.includes(',') ? q + ', ' + suffix : q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) { await go(hits[0].lat, hits[0].lon, hits[0].label); return; }
     $('found').replaceChildren(...hits.map((h) => { const b = document.createElement('button'); b.textContent = h.label; b.addEventListener('click', () => { $('found').hidden = true; go(h.lat, h.lon, h.label); }); return b; })); $('found').hidden = false; say('Pick one:'); } catch (err) { say(err.message); }
 });
 for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', (e) => { setMode(b.dataset.mode); if(e.detail) $('view').focus({preventScroll:true}); });
@@ -375,9 +409,11 @@ $('city-news-btn').addEventListener('click', async () => {
   if (dialog.open) content.replaceChildren(todayCard(reading, { showJob: false }));
 });
 $('city-news').addEventListener('close', () => clearInput());
+$('companies-btn').addEventListener('click', () => { const d = $('companies'); if (d.open) return; clearInput(); d.showModal(); });
+$('companies').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('living-city').open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) {clearInput();transportAudio.stopAll();} });
@@ -507,7 +543,7 @@ function frame(now) {
   } else {
     if (cam.mode === 'drive') {
       const d = drive.update(dt, { ahead: f, turn: -s, brake: pressed('Space') }); cam.px = d.x; cam.pz = d.z;
-      const t = tileAt(...Object.values(geo.toLatLon(d.x, d.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { d.v = 0; say('That is the edge of the Kansas City map.'); }
+      const t = tileAt(...Object.values(geo.toLatLon(d.x, d.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { d.v = 0; say('That is the edge of the Missouri map.'); }
       const yaw = d.yaw + Math.PI + look.yaw, g = ground(d.x, d.z) ?? cam.py, want = V3.set(d.x + Math.sin(yaw) * 9, g + 3.6, d.z + Math.cos(yaw) * 9), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.5);
       camera.position.lerp(want, Math.min(1, dt * 6)); camera.lookAt(d.x, g + 1.4, d.z); cam.x = d.x; cam.z = d.z; cam.yaw = yaw; cam.py = g + 1.75;
     }
@@ -515,14 +551,14 @@ function frame(now) {
     else if (cam.mode === 'fly') {
       const g = ground(craft.x, craft.z), up = (pressed('Space') ? 1 : 0) - (pressed('KeyC') ? 1 : 0); if (g !== null) floorY = g;
       craft.step(dt, { ahead: f, turn: -s, side: (pressed('KeyE') ? 1 : 0) - (pressed('KeyQ') ? 1 : 0), up: up > 0 && craft.y > floorY + 900 ? 0 : up, jets: fast }, landing, wall);
-      const t = tileAt(...Object.values(geo.toLatLon(craft.x, craft.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { craft.x = cam.px; craft.z = cam.pz; craft.vx *= -0.3; craft.vz *= -0.3; say('That is the edge of the Kansas City map.'); }
+      const t = tileAt(...Object.values(geo.toLatLon(craft.x, craft.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { craft.x = cam.px; craft.z = cam.pz; craft.vx *= -0.3; craft.vz *= -0.3; say('That is the edge of the Missouri map.'); }
       ship.userData.aero.update(dt, craft); if (!fingers.size && now - (look.t || 0) > 1200) { look.yaw *= 1 - Math.min(1, dt * 2); look.pitch *= 1 - Math.min(1, dt * 2); }
       cam.px = craft.x; cam.pz = craft.z; cam.yaw = craft.yaw + Math.PI + look.yaw;
       const p = 0.24 + look.pitch, d = 13 + craft.speed * 0.045, k = Math.cos(p) * d, want = V3.set(craft.x + Math.sin(cam.yaw) * k, craft.y + 1.6 + Math.sin(p) * d, craft.z + Math.cos(cam.yaw) * k), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1);
       camera.position.copy(want); camera.lookAt(craft.x, craft.y + 2, craft.z); cam.x = craft.x; cam.z = craft.z; cam.py = want.y;
     }
     else {
-      const L = Math.hypot(f, s) || 1, v = (fast ? 9 : 3.6) * dt / L; let x = cam.px + (-sn * f + cs * s) * v, z = cam.pz + (-cs * f - sn * s) * v; const R = 0.45;
+      const L = Math.hypot(f, s) || 1, v = (fast ? 9 : 3.6) * dt / L * groundResponse(city, cam.px, cam.pz, { small: true }).top; let x = cam.px + (-sn * f + cs * s) * v, z = cam.pz + (-cs * f - sn * s) * v; const R = 0.45; // soft ground slows the walk too — same terrain physics, every mode
       for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)), ex = x - qx, ez = z - qz, d = Math.hypot(ex, ez); if (d < R) { if (d > 1e-4) { x += ex / d * (R - d); z += ez / d * (R - d); } else { x = cam.px; z = cam.pz; } } }
       cam.px = x; cam.pz = z; const g = (ground(x, z) ?? cam.py - 1.75) + 1.75; if (pressed('Space') && cam.py <= g + 0.02) cam.vy = 4.6; cam.vy -= 14 * dt; cam.py += cam.vy * dt; if (cam.py <= g || (cam.vy <= 0 && cam.py - g < 0.35)) { cam.py = g; cam.vy = 0; }
     }
@@ -553,6 +589,7 @@ function frame(now) {
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
   if (now - hud > 220) { hud = now;
+    worldSets.seat((sx, sz) => ground(sx, sz)); expansionSets.seat((sx, sz) => ground(sx, sz)); // set pieces settle onto the real ground as their tiles stream in
     workZones.update({ x, z, hide:real.active || cam.mode === 'fly' });
     furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
     if (real.active) { real.mark(); googleLine.lastElementChild.textContent = real.words(); googleLine.style.bottom = innerHeight - $('tools').getBoundingClientRect().top + 8 + 'px'; } // clear of the buttons, on any screen
@@ -572,7 +609,7 @@ function aeroHud(off) {
   if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = 'auto'; V.after(telemetry.hud.canvas); } // right over the 3D view, under every panel, button and toast
   telemetry.hud.canvas.style.display = ''; telemetry.hud.render(track.snapshot(telemetry.snap));
 }
-window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, simkit, citizens: simkit.citizens, tunnels: simkit.tunnels, goTunnel: (id) => simkit.goTunnel(id), kmkcAmbience: simkit.ambience, hold: false };
+window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, simkit, citizens: simkit.citizens, tunnels: simkit.tunnels, goTunnel: (id) => simkit.goTunnel(id), kmkcAmbience: simkit.ambience, worldSets, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();

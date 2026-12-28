@@ -428,7 +428,15 @@ function start(mode, veh) {
 }
 function tryExit() {
   if (st.phase !== 'drive') return;
-  const n = nextStop(); if (!n || n.ahead > 0.45 || n.ahead < -0.05) return toast('No town stop here — watch for the ★ STOP signs.');
+  let n = nextStop();
+  // Exit-ramp grace: a stop you just rolled past (within 0.4 mi) can still be taken — the ramp is right there.
+  // Without this, overshooting Exit 249B by a car length left the run dead at the river wall (no reverse, no exit).
+  if (!n || n.ahead > 0.45 || n.ahead < -0.05) {
+    const m = mileOf(st.s); let passed = null;
+    for (const t of STOPS) { const behind = (m - t.mile) * st.dir; if (behind > 0.05 && behind <= 0.4 && (!passed || behind < passed.behind)) passed = { t, behind }; }
+    if (!passed) return toast('No town stop here — watch for the ★ STOP signs.');
+    n = passed;
+  }
   if (st.r < 11) return toast('Get in the right lane to take the exit.');
   openStop(n.t);
 }
@@ -525,9 +533,10 @@ function step(dt) {
   st.fuel = Math.max(0, st.fuel - ds * (0.0075 + st.v * 0.00006));
   if (st.fuel <= 0 && st.msgT <= 0) toast('Out of gas — coast to the next ★ STOP exit (E).');
   if (st.leg === 'back') { st.warm -= dt; }
-  // ends of the road
-  if (st.s < 0.2 * S) { st.s = 0.2 * S; st.v = 0; toast('Kansas line. Turn it around — I-70 is behind you.'); }
-  if (st.s > L - 0.2 * S) { st.s = L - 0.2 * S; st.v = 0; toast('The Mississippi. Illinois can wait — take Exit 249B.'); }
+  // ends of the road: turn the car around instead of dead-ending the run against the wall.
+  // (Before this, hitting either end with the goal exit behind you soft-locked the run: no reverse gear, no exit in reach.)
+  if (st.s < 0.2 * S) { st.s = 0.2 * S; st.v = 0; if (st.dir < 0) { st.dir = 1; toast('The Kansas line — end of the road west. Turned around: I-70 east is in front of you now.', 5000); } }
+  if (st.s > L - 0.2 * S) { st.s = L - 0.2 * S; st.v = 0; if (st.dir > 0) { st.dir = -1; toast('The Mississippi — end of I-70 in Missouri. Turned around at the riverfront: head back west, Exit 249B (downtown St. Louis) is just behind you.', 6000); } }
   const pd = st.dir * st.r;
   // traffic
   for (const c of traffic) {

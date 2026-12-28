@@ -19,7 +19,60 @@ export const DISTRICTS = Object.freeze([
 ].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
 
 export function tileAt(lat, lon) { return { c: Math.floor((lon - GRID.lon0) / GRID.dLon + 1e-9), r: Math.floor((lat - GRID.lat0) / GRID.dLat + 1e-9) }; }
-export const onGrid = (c, r) => c >= 0 && r >= 0 && c < GRID.cols && r < GRID.rows;
+// World extension (Howard, 2026-12-27: "kc-3d should go to St. Louis then Chicago afterwards
+// Oklahoma"): the KC lattice, its tile keys, projection and cache IDs never move — new country
+// is admitted east in the same lattice. The west leg joins the original grid; the east leg
+// covers the I-70 corridor and the St. Louis metro. Same pattern admits the next regions:
+// add a band here and in src/kc-tiles.ts (the two onGrid copies are tested identical in reach).
+const inMissouriExtension = (c, r) => c >= 88 && c <= 950 && r >= (c <= 400 ? 5 : -105) && r < 145;
+// Chicago and Oklahoma (Howard, 2026-12-27, after St. Louis): the same lattice, admitted
+// the same way — a band around each interstate's real line plus a metro box at each
+// destination. The anchor points below are tiles on the roads' own routed centerlines
+// (the named cities among them), close enough together that the band hugs the road:
+// every centerline sample sits within 10 tiles of the line, and the band runs 22 wide.
+// Tile coordinates run negative south and west of the KC origin; nothing already
+// admitted changes.
+const segDist = (c, r, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L2 = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((c - a[0]) * dx + (r - a[1]) * dy) / L2)); return Math.hypot(c - (a[0] + dx * t), r - (a[1] + dy * t)); };
+const nearLine = (c, r, pts, w) => pts.some((p, i) => i > 0 && segDist(c, r, pts[i - 1], p) <= w);
+const I55_LINE = [[916, -47], [973, -26], [1006, 37], [1028, 102], [1026, 240], [1074, 340], [1094, 341], [1159, 415], [1202, 460], [1222, 520], [1318, 623], [1317, 658], [1340, 676], [1408, 686], [1431, 723], [1430, 764]]; // the I-55 centerline's own tiles: St. Louis, Springfield IL, Bloomington, Joliet, Chicago
+const I35_LINE = [[41, 69], [-11, 4], [-90, -52], [-157, -92], [-280, -104], [-433, -260], [-482, -286], [-511, -283], [-502, -633], [-529, -805], [-547, -839]]; // the I-35 centerline's own tiles: Kansas City, Ottawa, Emporia, Wichita, Perry, Oklahoma City
+const I44_LINE = [[-547, -839], [-530, -806], [-374, -769], [-264, -702], [-242, -667]]; // the I-44 centerline's own tiles: Oklahoma City, Stroud, Tulsa
+const inChicagoExtension = (c, r) => (c >= 1350 && c <= 1475 && r >= 630 && r <= 905) || nearLine(c, r, I55_LINE, 22);
+const inOklahomaExtension = (c, r) => (c >= -585 && c <= -435 && r >= -355 && r <= -210) || (c >= -645 && c <= -445 && r >= -910 && r <= -765) || (c >= -325 && c <= -155 && r >= -735 && r <= -595) || nearLine(c, r, I35_LINE, 22) || nearLine(c, r, I44_LINE, 22);
+export const onGrid = (c, r) => Number.isInteger(c) && Number.isInteger(r) && ((c >= 0 && r >= 0 && c < GRID.cols && r < GRID.rows) || inMissouriExtension(c, r) || inChicagoExtension(c, r) || inOklahomaExtension(c, r));
+export const cityAt = (lat, lon) => lat >= 41.3 && lon >= -88.1 ? 'CHI' : lat >= 35.85 && lat < 36.5 && lon >= -96.45 && lon < -95.5 ? 'TULSA' : lat < 35.85 && lat >= 34.9 && lon <= -96.95 ? 'OKC' : lat >= 37.3 && lat < 38.05 && lon <= -96.9 && lon >= -97.75 ? 'WICHITA' : lon >= -90.75 && lat < 40.0 ? 'STL' : lon <= -94.344 ? 'KC' : 'CORRIDOR';
+export const STL_DISTRICTS = Object.freeze([
+  ['stl-downtown', 'St. Louis · Downtown', 38.631, -90.196], ['stl-old-north', 'St. Louis · Old North', 38.653, -90.200], ['stl-central-west-end', 'St. Louis · Central West End', 38.644, -90.261], ['stl-grand-center', 'St. Louis · Grand Center', 38.640, -90.231], ['stl-soulard', 'St. Louis · Soulard', 38.610, -90.207], ['stl-tower-grove', 'St. Louis · Tower Grove', 38.606, -90.251], ['stl-the-hill', 'St. Louis · The Hill', 38.615, -90.274], ['stl-baden', 'St. Louis · Baden', 38.706, -90.234], ['stl-the-ville', 'St. Louis · The Ville', 38.662, -90.242], ['stl-carondelet', 'St. Louis · Carondelet', 38.561, -90.249],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+/** Towns on the I-70 drive east: real places on the corridor, in driving order from KC. */
+export const CORRIDOR_TOWNS = Object.freeze([
+  ['town-odessa', 'Odessa', 38.9925, -93.8309], ['town-higginsville', 'Higginsville', 39.0723, -93.7238], ['town-sweet-springs', 'Sweet Springs', 38.9637, -93.4143], ['town-marshall', 'Marshall', 39.1231, -93.1965], ['town-boonville', 'Boonville', 38.9734, -92.7476], ['town-columbia', 'Columbia', 38.9517, -92.3341], ['town-kingdom-city', 'Kingdom City', 38.9493, -91.9361], ['town-williamsburg', 'Williamsburg', 38.9193, -91.6997], ['town-warrenton', 'Warrenton', 38.8106, -91.1403], ['town-wright-city', 'Wright City', 38.8623, -91.0234], ['town-wentzville', 'Wentzville', 38.8114, -90.8520], ['town-ofallon', "O'Fallon", 38.8106, -90.6998], ['town-st-charles', 'St. Charles', 38.7881, -90.4974],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const CHI_DISTRICTS = Object.freeze([
+  ['chi-loop', 'Chicago · The Loop', 41.8781, -87.6298], ['chi-river-north', 'Chicago · River North', 41.8925, -87.6341], ['chi-lincoln-park', 'Chicago · Lincoln Park', 41.9254, -87.6465], ['chi-wicker-park', 'Chicago · Wicker Park', 41.9088, -87.6776], ['chi-logan-square', 'Chicago · Logan Square', 41.9230, -87.7090], ['chi-pilsen', 'Chicago · Pilsen', 41.8562, -87.6573], ['chi-bronzeville', 'Chicago · Bronzeville', 41.8269, -87.6205], ['chi-hyde-park', 'Chicago · Hyde Park', 41.7943, -87.5907], ['chi-south-shore', 'Chicago · South Shore', 41.7629, -87.5732], ['chi-evanston', 'Evanston', 42.0411, -87.6901],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+/** Towns on the I-55 drive north: real places on the corridor, in driving order from St. Louis. */
+export const I55_TOWNS = Object.freeze([
+  ['town-springfield-il', 'Springfield, IL', 39.7817, -89.6501], ['town-lincoln-il', 'Lincoln, IL', 40.1483, -89.3647], ['town-bloomington', 'Bloomington, IL', 40.4842, -88.9937], ['town-pontiac', 'Pontiac, IL', 40.8808, -88.6298], ['town-joliet', 'Joliet, IL', 41.5249, -88.0817],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const OKC_DISTRICTS = Object.freeze([
+  ['okc-downtown', 'Oklahoma City · Downtown', 35.4676, -97.5164], ['okc-bricktown', 'Oklahoma City · Bricktown', 35.4659, -97.5087], ['okc-midtown', 'Oklahoma City · Midtown', 35.4779, -97.5197], ['okc-plaza', 'Oklahoma City · Plaza District', 35.4789, -97.5415], ['okc-paseo', 'Oklahoma City · Paseo Arts', 35.4853, -97.5220], ['okc-stockyards', 'Oklahoma City · Stockyards City', 35.4527, -97.5537], ['okc-nichols-hills', 'Nichols Hills', 35.5463, -97.5430], ['okc-edmond', 'Edmond', 35.6528, -97.4781], ['okc-moore', 'Moore', 35.3395, -97.4867], ['okc-norman', 'Norman', 35.2226, -97.4395],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const WICHITA_DISTRICTS = Object.freeze([
+  ['wichita-downtown', 'Wichita · Downtown', 37.6889, -97.3375], ['wichita-old-town', 'Wichita · Old Town', 37.6910, -97.3304], ['wichita-riverside', 'Wichita · Riverside', 37.6918, -97.3569], ['wichita-college-hill', 'Wichita · College Hill', 37.6867, -97.2908],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const TULSA_DISTRICTS = Object.freeze([
+  ['tulsa-downtown', 'Tulsa · Downtown', 36.1540, -95.9923], ['tulsa-greenwood', 'Tulsa · Greenwood', 36.1600, -95.9865], ['tulsa-cherry-street', 'Tulsa · Cherry Street', 36.1397, -95.9580], ['tulsa-brookside', 'Tulsa · Brookside', 36.1328, -95.9755], ['tulsa-midtown', 'Tulsa · Midtown', 36.1318, -95.9220], ['tulsa-gathering-place', 'Tulsa · Gathering Place', 36.1240, -95.9860], ['tulsa-jenks', 'Jenks', 36.0225, -95.9770], ['tulsa-broken-arrow', 'Broken Arrow', 36.0609, -95.7975],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+/** Towns on the I-35 drive south: real places on the corridor, in driving order from Kansas City. */
+export const I35_TOWNS = Object.freeze([
+  ['town-ottawa-ks', 'Ottawa, KS', 38.6158, -95.2675], ['town-emporia', 'Emporia, KS', 38.4039, -96.1817], ['town-wellington', 'Wellington, KS', 37.2650, -97.3717], ['town-blackwell', 'Blackwell, OK', 36.8040, -97.2886], ['town-perry', 'Perry, OK', 36.2864, -97.2892], ['town-guthrie', 'Guthrie, OK', 35.8784, -97.4253],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+/** Towns on the I-44 drive east: real places on the corridor, in driving order from Oklahoma City. */
+export const I44_TOWNS = Object.freeze([
+  ['town-chandler', 'Chandler, OK', 35.7090, -96.8772], ['town-stroud', 'Stroud, OK', 35.7463, -96.6526], ['town-bristow', 'Bristow, OK', 35.8308, -96.3880], ['town-sapulpa', 'Sapulpa, OK', 35.9987, -96.1082],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+export const ALL_DISTRICTS = Object.freeze([...DISTRICTS, ...STL_DISTRICTS, ...CHI_DISTRICTS, ...OKC_DISTRICTS, ...WICHITA_DISTRICTS, ...TULSA_DISTRICTS]);
 export const tileSW = (c, r) => ({ lat: GRID.lat0 + r * GRID.dLat, lon: GRID.lon0 + c * GRID.dLon });
 export function ringTiles(c, r, n) {
   const out = []; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) if (onGrid(c + i, r + j)) out.push({ c: c + i, r: r + j, d: i * i + j * j });
