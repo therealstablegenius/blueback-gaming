@@ -133,3 +133,8 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2026-12-28 — dedicated Don grounded pinnate palms
 
 [Current rotating inventory](realism-evidence/2026-12-28-don-pinnate-palms/coverage.md) retains the independent portfolio candidates and updates THE DON only. Original grounded curved trunk and feather-leaf foliage replace the floating primitive scenery, with two existing quality tiers, same layout and 121 scoped Node tests; four paired actual local desktop/touch cases and 29/29 original waveform checks. [Measured geometry, source and visual evidence](realism-evidence/2026-12-28-don-pinnate-palms/README.md). Reserve only; full release HOLD.
+
+## 2026-12-28 — Don cleated cargo crate
+
+[Current rotating inventory](realism-evidence/2026-12-28-don-cleated-crates/coverage.md) preserves independent EKG and other reserve checkpoints and records a dedicated Don scene update. Original grounded cleated wood crates replace primitive floating boxes without moving the seeded props; three asset tiers, shared geometry and procedural grain, 124 scoped Node tests, 29 waveform checks, four paired actual loopback desktop/touch browser cases. [Measured evidence and before/after captures](realism-evidence/2026-12-28-don-cleated-crates/README.md). Existing 201 missing original recordings still outstanding. No release authorization; HOLD.
+
