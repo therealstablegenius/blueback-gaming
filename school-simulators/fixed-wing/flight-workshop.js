@@ -1,8 +1,8 @@
 import * as THREE from './three.module.js';
 import {solo} from './motor-pool.js';
-import {create,start,pause,resume,advance,freeze,restore,attitude,record,horizonTransform} from './flight-workshop-core.js';
+import {create,start,pause,resume,advance,freeze,restore,attitude,record,horizonTransform,instrument} from './flight-workshop-core.js';
 const $=id=>document.getElementById(id),canvas=$('view');
-let c=create(),ready=false,renderer,scene,camera,rig,panel,yoke,lever,displayCtx,displayTexture,lastStamp=null,raf=0,observer,lastRead='',lastPanel='';
+let c=create(),ready=false,renderer,scene,camera,rig,panel,yoke,lever,displayCtx,displayTexture,statusLamp,lastLamp='',lastStamp=null,raf=0,observer,lastRead='',lastPanel='';
 const held=new Map(),bindings=[['Power +','KeyR'],['Power −','KeyF'],['Pitch up','KeyS'],['Pitch down','KeyW'],['Roll left','KeyA'],['Roll right','KeyD'],['Yaw left','KeyQ'],['Yaw right','KeyE']];
 const codes=new Set(bindings.map(x=>x[1]));
 function refreshHeld(){for(const b of $('controls').children)b.classList.toggle('active',[...held.values()].includes(b.dataset.key));}
@@ -28,11 +28,11 @@ $('start').onclick=()=>action(start,true);$('pause').onclick=()=>action(pause);$
 $('narrate').onclick=()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance($('narration').textContent));}};
 $('export').onclick=()=>{if(!ready||!c.tick)return;const url=URL.createObjectURL(new Blob([JSON.stringify(record(c),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='blueback-fixed-wing-session.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 const rad=180/Math.PI,deg=x=>Math.round(x*rad),pair=s=>deg(s.pitch)+'° / '+deg(s.roll)+'°';
-function metrics(){const s=c.state,d=attitude(c),values=[c.tick,Math.round(s.speed*1.94384)+' kt',Math.round(s.y)+' m',Math.round(s.throttle*100)+'%',((deg(s.yaw)%360+360)%360)+'°',pair(s),pair(d)];
- const k=values.join('|')+c.mode+d.frozen+ready;if(k===lastRead)return;lastRead=k;
- ['ticks','speed','height','power','heading','truth','display'].forEach((id,i)=>{$(id).textContent=values[i]});
+function metrics(){const s=c.state,i=instrument(c),d=attitude(c),values=[c.tick,Math.round(s.speed*1.94384)+' kt',Math.round(s.y)+' m',Math.round(s.throttle*100)+'%',((deg(s.yaw)%360+360)%360)+'°',pair(s),pair(d),String(i.measurementTick),String(i.deliveryTick),Math.round(i.ageTicks*1000/60)+' ms'];
+ const k=values.join('|')+c.mode+i.status+ready;if(k===lastRead)return;lastRead=k;
+ ['ticks','speed','height','power','heading','truth','display','sample-tick','delivery-tick','sample-age'].forEach((id,i)=>{$(id).textContent=values[i]});
  const status=({ready:'Ready · airborne setup',running:'Running · synthetic',paused:'Paused · resume explicitly',stopped:'Classroom envelope reached · reset'})[c.mode];if($('mode').textContent!==status)$('mode').textContent=status;
- const fault=d.frozen?'SIMULATED FREEZE — panel is intentionally held; reference continues.':'Display follows the simulated attitude.';if($('fault').textContent!==fault)$('fault').textContent=fault;if(c.mode==='stopped')clear();controlStatus();
+ const fault=i.status==='stale-held'?'SIMULATED STALE — held sample; reference continues.':i.status==='held'?'SIMULATED FREEZE — held sample; reference continues.':'Sampled attitude · synthetic 12 Hz, 3-tick delivery delay after initialization.';if($('fault').textContent!==fault)$('fault').textContent=fault;if(c.mode==='stopped')clear();controlStatus();
 }
 function material(color,roughness=.65,metalness=.05){return new THREE.MeshStandardMaterial({color,roughness,metalness});}
 function box(parent,w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);return m;}
@@ -41,15 +41,21 @@ function makePanel(){panel=new THREE.Group();panel.position.set(0,.21,-.25);came
  box(panel,2.7,.65,.23,0,-.75,-1.75,dark);box(panel,2.78,.095,.31,0,-.405,-1.73,edge);
  for(const x of [-1,1]){bar(panel,[x*1.18,-.37,-1.78],[x*.9,.9,-1.78],.034,dark);box(panel,.18,.16,.08,x*.88,-.62,-1.615,edge);}
  const fill=new THREE.PointLight(0xd8e8ff,1.3,4,1.5);fill.position.set(0,.25,-.8);panel.add(fill);const screen=document.createElement('canvas');screen.width=768;screen.height=256;displayCtx=screen.getContext('2d');displayTexture=new THREE.CanvasTexture(screen);displayTexture.colorSpace=THREE.SRGBColorSpace;box(panel,1.62,.52,.06,0,-.71,-1.60,edge);const mesh=new THREE.Mesh(new THREE.PlaneGeometry(1.54,.47),new THREE.MeshBasicMaterial({map:displayTexture}));mesh.position.set(0,-.71,-1.565);panel.add(mesh);
+ // Original bezel and simulated sample-status annunciator, outside the attitude screen.
+ box(panel,.20,.12,.055,.96,-.58,-1.59,edge);statusLamp=material(0x17443c,.32,.05);statusLamp.emissive.setHex(0x31c69c);statusLamp.emissiveIntensity=.75;
+ box(panel,.145,.065,.028,.96,-.58,-1.548,statusLamp);
  yoke=new THREE.Group();yoke.position.set(-.15,-1.02,-1.28);panel.add(yoke);bar(yoke,[-.31,0,0],[.31,0,0],.036,silver);
  for(const x of [-.31,.31])bar(yoke,[x,-.08,0],[x,.15,0],.045,grip);box(yoke,.17,.12,.16,0,0,0,dark);
  lever=new THREE.Group();lever.position.set(.87,-.97,-1.53);panel.add(lever);bar(lever,[0,0,0],[0,.24,0],.026,silver);box(lever,.13,.08,.12,0,.24,0,grip);
 }
-function paintPanel(){const s=c.state,d=attitude(c);const key=[Math.round(s.speed*2),Math.round(s.y),Math.round(s.throttle*100),deg(s.yaw),Math.round(d.pitch*300),Math.round(d.roll*300),d.frozen].join('|');if(key===lastPanel)return;lastPanel=key;
+function paintPanel(){const s=c.state,d=attitude(c),i=instrument(c);if(lastLamp!==i.status){lastLamp=i.status;const color=i.status==='stale-held'?0xff775f:i.status==='held'?0xffbd5e:0x31c69c;statusLamp.emissive.setHex(color);statusLamp.color.setHex(color);}
+ // Update label on sample/status changes, not on every tick solely to animate age.
+ const key=[Math.round(s.speed*2),Math.round(s.y),Math.round(s.throttle*100),deg(s.yaw),i.sequence,i.status].join('|');if(key===lastPanel)return;lastPanel=key;
  const g=displayCtx;g.fillStyle='#0a1822';g.fillRect(0,0,768,256);g.save();g.beginPath();g.rect(276,18,216,220);g.clip();g.translate(384,128);const h=horizonTransform(d);g.rotate(h.clockwiseRad);g.translate(0,h.downPx);g.fillStyle='#347ca3';g.fillRect(-370,-390,740,390);g.fillStyle='#94633e';g.fillRect(-370,0,740,390);g.strokeStyle='#f5f2e6';g.lineWidth=3;g.beginPath();g.moveTo(-300,0);g.lineTo(300,0);g.stroke();for(let i=-3;i<=3;i++)if(i){g.beginPath();g.moveTo(-42,i*29);g.lineTo(42,i*29);g.stroke();}g.restore();g.strokeStyle='#e7f1ea';g.strokeRect(276,18,216,220);g.strokeStyle='#f3de85';g.lineWidth=5;g.beginPath();g.moveTo(330,128);g.lineTo(366,128);g.lineTo(384,144);g.lineTo(402,128);g.lineTo(438,128);g.stroke();
  function label(x,y,name,value){g.fillStyle='#a6c9d4';g.font='bold 17px system-ui';g.fillText(name,x,y);g.fillStyle='#f2f8f7';g.font='bold 36px monospace';g.fillText(value,x,y+43);}
  label(20,40,'MODEL SPEED',Math.round(s.speed*1.94384)+' kt');label(20,143,'POWER',Math.round(s.throttle*100)+'%');label(526,40,'MODEL HEIGHT',Math.round(s.y)+' m');label(526,143,'HEADING',String((deg(s.yaw)%360+360)%360).padStart(3,'0')+'°');
- if(d.frozen){g.fillStyle='#ffcc74';g.font='bold 19px system-ui';g.fillText('SIM FREEZE',320,42);}displayTexture.needsUpdate=true;
+ if(d.frozen){g.fillStyle=i.status==='stale-held'?'#ff917d':'#ffcc74';g.font='bold 19px system-ui';g.fillText(i.status==='stale-held'?'SIM STALE':'SIM FREEZE',320,42);}
+ g.fillStyle=i.status==='stale-held'?'#ff917d':i.status==='held'?'#ffcc74':'#8ee6ce';g.font='bold 12px monospace';g.textAlign='center';g.fillText('SIM SAMPLE '+i.measurementTick+'  /  DELIVERY '+i.deliveryTick,384,251);g.textAlign='start';displayTexture.needsUpdate=true;
 }
 const offset=new THREE.Vector3(),turn=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI);
 function pose(){const s=c.state;rig.position.set(s.x,s.y,s.z);rig.rotation.set(-s.pitch,s.yaw,-s.roll,'YXZ');const cockpit=$('camera').value==='cockpit';rig.visible=!cockpit;panel.visible=cockpit;
