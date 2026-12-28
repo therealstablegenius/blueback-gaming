@@ -1,9 +1,9 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
-import {DT,SHIPS,BASIN,BUOYS,createRun,step,selectShip,dock,exportRun} from './maritime-duo-core.js';
+import {DT,SHIPS,BASIN,BERTH_GUIDE,BUOYS,createRun,step,selectShip,dock,berthStatus,exportRun} from './maritime-duo-core.js';
 const $=s=>document.querySelector(s),view=$('#view');
 const controls=[...document.querySelectorAll('[data-input],[data-ship]'),$('#dock'),$('#overview'),$('#follow'),$('#reset')];
-let run=createRun(),renderer,scene,camera,ships={},dirty=true,follow=false,ready=false,raf=0,last=0,acc=0,previousContactCount=0;
+let run=createRun(),renderer,scene,camera,ships={},guides={},dirty=true,follow=false,ready=false,raf=0,last=0,acc=0,previousContactCount=0;
 const keys=new Set(),pointers=new Map(),touchOn=n=>[...pointers.values()].includes(n);
 const inputMap={KeyW:'forward',ArrowUp:'forward',KeyS:'back',ArrowDown:'back',KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',Space:'brake'};
 const active=n=>[...keys].some(k=>inputMap[k]===n)||touchOn(n);
@@ -18,6 +18,14 @@ function update(){
  for(const b of document.querySelectorAll('[data-ship]')){b.setAttribute('aria-pressed',String(b.dataset.ship===run.active));b.disabled=!ready||run.ships[b.dataset.ship].docked;}
  for(const b of document.querySelectorAll('[data-input]'))b.disabled=!ready||p.docked||run.completed;
  $('#dock').disabled=!ready||p.docked||run.completed;
+ const status=berthStatus(run);
+ const state=p.docked?'secured':status.ready?'ready':'adjust';
+ const message=p.docked?'Berth secured':status.ready?'READY · Hull envelope inside guide':status.reason;
+ const fit=$('#berth-fit');fit.dataset.state=state;fit.textContent=message;
+ $('#berth-gap').textContent=Number.isFinite(status.clearance)?status.clearance.toFixed(3)+' model u':'—';
+ for(const [id,guide] of Object.entries(guides)){
+  guide.material.color.setHex(run.ships[id].docked||(id===run.active&&status.ready)?0x78df9a:guide.normal);
+ }
 }
 const mat=(color,roughness=.65,metalness=.05)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(g,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o;}
@@ -47,14 +55,15 @@ function build(){
  renderer=new THREE.WebGLRenderer({canvas:view,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
  scene.add(new THREE.HemisphereLight(0xe1f3ff,0x4f5d55,2.2));const sun=new THREE.DirectionalLight(0xffe5c1,2.0);sun.position.set(-12,30,12);scene.add(sun);
- const quay=mat(0x8a9495,.94),edge=mat(0x52636b,.78),water=mat(0x247b91,.32,.08),lane=mat(0xb7dfd9,.62),mark=mat(0xefc069,.7);
+ const quay=mat(0x8a9495,.94),edge=mat(0x52636b,.78),water=mat(0x247b91,.32,.08),lane=mat(0xb7dfd9,.62);
  box(scene,35,.08,40,0,-.1,1,water);
  for(const x of [-16.5,16.5]){box(scene,3,1,36,x,.25,1,quay);box(scene,.18,.24,34,x>0?15.09:-15.09,.20,1,edge);}
  box(scene,33,1,3,0,.25,-17.5,quay);box(scene,31,.23,.16,0,.2,-16.08,edge);box(scene,33,1,3,0,.25,19.5,quay);
  for(let i=-14;i<=14;i+=4){box(scene,.3,.42,.42,i,.93,-16.8,edge);box(scene,.3,.42,.42,i,.93,18.8,edge);}
  for(const [id,s] of Object.entries(SHIPS)){
-  const z=BASIN.berthZ,d=s.length+4,w=s.beam+1.3,c=id==='cargo'?mark:lane;
-  for(const sign of [-1,1]){box(scene,.095,.022,d,s.x+sign*w/2,.015,z,c);box(scene,w,.022,.095,s.x,.015,z+sign*d/2,c);}
+  const {x,z,width:w,length:d,stripe}=BERTH_GUIDE[id],normal=id==='cargo'?0xefc069:0xb7dfd9;
+  const c=mat(normal,.62);guides[id]={material:c,normal};
+  for(const sign of [-1,1]){box(scene,stripe,.022,d,x+sign*w/2,.015,z,c);box(scene,w,.022,stripe,x,.015,z+sign*d/2,c);}
   for(let zi=-5;zi<=12;zi+=3)box(scene,.045,.018,1.2,s.x,.009,zi,lane);
   ships[id]=vessel(id);scene.add(ships[id]);
  }
@@ -86,7 +95,7 @@ for(const b of document.querySelectorAll('[data-input]')){
  b.addEventListener('keyup',e=>{if(['Space','Enter'].includes(e.code)){e.preventDefault();pointers.delete('key-'+b.dataset.input);}});b.addEventListener('blur',()=>pointers.delete('key-'+b.dataset.input));
 }
 for(const b of document.querySelectorAll('[data-ship]'))b.addEventListener('click',()=>{if(!ready)return;clearInput();if(selectShip(run,b.dataset.ship)){msg(SHIPS[run.active].name+' bridge selected.');dirty=true;update();}else msg('Stop the current vessel before switching.');});
-$('#dock').addEventListener('click',()=>{if(!ready)return;if(dock(run)){clearInput();msg(run.completed?'Both vessels secured. Exercise complete.':'Berth secured. Switch to the other bridge.');dirty=true;}else msg('Move fully into the marked berth, align and stop before securing.');update();});
+$('#dock').addEventListener('click',()=>{if(!ready)return;if(dock(run)){clearInput();msg(run.completed?'Both vessels secured. Exercise complete.':'Berth secured. Switch to the other bridge.');dirty=true;}else msg('Berth held: '+berthStatus(run).reason+'. Move fully into the marked berth, align and stop.');update();});
 $('#reset').addEventListener('click',()=>{if(!ready)return;clearInput();run=createRun();previousContactCount=0;msg('Exercise restarted.');dirty=true;update();});
 $('#overview').onclick=()=>{follow=false;dirty=true;};$('#follow').onclick=()=>{follow=true;dirty=true;};
 $('#narrate').onclick=()=>{const text='Operate both fictional vessels. Align with each marked berth and stop to secure it. Avoid contact with markers, quays and the other vessel.';msg(text);if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(text));}};
