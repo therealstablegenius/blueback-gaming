@@ -1,0 +1,40 @@
+✔ valid signed stage, datum, original UTC and attribution; never water mesh or navigation (3.867145ms)
+✔ zero is valid, not missing (0.346402ms)
+✔ missing receipt clock, invalid JSON, oversized UTF8 bytes (0.527294ms)
+✔ array, missing meta or item (0.249375ms)
+✔ wrong publisher (0.381755ms)
+✔ changed license (0.208734ms)
+✔ unknown version (0.268034ms)
+✔ unexpected station (0.323857ms)
+✔ unexpected measure URL (0.474845ms)
+✔ wrong station URI (0.600814ms)
+✔ wrong datum URL (0.311009ms)
+✔ stage vs tide (0.370297ms)
+✔ unit mismatch (0.194143ms)
+✔ period mismatch (0.2054ms)
+✔ averaged value (0.361634ms)
+✔ reading from another station (0.181163ms)
+✔ no reading (0.190897ms)
+✔ missing original timestamp (0.194082ms)
+✔ unqualified local time (0.20573ms)
+✔ inconsistent date (1.509924ms)
+✔ inconsistent reading URI (0.188494ms)
+✔ invalid calendar date (0.122895ms)
+✔ missing (NaN omitted by API) (0.094593ms)
+✔ null level (0.07263ms)
+✔ numeric text (0.065939ms)
+✔ future and exact 45 min source boundaries (0.12658ms)
+✔ source and receipt expiry measured independently, no stale numeric value (0.254964ms)
+✔ reject forged receipt and rolled-back clock (0.147422ms)
+✔ cache starts unavailable; failed refresh and duplicate do not extend TTL (0.386062ms)
+✔ out of order observation, receipt rollback, same-time revision held; newer can recover (0.310528ms)
+✔ HTTPS URI form accepted; arbitrary provider URLs rejected (0.179561ms)
+✔ archived public 2026-12-28 evidence qualifies at historical receipt, expires without a new observation (25.015366ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 202.911675

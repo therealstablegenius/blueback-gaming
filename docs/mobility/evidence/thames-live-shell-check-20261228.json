@@ -1,0 +1,94 @@
+[
+  {
+    "path": "/kc-3d",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/casino-floor/truthave.html",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/i70",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/start-yo-diesel",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/train",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/london",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/sky-run",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/river-run",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/health",
+    "http": "200",
+    "curlExit": 0,
+    "ok": true,
+    "jsonFields": [
+      "ok",
+      "mode",
+      "ts"
+    ]
+  },
+  {
+    "path": "/api/kmkc-air",
+    "http": "200",
+    "curlExit": 0,
+    "state": "NOT_CONFIGURED",
+    "source": "OBSERVED",
+    "trackCount": 0,
+    "jsonFields": [
+      "airport",
+      "source",
+      "state",
+      "attribution",
+      "at",
+      "tracks"
+    ]
+  },
+  {
+    "path": "/api/kc-rail",
+    "http": "200",
+    "curlExit": 0,
+    "state": "NOT_CONFIGURED",
+    "source": "NONE",
+    "trackCount": 0,
+    "jsonFields": [
+      "state",
+      "source",
+      "at",
+      "attribution",
+      "tracks"
+    ]
+  },
+  {
+    "path": "/api/kmci-air",
+    "http": "404",
+    "curlExit": 0
+  },
+  {
+    "path": "/build-manifest.json",
+    "http": "404",
+    "curlExit": 0
+  }
+]

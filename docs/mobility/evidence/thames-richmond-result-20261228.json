@@ -1,0 +1,34 @@
+{
+  "retrievedAt": "2026-12-28T09:03:49Z",
+  "endpoint": "https://environment.data.gov.uk/flood-monitoring/id/measures/0009-level-tidal_level-i-15_min-mAOD.json",
+  "http": 200,
+  "contentType": "application/json",
+  "responseBytes": 1979,
+  "allowOrigin": "*",
+  "cacheControl": "no-transform, max-age=300",
+  "lastModified": "2026-12-28T09:03:13Z",
+  "requests": 1,
+  "receiptClock": "local file completion timestamp rounded to seconds; HTTP Date independently corroborated",
+  "atReceipt": {
+    "state": "OBSERVED_CONTEXT",
+    "source": "ENVIRONMENT_AGENCY",
+    "scope": "RICHMOND_FIXED_GAUGE",
+    "attribution": "this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+    "observedAt": "2026-12-28T08:45:00.000Z",
+    "ageMs": 1129000,
+    "levelMAOD": 1.222,
+    "unit": "mAOD",
+    "datum": "ORDNANCE_SURVEY_DATUM",
+    "sceneWaterLevel": false,
+    "navigationUse": false
+  },
+  "atSourceExpiry": {
+    "state": "STALE",
+    "reason": "source-age",
+    "source": "ENVIRONMENT_AGENCY",
+    "scope": "RICHMOND_FIXED_GAUGE",
+    "attribution": "this uses Environment Agency flood and river level data from the real-time data API (Beta)",
+    "sceneWaterLevel": false,
+    "navigationUse": false
+  }
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "mutant": "ignore-datum",
+    "exit": 1,
+    "caught": true
+  },
+  {
+    "mutant": "ignore-source-expiry",
+    "exit": 1,
+    "caught": true
+  },
+  {
+    "mutant": "ignore-receipt-expiry",
+    "exit": 1,
+    "caught": true
+  },
+  {
+    "mutant": "ignore-original-reading-uri",
+    "exit": 1,
+    "caught": true
+  }
+]

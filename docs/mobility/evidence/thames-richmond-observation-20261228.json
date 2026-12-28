@@ -1,0 +1,37 @@
+{ 
+  "@context" : "http://environment.data.gov.uk/flood-monitoring/meta/context.jsonld" ,
+  "meta" : { 
+    "publisher" : "Environment Agency" ,
+    "licence" : "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/" ,
+    "documentation" : "http://environment.data.gov.uk/flood-monitoring/doc/reference" ,
+    "version" : "0.9" ,
+    "comment" : "Status: Beta service" ,
+    "hasFormat" : [ "http://environment.data.gov.uk/flood-monitoring/id/measures/0009-level-tidal_level-i-15_min-mAOD.rdf", "http://environment.data.gov.uk/flood-monitoring/id/measures/0009-level-tidal_level-i-15_min-mAOD.ttl", "http://environment.data.gov.uk/flood-monitoring/id/measures/0009-level-tidal_level-i-15_min-mAOD.html" ]
+  }
+   ,
+  "items" : { 
+    "@id" : "http://environment.data.gov.uk/flood-monitoring/id/measures/0009-level-tidal_level-i-15_min-mAOD" ,
+    "datumType" : "http://environment.data.gov.uk/flood-monitoring/def/core/datumAOD" ,
+    "label" : "Richmond - level-tidal_level-i-15_min-mAOD" ,
+    "latestReading" : { 
+      "@id" : "http://environment.data.gov.uk/flood-monitoring/data/readings/0009-level-tidal_level-i-15_min-mAOD/2026-12-28T08-45-00Z" ,
+      "date" : "2026-12-28" ,
+      "dateTime" : "2026-12-28T08:45:00Z" ,
+      "measure" : "http://environment.data.gov.uk/flood-monitoring/id/measures/0009-level-tidal_level-i-15_min-mAOD" ,
+      "value" : 1.222
+    }
+     ,
+    "notation" : "0009-level-tidal_level-i-15_min-mAOD" ,
+    "parameter" : "level" ,
+    "parameterName" : "Water Level" ,
+    "period" : 900 ,
+    "qualifier" : "Tidal Level" ,
+    "station" : "http://environment.data.gov.uk/flood-monitoring/id/stations/0009" ,
+    "stationReference" : "0009" ,
+    "type" : [ "http://environment.data.gov.uk/flood-monitoring/def/core/Measure", "http://environment.data.gov.uk/flood-monitoring/def/core/WaterLevel" ] ,
+    "unit" : "http://qudt.org/1.1/vocab/unit#Meter" ,
+    "unitName" : "mAOD" ,
+    "valueType" : "instantaneous"
+  }
+}
+
