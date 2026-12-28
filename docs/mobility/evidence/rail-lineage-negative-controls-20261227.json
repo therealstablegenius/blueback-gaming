@@ -1,0 +1,17 @@
+[
+  {
+    "mutant": "ignore_stale_position",
+    "rejected": true,
+    "exit": 1
+  },
+  {
+    "mutant": "allow_retimestamp",
+    "rejected": true,
+    "exit": 1
+  },
+  {
+    "mutant": "delivery_header_retimestamp",
+    "rejected": true,
+    "exit": 1
+  }
+]
