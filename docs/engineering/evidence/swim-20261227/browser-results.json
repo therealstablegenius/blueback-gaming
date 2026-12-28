@@ -1,0 +1,94 @@
+[
+  {
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "baselineIdleRafMs": [
+      16.8,
+      100,
+      200
+    ],
+    "candidateIdleRafMs": [
+      16.7,
+      16.8,
+      50
+    ],
+    "candidateActiveRafMs": [
+      33.4,
+      83.4,
+      333.3
+    ],
+    "sampleCount": 60,
+    "actualWebGL": true,
+    "roundTripComplete": true,
+    "coastVerified": true,
+    "pauseVerified": true,
+    "prematureRecordRejected": true,
+    "contextLossBlockedExport": true,
+    "log": {
+      "trainingOnly": true,
+      "model": "fictional tabletop linear resistance",
+      "laneM": 8,
+      "centerTravelM": 10.400000000000002,
+      "modelSeconds": 9.983333333333409,
+      "completedLengths": 2,
+      "roundTrip": true,
+      "recorded": true,
+      "phase": "complete",
+      "fault": null
+    },
+    "errors": [],
+    "external": []
+  },
+  {
+    "profile": "mobile-reduced-motion",
+    "browser": "158.0.8127.0",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "dpr": 1,
+    "baselineIdleRafMs": [
+      16.7,
+      16.7,
+      216.7
+    ],
+    "candidateIdleRafMs": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "candidateActiveRafMs": [
+      16.7,
+      16.8,
+      16.8
+    ],
+    "sampleCount": 60,
+    "actualWebGL": true,
+    "roundTripComplete": true,
+    "coastVerified": true,
+    "pauseVerified": true,
+    "prematureRecordRejected": true,
+    "contextLossBlockedExport": true,
+    "log": {
+      "trainingOnly": true,
+      "model": "fictional tabletop linear resistance",
+      "laneM": 8,
+      "centerTravelM": 10.400000000000006,
+      "modelSeconds": 9.933333333333406,
+      "completedLengths": 2,
+      "roundTrip": true,
+      "recorded": true,
+      "phase": "complete",
+      "fault": null
+    },
+    "errors": [],
+    "external": []
+  }
+]

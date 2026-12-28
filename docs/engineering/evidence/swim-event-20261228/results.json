@@ -1,0 +1,340 @@
+{
+  "asOf": "2026-12-28T08:57:00-06:00",
+  "parent": "997e7a15b6e39041473627c90d9093836c5f71ef",
+  "parentCoreBlob": "5db5a9ac9b5e25315ffdc6f7ff4c62ad29d201bf",
+  "parentTestBlob": "48a75e0ede6909c2f4f1a1058d0df1d6f5433543",
+  "method": "Executed exact fetched/candidate core source by stripping ES export declarations in V8 Function and evaluating exact original and appended test bodies; replaced Node imports with a small strict-equality/plain-record JSON assert and synchronous test adapter. Not a Node test invocation. No filesystem, browser, WebGL, GPU, timing or hardware claims.",
+  "original": [
+    {
+      "name": "analytic driven transient and coasting integral agree at fixed tick",
+      "pass": true
+    },
+    {
+      "name": "exact analytical partition 60 versus 120 Hz before boundary",
+      "pass": true
+    },
+    {
+      "name": "two marker arrivals and manual reversal; no duplicate or premature record",
+      "pass": true
+    },
+    {
+      "name": "pause freezes and resume preserves state, reset independent",
+      "pass": true
+    },
+    {
+      "name": "no thrust from rest; invalid changes rejected; invalid tick fail closed",
+      "pass": true
+    },
+    {
+      "name": "limb lengths and geometric envelope are stable for sampled phases",
+      "pass": true
+    },
+    {
+      "name": "distance-based pose periodicity and mirror offset",
+      "pass": true
+    },
+    {
+      "name": "replay deterministic, refinement preserves endpoint distance within one coarse tick per arrival",
+      "pass": true
+    }
+  ],
+  "baselineExpanded": [
+    {
+      "name": "analytic driven transient and coasting integral agree at fixed tick",
+      "pass": true
+    },
+    {
+      "name": "exact analytical partition 60 versus 120 Hz before boundary",
+      "pass": true
+    },
+    {
+      "name": "two marker arrivals and manual reversal; no duplicate or premature record",
+      "pass": true
+    },
+    {
+      "name": "pause freezes and resume preserves state, reset independent",
+      "pass": true
+    },
+    {
+      "name": "no thrust from rest; invalid changes rejected; invalid tick fail closed",
+      "pass": true
+    },
+    {
+      "name": "limb lengths and geometric envelope are stable for sampled phases",
+      "pass": true
+    },
+    {
+      "name": "distance-based pose periodicity and mirror offset",
+      "pass": true
+    },
+    {
+      "name": "replay deterministic, refinement preserves endpoint distance within one coarse tick per arrival",
+      "pass": true
+    },
+    {
+      "name": "terminal event consumes only physical-model elapsed time, across six tick sizes",
+      "pass": false,
+      "error": "Error: 4.833333333333326 vs 4.833301650972816"
+    },
+    {
+      "name": "coast crossing matches the independent logarithmic root at each partition",
+      "pass": false,
+      "error": "Error: 5.199999999999999 vs 5.178337471969367"
+    },
+    {
+      "name": "tiny powered tick has positive finite displacement and stable leading term",
+      "pass": false,
+      "error": "Error: assertion failed"
+    },
+    {
+      "name": "coast short of marker cannot invent a terminal event",
+      "pass": true
+    },
+    {
+      "name": "inconsistent finite progress or direction fails closed before a tick",
+      "pass": false,
+      "error": "Error: assertion failed"
+    },
+    {
+      "name": "terminal record requires coherent endpoint, distance, direction, clock and stopped state",
+      "pass": false,
+      "error": "Error: assertion failed"
+    },
+    {
+      "name": "turn marker needs a stopped coherent completed outbound length",
+      "pass": false,
+      "error": "Error: assertion failed"
+    },
+    {
+      "name": "event exactly at current full tick boundary does not add a second tick",
+      "pass": true
+    }
+  ],
+  "candidateExpanded": [
+    {
+      "name": "analytic driven transient and coasting integral agree at fixed tick",
+      "pass": true
+    },
+    {
+      "name": "exact analytical partition 60 versus 120 Hz before boundary",
+      "pass": true
+    },
+    {
+      "name": "two marker arrivals and manual reversal; no duplicate or premature record",
+      "pass": true
+    },
+    {
+      "name": "pause freezes and resume preserves state, reset independent",
+      "pass": true
+    },
+    {
+      "name": "no thrust from rest; invalid changes rejected; invalid tick fail closed",
+      "pass": true
+    },
+    {
+      "name": "limb lengths and geometric envelope are stable for sampled phases",
+      "pass": true
+    },
+    {
+      "name": "distance-based pose periodicity and mirror offset",
+      "pass": true
+    },
+    {
+      "name": "replay deterministic, refinement preserves endpoint distance within one coarse tick per arrival",
+      "pass": true
+    },
+    {
+      "name": "terminal event consumes only physical-model elapsed time, across six tick sizes",
+      "pass": true
+    },
+    {
+      "name": "coast crossing matches the independent logarithmic root at each partition",
+      "pass": true
+    },
+    {
+      "name": "tiny powered tick has positive finite displacement and stable leading term",
+      "pass": true
+    },
+    {
+      "name": "coast short of marker cannot invent a terminal event",
+      "pass": true
+    },
+    {
+      "name": "inconsistent finite progress or direction fails closed before a tick",
+      "pass": true
+    },
+    {
+      "name": "terminal record requires coherent endpoint, distance, direction, clock and stopped state",
+      "pass": true
+    },
+    {
+      "name": "turn marker needs a stopped coherent completed outbound length",
+      "pass": true
+    },
+    {
+      "name": "event exactly at current full tick boundary does not add a second tick",
+      "pass": true
+    }
+  ],
+  "mutants": [
+    {
+      "name": "terminal uses full tick",
+      "changed": true,
+      "failed": [
+        "terminal event consumes only physical-model elapsed time, across six tick sizes",
+        "coast crossing matches the independent logarithmic root at each partition"
+      ]
+    },
+    {
+      "name": "remove terminal and travel coherence",
+      "changed": true,
+      "failed": [
+        "inconsistent finite progress or direction fails closed before a tick",
+        "terminal record requires coherent endpoint, distance, direction, clock and stopped state",
+        "turn marker needs a stopped coherent completed outbound length"
+      ]
+    },
+    {
+      "name": "remove stable small-step series",
+      "changed": true,
+      "failed": [
+        "tiny powered tick has positive finite displacement and stable leading term"
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "dt": 0.03333333333333333,
+      "before": {
+        "outbound": 4.833333333333326,
+        "roundTrip": 9.666666666666643,
+        "coastArrival": 5.199999999999999,
+        "endpoint": -2.6,
+        "distance": 10.399999999999995,
+        "drivenAbsError": 0.00003168236051021012,
+        "coastAbsError": 0.021662528030632622
+      },
+      "after": {
+        "outbound": 4.833301650972809,
+        "roundTrip": 9.666603301945607,
+        "coastArrival": 5.178337471969367,
+        "endpoint": -2.6,
+        "distance": 10.4,
+        "drivenAbsError": 7.105427357601002e-15,
+        "coastAbsError": 0
+      }
+    },
+    {
+      "dt": 0.016666666666666666,
+      "before": {
+        "outbound": 4.8333333333333215,
+        "roundTrip": 9.666666666666726,
+        "coastArrival": 5.183333333333333,
+        "endpoint": -2.6,
+        "distance": 10.400000000000006,
+        "drivenAbsError": 0.000031682360505769225,
+        "coastAbsError": 0.004995861363966014
+      },
+      "after": {
+        "outbound": 4.833301650972805,
+        "roundTrip": 9.666603301945694,
+        "coastArrival": 5.1783374719693676,
+        "endpoint": -2.6,
+        "distance": 10.4,
+        "drivenAbsError": 1.0658141036401503e-14,
+        "coastAbsError": 8.881784197001252e-16
+      }
+    },
+    {
+      "dt": 0.008333333333333333,
+      "before": {
+        "outbound": 4.833333333333363,
+        "roundTrip": 9.666666666666758,
+        "coastArrival": 5.1833333333333425,
+        "endpoint": -2.6,
+        "distance": 10.400000000000016,
+        "drivenAbsError": 0.00003168236054751361,
+        "coastAbsError": 0.004995861363975784
+      },
+      "after": {
+        "outbound": 4.833301650972847,
+        "roundTrip": 9.66660330194573,
+        "coastArrival": 5.178337471969375,
+        "endpoint": -2.6,
+        "distance": 10.4,
+        "drivenAbsError": 3.108624468950438e-14,
+        "coastAbsError": 7.993605777301127e-15
+      }
+    },
+    {
+      "dt": 0.02,
+      "before": {
+        "outbound": 4.839999999999985,
+        "roundTrip": 9.679999999999882,
+        "coastArrival": 5.179999999999996,
+        "endpoint": -2.6,
+        "distance": 10.400000000000006,
+        "drivenAbsError": 0.006698349027169037,
+        "coastAbsError": 0.0016625280306294954
+      },
+      "after": {
+        "outbound": 4.8333016509728015,
+        "roundTrip": 9.666603301945514,
+        "coastArrival": 5.178337471969363,
+        "endpoint": -2.6,
+        "distance": 10.4,
+        "drivenAbsError": 1.4210854715202004e-14,
+        "coastAbsError": 3.552713678800501e-15
+      }
+    },
+    {
+      "dt": 0.013,
+      "before": {
+        "outbound": 4.835999999999972,
+        "roundTrip": 9.671999999999935,
+        "coastArrival": 5.181999999999999,
+        "endpoint": -2.6,
+        "distance": 10.400000000000004,
+        "drivenAbsError": 0.002698349027156155,
+        "coastAbsError": 0.0036625280306319397
+      },
+      "after": {
+        "outbound": 4.833301650972788,
+        "roundTrip": 9.66660330194557,
+        "coastArrival": 5.178337471969364,
+        "endpoint": -2.6,
+        "distance": 10.4,
+        "drivenAbsError": 2.7533531010703882e-14,
+        "coastAbsError": 2.6645352591003757e-15
+      }
+    },
+    {
+      "dt": 0.1,
+      "before": {
+        "outbound": 4.899999999999999,
+        "roundTrip": 9.799999999999981,
+        "coastArrival": 5.199999999999999,
+        "endpoint": -2.6,
+        "distance": 10.4,
+        "drivenAbsError": 0.06669834902718286,
+        "coastAbsError": 0.021662528030632622
+      },
+      "after": {
+        "outbound": 4.833301650972814,
+        "roundTrip": 9.666603301945612,
+        "coastArrival": 5.178337471969367,
+        "endpoint": -2.6,
+        "distance": 10.4,
+        "drivenAbsError": 1.7763568394002505e-15,
+        "coastAbsError": 0
+      }
+    }
+  ],
+  "reference": {
+    "outboundSeconds": 4.833301650972816,
+    "coastingAbsoluteSeconds": 5.178337471969367,
+    "distanceModelM": 10.4,
+    "toleranceSeconds": 1e-9
+  },
+  "independentReview": "Read-only specialist independently inspected exact parent core, reproduced marker timing, ran 45 exploratory V8 assertions on a separate minimal hypothetical bisection fix. Candidate exact test body run by lead. Not a physical validation or candidate independent browser review."
+}
