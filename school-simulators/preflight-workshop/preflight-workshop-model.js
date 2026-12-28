@@ -1,4 +1,4 @@
-import {R,TARGET_R,WHEEL_R,HALF_TRACK,EMITTER,STATIONS,target,pose,emitter} from './preflight-workshop-core.js';
+import {R,TARGET_R,WHEEL_R,HALF_TRACK,EMITTER,REFLECTOR_SIZE,REFLECTOR_Z,REFLECTOR_DEPTH,STATIONS,target,pose,emitter} from './preflight-workshop-core.js';
 export function createWorkshop(THREE,makePlane){
  const root=new THREE.Group(),cart=new THREE.Group();root.add(cart);
  const mat=(color,metalness=.15,roughness=.55)=>new THREE.MeshStandardMaterial({color,metalness,roughness});
@@ -11,9 +11,10 @@ export function createWorkshop(THREE,makePlane){
  box(cart,.7,.07,1.1,0,.65,0,steel);box(cart,.22,.18,.24,0,.72,0,steel);
  const slide=new THREE.Group();cart.add(slide);box(slide,.13,1.85,.14,0,-.93,0,steel);
  // nested-looking mast with the moving head and piston; the shaft remains above the floor.
- const head=box(slide,.28,.18,.25,EMITTER-.14,0,0,teal);
- box(slide,.12,.035,.11,EMITTER-.17,.105,0,white);
- cyl(slide,.052,.045,EMITTER-.0225,0,0,white,'x');
+ const aim=new THREE.Group();slide.add(aim);
+ const head=box(aim,.28,.18,.25,EMITTER-.14,0,0,teal);
+ box(aim,.12,.035,.11,EMITTER-.17,.105,0,white);
+ cyl(aim,.052,.045,EMITTER-.0225,0,0,white,'x');
  const wheels=[];
  for(const x of [-HALF_TRACK,HALF_TRACK]){
    const hub=new THREE.Group();hub.position.set(x,WHEEL_R,0);cart.add(hub);wheels.push(hub);
@@ -29,21 +30,21 @@ export function createWorkshop(THREE,makePlane){
    const t=target(st),g=new THREE.Group();g.position.set(t.x,0,t.z);g.rotation.y=st.index*Math.PI/12;root.add(g);
    box(g,.72,.06,.5,0,.03,0,dark);
    box(g,.055,st.height,.055,0,st.height/2,0,steel);
-   if(st.present){box(g,.42,.42,.035,0,st.height,-.0175,white);box(g,.28,.28,.006,0,st.height,.003,teal);box(g,.11,.11,.008,0,st.height,.008,white);}
+   if(st.present){box(g,.42,.42,.035,0,st.height,-.0175,white);box(g,.28,.28,.006,0,st.height,.003,teal);box(g,REFLECTOR_SIZE,REFLECTOR_SIZE,REFLECTOR_DEPTH,0,st.height,REFLECTOR_Z,white);}
    const a=st.index*Math.PI/12;markers.push(box(root,.65,.012,.65,R*Math.sin(a),.025,R*Math.cos(a),yellow));
  }
  const beamGeo=new THREE.BufferGeometry();beamGeo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(6),3));
  const beam=new THREE.Line(beamGeo,new THREE.LineBasicMaterial({color:0x52faff}));beam.frustumCulled=false;root.add(beam);
  function update(s){const p=pose(s);cart.position.set(p.x,0,p.z);cart.rotation.y=p.yaw;
-   slide.position.y=p.height; // visible shaft length follows height while floor remains clear
+   slide.position.y=p.height;aim.rotation.y=p.aim; // visible shaft length follows height while floor remains clear
    slide.children[0].scale.y=Math.max(.05,p.height-.65)/1.85;
    slide.children[0].position.y=-(p.height-.65)/2;
    wheels[0].rotation.x=p.outer;wheels[1].rotation.x=p.inner;
    beam.visible=s.result?.kind==='measured';
-   if(beam.visible){const a=emitter(s),b=target(STATIONS.find(t=>t.index===s.index));const pos=beamGeo.attributes.position;pos.setXYZ(0,a.x,a.y,a.z);pos.setXYZ(1,b.x,b.y,b.z);pos.needsUpdate=true;}
+   if(beam.visible){const a=emitter(s),b=s.result.hit;const pos=beamGeo.attributes.position;pos.setXYZ(0,a.x,a.y,a.z);pos.setXYZ(1,b.x,b.y,b.z);pos.needsUpdate=true;}
    root.updateMatrixWorld(true);
  }
  function dispose(){const gs=new Set(),ms=new Set();root.traverse(o=>{if(o.geometry)gs.add(o.geometry);for(const m of (Array.isArray(o.material)?o.material:[o.material]))if(m&&!m.userData?.keep)ms.add(m);if(o.isInstancedMesh)o.dispose()});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());root.removeFromParent();}
  root.traverse(o=>{if(o.isMesh&&o!==ring){o.castShadow=true;o.receiveShadow=true;}});
- return {root,plane,cart,slide,head,wheels,beam,markers,update,dispose};
+ return {root,plane,cart,slide,aim,head,wheels,beam,markers,update,dispose};
 }

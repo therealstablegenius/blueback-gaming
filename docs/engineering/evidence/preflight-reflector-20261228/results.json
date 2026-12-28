@@ -1,0 +1,129 @@
+{
+  "asOf": "2026-12-28T17:51:00-06:00",
+  "base": "b73e8c226b4caa0e04e7d753462d8a09a11be345",
+  "method": "Exact core and test function bodies executed in JS V8 isolate with import removal and minimal assertion adapter; exact handler source executed against stubbed renderer/DOM. Native Node and real Three/browser not available; no actual hardware benchmarking.",
+  "executed": {
+    "core": [
+      {
+        "name": "bounded discrete ring and reversible differential rolling",
+        "status": "pass"
+      },
+      {
+        "name": "mast endpoints and exact deterministic replay",
+        "status": "pass"
+      },
+      {
+        "name": "range matches explicit geometry and bias changes instrument only",
+        "status": "pass"
+      },
+      {
+        "name": "missing and height-misaligned boards do not invent readings; records bounded",
+        "status": "pass"
+      },
+      {
+        "name": "real mesh clearance at every index; cart wheels floor contact and mast bounds",
+        "status": "skipped-native-geometry"
+      },
+      {
+        "name": "real mesh wheel rotations, emitter origin and beam endpoint match core",
+        "status": "skipped-native-geometry"
+      },
+      {
+        "name": "bounded physical aim, finite front-plate hit and misses never replace a nominal record",
+        "status": "pass"
+      },
+      {
+        "name": "analytic finite reflector across every station, mast level, aim and bias",
+        "status": "pass"
+      },
+      {
+        "name": "actual Three gimbal face and beam follow the same off-axis ray",
+        "status": "skipped-native-geometry"
+      }
+    ],
+    "handler": [
+      {
+        "name": "all commands fail closed before the DOM context-lost event",
+        "status": "pass"
+      },
+      {
+        "name": "draw fails closed before context event; thrown context accessor also blocks",
+        "status": "pass"
+      },
+      {
+        "name": "unavailable renderer never reads context or alters state",
+        "status": "pass"
+      },
+      {
+        "name": "healthy context passes the guard and changes aim exactly once",
+        "status": "pass"
+      }
+    ],
+    "combinations": 4992
+  },
+  "negativeControls": {
+    "core": {
+      "face": [
+        "range matches explicit geometry and bias changes instrument only"
+      ],
+      "aim": [
+        "bounded physical aim, finite front-plate hit and misses never replace a nominal record",
+        "analytic finite reflector across every station, mast level, aim and bias"
+      ],
+      "bounds": [
+        "bounded physical aim, finite front-plate hit and misses never replace a nominal record",
+        "analytic finite reflector across every station, mast level, aim and bias"
+      ],
+      "clamp": [
+        "bounded physical aim, finite front-plate hit and misses never replace a nominal record"
+      ]
+    },
+    "missingCommandGuard": [
+      {
+        "name": "all commands fail closed before the DOM context-lost event",
+        "status": "fail",
+        "error": "not deep equal"
+      },
+      {
+        "name": "draw fails closed before context event; thrown context accessor also blocks",
+        "status": "fail",
+        "error": "not deep equal"
+      },
+      {
+        "name": "unavailable renderer never reads context or alters state",
+        "status": "fail",
+        "error": "not deep equal"
+      },
+      {
+        "name": "healthy context passes the guard and changes aim exactly once",
+        "status": "pass"
+      }
+    ]
+  },
+  "comparison": {
+    "nominalBeforeM": 1.48,
+    "nominalAfterM": 1.468,
+    "biasedBeforeM": 1.73,
+    "biasedAfterM": 1.718,
+    "reflectorWidthM": 0.11,
+    "aimLimitDegrees": 6,
+    "alignedHitDegrees": [
+      -1,
+      0,
+      1
+    ],
+    "alignedMissDegrees": [
+      -6,
+      -5,
+      -4,
+      -3,
+      -2,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "release": "HOLD; no merge or deployment"
+}
