@@ -1,13 +1,14 @@
 // Fictional classroom transport model, not legal procedure or physical cart certification.
-export const M=Object.freeze({archiveZ:2,reviewZ:-3,maxSpeed:1.8,dt:1/60,cartHalfX:.52,aisleHalfX:1.55,dockTolerance:.025});
+export const M=Object.freeze({archiveZ:2,reviewZ:-3,maxSpeed:1.8,dt:1/60,cartHalfX:.52,aisleHalfX:1.55});
 export const PACKETS=Object.freeze(['A','B']);
 export function createRun(){return {z:M.archiveZ,direction:0,ticks:0,distance:0,carried:null,packets:{A:'archived',B:'archived'},recorded:false,fault:false};}
-export function dock(s){if(s.direction!==0||s.fault||!Number.isFinite(s.z))return null;return Math.abs(s.z-M.archiveZ)<=M.dockTolerance?'archive':Math.abs(s.z-M.reviewZ)<=M.dockTolerance?'review':null;}
+// Action credit requires the hard-clamped endpoint, not proximity after a pause.
+export function dock(s){if(s.direction!==0||s.fault||!Number.isFinite(s.z))return null;return s.z===M.archiveZ?'archive':s.z===M.reviewZ?'review':null;}
 export function take(s,id){if(s.recorded||dock(s)!=='archive'||s.carried!==null||!PACKETS.includes(id)||s.packets[id]!=='archived')return false;s.packets[id]='in-transit';s.carried=id;return true;}
 export function drive(s,target){if(s.fault||s.recorded||s.carried===null||s.direction!==0||!['review','archive'].includes(target))return false;
  const stage=s.packets[s.carried];if(target==='review'&&stage!=='in-transit'||target==='archive'&&stage!=='reviewed')return false;
  const goal=target==='review'?M.reviewZ:M.archiveZ;
- if(!Number.isFinite(s.z)||s.z<M.reviewZ||s.z>M.archiveZ||Math.abs(s.z-goal)<1e-9)return false;
+ if(!Number.isFinite(s.z)||s.z<M.reviewZ||s.z>M.archiveZ||s.z===goal)return false;
  s.direction=Math.sign(goal-s.z);return true;
 }
 export function pause(s){if(s.direction===0)return false;s.direction=0;return true;}

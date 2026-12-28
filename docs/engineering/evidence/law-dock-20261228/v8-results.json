@@ -1,0 +1,257 @@
+{
+  "asOf": "2026-12-28T09:47:00-06:00",
+  "parent": "16d71fff6136ee9ed150dc2e7682b5a38ffda761",
+  "baseSchool": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "baseMain": "2bdb50124eb4a26c51cd328601f798455ee346fe",
+  "coreParentBlob": "a45305f1f483ad34f8c3fddc28f0c135df98acd7",
+  "testParentBlob": "273b051415d084fea435dee882022dba129f44d8",
+  "engine": "isolated V8 JavaScript execution, not Node or browser; exact source transformed only by removing export keywords, tests by removing import statements and using minimal synchronous assertions",
+  "outcomes": {
+    "parentOriginal": [
+      {
+        "name": "folder custody is unique and wrong/duplicate/early actions fail",
+        "pass": true
+      },
+      {
+        "name": "moves progressively, bounded path and stops precisely at dock",
+        "pass": true
+      },
+      {
+        "name": "mid-aisle pause/resume never allows review, unload, pick or record",
+        "pass": true
+      },
+      {
+        "name": "review precedes return; only a reviewed packet unloads at archive",
+        "pass": true
+      },
+      {
+        "name": "two distinct packets, either order, exactly four legs and one completion",
+        "pass": true
+      },
+      {
+        "name": "deterministic fixed ticks and fresh reset",
+        "pass": true
+      },
+      {
+        "name": "docking tolerance and nonfinite / invalid motion fail closed",
+        "pass": true
+      },
+      {
+        "name": "clearance envelope documented; model uses explicit local metres and no dynamic steering",
+        "pass": true
+      },
+      {
+        "name": "fixed-step traversal agrees with constant-speed analytic time within one tick per leg",
+        "pass": true
+      }
+    ],
+    "parentExpanded": [
+      {
+        "name": "folder custody is unique and wrong/duplicate/early actions fail",
+        "pass": true
+      },
+      {
+        "name": "moves progressively, bounded path and stops precisely at dock",
+        "pass": true
+      },
+      {
+        "name": "mid-aisle pause/resume never allows review, unload, pick or record",
+        "pass": true
+      },
+      {
+        "name": "review precedes return; only a reviewed packet unloads at archive",
+        "pass": true
+      },
+      {
+        "name": "two distinct packets, either order, exactly four legs and one completion",
+        "pass": true
+      },
+      {
+        "name": "deterministic fixed ticks and fresh reset",
+        "pass": true
+      },
+      {
+        "name": "exact dock and nonfinite / invalid motion fail closed",
+        "pass": false,
+        "error": "expected null, got \"archive\""
+      },
+      {
+        "name": "clearance envelope documented; model uses explicit local metres and no dynamic steering",
+        "pass": true
+      },
+      {
+        "name": "fixed-step traversal agrees with constant-speed analytic time within one tick per leg",
+        "pass": true
+      },
+      {
+        "name": "pause inside former review tolerance cannot earn review credit; resume one tick",
+        "pass": false,
+        "error": "expected null, got \"review\""
+      },
+      {
+        "name": "pause inside former archive tolerance cannot unload; resume one tick",
+        "pass": false,
+        "error": "expected null, got \"archive\""
+      },
+      {
+        "name": "four near-dock pauses still require twenty model metres and 668 ticks",
+        "pass": false,
+        "error": "expected null, got \"review\""
+      },
+      {
+        "name": "finite nonendpoint within old drive epsilon can still finish and only endpoint enables review",
+        "pass": false,
+        "error": "expected null, got \"review\""
+      }
+    ],
+    "candidateExpanded": [
+      {
+        "name": "folder custody is unique and wrong/duplicate/early actions fail",
+        "pass": true
+      },
+      {
+        "name": "moves progressively, bounded path and stops precisely at dock",
+        "pass": true
+      },
+      {
+        "name": "mid-aisle pause/resume never allows review, unload, pick or record",
+        "pass": true
+      },
+      {
+        "name": "review precedes return; only a reviewed packet unloads at archive",
+        "pass": true
+      },
+      {
+        "name": "two distinct packets, either order, exactly four legs and one completion",
+        "pass": true
+      },
+      {
+        "name": "deterministic fixed ticks and fresh reset",
+        "pass": true
+      },
+      {
+        "name": "exact dock and nonfinite / invalid motion fail closed",
+        "pass": true
+      },
+      {
+        "name": "clearance envelope documented; model uses explicit local metres and no dynamic steering",
+        "pass": true
+      },
+      {
+        "name": "fixed-step traversal agrees with constant-speed analytic time within one tick per leg",
+        "pass": true
+      },
+      {
+        "name": "pause inside former review tolerance cannot earn review credit; resume one tick",
+        "pass": true
+      },
+      {
+        "name": "pause inside former archive tolerance cannot unload; resume one tick",
+        "pass": true
+      },
+      {
+        "name": "four near-dock pauses still require twenty model metres and 668 ticks",
+        "pass": true
+      },
+      {
+        "name": "finite nonendpoint within old drive epsilon can still finish and only endpoint enables review",
+        "pass": true
+      }
+    ],
+    "candidateDriveEpsilonMutation": [
+      {
+        "name": "folder custody is unique and wrong/duplicate/early actions fail",
+        "pass": true
+      },
+      {
+        "name": "moves progressively, bounded path and stops precisely at dock",
+        "pass": true
+      },
+      {
+        "name": "mid-aisle pause/resume never allows review, unload, pick or record",
+        "pass": true
+      },
+      {
+        "name": "review precedes return; only a reviewed packet unloads at archive",
+        "pass": true
+      },
+      {
+        "name": "two distinct packets, either order, exactly four legs and one completion",
+        "pass": true
+      },
+      {
+        "name": "deterministic fixed ticks and fresh reset",
+        "pass": true
+      },
+      {
+        "name": "exact dock and nonfinite / invalid motion fail closed",
+        "pass": true
+      },
+      {
+        "name": "clearance envelope documented; model uses explicit local metres and no dynamic steering",
+        "pass": true
+      },
+      {
+        "name": "fixed-step traversal agrees with constant-speed analytic time within one tick per leg",
+        "pass": true
+      },
+      {
+        "name": "pause inside former review tolerance cannot earn review credit; resume one tick",
+        "pass": true
+      },
+      {
+        "name": "pause inside former archive tolerance cannot unload; resume one tick",
+        "pass": true
+      },
+      {
+        "name": "four near-dock pauses still require twenty model metres and 668 ticks",
+        "pass": true
+      },
+      {
+        "name": "finite nonendpoint within old drive epsilon can still finish and only endpoint enables review",
+        "pass": false,
+        "error": "expected truthy, got false"
+      }
+    ]
+  },
+  "probes": {
+    "parent": {
+      "premature": 4,
+      "recorded": true,
+      "ticks": 664,
+      "trainingOnly": true,
+      "model": "fictional guided aisle transport",
+      "aisleM": 3.1,
+      "cartWidthM": 1.04,
+      "positionM": 2,
+      "modelSeconds": 11.066666666666666,
+      "distanceM": 19.91999999999997,
+      "packets": {
+        "A": "returned",
+        "B": "returned"
+      },
+      "carried": null,
+      "fault": false
+    },
+    "candidate": {
+      "premature": 0,
+      "recorded": true,
+      "ticks": 668,
+      "trainingOnly": true,
+      "model": "fictional guided aisle transport",
+      "aisleM": 3.1,
+      "cartWidthM": 1.04,
+      "positionM": 2,
+      "modelSeconds": 11.133333333333333,
+      "distanceM": 19.999999999999986,
+      "packets": {
+        "A": "returned",
+        "B": "returned"
+      },
+      "carried": null,
+      "fault": false
+    }
+  },
+  "harness": "function run(src,tests){const names=\"M,createRun,dock,take,drive,pause,step,review,storePacket,record,report\";const model=new Function(\"'use strict';\"+src.replace(/\\bexport\\s+/g,\"\")+\"\\nreturn {\"+names+\"};\")();const results=[];const assert={ok(x){if(!x)throw Error(\"expected truthy, got \"+x)},equal(a,b){if(!Object.is(a,b))throw Error(\"expected \"+JSON.stringify(b)+\", got \"+JSON.stringify(a))},deepEqual(a,b){if(JSON.stringify(a)!==JSON.stringify(b))throw Error(\"deep difference\")}};const test=(name,fn)=>{try{fn();results.push({name,pass:true})}catch(e){results.push({name,pass:false,error:e.message})}};new Function(\"test\",\"assert\",...names.split(\",\"),\"'use strict';\"+tests.replace(/^import .*;\\s*$/gm,\"\"))(test,assert,...names.split(\",\").map(n=>model[n]));return results;}",
+  "limitations": "No browser, GPU, Node runner, full build, wall-clock FPS or actual legal/physical validation. Test harness supports only the assertions used in these test files."
+}
