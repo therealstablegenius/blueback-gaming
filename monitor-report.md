@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-28T15:32Z · Independent verification (Incident #83 dedicated response)
+2026-12-28T15:38Z · Independent verification (Incident #83 dedicated response)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -25,7 +25,7 @@ Prior Dec 23 DO/SQLite quota incident fully mitigated:
 Live verification continues to confirm stability under current load. Production exception logs remain useful for post-mortem but are no longer blocking recovery. Previously reported 401s on Truth Ave / Arena / WS hubs have not recurred.
 
 ### Verification performed this run
-- Live endpoints: /health (200), /game-rules (200), lobby (Grand Lobby loads), WS hubs (upgrade expected), Truth Ave and Killa City pages (308→200)
+- Live endpoints: /health (200), /game-rules (200), lobby (Grand Lobby loads), WS hubs (426 expected on non-upgrade), Truth Ave and Killa City pages (308→200)
 - Source: src/index.ts (health/game-rules early returns + try/catch), src/outage.ts, src/machine.ts (in-memory polls), src/site-assets.ts (redirects)
 - wrangler.jsonc: SQLite-backed Machine DO confirmed
 - Updated this report only. All clear.
