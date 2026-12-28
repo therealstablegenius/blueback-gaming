@@ -35,12 +35,15 @@ import { buildCraft, DuctedCraft } from './aero-vehicles.js';
 import { KernelTrack } from './kc-flight.js';
 import { AerospaceTelemetryHUD } from './aerospace-hud.js';
 import { BRIDGE_SLOTS } from './aerospace-bridge-slots.js';
-import { GRID, tileSW, area, nearestOnStreets, waterAt, STL_DISTRICTS, CORRIDOR_TOWNS, CHI_DISTRICTS, I55_TOWNS, OKC_DISTRICTS, WICHITA_DISTRICTS, TULSA_DISTRICTS, I35_TOWNS, I44_TOWNS, cityAt } from './kc-grid.js';
+import { GRID, tileSW, area, nearestOnStreets, waterAt, STL_DISTRICTS, CORRIDOR_TOWNS, CHI_DISTRICTS, I55_TOWNS, OKC_DISTRICTS, WICHITA_DISTRICTS, TULSA_DISTRICTS, I35_TOWNS, I44_TOWNS, US66_STOPS, cityAt } from './kc-grid.js';
 import { buildWorldSets } from './kc-stl-landmarks.js';
 import { buildExpansionSets } from './kc-expansion-landmarks.js';
+import { buildUs66Sets } from './kc-us66-landmarks.js';
 import { groundResponse } from './kc-terrain-physics.js';
 import { newBalloon, stepBalloon } from './kc-balloon.js';
 import { newBoat, stepBoat } from './kc-boat.js';
+import { ROUTES, TRIP_VEHICLES, vehicleByKey, routeByKey, oneWayRoute, routeMileAt, formatMiles, newTrailer, stepTrailer, kingpinOf, SEMI, newHover, stepHover } from './kc-trip-routes.js';
+import { US66_ROUTES, US66_KS_ROUTE, us66RouteByKey } from './kc-us66-trip.js';
 import { CitySigns } from './kc-signs.js';
 import { RoofPhotos, photoOf, ROOF_CREDIT } from './kc-roofs.js';
 import { RealCity } from './kc-real.js';
@@ -289,7 +292,8 @@ hallNav.addEventListener('click',()=>{
 
 const worldSets = buildWorldSets(scene, geo, { shadows: !LOW }); // St. Louis + corridor set pieces: Arch, Old Courthouse, Busch, Union Station, the bridge, Mizzou Columns
 const expansionSets = buildExpansionSets(scene, geo, { shadows: !LOW }); // Chicago + Oklahoma set pieces: Willis Tower, the Hancock, Devon Tower, the Keeper, the Driller and the rest
-const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
+const us66Sets = buildUs66Sets(scene, geo, { shadows: !LOW }); // Route 66 set pieces: the Santa Monica Pier and its End of the Trail sign, Cadillac Ranch, the Blue Swallow, the Blue Hole, San Felipe de Neri, the Wigwam teepees, Flagstaff's depot, Kingman's Powerhouse and locomotive
+const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders, ...us66Sets.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
 const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars, surface: (x, z, spec) => groundResponse(city, x, z, spec) });
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
@@ -323,6 +327,214 @@ const boatMesh = (() => {
 })();
 boatMesh.visible = false; scene.add(boatMesh);
 let boat = null, boatWasBeached = false;
+// The hovercraft (Howard, 2026-12-27: one of the trip rides): a skirted hull, a cabin
+// and a lift fan. It rides the surface the boat floats on and the ground the cars
+// drive on, and crosses between them — see stepHover in kc-trip-routes.js.
+const hoverMesh = (() => {
+  const g = new THREE.Group(), hullM = new THREE.MeshStandardMaterial({ color: 0x274b73, roughness: 0.5 }), skirtM = new THREE.MeshStandardMaterial({ color: 0x14161a, roughness: 0.95 }), goldM = new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.5 }), darkM = new THREE.MeshStandardMaterial({ color: 0x1c2733, roughness: 0.3, metalness: 0.3 }), chromeM = new THREE.MeshStandardMaterial({ color: 0xb9c2cc, roughness: 0.3, metalness: 0.7 });
+  const skirt = new THREE.Mesh(new THREE.BoxGeometry(3.9, 0.6, 7.0), skirtM); skirt.position.y = 0.3; g.add(skirt);
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(3.3, 0.65, 6.2), hullM); hull.position.y = 0.92; g.add(hull);
+  const bow = new THREE.Mesh(new THREE.ConeGeometry(1.62, 2.2, 4), hullM); bow.rotation.set(Math.PI / 2, Math.PI / 4, 0); bow.scale.set(1, 1, 0.4); bow.position.set(0, 0.92, 4.0); g.add(bow);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(3.34, 0.16, 6.24), goldM); stripe.position.y = 1.12; g.add(stripe);
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.85, 2.2), darkM); cabin.position.set(0, 1.65, -0.3); g.add(cabin);
+  const duct = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.02, 0.62, 18, 1, true), darkM); duct.position.set(0, 1.8, -2.5); g.add(duct);
+  const fan = new THREE.Mesh(new THREE.CylinderGeometry(0.84, 0.84, 0.1, 12), chromeM); fan.position.set(0, 1.8, -2.5); fan.name = 'fan'; g.add(fan);
+  for (const sx of [-1, 1]) { const rud = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.7, 0.5), darkM); rud.position.set(sx * 0.55, 1.65, -3.2); g.add(rud); }
+  g.traverse((o) => { if (o.isMesh) o.castShadow = !LOW; });
+  return g;
+})();
+hoverMesh.visible = false; scene.add(hoverMesh);
+let hover = null, hoverWasBumped = false;
+const hoverSurface = (x, z) => { const w = waterSurfaceAt(x, z); if (w) return { y: w.level, kind: 'water' }; const g = ground(x, z); return g === null ? null : { y: g, kind: 'land' }; };
+// The 18-wheeler's two pieces. The tractor is built per Drive entry (spec.build);
+// the trailer is one mesh of its own, swung on the kingpin by stepTrailer.
+function buildSemiTractor() {
+  const g = new THREE.Group(), blue = new THREE.MeshStandardMaterial({ color: 0x1f4e79, roughness: 0.35, metalness: 0.3 }), dark = new THREE.MeshStandardMaterial({ color: 0x14181f, roughness: 0.6 }), chrome = new THREE.MeshStandardMaterial({ color: 0xb9c2cc, roughness: 0.25, metalness: 0.8 }), glass = new THREE.MeshStandardMaterial({ color: 0x0d1420, roughness: 0.12, metalness: 0.5 }), tyre = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 0.95 });
+  const box = (w, h, d, x, y, z, m) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.set(x, y, z); q.castShadow = !LOW; g.add(q); return q; };
+  box(2.0, 0.5, 8.8, 0, 0.85, -0.5, dark);          // chassis, reaching back to the fifth wheel
+  box(2.3, 1.05, 2.3, 0, 1.2, 2.7, blue);           // hood
+  box(2.34, 0.5, 0.3, 0, 0.75, 3.95, chrome);       // bumper
+  box(2.45, 1.75, 1.8, 0, 1.95, 0.55, blue);        // cab
+  box(2.3, 0.75, 1.5, 0, 2.35, 0.55, glass);        // windshield band
+  box(2.4, 1.9, 1.6, 0, 2.0, -1.35, blue);          // sleeper
+  box(2.5, 0.12, 1.1, 0, 1.02, -4.55, dark);        // fifth-wheel plate
+  for (const sx of [-1, 1]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 2.6, 8), chrome); st.position.set(sx * 1.18, 2.4, -0.6); st.castShadow = !LOW; g.add(st); }
+  const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.9, 12), chrome); tank.rotation.x = Math.PI / 2; tank.position.set(-1.05, 0.72, 0.4); g.add(tank);
+  const wheel = (x, z) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.42, 14), tyre); w.rotation.z = Math.PI / 2; w.position.set(x, 0.52, z); w.castShadow = !LOW; g.add(w); };
+  for (const sx of [-1.02, 1.02]) { wheel(sx, 2.95); wheel(sx, -2.7); wheel(sx, -3.85); }
+  return g;
+}
+const trailerMesh = (() => {
+  const g = new THREE.Group(), white = new THREE.MeshStandardMaterial({ color: 0xf2f0e6, roughness: 0.5 }), goldM = new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.5 }), dark = new THREE.MeshStandardMaterial({ color: 0x14181f, roughness: 0.6 }), tyre = new THREE.MeshStandardMaterial({ color: 0x0a0a0c, roughness: 0.95 }), red = new THREE.MeshStandardMaterial({ color: 0xa31616, roughness: 0.4 });
+  const box = (w, h, d, x, y, z, m) => { const q = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); q.position.set(x, y, z); q.castShadow = !LOW; g.add(q); return q; };
+  const mid = -(SEMI.trailerLen / 2) + 1.1; // the box overhangs the kingpin a step forward, like a real 53-footer
+  box(2.59, 2.85, SEMI.trailerLen, 0, 2.5, mid, white);
+  box(2.61, 0.3, SEMI.trailerLen, 0, 1.45, mid, goldM);
+  const wheel = (x, z) => { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.42, 14), tyre); w.rotation.z = Math.PI / 2; w.position.set(x, 0.52, z); w.castShadow = !LOW; g.add(w); };
+  for (const sx of [-1.05, 1.05]) { wheel(sx, -SEMI.trailerAxleBack - 0.7); wheel(sx, -SEMI.trailerAxleBack + 0.7); box(0.18, 1.0, 0.18, sx * 0.85, 0.5, -2.4, dark); }
+  for (const sx of [-1, 1]) box(0.3, 0.18, 0.06, sx * 1.0, 1.1, -SEMI.trailerLen + 1.08, red);
+  return g;
+})();
+trailerMesh.visible = false; scene.add(trailerMesh);
+let trailer = null, semiFolded = false, semiWarnAt = 0;
+const wrapAngle = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+// Semis belong on the big roads: on a local or service street (class 4–5) the rig is
+// capped to a crawl and the driver is told, once in a while, to ease back. Nothing
+// crashes and nothing is walled off — a nudge, in the corridor package's spirit.
+function semiRoadCheck(st, now) {
+  const streets = city.near(st.x, st.z, 70).flatMap((t) => t.streets);
+  if (!streets.length) return;
+  const n = nearestOnStreets(streets, st.x, st.z);
+  if (!n || n.d > n.street.width / 2 + 1.5 || n.street.cls < 4) return;
+  if (st.v > 11) drive.state.v = 11;
+  if (now - semiWarnAt > 20000) { semiWarnAt = now; say('This street is no road for an 18-wheeler — it belongs on interstates and highways. Ease back to the big road; the gold route keeps you legal.'); }
+}
+/* ---------------- directional trips: routes drawn on the map, ridden in the chosen vehicle ---------------- */
+let tripRoute = null, tripVehicle = TRIP_VEHICLES[0], tripPts = [], tripGeo = null, routeGroup = null, tripHint = 0, tripMile = 0, tripNode = 0, tripDone = false, tripStop = 0;
+const specFor = (v) => (v.key === 'semi' ? { ...v, build: buildSemiTractor } : v);
+function buildRouteView(route) {
+  routeGroup = new THREE.Group();
+  tripPts = route.spine.map((p) => { const m = geo.toMeters(p.lat, p.lon); return { x: m.x, z: m.z, mile: p.mile }; });
+  const n = tripPts.length;
+  tripGeo = new THREE.BufferGeometry();
+  tripGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(n * 2 * 3), 3));
+  tripGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(n * 2 * 3), 3));
+  const idx = [];
+  for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+  tripGeo.setIndex(idx);
+  const mesh = new THREE.Mesh(tripGeo, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.9, fog: false, depthWrite: false, side: THREE.DoubleSide }));
+  mesh.renderOrder = 4; mesh.frustumCulled = false;
+  routeGroup.add(mesh);
+  for (const node of route.nodes) {
+    const p = geo.toMeters(node.lat, node.lon), y = (ground(p.x, p.z) ?? cam.y) + 14;
+    const pin = new THREE.Mesh(new THREE.OctahedronGeometry(6), new THREE.MeshBasicMaterial({ color: 0xf5b942, fog: false }));
+    pin.position.set(p.x, y, p.z); pin.renderOrder = 5; routeGroup.add(pin);
+    const c = document.createElement('canvas'); c.width = 512; c.height = 128; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+    const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, sizeAttenuation: false, fog: false })); s.scale.set(0.3, 0.075, 1); s.renderOrder = 10; s.position.set(p.x, y + 16, p.z);
+    const x2 = c.getContext('2d'); x2.font = '650 44px system-ui, sans-serif'; x2.textAlign = 'center'; x2.textBaseline = 'middle'; x2.lineWidth = 10; x2.lineJoin = 'round'; x2.strokeStyle = 'rgba(11,15,24,.92)';
+    const label = node.atMile ? `${node.name} · ${formatMiles(node.atMile)} mi` : `${node.name} · start`;
+    x2.strokeText(label, 256, 64, 500); x2.fillStyle = '#fff'; x2.fillText(label, 256, 64, 500); t.needsUpdate = true;
+    routeGroup.add(s);
+  }
+  scene.add(routeGroup);
+  layoutRoute(true);
+}
+function layoutRoute(colorsToo) {
+  if (!tripGeo) return;
+  const pos = tripGeo.attributes.position.array;
+  let lastY = null;
+  for (let i = 0; i < tripPts.length; i++) {
+    const p = tripPts[i], q = tripPts[Math.min(i + 1, tripPts.length - 1)], o = tripPts[Math.max(i - 1, 0)];
+    let dx = q.x - o.x, dz = q.z - o.z; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;
+    const g = ground(p.x, p.z); if (g !== null) lastY = g;
+    const y = (lastY ?? cam.y) + 1.6;
+    pos[i * 6] = p.x - dz * 4; pos[i * 6 + 1] = y; pos[i * 6 + 2] = p.z + dx * 4;
+    pos[i * 6 + 3] = p.x + dz * 4; pos[i * 6 + 4] = y; pos[i * 6 + 5] = p.z - dx * 4;
+  }
+  tripGeo.attributes.position.needsUpdate = true;
+  if (colorsToo) paintRouteColors();
+}
+function paintRouteColors() {
+  if (!tripGeo) return;
+  const col = tripGeo.attributes.color.array;
+  for (let i = 0; i < tripPts.length; i++) {
+    const c = tripPts[i].mile <= tripMile ? [0.38, 0.46, 0.6] : [1.0, 0.71, 0.24]; // driven slate, ahead gold
+    col.set([...c, ...c], i * 6);
+  }
+  tripGeo.attributes.color.needsUpdate = true;
+}
+function refreshRouteHeights() { // the ribbon settles onto real ground as tiles stream in around the driver
+  if (!tripGeo) return;
+  const pos = tripGeo.attributes.position.array;
+  for (let i = 0; i < tripPts.length; i++) {
+    const p = tripPts[i];
+    if (Math.abs(p.x - cam.x) > 2500 || Math.abs(p.z - cam.z) > 2500) continue;
+    const g = ground(p.x, p.z); if (g === null) continue;
+    pos[i * 6 + 1] = g + 1.6; pos[i * 6 + 4] = g + 1.6;
+  }
+  tripGeo.attributes.position.needsUpdate = true;
+}
+function updateTripProgress() {
+  if (!tripRoute) return;
+  const ll = geo.toLatLon(cam.x, cam.z), p = routeMileAt(tripRoute, ll.lat, ll.lon, tripHint);
+  if (p.distM < 2500) {
+    tripHint = p.index;
+    if (p.mile > tripMile) { tripMile = p.mile; paintRouteColors(); }
+    while (tripNode < tripRoute.nodes.length - 1 && tripRoute.nodes[tripNode + 1].atMile <= tripMile + 0.25) {
+      tripNode++;
+      const node = tripRoute.nodes[tripNode];
+      if (tripNode === tripRoute.nodes.length - 1) { if (!tripDone) { tripDone = true; say(tripRoute.endLine || `${tripRoute.name} — complete: ${formatMiles(tripRoute.totalMiles)} miles. The gold line stays drawn until you end the trip in the Trip menu.`); } }
+      else { const next = tripRoute.legs[tripNode]; say(`${node.name} — leg ${tripNode} of ${tripRoute.legs.length} done. Next: ${next.roads} to ${next.to.name}, ${formatMiles(next.miles)} mi.`); }
+    }
+    if (tripRoute.stops) { // a route with town stops (Route 66) names every town it reaches, not just its leg ends — a town that ends a leg already got the leg's own word
+      while (tripStop < tripRoute.stops.length - 1 && tripRoute.stops[tripStop + 1].atMile <= tripMile + 0.25) {
+        tripStop++;
+        const s = tripRoute.stops[tripStop];
+        if (tripStop < tripRoute.stops.length - 1 && Math.abs(s.atMile - tripRoute.nodes[tripNode].atMile) > 0.01) say(`Route 66 · ${s.name}, ${s.state} — mile ${formatMiles(tripMile)} of ${formatMiles(tripRoute.totalMiles)}.`);
+      }
+    }
+    refreshRouteHeights();
+  }
+  if (cam.mode === 'drive' || cam.mode === 'hover') {
+    const legI = Math.min(tripNode, tripRoute.legs.length - 1), leg = tripRoute.legs[legI], remain = Math.max(0, tripRoute.nodes[legI + 1].atMile - tripMile);
+    $('flight').hidden = false;
+    const nextStop = tripRoute.stops && tripRoute.stops[tripStop + 1], lastStop = tripRoute.stops && tripRoute.stops[tripRoute.stops.length - 1];
+    $('flight').textContent = `${tripRoute.name.split(' — ')[0]} · leg ${legI + 1} of ${tripRoute.legs.length} · ${formatMiles(remain)} mi to ${leg.to.name} · ${tripVehicle.name}` + (nextStop ? ` · ${nextStop.name} in ${formatMiles(Math.max(0, nextStop.atMile - tripMile))} mi · ${formatMiles(Math.max(0, tripRoute.totalMiles - tripMile))} mi to ${lastStop.name}` : '');
+  }
+}
+function enterTripVehicle() {
+  if (tripVehicle.hover) { if (cam.mode !== 'hover') setMode('hover'); return; }
+  drive.useSpec(specFor(tripVehicle));
+  $('garage').textContent = tripVehicle.name;
+  if (cam.mode === 'drive') drive.enter(drive.state.x, drive.state.z, drive.state.yaw);
+  else setMode('drive');
+}
+function switchVehicle(key) {
+  tripVehicle = vehicleByKey(key);
+  for (const b of document.querySelectorAll('[data-trip-vehicles] button')) b.setAttribute('aria-pressed', String(b.dataset.key === tripVehicle.key));
+  renderTripPanel();
+  if (cam.mode === 'hover' && !tripVehicle.hover) { // a road vehicle needs a road under it
+    const n = nearestOnStreets(city.near(cam.px, cam.pz, 300).flatMap((t) => t.streets.filter((q) => q.cls <= 5)), cam.px, cam.pz);
+    if (!n) { say(`The ${tripVehicle.name} is picked, but there's no road under the hovercraft here — ride to shore or a street first, then switch.`); return; }
+  }
+  if (tripRoute || cam.mode === 'drive' || cam.mode === 'hover') { enterTripVehicle(); say(`Switched to the ${tripVehicle.name} — right where you are. ${tripVehicle.controls}.`); }
+  else say(`Your ride for the next trip: the ${tripVehicle.name} — ${tripVehicle.sub}.`);
+}
+function startRoute(route) {
+  if (!route) return;
+  endRoute(true);
+  tripRoute = route; tripHint = 0; tripMile = 0; tripNode = 0; tripDone = false; tripStop = 0;
+  buildRouteView(route);
+  renderTripPanel();
+  go(route.start.lat, route.start.lon, route.start.label).then(() => {
+    enterTripVehicle();
+    say(`${route.name} — ${formatMiles(route.totalMiles)} mi, drawn on the map in gold. You're in the ${tripVehicle.name}: ${tripVehicle.controls}.`);
+  });
+}
+function endRoute(silent = false) {
+  if (routeGroup) { scene.remove(routeGroup); routeGroup.traverse((o) => { o.geometry?.dispose?.(); if (o.material) { o.material.map?.dispose?.(); o.material.dispose?.(); } }); routeGroup = null; }
+  tripRoute = null; tripGeo = null; tripPts = [];
+  if (cam.mode === 'drive') $('flight').hidden = true;
+  renderTripPanel();
+  if (!silent) say('Trip cleared — the gold line is off the map.');
+}
+function renderTripPanel() {
+  const sec = $('trip').querySelector('[data-trip-active]');
+  if (!sec) return;
+  if (!tripRoute) { sec.hidden = true; sec.replaceChildren(); return; }
+  sec.hidden = false;
+  const h = document.createElement('h3'); h.textContent = 'On the road — ' + tripRoute.name;
+  const ul = document.createElement('ul');
+  for (const l of tripRoute.legs) { const li = document.createElement('li'); li.textContent = `${l.from.name} → ${l.to.name} · ${l.roads} · ${l.miles.toFixed(1)} mi`; ul.append(li); }
+  const total = document.createElement('p'); total.className = 'trip-total'; total.textContent = `Total ${tripRoute.totalMiles.toFixed(1)} mi`;
+  const ride = document.createElement('p'); ride.textContent = `Riding: ${tripVehicle.name} — ${tripVehicle.sub}. ${tripVehicle.controls}.`;
+  const sw = document.createElement('div'); sw.className = 'sites';
+  for (const v of TRIP_VEHICLES) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Switch to ' + v.name; b.addEventListener('click', () => switchVehicle(v.key)); sw.append(b); }
+  const end = document.createElement('div'); end.className = 'sites';
+  const eb = document.createElement('button'); eb.type = 'button'; eb.textContent = 'End trip — clear the route'; eb.addEventListener('click', () => endRoute());
+  end.append(eb);
+  sec.replaceChildren(h, ul, total, ride, sw, end);
+}
 let floorY = 0;
 const solids = (x, z, r) => city.near(x, z, r).flatMap((t) => t.colliders || []).filter((c) => x > c.minX - r && x < c.maxX + r && z > c.minZ - r && z < c.maxZ + r);
 const landing = (x, z) => { let g = ground(x, z); if (g === null) g = floorY; for (const c of solids(x, z, 0.5)) if (c.maxY <= craft.y + 1.2) g = Math.max(g, c.maxY); return g; }; // street, or the roof under you
@@ -349,7 +561,7 @@ function setMode(m) {
   if (m === 'orbit') { drive.leave(); cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
   else {
     if (from === 'orbit') { cam.px = cam.x; cam.pz = cam.z; }
-    if (m === 'drive') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 300).flatMap((t) => t.streets.filter((q) => q.cls <= 5)), cam.px, cam.pz); const x = n ? n.x - n.dz * n.street.width / 4 : cam.px, z = n ? n.z + n.dx * n.street.width / 4 : cam.pz; drive.enter(x, z, n ? Math.atan2(n.dx, n.dz) : cam.yaw + Math.PI); say(`Driving ${GARAGE[drive.pick].mine && !GARAGE[drive.pick].small ? '' : 'the '}${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); } // every road class the map serves (1–5: interstates to service roads) starts a drive — Howard's all-roads rule, 2026-12-27; driving itself was never class-locked
+    if (m === 'drive') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 300).flatMap((t) => t.streets.filter((q) => q.cls <= 5)), cam.px, cam.pz); const x = n ? n.x - n.dz * n.street.width / 4 : cam.px, z = n ? n.z + n.dx * n.street.width / 4 : cam.pz; drive.enter(x, z, n ? Math.atan2(n.dx, n.dz) : cam.yaw + Math.PI); say(`Driving ${drive.spec.mine && !drive.spec.small ? '' : 'the '}${drive.spec.name}. ${drive.spec.controls || 'W/S gas and brake, A/D steer, Space hand brake.'}`); } // every road class the map serves (1–5: interstates to service roads) starts a drive — Howard's all-roads rule, 2026-12-27; driving itself was never class-locked
     else drive.leave();
     if (m === 'walk') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 250).flatMap((t) => t.streets.filter((s) => s.cls === 3)), cam.px, cam.pz); if (n) { cam.px = n.x; cam.pz = n.z; if (from === 'orbit') cam.yaw = Math.atan2(-n.dx, -n.dz); } cam.pitch = 0; cam.vy = 0; cam.py = (ground(cam.px, cam.pz) ?? cam.y) + 1.75; }
     else if (m === 'fly') { cam.pitch = -0.3; board(cam.px, cam.pz, cam.yaw + Math.PI, from === 'walk' ? 30 : 110); }
@@ -360,14 +572,20 @@ function setMode(m) {
       boat = newBoat(spot.x, spot.z, spot.level, cam.yaw + Math.PI); boatWasBeached = false; cam.px = spot.x; cam.pz = spot.z;
       say(`On the ${spot.name || 'water'} — W/S throttle, A/D rudder. Shores stop the boat; bridge decks pass overhead.`);
     }
+    else if (m === 'hover') {
+      const s = hoverSurface(cam.px, cam.pz);
+      if (!s) { say('No ground or water loaded here yet — a hovercraft launches where the map is in. Try any street or the riverfront.'); return setMode('orbit'); }
+      hover = newHover(cam.px, cam.pz, cam.yaw + Math.PI); hoverWasBumped = false;
+      say('Hovercraft — W/S throttle, A/D rudder. It rides its cushion over land and water alike: shores are a doorway, not a wall. Buildings still stop it.');
+    }
   }
-  $('paraglider-btn').setAttribute('aria-pressed',String(m==='ride'&&tour.mode==='glide')); ship.visible = m === 'fly'; balloonMesh.visible = m === 'balloon'; boatMesh.visible = m === 'boat'; $('flight').hidden = !['fly', 'balloon', 'boat'].includes(m); for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !b.dataset.for.split(' ').includes(m);
+  $('paraglider-btn').setAttribute('aria-pressed',String(m==='ride'&&tour.mode==='glide')); ship.visible = m === 'fly'; balloonMesh.visible = m === 'balloon'; boatMesh.visible = m === 'boat'; hoverMesh.visible = m === 'hover'; if (m !== 'drive') trailerMesh.visible = false; $('flight').hidden = !['fly', 'balloon', 'boat', 'hover'].includes(m) && !(tripRoute && m === 'drive'); for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !b.dataset.for.split(' ').includes(m);
   const action = document.querySelector('#pad [data-k=Space]');
   action.textContent = m === 'drive' ? 'BRAKE' : m === 'walk' ? 'JUMP' : m === 'balloon' ? 'BURN' : m === 'ride' && tour.mode === 'glide' ? 'MOTOR' : 'UP';
   action.setAttribute('aria-label', m === 'drive' ? 'Hand brake' : m === 'walk' ? 'Jump' : m === 'balloon' ? 'Fire the burner' : m === 'ride' && tour.mode === 'glide' ? 'Paraglider motor' : 'Up');
   const speed = document.querySelector('#pad [data-k=ShiftLeft]'); speed.textContent = m === 'walk' ? 'RUN' : 'JET'; speed.setAttribute('aria-label', m === 'walk' ? 'Run' : 'Jets');
   const wing = m === 'ride' && tour.mode === 'glide'; if (wing) for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !/fly/.test(b.dataset.for) || b.dataset.k === 'ShiftLeft'; $('pad').hidden = !(LOW && m !== 'orbit' && (m !== 'ride' || wing));
-  $('keys').textContent = m === 'ride' ? (tour.mode === 'glide' ? 'A/D turn · Space motor · W speed bar · C brakes · drag to look around' : 'Drag to look around · Get off whenever you like') : m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : m === 'balloon' ? 'Hold Space to burn and climb · C to vent and descend · the wind drives — change altitude to change direction' : m === 'boat' ? 'W/S throttle · A/D rudder · shores beach the boat — S reverses off' : 'WASD to walk · drag to look · Shift to run · Space to jump';
+  $('keys').textContent = m === 'ride' ? (tour.mode === 'glide' ? 'A/D turn · Space motor · W speed bar · C brakes · drag to look around' : 'Drag to look around · Get off whenever you like') : m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : m === 'balloon' ? 'Hold Space to burn and climb · C to vent and descend · the wind drives — change altitude to change direction' : m === 'boat' ? 'W/S throttle · A/D rudder · shores beach the boat — S reverses off' : m === 'hover' ? 'W/S throttle · A/D rudder · rides over land and water — buildings still stop it' : 'WASD to walk · drag to look · Shift to run · Space to jump';
 }
 async function go(lat, lon, label) {
   const t = tileAt(lat, lon); if (!onGrid(t.c, t.r)) return say('That is outside the map.');
@@ -376,9 +594,9 @@ async function go(lat, lon, label) {
   cam.x = cam.px = p.x; cam.z = cam.pz = p.z; if (cam.mode === 'orbit') cam.dist = Math.min(cam.dist, 420); city.at = null;
   const tile = await city.store.load(t.c, t.r); if (!tile) return say(label + ' did not load. Check your connection and try again.');
   const next = new URL(location.href); next.searchParams.set('at', lat.toFixed(5) + ',' + lon.toFixed(5)); history.replaceState(null, '', next.pathname + next.search + next.hash);
-  const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); else if (cam.mode === 'balloon') balloon = newBalloon(p.x, p.z); else if (cam.mode === 'boat') { const spot = findWater(p.x, p.z); if (spot) { boat = newBoat(spot.x, spot.z, spot.level, boat ? boat.yaw : 0); cam.px = spot.x; cam.pz = spot.z; } else setMode('orbit'); } say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
+  const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); else if (cam.mode === 'balloon') balloon = newBalloon(p.x, p.z); else if (cam.mode === 'boat') { const spot = findWater(p.x, p.z); if (spot) { boat = newBoat(spot.x, spot.z, spot.level, boat ? boat.yaw : 0); cam.px = spot.x; cam.pz = spot.z; } else setMode('orbit'); } else if (cam.mode === 'hover') { const s = hoverSurface(p.x, p.z); if (s) { hover = newHover(p.x, p.z, hover ? hover.yaw : 0); cam.px = p.x; cam.pz = p.z; } else setMode('orbit'); } say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
 }
-for (const [i, d] of [...DISTRICTS, ...CORRIDOR_TOWNS, ...STL_DISTRICTS, ...I55_TOWNS, ...CHI_DISTRICTS, ...I35_TOWNS, ...WICHITA_DISTRICTS, ...OKC_DISTRICTS, ...I44_TOWNS, ...TULSA_DISTRICTS].entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
+for (const [i, d] of [...DISTRICTS, ...CORRIDOR_TOWNS, ...STL_DISTRICTS, ...I55_TOWNS, ...CHI_DISTRICTS, ...I35_TOWNS, ...WICHITA_DISTRICTS, ...OKC_DISTRICTS, ...I44_TOWNS, ...TULSA_DISTRICTS, ...US66_STOPS].entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
 // Companies (Howard, 2026-12-27): "Both these go in the same menu." The living map's two companies —
 // Truth Logistics (trucking) and Howard Rice Aerospace (flight school) — share the one Companies
 // dialog; neither gets a menu of its own. Anchors are the company builds' own placement records
@@ -408,12 +626,18 @@ const COMPANIES = [
   }
 }
 // Trips (Howard, 2026-12-27): "Put in a button to select Oklahoma Chicago St. Louis —
-// always start from Kansas City." Kansas City is the fixed origin of every trip; the
-// button names the destination. Picking one puts you at City Hall, Kansas City, with
-// the corridor named — the driving is the game's own (the corridors are real, ridden
-// both ways in the tests), and Places keeps its jump for anyone who wants it.
-// Road miles are the frozen route modules' own: I-55 St. Louis→Chicago 303.01,
-// I-35 Kansas City→Oklahoma City 359.32, the I-70 corridor Kansas City→St. Louis ~250.
+// always start from Kansas City." Kansas City is the fixed origin of every one-way
+// trip; the button names the destination. Picking one puts you at City Hall, Kansas
+// City, with the corridor named — the driving is the game's own (the corridors are
+// real, ridden both ways in the tests), and Places keeps its jump for anyone who
+// wants it. Road miles are the frozen route modules' own: I-55 St. Louis→Chicago
+// 303.01, I-35 Kansas City→Oklahoma City 359.32, the I-70 corridor ~250.
+// Directional routes (Howard, later the same day): "Add a button for stl to kc add
+// a button for kc to stl to Chicago to Oklahoma and then to Kansas City map the
+// route with selected cars vans motorcycles 18 wheeler hovercraft for the trip."
+// The route buttons below draw the route on the map (kc-trip-routes.js assembles
+// it from the same frozen modules) and start you at the route's first city in the
+// vehicle picked above them; the one-way trips now ride the same rails.
 const KC_HOME = { lat: 39.0998, lon: -94.5783, label: 'Kansas City · City Hall — trip start' };
 const TRIPS = [
   { key: 'STL', name: 'St. Louis', road: 'I-70 east', miles: '≈250 mi', lat: 38.6332, lon: -90.1994 },
@@ -422,12 +646,46 @@ const TRIPS = [
 ];
 let tripTarget = null;
 {
+  const vehicles = $('trip').querySelector('[data-trip-vehicles]');
+  for (const v of TRIP_VEHICLES) {
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.key = v.key; b.textContent = `${v.name} — ${v.sub}`;
+    b.setAttribute('aria-pressed', String(v.key === tripVehicle.key));
+    b.addEventListener('click', () => switchVehicle(v.key));
+    vehicles.append(b);
+  }
   const body = $('trip').querySelector('[data-trip-body]');
   for (const t of TRIPS) {
     const b = document.createElement('button'); b.type = 'button'; b.textContent = `${t.name} — ${t.road} · ${t.miles}`;
-    b.addEventListener('click', () => { $('trip').close(); tripTarget = t; go(KC_HOME.lat, KC_HOME.lon, KC_HOME.label).then(() => say(`Trip set: Kansas City → ${t.name}. The road is ${t.road}, ${t.miles}. Drive it from here, or jump from Places.`)); });
+    b.addEventListener('click', () => { $('trip').close(); tripTarget = t; startRoute(oneWayRoute(t.key)); });
     body.append(b);
   }
+  const routes = $('trip').querySelector('[data-trip-routes]');
+  for (const r of ROUTES) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = r.key === 'stl-kc' ? `St. Louis → Kansas City — I-70 west · ${formatMiles(r.totalMiles)} mi` : `Grand Circuit — KC → St. Louis → Chicago → Oklahoma City → Kansas City · ${formatMiles(r.totalMiles)} mi`;
+    b.addEventListener('click', () => { $('trip').close(); tripTarget = null; startRoute(r); });
+    routes.append(b);
+  }
+  // Route 66 (Howard, 2026-12-28): "Create a Route 66 end to end driving experience
+  // leaving from Chicago leaving from stl leaving from Kansas City." Three starts on
+  // the one road, assembled in kc-us66-trip.js on this same machinery — the vehicle
+  // picked above is the vehicle the Mother Road is driven in. The framing copy says
+  // what is true: the miles are the modern shadow's, and Kansas City joins at Joplin.
+  const r66h = document.createElement('h3'); r66h.textContent = 'Route 66 — the Mother Road, end to end';
+  const r66p = document.createElement('p');
+  r66p.textContent = 'Chicago to the Santa Monica Pier: 2,186 miles as the roads run today — I-55, I-44, I-40, I-15 and I-10, the drivable shadow of the Mother Road. The historic road ran about 2,448 miles in its day, and where it leaves the interstate the map says so. Every town on the road is a stop; the pier and its End of the Trail sign are the finish. Kansas City is not a Route 66 town — its run drives I-49 south and joins the Mother Road at Joplin.';
+  const r66 = document.createElement('div'); r66.className = 'sites';
+  for (const r of US66_ROUTES) {
+    const b = document.createElement('button'); b.type = 'button';
+    b.textContent = r.key === 'us66-kc' ? `Route 66 from Kansas City — joins the road at Joplin · ${formatMiles(r.totalMiles)} mi` : `Route 66 from ${r.startName} · ${formatMiles(r.totalMiles)} mi`;
+    b.addEventListener('click', () => { $('trip').close(); tripTarget = null; startRoute(r); });
+    r66.append(b);
+  }
+  const kb = document.createElement('button'); kb.type = 'button'; kb.textContent = `The Kansas segment — Joplin → Galena → Baxter Springs → Miami · ${formatMiles(US66_KS_ROUTE.totalMiles)} mi`;
+  kb.addEventListener('click', () => { $('trip').close(); tripTarget = null; startRoute(US66_KS_ROUTE); });
+  r66.append(kb);
+  routes.after(r66h, r66p, r66);
+  renderTripPanel();
 }
 $('find').addEventListener('submit', async (e) => {
   e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; $('found').hidden = true; say('Looking up ' + q + '…');
@@ -515,7 +773,7 @@ $('city-news-btn').addEventListener('click', async () => {
 $('city-news').addEventListener('close', () => clearInput());
 $('companies-btn').addEventListener('click', () => { const d = $('companies'); if (d.open) return; clearInput(); d.showModal(); });
 $('companies').addEventListener('close', () => clearInput());
-$('trip-btn').addEventListener('click', () => { const d = $('trip'); if (d.open) return; clearInput(); d.showModal(); });
+$('trip-btn').addEventListener('click', () => { const d = $('trip'); if (d.open) return; clearInput(); renderTripPanel(); d.showModal(); });
 $('trip').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
@@ -652,6 +910,14 @@ function frame(now) {
       const t = tileAt(...Object.values(geo.toLatLon(d.x, d.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { d.v = 0; say('That is the edge of the Missouri map.'); }
       const yaw = d.yaw + Math.PI + look.yaw, g = ground(d.x, d.z) ?? cam.py, want = V3.set(d.x + Math.sin(yaw) * 9, g + 3.6, d.z + Math.cos(yaw) * 9), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.5);
       camera.position.lerp(want, Math.min(1, dt * 6)); camera.lookAt(d.x, g + 1.4, d.z); cam.x = d.x; cam.z = d.z; cam.yaw = yaw; cam.py = g + 1.75;
+      if (drive.spec.semi) { // the trailer swings on its kingpin behind the tractor Drive is moving
+        trailer = stepTrailer(trailer || newTrailer(d.yaw), d, dt);
+        if (trailer.jackknifed) { drive.state.v = 0; trailer = { ...trailer, yaw: trailer.yaw + wrapAngle(d.yaw - trailer.yaw) * Math.min(1, dt * 0.9) }; if (!semiFolded) { semiFolded = true; say('The trailer folded too far — a jackknife. The rig stops; it straightens as you ease forward gently.'); } }
+        else semiFolded = false;
+        const kp = kingpinOf(d);
+        trailerMesh.position.set(kp.x, ground(kp.x, kp.z) ?? g, kp.z); trailerMesh.rotation.y = trailer.yaw; trailerMesh.visible = true;
+        semiRoadCheck(d, now);
+      } else trailerMesh.visible = false;
     }
     else if (cam.mode === 'ride') { ridden = tour.ride(dt, { ahead: f, turn: -s, up: pressed('Space'), brake: pressed('KeyC') }); }
     else if (cam.mode === 'fly') {
@@ -686,6 +952,17 @@ function frame(now) {
       const yaw = boat.yaw + Math.PI + look.yaw, want = V3.set(boat.x + Math.sin(yaw) * 11, boat.level + 4.2, boat.z + Math.cos(yaw) * 11), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.2);
       camera.position.lerp(want, Math.min(1, dt * 5)); camera.lookAt(boat.x, boat.level + 1, boat.z); cam.yaw = yaw; cam.py = boat.level + 1.75;
     }
+    else if (cam.mode === 'hover' && hover) {
+      hover = stepHover(hover, { ahead: f, turn: -s }, dt, hoverSurface, (x, z) => blocked(x, z, 1.7));
+      if (hover.bumped && !hoverWasBumped) say('The skirt catches on a building — ease around it, or back off with S.');
+      hoverWasBumped = hover.bumped;
+      const y = hover.y ?? ground(hover.x, hover.z) ?? cam.py - 1.75;
+      hoverMesh.position.set(hover.x, y + 0.12 + Math.sin(now / 600) * 0.05, hover.z); hoverMesh.rotation.set(0, hover.yaw, Math.sin(now / 900) * 0.01);
+      const fan = hoverMesh.getObjectByName('fan'); if (fan) fan.rotation.y += dt * (4 + Math.abs(hover.v) * 1.5);
+      cam.px = hover.x; cam.pz = hover.z; cam.x = hover.x; cam.z = hover.z;
+      const yaw = hover.yaw + Math.PI + look.yaw, want = V3.set(hover.x + Math.sin(yaw) * 12, y + 4.6, hover.z + Math.cos(yaw) * 12), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.2);
+      camera.position.lerp(want, Math.min(1, dt * 5)); camera.lookAt(hover.x, y + 1.2, hover.z); cam.yaw = yaw; cam.py = y + 1.75;
+    }
     else {
       const L = Math.hypot(f, s) || 1, v = (fast ? 9 : 3.6) * dt / L * groundResponse(city, cam.px, cam.pz, { small: true }).top; let x = cam.px + (-sn * f + cs * s) * v, z = cam.pz + (-cs * f - sn * s) * v; const R = 0.45; // soft ground slows the walk too — same terrain physics, every mode
       for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)), ex = x - qx, ez = z - qz, d = Math.hypot(ex, ez); if (d < R) { if (d > 1e-4) { x += ex / d * (R - d); z += ez / d * (R - d); } else { x = cam.px; z = cam.pz; } } }
@@ -706,7 +983,7 @@ function frame(now) {
     say('City Hall video · use the video controls to play or hear it.');
   }
 
-  const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' || cam.mode === 'boat' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'balloon' && balloon ? { x: balloon.x, z: balloon.z, low: balloon.alt < 18 } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
+  const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' || cam.mode === 'boat' || cam.mode === 'hover' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'balloon' && balloon ? { x: balloon.x, z: balloon.z, low: balloon.alt < 18 } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
   airNPC.update(dt, cam.mode === 'orbit' || cam.mode === 'fly');
   airportTraffic.update(dt,cam.mode==='orbit'||cam.mode==='fly',camera);
   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
@@ -718,11 +995,11 @@ function frame(now) {
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
   if (now - hud > 220) { hud = now;
-    worldSets.seat((sx, sz) => ground(sx, sz)); expansionSets.seat((sx, sz) => ground(sx, sz)); // set pieces settle onto the real ground as their tiles stream in
+    worldSets.seat((sx, sz) => ground(sx, sz)); expansionSets.seat((sx, sz) => ground(sx, sz)); us66Sets.seat((sx, sz) => ground(sx, sz)); // set pieces settle onto the real ground as their tiles stream in
     workZones.update({ x, z, hide:real.active || cam.mode === 'fly' });
     furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
     if (real.active) { real.mark(); googleLine.lastElementChild.textContent = real.words(); googleLine.style.bottom = innerHeight - $('tools').getBoundingClientRect().top + 8 + 'px'; } // clear of the buttons, on any screen
-    const w = city.locate(x, z), g = geo.toLatLon(x, z); if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; if (cam.mode === 'balloon' && balloon) $('flight').textContent = balloon.landed ? 'Balloon · on the ground — hold Space to burn and lift' : `Balloon · ${Math.round(balloon.alt).toLocaleString()} m up · wind ${balloon.wind ? balloon.wind.speed.toFixed(1) : '—'} m/s — climb or sink to steer`; if (cam.mode === 'boat' && boat) $('flight').textContent = boat.beached ? 'Boat · aground — S reverses off the shore' : `Boat · ${Math.abs(boat.v * 2.237).toFixed(0)} mph`; $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); }
+    const w = city.locate(x, z), g = geo.toLatLon(x, z); if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; if (cam.mode === 'balloon' && balloon) $('flight').textContent = balloon.landed ? 'Balloon · on the ground — hold Space to burn and lift' : `Balloon · ${Math.round(balloon.alt).toLocaleString()} m up · wind ${balloon.wind ? balloon.wind.speed.toFixed(1) : '—'} m/s — climb or sink to steer`; if (cam.mode === 'boat' && boat) $('flight').textContent = boat.beached ? 'Boat · aground — S reverses off the shore' : `Boat · ${Math.abs(boat.v * 2.237).toFixed(0)} mph`; if (cam.mode === 'hover' && hover && !tripRoute) $('flight').textContent = hover.held ? 'Hovercraft · holding at the edge of the loaded map' : `Hovercraft · ${Math.abs(hover.v * 2.237).toFixed(0)} mph · over ${hover.kind === 'water' ? 'water' : 'land'}`; updateTripProgress(); $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); }
   const fov = cam.mode === 'fly' && !still ? 55 + craft.speed * 0.13 : 55; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
   if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * renderer.getPixelRatio())) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
   real.update(dt, x, z);
@@ -738,7 +1015,7 @@ function aeroHud(off) {
   if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = 'auto'; V.after(telemetry.hud.canvas); } // right over the 3D view, under every panel, button and toast
   telemetry.hud.canvas.style.display = ''; telemetry.hud.render(track.snapshot(telemetry.snap));
 }
-window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, simkit, citizens: simkit.citizens, tunnels: simkit.tunnels, goTunnel: (id) => simkit.goTunnel(id), kmkcAmbience: simkit.ambience, worldSets, get balloon() { return balloon; }, get boat() { return boat; }, waterSurfaceAt, get trip() { return tripTarget; }, trips: TRIPS, kcHome: KC_HOME, hold: false };
+window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, simkit, citizens: simkit.citizens, tunnels: simkit.tunnels, goTunnel: (id) => simkit.goTunnel(id), kmkcAmbience: simkit.ambience, worldSets, get balloon() { return balloon; }, get boat() { return boat; }, waterSurfaceAt, get trip() { return tripTarget; }, trips: TRIPS, kcHome: KC_HOME, get hover() { return hover; }, get tripRoute() { return tripRoute; }, get tripVehicle() { return tripVehicle; }, tripVehicles: TRIP_VEHICLES, tripRoutes: ROUTES, startRoute: (key) => startRoute(routeByKey(key)), switchVehicle, endTrip: () => endRoute(), us66Sets, us66Routes: US66_ROUTES, us66KansasSegment: US66_KS_ROUTE, startUs66: (key) => startRoute(us66RouteByKey(key)), hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
