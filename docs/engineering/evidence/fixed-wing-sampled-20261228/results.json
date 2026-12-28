@@ -1,0 +1,215 @@
+{
+  "asOf": "2026-12-28T15:53:00-06:00",
+  "parent": "10792aa1d135ef2f62c783e069d26a38d9447ac1",
+  "school": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "main": "316eae2f8dfe12e092b675e06be32b7b5852eeca",
+  "method": "Exact original dynamics, exact pure test callbacks and modified JS evaluated in V8, module import/export syntax stripped and synchronous assert/test shims; exact view functions with synthetic Canvas/DOM/material stubs; no native Node, actual Three projection, current WebGL, real hardware, timing or audio",
+  "before": [
+    {
+      "name": "fixed 60 Hz reproduces baseline step exactly across frame partitions",
+      "pass": true
+    },
+    {
+      "name": "bounded gap discards 900ms and executes six ticks",
+      "pass": true
+    },
+    {
+      "name": "pause drops substep remainder and gates motion until explicit resume",
+      "pass": true
+    },
+    {
+      "name": "frozen attitude is isolated from dynamics and restores reference",
+      "pass": true
+    },
+    {
+      "name": "rejects invalid time and clamps inputs",
+      "pass": true
+    },
+    {
+      "name": "school envelope stops and blocks further advancement",
+      "pass": true
+    },
+    {
+      "name": "trace bounded, export detached, no identity or position-feed fields",
+      "pass": true
+    },
+    {
+      "name": "ready and stopped sessions cannot be restarted without reset",
+      "pass": true
+    },
+    {
+      "name": "canvas horizon roll direction agrees with the actual camera projection",
+      "pass": null,
+      "reason": "actual Three.js module import unavailable"
+    }
+  ],
+  "results": [
+    {
+      "name": "fixed 60 Hz reproduces baseline step exactly across frame partitions",
+      "pass": true
+    },
+    {
+      "name": "bounded gap discards 900ms and executes six ticks",
+      "pass": true
+    },
+    {
+      "name": "pause drops substep remainder and gates motion until explicit resume",
+      "pass": true
+    },
+    {
+      "name": "frozen attitude is isolated from dynamics and restores reference",
+      "pass": true
+    },
+    {
+      "name": "rejects invalid time and clamps inputs",
+      "pass": true
+    },
+    {
+      "name": "school envelope stops and blocks further advancement",
+      "pass": true
+    },
+    {
+      "name": "trace bounded, export detached, no identity or position-feed fields",
+      "pass": true
+    },
+    {
+      "name": "ready and stopped sessions cannot be restarted without reset",
+      "pass": true
+    },
+    {
+      "name": "canvas horizon roll direction agrees with the actual camera projection",
+      "pass": null,
+      "reason": "actual Three.js module import unavailable"
+    },
+    {
+      "name": "sample receipt uses original measurement state, three ticks later",
+      "pass": true
+    },
+    {
+      "name": "normal receipt age stays within modeled bound and only one pending sample",
+      "pass": true
+    },
+    {
+      "name": "freeze holds last delivered receipt, not newer ground truth or pending sample",
+      "pass": true
+    },
+    {
+      "name": "restore uses latest background delivered receipt without restamping",
+      "pass": true
+    },
+    {
+      "name": "pause and discarded frame time do not advance simulated sample clock",
+      "pass": true
+    },
+    {
+      "name": "sample sequence and receipt replay independent of frame partition",
+      "pass": true
+    },
+    {
+      "name": "new session initializes clean receipt and detached export",
+      "pass": true
+    },
+    {
+      "name": "150 pause/resume pairs retain 256 events and disclose all 45 omissions",
+      "pass": true
+    },
+    {
+      "name": "display freeze and restore never modify original flight law",
+      "pass": true
+    }
+  ],
+  "mutants": [
+    {
+      "name": "skip delay",
+      "detected": [
+        "sample receipt uses original measurement state, three ticks later",
+        "normal receipt age stays within modeled bound and only one pending sample",
+        "freeze holds last delivered receipt, not newer ground truth or pending sample"
+      ]
+    },
+    {
+      "name": "sample restamped at delivery",
+      "detected": [
+        "sample receipt uses original measurement state, three ticks later",
+        "normal receipt age stays within modeled bound and only one pending sample",
+        "freeze holds last delivered receipt, not newer ground truth or pending sample"
+      ]
+    },
+    {
+      "name": "freeze current truth",
+      "detected": [
+        "freeze holds last delivered receipt, not newer ground truth or pending sample"
+      ]
+    },
+    {
+      "name": "never stale",
+      "detected": [
+        "freeze holds last delivered receipt, not newer ground truth or pending sample"
+      ]
+    },
+    {
+      "name": "stop background sample when frozen",
+      "detected": [
+        "frozen attitude is isolated from dynamics and restores reference",
+        "freeze holds last delivered receipt, not newer ground truth or pending sample",
+        "display freeze and restore never modify original flight law"
+      ]
+    },
+    {
+      "name": "restore fabricates sample",
+      "detected": [
+        "frozen attitude is isolated from dynamics and restores reference",
+        "restore uses latest background delivered receipt without restamping"
+      ]
+    },
+    {
+      "name": "trace drops unreported",
+      "detected": [
+        "150 pause/resume pairs retain 256 events and disclose all 45 omissions"
+      ]
+    }
+  ],
+  "view": [
+    {
+      "name": "exact view writes matching measurement, delivery, age and sampled label",
+      "pass": true
+    },
+    {
+      "name": "held and stale states appear as distinct text plus physical lamp state",
+      "pass": true
+    }
+  ],
+  "viewMutants": [
+    {
+      "name": "wrong DOM sample tick",
+      "detected": [
+        "exact view writes matching measurement, delivery, age and sampled label",
+        "held and stale states appear as distinct text plus physical lamp state"
+      ]
+    },
+    {
+      "name": "stale warning text suppressed",
+      "detected": [
+        "held and stale states appear as distinct text plus physical lamp state"
+      ]
+    },
+    {
+      "name": "stale lamp color suppressed",
+      "detected": [
+        "held and stale states appear as distinct text plus physical lamp state"
+      ]
+    }
+  ],
+  "independentReview": {
+    "traceBefore": "301 events / 256 retained, start lost without disclosure",
+    "keyboard": "right-mouse produces nonzero power; Space+Enter token ownership collision",
+    "pageLifecycle": "BFCache potential, not fixed"
+  },
+  "build": "not executed",
+  "browser": "not executed; paired script prepared",
+  "workflowTriggerDefinitions": {
+    "main": 24,
+    "parent": 25
+  },
+  "production": "not modified"
+}
