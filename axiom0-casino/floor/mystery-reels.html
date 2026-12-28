@@ -30,11 +30,20 @@
   .mapback{position:absolute;inset:0;opacity:.30;pointer-events:none}
   .machine>*{position:relative}
   .linesTag{text-align:center;font-size:11px;letter-spacing:.22em;color:var(--gold);margin-bottom:8px}
-  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-  .cell{background:linear-gradient(180deg,#123f35,#0a2a23);border:1px solid #6d5427;border-radius:14px;aspect-ratio:.82;
+  /* Original matte, recessed reel windows: the top/left edges catch diffuse
+     light while the lower/inner edges sit in shade. No outcome-dependent
+     decoration is added. Size the five tracks explicitly and let text wrap
+     into the cell instead of losing the printed symbol name at 320px. */
+  .grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1.3vw,8px)}
+  .cell{min-width:0;min-height:92px;aspect-ratio:.82;padding:5px 3px;
+    background:linear-gradient(180deg,#092c26 0%,#174139 13%,#153b32 76%,#082720 100%);
+    border:1px solid #857049;border-radius:9px;
+    box-shadow:inset 0 3px 4px #041b17c9,inset 0 -1px 0 #b29c6744,0 1px 0 #040f0d;
     display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
-  .cell .g{font-size:clamp(28px,9vw,50px);line-height:1;color:var(--gold);font-weight:800}
-  .cell .n{font-size:8.5px;letter-spacing:.1em;color:var(--muted);margin-top:3px;text-align:center;padding:0 2px}
+  .cell .g{flex:none;font-size:clamp(22px,6.7vw,46px);line-height:1.12;color:var(--gold);font-weight:800}
+  .cell .n{flex:none;min-width:0;width:100%;font-size:clamp(10px,1.9vw,12px);line-height:1.18;
+    letter-spacing:.015em;color:#e4dac1;margin-top:3px;text-align:center;overflow-wrap:anywhere}
+  @media (max-width:400px){.cell{aspect-ratio:auto;min-height:92px;padding:5px 2px}}
   .cell.win{border-color:var(--win);box-shadow:0 0 0 2px rgba(61,220,132,.35),0 0 18px rgba(61,220,132,.35)}
   .cell.scatter{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,194,104,.45),0 0 18px rgba(232,194,104,.4)}
   .cell.wildreel{border-color:#7fd8c3;box-shadow:inset 0 0 22px rgba(127,216,195,.35)}

@@ -1,0 +1,26 @@
+✔ paytable anchors: the brief's five-of-a-kind values at the 250 base bet (1.269521ms)
+✔ integer invariant: every pay at every bet option is an exact integer (0.559983ms)
+✔ hand-computed: five Arabia Relics on the middle line pay exactly 5000 (1.027717ms)
+✔ hand-computed: the blank grid pays nothing and triggers nothing (0.248204ms)
+✔ expanding wild: one Shuttlecock fills its reel and completes 3-of-a-kind lines (0.699833ms)
+✔ wild does not substitute for scatter or bonus symbols (0.253853ms)
+✔ hand-computed: three Vault Doors pay 2x total bet and award 8 free spins (0.229455ms)
+✔ free spins resolve inside spin() at the locked bet with the ladder applied (2.025009ms)
+✔ free-spin round cap: a 20-spin award with constant retriggers still plays exactly 20 (3.359017ms)
+✔ vault bonus: 3 Keys park the session, picks reveal the pre-drawn board, settle math is exact (1.465496ms)
+✔ the 5000x cap binds across base + free spins and reports itself (2.735298ms)
+✔ credit accounting: bet deducted once, wins credited, balance never negative (0.456838ms)
+✔ honest classification: a return below the bet is a partial return, never a win (0.106741ms)
+✔ GPS integrity: vault pins are the house tour-data coordinates, inside the map frame (0.561836ms)
+✔ determinism: same seed, same session history (11.28428ms)
+✔ mini-sim smoke: seeded RTP over 50,000 spins sits in a sane band (772.64417ms)
+✔ campaign / money scan: no campaign content, no payment rails, credits-only language present (1.753781ms)
+✔ page wiring: every element id the UI script looks up exists in the page (0.633364ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1002.093464
