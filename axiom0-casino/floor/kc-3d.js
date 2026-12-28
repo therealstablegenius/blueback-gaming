@@ -43,6 +43,7 @@ import { buildExpansionSets } from './kc-expansion-landmarks.js';
 import { buildUs66Sets } from './kc-us66-landmarks.js';
 import { buildHowidianChurch, HOWIDIAN_CHURCH } from './kc-howidian-church.js';
 import { CHARTER_SUBTITLE, CHARTER_BLOCKS, CHARTER_FOOTER } from './kc-howidian-charter.js';
+import { buildPrecinctHQ, PRECINCT_HQ } from './kc-precinct-hq.js';
 import { groundResponse } from './kc-terrain-physics.js';
 import { newBalloon, stepBalloon } from './kc-balloon.js';
 import { newBoat, stepBoat } from './kc-boat.js';
@@ -298,7 +299,8 @@ const worldSets = buildWorldSets(scene, geo, { shadows: !LOW }); // St. Louis + 
 const expansionSets = buildExpansionSets(scene, geo, { shadows: !LOW }); // Chicago + Oklahoma set pieces: Willis Tower, the Hancock, Devon Tower, the Keeper, the Driller and the rest
 const us66Sets = buildUs66Sets(scene, geo, { shadows: !LOW });
 const howidianChurch = buildHowidianChurch(scene, geo, { shadows: !LOW }); // Branch Howidian Church (Howard, 2026-12-28): his sanctuary module seated at E 18th & Prospect, charter at the lectern // Route 66 set pieces: the Santa Monica Pier and its End of the Trail sign, Cadillac Ranch, the Blue Swallow, the Blue Hole, San Felipe de Neri, the Wigwam teepees, Flagstaff's depot, Kingman's Powerhouse and locomotive
-const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders, ...us66Sets.colliders, ...howidianChurch.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
+const precinctHQ = buildPrecinctHQ(scene, geo, { shadows: !LOW }); // KCPD Headquarters (Howard, 2026-12-28): the precinct HQ at Locust & E 12th — ON THE BEAT dispatch origin, the Chief's office over the door
+const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders, ...us66Sets.colliders, ...howidianChurch.colliders, ...precinctHQ.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
 const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars, surface: (x, z, spec) => groundResponse(city, x, z, spec) });
 /* ---------------- Law Enforcement Engine (Howard, 2026-12-28) ----------------
    Engine core: kc-law-enforcement-engine.js · world side: kc-police.js ·
@@ -627,6 +629,7 @@ async function go(lat, lon, label) {
 }
 for (const [i, d] of [...DISTRICTS, ...CORRIDOR_TOWNS, ...STL_DISTRICTS, ...I55_TOWNS, ...CHI_DISTRICTS, ...I35_TOWNS, ...WICHITA_DISTRICTS, ...OKC_DISTRICTS, ...I44_TOWNS, ...TULSA_DISTRICTS, ...US66_STOPS].entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
 { const b = document.createElement('button'); b.textContent = HOWIDIAN_CHURCH.name; b.addEventListener('click', () => go(HOWIDIAN_CHURCH.lat, HOWIDIAN_CHURCH.lon, HOWIDIAN_CHURCH.name)); $('places').append(b); } // Branch Howidian Church (Howard, 2026-12-28): the sanctuary joins Places beside the districts
+{ const b = document.createElement('button'); b.textContent = PRECINCT_HQ.name; b.addEventListener('click', () => go(PRECINCT_HQ.lat, PRECINCT_HQ.lon, PRECINCT_HQ.name)); $('places').append(b); } // KCPD Headquarters (Howard, 2026-12-28): the HQ joins Places beside the church
 // Companies (Howard, 2026-12-27): "Both these go in the same menu." The living map's two companies —
 // Truth Logistics (trucking) and Howard Rice Aerospace (flight school) — share the one Companies
 // dialog; neither gets a menu of its own. Anchors are the company builds' own placement records
@@ -1053,7 +1056,8 @@ function frame(now) {
   }
   const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD(); roofs.update(dt, x, z, cam.mode === 'orbit' && cam.dist > 900);
   hall.update(dt,x,z);
-  howidianChurch.update(now / 1000, churchIn ? 0.85 : 0.25); // Branch Howidian Church: mural shimmer + beacon pulse, brighter inside the sanctuary
+  howidianChurch.update(now / 1000, churchIn ? 0.85 : 0.25);
+  precinctHQ.update(now / 1000); // KCPD Headquarters: blue strips + sally beacons pulse // Branch Howidian Church: mural shimmer + beacon pulse, brighter inside the sanctuary
   if(focusMap&&(!worldMap.enabled||Math.hypot(x-worldMap.anchor.x,z-worldMap.anchor.z)>220))focusMap=false;
   if(focusMap&&worldMap.spot&&cam.mode==='orbit'){
     const p=worldMap.spot;focusMap=false;cam.x=cam.px=p.x;cam.z=cam.pz=p.z;cam.y=p.y;cam.yaw=p.yaw;cam.pitch=.12;cam.dist=innerWidth<innerHeight?20:13;
@@ -1078,7 +1082,7 @@ function frame(now) {
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
   if (now - hud > 220) { hud = now;
-    worldSets.seat((sx, sz) => ground(sx, sz)); expansionSets.seat((sx, sz) => ground(sx, sz)); us66Sets.seat((sx, sz) => ground(sx, sz)); howidianChurch.seat((sx, sz) => ground(sx, sz)); // set pieces settle onto the real ground as their tiles stream in
+    worldSets.seat((sx, sz) => ground(sx, sz)); expansionSets.seat((sx, sz) => ground(sx, sz)); us66Sets.seat((sx, sz) => ground(sx, sz)); howidianChurch.seat((sx, sz) => ground(sx, sz)); precinctHQ.seat((sx, sz) => ground(sx, sz)); // set pieces settle onto the real ground as their tiles stream in
     { const px = cam.mode === 'fly' ? craft.x : cam.px, pz = cam.mode === 'fly' ? craft.z : cam.pz, inZ = howidianChurch.zoneAt(px, pz), nearD = inZ || howidianChurch.doorAt(px, pz);
       if (inZ !== churchIn) { churchIn = inZ; const zb = $('zone-banner'); zb.hidden = !inZ; if (inZ) zb.textContent = 'BRANCH HOWIDIAN CHURCH — SANCTUARY ACTIVE'; }
       if (nearD !== churchNear) { churchNear = nearD; $('church-read').hidden = !nearD; } }
