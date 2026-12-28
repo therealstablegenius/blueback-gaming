@@ -215,3 +215,20 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
 #howidian-charter-body p { margin: 6px 0; line-height: 1.55; font-size: 14.5px; }
 #howidian-charter-body .charter-sub { color: #b8c2d1; font-style: italic; }
 #howidian-charter-body .charter-foot { color: #b8c2d1; margin-top: 18px; }
+
+/* Members (Howard, 2026-12-28): the living city's premium features in one
+   tab — one dialog, tier badges, and the concierge's picked-out route in
+   the Trip selector. Same panel language as the Trip and Companies dialogs. */
+#members { width: min(680px, 94vw); max-height: 88vh; overflow: auto; background: #10131c; color: #eef2f8; border: 1px solid #4b5566; border-radius: 12px; padding: 18px; }
+#members::backdrop { background: rgba(5, 8, 14, .65); }
+#members h2 { font-size: 18px; line-height: 1.25; margin-bottom: 6px; }
+#members .members-beta { color: #b8c2d1; font-size: 13.5px; margin: 6px 0 12px; }
+#members .sites { display: grid; gap: 5px; }
+#members .sites button { text-align: left; display: grid; gap: 2px; }
+#members .member-name { font-weight: 650; }
+#members .member-sub { color: #b8c2d1; font-size: 13px; }
+#members .tier-badge { justify-self: start; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; color: #14100a; }
+#members .tier-vip { background: #f5b942; }
+#members .tier-season-pass { background: #f5821f; }
+#members .tier-supporter { background: #83baff; }
+#trip button.concierge-pick { border-color: #f5b942; outline: 2px solid #f5b942; outline-offset: 2px; }

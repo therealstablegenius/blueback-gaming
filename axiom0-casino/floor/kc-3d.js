@@ -691,6 +691,46 @@ let tripTarget = null;
   routes.after(r66h, r66p, r66);
   renderTripPanel();
 }
+// Members (Howard, 2026-12-28): "in living city put all premium members only
+// features in one tab." Every premium feature of the living city gathers in
+// this one dialog. Each entry jumps to the feature's own existing surface —
+// the mapped routes start through startRoute, the rides are picked through
+// the Trip picker's own switchVehicle, the balloon and the boat through
+// setMode, Flight School through the Companies menu, the History Tour
+// through the tour itself. Nothing is forked, and in beta nothing is
+// locked: paid memberships are not on sale yet, so every entry below is
+// open to all players, labeled as such in the dialog. The free tier — the
+// whole city, the regular trips and rides, the church — is untouched.
+const openTripOnRoute = (match) => { // the concierge's pre-set: the Trip selector, opened on one route button
+  const d = $('trip'); if (d.open) return; clearInput(); renderTripPanel(); d.showModal();
+  const b = [...d.querySelectorAll('[data-trip-routes] button')].find((x) => x.textContent.startsWith(match));
+  if (b) { b.classList.add('concierge-pick'); b.scrollIntoView({ block: 'nearest' }); b.focus({ preventScroll: true }); }
+};
+const MEMBERS = [
+  { name: 'Grand Circuit', sub: 'Kansas City → St. Louis → Chicago → Oklahoma City → Kansas City, drawn on the map in gold', tier: 'SEASON PASS', run: () => startRoute(routeByKey('grand-circuit')) },
+  { name: 'Route 66 — end to end', sub: 'Chicago to the Santa Monica Pier — every town on the road is a stop', tier: 'SEASON PASS', run: () => startRoute(us66RouteByKey('us66-chicago')) },
+  { name: 'History Tour', sub: "Tour the city's history with Howard", tier: 'SEASON PASS', run: () => tour.show() },
+  { name: '18-Wheeler', sub: 'a Class 8 tractor and a 53 ft trailer, picked in the Trip selector', tier: 'VIP', run: () => switchVehicle('semi') },
+  { name: 'Hovercraft', sub: 'rides its cushion over land and water alike, picked in the Trip selector', tier: 'VIP', run: () => switchVehicle('hovercraft') },
+  { name: 'VIP Concierge Routes', sub: 'the Trip selector, opened with the Grand Circuit picked out for you', tier: 'VIP', run: () => openTripOnRoute('Grand Circuit') },
+  { name: 'Hot-air balloon', sub: 'burner and vent — the wind does the driving, altitude is the steering', tier: 'SUPPORTER', run: () => setMode('balloon') },
+  { name: 'Boat — the Blueback Marinas desk', sub: 'launches on the rivers and lakes — the Missouri at River Market, the Mississippi at St. Louis', tier: 'SUPPORTER', run: () => setMode('boat') },
+  { name: 'Flight School & plane rental', sub: 'Howard Rice Aerospace — lessons and rentals at four fields, in the Companies menu', tier: 'SUPPORTER', run: () => { const d = $('companies'); if (!d.open) { clearInput(); d.showModal(); } } },
+];
+{
+  const body = $('members').querySelector('[data-members-body]');
+  const list = document.createElement('div'); list.className = 'sites';
+  for (const m of MEMBERS) {
+    const b = document.createElement('button'); b.type = 'button';
+    const name = document.createElement('span'); name.className = 'member-name'; name.textContent = m.name;
+    const sub = document.createElement('span'); sub.className = 'member-sub'; sub.textContent = m.sub;
+    const badge = document.createElement('span'); badge.className = 'tier-badge tier-' + m.tier.toLowerCase().replace(' ', '-'); badge.textContent = m.tier;
+    b.append(name, sub, badge);
+    b.addEventListener('click', () => { $('members').close(); m.run(); });
+    list.append(b);
+  }
+  body.append(list);
+}
 $('find').addEventListener('submit', async (e) => {
   e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; $('found').hidden = true; say('Looking up ' + q + '…');
   try { const loc = geo.toLatLon(cam.x, cam.z); const CITY_SUFFIX = { STL: 'St. Louis, MO', CHI: 'Chicago, IL', OKC: 'Oklahoma City, OK', TULSA: 'Tulsa, OK', WICHITA: 'Wichita, KS' }; const suffix = CITY_SUFFIX[cityAt(loc.lat, loc.lon)]; const hits = await findPlace(suffix && !q.includes(',') ? q + ', ' + suffix : q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) { await go(hits[0].lat, hits[0].lon, hits[0].label); return; }
@@ -779,6 +819,8 @@ $('companies-btn').addEventListener('click', () => { const d = $('companies'); i
 $('companies').addEventListener('close', () => clearInput());
 $('trip-btn').addEventListener('click', () => { const d = $('trip'); if (d.open) return; clearInput(); renderTripPanel(); d.showModal(); });
 $('trip').addEventListener('close', () => clearInput());
+$('members-btn').addEventListener('click', () => { const d = $('members'); if (d.open) return; clearInput(); d.showModal(); });
+$('members').addEventListener('close', () => clearInput());
 // Branch Howidian Church (Howard, 2026-12-28): the Charter at the lectern —
 // the full text, his words verbatim, served from kc-howidian-charter.js into
 // the charter dialog; the zone banner and the read prompt are driven from
@@ -790,7 +832,7 @@ $('church-read').addEventListener('click', openCharter);
 $('howidian-charter').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('howidian-charter').open || $('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || $('trip').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { if (churchNear) openCharter(); else enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('howidian-charter').open || $('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || $('trip').open || $('members').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { if (churchNear) openCharter(); else enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) {clearInput();transportAudio.stopAll();} });
