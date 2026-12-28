@@ -1,21 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ARSENAL,browseEquipment,catalogMatches,CATALOG_DOMAINS,CATALOG_READINESS_LABELS} from '../public/the-don/arsenal.js';
+import {browseEquipment} from '../public/the-don/arsenal.js';
 import {MODEL_IDS} from '../public/the-don/arsenal-models.js';
 import {EPISODES} from '../public/the-don/campaign.js';
 
-const readinessKeys=Object.keys(CATALOG_READINESS_LABELS);
-const domainKeys=['all',...CATALOG_DOMAINS];
-// Retain the independent public match predicate as a reference: count each
-// facet with a separate full scan, rather than reproducing the indexed loop.
-function reference({readiness,query,domain,modelIds,chapter}){
- const ids=(mode,category)=>ARSENAL.filter(item=>catalogMatches(item,mode,query,category,modelIds,chapter)).map(item=>item.id);
- return {
-  ids:ids(readiness,domain),
-  readinessCounts:Object.fromEntries(readinessKeys.map(key=>[key,ids(key,domain).length])),
-  domainCounts:Object.fromEntries(domainKeys.map(key=>[key,ids(readiness,key).length]))
- };
-}
+import {referenceEquipment as reference} from './arsenal-facet-reference.mjs';
 test('indexed catalog matches independent predicates across dynamic model and chapter availability',()=>{
  const profiles=[[],MODEL_IDS,MODEL_IDS.filter((_,i)=>i%2===0)];
  const cases=[

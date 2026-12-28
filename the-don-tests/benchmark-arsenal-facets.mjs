@@ -1,13 +1,16 @@
 // Optional local microbenchmark, not a release or timing gate.
-// Supply the pre-change arsenal module next to the current one so that its
-// relative dependencies use the same scenario/fleet source. Example in
-// ARSENAL-FACET-PERFORMANCE.md. Never include the temporary module in a commit.
+// Default to the independent full-scan test reference, runnable from the
+// existing game fixture. Use --historical with the exact pre-index module
+// only when reproducing the earlier comparison. Never commit that module.
 import {performance} from 'node:perf_hooks';
 import assert from 'node:assert/strict';
 import {browseEquipment as updated} from '../public/the-don/arsenal.js';
 import {MODEL_IDS} from '../public/the-don/arsenal-models.js';
 import {EPISODES} from '../public/the-don/campaign.js';
-const {browseEquipment:original}=await import('../public/the-don/arsenal-reference.js');
+import {referenceEquipment} from './arsenal-facet-reference.mjs';
+const historical=process.argv.includes('--historical');
+const original=historical?(await import('../public/the-don/arsenal-reference.js')).browseEquipment:referenceEquipment;
+const baseline=historical?'supplied historical module':'independent full-scan predicate';
 const entries=EPISODES.flatMap(chapter=>['','  rescue','iris','vehicle','not-a-match','medical'].map((query,i)=>({
  chapter,query,readiness:['all','inspectable','chapter-utility','vehicle','concept','prototype'][i],
  domain:i===5?'Medical':'all',modelIds:MODEL_IDS
@@ -28,4 +31,4 @@ for(let i=0;i<5;i++){
  pairs.push({baselineMs:a.ms,updatedMs:b.ms,checksum:a.checksum});
 }
 const median=key=>pairs.map(p=>p[key]).sort((a,b)=>a-b)[2];
-console.log(JSON.stringify({requestsPerSample:entries.length*iterations,pairs,baselineMedianMs:median('baselineMs'),updatedMedianMs:median('updatedMs'),speedup:median('baselineMs')/median('updatedMs')},null,2));
+console.log(JSON.stringify({baseline,inputCases:entries.length,requestsPerSample:entries.length*iterations,pairs,baselineMedianMs:median('baselineMs'),updatedMedianMs:median('updatedMs'),speedup:median('baselineMs')/median('updatedMs')},null,2));

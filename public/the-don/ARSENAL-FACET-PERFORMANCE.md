@@ -15,7 +15,7 @@ Reproduce the optional benchmark from a normal repository checkout containing th
 
 ```sh
 git show b6249522abf2dea824e450b42c228a8b1b76b705:public/the-don/arsenal.js > public/the-don/arsenal-reference.js
-node the-don-tests/benchmark-arsenal-facets.mjs
+node the-don-tests/benchmark-arsenal-facets.mjs --historical
 rm public/the-don/arsenal-reference.js
 ```
 
@@ -23,3 +23,45 @@ No fixed timing assertion is used because runtime, load and hardware vary. The r
 
 ## Integration / release limitations
 The branch has independent arsenal history and the current production development branch contains newer realism/character work (38 production commits behind at inspection). No rebase, merge or edit to realism code was attempted. Integration must preserve both histories and replay tests on the combined review branch; the full repository build/release matrix, physical mobile/controller and hardware GPU frame-time checks are outstanding. The existing reserve PR #266 remains a draft. Branch workflows checked: deploy triggers target main, Azure branches or other named branches; no branch push or PR trigger deploys this arsenal branch. Main's dedicated THE DON gate targets `the-don-release` only and was not triggered.
+
+## Reproducible benchmark refresh — 2026-12-28
+
+**Reserve-only test tooling.** The ordinary command
+`node the-don-tests/benchmark-arsenal-facets.mjs`
+now runs using the independent full-scan predicate reference shared with
+the native tests. No temporary source or network access is necessary, provided
+the existing game fixture/Three.js is available. For the actual old-versus-new
+comparison, use the explicit `--historical` command above; a missing historical
+file fails rather than silently switching baselines. Both modes label the
+baseline in their JSON output. The temporary historical module is excluded
+from this change.
+
+Parent `b3c650c785f17d4ebcc7ce29095b86db5f64908a`.
+Node 24.24.0, the same 58 original canonical equipment entries, 54
+chapter/search/readiness inputs, five alternating-order pairs of 16,200
+queries per sample. Exact IDs and facet counts matched on every distinct input;
+all timed checksums were 178,200.
+
+| Baseline | Baseline median | Indexed median | Ratio |
+| --- | ---: | ---: | ---: |
+| Actual historical module | 650.91 ms | 98.05 ms | 6.64× |
+| Independent full-scan predicate | 2,686.65 ms | 90.04 ms | 29.84× |
+
+Historical source was retrieved from
+`b6249522abf2dea824e450b42c228a8b1b76b705` and verified as Git blob
+`d260094bd55de5a9502c3ae45f0501b90f3cc093`. Both benchmark modes completed
+successfully; the historical temporary module was removed, and requesting
+historical mode without it was verified to fail. The full-scan ratio is
+a correctness-reference comparison, **not** a new improvement over the
+previous production implementation. No game runtime code changed in this
+milestone; these timings remeasure the already implemented index.
+They are Node microbenchmarks, not browser, GPU, gameplay FPS or physical
+device performance. No fixed timing gate is introduced.
+
+After extracting the existing independent test reference into the test-only
+helper, both focused facet tests passed and the complete scoped native suite
+remained **261/261** passing (13.79 seconds, no skips). JS syntax checks passed.
+Browser launches were blocked in this run by missing Chromium executables;
+integrated desktop/mobile/controller, GPU and complete release gates remain
+outstanding. No character, campaign, asset, inventory, payment, main or
+production modifications. Keep draft PR #266 in reserve.
