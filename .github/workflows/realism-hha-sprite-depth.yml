@@ -1,0 +1,33 @@
+name: HHA reserve billboard-depth check
+on:
+  pull_request:
+    paths:
+      - 'public/hells-half-acre/game.js'
+      - 'tests/realism/hha-*.mjs'
+      - '.github/workflows/realism-hha-sprite-depth.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check public/hells-half-acre/game.js
+      - run: node --test tests/realism/hha-sprite-depth.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tests/realism/hha-depth-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hha-depth-paired
+          path: artifacts/hha-depth/
+          if-no-files-found: warn
