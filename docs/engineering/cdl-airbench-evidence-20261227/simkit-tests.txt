@@ -1,0 +1,58 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test:simkit
+> node --test test/cdl-school.test.mjs test/simkit.test.mjs test/simkit-blockchain.test.mjs test/simkit-extensions.test.mjs test/simkit-specialty.test.mjs
+
+✔ 38 distinct narrated decision stations, full coverage of combination and cab areas (1.648874ms)
+✔ all correct required before highway; wrong and absent decisions fail (0.442517ms)
+✔ tab storage round trip, invalid data and denial (1.346648ms)
+✔ three distinct westbound route starts (0.340583ms)
+✔ exit gate rejects unsafe speeds lanes impacts and route errors (0.455246ms)
+✔ city rig longitudinal footprint and heavy handling configuration (0.339352ms)
+✔ six scripted cab checks: initial, progression, and final fault readings (0.432551ms)
+✔ school-only entrypoint, accessible controls and independent inspection preserved (2.418924ms)
+✔ uses actual SHA-256 and explicitly fails without crypto (14.022825ms)
+✔ pending buy reserves but only validated commits settle fees (5.471904ms)
+✔ rejects invalid quantity, overspending, and selling beyond projected holdings (0.98923ms)
+✔ toy mode, links and metadata retained when later mode changes (2.290431ms)
+✔ tampering changes actual payload, flags hash mismatch, freezes commits and restore clears it (7.104323ms)
+✔ validates chain link and proof target independently of payload (3.031978ms)
+✔ bounded nonce failure retains pending orders and unlocks the model (0.63724ms)
+✔ concurrent commit and reset cannot interleave (28.002484ms)
+✔ deterministic bounded two-peer demo selects longer verified branch (23.735537ms)
+✔ longer tampered branch is rejected by recomputed hash before length selection (5.694138ms)
+✔ equal valid heights hold tie independent of presentation order (4.476333ms)
+✔ fork validator rejects altered links and nonmatching proof modes (5.356079ms)
+✔ dump inspection and fault manifests have distinct stations (1.363183ms)
+✔ dump gate blocks work outside designated zone and travel with body up (1.521101ms)
+✔ law school requires correct decisions in all three fictional tracks (1.78569ms)
+✔ every swim set counts exact target yards and lengths with no runaway (10.412557ms)
+✔ paper replay deterministic and invalid orders rejected without cash mutation (1.899581ms)
+✔ paper risk includes entire position and gaps fill at opening minus friction (0.461666ms)
+✔ barber gate requires consent, sanitation, wash, section, exact tools and all zones (0.856951ms)
+✔ 17 distinct specialty tracks, valid station records and answers (2.270941ms)
+✔ first attempt is immutable; no duplicate scoring; Brier matches outcomes (0.564601ms)
+✔ school directory, build and routes include specialty and blockchain labs (1.489995ms)
+✔ public track module excludes all four restricted tracks and matches original allowed content (13.011191ms)
+✔ guided and challenge runs shuffle stable original indices and preserve first-attempt score through review (0.921378ms)
+✔ all 27 workstreams have named owners, routes and bounded next tasks (0.427885ms)
+✔ 34 new advanced decisions contain evidence, competing choices and explanation (0.238069ms)
+✔ all rigs retain the 38 guided stations and add full repeated trailer and dolly stations (3.812313ms)
+✔ nominal trailer lengths, dolly count and increasing envelope (0.420594ms)
+✔ fault scenarios contain healthy and fault cases, and are deterministic per seed (1.628694ms)
+✔ event bus, registry and scenario enforce decisions; focus cannot pass (1.027047ms)
+✔ telemetry has bounded event log, dwell and CSV export (0.911573ms)
+✔ fixed timestep yields consistent number of simulation updates (0.328245ms)
+✔ yard straight-line articulated chain stays aligned (all configurations), brakes stop (9.927075ms)
+✔ yard collision counted once and articulated turning maintains finite poses (2.956364ms)
+✔ flight virtual envelope and attitude controls and ATC frame matching (1.086036ms)
+✔ frontends reuse authorized Blueback asset and shared SimKit modules (1.449904ms)
+✔ school telemetry is local and existing games are not required for school launch (1.058175ms)
+ℹ tests 45
+ℹ suites 0
+ℹ pass 45
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 280.356434
