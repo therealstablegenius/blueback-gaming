@@ -1,0 +1,207 @@
+{
+  "checkedAt": "2026-12-28 17:06:04 UTC",
+  "base": "2bdb50124eb4a26c51cd328601f798455ee346fe",
+  "source": {
+    "status": "provider-permission-documented; normalization-fixtures-tested; raw-api-unverified",
+    "scope": "Jackson County Missouri FIPS 29095",
+    "sourceClass": "weekly analyzed assessment",
+    "sourceDate": "2026-12-22",
+    "ageCalendarDays": 6,
+    "realValueRecordsQualified": 0,
+    "restOpenAttempts": 1,
+    "httpStatus": null,
+    "cors": "unverified",
+    "pollingLimit": "unverified",
+    "proposedMaxRefreshSeconds": 86400,
+    "productionEnabled": false
+  },
+  "execution": {
+    "method": "V8 exact source + test bodies, ESM declarations/imports stripped; synchronous assertion/test equivalents",
+    "passed": 35,
+    "failed": 0,
+    "cases": [
+      {
+        "name": "cumulative D1 is drought, D0-only excludes D1 and above",
+        "passed": true
+      },
+      {
+        "name": "manual review is never a live observation",
+        "passed": true
+      },
+      {
+        "name": "all normal is legitimate",
+        "passed": true
+      },
+      {
+        "name": "D0 alone is not drought",
+        "passed": true
+      },
+      {
+        "name": "100% exceptional",
+        "passed": true
+      },
+      {
+        "name": "separate county and regional geography",
+        "passed": true
+      },
+      {
+        "name": "population statistics rejected",
+        "passed": true
+      },
+      {
+        "name": "categorical percentages rejected",
+        "passed": true
+      },
+      {
+        "name": "forecast is not assessment",
+        "passed": true
+      },
+      {
+        "name": "unreviewed lineage rejected",
+        "passed": true
+      },
+      {
+        "name": "future map rejected",
+        "passed": true
+      },
+      {
+        "name": "invalid rolled-over date rejected",
+        "passed": true
+      },
+      {
+        "name": "non-Tuesday cutoff rejected",
+        "passed": true
+      },
+      {
+        "name": "same-day cutoff review rejected",
+        "passed": true
+      },
+      {
+        "name": "Thursday date-only review conservatively blocked",
+        "passed": true
+      },
+      {
+        "name": "Friday date-only review accepted",
+        "passed": true
+      },
+      {
+        "name": "future review rejected",
+        "passed": true
+      },
+      {
+        "name": "invalid evaluation date rejected",
+        "passed": true
+      },
+      {
+        "name": "nine days remains within review window, not guaranteed latest",
+        "passed": true
+      },
+      {
+        "name": "ten days stale with no percentages",
+        "passed": true
+      },
+      {
+        "name": "refresh cannot revive stale source",
+        "passed": true
+      },
+      {
+        "name": "missing D4 rejected",
+        "passed": true
+      },
+      {
+        "name": "extra population field rejected",
+        "passed": true
+      },
+      {
+        "name": "numeric strings rejected",
+        "passed": true
+      },
+      {
+        "name": "negative rejected",
+        "passed": true
+      },
+      {
+        "name": "nonfinite rejected",
+        "passed": true
+      },
+      {
+        "name": "over 100 rejected",
+        "passed": true
+      },
+      {
+        "name": "unbounded precision rejected",
+        "passed": true
+      },
+      {
+        "name": "none + cumulative D0 checks conservation",
+        "passed": true
+      },
+      {
+        "name": "display rounding allowed at 0.01",
+        "passed": true
+      },
+      {
+        "name": "D1 cannot exceed D0",
+        "passed": true
+      },
+      {
+        "name": "D4 cannot exceed D3",
+        "passed": true
+      },
+      {
+        "name": "fractional categories use basis points",
+        "passed": true
+      },
+      {
+        "name": "null inputs fail closed",
+        "passed": true
+      },
+      {
+        "name": "do not echo unrelated record fields",
+        "passed": true
+      }
+    ],
+    "mutants": [
+      {
+        "defect": "d0 mistaken as drought",
+        "failedCases": 3
+      },
+      {
+        "defect": "scope bypass",
+        "failedCases": 1
+      },
+      {
+        "defect": "stale gate removed",
+        "failedCases": 2
+      },
+      {
+        "defect": "monotonic gate bypass",
+        "failedCases": 2
+      },
+      {
+        "defect": "live flag mislabel",
+        "failedCases": 26
+      }
+    ],
+    "nodeRunner": false,
+    "fullBuild": false,
+    "browser": false
+  },
+  "aircraft": {
+    "scheduleCandidatesCorroborated": 2,
+    "exactCallsignVerified": 0,
+    "adsbCalls": 0,
+    "eligibleObservations": 0,
+    "reason": "sole-poller/authorization/privacy/altitude/cache gates and inconsistent primary schedule"
+  },
+  "providerInquiry": {
+    "drafts": 2,
+    "sentMatches": 0,
+    "replies": 0
+  },
+  "release": {
+    "merge": false,
+    "productionDeployment": false,
+    "spend": 0
+  }
+}
