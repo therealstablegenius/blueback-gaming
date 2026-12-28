@@ -87,11 +87,11 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   description.before(planToggle);description.before(plan);
   const planEdit=document.createElement('button'),pinEditor=document.createElement('section');
   const pinEpisodeLabel=document.createElement('label'),pinEpisode=document.createElement('select');
-  const pinChoiceLabel=document.createElement('label'),pinChoice=document.createElement('select');
+  const pinChoiceLabel=document.createElement('label'),pinChoice=document.createElement('select'),pinFilter=document.createElement('button');
   const pinReview=document.createElement('p'),pinActions=document.createElement('div');
   const pinSave=document.createElement('button'),pinReset=document.createElement('button'),pinClose=document.createElement('button'),pinInspect=document.createElement('button');
   const planEdits=new Map();
-  let pinOrigin=null;
+  let pinOrigin=null,compatibleOnly=false;
   planEdit.id='utility-plan-edit';planEdit.type='button';
   planEdit.setAttribute('aria-controls','utility-plan-editor');
   pinEditor.id='utility-plan-editor';pinEditor.setAttribute('aria-label','Edit one episode pin');
@@ -99,6 +99,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   pinChoice.id='utility-pin-choice';pinChoiceLabel.htmlFor=pinChoice.id;pinChoiceLabel.textContent='Utility to pin';
   pinReview.id='utility-pin-review';pinReview.setAttribute('role','status');
   pinChoice.setAttribute('aria-describedby',pinReview.id);
+  pinFilter.id='utility-pin-filter';pinFilter.type='button';pinFilter.setAttribute('aria-controls',pinChoice.id);
   for(const ep of EPISODES){
     const option=document.createElement('option');option.value=String(ep.id);option.textContent='Episode '+ep.id+' · '+ep.name;pinEpisode.append(option);
   }
@@ -111,7 +112,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   pinInspect.id='utility-pin-inspect';pinInspect.type='button';pinInspect.textContent='Inspect candidate model';
   pinInspect.setAttribute('aria-controls','asset-preview');
   pinInspect.setAttribute('aria-expanded','false');
-  pinActions.append(pinInspect,pinSave,pinReset,pinClose);pinEditor.append(pinEpisodeLabel,pinEpisode,pinChoiceLabel,pinChoice,pinReview,pinActions);
+  pinActions.append(pinInspect,pinSave,pinReset,pinClose);pinEditor.append(pinEpisodeLabel,pinEpisode,pinFilter,pinChoiceLabel,pinChoice,pinReview,pinActions);
   plan.append(planSummary,planEdit,pinEditor,planList);
   const editedChapter=()=>EPISODES.find(ep=>String(ep.id)===pinEpisode.value);
   function closePinInspection(){
@@ -138,16 +139,33 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     pinSave.disabled=!fit.compatible||(pinned&&selected===item.id);
     pinReset.disabled=!pinned;
   }
+  // Filter the edited episode, not the active briefing. Keep the effective
+  // saved choice and any pending choice visible even if incompatible. This
+  // avoids silently changing the candidate or hiding a removable legacy pin.
+  function refreshPinChoices(ep,pending){
+    pinFilter.disabled=!ep||!validUtility(pending);
+    if(!ep)return;
+    const effective=loadout.selection(role,ep.id);
+    const choices=UTILITY.filter(item=>utilityChapterFit(item,ep).compatible);
+    const usable=new Set(choices.map(item=>item.id));
+    const options=UTILITY.filter(item=>!compatibleOnly||usable.has(item.id)||item.id===effective||item.id===pending);
+    pinChoice.replaceChildren();
+    for(const item of options){
+      const option=document.createElement('option');option.value=item.id;option.textContent=choiceLabel(item,ep);pinChoice.append(option);
+    }
+    pinChoice.value=pending;
+    const retained=options.length-usable.size;
+    pinFilter.textContent=compatibleOnly?'Show all '+UTILITY.length+' choices'+(retained?' · '+retained+' unavailable kept':''):'Show compatible choices ('+usable.size+')';
+    pinFilter.setAttribute('aria-label',pinFilter.textContent+' for episode '+ep.id);
+  }
   function syncPinEditor(){
     const ep=editedChapter();
-    if(ep){
-      labelChoices(pinChoice,ep);
-      pinChoice.value=loadout.selection(role,ep.id);
-    }
+    if(ep)refreshPinChoices(ep,loadout.selection(role,ep.id));
     reviewPin();
   }
   function showPinEditor(open,targetEpisode=episode,origin=null,returnFocus=false){
     closePinInspection();
+    compatibleOnly=false;
     pinEditor.hidden=!open;
     planEdit.setAttribute('aria-expanded',String(open));
     planEdit.textContent=open?'Close episode pin editor':'Edit episode pins';
@@ -186,7 +204,18 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   });
   pinClose.addEventListener('click',()=>{if(!plan.hidden&&!pinEditor.hidden)showPinEditor(false,episode,null,true)});
   pinEpisode.addEventListener('change',syncPinEditor);
-  pinChoice.addEventListener('change',reviewPin);
+  pinChoice.addEventListener('change',()=>{
+    const ep=editedChapter();
+    if(ep&&validUtility(pinChoice.value)&&compatibleOnly)refreshPinChoices(ep,pinChoice.value);
+    reviewPin();
+  });
+  pinFilter.addEventListener('click',()=>{
+    const ep=editedChapter();
+    if(plan.hidden||pinEditor.hidden||!ep||!validUtility(pinChoice.value))return;
+    compatibleOnly=!compatibleOnly;refreshPinChoices(ep,pinChoice.value);
+    // The same pending selection remains intact, with its preview and
+    // save/review state untouched. This is navigation, never an equip.
+  });
   pinInspect.addEventListener('click',()=>{
     const ep=editedChapter(),item=itemFor(pinChoice.value);
     // Inspect is read-only, even when the item is chapter-incompatible.

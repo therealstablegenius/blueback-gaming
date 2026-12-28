@@ -1498,3 +1498,56 @@ test('pin editor inspects uncommitted candidates for every role and episode with
   assert.equal(checked,2*EPISODES.length*UTILITY.length);assert.equal(writes,0);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+test('pin candidate compatibility filter is scoped, preserves current and pending choices, and never writes or silently equips',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const original=JSON.stringify({don:'float',ally:'sable-kit',episodeOverrides:{don:{3:'float'},ally:{4:'sable-kit'}},future:true});
+  let raw=original,writes=0,opener=null;
+  const close=()=>{if(opener){opener.setAttribute('aria-expanded','false');opener=null}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:(k,v)=>{raw=v;writes++}},onPreview:(id,btn)=>{close();opener=btn;btn.setAttribute('aria-expanded','true')},onClosePreview:close,onMessage:()=>{},previewButton});
+  const find=(id,root=wrapper)=>root.id===id?root:root.children.map(child=>find(id,child)).find(Boolean);
+  const toggle=find('utility-plan-toggle'),edit=find('utility-plan-edit'),episode=find('utility-pin-episode'),choice=find('utility-pin-choice'),filter=find('utility-pin-filter'),save=find('utility-pin-save'),inspect=find('utility-pin-inspect'),back=find('utility-pin-close');
+  assert.ok(filter,'pin editor must have a compatible-only candidate filter');
+  assert.equal(filter.getAttribute('aria-controls'),choice.id);
+  const change=(el,value)=>{el.value=value;el.dispatchEvent(new Event('change'))};
+  const ids=()=>choice.children.map(o=>o.value);
+  const all=UTILITY.map(item=>item.id);
+  for(const role of ['don','ally'])for(const chapter of EPISODES){
+   ui.setRole(role,1);const active=select.value;toggle.click();edit.click();change(episode,String(chapter.id));
+   const effective=ui.selection(role,chapter.id);
+   const usable=UTILITY.filter(item=>utilityChapterFit(item,chapter).compatible);
+   const unavailable=UTILITY.find(item=>!utilityChapterFit(item,chapter).compatible&&item.id!==effective);
+   assert.deepEqual(ids(),all);
+   if(unavailable)change(choice,unavailable.id);
+   const pending=choice.value;
+   inspect.click();assert.equal(opener,inspect);
+   filter.click();
+   assert.equal(choice.value,pending,'filter must never choose gear');
+   assert.equal(opener,inspect,'filtering the same choice must not replace the model');
+   assert.deepEqual(ids(),UTILITY.filter(item=>utilityChapterFit(item,chapter).compatible||item.id===effective||item.id===pending).map(item=>item.id));
+   assert.match(filter.textContent,/Show all/);
+   if(unavailable)assert.equal(save.disabled,true);
+   const replacement=usable.find(item=>item.id!==effective);
+   assert.ok(replacement);
+   change(choice,replacement.id);assert.equal(opener,null);
+   assert.deepEqual(ids(),UTILITY.filter(item=>utilityChapterFit(item,chapter).compatible||item.id===effective).map(item=>item.id),'discard previous pending-only incompatible choice');
+   assert.equal(choice.value,replacement.id);
+   assert.equal(select.value,active);
+   // A chapter change retains the filter but syncs to the new episode.
+   const next=EPISODES[chapter.id%EPISODES.length];
+   change(episode,String(next.id));
+   const nextEffective=ui.selection(role,next.id);
+   assert.equal(choice.value,nextEffective);
+   assert.deepEqual(ids(),UTILITY.filter(item=>utilityChapterFit(item,next).compatible||item.id===nextEffective).map(item=>item.id));
+   filter.click();assert.deepEqual(ids(),all);assert.equal(choice.value,nextEffective);
+   filter.click();back.click();filter.dispatchEvent(new Event('click'));edit.click();
+   assert.deepEqual(ids(),all,'a new editor session starts with all candidates');
+   assert.equal(choice.value,active);assert.equal(select.value,active);
+   toggle.click();
+  }
+  assert.equal(raw,original);assert.equal(writes,0);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
