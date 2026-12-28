@@ -2,6 +2,7 @@
 /** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
 export const SITE_REDIRECTS: Record<string,string> = {
   '/the-holler':'/the-holler/index.html','/the-holler/':'/the-holler/index.html',
+  '/hells-half-acre':'/hells-half-acre/index.html','/hells-half-acre/':'/hells-half-acre/index.html',
   '/the-gay-area':'/casino-floor/the-gay-area.html','/the-gay-area/':'/casino-floor/the-gay-area.html',
   '/level-zero':'/casino-floor/level-zero.html','/level-zero/':'/casino-floor/level-zero.html',
   '/mystery-reels':'/casino-floor/mystery-reels.html','/mystery-reels/':'/casino-floor/mystery-reels.html',
@@ -64,6 +65,7 @@ export function siteFrameOptions(path:string): string | undefined {
 }
 export function sitePagePolicy(path: string): string | undefined {
   if(path==='/the-holler/index.html')return DON;
+  if(path==='/hells-half-acre/index.html')return DON;
   if(path==='/university-directory.html')return "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
   if(path==='/no-one-can-hear-you-scream/index.html'||path==='/no-one-can-hear-you-scream/city.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/genine/index.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";

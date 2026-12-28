@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "status": "reserve-proposed-contract",
+  "world": "Blueback Gaming / Misfits Theatre",
+  "canon": {
+    "relationship": "adjacent independent stories, not sequels",
+    "satanResidence": "the-holler",
+    "connection": "fictional limestone cave and underground tunnel network"
+  },
+  "games": [
+    {
+      "id": "hells-half-acre",
+      "independentEnding": true,
+      "saveNamespace": "blueback.hha.cinematic.v2",
+      "entry": "index.html",
+      "sequenceCount": 23,
+      "originalChapterCount": 13
+    },
+    {
+      "id": "the-holler",
+      "independentEnding": true,
+      "runtime": "existing runtime to be verified",
+      "saveNamespace": "preserve existing namespace"
+    }
+  ],
+  "portals": [
+    {
+      "id": "HHA_HOLLER_CAVERN",
+      "from": {
+        "game": "hells-half-acre",
+        "location": "optional side tunnel, cavern junction",
+        "sequence": 12
+      },
+      "to": {
+        "game": "the-holler",
+        "location": "reciprocal cave entrance to be verified"
+      },
+      "implemented": "discoverable lore sign; no cross-game loading",
+      "requiredForCompletion": false
+    }
+  ],
+  "evidence": [
+    {
+      "id": "holler",
+      "sequence": 12
+    },
+    {
+      "id": "ledger",
+      "sequence": 20
+    }
+  ],
+  "deployment": "none"
+}

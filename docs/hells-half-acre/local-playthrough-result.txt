@@ -1,0 +1,149 @@
+PASS: local HTTP WAV asset decoded and AudioContext running
+{
+  "report": [
+    {
+      "scene": 1,
+      "title": "The Still House",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 2,
+      "title": "The Discovery",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 3,
+      "title": "The Breach",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 4,
+      "title": "Porch to Alley",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 5,
+      "title": "Freight Line",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 6,
+      "title": "Leaving Concrete",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 7,
+      "title": "Drainage Creek",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 8,
+      "title": "In the Brush",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 9,
+      "title": "Mouth of the Cave",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 10,
+      "title": "The Squeeze",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 11,
+      "title": "The Swarm",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 12,
+      "title": "Underground Drop",
+      "objectives": 2,
+      "clue": true
+    },
+    {
+      "scene": 13,
+      "title": "The Cliff Edge",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 14,
+      "title": "The Blind Jump",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 15,
+      "title": "Under the Current",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 16,
+      "title": "River Gauntlet",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 17,
+      "title": "Washing Ashore",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 18,
+      "title": "Capture & Execution",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 19,
+      "title": "Waking Below Ground",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 20,
+      "title": "Subterranean Doctor",
+      "objectives": 2,
+      "clue": true
+    },
+    {
+      "scene": 21,
+      "title": "The Trade",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 22,
+      "title": "Stitched & Hollow",
+      "objectives": 2,
+      "clue": false
+    },
+    {
+      "scene": 23,
+      "title": "Dawn / West Bottoms",
+      "objectives": 2,
+      "clue": false
+    }
+  ],
+  "complete": true,
+  "clues": [
+    "holler",
+    "ledger"
+  ]
+}
+PASS: 23 sequences, 46 objectives, 2 clues, keyboard movement, pause/resume, mobile viewport, checkpoint reload, no page errors.

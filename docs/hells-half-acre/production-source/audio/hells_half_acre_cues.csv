@@ -1,0 +1,14 @@
+scene_id,scene_title,time_budget,dread_level,stereo_width,primary_bed,key_foley,silence_cut_sec
+01,Midnight Reveal,0:00-0:45,0.25,1.00,Rain on tin + 60Hz hum,Ring clink + porch steps,1.5
+02,Back-Fence Sprint,0:45-1:25,0.45,0.75,Wind + distant siren,Screen door + barking dogs,0.0
+03,Freezing Creek,1:25-2:10,0.55,0.70,Rushing runoff + sub drone,Mud suction + glass scrape,0.8
+04,Limestone Crawl,2:10-2:55,0.65,0.40,Cave room tone 4.5s IR,Cloth scrape + tight breath,0.5
+05,Vertical Drop,2:55-3:35,0.72,0.55,Hollow wind + hemp creak,Iron spike groan + grit fall,0.0
+06,Deeper Cave,3:35-4:15,0.75,0.85,Subterranean river roar,Minor-second water drips,1.2
+07,Cliff Edge,4:15-4:50,0.85,0.80,Rising metallic cluster,Gravel kick + distant voices,0.6
+08,Black Water Impact,4:50-5:25,0.90,0.60,Muffled underwater LPF,Heavy splash + gasp,0.4
+09,Bank of Teeth & Wings,5:25-6:10,0.88,0.95,Pulsing bass 96 BPM,Slither + snarls + shell snap,0.0
+10,Webs & Swarm,6:10-6:50,0.92,0.65,Dense buzzing swarm,Branch snap + water dive,0.3
+11,Captured,6:50-7:25,0.98,0.35,Wind cut + heavy pulse,Boot stomp + impact thud,2.0
+12,Subterranean Clinic,7:25-8:20,0.80,0.25,Ballast buzz + ceiling fan,Brass scale + wire stitch,1.8
+13,Debt Collected,8:20-9:00,0.30,1.00,Cold dawn wind + horn,Slow exhale + train rumble,0.0
