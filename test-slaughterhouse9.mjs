@@ -22,7 +22,7 @@ test('KC release gate protects each playable module, radio bank and resident lis
     assert.equal(actWindow(t-1).open,n-1);assert.equal(actWindow(t-1).next,t);
     assert.equal(actWindow(t).open,n);
     assert.equal(JSON.parse(sh9Release(site+'release.json',t).body).open,n);
-    for(const file of ['act-'+n+'.js','questions-'+n+'.json','blueback-'+n+'.json',...(n===9?['estate.js','estate.css','hangar-flight.js']:[])]){
+    for(const file of ['act-'+n+'.js','questions-'+n+'.json','blueback-'+n+'.json',...(n===9?['estate.js','estate.css','hangar-flight.js','estate-ledger.js','manor.js','manor-world.js','manor-tv.js','manor-lineup.js','manor-program.mp4','manor-roads.js','manor.css']:[])]){
       assert.equal(sh9Release(site+file,t-1).status,404);
       assert.equal(sh9Release(site+file,t),null);
     }

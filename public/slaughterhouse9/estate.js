@@ -1,44 +1,8 @@
 import * as THREE from '/casino-floor/three.module.js';
 import {atlas,KC_CREDIT} from './atlas.js';
 
-const homes=[
-  {id:'row',name:'Lantern House',price:450,detail:'Garden bungalow  /  2 rooms',desc:'A brick hideaway with a reading nook and a porch facing the evening sun.',color:0xa05439},
-  {id:'loft',name:'Copper Lofts',price:2000,detail:'Corner loft  /  2 floors',desc:'Two stories of tall windows, copper trim and a rooftop terrace above the avenue.',color:0x4b6070},
-  {id:'villa',name:'The Overlook',price:3300,detail:'Hilltop villa  /  2 wings',desc:'Cream limestone, two glass bays and twin reflecting pools at the edge of town.',color:0xd3b795}
-];
-const slots=[
-  {id:'lamp',name:'Lantern Square',price:250,detail:'Street billboard  /  01',desc:'Place a local game campaign above the storefronts.'},
-  {id:'air',name:'Rotor Heights',price:500,detail:'Skyline billboard  /  02',desc:'Choose a campaign for the rooftop sign over the hangar district.'}
-];
-const offers=[...homes,...slots];
-const artwork=[
-  ['Blueback Radio','HOWARD ON AIR','#f9b060','#2e1829'],
-  ['Night Owl Diner','OPEN ALL NIGHT','#86f1d7','#12393f'],
-  ['Hangar Eight','THE SKY IS OURS','#e8d5ff','#34225a']
-];
-const key='sh9.estate.v1';
-const fmt=n=>n.toLocaleString('en-US');
-// Wins are the sole credit source. Replays and revisits never mint credit.
-function account(){
-  try{
-    const wins=JSON.parse(localStorage.getItem('sh9.wins')||'[]');
-    const owned=JSON.parse(localStorage.getItem(key)||'{}');
-    if(!Array.isArray(wins)||typeof owned!=='object'||!owned||Array.isArray(owned))throw Error();
-    const acts=new Set(wins.filter(n=>Number.isInteger(n)&&n>=1&&n<=9));
-    let credits=acts.size*1000;
-    const restored=localStorage.getItem('sh9.restored')==='yes';
-    if(restored)credits-=500;
-    for(const [id,index] of Object.entries(owned)){
-      const item=offers.find(q=>q.id===id);
-      if(!item||!Number.isInteger(index)||index<0||index>=artwork.length)throw Error();
-      credits-=item.price;
-    }
-    if(credits<0)throw Error();
-    return {owned,credits,count:acts.size,restored,open:acts.has(9)};
-  }catch{return {error:true,open:false,owned:{},credits:0,count:0};}
-}
-
-export function availableCredits(){const saved=account();return saved.error?null:saved.credits;}
+import {homes,slots,offers,artwork,key,fmt,account,saveKeys,withAccountLock} from './estate-ledger.js';
+export {availableCredits} from './estate-ledger.js';
 
 // Original miniature sets. The display homes and signs are deliberately kept
 // in a separate scene from KC's real roads, addresses and building footprints.
@@ -365,8 +329,7 @@ export function openEstate({renderer,route,exit}){
     };
     const run=async()=>{
       try{
-        if(navigator.locks?.request)await navigator.locks.request(key,commit);
-        else commit();
+        await withAccountLock(commit);
       }catch{
         if(!disposed){
           state=account();confirming=false;refresh();
@@ -436,7 +399,7 @@ export function openEstate({renderer,route,exit}){
   on(viewer,'lostpointercapture',()=>{drag=null;});
   on(viewer,'wheel',e=>{e.preventDefault();zoom(e.deltaY>0?1.09:.91);},{passive:false});
   on(window,'storage',e=>{
-    if(e.key===null||[key,'sh9.wins','sh9.restored'].includes(e.key)){
+    if(e.key===null||saveKeys.includes(e.key)){
       state=account();select(selected);refresh();message('Your save was updated in another tab.');
     }
   });

@@ -61,7 +61,7 @@ function setPhase(p){
   show('atlas',p==='map');show('radio',false);show('pulse',false);
   text('map',p==='map'?'Back':'3D Map');$('map').disabled=['loading','fault'].includes(p);
   $('answers').replaceChildren();
-  for(const id of ['start','next','reset','call','redeem','explore'])show(id,false);
+  for(const id of ['start','next','reset','call','redeem','explore','manorVisit'])show(id,false);
   if(p!=='loading')document.querySelector('footer').hidden=playing||other;
   for(const id of ['note','hints','brief','story'])text(id);
   $('panel').scrollTop=0;
@@ -151,12 +151,14 @@ function buyback(){
     text('brief','Trade 500 earned credits to restore your soul from '+soulLeft()+' to 100%. No real money.');
     askBtn('start','Buy back',async()=>{
       try{
-        const {availableCredits}=await import('./estate.js');
-        if(!phaseIs('confirm')||restored())return;
-        const balance=availableCredits();
-        if(balance===null)throw Error();
-        if(balance<500){text('note','Earn 500 credits before buying back your soul.');return}
-        localStorage.setItem('sh9.restored','yes');render(prev);text('note','Soul restored • 100% • 500 game credits spent');
+        const {availableCredits,withAccountLock}=await import('./estate-ledger.js');
+        await withAccountLock(()=>{
+          if(!phaseIs('confirm')||restored())return;
+          const balance=availableCredits();
+          if(balance===null)throw Error();
+          if(balance<500){text('note','Earn 500 credits before buying back your soul.');return}
+          localStorage.setItem('sh9.restored','yes');render(prev);text('note','Soul restored • 100% • 500 game credits spent');
+        });
       }catch{text('note','Storage unavailable. No credits spent.')}
     });
     askBtn('reset','Cancel',()=>render(prev));
@@ -214,7 +216,10 @@ function render(p){
   }
   text('note',volatile?'Session only • enable browser storage to save':'Soul '+soulLeft()+'   /   '+wins().size+' acts cleared');
   buyback();
-  if(open>=9&&wins().has(9))askBtn('explore','Explore KC • Real Estate',visit);
+  if(open>=9&&wins().has(9)){
+    askBtn('manorVisit',wins().size===9?'Howard’s mansion & farm':'Tour Howard’s estate',()=>visit(true));
+    askBtn('explore','Explore KC • Real Estate',()=>visit(false));
+  }
 }
 function retry(){build(combat);play()}
 function advance(rescued=false){
@@ -225,17 +230,28 @@ function advance(rescued=false){
     chooseQuestion();render('quiz');audio.play(quest.q+' '+quest.choices.join('. '));
   }
 }
-async function visit(){
-  if(!wins().has(9)||open<9)return;
+let makeManor,opening=false;
+async function visit(manor=false){
+  if(opening||!wins().has(9)||open<9)return;
+  opening=true;
   const before=phase;
   try{
-    if(!makeOffice){
-      const css=document.createElement('link');css.rel='stylesheet';css.href='./estate.css';document.head.append(css);
-      makeOffice=(await import('./estate.js')).openEstate;
+    if(manor?!makeManor:!makeOffice){
+      const css=document.createElement('link');
+      css.rel='stylesheet';css.href=manor?'./manor.css':'./estate.css';
+      const ready=new Promise((resolve,reject)=>{css.onload=resolve;css.onerror=reject;});
+      document.head.append(css);
+      try{
+        const [module]=await Promise.all([manor?import('./manor.js'):import('./estate.js'),ready]);
+        if(manor)makeManor=module.openManor;
+        else makeOffice=module.openEstate;
+      }catch(e){css.remove();throw e;}
     }
+    if(phase!==before||!wins().has(9))return;
     setPhase('estate');
-    office=makeOffice({renderer,route,exit:()=>{office?.dispose();office=null;render(before)}});
-  }catch{render(before);text('note','Office offline. Refresh to retry.')}
+    office=(manor?makeManor:makeOffice)({renderer,route,exit:()=>{office?.dispose();office=null;render(before)}});
+  }catch(e){console.warn(e);render(before);text('note','Property offline. Refresh to retry.')}
+  finally{opening=false;}
 }
 function closeMap(){
   map?.dispose();map=null;
