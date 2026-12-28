@@ -36,3 +36,15 @@
 .sf-go{color:var(--sf-gold);text-decoration:none;font-weight:700;font-size:14px}
 .sf-go:hover{text-decoration:underline}
 @media (max-width:640px){.sf-hero-title{font-size:38px}.sf-hero-body{padding:30px 16px 22px}.sf-lane,.sf-pulse,.sf-free{padding-left:16px;padding-right:16px}}
+
+/* Readiness badges + Tonight's Bill (2026-12-27 lobby package): every chip is
+   a verified fact about the game it sits on - readiness, platform fit, and
+   who you play with. sf-ready = storefront cards; tile-ready/arch-ready =
+   the Grand Lobby's room tiles and arcade doors (this sheet loads there). */
+.sf-ready{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.sf-ready span{font-size:11px;letter-spacing:.06em;padding:4px 9px;border:1px solid var(--sf-gold);border-radius:999px;color:var(--sf-gold);background:#0a111ecc;text-transform:uppercase;font-weight:700}
+.sf-hero .sf-ready{margin:0 0 16px}
+.sf-bill{border-bottom:1px solid var(--sf-line)}
+.sf-controls{color:var(--sf-muted);font-size:12.5px;line-height:1.5;margin:0 0 12px}
+.tile-ready{display:inline-block;font-size:11px;letter-spacing:.05em;text-transform:uppercase;font-weight:700;color:#ecc37b;border:1px solid #ecc37b88;border-radius:999px;padding:4px 10px;margin:8px 0 4px;background:#0a111e99}
+.arch-ready{display:block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;color:#ecc37b;font-weight:700;margin-top:2px}
