@@ -9,3 +9,13 @@ export function step(s,spool,direction){
 export function setFault(s,fault){if(typeof fault!=='boolean')throw new TypeError('Invalid fault');return {...s,fault};}
 export function reading(s){return {fanDegree:s.fan*STEP_DEG,coreDegree:s.core*STEP_DEG,coreIndicatorDegree:wrap(s.core+(s.fault?OFFSET:0))*STEP_DEG};}
 export function angles(s){return {fan:s.fan*Math.PI/12,core:s.core*Math.PI/12};}
+
+// Signed shortest indexed difference and independent display pose; fictional angles only.
+export function comparison(s){
+ const r=reading(s),errorDegree=((r.coreIndicatorDegree-r.coreDegree+540)%360)-180;
+ return {...r,errorDegree,aligned:errorDegree===0};
+}
+export function dialAngles(s){
+ const r=comparison(s);
+ return {fan:s.fan*Math.PI/12,core:s.core*Math.PI/12,indicator:r.coreIndicatorDegree*Math.PI/180};
+}
