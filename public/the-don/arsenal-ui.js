@@ -11,6 +11,24 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   const equipButtons=new Map(),compareButtons=new Map(),utilityDetails=new Map();
   const chapter=()=>EPISODES.find(ep=>ep.id===episode);
   const chapterFit=item=>utilityChapterFit(item,chapter());
+  // Native dropdowns also serve touch, keyboard and the menu's D-pad.
+  // Put the chapter allowance before the domain so it is visible while
+  // browsing, not just after an equip. Incompatible preferences stay
+  // selectable for comparison, legacy pins and later chapters.
+  function choiceLabel(item,ep){
+    const fit=utilityChapterFit(item,ep);
+    const noun=item.effect==='care-checkin'?'check-in':'charge';
+    const allowance=fit.compatible?fit.capacity+' '+noun+(fit.capacity===1?'':'s'):'Unavailable here';
+    return item.name+' · '+allowance+' · '+item.domain;
+  }
+  function labelChoices(control,ep){
+    for(const option of control.children){
+      const item=itemFor(option.value);
+      if(!item)continue;
+      const text=choiceLabel(item,ep);
+      if(option.textContent!==text)option.textContent=text;
+    }
+  }
   function utilityDetail(item){
     const fit=chapterFit(item);
     if(!fit.compatible)return item.description+' '+(fit.note||'Chapter compatibility unavailable.')+' The selection is kept for later chapters.';
@@ -105,7 +123,10 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   function syncPinEditor(){
     const ep=editedChapter();
-    if(ep)pinChoice.value=loadout.selection(role,ep.id);
+    if(ep){
+      labelChoices(pinChoice,ep);
+      pinChoice.value=loadout.selection(role,ep.id);
+    }
     reviewPin();
   }
   function showPinEditor(open){
@@ -244,7 +265,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     compareSelect.replaceChildren(none);
     for(const item of UTILITY){
       if(item.id===select.value)continue;
-      const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;compareSelect.append(option);
+      const option=document.createElement('option');option.value=item.id;option.textContent=choiceLabel(item,chapter());compareSelect.append(option);
     }
     compareSelect.value=prior!==select.value&&validUtility(prior)?prior:'';
     showComparison();
@@ -276,6 +297,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     equip(view.candidate.id,view.equipped.id,true);select.focus();
   });
   function describe(resetComparison=false,comparisonCandidate){
+    labelChoices(select,chapter());
     const item=itemFor(select.value);
     const pinned=loadout.hasOverride(role,episode),compatible=chapterFit(item).compatible;
     scopeButton.textContent=pinned?'Use role default':'Pin to episode '+episode;

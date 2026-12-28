@@ -1262,3 +1262,57 @@ test('both reset controls forecast the actual inherited utility even if the pin 
   assert.equal(JSON.parse(raw).episodeOverrides.ally[3],undefined);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+test('native utility selectors forecast chapter allowance before selection without disabling saved preferences',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let raw=JSON.stringify({don:'float',ally:'sable-kit',episodeOverrides:{don:{3:'trace-gloves'},ally:{4:'caretaker'}},future:true}),writes=0;
+  const starting=raw;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:(k,v)=>{writes++;raw=v}},onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const find=(id,root=wrapper)=>root.id===id?root:root.children.map(child=>find(id,child)).find(Boolean);
+  const comparison=find('utility-compare-select'),editEpisode=find('utility-pin-episode'),pinChoice=find('utility-pin-choice');
+  const change=(node,value)=>{node.value=value;node.dispatchEvent(new Event('change'))};
+  const verify=(node,chapter,excluded)=>{
+   const options=node.children.filter(option=>option.value);
+   assert.deepEqual(options.map(option=>option.value),UTILITY.filter(item=>item.id!==excluded).map(item=>item.id),'keep catalog order and every existing choice');
+   for(const option of options){
+    const item=itemFor(option.value),fit=utilityChapterFit(item,chapter);
+    const allowance=fit.compatible?fit.capacity+' '+(item.effect==='care-checkin'?'check-in':'charge')+(fit.capacity===1?'':'s'):'Unavailable here';
+    assert.equal(option.textContent,item.name+' · '+allowance+' · '+item.domain,chapter.id+'/'+item.id);
+    assert.equal(option.disabled,false,'chapter-incompatible choices remain inspectable and reusable');
+   }
+   return options.length;
+  };
+  let audited=0;
+  for(const role of ['don','ally'])for(const active of EPISODES){
+   ui.setRole(role,active.id);
+   const equipped=select.value;
+   assert.equal(equipped,ui.selection(role,active.id));
+   audited+=verify(select,active);
+   audited+=verify(comparison,active,equipped);
+   assert.equal(comparison.children[0].textContent,'No comparison');
+   const choice=UTILITY.find(item=>item.id!==equipped).id;
+   change(comparison,choice);
+   assert.equal(comparison.value,choice);
+   find('utility-plan-toggle').click();find('utility-plan-edit').click();
+   for(const edited of EPISODES){
+    change(editEpisode,String(edited.id));
+    audited+=verify(pinChoice,edited);
+    assert.equal(pinChoice.value,ui.selection(role,edited.id));
+    assert.equal(select.value,equipped,'editing a different episode does not alter the active choice');
+    assert.equal(comparison.value,choice,'editing a different episode does not alter the comparison');
+    verify(select,active);verify(comparison,active,equipped);
+   }
+   find('utility-plan-toggle').click();
+  }
+  assert.equal(audited,2*EPISODES.length*(UTILITY.length+UTILITY.length-1+EPISODES.length*UTILITY.length));
+  assert.equal(raw,starting);assert.equal(writes,0,'browse-only labels never persist a loadout');
+  ui.setRole('don',3);find('utility-plan-toggle').click();find('utility-plan-edit').click();
+  change(editEpisode,'3');change(pinChoice,'float');
+  assert.equal(find('utility-pin-save').disabled,true,'an unavailable choice may still be reviewed but may not be pinned');
+  assert.match(find('utility-pin-review').textContent,/Not usable in this episode/);
+  assert.equal(writes,0);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});

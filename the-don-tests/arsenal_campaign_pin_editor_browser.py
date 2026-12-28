@@ -48,6 +48,17 @@ with sync_playwright() as p:
         # though the same utility may be an intentional shared default.
         briefing(3, role)
         selected = page.locator('#utility-select')
+        comparison = page.locator('#utility-compare-select')
+        # Native option text must give the actual chapter allowance before
+        # selection. The warning must not disable browsing or the saved value.
+        def choice_text(control, value):
+            option = control.locator(f'option[value="{value}"]')
+            assert option.count() == 1 and option.is_enabled()
+            return option.text_content()
+        initial = stored()
+        assert choice_text(selected, 'float') == 'Float Petal · Unavailable here · Rescue'
+        assert choice_text(comparison, 'caretaker') == 'Caretaker · 1 check-in · Infantry'
+        assert stored() == initial
         scope = page.locator('#utility-scope-button')
         scope_text = page.locator('#utility-scope-text')
         selected.select_option('iris')
@@ -98,10 +109,15 @@ with sync_playwright() as p:
             box = control.bounding_box()
             assert box and box['height'] >= 44, box
         ep.select_option('3')
+        assert choice_text(candidate, 'float') == 'Float Petal · Unavailable here · Rescue'
+        assert choice_text(candidate, 'caretaker') == 'Caretaker · 1 check-in · Infantry'
         candidate.select_option('float')
         assert 'Not usable in this episode' in review.inner_text()
         assert save.is_disabled() and stored() == before
         ep.select_option('4')
+        assert choice_text(candidate, 'float') == 'Float Petal · 2 charges · Rescue'
+        assert choice_text(candidate, 'caretaker') == 'Caretaker · 2 check-ins · Infantry'
+        assert choice_text(selected, 'float') == 'Float Petal · Unavailable here · Rescue'
         candidate.select_option('float')
         assert '2 charges per attempt' in review.inner_text()
         assert stored() == before
