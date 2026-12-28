@@ -321,3 +321,45 @@ test('return focus refreshes stale reads and complete debrief labels without rep
  assert.deepEqual(f.snap(),frozen);assert.equal($('result-checkpoints').children,rows);
  assert.equal(writes,before);
 });
+
+const space=(f,type='keydown',repeat=false)=>f.emit(type,{code:'Space',repeat,target:{tagName:'BODY'},preventDefault(){}});
+test('relief keyboard taps between frames are deliberate edges, never auto-repeat',()=>{
+ for(const craft of core.FLEET.filter(c=>core.reliefInfo(c.id)))for(const role of ['don','ally'])for(let episode=1;episode<=9;episode++){
+  const f=fixture(role,episode,craft.id);
+  const before=f.snap();
+  space(f);space(f,'keyup');
+  assert.equal(f.snap().auxUses,before.auxUses+1);
+  assert.equal(f.snap().energy,before.energy-10);
+  f.tick();assert.equal(f.snap().auxUses,1);
+  f.tick(130);
+  space(f);assert.equal(f.snap().auxUses,2);
+  f.tick(130);
+  space(f,'keydown',true);f.tick(2);
+  assert.equal(f.snap().auxUses,2);
+  space(f,'keyup');space(f);space(f,'keyup');
+  assert.equal(f.snap().auxUses,3);
+ }
+});
+test('a fresh relief key immediately after resume works, stale repeat does not',()=>{
+ for(const craft of core.FLEET.filter(c=>core.reliefInfo(c.id)))for(const role of ['don','ally'])for(let episode=1;episode<=9;episode++){
+  const f=fixture(role,episode,craft.id);
+  space(f);f.tick(135);assert.equal(f.snap().auxUses,1);
+  f.$('pause').click();assert.equal(f.snap().status,'paused');
+  const frozen=f.snap();
+  space(f,'keydown',true);f.tick(3);assert.deepEqual(f.snap(),frozen);
+  f.$('pause').click();assert.equal(f.snap().status,'playing');
+  space(f,'keydown',true);assert.equal(f.snap().auxUses,1);
+  space(f,'keyup');space(f);space(f,'keyup');
+  assert.equal(f.snap().auxUses,2);
+  f.tick();assert.equal(f.snap().auxUses,2);
+ }
+});
+test('ordinary auxiliary hold behavior is retained outside the relief fleet',()=>{
+ for(const id of ['zephyr','deepwatch','dustkart']){
+  const f=fixture('don',9,id);
+  space(f);space(f,'keyup');assert.equal(f.snap().auxUses,0);
+  space(f);f.tick();assert.equal(f.snap().auxUses,1);
+  f.tick(135);assert.ok(f.snap().auxUses>=2);
+  space(f,'keyup');const uses=f.snap().auxUses;f.tick(135);assert.equal(f.snap().auxUses,uses);
+ }
+});

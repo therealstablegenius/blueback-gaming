@@ -196,7 +196,7 @@ function hud(){
  $('power').textContent=Math.round(s.throttle*100)+'%';$('power-bar').value=s.throttle*100;$('reserve').textContent=Math.round(s.energy)+'%';$('reserve-bar').value=s.energy;updateAuxButton($('aux'),s);$('lights').textContent=s.lights?'Lights on':'Lights dim';$('rescue').hidden=c.kind!=='sub';if(c.kind==='sub')updateAuxButton($('rescue'),s,'rescue');$('camera').textContent=s.view==='station'?'Chase view':'Station view';$('pause').textContent=s.status==='paused'?'Resume':'Pause';
 }
 function input(pad){
- return {x:Number(held.has('right'))-Number(held.has('left'))+pad.x,y:Number(held.has('up'))-Number(held.has('down'))+pad.y,power:Number(held.has('more'))-Number(held.has('less'))+pad.power,aux:held.has('aux')};
+ return {x:Number(held.has('right'))-Number(held.has('left'))+pad.x,y:Number(held.has('up'))-Number(held.has('down'))+pad.y,power:Number(held.has('more'))-Number(held.has('less'))+pad.power,aux:!state.support&&held.has('aux')};
 }
 function inspectionOpen(){return !state&&!$('vehicle-inspection').hidden}
 function menuControls(){
@@ -336,7 +336,13 @@ window.addEventListener('keydown',e=>{
  if(!state||$('hud').hidden||!renderer?.canRender()||/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||''))return;
  // A focused button retains its native Space/Enter activation.
  if(e.code==='Space'&&e.target?.tagName==='BUTTON')return;
- if(held.keydown(e.code,e.repeat,state.status==='playing'))e.preventDefault();
+ // Relief auxiliaries are discrete presses, including a tap completed
+ // between frames. The motion tracker rejects stale repeats after a pause.
+ const wasAux=held.has('aux');
+ if(held.keydown(e.code,e.repeat,state.status==='playing')){
+  e.preventDefault();
+  if(state.support&&!wasAux&&held.has('aux')){useAux(state);hud()}
+ }
  if(!e.repeat&&e.code==='KeyC')camera();
  if(!e.repeat&&e.code==='Escape')pause();
 });
