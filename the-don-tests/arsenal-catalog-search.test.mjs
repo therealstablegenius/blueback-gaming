@@ -622,7 +622,7 @@ test('briefing comparison is chapter-aware, read-only until explicitly equipped,
   const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
   const panel=wrapper.children.find(n=>n.id==='utility-compare');
   const compare=panel.children.find(n=>n.id==='utility-compare-select'),body=panel.children.find(n=>n.id==='utility-compare-body');
-  const [cards,commit]=body.children;
+  const cards=body.children[0],commit=body.children.find(n=>n.id==='utility-compare-equip');
   const compareWith=id=>{compare.value=id;compare.dispatchEvent(new Event('change'))};
   ui.setRole('don',9);
   assert.equal(select.value,'harbor');assert.ok(body.hidden);
@@ -732,7 +732,7 @@ test('catalog utility shortcuts compare all other utilities in every role and ch
    }
   }
   ui.setRole('don',9);catalogToggle.click();direct('float').click();
-  body.children[1].click();assert.equal(writes,1);
+  body.children.find(n=>n.id==='utility-compare-equip').click();assert.equal(writes,1);
   assert.equal(ui.selection('don'),'float');assert.equal(ui.selection('ally'),'mender');
   assert.equal(compare.value,'harbor');assert.ok(!body.hidden);
   assert.ok(direct('float').disabled);assert.ok(!direct('harbor').disabled);
@@ -793,7 +793,7 @@ test('explicit comparison equipment swap retains the prior item for reversible r
    onPreview:(id,trigger)=>{opener=trigger;trigger.setAttribute('aria-expanded','true')},
    onClosePreview:()=>{if(opener){assert.ok(opener.parent?.parent?.parent);opener.setAttribute('aria-expanded','false');opener=null;closed++}},onMessage:()=>{},previewButton});
   const section=wrapper.children.find(n=>n.id==='utility-compare'),compare=section.children.find(n=>n.id==='utility-compare-select'),body=section.children.find(n=>n.id==='utility-compare-body');
-  const [cards,equip,back]=body.children;
+  const cards=body.children[0],equip=body.children.find(n=>n.id==='utility-compare-equip'),back=body.children.find(n=>n.id==='utility-compare-return');
   const controls=wrapper.children.find(n=>n.id==='equipment-controls');
   const search=controls.children.find(n=>n.id==='equipment-search'),filter=controls.children.find(n=>n.id==='equipment-filter'),domain=controls.children.find(n=>n.id==='equipment-domain');
   for(const role of ['don','ally'])for(const chapter of EPISODES){
@@ -1120,5 +1120,64 @@ test('Sable Kit briefing and live HUD expose relay-only restoration and charge r
    const incompatible=createRun(EPISODES[8],role,'runner',ui.selection(role,9));ui.update(incompatible);
    assert.match(status.textContent,/Not usable in this episode/);assert.equal(action.getAttribute('aria-disabled'),'true');
   }
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+test('comparison offers a deliberate compatible episode-only pin without replacing the role default or other chapter choices',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let raw=JSON.stringify({don:'harbor',ally:'mender',episodeOverrides:{don:{9:'supply'},ally:{9:'glyph'}},future:true}),writes=0,denied=false;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:(k,v)=>{if(denied)throw Error('blocked');writes++;raw=v}},onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const find=(id,root=wrapper)=>root.id===id?root:root.children.map(child=>find(id,child)).find(Boolean);
+  const compare=find('utility-compare-select'),pin=find('utility-compare-pin'),scope=find('utility-compare-scope'),equip=find('utility-compare-equip');
+  assert.ok(pin&&scope,'comparison exposes the episode-only action and explicit scope');
+  const choose=value=>{compare.value=value;compare.dispatchEvent(new Event('change'))};
+  const record=()=>JSON.parse(raw);
+  assert.equal(pin.getAttribute('aria-describedby'),scope.id);
+  assert.equal(equip.getAttribute('aria-describedby'),scope.id);
+  const starting=raw;
+  let examined=0;
+  for(const role of ['don','ally'])for(const ep of EPISODES){
+   ui.setRole(role,ep.id);
+   const pinned=ep.id===9;
+   for(const item of UTILITY.filter(item=>item.id!==select.value)){
+    choose(item.id);examined++;
+    assert.equal(pin.hidden,pinned,role+'/'+ep.id+'/'+item.id);
+    if(!pinned){
+     const fit=utilityChapterFit(item,ep);
+     assert.equal(pin.disabled,!fit.compatible);
+     assert.match(scope.textContent,/8 unpinned episodes/);
+     assert.ok(pin.textContent.includes('episode '+ep.id+' only'));
+     if(!fit.compatible){
+      pin.click();
+      assert.equal(raw,starting,'incompatible candidate cannot pin');
+     }
+    }else assert.match(scope.textContent,/existing episode 9 pin/);
+   }
+  }
+  assert.equal(examined,18*(UTILITY.length-1));
+  assert.equal(writes,0);assert.equal(raw,starting);
+  ui.setRole('don',3);choose('trace-gloves');
+  assert.equal(pin.disabled,false);assert.equal(pin.hidden,false);
+  // Preserve a later unrelated edit from another tab.
+  raw=JSON.stringify({...record(),episodeOverrides:{...record().episodeOverrides,ally:{9:'glyph',6:'iris'}}});
+  pin.tabIndex=0;pin.closest=()=>null;pin.getClientRects=()=>[{}];
+  const doc={activeElement:pin};
+  assert.ok(navigateMenu({ownerDocument:doc,querySelectorAll:()=>[pin]},[0]));
+  assert.equal(writes,1);assert.equal(select.value,'trace-gloves');assert.equal(compare.value,'harbor');
+  assert.deepEqual(record(),{don:'harbor',ally:'mender',episodeOverrides:{don:{3:'trace-gloves',9:'supply'},ally:{6:'iris',9:'glyph'}},future:true});
+  assert.ok(pin.hidden);assert.match(scope.textContent,/existing episode 3 pin/);assert.ok(select.focused);
+  assert.equal(ui.selection('don',2),'harbor');assert.equal(ui.selection('ally',3),'mender');
+  // Existing compare/revert path now edits only the pinned episode.
+  equip.click();assert.equal(writes,2);assert.equal(record().episodeOverrides.don[3],'harbor');assert.equal(record().don,'harbor');
+  find('utility-scope-button').click();assert.equal(writes,3);assert.equal(record().episodeOverrides.don[3],undefined);
+  ui.setRole('ally',1);choose('float');denied=true;pin.click();
+  assert.equal(writes,3);assert.equal(ui.selection('ally',1),'float');assert.equal(ui.selection('ally',2),'mender');
+  assert.match(description.textContent,/local saving is unavailable/);
+  assert.equal(record().episodeOverrides.ally[1],undefined);
+  assert.equal(createRun(EPISODES[0],'ally','runner',ui.selection('ally',1)).inventory.id,'float');
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });

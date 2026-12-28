@@ -155,13 +155,18 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   // loadout until a player explicitly selects Equip comparison.
   const comparison=document.createElement('section'),compareLabel=document.createElement('label'),compareSelect=document.createElement('select');
   const compareBody=document.createElement('div'),compareCards=document.createElement('div'),compareAction=document.createElement('button'),compareReturn=document.createElement('button');
+  const compareScope=document.createElement('p'),comparePin=document.createElement('button');
   comparison.id='utility-compare';compareLabel.htmlFor='utility-compare-select';compareLabel.textContent='Compare with equipped utility';
   compareSelect.id='utility-compare-select';compareSelect.setAttribute('aria-controls','utility-compare-body');
   compareBody.id='utility-compare-body';compareCards.className='utility-compare-cards';compareCards.setAttribute('aria-live','polite');
   compareAction.type='button';compareAction.id='utility-compare-equip';compareAction.textContent='Equip comparison';
   compareReturn.type='button';compareReturn.id='utility-compare-return';compareReturn.textContent='Back to catalog item';compareReturn.hidden=true;
   compareReturn.setAttribute('aria-controls','equipment-catalog');
-  compareBody.append(compareCards,compareAction,compareReturn);comparison.append(compareLabel,compareSelect,compareBody);catalog.before(comparison);
+  compareScope.id='utility-compare-scope';
+  compareScope.setAttribute('role','status');
+  comparePin.type='button';comparePin.id='utility-compare-pin';comparePin.hidden=true;comparePin.disabled=true;
+  for(const button of [compareAction,comparePin])button.setAttribute('aria-describedby',compareScope.id);
+  compareBody.append(compareCards,compareScope,compareAction,comparePin,compareReturn);comparison.append(compareLabel,compareSelect,compareBody);catalog.before(comparison);
   function comparisonCard(entry,label){
     const card=document.createElement('article'),heading=document.createElement('b'),ready=document.createElement('small'),stats=document.createElement('p'),detail=document.createElement('small'),note=document.createElement('small');
     card.dataset.utilityId=entry.id;card.dataset.compatible=String(entry.compatible);
@@ -202,10 +207,17 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     const view=utilityComparison(select.value,compareSelect.value,chapter());
     compareBody.hidden=!view;
     compareCards.replaceChildren();
-    if(!view){refreshComparisonReturn();return;}
+    if(!view){comparePin.hidden=true;comparePin.disabled=true;compareScope.textContent='';refreshComparisonReturn();return;}
     compareCards.append(comparisonCard(view.equipped,'Equipped'),comparisonCard(view.candidate,'Comparison'));
     compareAction.textContent='Equip '+view.candidate.name;
     compareAction.setAttribute('aria-label','Equip '+view.candidate.name+' for '+(role==='don'?'The Don':'ally'));
+    const pinned=loadout.hasOverride(role,episode);
+    const unpinned=EPISODES.filter(ep=>!loadout.hasOverride(role,ep.id)).length;
+    comparePin.hidden=pinned;comparePin.disabled=pinned||!view.candidate.compatible;
+    comparePin.textContent='Pin '+view.candidate.name+' to episode '+episode+' only';
+    compareScope.textContent=pinned
+      ?'Equip replaces the existing episode '+episode+' pin. Other episodes and the other role stay unchanged.'
+      :'Equip changes the role default for '+unpinned+' unpinned episode'+(unpinned===1?'':'s')+'. '+(view.candidate.compatible?'Pin changes only episode '+episode+'.':'Pin requires a chapter-compatible utility.');
     refreshComparisonReturn();
   }
   function updateComparisonOptions(reset=false,preferred){
@@ -238,6 +250,13 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     // a second deliberate equip. Never keep the old catalog-return origin.
     equip(view.candidate.id,view.equipped.id);select.focus();
   });
+  comparePin.addEventListener('click',()=>{
+    const view=utilityComparison(select.value,compareSelect.value,chapter());
+    // An isolated episode choice is deliberate and chapter-compatible.
+    // A hidden/stale action must never modify a pin or the role default.
+    if(compareBody.hidden||comparePin.hidden||comparePin.disabled||loadout.hasOverride(role,episode)||!view?.candidate.compatible)return;
+    equip(view.candidate.id,view.equipped.id,true);select.focus();
+  });
   function describe(resetComparison=false,comparisonCandidate){
     const item=itemFor(select.value);
     const pinned=loadout.hasOverride(role,episode),defaultName=itemFor(loadout.selection(role)).name;
@@ -259,10 +278,10 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     updateComparisonOptions(resetComparison,comparisonCandidate);
     renderPlan();
   }
-  function equip(id,comparisonCandidate){
+  function equip(id,comparisonCandidate,episodeOnly=false){
     if(!validUtility(id))return;
     comparisonOrigin=null;
-    if(loadout.hasOverride(role,episode))loadout.equipEpisode(role,episode,id);
+    if(episodeOnly||loadout.hasOverride(role,episode))loadout.equipEpisode(role,episode,id);
     else loadout.equip(role,id);
     select.value=loadout.selection(role,episode);
     onClosePreview();describe(false,comparisonCandidate);

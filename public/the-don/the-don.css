@@ -97,3 +97,6 @@
 #utility-plan-editor button{min-width:0;min-height:44px;white-space:normal}
 #utility-plan-editor button:disabled{opacity:.6;cursor:default}
 @media(max-width:520px){.campaign-loadout-list{grid-template-columns:minmax(0,1fr)}}
+
+#utility-compare-scope{margin:0;font-size:.8rem;line-height:1.42;color:var(--muted);overflow-wrap:anywhere}
+#utility-compare-pin{justify-self:start;min-height:44px;max-width:100%;white-space:normal;text-align:left}
