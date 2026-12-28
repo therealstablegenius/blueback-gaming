@@ -1,0 +1,6 @@
+{
+  before: { triangles: 360, vertices: 282, batches: 4 },
+  high: { triangles: 1872, vertices: 2298, batches: 12 },
+  medium: { triangles: 1312, vertices: 1702, batches: 12 },
+  mobile: { triangles: 1032, vertices: 1402, batches: 12 }
+}
