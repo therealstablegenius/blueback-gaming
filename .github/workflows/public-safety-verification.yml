@@ -1,0 +1,47 @@
+name: Public safety release verification
+
+# Validation only; no pushes, deployment jobs, production credentials or feed ingestion.
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'axiom0-casino/floor/public-safety-manager.js'
+      - 'docs/public-safety-manager.md'
+      - 'test-public-safety-manager.mjs'
+      - '.github/workflows/public-safety-verification.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  source-catalog:
+    name: Source catalog and fictional replay
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --input-type=module --check < axiom0-casino/floor/public-safety-manager.js
+      - run: node --test test-public-safety-manager.mjs
+      - run: python3 gis/test_ems_context.py && python3 gis/test_ems_replay.py
+
+  game-regression:
+    name: Existing games and full release regression
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      # Build first: character-motion release tests import assembled assets.
+      - run: npm run build:casino
+      - run: npm run test:genine
+      - run: npm run verify:saas
