@@ -79,3 +79,52 @@ test('read denial and malformed Garden data never trigger a destructive replacem
  assert.deepEqual(readGarden(a.storage).courses,{mosaic:5,silt:2});
  assert.deepEqual(readGarden(a.storage).support,{mosaic:4,silt:2});
 });
+
+test('temporary storage read failure retains the last readable fleet bests, but never writes the cached snapshot',()=>{
+ const a=fixture();
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{zephyr:0,cairn:4},support:{cairn:3},visited:['clinic'],meals:5}));
+ let accessible=true;
+ const guarded={getItem:key=>{if(!accessible)throw Error('SecurityError');return a.storage.getItem(key)},setItem:a.storage.setItem};
+ const records=createMobilityRecords(()=>guarded);
+ assert.equal(records.read().persistent,true);
+ accessible=false;
+ const interrupted=records.read();
+ assert.equal(interrupted.persistent,false);
+ assert.deepEqual(interrupted.profile.courses,{zephyr:0,cairn:4});
+ assert.deepEqual(interrupted.profile.support,{cairn:3});
+ // Last-known scores remain visible alongside newly earned session records.
+ interrupted.profile.courses.cairn=99;
+ const result=records.complete('silt',2,1);
+ assert.deepEqual(result.profile.courses,{zephyr:0,cairn:4,silt:2});
+ assert.deepEqual(result.profile.support,{cairn:3,silt:1});
+ assert.equal(result.persistent,false);
+ assert.equal(a.calls.length,0);
+ assert.equal(orderedFleet({profile:result.profile,progress:'untried'}).some(c=>c.id==='zephyr'),false);
+ // A fresh read takes precedence; do not resurrect a record removed by another
+ // session or replace unrelated Garden progress with the stale snapshot.
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{zephyr:5},visited:['mess'],meals:8,lastMeal:'fruit'}));
+ accessible=true;
+ const recovered=records.complete('silt',1,0);
+ assert.deepEqual(recovered.profile.courses,{zephyr:5,silt:2});
+ assert.deepEqual(recovered.profile.support,{silt:1});
+ assert.deepEqual(recovered.profile.visited,['mess']);
+ assert.equal(recovered.profile.meals,8);
+ assert.equal(recovered.persistent,true);
+ assert.equal(a.calls.length,1);
+ assert.deepEqual(readGarden(a.storage),recovered.profile);
+});
+
+test('malformed storage after a valid read keeps last-known scores without overwriting raw bytes',()=>{
+ const a=fixture();
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{deepwatch:4}}));
+ const records=createMobilityRecords(()=>a.storage);
+ assert.equal(records.read().profile.courses.deepwatch,4);
+ for(const raw of ['{malformed','null','[]','7']){
+  a.bag.set(GARDEN_KEY,raw);
+  const result=records.complete('zephyr',2);
+  assert.deepEqual(result.profile.courses,{zephyr:2,deepwatch:4});
+  assert.equal(result.persistent,false);
+  assert.equal(a.bag.get(GARDEN_KEY),raw);
+  assert.equal(a.calls.length,0);
+ }
+});

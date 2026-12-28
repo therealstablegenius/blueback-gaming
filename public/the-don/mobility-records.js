@@ -13,15 +13,21 @@ const matches=(base,next)=>['courses','support'].every(group=>
  Object.entries(next[group]).every(([id,score])=>Object.hasOwn(base[group],id)&&base[group][id]===score));
 
 export function createMobilityRecords(getStorage){
- let session=normalizeGarden({});
+ let session=normalizeGarden({}),lastReadable=normalizeGarden({});
  function access(){
   // Merely evaluating window.localStorage can throw on sandboxed origins.
   // Do not write if reading/decoding fails: the old Garden may still exist.
   try{
    const storage=getStorage(),raw=storage.getItem(GARDEN_KEY),value=raw==null||raw===''?{}:JSON.parse(raw);
    if(value===null||typeof value!=='object'||Array.isArray(value))throw Error('Invalid Garden record');
-   return {storage,base:normalizeGarden(value)};
-  }catch{return {storage:null,base:normalizeGarden({})}}
+   lastReadable=normalizeGarden(value);
+   return {storage,base:lastReadable};
+  }catch{
+   // Read-only fallback: keep already observed scores visible during a
+   // temporary denial or corrupt read. The next successful read replaces
+   // this snapshot; it is never used as a base for a persistent write.
+   return {storage:null,base:lastReadable};
+  }
  }
  function read(){
   const {storage,base}=access(),profile=merge(base,session);

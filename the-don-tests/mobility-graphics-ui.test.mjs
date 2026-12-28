@@ -244,9 +244,12 @@ test('hangar preview uses the actual PBR adapter and releases it before live gra
   assert.equal(saved.get(gardenKey),seeded);assert.equal(writes,0);
   assert.equal($('fleet-record-source').hidden,true);assert.equal(inspections.length,beforeProgress);
   // Invalid storage stays read-only and discloses the limited record view.
-  saved.set(gardenKey,'{bad');changeProgress('complete');assert.deepEqual(listIds(),[]);
+  // Keep the last readable best until a successful refresh replaces it.
+  saved.set(gardenKey,'{bad');changeProgress('complete');assert.deepEqual(listIds(),['puffer']);
+  assert.match($('selected-record').textContent,/local save unavailable/);
   assert.equal($('fleet-record-source').hidden,false);assert.equal(saved.get(gardenKey),'{bad');
-  saved.delete(gardenKey);changeProgress('all');assert.equal($('fleet-record-source').hidden,true);
+  saved.delete(gardenKey);changeProgress('complete');assert.deepEqual(listIds(),[]);
+  assert.equal($('fleet-record-source').hidden,true);changeProgress('all');
   assert.equal(listIds().length,33);assert.equal(writes,0);
   // Another reference persists across sorting and launching a different
   // selection; it cannot substitute itself for the selected course.
