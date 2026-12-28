@@ -3,8 +3,8 @@ import {box,model,environment} from './practice3d-models.js';
 import * as C from './evidence-core.js';
 const $=id=>document.getElementById(id),canvas=$('view'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const actions=['insert','close','read','open','remove','accept','pause','resume'];
-const stageNames={reference:'Reference calibration',check:'Independent reference check',A:'Test block A',B:'Test block B'};
-const instructions='Seat the block. Close the jaw to contact. Capture three readings. Open the jaw and remove the block, then accept the evidence. Repeat with the reference for independent verification, then measure A and B.';
+const stageNames={reference:'Reference calibration',check:'Independent reference check',A:'Test block A',B:'Test block B',final:'Final reference check'};
+const instructions='Seat the block. Close the jaw to contact. Capture three readings. Open the jaw and remove the block, then accept the evidence. Repeat with the reference for preliminary verification, then measure A and B. Re-seat and measure the reference once more. A failed final check discards the batch and requires recalibration.';
 let s=C.create(),renderer,scene,camera,jaw,digitalDisplay,blocks={},keys={},hits=[],ready=false,dirty=true,last=0,acc=0,frame=0,active=!document.hidden;
 const fixed=-.75,baseY=1.53,fmt=x=>x===null||x===undefined?'—':(x/1000).toFixed(3);
 function label(g,title,x,y,z,w=1,h=.25){
@@ -49,7 +49,7 @@ function visuals(){if(!ready)return;jaw.position.set(fixed+s.gap/1000,baseY,-.04
  ctx.fillStyle='#a9f5d4';ctx.font='bold 46px monospace';ctx.fillText(data?'RAW '+fmt(data.rawMean):'GAP '+fmt(s.gap),256,85,475);tex.needsUpdate=true;
  dirty=true;
 }
-function sync(){const data=C.summary(s,s.stage);$('gap').textContent=fmt(s.gap)+' units';$('raw').textContent=data?fmt(data.rawMean)+' / '+fmt(data.spread)+' ('+data.count+'/3)':'—';$('corrected').textContent=fmt(data?.corrected);$('offset').textContent=fmt(s.offset);$('check').textContent=s.verified?'Verified (classroom tolerance)':'Pending';$('ticks').textContent=String(s.tick);
+function sync(){const data=C.summary(s,s.stage);$('gap').textContent=fmt(s.gap)+' units';$('raw').textContent=data?fmt(data.rawMean)+' / '+fmt(data.spread)+' ('+data.count+'/3)':'—';$('corrected').textContent=fmt(data?.corrected);$('offset').textContent=fmt(s.offset);$('check').textContent=s.finalVerified&&s.complete?'Final check passed (classroom tolerance)':s.verified?'Pre-check passed; final pending':'Pending';$('failure').textContent=s.lastFailure?'Batch rejected: '+(s.lastFailure.stage==='final'?'final':'preliminary')+' check residual '+fmt(s.lastFailure.residual)+' units; '+s.lastFailure.discardedSamples+' sample readings discarded. '+(s.complete?'Replacement batch verified.':'Recalibrate and repeat.'):'No rejected batches.';$('ticks').textContent=String(s.tick);
  const prompt=s.complete?'Verified synthetic evidence ready.':stageNames[s.stage]+': '+(s.target!==null?(s.paused?'Motion paused.':'Jaw moving.') : s.seated===null?(data?.count===3?'Accept evidence.':'Seat block.') : s.gap===C.MODEL.open?(data?.count===3?'Remove block.':'Close jaw.') : data?.count===3?'Open jaw.':'Capture reading.');
  if($('feedback').textContent!==prompt)$('feedback').textContent=prompt;
  for(const a of actions)$(a).disabled=!ready||!C.allowed(s,a);$('export').disabled=!ready||!s.complete;$('reset').disabled=!ready;$('scenario').disabled=!ready;
@@ -63,7 +63,7 @@ function loop(t){frame=0;if(!ready||!active)return;
 }
 function fail(){ready=false;cancelAnimationFrame(frame);frame=0;$('graphics').textContent='3D unavailable — exercise disabled. Reload to recover.';sync();}
 for(const a of actions)$(a).addEventListener('click',()=>perform(a));
-$('reset').addEventListener('click',()=>{if(!ready)return;s=C.create($('scenario').value==='bias');acc=0;visuals();sync();draw();});
+$('reset').addEventListener('click',()=>{if(!ready)return;s=C.create($('scenario').value);acc=0;visuals();sync();draw();});
 $('export').addEventListener('click',()=>{if(!ready)return;const data=C.outcome(s);if(!data)return;const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='blueback-fictional-evidence.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});
 $('narrate').addEventListener('click',()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(instructions));}else $('feedback').textContent=instructions;});
 canvas.addEventListener('pointerup',e=>{if(!ready)return;const r=canvas.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2(2*(e.clientX-r.left)/r.width-1,1-2*(e.clientY-r.top)/r.height),camera);const hit=ray.intersectObjects(hits,false)[0];if(hit)perform(hit.object.userData.action);});
