@@ -1,0 +1,109 @@
+[
+  {
+    "path": "/",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/kc-3d",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/truth-ave",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/i70",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/diesel",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/train",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/london",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/sky-run",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/river-run",
+    "http": "200",
+    "curlExit": 0
+  },
+  {
+    "path": "/health",
+    "http": "200",
+    "curlExit": 0,
+    "keys": [
+      "ok",
+      "mode",
+      "ts"
+    ],
+    "ok": true
+  },
+  {
+    "path": "/api/kmkc-air",
+    "http": "200",
+    "curlExit": 0,
+    "keys": [
+      "airport",
+      "source",
+      "state",
+      "attribution",
+      "at",
+      "tracks"
+    ],
+    "state": "NOT_CONFIGURED",
+    "source": "OBSERVED",
+    "trackCount": 0
+  },
+  {
+    "path": "/api/kc-rail",
+    "http": "200",
+    "curlExit": 0,
+    "keys": [
+      "state",
+      "source",
+      "at",
+      "attribution",
+      "tracks"
+    ],
+    "state": "NOT_CONFIGURED",
+    "source": "NONE",
+    "trackCount": 0
+  },
+  {
+    "path": "/api/kmci-air",
+    "http": "404",
+    "curlExit": 0
+  },
+  {
+    "path": "/build.json",
+    "http": "200",
+    "curlExit": 0,
+    "keys": [
+      "id",
+      "commit",
+      "builtAt",
+      "fingerprint",
+      "controls",
+      "sha256"
+    ],
+    "commit": "1b2405d45bf5c1654bd03051095586ec12e5153e",
+    "builtAt": "2026-12-28T08:22:15.486Z"
+  }
+]
