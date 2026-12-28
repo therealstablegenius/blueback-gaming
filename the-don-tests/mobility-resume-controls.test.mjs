@@ -7,6 +7,7 @@ import * as core from '../public/the-don/mobility-core.js';
 import {MobilityInput,MobilityMotion} from '../public/the-don/mobility-input.js';
 import {suspendMobilityForGraphics} from '../public/the-don/mobility-graphics.js';
 import {createMobilityRecords} from '../public/the-don/mobility-records.js';
+import {GARDEN_KEY} from '../public/the-don/garden-profile.js';
 import {browseFleet,FLEET_PROGRESS_LABELS,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison} from '../public/the-don/mobility-hangar.js';
 
 const virtualPad=(buttons=[],axes=[0,0])=>[{index:0,id:'virtual',connected:true,mapping:'standard',axes,buttons:Array.from({length:16},(_,i)=>({pressed:buttons.includes(i),value:+buttons.includes(i)}))}];
@@ -68,7 +69,8 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  $('hangar').append(...['role','episode','quality','categories','fleet-order','fleet-progress','fleet-reset-filters','fleet-retry-records','fleet','inspect-vehicle','start','vehicle-inspection'].map($));
  $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-quality'].map($));
  $('result').append($('result-retry-records'),$('again'),$('retry'));
- const storage=recordStorage??{getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(){}};
+ const listeners=new Map(),storage=recordStorage??{getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(type,fn){const list=listeners.get(type)??[];list.push(fn);listeners.set(type,list)}};
+ const emit=(type,event={})=>{for(const fn of listeners.get(type)??[])fn(event)};
  const exits=[];win.parent=embedded?{postMessage:(message,origin)=>exits.push({message,origin})}:win;
  $('campaign-return').onclick=()=>exits.push({route:'standalone'});
  $('vehicle-preview-close').onclick=()=>{$('vehicle-inspection').hidden=true;$('inspect-vehicle').focus()};
@@ -77,7 +79,7 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  // This test-only wrapper binds the real imported logic and runs the exact
  // mobility.js top-level code with a fake DOM instead of a browser.
  const bindings={...core,MobilityInput,MobilityMotion,suspendMobilityForGraphics,createMobilityRecords,browseFleet,FLEET_PROGRESS_LABELS,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison,
-  MobilityRenderer:renderer,createAssetPreview:()=>({show(){$('vehicle-inspection').hidden=false;$('vehicle-preview-title').focus()},close(){$('vehicle-inspection').hidden=true}}),
+  GARDEN_KEY,MobilityRenderer:renderer,createAssetPreview:()=>({show(){$('vehicle-inspection').hidden=false;$('vehicle-preview-title').focus()},close(){$('vehicle-inspection').hidden=true}}),
   document:doc,window:win,localStorage:storage,location:{origin:'https://example.test',search:'?vehicle='+craft+'&episode='+chapter+'&role='+role+(embedded?'&embedded=1':'')},
   navigator:{getGamepads:()=>pads},performance:{now:()=>now},requestAnimationFrame:raf,cancelAnimationFrame(){}};
  const source=readFileSync(new URL('../public/the-don/mobility.js',import.meta.url),'utf8').replace(/^import .*$/gm,'');
@@ -86,7 +88,7 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const set=(buttons=[],axes=[0,0])=>{pads=virtualPad(buttons,axes)};
  const snap=()=>win.TheDonMobility.snapshot();
  if(autoStart){$('start').click();tick(2);assert.equal(snap().status,'playing');assert.equal(snap().role,role);assert.equal(snap().episode,chapter);assert.equal(snap().id,craft)}
- return {$,tick,set,snap,exits,draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]}};
+ return {$,tick,set,snap,exits,emit,storage,draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]}};
 }
 const controls=s=>[s.player.x,s.player.y,s.throttle,s.auxUses];
 test('real vehicle event loop requires neutral after pause-button and controller-menu resume, without blocking normal fresh controls',()=>{
@@ -264,4 +266,58 @@ test('hangar retry refreshes record facets from authoritative storage and retain
  assert.equal($('fleet-progress').value,'untried');assert.equal($('episode').value,'5');assert.equal($('role').value,'ally');
  assert.equal($('comparison-reference').textContent,'Zephyr Escort Jet (reference)');
  assert.equal(f.snap(),null);
+});
+
+test('external Garden changes update only vehicle records, retaining the selected craft, focus and pinned comparison',()=>{
+ let raw=JSON.stringify({courses:{zephyr:0}}),writes=0;
+ const storage={getItem:k=>k===GARDEN_KEY?raw:null,setItem:()=>writes++};
+ const f=fixture('don',5,'zephyr',{autoStart:false,recordStorage:storage}),$=f.$;
+ $('fleet-pin').click();
+ $('fleet-order').value='untried';$('fleet-progress').value='all';$('categories').children[0].click();
+ const choose=id=>$('fleet').children.find(e=>e.dataset.craft===id);
+ choose('cairn').click();choose('cairn').focus();
+ const untouched=$('fleet').children;
+ raw=JSON.stringify({courses:{zephyr:0},meals:5});
+ f.emit('storage',{key:GARDEN_KEY,storageArea:storage});
+ assert.equal($('fleet').children,untouched,'unrelated Garden fields do not rebuild the list');
+ raw=JSON.stringify({courses:{zephyr:5,cairn:3},support:{cairn:2}});
+ f.emit('storage',{key:'other',storageArea:storage});
+ f.emit('storage',{key:GARDEN_KEY,storageArea:{}});
+ assert.equal($('fleet').children,untouched,'ignore other local keys and session storage');
+ f.emit('storage',{key:GARDEN_KEY,storageArea:storage,newValue:'ignored'});
+ assert.match($('selected-record').textContent,/3\/5 rings · 2\/5 support/);
+ assert.equal($('fleet').ownerDocument.activeElement,choose('cairn'));
+ assert.match($('comparison-reference').textContent,/Zephyr/);
+ assert.match($('comparison-selected').textContent,/Cairn/);
+ assert.equal($('role').value,'don');assert.equal($('episode').value,'5');
+ $('fleet-progress').value='rings';$('categories').children[0].click();
+ choose('cairn').focus();
+ raw=JSON.stringify({courses:{zephyr:5,cairn:5},support:{cairn:5}});
+ f.emit('storage',{key:GARDEN_KEY,storageArea:storage});
+ assert.equal($('fleet').children.length,0);
+ assert.equal($('start').disabled,true);
+ assert.equal($('fleet').ownerDocument.activeElement,$('fleet-progress'));
+ assert.match($('comparison-reference').textContent,/Zephyr/);
+ raw=null;f.emit('storage',{key:null,storageArea:storage});
+ assert.equal($('fleet').children.length,0);
+ assert.match($('fleet-progress').options[1].textContent,/33/);
+ assert.equal(writes,0);assert.equal(f.snap(),null);
+});
+
+test('return focus refreshes stale reads and complete debrief labels without replay or storage writes',()=>{
+ let raw=JSON.stringify({courses:{cairn:0}}),writes=0;
+ const storage={getItem:k=>k===GARDEN_KEY?raw:null,setItem:(k,v)=>{writes++;raw=v}};
+ const f=fixture('ally',9,'cairn',{recordStorage:storage}),$=f.$;
+ const active=f.snap();const draws=f.draws();
+ raw=JSON.stringify({courses:{cairn:5},support:{cairn:4}});
+ f.emit('storage',{key:GARDEN_KEY,storageArea:storage});
+ assert.deepEqual(f.snap(),active);assert.equal(f.draws(),draws);
+ for(let i=0;i<10000&&f.snap()?.status==='playing';i++)f.tick();
+ assert.equal(f.snap().status,'complete');
+ const frozen=f.snap(),rows=$('result-checkpoints').children,before=writes;
+ raw=JSON.stringify({courses:{cairn:5},support:{cairn:5}});
+ f.emit('focus');
+ assert.match($('result-score').textContent,/Local best 5\/5/);
+ assert.deepEqual(f.snap(),frozen);assert.equal($('result-checkpoints').children,rows);
+ assert.equal(writes,before);
 });

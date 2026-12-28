@@ -64,7 +64,7 @@ test('quota failure retains local and session bests without replacing other Gard
  assert.equal(records.read().persistent,true);
 });
 test('read denial and malformed Garden data never trigger a destructive replacement',()=>{
- for(const raw of ['{malformed','null','[]','7']){
+ for(const raw of ['','{malformed','null','[]','7']){
   const a=fixture();a.bag.set(GARDEN_KEY,raw);
   const records=createMobilityRecords(()=>a.storage),result=records.complete('deepwatch',5);
   assert.equal(result.persistent,false);assert.equal(result.profile.courses.deepwatch,5);
@@ -119,7 +119,7 @@ test('malformed storage after a valid read keeps last-known scores without overw
  a.bag.set(GARDEN_KEY,JSON.stringify({courses:{deepwatch:4}}));
  const records=createMobilityRecords(()=>a.storage);
  assert.equal(records.read().profile.courses.deepwatch,4);
- for(const raw of ['{malformed','null','[]','7']){
+ for(const raw of ['','{malformed','null','[]','7']){
   a.bag.set(GARDEN_KEY,raw);
   const result=records.complete('zephyr',2);
   assert.deepEqual(result.profile.courses,{zephyr:2,deepwatch:4});

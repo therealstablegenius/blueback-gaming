@@ -18,7 +18,7 @@ export function createMobilityRecords(getStorage){
   // Merely evaluating window.localStorage can throw on sandboxed origins.
   // Do not write if reading/decoding fails: the old Garden may still exist.
   try{
-   const storage=getStorage(),raw=storage.getItem(GARDEN_KEY),value=raw==null||raw===''?{}:JSON.parse(raw);
+   const storage=getStorage(),raw=storage.getItem(GARDEN_KEY),value=raw==null?{}:JSON.parse(raw);
    if(value===null||typeof value!=='object'||Array.isArray(value))throw Error('Invalid Garden record');
    lastReadable=normalizeGarden(value);
    return {storage,base:lastReadable};

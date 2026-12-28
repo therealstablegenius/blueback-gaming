@@ -3,6 +3,7 @@ import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {suspendMobilityForGraphics} from './mobility-graphics.js';
 import {createMobilityRecords} from './mobility-records.js';
+import {GARDEN_KEY} from './garden-profile.js';
 import {browseFleet,FLEET_PROGRESS_LABELS,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison} from './mobility-hangar.js';
 import {createAssetPreview} from './arsenal-preview.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
@@ -46,6 +47,10 @@ for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;
 chosen=entry.vehicle;$('episode').value=String(entry.episode);$('role').value=entry.role;
 if(embedded){$('episode').disabled=true;$('role').disabled=true}
 function hangarProfile(){return records.read()}
+// Only the vehicle score fields and save status affect this screen. A meal,
+// visit or other Garden event must not replace focused buttons or preview art.
+const recordKey=record=>JSON.stringify([record.persistent,record.profile.courses,record.profile.support]);
+let displayedRecordKey=null;
 function updateComparison(record=hangarProfile()){
  const pin=$('fleet-pin'),panel=$('fleet-comparison');
  const view=fleetComparison(referenceCraft,selectionAvailable?chosen:null,{...record,embedded});
@@ -78,6 +83,7 @@ $('fleet-unpin').onclick=()=>{
 function select(id,record=hangarProfile()){if(state||!visibleCraftIds.has(id))return;if(chosen!==id)inspection.close();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id));updateComparison(record)}
 function list(){renderHangar(hangarProfile())}
 function renderHangar(record,retried=false){
+ displayedRecordKey=recordKey(record);
  const query=$('fleet-search').value,progress=$('fleet-progress');
  const {crafts,counts}=browseFleet({kind:category,order:$('fleet-order').value,embedded,profile:record.profile,query,progress:progress.value});
  for(const option of progress.options){
@@ -249,6 +255,7 @@ function pollPad(){
  return pad;
 }
 function updateDebriefRecord(s,record){
+ displayedRecordKey=recordKey(record);
  $('result-score').textContent=s.cleared+' of '+s.gates.length+' gates cleared · '+s.auxUses+' auxiliary activations.'+(s.support?' '+supportStatus(s).label+': '+s.support.completed+'/5'+(record.persistent?' · Local best ':' · Available best ')+(record.profile.support[s.craft.id]||0)+'/5.':'');
  $('result-best').textContent=(record.persistent?'Local course best ':'Course best (local save unavailable) ')+(record.profile.courses[s.craft.id]||0)+' / '+s.gates.length;
  $('result-retry-records').hidden=record.persistent;
@@ -340,10 +347,39 @@ for(const b of document.querySelectorAll('[data-motion]')){
 }
 function suspendInput(){held.clear();padInput.reset();if(state?.status==='playing')pause()}
 window.addEventListener('blur',()=>{visible=false;suspendInput()});
-window.addEventListener('focus',()=>{visible=!document.hidden;last=performance.now()});
+// Local record notifications are presentation-only. Read the current storage,
+// not event.newValue (another write may have followed it); never auto-retry a
+// pending save or refresh a live/paused operation.
+function refreshAvailableRecords(){
+ if(state&&state.status!=='complete')return;
+ const record=records.read();
+ if(recordKey(record)===displayedRecordKey)return;
+ const focused=document.activeElement,craftId=focused?.dataset?.craft;
+ if(state){
+  updateDebriefRecord(state,record);
+  if(focused===$('result-retry-records')&&focused.hidden)$('again').focus({preventScroll:true});
+  return;
+ }
+ renderHangar(record);
+ if(craftId){
+  const button=[...$('fleet').querySelectorAll('button')].find(b=>b.dataset.craft===craftId);
+  (button??$('fleet-progress')).focus({preventScroll:true});
+ }else if(focused&&(focused.hidden||focused.disabled||!focused.getClientRects().length)){
+  // The selected operation or an inspection opener may no longer match a
+  // record filter. Recover focus without inadvertently starting a course.
+  $('fleet-progress').focus({preventScroll:true});
+ }
+}
+window.addEventListener('storage',event=>{
+ if(event.key!==GARDEN_KEY&&event.key!==null)return;
+ // Session storage and unrelated keys are not authoritative Garden records.
+ try{if(event.storageArea!==window.localStorage)return}catch{return}
+ refreshAvailableRecords();
+});
+window.addEventListener('focus',()=>{visible=!document.hidden;last=performance.now();refreshAvailableRecords()});
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;last=performance.now();if(!visible)suspendInput()});
 window.addEventListener('pagehide',()=>{inspection.close();cancelAnimationFrame(raf);raf=0;suspendInput();if(state)hangar()});
-window.addEventListener('pageshow',()=>{visible=!document.hidden;last=performance.now();if(!raf)raf=requestAnimationFrame(frame)});
+window.addEventListener('pageshow',()=>{visible=!document.hidden;last=performance.now();refreshAvailableRecords();if(!raf)raf=requestAnimationFrame(frame)});
 raf=requestAnimationFrame(frame);
 window.TheDonMobility={snapshot:()=>state?mobilitySnapshot(state):null,graphics:()=>state&&renderer?renderer.telemetry():null};document.body.dataset.ready='true';
 
