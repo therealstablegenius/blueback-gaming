@@ -1,0 +1,94 @@
+// Local-only browser integration gate for the assembled KC 3D call manager.
+// The public map and radio providers are never contacted. Existing KC map
+// fixtures stand in for terrain/roads; all call exercises are invented.
+import { chromium } from '../engine/axiom/node_modules/playwright/index.mjs';
+import assert from 'node:assert/strict';
+import { MachineCore } from '../src/machine.ts';
+import { localServer, openStore } from '../local.mjs';
+import { fakeSources } from './kc-fixture.mjs';
+
+const store = openStore(), cache = new Map();
+const server = localServer(new MachineCore(store), {
+  assetsDir: 'dist-casino', kcFetch: fakeSources(),
+  kcCache: { match: async k => cache.get(k)?.clone(), put: async (k,v) => cache.set(k,v) },
+});
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const origin = 'http://127.0.0.1:' + server.address().port;
+let browser;
+try {
+  browser = await chromium.launch({
+    args: ['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--mute-audio'],
+  });
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, serviceWorkers: 'block' });
+  const radioAttempts = [], pageErrors = [];
+  // Block external requests BEFORE opening the page, including any future
+  // radio/incident ingestion regression. No external listening link is clicked.
+  await ctx.route('**/*', route => {
+    const req = route.request(), u = new URL(req.url());
+    if (/broadcastify|radioreference/i.test(u.hostname)) radioAttempts.push(u.hostname);
+    if (u.origin !== origin || req.method() !== 'GET') return route.abort();
+    if (/\.(mp3|wav|ogg|m4a|mp4|webm)$/i.test(u.pathname)) return route.abort();
+    if (u.pathname.startsWith('/api/') && !u.pathname.startsWith('/api/kc/')) return route.fulfill({ status: 503, body: 'Fixture: unavailable' });
+    return route.continue();
+  });
+  const page = await ctx.newPage();
+  await page.routeWebSocket('**/*', ws => ws.close());
+  page.on('pageerror', e => pageErrors.push(e.message));
+  await page.goto(origin + '/kc-3d?quality=low', { waitUntil: 'domcontentloaded', timeout: 45000 });
+  await page.waitForFunction(() => !!window.KC3D?.callManager, null, { timeout: 120000 });
+  const launcher = page.getByRole('button', { name: 'Public safety calls', exact: true });
+  const dialog = page.getByRole('dialog', { name: 'Public safety call manager' });
+  await launcher.click();
+  await dialog.waitFor({ state: 'visible' });
+  const label = await dialog.innerText();
+  assert.match(label, /SIM only/);
+  assert.match(label, /Monthly KCPD-dispatched records, not EMS demand or live calls/);
+  assert.match(label, /Official static GIS facilities, not live incidents/);
+  assert.match(label, /2026-12-07/);
+  assert.match(label, /2026-11-02/);
+  const listening = await dialog.locator('a[href*="broadcastify.com"]').evaluateAll(links =>
+    links.map(a => ({ href: a.href, target: a.target, rel: a.rel })));
+  assert.equal(listening.length, 3, 'three service labels');
+  assert.equal(new Set(listening.map(a => a.href)).size, 2, 'two distinct references, not measured coverage');
+  assert.ok(listening.every(a => a.target === '_blank' && a.rel.includes('noopener') && a.rel.includes('noreferrer')));
+  assert.equal(await dialog.locator('iframe,audio,video,object,embed').count(), 0, 'links only');
+  assert.equal(await dialog.getByRole('button', { name: 'Auto SIM off' }).getAttribute('aria-pressed'), 'false');
+  const snapshot = () => page.evaluate(() => window.KC3D.callManager.snapshot());
+  assert.deepEqual(await snapshot(), []);
+  for (const [service,name] of [['POLICE','Police exercise'],['FIRE','Fire exercise'],['EMS','EMS exercise']]) {
+    await dialog.getByRole('button', { name, exact: true }).click();
+    const calls = await snapshot();
+    const c = calls.at(-1);
+    assert.equal(c.service, service);
+    assert.equal(c.source, 'SIM');
+    assert.equal(c.status, 'QUEUED');
+    assert.match(c.id, /^SIM-/);
+    assert.ok(!Object.keys(c).some(k => /latitude|longitude|location|address|patient|responderPosition|gps/i.test(k)));
+  }
+  assert.equal((await snapshot()).length, 3);
+  await dialog.getByRole('button',{name:'Advance SIM queue'}).click();
+  assert.equal((await snapshot())[0].status,'ASSIGNED_SIM');
+  assert.ok((await page.evaluate(() => window.KC3D.callManager.activeVehicles())).every(v => v.source === 'SIM'));
+  await dialog.getByRole('button',{name:'Advance SIM queue'}).click();
+  assert.equal((await snapshot())[0].status,'COMPLETE_SIM');
+  assert.equal(await dialog.getByRole('button',{name:'File fictional municipal referral'}).count(),1);
+  // Do not file even a fictional referral in this smoke; docket integration
+  // is separately covered by the deterministic tests.
+  await dialog.getByRole('button',{name:'Close',exact:true}).click();
+  await dialog.waitFor({state:'hidden'});
+  await launcher.click();
+  await dialog.waitFor({state:'visible'});
+  assert.equal((await snapshot()).length,3);
+  await dialog.getByRole('button',{name:'Clear',exact:true}).click();
+  assert.deepEqual(await snapshot(),[]);
+  assert.match(await dialog.innerText(),/No simulated calls queued/);
+  assert.deepEqual(radioAttempts, [], 'No automatic radio request (even blocked)');
+  assert.equal(ctx.pages().length, 1, 'No listening popup was opened');
+  assert.deepEqual(pageErrors, [], 'Page errors');
+  console.log('KC 3D assembled browser: panel, source vintage, link isolation, three SIM exercises, progress, referral control and clear passed.');
+  await ctx.close();
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolve => server.close(resolve));
+  store.db.close();
+}
