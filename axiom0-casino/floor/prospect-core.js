@@ -1320,127 +1320,167 @@ var EPISODE_JOB26 = Object.freeze({
     { type: "reach", ...PE26.jamesReedBannister, say: "James A. Reed and Bannister, the last corner, the first flakes mixing into the rain and night-patrol stance to the end: hands visible, voice low, defense only. Every tree checked as carefully at the finish as at the start, because the last tree on a count matters exactly as much as the first. You call the walk in: the count restored, the lots accounted for, the corridor logged on the night the mix came in. In the margin, the twenty-sixth line presents its tree count — every total blank, the leaving falling forever, signature line open. You close the log on it, unsigned. A tree counted is a city that knows what it kept and what it let go, or it is nothing. That is not the darkness. That is the line the darkness cannot cross without a signature.", skill: "blade", xp: 40 }
   ])
 });
-
-// truth-ave-episodes/episode-027-the-closing-window.js
 var EPISODE27 = Object.freeze({
-  id: 'ep027-the-closing-window',
+  id: "ep027-the-closing-window",
   episode: 27,
-  title: 'THE CLOSING WINDOW',
+  title: "THE CLOSING WINDOW",
   darknessLevel: 27,
   darkness: Object.freeze({
     nightShare: 0.999995,
-    weather: 'East Kansas City into Independence, the last full night before a public comment window closes, cold settling into every low cut of the U.S. 40 corridor, and a road everyone uses and almost no one has spoken for',
-    stakes: 'Walk the three-mile corridor honestly: verify stop by stop that public comments about the road were actually filed before the 4 p.m. deadline, log the ones the margin tried to leave unspoken, and reach the last corner before the window closes and silence gets recorded as consent — leaving a city rebuilt on a road nobody was ever heard on.',
-    paranormal: 'Ledger pressure: twenty-seven lines now. The twenty-seventh is a comment form with the comment left blank, so any silence can be filed forever as agreement.',
+    weather: "East Kansas City into Independence, the last full night before a public comment window closes, cold settling into every low cut of the U.S. 40 corridor, and a road everyone uses and almost no one has spoken for",
+    stakes: "Walk the three-mile corridor honestly: verify stop by stop that public comments about the road were actually filed before the 4 p.m. deadline, log the ones the margin tried to leave unspoken, and reach the last corner before the window closes and silence gets recorded as consent — leaving a city rebuilt on a road nobody was ever heard on.",
+    paranormal: "Ledger pressure: twenty-seven lines now. The twenty-seventh is a comment form with the comment left blank, so any silence can be filed forever as agreement."
   }),
   newsHook: Object.freeze({
-    source: 'Daily Kansas City News (Dec 26, 2026): Route 40 could change between Kansas City and Independence, residents have until Monday Dec 28, 2026 at 4 p.m. to weigh in; MoDOT U.S. Route 40 improvement project, I-435 to Blue Ridge Boulevard, about three miles, construction anticipated 2028-2029',
-    stories: ['Daily Kansas City News reported on Dec 26, 2026 that MoDOT is accepting public feedback until 4 p.m. Monday, Dec 28, 2026 on a proposed U.S. Route 40 improvement project between I-435 and Blue Ridge Boulevard in Kansas City and Independence. No names are used here.'],
-    fictionalized: 'No real resident, commenter, or official is depicted or named, and no real public comment is recreated. The comment keeper, the fictional unfiled-comment count, and the five stops are invented; only the civic situation — a deadline deciding whether a city is heard on its own road — is drawn from the news.',
+    source: "Daily Kansas City News (Dec 26, 2026): Route 40 could change between Kansas City and Independence, residents have until Monday Dec 28, 2026 at 4 p.m. to weigh in; MoDOT U.S. Route 40 improvement project, I-435 to Blue Ridge Boulevard, about three miles, construction anticipated 2028-2029",
+    stories: ["Daily Kansas City News reported on Dec 26, 2026 that MoDOT is accepting public feedback until 4 p.m. Monday, Dec 28, 2026 on a proposed U.S. Route 40 improvement project between I-435 and Blue Ridge Boulevard in Kansas City and Independence. No names are used here."],
+    fictionalized: "No real resident, commenter, or official is depicted or named, and no real public comment is recreated. The comment keeper, the fictional unfiled-comment count, and the five stops are invented; only the civic situation — a deadline deciding whether a city is heard on its own road — is drawn from the news."
   }),
-  skillsExercised: Object.freeze(['pathfinder', 'raider', 'crag']),
+  skillsExercised: Object.freeze(["pathfinder", "raider", "crag"]),
   skills: Object.freeze({
-    crag: { name: 'Crag & Ironcraft', cityUse: 'Road-layer check on the east legs: read old pavement, grade and iron the way you read cut stone, and never call a planned road a built one.' },
-    aero: { name: 'Aero-Thermal Flight', cityUse: 'Cold-pool read over the corridor: air that sinks and stays in the low cuts tells you where ice, fog and silence all gather first.' },
-    blade: { name: 'Blade', cityUse: 'Night-patrol stance at the last corner: defense only, hands visible, voice low, so anyone met on the dark shoulder meets a neighbor holding a logbook.' },
-    endurance: { name: 'High-Altitude Endurance', cityUse: 'The whole corridor at walking pace: three miles end to end, no stop checked faster because the deadline is near, no comment skipped because the hour is late.' },
-    pathfinder: { name: 'Pathfinder & Survey', cityUse: 'Comment survey the whole walk: trace each comment as filed or unfiled, and log the true record beside the blank one, without rounding silence into agreement.' },
-    raider: { name: 'Raider', cityUse: 'Overlook pass above the corridor plus relic lore: U.S. 40 is one of the old national roads, carried wagons, streetcars and highways, and its oldest lesson is that a road belongs to the people who are heard on it.' },
-  }),
+    crag: { name: "Crag & Ironcraft", cityUse: "Road-layer check on the east legs: read old pavement, grade and iron the way you read cut stone, and never call a planned road a built one." },
+    aero: { name: "Aero-Thermal Flight", cityUse: "Cold-pool read over the corridor: air that sinks and stays in the low cuts tells you where ice, fog and silence all gather first." },
+    blade: { name: "Blade", cityUse: "Night-patrol stance at the last corner: defense only, hands visible, voice low, so anyone met on the dark shoulder meets a neighbor holding a logbook." },
+    endurance: { name: "High-Altitude Endurance", cityUse: "The whole corridor at walking pace: three miles end to end, no stop checked faster because the deadline is near, no comment skipped because the hour is late." },
+    pathfinder: { name: "Pathfinder & Survey", cityUse: "Comment survey the whole walk: trace each comment as filed or unfiled, and log the true record beside the blank one, without rounding silence into agreement." },
+    raider: { name: "Raider", cityUse: "Overlook pass above the corridor plus relic lore: U.S. 40 is one of the old national roads, carried wagons, streetcars and highways, and its oldest lesson is that a road belongs to the people who are heard on it." }
+  })
 });
-
-// Real Kansas City / Independence points (lat/lon), all new this episode — none repeat Episodes 1–26.
 var PE27 = {
-  us40Hardy: { lat: 39.045500, lon: -94.470000, label: 'E US-40 Hwy & Hardy Ave' },
-  us40Sterling: { lat: 39.045500, lon: -94.485000, label: 'E US-40 Hwy & Sterling Ave' },
-  us40I435: { lat: 39.045500, lon: -94.455000, label: 'E US-40 Hwy & I-435' },
-  us40Noland: { lat: 39.045500, lon: -94.413000, label: 'E US-40 Hwy & Noland Rd' },
-  us40LeesSummit: { lat: 39.045500, lon: -94.362000, label: 'E US-40 Hwy & Lees Summit Rd' },
+  us40Hardy: { lat: 39.0455, lon: -94.47, label: "E US-40 Hwy & Hardy Ave" },
+  us40Sterling: { lat: 39.0455, lon: -94.485, label: "E US-40 Hwy & Sterling Ave" },
+  us40I435: { lat: 39.0455, lon: -94.455, label: "E US-40 Hwy & I-435" },
+  us40Noland: { lat: 39.0455, lon: -94.413, label: "E US-40 Hwy & Noland Rd" },
+  us40LeesSummit: { lat: 39.0455, lon: -94.362, label: "E US-40 Hwy & Lees Summit Rd" }
 };
-
 var EPISODE_JOB27 = Object.freeze({
-  id: 'ep027-the-closing-window',
-  name: 'EP 27 · THE CLOSING WINDOW',
+  id: "ep027-the-closing-window",
+  name: "EP 27 · THE CLOSING WINDOW",
   rank: 0,
   time: 600,
-  pay: 300, // play credits / AFK test tokens only, as in prospect-core.js
+  pay: 300,
+  // play credits / AFK test tokens only, as in prospect-core.js
   rep: 150,
-  brief:
-    'A road is about to be remade, and the window to be heard on it ' +
-    'closes Monday at four. A comment form with its comment left blank ' +
-    'is what the margin likes to file. Tonight you walk the corridor ' +
-    'with the comment keeper\u2019s log: Hardy, Sterling, the ' +
-    'I-435 crossing, Noland, and out to Lee\u2019s Summit Road — verifying ' +
-    'the comments at every stop, logging the true record, and keeping ' +
-    'silence from being filed as agreement before the window closes.',
+  brief: "A road is about to be remade, and the window to be heard on it closes Monday at four. A comment form with its comment left blank is what the margin likes to file. Tonight you walk the corridor with the comment keeper’s log: Hardy, Sterling, the I-435 crossing, Noland, and out to Lee’s Summit Road — verifying the comments at every stop, logging the true record, and keeping silence from being filed as agreement before the window closes.",
   steps: Object.freeze([
-    { type: 'reach', ...PE27.us40Hardy, say: 'Hardy and U.S. 40, early dark, and the survey begins the way every honest record begins: one stop, one comment, one voice accounted for. You read the road the way ironcraft reads a seam — old pavement under newer plans — and log what a filed comment looks like, so an unfiled one has something true to be measured against. In the keeper\u2019s log the first entries sit clean. Below them, faint as a pencil line erased, a blank form is already trying to file itself. You log the true record beside it. That is the whole job tonight.', skill: 'pathfinder', xp: 35 },
-    { type: 'reach', ...PE27.us40Sterling, say: 'Sterling and U.S. 40, and the overlook brings the relic lore with the height: this is one of the old national roads, and it has carried wagons, streetcars and whole lifetimes of commutes without ever once asking the people along it to stop being heard. Block by fictional block, the pattern shows — stops where comments arrived and were filed, and one stretch with no voice behind it and no filing beside it, as if its people had agreed all at once to say nothing. You log the true record beside the listed silence, and down the road the count holds again.', skill: 'raider', xp: 35 },
-    { type: 'reach', ...PE27.us40I435, say: 'The I-435 crossing, the middle of the corridor, and the ironcraft check is the whole structure at once: layers of road built on layers of road, each one certain it was the final version. Real roads are heavy and they get into the seams of everything. One stretch of the record here is perfect — and blank, its comment forms clean with no words on any of them, comments a blank page says were agreement because they were never spoken. You log it as what it is: silence is not agreement, it is an unfiled comment, and the false blanks go cold like the pavement they were written on.', skill: 'crag', xp: 35 },
-    { type: 'reach', ...PE27.us40Noland, say: 'Noland and U.S. 40, and the endurance check is the whole corridor at walking pace: a deadline this close tempts anyone to hurry, to skip, to call the last stops like the first. From the shoulder you can see the pattern the walk is buying: not a perfect night, but a true record actually kept, so no single voice stands unfiled in the dark. The phantom ledger wants the opposite arithmetic: forms blank, windows closed, silence filed forever as consent. You log the record as what it is tonight. Spoken, filed, recorded — not erased.', skill: 'endurance', xp: 35 },
-    { type: 'reach', ...PE27.us40LeesSummit, say: 'Lee\u2019s Summit Road and U.S. 40, the last corner, the window nearly closed and night-patrol stance to the end: hands visible, voice low, defense only. Every stop checked as carefully at the finish as at the start, because the last comment on a record matters exactly as much as the first. You call the walk in: the record restored, the corridor accounted for, the comments logged on the night before the window closed. In the margin, the twenty-seventh line presents its comment form — every comment blank, the silence filing forever, signature line open. You close the log on it, unsigned. A city heard on its own road is a city that knows what it asked for, or it is nothing. That is not the darkness. That is the line the darkness cannot cross without a signature.', skill: 'blade', xp: 40 },
-  ]),
+    { type: "reach", ...PE27.us40Hardy, say: "Hardy and U.S. 40, early dark, and the survey begins the way every honest record begins: one stop, one comment, one voice accounted for. You read the road the way ironcraft reads a seam — old pavement under newer plans — and log what a filed comment looks like, so an unfiled one has something true to be measured against. In the keeper’s log the first entries sit clean. Below them, faint as a pencil line erased, a blank form is already trying to file itself. You log the true record beside it. That is the whole job tonight.", skill: "pathfinder", xp: 35 },
+    { type: "reach", ...PE27.us40Sterling, say: "Sterling and U.S. 40, and the overlook brings the relic lore with the height: this is one of the old national roads, and it has carried wagons, streetcars and whole lifetimes of commutes without ever once asking the people along it to stop being heard. Block by fictional block, the pattern shows — stops where comments arrived and were filed, and one stretch with no voice behind it and no filing beside it, as if its people had agreed all at once to say nothing. You log the true record beside the listed silence, and down the road the count holds again.", skill: "raider", xp: 35 },
+    { type: "reach", ...PE27.us40I435, say: "The I-435 crossing, the middle of the corridor, and the ironcraft check is the whole structure at once: layers of road built on layers of road, each one certain it was the final version. Real roads are heavy and they get into the seams of everything. One stretch of the record here is perfect — and blank, its comment forms clean with no words on any of them, comments a blank page says were agreement because they were never spoken. You log it as what it is: silence is not agreement, it is an unfiled comment, and the false blanks go cold like the pavement they were written on.", skill: "crag", xp: 35 },
+    { type: "reach", ...PE27.us40Noland, say: "Noland and U.S. 40, and the endurance check is the whole corridor at walking pace: a deadline this close tempts anyone to hurry, to skip, to call the last stops like the first. From the shoulder you can see the pattern the walk is buying: not a perfect night, but a true record actually kept, so no single voice stands unfiled in the dark. The phantom ledger wants the opposite arithmetic: forms blank, windows closed, silence filed forever as consent. You log the record as what it is tonight. Spoken, filed, recorded — not erased.", skill: "endurance", xp: 35 },
+    { type: "reach", ...PE27.us40LeesSummit, say: "Lee’s Summit Road and U.S. 40, the last corner, the window nearly closed and night-patrol stance to the end: hands visible, voice low, defense only. Every stop checked as carefully at the finish as at the start, because the last comment on a record matters exactly as much as the first. You call the walk in: the record restored, the corridor accounted for, the comments logged on the night before the window closed. In the margin, the twenty-seventh line presents its comment form — every comment blank, the silence filing forever, signature line open. You close the log on it, unsigned. A city heard on its own road is a city that knows what it asked for, or it is nothing. That is not the darkness. That is the line the darkness cannot cross without a signature.", skill: "blade", xp: 40 }
+  ])
 });
-
-// truth-ave-episodes/episode-028-the-empty-seat.js
 var EPISODE28 = Object.freeze({
-  id: 'ep028-the-empty-seat',
+  id: "ep028-the-empty-seat",
   episode: 28,
-  title: 'THE EMPTY SEAT',
+  title: "THE EMPTY SEAT",
   darknessLevel: 28,
   darkness: Object.freeze({
     nightShare: 0.999996,
-    weather: 'East Kansas City on a Sunday game night, cold pooling over the parking lots of the Truman Sports Complex while the heat of a full bowl rises and thins above Arrowhead, and tens of thousands of people moving home through the dark at once',
-    stakes: 'Walk the sports-complex loop honestly: verify gate by gate and lot by lot which seats were truly claimed and which the margin marked empty, log the people a blank stub tried to erase, and reach the last gate before the count closes and an occupied city gets recorded as an absent one.',
-    paranormal: 'Ledger pressure: twenty-eight lines now. The twenty-eighth is a ticket stub with the seat left blank, so anyone who was ever there can be filed forever as no one who came.',
+    weather: "East Kansas City on a Sunday game night, cold pooling over the parking lots of the Truman Sports Complex while the heat of a full bowl rises and thins above Arrowhead, and tens of thousands of people moving home through the dark at once",
+    stakes: "Walk the sports-complex loop honestly: verify gate by gate and lot by lot which seats were truly claimed and which the margin marked empty, log the people a blank stub tried to erase, and reach the last gate before the count closes and an occupied city gets recorded as an absent one.",
+    paranormal: "Ledger pressure: twenty-eight lines now. The twenty-eighth is a ticket stub with the seat left blank, so anyone who was ever there can be filed forever as no one who came."
   }),
   newsHook: Object.freeze({
-    source: 'ChiefsWire / USA Today and Yardbarker (Dec 27, 2026): Kansas City hosts San Francisco at Arrowhead Stadium on Sunday, Dec 27, 2026, kickoff 3:25 p.m. CT, Week 16, home team holding an AFC wild-card place',
-    stories: ['ChiefsWire reported on Dec 27, 2026 how to watch Kansas City host San Francisco at Arrowhead Stadium that afternoon, and Yardbarker previewed the same Week 16 game at Arrowhead. No names are used here.'],
-    fictionalized: 'No real player, fan, worker, or official is depicted or named, and no real seat, ticket, or game moment is recreated. The seat keeper, the fictional unclaimed-seat count, and the five stops are invented; only the civic situation — a whole city gathering in one bowl on a winter Sunday — is drawn from the news.',
+    source: "ChiefsWire / USA Today and Yardbarker (Dec 27, 2026): Kansas City hosts San Francisco at Arrowhead Stadium on Sunday, Dec 27, 2026, kickoff 3:25 p.m. CT, Week 16, home team holding an AFC wild-card place",
+    stories: ["ChiefsWire reported on Dec 27, 2026 how to watch Kansas City host San Francisco at Arrowhead Stadium that afternoon, and Yardbarker previewed the same Week 16 game at Arrowhead. No names are used here."],
+    fictionalized: "No real player, fan, worker, or official is depicted or named, and no real seat, ticket, or game moment is recreated. The seat keeper, the fictional unclaimed-seat count, and the five stops are invented; only the civic situation — a whole city gathering in one bowl on a winter Sunday — is drawn from the news."
   }),
-  skillsExercised: Object.freeze(['pathfinder', 'aero', 'endurance']),
+  skillsExercised: Object.freeze(["pathfinder", "aero", "endurance"]),
   skills: Object.freeze({
-    crag: { name: 'Crag & Ironcraft', cityUse: 'Structure check around the bowl: read concrete, steel and grade the way you read cut stone, and never call a full stadium an empty one because a form says so.' },
-    aero: { name: 'Aero-Thermal Flight', cityUse: 'Game-day air read over the lots: cold sinks and stays at ground level while crowd heat lifts off the bowl, and the line between them shows you where people actually are.' },
-    blade: { name: 'Blade', cityUse: 'Night-patrol stance at the last gate: defense only, hands visible, voice low, so anyone met in the dark lots meets a neighbor holding a logbook.' },
-    endurance: { name: 'High-Altitude Endurance', cityUse: 'The whole complex loop at walking pace: lot by lot and gate by gate to the last whistle, no stop checked faster because the crowd is leaving, no seat skipped because the hour is late.' },
-    pathfinder: { name: 'Pathfinder & Survey', cityUse: 'Seat survey the whole walk: trace each section as claimed or truly empty, and log the true record beside the blank stub, without rounding a present crowd into an absent one.' },
-    raider: { name: 'Raider', cityUse: 'Overlook pass above the complex plus relic lore: this ground has held Kansas City crowds since the sports complex rose in the early 1970s, and its oldest lesson is that a seat is a promise a neighbor will be there.' },
+    crag: { name: "Crag & Ironcraft", cityUse: "Structure check around the bowl: read concrete, steel and grade the way you read cut stone, and never call a full stadium an empty one because a form says so." },
+    aero: { name: "Aero-Thermal Flight", cityUse: "Game-day air read over the lots: cold sinks and stays at ground level while crowd heat lifts off the bowl, and the line between them shows you where people actually are." },
+    blade: { name: "Blade", cityUse: "Night-patrol stance at the last gate: defense only, hands visible, voice low, so anyone met in the dark lots meets a neighbor holding a logbook." },
+    endurance: { name: "High-Altitude Endurance", cityUse: "The whole complex loop at walking pace: lot by lot and gate by gate to the last whistle, no stop checked faster because the crowd is leaving, no seat skipped because the hour is late." },
+    pathfinder: { name: "Pathfinder & Survey", cityUse: "Seat survey the whole walk: trace each section as claimed or truly empty, and log the true record beside the blank stub, without rounding a present crowd into an absent one." },
+    raider: { name: "Raider", cityUse: "Overlook pass above the complex plus relic lore: this ground has held Kansas City crowds since the sports complex rose in the early 1970s, and its oldest lesson is that a seat is a promise a neighbor will be there." }
+  })
+});
+var PE28 = {
+  stadiumRaytown: { lat: 39.0492, lon: -94.4845, label: "Stadium Dr & Raytown Rd" },
+  blueRidgeStadium: { lat: 39.0558, lon: -94.469, label: "Blue Ridge Cutoff & Stadium Dr" },
+  arrowheadDr: { lat: 39.0489, lon: -94.4837, label: "Arrowhead Dr & Blue Ridge Cutoff" },
+  lancerRedCoat: { lat: 39.0505, lon: -94.472, label: "E Red Coat Dr & Lancer Ln" },
+  raytownBlueRidge: { lat: 39.043, lon: -94.4665, label: "Raytown Rd & Blue Ridge Cutoff" }
+};
+var EPISODE_JOB28 = Object.freeze({
+  id: "ep028-the-empty-seat",
+  name: "EP 28 · THE EMPTY SEAT",
+  rank: 0,
+  time: 600,
+  pay: 300,
+  // play credits / AFK test tokens only, as in prospect-core.js
+  rep: 150,
+  brief: "It is game night at the sports complex, and a whole city has gathered in one bowl. A ticket stub with its seat left blank is what the margin likes to file. Tonight you walk the loop with the seat keeper’s log: Stadium Drive at Raytown Road, Blue Ridge Cutoff, Arrowhead Drive, Red Coat Drive, and back down to Raytown Road — verifying the claimed seats at every stop, logging the true crowd, and keeping a present city from being filed as an absent one before the count closes.",
+  steps: Object.freeze([
+    { type: "reach", ...PE28.stadiumRaytown, say: "Stadium Drive and Raytown Road, late afternoon going dark, and the survey begins the way every honest record begins: one gate, one section, one crowd accounted for. You read the ground the way a survey reads a line — who arrived, who was counted, who the log actually holds — and log what a claimed seat looks like, so a blank stub has something true to be measured against. In the keeper’s log the first sections sit full and clean. Below them, faint as a pencil line erased, a stub with no seat on it is already trying to file itself. You log the true record beside it. That is the whole job tonight.", skill: "pathfinder", xp: 35 },
+    { type: "reach", ...PE28.blueRidgeStadium, say: "Blue Ridge Cutoff and Stadium Drive, and the air read tells the story before the log does: cold sinking and staying over the lots, crowd heat lifting off the bowl in a slow column, and between the two a clear line where tens of thousands of living people actually are. Block by fictional block, the pattern shows — sections where fans arrived and were counted, and one stretch the margin lists as empty while its heat still rises into the winter air above it. You log the true record beside the listed emptiness, and up the road the count holds again.", skill: "aero", xp: 35 },
+    { type: "reach", ...PE28.arrowheadDr, say: "Arrowhead Drive and Blue Ridge Cutoff, the heart of the complex, and the endurance check is the whole loop at walking pace: a crowd this size tempts anyone to estimate, to round, to call the last lots like the first. Real gatherings are heavy and they get into the seams of everything. One stretch of the record here is perfect — and blank, its stubs clean with no seats on any of them, a crowd a blank page says was never there because it was never written down. You log it as what it is: empty on paper is not empty in fact, it is an uncounted neighbor, and the false blanks go cold like the lots they were written on.", skill: "endurance", xp: 35 },
+    { type: "reach", ...PE28.lancerRedCoat, say: "Red Coat Drive and Lancer Lane, and the overlook brings the relic lore with the height: this ground has held Kansas City crowds since the sports complex rose, generation after generation taking the same seats their parents took, and a seat here was never just a seat — it was a promise a neighbor would be there. From above you can see the pattern the walk is buying: not a perfect night, but a true record actually kept, so no single person stands uncounted in the dark. The phantom ledger wants the opposite arithmetic: stubs blank, counts closed, a present city filed forever as absent. You log the record as what it is tonight. Present, counted, recorded — not erased.", skill: "raider", xp: 35 },
+    { type: "reach", ...PE28.raytownBlueRidge, say: "Raytown Road and Blue Ridge Cutoff, the last corner, the crowd streaming home and night-patrol stance to the end: hands visible, voice low, defense only. Every stop checked as carefully at the finish as at the start, because the last seat on a record matters exactly as much as the first. You call the walk in: the record restored, the complex accounted for, the crowd logged on the night the city gathered in one bowl. In the margin, the twenty-eighth line presents its ticket stub — every seat blank, the crowd filing forever as no one, signature line open. You close the log on it, unsigned. A city counted as it truly gathered is a city that knows it was there, or it is nothing. That is not the darkness. That is the line the darkness cannot cross without a signature.", skill: "blade", xp: 40 }
+  ])
+});
+
+// truth-ave-episodes/episode-029-the-second-giving.js
+var EPISODE29 = Object.freeze({
+  id: 'ep029-the-second-giving',
+  episode: 29,
+  title: 'THE SECOND GIVING',
+  darknessLevel: 29,
+  darkness: Object.freeze({
+    nightShare: 0.999997,
+    weather: 'East Kansas City the night after the day after Christmas, cold settling hard over Brooklyn Avenue, the giveaway tables folded, the line gone home, and the street holding the shape of four hundred people who stood in the winter for their children',
+    stakes: 'Walk the Brooklyn Avenue row honestly: verify stop by stop which gifts were truly given and which the margin counted twice, log the families a duplicate receipt tried to erase, and reach the last corner before the count closes and a generous street gets recorded as a greedy one.',
+    paranormal: 'Ledger pressure: twenty-nine lines now. The twenty-ninth is a second receipt printed for the same gift, so anyone who ever received can be filed forever as someone who took twice.',
+  }),
+  newsHook: Object.freeze({
+    source: 'The StatePageMO morning briefing (Dec 27, 2026): over 350 families lined up at 1219 Brooklyn Ave, Kansas City, on Saturday Dec 26, 2026 for a first-ever post-Christmas giveaway of free toys and food, 2-6 p.m., first-come, first-served',
+    stories: ['The StatePageMO briefing of Dec 27, 2026 reported the post-Christmas toy and food giveaway on Brooklyn Avenue the day before, where more than 350 families came through in four hours. No names are used here.'],
+    fictionalized: 'No real organizer, volunteer, family, or child is depicted or named, and no real gift, line, or moment is recreated. The duplicate receipt, the fictional second count, and the five stops are invented; only the civic situation — a neighborhood giving to itself the day after Christmas — is drawn from the news.',
+  }),
+  skillsExercised: Object.freeze(['pathfinder', 'raider', 'crag']),
+  skills: Object.freeze({
+    crag: { name: 'Crag & Ironcraft', cityUse: 'Structure check along the row: read brick, dock and storefront steel the way you read cut stone, and never call a giving street a taking one because a form says so.' },
+    aero: { name: 'Aero-Thermal Flight', cityUse: 'Winter air read over the avenue: cold pooling at curb level while the warmth of a crowd that stood here all afternoon still lifts off the pavement, and the line between them shows you where the giving actually happened.' },
+    blade: { name: 'Blade', cityUse: 'Night-patrol stance at the last corner: defense only, hands visible, voice low, so anyone met on the dark avenue meets a neighbor holding a logbook.' },
+    endurance: { name: 'High-Altitude Endurance', cityUse: 'The whole row at walking pace: stop by stop to the last family, no gift checked faster because the hour is late, no name skipped because the line was long.' },
+    pathfinder: { name: 'Pathfinder & Survey', cityUse: 'Gift survey the whole walk: trace each stop as given once and truly, and log the true record beside the duplicate receipt, without rounding a generous street into a greedy one.' },
+    raider: { name: 'Raider', cityUse: 'Overlook pass above the avenue plus relic lore: Brooklyn Avenue has carried Kansas City working families for a century, and its oldest lesson is that what this street gives, it gives once and means it.' },
   }),
 });
 
-// Real Kansas City points (lat/lon), all new this episode — none repeat Episodes 1–27.
-var PE28 = {
-  stadiumRaytown: { lat: 39.049200, lon: -94.484500, label: 'Stadium Dr & Raytown Rd' },
-  blueRidgeStadium: { lat: 39.055800, lon: -94.469000, label: 'Blue Ridge Cutoff & Stadium Dr' },
-  arrowheadDr: { lat: 39.048900, lon: -94.483700, label: 'Arrowhead Dr & Blue Ridge Cutoff' },
-  lancerRedCoat: { lat: 39.050500, lon: -94.472000, label: 'E Red Coat Dr & Lancer Ln' },
-  raytownBlueRidge: { lat: 39.043000, lon: -94.466500, label: 'Raytown Rd & Blue Ridge Cutoff' },
+// Real Kansas City points (lat/lon), all new this episode — none repeat Episodes 1–28.
+var PE29 = {
+  brooklyn12th: { lat: 39.100300, lon: -94.561600, label: 'Brooklyn Ave & E 12th St' },
+  brooklynTruman: { lat: 39.094800, lon: -94.561600, label: 'Brooklyn Ave & E Truman Rd' },
+  brooklyn17th: { lat: 39.090900, lon: -94.561600, label: 'Brooklyn Ave & E 17th St' },
+  brooklyn18th: { lat: 39.089300, lon: -94.561600, label: 'Brooklyn Ave & E 18th St' },
+  brooklyn9th: { lat: 39.104900, lon: -94.561600, label: 'Brooklyn Ave & E 9th St' },
 };
 
-var EPISODE_JOB28 = Object.freeze({
-  id: 'ep028-the-empty-seat',
-  name: 'EP 28 · THE EMPTY SEAT',
+var EPISODE_JOB29 = Object.freeze({
+  id: 'ep029-the-second-giving',
+  name: 'EP 29 · THE SECOND GIVING',
   rank: 0,
   time: 600,
   pay: 300, // play credits / AFK test tokens only, as in prospect-core.js
   rep: 150,
   brief:
-    'It is game night at the sports complex, and a whole city has ' +
-    'gathered in one bowl. A ticket stub with its seat left blank is ' +
-    'what the margin likes to file. Tonight you walk the loop with ' +
-    'the seat keeper\u2019s log: Stadium Drive at Raytown Road, Blue ' +
-    'Ridge Cutoff, Arrowhead Drive, Red Coat Drive, and back down to ' +
-    'Raytown Road — verifying the claimed seats at every stop, ' +
-    'logging the true crowd, and keeping a present city from being ' +
-    'filed as an absent one before the count closes.',
+    'It is the night after the day after Christmas on Brooklyn ' +
+    'Avenue, where yesterday afternoon more than three hundred ' +
+    'families came through a giveaway of toys and food in four ' +
+    'hours. A second receipt printed for the same gift is what ' +
+    'the margin likes to file. Tonight you walk the row with the ' +
+    'volunteers\u2019 log: 12th Street, Truman Road, 17th, 18th, ' +
+    'and back up to 9th — verifying the gifts at every stop, ' +
+    'logging the true count, and keeping a generous street from ' +
+    'being filed as a greedy one before the count closes.',
   steps: Object.freeze([
-    { type: 'reach', ...PE28.stadiumRaytown, say: 'Stadium Drive and Raytown Road, late afternoon going dark, and the survey begins the way every honest record begins: one gate, one section, one crowd accounted for. You read the ground the way a survey reads a line — who arrived, who was counted, who the log actually holds — and log what a claimed seat looks like, so a blank stub has something true to be measured against. In the keeper\u2019s log the first sections sit full and clean. Below them, faint as a pencil line erased, a stub with no seat on it is already trying to file itself. You log the true record beside it. That is the whole job tonight.', skill: 'pathfinder', xp: 35 },
-    { type: 'reach', ...PE28.blueRidgeStadium, say: 'Blue Ridge Cutoff and Stadium Drive, and the air read tells the story before the log does: cold sinking and staying over the lots, crowd heat lifting off the bowl in a slow column, and between the two a clear line where tens of thousands of living people actually are. Block by fictional block, the pattern shows — sections where fans arrived and were counted, and one stretch the margin lists as empty while its heat still rises into the winter air above it. You log the true record beside the listed emptiness, and up the road the count holds again.', skill: 'aero', xp: 35 },
-    { type: 'reach', ...PE28.arrowheadDr, say: 'Arrowhead Drive and Blue Ridge Cutoff, the heart of the complex, and the endurance check is the whole loop at walking pace: a crowd this size tempts anyone to estimate, to round, to call the last lots like the first. Real gatherings are heavy and they get into the seams of everything. One stretch of the record here is perfect — and blank, its stubs clean with no seats on any of them, a crowd a blank page says was never there because it was never written down. You log it as what it is: empty on paper is not empty in fact, it is an uncounted neighbor, and the false blanks go cold like the lots they were written on.', skill: 'endurance', xp: 35 },
-    { type: 'reach', ...PE28.lancerRedCoat, say: 'Red Coat Drive and Lancer Lane, and the overlook brings the relic lore with the height: this ground has held Kansas City crowds since the sports complex rose, generation after generation taking the same seats their parents took, and a seat here was never just a seat — it was a promise a neighbor would be there. From above you can see the pattern the walk is buying: not a perfect night, but a true record actually kept, so no single person stands uncounted in the dark. The phantom ledger wants the opposite arithmetic: stubs blank, counts closed, a present city filed forever as absent. You log the record as what it is tonight. Present, counted, recorded — not erased.', skill: 'raider', xp: 35 },
-    { type: 'reach', ...PE28.raytownBlueRidge, say: 'Raytown Road and Blue Ridge Cutoff, the last corner, the crowd streaming home and night-patrol stance to the end: hands visible, voice low, defense only. Every stop checked as carefully at the finish as at the start, because the last seat on a record matters exactly as much as the first. You call the walk in: the record restored, the complex accounted for, the crowd logged on the night the city gathered in one bowl. In the margin, the twenty-eighth line presents its ticket stub — every seat blank, the crowd filing forever as no one, signature line open. You close the log on it, unsigned. A city counted as it truly gathered is a city that knows it was there, or it is nothing. That is not the darkness. That is the line the darkness cannot cross without a signature.', skill: 'blade', xp: 40 },
+    { type: 'reach', ...PE29.brooklyn12th, say: 'Brooklyn Avenue and 12th Street, full dark now, the corner where the line began, and the survey begins the way every honest record begins: one stop, one gift, one family accounted for. You read the ground the way a survey reads a line — who came, who received, what the log actually holds — and log what a gift given once looks like, so a duplicate receipt has something true to be measured against. In the volunteers\u2019 log the first stops sit clean and single. Below them, faint as carbon paper, a second receipt for the same gift is already trying to file itself. You log the true record beside it. That is the whole job tonight.', skill: 'pathfinder', xp: 35 },
+    { type: 'reach', ...PE29.brooklynTruman, say: 'Brooklyn Avenue and Truman Road, and the overlook brings the relic lore with the height: this avenue has carried Kansas City working families for a hundred years, through streetcar days and hard winters, and what this street gives it gives once and means it. From above you can see the pattern the walk is buying: not a perfect day, but a true record actually kept, so no single family stands counted twice in the dark. The phantom ledger wants the opposite arithmetic: receipts doubled, counts closed, a giving street filed forever as a taking one. You log the record as what it is tonight. Given, once, recorded — not doubled.', skill: 'raider', xp: 35 },
+    { type: 'reach', ...PE29.brooklyn17th, say: 'Brooklyn Avenue and 17th Street, the middle of the row, and the structure check is the storefronts themselves: brick, dock and steel read the way you read cut stone, every loading door a place where boxes came off a truck and went into small hands. One stretch of the record here is perfect — and doubled, its receipts clean in pairs, a day of giving a second page says happened twice because it was written down twice. You log it as what it is: given on paper twice is not taken in fact twice, it is a neighbor counted against themselves, and the false copies go cold like the pavement they were printed on.', skill: 'crag', xp: 35 },
+    { type: 'reach', ...PE29.brooklyn18th, say: 'Brooklyn Avenue and 18th Street, and the endurance check is the whole row at walking pace: a line of hundreds tempts anyone to estimate, to tally from the truck, to call the last families like the first. Real giving is heavy and it gets into the seams of everything. You check this stop as carefully as the corner where the line began, because the last family in a record matters exactly as much as the first, and a count that tires at the end is a count the margin finishes for you. Up the avenue the true tally holds again, single and clean.', skill: 'endurance', xp: 35 },
+    { type: 'reach', ...PE29.brooklyn9th, say: 'Brooklyn Avenue and 9th Street, the last corner, the avenue empty and night-patrol stance to the end: hands visible, voice low, defense only. Every stop checked as carefully at the finish as at the start. You call the walk in: the record restored, the row accounted for, the giving logged once on the night after the street gave. In the margin, the twenty-ninth line presents its second receipt — every gift doubled, every family filing forever as someone who took twice, signature line open. You close the log on it, unsigned. A street recorded as it truly gave is a street that knows its own name, or it is nothing. That is not the darkness. That is the line the darkness cannot cross without a signature.', skill: 'blade', xp: 40 },
   ]),
 });
 var SAVE_KEY = "bb-truth-ave-v1";
@@ -1538,7 +1578,7 @@ var STREET_JOBS = Object.freeze([
     steps: [{ type: "heat", stars: 4 }, { type: "reach", ...P8.prospect18 }, { type: "reach", ...P8.truman }, { type: "reach", ...P8.paseo12 }, { type: "reach", ...P8.cliff }, { type: "lose" }, { type: "reach", ...P8.ne }]
   },
   // Crew messages take short alphanumeric codes. Keep the full IDs for saved jobs.
-  ...[EPISODE_JOB, EPISODE_JOB2, EPISODE_JOB3, EPISODE_JOB4, EPISODE_JOB5, EPISODE_JOB6, EPISODE_JOB7, EPISODE_JOB8, EPISODE_JOB9, EPISODE_JOB10, EPISODE_JOB11, EPISODE_JOB12, EPISODE_JOB13, EPISODE_JOB14, EPISODE_JOB15, EPISODE_JOB16, EPISODE_JOB17, EPISODE_JOB18, EPISODE_JOB19, EPISODE_JOB20, EPISODE_JOB21, EPISODE_JOB22, EPISODE_JOB23, EPISODE_JOB24, EPISODE_JOB25, EPISODE_JOB26, EPISODE_JOB27, EPISODE_JOB28].map((job) => Object.freeze({ ...job, crewCode: job.id.slice(0, 5) }))
+  ...[EPISODE_JOB, EPISODE_JOB2, EPISODE_JOB3, EPISODE_JOB4, EPISODE_JOB5, EPISODE_JOB6, EPISODE_JOB7, EPISODE_JOB8, EPISODE_JOB9, EPISODE_JOB10, EPISODE_JOB11, EPISODE_JOB12, EPISODE_JOB13, EPISODE_JOB14, EPISODE_JOB15, EPISODE_JOB16, EPISODE_JOB17, EPISODE_JOB18, EPISODE_JOB19, EPISODE_JOB20, EPISODE_JOB21, EPISODE_JOB22, EPISODE_JOB23, EPISODE_JOB24, EPISODE_JOB25, EPISODE_JOB26, EPISODE_JOB27, EPISODE_JOB28, EPISODE_JOB29].map((job) => Object.freeze({ ...job, crewCode: job.id.slice(0, 5) }))
 ]);
 var WORLD_JOBS = Object.freeze([
   { id: "heist", name: "THE VAULT UNDER 18TH & VINE", game: "Blueback Heist", href: "/heist", rank: 2, pay: 0, rep: 500, brief: "Take Howard’s ledger vault with your crew. Your share of the gold is the pay." },
