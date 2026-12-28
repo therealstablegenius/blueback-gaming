@@ -3,11 +3,24 @@ export const DT=1/60;
 export const MODEL=Object.freeze({radius:1.2,density:1.225,inertia:14,cq:.22,freeTipRatio:4,drag:.32,generator:1.6,efficiency:.85,hold:7,energyGoal:15,stopOmega:.05});
 const A=Math.PI*MODEL.radius**2;
 export function createRun(){return {tick:0,omega:0,theta:0,wind:0,connected:false,fault:false,complete:false,
-  windWork:0,electric:0,loss:0,netRotorPower:0,electricPower:0,observedLoaded:false};}
+  windWork:0,electric:0,loss:0,holdLoss:0,latchLoss:0,netRotorPower:0,electricPower:0,observedLoaded:false};}
 export function setWind(s,value){if(s.fault||s.complete||!Number.isFinite(value)||value<0||value>8)return false;s.wind=value;return true;}
 export function connect(s,value){if(s.fault||s.complete||typeof value!=='boolean')return false;s.connected=value;if(!value)s.electricPower=0;return true;}
 export function injectFault(s){if(s.complete||s.fault)return false;s.fault=true;s.wind=0;s.connected=false;s.electricPower=0;s.netRotorPower=0;return true;}
-export function record(s){if(!s.fault||!s.observedLoaded||s.electric<MODEL.energyGoal||s.omega>MODEL.stopOmega||s.complete)return false;s.complete=true;return true;}
+// This is a fictional latch, not an industrial brake or a real isolation check.
+export function canRecord(s){
+ return s.fault===true&&s.observedLoaded===true&&s.complete===false&&s.connected===false&&s.wind===0&&
+  [s.electric,s.omega,s.loss,s.holdLoss,s.latchLoss,s.theta,s.windWork].every(Number.isFinite)&&
+  s.electric>=MODEL.energyGoal&&s.omega>=0&&s.omega<=MODEL.stopOmega&&s.loss>=0&&
+  s.holdLoss>=0&&s.holdLoss<=s.loss&&s.latchLoss===0;
+}
+export function record(s){
+ if(!canRecord(s))return false;
+ // Resolve the residual kinetic energy at the same phase and simulation time.
+ // The idealized constraint absorbs it as mechanical loss, never electricity.
+ const remaining=kinetic(s);s.loss+=remaining;s.latchLoss=remaining;
+ s.omega=0;s.netRotorPower=0;s.electricPower=0;s.complete=true;return true;
+}
 export function step(s,dt=DT){
  if(s.complete)return false;
  if(!Number.isFinite(dt)||dt<=0||dt>DT||!Number.isFinite(s.wind)||s.wind<0||s.wind>8||!Number.isFinite(s.omega)||s.omega<0)return false;
@@ -21,7 +34,7 @@ export function step(s,dt=DT){
  const rotor=(t-aero*mid)*mid, electrical=MODEL.efficiency*generator*mid*mid;
  const loss=(MODEL.drag+brake+(1-MODEL.efficiency)*generator)*mid*mid;
  s.omega=next; s.theta=(s.theta+mid*dt)%(2*Math.PI);s.tick++;
- s.windWork+=rotor*dt;s.electric+=electrical*dt;s.loss+=loss*dt;
+ s.windWork+=rotor*dt;s.electric+=electrical*dt;s.loss+=loss*dt;s.holdLoss+=brake*mid*mid*dt;
  s.netRotorPower=rotor;s.electricPower=electrical;
  if(electrical>0)s.observedLoaded=true;
  return true;
@@ -29,4 +42,4 @@ export function step(s,dt=DT){
 export const kinetic=s=>.5*MODEL.inertia*s.omega*s.omega;
 export const residual=s=>s.windWork-s.electric-s.loss-kinetic(s);
 export const availableWindPower=v=>.5*MODEL.density*A*v*v*v;
-export function report(s){return {trainingOnly:true,model:'fictional miniature rotor v1',ticks:s.tick,wind:s.wind,connected:s.connected,fault:s.fault,complete:s.complete,omegaRadPerSec:s.omega,angleRad:s.theta,energyJ:s.electric,netWindWorkJ:s.windWork,lossJ:s.loss,kineticJ:kinetic(s),balanceResidualJ:residual(s)};}
+export function report(s){return {trainingOnly:true,model:'fictional miniature rotor v2 (ideal latch)',ticks:s.tick,wind:s.wind,connected:s.connected,fault:s.fault,complete:s.complete,omegaRadPerSec:s.omega,angleRad:s.theta,energyJ:s.electric,netWindWorkJ:s.windWork,lossJ:s.loss,holdDissipationJ:s.holdLoss,latchDissipationJ:s.latchLoss,latched:s.complete,kineticJ:kinetic(s),balanceResidualJ:residual(s)};}

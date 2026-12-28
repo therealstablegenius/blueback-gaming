@@ -1,0 +1,19 @@
+2026-12-28T04:56:51-06:00
+/arena | 404  https://bluebackgaming.com/arena
+/simulation-lab/practice3d.html?lab=wind-turbine | 200 text/html https://bluebackgaming.com/simulation-lab/practice3d.html?lab=wind-turbine
+/simulation-lab/wind-room.html | 404 text/plain;charset=utf-8 https://bluebackgaming.com/simulation-lab/wind-room.html
+/oracle | 404  https://bluebackgaming.com/oracle
+/build.json | 200 application/json https://bluebackgaming.com/build.json
+/health | 200 application/json; charset=utf-8 https://bluebackgaming.com/health
+/casino-floor/killa-city.html | 200 text/html https://bluebackgaming.com/casino-floor/killa-city.html
+/ | 200 text/html https://bluebackgaming.com/
+/simulation-lab/ | 200 text/html https://bluebackgaming.com/simulation-lab/
+/kc-3d | 200 text/html https://bluebackgaming.com/casino-floor/kc-3d.html
+/train | 200 text/html https://bluebackgaming.com/casino-floor/bullet-train.html
+/diesel | 200 text/html https://bluebackgaming.com/casino-floor/diesel.html
+/river-run | 200 text/html https://bluebackgaming.com/casino-floor/riverboat.html
+/casino-floor/ | 200 text/html https://bluebackgaming.com/casino-floor/
+/truth-ave | 200 text/html https://bluebackgaming.com/casino-floor/truth-ave.html
+/i70 | 200 text/html https://bluebackgaming.com/casino-floor/i70.html
+/london | 200 text/html https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn
+{"commit": "1b2405d45bf5c1654bd03051095586ec12e5153e", "builtAt": "2026-12-28T08:22:15.486Z"}

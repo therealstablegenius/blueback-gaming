@@ -1,0 +1,25 @@
+✔ early latch rejected, no mutation; faulty empty run also fails closed (2.778215ms)
+✔ continuous hold loss equals integrated brake damping, is a subset of total loss (3.041852ms)
+✔ latch resolves residual kinetic energy exactly at the same phase and tick (0.521105ms)
+✔ repeat latch, step or controls cannot generate energy or move completed rotor (4.694713ms)
+✔ invalid ledger or impossible fault state cannot earn credit; rejected state unchanged (3.120331ms)
+✔ same timestep replay is deterministic and each 60/120Hz latch closes energy ledger (5.054043ms)
+✔ while not latched, zero wind/load and low speed never award before fault (0.181423ms)
+✔ reset uses fresh local state, no inherited virtual hold or latch credit (0.728317ms)
+✔ calm and load connected cannot fabricate electrical energy (6.677359ms)
+✔ cubic ideal available wind power; rotor extraction bounded under declared model (6.700504ms)
+✔ load reduces equilibrium speed and generates energy; disconnected does not (0.92279ms)
+✔ isolated fault immediately inhibits drive/load, speed decays, energy stops changing, credit gated (3.527133ms)
+✔ fault without energy never earns credit even stopped (0.7831ms)
+✔ energy accounting independent of display: residual near floating point zero (1.023152ms)
+✔ same input log determinism and timestep convergence (3.393672ms)
+✔ invalid input fails closed and no state changes (0.324488ms)
+✔ long bounded run remains finite, dissipative under wind drop (1.241751ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 205.569238
