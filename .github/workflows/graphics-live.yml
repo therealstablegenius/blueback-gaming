@@ -38,6 +38,20 @@ jobs:
         working-directory: engine/axiom
       - run: npm run test:engine
       - run: npm run test:visual
+      # Temporary branch-only evidence step; remove this diagnostic wiring before review/merge.
+      - name: Paired Cathedral Cave diagnostic (draft only)
+        if: github.head_ref == 'graphics/2026-12-25-cave-dripstone'
+        run: |
+          git fetch --no-tags --depth=1 origin 5d52ccdaf0602b0d2cc7740bc127a0d9d0b62345
+          git show FETCH_HEAD:axiom0-casino/floor/cave-world.js > "$RUNNER_TEMP/cave-world-baseline.mjs"
+          test "$(git hash-object "$RUNNER_TEMP/cave-world-baseline.mjs")" = cc23cdc3ea948422b71248a014cc92d191fa29de
+          CAVE_BASELINE_FILE="$RUNNER_TEMP/cave-world-baseline.mjs" node deploy/cave-dripstone-pair.mjs
+      - uses: actions/upload-artifact@v4
+        if: always() && github.head_ref == 'graphics/2026-12-25-cave-dripstone'
+        with:
+          name: cave-dripstone-paired
+          path: engine/axiom/visual-output/cave-dripstone
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
