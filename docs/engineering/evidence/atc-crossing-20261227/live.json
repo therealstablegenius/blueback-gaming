@@ -1,0 +1,170 @@
+[
+  {
+    "path": "/",
+    "checkedUtc": "2026-12-28T01:56:42.862269+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/",
+    "title": "Blueback Gaming | The Grand Lobby"
+  },
+  {
+    "path": "/build.json",
+    "checkedUtc": "2026-12-28T01:56:42.801122+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/build.json",
+    "manifest": {
+      "commit": "87025462d75604ddaa5ab0a333855157bc9e61e0",
+      "builtAt": "2026-12-28T01:31:54.009Z"
+    }
+  },
+  {
+    "path": "/simulation-lab/",
+    "checkedUtc": "2026-12-28T01:56:42.833784+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/simulation-lab/",
+    "title": "Blueback University | Simulation Laboratory",
+    "containsAtcEntry": true
+  },
+  {
+    "path": "/simulation-lab/practice3d.html?lab=atc",
+    "checkedUtc": "2026-12-28T01:56:42.718775+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/simulation-lab/practice3d.html?lab=atc",
+    "title": "Blueback University \u00b7 Immersive Simulation"
+  },
+  {
+    "path": "/simulation-lab/simkit-atc-replay.html",
+    "checkedUtc": "2026-12-28T01:56:45.773065+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/simulation-lab/simkit-atc-replay.html",
+    "title": "SimKit | Fictional traffic replay"
+  },
+  {
+    "path": "/kc-3d",
+    "checkedUtc": "2026-12-28T01:56:45.943112+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/kc-3d.html",
+    "title": "Kansas City in 3D | Blueback Gaming"
+  },
+  {
+    "path": "/truth-ave",
+    "checkedUtc": "2026-12-28T01:56:46.053420+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/truth-ave.html",
+    "title": "KANSAS CITY: TRUTH AVE RELAY // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/i70",
+    "checkedUtc": "2026-12-28T01:56:45.999890+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/i70.html",
+    "title": "I-70 \u00b7 ACROSS MISSOURI // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/sky-run",
+    "checkedUtc": "2026-12-28T01:56:49.047083+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/paramotor.html",
+    "title": "SKY RUN \u00b7 Paramotor across Missouri // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/train",
+    "checkedUtc": "2026-12-28T01:56:49.034829+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/bullet-train.html",
+    "title": "SHOW-ME BULLET \u00b7 600 mph Kansas City \u21c4 St. Louis trivia train // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/london",
+    "checkedUtc": "2026-12-28T01:56:49.029643+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn",
+    "title": "KANSAS CITY: TRUTH AVE RELAY // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/arena",
+    "checkedUtc": "2026-12-28T01:56:48.782729+00:00",
+    "exit": 0,
+    "http": "404",
+    "effective": "https://bluebackgaming.com/arena"
+  },
+  {
+    "path": "/casino",
+    "checkedUtc": "2026-12-28T01:56:51.963660+00:00",
+    "exit": 0,
+    "http": "404",
+    "effective": "https://bluebackgaming.com/casino"
+  },
+  {
+    "path": "/oracle",
+    "checkedUtc": "2026-12-28T01:56:51.962415+00:00",
+    "exit": 0,
+    "http": "404",
+    "effective": "https://bluebackgaming.com/oracle"
+  },
+  {
+    "path": "/hallway",
+    "checkedUtc": "2026-12-28T01:56:51.965538+00:00",
+    "exit": 0,
+    "http": "404",
+    "effective": "https://bluebackgaming.com/hallway"
+  },
+  {
+    "path": "/casino-floor/#/hallway",
+    "checkedUtc": "2026-12-28T01:58:08.211047+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/#/hallway",
+    "note": "lobby-linked HTTP shell only; no game actions or wagering"
+  },
+  {
+    "path": "/casino-floor/#/floor",
+    "checkedUtc": "2026-12-28T01:58:08.126414+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/#/floor",
+    "note": "lobby-linked HTTP shell only; no game actions or wagering"
+  },
+  {
+    "path": "/killa-city",
+    "checkedUtc": "2026-12-28T01:58:08.204878+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/killa-city.html",
+    "note": "lobby-linked HTTP shell only; no game actions or wagering"
+  },
+  {
+    "path": "/cabinet?mode=classic",
+    "checkedUtc": "2026-12-28T01:58:08.205281+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/cabinet?mode=classic",
+    "note": "lobby-linked HTTP shell only; no game actions or wagering"
+  },
+  {
+    "path": "/room?game=dominoes",
+    "checkedUtc": "2026-12-28T01:58:10.945148+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/room?game=dominoes",
+    "note": "lobby-linked HTTP shell only; no game actions or wagering"
+  },
+  {
+    "path": "/room?game=poker",
+    "checkedUtc": "2026-12-28T01:58:10.921691+00:00",
+    "exit": 0,
+    "http": "200",
+    "effective": "https://bluebackgaming.com/room?game=poker",
+    "note": "lobby-linked HTTP shell only; no game actions or wagering"
+  }
+]
