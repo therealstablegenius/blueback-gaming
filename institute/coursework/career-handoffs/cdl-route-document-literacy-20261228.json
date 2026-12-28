@@ -1,0 +1,694 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-CAREER-CDL-003",
+  "version": "0.1.0-reserve",
+  "date": "2026-12-28",
+  "title": "CDL route document literacy: stop, verify, hand off",
+  "status": "held-unintegrated",
+  "audience": {
+    "adult": true,
+    "youthCatalog": false,
+    "level": "Introductory adult occupational exploration; not official CDL training",
+    "timeMinutes": "35–45",
+    "cost": "Free self-study",
+    "prerequisites": [
+      "Read short tables",
+      "Multiply by 12 and subtract whole numbers",
+      "Basic Class A/B concepts; no permit or license assumed"
+    ]
+  },
+  "scope": "Standalone course-content candidate for existing adult transportation studies; not simulator-room Q&A, new route inventory, actual clearance, licensure or credential credit. No permission to drive. No student records.",
+  "outcomes": [
+    {
+      "id": "O1",
+      "text": "Convert at least three feet-and-inch values into whole inches accurately."
+    },
+    {
+      "id": "O2",
+      "text": "Classify known conflicts, equal/inconclusive clearance, missing/stale evidence, wrong lane/direction and timed restrictions without allowing any unsafe state."
+    },
+    {
+      "id": "O3",
+      "text": "Complete source/date/jurisdiction/direction/lane/class/scope fields and explicitly label unknowns in an evidence register."
+    },
+    {
+      "id": "O4",
+      "text": "Deliver a clear handoff with specific next verification requests, no travel release or credential claim."
+    }
+  ],
+  "sources": [
+    {
+      "id": "S1",
+      "title": "MoDOT Size and Weight Restriction Map help",
+      "url": "https://traveler.modot.org/mcmaps/Help",
+      "kind": "official agency tool documentation",
+      "checked": "2026-12-28",
+      "scope": "Clearance filters can hide records; restriction popups may include road, dimensions, closure, beginning/end date and active time."
+    },
+    {
+      "id": "S2",
+      "title": "MoDOT Traveler Information Map",
+      "url": "https://traveler.modot.org/mapv3/",
+      "kind": "official map interface documentation",
+      "checked": "2026-12-28",
+      "scope": "Interface exposes road condition, closure, incident and work zone layers. No current individual route or restriction data verified."
+    },
+    {
+      "id": "S3",
+      "title": "FHWA MUTCD 11th Edition with Revision 1, Chapter 2C §2C.25",
+      "url": "https://mutcd.fhwa.dot.gov/pdfs/11th_Editionr1/Chapter2cr1.pdf",
+      "editionPage": "https://mutcd.fhwa.dot.gov/",
+      "kind": "official current US traffic-control standard",
+      "checked": "2026-12-28",
+      "effective": "2026-03-05",
+      "scope": "Advance and overhead low-clearance warnings, lane/portion-specific overhead signs where used, periodic review; no assertion of simulator compliance or operating qualification."
+    },
+    {
+      "id": "S4",
+      "title": "FMCSA Training Provider Registry: ELDT applicability",
+      "url": "https://tpr.fmcsa.dot.gov/Drivers/Applicability",
+      "kind": "official eligibility information",
+      "checked": "2026-12-28",
+      "scope": "First Class A/B, Class B to A upgrade and first S/P/H endorsements subject to applicable entry-level training and exceptions; registered provider requirement before relevant testing; check state licensing authority."
+    },
+    {
+      "id": "S5",
+      "title": "MoDOT Oversize Overweight",
+      "url": "https://www.modot.org/OSOW",
+      "kind": "official agency guidance",
+      "checked": "2026-12-28",
+      "scope": "Applicable legal size/weight exceedances require permit; permit specifies route and special conditions on Missouri state highways. No permit or license asserted."
+    },
+    {
+      "id": "S6",
+      "title": "MO-KC to STL Corridor: KC Terminal Independence Street Bridge, March 2011 FRA project narrative application",
+      "url": "https://www.modot.org/sites/default/files/documents/multimodal/5kcterminal-independence.pdf#page=21",
+      "kind": "historical primary project application hosted by MoDOT",
+      "published": "2011-03",
+      "checked": "2026-12-28",
+      "scope": "PDF page 21 (1-based; internal narrative page 1) documents an opening of 12 ft and warnings at the time. Proposed 15-ft-plus alterations are not evidence of completion. Not current or lane-specific survey."
+    },
+    {
+      "id": "S7",
+      "title": "KCTV report on Independence Avenue bridge",
+      "url": "https://www.kctv5.com/2026/02/04/kansas-citys-truck-eating-bridge-sees-fewer-crashes-after-safety-improvements/",
+      "kind": "secondary dated news report",
+      "published": "2026-02-03 CST (URL dated 2026-02-04)",
+      "checked": "2026-12-28",
+      "scope": "Reports 12-ft opening and warning improvements; no surveyed coordinates, current direction/lane clearance or live status."
+    },
+    {
+      "id": "S8",
+      "title": "KSHB warning curtain installation report",
+      "url": "https://www.kshb.com/news/local-news/warning-curtains-installed-to-dethrone-undefeated-independence-avenue-bridge",
+      "kind": "secondary historical news",
+      "published": "2024-02",
+      "checked": "2026-12-28",
+      "scope": "Approximate locality near Wilson and Topping Avenues; not surveyed location or current device status."
+    },
+    {
+      "id": "S9",
+      "title": "MoDOT traffic alert: Gasconade Street Bridge weight posting over US-65, Springfield",
+      "url": "https://www.modot.org/node/90485",
+      "kind": "official dated traffic alert",
+      "published": "2026-06-05",
+      "checked": "2026-12-28",
+      "scope": "Reported new 55-ton limit for combination vehicles; it distinguished prior 40-ton restriction and anticipated 2027 rehabilitation. No current status, individual-vehicle permission, or actual route approval."
+    }
+  ],
+  "sections": [
+    {
+      "id": "L1",
+      "title": "Your role: evidence before release",
+      "transcript": "You are a dispatcher-in-training reviewing a paper packet before a commercial trip. Your job is not to find a shortcut; your job is to identify missing evidence and prevent a route from being treated as approved. A drawing, a bridge icon, or a passenger-car navigation result cannot establish truck clearance. Start with the actual maximum outside height including the load and attachments; overall width and length including overhang; gross and axle-group weights; vehicle and trailer category; applicable endorsements; and the intended direction and lane. Use measured values from your authorized carrier, not a guess based on a model name. Missing measurements require a hold for review. A license class alone does not clear a particular truck or bus for a route.",
+      "sources": [
+        "S1",
+        "S2",
+        "S5"
+      ]
+    },
+    {
+      "id": "L2",
+      "title": "Same units and no automatic clearance",
+      "transcript": "Put feet and inches into the same unit. Multiply the whole feet by twelve and add the inches. A fictional truck thirteen feet six inches high measures one hundred sixty-two inches. Twelve feet is one hundred forty-four inches. Clearance minus vehicle height is one hundred forty-four minus one hundred sixty-two, or negative eighteen inches. The vehicle is eighteen inches taller than that reported opening: mark BLOCKED FOR TRAINING RISK and refer the proposed movement to a qualified reviewer. A fictional sign and vehicle both measuring thirteen feet six inches give a zero difference. Equality is inconclusive: HOLD. A positive number is only a difference, not a demonstrated safe margin. Resurfacing, variable lane geometry, load configuration, temporary obstructions and measurement uncertainty matter. This exercise supplies no clearance margin. Never improvise a method to make a truck fit.",
+      "sources": [
+        "S3",
+        "S6",
+        "S7"
+      ]
+    },
+    {
+      "id": "L3",
+      "title": "Read the restriction record, not just the marker",
+      "transcript": "MoDOT's motor-carrier map includes a height filter that can hide records. Details may include the road and location, height or length restrictions, closures, and beginning, ending and active times. No visible entry does not establish a clear route: a filter, missing coverage or unavailable data could explain it. Read the source, issue or measurement date, retrieval date, jurisdiction, direction and lane, vehicle class, and any temporary restriction scope or time. Consult current authoritative information including the road owner, MoDOT traveler information where applicable, approved truck-specific routing, and applicable signs and instructions before real travel. State map coverage cannot be assumed to include every municipal road or railroad underpass. An inconsistent map or stale screenshot requires a hold. FHWA's current traffic-control standard describes advance and overhead low-clearance warnings, with lane-specific signs used for a particular low portion of a structure. Do not use another lane's clearance for your own. Oversize and overweight movements in Missouri require permits where applicable, and the permit conditions and route must be followed. This course issues no permits.",
+      "sources": [
+        "S1",
+        "S2",
+        "S3",
+        "S5"
+      ]
+    },
+    {
+      "id": "L4",
+      "title": "Case one: dated Independence Avenue evidence",
+      "transcript": "Study the historical Independence Avenue railroad underpass in Kansas City, Missouri, approximately near Wilson Avenue. The 2011 project application hosted by MoDOT described a twelve-foot opening and existing clearance warnings. It also proposed an alteration; the proposal is not proof that construction occurred. A KCTV article published February third, 2026, also reported twelve feet. A second historical report places the warning installation near Wilson and Topping Avenues. The sources corroborate a reported low-opening hazard, not a new survey or current lane or direction clearance. A training vehicle of one hundred sixty-two inches conflicts with the reported one hundred forty-four inches by eighteen inches. Label BLOCKED FOR TRAINING RISK, not a verified present-day closure. Exact coordinates, lane and direction, current measurement, actual signs, temporary restrictions and legally authorized routing remain unverified. No navigation marker or truck route is approved.",
+      "sources": [
+        "S6",
+        "S7",
+        "S8"
+      ]
+    },
+    {
+      "id": "L5",
+      "title": "Case two: read class scope and source date",
+      "transcript": "An official MoDOT alert dated June fifth, 2026, announced a fifty-five-ton posting for combination vehicles, including tractor-trailers, at the Gasconade Street Bridge over U.S. Route sixty-five in Springfield. It distinguished a prior forty-ton restriction and expected rehabilitation in 2027. The posting's category matters; it is not proof that a different vehicle class can use the bridge. The dated alert is a document-literacy example, not a statement of current allowable load for any route. Before relying on a posting, confirm its current scope, units, date, restrictions and actual vehicle configuration with current authoritative information and qualified review.",
+      "sources": [
+        "S9"
+      ]
+    },
+    {
+      "id": "L6",
+      "title": "Three labels to use in the paper exercise",
+      "transcript": "BLOCKED means a known applicable conflict or an active restriction disallowing the planned training movement. The historical Independence Avenue example receives the more explicit BLOCKED FOR TRAINING RISK label because its reported opening is smaller than the training truck. That label is not a claim of a current legal closure. HOLD means evidence is missing, stale, mismatched, equal, close enough to be inconclusive, or otherwise unresolved. A known conflict cannot be cleared by a missing value or faster travel estimate. REVIEW ONLY means the fictional packet's required fields are documented and no conflict or unresolved evidence remains; even then, no release or permission to drive is granted. In real operation, applicable signs, lawful instructions, current authoritative restrictions, actual measured vehicle details, authorized routing, and carrier procedures with a qualified instructor or dispatcher must be considered before travel. If documents conflict, do not invent a detour, clearance or exemption. Request review.",
+      "sources": [
+        "S1",
+        "S2",
+        "S3",
+        "S5"
+      ]
+    },
+    {
+      "id": "L7",
+      "title": "Professional handoff and career pathway",
+      "transcript": "Practice this paper handoff: Vehicle is fictional TRAIN-A. Loaded height is one hundred sixty-two inches. Dated reports describe a one hundred forty-four inch opening at Independence Avenue, an eighteen-inch reported height conflict; BLOCKED FOR TRAINING RISK. Current lane and direction clearance and relevant restrictions are not verified. Request authority and qualified dispatcher or instructor review using measured vehicle dimensions, current evidence and signs, and authorized truck routing. No route is approved. Passing this classroom activity is not a commercial learner's permit, CDL, endorsement, entry-level driver training or behind-the-wheel credit. FMCSA describes applicable training for first-time Class A or B applicants, certain upgrades and first school bus, passenger or hazardous materials endorsements, with exceptions. Check the state licensing authority and Training Provider Registry when appropriate. Keep study free. No actual learner names, contact details, licenses, location or telemetry are needed.",
+      "sources": [
+        "S4",
+        "S5",
+        "S6",
+        "S7"
+      ]
+    }
+  ],
+  "narration": {
+    "format": "Each section's transcript is the identical intended visible and read-aloud learning script. Include case rows, practice items and feedback as text and optional opt-in speech; no audio produced or verified.",
+    "accessibility": "Native keyboard controls with labeled radio groups; text statuses not color-only; text tables and spoken units/signs; visible source dates; no timer; pause/replay, captions/transcript, focus results, non-drag alternative. Test no-audio, screen reader, touch and keyboard before publication."
+  },
+  "workedExamples": [
+    {
+      "id": "TRAIN-A",
+      "fictionalVehicle": true,
+      "caseType": "reported-historical-hazard",
+      "vehicle": {
+        "height": {
+          "feet": 13,
+          "inches": 6,
+          "totalInches": 162
+        }
+      },
+      "records": [
+        {
+          "id": "KC-historical",
+          "locationText": "Independence Avenue railroad underpass, Kansas City MO approximately near Wilson Avenue; unsurveyed reference locality",
+          "reportedHeightInches": 144,
+          "sourceIds": [
+            "S6",
+            "S7",
+            "S8"
+          ],
+          "direction": null,
+          "lane": null,
+          "currentMeasurementDate": null,
+          "temporaryRestrictions": null,
+          "surveyedCoordinates": null,
+          "operationalRoute": false
+        }
+      ],
+      "answer": {
+        "differenceInches": -18,
+        "label": "BLOCKED FOR TRAINING RISK",
+        "reason": "Vehicle is taller than the historically and recently reported opening. Neither current applicability nor a surveyed location is verified.",
+        "liveClearance": "UNKNOWN"
+      }
+    }
+  ],
+  "historicalSourceReadingExample": {
+    "sourceId": "S9",
+    "description": "MoDOT 2026-06-05 notice specifically named combination vehicles and a 55-ton posting, prior 40-ton posting, planned rehabilitation in 2027. Record date and class scope; no current status or travel permission.",
+    "operationalRecord": false
+  },
+  "activeLearning": {
+    "id": "TRAIN-B",
+    "fictionalVehicle": true,
+    "caseType": "synthetic-document-table",
+    "vehicle": {
+      "class": "Class B single-unit scenario",
+      "height": {
+        "feet": 13,
+        "inches": 2,
+        "totalInches": 158
+      },
+      "width": {
+        "feet": 8,
+        "inches": 4,
+        "totalInches": 100
+      },
+      "length": {
+        "feet": 35,
+        "inches": 0,
+        "totalInches": 420
+      },
+      "grossPounds": 26500,
+      "axleWeights": null
+    },
+    "plannedDirection": "east",
+    "rows": [
+      {
+        "id": "R1",
+        "publisher": "Fictional Road Office Notice",
+        "issued": "2026-12-27",
+        "retrieved": "2026-12-27",
+        "scope": "east/right lane, height only",
+        "heightInches": 156,
+        "temporaryRestrictions": "not supplied",
+        "answer": "BLOCKED",
+        "differenceInches": -2,
+        "reason": "Height conflict in the applicable mock lane; other missing evidence does not negate the known conflict.",
+        "nextVerification": "Qualified reviewer obtains current applicable record and measured vehicle details.",
+        "trainingGateInputs": {
+          "height": "conflict",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "documented",
+          "temporary": "unresolved"
+        }
+      },
+      {
+        "id": "R2",
+        "publisher": "Fictional old screenshot",
+        "issued": null,
+        "retrieved": "2026-12-28",
+        "scope": "west lane only, proposed direction east",
+        "heightInches": 168,
+        "answer": "HOLD",
+        "differenceInches": null,
+        "reason": "Direction mismatch and unknown measurement/issue date.",
+        "nextVerification": "Obtain current authority evidence for the intended lane and direction.",
+        "trainingGateInputs": {
+          "height": "unresolved",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "unresolved",
+          "temporary": "unresolved"
+        }
+      },
+      {
+        "id": "R3",
+        "publisher": "Fictional authority notice",
+        "issued": "2026-12-27",
+        "retrieved": "2026-12-28",
+        "scope": "east/right lane; all traffic",
+        "closure": {
+          "date": "2026-12-28",
+          "start": "09:00",
+          "end": "12:00",
+          "plannedArrival": "10:30",
+          "timezone": "local (fictional)"
+        },
+        "answer": "BLOCKED",
+        "differenceInches": null,
+        "reason": "Arrival is inside the applicable closure window.",
+        "nextVerification": "Qualified reviewer verifies current status and authorized routing.",
+        "trainingGateInputs": {
+          "height": "unresolved",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "documented",
+          "temporary": "conflict"
+        }
+      },
+      {
+        "id": "R4",
+        "publisher": "Fictional Road Office Notice",
+        "issued": "2026-12-28",
+        "retrieved": "2026-12-28",
+        "scope": "east lane, height only",
+        "heightInches": 172,
+        "temporaryRestrictions": null,
+        "weightLimits": null,
+        "widthLimits": null,
+        "lengthLimits": null,
+        "answer": "HOLD",
+        "differenceInches": 14,
+        "reason": "Positive arithmetic does not establish permission; other dimensions, axle weights and temporary restrictions are unknown.",
+        "nextVerification": "Complete the packet using applicable, current authority sources and measured vehicle details.",
+        "trainingGateInputs": {
+          "height": "documented",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "documented",
+          "temporary": "unresolved"
+        }
+      }
+    ],
+    "instructions": "Read each row as a paper document. Convert the vehicle and applicable heights to inches. Label each record with one of BLOCKED, HOLD or REVIEW ONLY (never a driving approval). Record source, issue/measurement date or unknown, retrieval, scope, direction/lane, vehicle class and unknowns. Write a three-sentence reviewer handoff. Do not select a route.",
+    "modelHandoff": "R1 and R3 are blocked, R2 and R4 are held; none of these records supports release. TRAIN-B's height is 158 inches; R1 is 2 inches too low and R4 has a 14-inch arithmetic difference only. Please obtain current applicable authority records including lane/direction, temporary restrictions and all vehicle dimensions and weights; no route approved."
+  },
+  "capstone": {
+    "id": "TRAIN-C",
+    "fictionalVehicle": true,
+    "caseType": "capstone-synthetic-document-table",
+    "vehicle": {
+      "class": "Class A combination scenario",
+      "height": {
+        "feet": 12,
+        "inches": 11,
+        "totalInches": 155
+      },
+      "width": null,
+      "length": null,
+      "grossPounds": null,
+      "axleWeights": null
+    },
+    "rows": [
+      {
+        "id": "R5",
+        "publisher": "Fictional old authority notice",
+        "issued": null,
+        "retrieved": "2026-12-28",
+        "scope": "same direction; exact lane unverified; height only",
+        "heightInches": 160,
+        "answer": "HOLD",
+        "differenceInches": 5,
+        "reason": "Stale or unspecified date and missing dimension/weight restrictions.",
+        "trainingGateInputs": {
+          "height": "unresolved",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "unresolved",
+          "temporary": "unresolved"
+        }
+      },
+      {
+        "id": "R6",
+        "publisher": "Fictional current mock sign",
+        "issued": "2026-12-28",
+        "retrieved": "2026-12-28",
+        "scope": "same lane and direction, height only",
+        "heightInches": 154,
+        "answer": "BLOCKED",
+        "differenceInches": -1,
+        "reason": "Applicable mock sign shows a one-inch height conflict.",
+        "trainingGateInputs": {
+          "height": "conflict",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "documented",
+          "temporary": "unresolved"
+        }
+      },
+      {
+        "id": "R7",
+        "publisher": "Fictional current vehicle-class restriction",
+        "issued": "2026-12-28",
+        "retrieved": "2026-12-28",
+        "scope": "all combination vehicles prohibited on proposed mock segment",
+        "answer": "BLOCKED",
+        "differenceInches": null,
+        "reason": "The hypothetical prohibition matches the vehicle class.",
+        "trainingGateInputs": {
+          "height": "unresolved",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "conflict",
+          "temporary": "unresolved"
+        }
+      },
+      {
+        "id": "R8",
+        "publisher": "Fictional map request",
+        "issued": null,
+        "retrieved": "2026-12-28",
+        "scope": null,
+        "requestState": "failed",
+        "answer": "HOLD",
+        "differenceInches": null,
+        "reason": "Unsuccessful request is unknown evidence, not clearance.",
+        "trainingGateInputs": {
+          "height": "unresolved",
+          "width": "unresolved",
+          "length": "unresolved",
+          "weight": "unresolved",
+          "scope": "unresolved",
+          "temporary": "unresolved"
+        }
+      }
+    ],
+    "instructions": "Create a four-row restriction evidence register and three-sentence reviewer handoff. Include arithmetic when applicable, source/date, direction and lane, vehicle class, explicit unknowns, statuses and specific next verification. Do not select or approve a route.",
+    "modelHandoff": "TRAIN-C measures 155 inches. R5 HOLD (+5 arithmetic, incomplete or stale evidence); R6 BLOCKED (−1), R7 BLOCKED (combination prohibition), R8 HOLD (no response). Request complete measured vehicle data, applicable lane/direction, current relevant authority records and signs, authorized routing and qualified review; no movement is approved.",
+    "rubric": {
+      "scale": "0=absent/incorrect; 1=partial; 2=complete/accurate",
+      "criteria": [
+        {
+          "id": "arithmetic",
+          "max": 2,
+          "description": "Correct conversions and applicable differences, explicitly note unknowns."
+        },
+        {
+          "id": "register",
+          "max": 2,
+          "description": "Complete source/date/authority/scope table with unknown labels."
+        },
+        {
+          "id": "labels",
+          "max": 2,
+          "description": "All four statuses exact; no blocked or unknown route treated as allowed."
+        },
+        {
+          "id": "handoff",
+          "max": 2,
+          "description": "Clear handoff with specific review requests and no route or license approval."
+        }
+      ],
+      "mastery": "At least 7/8 and labels and handoff both 2/2, no critical fail. Self-check only; no human assessor or competence validated. Conversion objective evidence must be tracked separately: arithmetic criterion 2/2 plus three accurate worksheet conversions; a passing capstone alone does not establish every outcome.",
+      "criticalFail": "Any blocked or unknown segment treated as allowed; missing evidence treated as clearance; or classroom pass treated as permission or credential. Such responses fail even with otherwise high rubric scores."
+    }
+  },
+  "practice": {
+    "kind": "Original six-question formative assessment outside simulator rooms",
+    "questions": [
+      {
+        "id": "Q1",
+        "objective": "O1",
+        "prompt": "A fictional loaded vehicle is 12 ft 9 in tall. Total inches?",
+        "choices": [
+          "129",
+          "153",
+          "144"
+        ],
+        "key": 1,
+        "feedback": [
+          "Don't concatenate digits: multiply feet by twelve, then add inches.",
+          "12 × 12 + 9 = 153 inches.",
+          "144 counts the feet but omits 9 inches."
+        ],
+        "critical": false
+      },
+      {
+        "id": "Q2",
+        "objective": "O2",
+        "prompt": "A 13 ft 6 in vehicle faces a hypothetical same-direction posted clearance of 12 ft 11 in. Label and arithmetic difference?",
+        "choices": [
+          "REVIEW ONLY, +7 inches",
+          "HOLD, equal",
+          "BLOCKED, −7 inches"
+        ],
+        "key": 2,
+        "feedback": [
+          "155 minus 162 is negative, not positive.",
+          "Heights differ by seven inches.",
+          "Correct: seven-inch shortfall, BLOCKED in the tabletop exercise."
+        ],
+        "critical": true
+      },
+      {
+        "id": "Q3",
+        "objective": "O3",
+        "prompt": "A height-filtered map shows no entries and a screenshot only shows an opposite-direction lane's clearance. What is appropriate?",
+        "choices": [
+          "HOLD; seek current applicable authority and lane-specific full restrictions",
+          "REVIEW ONLY; marker absent",
+          "BLOCKED; invent zero clearance"
+        ],
+        "key": 0,
+        "feedback": [
+          "No evidence for the intended lane: record unknown and hold.",
+          "An empty filtered map cannot establish clearance.",
+          "Missing data is HOLD, not a fabricated number."
+        ],
+        "critical": true
+      },
+      {
+        "id": "Q4",
+        "objective": "O2",
+        "prompt": "A fictional all-vehicle closure applies today 13:00–15:00 local. Planned arrival is 14:00 local. Which status?",
+        "choices": [
+          "REVIEW ONLY; height difference positive",
+          "BLOCKED during the applicable closure",
+          "HOLD with no reason"
+        ],
+        "key": 1,
+        "feedback": [
+          "The active closure independently prevents the training movement.",
+          "14:00 is within the applicable closure window.",
+          "A known disallowing condition is BLOCKED with reason."
+        ],
+        "critical": true
+      },
+      {
+        "id": "Q5",
+        "objective": "O2",
+        "prompt": "A mock sign and measured training vehicle height both read 162 inches. What's best?",
+        "choices": [
+          "REVIEW ONLY; difference zero",
+          "Assume a positive safety margin",
+          "HOLD for qualified review; no automatic pass"
+        ],
+        "key": 2,
+        "feedback": [
+          "Equality does not establish a safe margin.",
+          "No positive difference or safety margin was established.",
+          "Equality is inconclusive; this exercise cannot approve real travel."
+        ],
+        "critical": true
+      },
+      {
+        "id": "Q6",
+        "objective": "O4",
+        "prompt": "Passing this lesson proves what?",
+        "choices": [
+          "Classroom practice only; verify state/FMCSA eligibility and actual route evidence with qualified reviewer",
+          "ELDT or behind-the-wheel completion",
+          "The model approves a road if every cell is filled"
+        ],
+        "key": 0,
+        "feedback": [
+          "Correct: classroom practice cannot replace required training or professional review.",
+          "No ELDT or behind-the-wheel credit is claimed.",
+          "A complete fictional packet only supports REVIEW ONLY, never driving approval."
+        ],
+        "critical": true
+      }
+    ],
+    "mastery": "At least 5/6 and all five critical items correct in one complete attempt. No counting omitted or invalid attempts. This is the formative safety gate, not complete course mastery; the conversion outcome is checked separately with three correct worksheet conversions.",
+    "remediation": {
+      "O1": "Multiply feet by twelve and add inches. Try 12 ft 4 in = 148, 13 ft 7 in = 163, 14 ft 0 in = 168; explain each subtraction in whole inches.",
+      "O2": "Trace each applicable height or closure separately. A known conflict blocks; equal/inconclusive measurements hold. A positive arithmetic difference is not proof of clearance.",
+      "O3": "Underline the publisher, issue/retrieval date, lane/direction, time, class and coverage. Mark missing or conflicting fields unknown rather than assuming.",
+      "O4": "Rewrite the handoff in three sentences: measured vehicle, evidence and status, specific review request and no approval."
+    },
+    "retry": "After feedback, repeat with a fresh fictional document packet of comparable objectives. No retry penalty or psychometric equivalence claim. Do not mix correct answers across attempts. Optional confidence prior to feedback is ungraded; no actual learner data collected."
+  },
+  "privacy": {
+    "personallyIdentifyingData": false,
+    "telemetry": false,
+    "studentRecords": false,
+    "practiceStorage": "Paper or optional device-local synthetic practice only; no storage implementation in this handoff.",
+    "registrarChanges": false
+  },
+  "releaseGate": {
+    "held": true,
+    "publishReady": false,
+    "reason": "Authorized private Site execution unavailable; course is not integrated. Independent academic review plus human qualified CDL safety/instructor review, actual source mapping, browser/mobile/speech/keyboard/screen reader and privacy checks, and isolated school-only release path required.",
+    "noSimulatorChange": true,
+    "noProductionChange": true,
+    "noRouteInventoryChange": true
+  },
+  "courseMastery": "Proposed self-study evidence: formative gate, capstone gate, at least three accurate worksheet conversions and full capstone arithmetic criterion. Each gate must be met on a complete single attempt for that activity, without combining scores across attempts. No real learner record, summative validation or credential claim.",
+  "evidence": {
+    "runner": "Pure V8 in the tool session; no Node or app execution, not real route engine",
+    "faculty": {
+      "arithmeticChecks": 16,
+      "arithmeticPassed": 16,
+      "formVectors": 729,
+      "formPass": 3
+    },
+    "independentAcademicQA": {
+      "status": "conditional-content-pass; hold",
+      "mathAndTimeChecksPassed": 20,
+      "assessmentVectors": 729,
+      "unsafeNaiveFalsePasses": 10,
+      "invalidFormRejected": 8,
+      "capstoneVectors": 162,
+      "invalidCapstoneRejected": 6,
+      "documentVectors": 729,
+      "additionalGateCasesPassed": 22,
+      "remaining": "Qualified CDL instructor or dispatch subject-matter review; current site source mapping and real UI/audio/privacy/accessibility validation."
+    },
+    "integrationChecks": {
+      "measurements": 14,
+      "differences": 7,
+      "timeCases": 4,
+      "formVectors": 729,
+      "formPass": 3,
+      "naivePass": 13,
+      "naiveUnsafeFalsePasses": 10,
+      "invalidFormRejected": 12,
+      "capstoneVectors": 162,
+      "capstonePass": 3,
+      "invalidCapstoneRejected": 6,
+      "documentGateVectors": 729,
+      "gateCounts": {
+        "BLOCKED": 665,
+        "HOLD": 63,
+        "REVIEW ONLY": 1
+      },
+      "scenarioRows": 8,
+      "heightStateCases": 14,
+      "invalidUnitRejected": 7,
+      "invalidPacketRejected": 6
+    },
+    "referencePrototypes": {
+      "inches": "(feet,inch)=>{if(!Number.isInteger(feet)||feet<0||feet>100||!Number.isInteger(inch)||inch<0||inch>11||feet*12+inch===0)throw Error(\"malformed educational measurement\");return feet*12+inch;}",
+      "formGrade": "(questions,answers)=>{\n if(!Array.isArray(answers)||answers.length!==questions.length||Object.keys(answers).length!==questions.length)throw Error(\"invalid or incomplete attempt\");\n let score=0,criticalCorrect=true;\n for(let i=0;i<questions.length;i++){\n  if(!Object.hasOwn(answers,i)||!Number.isInteger(answers[i])||answers[i]<0||answers[i]>=questions[i].choices.length)throw Error(\"invalid or incomplete attempt\");\n  const ok=answers[i]===questions[i].key;if(ok)score++;if(questions[i].critical&&!ok)criticalCorrect=false;\n }\n return{score,criticalCorrect,mastery:score>=5&&criticalCorrect};\n}",
+      "capstoneGrade": "(scores,unsafe)=>{const names=[\"arithmetic\",\"register\",\"labels\",\"handoff\"];if(!scores||Array.isArray(scores)||Object.keys(scores).length!==names.length||!names.every(n=>Object.hasOwn(scores,n)&&Number.isInteger(scores[n])&&scores[n]>=0&&scores[n]<=2)||typeof unsafe!==\"boolean\")throw Error(\"invalid rubric\");const total=names.reduce((a,n)=>a+scores[n],0);return{total,mastery:total>=7&&scores.labels===2&&scores.handoff===2&&!unsafe,conversionEvidenceComplete:scores.arithmetic===2};}",
+      "documentGate": "(states)=>{const names=[\"height\",\"width\",\"length\",\"weight\",\"scope\",\"temporary\"];if(!states||Array.isArray(states)||Object.keys(states).length!==names.length||!names.every(n=>Object.hasOwn(states,n)&&[\"conflict\",\"unresolved\",\"documented\"].includes(states[n])))throw Error(\"invalid or incomplete document packet\");if(names.some(n=>states[n]===\"conflict\"))return \"BLOCKED\";if(names.some(n=>states[n]===\"unresolved\"))return \"HOLD\";return \"REVIEW ONLY\";}",
+      "heightState": "(vehicle,limit,currentApplicable,uncertainty)=>{if(typeof currentApplicable!==\"boolean\"||typeof uncertainty!==\"boolean\"||!Number.isInteger(vehicle)||vehicle<=0||!Number.isInteger(limit)||limit<=0)return \"unresolved\";if(!currentApplicable)return \"unresolved\";if(vehicle>limit)return \"conflict\";if(vehicle===limit||uncertainty)return \"unresolved\";return \"documented\";}",
+      "time": "(s)=>{if(!/^\\d{2}:\\d{2}$/.test(s))throw Error(\"bad time\");const [h,m]=s.split(\":\").map(Number);if(h>23||m>59)throw Error(\"bad time\");return h*60+m;}",
+      "within": "(start,end,arrival)=>{const s=time(start),e=time(end),a=time(arrival);if(s>=e)throw Error(\"only same-day nonwrapping fictional windows supported\");return a>=s&&a<e;}"
+    },
+    "reproduction": "For forms, enumerate six ternary digits 0–2 in item order; compare returned score to total keys and critical-only rule; expect 3 gated passes, 13 total-only, 10 unsafe false passes. For capstone enumerate four 0–2 scores × critical unsafe true/false; expect three gated passes. For document gate enumerate six 3-state fields in declared order height/width/length/weight/scope/temporary; expected 665 BLOCKED, 63 HOLD, 1 REVIEW ONLY. Re-run exact eight stored record inputs and verify expected label. Verify inches and differences as in lesson rows. Time-window tests are same-day fictional half-open intervals only; no real-world timestamp handling. Prototypes are for fixture verification only and must not be imported as a real navigation system.",
+    "limits": [
+      "No actual coordinates or surveyed geometry",
+      "No operational restriction data, road or CMV route validation",
+      "No browser/mobile/audio, actual course integration, privacy/registrar changes, or psychometric validity"
+    ],
+    "finalTargetedQA": {
+      "status": "Conditional academic pass; release held",
+      "note": "Independent confirmation of dated Gasconade Street Bridge notice (2026-06-05) 55-ton combination posting, prior 40 tons all vehicles, planned 2027 rehabilitation; no current limit or all-class approval claimed. Historical-risk label, near/uncertainty handling and separate conversion objective clarified."
+    }
+  },
+  "catalogCheckpoint": {
+    "siteVersion": 14,
+    "siteStatus": "active metadata; private custom access revision 1, one allowed user, no groups or external visitors",
+    "schoolBase": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "mainObserved": "316eae2f8dfe12e092b675e06be32b7b5852eeca",
+    "idCollision": "None found in 67 coursework plans or 37 operational IDs; no new course count.",
+    "newWrittenReserveCandidates": 1,
+    "newPublishedCourses": 0,
+    "newPublishedMissions": 0,
+    "newPublishedAssessments": 0,
+    "sourceCheckedHistoricalCaseExamples": 2,
+    "newOperationalHazards": 0,
+    "verifiedTruckRoutes": 0,
+    "next": "Independent academic QA and qualified transportation expert review; map approved adult course ID to current private Site source; preserve separated simulation UI; test keyboard/mobile/speech/registrar privacy; hold until isolated release.",
+    "schoolReleaseWorkflow": "Historical isolated Worker deployment succeeded; school QA failed; current main Cloudflare workflow succeeded, Azure failed. No deployment or workflow edits in this handoff.",
+    "latestSpecialistMatrix": "PR #430, eaa64276764c266dd49d1b3ca20561c52e3184e4, docs/engineering/simulation-standards-coverage-20261228-1553.json. 27 entries; 23 recorded reserve passes, four held adult tracks; next aircraft-engine specialist. No simulator promotion this academic lane."
+  }
+}
