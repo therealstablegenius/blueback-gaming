@@ -74,11 +74,16 @@ test('wiring: both modes sit beside Fly in the mode set, with pads, help and HUD
 test('trip selector: one button, three destinations, Kansas City always the start', () => {
   assert.ok(kcHtml.includes('id="trip-btn"'), 'Trip button in the actions strip');
   assert.ok(kcHtml.includes('<dialog id="trip"'), 'one trip dialog');
-  assert.ok(kcHtml.includes('Every trip starts in Kansas City'), 'the dialog says KC is the start');
+  // Howard's directional-routes order (2026-12-27, later the same day) widened the
+  // dialog: one-way trips still start in Kansas City, and the St. Louis run and the
+  // Grand Circuit start where their first leg starts. The copy says exactly that.
+  assert.ok(kcHtml.includes('One-way trips start at City Hall, Kansas City'), 'the dialog says one-way trips start in KC');
   for (const name of ['St. Louis', 'Chicago', 'Oklahoma City']) assert.ok(kc3d.includes(`name: '${name}'`), name + ' is a trip destination');
   assert.ok(kc3d.includes('KC_HOME') && kc3d.includes('39.0998') && kc3d.includes('-94.5783'), 'the KC home anchor (City Hall) is the start point');
-  assert.ok(kc3d.includes('go(KC_HOME.lat, KC_HOME.lon, KC_HOME.label)'), 'picking a destination places you in Kansas City first');
+  assert.ok(kc3d.includes('startRoute(oneWayRoute(t.key))'), 'picking a destination starts its mapped route, from Kansas City');
   assert.ok(kc3d.includes('tripTarget = t'), 'the destination is recorded as the trip target');
+  const trips = readFileSync('axiom0-casino/floor/kc-trip-routes.js', 'utf8');
+  assert.ok(trips.includes("lat: 39.0998, lon: -94.5783"), 'the route module’s Kansas City is the City Hall anchor');
 });
 
 test('freedom of movement: no airspace blocks anywhere; the drive start takes every road class', () => {
