@@ -1623,11 +1623,11 @@ test('every live game has its own privacy policy, reachable and linked', async (
  const slugs = P.map((x) => x.slug); assert.equal(new Set(slugs).size, slugs.length);
  for (const t of TABLES) assert.ok(slugs.includes(t), 'table game without a policy: ' + t);
  for (const x of P) {
-  const h = policyHtml(x); assert.ok(h.includes(`<title>${x.name} Privacy Policy</title>`)); assert.match(h, /therealhowardrice@gmail\.com/);
+  const h = policyHtml(x); assert.ok(h.includes(`<title>${x.name} Privacy Addendum</title>`), x.slug); assert.ok(h.includes(`<h1>${x.name} — Privacy Addendum</h1>`), x.slug); assert.ok(h.includes('<a href="/privacy">Privacy Policy</a>'), x.slug); assert.match(h, /therealhowardrice@gmail\.com/);
   assert.doesNotMatch(h, /undefined|<style|style="|<ul>\s*<\/ul>/, x.slug); assert.equal(siteAssetPath('/privacy/' + x.slug), `/privacy/${x.slug}.html`);
   assert.ok(indexHtml().includes(`"/privacy/${x.slug}"`));
  }
- assert.equal(siteAssetPath('/privacy'), '/privacy/index.html'); assert.equal(siteAssetPath('/privacy/policy.css'), '/privacy/policy.css');
+ assert.ok(indexHtml().includes('<title>Privacy Policy | Blueback Gaming</title>')); assert.equal(siteAssetPath('/privacy'), '/privacy/index.html'); assert.equal(siteAssetPath('/privacy/policy.css'), '/privacy/policy.css');
  const F = 'axiom0-casino/floor/', links = {'bullet-train': 'show-me-bullet', diesel: 'start-yo-diesel', estates: 'blueback-estates', heist: 'blueback-heist', i70: 'i-70', 'ozark-dive': 'ozark-deep', paramotor: 'sky-run', paseo: 'paseo', prospect: 'prospect', riverboat: 'river-run', 'she-devil': 'she-devil', 'killa-city': 'killa-city', 'sunken-town': 'sunken-town', werewolf: 'werewolf-in-london'};
  for (const [f, s] of Object.entries(links)) { assert.ok(readFileSync(F + f + '.html', 'utf8').includes(`href="/privacy/${s}"`), f); assert.ok(slugs.includes(s), s); }
  for (const s of ['river-ledger', 'ash-ledger', 'walls-ledger', 'werewolf-in-london']) assert.ok(readFileSync(F + 'truth-ave.js', 'utf8').includes(`'${s}'`) && slugs.includes(s), s);

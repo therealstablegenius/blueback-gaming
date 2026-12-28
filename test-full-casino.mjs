@@ -67,6 +67,12 @@ test('served voice controls, captions and hashes belong to the stamped casino bu
    const page=await (await fetch(origin+url)).text();
    assert.ok(page.includes('Build '+manifest.id+' · Check audio'),url);
    if(!url.endsWith('.html'))assert.ok(page.includes('/casino-audio.js?build='+manifest.id),url);
+   if(url==='/'){
+    assert.deepEqual([...page.matchAll(/\/casino-audio\.js\?build=([a-f0-9]{12})/g)].map(m=>m[1]),[manifest.id], 'lobby audio script must use only the current build');
+    assert.deepEqual([...page.matchAll(/\/lobby\.js\?build=([a-f0-9]{12})/g)].map(m=>m[1]),[manifest.id], 'lobby controller must use only the current build');
+    assert.deepEqual([...page.matchAll(/<meta name="blueback-build" content="([a-f0-9]{12})">/g)].map(m=>m[1]),[manifest.id], 'lobby must have one current build marker');
+    assert.deepEqual([...page.matchAll(/class="bb-build"[^>]*>Build ([a-f0-9]{12}) · Check audio/g)].map(m=>m[1]),[manifest.id], 'lobby must have one current audio diagnostics link');
+   }
   }
   assert.ok(manifest.controls['stage.js'].includes('BBAudio.bindVoice(host)'));
   const greetings=[...GAMES,...Object.keys(RULES)].map(game=>'voice/'+game+'.mp3');
