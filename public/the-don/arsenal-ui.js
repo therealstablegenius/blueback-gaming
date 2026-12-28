@@ -8,7 +8,10 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   let visibleCatalogIds=new Set();
   const labels={baseline:'Standard issue',utility:'Playable utility',concept:'Design concept only',vehicle:'Playable in vehicle operations'};
   for(const item of UTILITY){const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;select.append(option)}
-  const equipButtons=new Map(),compareButtons=new Map(),utilityDetails=new Map();
+  const equipButtons=new Map(),compareButtons=new Map(),utilityDetails=new Map(),inspectButtons=new Map();
+  const locate=document.createElement('button');locate.type='button';locate.id='equipment-locate';
+  locate.textContent='Find equipped utility';locate.setAttribute('aria-controls','equipment-controls equipment-catalog');
+  catalogToggle.before(locate);
   const chapter=()=>EPISODES.find(ep=>ep.id===episode);
   const chapterFit=item=>utilityChapterFit(item,chapter());
   // Native dropdowns also serve touch, keyboard and the menu's D-pad.
@@ -306,6 +309,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       ?'Episode '+episode+' only · clearing restores '+fallbackDetail(chapter())
       :'Role default · applies to episodes without a pin'+(compatible?'':'. Choose a chapter-compatible utility to pin this episode.');
     namePreview(previewButton,item);
+    locate.setAttribute('aria-label','Find equipped utility: '+item.name+' in equipment catalog');
     description.textContent=utilityDetail(item)+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.');
     for(const [id,b] of equipButtons){
       const entry=itemFor(id),details=utilityDetails.get(id),next=utilityDetail(entry);
@@ -376,7 +380,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       }
       if(catalogCanInspect(item,MODEL_IDS)){
         if(item.ready==='concept')tag.textContent='3D prototype · inspection only';
-        const b=document.createElement('button');b.type='button';b.textContent=item.ready==='vehicle'?'Inspect vehicle model':'Inspect 3D model';b.dataset.preview=item.id;namePreview(b,item);b.addEventListener('click',()=>onPreview(item.id,b));row.append(b);
+        const b=document.createElement('button');b.type='button';b.textContent=item.ready==='vehicle'?'Inspect vehicle model':'Inspect 3D model';b.dataset.preview=item.id;namePreview(b,item);b.addEventListener('click',()=>onPreview(item.id,b));inspectButtons.set(item.id,b);row.append(b);
       }list.append(row);
     }
     section.append(title,list);catalog.append(section);
@@ -420,6 +424,23 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     applyFilter();
   }
   catalogToggle.addEventListener('click',()=>expand(controls.hidden));
+  locate.addEventListener('click',()=>{
+    // A shortcut to the already equipped briefing choice, never an equip.
+    // Keep a matching search and both facets intact. If that choice is
+    // excluded, explicitly reopen its utility domain (even for a legacy
+    // incompatible pin). Do not search by mutable display name.
+    const id=loadout.selection(role,episode),item=itemFor(id),target=inspectButtons.get(id);
+    if(!validUtility(id)||!target)return;
+    onClosePreview();
+    if(!visibleCatalogIds.has(id)){
+      filter.value='utility';domainFilter.value=item.domain;search.value='';
+      expand(true);
+    }else if(controls.hidden)expand(true);
+    // Focus the existing read-only inspection action, not Equip. Keyboard,
+    // touch and standard controller can now inspect with one further action.
+    // Native focus scrolls the actual result into view.
+    if(!catalog.hidden&&visibleCatalogIds.has(id))target.focus();
+  });
   previewButton.addEventListener('click',()=>onPreview(select.value,previewButton));
   const setRole=(mode,chapter=1)=>{onClosePreview();comparisonOrigin=null;showPlan(false);role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';loadout.refresh();select.value=loadout.selection(role,episode);describe(true);expand(false)};
   function update(s){

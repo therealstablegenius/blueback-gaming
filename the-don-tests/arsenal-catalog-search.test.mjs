@@ -1316,3 +1316,44 @@ test('native utility selectors forecast chapter allowance before selection witho
   assert.equal(writes,0);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+test('find-equipped shortcut locates the effective role/chapter utility without writing or opening a model',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const record={don:'harbor',ally:'mender',episodeOverrides:{don:{1:'trace-gloves'},ally:{4:'float'}},unrelated:'preserve'};
+  const raw=JSON.stringify(record);let writes=0,opens=0,closes=0;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:()=>writes++},onPreview:()=>opens++,onClosePreview:()=>closes++,onMessage:()=>{},previewButton});
+  const locate=wrapper.children.find(n=>n.id==='equipment-locate');
+  assert.ok(locate,'find-equipped shortcut must exist');
+  const controls=wrapper.children.find(n=>n.id==='equipment-controls');
+  const at=id=>controls.children.find(n=>n.id===id),search=at('equipment-search'),filter=at('equipment-filter'),domain=at('equipment-domain');
+  const rows=catalog.querySelectorAll('[data-asset-id]'),row=id=>rows.find(n=>n.dataset.assetId===id);
+  const inspect=id=>row(id).children.find(n=>n.dataset.preview===id);
+  const change=(el,value,type='change')=>{el.value=value;el.dispatchEvent(new Event(type))};
+  for(const role of ['don','ally'])for(const ep of EPISODES){
+   ui.setRole(role,ep.id);const id=ui.selection(role,ep.id),item=itemFor(id),target=inspect(id);
+   assert.equal(locate.getAttribute('aria-label'),'Find equipped utility: '+item.name+' in equipment catalog');
+   assert.ok(controls.hidden&&catalog.hidden);
+   target.focused=false;locate.click();
+   assert.ok(!controls.hidden&&!catalog.hidden&&!row(id).hidden&&target.focused);
+   assert.deepEqual([filter.value,domain.value,search.value],['all','all','']);
+   // A compatible exact query and facets must be preserved.
+   change(filter,'utility');change(domain,item.domain);change(search,item.name,'input');
+   target.focused=false;locate.click();
+   assert.deepEqual([filter.value,domain.value,search.value],['utility',item.domain,item.name]);
+   assert.ok(target.focused&&!row(id).hidden);
+   // A zero-result filter must intentionally reopen the selected domain
+   // even for an incompatible, previously saved chapter pin.
+   change(filter,'vehicle');change(domain,'Air');change(search,'no matching equipment','input');
+   assert.ok(catalog.hidden);target.focused=false;const closed=closes;locate.click();
+   assert.equal(closes,closed+1);
+   assert.deepEqual([filter.value,domain.value,search.value],['utility',item.domain,'']);
+   assert.ok(target.focused&&!catalog.hidden&&!row(id).hidden);
+   assert.equal(ui.selection(role,ep.id),id);assert.equal(select.value,id);
+   assert.equal(writes,0);assert.equal(opens,0);
+  }
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});

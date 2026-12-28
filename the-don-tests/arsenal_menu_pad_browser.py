@@ -139,7 +139,8 @@ def case(browser, mobile, role, chapter, utility):
     assert page.evaluate("TheDon.snapshot().screen")=="briefing"
     choose(page,"#briefing","#equipment-filter","concept")
     choose(page,"#briefing","#equipment-domain","Protection")
-    expect(page.locator("#equipment-results")).to_have_text("3 of 58 equipment entries")
+    expect(page.locator("#equipment-results")).to_have_text("2 of 58 equipment entries")
+    assert page.locator("#equipment-catalog [data-asset-id]:visible").evaluate_all("(rows)=>rows.map(row=>row.dataset.assetId)") == ["veil-vest", "dune-mask"]
     press(page,5)
     assert current_group()=="Protection"
     press(page,4)
@@ -151,7 +152,8 @@ def case(browser, mobile, role, chapter, utility):
     assert page.evaluate("document.activeElement.id")=="equipment-domain"
     expect(page.locator("#equipment-results")).to_contain_text("No equipment matches")
     page.locator("#equipment-search").fill("")
-    expect(page.locator("#equipment-results")).to_have_text("3 of 58 equipment entries")
+    expect(page.locator("#equipment-results")).to_have_text("2 of 58 equipment entries")
+    assert page.locator("#equipment-catalog [data-asset-id]:visible").evaluate_all("(rows)=>rows.map(row=>row.dataset.assetId)") == ["veil-vest", "dune-mask"]
     focus(page,"#briefing",'[data-preview="veil-vest"]')
     press(page,0)
     expect(preview).to_have_attribute("data-model-id","veil-vest")
