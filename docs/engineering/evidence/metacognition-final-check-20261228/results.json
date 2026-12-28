@@ -1,0 +1,227 @@
+{
+  "date": "2026-12-28T13:50:00-06:00",
+  "base": "6dd0c3126e48e630c41ea3d946ec708e5f8c093d",
+  "method": "V8 Function executed exact model and test bodies after removing import/export syntax with synchronous node:test/strict-assert shims, not native Node. UI body parsed after stripping imports, not executed. Browser harness authored but not run.",
+  "baselineIndependent": {
+    "description": "Exact #336, +160 API fixture bias after pre-check; completed verified export 960 and 1360 instead of 800 and 1200. Same contact tick 50 three readings also observed (not addressed).",
+    "specialist": "Independent metacognition review, read-only"
+  },
+  "baseline": {
+    "ticks": 400,
+    "A": 960,
+    "B": 1360,
+    "exported": true
+  },
+  "baselineTests": {
+    "passed": [
+      "wrong order cannot capture or export",
+      "exact contact and no interpenetration",
+      "pause and resume preserve exact tick and gap",
+      "bias measured and offset established before independent check",
+      "changed bias forces re-calibration instead of passing invalid verification",
+      "four stages deterministic replay and exact sample values",
+      "no-bias control case",
+      "allowlisted local outcome excludes unrelated identifiers and bounds events"
+    ],
+    "failed": []
+  },
+  "candidateTests": {
+    "passed": [
+      "wrong order cannot capture or export",
+      "exact contact and no interpenetration",
+      "pause and resume preserve exact tick and gap",
+      "bias measured and offset established before independent check",
+      "changed bias forces re-calibration instead of passing invalid verification",
+      "five stages deterministic replay and exact sample values",
+      "no-bias control case",
+      "allowlisted local outcome excludes unrelated identifiers and bounds events",
+      "no export after B; final reference must physically reseat",
+      "one-shot post-precheck drift is physically found, rejects entire batch and permits recovery",
+      "externally injected persistent bias after preliminary check cannot export incorrect batch",
+      "final threshold is inclusive at both signed tolerance limits and fails one milli-unit beyond",
+      "final motion pause cannot grant reading or export until actual contact",
+      "export re-evaluates final residual instead of trusting complete flags",
+      "drift run is deterministic with bounded evidence and no additional identifier leakage"
+    ],
+    "failed": []
+  },
+  "mutations": [
+    {
+      "name": "bypass-final-failure",
+      "changed": true,
+      "passed": [
+        "wrong order cannot capture or export",
+        "exact contact and no interpenetration",
+        "pause and resume preserve exact tick and gap",
+        "bias measured and offset established before independent check",
+        "changed bias forces re-calibration instead of passing invalid verification",
+        "five stages deterministic replay and exact sample values",
+        "no-bias control case",
+        "allowlisted local outcome excludes unrelated identifiers and bounds events",
+        "no export after B; final reference must physically reseat",
+        "final motion pause cannot grant reading or export until actual contact",
+        "export re-evaluates final residual instead of trusting complete flags"
+      ],
+      "failed": [
+        {
+          "name": "one-shot post-precheck drift is physically found, rejects entire batch and permits recovery",
+          "error": "Error:  [\"final\",\"reference\"]"
+        },
+        {
+          "name": "externally injected persistent bias after preliminary check cannot export incorrect batch",
+          "error": "TypeError: Cannot read properties of null (reading 'residual')"
+        },
+        {
+          "name": "final threshold is inclusive at both signed tolerance limits and fails one milli-unit beyond",
+          "error": "TypeError: Cannot read properties of null (reading 'residual')"
+        },
+        {
+          "name": "drift run is deterministic with bounded evidence and no additional identifier leakage",
+          "error": "Error: read [false,true]"
+        }
+      ]
+    },
+    {
+      "name": "early-export-after-B",
+      "changed": true,
+      "passed": [
+        "wrong order cannot capture or export",
+        "exact contact and no interpenetration",
+        "pause and resume preserve exact tick and gap",
+        "bias measured and offset established before independent check",
+        "changed bias forces re-calibration instead of passing invalid verification"
+      ],
+      "failed": [
+        {
+          "name": "five stages deterministic replay and exact sample values",
+          "error": "Error: insert [false,true]"
+        },
+        {
+          "name": "no-bias control case",
+          "error": "Error: insert [false,true]"
+        },
+        {
+          "name": "allowlisted local outcome excludes unrelated identifiers and bounds events",
+          "error": "Error: insert [false,true]"
+        },
+        {
+          "name": "no export after B; final reference must physically reseat",
+          "error": "Error:  [\"B\",\"final\"]"
+        },
+        {
+          "name": "one-shot post-precheck drift is physically found, rejects entire batch and permits recovery",
+          "error": "Error:  [{\"schema\":\"blueback-fictional-gauge-v2\",\"units\":\"milli-model-units\",\"ticks\":400,\"offset\":120,\"verification\":{\"count\":3,\"rawMean\":1120,\"spread\":20,\"corrected\":1000},\"finalVerification\":{\"count\":3,\"rawMean\":1120,\"spread\":20,\"corrected\":1000},\"rejectedBatches\":0,\"lastFailure\":null,\"samples\":{\"A\":{\"count\":3,\"rawMean\":980,\"spread\":20,\"corrected\":860},\"B\":{\"count\":3,\"rawMean\":1380,\"spread\":20,\"corrected\":1260}},\"events\":[{\"tick\":0,\"action\":\"insert\",\"stage\":\"reference\"},{\"tick\":0,\"action\":\"close\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"contact-or-open\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"read\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"read\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"read\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"open\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"contact-or-open\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"remove\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"accept\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"insert\",\"stage\":\"check\"},{\"tick\":100,\"action\":\"close\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"contact-or-open\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"read\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"read\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"read\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"open\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"contact-or-open\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"remove\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"accept\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"drift-injected\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"insert\",\"stage\":\"A\"},{\"tick\":200,\"action\":\"close\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"contact-or-open\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"read\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"read\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"read\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"open\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"contact-or-open\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"remove\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"accept\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"insert\",\"stage\":\"B\"},{\"tick\":340,\"action\":\"close\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"contact-or-open\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"read\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"read\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"read\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"open\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"contact-or-open\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"remove\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"accept\",\"stage\":\"B\"}],\"dropped\":0,\"assumption\":\"Additive bias and optional one-shot step drift; reference checks bracket samples. Deterministic repeat pattern; spread is not certified uncertainty. A passing final check cannot detect all transient errors.\"},null]"
+        },
+        {
+          "name": "externally injected persistent bias after preliminary check cannot export incorrect batch",
+          "error": "Error:  [{\"schema\":\"blueback-fictional-gauge-v2\",\"units\":\"milli-model-units\",\"ticks\":400,\"offset\":120,\"verification\":{\"count\":3,\"rawMean\":1120,\"spread\":20,\"corrected\":1000},\"finalVerification\":{\"count\":3,\"rawMean\":1120,\"spread\":20,\"corrected\":1000},\"rejectedBatches\":0,\"lastFailure\":null,\"samples\":{\"A\":{\"count\":3,\"rawMean\":1080,\"spread\":20,\"corrected\":960},\"B\":{\"count\":3,\"rawMean\":1480,\"spread\":20,\"corrected\":1360}},\"events\":[{\"tick\":0,\"action\":\"insert\",\"stage\":\"reference\"},{\"tick\":0,\"action\":\"close\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"contact-or-open\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"read\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"read\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"read\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"open\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"contact-or-open\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"remove\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"accept\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"insert\",\"stage\":\"check\"},{\"tick\":100,\"action\":\"close\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"contact-or-open\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"read\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"read\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"read\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"open\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"contact-or-open\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"remove\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"accept\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"insert\",\"stage\":\"A\"},{\"tick\":200,\"action\":\"close\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"contact-or-open\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"read\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"read\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"read\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"open\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"contact-or-open\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"remove\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"accept\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"insert\",\"stage\":\"B\"},{\"tick\":340,\"action\":\"close\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"contact-or-open\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"read\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"read\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"read\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"open\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"contact-or-open\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"remove\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"accept\",\"stage\":\"B\"}],\"dropped\":0,\"assumption\":\"Additive bias and optional one-shot step drift; reference checks bracket samples. Deterministic repeat pattern; spread is not certified uncertainty. A passing final check cannot detect all transient errors.\"},null]"
+        },
+        {
+          "name": "final threshold is inclusive at both signed tolerance limits and fails one milli-unit beyond",
+          "error": "Error: insert [false,true]"
+        },
+        {
+          "name": "final motion pause cannot grant reading or export until actual contact",
+          "error": "Error: insert [false,true]"
+        },
+        {
+          "name": "export re-evaluates final residual instead of trusting complete flags",
+          "error": "Error: insert [false,true]"
+        },
+        {
+          "name": "drift run is deterministic with bounded evidence and no additional identifier leakage",
+          "error": "Error: insert [false,true]"
+        }
+      ]
+    },
+    {
+      "name": "drift-not-injected",
+      "changed": true,
+      "passed": [
+        "wrong order cannot capture or export",
+        "exact contact and no interpenetration",
+        "pause and resume preserve exact tick and gap",
+        "bias measured and offset established before independent check",
+        "changed bias forces re-calibration instead of passing invalid verification",
+        "five stages deterministic replay and exact sample values",
+        "no-bias control case",
+        "allowlisted local outcome excludes unrelated identifiers and bounds events",
+        "no export after B; final reference must physically reseat",
+        "externally injected persistent bias after preliminary check cannot export incorrect batch",
+        "final threshold is inclusive at both signed tolerance limits and fails one milli-unit beyond",
+        "final motion pause cannot grant reading or export until actual contact",
+        "export re-evaluates final residual instead of trusting complete flags"
+      ],
+      "failed": [
+        {
+          "name": "one-shot post-precheck drift is physically found, rejects entire batch and permits recovery",
+          "error": "Error:  [120,180]"
+        },
+        {
+          "name": "drift run is deterministic with bounded evidence and no additional identifier leakage",
+          "error": "Error: insert [false,true]"
+        }
+      ]
+    },
+    {
+      "name": "skip-recheck-export",
+      "changed": true,
+      "passed": [
+        "wrong order cannot capture or export",
+        "exact contact and no interpenetration",
+        "pause and resume preserve exact tick and gap",
+        "bias measured and offset established before independent check",
+        "changed bias forces re-calibration instead of passing invalid verification",
+        "five stages deterministic replay and exact sample values",
+        "no-bias control case",
+        "allowlisted local outcome excludes unrelated identifiers and bounds events",
+        "no export after B; final reference must physically reseat",
+        "one-shot post-precheck drift is physically found, rejects entire batch and permits recovery",
+        "externally injected persistent bias after preliminary check cannot export incorrect batch",
+        "final threshold is inclusive at both signed tolerance limits and fails one milli-unit beyond",
+        "final motion pause cannot grant reading or export until actual contact",
+        "drift run is deterministic with bounded evidence and no additional identifier leakage"
+      ],
+      "failed": [
+        {
+          "name": "export re-evaluates final residual instead of trusting complete flags",
+          "error": "Error:  [{\"schema\":\"blueback-fictional-gauge-v2\",\"units\":\"milli-model-units\",\"ticks\":500,\"offset\":120,\"verification\":{\"count\":3,\"rawMean\":1120,\"spread\":20,\"corrected\":1000},\"finalVerification\":{\"count\":3,\"rawMean\":1153.3333333333333,\"spread\":90,\"corrected\":1033.3333333333333},\"rejectedBatches\":0,\"lastFailure\":null,\"samples\":{\"A\":{\"count\":3,\"rawMean\":920,\"spread\":20,\"corrected\":800},\"B\":{\"count\":3,\"rawMean\":1320,\"spread\":20,\"corrected\":1200}},\"events\":[{\"tick\":0,\"action\":\"insert\",\"stage\":\"reference\"},{\"tick\":0,\"action\":\"close\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"contact-or-open\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"read\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"read\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"read\",\"stage\":\"reference\"},{\"tick\":50,\"action\":\"open\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"contact-or-open\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"remove\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"accept\",\"stage\":\"reference\"},{\"tick\":100,\"action\":\"insert\",\"stage\":\"check\"},{\"tick\":100,\"action\":\"close\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"contact-or-open\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"read\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"read\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"read\",\"stage\":\"check\"},{\"tick\":150,\"action\":\"open\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"contact-or-open\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"remove\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"accept\",\"stage\":\"check\"},{\"tick\":200,\"action\":\"insert\",\"stage\":\"A\"},{\"tick\":200,\"action\":\"close\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"contact-or-open\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"read\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"read\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"read\",\"stage\":\"A\"},{\"tick\":270,\"action\":\"open\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"contact-or-open\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"remove\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"accept\",\"stage\":\"A\"},{\"tick\":340,\"action\":\"insert\",\"stage\":\"B\"},{\"tick\":340,\"action\":\"close\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"contact-or-open\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"read\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"read\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"read\",\"stage\":\"B\"},{\"tick\":370,\"action\":\"open\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"contact-or-open\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"remove\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"accept\",\"stage\":\"B\"},{\"tick\":400,\"action\":\"insert\",\"stage\":\"final\"},{\"tick\":400,\"action\":\"close\",\"stage\":\"final\"},{\"tick\":450,\"action\":\"contact-or-open\",\"stage\":\"final\"},{\"tick\":450,\"action\":\"read\",\"stage\":\"final\"},{\"tick\":450,\"action\":\"read\",\"stage\":\"final\"},{\"tick\":450,\"action\":\"read\",\"stage\":\"final\"},{\"tick\":450,\"action\":\"open\",\"stage\":\"final\"},{\"tick\":500,\"action\":\"contact-or-open\",\"stage\":\"final\"},{\"tick\":500,\"action\":\"remove\",\"stage\":\"final\"},{\"tick\":500,\"action\":\"accept\",\"stage\":\"final\"}],\"dropped\":0,\"assumption\":\"Additive bias and optional one-shot step drift; reference checks bracket samples. Deterministic repeat pattern; spread is not certified uncertainty. A passing final check cannot detect all transient errors.\"},null]"
+        }
+      ]
+    },
+    {
+      "name": "skip-clear-samples",
+      "changed": true,
+      "passed": [
+        "wrong order cannot capture or export",
+        "exact contact and no interpenetration",
+        "pause and resume preserve exact tick and gap",
+        "bias measured and offset established before independent check",
+        "changed bias forces re-calibration instead of passing invalid verification",
+        "five stages deterministic replay and exact sample values",
+        "no-bias control case",
+        "allowlisted local outcome excludes unrelated identifiers and bounds events",
+        "no export after B; final reference must physically reseat",
+        "externally injected persistent bias after preliminary check cannot export incorrect batch",
+        "final threshold is inclusive at both signed tolerance limits and fails one milli-unit beyond",
+        "final motion pause cannot grant reading or export until actual contact",
+        "export re-evaluates final residual instead of trusting complete flags"
+      ],
+      "failed": [
+        {
+          "name": "one-shot post-precheck drift is physically found, rejects entire batch and permits recovery",
+          "error": "Error: [{\"reference\":[],\"check\":[],\"A\":[970,980,990],\"B\":[1370,1380,1390],\"final\":[]},{\"reference\":[],\"check\":[],\"A\":[],\"B\":[],\"final\":[]}]"
+        },
+        {
+          "name": "drift run is deterministic with bounded evidence and no additional identifier leakage",
+          "error": "Error: read [false,true]"
+        }
+      ]
+    }
+  ],
+  "uiSyntaxParse": true,
+  "build": "not run",
+  "browser": "not run",
+  "performance": "not measured",
+  "site": "direct retrieval inaccessible"
+}
