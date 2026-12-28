@@ -1,20 +1,21 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
-import {DT,MODEL,createRun,setWind,connect,injectFault,record,step,kinetic,report} from './wind-core.js';
+import {DT,MODEL,createRun,setWind,connect,injectFault,canRecord,record,step,kinetic,report} from './wind-core.js';
 const $=s=>document.querySelector(s),canvas=$('#view'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let run=createRun(),scene,camera,renderer,rotor,lamp,marker,detail=false,ready=false,active=!document.hidden,raf=0,last=0,acc=0,lastUI=0,dirty=true,observer;
 const buttons=['wind','load','fault','record','reset','export','overview','detail'].map(x=>$('#'+x));
-const words='Choose synthetic airflow, connect the lamp, and collect 15 joules in the virtual model. Inject the fictional fault and watch the rotor slow; record when it reaches the classroom near-stop threshold.';
+const words='Choose synthetic airflow, connect the lamp, and collect 15 joules in the virtual model. Inject the fictional fault and watch the rotor slow; latch the fictional model when it reaches the classroom near-stop threshold.';
 const msg=s=>$('#feedback').textContent=s;
 function ui(){
  $('#windValue').textContent=run.wind;$('#wind').value=run.wind;
  $('#rpm').textContent=(run.omega*60/(2*Math.PI)).toFixed(2);$('#power').textContent=run.electricPower.toFixed(1);
- $('#energy').textContent=run.electric.toFixed(1);$('#kinetic').textContent=kinetic(run).toFixed(1);
+ $('#energy').textContent=run.electric.toFixed(1);$('#kinetic').textContent=kinetic(run).toFixed(4);
+ $('#holdLoss').textContent=run.holdLoss.toFixed(3);$('#latchLoss').textContent=run.latchLoss.toFixed(4);$('#holdState').textContent=run.complete?'Latched at rest':run.fault?'Virtual hold slowing rotor':'Open';
  $('#progress').value=run.electric;$('#load').textContent=run.connected?'Disconnect lamp':'Connect lamp';$('#load').setAttribute('aria-pressed',String(run.connected));
  $('#wind').disabled=$('#load').disabled=$('#fault').disabled=!ready||run.fault||run.complete;
- $('#record').disabled=!ready||run.complete||!run.fault||run.omega>MODEL.stopOmega||run.electric<MODEL.energyGoal||!run.observedLoaded;
+ $('#record').disabled=!ready||!canRecord(run);
  $('#reset').disabled=$('#export').disabled=$('#overview').disabled=$('#detail').disabled=!ready;
- $('#objective').textContent=run.complete?'Model held — exercise complete.':run.fault?(run.electric<MODEL.energyGoal?'Virtual hold active before energy goal. Reset to retry.':'Virtual hold active. Wait for the classroom near-stop threshold, then record.'):words;
+ $('#objective').textContent=run.complete?'Model latched at rest — exercise complete.':run.fault?(run.electric<MODEL.energyGoal?'Virtual hold active before energy goal. Reset to retry.':'Virtual hold active. Wait for the classroom near-stop threshold, then latch the model.'):words;
 }
 const mat=(color,roughness=.65,metalness=.08)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o);return o;}
@@ -47,7 +48,7 @@ function build(){
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;}
 function draw(){
  rotor.rotation.z=reduced.matches?0:run.theta;
- lamp.color.setHex(run.electricPower>.1?0xf5d48f:0x464c43);lamp.emissiveIntensity=Math.min(2.5,run.electricPower/25);marker.emissiveIntensity=run.fault?1.3:0;
+ lamp.color.setHex(run.electricPower>.1?0xf5d48f:0x464c43);lamp.emissiveIntensity=Math.min(2.5,run.electricPower/25);marker.emissive.setHex(run.complete?0x41a985:0xbd453c);marker.color.setHex(run.complete?0x93e7c2:0x7c9c94);marker.emissiveIntensity=run.fault?1.3:0;
  const portrait=camera.aspect<.85?1.5:1;
  if(detail){camera.position.set(3.5*portrait,3.0,-5.8*portrait);camera.lookAt(-.45,2.3,0);}else{camera.position.set(5.5*portrait,3.6,-7.5*portrait);camera.lookAt(0,1.52,0);}
  renderer.render(scene,camera);dirty=false;
@@ -65,7 +66,7 @@ reduced.addEventListener('change',()=>dirty=true);
 $('#wind').oninput=e=>{if(ready&&setWind(run,Number(e.target.value))){dirty=true;ui();}};
 $('#load').onclick=()=>{if(ready&&connect(run,!run.connected)){msg(run.connected?'Virtual lamp connected.':'Virtual lamp disconnected.');dirty=true;ui();}};
 $('#fault').onclick=()=>{if(ready&&injectFault(run)){msg('Fictional HOLD: airflow and electrical load inhibited; rotor decays in the model.');dirty=true;ui();}};
-$('#record').onclick=()=>{if(ready&&record(run)){msg('Virtual observation complete. This is not a real clearance.');dirty=true;ui();}};
+$('#record').onclick=()=>{if(ready&&record(run)){msg('Virtual latch absorbed the remaining rotor energy. This is not a real clearance.');dirty=true;ui();}};
 $('#reset').onclick=()=>{if(ready){run=createRun();last=acc=0;ui();dirty=true;msg('New virtual run.');}};
 $('#overview').onclick=()=>{detail=false;dirty=true;};$('#detail').onclick=()=>{detail=true;dirty=true;};
 $('#narrate').onclick=()=>{msg(words);if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(words));}};
