@@ -41,9 +41,11 @@ export function surfaceAt(tiles, x, z) {
   return SURFACES.soil;
 }
 
-/** Per-class adjustment: light vehicles sink less and keep more pace on soft ground. */
+/** Per-class adjustment: light vehicles sink less and keep more pace on soft ground;
+ *  heavy ones (spec.heavy — the trip 18-wheeler) sink more and bog down sooner. */
 export function responseFor(surface, spec = {}) {
   if (surface.kind === 'pavement') return surface;
+  if (spec.heavy) return Object.freeze({ ...surface, traction: 0.42, top: 0.5, steer: 0.7, rollDrag: 0.85, sink: 0.16 });
   const light = spec.bike || spec.small;
   return Object.freeze({
     ...surface,

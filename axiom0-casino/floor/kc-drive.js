@@ -31,13 +31,15 @@ export function rider() {
   const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.17, 18, 14), shell); helmet.position.set(0, 1.68, 0.08); helmet.castShadow = true; const face = new THREE.Mesh(new THREE.SphereGeometry(0.172, 18, 8, 0, Math.PI, 1.15, 0.7), visor); face.position.copy(helmet.position); g.add(helmet, face); return g;
 }
 
-/** One step of the car: speed from gas/brake, heading from steering, both scaled by dt. Pure, for tests. */
+/** One step of the car: speed from gas/brake, heading from steering, both scaled by dt. Pure, for tests.
+ *  A spec may carry its own wheelbase, brake strength and reverse top (the trip vehicles do —
+ *  kc-trip-routes.js); absent, the numbers are the ones this step has always run on. */
 export function stepCar(car, spec, dt, { ahead = 0, turn = 0, brake = false } = {}) {
   let v = car.v + ahead * spec.accel * dt;
-  if (ahead < 0 && car.v > 0) v = car.v - 14 * dt; // pressing S while rolling forward brakes first
+  if (ahead < 0 && car.v > 0) v = car.v - (spec.brake ?? 14) * dt; // pressing S while rolling forward brakes first
   v *= Math.exp(-dt * (ahead ? 0.08 : 0.45)); if (brake) v *= Math.exp(-dt * 5);
-  v = Math.max(-8, Math.min(spec.top, v));
-  const yaw = car.yaw + Math.tan(turn * spec.steer) * v / 2.8 * dt;
+  v = Math.max(-(spec.reverseTop ?? 8), Math.min(spec.top, v));
+  const yaw = car.yaw + Math.tan(turn * spec.steer) * v / (spec.wheelbase ?? 2.8) * dt;
   return { x: car.x + Math.sin(yaw) * v * dt, z: car.z + Math.cos(yaw) * v * dt, yaw, v };
 }
 
@@ -48,11 +50,13 @@ export class Drive {
   constructor(scene, { ground, blocked, cars = () => [], surface = null }) {
     Object.assign(this, { scene, ground, blocked, cars, surface }); this.pick = 0; this.car = null; this.state = { x: 0, z: 0, yaw: 0, v: 0 }; this.terrain = null;
   }
-  get spec() { return GARAGE[this.pick]; }
-  choose(i) { this.pick = ((i % GARAGE.length) + GARAGE.length) % GARAGE.length; if (this.car) this.enter(this.state.x, this.state.z, this.state.yaw); }
+  get spec() { return this.custom || GARAGE[this.pick]; }
+  /** Drive a spec that is not in the garage (the trip vehicles), or hand the wheel back to the garage. */
+  useSpec(spec) { this.custom = spec || null; if (this.car) this.enter(this.state.x, this.state.z, this.state.yaw); }
+  choose(i) { this.custom = null; this.pick = ((i % GARAGE.length) + GARAGE.length) % GARAGE.length; if (this.car) this.enter(this.state.x, this.state.z, this.state.yaw); }
   enter(x, z, yaw) {
     if (this.car) this.scene.remove(this.car);
-    this.car = this.spec.mine ? rideMesh(this.spec.kind, { seed: 5 }) : makeVehicle(this.spec.kind, this.spec.color); if (this.spec.mine && !this.spec.small) sitter(this.car, 'driver', 5); if (this.spec.bike) (this.car.userData.body || this.car).add(rider()); this.scene.add(this.car); Object.assign(this.state, { x, z, yaw, v: 0 }); this.place(); return this.car;
+    this.car = this.spec.build ? this.spec.build() : this.spec.mine ? rideMesh(this.spec.kind, { seed: 5 }) : makeVehicle(this.spec.kind, this.spec.color); if (this.spec.mine && !this.spec.small) sitter(this.car, 'driver', 5); if (this.spec.bike) (this.car.userData.body || this.car).add(rider()); this.scene.add(this.car); Object.assign(this.state, { x, z, yaw, v: 0 }); this.place(); return this.car;
   }
   leave() { if (this.car) this.scene.remove(this.car); this.car = null; this.state.v = 0; }
   place() { const s = this.state, g = this.ground(s.x, s.z); this.car.position.set(s.x, (g ?? 0) - (this.terrain?.sink || 0), s.z); this.car.rotation.y = s.yaw; }
@@ -63,11 +67,11 @@ export class Drive {
     const spec = terr ? { ...this.spec, accel: this.spec.accel * terr.traction, top: this.spec.top * terr.top, steer: this.spec.steer * terr.steer } : this.spec;
     let n = stepCar(s, spec, dt, input);
     if (terr && terr.rollDrag) n = { ...n, v: n.v * Math.exp(-dt * terr.rollDrag * Math.min(1, Math.abs(n.v) / 6)) }; // granular rolling resistance, worst at working speeds
-    const r = this.spec.bike || this.spec.small ? 0.7 : 1.3;
+    const r = this.spec.radius ?? (this.spec.bike || this.spec.small ? 0.7 : 1.3);
     let hit = this.blocked(n.x, n.z, r);
     if (!hit) for (const o of this.cars()) { const dx = o.x - n.x, dz = o.z - n.z; if (Math.hypot(dx, dz) < 4 && (dx * Math.sin(n.yaw) + dz * Math.cos(n.yaw)) * Math.sign(n.v || 1) > 0) { hit = true; break; } }
     if (hit) { s.v = 0; s.yaw = n.yaw; } else Object.assign(s, n);
-    const t = input.turn || 0; this.car.userData?.aero?.update(dt, { v: s.v, steer: t * this.spec.steer, brake: input.brake ? 1 : 0, ridden: true, turn: Math.tan(t * this.spec.steer) * s.v / 2.8 }); // the bike leans into the turn
+    const t = input.turn || 0; this.car.userData?.aero?.update(dt, { v: s.v, steer: t * this.spec.steer, brake: input.brake ? 1 : 0, ridden: true, turn: Math.tan(t * this.spec.steer) * s.v / (this.spec.wheelbase ?? 2.8) }); // the bike leans into the turn
     this.place(); return s;
   }
 }
