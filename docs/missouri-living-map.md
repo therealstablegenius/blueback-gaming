@@ -370,4 +370,19 @@ forked).
   the build: Santa Rosa's town box (the routed line runs the historic
   frontage south of town), and leg `miles` added to kc-us66-trip.js's
   leg objects (the Trip panel prints them).
-- **Deploy record:** (appended on deploy)
+- **Deploy record:** registered on origin first (74007be4 route modules +
+  test, ba2d3736 grid copies, 90ce7f65 build fold + docs; kc-3d.js itself
+  reached origin inside the vehicle build's push, byte-identical). The
+  parallel lane then deployed twice from the registered source — its
+  script (4d072339) already carried this build's kc-tiles section, and
+  its asset pass (dc37635f) landed kc-3d.js + kc-trip-routes.js but not
+  the three Route 66 modules kc-3d.js imports. The casino-fix pass
+  (deploy_us66.py) closed that gap: deployment **a718d94e**, rollback
+  c97d9f7f (the Ep 29 deployment, whose prospect-core this pass carried
+  at fresh live bytes); script carried byte-identical after marker
+  verification. Verified live after: all four Route 66 modules 200 at
+  tree sizes, served kc-3d.js md5-identical to the tree file, tiles
+  building real geometry from Chicago to the pier (Santa Monica pier
+  tile: Ocean Ave, Santa Monica Fwy, Palisades Beach Rd, State Rte 1),
+  regression sweep clean, city-hall-video fold fired (Lucas capture was
+  live again; HRM seal clip substituted). Tiles warmed: 8,567 of 8,585 tiles returned 200 across two passes; the same 18 tiles (0.2%) failed at transport level on both passes (slow federal-source builds timing out client-side) — they build on first request like every tile in this system, a warm-cache gap, not a map gap.
