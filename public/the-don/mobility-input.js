@@ -49,3 +49,13 @@ export class MobilityMotion {
   return false;
  }
 }
+
+// Menu movement is a single command. Opposing directions cancel; an
+// intentional vertical edge takes precedence over a horizontal edge.
+// A cancelled directional chord must not fall through to activation.
+export function menuDirection(edges){
+ const up=edges.includes(12),down=edges.includes(13),left=edges.includes(14),right=edges.includes(15);
+ if(up!==down)return up?'up':'down';
+ if(left!==right)return left?'left':'right';
+ return up||down||left||right?'cancel':null;
+}

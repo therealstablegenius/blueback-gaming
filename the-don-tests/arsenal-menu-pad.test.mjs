@@ -96,3 +96,20 @@ test('shoulder edges jump to first enabled action per visible locker domain with
  f.set();f.close.focus();f.set(5);assert.equal(doc.activeElement,f.close);
  f.set();f.set(0);assert.equal(f.close.clicks,1);
 });
+
+test('conflicting D-pad chords consume the action edge, and select changes skip disabled choices',()=>{
+ const f=fixture(),{main,doc,select,preview}=f;
+ preview.focus();
+ for(const edges of [[0,12,13],[0,14,15],[0,12,13,14,15]]){
+  assert.equal(navigateMenu(main,edges),true);
+  assert.equal(doc.activeElement,preview);assert.equal(preview.clicks,0);
+ }
+ navigateMenu(main,[0]);assert.equal(preview.clicks,1);
+ select.focus();select.options=[{}, {disabled:true}, {}, {}];select.selectedIndex=0;let changes=0;
+ select.addEventListener('change',()=>changes++);
+ navigateMenu(main,[0,14,15]);assert.equal(select.selectedIndex,0);assert.equal(changes,0);
+ navigateMenu(main,[13,15]);assert.equal(doc.activeElement,preview);assert.equal(changes,0);
+ select.focus();navigateMenu(main,[15]);assert.equal(select.selectedIndex,2);assert.equal(changes,1);
+ navigateMenu(main,[14]);assert.equal(select.selectedIndex,0);assert.equal(changes,2);
+ navigateMenu(main,[14]);assert.equal(select.selectedIndex,0);assert.equal(changes,2);
+});

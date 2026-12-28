@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import * as core from '../public/the-don/mobility-core.js';
-import {MobilityInput,MobilityMotion} from '../public/the-don/mobility-input.js';
+import {MobilityInput,MobilityMotion,menuDirection} from '../public/the-don/mobility-input.js';
 import {suspendMobilityForGraphics} from '../public/the-don/mobility-graphics.js';
 import {createMobilityRecords} from '../public/the-don/mobility-records.js';
 import {GARDEN_KEY} from '../public/the-don/garden-profile.js';
@@ -78,7 +78,7 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const renderer=class {canRender(){return graphicsReady}setup(){}render(){draws++}close(){}telemetry(){return {}}};
  // This test-only wrapper binds the real imported logic and runs the exact
  // mobility.js top-level code with a fake DOM instead of a browser.
- const bindings={...core,MobilityInput,MobilityMotion,suspendMobilityForGraphics,createMobilityRecords,browseFleet,FLEET_PROGRESS_LABELS,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison,
+ const bindings={...core,MobilityInput,MobilityMotion,menuDirection,suspendMobilityForGraphics,createMobilityRecords,browseFleet,FLEET_PROGRESS_LABELS,fleetSelection,renderFleetList,fleetComparison,renderFleetComparison,
   GARDEN_KEY,MobilityRenderer:renderer,createAssetPreview:()=>({show(){$('vehicle-inspection').hidden=false;$('vehicle-preview-title').focus()},close(){$('vehicle-inspection').hidden=true}}),
   document:doc,window:win,localStorage:storage,location:{origin:'https://example.test',search:'?vehicle='+craft+'&episode='+chapter+'&role='+role+(embedded?'&embedded=1':'')},
   navigator:{getGamepads:()=>pads},performance:{now:()=>now},requestAnimationFrame:raf,cancelAnimationFrame(){}};
@@ -362,4 +362,34 @@ test('ordinary auxiliary hold behavior is retained outside the relief fleet',()=
   f.tick(135);assert.ok(f.snap().auxUses>=2);
   space(f,'keyup');const uses=f.snap().auxUses;f.tick(135);assert.equal(f.snap().auxUses,uses);
  }
+});
+
+test('opposing controller directions never activate Start or Close across every episode and role',()=>{
+ for(const role of ['don','ally'])for(let episode=1;episode<=9;episode++)for(const embedded of [false,true]){
+  const f=fixture(role,episode,embedded?'dustkart':'zephyr',{embedded,autoStart:false}),$=f.$;
+  const tap=(...buttons)=>{f.set(buttons);f.tick();f.set();f.tick()};
+  f.tick();$('start').focus();
+  for(const chord of [[0,12,13],[0,14,15],[0,12,13,14,15]]){
+   tap(...chord);assert.equal(f.snap(),null);assert.equal($('hangar').ownerDocument.activeElement,$('start'));
+  }
+  $('inspect-vehicle').click();$('vehicle-preview-close').focus();
+  tap(0,12,13);assert.equal($('vehicle-inspection').hidden,false);
+  tap(0);assert.equal($('vehicle-inspection').hidden,true);
+  $('start').focus();tap(0);assert.equal(f.snap()?.status,'playing');
+  assert.equal(f.snap().role,role);assert.equal(f.snap().episode,episode);
+ }
+});
+test('hangar selection uses one directional command and never dispatches a no-op change',()=>{
+ const f=fixture('don',9,'zephyr',{autoStart:false}),$=f.$;
+ const tap=(...buttons)=>{f.set(buttons);f.tick();f.set();f.tick()};
+ f.tick();
+ const select=$('fleet-progress');select.selectedIndex=2;let changes=0;
+ select.dispatchEvent=e=>{assert.equal(e.type,'change');assert.equal(e.bubbles,true);changes++};
+ select.focus();
+ tap(0,14,15);assert.equal(select.selectedIndex,2);assert.equal(changes,0);
+ tap(13,15);assert.notEqual($('hangar').ownerDocument.activeElement,select);assert.equal(select.selectedIndex,2);assert.equal(changes,0);
+ select.focus();select.options[3].disabled=true;
+ tap(15);assert.equal(select.selectedIndex,4);assert.equal(changes,1);
+ tap(15);assert.equal(select.selectedIndex,4);assert.equal(changes,1);
+ tap(14);assert.equal(select.selectedIndex,2);assert.equal(changes,2);
 });

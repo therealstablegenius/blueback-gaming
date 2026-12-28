@@ -1,7 +1,7 @@
 // Controller-only navigation for campaign menus and the equipment locker.
 // Reuse the vehicle operation's standard gamepad edge/neutral contract. No
 // new animation loop, virtual keyboard, inventory, or gameplay input mapping.
-import {MobilityInput} from './mobility-input.js';
+import {MobilityInput,menuDirection} from './mobility-input.js';
 
 const sectionSelector='#equipment-catalog section';
 const enabled=element=>!element.disabled&&element.getAttribute('aria-disabled')!=='true'&&element.tabIndex>=0&&!element.closest('[hidden],[inert]')&&element.getClientRects().length>0;
@@ -38,19 +38,21 @@ export function navigateMenu(root,edges,back){
  const previousDomain=edges.includes(4),nextDomain=edges.includes(5);
  if((previousDomain||nextDomain)&&jumpDomain(controls,doc.activeElement,Number(nextDomain)-Number(previousDomain)))return true;
  const index=controls.indexOf(doc.activeElement);
- const up=edges.includes(12),down=edges.includes(13),left=edges.includes(14),right=edges.includes(15);
- const vertical=up!==down,horizontal=left!==right,accept=edges.includes(0);
- if(!vertical&&!horizontal&&!accept)return false;
+ const direction=menuDirection(edges),accept=edges.includes(0);
+ if(direction==='cancel')return true;
+ if(!direction&&!accept)return false;
  if(index<0){controls[0].focus();return true;} // never activate on entry
  const target=controls[index];
- if(vertical){controls[(index+(down?1:-1)+controls.length)%controls.length].focus();return true;}
- if(horizontal){
+ if(direction==='up'||direction==='down'){controls[(index+(direction==='down'?1:-1)+controls.length)%controls.length].focus();return true;}
+ if(direction){
+  const delta=direction==='right'?1:-1;
   if(target.tagName==='SELECT'){
-   const next=target.selectedIndex+(right?1:-1);
-   if(next>=0&&next<target.options.length&&!target.options[next].disabled){
+   let next=target.selectedIndex+delta;
+   while(next>=0&&next<target.options.length&&target.options[next].disabled)next+=delta;
+   if(next>=0&&next<target.options.length){
     target.selectedIndex=next;target.dispatchEvent(new Event('change',{bubbles:true}));
    }
-  }else controls[(index+(right?1:-1)+controls.length)%controls.length].focus();
+  }else controls[(index+delta+controls.length)%controls.length].focus();
   return true;
  }
  if(accept&&target.tagName!=='SELECT')target.click();

@@ -1,5 +1,5 @@
 import {FLEET,CAVES,fleetFor,resolveMobilityEntry,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,checkpointGuidance,mobilityDebrief,replayMobility,previousAttemptLabel,partnerName,mobilitySnapshot} from './mobility-core.js';
-import {MobilityInput,MobilityMotion} from './mobility-input.js';
+import {MobilityInput,MobilityMotion,menuDirection} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {suspendMobilityForGraphics} from './mobility-graphics.js';
 import {createMobilityRecords} from './mobility-records.js';
@@ -217,20 +217,30 @@ function menuPad(edges){
   return;
  }
  const controls=menuControls();if(!controls.length)return;
- let index=controls.indexOf(document.activeElement);
+ const direction=menuDirection(edges),accept=edges.includes(0);
+ if(direction==='cancel'||(!direction&&!accept))return;
+ const index=controls.indexOf(document.activeElement);
  if(index<0){
   controls[0].focus();
   // A heading, disabled button or outside focus can be left by a mouse,
   // keyboard or context interruption. Re-enter without activating anything.
   return;
  }
- const target=controls[index],back=edges.includes(12)||edges.includes(14),forward=edges.includes(13)||edges.includes(15);
- if(target.tagName==='SELECT'&&(edges.includes(14)||edges.includes(15))){
-  const dir=edges.includes(15)?1:-1;target.selectedIndex=Math.max(0,Math.min(target.options.length-1,target.selectedIndex+dir));
-  target.dispatchEvent(new Event('change',{bubbles:true}));return;
+ const target=controls[index],delta=direction==='down'||direction==='right'?1:-1;
+ if(direction==='up'||direction==='down'){
+  controls[(index+delta+controls.length)%controls.length].focus();return;
  }
- if(back!==forward){controls[(index+(forward?1:-1)+controls.length)%controls.length].focus();return}
- if(edges.includes(0)&&target.tagName==='BUTTON')target.click();
+ if(direction){
+  if(target.tagName==='SELECT'){
+   let next=target.selectedIndex+delta;
+   while(next>=0&&next<target.options.length&&target.options[next].disabled)next+=delta;
+   if(next>=0&&next<target.options.length){
+    target.selectedIndex=next;target.dispatchEvent(new Event('change',{bubbles:true}));
+   }
+  }else controls[(index+delta+controls.length)%controls.length].focus();
+  return;
+ }
+ if(accept&&target.tagName==='BUTTON')target.click();
 
 }
 function pollPad(){
