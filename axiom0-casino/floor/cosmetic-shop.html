@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080d15">
+<meta name="description" content="The Vanity Shop — cosmetic wraps, horns, decals, trails and titles for Blueback Gaming. Play credits only; card sales stay gated until the house's Stripe test evidence exists.">
+<title>The Vanity Shop · Blueback Gaming</title>
+<style>
+  :root{--gold:#ecc37b;--navy:#09121e;--body:#080d15;--panel:#111c29;--muted:#b0bdcc;--ink:#f6f1e8;--line:#ffffff22}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--body);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 60px}
+  .back{color:var(--gold);text-decoration:none;font-weight:600}
+  .eyebrow{color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.22em;margin-top:26px}
+  h1{font-size:36px;margin:8px 0 6px}
+  .sub{color:var(--muted);font-size:16px;line-height:1.55;max-width:720px;margin:0}
+  .bar{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px 20px;margin:24px 0 6px}
+  .bar strong{color:var(--gold);font-size:20px}
+  .note{color:var(--muted);font-size:13.5px;line-height:1.55;max-width:760px}
+  #msg{min-height:24px;font-weight:600;margin:14px 0 4px}
+  #msg.err{color:#ff9d8a}
+  #msg.ok{color:#9fe8b1}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin-top:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+  .kind{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+  .card h3{margin:0;font-size:19px}
+  .card p{margin:0;color:var(--muted);font-size:14px;line-height:1.5;flex:1}
+  .price{font-weight:700}
+  .price small{color:var(--muted);font-weight:400}
+  .row{display:flex;gap:8px;flex-wrap:wrap}
+  button{font:inherit;font-weight:700;border-radius:999px;padding:9px 15px;cursor:pointer;border:1px solid var(--gold);background:var(--gold);color:var(--navy)}
+  button.ghost{background:transparent;color:var(--gold);border-color:#ecc37b88}
+  button[disabled]{opacity:.45;cursor:default}
+  .owned{color:#9fe8b1;font-weight:700}
+  .earned{color:var(--muted);font-size:13.5px}
+  .gatebox{margin-top:26px;border:1px dashed #ecc37b66;border-radius:16px;padding:18px 20px;color:var(--muted);font-size:14.5px;line-height:1.6}
+  .gatebox strong{color:var(--ink)}
+  #gate-msg{color:#ffcf9d;font-weight:600;white-space:pre-wrap}
+  footer{margin-top:40px;color:var(--muted);font-size:13.5px;display:flex;gap:18px;flex-wrap:wrap}
+  footer a{color:var(--gold);text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="/">← The Grand Lobby</a>
+  <div class="eyebrow">BLUEBACK GAMING · THE CASINO FLOOR</div>
+  <h1>The Vanity Shop</h1>
+  <p class="sub">Wraps, horns, decals, trails and titles — things that change how a runner
+  looks and sounds, and nothing else. Vanity only: nothing in this shop changes speed,
+  grip, odds or outcomes, and the catalog refuses stat-shaped items in its own code.</p>
+
+  <div class="bar">
+    <span>Your balance: <strong id="balance">—</strong> play credits</span>
+    <span class="note" style="margin:0">Kept in this browser, in the house's shared
+    play-credit wallet. Play credits are never sold and never redeemed — they are the
+    floor's score, nothing more.</span>
+  </div>
+  <p id="msg" role="status"></p>
+  <div class="grid" id="grid"></div>
+
+  <div class="gatebox">
+    <strong>Paying by card is gated — on purpose.</strong>
+    Card checkout for this shop exists only as a Stripe <em>test-mode</em> path, and it
+    stays shut until a test purchase and refund are on record as evidence
+    (the STRIPE_TEST_AND_REFUND_PATH gate — the same evidence the Afrosphere Chamber
+    tickets are waiting on). No live-mode path exists in the shop's code at all.
+    Press a card button and the gate itself will tell you where it stands:
+    <div id="gate-msg" role="status"></div>
+  </div>
+
+  <footer>
+    <a href="/">Grand Lobby</a>
+    <a href="/casino-floor/">Casino Floor</a>
+    <a href="/privacy">Privacy policies</a>
+    <a href="/terms.html">Terms of play</a>
+    <span>Howard Rice Media · Demo gaming only · Play credits only</span>
+  </footer>
+</div>
+
+<script type="module">
+import { SharedWallet } from "./bb-credits.js";
+import { CosmeticShop, COSMETIC_CATALOG } from "./bb-cosmetic-shop.js";
+
+const WKEY = "bb-vanity-wallet-v1", MKEY = "bb-vanity-member-v1";
+let memberId = localStorage.getItem(MKEY);
+if (!memberId) {
+  memberId = "guest-" + Math.random().toString(36).slice(2, 10);
+  localStorage.setItem(MKEY, memberId);
+}
+let wallet = null;
+const saved = localStorage.getItem(WKEY);
+if (saved) {
+  try { wallet = SharedWallet.import(saved); wallet.balance(memberId); }
+  catch (e) { wallet = null; }
+}
+if (!wallet) {
+  wallet = new SharedWallet();
+  wallet.register(memberId);
+  persist();
+}
+function persist() { localStorage.setItem(WKEY, wallet.export()); }
+
+const shop = new CosmeticShop({ wallet });
+const $ = (id) => document.getElementById(id);
+const msg = $("msg"), gateMsg = $("gate-msg");
+
+function say(text, cls) { msg.textContent = text; msg.className = cls || ""; }
+function render() {
+  $("balance").textContent = wallet.balance(memberId).banked.toLocaleString("en-US");
+  const grid = $("grid");
+  grid.textContent = "";
+  for (const e of COSMETIC_CATALOG) {
+    const card = document.createElement("article");
+    card.className = "card";
+    const kind = document.createElement("span"); kind.className = "kind"; kind.textContent = e.kind;
+    const h = document.createElement("h3"); h.textContent = e.name;
+    const p = document.createElement("p"); p.textContent = e.desc;
+    card.append(kind, h, p);
+    if (e.priceCredits === 0) {
+      const earned = document.createElement("span");
+      earned.className = "earned";
+      earned.textContent = "Milestone exclusive — earned, never sold.";
+      card.appendChild(earned);
+    } else {
+      const price = document.createElement("span");
+      price.className = "price";
+      price.textContent = e.priceCredits.toLocaleString("en-US") + " ";
+      const small = document.createElement("small"); small.textContent = "play credits";
+      price.appendChild(small);
+      card.appendChild(price);
+      const row = document.createElement("div"); row.className = "row";
+      if (shop.owns(memberId, e.id)) {
+        const owned = document.createElement("span");
+        owned.className = "owned"; owned.textContent = "Owned ✓";
+        row.appendChild(owned);
+      } else {
+        const buy = document.createElement("button");
+        buy.type = "button"; buy.textContent = "Buy with play credits";
+        buy.addEventListener("click", () => {
+          try {
+            shop.buyWithCredits(memberId, e.id);
+            persist();
+            say("Yours. " + e.name + " is on your record.", "ok");
+          } catch (err) { say(err.message, "err"); }
+          render();
+        });
+        row.appendChild(buy);
+      }
+      const cardBtn = document.createElement("button");
+      cardBtn.type = "button"; cardBtn.className = "ghost"; cardBtn.textContent = "Card (test mode)";
+      cardBtn.addEventListener("click", () => {
+        try {
+          const d = shop.createTestCheckoutDescriptor(e.id);
+          gateMsg.textContent = d.note + " (" + d.status + ")";
+        } catch (err) { gateMsg.textContent = err.message; }
+      });
+      row.appendChild(cardBtn);
+      card.appendChild(row);
+    }
+    grid.appendChild(card);
+  }
+}
+render();
+</script>
+</body>
+</html>
