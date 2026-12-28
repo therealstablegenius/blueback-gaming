@@ -82,6 +82,7 @@ export class Machine extends DurableObject<Env>{
 }
 export default {
  async fetch(request:Request,env:Env,ctx?:ExecutionContext){
+  try{
   if(env.MODE!=='DEMO_ONLY')return new Response('Live mode is disabled',{status:503});
   if(env.SAAS_REQUIRED==='true'&&!env.TENANT_HOSTS)return new Response('Tenant configuration unavailable',{status:503,headers:{'Cache-Control':'no-store'}});
   const url=new URL(request.url),path=url.pathname;
@@ -131,5 +132,11 @@ export default {
   if(policy&&policy.includes('youtube-nocookie'))headers.set('Referrer-Policy','strict-origin-when-cross-origin'); // embedded players need the origin (YouTube error 153)
   headers.set('Cache-Control',assetCacheControl(assetPath,response.status));
   return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
+  }catch(e){
+    // Incident #83 mitigation: never let an unhandled exception become Cloudflare 1101.
+    // Controlled 503 keeps health probes and clients from seeing a rendering error while DO/SQLite root cause is isolated.
+    console.error('Worker fetch unhandled', e);
+    return outage(e);
+  }
  }
 };
