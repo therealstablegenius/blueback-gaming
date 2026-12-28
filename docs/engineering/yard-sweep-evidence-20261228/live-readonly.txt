@@ -1,0 +1,18 @@
+/ 200 https://bluebackgaming.com/ text/html; charset=utf-8 
+/simulation-lab/ 200 https://bluebackgaming.com/simulation-lab/ text/html 
+/simulation-lab/vehicle-practice.html?vehicle=triples 200 https://bluebackgaming.com/simulation-lab/vehicle-practice.html?vehicle=triples text/html 
+/diesel 200 https://bluebackgaming.com/casino-floor/diesel.html text/html; charset=utf-8 
+/kc-3d 200 https://bluebackgaming.com/casino-floor/kc-3d.html text/html; charset=utf-8 
+/truth-ave 200 https://bluebackgaming.com/casino-floor/truth-ave.html text/html; charset=utf-8 
+/i70 200 https://bluebackgaming.com/casino-floor/i70.html text/html; charset=utf-8 
+/london 200 https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn text/html; charset=utf-8 
+/casino-floor/ 200 https://bluebackgaming.com/casino-floor/ text/html; charset=utf-8 
+/casino-floor/killa-city.html 200 https://bluebackgaming.com/casino-floor/killa-city.html text/html; charset=utf-8 
+/arena 404 https://bluebackgaming.com/arena  
+/oracle 404 https://bluebackgaming.com/oracle  
+/health 200 https://bluebackgaming.com/health application/json; charset=utf-8 
+/build-manifest.json 404 https://bluebackgaming.com/build-manifest.json  
+/build.json 200 https://bluebackgaming.com/build.json application/json; charset=utf-8 
+build metadata: {"id": "08de59d4258f", "commit": "08de59d4258f9278aa8489391e20540d972610c2", "builtAt": "2026-12-28T06:09:36.175Z"}
+/train 200 https://bluebackgaming.com/casino-floor/bullet-train.html text/html; charset=utf-8 
+/casino-floor/#/walk 200 https://bluebackgaming.com/casino-floor/#/walk text/html; charset=utf-8 

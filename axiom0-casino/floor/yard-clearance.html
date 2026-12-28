@@ -9,7 +9,7 @@
 <aside><label>Scenario<select id="scenario"><option value="clear">Clear gate</option><option value="obstructed">Center obstruction</option></select></label>
 <div class="actions"><button id="start">Start exercise</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
 
-<dl><div><dt>Speed</dt><dd id="speed">0.0 m/s</dd></div><div><dt>Closest part</dt><dd id="closest">—</dd></div><div><dt>Current clearance</dt><dd id="margin">—</dd></div><div><dt>Last part progress</dt><dd id="rear">—</dd></div><div><dt>Articulation</dt><dd id="angle">0°</dd></div><div><dt>Simulation tick</dt><dd id="tick">0</dd></div></dl>
+<dl><div><dt>Speed</dt><dd id="speed">0.0 m/s</dd></div><div><dt>Closest part</dt><dd id="closest">—</dd></div><div><dt>Held-pose clearance</dt><dd id="margin">—</dd></div><div><dt>Last part progress</dt><dd id="rear">—</dd></div><div><dt>Articulation</dt><dd id="angle">0°</dd></div><div><dt>Motion screen</dt><dd id="screen">—</dd></div><div><dt>Simulation tick</dt><dd id="tick">0</dd></div></dl>
 <div class="actions"><button id="narrate">Narrate instructions</button><button id="export">Export local result</button></div>
-<p class="hint">Contact uses rectangular teaching footprints and circular cone-base bounds, sampled at 120 Hz. It is not collision validation of a real truck. Contact or a yard limit stops the exercise. Reduced motion uses a fixed wide view.</p></aside></div>
+<p class="hint">Contact uses rectangular teaching footprints and circular cone-base bounds, screened between 120 Hz poses with bounded conservative subdivision. Red shows a sampled overlap in attempted motion; amber shows unresolved clearance. The rig retains its previous pose. Not real vehicle collision validation. Reduced motion uses a fixed wide view.</p></aside></div>
 </main><script type="module" src="yard-clearance.js"></script></body></html>
