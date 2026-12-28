@@ -1,0 +1,207 @@
+{
+  "asOf": "2026-12-28T09:06:00-06:00",
+  "main": "7cfd99b4ac53b143a6c11dc9eefd08d248a6b480",
+  "method": "Pure JavaScript V8 Function execution of exact candidate exported module (only export declarations removed), exact test bodies (Node imports replaced by synchronous test, strict assert/equal/throws adapter). All rows fictional and not provider data. No Node test invocation, live HTTP, CORS, actual source freshness, browser or device verification.",
+  "testResults": [
+    {
+      "name": "fixed primary preliminary schema review emits no raw value or coordinates, never eligible",
+      "pass": true
+    },
+    {
+      "name": "other area",
+      "pass": true
+    },
+    {
+      "name": "same name Kansas",
+      "pass": true
+    },
+    {
+      "name": "forecast sequence zero",
+      "pass": true
+    },
+    {
+      "name": "yesterday maximum",
+      "pass": true
+    },
+    {
+      "name": "wrong record number",
+      "pass": true
+    },
+    {
+      "name": "non-primary",
+      "pass": true
+    },
+    {
+      "name": "primary flag absent",
+      "pass": true
+    },
+    {
+      "name": "unsupported pollutant",
+      "pass": true
+    },
+    {
+      "name": "bad centroid",
+      "pass": true
+    },
+    {
+      "name": "out of range centroid",
+      "pass": true
+    },
+    {
+      "name": "negative value",
+      "pass": true
+    },
+    {
+      "name": "above documented max",
+      "pass": true
+    },
+    {
+      "name": "missing value",
+      "pass": true
+    },
+    {
+      "name": "mismatched category",
+      "pass": true
+    },
+    {
+      "name": "action day withheld",
+      "pass": true
+    },
+    {
+      "name": "forecast discussion withheld",
+      "pass": true
+    },
+    {
+      "name": "missing attribution",
+      "pass": true
+    },
+    {
+      "name": "future sample",
+      "pass": true
+    },
+    {
+      "name": "non-hourly minute",
+      "pass": true
+    },
+    {
+      "name": "invalid date",
+      "pass": true
+    },
+    {
+      "name": "wrong issue date",
+      "pass": true
+    },
+    {
+      "name": "wrong winter zone",
+      "pass": true
+    },
+    {
+      "name": "unknown zone",
+      "pass": true
+    },
+    {
+      "name": "fresh receipt cannot make original older source observation fresh",
+      "pass": true
+    },
+    {
+      "name": "exact source freshness boundary and subsequent expiry with same receipt",
+      "pass": true
+    },
+    {
+      "name": "receipt age separately bounded, clock future and wrong status denied",
+      "pass": true
+    },
+    {
+      "name": "single bounded ASCII row, not whole source file or HTML",
+      "pass": true
+    },
+    {
+      "name": "previous local day observation at midnight is accepted only with current issue date",
+      "pass": true
+    },
+    {
+      "name": "summer offset is checked against America/Chicago, not host timezone",
+      "pass": true
+    },
+    {
+      "name": "skipped spring DST hour rejected and repeated fall hour offset disambiguated",
+      "pass": true
+    },
+    {
+      "name": "empty, non-record, invalid numeric clock and range rejected",
+      "pass": true
+    }
+  ],
+  "mutants": [
+    {
+      "name": "forecast accepted with sequence zero",
+      "changed": true,
+      "failed": [
+        "forecast sequence zero",
+        "yesterday maximum"
+      ]
+    },
+    {
+      "name": "relaxed fixed state",
+      "changed": true,
+      "failed": [
+        "same name Kansas"
+      ]
+    },
+    {
+      "name": "source expiry disabled",
+      "changed": true,
+      "failed": [
+        "fresh receipt cannot make original older source observation fresh",
+        "exact source freshness boundary and subsequent expiry with same receipt"
+      ]
+    },
+    {
+      "name": "review incorrectly display eligible",
+      "changed": true,
+      "failed": [
+        "fixed primary preliminary schema review emits no raw value or coordinates, never eligible",
+        "other area",
+        "same name Kansas",
+        "forecast sequence zero",
+        "yesterday maximum",
+        "wrong record number",
+        "non-primary",
+        "primary flag absent",
+        "unsupported pollutant",
+        "bad centroid",
+        "out of range centroid",
+        "negative value",
+        "above documented max",
+        "missing value",
+        "mismatched category",
+        "action day withheld",
+        "forecast discussion withheld",
+        "missing attribution",
+        "future sample",
+        "non-hourly minute",
+        "invalid date",
+        "wrong issue date",
+        "wrong winter zone",
+        "unknown zone"
+      ]
+    }
+  ],
+  "sourceEligibility": {
+    "sourceDiscovered": true,
+    "rightsForProductUseVerified": false,
+    "actualFileRetrieved": false,
+    "actualObservationCount": 0,
+    "pollingConfigured": false,
+    "publicDisplayEligible": false,
+    "simulationEligible": false,
+    "persistentCacheEligible": false
+  },
+  "airRail": {
+    "publicEndpointCurrentStatus": "unverified (direct access unavailable)",
+    "lastVerified": "December 28 08:08 CST both NOT_CONFIGURED / zero tracks, historical only",
+    "providerDrafts": "two saved DRAFT; no matching sent or incoming replies",
+    "adsbCalls": 0,
+    "eligibleCurrentServiceCount": 0
+  }
+}
