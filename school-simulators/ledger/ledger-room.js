@@ -4,6 +4,7 @@ import * as C from './ledger-room-core.js';
 const $=id=>document.getElementById(id),canvas=$('view'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const ids=['scenario','reset','transferA','transferB','pause','resume','audit','quarantine','restore','record','export'];
 const peers=['A','B'],rack={},cartridge={},slots={},buttons={},hits=[];
+const scenarioNames={tampered:'Altered longer replica',longer:'Two honest replicas',tie:'Equal-height tie'};
 let renderer,scene,camera,observer,screen,s=null,available=false,initializing=false,actionBusy=false,frame=0,last=0,acc=0,dirty=true,active=!document.hidden;
 const instruction='Move each fictional data cartridge into its reader. Verify both sets of records. In the altered scenario isolate replica B, restore its exercise checkpoint, then verify again. Record the successful reconciliation or the equal-height hold.';
 const msg=t=>{if($('feedback').textContent!==t)$('feedback').textContent=t};
@@ -83,6 +84,8 @@ function display(){
 }
 function update(){
  const a=allowed();ids.forEach(id=>$(id).disabled=!a[id]);
+ const scenarioText=s?'Loaded: '+scenarioNames[s.scenario]:'No exercise loaded';
+ if($('activeScenario').textContent!==scenarioText)$('activeScenario').textContent=scenarioText;
  for(const [id,key] of Object.entries(buttons))key.material.color.setHex(a[id]?0x468a7d:0x37434b);
  if(!s)return;
  for(const id of peers){const verify=s.audited?.peers[id],pos=s.rail[id];$('state'+id).textContent=stateText(id);$('blocks'+id).textContent=(s.branches[id].length-1)+' record blocks after genesis';$('tip'+id).textContent='Tip: '+s.branches[id].at(-1).hash;

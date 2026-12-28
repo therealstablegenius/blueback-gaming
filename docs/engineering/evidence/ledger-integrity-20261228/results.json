@@ -1,0 +1,293 @@
+{
+  "asOf": "2026-12-28T11:50:00-06:00",
+  "main": "db42bba452495098fc4282635059fd46f3248aab",
+  "school": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "parent": "ef7c1fc74538eecdbe998252974d1437003dd9d3",
+  "execution": "V8 exact module/test bodies; ESM only adapted, independent ASCII SHA digest shim checked 3 vectors; no native Node or browser",
+  "shaVectors": 3,
+  "legacyInherited": [
+    {
+      "name": "SHA-256 known-answer check, fail closed if unavailable or wrong",
+      "pass": true
+    },
+    {
+      "name": "bounded two-leg transfer and exact 60 Hz tick count; no path overlap",
+      "pass": true
+    },
+    {
+      "name": "movement and audit gates, cannot teleport or use second cartridge while moving",
+      "pass": true
+    },
+    {
+      "name": "honest longer branch selects B and reconstructs balances",
+      "pass": true
+    },
+    {
+      "name": "altered longer B rejects, no false balance or early record",
+      "pass": true
+    },
+    {
+      "name": "equal-height valid branches do not select a winner",
+      "pass": true
+    },
+    {
+      "name": "async audit serialized, no record until it completes",
+      "pass": true
+    },
+    {
+      "name": "replays identical; journal stays bounded under repeated pause/resume",
+      "pass": true
+    }
+  ],
+  "baselineAgainstAll": [
+    {
+      "name": "SHA-256 known-answer check, fail closed if unavailable or wrong",
+      "pass": true
+    },
+    {
+      "name": "bounded two-leg transfer and exact 60 Hz tick count; no path overlap",
+      "pass": true
+    },
+    {
+      "name": "movement and audit gates, cannot teleport or use second cartridge while moving",
+      "pass": true
+    },
+    {
+      "name": "honest longer branch selects B and reconstructs balances",
+      "pass": true
+    },
+    {
+      "name": "altered longer B rejects, no false balance or early record",
+      "pass": true
+    },
+    {
+      "name": "equal-height valid branches do not select a winner",
+      "pass": true
+    },
+    {
+      "name": "async audit serialized, no record until it completes",
+      "pass": true
+    },
+    {
+      "name": "replays identical; journal stays bounded under repeated pause/resume",
+      "pass": true
+    },
+    {
+      "name": "audit cannot be invalidated by nested public transaction edits",
+      "pass": false,
+      "error": "equal: true != false"
+    },
+    {
+      "name": "branch arrays and containing pair are immutable; replacement prohibited",
+      "pass": false,
+      "error": "equal: true != false"
+    },
+    {
+      "name": "audit and its nested balance, errors and winner cannot be forged",
+      "pass": false,
+      "error": "equal: true != false"
+    },
+    {
+      "name": "public completion flags and scenario cannot bypass physical audit",
+      "pass": false,
+      "error": "equal: true != false"
+    },
+    {
+      "name": "checkpoint and first negative audit survive physical recovery",
+      "pass": false,
+      "error": "equal: true != false"
+    },
+    {
+      "name": "receipt is stable after record; exported copies cannot change saved evidence",
+      "pass": false,
+      "error": "equal: \"{\\\"trainingOnly\\\":true,\\\"synthetic\\\":true,\\\"scenario\\\":\\\"tie\\\",\\\"model\\\":{\\\"stepSeconds\\\":0.016666666666666666,\\\"transferModelUnitsPerSecond\\\":1.5,\\\"rai"
+    },
+    {
+      "name": "in-flight asynchronous audit cannot unlock, replace snapshot or submit",
+      "pass": false,
+      "error": "equal: true != false"
+    },
+    {
+      "name": "failed digest leaves no report and unlocks a clean retry",
+      "pass": true
+    },
+    {
+      "name": "unregistered fabricated audit object cannot record or export",
+      "pass": false,
+      "error": "assert failed"
+    }
+  ],
+  "candidate": [
+    {
+      "name": "SHA-256 known-answer check, fail closed if unavailable or wrong",
+      "pass": true
+    },
+    {
+      "name": "bounded two-leg transfer and exact 60 Hz tick count; no path overlap",
+      "pass": true
+    },
+    {
+      "name": "movement and audit gates, cannot teleport or use second cartridge while moving",
+      "pass": true
+    },
+    {
+      "name": "honest longer branch selects B and reconstructs balances",
+      "pass": true
+    },
+    {
+      "name": "altered longer B rejects, no false balance or early record",
+      "pass": true
+    },
+    {
+      "name": "equal-height valid branches do not select a winner",
+      "pass": true
+    },
+    {
+      "name": "async audit serialized, no record until it completes",
+      "pass": true
+    },
+    {
+      "name": "replays identical; journal stays bounded under repeated pause/resume",
+      "pass": true
+    },
+    {
+      "name": "audit cannot be invalidated by nested public transaction edits",
+      "pass": true
+    },
+    {
+      "name": "branch arrays and containing pair are immutable; replacement prohibited",
+      "pass": true
+    },
+    {
+      "name": "audit and its nested balance, errors and winner cannot be forged",
+      "pass": true
+    },
+    {
+      "name": "public completion flags and scenario cannot bypass physical audit",
+      "pass": true
+    },
+    {
+      "name": "checkpoint and first negative audit survive physical recovery",
+      "pass": true
+    },
+    {
+      "name": "receipt is stable after record; exported copies cannot change saved evidence",
+      "pass": true
+    },
+    {
+      "name": "in-flight asynchronous audit cannot unlock, replace snapshot or submit",
+      "pass": true
+    },
+    {
+      "name": "failed digest leaves no report and unlocks a clean retry",
+      "pass": true
+    },
+    {
+      "name": "unregistered fabricated audit object cannot record or export",
+      "pass": true
+    }
+  ],
+  "mutantFailures": [
+    {
+      "name": "shallow immutable data",
+      "failures": [
+        "audit cannot be invalidated by nested public transaction edits",
+        "branch arrays and containing pair are immutable; replacement prohibited",
+        "audit and its nested balance, errors and winner cannot be forged",
+        "checkpoint and first negative audit survive physical recovery",
+        "in-flight asynchronous audit cannot unlock, replace snapshot or submit"
+      ]
+    },
+    {
+      "name": "allow recorded receipt to be recomputed",
+      "failures": [
+        "receipt is stable after record; exported copies cannot change saved evidence"
+      ]
+    },
+    {
+      "name": "exposed writable audit result",
+      "failures": [
+        "audit and its nested balance, errors and winner cannot be forged",
+        "checkpoint and first negative audit survive physical recovery"
+      ]
+    },
+    {
+      "name": "restore leaves prior audit",
+      "failures": [
+        "altered longer B rejects, no false balance or early record",
+        "replays identical; journal stays bounded under repeated pause/resume",
+        "checkpoint and first negative audit survive physical recovery"
+      ]
+    },
+    {
+      "name": "accept forged record",
+      "failures": [
+        "unregistered fabricated audit object cannot record or export"
+      ]
+    },
+    {
+      "name": "public getter replaceable",
+      "failures": [
+        "branch arrays and containing pair are immutable; replacement prohibited",
+        "audit and its nested balance, errors and winner cannot be forged",
+        "public completion flags and scenario cannot bypass physical audit",
+        "checkpoint and first negative audit survive physical recovery",
+        "in-flight asynchronous audit cannot unlock, replace snapshot or submit"
+      ]
+    }
+  ],
+  "baselineVsCandidate": {
+    "baseline": {
+      "editAccepted": true,
+      "independentBranchValid": false,
+      "canRecord": true,
+      "recorded": true,
+      "exportClaimsValid": true
+    },
+    "candidate": {
+      "editAccepted": false,
+      "independentBranchValid": true,
+      "canRecord": true,
+      "recorded": true,
+      "exportClaimsValid": true
+    }
+  },
+  "uiMockStatic": [
+    {
+      "expected": "No exercise loaded",
+      "actual": "No exercise loaded",
+      "writes": 1,
+      "pass": true
+    },
+    {
+      "expected": "Loaded: Altered longer replica",
+      "actual": "Loaded: Altered longer replica",
+      "writes": 1,
+      "pass": true
+    },
+    {
+      "expected": "Loaded: Two honest replicas",
+      "actual": "Loaded: Two honest replicas",
+      "writes": 1,
+      "pass": true
+    },
+    {
+      "expected": "Loaded: Equal-height tie",
+      "actual": "Loaded: Equal-height tie",
+      "writes": 1,
+      "pass": true
+    },
+    {
+      "check": "label and live status markup present",
+      "pass": true
+    }
+  ],
+  "independentReview": "ledger specialist independently reproduced API-level stale validation, not normal-control exploit",
+  "browserRegression": "script extended, not run",
+  "actualNode": false,
+  "actualWebGL": false,
+  "desktopMobile": false,
+  "fullBuild": false,
+  "productionChanged": false,
+  "sourceRights": "Original assets and current digest source unchanged; source references only"
+}
