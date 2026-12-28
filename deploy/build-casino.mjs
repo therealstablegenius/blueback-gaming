@@ -14,7 +14,7 @@ floorFiles.push('mo-work-zones.js','kc-flight.js','kc-civic.js','kc-third-tour.j
 floorFiles.push('keeper.html','keeper.css','keeper.js','keeper-core.js','keeper-levels.js','keeper-book.js','keeper-art.js','keeper-view.js','keeper-gps.js','keeper-places.js','keeper-sound.js','keeper-say.js','keeper-city.json','keeper-floor.mp4','keeper-floor.jpg','keeper-share.jpg');
 floorFiles.push('river-stage.js','kmkc-air-core.js','kmkc-air-view.js','kmkc-airport.js','kc-rail-view.js','transport-audio.js','public-safety-manager.js','kc-living-core.js','kc-living-view.js','kc-municipal-justice.js','kc-community-core.js','kc-station-view.js','kc-community-view.js');
 floorFiles.push('mystery-reels.html','mystery-reels.js');
-floorFiles.push('the-gay-area-opening.js','the-gay-area-screens.js','the-gay-area.css','the-gay-area.html','the-gay-area.js','the-gay-area-city.js','the-gay-area-book.js');
+floorFiles.push('the-gay-area-opening.js','the-gay-area-screens.js','the-gay-area.css','the-gay-area.html','the-gay-area.js','the-gay-area-city.js','the-gay-area-book.js','the-gay-area-rescue.js');
 floorFiles.push('kc-roofs.js','kc-real.js');
 floorFiles.push('homes.html','homes.js','homes.css','homes-core.js','homes-list.js','homes-signs.js','homes-photos.js','homes-tour.js','homes-commute.js'); // homes for sale, on the live Kansas City map
 floorFiles.push('level-zero-book.js','level-zero-core.js','level-zero-lessons.js','level-zero-ui.js','level-zero.css','level-zero.html','level-zero.js'); // Level Zero — isolated new game release

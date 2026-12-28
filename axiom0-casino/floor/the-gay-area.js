@@ -1,4 +1,5 @@
 import {wardScreens} from './the-gay-area-screens.js';
+import {buildRescueHelicopter} from './the-gay-area-rescue.js';
 import {Drive,GARAGE} from './kc-drive.js';
 import {loadCity,KC_CREDIT} from './the-gay-area-city.js';
 import {buildHuman,animateHuman} from './truth-ave-humans.js';
@@ -46,11 +47,10 @@ function car(color){
  const g=solo('sedan',color);world.add(g);return g;
 }
 const jordan=person(0xe48333),ally=person(0x31d6cb),enemy=person(0xaa183f),courier=car(0xf2af30);
-const heli=new T.Group();world.add(heli);
-shape(heli,0,0,0,1.3,1.2,2.4,0xe59743,round);
-shape(heli,0,.2,-1,1.25,1,1.6,0x203452,round);
-shape(heli,0,0,3,.44,.45,4,0xe59743);
-const rotor=shape(heli,0,1.5,0,9,.08,.25,0x242138);
+// Presentation-only fictional rescue airframe; preserve all authored flight state.
+const rescueQuality=new URLSearchParams(location.search).get('quality');
+const {root:heli,rotor,tailRotor}=buildRescueHelicopter(T,{quality:rescueQuality==='low'||matchMedia('(pointer: coarse)').matches?'mobile':innerWidth<1100?'medium':'high'});
+world.add(heli);
 const ward=new T.Group(),cave=new T.Group();world.add(ward,cave);
 shape(ward,-120,0,-120,66,.1,66,0x969ca7);
 for(const x of [-152,-88]){
@@ -316,7 +316,7 @@ function draw(dt){
  if(!paused){animateHuman(jordan,dt,Math.abs(speed),threat?1:0);animateHuman(ally,dt,Math.abs(speed));animateHuman(enemy,dt,5)}
  ride.visible=outdoors&&!air;ride.position.set(s.driving?s.x:s.carX,0,s.driving?s.z:s.carZ);
  if(s.driving)ride.rotation.y=Math.PI-s.a;
- heli.visible=air;heli.position.set(s.x,height,s.z);heli.rotation.y=-s.a;rotor.rotation.y=clock*32;
+ heli.visible=air;heli.position.set(s.x,height,s.z);heli.rotation.y=-s.a;rotor.rotation.y=clock*32;tailRotor.rotation.x=clock*58;
  ally.visible=escort()&&!s.driving;ally.position.set(s.x-1.4*cs,height,s.z-1.4*sn);ally.rotation.y=-s.a;
  enemy.visible=!!threat;if(threat){enemy.position.set(threat.x,0,threat.z);enemy.lookAt(s.x,0,s.z)}
  courier.visible=s.c===4&&s.i===2;courier.position.set(x,0,z);

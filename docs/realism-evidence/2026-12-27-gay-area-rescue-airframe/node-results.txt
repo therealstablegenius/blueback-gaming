@@ -1,0 +1,20 @@
+✔ baseline measured: four meshes, two radial blade directions, zero skid/brace batches, no tail rotor (2.516115ms)
+✔ high: geometry budget, finite unit normals and valid triangle indices (23.951754ms)
+✔ high: four 9m disk radials, three tail rotor radials, independent pivots and nose orientation (8.747904ms)
+✔ high: four skid rays, four attached braces, upper attachment embedded in actual skin (7.080359ms)
+✔ medium: geometry budget, finite unit normals and valid triangle indices (5.057137ms)
+✔ medium: four 9m disk radials, three tail rotor radials, independent pivots and nose orientation (4.126443ms)
+✔ medium: four skid rays, four attached braces, upper attachment embedded in actual skin (4.015946ms)
+✔ mobile: geometry budget, finite unit normals and valid triangle indices (4.212373ms)
+✔ mobile: four 9m disk radials, three tail rotor radials, independent pivots and nose orientation (4.073063ms)
+✔ mobile: four skid rays, four attached braces, upper attachment embedded in actual skin (3.231444ms)
+✔ tier reduction keeps the same disk diameter, root and skid floor bound (11.178499ms)
+✔ game wiring keeps existing phase, air position, heading, speed, and media calls; build includes module (1.250196ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 279.654679

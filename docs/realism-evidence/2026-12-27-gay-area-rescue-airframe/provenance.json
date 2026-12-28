@@ -1,0 +1,31 @@
+{
+  "asset": "Fictional civilian rescue helicopter, The Gay Area chapter 8",
+  "authoring": "Original procedural Blueback geometry/materials. No external model, texture, recording, photograph, logo or copied asset.",
+  "sourceReference": {
+    "url": "https://www.faa.gov/sites/faa.gov/files/regulations_policies/handbooks_manuals/aviation/helicopter_flying_handbook/helicopter_flying_handbook.pdf#page=58",
+    "edition": "FAA-H-8083-21B",
+    "use": "General factual component arrangement only; no manual figure or text redistributed; no claim of measured real-aircraft dimensions or official endorsement"
+  },
+  "units": "metre, right handed Y-up, nose -Z",
+  "dimensions": {"rotorDiameter": 9, "cabinWidth": 2.2, "cabinLength": 4.73, "skidBottom": -1.46, "skidCentersSpacing": 1.8},
+  "materials": {"paint": {"metalness": 0.18, "roughness": 0.46}, "white": {"metalness": 0.08, "roughness": 0.53}, "glass": {"metalness": 0.15, "roughness": 0.20}, "dark": {"metalness": 0.20, "roughness": 0.67}, "alloy": {"metalness": 0.72, "roughness": 0.32}},
+  "textures": "none",
+  "geometry": "runtime indexed Three 0.170.0; original procedural, static per-material batches plus dynamic rotor groups",
+  "lod": {"high": {"triangles": 1872, "batches": 12}, "medium": {"triangles": 1312, "batches": 12}, "mobile": {"triangles": 1032, "batches": 12}},
+  "collision": "Visual mesh only; the game still uses original arcade flight position, rules and clearance checks. Local skid and brace contacts measured as geometry checks, not a physics system.",
+  "aerospaceSoftwareCandidates": [{
+    "name": "Open MCT (NASA ARC-15256-1D)",
+    "catalog": "https://software.nasa.gov/software/ARC-15256-1D",
+    "release": "https://github.com/nasa/openmct/releases/tag/v4.3.1",
+    "releasePublishedUTC": "2026-08-31T17:42:35Z",
+    "pinnedCommit": "8782f884ed3b31d853fe655ee07ed89fd27f7eef",
+    "licenseSpdx": "Apache-2.0",
+    "licenseSource": "https://github.com/nasa/openmct/blob/8782f884ed3b31d853fe655ee07ed89fd27f7eef/LICENSE.md",
+    "packageSource": "https://github.com/nasa/openmct/blob/8782f884ed3b31d853fe655ee07ed89fd27f7eef/package.json",
+    "evaluation": "Official open source browser mission telemetry UI with plugins, suitable only as a possible separate educational mission-control interface. Pinned package requires Node >=24.14.1, uses Webpack, 77 declared development dependencies and workspaces. Not a physics/rendering library or suitable for wholesale drop-in. Apache-2.0 license notice, copyright retention, changed-file notices, bundled third-party license/NOTICE and trademark/endorsement checks required before redistribution; exact lockfile SBOM, security audit, plugin API/SDK fit, bundle profile, CSP, storage/privacy and browser/device performance still unqualified. No release binary attached to GitHub tag; no code imported or executed and no license clearance claimed for transitive dependencies.",
+    "next": "Isolated local synthetic telemetry adapter prototype and dependency/NOTICE audit after current ownership reconciliation; avoid shared renderer replacement."
+  }],
+  "externalCodeImportedThisRun": 0,
+  "externalAssetFilesImportedThisRun": 0,
+  "cost": 0
+}

@@ -1,0 +1,526 @@
+[
+  {
+    "variant": "before",
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1920.687325780886,
+      "a": 0,
+      "paused": true,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0,
+      "heading": 0,
+      "rotor": 0,
+      "screen": true,
+      "world": 66,
+      "camera": [
+        342.6972511605224,
+        49,
+        1933.687325780886
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 360
+    },
+    "start": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1920.687325780886,
+      "a": 0,
+      "paused": false,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0.1766999999999998,
+      "heading": 0,
+      "rotor": 5.654399999999994,
+      "screen": true,
+      "world": 114,
+      "camera": [
+        342.6972511605224,
+        49,
+        1933.687325780886
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 360
+    },
+    "end": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1919.5948297038192,
+      "a": 0,
+      "paused": false,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0.31009999999999943,
+      "heading": 0,
+      "rotor": 9.923199999999982,
+      "screen": true,
+      "world": 115,
+      "camera": [
+        342.6972511605224,
+        49,
+        1932.5948297038192
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 360
+    },
+    "pause": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1918.8407454341952,
+      "a": 0,
+      "paused": true,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0.3600999999999994,
+      "heading": 0,
+      "rotor": 11.523199999999981,
+      "screen": true,
+      "world": 115,
+      "camera": [
+        342.6972511605224,
+        49,
+        1931.8407454341952
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 360
+    },
+    "moved": 1.0924960770669259,
+    "errors": [],
+    "failed": [
+      "/misfits/opening.mp4",
+      "/api/kc/tile/46/67",
+      "/axiom0-casino/floor/campaign/pack.json"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "variant": "after",
+    "profile": "desktop",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1920.687325780886,
+      "a": 0,
+      "paused": true,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0,
+      "heading": 0,
+      "rotor": 0,
+      "screen": true,
+      "world": 74,
+      "camera": [
+        342.6972511605224,
+        49,
+        1933.687325780886
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 1872
+    },
+    "start": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1920.687325780886,
+      "a": 0,
+      "paused": false,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0,
+      "heading": 0,
+      "rotor": 0,
+      "screen": true,
+      "world": 110,
+      "camera": [
+        342.6972511605224,
+        49,
+        1933.687325780886
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 1872
+    },
+    "end": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1915.9748777808861,
+      "a": 0,
+      "paused": false,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0.1766999999999998,
+      "heading": 0,
+      "rotor": 5.654399999999994,
+      "screen": true,
+      "world": 123,
+      "camera": [
+        342.6972511605224,
+        49,
+        1928.9748777808861
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 1872
+    },
+    "pause": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1914.6913708914979,
+      "a": 0,
+      "paused": true,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0.22669999999999982,
+      "heading": 0,
+      "rotor": 7.254399999999994,
+      "screen": true,
+      "world": 128,
+      "camera": [
+        342.6972511605224,
+        49,
+        1927.6913708914979
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 1872
+    },
+    "moved": 4.712447999999995,
+    "errors": [],
+    "failed": [
+      "/misfits/opening.mp4",
+      "/api/kc/tile/46/67",
+      "/axiom0-casino/floor/campaign/pack.json"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "variant": "before",
+    "profile": "touch",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1920.687325780886,
+      "a": 0,
+      "paused": true,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0,
+      "heading": 0,
+      "rotor": 0,
+      "screen": true,
+      "world": 31,
+      "camera": [
+        342.6972511605224,
+        49,
+        1933.687325780886
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 360
+    },
+    "start": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1920.687325780886,
+      "a": 0,
+      "paused": false,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0,
+      "heading": 0,
+      "rotor": 0,
+      "screen": true,
+      "world": 42,
+      "camera": [
+        342.6972511605224,
+        49,
+        1933.687325780886
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 360
+    },
+    "end": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1918.8096817994967,
+      "a": 0,
+      "paused": false,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0.3598999999999999,
+      "heading": 0,
+      "rotor": 11.516799999999996,
+      "screen": true,
+      "world": 52,
+      "camera": [
+        342.6972511605224,
+        49,
+        1931.8096817994967
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 360
+    },
+    "pause": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1918.1447316763897,
+      "a": 0,
+      "paused": true,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0.3931999999999998,
+      "heading": 0,
+      "rotor": 12.582399999999994,
+      "screen": true,
+      "world": 52,
+      "camera": [
+        342.6972511605224,
+        49,
+        1931.1447316763897
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 360
+    },
+    "moved": 1.877643981389383,
+    "errors": [],
+    "failed": [
+      "/misfits/opening.mp4",
+      "/api/kc/tile/46/67",
+      "/axiom0-casino/floor/campaign/pack.json"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  {
+    "variant": "after",
+    "profile": "touch",
+    "browser": "158.0.8127.0",
+    "initial": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1920.687325780886,
+      "a": 0,
+      "paused": true,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0,
+      "heading": 0,
+      "rotor": 0,
+      "screen": true,
+      "world": 39,
+      "camera": [
+        342.6972511605224,
+        49,
+        1933.687325780886
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 1032
+    },
+    "start": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1920.687325780886,
+      "a": 0,
+      "paused": false,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0,
+      "heading": 0,
+      "rotor": 0,
+      "screen": true,
+      "world": 50,
+      "camera": [
+        342.6972511605224,
+        49,
+        1933.687325780886
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 1032
+    },
+    "end": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1918.144770701464,
+      "a": 0,
+      "paused": false,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0.4100999999999999,
+      "heading": 0,
+      "rotor": 13.123199999999997,
+      "screen": true,
+      "world": 60,
+      "camera": [
+        342.6972511605224,
+        49,
+        1931.144770701464
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 1032
+    },
+    "pause": {
+      "c": 7,
+      "i": 1,
+      "x": 342.6972511605224,
+      "z": 1917.443597626329,
+      "a": 0,
+      "paused": true,
+      "offline": true,
+      "air": true,
+      "height": 42,
+      "visible": true,
+      "clock": 0.4600999999999999,
+      "heading": 0,
+      "rotor": 14.723199999999997,
+      "screen": true,
+      "world": 60,
+      "camera": [
+        342.6972511605224,
+        49,
+        1930.443597626329
+      ],
+      "rotation": [
+        -0.2534013248539268,
+        0,
+        0,
+        0.9673612399524155
+      ],
+      "tris": 1032
+    },
+    "moved": 2.5425550794220726,
+    "errors": [],
+    "failed": [
+      "/misfits/opening.mp4",
+      "/api/kc/tile/46/67",
+      "/axiom0-casino/floor/campaign/pack.json"
+    ],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  }
+]

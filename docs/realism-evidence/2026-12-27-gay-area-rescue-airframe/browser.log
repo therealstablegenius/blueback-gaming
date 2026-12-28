@@ -1,0 +1,5 @@
+{"variant":"before","profile":"desktop","triangles":360,"worldCalls":66,"moved":1.0924960770669259,"pageErrors":[],"missing":["/misfits/opening.mp4","/api/kc/tile/46/67","/axiom0-casino/floor/campaign/pack.json"]}
+{"variant":"after","profile":"desktop","triangles":1872,"worldCalls":74,"moved":4.712447999999995,"pageErrors":[],"missing":["/misfits/opening.mp4","/api/kc/tile/46/67","/axiom0-casino/floor/campaign/pack.json"]}
+{"variant":"before","profile":"touch","triangles":360,"worldCalls":31,"moved":1.877643981389383,"pageErrors":[],"missing":["/misfits/opening.mp4","/api/kc/tile/46/67","/axiom0-casino/floor/campaign/pack.json"]}
+{"variant":"after","profile":"touch","triangles":1032,"worldCalls":39,"moved":2.5425550794220726,"pageErrors":[],"missing":["/misfits/opening.mp4","/api/kc/tile/46/67","/axiom0-casino/floor/campaign/pack.json"]}
+four paired local flight cases passed; camera and rotation match
