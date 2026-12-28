@@ -1,0 +1,19 @@
+{"solverCases":3591,"maxResidualRadians":1.3322676295501878e-15}
+{"circleRadiusMeters":1000000000,"ellipsePeriapsisMeters":620000000,"ellipseApoapsisMeters":1380000000,"periodSeconds":1986917.6531592202,"periapsisSpeed":4717.845325583388,"apoapsisSpeed":2119.6116680157256}
+{"conservationCases":1500,"maxRelativeEnergyError":3.574918139293004e-14,"maxRelativeMomentumError":6.661338147750939e-16}
+{"rk4Steps":16000,"checkpoints":4,"maxPositionDifferenceMeters":0.00024092014010100273}
+✔ pinned solver residual, all eccentricities and signed phases (28.149174ms)
+✔ circular vs eccentric synthetic apses, speed, and reference radius (0.718352ms)
+✔ conserved specific energy and angular momentum over 1500 states (8.169966ms)
+✔ independent RK4 two-body integration agrees at quarter-orbit checkpoints (69.169716ms)
+✔ deterministic signed time, bounded large cycle count and period closure (1.467921ms)
+✔ tier budgets, closed trajectory and right-handed meter mapping (1.059746ms)
+✔ invalid data fails before propagation or allocation (0.550299ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 311.040496

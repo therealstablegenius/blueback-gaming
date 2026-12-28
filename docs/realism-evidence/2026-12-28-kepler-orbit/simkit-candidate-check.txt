@@ -1,0 +1,47 @@
+{"solverCases":3591,"maxResidualRadians":1.3322676295501878e-15}
+{"circleRadiusMeters":1000000000,"ellipsePeriapsisMeters":620000000,"ellipseApoapsisMeters":1380000000,"periodSeconds":1986917.6531592202,"periapsisSpeed":4717.845325583388,"apoapsisSpeed":2119.6116680157256}
+{"conservationCases":1500,"maxRelativeEnergyError":3.574918139293004e-14,"maxRelativeMomentumError":6.661338147750939e-16}
+{"rk4Steps":16000,"checkpoints":4,"maxPositionDifferenceMeters":0.00024092014010100273}
+✔ pinned solver residual, all eccentricities and signed phases (13.676114ms)
+✔ circular vs eccentric synthetic apses, speed, and reference radius (1.101159ms)
+✔ conserved specific energy and angular momentum over 1500 states (8.201098ms)
+✔ independent RK4 two-body integration agrees at quarter-orbit checkpoints (47.453569ms)
+✔ deterministic signed time, bounded large cycle count and period closure (1.213089ms)
+✔ tier budgets, closed trajectory and right-handed meter mapping (0.90297ms)
+✔ invalid data fails before propagation or allocation (0.478801ms)
+✔ rig registry: yard kinds build the layouts rigLayout always made, and the boat is registered (6.805676ms)
+✔ helm: deterministic spool, cut zeroes the axes, events ride the bus, telemetry is the simkit schema (14.618975ms)
+✔ pre-sail checklist: eight stations on the boat rig, completable, every station a rig station (2.178743ms)
+✖ truth ave drills: both decks completable at full score, telemetry holds, the job union is untouched (15.103405ms)
+✔ law library: twelve charges in docket format, ninety-six deterministic cases, clean text (22.96714ms)
+✔ law decks: evidence, trial and moot all run through the ScenarioEngine to completion (1.492769ms)
+✔ kmkc layer: walkaround and tower completable through the layer, audio engine aboard, ambience rotates (2.386937ms)
+✔ howard mall: the opening shift completable at full score, in the mall’s own kinds (2.108227ms)
+✔ simkit package: manifest parses, contract ships, copies byte-identical to the vendored runtime (2.079564ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 15
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.628669
+
+✖ failing tests:
+
+test at test-simkit.mjs:56:1
+✖ truth ave drills: both decks completable at full score, telemetry holds, the job union is untouched (15.103405ms)
+  AssertionError [ERR_ASSERTION]: six street jobs and 28 existing episodes
+  
+  35 !== 34
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ef29996f73ab/existing-main/test-simkit.mjs:66:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 35,
+    expected: 34,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
