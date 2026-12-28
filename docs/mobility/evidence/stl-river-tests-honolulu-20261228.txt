@@ -1,0 +1,48 @@
+✔ valid fixed gauge, original source clock, exact units, no storage or activation (2.48844ms)
+✔ approved and signed zero/negative values are preserved (stage is relative) (0.321164ms)
+✔ new receipt or last_modified cannot make 60-minute-old observation fresh (0.880266ms)
+✔ strict <60m boundary (0.250408ms)
+✔ different site (0.516148ms)
+✔ different series (0.149625ms)
+✔ flow relabel (0.143175ms)
+✔ daily statistic (0.143366ms)
+✔ metres relabel (0.395697ms)
+✔ no data (0.33822ms)
+✔ duplicate candidates (0.267253ms)
+✔ count mismatch (0.274604ms)
+✔ pagination (0.124417ms)
+✔ malformed feature (0.09315ms)
+✔ unknown approval (0.096535ms)
+✔ missing qualifier (0.096555ms)
+✔ ice qualifier (0.092068ms)
+✔ estimated qualifier (0.137026ms)
+✔ wrong fixed location (0.105469ms)
+✔ swapped point axes (0.101203ms)
+✔ NaN coordinate (0.077737ms)
+✔ missing source time (0.117978ms)
+✔ invalid calendar (0.089194ms)
+✔ offset not UTC (0.049174ms)
+✔ future/contradictory modified time (0.043085ms)
+✔ restamped future (0.040751ms)
+✔ modified before sample (0.037947ms)
+✔ missing decimal (0.082735ms)
+✔ nonfinite (0.052619ms)
+✔ undocumented scientific notation (0.063776ms)
+✔ numeric type confusion (0.042064ms)
+✔ wrong endpoint (0.050195ms)
+✔ 503 (0.067602ms)
+✔ 429 (0.054102ms)
+✔ HTML (0.15278ms)
+✔ cache policy missing (0.081582ms)
+✔ cache policy changed (0.131889ms)
+✔ no-store substring (0.06004ms)
+✔ invalid receipt (0.160732ms)
+✔ no mutation and no production path even on successful validation (0.872425ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.06699

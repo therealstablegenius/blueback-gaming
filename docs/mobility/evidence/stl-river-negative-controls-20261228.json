@@ -1,0 +1,22 @@
+[
+  {
+    "mutant": "ignore source age",
+    "exit": 1,
+    "rejected": true
+  },
+  {
+    "mutant": "ignore qualifier",
+    "exit": 1,
+    "rejected": true
+  },
+  {
+    "mutant": "ignore units",
+    "exit": 1,
+    "rejected": true
+  },
+  {
+    "mutant": "permit production",
+    "exit": 1,
+    "rejected": true
+  }
+]
