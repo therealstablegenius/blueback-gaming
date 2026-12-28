@@ -205,6 +205,10 @@ route_db.execute("DELETE FROM ems_facilities WHERE facility_id='gone'")
 route_db.commit()
 route_db.executescript(full_sql)
 route_db.executescript(full_sql)
+# Keep the mismatched p-bad regression testing route provenance, not just
+# its newly required explicit reuse/model review.
+route_review_sql="INSERT INTO ems_route_source_reviews VALUES(?,?,?,?)"
+route_db.execute(route_review_sql,("p-bad","fixture-reuse","fixture-model",today))
 for action in (lambda: coverage_bands(route_db,"p-bad"),
                lambda: coverage_bands(route_db,"p-orphan"),
                lambda: replay(route_db,"waves","r-bad",{"s":4},{"h":4}),
@@ -218,8 +222,17 @@ for action in (lambda: coverage_bands(route_db,"p-bad"),
 assert route_db.execute("SELECT count(*) FROM ems_parcel_routes").fetchone()[0]==3
 assert route_db.execute("SELECT count(*) FROM ems_cell_routes").fetchone()[0]==6
 assert coverage_bands(route_db,"p-good")[0]["input_source"]=="SIM"
+# Public GIS provenance alone is not a reuse/model approval. Legacy rows
+# are retained but cannot supply estimates until separately reviewed.
+try:
+    replay(route_db,"waves","r-good",{"s":4},{"h":4})
+    raise AssertionError("unreviewed historical route accepted")
+except ValueError as err:
+    assert "route" in str(err).lower() and "review" in str(err).lower()
+route_db.execute(route_review_sql,("r-good","fixture-reuse","fixture-model",today))
 valid=replay(route_db,"waves","r-good",{"s":4},{"h":4})[0]
 assert valid["route_source"]=="HISTORICAL" and valid["source_tag"]=="SIM" and valid["modeled_served"]==4
+route_db.commit()
 route_db.execute("PRAGMA foreign_keys=OFF")
 assert route_db.execute("PRAGMA foreign_keys").fetchone()[0]==0
 for sql,args in (
@@ -495,3 +508,91 @@ for invalid_kind in ("sim-cell","hist-cell","sim-bucket","hist-bucket","route-ce
         refused_grid(("w",tag,"CALL_WAVES",cell,7200000.5,12))
     grid.close()
 print("EMS grid integrity: non-r8, noncanonical and fractional-hour records refused; migrated legacy records retained but unavailable to replay")
+
+# Historical route reuse/model-review gating is independent of wave licensing.
+# Use only synthetic fixture rows and documentation placeholders.
+reviewed_routes=sqlite3.connect(":memory:")
+reviewed_routes.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+# Model a database from the preceding schema, before route reviews existed.
+reviewed_routes.executescript(full_sql.split("-- Historical route networks need",1)[0])
+for facility,kind in (("s","station"),("h","hospital")):
+    reviewed_routes.execute("INSERT INTO ems_facilities VALUES(?,?,?,?,?,?,?,?)",
+                            (facility,"Fixture",kind,39.1,-94.5,"8928308280fffff","https://example.test","2026-12-25"))
+for ident,kind in (("p","PARCEL_ROUTES"),("r","CELL_ROUTES")):
+    reviewed_routes.execute(dataset_sql,(ident,"HISTORICAL",kind,"OFFICIAL_GIS","https://example.test/route-model","fixture",0,None))
+reviewed_routes.execute(dataset_sql,("w","SIM","CALL_WAVES","SYNTHETIC",None,"fixture",0,None))
+reviewed_routes.execute(wave_sql,("w","SIM","CALL_WAVES",cell,0,12))
+parcel_row=("p","HISTORICAL","PARCEL_ROUTES","legacy","s","fixture",350)
+station_row=("r","HISTORICAL","CELL_ROUTES",cell,"s","STATION_TO_CELL",100,"fixture")
+hospital_row=("r","HISTORICAL","CELL_ROUTES",cell,"h","CELL_TO_HOSPITAL",200,"fixture")
+reviewed_routes.execute(parcel_sql,parcel_row)
+reviewed_routes.execute(cell_sql,station_row)
+reviewed_routes.execute(cell_sql,hospital_row)
+reviewed_routes.executescript(full_sql)
+reviewed_routes.executescript(full_sql)
+for action in (lambda:coverage_bands(reviewed_routes,"p"),
+               lambda:replay(reviewed_routes,"w","r",{"s":8},{"h":8})):
+    try:
+        action();raise AssertionError("unreviewed historical route produced estimates")
+    except ValueError as err:
+        assert "route reuse and model review" in str(err)
+assert reviewed_routes.execute("SELECT count(*) FROM ems_parcel_routes").fetchone()[0]==1
+assert reviewed_routes.execute("SELECT count(*) FROM ems_cell_routes").fetchone()[0]==2
+new_parcel=("p","HISTORICAL","PARCEL_ROUTES","new","s","fixture",250)
+new_cell=("r","HISTORICAL","CELL_ROUTES",cell2,"s","STATION_TO_CELL",100,"fixture")
+for fks in (0,1):
+    reviewed_routes.commit()
+    reviewed_routes.execute("PRAGMA foreign_keys="+str(fks))
+    refused(reviewed_routes,parcel_sql,new_parcel)
+    refused(reviewed_routes,cell_sql,new_cell)
+    for bad_ref in (("","fixture-model"),("fixture-reuse"," \t")):
+        refused(reviewed_routes,route_review_sql,("r",*bad_ref,today))
+    refused(reviewed_routes,route_review_sql,("r","reuse","model",tomorrow))
+    refused(reviewed_routes,route_review_sql,("w","reuse","model",today))
+for name,url,vintage,published in (
+    ("no-url",None,"fixture",0),("empty-host","https:///","fixture",0),
+    ("police","https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti","fixture",0),
+    ("stations","https://data.kcmo.org/Public-Safety/Fire-Stations/H3F8-CPR4","fixture",0),
+    ("future-route","https://example.test/route","fixture",future_ms),
+    ("undated-route","https://example.test/route"," \t",0),
+):
+    reviewed_routes.execute(dataset_sql,(name,"HISTORICAL","CELL_ROUTES","OFFICIAL_GIS",url,vintage,published,None))
+    refused(reviewed_routes,route_review_sql,(name,"reuse","model",today))
+reviewed_routes.execute(route_review_sql,("p","fixture-reuse","fixture-model",today))
+reviewed_routes.execute(route_review_sql,("r","fixture-reuse","fixture-model",today))
+reviewed_routes.execute(parcel_sql,new_parcel)
+reviewed_routes.execute(cell_sql,new_cell)
+band=coverage_bands(reviewed_routes,"p")[0]
+assert band["source_tag"]=="SIM" and band["input_source"]=="HISTORICAL"
+scenario=replay(reviewed_routes,"w","r",{"s":8},{"h":8})[0]
+assert scenario["source_tag"]=="SIM" and scenario["route_source"]=="HISTORICAL" and scenario["modeled_served"]==8
+reviewed_routes.commit()
+reviewed_routes.execute("PRAGMA foreign_keys=OFF")
+reviewed_routes.execute("PRAGMA recursive_triggers=OFF")
+refused(reviewed_routes,"INSERT OR REPLACE INTO ems_route_source_reviews VALUES(?,?,?,?)",("r","replacement","model",today))
+refused(reviewed_routes,"UPDATE ems_route_source_reviews SET reuse_review_ref='different' WHERE dataset_id='r'")
+refused(reviewed_routes,"INSERT OR REPLACE INTO ems_datasets VALUES(?,?,?,?,?,?,?,?)",
+        ("r","HISTORICAL","CELL_ROUTES","OFFICIAL_GIS","https://example.test/different","fixture",0,None))
+# Review-only source deletion does not silently discard/rebind evidence.
+reviewed_routes.execute(dataset_sql,("review-only","HISTORICAL","CELL_ROUTES","OFFICIAL_GIS","https://example.test/route","fixture",0,None))
+reviewed_routes.execute(route_review_sql,("review-only","reuse","model",today))
+refused(reviewed_routes,"DELETE FROM ems_datasets WHERE dataset_id='review-only'")
+reviewed_routes.execute("DELETE FROM ems_route_source_reviews WHERE dataset_id='review-only'")
+reviewed_routes.execute("DELETE FROM ems_datasets WHERE dataset_id='review-only'")
+# Revocation leaves rows in place but blocks future inserts and all estimates.
+for dataset in ("p","r"):
+    reviewed_routes.execute("DELETE FROM ems_route_source_reviews WHERE dataset_id=?",(dataset,))
+assert reviewed_routes.execute("SELECT count(*) FROM ems_parcel_routes").fetchone()[0]==2
+assert reviewed_routes.execute("SELECT count(*) FROM ems_cell_routes").fetchone()[0]==3
+refused(reviewed_routes,parcel_sql,("p","HISTORICAL","PARCEL_ROUTES","later","s","fixture",250))
+refused(reviewed_routes,cell_sql,("r","HISTORICAL","CELL_ROUTES",cell2,"h","CELL_TO_HOSPITAL",200,"fixture"))
+for action in (lambda:coverage_bands(reviewed_routes,"p"),
+               lambda:replay(reviewed_routes,"w","r",{"s":8},{"h":8})):
+    try:
+        action();raise AssertionError("revoked historical route produced estimates")
+    except ValueError:pass
+# A new documented review restores only the reviewed model, never live inputs.
+reviewed_routes.execute(route_review_sql,("r","new-fixture-reuse","fixture-model",today))
+assert replay(reviewed_routes,"w","r",{"s":8},{"h":8})[0]["modeled_served"]==8
+reviewed_routes.close()
+print("EMS route source review: license/model evidence, legacy and revocation gates, immutable source identity and SIM-only estimates passed")

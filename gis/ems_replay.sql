@@ -277,3 +277,64 @@ WHEN typeof(NEW.h3_r8)<>'text'
  OR substr(NEW.h3_r8,10,1) NOT IN ('1','3','5','7','9','b','d','f')
  OR substr(NEW.h3_r8,11)<>'fffff'
 BEGIN SELECT RAISE(ABORT,'resolution-8 cell encoding required'); END;
+
+-- Historical route networks need their own documented reuse and model review.
+-- A public GIS catalog link (including a facility list) is not a route license
+-- or evidence that travel estimates are fit for this planning exercise.
+-- Existing rows are retained when unreviewed or revoked; no evidence is seeded.
+CREATE TABLE IF NOT EXISTS ems_route_source_reviews (
+ dataset_id TEXT PRIMARY KEY NOT NULL REFERENCES ems_datasets(dataset_id) ON DELETE CASCADE,
+ reuse_review_ref TEXT NOT NULL CHECK(length(trim(reuse_review_ref,char(9)||char(10)||char(13)||' '))>0),
+ route_model_review_ref TEXT NOT NULL CHECK(length(trim(route_model_review_ref,char(9)||char(10)||char(13)||' '))>0),
+ reviewed_at TEXT NOT NULL CHECK(date(reviewed_at,'+0 days') IS NOT NULL AND date(reviewed_at,'+0 days')=reviewed_at)
+);
+CREATE VIEW IF NOT EXISTS ems_reviewable_route_sources AS
+ SELECT dataset_id,published_at_ms FROM ems_datasets
+ WHERE source_tag='HISTORICAL' AND kind IN ('PARCEL_ROUTES','CELL_ROUTES')
+ AND origin='OFFICIAL_GIS' AND source_url IS NOT NULL
+ AND source_url GLOB 'https://[a-zA-Z0-9]*'
+ AND instr(source_url,' ')=0 AND instr(source_url,char(9))=0
+ AND instr(source_url,char(10))=0 AND instr(source_url,char(13))=0
+ AND instr(lower(source_url),'4cef-rqti')=0 AND instr(lower(source_url),'h3f8-cpr4')=0
+ AND length(trim(source_vintage,char(9)||char(10)||char(13)||' '))>0
+ AND typeof(published_at_ms)='integer' AND published_at_ms>=0
+ AND published_at_ms<=CAST(strftime('%s','now') AS INTEGER)*1000
+ AND date(published_at_ms/1000,'unixepoch') IS NOT NULL;
+CREATE VIEW IF NOT EXISTS ems_current_route_reviews AS
+ SELECT r.dataset_id FROM ems_route_source_reviews r
+ JOIN ems_reviewable_route_sources d USING(dataset_id)
+ WHERE length(trim(r.reuse_review_ref,char(9)||char(10)||char(13)||' '))>0
+ AND length(trim(r.route_model_review_ref,char(9)||char(10)||char(13)||' '))>0
+ AND date(r.reviewed_at,'+0 days')=r.reviewed_at
+ AND r.reviewed_at BETWEEN date(d.published_at_ms/1000,'unixepoch') AND date('now');
+CREATE TRIGGER IF NOT EXISTS ems_route_review_insert BEFORE INSERT ON ems_route_source_reviews
+WHEN NOT EXISTS (
+ SELECT 1 FROM ems_reviewable_route_sources d WHERE d.dataset_id=NEW.dataset_id
+ AND date(NEW.reviewed_at,'+0 days')=NEW.reviewed_at
+ AND NEW.reviewed_at BETWEEN date(d.published_at_ms/1000,'unixepoch') AND date('now')
+)
+BEGIN SELECT RAISE(ABORT,'historical route review requires a dated eligible route source'); END;
+CREATE TRIGGER IF NOT EXISTS ems_route_review_no_replacement BEFORE INSERT ON ems_route_source_reviews
+WHEN EXISTS(SELECT 1 FROM ems_route_source_reviews WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'revoke historical route review before recording a new decision'); END;
+CREATE TRIGGER IF NOT EXISTS ems_route_review_immutable BEFORE UPDATE ON ems_route_source_reviews
+BEGIN SELECT RAISE(ABORT,'route review revisions require a new review decision'); END;
+-- Dataset identity is already immutable; these guards extend its existing
+-- no-replacement/no-orphan-delete contract to the new evidence table, even
+-- when independent writers disable foreign keys or recursive triggers.
+CREATE TRIGGER IF NOT EXISTS ems_route_review_no_orphan_delete BEFORE DELETE ON ems_datasets
+WHEN EXISTS(SELECT 1 FROM ems_route_source_reviews WHERE dataset_id=OLD.dataset_id)
+BEGIN SELECT RAISE(ABORT,'revoke route review before deleting source dataset'); END;
+CREATE TRIGGER IF NOT EXISTS ems_route_review_no_orphan_rebind BEFORE INSERT ON ems_datasets
+WHEN EXISTS(SELECT 1 FROM ems_route_source_reviews WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'orphan route review cannot bind to a new source dataset'); END;
+CREATE TRIGGER IF NOT EXISTS ems_parcel_route_requires_review BEFORE INSERT ON ems_parcel_routes
+WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (
+ SELECT 1 FROM ems_current_route_reviews WHERE dataset_id=NEW.dataset_id
+)
+BEGIN SELECT RAISE(ABORT,'current historical route review required'); END;
+CREATE TRIGGER IF NOT EXISTS ems_cell_route_requires_review BEFORE INSERT ON ems_cell_routes
+WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (
+ SELECT 1 FROM ems_current_route_reviews WHERE dataset_id=NEW.dataset_id
+)
+BEGIN SELECT RAISE(ABORT,'current historical route review required'); END;

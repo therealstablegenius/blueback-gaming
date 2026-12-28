@@ -94,3 +94,22 @@ and the model version (NULL if the route dataset is empty), including on
 suppressed demand rows. Outputs remain SIM; a model name or date is not
 evidence of route accuracy, licensing or clinical response time. No real
 records are ingested and no source license references are exposed in results.
+
+### Independent historical route-source review
+
+Historical parcel and cell routes now require a distinct, current review
+record in `ems_route_source_reviews`: documented reuse permission,
+route-model suitability evidence, and the date of review. The source must
+be a versioned, dated official GIS route dataset, not the KCPD monthly
+calls-for-service or KCMO Fire Stations catalog. An official catalog URL
+alone is insufficient. The record applies only to its immutable dataset ID;
+revoking it blocks new historical-route inserts and replay/coverage without
+deleting existing rows. Earlier unreviewed routes are retained but cannot
+be used until reviewed. A different source version or model needs a new
+dataset and review. SIM routes remain available without such a review.
+EMS historical wave reviews are separate and still required for those
+inputs. Tests use invented evidence references, not actual license grants.
+These checks enforce evidence presence, not the truth of a license or
+route-model validation. Outputs remain SIM estimates, not measured
+coverage, clinical response times or live incidents. No live source is
+enabled.
