@@ -147,6 +147,12 @@ export function stepMobility(s,dt,input={}){
  dt=clamp(safe(dt),0,.06);if(!dt)return s;
  const {craft,player:p}=s,air=craft.kind==='air'||craft.kind==='personal',sub=craft.kind==='sub';
  const dx=clamp(safe(input.x),-1,1),dy=clamp(safe(input.y),-1,1),power=clamp(safe(input.power),-1,1);
+ // Relief controls are discrete edges. Resolve the sampled press against the
+ // same pre-step state as the gamepad and the on-screen auxiliary button.
+ if(s.support){
+  if(input.aux&&!s.support.held)useAux(s);
+  s.support.held=Boolean(input.aux);
+ }
  s.time+=dt;s.throttle=clamp(s.throttle+power*dt*.65,.15,1);
  s.speed+=(craft.speed*(.45+.55*s.throttle)-s.speed)*Math.min(1,3*dt);
  s.bank+=((-dx*.26)-s.bank)*Math.min(1,5*dt);
@@ -159,10 +165,7 @@ export function stepMobility(s,dt,input={}){
  const wanted={x:p.x-12,y:p.y+(air?2:0),z:p.z-25};
  for(const k of ['x','y','z'])s.wing[k]+=(wanted[k]-s.wing[k])*Math.min(1,3*dt);
  s.auxCooldown=Math.max(0,s.auxCooldown-dt);s.auxTime=Math.max(0,s.auxTime-dt);s.energy=Math.min(100,s.energy+dt*RESERVE_RECOVERY);
- if(s.support){
-  if(input.aux&&!s.support.held)useAux(s);
-  s.support.held=Boolean(input.aux);
- }else if(input.aux)useAux(s);
+ if(!s.support&&input.aux)useAux(s);
  while(s.gate<s.gates.length&&p.z<=s.gates[s.gate].z){
   const g=s.gates[s.gate],crossed=oldZ>=g.z;
   // Evaluate the actual game-space ring crossing, not the end of the frame.
