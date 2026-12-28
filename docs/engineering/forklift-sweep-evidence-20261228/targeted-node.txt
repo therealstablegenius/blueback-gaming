@@ -1,0 +1,20 @@
+✔ whole transfer and park through controls with deterministic replay (25.263849ms)
+✔ wrong alignment, runner angle and premature action award no progress (0.532812ms)
+✔ carriage bounds and load travel interlock (0.80304ms)
+✔ translation tunneling: endpoints clear, interior sampled contact (1.530687ms)
+✔ rotational cargo corner strike, chassis remains clear; shortest yaw wrap (0.589007ms)
+✔ vertical clearance is independent of planar overlap and raising can hit overhead volume (0.294494ms)
+✔ touching is blocked and invalid/ambiguous/depth-budget never clear (0.502758ms)
+✔ geometric assumptions match existing source and fixture list excludes bay/own pallet (0.963302ms)
+✔ actual room: attached cargo front touches barrier while chassis and endpoint center stay clear; atomic hold (1.132887ms)
+✔ attached cargo blocked at rack during travel and empty chassis cannot rotate through fixture (1.703086ms)
+✔ deterministic seeded dense independent sampled oracle finds no clear interval overlap (104.988256ms)
+✔ declared envelopes contain actual original model vertices in local space (69.781615ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 340.055109

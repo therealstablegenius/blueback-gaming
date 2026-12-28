@@ -1,0 +1,20 @@
+{
+  "node": "v24.24.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "platform": "linux",
+  "method": "CPU wall elapsed ms per moveLift; 5 warmup + 30 paired alternating clear routes each; includes action logging; excludes rendering/input",
+  "baseline": {
+    "n": 3030,
+    "p50": 0.0005610000000046966,
+    "p95": 0.0015219999999942502,
+    "p99": 0.0021639999999933934,
+    "max": 0.2118690000000072
+  },
+  "candidate": {
+    "n": 3030,
+    "p50": 0.004887999999994008,
+    "p95": 0.007992000000001553,
+    "p99": 0.12179299999999671,
+    "max": 0.7555779999999856
+  }
+}
