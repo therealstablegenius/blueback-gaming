@@ -1,0 +1,62 @@
+{
+  "method": "Pure authored functions executed in tool V8 runtime, not Node/browser; source serialization identical",
+  "outcomes": [
+    {
+      "name": "neutral pitch: four equal blades and 0/90/180/270 azimuth",
+      "pass": true
+    },
+    {
+      "name": "collective moves all four blades equally and translates the plate",
+      "pass": true
+    },
+    {
+      "name": "cyclic produces opposite pairs; zero change in four-blade mean",
+      "pass": true
+    },
+    {
+      "name": "one full rotation is periodic",
+      "pass": true
+    },
+    {
+      "name": "cyclic clamped to unit disk and invalid input rejected atomically",
+      "pass": true
+    },
+    {
+      "name": "branch-independent ring and link endpoints on tilted plate and horn",
+      "pass": true
+    },
+    {
+      "name": "neutral cyclic leaves plate horizontal",
+      "pass": true
+    },
+    {
+      "name": "paused and invalid-time update leaves phase unchanged",
+      "pass": true
+    },
+    {
+      "name": "120 Hz deterministic phase under differently partitioned time",
+      "pass": true
+    },
+    {
+      "name": "catch-up bounded to twelve ticks and dropped time recorded",
+      "pass": true
+    },
+    {
+      "name": "manual phase wraps and clears residual tick state",
+      "pass": true
+    },
+    {
+      "name": "long-run rebasing maintains phase continuity",
+      "pass": true
+    }
+  ],
+  "measurements": {
+    "assemblyCases": 972,
+    "bladeCases": 3888,
+    "worstPlane": 1.249000902703301e-16,
+    "worstMean": 2.7755575615628914e-17,
+    "worstRadius": 2.220446049250313e-16,
+    "worstLink": 1.6653345369377348e-16,
+    "tolerance": 1e-10
+  }
+}
