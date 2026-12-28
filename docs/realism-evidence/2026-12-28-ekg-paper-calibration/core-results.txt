@@ -1,0 +1,23 @@
+✔ unchanged rhythm model, placement logic, styling and all non-Strip JS (2.423149ms)
+✔ nsr schedules/answers/voltages unchanged (15.490447ms)
+✔ brady schedules/answers/voltages unchanged (2.767157ms)
+✔ tachy schedules/answers/voltages unchanged (3.968376ms)
+✔ afib schedules/answers/voltages unchanged (6.692387ms)
+✔ flutter schedules/answers/voltages unchanged (5.742998ms)
+✔ avb1 schedules/answers/voltages unchanged (4.489621ms)
+✔ avb2i schedules/answers/voltages unchanged (7.259101ms)
+✔ avb2ii schedules/answers/voltages unchanged (3.399069ms)
+✔ avb3 schedules/answers/voltages unchanged (9.88787ms)
+✔ pvc schedules/answers/voltages unchanged (10.530117ms)
+✔ vtach schedules/answers/voltages unchanged (7.502138ms)
+✔ vfib schedules/answers/voltages unchanged (2.552194ms)
+✔ asystole schedules/answers/voltages unchanged (1.156662ms)
+✔ stemi schedules/answers/voltages unchanged (10.375865ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 103.830504

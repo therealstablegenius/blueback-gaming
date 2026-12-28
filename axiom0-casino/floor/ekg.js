@@ -14,14 +14,19 @@ document.querySelectorAll('.tab').forEach(b => b.onclick = () => {
   history.replaceState(null, '', '#' + b.dataset.tab);
 });
 
-// ---------- strip drawing on real-scale paper ----------
+// ---------- strip drawing on proportionally scaled training paper ----------
 class Strip {
   constructor(canvas, measureEl, calBtn) {
     this.c = canvas; this.ctx = canvas.getContext('2d'); this.sch = null; this.cal = []; this.calOn = false; this.measureEl = measureEl;
     if (calBtn) calBtn.onclick = () => { this.calOn = !this.calOn; calBtn.setAttribute('aria-pressed', this.calOn); this.cal = []; this.measure(); this.draw(); };
     canvas.addEventListener('pointerdown', e => {
       if (!this.calOn) return;
-      const r = canvas.getBoundingClientRect(), t = (e.clientX - r.left) / this.pxPerMm / PAPER.mmPerSec;
+      const r = canvas.getBoundingClientRect();
+      if (!r.width || !this.pxPerMm) return;
+      const px = (e.clientX - r.left) * canvas.clientWidth / r.width;
+      // The reference pulse is not part of the sampled rhythm.
+      if (px < this.plotStart || px > canvas.clientWidth) return;
+      const t = Math.min(this.seconds, (px - this.plotStart) / this.pxPerMm / PAPER.mmPerSec);
       this.cal = this.cal.length >= 2 ? [t] : [...this.cal, t];
       this.measure(); this.draw();
     });
@@ -37,27 +42,44 @@ class Strip {
   }
   draw() {
     const c = this.c, w = c.clientWidth, h = c.clientHeight, dpr = Math.min(devicePixelRatio, 2);
-    if (!w) return;
-    c.width = w * dpr; c.height = h * dpr;
-    const x = this.ctx; x.setTransform(dpr, 0, 0, dpr, 0, 0);
-    // 25 mm/s; fit about 6 s on a phone and 10 s on a wide screen.
-    const seconds = w < 600 ? 6 : 10;
-    this.pxPerMm = w / (seconds * PAPER.mmPerSec);
-    const mm = this.pxPerMm;
+    if (!w || !h) return;
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    const x = this.ctx;
+    // CSS-pixel geometry is consistent even with fractional DPR backing stores.
+    x.setTransform(c.width / w, 0, 0, c.height / h, 0, 0);
+    // Preserve 6/10 seconds of actual rhythm, adding a 10 nominal-mm reference margin.
+    // Screen mm are proportional, not a physically calibrated monitor measurement.
+    this.seconds = w < 600 ? 6 : 10;
+    this.pxPerMm = w / (10 + this.seconds * PAPER.mmPerSec);
+    const mm = this.pxPerMm, start = this.plotStart = 10 * mm;
+    const plotWidth = w - start, hz = PAPER.mmPerSec * mm;
+    const base = Math.round(h * 0.62 / (5 * mm)) * 5 * mm;
     x.fillStyle = '#fff7f5'; x.fillRect(0, 0, w, h);
-    for (let i = 0; i * mm <= w; i++) { x.strokeStyle = i % 5 ? '#f6d0d0' : '#e59b9b'; x.lineWidth = i % 5 ? 0.5 : 1; x.beginPath(); x.moveTo(i * mm, 0); x.lineTo(i * mm, h); x.stroke(); }
+    x.fillStyle = '#f5e6e4'; x.fillRect(0, 0, start, h);
+    const columns = 10 + this.seconds * PAPER.mmPerSec;
+    for (let i = 0; i <= columns; i++) { x.strokeStyle = i % 5 ? '#f6d0d0' : '#e59b9b'; x.lineWidth = i % 5 ? 0.5 : 1; x.beginPath(); x.moveTo(i * mm, 0); x.lineTo(i * mm, h); x.stroke(); }
     for (let j = 0; j * mm <= h; j++) { x.strokeStyle = j % 5 ? '#f6d0d0' : '#e59b9b'; x.lineWidth = j % 5 ? 0.5 : 1; x.beginPath(); x.moveTo(0, j * mm); x.lineTo(w, j * mm); x.stroke(); }
-    // 3-second ticks along the top
-    x.fillStyle = '#9b4b4b'; for (let s = 0; s <= seconds; s += 3) x.fillRect(s * 25 * mm - 1, 0, 2, 8);
+    // Reference pulse: 1 mV high, 200 ms wide (two major grid boxes high, one wide).
+    const pulseTop = base - PAPER.mmPerMv * mm;
+    const rise = 2 * mm, fall = rise + 0.2 * hz;
+    x.strokeStyle = '#32415a'; x.lineWidth = 1.6; x.beginPath();
+    x.moveTo(mm, base); x.lineTo(rise, base); x.lineTo(rise, pulseTop);
+    x.lineTo(fall, pulseTop); x.lineTo(fall, base); x.lineTo(9 * mm, base); x.stroke();
+    // Time ticks are measured from the start of the rhythm, not the reference pulse.
+    x.fillStyle = '#9b4b4b'; for (let s = 0; s <= this.seconds; s += 3) x.fillRect(start + s * hz - 1, 0, 2, 8);
     if (!this.sch) return;
-    const base = h * 0.62;
     x.strokeStyle = '#111'; x.lineWidth = 1.6; x.beginPath();
-    for (let px = 0; px <= w; px++) {
-      const t = px / mm / PAPER.mmPerSec, y = base - voltage(this.sch, t) * PAPER.mmPerMv * mm;
-      px ? x.lineTo(px, y) : x.moveTo(px, y);
+    for (let px = 0; px < plotWidth; px++) {
+      const t = px / hz, y = base - voltage(this.sch, t) * PAPER.mmPerMv * mm;
+      px ? x.lineTo(start + px, y) : x.moveTo(start, y);
     }
+    x.lineTo(w, base - voltage(this.sch, this.seconds) * PAPER.mmPerMv * mm);
     x.stroke();
-    for (const t of this.cal) { x.strokeStyle = '#0284c7'; x.lineWidth = 2; x.beginPath(); x.moveTo(t * 25 * mm, 0); x.lineTo(t * 25 * mm, h); x.stroke(); }
+    for (const t of this.cal) {
+      if (t < 0 || t > this.seconds) continue;
+      x.strokeStyle = '#0284c7'; x.lineWidth = 2; x.beginPath();
+      x.moveTo(start + t * hz, 0); x.lineTo(start + t * hz, h); x.stroke();
+    }
   }
 }
 
