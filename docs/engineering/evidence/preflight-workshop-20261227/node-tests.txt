@@ -1,0 +1,56 @@
+✔ Physical workflow aircraft (1.958241ms)
+✔ Physical workflow yard (0.249626ms)
+✔ Physical workflow cdl (0.187433ms)
+✔ Physical workflow atc (0.242806ms)
+✔ Physical workflow dump (0.322216ms)
+✔ Physical workflow law (0.181413ms)
+✔ Physical workflow swim (0.176065ms)
+✔ Physical workflow broker (0.098729ms)
+✔ Physical workflow barber (0.129595ms)
+✔ Physical workflow blockchain (0.149165ms)
+✔ Physical workflow aircraft-engine (0.09934ms)
+✔ Physical workflow helicopter (0.163517ms)
+✔ Physical workflow airplane-preflight (0.050666ms)
+✔ Physical workflow tugboat (0.077567ms)
+✔ Physical workflow maritime-duo (0.052358ms)
+✔ Physical workflow forklift (0.103206ms)
+✔ Physical workflow wind-turbine (0.041092ms)
+✔ Physical workflow blacksmith (0.06672ms)
+✔ Physical workflow construction (0.044267ms)
+✔ Physical workflow zoo (0.040832ms)
+✔ Physical workflow corrections (0.042124ms)
+✔ Physical workflow metacognition (0.041513ms)
+✔ Physical workflow metacognition_ops (0.036755ms)
+✔ Physical workflow anatomy (0.081183ms)
+✔ Physical workflow ekg (0.044577ms)
+✔ Physical workflow surgery (0.045308ms)
+✔ Physical workflow osats (0.041352ms)
+✔ Physical workflow city (0.047221ms)
+✔ Physical workflow diesel (0.042213ms)
+✔ Physical workflow riverboat (0.041002ms)
+✔ Physical workflow skyrun (0.041853ms)
+✔ Physical workflow courtroom (0.050987ms)
+✔ single real articulated movement and braking (6.234736ms)
+✔ doubles real articulated movement and braking (4.332349ms)
+✔ triples real articulated movement and braking (2.255459ms)
+✔ helicopter lifts, turns, translates and lands (1.417867ms)
+✔ fixed wing responds to pitch and bank (0.574246ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.195805ms)
+(node:22) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///tmp/preflight-reserve/dist-school-preview/casino-floor/three.module.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /tmp/preflight-reserve/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ bounded discrete ring and reversible differential rolling (1.167429ms)
+✔ mast endpoints and exact deterministic replay (0.643239ms)
+✔ range matches explicit geometry and bias changes instrument only (0.234894ms)
+✔ missing and height-misaligned boards do not invent readings; records bounded (0.264819ms)
+✔ real mesh clearance at every index; cart wheels floor contact and mast bounds (71.957199ms)
+✔ real mesh wheel rotations, emitter origin and beam endpoint match core (3.490821ms)
+ℹ tests 44
+ℹ suites 0
+ℹ pass 44
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 296.890238
