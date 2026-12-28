@@ -1,0 +1,107 @@
+{
+  "dateUtc": "2026-12-28",
+  "source": "NOAA GLERL glerlIce",
+  "scope": "whole Lake Michigan",
+  "base": "301d80310f99778351cba129055597d3e28aa1a4",
+  "testMethod": "Exact authored pure ECMAScript source and test bodies evaluated in V8 isolate, removing only module import/export syntax and substituting synchronous strict assertion/test harness. No Node runtime or browser available; no actual source payload retained.",
+  "syntheticOnly": true,
+  "checks": {
+    "passed": [
+      "fixed endpoint and exact bounded UTC query",
+      "month roll-over",
+      "invalid date or query injection",
+      "exact valid sample candidate, no live use",
+      "zero is a valid covered-area percent",
+      "one hundred is valid",
+      "latest date wins irrespective of ordering",
+      "one day old candidate",
+      "two days old stale without percent",
+      "latest missing does not fall back",
+      "older missing while latest available",
+      "both conflicting and identical duplicate dates",
+      "future date denied",
+      "out-of-window old date denied",
+      "invalid and non-midnight times denied",
+      "no coercion or nonfinite percent",
+      "integer header and fractional mismatch",
+      "float header supported",
+      "wrong lake and aggregate denied",
+      "unexpected column count and order denied",
+      "percent units required",
+      "wrong types denied",
+      "empty oversized or missing rows denied",
+      "malformed row width denied",
+      "missing or malformed payload",
+      "invalid review date fails closed",
+      "invalid older row prevents accidental acceptance",
+      "extra provider fields not echoed and output frozen",
+      "all statuses remain blocked no navigation no live"
+    ],
+    "failed": [],
+    "mutants": [
+      {
+        "name": "cross-lake",
+        "failedTests": [
+          "exact valid sample candidate, no live use",
+          "zero is a valid covered-area percent",
+          "one hundred is valid",
+          "latest date wins irrespective of ordering",
+          "one day old candidate",
+          "two days old stale without percent",
+          "latest missing does not fall back",
+          "older missing while latest available",
+          "both conflicting and identical duplicate dates",
+          "future date denied",
+          "out-of-window old date denied",
+          "invalid and non-midnight times denied",
+          "no coercion or nonfinite percent",
+          "integer header and fractional mismatch",
+          "float header supported",
+          "wrong lake and aggregate denied",
+          "empty oversized or missing rows denied",
+          "malformed row width denied",
+          "invalid older row prevents accidental acceptance"
+        ]
+      },
+      {
+        "name": "stale-allowed",
+        "failedTests": [
+          "two days old stale without percent"
+        ]
+      },
+      {
+        "name": "duplicates-allowed",
+        "failedTests": [
+          "both conflicting and identical duplicate dates"
+        ]
+      },
+      {
+        "name": "zero-rejected",
+        "failedTests": [
+          "zero is a valid covered-area percent"
+        ]
+      },
+      {
+        "name": "range-relaxed",
+        "failedTests": [
+          "no coercion or nonfinite percent"
+        ]
+      },
+      {
+        "name": "live-mislabeled",
+        "failedTests": [
+          "exact valid sample candidate, no live use",
+          "all statuses remain blocked no navigation no live"
+        ]
+      }
+    ],
+    "livePayloadsRetrieved": 0,
+    "actualFreshness": "unknown",
+    "actualCORS": "unknown",
+    "sourceAvailability": "web retrieval inaccessible; not a provider outage finding",
+    "fullBuild": "not run",
+    "desktopMobileWebGLAudio": "not run",
+    "activation": "blocked"
+  },
+  "release": "Reserve only; no production changes."
+}
