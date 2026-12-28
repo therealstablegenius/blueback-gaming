@@ -1,0 +1,38 @@
+test_agency_timezone (test_ridekc_static_catalog_gate.GateTests.test_agency_timezone) ... ok
+test_boundaries_and_unknown (test_ridekc_static_catalog_gate.GateTests.test_boundaries_and_unknown) ... ok
+test_calendar_flags (test_ridekc_static_catalog_gate.GateTests.test_calendar_flags) ... ok
+test_calendar_range (test_ridekc_static_catalog_gate.GateTests.test_calendar_range) ... ok
+test_clock_padding_and_extended_hours (test_ridekc_static_catalog_gate.GateTests.test_clock_padding_and_extended_hours) ... ok
+test_covered_not_observed (test_ridekc_static_catalog_gate.GateTests.test_covered_not_observed) ... ok
+test_departure_before_arrival (test_ridekc_static_catalog_gate.GateTests.test_departure_before_arrival) ... ok
+test_duplicate_header_and_malformed_csv (test_ridekc_static_catalog_gate.GateTests.test_duplicate_header_and_malformed_csv) ... ok
+test_duplicate_sequence (test_ridekc_static_catalog_gate.GateTests.test_duplicate_sequence) ... ok
+test_duplicate_shape_point (test_ridekc_static_catalog_gate.GateTests.test_duplicate_shape_point) ... ok
+test_duplicate_stop (test_ridekc_static_catalog_gate.GateTests.test_duplicate_stop) ... ok
+test_feed_version_guard (test_ridekc_static_catalog_gate.GateTests.test_feed_version_guard) ... ok
+test_future_catalog_not_current_or_live (test_ridekc_static_catalog_gate.GateTests.test_future_catalog_not_current_or_live) ... ok
+test_invalid_date (test_ridekc_static_catalog_gate.GateTests.test_invalid_date) ... ok
+test_invalid_sequence (test_ridekc_static_catalog_gate.GateTests.test_invalid_sequence) ... ok
+test_invalid_zip_and_archive_limit (test_ridekc_static_catalog_gate.GateTests.test_invalid_zip_and_archive_limit) ... ok
+test_missing_column (test_ridekc_static_catalog_gate.GateTests.test_missing_column) ... ok
+test_missing_member (test_ridekc_static_catalog_gate.GateTests.test_missing_member) ... ok
+test_missing_trip_stop_times (test_ridekc_static_catalog_gate.GateTests.test_missing_trip_stop_times) ... ok
+test_mode_guard (test_ridekc_static_catalog_gate.GateTests.test_mode_guard) ... ok
+test_next_stop_arrival_before_prior_departure (test_ridekc_static_catalog_gate.GateTests.test_next_stop_arrival_before_prior_departure) ... ok
+test_output_no_ids_or_track_fields (test_ridekc_static_catalog_gate.GateTests.test_output_no_ids_or_track_fields) ... ok
+test_reverse_date (test_ridekc_static_catalog_gate.GateTests.test_reverse_date) ... ok
+test_row_limit (test_ridekc_static_catalog_gate.GateTests.test_row_limit) ... ok
+test_uncompressed_limit (test_ridekc_static_catalog_gate.GateTests.test_uncompressed_limit) ... ok
+test_unexpected_member_or_exception (test_ridekc_static_catalog_gate.GateTests.test_unexpected_member_or_exception) ... ok
+test_wrong_publisher (test_ridekc_static_catalog_gate.GateTests.test_wrong_publisher) ... ok
+test_wrong_route_agency (test_ridekc_static_catalog_gate.GateTests.test_wrong_route_agency) ... ok
+test_wrong_stop_time_stop (test_ridekc_static_catalog_gate.GateTests.test_wrong_stop_time_stop) ... ok
+test_wrong_stop_time_trip (test_ridekc_static_catalog_gate.GateTests.test_wrong_stop_time_trip) ... ok
+test_wrong_trip_route (test_ridekc_static_catalog_gate.GateTests.test_wrong_trip_route) ... ok
+test_wrong_trip_service (test_ridekc_static_catalog_gate.GateTests.test_wrong_trip_service) ... ok
+test_wrong_trip_shape (test_ridekc_static_catalog_gate.GateTests.test_wrong_trip_shape) ... ok
+
+----------------------------------------------------------------------
+Ran 33 tests in 0.033s
+
+OK

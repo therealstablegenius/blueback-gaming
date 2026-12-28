@@ -1,0 +1,6 @@
+Python 3.12.16; temporary mutated copies only; original retained:
+future-as-covered (FUTURE_ONLY replaced by DATE_RANGE_COVERED): REJECTED
+accept-rail (route_type == 3 predicate disabled): REJECTED
+mislabel-live (STATIC_SCHEDULE replaced by LIVE): REJECTED
+auto-import (scheduleImportApproved false replaced by true): REJECTED
+All 4 mutants caused nonzero test-suite exit.

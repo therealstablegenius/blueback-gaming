@@ -1,0 +1,23 @@
+{
+  "airportBusRoute229Listed": true,
+  "calendarRows": 3,
+  "catalogBusRoutes": 31,
+  "catalogRailRoutes": 0,
+  "catalogShapes": 77,
+  "catalogStopTimes": 169275,
+  "catalogStops": 2249,
+  "catalogTrips": 3920,
+  "coverage": "FUTURE_ONLY",
+  "feedEnd": "2027-04-03",
+  "feedStart": "2027-01-03",
+  "feedVersion": "Jan2027_20261221",
+  "observedAt": null,
+  "observedPositions": 0,
+  "productionAdmitted": false,
+  "publisher": "Kansas City Area Transportation Authority",
+  "queryDate": "2026-12-28",
+  "scheduleImportApproved": false,
+  "sha256": "4420dd93cec3ecc63f1604f435472b584df084f02a346c54ca48946ebd604299",
+  "sourceClass": "STATIC_SCHEDULE",
+  "sourceUrl": "https://ridekc.org/static-gtfs"
+}
