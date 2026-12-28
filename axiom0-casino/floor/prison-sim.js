@@ -196,6 +196,44 @@ function cellPlaque(id,x,z,isLeft){
   const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
   const m=new THREE.Mesh(new THREE.PlaneGeometry(.92,.46),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));m.position.set(x,3.72,z);m.rotation.y=isLeft?Math.PI/2:-Math.PI/2;scene.add(m);
 }
+// Original rounded, recessed stainless basin. Metres in the existing cell space.
+// Angled inner wall and flat drain bed are geometry, not a painted 'hole'.
+function basinGeometry(segments){
+  const rings=[
+    [.34,.39,.10,.715],
+    [.34,.39,.10,.945],
+    [.23,.27,.075,.945],
+    [.17,.205,.06,.785],
+  ].map(([hx,hz,r,y])=>{
+    const points=[];
+    for(let c=0;c<4;c++){
+      const a=c*Math.PI/2, cx=(c===0||c===3?1:-1)*(hx-r),
+        cz=(c<2?1:-1)*(hz-r);
+      for(let k=0;k<=segments;k++){
+        const t=a+k*Math.PI/(2*segments);
+        points.push([cx+r*Math.cos(t),y,cz+r*Math.sin(t)]);
+      }
+    }
+    return points;
+  });
+  const vertices=[],tri=(a,b,c)=>vertices.push(...a,...b,...c),n=rings[0].length;
+  for(let row=0;row<rings.length-1;row++){
+    const lower=rings[row],upper=rings[row+1];
+    for(let i=0;i<n;i++){
+      const j=(i+1)%n;tri(lower[i],upper[i],upper[j]);tri(lower[i],upper[j],lower[j]);
+    }
+  }
+  for(let i=0;i<n;i++){
+    const j=(i+1)%n;
+    tri([0,.715,0],rings[0][i],rings[0][j]);
+    tri([0,.785,0],rings[3][j],rings[3][i]);
+  }
+  const geometry=new THREE.BufferGeometry();
+  geometry.setAttribute('position',new THREE.Float32BufferAttribute(vertices,3));
+  geometry.computeVertexNormals();
+  return geometry;
+}
+const basinGeo=basinGeometry(high?5:low?2:3);
 function buildPrisonCell(id,side,zCenter){
   const isLeft=side==='left',sgn=isLeft?1:-1,cellCenterX=isLeft?-11:11,frontX=isLeft?-8.2:8.2,cellWidth=5.6,cellDepth=6.8,zone='cell'+id;
   for(const zOff of [-cellDepth/2,cellDepth/2]){
@@ -210,10 +248,15 @@ function buildPrisonCell(id,side,zCenter){
   box(bedding,bx,.758,bz+.46,1.32,.055,1.43,zone);box(fabric,bx,.80,bz-.91,1.02,.17,.46,zone);
   box(dark,bx,.91,bz-1.26,1.42,.58,.08,zone);
   contact(bx,bz,2.15,3.25);
-  // Small wall wash basin and book shelf, no collision/gameplay changes.
+  // Ground-supported sanitary fixture within the original basin footprint.
+  // All parts remain decorative: no navigation, collision or roster changes.
   const wx=cellCenterX-sgn*2.05,wz=zCenter+2.15;
-  box(steel,wx,.83,wz,.68,.23,.78,zone);box(dark,wx,.955,wz,.50,.04,.57,zone);
-  tube(trim,wx-sgn*.27,1.11,wz,.025,.26,0,0,zone);tube(trim,wx-sgn*.18,1.23,wz,.022,.20,0,Math.PI/2,zone);
+  batch(basinGeo,steel,wx,0,wz,1,1,1,0,0,0,zone);
+  box(dark,wx,.034,wz,.48,.066,.52,zone);
+  box(steel,wx,.391,wz,.42,.648,.48,zone);
+  tube(dark,wx,.789,wz,.035,.008,0,0,zone);
+  contact(wx,wz,.78,.88);
+  tube(trim,wx-sgn*.27,1.0925,wz,.025,.295,0,0,zone);tube(trim,wx-sgn*.18,1.23,wz,.022,.20,0,Math.PI/2,zone);
   box(steel,wx,1.42,zCenter+.95,.60,.09,1.25,zone);
   box(concreteMat,frontX,2.1,zCenter-1.7,.35,4.2,3.4,zone);
   box(enamel,frontX+sgn*.19,.66,zCenter-1.7,.04,1.32,3.37,zone);
@@ -231,6 +274,7 @@ function buildPrisonCell(id,side,zCenter){
 }
 let cellCounter=1;
 cellRowsZ.forEach(z=>{buildPrisonCell(cellCounter++,'left',z);buildPrisonCell(cellCounter++,'right',z);});
+basinGeo.dispose();
 flush();
 function setCellLock(cell,shouldLock){cell.locked=shouldLock;cell.statusMat.color.setHex(shouldLock?0xff2244:0x22c55e);}
 
