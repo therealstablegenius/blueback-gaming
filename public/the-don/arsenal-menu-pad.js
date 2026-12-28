@@ -42,7 +42,26 @@ export function navigateMenu(root,edges,back,buttons){
  const direction=menuDirection(edges,buttons),accept=edges.includes(0);
  if(direction==='cancel')return true;
  if(!direction&&!accept)return false;
- if(index<0){controls[0].focus();return true;} // never activate on entry
+ if(index<0){
+  // Pointer, keyboard and touch can focus the locker search input or an
+  // inspection heading, neither of which is a controller action. Continue
+  // from that position in the same scope, not the top of a long briefing.
+  // Leave A as a focus-only entry and never move relative to an outside node.
+  const active=doc.activeElement;
+  if(direction&&active&&root.contains?.(active)&&active.compareDocumentPosition){
+   const backwards=direction==='up'||direction==='left';
+   // DOM position flags: 2 = preceding, 4 = following. Use the already
+   // filtered control order, with wrap, rather than walking hidden rows.
+   const bit=backwards?2:4;
+   let nearest;
+   for(let i=0;i<controls.length;i++){
+    const control=controls[backwards?controls.length-1-i:i];
+    if(active.compareDocumentPosition(control)&bit){nearest=control;break}
+   }
+   (nearest??controls[backwards?controls.length-1:0]).focus();
+  }else controls[0].focus();
+  return true;
+ } // never activate on entry
  const target=controls[index];
  if(direction==='up'||direction==='down'){controls[(index+(direction==='down'?1:-1)+controls.length)%controls.length].focus();return true;}
  if(direction){

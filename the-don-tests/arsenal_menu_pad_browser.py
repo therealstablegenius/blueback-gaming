@@ -147,6 +147,15 @@ def case(browser, mobile, role, chapter, utility):
     assert current_group()=="Protection"
     # An empty result set disables domain jumps and keeps focus on filter.
     page.locator("#equipment-search").fill("no-catalog-result")
+    # Switching from touch/keyboard search to the gamepad should resume
+    # beside the search field, not restart at the top of the briefing.
+    assert page.evaluate("document.activeElement.id")=="equipment-search"
+    press(page,13)
+    assert page.evaluate("document.activeElement.id")=="equipment-filter"
+    page.locator("#equipment-search").focus()
+    press(page,15,0)  # directional edge beats A; no option or equip is activated
+    assert page.evaluate("document.activeElement.id")=="equipment-filter"
+    assert page.evaluate("localStorage.getItem('bb-the-don-loadout-v1')")==initial_choice
     choose(page,"#briefing","#equipment-domain","Protection")
     press(page,5)
     assert page.evaluate("document.activeElement.id")=="equipment-domain"

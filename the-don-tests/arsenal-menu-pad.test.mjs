@@ -222,3 +222,51 @@ test('neutral guest cannot become menu owner during a pointer-driven scope trans
  f.set(13);assert.equal(doc.activeElement,f.select);
  f.set();f.set(1);assert.equal(main.backs,1);
 });
+
+
+// Match native document position flags without making the non-action
+// element part of the button/select/link list returned by querySelectorAll.
+function documentOrder(root,ordered){
+ root.contains=element=>ordered.includes(element);
+ for(const [index,element] of ordered.entries())element.compareDocumentPosition=other=>{
+  const otherIndex=ordered.indexOf(other);
+  return otherIndex===-1?1:otherIndex<index?2:otherIndex>index?4:0;
+ };
+}
+
+test('controller resumes beside locker search after keyboard or touch filters, skipping unusable controls',()=>{
+ const f=fixture(),{main,doc,select,preview,link}=f;
+ const search={tagName:'INPUT',focus(){doc.activeElement=this}};
+ const hidden=main.items[1],disabled=main.items[2],zero=main.items[5];
+ documentOrder(main,[select,hidden,search,disabled,zero,preview,link]);
+ f.set();
+ search.focus();f.set(13);assert.equal(doc.activeElement,preview);
+ f.set();search.focus();f.set(12);assert.equal(doc.activeElement,select);
+ f.set();search.focus();f.set(15,0);assert.equal(doc.activeElement,preview);assert.equal(preview.clicks,0);
+ f.set();search.focus();f.set(14,0);assert.equal(doc.activeElement,select);assert.equal(preview.clicks,0);
+ f.set();search.focus();f.set(0);assert.equal(doc.activeElement,select);assert.equal(select.clicks,0);
+ assert.equal(preview.clicks,0);assert.equal(link.clicks,0);
+});
+
+test('directional scope entry from inspection heading wraps around enabled controls only',()=>{
+ const f=fixture(),{doc,inspection,close,turn}=f;
+ const title={focus(){doc.activeElement=this}},stats={focus(){doc.activeElement=this}};
+ documentOrder(inspection,[title,close,turn,stats]);
+ f.scope({root:inspection,back:()=>{}});f.set();
+ title.focus();f.set(13);assert.equal(doc.activeElement,close);
+ f.set();title.focus();f.set(12);assert.equal(doc.activeElement,turn);
+ f.set();stats.focus();f.set(13);assert.equal(doc.activeElement,close);
+ f.set();stats.focus();f.set(12);assert.equal(doc.activeElement,turn);
+ f.set();title.focus();f.set(0);assert.equal(doc.activeElement,close);assert.equal(close.clicks,0);
+ assert.equal(turn.clicks,0);
+});
+
+test('recovery from an outside or detached focus anchor remains first-control only',()=>{
+ const f=fixture(),{main,doc,select,preview,link}=f;
+ const outside={compareDocumentPosition(){throw Error('Outside or detached node must not be compared')}};
+ documentOrder(main,[select,preview,link]);
+ f.set();doc.activeElement=outside;f.set(12);assert.equal(doc.activeElement,select);
+ f.set();doc.activeElement=outside;f.set(0);assert.equal(doc.activeElement,select);assert.equal(select.clicks,0);
+ f.set();doc.activeElement=null;f.set(15);assert.equal(doc.activeElement,select);
+ assert.equal(preview.clicks,0);assert.equal(link.clicks,0);
+});
