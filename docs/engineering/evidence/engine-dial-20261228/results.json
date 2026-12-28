@@ -1,0 +1,239 @@
+{
+  "date": "2026-12-28T16:56:00-06:00",
+  "school": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "main": "aa9c7e71be082f25d4fd9b4d5ada5dd909249f4c",
+  "exactParent": "f921fb39ad67014212f9f0ef0f7be8c6664cf5b2",
+  "methods": {
+    "nativeNode": false,
+    "webgl": false,
+    "actualThree": false,
+    "runner": "V8 Function of exact ESM bodies after stripping import/export; synchronous assertion shim and deterministic stub implementing local/world transforms, parenting, mesh constructors and instance counts; actual Three and GPU unverified. Handler tests execute actual pre-audio page handlers and unavailable function with fake elements and drawing context. No live source or user data.",
+    "pureCaseCount": 1152
+  },
+  "baselineOriginal": [
+    {
+      "name": "24 fixed indexing steps close each independent shaft",
+      "pass": true,
+      "scope": "pure V8"
+    },
+    {
+      "name": "reversal, independent state and invalid controls",
+      "pass": true,
+      "scope": "pure V8"
+    },
+    {
+      "name": "synthetic offset wraps without affecting physical shaft state",
+      "pass": true,
+      "scope": "pure V8"
+    },
+    {
+      "name": "real Three geometry: independent rotation, fixed references and disposal false",
+      "pass": true,
+      "scope": "geometry-transform stub, NOT real Three"
+    },
+    {
+      "name": "real Three geometry: independent rotation, fixed references and disposal true",
+      "pass": true,
+      "scope": "geometry-transform stub, NOT real Three"
+    }
+  ],
+  "baselineHandler": [
+    {
+      "name": "context already lost before event blocks core1",
+      "pass": false,
+      "error": "{\"a\":{\"fan\":0,\"core\":2,\"fault\":false,\"actions\":2},\"b\":{\"fan\":0,\"core\":1,\"fault\":false,\"actions\":1}}"
+    },
+    {
+      "name": "context already lost before event blocks fault",
+      "pass": false,
+      "error": "{\"a\":{\"fan\":0,\"core\":1,\"fault\":true,\"actions\":1},\"b\":{\"fan\":0,\"core\":1,\"fault\":false,\"actions\":1}}"
+    },
+    {
+      "name": "context already lost before event blocks reset",
+      "pass": false,
+      "error": "{\"a\":{\"fan\":0,\"core\":0,\"fault\":false,\"actions\":0},\"b\":{\"fan\":0,\"core\":1,\"fault\":false,\"actions\":1}}"
+    },
+    {
+      "name": "context already lost before event blocks key",
+      "pass": false,
+      "error": "{\"a\":{\"fan\":0,\"core\":2,\"fault\":false,\"actions\":2},\"b\":{\"fan\":0,\"core\":1,\"fault\":false,\"actions\":1}}"
+    },
+    {
+      "name": "healthy indexed and fault commands preserve core and use signed text across wrap",
+      "pass": false,
+      "error": "assertion failed"
+    }
+  ],
+  "candidate": [
+    {
+      "name": "24 fixed indexing steps close each independent shaft",
+      "pass": true,
+      "scope": "pure V8"
+    },
+    {
+      "name": "reversal, independent state and invalid controls",
+      "pass": true,
+      "scope": "pure V8"
+    },
+    {
+      "name": "synthetic offset wraps without affecting physical shaft state",
+      "pass": true,
+      "scope": "pure V8"
+    },
+    {
+      "name": "real Three geometry: independent rotation, fixed references and disposal false",
+      "pass": true,
+      "scope": "geometry-transform stub, NOT real Three"
+    },
+    {
+      "name": "real Three geometry: independent rotation, fixed references and disposal true",
+      "pass": true,
+      "scope": "geometry-transform stub, NOT real Three"
+    },
+    {
+      "name": "all 1152 paired indexed positions and fault states agree with independent circular reference",
+      "pass": true,
+      "scope": "pure V8"
+    },
+    {
+      "name": "wrap, reverse, fault clear and reset keep core pose independent",
+      "pass": true,
+      "scope": "pure V8"
+    },
+    {
+      "name": "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose false",
+      "pass": true,
+      "scope": "geometry-transform stub, NOT real Three"
+    },
+    {
+      "name": "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose true",
+      "pass": true,
+      "scope": "geometry-transform stub, NOT real Three"
+    },
+    {
+      "name": "context already lost before event blocks core1",
+      "pass": true,
+      "scope": "exact handler with DOM/context stub"
+    },
+    {
+      "name": "context already lost before event blocks fault",
+      "pass": true,
+      "scope": "exact handler with DOM/context stub"
+    },
+    {
+      "name": "context already lost before event blocks reset",
+      "pass": true,
+      "scope": "exact handler with DOM/context stub"
+    },
+    {
+      "name": "context already lost before event blocks key",
+      "pass": true,
+      "scope": "exact handler with DOM/context stub"
+    },
+    {
+      "name": "healthy indexed and fault commands preserve core and use signed text across wrap",
+      "pass": true,
+      "scope": "exact handler with DOM/context stub"
+    }
+  ],
+  "negativeControls": [
+    {
+      "name": "no offset",
+      "changed": true,
+      "detected": [
+        "synthetic offset wraps without affecting physical shaft state",
+        "all 1152 paired indexed positions and fault states agree with independent circular reference",
+        "wrap, reverse, fault clear and reset keep core pose independent",
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose false",
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose true",
+        "healthy indexed and fault commands preserve core and use signed text across wrap"
+      ]
+    },
+    {
+      "name": "unwrapped error",
+      "changed": true,
+      "detected": [
+        "all 1152 paired indexed positions and fault states agree with independent circular reference",
+        "wrap, reverse, fault clear and reset keep core pose independent",
+        "healthy indexed and fault commands preserve core and use signed text across wrap"
+      ]
+    },
+    {
+      "name": "indicator aliased to core",
+      "changed": true,
+      "detected": [
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose false",
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose true"
+      ]
+    },
+    {
+      "name": "needle wrong handedness",
+      "changed": true,
+      "detected": [
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose false",
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose true"
+      ]
+    },
+    {
+      "name": "invalid third angle bypass",
+      "changed": true,
+      "detected": [
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose false",
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose true"
+      ]
+    },
+    {
+      "name": "12 dial marks",
+      "changed": true,
+      "detected": [
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose false",
+        "actual Three dial: separate concentric needles, fixed housing, 24 marks and atomic pose true"
+      ]
+    },
+    {
+      "name": "render availability bypass",
+      "changed": true,
+      "detected": [
+        "context already lost before event blocks core1",
+        "context already lost before event blocks fault",
+        "context already lost before event blocks reset",
+        "context already lost before event blocks key"
+      ]
+    },
+    {
+      "name": "fault action bypass",
+      "changed": true,
+      "detected": [
+        "context already lost before event blocks fault"
+      ]
+    },
+    {
+      "name": "reset action bypass",
+      "changed": true,
+      "detected": [
+        "context already lost before event blocks reset"
+      ]
+    },
+    {
+      "name": "index action bypass",
+      "changed": true,
+      "detected": [
+        "context already lost before event blocks core1",
+        "context already lost before event blocks key"
+      ]
+    }
+  ],
+  "actualRendering": "unverified",
+  "priorRenderedEvidence": "https://github.com/therealstablegenius/blueback-gaming/pull/348",
+  "workflows": {
+    "mainDefinitions": 24,
+    "parentDefinitions": 25,
+    "productionTriggersMatching": false,
+    "externalTriggersUnverified": true
+  },
+  "sourceLinks": [
+    "https://openstax.org/books/university-physics-volume-1/pages/10-1-rotational-variables",
+    "https://threejs.org/docs/pages/MeshStandardMaterial.html",
+    "https://x-plane.com/manuals/desktop/12/"
+  ]
+}

@@ -39,6 +39,26 @@ export function engineWorkshopView(THREE,{low=false}={}){
  const fanZero=mesh(new THREE.BoxGeometry(.12,.14,.045),white,-1.53,.79,0);
  const coreZero=mesh(new THREE.BoxGeometry(.13,.11,.055),white,-.01,0,.77);
  fanZero.name='Fixed fan reference';coreZero.name='Fixed core reference';
+ // Independently indexed comparison dial, mounted outside the fictional shell.
+ const gauge=new THREE.Group();gauge.name='Fixed comparison dial';gauge.position.set(1.31,1.04,.81);root.add(gauge);
+ const onGauge=(g,material,x,y,z)=>{const o=mesh(g,material,x,y,z);gauge.add(o);return o;};
+ const support=mesh(new THREE.BoxGeometry(.13,.32,.13),steel,1.31,.73,.66);support.rotation.x=.73;
+ const mounting=onGauge(new THREE.BoxGeometry(.17,.15,.26),steel,0,-.24,-.09);
+ mounting.name='Dial mounting bracket';
+ const body=onGauge(new THREE.CylinderGeometry(.305,.305,.09,N),steel,0,0,0);body.rotation.x=Math.PI/2;
+ const face=onGauge(new THREE.CylinderGeometry(.278,.278,.012,N),plate,0,0,.047);face.rotation.x=Math.PI/2;
+ onGauge(new THREE.TorusGeometry(.285,.013,low?6:10,N),silver,0,0,.052);
+ // 24 fixed index detents; larger marks each quarter-turn, one instanced draw.
+ const ticks=new THREE.InstancedMesh(own(new THREE.BoxGeometry(.012,.025,.008)),white,24);
+ const td=new THREE.Object3D();
+ for(let k=0;k<24;k++){const a=k*Math.PI/12;td.position.set(.257*Math.sin(a),.257*Math.cos(a),.059);td.rotation.z=-a;td.scale.set(k%6===0?1.6:1,k%6===0?1.5:1,1);td.updateMatrix();ticks.setMatrixAt(k,td.matrix);}
+ ticks.instanceMatrix.needsUpdate=true;ticks.computeBoundingSphere();gauge.add(ticks);
+ // Two nonoverlapping concentric needles: cyan OUTER (core witness), amber INNER (synthetic reading).
+ const coreDial=new THREE.Group(),indicatorDial=new THREE.Group();
+ coreDial.name='Core witness dial needle';indicatorDial.name='Independent synthetic indicator needle';gauge.add(coreDial,indicatorDial);
+ const outer=onGauge(new THREE.BoxGeometry(.023,.072,.016),cyan,0,.201,.067);coreDial.add(outer);
+ const inner=onGauge(new THREE.BoxGeometry(.040,.082,.018),amber,0,.105,.067);indicatorDial.add(inner);
+ const cap=onGauge(new THREE.SphereGeometry(.027,low?8:12,8),silver,0,0,.071);cap.scale.z=.45;
  // Stylized nonfunctional lines; no machinery or servicing simulation.
  for(let i=0;i<3;i++){const z=.40+i*.12;const curve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.72,.37,z),new THREE.Vector3(-.25,.42,z+.04),new THREE.Vector3(.54,.34,z),new THREE.Vector3(1.04,.20,z-.06)]);mesh(new THREE.TubeGeometry(curve,low?12:24,.025,low?5:8,false),i===1?copper:steel,0,0,0,'core');}
  const flange=own(new THREE.CylinderGeometry(.038,.038,.07,6)),bolts=new THREE.InstancedMesh(flange,silver,low?12:24);bolts.castShadow=true;
@@ -52,6 +72,6 @@ export function engineWorkshopView(THREE,{low=false}={}){
  let active=null,disposed=false;
  function select(id){if(disposed)return false;if(id!==null&&!regions.has(id))return false;for(const list of regions.values())for(const m of list)m.material=m.userData.original;active=id;if(id)for(const m of regions.get(id))m.material=selected;return true;}
  function dispose(){if(disposed)return;disposed=true;root.removeFromParent();for(const g of gs)g.dispose();for(const m of ms)m.dispose();root.clear();}
- function setAngles(f,c){if(disposed||!Number.isFinite(f)||!Number.isFinite(c))return false;fan.rotation.x=f;core.rotation.x=c;return true;}
- return {root,fan,core,fanZero,coreZero,setAngles,select,dispose,get active(){return active;},get disposed(){return disposed;}};
+ function setAngles(f,c,i){if(disposed||![f,c,i].every(Number.isFinite))return false;fan.rotation.x=f;core.rotation.x=c;coreDial.rotation.z=-c;indicatorDial.rotation.z=-i;return true;}
+ return {root,fan,core,fanZero,coreZero,gauge,coreDial,indicatorDial,outer,inner,ticks,setAngles,select,dispose,get active(){return active;},get disposed(){return disposed;}};
 }

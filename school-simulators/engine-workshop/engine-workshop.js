@@ -1,19 +1,20 @@
 import {engineWorkshopView} from './engine-workshop-model.js';
-import {initialState,step,setFault,reading,angles} from './engine-workshop-core.js';
+import {initialState,step,setFault,comparison,dialAngles} from './engine-workshop-core.js';
 const $=id=>document.getElementById(id),canvas=$('view'),viewport=$('viewport');
 const buttons=[...document.querySelectorAll('[data-spool]'),$('fault'),$('reset')];
-let s=initialState(),ready=false,draw=()=>{},destroy=()=>{},gone=false;
+let s=initialState(),ready=false,draw=()=>{},destroy=()=>{},gone=false,graphicsAvailable=()=>false;
 const enable=on=>{ready=on;for(const b of buttons)b.disabled=!on;$('camera').disabled=!on;};
-function update(){const r=reading(s);$('fan').value=r.fanDegree+'°';$('core').value=r.coreDegree+'°';$('indicator').value=r.coreIndicatorDegree+'°';$('fault').setAttribute('aria-pressed',String(s.fault));$('fault').textContent=s.fault?'Clear indicator offset':'Inject indicator offset';$('comparison').textContent=s.fault?'Synthetic offset: 30° from physical witness.':'Aligned with physical witness.';draw();}
-function index(spool,dir){if(ready){s=step(s,spool,dir);update();}}
+function update(){const r=comparison(s);$('fan').value=r.fanDegree+'°';$('core').value=r.coreDegree+'°';$('indicator').value=r.coreIndicatorDegree+'°';$('fault').setAttribute('aria-pressed',String(s.fault));$('fault').textContent=s.fault?'Clear indicator offset':'Inject indicator offset';$('comparison').textContent=r.aligned?'Aligned with physical witness.':'Synthetic offset: '+(r.errorDegree>0?'+':'')+r.errorDegree+'° from physical witness.';draw();}
+function canAct(){if(!ready||gone)return false;if(!graphicsAvailable()){unavailable('3D interrupted · exercise paused');return false;}return true;}
+function index(spool,dir){if(canAct()){s=step(s,spool,dir);update();}}
 for(const b of document.querySelectorAll('[data-spool]'))b.addEventListener('click',()=>index(b.dataset.spool,Number(b.dataset.dir)));
-$('fault').addEventListener('click',()=>{if(ready){s=setFault(s,!s.fault);update();}});
-$('reset').addEventListener('click',()=>{if(ready){s=initialState();update();}});
+$('fault').addEventListener('click',()=>{if(canAct()){s=setFault(s,!s.fault);update();}});
+$('reset').addEventListener('click',()=>{if(canAct()){s=initialState();update();}});
 $('camera').addEventListener('change',()=>draw());
 canvas.addEventListener('keydown',e=>{const k={KeyA:['fan',-1],KeyD:['fan',1],KeyJ:['core',-1],KeyL:['core',1]}[e.code];if(k){e.preventDefault();if(!e.repeat)index(...k);}});
 const audio=!!window.speechSynthesis&&'SpeechSynthesisUtterance' in window;
 $('listen').disabled=!audio;
-$('listen').addEventListener('click',()=>{if(!audio)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('This is a fictional unpowered exhibit. Index the orange fan and cyan core independently. Compare the physical core witness with the synthetic indicator. The white reference stays fixed.');u.onend=()=>$('audio-status').textContent='Reading finished.';u.onerror=()=>$('audio-status').textContent='Voice unavailable. Use the written instructions.';try{speechSynthesis.speak(u);}catch{$('audio-status').textContent='Voice unavailable.';}});
+$('listen').addEventListener('click',()=>{if(!audio)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance('This is a fictional unpowered exhibit. Index the orange fan and cyan core independently. Compare the physical core witness with the synthetic indicator. The white reference stays fixed. In the comparison dial, the long outer cyan mark follows the core. The short inner amber mark follows the simulated reading.');u.onend=()=>$('audio-status').textContent='Reading finished.';u.onerror=()=>$('audio-status').textContent='Voice unavailable. Use the written instructions.';try{speechSynthesis.speak(u);}catch{$('audio-status').textContent='Voice unavailable.';}});
 function unavailable(text){enable(false);$('graphics').textContent=text;canvas.hidden=true;$('fallback').hidden=false;}
 function environment(THREE,renderer){
  // Original synthetic studio reflection field. No external HDR asset.
@@ -30,7 +31,7 @@ function environment(THREE,renderer){
 }
 async function init(){
  let renderer,model,env,scene,floor,observer;let tornDown=false;
- const clean=()=>{if(tornDown)return;tornDown=true;observer?.disconnect();model?.dispose();floor?.geometry.dispose();floor?.material.dispose();env?.dispose();renderer?.dispose();draw=()=>{};destroy=()=>{};};
+ const clean=()=>{if(tornDown)return;tornDown=true;observer?.disconnect();model?.dispose();floor?.geometry.dispose();floor?.material.dispose();env?.dispose();renderer?.dispose();draw=()=>{};destroy=()=>{};graphicsAvailable=()=>false;};
  try{
   const THREE=await import('./three.module.js');if(gone)return;
   const low=matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:760px)').matches||new URLSearchParams(location.search).get('quality')==='low';
@@ -47,8 +48,8 @@ async function init(){
   model=engineWorkshopView(THREE,{low});scene.add(model.root);
   const target=new THREE.Vector3(.20,-.22,0);const vectors={overview:new THREE.Vector3(-.65,.35,1),front:new THREE.Vector3(-1,.22,.32),side:new THREE.Vector3(0,.25,1)};
   let w0=0,h0=0;
-  draw=()=>{if(tornDown||gone||renderer.getContext().isContextLost())return;const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);if(w!==w0||h!==h0){camera.aspect=w/h;renderer.setSize(w,h,false);camera.updateProjectionMatrix();w0=w;h0=h;}const d=5.9*Math.max(1,1.45/camera.aspect);camera.position.copy(vectors[$('camera').value].clone().normalize().multiplyScalar(d).add(target));camera.lookAt(target);const a=angles(s);model.setAngles(a.fan,a.core);const t=performance.now();renderer.render(scene,camera);canvas.dataset.submitMs=String(performance.now()-t);canvas.dataset.fanAngle=String(model.fan.rotation.x);canvas.dataset.coreAngle=String(model.core.rotation.x);canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);};
-  destroy=clean;observer=new ResizeObserver(draw);observer.observe(viewport);canvas.hidden=false;$('fallback').hidden=true;enable(true);$('graphics').textContent='3D ready · '+(low?'low':'standard')+' detail';update();
+  draw=()=>{if(tornDown||gone||renderer.getContext().isContextLost())return;const w=Math.max(1,viewport.clientWidth),h=Math.max(1,viewport.clientHeight);if(w!==w0||h!==h0){camera.aspect=w/h;renderer.setSize(w,h,false);camera.updateProjectionMatrix();w0=w;h0=h;}const view=$('camera').value,detail=view==='dial',focus=detail?model.gauge.position:target;const d=(detail?1.42:5.9)*Math.max(1,1.45/camera.aspect);const dir=detail?new THREE.Vector3(0,.10,1):vectors[view];camera.position.copy(dir.clone().normalize().multiplyScalar(d).add(focus));camera.lookAt(focus);const a=dialAngles(s);model.setAngles(a.fan,a.core,a.indicator);const t=performance.now();renderer.render(scene,camera);canvas.dataset.submitMs=String(performance.now()-t);canvas.dataset.fanAngle=String(model.fan.rotation.x);canvas.dataset.coreAngle=String(model.core.rotation.x);canvas.dataset.coreDialAngle=String(model.coreDial.rotation.z);canvas.dataset.indicatorDialAngle=String(model.indicatorDial.rotation.z);canvas.dataset.drawCalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);};
+  graphicsAvailable=()=>!tornDown&&!renderer.getContext().isContextLost();destroy=clean;observer=new ResizeObserver(draw);observer.observe(viewport);canvas.hidden=false;$('fallback').hidden=true;enable(true);$('graphics').textContent='3D ready · '+(low?'low':'standard')+' detail';update();
  }catch{clean();unavailable('3D unavailable · exercise paused');}
 }
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();unavailable('3D interrupted · exercise paused');});
