@@ -24,6 +24,7 @@ jobs:
       - run: node gis/geotwin/reference.mjs
       - run: node --test gis/geotwin/parcel-zoning-audit.test.mjs
       - run: node gis/geotwin/parcel-zoning-fixture.mjs
+      - run: node --test gis/geotwin/history-compare.test.mjs
       - name: Selected unchanged KC regressions (not full map suite)
         run: >-
           node --test --test-name-pattern='server and page share|real 27th & Prospect records|no owner, person or parcel field|geometry: finite|a house at every address' test-kc-map.mjs
