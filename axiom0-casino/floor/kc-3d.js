@@ -43,6 +43,13 @@ import { buildExpansionSets } from './kc-expansion-landmarks.js';
 import { buildUs66Sets } from './kc-us66-landmarks.js';
 import { buildHowidianChurch, HOWIDIAN_CHURCH } from './kc-howidian-church.js';
 import { CHARTER_SUBTITLE, CHARTER_BLOCKS, CHARTER_FOOTER } from './kc-howidian-charter.js';
+import { companyAirportScenery, airportByCity, airportByField } from './howard-rice-aerospace.js'; // Howard Rice Aerospace in the living world (Howard, 2026-12-28)
+import { buildFlightSchoolHangar, FLIGHT_SCHOOL_HANGARS } from './flight-school-hangar.js'; // the school's hangars, one per city
+import { AerospaceBookingService } from './aerospace-booking-rental.js'; // the school desk: booking & rental, play credits only
+import { SCHOOL_ENTRY, planBookingActivation, planRentalSelection } from './flight-school-menu-entry.js';
+import { FlightSchoolLogbook } from './flight-school-logbook.js'; // one book across all four schools
+import { AircraftMemory, PERSONAL_PRICES } from './flight-school-aircraft.js'; // aircraft that remember + personal aircraft
+import { lessonBoard, instructorFor, circuitFor } from './flight-school-lesson.js';
 import { buildPrecinctHQ, PRECINCT_HQ } from './kc-precinct-hq.js';
 import { groundResponse } from './kc-terrain-physics.js';
 import { newBalloon, stepBalloon } from './kc-balloon.js';
@@ -233,6 +240,24 @@ const people = new StreetPeople(scene, city, { max: LOW ? 70 : 260, reach: LOW ?
 const dash = new Dash(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t) });
 const airNPC = new KCAirNPCs(scene, geo.toMeters(DISTRICTS[0].lat, DISTRICTS[0].lon), {low: LOW});
 const airport = airportScenery(scene, geo, BASE);
+// Howard Rice Aerospace (Howard, 2026-12-28: the Flight School, updated and moved into the living
+// world): the company layer at all four fields — KMKC keeps kmkc-airport's runways and gains only
+// the company layer; the other three fields take the full field — and the school's own hangar at
+// each field, the school's single home in that city: desk, boards, and the apron the classes fly from.
+for (const ap of [airportByField('KMKC'), airportByField('KCPS'), airportByField('KPWK'), airportByField('KPWA')])
+  companyAirportScenery(scene, geo, BASE, ap, { fullField: ap.field.id !== 'KMKC' });
+const fsAircraft = new AircraftMemory();
+const flightSchoolSets = { colliders: [] };
+const flightSchoolHangars = {};
+for (const cityId of ['kcmo', 'stl', 'chicago', 'okc']) {
+  const ap = airportByCity(cityId);
+  const board = lessonBoard(ap, circuitFor(cityId), instructorFor(cityId), 'calm');
+  const fleet = fsAircraft.fleetBoard(cityId);
+  const h = buildFlightSchoolHangar(scene, geo, ap, { base: BASE,
+    parked: fleet.filter((f) => f.flyable).slice(0, 4).map((f) => ({ tail: f.tail })),
+    boards: { lessonLines: board.lines.slice(1), fleetLines: fleet.map((f) => `${f.tail} ${f.make} ${f.model} — ${f.hours} h${f.flyable ? '' : ' · GAP (named, not flown)'}`), tierLines: ['First Circuit → Cross-City → Night → Weather', 'Sign-offs live in the student logbook at the desk.'] } });
+  flightSchoolHangars[cityId] = h; flightSchoolSets.colliders.push(...h.colliders);
+}
 const airportTraffic = new AirportTrafficView(scene,geo,BASE,{onPhase:phase=>{
   const b=$('kmkc-demo-btn');b.textContent='SIM airport · '+phase.toLowerCase().replaceAll('_',' ');
   b.title='Fictional airport traffic: '+phase;
@@ -300,7 +325,7 @@ const expansionSets = buildExpansionSets(scene, geo, { shadows: !LOW }); // Chic
 const us66Sets = buildUs66Sets(scene, geo, { shadows: !LOW });
 const howidianChurch = buildHowidianChurch(scene, geo, { shadows: !LOW }); // Branch Howidian Church (Howard, 2026-12-28): his sanctuary module seated at E 18th & Prospect, charter at the lectern // Route 66 set pieces: the Santa Monica Pier and its End of the Trail sign, Cadillac Ranch, the Blue Swallow, the Blue Hole, San Felipe de Neri, the Wigwam teepees, Flagstaff's depot, Kingman's Powerhouse and locomotive
 const precinctHQ = buildPrecinctHQ(scene, geo, { shadows: !LOW }); // KCPD Headquarters (Howard, 2026-12-28): the precinct HQ at Locust & E 12th — ON THE BEAT dispatch origin, the Chief's office over the door
-const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders, ...us66Sets.colliders, ...howidianChurch.colliders, ...precinctHQ.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
+const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders, ...us66Sets.colliders, ...howidianChurch.colliders, ...precinctHQ.colliders, ...flightSchoolSets.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
 const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars, surface: (x, z, spec) => groundResponse(city, x, z, spec) });
 /* ---------------- Law Enforcement Engine (Howard, 2026-12-28) ----------------
    Engine core: kc-law-enforcement-engine.js · world side: kc-police.js ·
@@ -629,6 +654,7 @@ async function go(lat, lon, label) {
 }
 for (const [i, d] of [...DISTRICTS, ...CORRIDOR_TOWNS, ...STL_DISTRICTS, ...I55_TOWNS, ...CHI_DISTRICTS, ...I35_TOWNS, ...WICHITA_DISTRICTS, ...OKC_DISTRICTS, ...I44_TOWNS, ...TULSA_DISTRICTS, ...US66_STOPS].entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
 { const b = document.createElement('button'); b.textContent = HOWIDIAN_CHURCH.name; b.addEventListener('click', () => go(HOWIDIAN_CHURCH.lat, HOWIDIAN_CHURCH.lon, HOWIDIAN_CHURCH.name)); $('places').append(b); } // Branch Howidian Church (Howard, 2026-12-28): the sanctuary joins Places beside the districts
+for (const h of Object.values(FLIGHT_SCHOOL_HANGARS)) { const b = document.createElement('button'); b.textContent = h.name; b.addEventListener('click', () => go(h.lat, h.lon, h.name)); $('places').append(b); } // Flight School hangars (Howard, 2026-12-28): each city's school home joins Places
 { const b = document.createElement('button'); b.textContent = PRECINCT_HQ.name; b.addEventListener('click', () => go(PRECINCT_HQ.lat, PRECINCT_HQ.lon, PRECINCT_HQ.name)); $('places').append(b); } // KCPD Headquarters (Howard, 2026-12-28): the HQ joins Places beside the church
 // Companies (Howard, 2026-12-27): "Both these go in the same menu." The living map's two companies —
 // Truth Logistics (trucking) and Howard Rice Aerospace (flight school) — share the one Companies
@@ -657,6 +683,85 @@ const COMPANIES = [
     for (const s of co.sites) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.addEventListener('click', () => { $('companies').close(); go(s.lat, s.lon, s.go); }); sites.append(b); }
     body.append(h, p, sites);
   }
+}
+// The Flight School desk (Howard, 2026-12-28): the school's own entry in this same menu — no forked
+// school anywhere. The desk is the booking module's service on the player's local profile (play
+// credits only), the logbook is the student's ONE book across all four schools, and the doors all
+// route to the hangar: booking activation travels to the booking's own field and its hangar, where
+// the instructor waits; the hands-on lesson itself flies on the Discovery Flight surface.
+{
+  const hraDesk = new AerospaceBookingService();
+  const fsLogbook = new FlightSchoolLogbook();
+  const PLAYER = 'local-player';
+  const h = document.createElement('h3'); h.textContent = SCHOOL_ENTRY.name + ' — ' + SCHOOL_ENTRY.operator;
+  const p = document.createElement('p'); p.textContent = SCHOOL_ENTRY.blurb + ' ' + SCHOOL_ENTRY.facts.join(' · ');
+  body.append(h, p);
+  const out = document.createElement('div'); out.className = 'sites';
+  const line = (t) => { out.replaceChildren(); const d = document.createElement('p'); d.textContent = t; out.append(d); };
+  const bookAt = (ap) => {
+    try {
+      const today = new Date().toISOString().slice(0, 10);
+      let slot = hraDesk.slotsFor(ap.field.id, today).find((s) => !s.past && s.seatsLeft > 0);
+      let date = today;
+      if (!slot) { date = new Date(Date.now() + 86400000).toISOString().slice(0, 10); slot = hraDesk.slotsFor(ap.field.id, date).find((s) => s.seatsLeft > 0); }
+      if (!slot) return line('No instructor free at ' + ap.field.id + ' today or tomorrow — the board is honest, try again later.');
+      const b = hraDesk.bookLesson({ playerId: PLAYER, fieldId: ap.field.id, model: '172 Skyhawk', date, time: slot.time });
+      line(`Booked: ${b.tail} at ${ap.field.id}, ${date} ${slot.time} — ${b.cost} play credits. Balance ${hraDesk.profile(PLAYER).credits}. Fly it from My flights & logbook.`);
+    } catch (e) { line(e.message); }
+  };
+  const rentAt = (ap) => {
+    try {
+      const r = hraDesk.rentPlane({ playerId: PLAYER, fieldId: ap.field.id, model: '172 Skyhawk', hours: 2 });
+      const plan = planRentalSelection(r);
+      $('companies').close(); go(plan.travel.lat, plan.travel.lon, plan.travel.label);
+      say(plan.launch.experience + ' — ' + r.tail + ' is yours for 2 hours. All airspace is open to it; return at any company field.');
+    } catch (e) { line(e.message); }
+  };
+  const myFlights = () => {
+    out.replaceChildren();
+    const prof = hraDesk.profile(PLAYER), sum = fsLogbook.summary(PLAYER);
+    const head = document.createElement('p');
+    head.textContent = `Play credits: ${prof.credits} · Logbook: ${sum.lessonsFlown} lessons, ${sum.signOffs} sign-offs, ${sum.hours} h · Tiers: ${sum.tiers.map((t) => t.name).join(', ') || 'none yet'} · Open classes: ${sum.unlockedClasses.join(', ')}`;
+    out.append(head);
+    for (const b of prof.bookings.filter((x) => x.status === 'booked')) {
+      const row = document.createElement('div'); row.className = 'sites';
+      const fly = document.createElement('button'); fly.type = 'button'; fly.textContent = `Fly — lesson at ${b.field}, ${b.date} ${b.time}, ${b.tail}`;
+      fly.addEventListener('click', () => { const plan = planBookingActivation(b); $('companies').close(); go(plan.travel.lat, plan.travel.lon, plan.travel.label); say('Your lesson at ' + plan.travel.field + ' — ' + b.tail + ', instructor waiting at the hangar. The hands-on lesson flies on the Discovery Flight surface.'); });
+      const cancel = document.createElement('button'); cancel.type = 'button'; cancel.textContent = 'Cancel — full refund';
+      cancel.addEventListener('click', () => { try { hraDesk.cancelBooking(PLAYER, b.id); myFlights(); } catch (e) { line(e.message); } });
+      row.append(fly, cancel); out.append(row);
+    }
+    for (const r of prof.rentals.filter((x) => x.status === 'rented')) {
+      const row = document.createElement('div'); row.className = 'sites';
+      const ret = document.createElement('button'); ret.type = 'button'; ret.textContent = `Return ${r.tail} (${r.field})`;
+      ret.addEventListener('click', () => { try { hraDesk.returnRental(PLAYER, r.id); myFlights(); } catch (e) { line(e.message); } });
+      row.append(ret); out.append(row);
+    }
+    const mine = fsAircraft.personalFor(PLAYER);
+    const ph = document.createElement('p');
+    ph.textContent = mine.length ? 'Your aircraft: ' + mine.map((m) => `${m.tail} ${m.make} ${m.model} at ${m.homeCityId.toUpperCase()} — ${m.board.hours} h, ${m.board.openSquawks.length} open write-ups`).join(' · ') : 'Personal aircraft: none yet. Lessons fly school aircraft until the relevant tier is signed off; after sign-off you may take lessons in your own plane. Practice and cross-city flights in your own plane are yours from the day you own her.';
+    out.append(ph);
+    const buy = document.createElement('button'); buy.type = 'button'; buy.textContent = `Keep a Cessna 172 Skyhawk at your home hangar — ${PERSONAL_PRICES['172 Skyhawk']} play credits (placeholder price, Howard's pricing pass)`;
+    buy.addEventListener('click', () => {
+      try {
+        hraDesk.chargePlayCredits(PLAYER, PERSONAL_PRICES['172 Skyhawk'], 'keeping a personal 172 at the school');
+        try { const rec = fsAircraft.acquirePersonal({ ownerId: PLAYER, model: '172 Skyhawk', homeCityId: 'kcmo' }); line(rec.tail + ' is yours — tied down at the KMKC school hangar, on the personal-aircraft board, with her own hours and write-ups.'); }
+        catch (e) { hraDesk.grantPlayCredits(PLAYER, PERSONAL_PRICES['172 Skyhawk']); line(e.message); }
+      } catch (e) { line(e.message); }
+    });
+    out.append(buy);
+  };
+  for (const ap of [airportByField('KMKC'), airportByField('KCPS'), airportByField('KPWK'), airportByField('KPWA')]) {
+    const row = document.createElement('div'); row.className = 'sites';
+    const goB = document.createElement('button'); goB.type = 'button'; goB.textContent = `Hangar — ${ap.field.id} ${ap.field.name}`;
+    goB.addEventListener('click', () => { const rec = FLIGHT_SCHOOL_HANGARS[ap.cityId]; $('companies').close(); go(rec.lat, rec.lon, rec.name); });
+    const bookB = document.createElement('button'); bookB.type = 'button'; bookB.textContent = `Book a lesson — ${ap.field.id}`; bookB.addEventListener('click', () => bookAt(ap));
+    const rentB = document.createElement('button'); rentB.type = 'button'; rentB.textContent = `Rent a plane — ${ap.field.id}`; rentB.addEventListener('click', () => rentAt(ap));
+    row.append(goB, bookB, rentB); body.append(row);
+  }
+  const mine = document.createElement('button'); mine.type = 'button'; mine.textContent = 'My flights & logbook';
+  mine.addEventListener('click', myFlights);
+  const row = document.createElement('div'); row.className = 'sites'; row.append(mine); body.append(row, out);
 }
 // Trips (Howard, 2026-12-27): "Put in a button to select Oklahoma Chicago St. Louis —
 // always start from Kansas City." Kansas City is the fixed origin of every one-way
@@ -1057,6 +1162,7 @@ function frame(now) {
   const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD(); roofs.update(dt, x, z, cam.mode === 'orbit' && cam.dist > 900);
   hall.update(dt,x,z);
   howidianChurch.update(now / 1000, churchIn ? 0.85 : 0.25);
+  for (const h of Object.values(flightSchoolHangars)) h.update(0.016, {}); // Flight School hangars: windsock + fuel truck (the host passes its wind into update() when it has one)
   precinctHQ.update(now / 1000); // KCPD Headquarters: blue strips + sally beacons pulse // Branch Howidian Church: mural shimmer + beacon pulse, brighter inside the sanctuary
   if(focusMap&&(!worldMap.enabled||Math.hypot(x-worldMap.anchor.x,z-worldMap.anchor.z)>220))focusMap=false;
   if(focusMap&&worldMap.spot&&cam.mode==='orbit'){
