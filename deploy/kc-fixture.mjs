@@ -34,10 +34,15 @@ export const asked = [];
 /** Stands in for fetch() to the federal services. fail: names of sources to take down. */
 export function fakeSources({ fail = [], onlyReal = false } = {}) {
   return async (url) => {
-    asked.push(url); const u = new URL(url), kind = /Transportation/.test(url) ? 'streets' : /USA_Structures/.test(url) ? 'buildings' : /Address_Database/.test(url) ? 'addresses' : 'geocoder';
+    asked.push(url); const u = new URL(url), kind = /Transportation/.test(url) ? 'streets' : /USA_Structures/.test(url) ? 'buildings' : /Address_Database/.test(url) ? 'addresses' : /Hydro/.test(url) ? 'water' : 'geocoder';
     const send = (d, s = 200) => new Response(JSON.stringify(d), { status: s }); if (fail.includes(kind)) return send({}, 503);
     if (kind === 'geocoder') return send({ result: { addressMatches: /^414 E 12th/i.test(u.searchParams.get('address')) ? [{ matchedAddress: '414 E 12TH ST, KANSAS CITY, MO, 64106', coordinates: { x: -94.57831661036, y: 39.099814257695 } }, { matchedAddress: '414 E 12TH ST, KANSAS CITY, KS, 1', coordinates: { x: -95.9, y: 39.09 } }] : /^2701 Prospect/i.test(u.searchParams.get('address')) ? [{ matchedAddress: '2701 PROSPECT AVE, KANSAS CITY, MO, 64128', coordinates: { x: -94.5524, y: 39.07685 } }] : [] } });
     const b = u.searchParams.get('geometry').split(',').map(Number);
+    if (kind === 'water') { // one test river across the middle of every square: areal outline on /1/, centre line on /0/
+      const mid = (b[1] + b[3]) / 2, d = (b[3] - b[1]) * 0.06;
+      if (/\/1\//.test(u.pathname)) return send({ features: [{ attributes: { NAME: 'Test River', OID: 'tw1', MTFCC: 'H3010' }, geometry: { rings: [[[b[0] - 0.01, mid - d], [b[2] + 0.01, mid - d], [b[2] + 0.01, mid + d], [b[0] - 0.01, mid + d], [b[0] - 0.01, mid - d]]] } }] });
+      return send({ features: [{ attributes: { NAME: 'Test River', OID: 'tw2', MTFCC: 'H3010' }, geometry: { paths: [[[b[0] - 0.01, mid], [b[2] + 0.01, mid]]] } }] });
+    }
     if (kind === 'streets') { if (!/\/8\//.test(u.pathname)) return send({ features: [] }); const names = /IN \('(.*?)','(.*?)'\)/.exec(u.searchParams.get('where')); const all = names ? REAL.streets : REAL.streets.concat(onlyReal ? [] : made(kind, b));
       return send({ features: all.filter((s) => names ? names.slice(1).includes(s[0].replace(/^E /, '').replace(/ \w+$/, '').toUpperCase()) : hit(cover(s[2]), b)).map(([NAME, OID, p]) => ({ attributes: { NAME, OID, MTFCC: 'S1400', BASENAME: NAME.replace(/^E /, '').replace(/ \w+$/, '') }, geometry: { paths: [p] } })) }); }
     if (kind === 'buildings') return send({ features: REAL.buildings.concat(onlyReal ? [] : made(kind, b)).filter((s) => hit(cover(s[3]), b)).map(([OCC_CLS, PRIM_OCC, HEIGHT, p]) => ({ attributes: { OCC_CLS, PRIM_OCC, HEIGHT }, geometry: { rings: [p] } })) });

@@ -222,3 +222,81 @@ The adoption is the KCMO process itself, factored, not a new or lesser system:
 - **Real scale, again:** St. Louis to Chicago is 303 miles and Kansas City to
   Oklahoma City is 359; at garage speeds those are hours. Places buttons are the
   fast travel.
+
+## Continuation, 2026-12-27 evening — companies, freedom of movement, balloon, waterways, trips
+
+- **Companies menu** (Howard 18:30, "Both these go in the same menu"): one
+  Companies dialog in KC-3D listing Truth Logistics (HQ Oklahoma City; hubs
+  Fairfax KC, Earth City STL, Joliet Chicago) and Howard Rice Aerospace
+  (KMKC, KCPS St. Louis Downtown, KPWK Chicago Executive, KPWA Wiley Post) —
+  every site button jumps to the company's own recorded anchor; all eight
+  anchors verified on-grid. The two company layers themselves remain staged
+  by their own builds, held for the publish-to-main ride.
+- **Freedom of movement** (Howard 18:38): audited, then fixed. Airspace: no
+  restriction structure exists anywhere in the flight code — no no-fly zones,
+  no TFRs, no locked sectors; Fly's only boundary is the world edge. All four
+  company fields are on-grid, so airport-to-airport flight is unimpeded by the
+  map layer. Roads: driving was never class-locked (stepCar is free
+  kinematics; soft ground slows you, nothing walls you), but the Drive spawn
+  snap only started you on classes 1–4 — it now takes every class the tile
+  service serves (1–5, interstates to service roads). Paths, stairs and bike
+  trails are not in the road data at all (the service's own line, unchanged).
+  Walk's spawn snap (class 3) is a starting convenience only; walking itself
+  is free everywhere.
+- **Balloon mode** (Howard 18:38, "next to fly"): kc-balloon.js — a pure,
+  tested physics module. Burner (Space) buys altitude, vent (C) spends it, a
+  cooling envelope settles; the wind is a deterministic layered field that
+  veers and strengthens with height, so altitude is the steering. Take off and
+  land on open ground. Intercity legs at balloon pace are hours at real scale —
+  the Trip selector and Places remain the fast travel.
+- **Waterways** (Howard 18:41, "travel all waterways"): the tile service now
+  carries Census TIGER hydrography (Hydro/MapServer areal + linear) alongside
+  the roads: areal outlines at true widths (rivers, lakes, reservoirs, bays;
+  swamp/marsh H3040 excluded — water on the map, not water a runabout
+  travels), rings clipped to each tile; named streams without an areal
+  outline carry a stated width (46 m rivers, 14 m creeks — the map's
+  convention, named as such). Tile cache key rolled to v=2. The client draws
+  water at the level the terrain gives it and floats the Boat mode on exactly
+  that surface (kc-boat.js): shores beach the boat (S reverses off), bridge
+  decks pass overhead — mast clearance is not modelled. Travelable today:
+  the Missouri River (verified live in the KC riverfront tiles), the
+  Mississippi at St. Louis, the Kansas River, Lake Michigan's shore, and
+  Oklahoma's rivers/lakes wherever the federal data draws them. Obstructions,
+  named: the Missouri main stem KC→St. Louis has no locks or dams (wing dikes
+  exist in life, not modelled); on the Mississippi, Melvin Price Locks & Dam
+  (Alton) and Lock & Dam 27 (Granite City) stand in the reaches the river
+  runs — lock transit is not modelled and the river stays travelable through
+  those reaches in-sim; that simplification is recorded here, not hidden.
+  Cars are not buoyed: driving into a river is still driving on the riverbed
+  terrain — water travel is the boat's mode.
+- **Trip selector** (Howard 19:28): one Trip button; three destinations
+  (St. Louis, Chicago, Oklahoma City); Kansas City is always the start —
+  picking a destination places you at City Hall, Kansas City, with the
+  corridor and its road miles named (I-70 ≈250; I-70 + I-55 ≈553; I-35
+  359.32 — the frozen route modules' own numbers). No new travel mechanic:
+  driving is the game's corridors, Places keeps its jump.
+- **Deploy record for this continuation:** top-up 3d6a0939 (population +
+  companies, script byte-identical), waterways d025eb7f (script 9992f513 —
+  differs from the expansion bundle only in kc-tiles: hydrography + cache
+  v=2; a parallel deploy had already shipped the identical bundle at
+  01:18:58Z), trip 7c9b27f6. Tiles re-warmed under v=2: 4,865/4,865, 0
+  failed. The churn pattern repeated all evening (loop redeploys reverting
+  first assets, then the script itself to the pre-Missouri service — STL/
+  Chicago/OKC tiles 404'd at 19:14 CST and were restored by the waterways
+  deploy): every restore was fold-verified (bundle diff confined to
+  kc-tiles; homepage and floor lobby carried verbatim once the storefront
+  and radio lanes' newer builds were detected). Durability still waits on
+  this tree landing on origin.
+- **Pipeline note** (Howard's reference input, 19:13 CST): OSM/Overpass
+  extrusion massing and Mapbox 3D Buildings were assessed against this
+  service, not adopted mid-build. FEMA/ORNL already supplies footprints +
+  heights from one federal provenance chain, fixture-tested and edge-cached;
+  a second building source for the same structures would double-draw and
+  dual-source the tiles, and Mapbox adds a keyed, billed dependency the
+  house rules don't carry. Where OSM could strengthen the map additively:
+  an OFFLINE OSM-vs-FEMA freshness diff for Chicago/Oklahoma infill (the
+  municipal tables can lag active construction — Howard's own caveat), and
+  TerraPrinter-style GLB blockouts as reference for future corridor-town
+  set pieces. Both charted, neither built. The parcel-centroid vs
+  block-polygon split the note calls for is the split the service already
+  implements: NAD address points are the pins, FEMA polygons are the massing.
