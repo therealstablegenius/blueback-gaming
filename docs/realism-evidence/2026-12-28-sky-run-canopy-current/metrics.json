@@ -1,0 +1,96 @@
+[
+  {
+    "detail": "high",
+    "beforeMesh": {
+      "verts": 8874,
+      "triangles": 17024,
+      "zero": 608,
+      "min": 0.0007642301251387101,
+      "max": 0.006200614412665122
+    },
+    "candidateMesh": {
+      "verts": 8874,
+      "triangles": 17024,
+      "zero": 0,
+      "min": 0.0009042491962319854,
+      "max": 0.006200614412665122
+    },
+    "beforeContact": {
+      "anchors": 112,
+      "samples": 672,
+      "outside1mm": 508,
+      "maxMM": 21.909316018894003,
+      "maxGapMM": 0,
+      "zeroByPose": [
+        608,
+        608,
+        608,
+        608,
+        608,
+        608
+      ]
+    },
+    "candidateContact": {
+      "anchors": 112,
+      "samples": 672,
+      "outside1mm": 0,
+      "maxMM": 0.0005591319230950453,
+      "maxGapMM": 0,
+      "zeroByPose": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  {
+    "detail": "low",
+    "beforeMesh": {
+      "verts": 2310,
+      "triangles": 4256,
+      "zero": 152,
+      "min": 0.0035563428249160084,
+      "max": 0.02063893019209521
+    },
+    "candidateMesh": {
+      "verts": 2310,
+      "triangles": 4256,
+      "zero": 0,
+      "min": 0.0036621929075021506,
+      "max": 0.02063893019209521
+    },
+    "beforeContact": {
+      "anchors": 112,
+      "samples": 672,
+      "outside1mm": 543,
+      "maxMM": 21.03185684102188,
+      "maxGapMM": 0,
+      "zeroByPose": [
+        152,
+        152,
+        152,
+        152,
+        152,
+        152
+      ]
+    },
+    "candidateContact": {
+      "anchors": 112,
+      "samples": 672,
+      "outside1mm": 0,
+      "maxMM": 0.00041576674623417274,
+      "maxGapMM": 0,
+      "zeroByPose": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+]

@@ -9,6 +9,7 @@
  */
 import * as THREE from './three.module.js';
 
+const INTAKE = 0.08; // lower cloth starts behind the open leading edge
 const LIVERY = [0xf5b942, 0x1d3f8f, 0xf5f5f7]; // Blueback gold, blue and white cells
 
 export class ProceduralParagliderAsset {
@@ -48,7 +49,7 @@ export class ProceduralParagliderAsset {
         const v = i / spanSegments * 2 - 1, cellPhase = i / spanSegments * this.cellCount, arc = this._arc(v), cell = Math.min(this.cellCount - 1, Math.floor(cellPhase));
         const col = new THREE.Color(LIVERY[Math.floor(cell / 2) % 3]); if (!upper) col.multiplyScalar(0.72);
         for (let j = 0; j <= chordSegments; j++) {
-          let u = j / chordSegments; if (!upper && u < 0.08) u = 0.08; // the shark-nose intake: the lower skin starts behind the opening
+          const u = upper ? j / chordSegments : INTAKE + (1 - INTAKE) * j / chordSegments; // keep all lower rows distinct
           const f = this._sampleAirfoil(u, v, cellPhase);
           positions.push(arc.x, this.lineLength + arc.drop + (upper ? f.upperY : f.lowerY), f.x + arc.sweep);
           uvs.push(i / spanSegments, u); colors.push(col.r, col.g, col.b); chordPos.push(u); spanPos.push(v);
@@ -63,19 +64,38 @@ export class ProceduralParagliderAsset {
     const g = this.wingGeometry = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
     g.setIndex(indices); g.computeVertexNormals(); g.computeBoundingSphere(); g.boundingSphere.radius += .55; g.attributes.position.setUsage(THREE.DynamicDrawUsage);
+    this.surfaceGrid = { spanSegments, chordSegments };
     this.basePositions = new Float32Array(positions); this.chordPos = new Float32Array(chordPos); this.spanPos = new Float32Array(spanPos);
     const m = new THREE.Mesh(g, this.canopyMaterial); m.castShadow = true; m.receiveShadow = true; this.canopyGroup.add(m); this.canopy = m;
+  }
+  // Each visual line is attached to the same indexed lower-sail triangle
+  // that the renderer draws, not a second analytic (unballooned) airfoil.
+  // Cache triangle indices and barycentric weights once, for both quality tiers.
+  _lowerBinding(u, v) {
+    const {spanSegments: ns, chordSegments: nc} = this.surfaceGrid;
+    const s = THREE.MathUtils.clamp((v + 1) * .5 * ns, 0, ns);
+    const t = THREE.MathUtils.clamp((u - INTAKE) / (1 - INTAKE) * nc, 0, nc);
+    const i = Math.min(ns - 1, Math.floor(s)), j = Math.min(nc - 1, Math.floor(t));
+    const x = s - i, y = t - j, row = nc + 1, a = (ns + 1) * row + i * row + j;
+    const b = a + row, c = b + 1, d = a + 1;
+    return x + y <= 1 ? {ids:[a,b,d],weights:[1-x-y,x,y]} : {ids:[b,c,d],weights:[1-y,x+y-1,1-x]};
+  }
+  _readLower(binding, out) {
+    const p = this.wingGeometry.attributes.position.array, {ids,weights} = binding;
+    let x=0,y=0,z=0;
+    for (let i=0;i<3;i++) { const k=ids[i]*3,w=weights[i]; x+=p[k]*w;y+=p[k+1]*w;z+=p[k+2]*w; }
+    return out.set(x,y,z);
   }
   _buildLineCascade() {
     const stations = [0.12, 0.36, 0.62, 0.98], ribs = 14, main = [], brake = [], anchors = [[],[]];
     for (const side of [-1, 1]) {
       const carabiner = new THREE.Vector3(side * 0.24, 0.45, 0);
       for (let r = 1; r <= ribs; r++) {
-        const v = side * (r / (ribs + 0.5)), arc = this._arc(v);
+        const v = side * (r / (ribs + 0.5));
         stations.forEach((u, k) => {
-          const f = this._sampleAirfoil(u, v, 0), at = new THREE.Vector3(arc.x, this.lineLength + arc.drop + f.lowerY, f.x + arc.sweep);
+          const binding = this._lowerBinding(u, v), at = this._readLower(binding, new THREE.Vector3());
           const mid = new THREE.Vector3().lerpVectors(carabiner, at, 0.62); mid.z += (u - 0.4) * 0.18; // the cascade splits about two-thirds of the way up
-          const out = k === 3 ? brake : main; anchors[k === 3 ? 1 : 0].push({u,v,mid,at}); out.push(carabiner.x, carabiner.y, carabiner.z, mid.x, mid.y, mid.z, mid.x, mid.y, mid.z, at.x, at.y, at.z);
+          const out = k === 3 ? brake : main; anchors[k === 3 ? 1 : 0].push({u,v,mid,at,binding}); out.push(carabiner.x, carabiner.y, carabiner.z, mid.x, mid.y, mid.z, mid.x, mid.y, mid.z, at.x, at.y, at.z);
         });
       }
     }
@@ -104,11 +124,15 @@ export class ProceduralParagliderAsset {
       const [dy,dz] = def(u,v);
       pos[k+1]=base[k+1]+dy;pos[k+2]=base[k+2]+dz;
     }
-    // The visible line endpoints and their cascade junctions follow the same airfoil displacement.
+    // Update against the *deformed mesh* so non-linear brake and bar motion
+    // cannot detach the upper ends. The two segments retain one shared junction.
+    const endpoint = new THREE.Vector3();
     for(const {geometry,anchors} of this.lineAnchors){
       const p=geometry.attributes.position;
-      anchors.forEach(({u,v,mid,at},i)=>{const [dy,dz]=def(u,v);const k=i*4;
-        p.setXYZ(k+1,mid.x,mid.y+dy*.62,mid.z+dz*.62);p.setXYZ(k+2,mid.x,mid.y+dy*.62,mid.z+dz*.62);p.setXYZ(k+3,at.x,at.y+dy,at.z+dz);
+      anchors.forEach(({mid,at,binding},i)=>{
+        this._readLower(binding,endpoint);const k=i*4;
+        const mx=mid.x+(endpoint.x-at.x)*.62,my=mid.y+(endpoint.y-at.y)*.62,mz=mid.z+(endpoint.z-at.z)*.62;
+        p.setXYZ(k+1,mx,my,mz);p.setXYZ(k+2,mx,my,mz);p.setXYZ(k+3,endpoint.x,endpoint.y,endpoint.z);
       });p.needsUpdate=true;
     }
     this.wingGeometry.attributes.position.needsUpdate = true; this.wingGeometry.computeVertexNormals();

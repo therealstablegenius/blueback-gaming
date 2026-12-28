@@ -1,0 +1,40 @@
+name: Sky Run reserve topology and contact checks
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/paraglider-asset.js'
+      - 'tests/realism/sky-run-canopy-*.mjs'
+      - '.github/workflows/sky-run-reserve-contact.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/sky-run-canopy-current-20261228-1247'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: node --test tests/realism/sky-run-canopy-contact.mjs
+      - run: node tests/realism/sky-run-canopy-browser.mjs
+      - run: npm run build:casino
+      - run: node tests/realism/sky-run-canopy-browser.mjs --game
+      - run: npm run test:release
+      - run: npm run test:saas
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sky-run-reserve-evidence
+          path: artifacts/sky-run-canopy/
+          if-no-files-found: ignore
