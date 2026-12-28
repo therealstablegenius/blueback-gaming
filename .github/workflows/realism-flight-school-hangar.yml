@@ -20,7 +20,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci --prefix engine/axiom --no-audit --no-fund
-      - run: node --check axiom0-casino/floor/flight-school-hangar.js && node --check tests/realism/flight-school-hangar-browser.mjs
+      - run: node --input-type=module --check < axiom0-casino/floor/flight-school-hangar.js && node --check tests/realism/flight-school-hangar-browser.mjs
       - run: node --test tests/realism/flight-school-hangar-geometry.mjs
       - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
       - run: node tests/realism/flight-school-hangar-browser.mjs
