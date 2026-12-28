@@ -63,7 +63,7 @@ export class Station {
   constructor({ youtube = true, corner = 0 } = {}) {
     this.master = globalThis.BBAudio; this.expanded = false;
     this.youtube = youtube; this.allowArtistLinks = youtube; this.today = null; this.dead = new Set(); this.wave = new Wave(); this.voice = null; this.live = false; this.n = -1; this.yt = -1; this.held = 0; let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* private window */ }
-    this.set = { ...DEFAULTS, corners: {}, ...s }; this.page = location.pathname; this.corner = this.set.corners[this.page] ?? corner; this.set.on = this.set.on === true; this.set.vol = Math.max(0, Math.min(100, +this.set.vol || 0)); this.build();
+    this.set = { ...DEFAULTS, corners: {}, ...s }; this.page = location.pathname; this.corner = this.set.corners[this.page] ?? corner; this.set.on = this.set.on === true; this.set.vol = Math.max(0, Math.min(100, +this.set.vol || 0)); this.expanded = this.set.open === true; this.build();
     addEventListener('message', (e) => this.heard(e)); addEventListener('keydown', (e) => { if (e.code === 'Backslash' && !e.repeat && !/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '')) this.power(!this.set.on); });
     const go = () => { if (this.allowed && !this.live) this.begin(); };
     if (this.master) {
@@ -116,9 +116,8 @@ export class Station {
   tick() {
     if (!this.live || !this.allowed || this.held || document.hidden) return; const a = this.air = onAir(Date.now(), this.today);
     if (a.n !== this.n) { this.n = a.n; this.gap = false; this.begun = false; this.yt = -1; if (a.at < 3) this.speak(a.say); else if (a.at < INTRO) this.wave.start(); this.draw(); }
-    // The existing local wave keeps playing from the collapsed boombox.
-    // A provider iframe is only allowed to play while its controls are visible.
-    if (!this.expanded) { this.gap = true; this.begun = true; this.wave.start(); this.level(); return; }
+    // Howard 2026-12-27: collapsing the player is visual only - the station's
+    // clock runs the same folded or open, so the song on air keeps playing.
     if (!this.begun && a.at >= INTRO) { this.begun = true; this.asked = Date.now(); if (!this.youtube || this.dead.has(a.song.id)) this.fillGap(); else { this.frameUp(); this.cmd('loadVideoById', [{ videoId: a.song.id, startSeconds: Math.floor(a.songAt) }]); this.cmd('unMute'); this.cmd('playVideo'); } }
     if (this.begun && !this.gap && this.yt === 1) { this.wave.stop(); if (a.left < 3) this.level(a.left / 3); } if (this.begun && !this.gap && this.yt !== 1 && this.yt !== 3 && Date.now() - this.asked > 7000 && !this.stuck) { this.stuck = true; this.draw(); }
     if (this.gap || !this.begun) this.wave.start(); this.level(a.left < 3 && !this.gap ? a.left / 3 : 1);
@@ -129,7 +128,7 @@ export class Station {
   /** The game's own recorded voices come first: turn down while one is talking. */
   duck() { const p = HTMLMediaElement.prototype, was = p.play, me = this; if (p.bbDuck) return; p.bbDuck = true; const busy = new Set(); p.play = function () { if (!this.dataset.station && !this.muted && !this.loop && /-voice\/|\/voice\//.test(this.currentSrc || this.src)) { busy.add(this); me.ducked = true; me.level(); const end = () => { busy.delete(this); if (!busy.size) { me.ducked = false; me.level(); } }; for (const k of ['ended', 'pause', 'error']) this.addEventListener(k, end, { once: true }); } return was.apply(this, arguments); }; }
   frameUp() {
-    if (!this.expanded || this.frame) return; const f = this.frame = document.createElement('iframe'); f.title = 'YouTube player: Mandingo Wave Radio'; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.width = 200; f.height = 200; this.queue = []; this.ready = false;
+    if (this.frame) return; const f = this.frame = document.createElement('iframe'); f.title = 'YouTube player: Mandingo Wave Radio'; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.width = 200; f.height = 200; this.queue = []; this.ready = false;
     f.src = `${YT}/embed/${this.air.song.id}?autoplay=0&playsinline=1&enablejsapi=1&controls=1&rel=0&origin=${encodeURIComponent(location.origin)}`; const hi = () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'sexchun8', channel: 'widget' }), YT);
     f.addEventListener('load', () => { clearInterval(this.hello); hi(); this.hello = setInterval(() => (this.ready ? clearInterval(this.hello) : hi()), 250); }); this.screen.append(f); setTimeout(() => { if (!this.ready) { this.youtube = false; if (this.live) this.fillGap(); } }, 12000);
   }
@@ -137,9 +136,9 @@ export class Station {
   heard(e) {
     if (!/^https:\/\/www\.youtube(-nocookie)?\.com$/.test(e.origin)) return; let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; } if (!d) return; const i = d.info, state = d.event === 'onStateChange' ? i : i?.playerState;
     if (e.source !== this.frame?.contentWindow) { if (i?.muted !== undefined) this.other = !i.muted && (i.volume ?? 100) > 0; if (state === 1 && this.other && !this.held && this.live) { this.holder = e.source; this.hold(true); } else if (this.held && e.source === this.holder && (state === 0 || state === 2 || i?.muted === true)) this.hold(false); return; }
-    if (!this.ready && (d.event === 'onReady' || d.event === 'initialDelivery')) { this.ready = true; for (const [f, a] of this.queue.splice(0)) this.cmd(f, a); this.was = -1; this.level(); }
+    if (!this.ready && (d.event === 'onReady' || d.event === 'initialDelivery')) { this.ready = true; for (const [f, a] of this.queue.splice(0)) this.cmd(f, a); this.was = -1; this.level(); if (this.live && this.begun && !this.gap && this.air) { const a = onAir(Date.now(), this.today); this.cmd('loadVideoById', [{ videoId: a.song.id, startSeconds: Math.floor(a.songAt) }]); this.cmd('unMute'); this.cmd('playVideo'); } }
     if (d.event === 'onError') { if (i === 152 || i === 153) this.youtube = false; else if (this.air) this.dead.add(this.air.song.id); if (this.live && !this.gap) this.fillGap(); return; }
-    if (typeof state === 'number' && state !== this.yt) { this.yt = state; if (state === 1) { this.stuck = false; if (!this.live || !this.allowed || this.held || !this.expanded) this.cmd('pauseVideo'); else this.wave.stop(); } if (state === 0 && this.begun && !this.gap && this.live) this.fillGap(true); this.draw(); }
+    if (typeof state === 'number' && state !== this.yt) { this.yt = state; if (state === 1) { this.stuck = false; if (!this.live || !this.allowed || this.held) this.cmd('pauseVideo'); else this.wave.stop(); } if (state === 0 && this.begun && !this.gap && this.live) this.fillGap(true); this.draw(); }
   }
   /** Keep the boombox attached to its own Music button, or the existing phone Music tab. */
   place() {
@@ -151,11 +150,11 @@ export class Station {
       const inStudio = document.body.dataset.view === 'room' && document.body.dataset.room === 'studio';
       const destination = inStudio ? studioBar : document.body;
       if (this.dockEl.parentElement !== destination) {
-        this.setExpanded(false);
         destination.append(this.dockEl);
       }
     }
-    if (inDrawer && !this.dockEl.closest('.ph-box')?.hidden && !this.dockEl.closest('#ph-sheet')?.hidden && !this.dockEl.closest('#ph')?.hidden) {
+    const away = (sel) => this.dockEl.closest(sel)?.classList.contains('ph-keep');
+    if (inDrawer && !away('.ph-box') && !away('#ph-sheet') && !away('#ph')) {
       if (!this.expanded) this.setExpanded(true);
     }
   }
@@ -163,12 +162,12 @@ export class Station {
     open=!!open;
     if (this.expanded===open) return;
     this.expanded=open;
-    if (!open) {
-      if (!this.ready) this.queue=[];
-      this.cmd('mute'); this.cmd('pauseVideo');
-      this.yt=-1; this.stuck=false;
-      if(this.live&&this.allowed&&!this.held&&!document.hidden){this.gap=true;this.begun=true;this.wave.start();this.level();}
-    } else if(this.live&&this.allowed&&!this.held){this.n=-1;this.tick();}
+    // Howard 2026-12-27: the panel folds away or closes, the music does not -
+    // no mute, no pause, no switch to the wave, and the media element is
+    // never hidden, unloaded or moved. Only the On/Off switch stops the
+    // music. The open/closed choice is remembered for next time.
+    this.set.open=open; this.keep();
+    if(open&&this.live&&this.allowed&&!this.held){this.tick();}
     this.draw();
     dispatchEvent(new CustomEvent('blueback-music-panel',{detail:{expanded:open}}));
   }
@@ -214,20 +213,26 @@ export class Station {
     const dock=this.dockEl=el('div','sx8-dock sx8-dock-'+CORNERS[this.corner % 5]);
     const anchor=this.anchor=btn('♫ Music','Open music controls',()=>this.setExpanded(!this.expanded));
     anchor.className='sx8-anchor';anchor.setAttribute('aria-controls','sx8-boombox');anchor.setAttribute('aria-expanded','false');
-    const box = this.box = el('section', 'sx8'); box.id='sx8-boombox'; box.hidden=true; box.setAttribute('aria-label', 'Mandingo Wave Radio'); box.dataset.real = ''; for (const k of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(k, (e) => e.stopPropagation());
+    // The collapsed bar: song title + the same On/Off switch as the panel, so
+    // the music can be stopped (or started) without opening the panel first.
+    const bar=this.bar=el('div','sx8-bar'); this.barNow=el('span','sx8-bar-now','Mandingo Wave');
+    this.swBar=btn('', 'Radio on or off', () => this.power(!this.set.on)); this.swBar.className='sx8-sw'; this.swBar.setAttribute('role', 'switch'); this.swBar.setAttribute('aria-label', 'Radio on or off');
+    bar.append(anchor,this.barNow,this.swBar);
+    const box = this.box = el('section', this.expanded ? 'sx8' : 'sx8 sx8-fold'); box.id='sx8-boombox'; box.setAttribute('aria-label', 'Mandingo Wave Radio'); box.dataset.real = ''; for (const k of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(k, (e) => e.stopPropagation());
     this.name = el('button', 'sx8-artists-title', 'Mandingo Wave Radio'); this.name.type = 'button'; this.name.setAttribute('aria-haspopup', 'dialog'); this.name.setAttribute('aria-label', 'Mandingo Wave Radio artist directory'); this.name.title = 'Open artist directory'; this.name.addEventListener('click', e => { e.stopPropagation(); this.openArtists(); }); this.now = el('span', 'sx8-now'); const head = el('div', 'sx8-h'), txt = el('div', 'sx8-t'); txt.append(this.name, this.now); this.sw = btn('', 'Radio', () => this.power(!this.set.on)); this.sw.className = 'sx8-sw'; this.sw.setAttribute('role', 'switch'); head.append(txt, this.sw);
     this.screen = el('div', 'sx8-v'); const row = this.row = el('div', 'sx8-c'), vol = el('input'); Object.assign(vol, { type: 'range', min: 0, max: 100, value: this.set.vol }); vol.setAttribute('aria-label', 'Radio volume'); vol.addEventListener('input', () => { this.set.vol = +vol.value; this.keep(); this.was = -1; this.level(); });
     row.append(vol); const close=btn('Close','Close music controls',()=>{this.setExpanded(false);this.anchor.focus();});
     close.className='sx8-close';
     box.append(head,this.screen,row,close);
-    dock.append(anchor,box); document.body.append(dock);
+    dock.append(bar,box); document.body.append(dock);
     for(const k of ['pointerdown','mousedown','touchstart']) dock.addEventListener(k,e=>e.stopPropagation());
 
   }
   draw() {
-    if (!this.box || this.settling) return; const on = this.set.on; this.box.className = `sx8${on && this.live ? ' on' : ''}${this.expanded && this.frame && on && this.live && !this.gap ? ' tv' : ''}`;
-    this.box.hidden=!this.expanded; this.anchor.setAttribute('aria-expanded',String(this.expanded)); this.anchor.setAttribute('aria-label',this.expanded?'Close music controls':'Open music controls');this.anchor.title=this.expanded?'Close music controls':'Open music controls';this.anchor.classList.toggle('playing',!!(on&&this.live&&this.allowed)); this.sw.textContent = on ? 'On' : 'Off'; this.sw.setAttribute('aria-checked', String(on)); requestAnimationFrame(() => this.place());
+    if (!this.box || this.settling) return; const on = this.set.on; this.box.className = `sx8${on && this.live ? ' on' : ''}${this.expanded && this.frame && on && this.live && !this.gap ? ' tv' : ''}${this.expanded ? '' : ' sx8-fold'}`;
+    this.anchor.setAttribute('aria-expanded',String(this.expanded)); this.anchor.setAttribute('aria-label',this.expanded?'Close music controls':'Open music controls');this.anchor.title=this.expanded?'Close music controls':'Open music controls';this.anchor.classList.toggle('playing',!!(on&&this.live&&this.allowed)); this.sw.textContent = on ? 'On' : 'Off'; this.sw.setAttribute('aria-checked', String(on)); requestAnimationFrame(() => this.place());
     this.now.textContent = !on ? 'Mandingo Wave' : !this.allowed ? 'Master sound muted' : !this.live ? 'Starts when you do' : this.held ? 'Paused for the other player' : this.talking ? this.words : this.stuck ? 'Tap the player to start the music' : this.gap ? 'The wave. Next song soon.' : this.air ? this.air.name : 'Mandingo Wave';
+    if (this.barNow) this.barNow.textContent = this.now.textContent; if (this.swBar) { this.swBar.textContent = on ? 'On' : 'Off'; this.swBar.setAttribute('aria-checked', String(on)); }
   }
 }
 if (typeof document !== 'undefined' && !document.querySelector('meta[name="bb-store"], meta[name="sx8-directory-only"]')) { const tag = document.querySelector('script[data-sexchun8]'); globalThis.BBStation = new Station({ youtube: tag?.dataset.youtube !== 'no', corner: +(tag?.dataset.corner || 0) }); }

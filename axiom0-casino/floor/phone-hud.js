@@ -40,34 +40,39 @@ export function mountPhoneHud(cfg, page = '') {
   const host = (cfg.host && document.querySelector(cfg.host)) || document.body, all = cfg.panels.concat(SHARED);
   const make = (tag, id, cls) => { const e = document.createElement(tag); if (id) e.id = id; if (cls) e.className = cls; return e; };
   const root = make('div', 'ph'), menuBtn = make('button', 'ph-menu'), tabs = make('div', 'ph-tabs'), sheet = make('div', 'ph-sheet'), msgs = make('div', 'ph-msgs'), away = make('button', 'ph-away');
-  root.dataset.page = page; root.hidden = msgs.hidden = true; tabs.hidden = sheet.hidden = true;
+  root.dataset.page = page; msgs.hidden = true; tabs.hidden = true;
+  // Howard 2026-12-27: the Music chain (this root, the sheet, the Music box)
+  // is never display:none'd - iOS kills a song inside a display:none subtree.
+  // "Away" for them is the ph-keep class: a 6px, see-through, untouchable
+  // box that stays in the render tree, so a song put away keeps playing.
+  root.classList.add('ph-keep'); sheet.classList.add('ph-keep');
   menuBtn.type = away.type = 'button'; menuBtn.textContent = '☰'; menuBtn.setAttribute('aria-label', 'Screens: map, health and more'); menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-controls', 'ph-tabs');
   away.textContent = '✕'; away.setAttribute('aria-label', 'Put this screen away'); tabs.setAttribute('role', 'group'); tabs.setAttribute('aria-label', 'Screens');
   sheet.append(away); root.append(menuBtn, tabs, sheet); host.append(root, msgs); document.body.classList.add('ph-on');
   const slots = [];
-  let open = null;
+  let open = null, rootAway = true;
 
   const music = (fn) => { for (const f of sheet.querySelectorAll('#car-radio iframe,.bb-jukebox iframe')) f.contentWindow?.postMessage(JSON.stringify({ event: 'command', func: fn, args: [], id: f.parentElement.id === 'car-radio' ? 'car-radio' : 'bb-jukebox', channel: 'widget' }), YT); };
   function showTabs(on) { tabs.hidden = !on; menuBtn.setAttribute('aria-expanded', String(on)); if (on) refresh(); }
   function pull(s) {
-    if (open && open.label === 'MUSIC') music('pauseVideo');
+    // Howard 2026-12-27: putting the Music screen away folds the players, it
+    // does not pause them - the station, the car radio and the jukebox all
+    // keep playing with the drawer closed.
     if (open?.label==='MUSIC'&&s?.label!=='MUSIC') globalThis.BBStation?.setExpanded(false);
-    open = s; sheet.hidden = !s; for (const o of slots) { if (o.box) o.box.hidden = o !== s; o.tab.setAttribute('aria-pressed', String(o === s)); }
+    open = s; sheet.classList.toggle('ph-keep', !s); for (const o of slots) { if (o.box) { if (o.label === 'MUSIC') o.box.classList.toggle('ph-keep', o !== s); else o.box.hidden = o !== s; } o.tab.setAttribute('aria-pressed', String(o === s)); }
     if (s && s.label === 'MUSIC') { globalThis.BBStation?.setExpanded(true); music('unMute'); music('playVideo'); }
   }
   for (const [label, sel, press] of all) {
     const tab = make('button', '', 'ph-tab'); tab.type = 'button'; tab.textContent = label; tab.hidden = true; tab.setAttribute('aria-pressed', 'false'); tabs.append(tab);
-    const box = sel ? make('div', '', 'ph-box') : null; if (box) { box.hidden = true; sheet.append(box); }
+    const box = sel ? make('div', '', 'ph-box') : null; if (box) { if (label === 'MUSIC') box.classList.add('ph-keep'); else box.hidden = true; sheet.append(box); }
     const s = { label, sel, press, tab, box }; slots.push(s);
     tab.addEventListener('click', () => { showTabs(false); if (press) document.querySelector(press)?.click(); else pull(open === s ? null : s); });
   }
   menuBtn.addEventListener('click', () => showTabs(tabs.hidden)); away.addEventListener('click', () => pull(null));
-  // A song may only play while its player is on screen: put the player away and the music rests.
-  addEventListener('message', (e) => {
-    if (e.origin !== YT || (open && open.label === 'MUSIC')) return;
-    let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
-    if ((d?.event === 'onStateChange' ? d.info : d?.info?.playerState) === 1) music('pauseVideo');
-  });
+  // Howard 2026-12-27: a song keeps playing while its player is put away.
+  // The old on-screen-only pause (a state-1 message from a Music-screen
+  // player with the drawer closed used to pause it) is removed on purpose:
+  // collapsing the player is visual only, on every game that uses this HUD.
 
   // Move the read-outs in. Games keep updating them by id; some are made later, so watch for those too.
   function adopt() {
@@ -89,7 +94,6 @@ export function mountPhoneHud(cfg, page = '') {
     const walking = shown(host);
     if (walking === (dock.parentElement === casinoMusic.box)) return;
     if (open === casinoMusic) pull(null);
-    station.setExpanded(false);
     (walking ? casinoMusic.box : document.body).append(dock);
     station.place();
   }
@@ -99,7 +103,7 @@ export function mountPhoneHud(cfg, page = '') {
     placeCasinoMusic();
     const covered = document.body.classList.contains('oc-playing') || [...document.querySelectorAll(COVERS)].some((e) => !root.contains(e) && shown(e));
     const live = !covered && cfg.live.some((q) => shown(document.querySelector(q)));
-    if (root.hidden === live) { root.hidden = !live; if (!live) { showTabs(false); if(open?.label==='MUSIC')pull(null); } }
+    if (rootAway === live) { rootAway = !live; root.classList.toggle('ph-keep', rootAway); if (!live) { showTabs(false); if (open) pull(null); } }
     msgs.hidden = !live && !cfg.live.some((q) => shown(document.querySelector(q)));
     // Messages stop above the controller, never on it: a long one steps its type down, then scrolls out of sight.
     if (!msgs.hidden) {

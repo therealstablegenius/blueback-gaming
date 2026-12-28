@@ -51,11 +51,24 @@
   #ph-msgs { left: 60px; right: 8px; width: auto; transform: none; }
 }
 /* a screen is up: messages slide over beside it (or under it, held upright) */
-@media (orientation: landscape) { #ph:has(#ph-sheet:not([hidden])) + #ph-msgs { left: auto; right: 8px; transform: none; width: min(calc(100vw - 408px), 460px); } #ph:is([data-page="i70"], [data-page="index"], [data-page="estates"]):has(#ph-sheet:not([hidden])) + #ph-msgs { width: min(calc(100vw - 592px), 460px); } }
-@media (orientation: portrait) { #ph:has(#ph-sheet:not([hidden])) + #ph-msgs { left: 8px; top: calc(42dvh + 64px); } }
+@media (orientation: landscape) { #ph:has(#ph-sheet:not(.ph-keep)) + #ph-msgs { left: auto; right: 8px; transform: none; width: min(calc(100vw - 408px), 460px); } #ph:is([data-page="i70"], [data-page="index"], [data-page="estates"]):has(#ph-sheet:not(.ph-keep)) + #ph-msgs { width: min(calc(100vw - 592px), 460px); } }
+@media (orientation: portrait) { #ph:has(#ph-sheet:not(.ph-keep)) + #ph-msgs { left: 8px; top: calc(42dvh + 64px); } }
 @media (prefers-reduced-motion: reduce) { #ph-menu.warn { animation: none; } }
 
 /* The radio is adopted by the existing Music tab; no independent fixed radio is shown on a phone. */
 #ph-sheet:has(.sx8-dock) {width:min(286px,calc(100vw - 16px));max-width:calc(100vw - 16px);}
+/* Sideways phone (Howard 2026-12-27): the Music sheet may use the short screen's
+   height, so the radio panel shows whole instead of a sliver. Other panels keep
+   the standard cap. */
+@media (orientation: landscape) { #ph-sheet:has(.sx8-dock) { max-height: calc(100dvh - 132px); } }
 #ph-sheet .sx8-dock {padding:0;display:block;max-width:100%;}
 #ph-sheet .sx8-dock .sx8-anchor,#ph-sheet .sx8-dock .sx8-close{display:none;}
+
+/* Howard 2026-12-27: the Music chain is never display:none'd. The sheet and
+   the Music box "put away" as ph-keep: a 6px, see-through, untouchable box
+   that stays in the render tree, so the station, the car radio and the
+   jukebox keep playing with the drawer closed. Only their own On/Off stops
+   them. (The menu button holds no media, so it simply hides.) */
+#ph.ph-keep #ph-menu { display: none; }
+#ph-sheet.ph-keep { width: 6px !important; min-width: 0; height: 6px; max-height: 6px !important; padding: 0; border: 0; background: transparent; overflow: hidden; opacity: .01; pointer-events: none; }
+#ph .ph-box.ph-keep { width: 6px; height: 6px; max-height: 6px; overflow: hidden; opacity: .01; pointer-events: none; flex: none; }

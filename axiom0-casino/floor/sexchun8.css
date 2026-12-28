@@ -5,14 +5,13 @@
 .sx8-dock-tl{left:max(8px,env(safe-area-inset-left));top:max(8px,env(safe-area-inset-top));align-items:flex-start;}
 .sx8-dock-tr,.sx8-dock-mr{right:max(8px,env(safe-area-inset-right));top:max(8px,env(safe-area-inset-top));}
 .sx8-dock-mr{top:min(232px,25vh);}
-.sx8-anchor,.sx8 button{pointer-events:auto;min-height:44px;margin:0;border:1px solid #ffbf6f88;border-radius:10px;background:rgba(11,15,24,.78);color:#ffdcaa;font:700 13px/1.2 system-ui,sans-serif;padding:8px 12px;cursor:pointer;}
+.sx8-anchor,.sx8 button,.sx8-bar button{pointer-events:auto;min-height:44px;margin:0;border:1px solid #ffbf6f88;border-radius:10px;background:rgba(11,15,24,.78);color:#ffdcaa;font:700 13px/1.2 system-ui,sans-serif;padding:8px 12px;cursor:pointer;}
 .sx8-anchor.playing{border-color:#70e2bd;color:#bfffe8;box-shadow:0 0 0 1px #70e2bd55 inset;}
-.sx8[hidden]{display:none!important;}
 .sx8{pointer-events:auto;width:238px;max-width:100%;max-height:min(60dvh,400px);overflow:auto;box-sizing:border-box;padding:10px;color:#f4efe6;background:rgba(12,10,16,.72);backdrop-filter:blur(10px);border:1px solid #ffb04288;border-radius:13px;font:13px/1.35 system-ui,sans-serif;text-align:left;letter-spacing:0;text-transform:none;}
 .sx8-h{display:flex;gap:8px;align-items:center}.sx8-t{flex:1;min-width:0}.sx8-now{display:block;overflow-wrap:anywhere;color:#fff;margin-top:5px;}
 .sx8 .sx8-sw[aria-checked="true"]{color:#1a1206;background:#ffb042;border-color:#ffb042;}
 .sx8 button:focus-visible,.sx8-anchor:focus-visible,.sx8 input:focus-visible{outline:2px solid white;outline-offset:2px;}
-.sx8-v{display:none}.sx8.tv .sx8-v{display:block;margin:8px 0}.sx8-v iframe{display:block;width:200px;height:200px;border:0;border-radius:6px;background:#000;}
+.sx8-v{display:block;width:6px;height:6px;margin:0;overflow:hidden;opacity:.01}.sx8.tv:not(.sx8-fold) .sx8-v{width:auto;height:auto;margin:8px 0;overflow:visible;opacity:1}.sx8-v iframe{display:block;width:200px;height:200px;border:0;border-radius:6px;background:#000;}
 .sx8-c{display:flex;gap:8px;align-items:center;margin:8px 0}.sx8-c input{flex:1;min-width:0;accent-color:#ffb042;}
 .sx8-close{width:100%}
 .sx8-in-drawer{position:static!important;display:block;max-width:100%;pointer-events:auto;}
@@ -21,6 +20,12 @@
 #studioBar .sx8-dock{position:relative;inset:auto;flex:none;}
 #studioBar .sx8{position:absolute;top:calc(100% + 6px);right:0;max-width:calc(100vw - 20px);}
 @media (max-height:500px){.sx8{max-height:calc(100dvh - 70px)}}
+/* Sideways phone (Howard 2026-12-27): the open panel fits a short screen -
+   smaller screen window, panel capped to the visible height. */
+@media (orientation: landscape) and (max-height: 500px){
+  .sx8{max-height:calc(100dvh - 24px);}
+  .sx8-v iframe{width:128px;height:128px;}
+}
 @media (prefers-reduced-motion:reduce){.sx8{backdrop-filter:none}}
 /* The title opens a shared roster without adding an extra radio row. */
 .sx8 .sx8-artists-title {display:block;width:100%;min-width:0;min-height:24px;margin:0;padding:0;border:0;background:transparent;color:#ffb042;font:700 13px/1.2 system-ui,sans-serif;text-align:left;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere;}
@@ -45,3 +50,20 @@
 #sx8-boombox .bbj-docked .bbj-label{max-width:calc(100% - 25px);}
 
 .sx8-h::before{content:"";display:block;flex:0 0 30px;height:30px;border-radius:50%;border:1px solid #ffb04266;background:radial-gradient(circle at center,#ffb04255 0 12%,transparent 14% 25%,#ffffff22 27% 29%,transparent 32% 48%,#ffffff1a 50% 52%,transparent 54%),radial-gradient(circle,#ffffff22 1px,transparent 1.5px) 0 0/5px 5px;box-shadow:inset 0 0 5px #0009;}
+
+/* Howard 2026-12-27: the player plays while collapsed AND while closed.
+   The panel is never display:none'd and the screen never leaves the render
+   tree - iOS (and the Facebook webview) kills media inside a display:none
+   subtree. Folding hides only the chrome (header, volume row, close button:
+   no media inside them); the box shrinks to an 8px see-through window and
+   the screen keeps rendering inside it at 6px, so the song plays on. */
+.sx8.sx8-fold{width:8px;height:8px;max-height:8px;padding:0;border:0;background:transparent;backdrop-filter:none;overflow:hidden;opacity:.01;pointer-events:none}
+.sx8-fold .sx8-h,.sx8-fold .sx8-c,.sx8-fold .sx8-close{display:none}
+.sx8-in-drawer .sx8.sx8-fold{max-height:8px}
+/* The collapsed bar: the song title and the same On/Off switch the panel
+   carries, reachable without opening the panel. It holds no media, so the
+   drawer may hide the bar itself; the switch is the only stop. */
+.sx8-bar{display:flex;gap:6px;align-items:center;max-width:calc(100vw - 16px)}
+.sx8-bar-now{color:#ffdcaa;font:700 12px/1.2 system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:34vw;text-shadow:0 1px 5px #000;pointer-events:none}
+.sx8-bar .sx8-sw[aria-checked="true"]{color:#1a1206;background:#ffb042;border-color:#ffb042}
+.sx8-in-drawer .sx8-bar{display:none}

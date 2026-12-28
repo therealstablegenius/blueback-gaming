@@ -460,6 +460,18 @@ body[data-wolf]:not(.touch) #weapon-panel { bottom: 34px; } /* clear of the live
   body.touch[data-wolf] .bars { left: 144px; right: 324px; bottom: 28px; }
   body[data-wolf] #ldn-msgs > #voice-caption { line-height: 1.3; padding: 4px 8px; } body.subs-m[data-wolf] #ldn-msgs > #voice-caption { font-size: 11px; }
 }
+/* Phone on its side, city run (not the wolf): the same sideways fit the wolf
+   already has - smaller stick, shorter buttons, task list capped - so nothing
+   essential runs off a short screen (Howard 2026-12-27). */
+@media (orientation: landscape) and (max-height: 500px) {
+  body.touch:not([data-wolf]) #touch .stick { width: 110px; height: 110px; left: 16px; bottom: 16px; }
+  body.touch:not([data-wolf]) #stick-knob { left: 30px; top: 30px; }
+  body.touch:not([data-wolf]) #touch .touch-buttons { bottom: 12px; grid-template-columns: repeat(4, 58px); gap: 6px; }
+  body.touch:not([data-wolf]) #touch .touch-buttons button { height: 46px; }
+  body.touch:not([data-wolf]) #minimap { width: 96px; height: 96px; }
+  body.touch:not([data-wolf]) #task-list { max-height: 84px; }
+}
+
 /* A panel opened on a phone draws over the rest of the HUD until it is tapped closed. */
 body.ldn-chip-open[data-wolf] #hud { z-index: 41; }
 body[data-wolf] #ldn-msgs.tight > #voice-caption { line-height: 1.25; padding: 3px 8px; }
