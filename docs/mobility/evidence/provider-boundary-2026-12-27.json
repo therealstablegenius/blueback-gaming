@@ -1,0 +1,42 @@
+{
+  "offlineOnly": true,
+  "actualProviderRequests": 0,
+  "charges": 0,
+  "airBlob": "68301acdbc80c753d619f699502570e1820ef1a1",
+  "bridgeBlob": "0cffc3f233b47930d83875464a4b907fea1ec3eb",
+  "concurrency": {
+    "heaps": 4,
+    "consumers": 8,
+    "bridgeRequests": 4,
+    "mockSourceReads": 1,
+    "mockUsageReads": 1,
+    "fictionalReservations": 1,
+    "sameHostExclusiveLock": true,
+    "availableEmpty": 8,
+    "tracks": 0
+  },
+  "singleHostPass": true,
+  "rateLimits": [
+    {
+      "restart": false,
+      "firstStatus": 503,
+      "advanceSeconds": 301,
+      "providerRetryAfterSeconds": 900,
+      "subsequentStatus": 200,
+      "mockReadsBeforeDeadline": 1,
+      "pass": false
+    },
+    {
+      "restart": true,
+      "firstStatus": 503,
+      "advanceSeconds": 31,
+      "providerRetryAfterSeconds": 900,
+      "subsequentStatus": 200,
+      "mockReadsBeforeDeadline": 1,
+      "pass": false
+    }
+  ],
+  "rateLimitPass": false,
+  "gatePass": false,
+  "distributedCacheProven": false
+}
