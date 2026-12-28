@@ -174,3 +174,85 @@ test('explicit retry cannot write cached scores over an unreadable or malformed 
  assert.equal(result.persistent,true);assert.deepEqual(result.profile.courses,{deepwatch:5,cairn:3});
  assert.equal(result.profile.meals,7);assert.equal(a.calls.length,1);
 });
+
+test('acknowledged bests remain visible during denial but are not restored after a fresh Garden reset',()=>{
+ const a=fixture();let readable=true;
+ const storage={getItem:key=>{if(!readable)throw Error('Denied');return a.storage.getItem(key)},setItem:a.storage.setItem};
+ const records=createMobilityRecords(()=>storage);
+ const saved=records.complete('cairn',4,3);
+ assert.equal(saved.persistent,true);
+ assert.deepEqual(saved.profile.courses,{cairn:4});
+ saved.profile.courses.cairn=99;
+ readable=false;
+ assert.deepEqual(records.read().profile.courses,{cairn:4});
+ assert.deepEqual(records.read().profile.support,{cairn:3});
+ assert.equal(records.read().persistent,false);
+ a.bag.set(GARDEN_KEY,JSON.stringify({visited:['mess'],meals:9}));
+ readable=true;
+ assert.deepEqual(records.read().profile.courses,{});
+ assert.equal(a.calls.length,1);
+ const replay=records.complete('zephyr',2);
+ assert.deepEqual(replay.profile.courses,{zephyr:2});
+ assert.deepEqual(replay.profile.support,{});
+ assert.deepEqual(replay.profile.visited,['mess']);
+ assert.equal(replay.profile.meals,9);
+ assert.deepEqual(readGarden(a.storage),replay.profile);
+});
+
+test('a fresh read acknowledges independently persisted craft while retaining other pending records',()=>{
+ const a=fixture();let blocked=true;
+ const storage={getItem:a.storage.getItem,setItem:(key,value)=>{if(blocked)throw Error('Quota');a.storage.setItem(key,value)}};
+ const records=createMobilityRecords(()=>storage);
+ records.complete('zephyr',0);
+ records.complete('silt',3,2);
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{zephyr:0},visited:['clinic']}));
+ const observed=records.read();
+ assert.equal(observed.persistent,false);
+ assert.deepEqual(observed.profile.courses,{zephyr:0,silt:3});
+ assert.equal(a.calls.length,0);
+ a.bag.set(GARDEN_KEY,JSON.stringify({visited:['mess'],meals:4}));
+ blocked=false;
+ const recovered=records.retry();
+ assert.deepEqual(recovered.profile.courses,{silt:3});
+ assert.deepEqual(recovered.profile.support,{silt:2});
+ assert.deepEqual(recovered.profile.visited,['mess']);
+ assert.equal(recovered.profile.meals,4);
+ assert.equal(a.calls.length,1);
+});
+
+test('unacknowledged relief support retains its paired ring record until both are confirmed',()=>{
+ const a=fixture();let blocked=true;
+ const storage={getItem:a.storage.getItem,setItem:(key,value)=>{if(blocked)throw Error('Quota');a.storage.setItem(key,value)}};
+ const records=createMobilityRecords(()=>storage);
+ records.complete('cairn',4,3);
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{cairn:4}}));
+ assert.equal(records.read().persistent,false);
+ a.bag.set(GARDEN_KEY,JSON.stringify({meals:3}));
+ blocked=false;
+ const recovered=records.retry();
+ assert.deepEqual(recovered.profile.courses,{cairn:4});
+ assert.deepEqual(recovered.profile.support,{cairn:3});
+ assert.equal(recovered.profile.meals,3);
+ a.bag.set(GARDEN_KEY,JSON.stringify({meals:5}));
+ const after=records.retry();
+ assert.deepEqual(after.profile.courses,{});
+ assert.deepEqual(after.profile.support,{});
+ assert.equal(a.calls.length,1);
+});
+
+test('every vehicle class acknowledges its saved best; replay after a reset preserves only the new attempt',()=>{
+ for(const craft of FLEET){
+  const a=fixture(),records=createMobilityRecords(()=>a.storage);
+  const relief=Boolean(reliefInfo(craft.id));
+  const initial=records.complete(craft.id,5,4);
+  assert.equal(initial.profile.courses[craft.id],5);
+  if(relief)assert.equal(initial.profile.support[craft.id],4);
+  a.bag.set(GARDEN_KEY,JSON.stringify({morale:83,meals:1}));
+  const fresh=records.complete(craft.id,1,1);
+  assert.deepEqual(fresh.profile.courses,{[craft.id]:1});
+  assert.deepEqual(fresh.profile.support,relief?{[craft.id]:1}:{});
+  assert.equal(fresh.profile.morale,83);
+  assert.equal(fresh.profile.meals,1);
+  assert.equal(a.calls.length,2);
+ }
+});
