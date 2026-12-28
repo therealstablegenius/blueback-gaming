@@ -2,7 +2,7 @@ import * as THREE from './three.module.js';
 import {buildInspectionRig,articulateInspectionRig} from './cdl-rig-view.js';
 import {createYard,advanceYard,footprint,backmostZ,LABELS,GATE_Z} from './yard-clearance-core.js';
 const $=id=>document.getElementById(id), canvas=$('scene'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let run=createYard(),ready=false,renderer,scene,camera,rig,parts=[],yard,coneSet=[],outlines=[],paused=true,last=performance.now(),lastText=-1;
+let run=createYard(),ready=false,renderer,scene,camera,rig,parts=[],yard,coneSet=[],outlines=[],witness=null,paused=true,last=performance.now(),lastText=-1;
 const keys=new Set(),held=new Set();
 const mat=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(parent,w,h,d,x,y,z,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);parent.add(m);return m;}
@@ -33,6 +33,8 @@ function buildYard(){
   const geo=new THREE.BufferGeometry().setFromPoints([[-w,-f.back],[-w,f.front],[w,f.front],[w,-f.back]].map(([x,z])=>new THREE.Vector3(x,.05,z)));
   const line=new THREE.LineLoop(geo,new THREE.LineBasicMaterial({color:0x90e5d6,depthTest:false}));line.renderOrder=5;yard.add(line);outlines.push(line);
  }
+ witness=new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(Array.from({length:4},()=>new THREE.Vector3())),new THREE.LineBasicMaterial({color:0xf15b54,depthTest:false}));
+ witness.renderOrder=6;witness.visible=false;yard.add(witness);
  for(const c of run.cones){
   const g=new THREE.Group(),base=box(g,.85,.075,.85,0,.038,0,0x1c2b30);
   const cone=new THREE.Mesh(new THREE.ConeGeometry(.42,.80,16),mat(0xf28d3d));cone.position.y=.46;g.add(cone);
@@ -45,7 +47,17 @@ function pose(){
  run.rig.parts.forEach((p,i)=>{for(const o of [parts[i],outlines[i]]){o.position.set(p.x,0,p.z);o.rotation.y=p.yaw;}
   outlines[i].visible=$('envelopes').checked;outlines[i].material.color.setHex(run.nearest.part===i?(run.nearest.contact?0xf15b54:0xffd475):0x90e5d6);
  });
- coneSet.forEach(({bound},i)=>{bound.visible=$('envelopes').checked;bound.material.color.setHex(run.nearest.cone===i&&run.nearest.contact?0xf15b54:0xf9c46f);});
+ const diagnostic=run.sweep?.pose;
+ witness.visible=!!diagnostic&&$('envelopes').checked;
+ if(witness.visible){
+  const f=diagnostic,w=f.halfWidth,pos=witness.geometry.attributes.position;
+  [[-w,-f.back],[-w,f.front],[w,f.front],[w,-f.back]].forEach(([x,z],i)=>pos.setXYZ(i,x,.08,z));
+  pos.needsUpdate=true;witness.geometry.computeBoundingSphere();
+  witness.position.set(f.x,0,f.z);witness.rotation.y=f.yaw;
+  witness.material.color.setHex(run.status==='CONTACT'?0xf15b54:0xffb447);
+ }
+ canvas.dataset.witness=String(witness.visible);
+ coneSet.forEach(({bound},i)=>{bound.visible=$('envelopes').checked;bound.material.color.setHex(run.hit?.cone===i?(run.status==='CONTACT'?0xf15b54:0xffb447):0xf9c46f);});
  const w=canvas.clientWidth,h=canvas.clientHeight,aspect=w/Math.max(1,h),front=run.rig.parts[0],rear=run.rig.parts.at(-1);
  const cx=reduced.matches?0:(front.x+rear.x)*.5,cz=reduced.matches?12:(front.z+rear.z)*.5;
  const size=reduced.matches?Math.max(120,58/aspect):Math.max(51,40/aspect);
@@ -57,13 +69,14 @@ function metric(force=false){
  if(!force&&run.ticks===lastText)return;lastText=run.ticks;
  $('speed').textContent=run.rig.speed.toFixed(1)+' m/s';$('closest').textContent=LABELS[run.nearest.part];$('margin').textContent=run.nearest.contact?'Contact':Math.max(0,run.nearest.margin).toFixed(2)+' m';
  $('rear').textContent=(Math.min(...run.rig.parts.map(backmostZ))-GATE_Z).toFixed(1)+' m relative to gate';
- $('angle').textContent=(run.rig.art||0).toFixed(1)+'°';$('tick').textContent=run.ticks;canvas.dataset.ticks=run.ticks;canvas.dataset.state=run.status;
+ $('angle').textContent=(run.rig.art||0).toFixed(1)+'°';$('tick').textContent=run.ticks;$('screen').textContent=run.sweep?run.sweep.state==='CONTACT'?'Overlap sampled; previous pose held':'Unresolved; previous pose held':'No blocked sweep';canvas.dataset.ticks=run.ticks;canvas.dataset.state=run.status;
 }
 function stopText(){
- if(run.status==='CONTACT')$('status').textContent='Contact: '+LABELS[run.hit.part]+'. Exercise stopped. Reset to try again.';
+ if(run.status==='CONTACT')$('status').textContent='Contact in attempted motion: '+LABELS[run.hit.part]+'. Previous pose held. Red outline marks the sampled overlap.';
+ else if(run.status==='POTENTIAL')$('status').textContent='Unresolved clearance: '+LABELS[run.hit.part]+'. Previous pose held. Reset to try again.';
  else if(run.status==='CLEAR')$('status').textContent='Gate cleared by all six footprints. Exercise complete.';
  else if(run.status==='LIMIT')$('status').textContent='Virtual yard limit reached. Reset to continue.';
- if(['CONTACT','CLEAR','LIMIT'].includes(run.status)){paused=true;clear();$('pause').disabled=true;}
+ if(['CONTACT','POTENTIAL','CLEAR','LIMIT'].includes(run.status)){paused=true;clear();$('pause').disabled=true;}
 }
 function reset(){
  run=createYard($('scenario').value);paused=true;clear();last=performance.now();lastText=-1;
@@ -88,7 +101,7 @@ addEventListener('keydown',e=>{if(document.activeElement===canvas&&['KeyW','KeyA
 addEventListener('keyup',e=>keys.delete(e.code));canvas.addEventListener('blur',()=>keys.clear());addEventListener('blur',pause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 $('narrate').onclick=()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(document.querySelector('.lead').textContent+' '+document.querySelector('.hint').textContent));}};
-$('export').onclick=()=>{const data={trainingOnly:true,scenario:run.scenario,status:run.status,ticks:run.ticks,minMargin:Number.isFinite(run.minMargin)?run.minMargin:null,hit:run.hit};
+$('export').onclick=()=>{const data={trainingOnly:true,scenario:run.scenario,status:run.status,ticks:run.ticks,minMargin:Number.isFinite(run.minMargin)?run.minMargin:null,hit:run.hit,sweep:run.sweep,sweepVisits:run.sweepVisits,maxSweepVisits:run.maxSweepVisits};
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='blueback-yard-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 function resize(){if(ready)renderer.setSize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight),false);}
 try{

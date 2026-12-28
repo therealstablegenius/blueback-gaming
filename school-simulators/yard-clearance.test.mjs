@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createYard,stepYard,advanceYard,clearanceToCircle,nearestClearance,backmostZ,DT,MAX_STEPS,GATE_Z} from '../axiom0-casino/floor/yard-clearance-core.js';
+import {createYard,stepYard,advanceYard,clearanceToCircle,nearestClearance,backmostZ,sweepRig,DT,MAX_STEPS,GATE_Z} from '../axiom0-casino/floor/yard-clearance-core.js';
 import {buildInspectionRig,articulateInspectionRig,disposeInspectionRig} from '../axiom0-casino/floor/cdl-rig-view.js';
 const p={x:0,z:0,yaw:0,front:3,back:2,halfWidth:1};
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
@@ -37,9 +37,9 @@ test('straight clear gate requires last footprint to cross; freezes on completio
  assert.equal(r.status,'CLEAR');assert.equal(r.ticks,880);assert(r.rig.parts.every(p=>backmostZ(p)>GATE_Z));
  near(r.minMargin,1.29);assert.equal(r.rig.speed,0);const snapshot=JSON.stringify(r);stepYard(r,{throttle:1});assert.equal(JSON.stringify(r),snapshot);
 });
-test('obstructed gate stops on actual circle/rectangle contact, one event',()=>{
+test('obstructed gate stops on sampled overlap and rolls back, one event',()=>{
  const r=run('obstructed');while(r.status==='RUNNING'&&r.ticks<3600)stepYard(r,{throttle:1});
- assert.equal(r.status,'CONTACT');assert.equal(r.hit.part,0);assert.equal(r.hit.cone,4);assert(r.nearest.contact);
+ assert.equal(r.status,'CONTACT');assert.equal(r.hit.part,0);assert.equal(r.hit.cone,4);assert(!r.nearest.contact);assert(r.sweep.margin<=1e-9);
  assert.equal(r.ticks,214);assert.equal(r.rig.speed,0);const hit={...r.hit};stepYard(r,{steer:1});assert.deepEqual(r.hit,hit);
 });
 test('fixed tick determinism across frame grouping; bounded invalid and stalled inputs',()=>{
@@ -54,4 +54,58 @@ test('rear footprint includes yaw and steering and brake change the rig',()=>{
  const r=run('clear');for(let i=0;i<100;i++)stepYard(r,{throttle:1,steer:.4});
  assert(r.rig.parts[0].yaw>0);assert(r.rig.speed>0);for(let i=0;i<120;i++)stepYard(r,{brake:true});assert.equal(r.rig.speed,0);
  assert.equal(createYard('obstructed').status,'READY');
+});
+
+import {sweepFootprint} from '../axiom0-casino/floor/yard-sweep-core.js';
+const narrow={x:0,z:0,yaw:0,front:.3,back:.3,halfWidth:1};
+test('translation detects contact missed by both endpoint samples',()=>{
+ const a={...narrow,x:-3},b={...narrow,x:3},c=circle(0,0,.2);
+ assert(!clearanceToCircle(a,c).contact&&!clearanceToCircle(b,c).contact);
+ const result=sweepFootprint(a,b,c);assert.equal(result.state,'CONTACT');near(result.sample,.5);
+});
+test('near miss clears and tangent blocks; off-center contact subdivides',()=>{
+ const a={...narrow,x:-3},b={...narrow,x:3};
+ assert.equal(sweepFootprint(a,b,circle(0,.6,.2)).state,'CLEAR');
+ assert.equal(sweepFootprint(a,b,circle(0,.5,.2)).state,'CONTACT');
+ assert.equal(sweepFootprint(a,b,circle(-2,.3,.2)).state,'CONTACT');
+});
+test('rotation-only swept contact and wrapped short arc',()=>{
+ const p={...narrow,front:2,back:2,halfWidth:.25},a={...p,yaw:-Math.PI/4},b={...p,yaw:Math.PI/4},c=circle(0,1.9,.1);
+ assert(!clearanceToCircle(a,c).contact&&!clearanceToCircle(b,c).contact);
+ assert.equal(sweepFootprint(a,b,c).state,'CONTACT');
+ assert.equal(sweepFootprint({...p,yaw:Math.PI-.01},{...p,yaw:-Math.PI+.01},circle(1,0,.1)).state,'CLEAR');
+});
+test('cap is fail-closed and invalid or ambiguous geometry cannot clear',()=>{
+ const a={...narrow,x:-3},b={...narrow,x:3},c=circle(0,.50001,.2);
+ assert.equal(sweepFootprint(a,b,c,{maxDepth:0}).state,'POTENTIAL');
+ const cap=sweepFootprint(a,b,c,{maxVisits:1});assert.equal(cap.state,'POTENTIAL');assert.equal(cap.visits,1);
+ assert.equal(sweepFootprint(a,{...b,yaw:Math.PI},c).state,'POTENTIAL');
+ assert.equal(sweepFootprint(a,{...b,halfWidth:NaN},c).state,'POTENTIAL');
+ assert.equal(sweepFootprint(a,{...b,halfWidth:2},c).state,'POTENTIAL');
+});
+test('six-part sweep includes last dolly and rolls back entire tick',()=>{
+ const r=run('clear'),before=r.rig.parts.map(p=>({...p})),after=before.map(p=>({...p}));
+ after[4].x+=6;const hit=sweepRig(before,after,[circle(before[4].x+3,before[4].z,.1)]);
+ assert.equal(hit.state,'CONTACT');assert.equal(hit.part,4);
+ const blocked=run('obstructed');let previous;
+ while(blocked.status==='RUNNING'){previous=structuredClone(blocked.rig);stepYard(blocked,{throttle:1});}
+ previous.speed=0;assert.deepEqual(blocked.rig,previous);
+ assert(blocked.sweepVisits>0&&blocked.maxSweepVisits<=6*5*127);
+});
+test('seeded finite-domain dense oracle finds no false-clear intervals',()=>{
+ let seed=20261228,clear=0,blocked=0;
+ const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+ for(let i=0;i<1000;i++){
+  const a={x:rand()*8-4,z:rand()*8-4,yaw:rand()*6-3,front:.2+rand()*5,back:.2+rand()*5,halfWidth:.25+rand()*1.4};
+  const dy=rand()*6-3,b={...a,x:a.x+rand()*8-4,z:a.z+rand()*8-4,yaw:a.yaw+dy},c=circle(rand()*8-4,rand()*8-4,.1+rand());
+  const result=sweepFootprint(a,b,c);assert(result.visits<=127);
+  if(result.state==='CLEAR'){
+   clear++;
+   for(let j=0;j<=256;j++){
+    const t=j/256;
+    assert(!clearanceToCircle({...a,x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,yaw:a.yaw+dy*t},c).contact,'dense oracle hit on certified-clear interpolation '+i);
+   }
+  }else{blocked++;if(result.state==='CONTACT')assert(clearanceToCircle(result.pose,c).contact);}
+ }
+ assert(clear>100&&blocked>100);
 });

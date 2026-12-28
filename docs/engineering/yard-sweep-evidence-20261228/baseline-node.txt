@@ -1,0 +1,15 @@
+✔ closest circle against sides, ends, corner and tangency (0.913036ms)
+✔ rotated and translated local frame retains analytic contact (0.591381ms)
+✔ all six articulated original parts have footprint identities and render groups (220.260924ms)
+✔ straight clear gate requires last footprint to cross; freezes on completion (12.325828ms)
+✔ obstructed gate stops on actual circle/rectangle contact, one event (2.019844ms)
+✔ fixed tick determinism across frame grouping; bounded invalid and stalled inputs (2.137121ms)
+✔ rear footprint includes yaw and steering and brake change the rig (2.225694ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 414.16567

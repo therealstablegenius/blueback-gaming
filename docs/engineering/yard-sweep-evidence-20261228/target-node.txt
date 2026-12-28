@@ -1,0 +1,21 @@
+✔ closest circle against sides, ends, corner and tangency (1.487091ms)
+✔ rotated and translated local frame retains analytic contact (0.871263ms)
+✔ all six articulated original parts have footprint identities and render groups (290.871188ms)
+✔ straight clear gate requires last footprint to cross; freezes on completion (43.259022ms)
+✔ obstructed gate stops on sampled overlap and rolls back, one event (6.064568ms)
+✔ fixed tick determinism across frame grouping; bounded invalid and stalled inputs (13.202924ms)
+✔ rear footprint includes yaw and steering and brake change the rig (10.367877ms)
+✔ translation detects contact missed by both endpoint samples (0.37854ms)
+✔ near miss clears and tangent blocks; off-center contact subdivides (0.381364ms)
+✔ rotation-only swept contact and wrapped short arc (0.375426ms)
+✔ cap is fail-closed and invalid or ambiguous geometry cannot clear (0.374183ms)
+✔ six-part sweep includes last dolly and rolls back entire tick (13.726618ms)
+✔ seeded finite-domain dense oracle finds no false-clear intervals (29.390134ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 576.796035
