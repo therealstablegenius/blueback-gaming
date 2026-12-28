@@ -212,11 +212,17 @@ export function animal(k,tiger=false) {
       for(let j=0;j<2;j++)box(head,dark,side*.28,.13+j*.11,.16,.16,.065,.14);
     }
     for(const end of [-1,1]){
-      const leg=group(root,side*.25,.81,end*.54);
-      stone(leg,coat,0,-.13,0,.32,.63,.35);
-      rod(leg,dark,[0,-.23,0],[0,-.69,end*.1],.135);
-      stone(leg,dark,0,-.74,.056+end*.1,.25,.15,.32);
-      legs.push(pack(leg));
+      // Keep the four hip mounts fixed. Bend a two-link limb instead of
+      // raising the whole animal whenever the original rigid leg swings.
+      const hip=group(root,side*.25,.81,end*.54);
+      const knee=group(hip,0,-.43,0),foot=group(knee,0,-.41,0);
+      stone(hip,coat,0,-.17,0,.32,.63,.35);
+      rod(knee,dark,[0,0,0],[0,-.41,0],.135);
+      const toe=stone(foot,dark,0,0,0,.25,.15,.32);
+      toe.geometry.computeBoundingBox();
+      const sole=-toe.geometry.boundingBox.min.y*toe.scale.y;
+      pack(hip);pack(knee);pack(foot);
+      legs.push({hip,knee,foot,end,sole});
     }
   }
   if(tiger) {
@@ -225,9 +231,22 @@ export function animal(k,tiger=false) {
   }
   pack(body);pack(head);
   function pose(stride){
-    legs.forEach((leg,i)=>leg.rotation.x=Math.sin(stride+(i===0||i===3?0:Math.PI))*.59);
+    legs.forEach(({hip,knee,foot,end,sole},i)=>{
+      const phase=stride+(i===0||i===3?0:Math.PI);
+      // During the backstroke the sole rests on the flat scene floor.
+      // During the return stroke it lifts smoothly and touches down again.
+      const swing=Math.max(0,-Math.cos(phase));
+      const y=sole+.12*swing*swing-hip.position.y;
+      const z=.04*end-.27*Math.sin(phase);
+      const upper=.43,lower=.41;
+      const bend=-end*Math.acos(clamp((y*y+z*z-upper*upper-lower*lower)/(2*upper*lower),-1,1));
+      hip.rotation.x=Math.atan2(-z,-y)-Math.atan2(lower*Math.sin(bend),upper+lower*Math.cos(bend));
+      knee.rotation.x=bend;
+      foot.rotation.x=-hip.rotation.x-bend;
+    });
     body.position.y=.055*Math.abs(Math.sin(stride));
     head.rotation.x=.11*Math.sin(stride+.65);
   }
+  pose(0);
   return {root,pose};
 }

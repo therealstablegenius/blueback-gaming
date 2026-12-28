@@ -1,0 +1,283 @@
+{
+  "baseline": "aa9c7e71be082f25d4fd9b4d5ada5dd909249f4c",
+  "sourceBlob": "61e5b26ab68340a2c46e2ba6c68750d81f07e415",
+  "threeBlob": "282d1087068fab752a7e59b65aaa61c8b0a4be8c",
+  "executed": "in-memory V8 exact paired module bodies, actual Three r170 vendored class implementation",
+  "notRun": [
+    "native Node replay",
+    "WebGL browser",
+    "full-game integration",
+    "physical device",
+    "GPU performance",
+    "audio"
+  ],
+  "results": {
+    "assertions": 120444,
+    "ticks": 24360,
+    "draws": 1740,
+    "output": [
+      {
+        "act": 2,
+        "scale": 1.3,
+        "yaw": 0,
+        "stanceSamples": 1444,
+        "beforeContact": 198,
+        "afterContact": 1444,
+        "beforeMaxAbsStanceError": 0.22945121261190604,
+        "afterMaxAbsStanceError": 3.874302281769992e-9,
+        "beforeMaxPenetration": 0.01997961047671759,
+        "afterMaxPenetration": 3.874302281769992e-9,
+        "afterMaxSwingLift": 0.15599999612569826,
+        "beforeMaxAllFeetGap": 0.003791179756966301,
+        "afterMaxAllFeetGap": 0,
+        "afterMaxFootTilt": 0,
+        "beforeGeometry": {
+          "min": -0.0011120133274327149,
+          "max": 2.507455750183082,
+          "tris": 1510,
+          "meshes": 8
+        },
+        "afterGeometry": {
+          "min": -3.8743020597253874e-9,
+          "max": 2.507455750183082,
+          "tris": 1510,
+          "meshes": 16
+        }
+      },
+      {
+        "act": 3,
+        "scale": 1.27,
+        "yaw": 1.25,
+        "stanceSamples": 1444,
+        "beforeContact": 198,
+        "afterContact": 1444,
+        "beforeMaxAbsStanceError": 0.22415618462855436,
+        "afterMaxAbsStanceError": 3.784895244440811e-9,
+        "beforeMaxPenetration": 0.019518542542639405,
+        "afterMaxPenetration": 3.784895244440811e-9,
+        "afterMaxSwingLift": 0.1523999962151054,
+        "beforeMaxAllFeetGap": 0.003703690993344111,
+        "afterMaxAllFeetGap": 0,
+        "afterMaxFootTilt": 0,
+        "beforeGeometry": {
+          "min": -0.0010863514814150044,
+          "max": 1.6736007754250917,
+          "tris": 1382,
+          "meshes": 8
+        },
+        "afterGeometry": {
+          "min": -3.784895119540721e-9,
+          "max": 1.6736007754250917,
+          "tris": 1382,
+          "meshes": 16
+        }
+      },
+      {
+        "act": 5,
+        "scale": 1.19,
+        "yaw": 3.141592653589793,
+        "stanceSamples": 1444,
+        "beforeContact": 204,
+        "afterContact": 1444,
+        "beforeMaxAbsStanceError": 0.2100361100062832,
+        "afterMaxAbsStanceError": 3.546476778915064e-9,
+        "beforeMaxPenetration": 0.01828902805176469,
+        "afterMaxPenetration": 3.546476778915064e-9,
+        "afterMaxSwingLift": 0.1427999964535237,
+        "beforeMaxAllFeetGap": 0.0034703876236844566,
+        "afterMaxAllFeetGap": 0,
+        "afterMaxFootTilt": 0,
+        "beforeGeometry": {
+          "min": -0.0010179198920348131,
+          "max": 1.5681771045321722,
+          "tris": 1382,
+          "meshes": 8
+        },
+        "afterGeometry": {
+          "min": -3.5464765429926715e-9,
+          "max": 1.5681771045321722,
+          "tris": 1382,
+          "meshes": 16
+        }
+      }
+    ],
+    "statuses": [
+      {
+        "id": 2,
+        "hz": 30,
+        "touch": false,
+        "final": "lost"
+      },
+      {
+        "id": 2,
+        "hz": 30,
+        "touch": true,
+        "final": "lost"
+      },
+      {
+        "id": 2,
+        "hz": 60,
+        "touch": false,
+        "final": "lost"
+      },
+      {
+        "id": 2,
+        "hz": 60,
+        "touch": true,
+        "final": "lost"
+      },
+      {
+        "id": 2,
+        "hz": 120,
+        "touch": false,
+        "final": "lost"
+      },
+      {
+        "id": 2,
+        "hz": 120,
+        "touch": true,
+        "final": "lost"
+      },
+      {
+        "id": 3,
+        "hz": 30,
+        "touch": false,
+        "final": ""
+      },
+      {
+        "id": 3,
+        "hz": 30,
+        "touch": true,
+        "final": ""
+      },
+      {
+        "id": 3,
+        "hz": 60,
+        "touch": false,
+        "final": ""
+      },
+      {
+        "id": 3,
+        "hz": 60,
+        "touch": true,
+        "final": ""
+      },
+      {
+        "id": 3,
+        "hz": 120,
+        "touch": false,
+        "final": ""
+      },
+      {
+        "id": 3,
+        "hz": 120,
+        "touch": true,
+        "final": ""
+      },
+      {
+        "id": 5,
+        "hz": 30,
+        "touch": false,
+        "final": "lost"
+      },
+      {
+        "id": 5,
+        "hz": 30,
+        "touch": true,
+        "final": "lost"
+      },
+      {
+        "id": 5,
+        "hz": 60,
+        "touch": false,
+        "final": "lost"
+      },
+      {
+        "id": 5,
+        "hz": 60,
+        "touch": true,
+        "final": "lost"
+      },
+      {
+        "id": 5,
+        "hz": 120,
+        "touch": false,
+        "final": "lost"
+      },
+      {
+        "id": 5,
+        "hz": 120,
+        "touch": true,
+        "final": "lost"
+      }
+    ]
+  },
+  "wins": {
+    "assertions": 13722,
+    "results": [
+      {
+        "id": 2,
+        "hz": 30,
+        "ticks": 712,
+        "result": "won",
+        "metric": "8 / 8"
+      },
+      {
+        "id": 2,
+        "hz": 60,
+        "ticks": 1419,
+        "result": "won",
+        "metric": "8 / 8"
+      },
+      {
+        "id": 2,
+        "hz": 120,
+        "ticks": 2830,
+        "result": "won",
+        "metric": "8 / 8"
+      },
+      {
+        "id": 3,
+        "hz": 30,
+        "ticks": 561,
+        "result": "won",
+        "metric": "4 / 4"
+      },
+      {
+        "id": 3,
+        "hz": 60,
+        "ticks": 1105,
+        "result": "won",
+        "metric": "4 / 4"
+      },
+      {
+        "id": 3,
+        "hz": 120,
+        "ticks": 2192,
+        "result": "won",
+        "metric": "4 / 4"
+      },
+      {
+        "id": 5,
+        "hz": 30,
+        "ticks": 704,
+        "result": "won",
+        "metric": "12 / 12"
+      },
+      {
+        "id": 5,
+        "hz": 60,
+        "ticks": 1399,
+        "result": "won",
+        "metric": "12 / 12"
+      },
+      {
+        "id": 5,
+        "hz": 120,
+        "ticks": 2791,
+        "result": "won",
+        "metric": "12 / 12"
+      }
+    ]
+  }
+}
