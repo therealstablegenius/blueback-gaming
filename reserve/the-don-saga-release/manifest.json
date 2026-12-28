@@ -1,0 +1,65 @@
+[
+  {
+    "order": 1,
+    "slug": "cuban-smoke",
+    "title": "Cuban Smoke",
+    "mode": "stealth",
+    "sequences": 13
+  },
+  {
+    "order": 2,
+    "slug": "truth-after-cuba",
+    "title": "Truth After Cuba",
+    "mode": "investigation",
+    "sequences": 13
+  },
+  {
+    "order": 3,
+    "slug": "river-of-glass",
+    "title": "River of Glass",
+    "mode": "rescue",
+    "sequences": 13
+  },
+  {
+    "order": 4,
+    "slug": "echoes-of-sand",
+    "title": "Echoes of Sand",
+    "mode": "signal",
+    "sequences": 13
+  },
+  {
+    "order": 5,
+    "slug": "abyssal-cipher",
+    "title": "Abyssal Cipher",
+    "mode": "diving",
+    "sequences": 13
+  },
+  {
+    "order": 6,
+    "slug": "whiteout-protocol",
+    "title": "Whiteout Protocol",
+    "mode": "survival",
+    "sequences": 13
+  },
+  {
+    "order": 7,
+    "slug": "nine-chairs",
+    "title": "Nine Chairs",
+    "mode": "negotiation",
+    "sequences": 13
+  },
+  {
+    "order": 8,
+    "slug": "garden-under-glass",
+    "title": "Garden Under Glass",
+    "mode": "restoration",
+    "sequences": 13
+  },
+  {
+    "order": 9,
+    "slug": "legacy-of-truth",
+    "title": "Legacy of Truth",
+    "mode": "hybrid",
+    "sequences": 13
+  }
+]
