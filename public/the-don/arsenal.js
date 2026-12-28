@@ -132,20 +132,39 @@ export function catalogMatches(item,readiness='all',query='',domain='all',modelI
  return words.every(word=>text.includes(word));
 }
 
+// Index only the immutable, canonical catalog's text. Model availability and
+// chapter compatibility remain call-scoped; do not cache either across visits.
+const searchableCatalog=Object.freeze(ARSENAL.map(item=>Object.freeze({
+ item,text:[item.name,item.domain,item.description,item.silhouette,item.id].join(' ').toLowerCase()
+})));
+
 // Each facet shows the number of entries if that option were selected while
 // holding search and the other facet fixed. Readiness choices overlap; counts
 // never imply that a model is playable or that a utility can activate now.
+// Resolve each searchable row's membership once instead of normalizing the
+// same text for every facet. Preserve catalog order and the public predicate.
 export function browseEquipment({readiness='all',query='',domain='all',modelIds=[],chapter=null}={}){
  const readinessCounts=Object.fromEntries(Object.keys(CATALOG_READINESS_LABELS).map(key=>[key,0]));
  const domainCounts=Object.fromEntries(['all',...CATALOG_DOMAINS].map(key=>[key,0]));
+ const words=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);
  const ids=[];
- for(const item of ARSENAL){
-  if(!catalogMatches(item,'all',query))continue;
+ for(const {item,text} of searchableCatalog){
+  if(!words.every(word=>text.includes(word)))continue;
   const domainMatch=domain==='all'||domain===item.domain;
-  const readinessMatch=catalogMatches(item,readiness,'','all',modelIds,chapter);
+  const inspectable=catalogCanInspect(item,modelIds);
+  const chapterCompatible=utilityChapterFit(item,chapter).compatible;
+  const prototype=item.ready==='concept'&&inspectable;
+  const unmodeled=item.ready==='concept'&&!inspectable;
+  const readinessMatch=readiness==='all'||readiness===item.ready||
+    (readiness==='inspectable'&&inspectable)||(readiness==='chapter-utility'&&chapterCompatible)||
+    (readiness==='prototype'&&prototype)||(readiness==='unmodeled'&&unmodeled);
   if(readinessMatch){domainCounts.all++;domainCounts[item.domain]++;}
   if(domainMatch){
-   for(const key of Object.keys(readinessCounts))if(catalogMatches(item,key,'','all',modelIds,chapter))readinessCounts[key]++;
+   readinessCounts.all++;readinessCounts[item.ready]++;
+   if(inspectable)readinessCounts.inspectable++;
+   if(chapterCompatible)readinessCounts['chapter-utility']++;
+   if(prototype)readinessCounts.prototype++;
+   if(unmodeled)readinessCounts.unmodeled++;
    if(readinessMatch)ids.push(item.id);
   }
  }

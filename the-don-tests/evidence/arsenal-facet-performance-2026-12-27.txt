@@ -1,0 +1,55 @@
+THE DON arsenal facility: isolated checkout-equivalent fixture; reserve only.
+Node v24.24.0, pinned Three.js 0.170.0; baseline native: 245/245.
+Updated native checks:
+ℹ tests 247
+ℹ pass 247
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3480.110172
+Updated index benchmark (54 distinct views exact match, 16,200 requests/sample):
+{
+  "requestsPerSample": 16200,
+  "pairs": [
+    {
+      "baselineMs": 701.69703,
+      "updatedMs": 125.23074300000007,
+      "checksum": 178200
+    },
+    {
+      "baselineMs": 732.1000839999999,
+      "updatedMs": 131.0682499999998,
+      "checksum": 178200
+    },
+    {
+      "baselineMs": 757.7223979999999,
+      "updatedMs": 238.39940100000013,
+      "checksum": 178200
+    },
+    {
+      "baselineMs": 856.0130239999999,
+      "updatedMs": 172.33461099999977,
+      "checksum": 178200
+    },
+    {
+      "baselineMs": 1199.1678149999993,
+      "updatedMs": 153.7403859999995,
+      "checksum": 178200
+    }
+  ],
+  "baselineMedianMs": 757.7223979999999,
+  "updatedMedianMs": 153.7403859999995,
+  "speedup": 4.928583944104332
+}
+Browser software WebGL loadout swap: 
+PASS don: deliberate equip/revert/re-equip, role isolation, filters, launch, iris triangles 432/120, 0 page/HTTP errors
+PASS ally: deliberate equip/revert/re-equip, role isolation, filters, launch, caretaker triangles 300/120, 0 page/HTTP errors
+Browser selected Tideway vehicle handoff (subset only):
+{"viewport": "desktop", "role": "don", "episode": 1, "craft": "tideway", "high": [356, 25], "low": [106, 11], "operation_model": {"level": "reduced", "visible": true, "triangles": 106, "meshes": 11}, "errors": []}
+{"viewport": "mobile", "role": "ally", "episode": 9, "craft": "tideway", "high": [356, 25], "low": [106, 11], "operation_model": {"level": "reduced", "visible": true, "triangles": 106, "meshes": 11}, "errors": []}
+Browser complete fixture catalog search (rerun with real shared input):
+{"viewport": "desktop", "role": "don", "episode": 9, "model_filter_counts": [58, 3, 0], "domain_filter": true, "facet_counts": true, "no_filter_writes": true, "filter_results": [58, 1, 0, 58, 1], "direct_equip": "iris", "preview_released": true, "activated": true, "persisted": true, "errors": []}
+{"viewport": "mobile", "role": "ally", "episode": 9, "model_filter_counts": [58, 3, 0], "domain_filter": true, "facet_counts": true, "no_filter_writes": true, "filter_results": [58, 1, 0, 58, 1], "direct_equip": "glimpse", "preview_released": true, "activated": true, "persisted": true, "errors": []}
+No 404s during complete catalog rerun.
+Browser infrastructure note: system Chromium launcher missing its binary; recovered via local cached Chromium executable. The initial desktop catalog check was run before shared input was copied; only the clean rerun is counted.
