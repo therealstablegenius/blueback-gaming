@@ -105,25 +105,67 @@ export function buildFlightSchoolHangar(scene, geo, airport, opts = {}) {
 
   // Apron: the school's own concrete, in front of the doors.
   box(96, 0.3, 64, c.x, groundY + 0.15, c.z + 44, 0x5a5e60, airport.field.id + ' school apron');
-  // Hangar: 40 m wide, 28 m deep, walls 7 m, arched roof.
-  box(40, 7, 1, c.x - 20.5, groundY + 3.5, c.z, 0x232327, 'hangar west wall');
-  box(40, 7, 1, c.x + 20.5, groundY + 3.5, c.z, 0x232327, 'hangar east wall');
+  // Original fictional school hangar: 42 m × 29 m shell aligned with the
+  // existing collision footprint. The front is a genuinely open bay.
+  box(1, 7, 29, c.x - 20.5, groundY + 3.5, c.z, 0x232327, 'hangar west wall');
+  box(1, 7, 29, c.x + 20.5, groundY + 3.5, c.z, 0x232327, 'hangar east wall');
   box(42, 7, 1, c.x, groundY + 3.5, c.z - 14, 0x232327, 'hangar back wall');
-  const roof = add(new THREE.Mesh(new THREE.CylinderGeometry(21.5, 21.5, 42, 18, 1, false, 0, Math.PI), mat(0x17171a)), 'hangar arched roof');
-  roof.rotation.z = Math.PI / 2; roof.rotation.y = Math.PI / 2; roof.position.set(c.x, groundY + 7, c.z - 14);
-  // The big door — gold-trimmed, standing open a student's height of welcome.
-  box(30, 6.4, 0.5, c.x, groundY + 3.2, c.z + 14.2, 0x2c2c30, 'hangar door (open bay behind)');
-  box(31, 0.7, 0.6, c.x, groundY + 6.7, c.z + 14.2, GOLD, 'hangar door gold trim');
-  // Sign over the door: the school's name and THIS field.
+  box(6, 7, 1, c.x - 18, groundY + 3.5, c.z + 14, 0x232327, 'hangar west jamb');
+  box(6, 7, 1, c.x + 18, groundY + 3.5, c.z + 14, 0x232327, 'hangar east jamb');
+  // Low barrel-vault skin, closed around its perimeter, 0.18 m thickness.
+  // Same compact 16-segment assembly for all devices; no imported textures.
+  const segments = 16, halfWidth = 21, halfDepth = 14.5, thickness = 0.18;
+  const riseAt = x => 4.6 * (1 - (x / halfWidth) ** 2);
+  const xs = Array.from({ length: segments + 1 }, (_, i) => -halfWidth + 2 * halfWidth * i / segments);
+  const pos = [], idx = [];
+  function quad(a, b, d, e) {
+    const n = pos.length / 3;
+    pos.push(...a, ...b, ...d, ...e);
+    idx.push(n, n + 1, n + 2, n, n + 2, n + 3);
+  }
+  const point = (x, z, outer) => [x, 7 + riseAt(x) + (outer ? thickness : 0), z];
+  for (let i = 0; i < segments; i++) {
+    const a = xs[i], b = xs[i + 1], f = halfDepth, r = -halfDepth;
+    quad(point(a,r,true), point(a,f,true), point(b,f,true), point(b,r,true));
+    quad(point(a,r,false), point(b,r,false), point(b,f,false), point(a,f,false));
+    quad(point(a,f,false), point(b,f,false), point(b,f,true), point(a,f,true));
+    quad(point(a,r,false), point(a,r,true), point(b,r,true), point(b,r,false));
+  }
+  for (const x of [-halfWidth, halfWidth]) {
+    const a = point(x,-halfDepth,false), b = point(x,halfDepth,false);
+    const d = point(x,halfDepth,true), e = point(x,-halfDepth,true);
+    if (x < 0) quad(a,b,d,e); else quad(e,d,b,a);
+  }
+  const roofGeo = new THREE.BufferGeometry();
+  roofGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  roofGeo.setIndex(idx); roofGeo.computeVertexNormals();
+  const roofMat = mat(0x303238, 0.76); roofMat.metalness = 0.38;
+  const roof = add(new THREE.Mesh(roofGeo, roofMat), 'hangar arched roof');
+  roof.position.set(c.x, groundY, c.z);
+  // End cladding reaches the same sampled underside; the sign mounts to it.
+  const cap = new THREE.Shape();
+  cap.moveTo(-halfWidth, 7); cap.lineTo(halfWidth, 7);
+  for (let i = segments - 1; i > 0; i--) cap.lineTo(xs[i], 7 + riseAt(xs[i]));
+  cap.closePath();
+  const capGeo = new THREE.ShapeGeometry(cap);
+  const capMat = mat(0x292b30, 0.82); capMat.metalness = 0.28;
+  for (const [label, z] of [['front', halfDepth], ['back', -halfDepth]]) {
+    const panel = add(new THREE.Mesh(capGeo, capMat), 'hangar ' + label + ' gable');
+    panel.position.set(c.x, groundY, c.z + z);
+  }
+  // The visual opening agrees with the existing 30 m wide threshold;
+  // 6.4 m to the lintel, no closed slab over the student entrance.
+  box(30, 0.6, 1, c.x, groundY + 6.7, c.z + 14, GOLD, 'hangar door gold trim');
+  // Sign: fit within the vault profile rather than floating above the bay.
   const signTex = signTexture(['HOWARD RICE AEROSPACE', `FLIGHT SCHOOL — ${airport.field.id} · ${airport.field.name}`], { h: 200 });
-  const sign = box(30, 3.4, 0.4, c.x, groundY + 9.2, c.z + 14.2, BLACK, 'hangar sign');
+  const sign = box(24, 2.8, 0.4, c.x, groundY + 8.6, c.z + 14.7, BLACK, 'hangar sign');
   if (signTex) { sign.material = new THREE.MeshStandardMaterial({ map: signTex, roughness: 0.7 }); }
-  // Inside the door line: the DESK and the WALL BOARDS.
+  // DESK remains at the original position; the boards now mount to the rear wall.
   const desk = box(6, 1.1, 1.2, c.x - 10, groundY + 0.55, c.z + 10, 0x3a332a, 'flight school desk');
   const boardMats = {};
   const board = (key, x, lines, title) => {
     const tex = signTexture([title, ...lines], { w: 1024, h: 512 });
-    const m = box(9, 4.5, 0.3, x, groundY + 3.4, c.z + 13.4, 0x14161c, 'wall board: ' + key);
+    const m = box(9, 4.5, 0.3, x, groundY + 3.4, c.z - 13.35, 0x14161c, 'wall board: ' + key);
     if (tex) { m.material = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }); boardMats[key] = m; }
     return m;
   };

@@ -1,0 +1,145 @@
+{
+  "checks": 19448,
+  "rows": [
+    {
+      "city": "kcmo",
+      "field": "KMKC",
+      "roofBefore": [
+        -21.5,
+        7,
+        -35,
+        21.5,
+        28.5,
+        7
+      ],
+      "roofAfter": [
+        -21,
+        7,
+        -14.5,
+        21,
+        11.78,
+        14.5
+      ],
+      "thresholdBlockedBefore": 15,
+      "thresholdBlockedAfter": 0,
+      "boardContactsBefore": 0,
+      "boardContactsAfter": 3,
+      "signSupportSamples": 6,
+      "assetMeshesBefore": 10,
+      "assetMeshesAfter": 13,
+      "trianglesBefore": 180,
+      "trianglesAfter": 282,
+      "fuelStates": [
+        "to-plane",
+        "fueling",
+        "returning",
+        "parked"
+      ]
+    },
+    {
+      "city": "stl",
+      "field": "KCPS",
+      "roofBefore": [
+        -21.5,
+        7,
+        -35,
+        21.5,
+        28.5,
+        7
+      ],
+      "roofAfter": [
+        -21,
+        7,
+        -14.5,
+        21,
+        11.78,
+        14.5
+      ],
+      "thresholdBlockedBefore": 15,
+      "thresholdBlockedAfter": 0,
+      "boardContactsBefore": 0,
+      "boardContactsAfter": 3,
+      "signSupportSamples": 6,
+      "assetMeshesBefore": 10,
+      "assetMeshesAfter": 13,
+      "trianglesBefore": 180,
+      "trianglesAfter": 282,
+      "fuelStates": [
+        "to-plane",
+        "fueling",
+        "returning",
+        "parked"
+      ]
+    },
+    {
+      "city": "chicago",
+      "field": "KPWK",
+      "roofBefore": [
+        -21.5,
+        7,
+        -35,
+        21.5,
+        28.5,
+        7
+      ],
+      "roofAfter": [
+        -21,
+        7,
+        -14.5,
+        21,
+        11.78,
+        14.5
+      ],
+      "thresholdBlockedBefore": 15,
+      "thresholdBlockedAfter": 0,
+      "boardContactsBefore": 0,
+      "boardContactsAfter": 3,
+      "signSupportSamples": 6,
+      "assetMeshesBefore": 10,
+      "assetMeshesAfter": 13,
+      "trianglesBefore": 180,
+      "trianglesAfter": 282,
+      "fuelStates": [
+        "to-plane",
+        "fueling",
+        "returning",
+        "parked"
+      ]
+    },
+    {
+      "city": "okc",
+      "field": "KPWA",
+      "roofBefore": [
+        -21.5,
+        7,
+        -35,
+        21.5,
+        28.5,
+        7
+      ],
+      "roofAfter": [
+        -21,
+        7,
+        -14.5,
+        21,
+        11.78,
+        14.5
+      ],
+      "thresholdBlockedBefore": 15,
+      "thresholdBlockedAfter": 0,
+      "boardContactsBefore": 0,
+      "boardContactsAfter": 3,
+      "signSupportSamples": 6,
+      "assetMeshesBefore": 10,
+      "assetMeshesAfter": 13,
+      "trianglesBefore": 180,
+      "trianglesAfter": 282,
+      "fuelStates": [
+        "to-plane",
+        "fueling",
+        "returning",
+        "parked"
+      ]
+    }
+  ]
+}
