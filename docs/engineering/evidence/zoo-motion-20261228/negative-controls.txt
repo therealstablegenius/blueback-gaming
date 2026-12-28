@@ -1,0 +1,6 @@
+skip pre-step coherence KILLED
+skip terminal coherence KILLED
+no settled gait KILLED
+omit min clearance tracking KILLED
+wrong acceleration ramp distance KILLED
+5/5 deliberate regressions detected

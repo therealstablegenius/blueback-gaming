@@ -1,0 +1,23 @@
+Mon Dec 28 13:56:43 UTC 2026
+/ 200 https://bluebackgaming.com/
+/university 200 https://bluebackgaming.com/casino-floor/institute.html
+/simulation-lab/ 200 https://bluebackgaming.com/simulation-lab/
+/simulation-lab/practice3d.html?lab=zoo 200 https://bluebackgaming.com/simulation-lab/practice3d.html?lab=zoo
+/simulation-lab/zoo-room.html 404 https://bluebackgaming.com/simulation-lab/zoo-room.html
+/kc-3d 200 https://bluebackgaming.com/casino-floor/kc-3d.html
+/truth-ave 200 https://bluebackgaming.com/casino-floor/truth-ave.html
+/i70 200 https://bluebackgaming.com/casino-floor/i70.html
+/diesel 200 https://bluebackgaming.com/casino-floor/diesel.html
+/london 200 https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn
+/train 200 https://bluebackgaming.com/casino-floor/bullet-train.html
+/river-run 200 https://bluebackgaming.com/casino-floor/riverboat.html
+/casino-floor/ 200 https://bluebackgaming.com/casino-floor/
+/health 200 https://bluebackgaming.com/health
+/build.json 200 https://bluebackgaming.com/build.json
+{
+  "commit": "f85922c5a0c1d6efc2952a78633ff5979992b2e5",
+  "builtAt": "2026-12-28T13:56:58.396Z",
+  "fingerprint": "b0c6d822c3f37191581cd8bec1e9b158b2883e130e5d68b3ac9a6e0c35fab96f"
+}
+
+New game shell: 200 https://bluebackgaming.com/hells-half-acre/index.html
