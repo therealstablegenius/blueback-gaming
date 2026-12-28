@@ -1,0 +1,20 @@
+{
+  "fixtureCases": 18,
+  "expectedEligible": 3,
+  "adapterAccepted": 18,
+  "falseAccepted": 15,
+  "falseRejected": 0,
+  "oracleErrors": 0,
+  "falseAcceptReasons": {
+    "NORMALIZED_HEIGHT_MISMATCH": 3,
+    "PRESSURE_NOT_MSL": 1,
+    "GEOID_LINEAGE_UNVERIFIED": 5,
+    "GROUND_OR_UNKNOWN": 1,
+    "ALTITUDE_TIMESTAMP_UNVERIFIED": 2,
+    "POSITION_TIMESTAMP_RESTAMPED": 1,
+    "TARGET_DATUM_UNVERIFIED": 1,
+    "ALTITUDE_TYPE_UNVERIFIED": 1
+  },
+  "strictPass": false,
+  "productionEligible": false
+}

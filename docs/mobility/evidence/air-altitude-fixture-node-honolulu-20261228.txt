@@ -1,0 +1,34 @@
+✔ consistent-negative-undulation (1.590957ms)
+✔ consistent-positive-undulation (0.113651ms)
+✔ consistent-orthometric-metres (0.094903ms)
+✔ ellipsoid-relabel-only (0.108824ms)
+✔ wrong-geoid-sign (0.175695ms)
+✔ feet-relabel-as-metres (0.078518ms)
+✔ pressure-relabel-as-msl (0.048934ms)
+✔ missing-geoid (0.055584ms)
+✔ wrong-horizontal-datum (0.090016ms)
+✔ wrong-vertical-datum (0.128563ms)
+✔ not-same-sample (0.085378ms)
+✔ unverified-model (0.062584ms)
+✔ ground-with-guessed-height (0.040121ms)
+✔ stale-altitude-fresh-position (0.028282ms)
+✔ missing-altitude-time (0.02628ms)
+✔ position-restamp (0.027942ms)
+✔ unknown-target-datum (0.021393ms)
+✔ missing-source-kind (0.026159ms)
+✔ non-fixture input fails closed (0.079009ms)
+✔ NaN and numeric strings cannot become an altitude (0.066561ms)
+✔ strict upper timestamp and skew limits (0.049885ms)
+✔ orthometric direct datum mismatch (0.051878ms)
+✔ wrong output units rejected despite matching numeric height (0.044477ms)
+✔ out-of-range height after conversion rejected (0.038619ms)
+✔ mock overly trusting normalized boundary is rejected and reports counts only (1.577296ms)
+✔ mock completely rejecting boundary is not a passing oracle (0.180151ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 132.402572
