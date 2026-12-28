@@ -88,6 +88,33 @@ test('source catalog keeps official stations and monthly police records separate
 });
 
 
+test('publisher-declared police record window is not the catalog vintage or verified service coverage',()=>{
+ const police=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='HISTORICAL'),fire=PUBLIC_SAFETY_SOURCES.find(s=>s.kind==='STATIC_GIS');
+ assert.equal(police.sourceScope,'KCPD_DISPATCHED_POLICE_ONLY');
+ assert.equal(fire.sourceScope,'KCFD_STATIC_STATION_FACILITIES');
+ assert.equal(police.publisherDeclaredRecordStartMonth,'2024-06');
+ assert.equal(police.latestRecordDate,null);
+ assert.equal(police.sourceVintage,'2026-12-07');
+ assert.equal(fire.publisherDeclaredRecordStartMonth,null);
+ assert.equal(fire.latestRecordDate,null);
+ for(const s of [police,fire]){
+  assert.equal(s.coverageStatus,'UNVERIFIED');
+  assert.equal(s.coverageEstimate,null);
+  assert.equal(s.replayEligible,false);
+  assert.match(sourceAccessLabel(s),/coverage not verified/);
+ }
+ assert.match(sourceAccessLabel(police),/Publisher describes records since June 2024/);
+ assert.match(sourceAccessLabel(police),/latest record date and completeness not verified/);
+ assert.match(sourceAccessLabel({...police,publisherDeclaredRecordStartMonth:'2025-02'}),/since February 2025/);
+ for(const missing of [null,'2024-99','not-a-date'])assert.match(sourceAccessLabel({...police,publisherDeclaredRecordStartMonth:missing}),/Record start not verified/);
+ assert.doesNotMatch(sourceAccessLabel(fire),/June 2024/);
+ const privacy=PUBLIC_SAFETY_SOURCES.find(s=>s.sourceScope==='MO_AGGREGATE_PRIVACY_DEFINITIONS');
+ assert.ok(privacy);assert.equal(privacy.kind,'OFFICIAL_RESOURCE');
+ assert.equal(privacy.sourceTag,null);assert.equal(privacy.replayEligible,false);
+ assert.equal(privacy.liveFeedAuthorized,false);
+ assert.match(privacy.note,/not a KC EMS dataset/);
+});
+
 test('all catalog entries are link-only, with explicit non-ingestion and visible access labels',()=>{
  const previous=globalThis.document;
  class Element extends EventTarget {

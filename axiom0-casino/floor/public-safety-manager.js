@@ -9,7 +9,10 @@ const radio=(service,label,id,note)=>Object.freeze({...linkOnly,service,label,ur
 const CITY_DATA_TERMS='https://data.kcmo.org/terms';
 const resource=(entry)=>{
  const cityDataset=entry.kind==='STATIC_GIS'||entry.kind==='HISTORICAL';
- return Object.freeze({...entry,...linkOnly,license:cityDataset?'Open Data KC general terms reviewed; dataset-specific reuse not verified':'Public resource link only; no data reuse authorized here',reviewedAt:entry.reviewedAt??'2026-12-26',sourceVintage:entry.sourceVintage??null,sourceVintageKind:entry.sourceVintage?'PUBLISHER_DATA_LAST_UPDATED':null,metadataEvidence:entry.sourceVintage?'INDEXED_PUBLIC_CATALOG':null,termsUrl:cityDataset?CITY_DATA_TERMS:null,termsReviewedAt:cityDataset?'2026-12-26':null});
+ // A publisher's description of temporal scope is not a verified observation window.
+ // A static facility catalog or historical police dataset cannot measure service coverage.
+ const coverage=cityDataset?{publisherDeclaredRecordStartMonth:entry.publisherDeclaredRecordStartMonth??null,latestRecordDate:null,coverageStatus:'UNVERIFIED',coverageEstimate:null}:{};
+ return Object.freeze({...entry,...coverage,...linkOnly,license:cityDataset?'Open Data KC general terms reviewed; dataset-specific reuse not verified':'Public resource link only; no data reuse authorized here',reviewedAt:entry.reviewedAt??'2026-12-26',sourceVintage:entry.sourceVintage??null,sourceVintageKind:entry.sourceVintage?'PUBLISHER_DATA_LAST_UPDATED':null,metadataEvidence:entry.sourceVintage?'INDEXED_PUBLIC_CATALOG':null,termsUrl:cityDataset?CITY_DATA_TERMS:null,termsReviewedAt:cityDataset?'2026-12-26':null});
 };
 // Published reports are historical context, not Open Data KC datasets or
 // approved aggregate call waves. A report year is not a latest-record date.
@@ -31,11 +34,12 @@ export const PUBLIC_SAFETY_SOURCES=Object.freeze([
  resource({service:'EMS',label:'KCMO EMS Medical Director',url:'https://www.kcmo.gov/city-hall/departments/city-manager-s-office/emergency-medical-services-ems',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Official clinical oversight, public education and EMS information; not a patient or dispatch feed.'}),
  resource({service:'EMS',label:'Missouri Bureau of EMS',url:'https://health.mo.gov/providers/emergency-medical-services',kind:'OFFICIAL_RESOURCE',sourceTag:null,sourceScope:'MO_EMS_STATEWIDE_OVERSIGHT',reviewedAt:'2026-12-28',note:'Statewide EMS standards and oversight information, distinct from KC demand, coverage and dispatch data.'}),
  resource({service:'EMS',label:'Missouri public health data release guidance',url:'https://health.mo.gov/guidelines-requests/data-release-policies-procedures-guidelines/surveillance-data-release-policies-procedures-guidelines',kind:'OFFICIAL_RESOURCE',sourceTag:null,sourceScope:'MO_GENERAL_PUBLIC_HEALTH_DATA_REQUEST_GUIDANCE',reviewedAt:'2026-12-28',note:'General state data request procedure, not an EMS dataset or request submission. It does not establish availability or reuse permission for KC EMS aggregates.'}),
+ resource({service:'EMS',label:'Missouri aggregate data and privacy definitions',url:'https://health.mo.gov/guidelines-requests/data-release-policies-procedures-guidelines/data-definitions',kind:'OFFICIAL_RESOURCE',sourceTag:null,sourceScope:'MO_AGGREGATE_PRIVACY_DEFINITIONS',reviewedAt:'2026-12-28',note:'Official general definitions of aggregate data and small-cell suppression; not a KC EMS dataset or authorization to import health records.'}),
  radio('POLICE','Regional law enforcement radio','23630','Regional agencies; KCPD dispatch coverage and live status not verified.'),
  radio('FIRE','Kansas City Fire radio','36219','Shared KCFD fire/EMS audio; live status not verified.'),
  radio('EMS','Kansas City EMS / ambulance radio','36219','Same KCFD fire/EMS feed, not a vehicle-position API.'),
- resource({service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'STATIC_GIS',sourceTag:'HISTORICAL',sourceVintage:'2026-11-02',updateFrequency:'AS_NEEDED',note:'Official static GIS facilities, not live incidents.'}),
- resource({service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',sourceTag:'HISTORICAL',sourceVintage:'2026-12-07',updateFrequency:'MONTHLY',note:'Monthly KCPD-dispatched records, not EMS demand or live calls.'}),
+ resource({service:'FIRE',label:'KCFD station locations',url:'https://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4',kind:'STATIC_GIS',sourceTag:'HISTORICAL',sourceVintage:'2026-11-02',sourceScope:'KCFD_STATIC_STATION_FACILITIES',updateFrequency:'AS_NEEDED',note:'Official static GIS facilities, not live incidents.'}),
+ resource({service:'POLICE',label:'KCPD calls for service',url:'https://data.kcmo.org/dataset/911-Calls-For-Service/4cef-rqti',kind:'HISTORICAL',sourceTag:'HISTORICAL',sourceVintage:'2026-12-07',sourceScope:'KCPD_DISPATCHED_POLICE_ONLY',publisherDeclaredRecordStartMonth:'2024-06',updateFrequency:'MONTHLY',note:'Monthly KCPD-dispatched records, not EMS demand or live calls.'}),
  historicalContext({service:'FIRE',label:'KCFD 2021 annual report',url:'https://cdn.mediavalet.com/usil/kansascity/7OYrQRKKX0O2ixH5qbgcRQ/hLSbvusYoEWelzs-0u7gMA/Original/KCFD%20annual%20report%202021.pdf#page=18',sourceVintage:'2021',sourceVintageKind:'REPORT_YEAR',sourceScope:'MIXED_RESCUE_EMS_ANNUAL',note:'Official historical annual service statistics. The Rescue & EMS category combines rescue and medical calls; not an EMS-only wave, incident feed or current coverage measure.'}),
  historicalContext({service:'EMS',label:'Council Resolution 220405 — EMS Week',url:'https://clerk.kcmo.gov/LegislationDetail.aspx?GUID=04FB9C96-5A4D-425D-9072-83D13B058453&ID=5650100&Options=&Search=',sourceVintage:'2022-05-12',sourceVintageKind:'DOCUMENT_ADOPTION_DATE',sourceScope:'ANNUAL_MEDICAL_CALL_CONTEXT',note:'Historical city council statement about annual medical call volume, without a defined observation year or hourly/cell counts. Not a measured replay series or live service feed.'}),
  historicalContext({service:'EMS',label:'KCFD Technical Services Bureau — budget performance context',url:'https://stories.opengov.com/kansascitymo/published/d8ySkOYI4',sourceVintage:'2022',sourceVintageKind:'FISCAL_ACTUAL_YEAR',sourceScope:'AMBULANCE_BILLABLE_TRANSPORT_KPI',metadataEvidence:'INDEXED_PUBLIC_KPI',publicationPeriod:'FY 2023–24',publisherTableUpdated:'2023-03-08',note:'City budget performance reference: indexed KPI distinguishes FY 2022 actual billable ambulance transports from FY 2023 adopted and FY 2024 submitted figures. Not EMS-only dispatched calls, measured response coverage or an approved replay input; data values not imported.'})
@@ -46,8 +50,13 @@ export function sourceAccessLabel(source){
  switch(source.kind){
   case 'EXTERNAL_AUDIO': return 'External listening link only · Availability unverified · Listening authorization and coverage unverified · Commercial/programmatic access not authorized.';
   case 'OFFICIAL_RESOURCE': return 'Official information link only · Not a telemetry feed.';
-  case 'STATIC_GIS': return 'HISTORICAL reference · Static facilities · Link only, no records imported.';
-  case 'HISTORICAL': return 'HISTORICAL reference · Police-dispatched records · Link only, no records imported.';
+  case 'STATIC_GIS': return 'HISTORICAL reference · Static facilities · Service coverage not verified · Link only, no records imported.';
+  case 'HISTORICAL': {
+   const start=source.publisherDeclaredRecordStartMonth;
+   const hasStart=typeof start==='string'&&/^\d{4}-(0[1-9]|1[0-2])$/.test(start);
+   const scope=hasStart?'Publisher describes records since '+new Intl.DateTimeFormat('en-US',{month:'long',year:'numeric',timeZone:'UTC'}).format(new Date(start+'-01T00:00:00Z'))+'; ':'Record start not verified; ';
+   return 'HISTORICAL reference · Police-dispatched records · '+scope+'latest record date and completeness not verified · Service coverage not verified · Link only, no records imported.';
+  }
   case 'HISTORICAL_CONTEXT': return historicalContextLabel(source);
   default:return 'Source not authorized for ingestion or replay.';
  }
