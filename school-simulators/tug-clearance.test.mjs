@@ -69,6 +69,7 @@ test('ordinary controls can complete all three checkpoints reproducibly', () => 
       for (const [direction,count] of leg) {
         for (let i = 0; i < count; i++) assert.equal(move(run,direction,0.54).ok,true);
       }
+      if(run.step===2)for(let i=0;i<10;i++)assert.equal(move(run,"leftTurn",.16).ok,true);
       assert.equal(completeGoal(run,spec).ok,true);
     }
     return run;

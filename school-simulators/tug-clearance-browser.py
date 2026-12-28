@@ -84,6 +84,8 @@ with sync_playwright() as driver:
             ), start=1):
                 for direction, count in commands:
                     act(direction, count)
+                if leg == 3 and page.locator("#view").get_attribute("data-berth") is not None:
+                    act("leftTurn", 10)
                 page.locator("#action").click()
                 assert page.locator("#count").inner_text() == f"{leg} / 3", page.locator("#feedback").inner_text()
             with page.expect_download() as download_event:
