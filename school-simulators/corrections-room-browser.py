@@ -4,7 +4,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler,ThreadingHTTPServer
 from pathlib import Path
 from playwright.sync_api import sync_playwright
-out=Path('corrections-reserve/docs/engineering/evidence/corrections-20261227');out.mkdir(exist_ok=True,parents=True)
+out=Path('corrections-reserve/docs/engineering/evidence/corrections-pointer-20261228');out.mkdir(exist_ok=True,parents=True)
 class Handler(SimpleHTTPRequestHandler):
  def do_GET(self):
   self.path=self.path.replace('/simulation-lab/','/casino-floor/',1);super().do_GET()
@@ -30,16 +30,34 @@ with sync_playwright() as w:
   def press(id):
    if mobile:p.locator(id).tap()
    else:p.locator(id).focus();p.keyboard.press('Space')
+  def station_xy(x,y=1.55,z=.73):
+   return p.locator('#view').evaluate("""async (c,pos)=>{const T=await import('./three.module.js');const w=c.clientWidth,h=c.clientHeight,k=Math.max(1,1.35/(w/h)),cam=new T.PerspectiveCamera(41,w/h,.1,80);cam.position.set(0,4.35*k,7.4*k);cam.lookAt(0,1.36,-.1);cam.updateMatrixWorld(true);const point=new T.Vector3(...pos).project(cam);return {x:(point.x+1)*w/2,y:(1-point.y)*h/2}}""",[x,y,z])
   def mesh(x,y=1.55,z=.73):
-   xy=p.locator('#view').evaluate("""async (c,pos)=>{const T=await import('./three.module.js');const w=c.clientWidth,h=c.clientHeight,k=Math.max(1,1.35/(w/h)),cam=new T.PerspectiveCamera(41,w/h,.1,80);cam.position.set(0,4.35*k,7.4*k);cam.lookAt(0,1.36,-.1);cam.updateMatrixWorld(true);const point=new T.Vector3(...pos).project(cam);return {x:(point.x+1)*w/2,y:(1-point.y)*h/2}}""",[x,y,z])
+   xy=station_xy(x,y,z)
    if mobile:p.locator('#view').tap(position=xy)
    else:p.locator('#view').click(position=xy)
   def wait(text):p.wait_for_function("(t)=>document.querySelector('#packet').textContent===t",arg=text)
   assert p.locator('#inspect').is_disabled() and p.locator('#record').is_disabled() and p.locator('#export').is_disabled()
+  # Synthetic browser events explicitly labeled; positive path below uses real browser tap/click.
+  def synthetic(kind,x,pid=98,primary=True,button=0):
+   xy=station_xy(x)
+   p.locator('#view').evaluate("""(c,args)=>{const r=c.getBoundingClientRect();c.dispatchEvent(new PointerEvent(args.kind,{bubbles:true,clientX:r.left+args.xy.x,clientY:r.top+args.xy.y,pointerId:args.pid,isPrimary:args.primary,button:args.button,pointerType:'touch'}))}""",{'kind':kind,'xy':xy,'pid':pid,'primary':primary,'button':button})
+  synthetic('pointerup',-2.2);synthetic('pointerup',-2.2,99,False,2)
+  assert p.locator('#packet').inner_text()=='Sealed request at intake'
+  synthetic('pointerdown',-2.2);synthetic('pointercancel',-2.2);synthetic('pointerup',-2.2)
+  assert p.locator('#packet').inner_text()=='Sealed request at intake'
+  synthetic('pointerdown',-2.2);synthetic('pointermove',0);synthetic('pointermove',-2.2);synthetic('pointerup',-2.2)
+  assert p.locator('#packet').inner_text()=='Sealed request at intake'
+  if not mobile:
+   v=p.locator('#view');v.scroll_into_view_if_needed();r=v.bounding_box();i=station_xy(-2.2);j=station_xy(0)
+   p.mouse.move(r['x']+i['x'],r['y']+i['y']);p.mouse.down()
+   p.mouse.move(r['x']+j['x'],r['y']+j['y']);p.mouse.move(r['x']+i['x'],r['y']+i['y']);p.mouse.up()
+   assert p.locator('#packet').inner_text()=='Sealed request at intake'
   mesh(-2.2);p.wait_for_function("document.querySelector('#packet').textContent==='IN TRANSIT'")
   if not mobile:
    press('#pause');wait('PAUSED');paused=p.locator('#ticks').inner_text();p.wait_for_timeout(300);assert p.locator('#ticks').inner_text()==paused;press('#resume')
-  active=timing(p);wait('Sealed request at review')
+  # A standalone release at a newly docked review station is never an inspection.
+  active=timing(p);wait('Sealed request at review');synthetic('pointerup',0);assert p.locator('#review').inner_text()=='Awaiting inspection'
   mesh(0);p.wait_for_function("document.querySelector('#review').textContent.startsWith('INCOMPLETE')");assert p.locator('#sendSummary').is_disabled();shot(p,name+'-fault')
   mesh(0);wait('Sealed request at intake');press('#repair');assert p.locator('#sendSummary').is_disabled()
   mesh(-2.2);wait('Sealed request at review');mesh(0);p.wait_for_function("document.querySelector('#review').textContent.startsWith('VERIFIED')")
@@ -52,7 +70,7 @@ with sync_playwright() as w:
   renderer=p.locator('#view').evaluate("c=>{const gl=c.getContext('webgl2');return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)}")
   p.locator('#view').evaluate("c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()");p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace unavailable'");assert p.locator('#export').is_disabled() and p.locator('#reset').is_disabled()
   assert not errs and not ext,(errs,ext)
-  row={'profile':name,'browser':browser.version,'viewport':size,'renderer':renderer,'dpr':1,'baselineIdleRafMs':a,'candidateIdleRafMs':b,'sampleCount':60,'activeTransferRafMs':active,'actualWebGL':True,'raycastStations':True,'pauseVerified':not mobile,'contextLossBlockedExport':True,'record':log,'errors':errs,'external':ext}
+  row={'profile':name,'browser':browser.version,'viewport':size,'renderer':renderer,'dpr':1,'baselineIdleRafMs':a,'candidateIdleRafMs':b,'sampleCount':60,'activeTransferRafMs':active,'actualWebGL':True,'raycastStations':True,'syntheticPointerCancellation':True,'desktopRealMouseDragCancellation':not mobile,'pauseVerified':not mobile,'contextLossBlockedExport':True,'record':log,'errors':errs,'external':ext}
   res.append(row);(out/'browser-results.json').write_text(json.dumps(res,indent=2));print(json.dumps(row),flush=True);ctx.close()
  ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=1,has_touch=True,reduced_motion='reduce')
  p=ctx.new_page();p.add_init_script("const old=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...args){return String(t).includes('webgl')?null:old.call(this,t,...args)}")
