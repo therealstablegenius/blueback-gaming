@@ -1,0 +1,198 @@
+{
+  "schema": "simkit-graphics-checkpoint-v1",
+  "rosterCommit": "5653f869097be2e72c50605dae300e43dc44a756",
+  "baseMain": "c54cb4338a5fbcc3d0813129f242d8aa22d1b2a6",
+  "lastPassLocal": "2026-12-26T18:52:00-06:00",
+  "entries": [
+    {
+      "id": "cdl",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Verify source-backed hazard map, route handoff, mobile controls"
+    },
+    {
+      "id": "yard",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Validate reversing, collision, and accessible controls"
+    },
+    {
+      "id": "aircraft",
+      "lastWorkerPass": "2026-12-26",
+      "state": "prototype-tested-offline-not-integrated",
+      "blockers": "Host integration, actual WebGL/mobile/visual, shared syntax and full regression gates",
+      "next": "Opt-in classroom host integration in independent branch after review"
+    },
+    {
+      "id": "atc",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand fictional traffic scenarios and replay"
+    },
+    {
+      "id": "dump",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Verify virtual interlock and new equipment models"
+    },
+    {
+      "id": "law",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand fictional case record and source-reviewed rubrics"
+    },
+    {
+      "id": "swim",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Verify lap counting, visual technique and accessible controls"
+    },
+    {
+      "id": "broker",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand deterministic replay and accounting reconciliation"
+    },
+    {
+      "id": "barber",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Improve mannequin rig and service progression"
+    },
+    {
+      "id": "blockchain",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Validate toy fork and settlement reconciliation"
+    },
+    {
+      "id": "aircraft-engine",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Build original engine inspection visualization"
+    },
+    {
+      "id": "helicopter",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Build classroom rotorcraft visualization with instructor-reviewed dynamics"
+    },
+    {
+      "id": "airplane-preflight",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Connect scenarios to existing classroom aircraft"
+    },
+    {
+      "id": "tugboat",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop fictional harbor and bridge decision replay"
+    },
+    {
+      "id": "maritime-duo",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop two-vessel harbor visualization"
+    },
+    {
+      "id": "forklift",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop guarded fictional warehouse model"
+    },
+    {
+      "id": "wind-turbine",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop virtual turbine component view"
+    },
+    {
+      "id": "blacksmith",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop nonweapon decorative project visualization"
+    },
+    {
+      "id": "construction",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop fictional site hazard observation scene"
+    },
+    {
+      "id": "bodywork",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand nonclinical consent and boundary scenarios"
+    },
+    {
+      "id": "zoo",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop fictional animal-care environment and welfare log"
+    },
+    {
+      "id": "consent",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Keep nonexplicit adult communication separate from children’s courses"
+    },
+    {
+      "id": "corrections",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Develop humane fictional record accountability and de-escalation"
+    },
+    {
+      "id": "range",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Maintain nonoperational safety and custody exercises"
+    },
+    {
+      "id": "vault",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Improve fictional reconciliation holds and accountability"
+    },
+    {
+      "id": "metacognition",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Add optional evidence and learning reflection"
+    },
+    {
+      "id": "metacognition_ops",
+      "lastWorkerPass": null,
+      "state": "queued",
+      "blockers": "Not worked this pass",
+      "next": "Expand uncertainty and evidence calibration"
+    }
+  ]
+}
+
