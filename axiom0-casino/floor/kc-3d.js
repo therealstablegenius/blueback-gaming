@@ -35,10 +35,12 @@ import { buildCraft, DuctedCraft } from './aero-vehicles.js';
 import { KernelTrack } from './kc-flight.js';
 import { AerospaceTelemetryHUD } from './aerospace-hud.js';
 import { BRIDGE_SLOTS } from './aerospace-bridge-slots.js';
-import { GRID, tileSW, area, nearestOnStreets, STL_DISTRICTS, CORRIDOR_TOWNS, CHI_DISTRICTS, I55_TOWNS, OKC_DISTRICTS, WICHITA_DISTRICTS, TULSA_DISTRICTS, I35_TOWNS, I44_TOWNS, cityAt } from './kc-grid.js';
+import { GRID, tileSW, area, nearestOnStreets, waterAt, STL_DISTRICTS, CORRIDOR_TOWNS, CHI_DISTRICTS, I55_TOWNS, OKC_DISTRICTS, WICHITA_DISTRICTS, TULSA_DISTRICTS, I35_TOWNS, I44_TOWNS, cityAt } from './kc-grid.js';
 import { buildWorldSets } from './kc-stl-landmarks.js';
 import { buildExpansionSets } from './kc-expansion-landmarks.js';
 import { groundResponse } from './kc-terrain-physics.js';
+import { newBalloon, stepBalloon } from './kc-balloon.js';
+import { newBoat, stepBoat } from './kc-boat.js';
 import { CitySigns } from './kc-signs.js';
 import { RoofPhotos, photoOf, ROOF_CREDIT } from './kc-roofs.js';
 import { RealCity } from './kc-real.js';
@@ -132,6 +134,38 @@ async function prepare(tile) {
   const mat = new THREE.MeshStandardMaterial({ color: 0x5f6b4e, roughness: 1 }); tile.ground = new THREE.Mesh(g, mat); tile.ground.receiveShadow = !LOW; tile.ground.userData = { own: true, ground: true, sw };
   if(nasaMode) nasaDrape(tile.ground);
   drape(tile.ground, sw); // the photo arrives when it arrives
+  // Water (Howard, 2026-12-27: "travel all waterways"): the tile's Census hydrography floated
+  // at the level the terrain gives it. Areal outlines are true widths; named streams are
+  // ribbons at the map's stated widths. A stream whose middle sits inside an areal outline
+  // is the same water twice — the outline wins. Levels land on the features for the boat.
+  tile.waterMesh = null;
+  if ((tile.water?.length || tile.streams?.length) && tile.height) {
+    const grp = new THREE.Group(), wm = new THREE.MeshStandardMaterial({ color: 0x2e5f7a, roughness: 0.3, metalness: 0.05, transparent: true, opacity: 0.93 });
+    const levelAt = (pts) => { let lo = Infinity; for (const p of pts) { const h = tile.height(p.x, p.z); if (h !== null && h < lo) lo = h; } return lo === Infinity ? null : lo + 0.25; };
+    for (const w of tile.water || []) {
+      const y = levelAt(w.pts); if (y === null || w.pts.length < 3) continue; w.level = y;
+      const shape = w.pts.map((p) => new THREE.Vector2(p.x - tile.origin.x, p.z - tile.origin.z)), faces = THREE.ShapeUtils.triangulateShape(shape, []), pos = [];
+      for (const p of shape) pos.push(p.x, y, p.y);
+      const idx = []; for (const f of faces) idx.push(f[0], f[1], f[2]);
+      const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gg.setIndex(idx); gg.computeVertexNormals();
+      const m = new THREE.Mesh(gg, wm); m.renderOrder = 1; grp.add(m);
+    }
+    for (const s of tile.streams || []) {
+      const mid = s.pts[Math.floor(s.pts.length / 2)], hit = mid && waterAt(tile, mid.x, mid.z);
+      if (hit && hit.width === undefined) continue; // an areal outline already draws this water
+      const pos = [], idx = [];
+      s.pts.forEach((p, i) => {
+        const q = s.pts[Math.min(i + 1, s.pts.length - 1)], o = s.pts[Math.max(i - 1, 0)], dx = q.x - o.x, dz = q.z - o.z, L = Math.hypot(dx, dz) || 1, nx = -dz / L * s.width / 2, nz = dx / L * s.width / 2, h = tile.height(p.x, p.z);
+        const y = (h === null ? (s.level ?? 0) : h) + 0.25; if (i === Math.floor(s.pts.length / 2)) s.level = y;
+        pos.push(p.x - tile.origin.x - nx, y, p.z - tile.origin.z - nz, p.x - tile.origin.x + nx, y, p.z - tile.origin.z + nz);
+        if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+      });
+      if (s.level === null || s.level === undefined) continue;
+      const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); gg.setIndex(idx); gg.computeVertexNormals();
+      const m = new THREE.Mesh(gg, wm); m.renderOrder = 1; grp.add(m);
+    }
+    if (grp.children.length) tile.waterMesh = grp;
+  }
 }
 // The photo service has nothing past zoom 16, so every quality level asks for 16.
 async function drape(ground, sw) {
@@ -154,6 +188,19 @@ function setNasa(on) { nasaMode=on;if(on)looks('drawn');scene.traverse(o=>{if(o.
 const materials = mapMaterials(kcMaterials(night, { line: new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.8 }) }), { low: LOW, anisotropy: renderer.capabilities.getMaxAnisotropy() }); for (const k of ['road', 'walk', 'line', 'white']) { materials[k].polygonOffset = true; materials[k].polygonOffsetFactor = materials[k].polygonOffsetUnits = k === 'road' ? -2 : k === 'walk' ? -1 : -4; }
 const city = new LiveCity(scene, geo, { materials, ring: LOW ? 2 : 3, prepare, shadows: !LOW, detail: true, step: 14, lift: 0.22, surfaceUV: (l, k, o) => materials[k].map ? mapSurfaceUV(l, k, o) : null, mapFoliage: LOW ? 1 : 2 });
 const ground = (x, z) => { const t = city.tileOf(x, z), e = city.live.get(t.c + ',' + t.r); return e?.tile.height ? e.tile.height(x, z) : null; };
+/** The water under a point: { level, name } or null. Boats float on exactly this. */
+const waterSurfaceAt = (x, z) => { const t = city.tileOf(x, z), e = city.live.get(t.c + ',' + t.r); if (!e) return null; const w = waterAt(e.tile, x, z); return w && w.level !== null && w.level !== undefined ? { level: w.level, name: w.name } : null; };
+/** The nearest launchable water to a point: a spot inside a drawn water feature, on a loaded tile. */
+function findWater(x, z) {
+  let best = null;
+  for (const t of city.near(x, z, 1200)) for (const w of [...(t.water || []), ...(t.streams || [])]) {
+    if (w.level === null || w.level === undefined || !w.pts.length) continue;
+    const cx = w.pts.reduce((a, p) => a + p.x, 0) / w.pts.length, cz = w.pts.reduce((a, p) => a + p.z, 0) / w.pts.length;
+    const tries = [[cx, cz], ...w.pts.map((p) => [p.x + (cx - p.x) * 0.3, p.z + (cz - p.z) * 0.3])];
+    for (const [px, pz] of tries) { if (waterAt(t, px, pz) !== w) continue; const d = Math.hypot(px - x, pz - z); if (!best || d < best.d) best = { x: px, z: pz, level: w.level, name: w.name, d }; break; }
+  }
+  return best;
+}
 // Real roofs and sharp ground from the state's six-inch aerial photos, on the squares around you. Off until someone asks for it on a building's card.
 const roofs = new RoofPhotos(city, { ring: 1, size: LOW ? 1000 : 2000, anisotropy: renderer.capabilities.getMaxAnisotropy(), calm: still, corners: (t) => { const s = tileSW(t.c, t.r); return { sw: geo.toMeters(s.lat, s.lon), ne: geo.toMeters(s.lat + GRID.dLat, s.lon + GRID.dLon) }; },
   onGround: (g, tex) => { if (!g) return; g.userData.sharp = tex; shade(g); } }); roofs.show(false);
@@ -248,6 +295,34 @@ const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
 const ship = buildCraft(), craft = new DuctedCraft().withTrack(new KernelTrack({ mass: 1450, msl0: BASE })), look = { yaw: 0, pitch: 0 }; // flies on the aerospace kernel (kc-flight.js)
  ship.visible = false; scene.add(ship); if (!LOW) ship.traverse((o) => { if (o.isMesh) o.castShadow = !o.material.transparent; });
+// The balloon (Howard, 2026-12-27: "Add hot air balloon as transportation next to fly"):
+// striped envelope, wicker basket, a burner flame that shows while Space is held.
+const balloonMesh = (() => {
+  const g = new THREE.Group(), c = document.createElement('canvas'); c.width = 512; c.height = 256; const x2 = c.getContext('2d'), cols = ['#b3392e', '#f2f0e6', '#274b73', '#f2f0e6', '#d9a441', '#f2f0e6'];
+  for (let i = 0; i < 12; i++) { x2.fillStyle = cols[i % cols.length]; x2.fillRect(Math.floor(i * 512 / 12), 0, Math.ceil(512 / 12) + 1, 256); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const env = new THREE.Mesh(new THREE.SphereGeometry(10.5, 28, 20), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.65 })); env.scale.set(1, 1.12, 1); env.position.y = 14.5; env.castShadow = !LOW; g.add(env);
+  const basket = new THREE.Mesh(new THREE.BoxGeometry(2.4, 1.7, 2.4), new THREE.MeshStandardMaterial({ color: 0x8a6b42, roughness: 0.95 })); basket.position.y = 0.85; g.add(basket);
+  const flame = new THREE.Mesh(new THREE.ConeGeometry(0.55, 1.7, 10), new THREE.MeshStandardMaterial({ color: 0xff7b2f, emissive: 0xff5a00, emissiveIntensity: 2.4, transparent: true, opacity: 0.9 })); flame.position.y = 3.6; flame.visible = false; flame.name = 'flame'; g.add(flame);
+  const lineMat = new THREE.LineBasicMaterial({ color: 0x22242a });
+  for (const [sx, sz] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(sx * 0.95, 1.7, sz * 0.95), new THREE.Vector3(sx * 3.6, 6.4, sz * 3.6)]), lineMat));
+  return g;
+})();
+balloonMesh.visible = false; scene.add(balloonMesh);
+let balloon = null, balloonWasLanded = true;
+// The rental runabout for the waterways (Howard, 2026-12-27: boat rental, all waterways).
+const boatMesh = (() => {
+  const g = new THREE.Group(), hullM = new THREE.MeshStandardMaterial({ color: 0xf2f0e6, roughness: 0.45 }), goldM = new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.5 }), darkM = new THREE.MeshStandardMaterial({ color: 0x1c2733, roughness: 0.3, metalness: 0.3 });
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.8, 5.4), hullM); hull.position.y = 0.42; g.add(hull);
+  const bow = new THREE.Mesh(new THREE.ConeGeometry(1.32, 2.3, 4), hullM); bow.rotation.set(Math.PI / 2, Math.PI / 4, 0); bow.scale.set(1, 1, 0.36); bow.position.set(0, 0.42, 3.75); g.add(bow);
+  const stripe = new THREE.Mesh(new THREE.BoxGeometry(1.94, 0.18, 5.44), goldM); stripe.position.y = 0.68; g.add(stripe);
+  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.62, 1.7), darkM); cabin.position.set(0, 1.05, -0.5); g.add(cabin);
+  const motor = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.8, 0.35), darkM); motor.position.set(0, 0.75, -2.85); g.add(motor);
+  g.traverse((o) => { if (o.isMesh) o.castShadow = !LOW; });
+  return g;
+})();
+boatMesh.visible = false; scene.add(boatMesh);
+let boat = null, boatWasBeached = false;
 let floorY = 0;
 const solids = (x, z, r) => city.near(x, z, r).flatMap((t) => t.colliders || []).filter((c) => x > c.minX - r && x < c.maxX + r && z > c.minZ - r && z < c.maxZ + r);
 const landing = (x, z) => { let g = ground(x, z); if (g === null) g = floorY; for (const c of solids(x, z, 0.5)) if (c.maxY <= craft.y + 1.2) g = Math.max(g, c.maxY); return g; }; // street, or the roof under you
@@ -274,18 +349,25 @@ function setMode(m) {
   if (m === 'orbit') { drive.leave(); cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
   else {
     if (from === 'orbit') { cam.px = cam.x; cam.pz = cam.z; }
-    if (m === 'drive') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 300).flatMap((t) => t.streets.filter((q) => q.cls <= 4)), cam.px, cam.pz); const x = n ? n.x - n.dz * n.street.width / 4 : cam.px, z = n ? n.z + n.dx * n.street.width / 4 : cam.pz; drive.enter(x, z, n ? Math.atan2(n.dx, n.dz) : cam.yaw + Math.PI); say(`Driving ${GARAGE[drive.pick].mine && !GARAGE[drive.pick].small ? '' : 'the '}${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); }
+    if (m === 'drive') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 300).flatMap((t) => t.streets.filter((q) => q.cls <= 5)), cam.px, cam.pz); const x = n ? n.x - n.dz * n.street.width / 4 : cam.px, z = n ? n.z + n.dx * n.street.width / 4 : cam.pz; drive.enter(x, z, n ? Math.atan2(n.dx, n.dz) : cam.yaw + Math.PI); say(`Driving ${GARAGE[drive.pick].mine && !GARAGE[drive.pick].small ? '' : 'the '}${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); } // every road class the map serves (1–5: interstates to service roads) starts a drive — Howard's all-roads rule, 2026-12-27; driving itself was never class-locked
     else drive.leave();
     if (m === 'walk') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 250).flatMap((t) => t.streets.filter((s) => s.cls === 3)), cam.px, cam.pz); if (n) { cam.px = n.x; cam.pz = n.z; if (from === 'orbit') cam.yaw = Math.atan2(-n.dx, -n.dz); } cam.pitch = 0; cam.vy = 0; cam.py = (ground(cam.px, cam.pz) ?? cam.y) + 1.75; }
     else if (m === 'fly') { cam.pitch = -0.3; board(cam.px, cam.pz, cam.yaw + Math.PI, from === 'walk' ? 30 : 110); }
+    else if (m === 'balloon') { balloon = newBalloon(cam.px, cam.pz); balloonWasLanded = true; say('Balloon — hold Space to fire the burner and climb, C to vent and come down. The wind does the driving; altitude is your steering, the higher layers run faster and veer. Land on open ground or a flat roof.'); }
+    else if (m === 'boat') {
+      const spot = findWater(cam.px, cam.pz);
+      if (!spot) { say('No water in sight yet — boats launch on the rivers and lakes. The Missouri River runs past River Market; the Mississippi is at St. Louis.'); return setMode('orbit'); }
+      boat = newBoat(spot.x, spot.z, spot.level, cam.yaw + Math.PI); boatWasBeached = false; cam.px = spot.x; cam.pz = spot.z;
+      say(`On the ${spot.name || 'water'} — W/S throttle, A/D rudder. Shores stop the boat; bridge decks pass overhead.`);
+    }
   }
-  $('paraglider-btn').setAttribute('aria-pressed',String(m==='ride'&&tour.mode==='glide')); ship.visible = m === 'fly'; $('flight').hidden = m !== 'fly'; for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !b.dataset.for.split(' ').includes(m);
+  $('paraglider-btn').setAttribute('aria-pressed',String(m==='ride'&&tour.mode==='glide')); ship.visible = m === 'fly'; balloonMesh.visible = m === 'balloon'; boatMesh.visible = m === 'boat'; $('flight').hidden = !['fly', 'balloon', 'boat'].includes(m); for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !b.dataset.for.split(' ').includes(m);
   const action = document.querySelector('#pad [data-k=Space]');
-  action.textContent = m === 'drive' ? 'BRAKE' : m === 'walk' ? 'JUMP' : m === 'ride' && tour.mode === 'glide' ? 'MOTOR' : 'UP';
-  action.setAttribute('aria-label', m === 'drive' ? 'Hand brake' : m === 'walk' ? 'Jump' : m === 'ride' && tour.mode === 'glide' ? 'Paraglider motor' : 'Up');
+  action.textContent = m === 'drive' ? 'BRAKE' : m === 'walk' ? 'JUMP' : m === 'balloon' ? 'BURN' : m === 'ride' && tour.mode === 'glide' ? 'MOTOR' : 'UP';
+  action.setAttribute('aria-label', m === 'drive' ? 'Hand brake' : m === 'walk' ? 'Jump' : m === 'balloon' ? 'Fire the burner' : m === 'ride' && tour.mode === 'glide' ? 'Paraglider motor' : 'Up');
   const speed = document.querySelector('#pad [data-k=ShiftLeft]'); speed.textContent = m === 'walk' ? 'RUN' : 'JET'; speed.setAttribute('aria-label', m === 'walk' ? 'Run' : 'Jets');
   const wing = m === 'ride' && tour.mode === 'glide'; if (wing) for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !/fly/.test(b.dataset.for) || b.dataset.k === 'ShiftLeft'; $('pad').hidden = !(LOW && m !== 'orbit' && (m !== 'ride' || wing));
-  $('keys').textContent = m === 'ride' ? (tour.mode === 'glide' ? 'A/D turn · Space motor · W speed bar · C brakes · drag to look around' : 'Drag to look around · Get off whenever you like') : m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : 'WASD to walk · drag to look · Shift to run · Space to jump';
+  $('keys').textContent = m === 'ride' ? (tour.mode === 'glide' ? 'A/D turn · Space motor · W speed bar · C brakes · drag to look around' : 'Drag to look around · Get off whenever you like') : m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : m === 'balloon' ? 'Hold Space to burn and climb · C to vent and descend · the wind drives — change altitude to change direction' : m === 'boat' ? 'W/S throttle · A/D rudder · shores beach the boat — S reverses off' : 'WASD to walk · drag to look · Shift to run · Space to jump';
 }
 async function go(lat, lon, label) {
   const t = tileAt(lat, lon); if (!onGrid(t.c, t.r)) return say('That is outside the map.');
@@ -294,7 +376,7 @@ async function go(lat, lon, label) {
   cam.x = cam.px = p.x; cam.z = cam.pz = p.z; if (cam.mode === 'orbit') cam.dist = Math.min(cam.dist, 420); city.at = null;
   const tile = await city.store.load(t.c, t.r); if (!tile) return say(label + ' did not load. Check your connection and try again.');
   const next = new URL(location.href); next.searchParams.set('at', lat.toFixed(5) + ',' + lon.toFixed(5)); history.replaceState(null, '', next.pathname + next.search + next.hash);
-  const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
+  const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); else if (cam.mode === 'balloon') balloon = newBalloon(p.x, p.z); else if (cam.mode === 'boat') { const spot = findWater(p.x, p.z); if (spot) { boat = newBoat(spot.x, spot.z, spot.level, boat ? boat.yaw : 0); cam.px = spot.x; cam.pz = spot.z; } else setMode('orbit'); } say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
 }
 for (const [i, d] of [...DISTRICTS, ...CORRIDOR_TOWNS, ...STL_DISTRICTS, ...I55_TOWNS, ...CHI_DISTRICTS, ...I35_TOWNS, ...WICHITA_DISTRICTS, ...OKC_DISTRICTS, ...I44_TOWNS, ...TULSA_DISTRICTS].entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
 // Companies (Howard, 2026-12-27): "Both these go in the same menu." The living map's two companies —
@@ -323,6 +405,28 @@ const COMPANIES = [
     const sites = document.createElement('div'); sites.className = 'sites';
     for (const s of co.sites) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.addEventListener('click', () => { $('companies').close(); go(s.lat, s.lon, s.go); }); sites.append(b); }
     body.append(h, p, sites);
+  }
+}
+// Trips (Howard, 2026-12-27): "Put in a button to select Oklahoma Chicago St. Louis —
+// always start from Kansas City." Kansas City is the fixed origin of every trip; the
+// button names the destination. Picking one puts you at City Hall, Kansas City, with
+// the corridor named — the driving is the game's own (the corridors are real, ridden
+// both ways in the tests), and Places keeps its jump for anyone who wants it.
+// Road miles are the frozen route modules' own: I-55 St. Louis→Chicago 303.01,
+// I-35 Kansas City→Oklahoma City 359.32, the I-70 corridor Kansas City→St. Louis ~250.
+const KC_HOME = { lat: 39.0998, lon: -94.5783, label: 'Kansas City · City Hall — trip start' };
+const TRIPS = [
+  { key: 'STL', name: 'St. Louis', road: 'I-70 east', miles: '≈250 mi', lat: 38.6332, lon: -90.1994 },
+  { key: 'CHI', name: 'Chicago', road: 'I-70 east to St. Louis, then I-55 north', miles: '≈553 mi', lat: 41.8781, lon: -87.6298 },
+  { key: 'OKC', name: 'Oklahoma City', road: 'I-35 south through Wichita', miles: '≈359 mi', lat: 35.4676, lon: -97.5164 },
+];
+let tripTarget = null;
+{
+  const body = $('trip').querySelector('[data-trip-body]');
+  for (const t of TRIPS) {
+    const b = document.createElement('button'); b.type = 'button'; b.textContent = `${t.name} — ${t.road} · ${t.miles}`;
+    b.addEventListener('click', () => { $('trip').close(); tripTarget = t; go(KC_HOME.lat, KC_HOME.lon, KC_HOME.label).then(() => say(`Trip set: Kansas City → ${t.name}. The road is ${t.road}, ${t.miles}. Drive it from here, or jump from Places.`)); });
+    body.append(b);
   }
 }
 $('find').addEventListener('submit', async (e) => {
@@ -411,9 +515,11 @@ $('city-news-btn').addEventListener('click', async () => {
 $('city-news').addEventListener('close', () => clearInput());
 $('companies-btn').addEventListener('click', () => { const d = $('companies'); if (d.open) return; clearInput(); d.showModal(); });
 $('companies').addEventListener('close', () => clearInput());
+$('trip-btn').addEventListener('click', () => { const d = $('trip'); if (d.open) return; clearInput(); d.showModal(); });
+$('trip').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || $('trip').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) {clearInput();transportAudio.stopAll();} });
@@ -557,6 +663,29 @@ function frame(now) {
       const p = 0.24 + look.pitch, d = 13 + craft.speed * 0.045, k = Math.cos(p) * d, want = V3.set(craft.x + Math.sin(cam.yaw) * k, craft.y + 1.6 + Math.sin(p) * d, craft.z + Math.cos(cam.yaw) * k), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1);
       camera.position.copy(want); camera.lookAt(craft.x, craft.y + 2, craft.z); cam.x = craft.x; cam.z = craft.z; cam.py = want.y;
     }
+    else if (cam.mode === 'balloon' && balloon) {
+      const g = ground(balloon.x, balloon.z);
+      if (g !== null) {
+        const wasLanded = balloon.landed;
+        balloon = stepBalloon(balloon, { burn: pressed('Space'), vent: pressed('KeyC') }, dt, souls.world.minute, g);
+        if (!onGrid(...Object.values(city.tileOf(balloon.x, balloon.z)))) { balloon.x = cam.px; balloon.z = cam.pz; balloon.vx *= -0.3; balloon.vz *= -0.3; say('That is the edge of the map — the wind turns you back.'); }
+        balloonMesh.position.set(balloon.x, g + balloon.alt, balloon.z);
+        balloonMesh.traverse((o) => { if (o.name === 'flame') o.visible = pressed('Space') && !balloon.landed; });
+        if (balloon.landed && !wasLanded) say('Down. The balloon rests here — hold Space to burn and lift off again.');
+        cam.px = balloon.x; cam.pz = balloon.z; cam.x = balloon.x; cam.z = balloon.z; cam.py = g + balloon.alt;
+        const yaw = cam.yaw + look.yaw, want = V3.set(balloon.x + Math.sin(yaw) * 30, g + balloon.alt + 7, balloon.z + Math.cos(yaw) * 30), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.5);
+        camera.position.lerp(want, Math.min(1, dt * 4)); camera.lookAt(balloon.x, g + balloon.alt + 5, balloon.z);
+      }
+    }
+    else if (cam.mode === 'boat' && boat) {
+      boat = stepBoat(boat, { ahead: f, turn: -s }, dt, (x, z) => { const w = waterSurfaceAt(x, z); return w ? w.level : null; });
+      if (boat.beached && !boatWasBeached) say('Aground on the shore — S reverses you off.');
+      boatWasBeached = boat.beached;
+      boatMesh.position.set(boat.x, boat.level + 0.1 + Math.sin(now / 700) * 0.05, boat.z); boatMesh.rotation.set(0, boat.yaw, 0);
+      cam.px = boat.x; cam.pz = boat.z; cam.x = boat.x; cam.z = boat.z;
+      const yaw = boat.yaw + Math.PI + look.yaw, want = V3.set(boat.x + Math.sin(yaw) * 11, boat.level + 4.2, boat.z + Math.cos(yaw) * 11), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.2);
+      camera.position.lerp(want, Math.min(1, dt * 5)); camera.lookAt(boat.x, boat.level + 1, boat.z); cam.yaw = yaw; cam.py = boat.level + 1.75;
+    }
     else {
       const L = Math.hypot(f, s) || 1, v = (fast ? 9 : 3.6) * dt / L * groundResponse(city, cam.px, cam.pz, { small: true }).top; let x = cam.px + (-sn * f + cs * s) * v, z = cam.pz + (-cs * f - sn * s) * v; const R = 0.45; // soft ground slows the walk too — same terrain physics, every mode
       for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)), ex = x - qx, ez = z - qz, d = Math.hypot(ex, ez); if (d < R) { if (d > 1e-4) { x += ex / d * (R - d); z += ez / d * (R - d); } else { x = cam.px; z = cam.pz; } } }
@@ -577,7 +706,7 @@ function frame(now) {
     say('City Hall video · use the video controls to play or hear it.');
   }
 
-  const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
+  const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' || cam.mode === 'boat' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'balloon' && balloon ? { x: balloon.x, z: balloon.z, low: balloon.alt < 18 } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
   airNPC.update(dt, cam.mode === 'orbit' || cam.mode === 'fly');
   airportTraffic.update(dt,cam.mode==='orbit'||cam.mode==='fly',camera);
   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
@@ -593,7 +722,7 @@ function frame(now) {
     workZones.update({ x, z, hide:real.active || cam.mode === 'fly' });
     furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
     if (real.active) { real.mark(); googleLine.lastElementChild.textContent = real.words(); googleLine.style.bottom = innerHeight - $('tools').getBoundingClientRect().top + 8 + 'px'; } // clear of the buttons, on any screen
-    const w = city.locate(x, z), g = geo.toLatLon(x, z); if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); }
+    const w = city.locate(x, z), g = geo.toLatLon(x, z); if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; if (cam.mode === 'balloon' && balloon) $('flight').textContent = balloon.landed ? 'Balloon · on the ground — hold Space to burn and lift' : `Balloon · ${Math.round(balloon.alt).toLocaleString()} m up · wind ${balloon.wind ? balloon.wind.speed.toFixed(1) : '—'} m/s — climb or sink to steer`; if (cam.mode === 'boat' && boat) $('flight').textContent = boat.beached ? 'Boat · aground — S reverses off the shore' : `Boat · ${Math.abs(boat.v * 2.237).toFixed(0)} mph`; $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); }
   const fov = cam.mode === 'fly' && !still ? 55 + craft.speed * 0.13 : 55; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
   if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * renderer.getPixelRatio())) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
   real.update(dt, x, z);
@@ -609,7 +738,7 @@ function aeroHud(off) {
   if (!telemetry.hud) { telemetry.hud = new AerospaceTelemetryHUD(document.body); telemetry.hud.canvas.style.zIndex = 'auto'; V.after(telemetry.hud.canvas); } // right over the 3D view, under every panel, button and toast
   telemetry.hud.canvas.style.display = ''; telemetry.hud.render(track.snapshot(telemetry.snap));
 }
-window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, simkit, citizens: simkit.citizens, tunnels: simkit.tunnels, goTunnel: (id) => simkit.goTunnel(id), kmkcAmbience: simkit.ambience, worldSets, hold: false };
+window.KC3D = { real, roofs, looks, get look() { return look3; }, homes, homePhotos, showHomes, hall, worldMap, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, airNPC, airportTraffic, observedAir, observedRail, airport, transportAudio, callManager, livingCity, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, kmkcScenarios, simkit, citizens: simkit.citizens, tunnels: simkit.tunnels, goTunnel: (id) => simkit.goTunnel(id), kmkcAmbience: simkit.ambience, worldSets, get balloon() { return balloon; }, get boat() { return boat; }, waterSurfaceAt, get trip() { return tripTarget; }, trips: TRIPS, kcHome: KC_HOME, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if(worldMap.enabled&&params.get('tab')==='world-map')mapNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();

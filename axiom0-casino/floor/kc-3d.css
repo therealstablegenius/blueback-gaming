@@ -12,6 +12,7 @@ h1 { font-size: 19px; line-height: 1.2; margin-bottom: 9px; }
 #find { display: flex; gap: 6px; }
 #find input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 8px 11px; color: #eef2f8; background: #05080e; border: 1px solid #4b5566; border-radius: 8px; }
 #found { display: grid; gap: 5px; margin-top: 7px; } #found button { text-align: left; }
+#companies .sites { display: grid; gap: 5px; } #companies .sites button { text-align: left; } #trip .sites { display: grid; gap: 5px; } #trip .sites button { text-align: left; }
 #say { margin-top: 8px; color: #b8c2d1; font-size: 13px; min-height: 18px; }
 #where { top: calc(12px + env(safe-area-inset-top)); right: 12px; width: 184px; padding: 11px; display: grid; gap: 2px; font-size: 13px; }
 #radar { width: 160px; height: 160px; border-radius: 50%; background: #05080e; margin-bottom: 7px; }

@@ -117,9 +117,20 @@ export function decodeTile(t, toMeters) {
   }
   return { c: t.c, r: t.r, missing: t.missing || [], origin: at(GRID.dLon * 5e5, GRID.dLat * 5e5), streets,
     buildings: t.b.map(([h, kind, a]) => ({ h: h / 10, kind, pts: line(a) })),
-    addresses: t.a.map(([num, s, x, y, zip]) => ({ num: String(num), street: t.n[s], zip, ...at(x, y) })) };
+    addresses: t.a.map(([num, s, x, y, zip]) => ({ num: String(num), street: t.n[s], zip, ...at(x, y) })),
+    // Water (Census TIGER hydrography): areal outlines are true widths; named streams carry
+    // the map's stated width. `level` is filled in by the renderer from the terrain.
+    water: (t.w || []).map(([name, a]) => ({ name, pts: line(a), level: null })),
+    streams: (t.wl || []).map(([name, width, a]) => ({ name, width, pts: line(a), level: null })) };
 }
 const inPoly = (p, x, z) => { let k = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i].z > z) !== (p[j].z > z) && x < p[j].x + (z - p[j].z) / (p[i].z - p[j].z) * (p[i].x - p[j].x)) k = !k; return k; };
+/** The water at a point of this tile, or null: areal outlines by containment, named
+ *  streams by half their stated width from the centre line. Boats float on this. */
+export function waterAt(tile, x, z) {
+  for (const w of tile.water || []) if (w.pts.length > 2 && inPoly(w.pts, x, z)) return w;
+  for (const s of tile.streams || []) if (s.pts.length > 1 && edgeDist(s.pts, x, z) <= s.width / 2) return s;
+  return null;
+}
 const edgeDist = (p, x, z) => { let d = Infinity; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[j], b = p[i], dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2)); d = Math.min(d, Math.hypot(x - a.x - dx * t, z - a.z - dz * t)); } return d; };
 const overlap = (P, Q) => { // two convex outlines, separating axis
   for (const R of [P, Q]) for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], nx = b.z - a.z, nz = a.x - b.x; let p0 = Infinity, p1 = -Infinity, q0 = Infinity, q1 = -Infinity;

@@ -74,6 +74,7 @@ export class LiveCity {
       e.group = new THREE.Group(); e.group.position.set(tile.origin.x, 0, tile.origin.z);
       for (const [k, l] of Object.entries(built.layers)) { const m = mesh(l, this.materials[k], this.surfaceUV?.(l, k, tile.origin)); const flat = k === 'road' || k === 'walk' || k === 'line' || k === 'white'; m.receiveShadow = this.shadows; m.castShadow = this.shadows && !flat; if (tile.height && flat) m.renderOrder = 1; m.userData.layer = k; e.group.add(m); }
       if (tile.ground) e.group.add(tile.ground);
+      if (tile.waterMesh) e.group.add(tile.waterMesh);
       this.group.add(e.group); this.onTile?.(tile);
     }
     this.live.set(key, e); this.tally();
