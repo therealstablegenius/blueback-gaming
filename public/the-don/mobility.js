@@ -205,7 +205,7 @@ function menuControls(){
  const root=state?.status==='complete'?$('result'):inspectionOpen()?$('vehicle-inspection'):$('hangar');
  return [...root.querySelectorAll('button,select')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
 }
-function menuPad(edges){
+function menuPad(edges,buttons){
  // Give Back priority over selection or navigation. A fresh edge backs out
  // exactly one level; a held B cannot cascade from pause to hangar to mission.
  // The existing link owns standalone navigation and the same-origin embedded
@@ -217,7 +217,7 @@ function menuPad(edges){
   return;
  }
  const controls=menuControls();if(!controls.length)return;
- const direction=menuDirection(edges),accept=edges.includes(0);
+ const direction=menuDirection(edges,buttons),accept=edges.includes(0);
  if(direction==='cancel'||(!direction&&!accept))return;
  const index=controls.indexOf(document.activeElement);
  if(index<0){
@@ -251,7 +251,7 @@ function pollPad(){
  }
  if(pad.lost&&state?.status==='playing'){pause();return {...pad,x:0,y:0,power:0,edges:[]}}
  if(!pad.armed)return pad;
- if(!state||state.status==='complete'){if(pad.edges.length)menuPad(pad.edges);return pad}
+ if(!state||state.status==='complete'){if(pad.edges.length)menuPad(pad.edges,pad.buttons);return pad}
  if(pad.edges.includes(9)){pause();return {...pad,x:0,y:0,power:0,edges:[]}}
  if(state.status==='paused'&&pad.edges.includes(1)){hangar();return pad}
  // Match the on-screen camera/light controls even while paused. Both use

@@ -30,15 +30,16 @@ function jumpDomain(controls,active,direction){
 // At most one command per fresh edge. Up/down changes focus; left/right
 // adjusts native select options (or moves focus elsewhere); A activates the
 // actual existing button/link. Back takes priority over every other edge.
-export function navigateMenu(root,edges,back){
+export function navigateMenu(root,edges,back,buttons){
  if(!edges.length)return false;
  if(edges.includes(1)){back?.();return true;}
  const controls=menuControls(root),doc=root.ownerDocument;
  if(!controls.length)return false;
  const previousDomain=edges.includes(4),nextDomain=edges.includes(5);
- if((previousDomain||nextDomain)&&jumpDomain(controls,doc.activeElement,Number(nextDomain)-Number(previousDomain)))return true;
+ const opposingDomains=buttons?buttons[4]&&buttons[5]:previousDomain&&nextDomain;
+ if((previousDomain||nextDomain||opposingDomains)&&jumpDomain(controls,doc.activeElement,opposingDomains?0:Number(nextDomain)-Number(previousDomain)))return true;
  const index=controls.indexOf(doc.activeElement);
- const direction=menuDirection(edges),accept=edges.includes(0);
+ const direction=menuDirection(edges,buttons),accept=edges.includes(0);
  if(direction==='cancel')return true;
  if(!direction&&!accept)return false;
  if(index<0){controls[0].focus();return true;} // never activate on entry
@@ -86,7 +87,7 @@ export function createCampaignMenuPad({doc,getScope,getPads}){
    let pads;try{pads=getPads();}catch{pads=[];}
    const reading=pad.poll(pads);
    showHint(scope.root,reading.connected,reading.armed);
-   if(reading.armed)navigateMenu(scope.root,reading.edges,next.back);
+   if(reading.armed)navigateMenu(scope.root,reading.edges,next.back,reading.buttons);
   },
   reset:clearScope
  };

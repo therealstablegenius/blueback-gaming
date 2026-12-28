@@ -113,3 +113,23 @@ test('conflicting D-pad chords consume the action edge, and select changes skip 
  navigateMenu(main,[14]);assert.equal(select.selectedIndex,0);assert.equal(changes,2);
  navigateMenu(main,[14]);assert.equal(select.selectedIndex,0);assert.equal(changes,2);
 });
+
+test('locker opposing direction and shoulder chords remain canceled when pressed on different polls',()=>{
+ const f=fixture(),{main,doc,select,preview,link}=f;
+ const a={id:'Infantry'},b={id:'Protection'};
+ for(const [control,group] of [[preview,a],[link,b]]){
+  const prior=control.closest.bind(control);control.closest=selector=>selector==='#equipment-catalog section'?group:prior(selector);
+ }
+ const pairs=[[14,15],[15,14],[12,13],[13,12],[4,5],[5,4]];
+ for(const [first,second] of pairs){
+  f.set();select.focus();f.set(first);
+  preview.focus();const focused=doc.activeElement;
+  f.set(first,second);assert.equal(doc.activeElement,focused);
+  f.set(first,second,0);assert.equal(preview.clicks,0);
+  f.set(first,second);f.set(first,second,0);assert.equal(preview.clicks,0);
+  f.set(0);assert.equal(preview.clicks,0,'releasing only directions must not activate held A');
+  f.set();assert.equal(doc.activeElement,preview);
+ }
+ f.set(0);assert.equal(preview.clicks,1);
+ f.set();f.set(4,5);f.set(4,5,1,0);assert.equal(main.backs,1);assert.equal(preview.clicks,1);
+});

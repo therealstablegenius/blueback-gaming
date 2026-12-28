@@ -24,7 +24,7 @@ export class MobilityInput {
   }
   const edges=buttons.flatMap((b,i)=>b&&!this.previous[i]?[i]:[]);
   this.previous=buttons;
-  return {connected:true,lost,armed:true,x,y,power:Number(buttons[5])-Number(buttons[4]),edges};
+  return {connected:true,lost,armed:true,x,y,power:Number(buttons[5])-Number(buttons[4]),edges,buttons};
  }
 }
 
@@ -50,12 +50,15 @@ export class MobilityMotion {
  }
 }
 
-// Menu movement is a single command. Opposing directions cancel; an
-// intentional vertical edge takes precedence over a horizontal edge.
-// A cancelled directional chord must not fall through to activation.
-export function menuDirection(edges){
+// Menu movement is a single command. Check the current button snapshot as
+// well as fresh edges, so staggered opposing presses cannot become a move
+// or fall through to A. A fresh unopposed vertical edge still takes priority
+// over horizontal motion; held directions themselves never repeat.
+export function menuDirection(edges,buttons){
+ const pressed=i=>buttons?!!buttons[i]:edges.includes(i);
+ const verticalConflict=pressed(12)&&pressed(13),horizontalConflict=pressed(14)&&pressed(15);
  const up=edges.includes(12),down=edges.includes(13),left=edges.includes(14),right=edges.includes(15);
- if(up!==down)return up?'up':'down';
- if(left!==right)return left?'left':'right';
- return up||down||left||right?'cancel':null;
+ if(!verticalConflict&&up!==down)return up?'up':'down';
+ if(!horizontalConflict&&left!==right)return left?'left':'right';
+ return verticalConflict||horizontalConflict||up||down||left||right?'cancel':null;
 }

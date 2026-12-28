@@ -393,3 +393,28 @@ test('hangar selection uses one directional command and never dispatches a no-op
  tap(15);assert.equal(select.selectedIndex,4);assert.equal(changes,1);
  tap(14);assert.equal(select.selectedIndex,2);assert.equal(changes,2);
 });
+
+test('staggered opposing D-pad presses cannot start or dismiss a vehicle preview across all role and episode contexts',()=>{
+ for(const role of ['don','ally'])for(let episode=1;episode<=9;episode++)for(const embedded of [false,true]){
+  const f=fixture(role,episode,embedded?'dustkart':'zephyr',{embedded,autoStart:false}),$=f.$;
+  const press=(...buttons)=>{f.set(buttons);f.tick()};
+  const pairs=[[12,13],[13,12],[14,15],[15,14]];
+  f.tick();
+  for(const [first,second] of pairs){
+   press();$('start').focus();press(first);$('start').focus();
+   press(first,second);assert.equal($('hangar').ownerDocument.activeElement,$('start'));
+   press(first,second,0);assert.equal(f.snap(),null);
+   press(first,second);press(first,second,0);assert.equal(f.snap(),null);
+   press(0);assert.equal(f.snap(),null,'releasing direction while A is held does not start');
+  }
+  press();$('inspect-vehicle').click();
+  for(const [first,second] of pairs){
+   press();$('vehicle-preview-close').focus();press(first);$('vehicle-preview-close').focus();
+   press(first,second);assert.equal($('hangar').ownerDocument.activeElement,$('vehicle-preview-close'));
+   press(first,second,0);assert.equal($('vehicle-inspection').hidden,false);
+  }
+  press();press(0);assert.equal($('vehicle-inspection').hidden,true);
+  press();$('start').focus();press(0);assert.equal(f.snap()?.status,'playing');
+  assert.equal(f.snap().role,role);assert.equal(f.snap().episode,episode);
+ }
+});

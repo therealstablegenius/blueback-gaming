@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {MobilityInput} from '../public/the-don/mobility-input.js';
+import {MobilityInput,menuDirection} from '../public/the-don/mobility-input.js';
 const pad=(buttons=[],axes=[0,0],index=0,mapping='standard')=>({connected:true,id:'virtual',index,mapping,axes,buttons:Array.from({length:16},(_,i)=>({pressed:buttons.includes(i),value:buttons.includes(i)?1:0}))});
 test('controller neutral handshake; deadzone, finite axes and opposing power',()=>{
  const c=new MobilityInput();
@@ -22,4 +22,21 @@ test('controller disconnect, replacement and focus reset ignore stale commands',
  const swap=c.poll([pad([0],[1,0],1)]);assert.equal(swap.lost,true);assert.equal(swap.armed,false);
  assert.equal(c.poll([pad([],[],1)]).armed,true);c.reset();
  assert.deepEqual(c.poll([pad([0])]).edges,[]);assert.equal(c.poll([pad([],[0,0],0,'')]).connected,false);
+});
+
+test('staggered opposing directions suppress accepts without replaying held input',()=>{
+ const c=new MobilityInput();c.poll([pad()]);
+ let r=c.poll([pad([12])]);assert.equal(menuDirection(r.edges,r.buttons),'up');
+ r=c.poll([pad([12,13])]);assert.deepEqual(r.edges,[13]);assert.equal(menuDirection(r.edges,r.buttons),'cancel');
+ r=c.poll([pad([0,12,13])]);assert.deepEqual(r.edges,[0]);assert.equal(menuDirection(r.edges,r.buttons),'cancel');
+ // A valid orthogonal fresh edge still wins. Release will not manufacture a move.
+ r=c.poll([pad([12,13,15])]);assert.equal(menuDirection(r.edges,r.buttons),'right');
+ r=c.poll([pad([13,15])]);assert.deepEqual(r.edges,[]);assert.equal(menuDirection(r.edges,r.buttons),null);
+ r=c.poll([pad([0,13,15])]);assert.equal(menuDirection(r.edges,r.buttons),null);
+ r=c.poll([pad()]);assert.deepEqual(r.edges,[]);
+ r=c.poll([pad([14])]);assert.equal(menuDirection(r.edges,r.buttons),'left');
+ r=c.poll([pad([14,15])]);assert.equal(menuDirection(r.edges,r.buttons),'cancel');
+ r=c.poll([pad([0,14,15])]);assert.equal(menuDirection(r.edges,r.buttons),'cancel');
+ r=c.poll([pad()]);assert.deepEqual(r.edges,[]);
+ r=c.poll([pad([0])]);assert.equal(menuDirection(r.edges,r.buttons),null);
 });
