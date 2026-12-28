@@ -29,11 +29,26 @@ const sfx = {
 };
 
 /* ---------- building the table ---------- */
+// Original, numbered French-suit layouts. Coordinates are CSS classes, not artwork.
+// Keep all decoration out of hit testing and the accessibility tree.
+function numberedPips(rank, suit) {
+  const columns = rows => rows.flatMap(y => [['l', y], ['r', y]]);
+  const center = (...rows) => rows.map(y => ['c', y]);
+  const outer = columns([30, 70]), six = columns([30, 50, 70]), eight = columns([30, 42, 58, 70]);
+  const layouts = {
+    2: center(30, 70), 3: center(30, 50, 70), 4: outer, 5: [...outer, ...center(50)],
+    6: six, 7: [...six, ...center(38)], 8: [...six, ...center(38, 62)],
+    9: [...eight, ...center(50)], 10: [...eight, ...center(34, 66)]
+  };
+  return `<span class="number-pips${rank >= 9 ? ' dense' : ''}" aria-hidden="true">${layouts[rank].map(([x, y]) =>
+    `<span class="number-pip p-${x} p-${y}${y > 50 ? ' p-inverted' : ''}">${suit}</span>`).join('')}</span>`;
+}
+
 function makeCard(c) {
   const el = document.createElement('div'), rank = R.RANKS[c.r - 1], suit = R.SUITS[c.s];
   el.className = 'card ' + (R.isRed(c) ? 'red' : 'black');
   el.dataset.id = R.cardId(c);
-  const center = c.r > 10 ? `<span class="pip court" data-suit="${suit}">${rank}</span>` : `<span class="pip">${suit}</span>`;
+  const center = c.r > 10 ? `<span class="pip court" data-suit="${suit}">${rank}</span>` : c.r === 1 ? `<span class="pip">${suit}</span>` : numberedPips(c.r, suit);
   el.innerHTML = `<div class="face"><span class="corner tl">${rank}<i>${suit}</i></span>${center}<span class="corner br">${rank}<i>${suit}</i></span></div><div class="back"></div>`;
   el.setAttribute('aria-label', `${rank} of ${['spades', 'hearts', 'diamonds', 'clubs'][c.s]}`);
   board.appendChild(el);

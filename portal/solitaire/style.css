@@ -66,3 +66,21 @@ button[aria-pressed=false]{opacity:.6;text-decoration:line-through}
 @media (prefers-reduced-motion: reduce) {
   .card.hint, .slot.hint { animation: none; outline: 3px solid #ffd77a; outline-offset: 2px; }
 }
+
+
+/* Original paper-card finish. Dimensions, z order, colors and hit areas stay unchanged. */
+.card .face {
+  background: linear-gradient(145deg,#fffef9 0%,#fbf7eb 56%,#eee6d6 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.65), inset 0 -1px 1px rgba(77,61,39,.23);
+}
+.number-pips { position:absolute; inset:0; pointer-events:none; }
+.number-pip {
+  position:absolute; transform:translate(-50%,-50%);
+  font:calc(var(--cw)*.17)/1 Georgia,"Times New Roman",serif;
+}
+.number-pips.dense .number-pip { font-size:calc(var(--cw)*.15); }
+.number-pip.p-inverted { transform:translate(-50%,-50%) rotate(180deg); }
+.p-l { left:33%; } .p-c { left:50%; } .p-r { left:67%; }
+.p-30 { top:30%; } .p-34 { top:34%; } .p-38 { top:38%; }
+.p-42 { top:42%; } .p-50 { top:50%; } .p-58 { top:58%; }
+.p-62 { top:62%; } .p-66 { top:66%; } .p-70 { top:70%; }
