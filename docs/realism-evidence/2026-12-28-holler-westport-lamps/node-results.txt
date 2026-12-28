@@ -1,0 +1,17 @@
+{"poles":14,"oldMeshCalls":42,"afterMeshCalls":2,"highTriangles":7840,"touchTriangles":3584}
+✔ existing route station count and projected distance (3.042595ms)
+✔ every alternating fixture projects its 1.8288m arm toward the route (0.508837ms)
+✔ nominal KCMO dimensional reference and proper rigid transforms (0.229927ms)
+✔ ground base, lens, finite correctly sized geometry and normal lengths (desktop) (54.891933ms)
+✔ ground base, lens, finite correctly sized geometry and normal lengths (touch) (10.638431ms)
+✔ preserves six-light cap and aligns emitting source with modeled lenses (23.009341ms)
+✔ mobile reduction and scene-owned material/geometry lifecycle (16.06746ms)
+✔ empty placements create no geometries or lights (1.099397ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 341.678627
