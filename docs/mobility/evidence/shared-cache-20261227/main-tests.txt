@@ -1,0 +1,12 @@
+✔ air one heap coalesces two request clients (101.948079ms)
+✔ air 4 independent heaps prove broker boundary, not a provider measurement (208.108475ms)
+✔ rail one heap coalesces two request clients (62.262292ms)
+✔ rail 4 independent heaps prove broker boundary, not a provider measurement (225.052993ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 757.913549
