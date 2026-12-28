@@ -86,3 +86,18 @@ test('freedom of movement: no airspace blocks anywhere; the drive start takes ev
   assert.ok(kc3d.includes('q.cls <= 5'), 'the drive spawn snap accepts all served road classes (1–5)');
   assert.ok(!kc3d.includes('q.cls <= 4'), 'the old class-4 snap cap is gone');
 });
+
+// Static entry-point dependencies must survive the explicit publish allowlist.
+// The build's module verifier remains the final, independent integrity gate.
+test('build inventory ships the two mode modules and the public safety manager', () => {
+  const build = readFileSync('deploy/build-casino.mjs', 'utf8');
+  const lists = [...build.matchAll(/^(?:const floorFiles\s*=\s*\[([^\]]*)\]|floorFiles\.push\(([^)]*)\))/gm)];
+  const names = new Set(lists.flatMap(([, array, pushed]) =>
+    [...(array ?? pushed).matchAll(/['"]([^'"]+)['"]/g)].map(([, name]) => name)));
+  const required = ['kc-balloon.js', 'kc-boat.js', 'public-safety-manager.js'];
+  for (const name of required) {
+    assert.ok(kc3d.includes("from './" + name + "'"), name + ' imported by KC-3D');
+  }
+  assert.deepEqual(required.filter(name => !names.has(name)), [],
+    'missing static KC-3D imports in the casino build inventory');
+});
