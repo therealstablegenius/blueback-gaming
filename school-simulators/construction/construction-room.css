@@ -3,3 +3,7 @@
 
 .layout{align-items:start}
 #view{background:#b0c0c2}#feedback{color:#c8f4d9}.panel .buttons button{flex:1 1 30%}.panel .legend{padding:0}.state{font-weight:700;color:#bdf9d8}#barrierState{font-size:.9rem}#objective{font-size:.94rem}.danger{color:#ffd390!important}
+
+.sensor{margin:12px 0;padding:12px;border:1px solid #426478;border-radius:10px;background:#102234}
+.sensor h3{font-size:.96rem;margin:0;color:#c9f3ed}.sensor #sensorState{font-size:.75rem;overflow-wrap:anywhere}
+.sensor p{font-size:.83rem;color:#b9cbd6;margin:9px 0 0}.sensor button{width:100%}

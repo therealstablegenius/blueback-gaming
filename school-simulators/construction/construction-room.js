@@ -1,19 +1,23 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
-import {DT,M,createRun,command,insertBarrier,canInsert,step,eligible,record,gap,report} from './construction-core.js';
+import {DT,M,createRun,command,insertBarrier,canInsert,step,eligible,record,gap,report,dropSignal,sensorAge,sensorStatus} from './construction-core.js';
 const $=s=>document.querySelector(s),canvas=$('#view'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
-const controls=['advance','reverse','brake','fault','record','reset','export','overview','detail'].map(x=>$('#'+x));
-const instruction='Advance, brake and stop in the marked bay. Record only when stationary. Try the virtual barrier in a separate run.';
-let s=createRun(),scene,camera,renderer,cart,barrier,marker,observer,detail=false,ready=false,active=!document.hidden,raf=0,last=0,acc=0,lastUI=0,dirty=true,wheels=[];
+const controls=['advance','reverse','brake','fault','dropSignal','record','reset','export','overview','detail'].map(x=>$('#'+x));
+const instruction='Advance, brake and stop in the marked bay. Record only when stationary. Try the virtual barrier or sensor signal dropout in a separate run.';
+let s=createRun(),scene,camera,renderer,cart,barrier,marker,sensorLens,sensorBeam,observer,detail=false,ready=false,active=!document.hidden,raf=0,last=0,acc=0,lastUI=0,dirty=true,wheels=[];
 const msg=v=>{const e=$('#feedback');if(e.textContent!==v)e.textContent=v;};
 function ui(){
  $('#position').textContent=s.x.toFixed(3);$('#velocity').textContent=s.v.toFixed(3);$('#command').textContent=['Reverse','Brake','Advance'][s.command+1];$('#gap').textContent=s.barrier?gap(s).toFixed(3):'—';
  $('#barrierState').textContent=s.contact?'Guard contact':s.interlock?'Latched stop':s.barrier?'Barrier inserted':'Clear';$('#barrierState').classList.toggle('danger',s.interlock);
  $('#bay').textContent=s.x>=M.bayMin&&s.x<=M.bayMax?(s.v===0?'Stopped in bay':'Moving in bay'):'Outside bay';
- for(const id of ['advance','reverse','brake'])$('#'+id).disabled=!ready||s.interlock||s.complete;
+ for(const id of ['advance','reverse','brake'])$('#'+id).disabled=!ready||s.interlock||s.complete||(!s.sensor.connected&&id!=='brake');
+ $('#sensorState').textContent=sensorStatus(s);$('#sensorState').classList.toggle('danger',!s.sensor.connected);
+ $('#sampleSequence').textContent=String(s.sensor.sequence);$('#sampleAge').textContent=sensorAge(s).toFixed(3);
+ $('#sampleGap').textContent=s.sensor.gap===null?'—':s.sensor.gap.toFixed(3);
+ $('#dropSignal').disabled=!ready||s.complete||s.interlock||!s.sensor.connected;
  $('#fault').disabled=!ready||!canInsert(s);$('#record').disabled=!ready||!eligible(s);
  for(const id of ['reset','export','overview','detail'])$('#'+id).disabled=!ready;
- $('#objective').textContent=s.complete?'Observation recorded — exercise complete.':s.interlock?'Interlock latched. Reset for a new run.':s.barrier?'Barrier inserted. Advance to observe the model stop.':instruction;
+ $('#objective').textContent=s.complete?'Observation recorded — exercise complete.':s.interlock?(s.faultReason==='sensor-stale'?'Synthetic measurement stale. Brake latched; reset to retry.':'Interlock latched. Reset for a new run.'):!s.sensor.connected?'Signal interrupted; watch simulated sample age and braking.':s.barrier?'Barrier inserted. Advance to observe the model stop.':instruction;
 }
 const mat=(color,roughness=.65,metalness=.12)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(parent,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);parent.add(o);return o;}
@@ -36,6 +40,11 @@ function build(){
   for(let z of [-.34,.34]){const pivot=new THREE.Group();pivot.position.set(x,.23,z);cart.add(pivot);
    cyl(pivot,M.wheelR,.11,0,0,0,black);cyl(pivot,.085,.12,0,0,0,rail);box(pivot,.022,.19,.128,0,0,0,orange);wheels.push(pivot);}
  }
+ // Original simplified sensor pod; beam is a symbolic signal, not measured range.
+ box(cart,.105,.15,.22,.43,.48,0,black);box(cart,.036,.105,.15,.492,.48,0,rail);
+ sensorLens=mat(0x65d7ac,.24,.2);sensorLens.emissive.setHex(0x258c62);sensorLens.emissiveIntensity=.55;
+ box(cart,.022,.062,.105,.515,.48,0,sensorLens);
+ sensorBeam=box(cart,.52,.026,.032,.78,.48,0,new THREE.MeshBasicMaterial({color:0x6ae1b7,transparent:true,opacity:.7,depthWrite:false}));
  // Original assets retained as non-interactive site context and obstacle.
  const scaffold=model({model:'scaffold'});scaffold.scale.setScalar(.54);scaffold.position.set(-2.2,0,-1.5);scene.add(scaffold);
  const crate=model({model:'crate'});crate.scale.setScalar(.5);crate.position.set(2.7,0,-1.5);scene.add(crate);
@@ -47,6 +56,9 @@ function build(){
 function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();dirty=true;}
 function draw(){
  cart.position.x=s.x;for(const wheel of wheels)wheel.rotation.z=-s.travel/M.wheelR;
+ sensorBeam.visible=s.sensor.connected&&!s.interlock;
+ sensorLens.color.setHex(s.sensor.connected?0x65d7ac:s.sensor.latchTime===null?0xeca74b:0x9b3131);
+ sensorLens.emissive.setHex(s.sensor.connected?0x258c62:s.sensor.latchTime===null?0x885a1a:0x5a1a1a);
  barrier.visible=s.barrier;marker.color.setHex(s.interlock?0xbd493b:s.barrier?0xe7ab40:0x449b6d);
  const p=camera.aspect<.9?1.45:1;
  if(detail){camera.position.set(s.x+2.5*p,2.8*p,4.6*p);camera.lookAt(s.x+.35,.25,0);}
@@ -54,10 +66,21 @@ function draw(){
  renderer.render(scene,camera);dirty=false;
 }
 function loop(t){if(!ready)return;raf=requestAnimationFrame(loop);const elapsed=last?Math.min(.1,(t-last)/1000):0;last=t;
- const moving=s.v!==0||s.command!==0;if(active&&!s.complete&&moving){acc+=elapsed;let count=0;while(acc>=DT&&count++<6){const was=s.interlock;step(s);if(!was&&s.interlock)msg(s.contact?'Travel guard engaged — no credit.':'Virtual barrier interlock engaged; braking.');acc-=DT;}if(!reduced.matches||s.v===0)dirty=true;}else acc=0;
- if(t-lastUI>100){ui();if(s.interlock&&s.v===0&&!s.complete)msg(s.contact?'Travel guard stopped trolley — no credit.':'Interlock stopped trolley; reset to retry.');lastUI=t;if(reduced.matches&&active&&moving)dirty=true;}if(dirty)draw();
+ const moving=s.v!==0||s.command!==0;
+ const aging=!s.sensor.connected&&s.sensor.latchTime===null;
+ if(active&&!s.complete&&(moving||aging)){
+  acc+=elapsed;let count=0;
+  while(acc>=DT&&count++<6){
+   const was=s.interlock;
+   if(!step(s)){unavailable('Simulation state invalid — practice credit disabled. Reload to retry.');return;}
+   if(!was&&s.interlock)msg(s.contact?'Travel guard engaged — no credit.':s.faultReason==='sensor-stale'?'Synthetic measurement expired; braking.':'Virtual barrier interlock engaged; braking.');
+   acc-=DT;
+  }
+  if(!reduced.matches||s.v===0)dirty=true;
+ }else acc=0;
+ if(t-lastUI>100){ui();if(s.interlock&&s.v===0&&!s.complete)msg(s.contact?'Travel guard stopped trolley — no credit.':s.faultReason==='sensor-stale'?'Stale synthetic signal stopped trolley — reset to retry.':'Interlock stopped trolley; reset to retry.');lastUI=t;if(reduced.matches&&active&&(moving||aging))dirty=true;}if(dirty)draw();
 }
-function unavailable(){ready=false;cancelAnimationFrame(raf);observer?.disconnect();controls.forEach(b=>b.disabled=true);$('#graphics').textContent='3D workspace unavailable';msg('Practice credit is disabled without a working 3D scene. Reload to retry.');}
+function unavailable(reason='Practice credit is disabled without a working 3D scene. Reload to retry.'){ready=false;cancelAnimationFrame(raf);observer?.disconnect();controls.forEach(b=>b.disabled=true);$('#graphics').textContent='3D workspace unavailable';msg(reason);}
 try{build();ready=true;resize();draw();$('#graphics').textContent='3D workspace ready';ui();raf=requestAnimationFrame(loop);}catch{unavailable();}
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();unavailable();});
 function pause(){active=false;if(!s.interlock)command(s,0);last=acc=0;}
@@ -65,6 +88,7 @@ window.addEventListener('blur',pause);const resume=()=>{active=!document.hidden&
 function drive(d){if(ready&&command(s,d)){msg(d===0?'Braking miniature trolley.':d===1?'Advancing miniature trolley.':'Reversing miniature trolley.');dirty=true;ui();}}
 $('#advance').onclick=()=>drive(1);$('#reverse').onclick=()=>drive(-1);$('#brake').onclick=()=>drive(0);
 $('#fault').onclick=()=>{if(ready&&insertBarrier(s)){dirty=true;ui();msg('Virtual barrier inserted; interlock will latch on approach.');}};
+$('#dropSignal').onclick=()=>{if(ready&&dropSignal(s)){dirty=true;ui();msg('Synthetic signal interrupted. Last measurement retained.');}};
 $('#record').onclick=()=>{if(ready&&record(s)){dirty=true;ui();msg('Completed classroom observation. Not a professional qualification.');}};
 $('#reset').onclick=()=>{if(ready){s=createRun();last=acc=0;dirty=true;ui();msg('New miniature workspace.');}};
 $('#overview').onclick=()=>{detail=false;dirty=true;};$('#detail').onclick=()=>{detail=true;dirty=true;};
