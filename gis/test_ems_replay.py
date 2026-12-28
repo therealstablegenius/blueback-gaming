@@ -413,3 +413,36 @@ for action in (lambda:coverage_bands(invalid,"p"),lambda:replay(invalid,"w","r",
         action();raise AssertionError("invalid legacy route dataset produced estimates")
     except ValueError:pass
 print("EMS route model: invalid/mixed estimates rejected, version and vintage propagated, suppression preserved")
+
+# The same hypothetical closure applies for every independent hour, even if
+# the caller supplies a one-shot iterable. It must not depend on dictionary
+# insertion order or allow a misspelled facility to quietly change the result.
+db.execute(wave_sql,("w","SIM","CALL_WAVES",cell,3600000,20))
+for closed in ("h","h2"):
+    expected=replay(db,"w","r",{"s":15},{"h":10,"h2":20},diverted=(closed,))
+    assert expected == replay(db,"w","r",{"s":15},{"h":10,"h2":20},diverted=iter([closed]))
+    assert expected == replay(db,"w","r",{"s":15},{"h2":20,"h":10},diverted=iter([closed]))
+    modeled=[row for row in expected if row["demand"] is not None]
+    assert len(modeled)==2 and all(row["source_tag"]=="SIM" for row in modeled)
+    assert modeled[0]["modeled_served"]==modeled[1]["modeled_served"]
+    assert modeled[0]["mean_route_sec_est"]==modeled[1]["mean_route_sec_est"]
+    assert all(row["demand"] is None and row["modeled_served"] is None for row in expected if row["status"]=="SUPPRESSED_OR_UNKNOWN")
+
+def invalid_scenario(stations={"s":15},hospitals={"h":10,"h2":20},**options):
+    try:
+        replay(db,"w","r",stations,hospitals,**options)
+        raise AssertionError("invalid hypothetical capacity or diversion admitted")
+    except ValueError:pass
+
+for bad in (True,False,None,"2",float("inf"),float("nan"),0.9,5.1,10**1000):
+    invalid_scenario(traffic_factor=bad)
+for bad in ("h",None,7,["missing"],["s"],[["h"]]):
+    invalid_scenario(diverted=bad)
+for bad in (None,[],{"missing":1},{"h":1},{"s":True},{"s":1.5},{"s":-1}):
+    invalid_scenario(stations=bad)
+for bad in (None,[],{"missing":1},{"s":1},{"h":True},{"h":1.5},{"h":-1}):
+    invalid_scenario(hospitals=bad)
+invalid_scenario(hospitals={"h":10},diverted=("h2",))
+# A zero capacity or omitted resource is a valid explicit SIM condition.
+assert all(row["modeled_served"]==0 for row in replay(db,"w","r",{},{"h":10}) if row["demand"] is not None)
+print("EMS scenario integrity: stable multi-hour fictional diversion, typed capacity and traffic, correct facility roles, suppressed rows preserved")

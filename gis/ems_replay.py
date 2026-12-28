@@ -1,6 +1,6 @@
 """Planning-only aggregate EMS replay. No dispatch, live incident, individual or patient records."""
 from collections import defaultdict
-from math import isfinite
+from collections.abc import Mapping
 
 def _dataset(db, dataset_id, kind):
     row=db.execute("SELECT source_tag,kind,source_vintage FROM ems_datasets WHERE dataset_id=?", (dataset_id,)).fetchone()
@@ -35,7 +35,10 @@ def coverage_bands(db, dataset_id, bands=(300,600,900)):
     return result
 
 def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traffic_factor=1.0, diverted=()):
-    """Deterministic hourly batch accounting. Capacity means hypothetical calls/hour, not crew dispatch."""
+    """Deterministic hourly batch accounting. Capacity means hypothetical calls/hour, not crew dispatch.
+
+    Diversion is a fixed fictional condition across all hours, not actual hospital status.
+    """
     wave_tag,wave_vintage=_dataset(db,waves_id,"CALL_WAVES")
     if wave_tag=="HISTORICAL":
         # Fail closed for legacy, revoked, or source-mismatched reviews.
@@ -44,11 +47,8 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
         if not review:
             raise ValueError("current source-bound historical EMS review required")
     route_tag,route_vintage=_dataset(db,routes_id,"CELL_ROUTES")
-    if not isfinite(traffic_factor) or not 1<=traffic_factor<=5:
+    if type(traffic_factor) not in (int,float) or not 1<=traffic_factor<=5:
         raise ValueError("invalid traffic scenario")
-    for cap in (station_capacity,hospital_capacity):
-        if any(not isinstance(k,str) or type(v) is not int or not 0<=v<=100000 for k,v in cap.items()):
-            raise ValueError("invalid hypothetical hourly capacity")
     routes=defaultdict(lambda: [[],[]]); model=None
     for h,f,d,c,row_tag,kind,facility_kind,version in db.execute(
         "SELECT r.h3_r8,r.facility_id,r.direction,r.drive_sec,r.source_tag,r.kind,f.kind,r.route_version "
@@ -61,6 +61,26 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
             raise ValueError("cell route provenance or facility mismatch")
         model=_route_model(c,version,model)
         routes[h][0 if d=="STATION_TO_CELL" else 1].append((c,f))
+    facilities=dict(db.execute("SELECT facility_id,kind FROM ems_facilities"))
+    def capacity_snapshot(cap, expected_kind):
+        if not isinstance(cap,Mapping):
+            raise ValueError("hypothetical hourly capacity must be a mapping")
+        snapshot=dict(cap)
+        if any(not isinstance(k,str) or not k.strip() or facilities.get(k)!=expected_kind
+               or type(v) is not int or not 0<=v<=100000 for k,v in snapshot.items()):
+            raise ValueError("invalid hypothetical hourly capacity or facility role")
+        return snapshot
+    station_capacity=capacity_snapshot(station_capacity,"station")
+    hospital_capacity=capacity_snapshot(hospital_capacity,"hospital")
+    if isinstance(diverted,(str,bytes)):
+        raise ValueError("diversion must be an iterable of declared hospital IDs")
+    try:
+        diverted=tuple(diverted)
+    except TypeError as exc:
+        raise ValueError("diversion must be an iterable of declared hospital IDs") from exc
+    if any(not isinstance(k,str) or k not in hospital_capacity for k in diverted):
+        raise ValueError("diversion requires declared hospital IDs")
+    diverted=frozenset(diverted)
     waves=defaultdict(list)
     for t,h,n,tag,kind,published in db.execute(
         "SELECT w.bucket_ms,w.h3_r8,w.call_count,w.source_tag,w.kind,d.published_at_ms "
