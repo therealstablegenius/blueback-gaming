@@ -240,17 +240,27 @@ function use() {
 }
 function prospectOf_() { patchSave((s) => { prospectOf(s); }); }
 
+/* Episode identification, derived from the prospect-core registry at runtime:
+   an episode job's id carries its number (ep029-...) and its registry name is
+   already "EP 29 · THE SECOND GIVING"; the label is rebuilt from those two so
+   the format can never drift. The job entries carry no darkness field — in
+   prospect-core's EPISODE records darknessLevel equals the episode number for
+   every episode (verified 1-29), so darkness derives from the number itself. */
+const epInfo = (j) => { const m = /^ep(\d+)-/.exec(j.id); if (!m) return null; const n = +m[1]; const title = j.name.replace(/^EP \d+ · /, ''); return { n, title, label: `EP ${n} · ${title}`, darkness: n }; };
+
 /* ---------------- the job panel ---------------- */
 function openPanel(carId) {
   st.panel = true; document.exitPointerLock?.(); const s = loadSave(), p = prospectOf(s), R = rankOf(p.rep), car = carId || p.car;
   $('pr-rank').textContent = `${R.name}${R.next ? ` · ${R.toNext} rep to ${R.next}` : ' · TOP OF KCMO'}`; $('pr-rep').value = R.next ? Math.round(100 * (p.rep - R.rep) / ((R.rep + R.toNext) - R.rep || 1)) : 100;
   const sel = $('pr-car'); sel.textContent = ''; for (const c of CARS) { const o = document.createElement('option'); o.value = c.id; o.textContent = `${c.name} — ${c.note}`; if (c.id === car) o.selected = true; sel.append(o); }
-  const list = $('pr-street'); list.textContent = '';
-  for (const j of STREET_JOBS) { const li = document.createElement('li'), ok = unlocked(j, p.rep); li.className = ok ? '' : 'locked';
-    const h = document.createElement('b'); h.textContent = `${j.name} · +${j.pay} AFK · +${j.rep} rep · ${Math.round(j.time / 60)} min${ok ? '' : ` · ${RANKS[j.rank].name}+`}`; const t = document.createElement('span'); t.textContent = j.brief; li.append(h, t);
+  const jobRow = (j, ep) => { const li = document.createElement('li'), ok = unlocked(j, p.rep); li.className = (ep ? 'ep' : '') + (ok ? '' : ' locked');
+    const h = document.createElement('b'); h.textContent = `${ep ? `${ep.label} · DARKNESS ${ep.darkness}` : j.name} · +${j.pay} AFK · +${j.rep} rep · ${Math.round(j.time / 60)} min${p.done[j.id] ? ` · done ×${p.done[j.id]}` : ''}${ok ? '' : ` · ${RANKS[j.rank].name}+`}`; const t = document.createElement('span'); t.textContent = j.brief; li.append(h, t);
     const b = document.createElement('button'); b.type = 'button'; b.textContent = ok ? 'ROLL OUT ▸' : 'LOCKED'; b.disabled = !ok; b.addEventListener('click', () => rollOut(j.id)); li.append(b);
     if (ok && crew.code) { const c = document.createElement('button'); c.type = 'button'; c.textContent = 'CALL THE CREW'; c.className = 'ghost'; c.addEventListener('click', () => { send({ t: 'crew-mission', job: j.crewCode || j.id }); toast('The crew got the call.'); }); li.append(c); }
-    list.append(li); }
+    return li; };
+  const list = $('pr-street'); list.textContent = '';
+  const eps = $('pr-episodes'); eps.textContent = '';
+  for (const j of STREET_JOBS) { const ep = epInfo(j); (ep ? eps : list).append(jobRow(j, ep)); }
   const wl = $('pr-world'); wl.textContent = '';
   for (const j of WORLD_JOBS) { const li = document.createElement('li'), ok = unlocked(j, p.rep); li.className = ok ? '' : 'locked'; const h = document.createElement('b'); h.textContent = `${j.name} · ${j.game} · +${j.rep} rep${ok ? '' : ` · ${RANKS[j.rank].name}+`}${p.done[j.id] ? ` · done ×${p.done[j.id]}` : ''}`; const t = document.createElement('span'); t.textContent = j.brief; li.append(h, t); const a = document.createElement('a'); a.href = ok ? j.href : '#'; a.textContent = ok ? 'GO ▸' : 'LOCKED'; if (!ok) a.addEventListener('click', (e) => e.preventDefault()); li.append(a); wl.append(li); }
   $('pr-panel').hidden = false;
@@ -260,7 +270,7 @@ $('pr-close').addEventListener('click', closePanel);
 function rollOut(id) {
   const car = CARS.find((c) => c.id === $('pr-car').value) || CARS[0], job = STREET_JOBS.find((j) => j.id === id);
   let ok = false; patchSave((s) => { ok = !!startStreetJob(s, id, car.id); }); if (!ok) { toast('That job is above your rank.'); return; }
-  toast(`Rolling out in the ${car.name}: ${job.name}. Start a run in Truth Ave and your car is waiting.`, 5000);
+  const ep = epInfo(job); toast(`Rolling out in the ${car.name}: ${ep ? `${ep.label} · DARKNESS ${ep.darkness}` : job.name}. Start a run in Truth Ave and your car is waiting.`, 5000);
   setTimeout(() => arriveCity('kc', { veh: car.drive, model: car.model, color: car.color, hp: 100, heat: 0 }), 900);
 }
 
@@ -277,7 +287,7 @@ function joinCrew(code) {
     if (m.t === 'crew-roster') for (const x of m.members) crew.members.set(x.id, x.name);
     if (m.t === 'crew-hi') { crew.members.set(m.id, m.name); toast(`${m.name} walked into the warehouse.`); }
     if (m.t === 'leave') { crew.members.delete(m.id); const r = crew.remotes.get(m.id); if (r) { scene.remove(r.mesh); crew.remotes.delete(m.id); } }
-    if (m.t === 'crew-mission') { const j = STREET_JOBS.find((x) => (x.crewCode || x.id) === m.job); if (j) { toast(`${m.name} is calling the crew: ${j.name}. Open the board (M) and roll out.`, 7000); say(`${m.name} needs the crew. ${j.name}.`); } }
+    if (m.t === 'crew-mission') { const j = STREET_JOBS.find((x) => (x.crewCode || x.id) === m.job); if (j) { const ep = epInfo(j); toast(`${m.name} is calling the crew: ${ep ? `${ep.label} · DARKNESS ${ep.darkness}` : j.name}. Open the board (M) and roll out.`, 7000); say(`${m.name} needs the crew. ${ep ? ep.label : j.name}.`); } }
     if (m.t === 'crew-say') toast(`${m.name}: ${m.text}`, 5000);
     if (m.t === 'pos' && crew.members.has(m.id)) { let r = crew.remotes.get(m.id); if (!r) { r = { mesh: buildRunner('marcus') }; scene.add(r.mesh); crew.remotes.set(m.id, r); } Object.assign(r, { tx: m.x, tz: m.z, tyaw: m.yaw, s: m.s }); }
     crewUI(); };
