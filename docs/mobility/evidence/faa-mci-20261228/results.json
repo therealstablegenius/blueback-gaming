@@ -1,0 +1,233 @@
+{
+  "main": "2bdb50124eb4a26c51cd328601f798455ee346fe",
+  "source": "https://www.fly.faa.gov/fly/flyfaa/flyfaaindex?ARPT=MCI&p=1",
+  "sourceClass": "published general airport status",
+  "reviewedAt": "2026-12-28T16:03:33Z",
+  "engine": "isolated V8; exact candidate export/import stripped, synchronous minimal assertion adapter; not Node/browser",
+  "tests": [
+    {
+      "name": "fixed airport and public source qualify only the manual metadata",
+      "pass": true
+    },
+    {
+      "name": "wrong airport",
+      "pass": true
+    },
+    {
+      "name": "ICAO is not page identifier",
+      "pass": true
+    },
+    {
+      "name": "source alias",
+      "pass": true
+    },
+    {
+      "name": "wrong scheme",
+      "pass": true
+    },
+    {
+      "name": "wrong query",
+      "pass": true
+    },
+    {
+      "name": "unverified review path",
+      "pass": true
+    },
+    {
+      "name": "no UTC",
+      "pass": true
+    },
+    {
+      "name": "nonzero seconds",
+      "pass": true
+    },
+    {
+      "name": "offset instead of UTC",
+      "pass": true
+    },
+    {
+      "name": "calendar rollover",
+      "pass": true
+    },
+    {
+      "name": "future publication",
+      "pass": true
+    },
+    {
+      "name": "bad year",
+      "pass": true
+    },
+    {
+      "name": "invalid type",
+      "pass": true
+    },
+    {
+      "name": "exact 30-minute publication boundary",
+      "pass": true
+    },
+    {
+      "name": "one millisecond stale publication does not requalify",
+      "pass": true
+    },
+    {
+      "name": "new review cannot refresh a stale original publication",
+      "pass": true
+    },
+    {
+      "name": "exact ten-minute review boundary",
+      "pass": true
+    },
+    {
+      "name": "review expires despite fresh source band",
+      "pass": true
+    },
+    {
+      "name": "review from future",
+      "pass": true
+    },
+    {
+      "name": "review timestamp cannot predate publication",
+      "pass": true
+    },
+    {
+      "name": "nonfinite clock",
+      "pass": true
+    },
+    {
+      "name": "numeric string clock",
+      "pass": true
+    },
+    {
+      "name": "unsupported band arrivalBand ZERO_DELAY",
+      "pass": true
+    },
+    {
+      "name": "unsupported band departureBand 16_TO_45",
+      "pass": true
+    },
+    {
+      "name": "unsupported band departureBand null",
+      "pass": true
+    },
+    {
+      "name": "unsupported band arrivalBand 15",
+      "pass": true
+    },
+    {
+      "name": "unsupported band arrivalBand UNKNOWN",
+      "pass": true
+    },
+    {
+      "name": "extra individual field denied and not echoed",
+      "pass": true
+    },
+    {
+      "name": "extra coordinate field denied",
+      "pass": true
+    },
+    {
+      "name": "missing required metadata",
+      "pass": true
+    },
+    {
+      "name": "null or array envelope rejected",
+      "pass": true
+    },
+    {
+      "name": "accessor properties are not executed",
+      "pass": true
+    },
+    {
+      "name": "symbol field denied",
+      "pass": true
+    },
+    {
+      "name": "no public, control, cache, aircraft, poll admission on success or rejection",
+      "pass": true
+    }
+  ],
+  "mutationFailures": {
+    "ignoreAirport": [
+      {
+        "name": "wrong airport",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      },
+      {
+        "name": "ICAO is not page identifier",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      }
+    ],
+    "ignorePublicationAge": [
+      {
+        "name": "one millisecond stale publication does not requalify",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      },
+      {
+        "name": "new review cannot refresh a stale original publication",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      }
+    ],
+    "ignoreReceiptAge": [
+      {
+        "name": "review expires despite fresh source band",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      }
+    ],
+    "publicAdmit": [
+      {
+        "name": "no public, control, cache, aircraft, poll admission on success or rejection",
+        "pass": false,
+        "error": "Expected false, got true"
+      }
+    ],
+    "ignoreBand": [
+      {
+        "name": "unsupported band arrivalBand ZERO_DELAY",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      },
+      {
+        "name": "unsupported band departureBand 16_TO_45",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      },
+      {
+        "name": "unsupported band departureBand null",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      },
+      {
+        "name": "unsupported band arrivalBand 15",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      },
+      {
+        "name": "unsupported band arrivalBand UNKNOWN",
+        "pass": false,
+        "error": "Expected \"UNAVAILABLE\", got \"MANUAL_REVIEW_ONLY\""
+      }
+    ]
+  },
+  "manualResult": {
+    "scope": "MCI_PUBLIC_AIRPORT_AGGREGATE_ONLY",
+    "sourceClass": "PUBLISHED_GENERAL_AIRPORT_STATUS",
+    "timestampMeaning": "SOURCE_PUBLICATION_MINUTE_NOT_OBSERVATION_TIME",
+    "publicDisplayEligible": false,
+    "simulationEligible": false,
+    "cacheEligible": false,
+    "actualAircraftObservationEligible": false,
+    "automaticPollingEligible": false,
+    "status": "MANUAL_REVIEW_ONLY",
+    "qualifiedFields": 2,
+    "publicationTimestampMs": 1798472340000,
+    "publicationAgeMs": 1473000,
+    "reviewAgeMs": 0
+  },
+  "harness": "function execute(src,tests){\n const names=['SOURCE','AIRPORT','qualifyMciPublicSummary'];const model=new Function(\"'use strict';\"+src.replace(/\\bexport\\s+/g,\"\")+\"\\nreturn {\"+names.join(\",\")+\"};\")();\n const outcomes=[];const assert={equal(a,b){if(!Object.is(a,b))throw Error(\"Expected \"+JSON.stringify(b)+\", got \"+JSON.stringify(a));},ok(a){if(!a)throw Error(\"Expected truthy\");}};\n function test(name,fn){try{fn();outcomes.push({name,pass:true})}catch(e){outcomes.push({name,pass:false,error:String(e.message)})}}\n new Function(\"test\",\"assert\",...names,tests.replace(/^import .*;\\s*$/gm,\"\"))(test,assert,...names.map(n=>model[n]));\n return {outcomes,model};}",
+  "notes": "Manual metadata only; not direct HTTP or feed test; source update minute not sensor timestamp. No raw source body, aircraft data, specific service IDs or player data retained."
+}
