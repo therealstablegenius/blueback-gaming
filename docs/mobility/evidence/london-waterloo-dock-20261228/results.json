@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-28",
+  "base": "bfa0afd296bf096283c035fe30b95962c09b7421",
+  "method": "V8 isolate; exact synchronous test callback bodies and JS implementation, only ESM import/export stripped; lightweight test/assert.equal shim; no Node runner/hardware",
+  "nativeNode": "blocked by workspace Noise relay handshake",
+  "fixtureResults": [
+    {
+      "name": "valid synthetic counts and gap, never a live label",
+      "pass": true
+    },
+    {
+      "name": "other explicitly documented spaces spelling accepted alone",
+      "pass": true
+    },
+    {
+      "name": "both alias spellings rejected rather than chosen",
+      "pass": true
+    },
+    {
+      "name": "duplicate count rejected even identical",
+      "pass": true
+    },
+    {
+      "name": "station identity exact including name and type",
+      "pass": true
+    },
+    {
+      "name": "wrong transport URL, redirect, type, status, unknown age",
+      "pass": true
+    },
+    {
+      "name": "transport aging counts both upstream and local time",
+      "pass": true
+    },
+    {
+      "name": "future receipt rejected",
+      "pass": true
+    },
+    {
+      "name": "missing keys and oversized payload rejected",
+      "pass": true
+    },
+    {
+      "name": "invalid or ambiguous provider source system rejected",
+      "pass": true
+    },
+    {
+      "name": "unknown, false-installed or locked status unavailable",
+      "pass": true
+    },
+    {
+      "name": "zero available bikes is a valid explicit count",
+      "pass": true
+    },
+    {
+      "name": "impossible total and malformed count values rejected",
+      "pass": true
+    },
+    {
+      "name": "current property metadata cannot masquerade as original observation",
+      "pass": true
+    },
+    {
+      "name": "invalid, nonUTC and future property timestamps rejected",
+      "pass": true
+    },
+    {
+      "name": "fractional ISO times normalized, original oldest metadata retained",
+      "pass": true
+    },
+    {
+      "name": "asynchronous source fields cannot form coherent count",
+      "pass": true
+    },
+    {
+      "name": "delayed and expired property metadata use explicit status",
+      "pass": true
+    },
+    {
+      "name": "cache never restamps original receipt and expires on elapsed time",
+      "pass": true
+    },
+    {
+      "name": "cache source age expires even when transport is recent",
+      "pass": true
+    },
+    {
+      "name": "malformed cache receipt fails closed without output counts",
+      "pass": true
+    },
+    {
+      "name": "payload and unexpected property do not survive qualification",
+      "pass": true
+    },
+    {
+      "name": "invalid evaluation clock fails closed",
+      "pass": true
+    }
+  ],
+  "mutationResults": [
+    {
+      "name": "station scope",
+      "detected": [
+        "station identity exact including name and type"
+      ]
+    },
+    {
+      "name": "aliases and duplicate",
+      "detected": [
+        "both alias spellings rejected rather than chosen",
+        "duplicate count rejected even identical"
+      ]
+    },
+    {
+      "name": "count conservation",
+      "detected": [
+        "impossible total and malformed count values rejected"
+      ]
+    },
+    {
+      "name": "metadata timestamp",
+      "detected": [
+        "invalid, nonUTC and future property timestamps rejected"
+      ]
+    },
+    {
+      "name": "modified coherence",
+      "detected": [
+        "asynchronous source fields cannot form coherent count"
+      ]
+    },
+    {
+      "name": "upstream/local cache expiry",
+      "detected": [
+        "cache never restamps original receipt and expires on elapsed time"
+      ]
+    },
+    {
+      "name": "station installed/locked",
+      "detected": [
+        "unknown, false-installed or locked status unavailable"
+      ]
+    },
+    {
+      "name": "cache provider age",
+      "detected": [
+        "cache source age expires even when transport is recent"
+      ]
+    }
+  ],
+  "provider": "no verified primary response; synthetic-only fixtures",
+  "production": "not modified",
+  "workflowTriggerDefinitionsInspected": 24,
+  "releaseGates": {
+    "fullBuild": "unverified",
+    "webgl": "unverified",
+    "interaction": "unverified",
+    "desktopMobile": "unverified",
+    "reducedMotion": "unverified",
+    "providerRights": "unverified",
+    "sharedCache": "not integrated"
+  }
+}
