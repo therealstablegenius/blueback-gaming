@@ -343,7 +343,7 @@ const enforcementUI = new EnforcementUI({
 let masterMuted = (() => { try { return JSON.parse(localStorage.getItem('bb-sexchun8-v1') || '{}').on === false; } catch { return false; } })();
 addEventListener('blueback-radio-power', (e) => { masterMuted = !e.detail?.on; });
 const police = new Police(scene, { ground: (x, z) => ground(x, z), traffic, toMeters: (lat, lon) => geo.toMeters(lat, lon), toLatLon: (x, z) => geo.toLatLon(x, z), hooks: {
-  say,
+  say: (t) => say(t),
   isMasterMuted: () => masterMuted,
   onBanner: (t) => enforcementUI.showBanner(t),
   onPullOver: (officer) => enforcementUI.showPullOver(officer),
