@@ -182,3 +182,30 @@ test('flight kernel exports its public API and resolves relative wind in body ax
   assert.deepEqual(moments(roll, [0, 0, 0]), [0, 0, 0]);
   assert.deepEqual(moments(roll, [20, 10, 80], false), moments(identity, [20, 10, 80], false));
 });
+
+// Independent KC startup contract: the map imports this real flight adapter
+// even before a player chooses Fly. A truncated core must not look healthy
+// merely because a HyperAerospaceCore class name still exists.
+test('KC flight adapter imports the real core and initializes a finite track and HUD', async () => {
+  const { mkdtempSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const { join } = await import('node:path');
+  const { pathToFileURL } = await import('node:url');
+  const dir = mkdtempSync(join(tmpdir(), 'kc-flight-import-'));
+  try {
+    writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
+    for (const name of ['aerospace-core.js', 'kc-flight.js'])
+      writeFileSync(join(dir, name), read(F + name));
+    const { KernelTrack } = await import(pathToFileURL(join(dir, 'kc-flight.js')).href);
+    const track = new KernelTrack();
+    track.place(0, 10, 0);
+    const position = track.move(1 / 60, 0, 10, 0, 5, 0, 0);
+    assert.equal(position.length, 3);
+    assert.ok([...position].every(Number.isFinite));
+    assert.ok(track.rho > 0);
+    assert.equal(track.core.tickCount, 1n);
+    assert.ok([...track.snapshot(new Float64Array(48))].every(Number.isFinite));
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
