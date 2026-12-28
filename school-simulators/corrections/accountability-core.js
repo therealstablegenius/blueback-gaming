@@ -51,3 +51,36 @@ export function report(s){
  if(!s.recorded)return null;
  return {trainingOnly:true,synthetic:true,exercise:'service-accountability',scenario:s.scenario,review:'verified',summaryAcknowledged:true,repaired:s.repaired,privateRecordRemainedAtReview:s.packet==='review',fixedTicks:s.ticks,droppedEvents:s.dropped,events:s.events.map(({tick,action})=>({tick,action}))};
 }
+
+// Ephemeral 3D input gate: a primary press/release must own the same enabled
+// station AND action. CSS-pixel travel is a classroom UX threshold, not physics.
+// Coordinates are never stored in exercise state, reports, or telemetry.
+export const STATION_PRESS_RADIUS_PX=10;
+export function createStationPress(){
+ let held=null;
+ const coords=e=>Number.isFinite(e?.clientX)&&Number.isFinite(e?.clientY);
+ const primary=e=>e?.isPrimary===true&&Number.isSafeInteger(e.pointerId)&&e.pointerId>=0;
+ const within=e=>coords(e)&&Math.hypot(e.clientX-held.x,e.clientY-held.y)<=STATION_PRESS_RADIUS_PX;
+ function cancel(){held=null}
+ return Object.freeze({
+  get station(){return held?.station??null},
+  begin(e,station,action){
+   if(held){cancel();return false}
+   if(!primary(e)||e.button!==0||!coords(e)||typeof station!=='string'||!station||typeof action!=='string'||!action)return false;
+   held={id:e.pointerId,station,action,x:e.clientX,y:e.clientY};return true;
+  },
+  move(e,station){
+   if(!held||e?.pointerId!==held.id)return false;
+   if(!primary(e)||station!==held.station||!within(e))cancel();
+   return held!==null;
+  },
+  finish(e,station,action){
+   if(!held||e?.pointerId!==held.id)return null;
+   const accepted=primary(e)&&e.button===0&&station===held.station&&action===held.action&&within(e);
+   const value=accepted?held.action:null;
+   cancel();return value;
+  },
+  interrupt(e){if(held&&e?.pointerId===held.id)cancel()},
+  cancel
+ });
+}
