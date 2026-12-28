@@ -4,7 +4,7 @@ import * as C from './accountability-core.js';
 const $=id=>document.getElementById(id),canvas=$('view'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const actions=['toReview','inspect','returnPacket','repair','sendSummary','ack','pause','resume','record'];
 const instruction='At intake, transfer the sealed fictional request. Review it independently. Return an incomplete packet, attach the missing marker, and review again. Send only the separate summary, then acknowledge receipt and record the outcome.';
-const xPos=C.MODEL.positions,buttons={},hits=[];
+const xPos=C.MODEL.positions,buttons={},hits=[],stationPress=C.createStationPress();
 let renderer,scene,camera,observer,packet,summary,s=null,ready=false,dirty=true,last=0,acc=0,frame=0,active=!document.hidden;
 function label(g,title,x,y,z,w=1.74,h=.38){
  const c=document.createElement('canvas');c.width=512;c.height=112;const ctx=c.getContext('2d');
@@ -54,7 +54,7 @@ function visuals(){
  const x=C.position(s,'packet'),y=C.position(s,'summary');
  packet.position.set(x,1.45,-.22);packet.children.find(o=>o.userData.marker).visible=s.complete;
  summary.visible=y!==null;summary.position.set(y??0,1.47,.36);
- for(const [st,key] of Object.entries(buttons)){const ok=!!stationAction(st);key.material.color.setHex(ok?0x4ca594:0x364651);key.material.emissive.setHex(ok?0x12372b:0);}
+ for(const [st,key] of Object.entries(buttons)){const ok=!!stationAction(st);key.material.color.setHex(ok?0x4ca594:0x364651);key.material.emissive.setHex(ok?(stationPress.station===st?0x346454:0x12372b):0);}
  dirty=true;
 }
 function sync(){
@@ -67,10 +67,11 @@ function sync(){
  $('summary').textContent=s.acknowledged?'RECEIPT ACKNOWLEDGED':s.active?.item==='summary'?(s.paused?'PAUSED':'IN TRANSIT'):s.summary?'Summary at '+s.summary:'Not created';
  $('ticks').textContent=String(s.ticks);$('progress').textContent=s.active?Math.floor(100*s.active.step/C.MODEL.ticksPerMove)+'%':'—';
 }
-function load(){if(!ready||s?.active)return;s=C.create($('scenario').value);acc=0;last=0;$('feedback').textContent=instruction;sync();visuals();draw();}
+function load(){stationPress.cancel();if(!ready||s?.active)return;s=C.create($('scenario').value);acc=0;last=0;$('feedback').textContent=instruction;sync();visuals();draw();}
 function run(a){
+ stationPress.cancel();
  if(!ready||!s)return;
- if(!C.act(s,a)){$('feedback').textContent='That action is not available at this stage.';return;}
+ if(!C.act(s,a)){$('feedback').textContent='That action is not available at this stage.';visuals();draw();return;}
  const messages={toReview:'Request moving to independent review.',inspect:s.review==='rejected'?'Incomplete marker detected. Return the sealed request and correct it.':'Verified. A separate summary has been created.',returnPacket:'Returning the request to intake.',repair:'Marker attached. Transfer the packet for a fresh review.',sendSummary:'Summary moving; sealed request stays at review.',ack:'Receipt acknowledged.',record:'Verified synthetic outcome ready to export.',pause:'Transfer paused.',resume:'Transfer resumed.'};
  $('feedback').textContent=messages[a];sync();visuals();draw();
 }
@@ -83,13 +84,41 @@ function loop(t){
  last=t;frame=requestAnimationFrame(loop);
 }
 function fail(){
- ready=false;cancelAnimationFrame(frame);observer?.disconnect();$('graphics').textContent='3D workspace unavailable';$('feedback').textContent='Reload to restore the classroom workspace. No outcome can be exported.';sync();
+ stationPress.cancel();ready=false;cancelAnimationFrame(frame);observer?.disconnect();$('graphics').textContent='3D workspace unavailable';$('feedback').textContent='Reload to restore the classroom workspace. No outcome can be exported.';sync();
 }
 for(const a of actions)$(a).addEventListener('click',()=>run(a));$('reset').addEventListener('click',load);
 $('export').addEventListener('click',()=>{if(!ready)return;const r=C.report(s);if(!r)return;const url=URL.createObjectURL(new Blob([JSON.stringify(r,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='synthetic-accountability.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 $('narrate').addEventListener('click',()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(instruction))}else $('feedback').textContent=instruction});
-canvas.addEventListener('pointerup',e=>{if(!ready)return;const r=canvas.getBoundingClientRect(),ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);
- const hit=ray.intersectObjects(hits,false)[0];if(hit){const action=stationAction(hit.object.userData.station);if(action)run(action);else $('feedback').textContent='This station is not available at this stage.';}});
+// Raycast only active gestures; a release by itself never changes the model.
+function stationAt(e){
+ if(!ready||!active||!Number.isFinite(e.clientX)||!Number.isFinite(e.clientY))return null;
+ const r=canvas.getBoundingClientRect();
+ if(r.width<=0||r.height<=0||e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)return null;
+ const ray=new THREE.Raycaster();ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2),camera);
+ return ray.intersectObjects(hits,false)[0]?.object.userData.station??null;
+}
+function refreshPress(){if(ready){visuals();draw()}}
+function cancelPress(){const wasHeld=stationPress.station;stationPress.cancel();if(wasHeld)refreshPress()}
+canvas.addEventListener('pointerdown',e=>{
+ const station=stationAt(e);
+ if(stationPress.begin(e,station,station?stationAction(station):null)){
+  try{canvas.setPointerCapture(e.pointerId)}catch{} // leave/cancel also clear ownership
+ }
+ refreshPress();
+});
+canvas.addEventListener('pointermove',e=>{
+ if(!stationPress.station)return;
+ const wasHeld=stationPress.station;stationPress.move(e,stationAt(e));if(wasHeld!==stationPress.station)refreshPress();
+});
+canvas.addEventListener('pointerup',e=>{
+ if(!stationPress.station)return;
+ const wasHeld=stationPress.station,station=stationAt(e),action=stationPress.finish(e,station,station?stationAction(station):null);
+ if(action)run(action);else if(wasHeld!==stationPress.station)refreshPress();
+});
+for(const type of ['pointercancel','lostpointercapture','pointerleave'])canvas.addEventListener(type,e=>{
+ const wasHeld=stationPress.station;stationPress.interrupt(e);if(wasHeld!==stationPress.station)refreshPress();
+});
+window.addEventListener('blur',cancelPress);
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fail()});
-document.addEventListener('visibilitychange',()=>{active=!document.hidden;last=0;acc=0;});
+document.addEventListener('visibilitychange',()=>{active=!document.hidden;last=0;acc=0;cancelPress();});
 try{make();ready=true;load();$('graphics').textContent='3D workspace ready';frame=requestAnimationFrame(loop)}catch{fail()}

@@ -1,0 +1,175 @@
+{
+  "asOf": "2026-12-28T12:49:00-06:00",
+  "baseSchool": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "main": "ac2fed8d8470034103553cfbd600a474370cacad",
+  "parent": "7749cf79348f2998ffba622684a27057e819dd24",
+  "method": "Exact parent and proposed ECMAScript source, exported core functions and test bodies in V8 isolate using synchronous assertion shim, JSON clone for plain modeled test state, import/export syntax removed, synthetic DOM/raycast adapter runs actual extracted UI handlers. No native Node, real geometry, browser, full build or actual device this pass; one inherited packaging test not executed. Previous parent software WebGL evidence is historical.",
+  "testResults": {
+    "inheritedParent": {
+      "passed": [
+        "bounds, fixed transfer time and original folder station separation",
+        "cannot operate wrong station or send premature private packet",
+        "pause halts exact state; resume continues without double transfer",
+        "incomplete packet rejected, repair only at intake and review required again",
+        "separate summary transfer, stationary private record and outcome export allowlist",
+        "fault recovery deterministic, verified 480 ticks with no private transfer to response",
+        "bounded action log with drop count; determinism under pause cycling"
+      ],
+      "failed": [],
+      "skipped": [
+        "isolated packaging and UI controls, legacy route still separate"
+      ]
+    },
+    "inheritedCandidate": {
+      "passed": [
+        "bounds, fixed transfer time and original folder station separation",
+        "cannot operate wrong station or send premature private packet",
+        "pause halts exact state; resume continues without double transfer",
+        "incomplete packet rejected, repair only at intake and review required again",
+        "separate summary transfer, stationary private record and outcome export allowlist",
+        "fault recovery deterministic, verified 480 ticks with no private transfer to response",
+        "bounded action log with drop count; determinism under pause cycling"
+      ],
+      "failed": [],
+      "skipped": [
+        "isolated packaging and UI controls, legacy route still separate"
+      ]
+    },
+    "candidate": {
+      "passed": [
+        "press is not a model action and valid release is single-use",
+        "orphan, right, secondary, invalid pointer and disabled target rejected",
+        "same pointer, target and action must all match",
+        "10 CSS pixel radial threshold exact, diagonal and far release reject",
+        "drag out then back never restores the canceled press",
+        "interrupt owner only, reset, and overlapping pointer down fail closed",
+        "non-primary owner release cancels, not commits",
+        "actual handler: orphan primary or secondary pointerup does not transfer",
+        "actual handler: normal two-step gesture transfers once, no action on down",
+        "actual handler: cancel on drag, cancel, capture loss, leave or blur",
+        "actual handler: disabled review on down cannot become legal on release after dock",
+        "actual handler: native action during press cancels old station action",
+        "actual handler: intervening invalid native dispatch clears pending press",
+        "actual handler: context loss prevents completion and export eligibility",
+        "actual interactive handlers preserve full fictional missing-marker replay",
+        "no redraw or raycast work from orphan move/release; held feedback clears"
+      ],
+      "failed": [],
+      "skipped": []
+    },
+    "parentHandlerOnly": {
+      "passed": [
+        "actual handler: normal two-step gesture transfers once, no action on down",
+        "actual handler: context loss prevents completion and export eligibility",
+        "actual interactive handlers preserve full fictional missing-marker replay"
+      ],
+      "failed": [
+        {
+          "name": "actual handler: orphan primary or secondary pointerup does not transfer",
+          "error": "Error: expected null, got {\"item\":\"packet\",\"from\":\"intake\",\"to\":\"review\",\"step\":0}"
+        },
+        {
+          "name": "actual handler: cancel on drag, cancel, capture loss, leave or blur",
+          "error": "Error: expected null, got {\"item\":\"packet\",\"from\":\"intake\",\"to\":\"review\",\"step\":0}"
+        },
+        {
+          "name": "actual handler: disabled review on down cannot become legal on release after dock",
+          "error": "Error: expected \"pending\", got \"rejected\""
+        },
+        {
+          "name": "actual handler: native action during press cancels old station action",
+          "error": "Error: expected null, got {\"item\":\"packet\",\"from\":\"review\",\"to\":\"intake\",\"step\":0}"
+        },
+        {
+          "name": "actual handler: intervening invalid native dispatch clears pending press",
+          "error": "Error: expected null, got {\"item\":\"packet\",\"from\":\"intake\",\"to\":\"review\",\"step\":0}"
+        },
+        {
+          "name": "no redraw or raycast work from orphan move/release; held feedback clears",
+          "error": "Error: expected 0, got 1"
+        }
+      ],
+      "skipped": [
+        "press is not a model action and valid release is single-use",
+        "orphan, right, secondary, invalid pointer and disabled target rejected",
+        "same pointer, target and action must all match",
+        "10 CSS pixel radial threshold exact, diagonal and far release reject",
+        "drag out then back never restores the canceled press",
+        "interrupt owner only, reset, and overlapping pointer down fail closed",
+        "non-primary owner release cancels, not commits"
+      ]
+    },
+    "mutants": [
+      {
+        "name": "orphan-release",
+        "changed": true,
+        "failedTests": [
+          "actual handler: orphan primary or secondary pointerup does not transfer",
+          "actual handler: cancel on drag, cancel, capture loss, leave or blur",
+          "actual handler: disabled review on down cannot become legal on release after dock",
+          "actual handler: native action during press cancels old station action",
+          "actual handler: intervening invalid native dispatch clears pending press",
+          "no redraw or raycast work from orphan move/release; held feedback clears"
+        ]
+      },
+      {
+        "name": "no-primary-check",
+        "changed": true,
+        "failedTests": [
+          "orphan, right, secondary, invalid pointer and disabled target rejected",
+          "non-primary owner release cancels, not commits"
+        ]
+      },
+      {
+        "name": "no-action-match",
+        "changed": true,
+        "failedTests": [
+          "same pointer, target and action must all match"
+        ]
+      },
+      {
+        "name": "no-distance",
+        "changed": true,
+        "failedTests": [
+          "10 CSS pixel radial threshold exact, diagonal and far release reject",
+          "drag out then back never restores the canceled press",
+          "no redraw or raycast work from orphan move/release; held feedback clears"
+        ]
+      },
+      {
+        "name": "no-interrupt",
+        "changed": true,
+        "failedTests": [
+          "interrupt owner only, reset, and overlapping pointer down fail closed",
+          "actual handler: cancel on drag, cancel, capture loss, leave or blur"
+        ]
+      },
+      {
+        "name": "no-blur",
+        "changed": true,
+        "failedTests": [
+          "actual handler: cancel on drag, cancel, capture loss, leave or blur"
+        ]
+      },
+      {
+        "name": "no-dom-cancel",
+        "changed": true,
+        "failedTests": [
+          "actual handler: intervening invalid native dispatch clears pending press"
+        ]
+      }
+    ]
+  },
+  "independentReview": {
+    "source": "Exact parent #333. Independent specialist reproduced orphan non-primary right-button release starts transfer and orphan primary release at review rejects packet; synthetic raycast only.",
+    "separateBacklog": "40 pause/resume pairs at tick zero followed by valid 480-tick recovery: report 64 events, 29 dropped, essential actions absent despite verified outcome. Do not treat capped history as full replay; separate prioritization required."
+  },
+  "release": {
+    "schoolQA": "52068503543 failure",
+    "schoolPreviousDeploy": "52068503539 success",
+    "mainCloudflare": "52355357409 success",
+    "mainAzure": "52355357629 failure",
+    "directLive": "unavailable via current web tool; no outage inference",
+    "workflowReview": "same school SHA as prior reviewed parent; parent comparison no workflow changes; exact parent 0 push, pull_request and pull_request_target runs. No workflow changes in candidate."
+  }
+}
