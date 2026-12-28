@@ -256,3 +256,24 @@ WHEN typeof(NEW.drive_sec)<>'integer' OR NEW.drive_sec<0
  OR EXISTS (SELECT 1 FROM ems_cell_routes r WHERE r.dataset_id=NEW.dataset_id
  AND r.route_version IS NOT NEW.route_version)
 BEGIN SELECT RAISE(ABORT,'invalid duration or mixed cell route model'); END;
+
+-- Wave/cell resolution and time integrity. H3 cell mode 1 at resolution 8
+-- has canonical prefix 88 and 21 low-order padding bits set. This checks
+-- encoding/resolution, not whether a cell is geographically/topologically valid.
+-- https://h3geo.org/docs/library/index/cell/
+-- Additive triggers protect independent writers; legacy rows are checked at replay.
+CREATE TRIGGER IF NOT EXISTS ems_wave_grid_time_insert BEFORE INSERT ON ems_call_waves
+WHEN typeof(NEW.h3_r8)<>'text'
+ OR length(CAST(NEW.h3_r8 AS BLOB))<>15 OR length(NEW.h3_r8)<>15
+ OR NEW.h3_r8 GLOB '*[^a-f0-9]*' OR substr(NEW.h3_r8,1,2)<>'88'
+ OR substr(NEW.h3_r8,10,1) NOT IN ('1','3','5','7','9','b','d','f')
+ OR substr(NEW.h3_r8,11)<>'fffff'
+ OR typeof(NEW.bucket_ms)<>'integer' OR NEW.bucket_ms<0 OR NEW.bucket_ms%3600000<>0
+BEGIN SELECT RAISE(ABORT,'resolution-8 cell encoding and nonnegative whole-hour bucket required'); END;
+CREATE TRIGGER IF NOT EXISTS ems_cell_route_grid_insert BEFORE INSERT ON ems_cell_routes
+WHEN typeof(NEW.h3_r8)<>'text'
+ OR length(CAST(NEW.h3_r8 AS BLOB))<>15 OR length(NEW.h3_r8)<>15
+ OR NEW.h3_r8 GLOB '*[^a-f0-9]*' OR substr(NEW.h3_r8,1,2)<>'88'
+ OR substr(NEW.h3_r8,10,1) NOT IN ('1','3','5','7','9','b','d','f')
+ OR substr(NEW.h3_r8,11)<>'fffff'
+BEGIN SELECT RAISE(ABORT,'resolution-8 cell encoding required'); END;

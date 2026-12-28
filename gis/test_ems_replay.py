@@ -446,3 +446,52 @@ invalid_scenario(hospitals={"h":10},diverted=("h2",))
 # A zero capacity or omitted resource is a valid explicit SIM condition.
 assert all(row["modeled_served"]==0 for row in replay(db,"w","r",{},{"h":10}) if row["demand"] is not None)
 print("EMS scenario integrity: stable multi-hour fictional diversion, typed capacity and traffic, correct facility roles, suppressed rows preserved")
+
+# Coarse-grid and whole-hour contract: a hex-looking string can contain a
+# different H3 resolution, and SQLite modulo truncates fractional timestamps.
+bad_cells=("8928308280fffff","8f28308280fffff","8728308281fffff",
+           "8828308280fffff","8828308281ffffe","8828308281ffffg",
+           "8828308281FFFFF","8828308281fffff\x00")
+for foreign_keys in (0,1):
+    validation.execute("PRAGMA foreign_keys="+str(foreign_keys))
+    for bad_cell in bad_cells:
+        refused(validation,wave_sql,("w","SIM","CALL_WAVES",bad_cell,7200000,12))
+        refused(validation,cell_sql,("r","SIM","CELL_ROUTES",bad_cell,"s","STATION_TO_CELL",100,"model-1"))
+    for bad_bucket in (7200000.5,7200001,-3600000,"not-hour"):
+        refused(validation,wave_sql,("w","SIM","CALL_WAVES",cell,bad_bucket,12))
+    validation.commit()
+
+# Previously admitted precision violations are retained, never rewritten or
+# returned by replay. Test SIM, reviewed historical, and route rows separately.
+for invalid_kind in ("sim-cell","hist-cell","sim-bucket","hist-bucket","route-cell"):
+    grid=sqlite3.connect(":memory:")
+    grid.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+    grid.executescript(full_sql.split("-- Wave/cell resolution and time integrity",1)[0])
+    grid.execute("INSERT INTO ems_facilities VALUES(?,?,?,?,?,?,?,?)",
+                 ("s","Fixture","station",39.1,-94.5,cell,"https://example.test","2026-12-25"))
+    tag="HISTORICAL" if invalid_kind.startswith("hist") else "SIM"
+    grid.execute(dataset_sql,("w",tag,"CALL_WAVES","AGENCY_AGGREGATE" if tag=="HISTORICAL" else "SYNTHETIC",
+                              "https://example.test/fixture" if tag=="HISTORICAL" else None,"fixture",900000000,None))
+    grid.execute(dataset_sql,("r","SIM","CELL_ROUTES","SYNTHETIC",None,"fixture",0,None))
+    if tag=="HISTORICAL":
+        grid.execute(review_sql,("w","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",today))
+        refused_grid=lambda row: refused(grid,wave_sql,row)
+    grid.execute(wave_sql,("w",tag,"CALL_WAVES",cell,0,12))
+    if invalid_kind=="route-cell":
+        grid.execute(cell_sql,("r","SIM","CELL_ROUTES",bad_cells[0],"s","STATION_TO_CELL",100,"fixture"))
+    else:
+        grid.execute(wave_sql,("w",tag,"CALL_WAVES",
+                              bad_cells[0] if invalid_kind.endswith("cell") else cell,
+                              3600000.5 if invalid_kind.endswith("bucket") else 3600000,12))
+    grid.commit()
+    grid.executescript(full_sql);grid.executescript(full_sql)
+    assert grid.execute("SELECT count(*) FROM ems_call_waves").fetchone()[0]==(1 if invalid_kind=="route-cell" else 2)
+    try:
+        replay(grid,"w","r",{},{});raise AssertionError("legacy invalid grid or bucket produced estimates")
+    except ValueError as err:
+        assert "resolution-8" in str(err) or "whole-hour" in str(err)
+    if tag=="HISTORICAL":
+        refused_grid(("w",tag,"CALL_WAVES",bad_cells[0],7200000,12))
+        refused_grid(("w",tag,"CALL_WAVES",cell,7200000.5,12))
+    grid.close()
+print("EMS grid integrity: non-r8, noncanonical and fractional-hour records refused; migrated legacy records retained but unavailable to replay")

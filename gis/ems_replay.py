@@ -10,6 +10,14 @@ def _dataset(db, dataset_id, kind):
         raise ValueError("documented source vintage required")
     return row[0],row[2]
 
+def _require_r8(cell):
+    # Structural precision check mirrors the additive SQLite triggers, not
+    # full H3 topology validation or geocoding.
+    if (not isinstance(cell,str) or len(cell)!=15 or not cell.startswith("88")
+            or any(ch not in "0123456789abcdef" for ch in cell)
+            or cell[9] not in "13579bdf" or cell[10:]!="fffff"):
+        raise ValueError("resolution-8 cell encoding required")
+
 def _route_model(seconds, version, model):
     if type(seconds) is not int or seconds < 0 or not isinstance(version,str) or not version.strip():
         raise ValueError("route requires nonnegative integer seconds and a documented model version")
@@ -59,6 +67,7 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
         if (row_tag!=route_tag or kind!="CELL_ROUTES" or expected_kind is None
                 or facility_kind!=expected_kind):
             raise ValueError("cell route provenance or facility mismatch")
+        _require_r8(h)
         model=_route_model(c,version,model)
         routes[h][0 if d=="STATION_TO_CELL" else 1].append((c,f))
     facilities=dict(db.execute("SELECT facility_id,kind FROM ems_facilities"))
@@ -91,9 +100,13 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
         # foreign_keys disabled. Reject the entire dataset, not just the row.
         if tag != wave_tag or kind != "CALL_WAVES":
             raise ValueError("call-wave dataset provenance mismatch")
+        _require_r8(h)
+        if type(t) is not int or t < 0 or t % 3600000:
+            raise ValueError("nonnegative whole-hour bucket required")
+        if n is not None and (type(n) is not int or n < 0):
+            raise ValueError("nonnegative integer aggregate count or suppression required")
         if wave_tag == "HISTORICAL" and (
-            type(t) is not int or t < 0 or t % 3600000
-            or (n is not None and (type(n) is not int or n < 10))
+            (n is not None and n < 10)
             or published < t + 3600000 + 604800000
         ):
             raise ValueError("historical call-wave privacy constraints not met")
