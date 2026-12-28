@@ -1,0 +1,19 @@
+✔ fixed initial snapshot and reset are exact and independent (1.787893ms)
+✔ isolated leak A drains only circuit A with supply off (2.98699ms)
+✔ isolated leak B drives inverse spring indicator (2.298623ms)
+✔ no idle loss or travel, including 10 minutes (15.625911ms)
+✔ supply recovers charge but caps at 1 (1.127669ms)
+✔ service travel rises and release retracts, consumption not indefinite (2.278693ms)
+✔ charge, travel, spring remain bounded and ledger closes (22.553848ms)
+✔ state is immutable from caller input and invalid commands retained (0.295074ms)
+✔ display cadence independent for same fixed ticks, 30/60/120 Hz (1.882456ms)
+✔ background stall bounded, zero/NaN ignored and reset clears remainder (0.333924ms)
+✔ unbounded tick counts rejected (0.4779ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 222.338795
