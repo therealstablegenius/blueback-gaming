@@ -1,0 +1,376 @@
+{
+  "asOf": "2026-12-28T17:05:00-06:00",
+  "base": "aa9c7e71be082f25d4fd9b4d5ada5dd909249f4c",
+  "method": "Exact ESM source and synchronous test bodies evaluated in V8 with import/export stripped and test/assert shim. All synthetic; actual Node/build/browser unavailable.",
+  "tests": [
+    {
+      "name": "separate counts by all four agency categories, no inferred safety or display eligibility",
+      "pass": true
+    },
+    {
+      "name": "empty list is not a safety assertion",
+      "pass": true
+    },
+    {
+      "name": "withdrawn category not active; old active record not expired by message age",
+      "pass": true
+    },
+    {
+      "name": "documented case variation accepts withdrawn label only",
+      "pass": true
+    },
+    {
+      "name": "fails closed: wrong endpoint",
+      "pass": true
+    },
+    {
+      "name": "fails closed: redirect",
+      "pass": true
+    },
+    {
+      "name": "fails closed: missing redirect proof",
+      "pass": true
+    },
+    {
+      "name": "fails closed: 429",
+      "pass": true
+    },
+    {
+      "name": "fails closed: 304",
+      "pass": true
+    },
+    {
+      "name": "fails closed: wrong type",
+      "pass": true
+    },
+    {
+      "name": "fails closed: missing Age",
+      "pass": true
+    },
+    {
+      "name": "fails closed: negative Age",
+      "pass": true
+    },
+    {
+      "name": "fails closed: fraction Age",
+      "pass": true
+    },
+    {
+      "name": "fails closed: bad Date",
+      "pass": true
+    },
+    {
+      "name": "fails closed: future Date",
+      "pass": true
+    },
+    {
+      "name": "fails closed: noncanonical Date",
+      "pass": true
+    },
+    {
+      "name": "fails closed: negative request duration",
+      "pass": true
+    },
+    {
+      "name": "fails closed: slow receipt",
+      "pass": true
+    },
+    {
+      "name": "fails closed: old date",
+      "pass": true
+    },
+    {
+      "name": "fails closed: old upstream age",
+      "pass": true
+    },
+    {
+      "name": "fails closed: malformed JSON",
+      "pass": true
+    },
+    {
+      "name": "fails closed: oversized body",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: wrong publisher",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: license changed",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: doc changed",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: unknown version",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: pagination limit",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: implicit offset",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: next",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: top-level pagination",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: too many rows",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: duplicate area",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: duplicate URI",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: wrong area",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: false scope substring",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: missing scope",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: noncanonical URI",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: mismatched level",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: numeric coercion",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: missing tidal flag",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: missing event timestamp",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: timezone absent",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: normalized invalid date",
+      "pass": true
+    },
+    {
+      "name": "rejects complete snapshot: future event",
+      "pass": true
+    },
+    {
+      "name": "transport age conservatively includes request duration and apparent date",
+      "pass": true
+    },
+    {
+      "name": "cache keeps original receipt on failure and naturally expires",
+      "pass": true
+    },
+    {
+      "name": "no receipt restamp by replay or backward time; later full receipt clears failure",
+      "pass": true
+    },
+    {
+      "name": "cache reports delayed at exact original transport threshold and no public eligibility",
+      "pass": true
+    },
+    {
+      "name": "result and counts immutable; query only fixed public scope",
+      "pass": true
+    }
+  ],
+  "mutations": [
+    {
+      "name": "disable public display guard",
+      "changed": true,
+      "detected": [
+        "separate counts by all four agency categories, no inferred safety or display eligibility",
+        "documented case variation accepts withdrawn label only",
+        "fails closed: wrong endpoint",
+        "fails closed: redirect",
+        "fails closed: missing redirect proof",
+        "fails closed: 429",
+        "fails closed: 304",
+        "fails closed: wrong type",
+        "fails closed: missing Age",
+        "fails closed: negative Age",
+        "fails closed: fraction Age",
+        "fails closed: bad Date",
+        "fails closed: future Date",
+        "fails closed: noncanonical Date",
+        "fails closed: negative request duration",
+        "fails closed: slow receipt",
+        "fails closed: old date",
+        "fails closed: old upstream age",
+        "fails closed: malformed JSON",
+        "fails closed: oversized body",
+        "rejects complete snapshot: wrong publisher",
+        "rejects complete snapshot: license changed",
+        "rejects complete snapshot: doc changed",
+        "rejects complete snapshot: unknown version",
+        "rejects complete snapshot: pagination limit",
+        "rejects complete snapshot: implicit offset",
+        "rejects complete snapshot: next",
+        "rejects complete snapshot: top-level pagination",
+        "rejects complete snapshot: too many rows",
+        "rejects complete snapshot: duplicate area",
+        "rejects complete snapshot: duplicate URI",
+        "rejects complete snapshot: wrong area",
+        "rejects complete snapshot: false scope substring",
+        "rejects complete snapshot: missing scope",
+        "rejects complete snapshot: noncanonical URI",
+        "rejects complete snapshot: mismatched level",
+        "rejects complete snapshot: numeric coercion",
+        "rejects complete snapshot: missing tidal flag",
+        "rejects complete snapshot: missing event timestamp",
+        "rejects complete snapshot: timezone absent",
+        "rejects complete snapshot: normalized invalid date",
+        "rejects complete snapshot: future event"
+      ]
+    },
+    {
+      "name": "false safety inference",
+      "changed": true,
+      "detected": [
+        "separate counts by all four agency categories, no inferred safety or display eligibility",
+        "empty list is not a safety assertion"
+      ]
+    },
+    {
+      "name": "ignore scope",
+      "changed": true,
+      "detected": [
+        "rejects complete snapshot: false scope substring"
+      ]
+    },
+    {
+      "name": "allow implicit pagination",
+      "changed": true,
+      "detected": [
+        "rejects complete snapshot: pagination limit",
+        "rejects complete snapshot: implicit offset",
+        "rejects complete snapshot: next"
+      ]
+    },
+    {
+      "name": "ignore rights",
+      "changed": true,
+      "detected": [
+        "rejects complete snapshot: license changed"
+      ]
+    },
+    {
+      "name": "drop duplicate area guard",
+      "changed": true,
+      "detected": [
+        "rejects complete snapshot: duplicate area",
+        "rejects complete snapshot: duplicate URI"
+      ]
+    },
+    {
+      "name": "allow mismatched severity",
+      "changed": true,
+      "detected": [
+        "documented case variation accepts withdrawn label only",
+        "rejects complete snapshot: mismatched level"
+      ]
+    },
+    {
+      "name": "ignore event time",
+      "changed": true,
+      "detected": [
+        "rejects complete snapshot: missing event timestamp",
+        "rejects complete snapshot: timezone absent",
+        "rejects complete snapshot: normalized invalid date",
+        "rejects complete snapshot: future event"
+      ]
+    },
+    {
+      "name": "ignore age header",
+      "changed": true,
+      "detected": [
+        "separate counts by all four agency categories, no inferred safety or display eligibility",
+        "fails closed: old upstream age",
+        "cache keeps original receipt on failure and naturally expires",
+        "cache reports delayed at exact original transport threshold and no public eligibility"
+      ]
+    },
+    {
+      "name": "ignore expiry",
+      "changed": true,
+      "detected": [
+        "cache keeps original receipt on failure and naturally expires",
+        "cache reports delayed at exact original transport threshold and no public eligibility"
+      ]
+    },
+    {
+      "name": "allow replay restamp",
+      "changed": true,
+      "detected": [
+        "no receipt restamp by replay or backward time; later full receipt clears failure"
+      ]
+    },
+    {
+      "name": "ignore endpoint",
+      "changed": true,
+      "detected": [
+        "fails closed: wrong endpoint"
+      ]
+    }
+  ],
+  "provider": {
+    "sourceClass": "Agency-issued status list; not observation",
+    "source": "https://environment.data.gov.uk/flood-monitoring/doc/reference",
+    "rights": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "endpoint": "https://environment.data.gov.uk/flood-monitoring/id/floods?county=London",
+    "attempts": 1,
+    "actualResponseVerified": false,
+    "actualFreshnessVerified": false,
+    "actualCorsVerified": false,
+    "pollingProposedMinutes": 15,
+    "productionEnabled": false
+  },
+  "aircraft": {
+    "scheduleCandidatesConfirmed": 2,
+    "sourceClass": "scheduled not observed",
+    "scope": "MCI separate from Wheeler",
+    "observationCalls": 0,
+    "eligibleObservations": 0,
+    "reasons": [
+      "exact operational callsign proof incomplete",
+      "single-poller quota ledger unavailable"
+    ],
+    "providerReplyConfirmed": false
+  },
+  "rail": {
+    "providerReplyConfirmed": false
+  },
+  "release": {
+    "productionChanged": false,
+    "workflowDefinitionsChecked": 24,
+    "fullBuild": false,
+    "actualGraphics": false,
+    "desktopMobile": false
+  }
+}
