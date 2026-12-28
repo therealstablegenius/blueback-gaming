@@ -1,3 +1,4 @@
+// Blueback Gaming build 507fb0c2a24d | 2026-12-28T00:58:48.572Z | /build.json
 'use strict';
 // The earlier floor used root hash routes; preserve saved bookmarks.
 if (/^#\/(hallway|floor|dominoes|tv|studio|walk)$/.test(location.hash)) {
@@ -5,10 +6,10 @@ if (/^#\/(hallway|floor|dominoes|tv|studio|walk)$/.test(location.hash)) {
 }
 const $=id=>document.getElementById(id),video=$('opening-video'),intro=$('opening');
 BBAudio.banter($('ez-lobby'));
-let replaySource=null,openerSeen=false;try{openerSeen=sessionStorage.getItem('blueback-intro')==='1'}catch{}
+let replaySource=null,openerSeen=false;try{openerSeen=localStorage.getItem('blueback-intro')==='1'}catch{}
 function closeOpening(){video.pause();intro.hidden=true;
  if(replaySource){replaySource.focus({preventScroll:true});replaySource=null}
- BBAudio.speak("Welcome to Blueback Gaming. I'm Ezmerelda. Choose a door, and I'll show you around.",'welcome');try{sessionStorage.setItem('blueback-intro','1')}catch{}}
+ BBAudio.speak("Welcome to Blueback Gaming. I'm Ezmerelda. Choose a door, and I'll show you around.",'welcome');try{localStorage.setItem('blueback-intro','1')}catch{}}
 video.addEventListener('ended',closeOpening);video.addEventListener('error',closeOpening);
 $('opening-skip').onclick=closeOpening;BBAudio.bindVoice($('lobby-host'));BBAudio.bind($('lobby-sound'));BBAudio.media($('opening-sound'),video);
 function replayIntro(event){
