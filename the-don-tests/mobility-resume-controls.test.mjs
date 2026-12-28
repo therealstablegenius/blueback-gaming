@@ -38,7 +38,7 @@ test('resume neutral gate preserves identity and discards held axes, shoulders a
  assert.equal(checked,core.FLEET.length*18);
 });
 
-function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true}={}){
+function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true,recordStorage}={}){
  const ids=new Map();
  const doc={hidden:false,activeElement:null,body:{dataset:{},classList:{toggle(){}}},addEventListener(){},querySelectorAll(){return []}};
  class Element {
@@ -65,10 +65,10 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const $=id=>{assert.ok(ids.has(id),'missing UI element '+id);return ids.get(id)};
  doc.getElementById=$;doc.createElement=tag=>new Element(tag);
  $('role').value='ally';$('quality').value='auto';$('fleet-order').value='catalog';$('fleet-progress').value='all';$('fleet-progress').options=['all','untried','rings','support','complete'].map(value=>({value,textContent:''}));
- $('hangar').append(...['role','episode','quality','categories','fleet-order','fleet-progress','fleet-reset-filters','fleet','inspect-vehicle','start','vehicle-inspection'].map($));
+ $('hangar').append(...['role','episode','quality','categories','fleet-order','fleet-progress','fleet-reset-filters','fleet-retry-records','fleet','inspect-vehicle','start','vehicle-inspection'].map($));
  $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-quality'].map($));
- $('result').append($('again'),$('retry'));
- const storage={getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(){}};
+ $('result').append($('result-retry-records'),$('again'),$('retry'));
+ const storage=recordStorage??{getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(){}};
  const exits=[];win.parent=embedded?{postMessage:(message,origin)=>exits.push({message,origin})}:win;
  $('campaign-return').onclick=()=>exits.push({route:'standalone'});
  $('vehicle-preview-close').onclick=()=>{$('vehicle-inspection').hidden=true;$('inspect-vehicle').focus()};
@@ -218,4 +218,50 @@ test('embedded hangar reset restores only cave vehicles, preserving the campaign
   assert.equal($('role').disabled,true);assert.equal($('episode').disabled,true);assert.equal(f.snap(),null);
   $('start').click();f.tick();assert.equal(f.snap().id,'shieldkart');assert.equal(f.snap().role,role);assert.equal(f.snap().episode,episode);
  }
+});
+
+test('controller can retry a failed debrief save without replaying or changing the final simulation',()=>{
+ const key='bb-the-don-living-garden-v1';
+ let raw=JSON.stringify({courses:{zephyr:2},visited:['mess']}),blocked=true,writes=0;
+ const storage={getItem:k=>k===key?raw:null,setItem:(k,v)=>{assert.equal(k,key);if(blocked)throw Error('QuotaExceededError');writes++;raw=v}};
+ const f=fixture('don',9,'cairn',{recordStorage:storage}),$=f.$;
+ for(let i=0;i<10000&&f.snap()?.status==='playing';i++)f.tick();
+ assert.equal(f.snap().status,'complete');
+ const frozen=f.snap(),rows=$('result-checkpoints').children, retry=$('result-retry-records');
+ assert.equal(retry.hidden,false);
+ assert.match($('result-best').textContent,/local save unavailable/);
+ retry.focus();f.set([0]);f.tick(5);assert.equal(writes,0);
+ assert.deepEqual(f.snap(),frozen);assert.equal(retry.hidden,false);
+ f.set();f.tick();blocked=false;
+ raw=JSON.stringify({courses:{zephyr:5},visited:['clinic'],meals:6});
+ f.set([0]);f.tick(5);
+ assert.equal(writes,1);assert.equal(retry.hidden,true);
+ assert.equal($('again').ownerDocument.activeElement,$('again'));
+ assert.match($('result-best').textContent,/Local course best/);
+ assert.match($('result-score').textContent,/Local best/);
+ assert.deepEqual(f.snap(),frozen);assert.equal($('result-checkpoints').children,rows);
+ assert.equal(JSON.parse(raw).courses.cairn,frozen.cleared);
+ assert.deepEqual(JSON.parse(raw).visited,['clinic']);assert.equal(JSON.parse(raw).meals,6);
+ assert.equal(JSON.parse(raw).courses.zephyr,5);
+});
+
+test('hangar retry refreshes record facets from authoritative storage and retains filters, role, chapter and comparison',()=>{
+ const key='bb-the-don-living-garden-v1';let raw=JSON.stringify({courses:{zephyr:0}}),blocked=false,writes=0;
+ const storage={getItem:k=>{if(blocked)throw Error('SecurityError');return k===key?raw:null},setItem:(k,v)=>{writes++;raw=v}};
+ const f=fixture('ally',5,'zephyr',{autoStart:false,recordStorage:storage}),$=f.$;
+ $('fleet-pin').click();blocked=true;
+ $('fleet-progress').value='untried';$('categories').children[1].click();
+ const retry=$('fleet-retry-records');
+ assert.equal(retry.hidden,false);
+ assert.equal($('fleet').children.some(e=>e.dataset.craft==='zephyr'),false);
+ blocked=false;raw=JSON.stringify({courses:{deepwatch:5}});
+ retry.click();
+ assert.equal(writes,0,'no session score to recover');
+ assert.equal(retry.hidden,true);
+ assert.equal($('fleet-progress').ownerDocument.activeElement,$('fleet-progress'));
+ assert.equal($('fleet-record-source').hidden,false);assert.match($('fleet-record-source').textContent,/available and saved/);
+ assert.equal($('fleet').children.some(e=>e.dataset.craft==='zephyr'),true);
+ assert.equal($('fleet-progress').value,'untried');assert.equal($('episode').value,'5');assert.equal($('role').value,'ally');
+ assert.equal($('comparison-reference').textContent,'Zephyr Escort Jet (reference)');
+ assert.equal(f.snap(),null);
 });

@@ -38,6 +38,11 @@ export function createMobilityRecords(getStorage){
   // Keep only scores earned in this page session; other Garden fields always
   // come from the latest readable disk state.
   session=recordMobility({getItem:()=>JSON.stringify(session),setItem(){}},id,cleared,supported);
+  return retry();
+ }
+ // Explicit recovery uses only a fresh authoritative read. It never writes
+ // the fallback snapshot, and a successful read with no pending best is a no-op.
+ function retry(){
   const {storage,base}=access(),profile=merge(base,session);
   let persistent=!!storage&&matches(base,profile);
   if(storage&&!persistent){
@@ -45,5 +50,5 @@ export function createMobilityRecords(getStorage){
   }
   return {profile,persistent};
  }
- return {read,complete};
+ return {read,complete,retry};
 }

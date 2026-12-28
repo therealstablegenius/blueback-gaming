@@ -115,3 +115,9 @@
 .fleet-filter-summary .fleet-progress-scope{margin:0;line-height:1.4;min-width:0}
 #fleet-reset-filters{font-size:.8rem;flex-shrink:0;white-space:nowrap}#fleet-reset-filters:disabled{opacity:.55;cursor:default}
 @media(max-width:480px){#fleet-reset-filters{padding:8px}}
+
+/* Deliberate local-save retry; no automatic writes from browsing. */
+.record-recovery{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.record-recovery .fleet-record-source{flex:1 1 240px;margin:0 0 8px}
+.record-recovery button{margin-bottom:8px}
+#fleet-retry-records,#result-retry-records{min-height:44px;white-space:normal;font-size:.85rem}

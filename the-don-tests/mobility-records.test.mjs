@@ -128,3 +128,49 @@ test('malformed storage after a valid read keeps last-known scores without overw
   assert.equal(a.calls.length,0);
  }
 });
+
+test('explicit retry recovers pending bests without playing again and preserves latest Garden fields',()=>{
+ const a=fixture();
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{zephyr:2},visited:['clinic'],meals:1}));
+ let blocked=true;
+ const storage={getItem:a.storage.getItem,setItem:(key,value)=>{if(blocked)throw Error('QuotaExceededError');a.storage.setItem(key,value)}};
+ const records=createMobilityRecords(()=>storage);
+ assert.equal(records.complete('cairn',4,3).persistent,false);
+ assert.equal(records.complete('deepwatch',0).persistent,false);
+ assert.equal(records.retry().persistent,false);
+ assert.equal(a.calls.length,0);
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{zephyr:5,cairn:2},support:{cairn:1},visited:['mess'],meals:8,lastMeal:'fruit',defense:{harbor:6}}));
+ blocked=false;
+ assert.equal(records.read().persistent,false,'ordinary hangar browsing remains read-only');
+ assert.equal(a.calls.length,0);
+ const recovered=records.retry();
+ assert.equal(recovered.persistent,true);
+ assert.deepEqual(recovered.profile.courses,{zephyr:5,cairn:4,deepwatch:0});
+ assert.deepEqual(recovered.profile.support,{cairn:3});
+ assert.deepEqual(recovered.profile.visited,['mess']);
+ assert.equal(recovered.profile.meals,8);
+ assert.equal(recovered.profile.lastMeal,'fruit');
+ assert.deepEqual(recovered.profile.defense,{harbor:6});
+ assert.deepEqual(readGarden(a.storage),recovered.profile);
+ assert.equal(a.calls.length,1);
+ assert.equal(records.retry().persistent,true);
+ assert.equal(a.calls.length,1,'already saved bests are not rewritten');
+});
+
+test('explicit retry cannot write cached scores over an unreadable or malformed Garden',()=>{
+ const a=fixture();let access=true;
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{zephyr:4}}));
+ const storage={getItem:key=>{if(!access)throw Error('Denied');return a.storage.getItem(key)},setItem:a.storage.setItem};
+ const records=createMobilityRecords(()=>storage);
+ records.read();access=false;
+ records.complete('cairn',3,2);
+ assert.equal(records.retry().persistent,false);
+ assert.equal(records.retry().profile.courses.zephyr,4);
+ assert.equal(a.calls.length,0);
+ access=true;a.bag.set(GARDEN_KEY,'{bad');
+ assert.equal(records.retry().persistent,false);assert.equal(a.bag.get(GARDEN_KEY),'{bad');assert.equal(a.calls.length,0);
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{deepwatch:5},meals:7}));
+ const result=records.retry();
+ assert.equal(result.persistent,true);assert.deepEqual(result.profile.courses,{deepwatch:5,cairn:3});
+ assert.equal(result.profile.meals,7);assert.equal(a.calls.length,1);
+});
