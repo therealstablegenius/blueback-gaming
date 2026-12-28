@@ -8,6 +8,7 @@ const CITY='grid chat voice member youtube weather osm links';
 const g=(slug,name,play,facts,where)=>({slug,name,play,facts:facts.split(' ').filter(Boolean),where});
 const table=(slug,name)=>g(slug,name,'/room?game='+slug,'account',"in Blueback Gaming's game rooms");
 export const GAMES=[
+ g('the-holler','The Holler','/the-holler','saves'),
  g('river-ledger','The River Ledger','/st-louis',CITY),
  g('ash-ledger','The Ash Ledger','/columbia',CITY),
  g('walls-ledger','The Walls Ledger','/jefferson-city',CITY),
@@ -71,7 +72,7 @@ export const GAMES=[
  table('three-card','Three Card Poker'),table('pai-gow','Pai Gow Poker'),table('bingo','Bingo'),table('trucker-bingo','Trucker Bingo'),
 ];
 // Sexchun 8 Radio plays YouTube's official uploads on every game with a page of its own but these.
-const NO_RADIO=new Set(['black-salt','blueback-royale','blueback-slots','orbital-slots']);
+const NO_RADIO=new Set(['the-holler','black-salt','blueback-royale','blueback-slots','orbital-slots']);
 for(const x of GAMES)if(!NO_RADIO.has(x.slug)&&!x.facts.includes('youtube'))x.facts.push('youtube');
 const RECEIVES={
  grid:'<strong>Player record:</strong> a random runner ID, your callsign, your character, game results and the time of the last update. We save this so your standing carries over between sessions. Games in the Truth Ave family share this record.',

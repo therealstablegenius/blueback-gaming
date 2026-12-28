@@ -1,0 +1,18 @@
+{
+  "style_handle": "holler_night_horror",
+  "material": "corrugated_iron_rust",
+  "palette": {
+    "background": "#131716",
+    "primary": "#6E4A36",
+    "secondary": "#5A6E6C",
+    "accent": "#C98A4B"
+  },
+  "pbr_parameters": {
+    "rib_frequency": 18.0,
+    "roughness_base": 0.78,
+    "roughness_wet_cavity": 0.18,
+    "metalness_unoxidized": 0.65,
+    "metalness_rust": 0.05,
+    "normal_strength": 1.15
+  }
+}

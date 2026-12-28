@@ -1,0 +1,1001 @@
+id,base,trigger,line,tag,pitch,rate,volume,pan,distance,min_dread
+HOLLER_CUE_0001,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0002,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0003,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0004,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0005,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0006,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0007,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0008,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0009,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0010,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0011,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0012,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0013,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,DRY_CLOSE,0.5,0.88,0.86,0,close,0.6
+HOLLER_CUE_0014,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0015,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0016,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0017,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0018,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0019,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0020,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0021,21,SIN_SLOTH,Lie down. The iron is already warm.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0022,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0023,23,SIN_SLOTH,Sleep is cheaper than survival.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0024,24,SIN_SLOTH,Let the water take your weight.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0025,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0026,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0027,27,SIN_SLOTH,Effort is an insult to the Holler.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0028,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0029,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0030,30,SIN_SLOTH,A quiet lung saves a lot of air.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0031,31,SIN_GREED,Reach for the wallet while the ink is still wet.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0032,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0033,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,DRY_CLOSE,0.5,0.88,0.86,0,close,0.6
+HOLLER_CUE_0034,34,SIN_GREED,"More, always more, until the cavity is full.",DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0035,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0036,36,SIN_GREED,A bargain in the cave always collects interest.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0037,37,SIN_GREED,You came for her; you stayed for the payout.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0038,38,SIN_GREED,Rust is just gold that gave up.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0039,39,SIN_GREED,Trade your marrow for a brighter bulb.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0040,40,SIN_GREED,The ledger balances in black oil.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0041,41,SIN_WRATH,Swing harder—the stone loves the noise.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0042,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0043,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0044,44,SIN_WRATH,Your teeth are grinding down to nubs.,DRY_CLOSE,0.5,0.88,0.86,0,close,0.6
+HOLLER_CUE_0045,45,SIN_WRATH,Fury is just fear wearing a jacket.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0046,46,SIN_WRATH,Break the metal and you only sharpen the edges.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0047,47,SIN_WRATH,He wants a monster to blame for his own hands.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0048,48,SIN_WRATH,Let the blood warm the handle.,DRY_CLOSE,0.5,0.88,0.86,0,close,0.6
+HOLLER_CUE_0049,49,SIN_WRATH,Every strike rings the dinner bell.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0050,50,SIN_WRATH,You can't beat the room into mercy.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0051,51,SIN_PRIDE,Kneel like you still own the crown.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0052,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0053,53,SIN_PRIDE,You thought you were the exception.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0054,54,SIN_PRIDE,"Even in the mud, she insists on being first.",DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0055,55,SIN_PRIDE,Name your title; the cavern will laugh.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0056,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,DRY_CLOSE,0.5,0.88,0.86,0,close,0.6
+HOLLER_CUE_0057,57,SIN_PRIDE,You came to save her; you came to prove you could.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0058,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0059,59,SIN_PRIDE,Tell the dark how clever you are.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0060,60,SIN_PRIDE,The throne doesn't care who built it.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0061,61,SIN_ENVY,Look at the ones who stopped trying.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0062,62,SIN_ENVY,You hate that she gets to be rescued.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0063,63,SIN_ENVY,Whose shadow is longer in this lantern light?,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0064,64,SIN_ENVY,Jealousy turns the throat to ash.,DRY_CLOSE,0.5,0.88,0.86,0,close,0.6
+HOLLER_CUE_0065,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0066,66,SIN_ENVY,Every blessing here is stolen from the next link.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0067,67,SIN_ENVY,Compare your scars; none of them win.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0068,68,SIN_ENVY,Wanting what's his is how you took his place.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0069,69,SIN_ENVY,The dark doesn't share; it hoards.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0070,70,SIN_ENVY,Coveting the exit only locks it tighter.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0071,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0072,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0073,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0074,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0075,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0076,76,SIN_GLUTTONY,One more bite before the lock clicks.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0077,77,SIN_GLUTTONY,Appetite is a leash with teeth.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0078,78,SIN_GLUTTONY,Choke on the second helping.,DRY_CLOSE,0.5,0.88,0.86,0,close,0.6
+HOLLER_CUE_0079,79,SIN_GLUTTONY,A bloated conscience floats poorly.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0080,80,SIN_GLUTTONY,Consume until you are the wreckage.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0081,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0082,82,SIN_LUST_OBS,You followed a ghost in wet denim.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0083,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0084,84,SIN_LUST_OBS,Desire brought you to the grate.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0085,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0086,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0087,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0088,88,SIN_LUST_OBS, craving is a compass pointing down.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0089,89,SIN_LUST_OBS,A fixation is just a polite haunting.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0090,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0091,91,THRONE_SATIN,Black satin remembers every stain.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0092,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0093,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,DRY_CLOSE,0.5,0.88,0.86,0,close,0.6
+HOLLER_CUE_0094,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0095,95,THRONE_SATIN,Your soul is loud—let's tune it down.,DRY_CLOSE,0.5,0.88,0.86,0,close,0.6
+HOLLER_CUE_0096,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0097,97,THRONE_SATIN,Sign nothing; the mud already has your print.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0098,98,THRONE_SATIN,Welcome to the last lease in the Holler.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0099,99,THRONE_SATIN,The hammer rang; now the debt is due.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0100,100,THRONE_SATIN,Dawn is just another color of gray.,DRY_CLOSE,0.5,0.88,0.86,0,close,0
+HOLLER_CUE_0101,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0102,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0103,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0104,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0105,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0106,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0107,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0108,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0109,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0110,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0111,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0112,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0113,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0.6
+HOLLER_CUE_0114,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0115,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0116,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0117,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0118,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0119,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0120,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0121,21,SIN_SLOTH,Lie down. The iron is already warm.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0122,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0123,23,SIN_SLOTH,Sleep is cheaper than survival.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0124,24,SIN_SLOTH,Let the water take your weight.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0125,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0126,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0127,27,SIN_SLOTH,Effort is an insult to the Holler.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0128,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0129,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0130,30,SIN_SLOTH,A quiet lung saves a lot of air.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0131,31,SIN_GREED,Reach for the wallet while the ink is still wet.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0132,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0133,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0.6
+HOLLER_CUE_0134,34,SIN_GREED,"More, always more, until the cavity is full.",WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0135,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0136,36,SIN_GREED,A bargain in the cave always collects interest.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0137,37,SIN_GREED,You came for her; you stayed for the payout.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0138,38,SIN_GREED,Rust is just gold that gave up.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0139,39,SIN_GREED,Trade your marrow for a brighter bulb.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0140,40,SIN_GREED,The ledger balances in black oil.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0141,41,SIN_WRATH,Swing harder—the stone loves the noise.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0142,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0143,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0144,44,SIN_WRATH,Your teeth are grinding down to nubs.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0.6
+HOLLER_CUE_0145,45,SIN_WRATH,Fury is just fear wearing a jacket.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0146,46,SIN_WRATH,Break the metal and you only sharpen the edges.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0147,47,SIN_WRATH,He wants a monster to blame for his own hands.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0148,48,SIN_WRATH,Let the blood warm the handle.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0.6
+HOLLER_CUE_0149,49,SIN_WRATH,Every strike rings the dinner bell.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0150,50,SIN_WRATH,You can't beat the room into mercy.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0151,51,SIN_PRIDE,Kneel like you still own the crown.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0152,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0153,53,SIN_PRIDE,You thought you were the exception.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0154,54,SIN_PRIDE,"Even in the mud, she insists on being first.",WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0155,55,SIN_PRIDE,Name your title; the cavern will laugh.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0156,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0.6
+HOLLER_CUE_0157,57,SIN_PRIDE,You came to save her; you came to prove you could.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0158,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0159,59,SIN_PRIDE,Tell the dark how clever you are.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0160,60,SIN_PRIDE,The throne doesn't care who built it.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0161,61,SIN_ENVY,Look at the ones who stopped trying.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0162,62,SIN_ENVY,You hate that she gets to be rescued.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0163,63,SIN_ENVY,Whose shadow is longer in this lantern light?,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0164,64,SIN_ENVY,Jealousy turns the throat to ash.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0.6
+HOLLER_CUE_0165,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0166,66,SIN_ENVY,Every blessing here is stolen from the next link.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0167,67,SIN_ENVY,Compare your scars; none of them win.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0168,68,SIN_ENVY,Wanting what's his is how you took his place.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0169,69,SIN_ENVY,The dark doesn't share; it hoards.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0170,70,SIN_ENVY,Coveting the exit only locks it tighter.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0171,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0172,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0173,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0174,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0175,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0176,76,SIN_GLUTTONY,One more bite before the lock clicks.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0177,77,SIN_GLUTTONY,Appetite is a leash with teeth.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0178,78,SIN_GLUTTONY,Choke on the second helping.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0.6
+HOLLER_CUE_0179,79,SIN_GLUTTONY,A bloated conscience floats poorly.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0180,80,SIN_GLUTTONY,Consume until you are the wreckage.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0181,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0182,82,SIN_LUST_OBS,You followed a ghost in wet denim.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0183,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0184,84,SIN_LUST_OBS,Desire brought you to the grate.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0185,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0186,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0187,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0188,88,SIN_LUST_OBS, craving is a compass pointing down.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0189,89,SIN_LUST_OBS,A fixation is just a polite haunting.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0190,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0191,91,THRONE_SATIN,Black satin remembers every stain.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0192,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0193,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0.6
+HOLLER_CUE_0194,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0195,95,THRONE_SATIN,Your soul is loud—let's tune it down.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0.6
+HOLLER_CUE_0196,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0197,97,THRONE_SATIN,Sign nothing; the mud already has your print.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0198,98,THRONE_SATIN,Welcome to the last lease in the Holler.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0199,99,THRONE_SATIN,The hammer rang; now the debt is due.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0200,100,THRONE_SATIN,Dawn is just another color of gray.,WHISPER_L,0.68,0.81,0.48,-0.85,near left,0
+HOLLER_CUE_0201,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0202,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0203,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0204,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0205,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0206,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0207,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0208,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0209,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0210,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0211,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0212,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0213,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0214,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0215,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0216,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0217,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0218,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0219,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0220,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0221,21,SIN_SLOTH,Lie down. The iron is already warm.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0222,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0223,23,SIN_SLOTH,Sleep is cheaper than survival.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0224,24,SIN_SLOTH,Let the water take your weight.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0225,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0226,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0227,27,SIN_SLOTH,Effort is an insult to the Holler.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0228,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0229,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0230,30,SIN_SLOTH,A quiet lung saves a lot of air.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0231,31,SIN_GREED,Reach for the wallet while the ink is still wet.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0232,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0233,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0234,34,SIN_GREED,"More, always more, until the cavity is full.",SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0235,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0236,36,SIN_GREED,A bargain in the cave always collects interest.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0237,37,SIN_GREED,You came for her; you stayed for the payout.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0238,38,SIN_GREED,Rust is just gold that gave up.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0239,39,SIN_GREED,Trade your marrow for a brighter bulb.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0240,40,SIN_GREED,The ledger balances in black oil.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0241,41,SIN_WRATH,Swing harder—the stone loves the noise.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0242,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0243,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0244,44,SIN_WRATH,Your teeth are grinding down to nubs.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0245,45,SIN_WRATH,Fury is just fear wearing a jacket.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0246,46,SIN_WRATH,Break the metal and you only sharpen the edges.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0247,47,SIN_WRATH,He wants a monster to blame for his own hands.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0248,48,SIN_WRATH,Let the blood warm the handle.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0249,49,SIN_WRATH,Every strike rings the dinner bell.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0250,50,SIN_WRATH,You can't beat the room into mercy.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0251,51,SIN_PRIDE,Kneel like you still own the crown.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0252,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0253,53,SIN_PRIDE,You thought you were the exception.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0254,54,SIN_PRIDE,"Even in the mud, she insists on being first.",SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0255,55,SIN_PRIDE,Name your title; the cavern will laugh.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0256,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0257,57,SIN_PRIDE,You came to save her; you came to prove you could.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0258,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0259,59,SIN_PRIDE,Tell the dark how clever you are.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0260,60,SIN_PRIDE,The throne doesn't care who built it.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0261,61,SIN_ENVY,Look at the ones who stopped trying.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0262,62,SIN_ENVY,You hate that she gets to be rescued.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0263,63,SIN_ENVY,Whose shadow is longer in this lantern light?,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0264,64,SIN_ENVY,Jealousy turns the throat to ash.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0265,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0266,66,SIN_ENVY,Every blessing here is stolen from the next link.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0267,67,SIN_ENVY,Compare your scars; none of them win.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0268,68,SIN_ENVY,Wanting what's his is how you took his place.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0269,69,SIN_ENVY,The dark doesn't share; it hoards.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0270,70,SIN_ENVY,Coveting the exit only locks it tighter.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0271,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0272,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0273,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0274,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0275,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0276,76,SIN_GLUTTONY,One more bite before the lock clicks.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0277,77,SIN_GLUTTONY,Appetite is a leash with teeth.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0278,78,SIN_GLUTTONY,Choke on the second helping.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0279,79,SIN_GLUTTONY,A bloated conscience floats poorly.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0280,80,SIN_GLUTTONY,Consume until you are the wreckage.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0281,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0282,82,SIN_LUST_OBS,You followed a ghost in wet denim.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0283,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0284,84,SIN_LUST_OBS,Desire brought you to the grate.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0285,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0286,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0287,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0288,88,SIN_LUST_OBS, craving is a compass pointing down.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0289,89,SIN_LUST_OBS,A fixation is just a polite haunting.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0290,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0291,91,THRONE_SATIN,Black satin remembers every stain.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0292,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0293,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0294,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0295,95,THRONE_SATIN,Your soul is loud—let's tune it down.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0296,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0297,97,THRONE_SATIN,Sign nothing; the mud already has your print.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0298,98,THRONE_SATIN,Welcome to the last lease in the Holler.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0299,99,THRONE_SATIN,The hammer rang; now the debt is due.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0300,100,THRONE_SATIN,Dawn is just another color of gray.,SUB_GRAVEL,0.33,0.69,0.79,0,underfoot,0.6
+HOLLER_CUE_0301,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0302,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0303,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0304,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0305,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0306,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0307,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0308,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0309,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0310,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0311,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0312,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0313,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0.6
+HOLLER_CUE_0314,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0315,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0316,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0317,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0318,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0319,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0320,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0321,21,SIN_SLOTH,Lie down. The iron is already warm.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0322,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0323,23,SIN_SLOTH,Sleep is cheaper than survival.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0324,24,SIN_SLOTH,Let the water take your weight.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0325,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0326,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0327,27,SIN_SLOTH,Effort is an insult to the Holler.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0328,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0329,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0330,30,SIN_SLOTH,A quiet lung saves a lot of air.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0331,31,SIN_GREED,Reach for the wallet while the ink is still wet.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0332,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0333,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0.6
+HOLLER_CUE_0334,34,SIN_GREED,"More, always more, until the cavity is full.",ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0335,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0336,36,SIN_GREED,A bargain in the cave always collects interest.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0337,37,SIN_GREED,You came for her; you stayed for the payout.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0338,38,SIN_GREED,Rust is just gold that gave up.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0339,39,SIN_GREED,Trade your marrow for a brighter bulb.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0340,40,SIN_GREED,The ledger balances in black oil.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0341,41,SIN_WRATH,Swing harder—the stone loves the noise.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0342,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0343,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0344,44,SIN_WRATH,Your teeth are grinding down to nubs.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0.6
+HOLLER_CUE_0345,45,SIN_WRATH,Fury is just fear wearing a jacket.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0346,46,SIN_WRATH,Break the metal and you only sharpen the edges.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0347,47,SIN_WRATH,He wants a monster to blame for his own hands.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0348,48,SIN_WRATH,Let the blood warm the handle.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0.6
+HOLLER_CUE_0349,49,SIN_WRATH,Every strike rings the dinner bell.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0350,50,SIN_WRATH,You can't beat the room into mercy.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0351,51,SIN_PRIDE,Kneel like you still own the crown.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0352,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0353,53,SIN_PRIDE,You thought you were the exception.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0354,54,SIN_PRIDE,"Even in the mud, she insists on being first.",ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0355,55,SIN_PRIDE,Name your title; the cavern will laugh.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0356,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0.6
+HOLLER_CUE_0357,57,SIN_PRIDE,You came to save her; you came to prove you could.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0358,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0359,59,SIN_PRIDE,Tell the dark how clever you are.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0360,60,SIN_PRIDE,The throne doesn't care who built it.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0361,61,SIN_ENVY,Look at the ones who stopped trying.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0362,62,SIN_ENVY,You hate that she gets to be rescued.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0363,63,SIN_ENVY,Whose shadow is longer in this lantern light?,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0364,64,SIN_ENVY,Jealousy turns the throat to ash.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0.6
+HOLLER_CUE_0365,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0366,66,SIN_ENVY,Every blessing here is stolen from the next link.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0367,67,SIN_ENVY,Compare your scars; none of them win.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0368,68,SIN_ENVY,Wanting what's his is how you took his place.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0369,69,SIN_ENVY,The dark doesn't share; it hoards.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0370,70,SIN_ENVY,Coveting the exit only locks it tighter.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0371,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0372,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0373,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0374,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0375,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0376,76,SIN_GLUTTONY,One more bite before the lock clicks.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0377,77,SIN_GLUTTONY,Appetite is a leash with teeth.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0378,78,SIN_GLUTTONY,Choke on the second helping.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0.6
+HOLLER_CUE_0379,79,SIN_GLUTTONY,A bloated conscience floats poorly.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0380,80,SIN_GLUTTONY,Consume until you are the wreckage.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0381,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0382,82,SIN_LUST_OBS,You followed a ghost in wet denim.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0383,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0384,84,SIN_LUST_OBS,Desire brought you to the grate.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0385,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0386,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0387,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0388,88,SIN_LUST_OBS, craving is a compass pointing down.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0389,89,SIN_LUST_OBS,A fixation is just a polite haunting.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0390,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0391,91,THRONE_SATIN,Black satin remembers every stain.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0392,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0393,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0.6
+HOLLER_CUE_0394,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0395,95,THRONE_SATIN,Your soul is loud—let's tune it down.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0.6
+HOLLER_CUE_0396,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0397,97,THRONE_SATIN,Sign nothing; the mud already has your print.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0398,98,THRONE_SATIN,Welcome to the last lease in the Holler.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0399,99,THRONE_SATIN,The hammer rang; now the debt is due.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0400,100,THRONE_SATIN,Dawn is just another color of gray.,ECHO_CAVE,0.49,0.82,0.7,0.15,deep chamber,0
+HOLLER_CUE_0401,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0402,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0403,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0404,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0405,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0406,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0407,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0408,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0409,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0410,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0411,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0412,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0413,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0.6
+HOLLER_CUE_0414,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0415,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0416,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0417,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0418,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0419,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0420,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0421,21,SIN_SLOTH,Lie down. The iron is already warm.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0422,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0423,23,SIN_SLOTH,Sleep is cheaper than survival.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0424,24,SIN_SLOTH,Let the water take your weight.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0425,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0426,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0427,27,SIN_SLOTH,Effort is an insult to the Holler.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0428,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0429,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0430,30,SIN_SLOTH,A quiet lung saves a lot of air.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0431,31,SIN_GREED,Reach for the wallet while the ink is still wet.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0432,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0433,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0.6
+HOLLER_CUE_0434,34,SIN_GREED,"More, always more, until the cavity is full.",STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0435,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0436,36,SIN_GREED,A bargain in the cave always collects interest.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0437,37,SIN_GREED,You came for her; you stayed for the payout.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0438,38,SIN_GREED,Rust is just gold that gave up.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0439,39,SIN_GREED,Trade your marrow for a brighter bulb.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0440,40,SIN_GREED,The ledger balances in black oil.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0441,41,SIN_WRATH,Swing harder—the stone loves the noise.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0442,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0443,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0444,44,SIN_WRATH,Your teeth are grinding down to nubs.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0.6
+HOLLER_CUE_0445,45,SIN_WRATH,Fury is just fear wearing a jacket.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0446,46,SIN_WRATH,Break the metal and you only sharpen the edges.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0447,47,SIN_WRATH,He wants a monster to blame for his own hands.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0448,48,SIN_WRATH,Let the blood warm the handle.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0.6
+HOLLER_CUE_0449,49,SIN_WRATH,Every strike rings the dinner bell.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0450,50,SIN_WRATH,You can't beat the room into mercy.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0451,51,SIN_PRIDE,Kneel like you still own the crown.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0452,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0453,53,SIN_PRIDE,You thought you were the exception.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0454,54,SIN_PRIDE,"Even in the mud, she insists on being first.",STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0455,55,SIN_PRIDE,Name your title; the cavern will laugh.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0456,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0.6
+HOLLER_CUE_0457,57,SIN_PRIDE,You came to save her; you came to prove you could.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0458,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0459,59,SIN_PRIDE,Tell the dark how clever you are.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0460,60,SIN_PRIDE,The throne doesn't care who built it.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0461,61,SIN_ENVY,Look at the ones who stopped trying.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0462,62,SIN_ENVY,You hate that she gets to be rescued.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0463,63,SIN_ENVY,Whose shadow is longer in this lantern light?,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0464,64,SIN_ENVY,Jealousy turns the throat to ash.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0.6
+HOLLER_CUE_0465,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0466,66,SIN_ENVY,Every blessing here is stolen from the next link.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0467,67,SIN_ENVY,Compare your scars; none of them win.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0468,68,SIN_ENVY,Wanting what's his is how you took his place.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0469,69,SIN_ENVY,The dark doesn't share; it hoards.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0470,70,SIN_ENVY,Coveting the exit only locks it tighter.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0471,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0472,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0473,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0474,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0475,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0476,76,SIN_GLUTTONY,One more bite before the lock clicks.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0477,77,SIN_GLUTTONY,Appetite is a leash with teeth.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0478,78,SIN_GLUTTONY,Choke on the second helping.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0.6
+HOLLER_CUE_0479,79,SIN_GLUTTONY,A bloated conscience floats poorly.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0480,80,SIN_GLUTTONY,Consume until you are the wreckage.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0481,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0482,82,SIN_LUST_OBS,You followed a ghost in wet denim.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0483,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0484,84,SIN_LUST_OBS,Desire brought you to the grate.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0485,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0486,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0487,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0488,88,SIN_LUST_OBS, craving is a compass pointing down.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0489,89,SIN_LUST_OBS,A fixation is just a polite haunting.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0490,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0491,91,THRONE_SATIN,Black satin remembers every stain.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0492,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0493,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0.6
+HOLLER_CUE_0494,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0495,95,THRONE_SATIN,Your soul is loud—let's tune it down.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0.6
+HOLLER_CUE_0496,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0497,97,THRONE_SATIN,Sign nothing; the mud already has your print.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0498,98,THRONE_SATIN,Welcome to the last lease in the Holler.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0499,99,THRONE_SATIN,The hammer rang; now the debt is due.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0500,100,THRONE_SATIN,Dawn is just another color of gray.,STATIC_AM,0.62,0.91,0.57,0.45,distant radio,0
+HOLLER_CUE_0501,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0502,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0503,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0504,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0505,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0506,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0507,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0508,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0509,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0510,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0511,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0512,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0513,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0.6
+HOLLER_CUE_0514,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0515,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0516,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0517,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0518,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0519,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0520,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0521,21,SIN_SLOTH,Lie down. The iron is already warm.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0522,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0523,23,SIN_SLOTH,Sleep is cheaper than survival.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0524,24,SIN_SLOTH,Let the water take your weight.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0525,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0526,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0527,27,SIN_SLOTH,Effort is an insult to the Holler.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0528,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0529,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0530,30,SIN_SLOTH,A quiet lung saves a lot of air.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0531,31,SIN_GREED,Reach for the wallet while the ink is still wet.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0532,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0533,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0.6
+HOLLER_CUE_0534,34,SIN_GREED,"More, always more, until the cavity is full.",BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0535,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0536,36,SIN_GREED,A bargain in the cave always collects interest.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0537,37,SIN_GREED,You came for her; you stayed for the payout.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0538,38,SIN_GREED,Rust is just gold that gave up.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0539,39,SIN_GREED,Trade your marrow for a brighter bulb.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0540,40,SIN_GREED,The ledger balances in black oil.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0541,41,SIN_WRATH,Swing harder—the stone loves the noise.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0542,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0543,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0544,44,SIN_WRATH,Your teeth are grinding down to nubs.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0.6
+HOLLER_CUE_0545,45,SIN_WRATH,Fury is just fear wearing a jacket.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0546,46,SIN_WRATH,Break the metal and you only sharpen the edges.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0547,47,SIN_WRATH,He wants a monster to blame for his own hands.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0548,48,SIN_WRATH,Let the blood warm the handle.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0.6
+HOLLER_CUE_0549,49,SIN_WRATH,Every strike rings the dinner bell.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0550,50,SIN_WRATH,You can't beat the room into mercy.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0551,51,SIN_PRIDE,Kneel like you still own the crown.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0552,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0553,53,SIN_PRIDE,You thought you were the exception.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0554,54,SIN_PRIDE,"Even in the mud, she insists on being first.",BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0555,55,SIN_PRIDE,Name your title; the cavern will laugh.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0556,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0.6
+HOLLER_CUE_0557,57,SIN_PRIDE,You came to save her; you came to prove you could.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0558,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0559,59,SIN_PRIDE,Tell the dark how clever you are.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0560,60,SIN_PRIDE,The throne doesn't care who built it.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0561,61,SIN_ENVY,Look at the ones who stopped trying.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0562,62,SIN_ENVY,You hate that she gets to be rescued.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0563,63,SIN_ENVY,Whose shadow is longer in this lantern light?,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0564,64,SIN_ENVY,Jealousy turns the throat to ash.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0.6
+HOLLER_CUE_0565,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0566,66,SIN_ENVY,Every blessing here is stolen from the next link.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0567,67,SIN_ENVY,Compare your scars; none of them win.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0568,68,SIN_ENVY,Wanting what's his is how you took his place.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0569,69,SIN_ENVY,The dark doesn't share; it hoards.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0570,70,SIN_ENVY,Coveting the exit only locks it tighter.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0571,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0572,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0573,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0574,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0575,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0576,76,SIN_GLUTTONY,One more bite before the lock clicks.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0577,77,SIN_GLUTTONY,Appetite is a leash with teeth.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0578,78,SIN_GLUTTONY,Choke on the second helping.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0.6
+HOLLER_CUE_0579,79,SIN_GLUTTONY,A bloated conscience floats poorly.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0580,80,SIN_GLUTTONY,Consume until you are the wreckage.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0581,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0582,82,SIN_LUST_OBS,You followed a ghost in wet denim.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0583,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0584,84,SIN_LUST_OBS,Desire brought you to the grate.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0585,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0586,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0587,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0588,88,SIN_LUST_OBS, craving is a compass pointing down.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0589,89,SIN_LUST_OBS,A fixation is just a polite haunting.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0590,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0591,91,THRONE_SATIN,Black satin remembers every stain.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0592,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0593,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0.6
+HOLLER_CUE_0594,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0595,95,THRONE_SATIN,Your soul is loud—let's tune it down.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0.6
+HOLLER_CUE_0596,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0597,97,THRONE_SATIN,Sign nothing; the mud already has your print.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0598,98,THRONE_SATIN,Welcome to the last lease in the Holler.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0599,99,THRONE_SATIN,The hammer rang; now the debt is due.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0600,100,THRONE_SATIN,Dawn is just another color of gray.,BREATH_CUT,0.61,0.77,0.57,-0.3,near,0
+HOLLER_CUE_0601,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0602,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0603,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0604,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0605,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0606,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0607,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0608,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0609,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0610,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0611,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0612,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0613,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0614,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0615,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0616,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0617,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0618,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0619,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0620,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0621,21,SIN_SLOTH,Lie down. The iron is already warm.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0622,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0623,23,SIN_SLOTH,Sleep is cheaper than survival.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0624,24,SIN_SLOTH,Let the water take your weight.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0625,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0626,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0627,27,SIN_SLOTH,Effort is an insult to the Holler.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0628,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0629,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0630,30,SIN_SLOTH,A quiet lung saves a lot of air.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0631,31,SIN_GREED,Reach for the wallet while the ink is still wet.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0632,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0633,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0634,34,SIN_GREED,"More, always more, until the cavity is full.",RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0635,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0636,36,SIN_GREED,A bargain in the cave always collects interest.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0637,37,SIN_GREED,You came for her; you stayed for the payout.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0638,38,SIN_GREED,Rust is just gold that gave up.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0639,39,SIN_GREED,Trade your marrow for a brighter bulb.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0640,40,SIN_GREED,The ledger balances in black oil.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0641,41,SIN_WRATH,Swing harder—the stone loves the noise.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0642,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0643,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0644,44,SIN_WRATH,Your teeth are grinding down to nubs.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0645,45,SIN_WRATH,Fury is just fear wearing a jacket.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0646,46,SIN_WRATH,Break the metal and you only sharpen the edges.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0647,47,SIN_WRATH,He wants a monster to blame for his own hands.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0648,48,SIN_WRATH,Let the blood warm the handle.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0649,49,SIN_WRATH,Every strike rings the dinner bell.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0650,50,SIN_WRATH,You can't beat the room into mercy.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0651,51,SIN_PRIDE,Kneel like you still own the crown.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0652,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0653,53,SIN_PRIDE,You thought you were the exception.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0654,54,SIN_PRIDE,"Even in the mud, she insists on being first.",RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0655,55,SIN_PRIDE,Name your title; the cavern will laugh.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0656,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0657,57,SIN_PRIDE,You came to save her; you came to prove you could.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0658,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0659,59,SIN_PRIDE,Tell the dark how clever you are.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0660,60,SIN_PRIDE,The throne doesn't care who built it.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0661,61,SIN_ENVY,Look at the ones who stopped trying.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0662,62,SIN_ENVY,You hate that she gets to be rescued.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0663,63,SIN_ENVY,Whose shadow is longer in this lantern light?,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0664,64,SIN_ENVY,Jealousy turns the throat to ash.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0665,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0666,66,SIN_ENVY,Every blessing here is stolen from the next link.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0667,67,SIN_ENVY,Compare your scars; none of them win.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0668,68,SIN_ENVY,Wanting what's his is how you took his place.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0669,69,SIN_ENVY,The dark doesn't share; it hoards.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0670,70,SIN_ENVY,Coveting the exit only locks it tighter.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0671,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0672,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0673,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0674,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0675,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0676,76,SIN_GLUTTONY,One more bite before the lock clicks.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0677,77,SIN_GLUTTONY,Appetite is a leash with teeth.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0678,78,SIN_GLUTTONY,Choke on the second helping.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0679,79,SIN_GLUTTONY,A bloated conscience floats poorly.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0680,80,SIN_GLUTTONY,Consume until you are the wreckage.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0681,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0682,82,SIN_LUST_OBS,You followed a ghost in wet denim.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0683,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0684,84,SIN_LUST_OBS,Desire brought you to the grate.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0685,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0686,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0687,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0688,88,SIN_LUST_OBS, craving is a compass pointing down.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0689,89,SIN_LUST_OBS,A fixation is just a polite haunting.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0690,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0691,91,THRONE_SATIN,Black satin remembers every stain.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0692,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0693,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0694,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0695,95,THRONE_SATIN,Your soul is loud—let's tune it down.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0696,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0697,97,THRONE_SATIN,Sign nothing; the mud already has your print.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0698,98,THRONE_SATIN,Welcome to the last lease in the Holler.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0699,99,THRONE_SATIN,The hammer rang; now the debt is due.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0700,100,THRONE_SATIN,Dawn is just another color of gray.,RUSH_PAN,0.52,1.06,0.76,0.95,passing right,0.6
+HOLLER_CUE_0701,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0702,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0703,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0704,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0705,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0706,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0707,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0708,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0709,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0710,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0711,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0712,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0713,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0714,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0715,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0716,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0717,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0718,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0719,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0720,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0721,21,SIN_SLOTH,Lie down. The iron is already warm.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0722,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0723,23,SIN_SLOTH,Sleep is cheaper than survival.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0724,24,SIN_SLOTH,Let the water take your weight.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0725,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0726,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0727,27,SIN_SLOTH,Effort is an insult to the Holler.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0728,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0729,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0730,30,SIN_SLOTH,A quiet lung saves a lot of air.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0731,31,SIN_GREED,Reach for the wallet while the ink is still wet.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0732,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0733,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0734,34,SIN_GREED,"More, always more, until the cavity is full.",MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0735,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0736,36,SIN_GREED,A bargain in the cave always collects interest.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0737,37,SIN_GREED,You came for her; you stayed for the payout.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0738,38,SIN_GREED,Rust is just gold that gave up.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0739,39,SIN_GREED,Trade your marrow for a brighter bulb.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0740,40,SIN_GREED,The ledger balances in black oil.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0741,41,SIN_WRATH,Swing harder—the stone loves the noise.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0742,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0743,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0744,44,SIN_WRATH,Your teeth are grinding down to nubs.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0745,45,SIN_WRATH,Fury is just fear wearing a jacket.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0746,46,SIN_WRATH,Break the metal and you only sharpen the edges.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0747,47,SIN_WRATH,He wants a monster to blame for his own hands.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0748,48,SIN_WRATH,Let the blood warm the handle.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0749,49,SIN_WRATH,Every strike rings the dinner bell.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0750,50,SIN_WRATH,You can't beat the room into mercy.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0751,51,SIN_PRIDE,Kneel like you still own the crown.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0752,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0753,53,SIN_PRIDE,You thought you were the exception.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0754,54,SIN_PRIDE,"Even in the mud, she insists on being first.",MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0755,55,SIN_PRIDE,Name your title; the cavern will laugh.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0756,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0757,57,SIN_PRIDE,You came to save her; you came to prove you could.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0758,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0759,59,SIN_PRIDE,Tell the dark how clever you are.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0760,60,SIN_PRIDE,The throne doesn't care who built it.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0761,61,SIN_ENVY,Look at the ones who stopped trying.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0762,62,SIN_ENVY,You hate that she gets to be rescued.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0763,63,SIN_ENVY,Whose shadow is longer in this lantern light?,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0764,64,SIN_ENVY,Jealousy turns the throat to ash.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0765,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0766,66,SIN_ENVY,Every blessing here is stolen from the next link.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0767,67,SIN_ENVY,Compare your scars; none of them win.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0768,68,SIN_ENVY,Wanting what's his is how you took his place.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0769,69,SIN_ENVY,The dark doesn't share; it hoards.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0770,70,SIN_ENVY,Coveting the exit only locks it tighter.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0771,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0772,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0773,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0774,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0775,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0776,76,SIN_GLUTTONY,One more bite before the lock clicks.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0777,77,SIN_GLUTTONY,Appetite is a leash with teeth.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0778,78,SIN_GLUTTONY,Choke on the second helping.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0779,79,SIN_GLUTTONY,A bloated conscience floats poorly.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0780,80,SIN_GLUTTONY,Consume until you are the wreckage.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0781,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0782,82,SIN_LUST_OBS,You followed a ghost in wet denim.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0783,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0784,84,SIN_LUST_OBS,Desire brought you to the grate.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0785,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0786,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0787,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0788,88,SIN_LUST_OBS, craving is a compass pointing down.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0789,89,SIN_LUST_OBS,A fixation is just a polite haunting.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0790,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0791,91,THRONE_SATIN,Black satin remembers every stain.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0792,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0793,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0794,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0795,95,THRONE_SATIN,Your soul is loud—let's tune it down.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0796,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0797,97,THRONE_SATIN,Sign nothing; the mud already has your print.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0798,98,THRONE_SATIN,Welcome to the last lease in the Holler.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0799,99,THRONE_SATIN,The hammer rang; now the debt is due.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0800,100,THRONE_SATIN,Dawn is just another color of gray.,MONOLITH,0.31,0.66,0.83,0,large cavern,0.6
+HOLLER_CUE_0801,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0802,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0803,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0804,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0805,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0806,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0807,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0808,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0809,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0810,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0811,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0812,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0813,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0814,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0815,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0816,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0817,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0818,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0819,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0820,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0821,21,SIN_SLOTH,Lie down. The iron is already warm.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0822,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0823,23,SIN_SLOTH,Sleep is cheaper than survival.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0824,24,SIN_SLOTH,Let the water take your weight.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0825,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0826,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0827,27,SIN_SLOTH,Effort is an insult to the Holler.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0828,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0829,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0830,30,SIN_SLOTH,A quiet lung saves a lot of air.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0831,31,SIN_GREED,Reach for the wallet while the ink is still wet.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0832,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0833,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0834,34,SIN_GREED,"More, always more, until the cavity is full.",FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0835,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0836,36,SIN_GREED,A bargain in the cave always collects interest.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0837,37,SIN_GREED,You came for her; you stayed for the payout.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0838,38,SIN_GREED,Rust is just gold that gave up.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0839,39,SIN_GREED,Trade your marrow for a brighter bulb.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0840,40,SIN_GREED,The ledger balances in black oil.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0841,41,SIN_WRATH,Swing harder—the stone loves the noise.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0842,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0843,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0844,44,SIN_WRATH,Your teeth are grinding down to nubs.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0845,45,SIN_WRATH,Fury is just fear wearing a jacket.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0846,46,SIN_WRATH,Break the metal and you only sharpen the edges.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0847,47,SIN_WRATH,He wants a monster to blame for his own hands.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0848,48,SIN_WRATH,Let the blood warm the handle.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0849,49,SIN_WRATH,Every strike rings the dinner bell.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0850,50,SIN_WRATH,You can't beat the room into mercy.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0851,51,SIN_PRIDE,Kneel like you still own the crown.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0852,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0853,53,SIN_PRIDE,You thought you were the exception.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0854,54,SIN_PRIDE,"Even in the mud, she insists on being first.",FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0855,55,SIN_PRIDE,Name your title; the cavern will laugh.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0856,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0857,57,SIN_PRIDE,You came to save her; you came to prove you could.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0858,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0859,59,SIN_PRIDE,Tell the dark how clever you are.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0860,60,SIN_PRIDE,The throne doesn't care who built it.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0861,61,SIN_ENVY,Look at the ones who stopped trying.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0862,62,SIN_ENVY,You hate that she gets to be rescued.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0863,63,SIN_ENVY,Whose shadow is longer in this lantern light?,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0864,64,SIN_ENVY,Jealousy turns the throat to ash.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0865,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0866,66,SIN_ENVY,Every blessing here is stolen from the next link.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0867,67,SIN_ENVY,Compare your scars; none of them win.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0868,68,SIN_ENVY,Wanting what's his is how you took his place.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0869,69,SIN_ENVY,The dark doesn't share; it hoards.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0870,70,SIN_ENVY,Coveting the exit only locks it tighter.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0871,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0872,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0873,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0874,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0875,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0876,76,SIN_GLUTTONY,One more bite before the lock clicks.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0877,77,SIN_GLUTTONY,Appetite is a leash with teeth.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0878,78,SIN_GLUTTONY,Choke on the second helping.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0879,79,SIN_GLUTTONY,A bloated conscience floats poorly.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0880,80,SIN_GLUTTONY,Consume until you are the wreckage.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0881,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0882,82,SIN_LUST_OBS,You followed a ghost in wet denim.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0883,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0884,84,SIN_LUST_OBS,Desire brought you to the grate.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0885,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0886,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0887,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0888,88,SIN_LUST_OBS, craving is a compass pointing down.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0889,89,SIN_LUST_OBS,A fixation is just a polite haunting.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0890,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0891,91,THRONE_SATIN,Black satin remembers every stain.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0892,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0893,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0894,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0895,95,THRONE_SATIN,Your soul is loud—let's tune it down.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0896,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0897,97,THRONE_SATIN,Sign nothing; the mud already has your print.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0898,98,THRONE_SATIN,Welcome to the last lease in the Holler.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0899,99,THRONE_SATIN,The hammer rang; now the debt is due.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0900,100,THRONE_SATIN,Dawn is just another color of gray.,FRACTURE,0.42,1.03,0.78,-0.65,fractured side,0.6
+HOLLER_CUE_0901,1,THRESHOLD_ENTRY,The dead end never asked you to turn around.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0902,2,THRESHOLD_ENTRY,Kansas City ends where the limestone starts breathing.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0903,3,THRESHOLD_ENTRY,Your headlights are just feeding the dark.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0904,4,THRESHOLD_ENTRY,Step off the asphalt and the map forgets your name.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0905,5,THRESHOLD_ENTRY,Even the dispatchers hang up when the Holler rings.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0906,6,THRESHOLD_ENTRY,"Cold rain washes the guilt off, not the debt.",TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0907,7,THRESHOLD_ENTRY,A rusted sign is a polite way to say run.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0908,8,THRESHOLD_ENTRY,You brought a flashlight to a bargaining table.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0909,9,THRESHOLD_ENTRY,The shacks aren't empty; they're holding their breath.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0910,10,THRESHOLD_ENTRY,Every road in Hell's Half Acre leads back to this mouth.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0911,11,SIBLING_HOOK,He sent a dog in boots to fetch his sister's trouble.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0912,12,SIBLING_HOOK,"You despise her for needing you, and need her for hating yourself.",TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0913,13,SIBLING_HOOK,He stayed in the warm cab while you bled in the muck.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0.6
+HOLLER_CUE_0914,14,SIBLING_HOOK,She never looks back—not even when you're the rope.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0915,15,SIBLING_HOOK,Charity tastes like copper when it's soaked in resentment.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0916,16,SIBLING_HOOK,She traded your name for ten minutes of warmth.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0917,17,SIBLING_HOOK,He's too heavy for the mud and too light for loyalty.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0918,18,SIBLING_HOOK,You call it rescue; the cave calls it delivery.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0919,19,SIBLING_HOOK,"Every time she falls, you volunteer to be the floor.",TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0920,20,SIBLING_HOOK,Pride kept her walking; your crush kept you crawling.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0921,21,SIN_SLOTH,Lie down. The iron is already warm.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0922,22,SIN_SLOTH,Why lift the hammer when the rot can finish?,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0923,23,SIN_SLOTH,Sleep is cheaper than survival.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0924,24,SIN_SLOTH,Let the water take your weight.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0925,25,SIN_SLOTH,Nobody is coming past the last streetlamp.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0926,26,SIN_SLOTH,Just close your eyes and let the chains do the pacing.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0927,27,SIN_SLOTH,Effort is an insult to the Holler.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0928,28,SIN_SLOTH,Stay still and the dark won't notice your pulse.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0929,29,SIN_SLOTH,Tomorrow belongs to the tires burning below.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0930,30,SIN_SLOTH,A quiet lung saves a lot of air.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0931,31,SIN_GREED,Reach for the wallet while the ink is still wet.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0932,32,SIN_GREED,Everything down here has a price tag—including your knuckles.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0933,33,SIN_GREED,She'll pocket your change before your ribs stop clicking.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0.6
+HOLLER_CUE_0934,34,SIN_GREED,"More, always more, until the cavity is full.",TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0935,35,SIN_GREED,Count the bills in the dark; see if they stay paper.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0936,36,SIN_GREED,A bargain in the cave always collects interest.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0937,37,SIN_GREED,You came for her; you stayed for the payout.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0938,38,SIN_GREED,Rust is just gold that gave up.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0939,39,SIN_GREED,Trade your marrow for a brighter bulb.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0940,40,SIN_GREED,The ledger balances in black oil.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0941,41,SIN_WRATH,Swing harder—the stone loves the noise.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0942,42,SIN_WRATH,Anger makes your grip tighter and your aim worse.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0943,43,SIN_WRATH,Hit it again; maybe the echo will apologize.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0944,44,SIN_WRATH,Your teeth are grinding down to nubs.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0.6
+HOLLER_CUE_0945,45,SIN_WRATH,Fury is just fear wearing a jacket.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0946,46,SIN_WRATH,Break the metal and you only sharpen the edges.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0947,47,SIN_WRATH,He wants a monster to blame for his own hands.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0948,48,SIN_WRATH,Let the blood warm the handle.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0.6
+HOLLER_CUE_0949,49,SIN_WRATH,Every strike rings the dinner bell.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0950,50,SIN_WRATH,You can't beat the room into mercy.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0951,51,SIN_PRIDE,Kneel like you still own the crown.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0952,52,SIN_PRIDE,Look at her—still acting like the center of the ruin.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0953,53,SIN_PRIDE,You thought you were the exception.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0954,54,SIN_PRIDE,"Even in the mud, she insists on being first.",TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0955,55,SIN_PRIDE,Name your title; the cavern will laugh.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0956,56,SIN_PRIDE,A bruised ego bleeds longer than a cut throat.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0.6
+HOLLER_CUE_0957,57,SIN_PRIDE,You came to save her; you came to prove you could.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0958,58,SIN_PRIDE,Vanity is the prettiest collar in the pit.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0959,59,SIN_PRIDE,Tell the dark how clever you are.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0960,60,SIN_PRIDE,The throne doesn't care who built it.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0961,61,SIN_ENVY,Look at the ones who stopped trying.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0962,62,SIN_ENVY,You hate that she gets to be rescued.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0963,63,SIN_ENVY,Whose shadow is longer in this lantern light?,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0964,64,SIN_ENVY,Jealousy turns the throat to ash.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0.6
+HOLLER_CUE_0965,65,SIN_ENVY,He wants the brother's excuses without the brother's bed.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0966,66,SIN_ENVY,Every blessing here is stolen from the next link.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0967,67,SIN_ENVY,Compare your scars; none of them win.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0968,68,SIN_ENVY,Wanting what's his is how you took his place.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0969,69,SIN_ENVY,The dark doesn't share; it hoards.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0970,70,SIN_ENVY,Coveting the exit only locks it tighter.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0971,71,SIN_GLUTTONY,Swallow the fog; there's plenty left.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0972,72,SIN_GLUTTONY,"Grease on the chin, rot in the chest.",TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0973,73,SIN_GLUTTONY,"Never full, never satisfied, always chewing.",TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0974,74,SIN_GLUTTONY,The cave eats whole trucks for breakfast.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0975,75,SIN_GLUTTONY,Feed the drum until the sparks choke.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0976,76,SIN_GLUTTONY,One more bite before the lock clicks.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0977,77,SIN_GLUTTONY,Appetite is a leash with teeth.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0978,78,SIN_GLUTTONY,Choke on the second helping.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0.6
+HOLLER_CUE_0979,79,SIN_GLUTTONY,A bloated conscience floats poorly.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0980,80,SIN_GLUTTONY,Consume until you are the wreckage.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0981,81,SIN_LUST_OBS,Obsession isn't love; it's a drafty door.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0982,82,SIN_LUST_OBS,You followed a ghost in wet denim.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0983,83,SIN_LUST_OBS,Hunger wears whatever face you can't stop staring at.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0984,84,SIN_LUST_OBS,Desire brought you to the grate.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0985,85,SIN_LUST_OBS,Touch the satin and feel the static bite.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0986,86,SIN_LUST_OBS,Even devotion turns foul in standing water.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0987,87,SIN_LUST_OBS,You'd burn the street just to keep her in view.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0988,88,SIN_LUST_OBS, craving is a compass pointing down.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0989,89,SIN_LUST_OBS,A fixation is just a polite haunting.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0990,90,SIN_LUST_OBS,Don't mistake a hook for a hand.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0991,91,THRONE_SATIN,Black satin remembers every stain.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0992,92,THRONE_SATIN,Six hundred and sixty-six echoes in the drip.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0993,93,THRONE_SATIN,I don't bleed red; I leak the bottom of the well.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0.6
+HOLLER_CUE_0994,94,THRONE_SATIN,The crown is rusted rebar and old teeth.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0995,95,THRONE_SATIN,Your soul is loud—let's tune it down.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0.6
+HOLLER_CUE_0996,96,THRONE_SATIN,"No choir here, just scrap and wet stone.",TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0997,97,THRONE_SATIN,Sign nothing; the mud already has your print.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0998,98,THRONE_SATIN,Welcome to the last lease in the Holler.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_0999,99,THRONE_SATIN,The hammer rang; now the debt is due.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
+HOLLER_CUE_1000,100,THRONE_SATIN,Dawn is just another color of gray.,TAIL_DECAY,0.5,0.74,0.52,0.3,receding,0
