@@ -1,4 +1,4 @@
-"""Loopback-only WebGL regression for filtered nine-episode pin candidates."""
+"""Loopback-only WebGL regression for filtered candidates and saved/candidate inspection."""
 import json
 import os
 from urllib.parse import urlparse
@@ -47,14 +47,32 @@ with sync_playwright() as p:
         candidate = page.locator('#utility-pin-choice')
         filter_button = page.locator('#utility-pin-filter')
         inspect = page.locator('#utility-pin-inspect')
+        current_inspect = page.locator('#utility-pin-current-inspect')
+        review = page.locator('#utility-pin-review')
         panel = page.locator('#asset-preview')
         save = page.locator('#utility-pin-save')
         assert candidate.input_value() == 'float'
+        assert not current_inspect.is_visible()
         assert candidate.locator('option').count() == 20
         assert filter_button.bounding_box()['height'] >= 44
         candidate.select_option('sable-kit')
         assert save.is_disabled()
+        assert current_inspect.is_visible() and current_inspect.bounding_box()['height'] >= 44
+        assert 'Current: Float Petal (pinned).' in review.inner_text()
+        assert 'Current allowance: Not usable in this episode.' in review.inner_text()
+        press('#utility-pin-current-inspect')
+        page.wait_for_function("document.querySelector('#asset-preview').dataset.previewState==='ready'")
+        assert panel.get_attribute('data-model-id') == 'float'
+        assert int(panel.get_attribute('data-triangles')) > 0
+        assert current_inspect.get_attribute('aria-expanded') == 'true'
+        press('#utility-pin-filter')
+        assert panel.get_attribute('data-model-id') == 'float'
+        assert page.locator('#preview-canvas canvas').count() == 1
+        press('#utility-pin-filter')
+        assert panel.get_attribute('data-model-id') == 'float'
         press('#utility-pin-inspect')
+        assert current_inspect.get_attribute('aria-expanded') == 'false'
+        assert inspect.get_attribute('aria-expanded') == 'true'
         page.wait_for_function("document.querySelector('#asset-preview').dataset.previewState==='ready'")
         assert panel.get_attribute('data-model-id') == 'sable-kit'
         assert int(panel.get_attribute('data-triangles')) > 0
@@ -76,6 +94,21 @@ with sync_playwright() as p:
         episode.select_option('9')
         assert candidate.locator('option').count() == 17
         assert candidate.input_value() == RECORD[role]
+        assert not current_inspect.is_visible()
+        # Use the edited ninth chapter's role default, not the active second.
+        candidate.select_option('caretaker')
+        assert '1 check-in per attempt' in review.inner_text()
+        assert ('Current allowance: 2 charges per attempt · 24s cooldown.' if role == 'don'
+                else 'Current allowance: 3 charges per attempt · 20s cooldown.') in review.inner_text()
+        press('#utility-pin-current-inspect')
+        page.wait_for_function("document.querySelector('#asset-preview').dataset.previewState==='ready'")
+        assert panel.get_attribute('data-model-id') == RECORD[role]
+        press('#preview-close')
+        assert page.evaluate("document.activeElement.id==='utility-pin-current-inspect'")
+        assert not panel.is_visible() and page.locator('#preview-canvas canvas').count() == 0
+        candidate.select_option(RECORD[role])
+        assert not current_inspect.is_visible()
+        assert stored() == original
         # Native standard-controller activation in desktop and touch on the
         # portrait session. No new controller implementation.
         if not mobile:
@@ -104,6 +137,6 @@ with sync_playwright() as p:
         assert stored() == original
         assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
         assert not errors, errors
-        print(f'{role}: 20→19→17 filtered candidates, retained legacy/pending choice and live PBR preview, no writes, 44px control and no overflow', flush=True)
+        print(f'{role}: 20→19→17 filtered candidates, saved/candidate PBR preview and allowance, one canvas, no writes, 44px controls and no overflow', flush=True)
         ctx.close()
     browser.close()

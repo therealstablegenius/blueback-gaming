@@ -89,7 +89,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   const pinEpisodeLabel=document.createElement('label'),pinEpisode=document.createElement('select');
   const pinChoiceLabel=document.createElement('label'),pinChoice=document.createElement('select'),pinFilter=document.createElement('button');
   const pinReview=document.createElement('p'),pinActions=document.createElement('div');
-  const pinSave=document.createElement('button'),pinReset=document.createElement('button'),pinClose=document.createElement('button'),pinInspect=document.createElement('button');
+  const pinSave=document.createElement('button'),pinReset=document.createElement('button'),pinClose=document.createElement('button'),pinInspect=document.createElement('button'),pinCurrentInspect=document.createElement('button');
   const planEdits=new Map();
   let pinOrigin=null,compatibleOnly=false;
   planEdit.id='utility-plan-edit';planEdit.type='button';
@@ -112,25 +112,38 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   pinInspect.id='utility-pin-inspect';pinInspect.type='button';pinInspect.textContent='Inspect candidate model';
   pinInspect.setAttribute('aria-controls','asset-preview');
   pinInspect.setAttribute('aria-expanded','false');
-  pinActions.append(pinInspect,pinSave,pinReset,pinClose);pinEditor.append(pinEpisodeLabel,pinEpisode,pinFilter,pinChoiceLabel,pinChoice,pinReview,pinActions);
+  pinCurrentInspect.id='utility-pin-current-inspect';pinCurrentInspect.type='button';pinCurrentInspect.hidden=true;pinCurrentInspect.disabled=true;
+  pinCurrentInspect.textContent='Inspect current model';pinCurrentInspect.setAttribute('aria-controls','asset-preview');pinCurrentInspect.setAttribute('aria-expanded','false');
+  pinActions.append(pinInspect,pinCurrentInspect,pinSave,pinReset,pinClose);pinEditor.append(pinEpisodeLabel,pinEpisode,pinFilter,pinChoiceLabel,pinChoice,pinReview,pinActions);
   plan.append(planSummary,planEdit,pinEditor,planList);
   const editedChapter=()=>EPISODES.find(ep=>String(ep.id)===pinEpisode.value);
   function closePinInspection(){
-    if(pinInspect.getAttribute('aria-expanded')==='true')onClosePreview();
+    if([pinInspect,pinCurrentInspect].some(button=>button.getAttribute('aria-expanded')==='true'))onClosePreview();
+  }
+  function pinAllowance(item,fit){
+    const noun=item.effect==='care-checkin'?'check-in':'charge';
+    return fit.capacity+' '+noun+(fit.capacity===1?'':'s')+' per attempt · '+item.cooldown+'s cooldown.';
   }
   function reviewPin(){
-    // The shared turntable must never display an obsolete uncommitted
-    // candidate when the native selects move to another chapter or item.
+    // Close either source of inspection before its chapter/candidate changes.
+    // The same shared turntable never retains two models.
     closePinInspection();
     const ep=editedChapter(),item=itemFor(pinChoice.value);
     pinInspect.disabled=!ep||!validUtility(pinChoice.value)||!catalogCanInspect(item,MODEL_IDS);
     pinInspect.setAttribute('aria-label',pinInspect.disabled?'Inspect candidate model':'Inspect '+item.name+' 3D model · Episode '+ep.id);
+    pinCurrentInspect.hidden=true;pinCurrentInspect.disabled=true;
     if(!ep||!validUtility(pinChoice.value)){pinSave.disabled=true;pinReset.disabled=true;pinReview.textContent='Choose an episode and utility.';return;}
-    const pinned=loadout.hasOverride(role,ep.id),selected=loadout.selection(role,ep.id);
-    const fit=utilityChapterFit(item,ep),allowance=fit.capacity+' '+(item.effect==='care-checkin'?'check-in':'charge')+(fit.capacity===1?'':'s');
+    const pinned=loadout.hasOverride(role,ep.id),selected=loadout.selection(role,ep.id),current=itemFor(selected);
+    const fit=utilityChapterFit(item,ep),currentFit=utilityChapterFit(current,ep);
+    const different=selected!==item.id;
+    if(different&&catalogCanInspect(current,MODEL_IDS)){
+      pinCurrentInspect.hidden=false;pinCurrentInspect.disabled=false;
+      pinCurrentInspect.setAttribute('aria-label','Inspect current '+current.name+' 3D model · Episode '+ep.id);
+    }
     const scope=(role==='don'?'The Don':'Companion')+' · Episode '+ep.id;
-    pinReview.textContent=scope+' · '+item.name+' · '+(fit.compatible?allowance+' per attempt · '+item.cooldown+'s cooldown. '+(fit.note||'Activation depends on mission conditions.'):fit.note||'Not usable in this episode.')+
-      ' Current: '+itemFor(selected).name+(pinned?' (pinned).':' (role default).')+
+    pinReview.textContent=scope+' · '+item.name+' · '+(fit.compatible?pinAllowance(item,fit)+' '+(fit.note||'Activation depends on mission conditions.'):fit.note||'Not usable in this episode.')+
+      ' Current: '+current.name+(pinned?' (pinned).':' (role default).')+
+      (different?' Current allowance: '+(currentFit.compatible?pinAllowance(current,currentFit):currentFit.note||'Not usable in this episode.'):'')+
       (pinned?' Clearing this pin restores '+fallbackDetail(ep):'')+(loadout.saved()?'':' Session only; local saving unavailable.');
     pinSave.textContent='Pin for episode '+ep.id;
     pinReset.textContent='Use role default for episode '+ep.id;
@@ -221,6 +234,13 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     // Inspect is read-only, even when the item is chapter-incompatible.
     if(plan.hidden||pinEditor.hidden||pinInspect.disabled||!ep||!validUtility(pinChoice.value)||!catalogCanInspect(item,MODEL_IDS))return;
     onPreview(item.id,pinInspect);
+  });
+  pinCurrentInspect.addEventListener('click',()=>{
+    const ep=editedChapter();
+    if(plan.hidden||pinEditor.hidden||pinCurrentInspect.hidden||pinCurrentInspect.disabled||!ep||!validUtility(pinChoice.value))return;
+    const current=loadout.selection(role,ep.id);
+    if(current===pinChoice.value||!catalogCanInspect(itemFor(current),MODEL_IDS))return;
+    onPreview(current,pinCurrentInspect);
   });
   pinSave.addEventListener('click',()=>commitPin(false));
   pinReset.addEventListener('click',()=>commitPin(true));

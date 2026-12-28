@@ -1551,3 +1551,56 @@ test('pin candidate compatibility filter is scoped, preserves current and pendin
   assert.equal(raw,original);assert.equal(writes,0);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+test('episode editor compares the current saved utility and pending candidate and inspects either without equipment writes',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const original=JSON.stringify({don:'float',ally:'caretaker',episodeOverrides:{don:{3:'sable-kit'},ally:{4:'trace-gloves'}},future:true});
+  let writes=0,opener=null,model=null;
+  const close=()=>{if(opener){opener.setAttribute('aria-expanded','false');opener=null;model=null}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>original,setItem:()=>writes++},onPreview:(id,button)=>{close();opener=button;model=id;button.setAttribute('aria-expanded','true')},onClosePreview:close,onMessage:()=>{},previewButton});
+  const find=(id,root=wrapper)=>root.id===id?root:root.children.map(child=>find(id,child)).find(Boolean);
+  const toggle=find('utility-plan-toggle'),edit=find('utility-plan-edit'),ep=find('utility-pin-episode'),choice=find('utility-pin-choice'),review=find('utility-pin-review'),filter=find('utility-pin-filter'),current=find('utility-pin-current-inspect'),pending=find('utility-pin-inspect'),back=find('utility-pin-close');
+  assert.ok(current,'current saved utility requires a dedicated read-only inspection action');
+  assert.equal(current.getAttribute('aria-controls'),'asset-preview');
+  const change=(el,value)=>{el.value=value;el.dispatchEvent(new Event('change'))};
+  let cases=0;
+  for(const role of ['don','ally']){
+   ui.setRole(role,1);toggle.click();edit.click();
+   const active=select.value;
+   for(const chapter of EPISODES){
+    change(ep,String(chapter.id));
+    const saved=itemFor(ui.selection(role,chapter.id)),fit=utilityChapterFit(saved,chapter);
+    assert.ok(current.hidden&&current.disabled,'same choice does not duplicate inspection controls');
+    for(const item of UTILITY){
+     change(choice,item.id);assert.equal(opener,null);
+     if(item.id===saved.id){
+      assert.ok(current.hidden&&current.disabled);
+      current.dispatchEvent(new Event('click'));assert.equal(opener,null);
+     }else{
+      assert.ok(!current.hidden&&!current.disabled);
+      assert.ok(current.getAttribute('aria-label').includes(saved.name));
+      assert.match(current.getAttribute('aria-label'),new RegExp('Episode '+chapter.id+'$'));
+      assert.ok(review.textContent.includes('Current: '+saved.name));
+      if(fit.compatible){
+       const noun=saved.effect==='care-checkin'?'check-in':'charge';
+       assert.ok(review.textContent.includes('Current allowance: '+fit.capacity+' '+noun+(fit.capacity===1?'':'s')+' per attempt · '+saved.cooldown+'s cooldown.'));
+      }else assert.ok(review.textContent.includes('Current allowance: '+fit.note));
+      current.click();assert.equal(model,saved.id);assert.equal(opener,current);
+      filter.click();assert.equal(opener,current);assert.equal(model,saved.id);assert.equal(choice.value,item.id);
+      filter.click();assert.equal(opener,current);
+      pending.click();assert.equal(opener,pending);assert.equal(model,item.id);
+     }
+     assert.equal(select.value,active);assert.equal(writes,0);cases++;
+    }
+   }
+   change(ep,'3');assert.equal(opener,null);change(choice,'iris');current.click();
+   assert.equal(opener,current);back.click();assert.equal(opener,null);
+   current.dispatchEvent(new Event('click'));assert.equal(opener,null);
+   toggle.click();
+  }
+  assert.equal(cases,360);assert.equal(writes,0);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
