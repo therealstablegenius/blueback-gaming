@@ -88,7 +88,7 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const set=(buttons=[],axes=[0,0])=>{pads=virtualPad(buttons,axes)};
  const snap=()=>win.TheDonMobility.snapshot();
  if(autoStart){$('start').click();tick(2);assert.equal(snap().status,'playing');assert.equal(snap().role,role);assert.equal(snap().episode,chapter);assert.equal(snap().id,craft)}
- return {$,tick,set,snap,exits,emit,storage,draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]}};
+ return {$,tick,set,snap,exits,emit,storage,draws:()=>draws,graphics:ready=>{graphicsReady=ready},disconnect:()=>{pads=[]},setPads:next=>{pads=next}};
 }
 const controls=s=>[s.player.x,s.player.y,s.throttle,s.auxUses];
 test('real vehicle event loop requires neutral after pause-button and controller-menu resume, without blocking normal fresh controls',()=>{
@@ -416,5 +416,29 @@ test('staggered opposing D-pad presses cannot start or dismiss a vehicle preview
   press();press(0);assert.equal($('vehicle-inspection').hidden,true);
   press();$('start').focus();press(0);assert.equal(f.snap()?.status,'playing');
   assert.equal(f.snap().role,role);assert.equal(f.snap().episode,episode);
+ }
+});
+
+test('a second controller cannot interrupt the active driver in any episode or role, and handoff requires neutral',()=>{
+ const standard=(index,id,buttons=[],axes=[0,0])=>({...virtualPad(buttons,axes)[0],index,id});
+ for(const role of ['don','ally'])for(let episode=1;episode<=9;episode++)for(const embedded of [false,true]){
+  const f=fixture(role,episode,embedded?'dustkart':'zephyr',{embedded,autoStart:false}),$=f.$;
+  const owner=(buttons=[],axes=[0,0])=>standard(2,'owner',buttons,axes);
+  const guest=(buttons=[],axes=[0,0])=>standard(0,'guest',buttons,axes);
+  f.setPads([null,null,owner()]);f.tick();$('start').click();f.tick(2);
+  assert.equal(f.snap().status,'playing');
+  const before=f.snap();
+  f.setPads([guest([0,9],[1,-1]),null,owner([5],[1,-1])]);f.tick(3);
+  const driven=f.snap();assert.equal(driven.status,'playing','guest must not cause a spurious course pause');
+  assert.ok(driven.player.x>before.player.x);assert.ok(driven.throttle>before.throttle);
+  f.setPads([owner(),guest([0,9],[1,-1])]);f.tick();
+  assert.equal(f.snap().status,'playing');assert.equal($('controller-status').textContent,'Controller ready');
+  // Actual owner loss pauses the course and ignores the guest's held menu/A.
+  f.setPads([guest([0,9],[1,-1])]);f.tick();
+  const frozen=f.snap();assert.equal(frozen.status,'paused');f.tick(4);assert.deepEqual(f.snap(),frozen);
+  f.setPads([guest()]);f.tick();f.setPads([guest([9])]);f.tick();assert.equal(f.snap().status,'playing');
+  f.tick();assert.deepEqual(controls(f.snap()),controls(frozen));
+  f.setPads([guest()]);f.tick();f.setPads([guest([5],[1,-1])]);f.tick(3);
+  assert.ok(f.snap().throttle>frozen.throttle);assert.ok(f.snap().player.x>frozen.player.x);
  }
 });

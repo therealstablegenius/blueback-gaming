@@ -3,6 +3,8 @@
 const clamp=n=>Number.isFinite(n)?Math.max(-1,Math.min(1,n)):0;
 const axis=n=>{n=clamp(n);return Math.abs(n)<=.18?0:clamp((n-Math.sign(n)*.18)/.82)};
 const held=(pad,i)=>!!(pad.buttons?.[i]?.pressed||pad.buttons?.[i]?.value>.5);
+const standard=p=>!!(p?.connected&&p.mapping==='standard');
+const identityOf=pad=>String(pad.index)+':'+String(pad.id);
 const empty=()=>({connected:false,lost:false,armed:false,x:0,y:0,power:0,edges:[]});
 export class MobilityInput {
  constructor(){this.reset()}
@@ -11,9 +13,13 @@ export class MobilityInput {
  // a resumed course is waiting for fresh, deliberate controller input.
  requireNeutral(){this.armed=false;this.previous=[]}
  poll(pads){
-  const pad=Array.from(pads||[]).find(p=>p?.connected&&p.mapping==='standard');
+  const available=Array.from(pads||[]);
+  // A newly connected controller can occupy a lower slot. Keep the current
+  // driver's identity while it is still connected; never steal its controls
+  // or pause a course solely because the browser reordered the slots.
+  const pad=(this.identity!==null&&available.find(p=>standard(p)&&identityOf(p)===this.identity))||available.find(standard);
   if(!pad){const lost=this.identity!==null;this.reset();return {...empty(),lost}}
-  const identity=String(pad.index)+':'+String(pad.id);
+  const identity=identityOf(pad);
   const lost=this.identity!==null&&this.identity!==identity;
   if(identity!==this.identity){this.identity=identity;this.armed=false;this.previous=[]}
   const buttons=Array.from({length:16},(_,i)=>held(pad,i)),x=axis(pad.axes?.[0]),y=-axis(pad.axes?.[1]);

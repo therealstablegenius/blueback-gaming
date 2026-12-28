@@ -133,3 +133,20 @@ test('locker opposing direction and shoulder chords remain canceled when pressed
  f.set(0);assert.equal(preview.clicks,1);
  f.set();f.set(4,5);f.set(4,5,1,0);assert.equal(main.backs,1);assert.equal(preview.clicks,1);
 });
+
+test('locker focus and Back actions belong to the active controller, not a guest plugged into a lower slot',()=>{
+ const f=fixture(),{doc,main,preview,link,device,pads,menu}=f;
+ device.index=2;device.id='owner';
+ f.set();preview.focus();
+ const guest={mapping:'standard',connected:true,index:0,id:'guest',axes:[0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
+ const guestButtons=(...buttons)=>guest.buttons.forEach((b,i)=>{b.pressed=buttons.includes(i);b.value=Number(b.pressed)});
+ pads.unshift(guest);
+ guestButtons(0,1,13);f.set(13);
+ assert.equal(doc.activeElement,link);assert.equal(preview.clicks,0);assert.equal(main.backs,undefined);
+ f.set();f.set(0);assert.equal(link.clicks,1);assert.equal(main.backs,undefined);
+ // After owner disconnects the guest cannot perform its already-held actions.
+ device.connected=false;menu.poll();assert.match(main.notice.textContent,/Release/);
+ menu.poll();assert.equal(link.clicks,1);assert.equal(main.backs,undefined);
+ guestButtons();menu.poll();assert.match(main.notice.textContent,/moves focus/);
+ guestButtons(1);menu.poll();assert.equal(main.backs,1);
+});

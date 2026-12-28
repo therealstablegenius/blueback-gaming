@@ -40,3 +40,26 @@ test('staggered opposing directions suppress accepts without replaying held inpu
  r=c.poll([pad()]);assert.deepEqual(r.edges,[]);
  r=c.poll([pad([0])]);assert.equal(menuDirection(r.edges,r.buttons),null);
 });
+
+test('active controller owns the input until disconnected, regardless of slot ordering or another connected pad',()=>{
+ const c=new MobilityInput();
+ const primary=(buttons=[],axes=[0,0])=>({...pad(buttons,axes,2),id:'driver'});
+ const secondary=(buttons=[],axes=[0,0])=>({...pad(buttons,axes,0),id:'guest'});
+ assert.equal(c.poll([null,null,primary()]).armed,true);
+ let r=c.poll([secondary([9],[1,-1]),null,primary([5],[.8,-.7])]);
+ assert.equal(r.lost,false);assert.equal(r.armed,true);assert.deepEqual(r.edges,[5]);
+ assert.ok(r.x>0&&r.x<1&&r.y>0&&r.y<1);assert.equal(r.power,1);
+ r=c.poll([primary([5],[.8,-.7]),secondary([0,4],[-1,1])]);
+ assert.equal(r.lost,false);assert.deepEqual(r.edges,[]);assert.equal(r.power,1);
+ // Resuming still belongs to the same driver, even with a neutral guest.
+ c.requireNeutral();
+ r=c.poll([secondary(),primary([5],[1,-1])]);assert.equal(r.lost,false);assert.equal(r.armed,false);
+ r=c.poll([secondary([9]),primary()]);assert.equal(r.armed,true);assert.equal(r.lost,false);
+ r=c.poll([secondary([9]),{...primary(),connected:false}]);assert.equal(r.lost,true);assert.equal(r.armed,false);
+ r=c.poll([primary([0]),secondary([9])]);assert.equal(r.lost,false);assert.equal(r.armed,false);
+ r=c.poll([primary([0]),secondary()]);assert.equal(r.armed,true);assert.deepEqual(r.edges,[]);
+ r=c.poll([primary([0]),secondary([2])]);assert.deepEqual(r.edges,[2]);assert.equal(r.lost,false);
+ // A disconnected or nonstandard pad cannot retain ownership.
+ r=c.poll([{...secondary(),mapping:'unknown'},primary([0])]);assert.equal(r.lost,true);assert.equal(r.armed,false);
+ assert.equal(c.poll([primary()]).armed,true);assert.deepEqual(c.poll([primary([0])]).edges,[0]);
+});
