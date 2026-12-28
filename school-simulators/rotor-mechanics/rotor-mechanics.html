@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Rotor mechanics workshop | Blueback University</title><link rel="stylesheet" href="./rotor-mechanics.css"></head>
+<body><header><a href="/simulation-lab/">← Simulation laboratory</a><span>Blueback University</span></header><main>
+<h1>Rotor mechanics workshop</h1><p>Operate the model's collective and cyclic controls, then inspect the pitch of each blade around the rotor disc.</p>
+<div class="layout"><section class="viewport" aria-label="Interactive 3D rotor assembly"><canvas id="model" aria-label="Four-blade rotor assembly with swashplate and pitch linkages"></canvas><p id="renderStatus" role="status">Initializing 3D assembly…</p><div class="views" role="group" aria-label="Camera views"><button type="button" id="perspective">Oblique view</button><button type="button" id="overhead">Top view</button><button type="button" id="side">Side view</button></div></section>
+<section class="controls" aria-label="Rotor controls"><h2>Controls</h2>
+<label for="collective">Collective <output id="collectiveValue" for="collective"></output></label><input id="collective" type="range" min="0" max="100" step="1" value="50">
+<label for="cyclicX">Cyclic · side <output id="cyclicXValue" for="cyclicX"></output></label><input id="cyclicX" type="range" min="-100" max="100" step="1" value="0">
+<label for="cyclicZ">Cyclic · fore/aft <output id="cyclicZValue" for="cyclicZ"></output></label><input id="cyclicZ" type="range" min="-100" max="100" step="1" value="0">
+<label for="phase">Rotor angle <output id="phaseValue" for="phase"></output></label><input id="phase" type="range" min="0" max="360" step="1" value="0">
+<div class="actions"><button type="button" id="prev">−15°</button><button type="button" id="next">+15°</button><button type="button" id="play" aria-pressed="false">Rotate slowly</button><button type="button" id="reset">Reset</button></div>
+<p id="motionNote">Motion starts only on request. Manual stepping is always available.</p>
+<h2>Blade pitch</h2><table><thead><tr><th>Blade</th><th>Azimuth</th><th>Pitch</th></tr></thead><tbody>
+<tr><th class="blade-a" scope="row">A</th><td id="a0">—</td><td id="p0">—</td></tr>
+<tr><th class="blade-b" scope="row">B</th><td id="a1">—</td><td id="p1">—</td></tr>
+<tr><th class="blade-c" scope="row">C</th><td id="a2">—</td><td id="p2">—</td></tr>
+<tr><th class="blade-d" scope="row">D</th><td id="a3">—</td><td id="p3">—</td></tr></tbody></table>
+<p>Mean pitch: <output id="mean">—</output></p><p id="taskStatus" role="status">Try both controls and rotate the model to compare opposite blades.</p>
+</section></div>
+<section class="notes"><h2>Inspect the mechanism</h2><p>Raise collective to compare equal pitch changes, then apply cyclic and use the angle control to see pitch variation around the disc. The blue ring represents the translating, tilting swashplate. The colored rods are variable-length visual guides to the corresponding pitch horns, not a physically solved linkage.</p><button type="button" id="narrate">Read explanation aloud</button><p id="audioStatus" role="status"></p><p>Original illustrative assembly. Angles and proportions are invented for inspection; no aerodynamic forces, actual aircraft limits, training qualification or live data.</p></section>
+</main><script type="module" src="./rotor-mechanics.js"></script></body></html>
