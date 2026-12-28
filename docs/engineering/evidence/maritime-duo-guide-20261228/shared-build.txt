@@ -1,0 +1,16 @@
+file:///workspace/scratch/ec614bf7c273/marrepo/deploy/build-casino.mjs:54
+    if(!existsSync(file)||!statSync(file).size)throw Error('Missing required asset: '+artifact);
+                                                     ^
+
+Error: Missing required asset: media/afrotron-promo.mp4
+    at assemble (file:///workspace/scratch/ec614bf7c273/marrepo/deploy/build-casino.mjs:54:54)
+    at file:///workspace/scratch/ec614bf7c273/marrepo/deploy/build-casino.mjs:48:27
+    at orDelete (file:///workspace/scratch/ec614bf7c273/marrepo/deploy/check-modules.mjs:142:16)
+    at buildCasino (file:///workspace/scratch/ec614bf7c273/marrepo/deploy/build-casino.mjs:48:10)
+    at file:///workspace/scratch/ec614bf7c273/marrepo/deploy/build-casino.mjs:183:11
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.24.0
+exit=1

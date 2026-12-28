@@ -1,0 +1,25 @@
+Seeded accepted poses checked: 681
+✔ both original false-pass poses held without any state mutation (3.229644ms)
+✔ aligned and rotated interior states have signed clearances and export evidence (1.060577ms)
+✔ stripe inner edge, not centerline, is the allowed boundary (0.609027ms)
+✔ all previous motion and center constraints still apply (0.385471ms)
+✔ inactive bridge, previous berth and nearby other hull cannot award credit (0.315545ms)
+✔ actual fixed-step action route reaches wrong fit; held without teleport then reset correct routes (22.54688ms)
+✔ independent transformed OBB and original tapered mesh vertices fit all accepted sampled poses (11.287792ms)
+refinement distance delta 0.000015951768028266144
+✔ both actual control routes are reachable, independent and repeatable (35.178948ms)
+✔ cargo and cruise inertial profiles differ; no moving bridge switch (1.064323ms)
+✔ quay, buoy and second hull use full oriented footprint (0.320423ms)
+✔ rejected move preserves position at swept buoy and recovers by reverse (1.076662ms)
+✔ turn contact at quay is rejected and heading remains finite (0.969861ms)
+✔ no berth credit while moving, misaligned or in wrong berth (0.170086ms)
+✔ invalid inputs and oversized steps cannot poison state (0.249075ms)
+✔ 60 to 120 Hz straight speed/distance refinement and bounded numerical state (7.387597ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 195.494182

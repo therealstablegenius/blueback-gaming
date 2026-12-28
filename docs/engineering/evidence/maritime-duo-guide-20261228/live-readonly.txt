@@ -1,0 +1,17 @@
+/ 200 https://bluebackgaming.com/
+/simulation-lab/ 200 https://bluebackgaming.com/simulation-lab/
+/simulation-lab/practice3d.html?lab=maritime-duo 200 https://bluebackgaming.com/simulation-lab/practice3d.html?lab=maritime-duo
+/simulation-lab/maritime-duo.html 404 https://bluebackgaming.com/simulation-lab/maritime-duo.html
+/kc-3d 200 https://bluebackgaming.com/casino-floor/kc-3d.html
+/truth-ave 200 https://bluebackgaming.com/casino-floor/truth-ave.html
+/i70 200 https://bluebackgaming.com/casino-floor/i70.html
+/diesel 200 https://bluebackgaming.com/casino-floor/diesel.html
+/london 200 https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn
+/train 200 https://bluebackgaming.com/casino-floor/bullet-train.html
+/river-run 200 https://bluebackgaming.com/casino-floor/riverboat.html
+/casino-floor/ 200 https://bluebackgaming.com/casino-floor/
+/casino-floor/killa-city.html 200 https://bluebackgaming.com/casino-floor/killa-city.html
+/arena 404 https://bluebackgaming.com/arena
+/oracle 404 https://bluebackgaming.com/oracle
+/build.json 200 https://bluebackgaming.com/build.json {"id": "1b2405d45bf5", "commit": "1b2405d45bf5c1654bd03051095586ec12e5153e", "builtAt": "2026-12-28T08:22:15.486Z"}
+/health 200 https://bluebackgaming.com/health

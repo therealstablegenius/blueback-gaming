@@ -6,6 +6,11 @@ export const SHIPS=Object.freeze({
  cruise:Object.freeze({name:'Cruise',x:6,length:8.4,beam:2.8,thrust:.78,drag:.40,yawDrive:.67,yawDrag:2.0,max:2.1})
 });
 export const BASIN=Object.freeze({left:-15,right:15,near:18,far:-16,berthZ:-10});
+// Match the rendered stripe boxes. Clearance is measured to their inner edges,
+// not the stripe centerlines; all geometry is in the classroom model's units.
+export const BERTH_GUIDE=Object.freeze(Object.fromEntries(Object.entries(SHIPS).map(([id,s])=>[id,Object.freeze({
+ x:s.x,z:BASIN.berthZ,width:s.beam+1.3,length:s.length+4,stripe:.095
+})])));
 export const BUOYS=Object.freeze([[-10,3],[-2,1],[2,1],[10,3],[-10,-7],[10,-7]].map(([x,z],i)=>Object.freeze({x,z,r:.46,name:'Marker '+(i+1)})));
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const approach=(value,target,rate,dt)=>target+(value-target)*Math.exp(-rate*dt);
@@ -41,14 +46,29 @@ export function selectShip(r,id){
  if(id!==r.active){old.speed=0;old.yawRate=0;r.active=id;event(r,'bridge-selected',id);}
  return true;
 }
-export function canDock(r,id=r.active){
- if(id!==r.active||!SHIPS[id]||r.ships[id].docked)return false;
- const p=r.ships[id],s=SHIPS[id];
- return Math.abs(p.x-s.x)<=.65&&Math.abs(p.z-BASIN.berthZ)<=2&&Math.abs(p.yaw)<=.20&&Math.abs(p.speed)<=.12&&Math.abs(p.yawRate)<=.08&&!obstruction(p,id,r.ships[id==='cargo'?'cruise':'cargo']);
+export function berthStatus(r,id=r?.active){
+ if(!r?.ships||id!==r.active||!Object.hasOwn(SHIPS,id)||!r.ships[id]||r.ships[id].docked)return {ready:false,reason:'Inactive or secured'};
+ const p=r.ships[id],s=SHIPS[id],g=BERTH_GUIDE[id],other=r.ships[id==='cargo'?'cruise':'cargo'];
+ if(![p.x,p.z,p.yaw,p.speed,p.yawRate].every(Number.isFinite))return {ready:false,reason:'Invalid pose'};
+ // The visible rectangle is the same conservative OBB used by obstruction.
+ // For a convex rectangle, projections exactly bound all four corners.
+ const heading=normalize(p.yaw),ex=extent(p,s,[1,0]),ez=extent(p,s,[0,1]);
+ const edgeX=(g.width-g.stripe)/2-Math.abs(p.x-g.x)-ex;
+ const edgeZ=(g.length-g.stripe)/2-Math.abs(p.z-g.z)-ez;
+ const clearance=Math.min(edgeX,edgeZ);
+ let reason='Ready';
+ if(Math.abs(p.x-g.x)>.65||Math.abs(p.z-g.z)>2)reason='Center outside berth target';
+ else if(Math.abs(heading)>.20)reason='Align hull with berth';
+ else if(Math.abs(p.speed)>.12||Math.abs(p.yawRate)>.08)reason='Stop vessel motion';
+ else if(clearance<=1e-9)reason='Hull envelope crosses inner guide';
+ else if(obstruction(p,id,other))reason='Hull contact';
+ return {ready:reason==='Ready',reason,clearance,edgeX,edgeZ,heading};
 }
+export function canDock(r,id=r?.active){return berthStatus(r,id).ready;}
 export function dock(r){
- if(!canDock(r))return false;
+ const status=berthStatus(r);if(!status.ready)return false;
  const p=r.ships[r.active];p.docked=true;p.speed=0;p.yawRate=0;event(r,'berthed',r.active);
+ r.events[r.events.length-1].berth={clearance:status.clearance,edgeX:status.edgeX,edgeZ:status.edgeZ,heading:status.heading};
  r.completed=Object.values(r.ships).every(s=>s.docked);return true;
 }
 function axis(n){return Number.isFinite(n)?clamp(n,-1,1):0;}

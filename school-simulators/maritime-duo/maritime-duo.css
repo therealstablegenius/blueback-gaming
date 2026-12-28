@@ -4,3 +4,9 @@
 .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
 button:disabled{opacity:.55;cursor:not-allowed}
 @media(max-width:600px){#view{height:360px}.control-group{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.controls button{padding:8px 4px}.panel{min-width:0}}
+
+.berth-readout{display:grid;gap:8px;margin:14px 0;padding:12px;border:1px solid #3b6170;border-radius:10px;background:#102736}
+.berth-readout span{display:block;color:#b8cbd6;font-size:.8rem}
+.berth-readout strong{display:block;font-size:.94rem;overflow-wrap:anywhere}
+#berth-fit[data-state=ready],#berth-fit[data-state=secured]{color:#9ff5b5}
+#berth-fit[data-state=adjust]{color:#ffd992}
