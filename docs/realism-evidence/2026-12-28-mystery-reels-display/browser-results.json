@@ -1,0 +1,1892 @@
+{
+  "before-desktop": {
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "grid": {
+      "width": 542,
+      "height": 389.125
+    },
+    "cells": [
+      {
+        "label": "ARABIA RELIC",
+        "glyph": "\ud83c\udffa",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "LIBERTY TORCH",
+        "glyph": "\ud83d\udd25",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "CITY FOUNTAIN",
+        "glyph": "\u26f2",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "BASEBALL",
+        "glyph": "\u26be",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE K",
+        "glyph": "K",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "UNION STATION CLOCK",
+        "glyph": "\ud83d\udd50",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STREETCAR",
+        "glyph": "\ud83d\ude8b",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "KC BARBECUE",
+        "glyph": "\ud83c\udf56",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "FOOTBALL",
+        "glyph": "\ud83c\udfc8",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE Q",
+        "glyph": "Q",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "THE SCOUT",
+        "glyph": "\ud83d\udc0e",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VINE SAXOPHONE",
+        "glyph": "\ud83c\udfb7",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "MISSOURI RIVER",
+        "glyph": "\ud83c\udf0a",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE A",
+        "glyph": "A",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VAULT KEY \u00b7 BONUS",
+        "glyph": "\ud83d\udddd\ufe0f",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell scatter"
+      }
+    ],
+    "controls": [
+      [
+        "spinBtn",
+        542,
+        68
+      ],
+      [
+        "betMinus",
+        124.09375,
+        55
+      ],
+      [
+        "betPlus",
+        124.09375,
+        55
+      ],
+      [
+        "endBtn",
+        267,
+        48
+      ]
+    ],
+    "receipt": [
+      "250",
+      "0",
+      "\u2212250",
+      "Net loss"
+    ],
+    "balance": "2,250",
+    "banner": "No return. Net -250 this spin.",
+    "history": "SpinBetReturnedNetOutcome#12500-250LOSSLog hash (tamper-evident chain): 3ebfff68",
+    "locked": true,
+    "count": 15,
+    "all_labels": [
+      {
+        "id": "RELIC",
+        "name": "Arabia Relic",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "CLOCK",
+        "name": "Union Station Clock",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "SCOUT",
+        "name": "The Scout",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "TORCH",
+        "name": "Liberty Torch",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "STREETCAR",
+        "name": "Streetcar",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "SAX",
+        "name": "Vine Saxophone",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "FOUNTAIN",
+        "name": "City Fountain",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "BBQ",
+        "name": "KC Barbecue",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "RIVER",
+        "name": "Missouri River",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "BASEBALL",
+        "name": "Baseball",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "FOOTBALL",
+        "name": "Football",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "A",
+        "name": "Stone A",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "K",
+        "name": "Stone K",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "Q",
+        "name": "Stone Q",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "SHUTTLE",
+        "name": "Shuttlecock \u00b7 WILD",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "VAULT",
+        "name": "Vault Door \u00b7 SCATTER",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "KEY",
+        "name": "Vault Key \u00b7 BONUS",
+        "clipped": false,
+        "lines": 1
+      }
+    ],
+    "ended": true,
+    "errors": [],
+    "external": []
+  },
+  "after-desktop": {
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "grid": {
+      "width": 542,
+      "height": 389.125
+    },
+    "cells": [
+      {
+        "label": "ARABIA RELIC",
+        "glyph": "\ud83c\udffa",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "LIBERTY TORCH",
+        "glyph": "\ud83d\udd25",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "CITY FOUNTAIN",
+        "glyph": "\u26f2",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "BASEBALL",
+        "glyph": "\u26be",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE K",
+        "glyph": "K",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "UNION STATION CLOCK",
+        "glyph": "\ud83d\udd50",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STREETCAR",
+        "glyph": "\ud83d\ude8b",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "KC BARBECUE",
+        "glyph": "\ud83c\udf56",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "FOOTBALL",
+        "glyph": "\ud83c\udfc8",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE Q",
+        "glyph": "Q",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "THE SCOUT",
+        "glyph": "\ud83d\udc0e",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VINE SAXOPHONE",
+        "glyph": "\ud83c\udfb7",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "MISSOURI RIVER",
+        "glyph": "\ud83c\udf0a",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE A",
+        "glyph": "A",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VAULT KEY \u00b7 BONUS",
+        "glyph": "\ud83d\udddd\ufe0f",
+        "clipped": false,
+        "labelFont": "12px",
+        "size": [
+          102,
+          124.375
+        ],
+        "class": "cell scatter"
+      }
+    ],
+    "controls": [
+      [
+        "spinBtn",
+        542,
+        68
+      ],
+      [
+        "betMinus",
+        124.09375,
+        55
+      ],
+      [
+        "betPlus",
+        124.09375,
+        55
+      ],
+      [
+        "endBtn",
+        267,
+        48
+      ]
+    ],
+    "receipt": [
+      "250",
+      "0",
+      "\u2212250",
+      "Net loss"
+    ],
+    "balance": "2,250",
+    "banner": "No return. Net -250 this spin.",
+    "history": "SpinBetReturnedNetOutcome#12500-250LOSSLog hash (tamper-evident chain): 3ebfff68",
+    "locked": true,
+    "count": 15,
+    "all_labels": [
+      {
+        "id": "RELIC",
+        "name": "Arabia Relic",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "CLOCK",
+        "name": "Union Station Clock",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "SCOUT",
+        "name": "The Scout",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "TORCH",
+        "name": "Liberty Torch",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "STREETCAR",
+        "name": "Streetcar",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "SAX",
+        "name": "Vine Saxophone",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "FOUNTAIN",
+        "name": "City Fountain",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "BBQ",
+        "name": "KC Barbecue",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "RIVER",
+        "name": "Missouri River",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "BASEBALL",
+        "name": "Baseball",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "FOOTBALL",
+        "name": "Football",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "A",
+        "name": "Stone A",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "K",
+        "name": "Stone K",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "Q",
+        "name": "Stone Q",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "SHUTTLE",
+        "name": "Shuttlecock \u00b7 WILD",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "VAULT",
+        "name": "Vault Door \u00b7 SCATTER",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "KEY",
+        "name": "Vault Key \u00b7 BONUS",
+        "clipped": false,
+        "lines": 2
+      }
+    ],
+    "ended": true,
+    "errors": [],
+    "external": []
+  },
+  "before-touch": {
+    "viewport": 320,
+    "scrollWidth": 320,
+    "grid": {
+      "width": 262,
+      "height": 184.28125
+    },
+    "cells": [
+      {
+        "label": "ARABIA RELIC",
+        "glyph": "\ud83c\udffa",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "LIBERTY TORCH",
+        "glyph": "\ud83d\udd25",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "CITY FOUNTAIN",
+        "glyph": "\u26f2",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "BASEBALL",
+        "glyph": "\u26be",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE K",
+        "glyph": "K",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "UNION STATION CLOCK",
+        "glyph": "\ud83d\udd50",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STREETCAR",
+        "glyph": "\ud83d\ude8b",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "KC BARBECUE",
+        "glyph": "\ud83c\udf56",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "FOOTBALL",
+        "glyph": "\ud83c\udfc8",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE Q",
+        "glyph": "Q",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "THE SCOUT",
+        "glyph": "\ud83d\udc0e",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VINE SAXOPHONE",
+        "glyph": "\ud83c\udfb7",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "MISSOURI RIVER",
+        "glyph": "\ud83c\udf0a",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE A",
+        "glyph": "A",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VAULT KEY \u00b7 BONUS",
+        "glyph": "\ud83d\udddd\ufe0f",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          46,
+          56.09375
+        ],
+        "class": "cell scatter"
+      }
+    ],
+    "controls": [
+      [
+        "spinBtn",
+        262,
+        59
+      ],
+      [
+        "betMinus",
+        58.984375,
+        97
+      ],
+      [
+        "betPlus",
+        58.984375,
+        97
+      ],
+      [
+        "endBtn",
+        127,
+        70
+      ]
+    ],
+    "receipt": [
+      "250",
+      "0",
+      "\u2212250",
+      "Net loss"
+    ],
+    "balance": "2,250",
+    "banner": "No return. Net -250 this spin.",
+    "history": "SpinBetReturnedNetOutcome#12500-250LOSSLog hash (tamper-evident chain): 3ebfff68",
+    "locked": true,
+    "count": 15,
+    "all_labels": [
+      {
+        "id": "RELIC",
+        "name": "Arabia Relic",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "CLOCK",
+        "name": "Union Station Clock",
+        "clipped": true,
+        "lines": 3
+      },
+      {
+        "id": "SCOUT",
+        "name": "The Scout",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "TORCH",
+        "name": "Liberty Torch",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "STREETCAR",
+        "name": "Streetcar",
+        "clipped": true,
+        "lines": 1
+      },
+      {
+        "id": "SAX",
+        "name": "Vine Saxophone",
+        "clipped": true,
+        "lines": 2
+      },
+      {
+        "id": "FOUNTAIN",
+        "name": "City Fountain",
+        "clipped": true,
+        "lines": 2
+      },
+      {
+        "id": "BBQ",
+        "name": "KC Barbecue",
+        "clipped": true,
+        "lines": 2
+      },
+      {
+        "id": "RIVER",
+        "name": "Missouri River",
+        "clipped": true,
+        "lines": 2
+      },
+      {
+        "id": "BASEBALL",
+        "name": "Baseball",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "FOOTBALL",
+        "name": "Football",
+        "clipped": true,
+        "lines": 1
+      },
+      {
+        "id": "A",
+        "name": "Stone A",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "K",
+        "name": "Stone K",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "Q",
+        "name": "Stone Q",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "SHUTTLE",
+        "name": "Shuttlecock \u00b7 WILD",
+        "clipped": true,
+        "lines": 2
+      },
+      {
+        "id": "VAULT",
+        "name": "Vault Door \u00b7 SCATTER",
+        "clipped": true,
+        "lines": 3
+      },
+      {
+        "id": "KEY",
+        "name": "Vault Key \u00b7 BONUS",
+        "clipped": true,
+        "lines": 3
+      }
+    ],
+    "ended": true,
+    "errors": [],
+    "external": []
+  },
+  "after-touch": {
+    "viewport": 320,
+    "scrollWidth": 320,
+    "grid": {
+      "width": 262,
+      "height": 284.3125
+    },
+    "cells": [
+      {
+        "label": "ARABIA RELIC",
+        "glyph": "\ud83c\udffa",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.0625,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "LIBERTY TORCH",
+        "glyph": "\ud83d\udd25",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "CITY FOUNTAIN",
+        "glyph": "\u26f2",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "BASEBALL",
+        "glyph": "\u26be",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE K",
+        "glyph": "K",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "UNION STATION CLOCK",
+        "glyph": "\ud83d\udd50",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.0625,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STREETCAR",
+        "glyph": "\ud83d\ude8b",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "KC BARBECUE",
+        "glyph": "\ud83c\udf56",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "FOOTBALL",
+        "glyph": "\ud83c\udfc8",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE Q",
+        "glyph": "Q",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "THE SCOUT",
+        "glyph": "\ud83d\udc0e",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.0625,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VINE SAXOPHONE",
+        "glyph": "\ud83c\udfb7",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "MISSOURI RIVER",
+        "glyph": "\ud83c\udf0a",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE A",
+        "glyph": "A",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VAULT KEY \u00b7 BONUS",
+        "glyph": "\ud83d\udddd\ufe0f",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          49.078125,
+          92
+        ],
+        "class": "cell scatter"
+      }
+    ],
+    "controls": [
+      [
+        "spinBtn",
+        262,
+        59
+      ],
+      [
+        "betMinus",
+        58.984375,
+        97
+      ],
+      [
+        "betPlus",
+        58.984375,
+        97
+      ],
+      [
+        "endBtn",
+        127,
+        70
+      ]
+    ],
+    "receipt": [
+      "250",
+      "0",
+      "\u2212250",
+      "Net loss"
+    ],
+    "balance": "2,250",
+    "banner": "No return. Net -250 this spin.",
+    "history": "SpinBetReturnedNetOutcome#12500-250LOSSLog hash (tamper-evident chain): 3ebfff68",
+    "locked": true,
+    "count": 15,
+    "all_labels": [
+      {
+        "id": "RELIC",
+        "name": "Arabia Relic",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "CLOCK",
+        "name": "Union Station Clock",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "SCOUT",
+        "name": "The Scout",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "TORCH",
+        "name": "Liberty Torch",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "STREETCAR",
+        "name": "Streetcar",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "SAX",
+        "name": "Vine Saxophone",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "FOUNTAIN",
+        "name": "City Fountain",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "BBQ",
+        "name": "KC Barbecue",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "RIVER",
+        "name": "Missouri River",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "BASEBALL",
+        "name": "Baseball",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "FOOTBALL",
+        "name": "Football",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "A",
+        "name": "Stone A",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "K",
+        "name": "Stone K",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "Q",
+        "name": "Stone Q",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "SHUTTLE",
+        "name": "Shuttlecock \u00b7 WILD",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "VAULT",
+        "name": "Vault Door \u00b7 SCATTER",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "KEY",
+        "name": "Vault Key \u00b7 BONUS",
+        "clipped": false,
+        "lines": 3
+      }
+    ],
+    "ended": true,
+    "errors": [],
+    "external": []
+  },
+  "before-touch390": {
+    "viewport": 390,
+    "scrollWidth": 390,
+    "grid": {
+      "width": 332,
+      "height": 235.46875
+    },
+    "cells": [
+      {
+        "label": "ARABIA RELIC",
+        "glyph": "\ud83c\udffa",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "LIBERTY TORCH",
+        "glyph": "\ud83d\udd25",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "CITY FOUNTAIN",
+        "glyph": "\u26f2",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "BASEBALL",
+        "glyph": "\u26be",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE K",
+        "glyph": "K",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "UNION STATION CLOCK",
+        "glyph": "\ud83d\udd50",
+        "clipped": true,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STREETCAR",
+        "glyph": "\ud83d\ude8b",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "KC BARBECUE",
+        "glyph": "\ud83c\udf56",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "FOOTBALL",
+        "glyph": "\ud83c\udfc8",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE Q",
+        "glyph": "Q",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "THE SCOUT",
+        "glyph": "\ud83d\udc0e",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VINE SAXOPHONE",
+        "glyph": "\ud83c\udfb7",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "MISSOURI RIVER",
+        "glyph": "\ud83c\udf0a",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE A",
+        "glyph": "A",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VAULT KEY \u00b7 BONUS",
+        "glyph": "\ud83d\udddd\ufe0f",
+        "clipped": false,
+        "labelFont": "8.5px",
+        "size": [
+          60,
+          73.15625
+        ],
+        "class": "cell scatter"
+      }
+    ],
+    "controls": [
+      [
+        "spinBtn",
+        332,
+        64
+      ],
+      [
+        "betMinus",
+        76.375,
+        70
+      ],
+      [
+        "betPlus",
+        76.359375,
+        70
+      ],
+      [
+        "endBtn",
+        162,
+        48
+      ]
+    ],
+    "receipt": [
+      "250",
+      "0",
+      "\u2212250",
+      "Net loss"
+    ],
+    "balance": "2,250",
+    "banner": "No return. Net -250 this spin.",
+    "history": "SpinBetReturnedNetOutcome#12500-250LOSSLog hash (tamper-evident chain): 3ebfff68",
+    "locked": true,
+    "count": 15,
+    "all_labels": [
+      {
+        "id": "RELIC",
+        "name": "Arabia Relic",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "CLOCK",
+        "name": "Union Station Clock",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "SCOUT",
+        "name": "The Scout",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "TORCH",
+        "name": "Liberty Torch",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "STREETCAR",
+        "name": "Streetcar",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "SAX",
+        "name": "Vine Saxophone",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "FOUNTAIN",
+        "name": "City Fountain",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "BBQ",
+        "name": "KC Barbecue",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "RIVER",
+        "name": "Missouri River",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "BASEBALL",
+        "name": "Baseball",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "FOOTBALL",
+        "name": "Football",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "A",
+        "name": "Stone A",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "K",
+        "name": "Stone K",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "Q",
+        "name": "Stone Q",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "SHUTTLE",
+        "name": "Shuttlecock \u00b7 WILD",
+        "clipped": true,
+        "lines": 2
+      },
+      {
+        "id": "VAULT",
+        "name": "Vault Door \u00b7 SCATTER",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "KEY",
+        "name": "Vault Key \u00b7 BONUS",
+        "clipped": false,
+        "lines": 2
+      }
+    ],
+    "ended": true,
+    "errors": [],
+    "external": []
+  },
+  "after-touch390": {
+    "viewport": 390,
+    "scrollWidth": 390,
+    "grid": {
+      "width": 332,
+      "height": 286.125
+    },
+    "cells": [
+      {
+        "label": "ARABIA RELIC",
+        "glyph": "\ud83c\udffa",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "LIBERTY TORCH",
+        "glyph": "\ud83d\udd25",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "CITY FOUNTAIN",
+        "glyph": "\u26f2",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.359375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "BASEBALL",
+        "glyph": "\u26be",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE K",
+        "glyph": "K",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "UNION STATION CLOCK",
+        "glyph": "\ud83d\udd50",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STREETCAR",
+        "glyph": "\ud83d\ude8b",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "KC BARBECUE",
+        "glyph": "\ud83c\udf56",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.359375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "FOOTBALL",
+        "glyph": "\ud83c\udfc8",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE Q",
+        "glyph": "Q",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "THE SCOUT",
+        "glyph": "\ud83d\udc0e",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VINE SAXOPHONE",
+        "glyph": "\ud83c\udfb7",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "MISSOURI RIVER",
+        "glyph": "\ud83c\udf0a",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.359375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "STONE A",
+        "glyph": "A",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell"
+      },
+      {
+        "label": "VAULT KEY \u00b7 BONUS",
+        "glyph": "\ud83d\udddd\ufe0f",
+        "clipped": false,
+        "labelFont": "10px",
+        "size": [
+          62.34375,
+          92
+        ],
+        "class": "cell scatter"
+      }
+    ],
+    "controls": [
+      [
+        "spinBtn",
+        332,
+        64
+      ],
+      [
+        "betMinus",
+        76.375,
+        70
+      ],
+      [
+        "betPlus",
+        76.359375,
+        70
+      ],
+      [
+        "endBtn",
+        162,
+        48
+      ]
+    ],
+    "receipt": [
+      "250",
+      "0",
+      "\u2212250",
+      "Net loss"
+    ],
+    "balance": "2,250",
+    "banner": "No return. Net -250 this spin.",
+    "history": "SpinBetReturnedNetOutcome#12500-250LOSSLog hash (tamper-evident chain): 3ebfff68",
+    "locked": true,
+    "count": 15,
+    "all_labels": [
+      {
+        "id": "RELIC",
+        "name": "Arabia Relic",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "CLOCK",
+        "name": "Union Station Clock",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "SCOUT",
+        "name": "The Scout",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "TORCH",
+        "name": "Liberty Torch",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "STREETCAR",
+        "name": "Streetcar",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "SAX",
+        "name": "Vine Saxophone",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "FOUNTAIN",
+        "name": "City Fountain",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "BBQ",
+        "name": "KC Barbecue",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "RIVER",
+        "name": "Missouri River",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "BASEBALL",
+        "name": "Baseball",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "FOOTBALL",
+        "name": "Football",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "A",
+        "name": "Stone A",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "K",
+        "name": "Stone K",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "Q",
+        "name": "Stone Q",
+        "clipped": false,
+        "lines": 1
+      },
+      {
+        "id": "SHUTTLE",
+        "name": "Shuttlecock \u00b7 WILD",
+        "clipped": false,
+        "lines": 2
+      },
+      {
+        "id": "VAULT",
+        "name": "Vault Door \u00b7 SCATTER",
+        "clipped": false,
+        "lines": 3
+      },
+      {
+        "id": "KEY",
+        "name": "Vault Key \u00b7 BONUS",
+        "clipped": false,
+        "lines": 2
+      }
+    ],
+    "ended": true,
+    "errors": [],
+    "external": []
+  }
+}
