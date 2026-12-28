@@ -69,8 +69,18 @@ test('service: caches whole tiles, never keeps a half tile, refuses anything off
   const a = await get(`/api/kc/tile/${c}/${r}`, {cache}); assert.equal(a.status, 200); assert.match(a.headers.get('Cache-Control'), /max-age=604800/); const n = asked.length;
   assert.equal((await get(`/api/kc/tile/${c}/${r}`, {cache})).status, 200); assert.equal(asked.length, n, 'second player costs the sources nothing');
   const half = await get(`/api/kc/tile/${c}/${r + 1}`, {cache, fetch: fakeSources({fail: ['addresses']})}); assert.deepEqual((await half.json()).missing, ['addresses']); assert.equal(saved.size, 1); assert.match(half.headers.get('Cache-Control'), /max-age=60$/);
-  assert.equal((await get('/api/kc/tile/3/3', {fetch: fakeSources({fail: ['streets', 'buildings', 'addresses']})})).status, 502);
-  for (const p of ['/api/kc/tile/88/1', '/api/kc/tile/1/145', '/api/kc/tile/-1/2', '/api/kc/tile/1/2/3', '/api/kc/x']) assert.equal((await get(p)).status, 404, p); assert.equal(await get('/other'), null);
+  assert.equal((await get('/api/kc/tile/3/3', {fetch: fakeSources({fail: ['streets', 'buildings', 'addresses', 'water']})})).status, 502);
+  for (const p of ['/api/kc/tile/88/1', '/api/kc/tile/1/145', '/api/kc/tile/200/200', '/api/kc/tile/1/2/3', '/api/kc/x']) assert.equal((await get(p)).status, 404, p); assert.equal(await get('/other'), null); // (-1,2) served 200 on purpose since the I-35 band grew the grid past it (2026-12-27); (200,200) is still empty country in every direction
+});
+test('water: Census hydrography lands in the tile, clipped to the square, and a boat can find it', async () => {
+  const t = await S.buildTile(c, r, fakeSources());
+  assert.equal(t.w.length, 1, 'one areal river'); assert.equal(t.w[0][0], 'Test River');
+  assert.ok(t.w[0][1].every((v) => v >= 0 && v <= 1e6), 'the ring is clipped to the square (tile-relative coords)');
+  assert.equal(t.wl.length, 1, 'one linear river'); assert.equal(t.wl[0][1], 46, 'a named river carries the stated width');
+  const down = await S.buildTile(c, r, fakeSources({fail: ['water']})); assert.ok(down.missing.includes('water') && down.w.length === 0, 'a dry source is a named gap, never a fake river');
+  const dt = G.decodeTile(t, M), sw = G.tileSW(c, r), mid = M(sw.lat + G.GRID.dLat / 2, sw.lon + G.GRID.dLon / 2), corner = M(sw.lat + G.GRID.dLat * 0.02, sw.lon + G.GRID.dLon * 0.02);
+  assert.equal(G.waterAt(dt, mid.x, mid.z)?.name, 'Test River', 'mid-square is on the river');
+  assert.equal(G.waterAt(dt, corner.x, corner.z), null, 'the corner is dry land');
 });
 test('a square too dense for one answer is split until it fits', async () => {
   const base = fakeSources(); let splits = 0;
