@@ -19,6 +19,12 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       :fit.capacity+' charges';
     return item.description+' '+allowance+' per attempt · '+item.cooldown+'s cooldown between uses (no refill).'+(fit.note?' '+fit.note:'');
   }
+  // The inherited choice, not the currently inspected pin candidate, determines
+  // what an explicit reset restores. Keep this read-only until the player acts.
+  function fallbackDetail(ep){
+    const inherited=itemFor(loadout.selection(role)),fit=utilityChapterFit(inherited,ep);
+    return inherited.name+' · '+(fit.compatible?'Role default is chapter-compatible.':fit.note||'Not usable in this episode.');
+  }
   function namePreview(button,item){
     button.setAttribute('aria-label','Inspect '+item.name+' 3D model');
     button.setAttribute('aria-controls','asset-preview');
@@ -35,12 +41,17 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   scopeButton.setAttribute('aria-describedby','utility-scope-text');
   scope.append(scopeButton,scopeText);description.before(scope);
   scopeButton.addEventListener('click',()=>{
+    const pinned=loadout.hasOverride(role,episode),selected=loadout.selection(role,episode);
+    // Match the comparison Pin and plan editor: keep an incompatible role
+    // default for other episodes, but do not create a new unusable pin here.
+    // Legacy pins are always removable, including incompatible ones.
+    if(!pinned&&!chapterFit(itemFor(selected)).compatible)return;
     onClosePreview();comparisonOrigin=null;
-    if(loadout.hasOverride(role,episode))loadout.clearEpisode(role,episode);
-    else loadout.equipEpisode(role,episode,select.value);
+    if(pinned)loadout.clearEpisode(role,episode);
+    else loadout.equipEpisode(role,episode,selected);
     select.value=loadout.selection(role,episode);
     describe();
-    scopeButton.focus();
+    (scopeButton.disabled?select:scopeButton).focus();
   });
   // Optional overview of the active role's nine briefing slots. Browsing
   // stays read-only; the separately opened editor requires an explicit
@@ -83,7 +94,8 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     const fit=utilityChapterFit(item,ep),allowance=fit.capacity+' '+(item.effect==='care-checkin'?'check-in':'charge')+(fit.capacity===1?'':'s');
     const scope=(role==='don'?'The Don':'Companion')+' · Episode '+ep.id;
     pinReview.textContent=scope+' · '+item.name+' · '+(fit.compatible?allowance+' per attempt · '+item.cooldown+'s cooldown. '+(fit.note||'Activation depends on mission conditions.'):fit.note||'Not usable in this episode.')+
-      ' Current: '+itemFor(selected).name+(pinned?' (pinned).':' (role default).')+(loadout.saved()?'':' Session only; local saving unavailable.');
+      ' Current: '+itemFor(selected).name+(pinned?' (pinned).':' (role default).')+
+      (pinned?' Clearing this pin restores '+fallbackDetail(ep):'')+(loadout.saved()?'':' Session only; local saving unavailable.');
     pinSave.textContent='Pin for episode '+ep.id;
     pinReset.textContent='Use role default for episode '+ep.id;
     // Existing incompatible pins remain visible and removable; do not create
@@ -265,11 +277,12 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   });
   function describe(resetComparison=false,comparisonCandidate){
     const item=itemFor(select.value);
-    const pinned=loadout.hasOverride(role,episode),defaultName=itemFor(loadout.selection(role)).name;
+    const pinned=loadout.hasOverride(role,episode),compatible=chapterFit(item).compatible;
     scopeButton.textContent=pinned?'Use role default':'Pin to episode '+episode;
+    scopeButton.disabled=!pinned&&!compatible;
     scopeText.textContent=pinned
-      ?'Episode '+episode+' only · role default: '+defaultName
-      :'Role default · applies to episodes without a pin';
+      ?'Episode '+episode+' only · clearing restores '+fallbackDetail(chapter())
+      :'Role default · applies to episodes without a pin'+(compatible?'':'. Choose a chapter-compatible utility to pin this episode.');
     namePreview(previewButton,item);
     description.textContent=utilityDetail(item)+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.');
     for(const [id,b] of equipButtons){

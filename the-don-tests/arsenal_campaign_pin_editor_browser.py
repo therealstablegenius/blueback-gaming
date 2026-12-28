@@ -44,7 +44,41 @@ with sync_playwright() as p:
         def stored():
             return page.evaluate('(key)=>JSON.parse(localStorage.getItem(key))', KEY)
 
-        briefing(2, role)
+        # The main briefing cannot create an unusable episode pin even
+        # though the same utility may be an intentional shared default.
+        briefing(3, role)
+        selected = page.locator('#utility-select')
+        scope = page.locator('#utility-scope-button')
+        scope_text = page.locator('#utility-scope-text')
+        selected.select_option('iris')
+        press('#utility-scope-button')
+        assert stored()['episodeOverrides'][role]['3'] == 'iris'
+        briefing(2)
+        selected.select_option('float')
+        assert scope.is_disabled()
+        assert 'Choose a chapter-compatible utility to pin' in scope_text.inner_text()
+        before_disabled = stored()
+        scope.evaluate("(button)=>button.dispatchEvent(new Event('click'))")
+        assert stored() == before_disabled
+        briefing(3)
+        assert selected.input_value() == 'iris' and not scope.is_disabled()
+        assert 'Float Petal' in scope_text.inner_text()
+        assert 'Not usable in this episode' in scope_text.inner_text()
+        press('#utility-plan-toggle')
+        press('#utility-plan-edit')
+        page.locator('#utility-pin-choice').select_option('caretaker')
+        pin_review = page.locator('#utility-pin-review').inner_text()
+        assert 'Caretaker' in pin_review
+        assert 'Clearing this pin restores Float Petal' in pin_review
+        assert 'Not usable in this episode' in pin_review
+        assert stored() == before_disabled
+        press('#utility-pin-reset')
+        assert selected.input_value() == 'float' and scope.is_disabled()
+        assert '3' not in stored()['episodeOverrides'][role]
+        # Restore the original role default before running the existing
+        # controller/touch editor-and-launch regression.
+        selected.select_option(defaults[role])
+        briefing(2)
         before = stored()
         press('#utility-plan-toggle')
         plan = page.locator('#utility-campaign-plan')

@@ -1190,3 +1190,75 @@ test('comparison offers a deliberate compatible episode-only pin without replaci
   assert.equal(createRun(EPISODES[0],'ally','runner',ui.selection('ally',1)).inventory.id,'float');
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+test('active briefing scope only creates chapter-compatible pins; disabled and stale actions never save',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let raw=null,writes=0,closes=0,cases=0;
+  const storage={getItem:()=>raw,setItem:(k,v)=>{writes++;raw=v}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onPreview:()=>{},onClosePreview:()=>closes++,onMessage:()=>{},previewButton});
+  const [pin,label]=wrapper.children.find(n=>n.id==='utility-scope').children;
+  for(const role of ['don','ally'])for(const ep of EPISODES)for(const item of UTILITY){
+   const other=role==='don'?'ally':'don',outside=ep.id===9?1:ep.id+1;
+   raw=JSON.stringify({don:'harbor',ally:'mender',[role]:item.id,episodeOverrides:{[role]:{[outside]:'glyph'},[other]:{[ep.id]:'iris'}},future:true});
+   ui.setRole(role,ep.id);
+   const fit=utilityChapterFit(item,ep),before=[writes,closes,raw];
+   assert.equal(select.value,item.id);
+   assert.equal(pin.disabled,!fit.compatible,role+'/'+ep.id+'/'+item.id);
+   if(!fit.compatible){
+    assert.match(label.textContent,/Choose a chapter-compatible utility to pin/);
+    pin.click();pin.dispatchEvent(new Event('click')); // synthetic event bypasses native disabled behavior
+    assert.deepEqual([writes,closes,raw],before);
+    assert.equal(ui.selection(role,ep.id),item.id,'keep a valid default preference even when chapter fit is unavailable');
+   }else{
+    pin.click();
+    assert.equal(writes,before[0]+1);assert.equal(pin.disabled,false);
+    assert.equal(JSON.parse(raw).episodeOverrides[role][ep.id],item.id);
+    assert.match(label.textContent,/Role default is chapter-compatible/);
+    pin.click();
+    assert.equal(writes,before[0]+2);assert.equal(pin.disabled,false);
+    assert.deepEqual(JSON.parse(raw),JSON.parse(before[2]));
+   }
+   cases++;
+  }
+  assert.equal(cases,360);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+test('both reset controls forecast the actual inherited utility even if the pin candidate differs; unavailable fallback remains explicit and focusable',()=>{
+ const previous=globalThis.document;globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let raw=JSON.stringify({don:'float',ally:'sable-kit',episodeOverrides:{don:{3:'iris',5:'glyph'},ally:{1:'iris',3:'float'}},future:true}),writes=0;
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:(k,v)=>{writes++;raw=v}},onPreview:()=>{},onClosePreview:()=>{},onMessage:()=>{},previewButton});
+  const find=(id,root=wrapper)=>root.id===id?root:root.children.map(child=>find(id,child)).find(Boolean);
+  const pin=find('utility-scope-button'),label=find('utility-scope-text');
+  const change=(node,value)=>{node.value=value;node.dispatchEvent(new Event('change'))};
+  ui.setRole('don',3);
+  assert.equal(select.value,'iris');assert.equal(pin.disabled,false);
+  assert.match(label.textContent,/Float Petal/);assert.match(label.textContent,/Not usable in this episode/);
+  find('utility-plan-toggle').click();find('utility-plan-edit').click();
+  const choice=find('utility-pin-choice'),review=find('utility-pin-review'),reset=find('utility-pin-reset');
+  change(choice,'caretaker');
+  assert.match(review.textContent,/Caretaker/);
+  assert.match(review.textContent,/Clearing this pin restores Float Petal.*Not usable in this episode/);
+  assert.equal(reset.disabled,false);assert.equal(writes,0);
+  reset.click();
+  assert.equal(writes,1);assert.equal(select.value,'float');assert.equal(pin.disabled,true);
+  assert.equal(JSON.parse(raw).episodeOverrides.don[3],undefined);assert.equal(JSON.parse(raw).episodeOverrides.don[5],'glyph');
+  assert.equal(JSON.parse(raw).episodeOverrides.ally[1],'iris');assert.equal(JSON.parse(raw).future,true);
+  assert.equal(choice.focused,true);
+  ui.setRole('ally',1);assert.equal(pin.disabled,false);
+  assert.match(label.textContent,/Sable Kit.*Not usable in this episode/);
+  pin.click();assert.equal(writes,2);assert.equal(select.value,'sable-kit');assert.equal(pin.disabled,true);
+  assert.equal(select.focused,true,'after clearing, focus moves off the disabled pin button');
+  assert.equal(JSON.parse(raw).episodeOverrides.ally[3],'float','legacy incompatible pins elsewhere remain intact');
+  ui.setRole('ally',3);assert.equal(pin.disabled,false,'an existing incompatible pin can always be cleared');
+  assert.equal(select.value,'float');pin.click();assert.equal(writes,3);
+  assert.equal(JSON.parse(raw).episodeOverrides.ally[3],undefined);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
