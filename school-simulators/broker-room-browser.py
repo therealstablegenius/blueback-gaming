@@ -33,6 +33,23 @@ with sync_playwright() as w:
   assert p.locator('#submit').is_disabled() and p.locator('#export').is_disabled() and p.locator('#advance').is_disabled()
   # Project the known first-row Q+ key center, click/tap real canvas (not a DOM mirror).
   xy=p.locator('#view').evaluate("""async c=>{const T=await import('./three.module.js');const w=c.clientWidth,h=c.clientHeight,k=w/h<1?1.22:1,cam=new T.PerspectiveCamera(42,w/h,.1,50);cam.position.set(-.45,3.05*k,-3.65*k);cam.lookAt(-.2,1.38,-.15);cam.updateMatrixWorld(true);const point=new T.Vector3(.25,1.36,-.55).project(cam);return {x:(point.x+1)*w/2,y:(1-point.y)*h/2}} """)
+  # Guard regression: synthetic event dispatch exercises real canvas ray hit at Q+,
+  # distinct from the real mouse/touch gesture below. No state mutation on canceled gestures.
+  p.locator('#view').evaluate("""(c,xy)=>{const b=c.getBoundingClientRect();
+   const emit=(type,extra={})=>c.dispatchEvent(new PointerEvent(type,{bubbles:true,pointerId:91,
+   pointerType:'touch',isPrimary:true,button:0,buttons:type==='pointerup'?0:1,
+   clientX:b.left+xy.x,clientY:b.top+xy.y,...extra}));
+   emit('pointerup',{button:2,pointerType:'mouse'});
+   emit('pointerup',{isPrimary:false,pointerId:92});
+   emit('pointerdown');emit('pointercancel');emit('pointerup');
+   emit('pointerdown');emit('pointermove',{clientX:b.left+xy.x+30});emit('pointerup');
+  }""",xy)
+  assert p.locator('#qty').inner_text()=='2'
+  if not mobile:
+   bounds=p.locator('#view').bounding_box()
+   p.mouse.move(bounds['x']+3,bounds['y']+3);p.mouse.down()
+   p.mouse.move(bounds['x']+xy['x'],bounds['y']+xy['y'],steps=5);p.mouse.up()
+   assert p.locator('#qty').inner_text()=='2'
   if mobile:p.locator('#view').tap(position=xy)
   else:p.locator('#view').click(position=xy)
   assert p.locator('#qty').inner_text()=='3';press('#qtyMinus');press('#quote');press('#offsetMinus');assert p.locator('#submit').is_disabled();press('#offsetPlus');press('#quote');press('#submit')
@@ -46,7 +63,7 @@ with sync_playwright() as w:
   renderer=p.locator('#view').evaluate("c=>{const gl=c.getContext('webgl2');return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)}")
   p.locator('#view').evaluate("c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()");p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace unavailable'");assert p.locator('#export').is_disabled() and p.locator('#reset').is_disabled()
   assert not errs and not ext,(errs,ext)
-  row={'profile':name,'browser':browser.version,'viewport':size,'renderer':renderer,'dpr':1,'baselineIdleRafMs':a,'candidateIdleRafMs':b,'sampleCount':60,'actualWebGL':True,'controls':12,'receiptFaultRejected':True,'contextLossBlockedExport':True,'log':log,'errors':errs,'external':ext}
+  row={'profile':name,'browser':browser.version,'viewport':size,'renderer':renderer,'dpr':1,'baselineIdleRafMs':a,'candidateIdleRafMs':b,'sampleCount':60,'actualWebGL':True,'controls':12,'pointerCancellationChecked':True,'receiptFaultRejected':True,'contextLossBlockedExport':True,'log':log,'errors':errs,'external':ext}
   res.append(row);(out/'browser-results.json').write_text(json.dumps(res,indent=2));print(row,flush=True);ctx.close()
  ctx=browser.new_context(viewport={'width':390,'height':844},device_scale_factor=1,has_touch=True,reduced_motion='reduce')
  p=ctx.new_page();p.add_init_script("const old=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,...args){return String(t).includes('webgl')?null:old.call(this,t,...args)}")

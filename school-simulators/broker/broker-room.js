@@ -2,7 +2,7 @@ import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
 import * as C from './broker-core.js';
 const $=id=>document.getElementById(id),canvas=$('view');
-let s=C.start(),ready=false,renderer,scene,camera,observer,screen,receipt,paper,crank,lastKey=null;
+let s=C.start(),ready=false,renderer,scene,camera,observer,screen,receipt,paper,crank,lastKey=null,deskPress=null;
 const controls={},ids=['qtyMinus','qtyPlus','offsetMinus','offsetPlus','quote','submit','advance','close','print','inject','clear','compare','reset','export'];
 const message=t=>$('feedback').textContent=t;
 const instruction='Set the fictional quantity and offset, preview and submit the paper ticket. Replay three ticks, close, print and reconcile the receipt. Inject a receipt error to practice rejecting it, then clear the fault and print again.';
@@ -12,7 +12,7 @@ const action={
 };
 const text={qtyMinus:'Quantity adjusted.',qtyPlus:'Quantity adjusted.',offsetMinus:'Offset adjusted.',offsetPlus:'Offset adjusted.',quote:'Fictional ticket previewed.',submit:'Virtual order submitted.',advance:'Synthetic tick replayed.',close:'Position flat; print a receipt.',print:'Receipt printed.',inject:'A one-cent simulated printer error was injected.',clear:'Fault cleared. Print again.',compare:'Receipt matches journal. Exercise recorded.',reset:'Fresh fictional account.'};
 function allowed(){const a=s.stage==='prepare',r=s.stage==='receipt';return{qtyMinus:a&&s.qty>C.CONFIG.minQty,qtyPlus:a&&s.qty<C.CONFIG.maxQty,offsetMinus:a&&s.offsetIndex>0,offsetPlus:a&&s.offsetIndex<C.CONFIG.offsets.length-1,quote:a,submit:a&&!!s.quote?.ok,advance:s.stage==='replay',close:s.stage==='close',print:r,inject:r,clear:r&&s.fault,compare:r&&!!s.receipt,reset:true,export:s.recorded}}
-function run(k){if(!ready||!allowed()[k]||!action[k])return;const ok=action[k]();lastKey=k;message(ok?text[k]:k==='compare'?'Receipt rejected: printed account does not match the execution journal. Clear fault and reprint.': 'Action rejected. Account unchanged.');update();}
+function run(k){deskPress?.cancel();if(!ready||!allowed()[k]||!action[k])return;const ok=action[k]();lastKey=k;message(ok?text[k]:k==='compare'?'Receipt rejected: printed account does not match the execution journal. Clear fault and reprint.': 'Action rejected. Account unchanged.');update();}
 function mat(color,roughness=.55,metalness=0){return new THREE.MeshStandardMaterial({color,roughness,metalness})}
 function box(g,w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o}
 function surface(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return{c,ctx:c.getContext('2d'),t}}
@@ -51,12 +51,20 @@ function update(){const a=s.account;for(const [id,v] of Object.entries({price:C.
  crank.rotation.z=s.ticks*Math.PI/2;chart();render();
 }
 function render(){if(!ready)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();const k=w/h<1?1.22:1;camera.position.set(-.45,3.05*k,-3.65*k);camera.lookAt(-.2,1.38,-.15);renderer.render(scene,camera);}
-function unavailable(){ready=false;observer?.disconnect();ids.forEach(id=>$(id).disabled=true);$('graphics').textContent='3D workspace unavailable';message('Controls and export disabled. Reload to restore the workspace.');}
+function unavailable(){deskPress?.cancel();ready=false;observer?.disconnect();ids.forEach(id=>$(id).disabled=true);$('graphics').textContent='3D workspace unavailable';message('Controls and export disabled. Reload to restore the workspace.');}
 try{build();ready=true;canvas.dataset.controls=String(Object.keys(controls).length);$('graphics').textContent='3D workspace ready';message(instruction);update()}catch(e){unavailable();console.error(e)}
 for(const id of ids)if(id!=='export')$(id).onclick=()=>run(id);
-canvas.addEventListener('pointerup',e=>{if(!ready)return;const b=canvas.getBoundingClientRect(),r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(2*(e.clientX-b.left)/b.width-1,1-2*(e.clientY-b.top)/b.height),camera);const hit=r.intersectObjects(Object.values(controls),true)[0];if(hit){let o=hit.object;while(o&&!o.userData.id)o=o.parent;if(o)run(o.userData.id)}});
+function hitDeskKey(e){
+ const b=canvas.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;
+ if(!b.width||!b.height||x<0||y<0||x>b.width||y>b.height)return null;
+ const r=new THREE.Raycaster();r.setFromCamera(new THREE.Vector2(2*x/b.width-1,1-2*y/b.height),camera);
+ const hit=r.intersectObjects(Object.values(controls),true)[0];if(!hit)return null;
+ let o=hit.object;while(o&&!o.userData.id)o=o.parent;return o?.userData.id??null;
+}
+deskPress=C.bindDeskPress(canvas,{hit:hitDeskKey,isReady:()=>ready,isAllowed:k=>!!allowed()[k],activate:run});
+window.addEventListener('blur',()=>deskPress.cancel());
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();unavailable()});
 $('export').onclick=()=>{if(!ready)return;const report=C.snapshot(s);if(!report)return;const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.href=url;a.download='fictional-paper-receipt.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('narrate').onclick=()=>{message(instruction);if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(instruction))}};
-window.addEventListener('pagehide',()=>{observer?.disconnect();if('speechSynthesis'in window)speechSynthesis.cancel();renderer?.dispose();ready=false});
+window.addEventListener('pagehide',()=>{deskPress?.cancel();observer?.disconnect();if('speechSynthesis'in window)speechSynthesis.cancel();renderer?.dispose();ready=false});
 window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});

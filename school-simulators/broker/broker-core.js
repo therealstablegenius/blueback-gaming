@@ -33,3 +33,32 @@ export function inject(s){if(s.stage!=='receipt')return false;s.fault=true;retur
 export function clearFault(s){if(s.stage!=='receipt'||!s.fault)return false;s.fault=false;s.receipt=null;return true}
 export function compare(s){if(s.stage!=='receipt'||!s.receipt)return false;const j=ledger(s.account.trades),a=s.account,r=s.receipt;if(!j||s.fault||j.cash!==a.cash||j.qty!==a.qty||j.basis!==a.basis||j.pnl!==a.realized||j.cash!==r.cash||j.qty!==r.qty||j.basis!==r.basis||j.pnl!==r.pnl||j.qty!==0||j.basis!==0)return false;s.recorded=true;s.stage='complete';return true}
 export function snapshot(s){return s.recorded?{trainingOnly:true,synthetic:true,seed:CONFIG.seed,profile:CONFIG.profile,replayTicks:s.ticks,receipt:{...s.receipt},equityCents:equity(s.account),trades:s.account.trades.map(t=>({...t}))}:null}
+
+// Hardware-agnostic canvas gesture guard. Down only arms; release on the same
+// enabled key commits once. CSS-pixel slop is a classroom UI choice, not device calibration.
+export const DESK_PRESS_SLOP_PX=12;
+export function bindDeskPress(surface,{hit,isReady,isAllowed,activate}){
+ let armed=null;
+ const cancel=()=>{armed=null};
+ const usable=e=>e.isPrimary===true&&Number.isSafeInteger(e.pointerId)&&Number.isFinite(e.clientX)&&Number.isFinite(e.clientY);
+ const within=(e,a)=>(e.clientX-a.x)**2+(e.clientY-a.y)**2<=DESK_PRESS_SLOP_PX**2;
+ const matching=e=>armed!==null&&armed.id===e.pointerId;
+ surface.addEventListener('pointerdown',e=>{
+  const alreadyArmed=armed!==null;cancel();
+  if(alreadyArmed||!isReady()||!usable(e)||e.button!==0||e.buttons!==1)return;
+  const key=hit(e);if(!key||!isAllowed(key))return;
+  armed={id:e.pointerId,key,x:e.clientX,y:e.clientY};
+ });
+ surface.addEventListener('pointermove',e=>{
+  if(matching(e)&&(!usable(e)||e.buttons!==1||!within(e,armed)))cancel();
+ });
+ surface.addEventListener('pointerup',e=>{
+  if(!matching(e)){cancel();return}
+  const a=armed;cancel(); // clear before any mutation or synchronous callback
+  if(!isReady()||!usable(e)||e.button!==0||e.buttons!==0||!within(e,a)||!isAllowed(a.key)||hit(e)!==a.key)return;
+  activate(a.key);
+ });
+ for(const type of ['pointercancel','pointerleave','lostpointercapture'])
+  surface.addEventListener(type,e=>{if(matching(e))cancel()});
+ return Object.freeze({cancel});
+}
