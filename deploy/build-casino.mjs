@@ -23,6 +23,7 @@ floorFiles.push('kc-expansion-landmarks.js','i55-route.js','i35-route.js','i44-r
 floorFiles.push('kc-balloon.js','kc-boat.js'); // the balloon and boat modes of KC-3D (Howard, 2026-12-27)
 floorFiles.push('kc-trip-routes.js'); // directional trip routes + trip vehicles (car/van/motorcycle/18-wheeler/hovercraft) for KC-3D (Howard, 2026-12-27)
 floorFiles.push('kc-us66-landmarks.js','us66-route.js','us66-join-route.js','kc-us66-trip.js'); // Route 66 end to end (Howard, 2026-12-28): the Mother Road's centerlines, its trip assembly on kc-trip-routes.js, and its set pieces
+floorFiles.push('branch-howidian-sanctuary.js','kc-howidian-charter.js','kc-howidian-church.js'); // Branch Howidian Church in KC-3D (Howard, 2026-12-28): his sanctuary module, the Charter text, and the living-city integration at E 18th & Prospect
 floorFiles.push('discovery-narration.js','simkit-core.js'); // R7: the Discovery Flight, fully narrated — its narration module, and the SimKit core it and chamber-sims.js import
 floorFiles.push('bb-credits.js','bb-cosmetic-shop.js','cosmetic-shop.html'); // the Vanity Shop (monetization layer): shared play-credit wallet + vanity-only cosmetic shop + its floor page
 // Existing floor modules needed by the barber, court, truck, KC3D and airport imports.
