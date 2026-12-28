@@ -1,0 +1,46 @@
+✔ Physical workflow aircraft (1.659705ms)
+✔ Physical workflow yard (0.256736ms)
+✔ Physical workflow cdl (0.178859ms)
+✔ Physical workflow atc (0.242916ms)
+✔ Physical workflow dump (0.276516ms)
+✔ Physical workflow law (0.229175ms)
+✔ Physical workflow swim (0.156385ms)
+✔ Physical workflow broker (0.134291ms)
+✔ Physical workflow barber (0.177797ms)
+✔ Physical workflow blockchain (0.147291ms)
+✔ Physical workflow aircraft-engine (0.102695ms)
+✔ Physical workflow helicopter (0.101552ms)
+✔ Physical workflow airplane-preflight (0.057156ms)
+✔ Physical workflow tugboat (0.080661ms)
+✔ Physical workflow maritime-duo (0.051858ms)
+✔ Physical workflow forklift (0.179039ms)
+✔ Physical workflow wind-turbine (0.047171ms)
+✔ Physical workflow blacksmith (0.120341ms)
+✔ Physical workflow construction (0.070937ms)
+✔ Physical workflow zoo (0.04616ms)
+✔ Physical workflow corrections (0.040651ms)
+✔ Physical workflow metacognition (0.047141ms)
+✔ Physical workflow metacognition_ops (0.038799ms)
+✔ Physical workflow anatomy (0.051617ms)
+✔ Physical workflow ekg (0.035644ms)
+✔ Physical workflow surgery (0.044386ms)
+✔ Physical workflow osats (0.04014ms)
+✔ Physical workflow city (0.048984ms)
+✔ Physical workflow diesel (0.041192ms)
+✔ Physical workflow riverboat (0.099159ms)
+✔ Physical workflow skyrun (0.047943ms)
+✔ Physical workflow courtroom (0.057446ms)
+✔ single real articulated movement and braking (3.26613ms)
+✔ doubles real articulated movement and braking (4.990923ms)
+✔ triples real articulated movement and braking (2.514235ms)
+✔ helicopter lifts, turns, translates and lands (1.361367ms)
+✔ fixed wing responds to pitch and bank (0.81793ms)
+✔ blocked obstacle contact and incorrect physical placements do not award credit (0.204928ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 209.431656

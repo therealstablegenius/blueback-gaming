@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blueback | Mannequin chair workshop</title><link rel="stylesheet" href="barber-workshop.css"></head><body>
+<header><a href="./">← Simulation Laboratory</a><span>BLUEBACK UNIVERSITY</span></header>
+<main><section class="heading"><h1>Mannequin chair workshop</h1><p>Index the chair, set its lift, and sweep the training tool across individual scalp patches. Fictional mannequin apparatus; not instruction for real equipment or people.</p><p><a href="practice3d.html?lab=barber">Original salon room</a> · <a href="barber-school.html?classic=1">Original service lab</a></p></section>
+<section class="layout"><div class="scene"><div class="viewport"><canvas id="view" aria-label="Interactive virtual mannequin, chair and parked or engaged tool" role="img"></canvas><p id="fallback" hidden>3D unavailable. Physical rendering is blocked on this device; the bounded control model and patch state remain usable.</p><div id="viewlabel">Front view</div></div><div class="under"><strong id="totals">—</strong><span id="render-status" role="status">Loading 3D view…</span></div></div>
+<section class="panel" aria-label="Mannequin station controls"><label for="preset">Fictional finish</label><select id="preset"><option value="contrast">Contrast · crown retained</option><option value="even">Even · all medium</option></select>
+<button id="cape">Latch virtual cape</button>
+<label>Chair index</label><div class="actions" role="group" aria-label="Chair rotation"><button id="turn-left">↶ Turn left</button><button id="turn-right">Turn right ↷</button><button id="crown" aria-pressed="false">Crown view</button></div>
+<label for="lift">Chair lift <output id="lift-value">0</output></label><input id="lift" type="range" min="0" max="4" step="1" value="0">
+<label for="row">Scalp band (top to bottom)</label><select id="row"><option value="0">1 · upper</option><option value="1">2 · upper middle</option><option value="2">3 · lower middle</option><option value="3">4 · lower</option></select>
+<div class="task"><strong id="target">—</strong><div class="cells" id="cells" aria-label="Four bands of twelve patches"></div><p id="coverage">—</p></div>
+<label for="grade">Virtual finish length</label><select id="grade"><option value="1">Short</option><option value="2" selected>Medium</option><option value="3">Long</option></select>
+<button id="power" aria-pressed="false" disabled>Tool parked</button>
+<label for="position">Sweep position <output id="position-value">0%</output></label><input id="position" type="range" min="0" max="100" value="0" step="1">
+<div class="actions"><button id="left-step" aria-label="Move tool left 5 percent">− Step</button><button id="right-step" aria-label="Move tool right 5 percent">+ Step</button></div>
+<p class="hint">Chair, height and band changes park the tool. Use small sweeps or park it to reposition. Changed patches cannot grow back until reset.</p>
+<p id="status" role="status" aria-live="polite">Latch the virtual cape to begin.</p><div class="actions"><button id="narrate">Read objective</button><button id="export">Export local result</button><button class="quiet" id="reset">Reset</button></div>
+</section></section></main><script type="module" src="barber-chair.js"></script></body></html>

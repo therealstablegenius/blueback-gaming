@@ -1,0 +1,151 @@
+[
+  {
+    "path": "/",
+    "checkedUtc": "2026-12-28T02:50:55.398045+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/",
+    "exit": 0,
+    "title": "Blueback Gaming | The Grand Lobby"
+  },
+  {
+    "path": "/build.json",
+    "checkedUtc": "2026-12-28T02:50:55.370079+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/build.json",
+    "exit": 0,
+    "manifest": {
+      "commit": "87025462d75604ddaa5ab0a333855157bc9e61e0",
+      "builtAt": "2026-12-28T01:31:54.009Z"
+    }
+  },
+  {
+    "path": "/simulation-lab/",
+    "checkedUtc": "2026-12-28T02:50:55.320290+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/simulation-lab/",
+    "exit": 0,
+    "title": "Blueback University | Simulation Laboratory",
+    "originalBarberEntry": true,
+    "newReserveEntry": false
+  },
+  {
+    "path": "/simulation-lab/practice3d.html?lab=barber",
+    "checkedUtc": "2026-12-28T02:50:55.330065+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/simulation-lab/practice3d.html?lab=barber",
+    "exit": 0,
+    "title": "Blueback University \u00b7 Immersive Simulation"
+  },
+  {
+    "path": "/simulation-lab/barber-school.html?classic=1",
+    "checkedUtc": "2026-12-28T02:50:55.424464+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/simulation-lab/practice3d.html?lab=barber",
+    "exit": 0,
+    "title": "Blueback University \u00b7 Immersive Simulation"
+  },
+  {
+    "path": "/kc-3d",
+    "checkedUtc": "2026-12-28T02:50:55.550580+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/kc-3d.html",
+    "exit": 0,
+    "title": "Kansas City in 3D | Blueback Gaming"
+  },
+  {
+    "path": "/truth-ave",
+    "checkedUtc": "2026-12-28T02:51:00.526096+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/truth-ave.html",
+    "exit": 0,
+    "title": "KANSAS CITY: TRUTH AVE RELAY // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/i70",
+    "checkedUtc": "2026-12-28T02:51:00.429393+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/i70.html",
+    "exit": 0,
+    "title": "I-70 \u00b7 ACROSS MISSOURI // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/train",
+    "checkedUtc": "2026-12-28T02:51:00.307764+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/bullet-train.html",
+    "exit": 0,
+    "title": "SHOW-ME BULLET \u00b7 600 mph Kansas City \u21c4 St. Louis trivia train // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/london",
+    "checkedUtc": "2026-12-28T02:51:00.541524+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn",
+    "exit": 0,
+    "title": "KANSAS CITY: TRUTH AVE RELAY // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/sky-run",
+    "checkedUtc": "2026-12-28T02:51:00.374691+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/paramotor.html",
+    "exit": 0,
+    "title": "SKY RUN \u00b7 Paramotor across Missouri // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/river-run",
+    "checkedUtc": "2026-12-28T02:51:00.331630+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/riverboat.html",
+    "exit": 0,
+    "title": "RIVER RUN \u00b7 Kansas City to St. Louis by speedboat // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/casino-floor/#/hallway",
+    "checkedUtc": "2026-12-28T02:51:03.478264+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/#/hallway",
+    "exit": 0,
+    "title": "Blueback Gaming Casino \u2014 built on AXIOM0, the floor that proves itself"
+  },
+  {
+    "path": "/cabinet?mode=classic",
+    "checkedUtc": "2026-12-28T02:51:03.315697+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/cabinet?mode=classic",
+    "exit": 0,
+    "title": "AXIOM VLT \u2014 Digital Cabinet"
+  },
+  {
+    "path": "/killa-city",
+    "checkedUtc": "2026-12-28T02:51:03.509161+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/killa-city.html",
+    "exit": 0,
+    "title": "KILLA CITY ARENA // BLUEBACK 3D ENGINE"
+  },
+  {
+    "path": "/casino-floor/#/walk",
+    "checkedUtc": "2026-12-28T02:51:03.405242+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/#/walk",
+    "exit": 0,
+    "title": "Blueback Gaming Casino \u2014 built on AXIOM0, the floor that proves itself"
+  },
+  {
+    "path": "/casino-floor/truthave.html",
+    "checkedUtc": "2026-12-28T02:51:03.394701+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/truthave.html",
+    "exit": 0,
+    "title": "TRUTH AVE \u2014 A Kansas City supernatural open world"
+  },
+  {
+    "path": "/estates",
+    "checkedUtc": "2026-12-28T02:51:03.477569+00:00",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/estates.html",
+    "exit": 0,
+    "title": "BLUEBACK ESTATES \u00b7 YOUR HOUSE IN EVERY CITY // BLUEBACK 3D ENGINE"
+  }
+]
