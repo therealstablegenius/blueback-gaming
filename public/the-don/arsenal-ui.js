@@ -89,7 +89,9 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   const pinEpisodeLabel=document.createElement('label'),pinEpisode=document.createElement('select');
   const pinChoiceLabel=document.createElement('label'),pinChoice=document.createElement('select');
   const pinReview=document.createElement('p'),pinActions=document.createElement('div');
-  const pinSave=document.createElement('button'),pinReset=document.createElement('button');
+  const pinSave=document.createElement('button'),pinReset=document.createElement('button'),pinClose=document.createElement('button');
+  const planEdits=new Map();
+  let pinOrigin=null;
   planEdit.id='utility-plan-edit';planEdit.type='button';
   planEdit.setAttribute('aria-controls','utility-plan-editor');
   pinEditor.id='utility-plan-editor';pinEditor.setAttribute('aria-label','Edit one episode pin');
@@ -105,7 +107,8 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   pinActions.className='loadout-actions';pinSave.id='utility-pin-save';pinReset.id='utility-pin-reset';
   for(const button of [pinSave,pinReset]){button.type='button';button.setAttribute('aria-describedby',pinReview.id)}
-  pinActions.append(pinSave,pinReset);pinEditor.append(pinEpisodeLabel,pinEpisode,pinChoiceLabel,pinChoice,pinReview,pinActions);
+  pinClose.id='utility-pin-close';pinClose.type='button';pinClose.textContent='Close editor';
+  pinActions.append(pinSave,pinReset,pinClose);pinEditor.append(pinEpisodeLabel,pinEpisode,pinChoiceLabel,pinChoice,pinReview,pinActions);
   plan.append(planSummary,planEdit,pinEditor,planList);
   const editedChapter=()=>EPISODES.find(ep=>String(ep.id)===pinEpisode.value);
   function reviewPin(){
@@ -132,11 +135,21 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     }
     reviewPin();
   }
-  function showPinEditor(open){
+  function showPinEditor(open,targetEpisode=episode,origin=null,returnFocus=false){
     pinEditor.hidden=!open;
     planEdit.setAttribute('aria-expanded',String(open));
     planEdit.textContent=open?'Close episode pin editor':'Edit episode pins';
-    if(open){pinEpisode.value=String(episode);syncPinEditor();pinEpisode.focus();}
+    if(open){
+      closePlanInspection();
+      pinOrigin=origin;pinEpisode.value=String(targetEpisode);syncPinEditor();
+      pinClose.textContent=origin===null?'Close editor':'Back to episode '+origin;
+      (origin===null?pinEpisode:pinChoice).focus();
+    }else{
+      // The plan is re-rendered after an explicit write. Resolve the current
+      // row by episode instead of retaining a detached button reference.
+      if(returnFocus&&!plan.hidden)(planEdits.get(pinOrigin)||planEdit).focus();
+      pinOrigin=null;
+    }
   }
   function commitPin(clear){
     const ep=editedChapter();
@@ -156,7 +169,10 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     describe();
     pinChoice.focus();
   }
-  planEdit.addEventListener('click',()=>showPinEditor(pinEditor.hidden));
+  planEdit.addEventListener('click',()=>{
+    if(!plan.hidden)showPinEditor(pinEditor.hidden,episode,null,!pinEditor.hidden);
+  });
+  pinClose.addEventListener('click',()=>{if(!plan.hidden&&!pinEditor.hidden)showPinEditor(false,episode,null,true)});
   pinEpisode.addEventListener('change',syncPinEditor);
   pinChoice.addEventListener('change',reviewPin);
   pinSave.addEventListener('click',()=>commitPin(false));
@@ -173,7 +189,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     if(plan.hidden)return;
     // An explicit loadout mutation may replace the row that opened a model.
     // Close before detaching it so dismissal can never focus a stale opener.
-    closePlanInspection();planInspections.clear();
+    closePlanInspection();planInspections.clear();planEdits.clear();
     const entries=campaignLoadoutPlan(loadout,role,EPISODES);
     const pins=entries.filter(entry=>entry.pinned).length,unavailable=entries.filter(entry=>!entry.compatible).length;
     planSummary.textContent=(role==='don'?'The Don':'Companion')+' · '+pins+' pinned · '+unavailable+' incompatible episode'+(unavailable===1?'':'s')+(loadout.saved()?'':' · Session only; local saving unavailable');
@@ -202,6 +218,19 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
         });
         row.append(inspect);
       }
+      // Jump directly from any row into the same scoped editor. No loadout
+      // writes until its explicit save or reset, even for incompatible pins.
+      const edit=document.createElement('button');edit.type='button';
+      edit.dataset.planEdit=String(entry.episode);
+      edit.textContent=entry.pinned?'Edit pin':'Set episode pin';
+      edit.setAttribute('aria-label',(entry.pinned?'Edit pin for ':'Set pin for ')+'Episode '+entry.episode);
+      edit.setAttribute('aria-controls',pinEditor.id);
+      planEdits.set(entry.episode,edit);
+      edit.addEventListener('click',()=>{
+        if(plan.hidden||planEdits.get(entry.episode)!==edit)return;
+        showPinEditor(true,entry.episode,entry.episode);
+      });
+      row.append(edit);
       planList.append(row);
     }
     if(!pinEditor.hidden)syncPinEditor();
@@ -210,12 +239,16 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     plan.hidden=!open;planToggle.setAttribute('aria-expanded',String(open));
     planToggle.textContent=open?'Hide campaign loadout':'Review 9-episode loadout';
     if(open)renderPlan();else{
-      const closed=closePlanInspection();planInspections.clear();
+      const closed=closePlanInspection();planInspections.clear();planEdits.clear();
       showPinEditor(false);planList.replaceChildren();
       if(closed)planToggle.focus();
     }
   }
-  planToggle.addEventListener('click',()=>showPlan(plan.hidden));
+  planToggle.addEventListener('click',()=>{
+    const editorWasOpen=!pinEditor.hidden;
+    showPlan(plan.hidden);
+    if(editorWasOpen)planToggle.focus();
+  });
   showPlan(false);
   // The comparison is briefing-only. The candidate is never written to the
   // loadout until a player explicitly selects Equip comparison.

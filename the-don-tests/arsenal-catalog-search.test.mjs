@@ -1394,3 +1394,59 @@ test('campaign-plan model inspection follows each role and episode without equip
   assert.equal(checks,162);assert.equal(writes,0);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+test('plan row pin shortcuts open the exact chapter editor without writing, restore live focus, and reject stale rows',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  let raw=JSON.stringify({don:'harbor',ally:'mender',episodeOverrides:{don:{2:'glyph'},ally:{4:'float'}},future:true}),writes=0,opener=null,closed=0;
+  const close=()=>{if(opener){opener.setAttribute('aria-expanded','false');opener=null;closed++}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:(k,v)=>{raw=v;writes++}},onPreview:(id,button)=>{close();opener=button;button.setAttribute('aria-expanded','true')},onClosePreview:close,onMessage:()=>{},previewButton});
+  const find=(id,root=wrapper)=>root.id===id?root:root.children.map(child=>find(id,child)).find(Boolean);
+  const change=(el,value)=>{el.value=value;el.dispatchEvent(new Event('change'))};
+  const list=find('utility-campaign-list'),toggle=find('utility-plan-toggle'),editor=find('utility-plan-editor'),edit=find('utility-plan-edit'),ep=find('utility-pin-episode'),choice=find('utility-pin-choice'),save=find('utility-pin-save'),reset=find('utility-pin-reset'),back=find('utility-pin-close');
+  const rowEdit=id=>list.children[id-1]?.children.find(n=>n.dataset.planEdit===String(id));
+  const rowPreview=id=>list.children[id-1]?.children.find(n=>n.dataset.planPreview===String(id));
+  assert.ok(back,'editor needs a local return action');
+  const initial=raw;
+  let checks=0;
+  for(const role of ['don','ally'])for(const active of EPISODES){
+   ui.setRole(role,active.id);toggle.click();
+   const selected=select.value;
+   for(const chapter of EPISODES){
+    const button=rowEdit(chapter.id);
+    assert.ok(button,'missing chapter edit shortcut');
+    assert.equal(button.getAttribute('aria-controls'),'utility-plan-editor');
+    assert.match(button.getAttribute('aria-label'),new RegExp('Episode '+chapter.id+'$'));
+    choice.focused=false;button.focused=false;button.click();
+    assert.ok(!editor.hidden&&choice.focused);
+    assert.equal(ep.value,String(chapter.id));assert.equal(choice.value,ui.selection(role,chapter.id));
+    assert.equal(select.value,selected);assert.equal(raw,initial);assert.equal(writes,0);
+    back.click();assert.ok(editor.hidden&&button.focused);checks++;
+   }
+   const stale=rowEdit(4);toggle.click();stale.click();assert.ok(editor.hidden);
+   toggle.click();stale.click();assert.ok(editor.hidden);
+   toggle.click();
+  }
+  assert.equal(checks,162);
+  // Open a model, then go directly from the same chapter row to its editor.
+  ui.setRole('don',3);toggle.click();rowPreview(4).click();
+  const old=rowEdit(4);old.click();assert.equal(closed,1);assert.equal(opener,null);
+  assert.equal(ep.value,'4');change(choice,'float');assert.ok(!save.disabled);save.click();
+  assert.equal(writes,1);assert.equal(select.value,'harbor');assert.equal(JSON.parse(raw).episodeOverrides.don[4],'float');
+  assert.equal(JSON.parse(raw).episodeOverrides.ally[4],'float');assert.equal(JSON.parse(raw).don,'harbor');
+  const live=rowEdit(4);assert.notEqual(old,live);assert.match(live.textContent,/Edit pin/);
+  old.click();assert.equal(ep.value,'4');assert.equal(writes,1);
+  reset.click();assert.equal(writes,2);assert.equal(JSON.parse(raw).episodeOverrides.don[4],undefined);
+  back.click();assert.ok(editor.hidden&&rowEdit(4).focused);assert.notEqual(rowEdit(4),live);
+  old.click();live.click();assert.ok(editor.hidden);
+  // Closing the generic editor returns to its own toggle; cancelling any
+  // uncommitted candidate never writes a preference.
+  edit.click();assert.equal(ep.value,'3');change(choice,'float');assert.ok(save.disabled);
+  back.click();assert.ok(editor.hidden&&edit.focused);assert.equal(writes,2);
+  rowEdit(8).click();toggle.click();assert.ok(editor.hidden&&toggle.focused);
+  assert.equal(writes,2);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
