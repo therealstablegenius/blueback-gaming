@@ -14,7 +14,7 @@
  */
 import { createJukebox, pickFor } from './bb-music.js';
 import { farmOf, doCheck, eggsFor, mood, farmHalf, CHECKS, CHECK_ICON, CHECK_LABEL, cellAt, workCell, nextWork, FIELD } from './estate-farm.js';
-import { buildField, buildTractor } from './estate-farm-world.js';
+import { buildField, buildTractor, buildWaterTrough } from './estate-farm-world.js';
 import { AirPatrol, PATROL_CALLS } from './air-patrol.js';
 import { LEDGER_RUN, runOf, finishLeg } from './estate-story.js';
 import { createCopilot } from './ez-copilot.js';
@@ -82,8 +82,7 @@ const ground = (x, z) => terrain.height(x, z);
 for (const b of Object.values(estates)) {
   b.field = buildField(); b.root.add(b.field);
   b.tractor = buildTractor(); b.tractor.position.set(-268, 0, 40); b.tractor.rotation.y = -Math.PI / 2; b.root.add(b.tractor);
-  const trough = new THREE.Mesh(new THREE.BoxGeometry(4, 0.8, 1.2), new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.8 })); trough.position.set(62, 0.4, 30); trough.castShadow = true; b.root.add(trough);
-  const water = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.05, 0.9), new THREE.MeshStandardMaterial({ color: 0x3b82c4, roughness: 0.1, metalness: 0.3 })); water.position.set(62, 0.78, 30); b.root.add(water);
+  const trough = buildWaterTrough({ low: coarse || params.get('quality') === 'low' }); trough.position.set(62, 0, 30); b.root.add(trough);
   b.interact.push({ kind: 'tractor', label: 'Drive the tractor', x: -268, z: 40, r: 6 }, { kind: 'trough', label: CHECK_LABEL.horses, x: 62, z: 33, r: 5 });
 }
 const farmSave = (fn) => { let out; patchSave((s) => { out = fn(s); }); return out; };

@@ -1,0 +1,18 @@
+{"tier":"high","triangles":840,"uniqueEdges":1224,"drawBatches":2,"freeboardM":0.1}
+{"tier":"mobile","triangles":420,"uniqueEdges":612,"drawBatches":2,"freeboardM":0.1}
+✔ high exterior metric envelope and ground contact (1.855456ms)
+✔ high hollow sealed basin, water freeboard and wall containment (3.007802ms)
+✔ high closed manifold shell, finite nondegenerate geometry, PBR and tier budget (10.189495ms)
+✔ mobile exterior metric envelope and ground contact (0.332802ms)
+✔ mobile hollow sealed basin, water freeboard and wall containment (1.300269ms)
+✔ mobile closed manifold shell, finite nondegenerate geometry, PBR and tier budget (5.967642ms)
+✔ existing field/tractor builders remain usable (4.263895ms)
+✔ existing horse care idempotence and local play-credit preservation (17.753333ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 251.292507
