@@ -596,3 +596,61 @@ reviewed_routes.execute(route_review_sql,("r","new-fixture-reuse","fixture-model
 assert replay(reviewed_routes,"w","r",{"s":8},{"h":8})[0]["modeled_served"]==8
 reviewed_routes.close()
 print("EMS route source review: license/model evidence, legacy and revocation gates, immutable source identity and SIM-only estimates passed")
+
+# Explicitly aggregate only provided buckets; missing and withheld inputs
+# are not zero. No geography or facility identifiers in the summary.
+from ems_replay import replay_hourly_summary
+summary_db=sqlite3.connect(":memory:")
+summary_db.executescript(Path(__file__).with_name("ems_context.sql").read_text())
+summary_db.executescript(full_sql)
+for id,kind in (("s","station"),("h","hospital")):
+    summary_db.execute("INSERT INTO ems_facilities VALUES(?,?,?,?,?,?,?,?)",
+                       (id,"Fixture",kind,39.1,-94.5,"8928308280fffff","https://example.test","2026-12-25"))
+for id,kind in (("r","CELL_ROUTES"),("w","CALL_WAVES"),("empty","CALL_WAVES")):
+    summary_db.execute(dataset_sql,(id,"SIM",kind,"SYNTHETIC",None,"fixture-v2",0,None))
+for facility,direction in (("s","STATION_TO_CELL"),("h","CELL_TO_HOSPITAL")):
+    summary_db.execute(cell_sql,("r","SIM","CELL_ROUTES",cell,facility,direction,100,"fixture-route-v2"))
+hour=3600000
+for bucket,h,n in ((0,cell,12),(0,cell2,None),(hour,cell,10),(hour,cell2,8),
+                   (3*hour,cell,None),(4*hour,cell,0),(5*hour,cell2,11)):
+    summary_db.execute(wave_sql,("w","SIM","CALL_WAVES",h,bucket,n))
+def summary_for(waves):
+    return replay_hourly_summary(summary_db,waves,"r",{"s":8},{"h":9})
+rows=summary_for("w")
+assert rows==summary_for("w")
+assert [r["bucket_ms"] for r in rows]==[0,hour,3*hour,4*hour,5*hour]
+partial,known,unknown,zero,unrouted=rows
+assert partial["provided_demand_status"]=="WITHHELD_OR_UNKNOWN_PRESENT"
+assert partial["known_demand"]==12 and partial["modeled_served_known"]==8 and partial["modeled_unserved_known"]==4
+assert partial["within_modeled_capacity_percent"] is None
+assert partial["estimate_scope"]=="KNOWN_COUNTS_ONLY_OMITS_UNKNOWN_COMPETITION"
+assert known["provided_demand_status"]=="ALL_PROVIDED_COUNTS_KNOWN"
+assert known["known_demand"]==18 and known["modeled_served_known"]==8 and known["modeled_unserved_known"]==10
+assert known["within_modeled_capacity_percent"]==44.4
+assert unknown["known_demand"] is None and unknown["modeled_served_known"] is None and unknown["modeled_unserved_known"] is None
+assert unknown["within_modeled_capacity_percent"] is None
+assert zero["known_demand"]==0 and zero["modeled_served_known"]==0 and zero["within_modeled_capacity_percent"] is None
+assert unrouted["known_demand"]==11 and unrouted["modeled_served_known"]==0 and unrouted["within_modeled_capacity_percent"]==0
+assert summary_for("empty")==[]
+for row in rows:
+    assert row["source_tag"]=="SIM" and row["wave_source"]=="SIM" and row["route_source"]=="SIM"
+    assert row["wave_source_vintage"]=="fixture-v2" and row["route_version"]=="fixture-route-v2"
+    assert row["coverage_scope"]=="PROVIDED_ROWS_ONLY_NOT_GEOGRAPHIC_COVERAGE"
+    assert not ({"h3_r8","station_id","hospital_id","parcel_id","facility_id"} & row.keys())
+# Actual review gates still apply; test evidence never grants actual reuse.
+summary_db.execute(dataset_sql,("historic","HISTORICAL","CALL_WAVES","AGENCY_AGGREGATE","https://example.test/fixture","fixture-v2",900000000,None))
+try:
+    summary_for("historic");raise AssertionError("unreviewed historical summary accepted")
+except ValueError:pass
+summary_db.execute(review_sql,("historic","EMS","EMS_AGGREGATE","fixture-reuse","fixture-aggregate",today))
+summary_db.execute(wave_sql,("historic","HISTORICAL","CALL_WAVES",cell,0,10))
+summary_db.execute(wave_sql,("historic","HISTORICAL","CALL_WAVES",cell2,0,None))
+historic=summary_for("historic")[0]
+assert historic["source_tag"]=="SIM" and historic["wave_source"]=="HISTORICAL"
+assert historic["within_modeled_capacity_percent"] is None
+summary_db.execute("DELETE FROM ems_wave_source_reviews WHERE dataset_id='historic'")
+try:
+    summary_for("historic");raise AssertionError("revoked historical summary accepted")
+except ValueError:pass
+summary_db.close()
+print("EMS aggregate summary: provided-hour accounting, unknown/zero/missing separation, withheld rates, provenance and review gates passed")

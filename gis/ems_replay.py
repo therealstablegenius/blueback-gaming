@@ -133,3 +133,50 @@ def replay(db, waves_id, routes_id, station_capacity, hospital_capacity, *, traf
             result.append({**base,"status":"MODELED" if pairs else "NO_ROUTE","demand":count,"modeled_served":served,"modeled_unserved":remaining,"mean_route_sec_est":round(total/served) if served else None})
     return result
 
+
+def replay_hourly_summary(db, waves_id, routes_id, station_capacity, hospital_capacity, *,
+                          traffic_factor=1.0, diverted=()):
+    """Aggregate the provided replay rows, omitting all geography/facility IDs.
+
+    This is a SIM planning estimate, not measured citywide coverage. Unknown
+    counts may compete for the same hypothetical slots, so known-only
+    allocations are conditional (potentially optimistic) and a percentage
+    for a partially withheld hour is not reported. Missing hours stay absent.
+    All source, review, suppression and model checks run in replay first.
+    """
+    rows = replay(db, waves_id, routes_id, station_capacity, hospital_capacity,
+                  traffic_factor=traffic_factor, diverted=diverted)
+    hours = defaultdict(list)
+    for row in rows:
+        hours[row["bucket_ms"]].append(row)
+    summary = []
+    provenance = ("source_tag", "wave_source", "route_source", "wave_dataset_id",
+                  "route_dataset_id", "wave_source_vintage", "route_source_vintage",
+                  "route_version")
+    for bucket, observed in sorted(hours.items()):
+        known = [r for r in observed if r["demand"] is not None]
+        withheld = len(known) != len(observed)
+        if known:
+            demand = sum(r["demand"] for r in known)
+            served = sum(r["modeled_served"] for r in known)
+            unserved = sum(r["modeled_unserved"] for r in known)
+        else:
+            demand = served = unserved = None
+        summary.append({
+            **{field: observed[0][field] for field in provenance},
+            "bucket_ms": bucket,
+            "provided_demand_status": ("WITHHELD_OR_UNKNOWN_PRESENT" if withheld
+                                       else "ALL_PROVIDED_COUNTS_KNOWN"),
+            "estimate_scope": ("NO_KNOWN_COUNTS" if not known
+                               else "KNOWN_COUNTS_ONLY_OMITS_UNKNOWN_COMPETITION" if withheld
+                               else "ALL_PROVIDED_COUNTS_ONLY"),
+            "coverage_scope": "PROVIDED_ROWS_ONLY_NOT_GEOGRAPHIC_COVERAGE",
+            "capacity_model": "INDEPENDENT_HOURS_NO_CARRYOVER_FIXED_CELL_ORDER",
+            "known_demand": demand,
+            "modeled_served_known": served,
+            "modeled_unserved_known": unserved,
+            "within_modeled_capacity_percent": (
+                round(100 * served / demand, 1) if not withheld and demand else None
+            ),
+        })
+    return summary

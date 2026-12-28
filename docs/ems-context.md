@@ -113,3 +113,23 @@ These checks enforce evidence presence, not the truth of a license or
 route-model validation. Outputs remain SIM estimates, not measured
 coverage, clinical response times or live incidents. No live source is
 enabled.
+
+### Hourly aggregate presentation and unknown demand
+
+`replay_hourly_summary()` is a read-only, SIM-only summary of the existing
+reviewed replay. It reports one row per supplied hour, with dataset IDs,
+source tags/vintages and route model version, but no H3 cells, parcels,
+facilities or other location identifiers. It does not interpolate missing
+hours, infer withheld counts or calculate geographic service coverage.
+
+If any provided cell is suppressed or unknown, the hour is explicitly
+marked incomplete and the modeled-capacity percentage is NULL. Counts
+for known cells are conditional hypothetical allocations only: ignoring
+unknown competition can make service estimates optimistic. When all
+provided cells are unknown, even the known-demand and modeled totals are
+NULL rather than zero. A known zero is distinct from no data. A percentage
+for fully known supplied rows describes only the modeled fraction of
+those rows, not all EMS demand, response performance or coverage. The
+independent hourly reset and fixed cell ordering are exposed as model
+assumptions. No new endpoint, live feed, dataset or real source permission
+is introduced; all existing review and privacy gates apply before summary.
