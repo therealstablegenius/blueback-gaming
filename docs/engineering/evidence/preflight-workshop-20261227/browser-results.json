@@ -1,0 +1,80 @@
+[
+  {
+    "profile": "desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 800
+    },
+    "dpr": 1,
+    "browser": "158.0.8127.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "baselineIdleRafP50P95P99Ms": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "candidateIdleRafP50P95P99Ms": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "rafSampleCount": 60,
+    "candidateRenderSubmitP50P95P99Ms": [
+      1.6,
+      2.8,
+      2.8
+    ],
+    "renderSubmitCount": 12,
+    "baselineMesh": {
+      "calls": 3,
+      "triangles": 1146
+    },
+    "candidateMesh": {
+      "calls": 52,
+      "triangles": 2322
+    },
+    "actions": "nominal, bias, movement, height, missing board, reset, context loss",
+    "pageErrors": [],
+    "externalRequests": [],
+    "httpErrors": []
+  },
+  {
+    "profile": "mobile-reduced-motion",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "dpr": 1,
+    "browser": "158.0.8127.0",
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "baselineIdleRafP50P95P99Ms": [
+      16.7,
+      16.8,
+      16.8
+    ],
+    "candidateIdleRafP50P95P99Ms": [
+      16.7,
+      16.7,
+      16.8
+    ],
+    "rafSampleCount": 60,
+    "candidateRenderSubmitP50P95P99Ms": [
+      1.5,
+      2.3,
+      2.3
+    ],
+    "renderSubmitCount": 12,
+    "baselineMesh": {
+      "calls": 3,
+      "triangles": 1146
+    },
+    "candidateMesh": {
+      "calls": 52,
+      "triangles": 2322
+    },
+    "actions": "nominal, bias, movement, height, missing board, reset, context loss",
+    "pageErrors": [],
+    "externalRequests": [],
+    "httpErrors": []
+  }
+]
