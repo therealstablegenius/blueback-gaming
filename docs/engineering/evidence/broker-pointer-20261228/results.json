@@ -1,0 +1,458 @@
+{
+  "asOf": "2026-12-28T10:51:00-06:00",
+  "parent": "4056abadc26e3df0bb546ebad10fd027417a88b3",
+  "main": "2bdb50124eb4a26c51cd328601f798455ee346fe",
+  "school": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "sourceBlobs": {
+    "core": "616e353cdcab762d756e59b22cb11ba446689caf",
+    "room": "a4618864be6a30853b263738da616b28cfdae02c",
+    "test": "f52638341693f226f82e52e8623c473b1fd29ea9",
+    "engine": "be251728972720793271c198d95b4cbe04d62cff"
+  },
+  "method": "V8 exact source/test bodies with export/import stripped only; fake DOM canvas and raycaster for actual parent and candidate binding snippets; model actions real synthetic source, not browser/GPU",
+  "outcomes": {
+    "parentOriginal": [
+      {
+        "name": "seed 42 exact original synthetic candle and quote",
+        "pass": true
+      },
+      {
+        "name": "order requires fresh quote, cannot submit twice",
+        "pass": true
+      },
+      {
+        "name": "bounded dials and no premature replay or close",
+        "pass": true
+      },
+      {
+        "name": "replay exactly three steps, reconcile independent journal",
+        "pass": true
+      },
+      {
+        "name": "one-cent receipt mismatch rejects, clears and reprints",
+        "pass": true
+      },
+      {
+        "name": "stop auto-fill is not duplicated by close",
+        "pass": true
+      },
+      {
+        "name": "invalid or corrupt execution journal rejected",
+        "pass": true
+      },
+      {
+        "name": "repeatability and local record excludes account identifiers",
+        "pass": true
+      }
+    ],
+    "candidateExpanded": [
+      {
+        "name": "seed 42 exact original synthetic candle and quote",
+        "pass": true
+      },
+      {
+        "name": "order requires fresh quote, cannot submit twice",
+        "pass": true
+      },
+      {
+        "name": "bounded dials and no premature replay or close",
+        "pass": true
+      },
+      {
+        "name": "replay exactly three steps, reconcile independent journal",
+        "pass": true
+      },
+      {
+        "name": "one-cent receipt mismatch rejects, clears and reprints",
+        "pass": true
+      },
+      {
+        "name": "stop auto-fill is not duplicated by close",
+        "pass": true
+      },
+      {
+        "name": "invalid or corrupt execution journal rejected",
+        "pass": true
+      },
+      {
+        "name": "repeatability and local record excludes account identifiers",
+        "pass": true
+      },
+      {
+        "name": "primary same-key release commits exactly once, never on down",
+        "pass": true
+      },
+      {
+        "name": "valid touch-like primary replay press releases one event tick",
+        "pass": true
+      },
+      {
+        "name": "orphan pointerup cannot submit",
+        "pass": true
+      },
+      {
+        "name": "non-primary mouse button never commits 1",
+        "pass": true
+      },
+      {
+        "name": "non-primary mouse button never commits 2",
+        "pass": true
+      },
+      {
+        "name": "secondary contact cannot submit, even over a permitted key",
+        "pass": true
+      },
+      {
+        "name": "off-key press and release on submit is not a click",
+        "pass": true
+      },
+      {
+        "name": "different key release is canceled",
+        "pass": true
+      },
+      {
+        "name": "different pointer release cannot consume prior arm",
+        "pass": true
+      },
+      {
+        "name": "secondary pointerdown cancels a pending primary gesture",
+        "pass": true
+      },
+      {
+        "name": "drag and return cannot activate; new click works",
+        "pass": true
+      },
+      {
+        "name": "large release without intermediate move is canceled",
+        "pass": true
+      },
+      {
+        "name": "bounded CSS-pixel diagonal travel accepted at boundary",
+        "pass": true
+      },
+      {
+        "name": "pointercancel cancels armed press",
+        "pass": true
+      },
+      {
+        "name": "pointerleave cancels armed press",
+        "pass": true
+      },
+      {
+        "name": "lostpointercapture cancels armed press",
+        "pass": true
+      },
+      {
+        "name": "explicit blur/teardown cancellation clears pending gesture",
+        "pass": true
+      },
+      {
+        "name": "invalid render lifecycle never executes, even after re-enable",
+        "pass": true
+      },
+      {
+        "name": "allowed state rechecked after down",
+        "pass": true
+      },
+      {
+        "name": "mouse chord or invalid motion cancels",
+        "pass": true
+      }
+    ]
+  },
+  "mutations": {
+    "orphan": [
+      {
+        "name": "orphan pointerup cannot submit",
+        "pass": false,
+        "error": "expected 0, got 1"
+      },
+      {
+        "name": "non-primary mouse button never commits 1",
+        "pass": false,
+        "error": "expected \"prepare\", got \"replay\""
+      },
+      {
+        "name": "non-primary mouse button never commits 2",
+        "pass": false,
+        "error": "expected \"prepare\", got \"replay\""
+      },
+      {
+        "name": "secondary contact cannot submit, even over a permitted key",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "off-key press and release on submit is not a click",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "different pointer release cannot consume prior arm",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "secondary pointerdown cancels a pending primary gesture",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "drag and return cannot activate; new click works",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "pointercancel cancels armed press",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "pointerleave cancels armed press",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "lostpointercapture cancels armed press",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "explicit blur/teardown cancellation clears pending gesture",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "invalid render lifecycle never executes, even after re-enable",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "mouse chord or invalid motion cancels",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      }
+    ],
+    "crossKey": [
+      {
+        "name": "different key release is canceled",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      }
+    ],
+    "ignoreSlop": [
+      {
+        "name": "drag and return cannot activate; new click works",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "large release without intermediate move is canceled",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      }
+    ],
+    "ignoreCancel": [
+      {
+        "name": "pointercancel cancels armed press",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "pointerleave cancels armed press",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      },
+      {
+        "name": "lostpointercapture cancels armed press",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      }
+    ],
+    "secondary": [
+      {
+        "name": "secondary contact cannot submit, even over a permitted key",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      }
+    ],
+    "noRecheck": [
+      {
+        "name": "allowed state rechecked after down",
+        "pass": false,
+        "error": "deep difference: [\"submit\"] vs []"
+      }
+    ]
+  },
+  "sourceWiringProbe": {
+    "rightOrphan": {
+      "parent": {
+        "actions": [
+          "submit"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 0
+      },
+      "candidate": {
+        "actions": [],
+        "stage": "prepare",
+        "orders": 0,
+        "qty": 0,
+        "cash": 2500000,
+        "ticks": 0
+      }
+    },
+    "secondaryOrphan": {
+      "parent": {
+        "actions": [
+          "submit"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 0
+      },
+      "candidate": {
+        "actions": [],
+        "stage": "prepare",
+        "orders": 0,
+        "qty": 0,
+        "cash": 2500000,
+        "ticks": 0
+      }
+    },
+    "dragFromEmpty": {
+      "parent": {
+        "actions": [
+          "submit"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 0
+      },
+      "candidate": {
+        "actions": [],
+        "stage": "prepare",
+        "orders": 0,
+        "qty": 0,
+        "cash": 2500000,
+        "ticks": 0
+      }
+    },
+    "dragReturn": {
+      "parent": {
+        "actions": [
+          "submit"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 0
+      },
+      "candidate": {
+        "actions": [],
+        "stage": "prepare",
+        "orders": 0,
+        "qty": 0,
+        "cash": 2500000,
+        "ticks": 0
+      }
+    },
+    "cancelThenRelease": {
+      "parent": {
+        "actions": [
+          "submit"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 0
+      },
+      "candidate": {
+        "actions": [],
+        "stage": "prepare",
+        "orders": 0,
+        "qty": 0,
+        "cash": 2500000,
+        "ticks": 0
+      }
+    },
+    "blurThenRelease": {
+      "parent": {
+        "actions": [
+          "submit"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 0
+      },
+      "candidate": {
+        "actions": [],
+        "stage": "prepare",
+        "orders": 0,
+        "qty": 0,
+        "cash": 2500000,
+        "ticks": 0
+      }
+    },
+    "validPlusOrphanReplay": {
+      "parent": {
+        "actions": [
+          "submit",
+          "advance"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 1
+      },
+      "candidate": {
+        "actions": [
+          "submit"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 0
+      }
+    },
+    "validSubmitAndReplay": {
+      "parent": {
+        "actions": [
+          "submit",
+          "advance"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 1
+      },
+      "candidate": {
+        "actions": [
+          "submit",
+          "advance"
+        ],
+        "stage": "replay",
+        "orders": 1,
+        "qty": 2,
+        "cash": 2489974,
+        "ticks": 1
+      }
+    }
+  },
+  "harness": "function models(engine,core){\n const dep=['paperStart','preview','buy','sell','paperNext','equity'];\n const strip=s=>s.replace(/^import .*;\\s*$/gm,'').replace(/\\bexport\\s+/g,'');\n const E=new Function(strip(engine)+'\\nreturn {'+dep.join(',')+'};')();\n const names=['CONFIG','start','price','stop','dial','quote','submit','advance','ledger','close','printReceipt','inject','clearFault','compare','snapshot'];\n if(core.includes('export function bindDeskPress'))names.push('bindDeskPress','DESK_PRESS_SLOP_PX');\n return new Function(...dep,strip(core)+'\\nreturn {'+names.join(',')+'};')(...dep.map(n=>E[n]));\n}\nfunction execute(engine,core,tests){\n const C=models(engine,core),results=[];\n function assert(v){if(!v)throw Error('expected truthy, got '+v)}\n assert.equal=(a,b)=>{if(!Object.is(a,b))throw Error('expected '+JSON.stringify(b)+', got '+JSON.stringify(a))};\n assert.deepEqual=(a,b)=>{if(JSON.stringify(a)!==JSON.stringify(b))throw Error('deep difference: '+JSON.stringify(a)+' vs '+JSON.stringify(b))};\n const test=(name,fn)=>{try{fn();results.push({name,pass:true})}catch(e){results.push({name,pass:false,error:e.message})}};\n new Function('test','assert','C',tests.replace(/^import .*;\\s*$/gm,''))(test,assert,C);\n return results;\n}",
+  "limitations": "Executor unavailable, actual Node/full build/browser/device/assistive tech/audio/latency not verified. Prior #330 browser logs historic only."
+}
