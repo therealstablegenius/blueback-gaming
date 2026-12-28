@@ -300,3 +300,74 @@ The adoption is the KCMO process itself, factored, not a new or lesser system:
   set pieces. Both charted, neither built. The parcel-centroid vs
   block-polygon split the note calls for is the split the service already
   implements: NAD address points are the pins, FEMA polygons are the massing.
+
+## Route 66 continuation (2026-12-28) — the Mother Road, end to end
+
+Howard's order (2026-12-28 00:00 CST): "Create a Route 66 end to end
+driving experience leaving from Chicago leaving from stl leaving from
+Kansas City." Built by this same recipe, additively, on the machinery the
+directional-trip build had just landed (kc-trip-routes.js buildRoute +
+the Car/Van/Motorcycle/18-Wheeler/Hovercraft selector — consumed, never
+forked).
+
+- **Route data** (tools/street-atlas/build-us66-route.py; OSRM over OSM,
+  leg-wise fetches joined and resampled at 0.25 mi, SOURCE records in
+  every module): floor/us66-route.js — Chicago → Santa Monica,
+  **2,186.25 mi, 8,746 samples**, 24 towns with cumulative miles. That
+  number is the modern shadow's (I-55 / I-44 / I-40 / I-15 / I-10 + LA
+  surface streets); the historic road ran about 2,448 mi on its older,
+  winding alignment, and the experience copy says exactly that. Where
+  OSRM's fastest path is itself the historic road, it says so in the
+  geometry: the Cuervo–Santa Rosa stretch rides the I-40 frontage roads
+  tagged "US 66 Hist" in OSM, south of the interstate — Santa Rosa's
+  town box (below) covers the gap to the Blue Hole. Also
+  floor/us66-join-route.js — Kansas City → Joplin via I-49, 157.02 mi.
+  **Kansas City is not a Route 66 town**: its route joins the Mother
+  Road at Joplin, in its name, its first leg's road text, and the
+  dialog's framing copy. The Kansas segment rides inside US66_ROUTE's
+  module as US66_KS_SEGMENT (31.61 mi) — the historic alignment itself
+  on KS-66/US-69A through Galena and Baxter Springs to Miami.
+- **Grid**: US66_LINE (220 anchors off the route's own samples),
+  US66_KS_LINE, US66_JOIN_LINE as nearLine bands (half-width 22) in BOTH
+  copies, test-proven identical; metro boxes added for Springfield MO,
+  Joplin, Amarillo, Santa Rosa, Albuquerque, Flagstaff, Santa Monica.
+  East of Joplin the road reuses the existing I-55/I-44/I-35 bands — no
+  rebuild. Tile service is position-generic; Santa Monica lands at
+  c≈−4743, r≈−1203 and builds from the same federal pipeline. Roof
+  photos remain Missouri-only; cityAt stays KC/STL/CHI/OKC — western
+  towns are reached by Places (US66_STOPS: all 24 towns + the two
+  Kansas-segment stops) and by the state-qualified search entries added
+  to kc-tiles.ts findPlace.
+- **Set pieces** (floor/kc-us66-landmarks.js, the established contract):
+  Santa Monica Pier — deck on piles along the true shore→end axis, the
+  pier-end building, the **End of the Trail sign** at the entrance, and
+  the Pacific as a water plane; the road ends at the sign. Cadillac
+  Ranch (ten tilted hulks), the Blue Swallow Motel court + sign
+  (geometry only), the Blue Hole (deep-blue disc in its stone ring),
+  San Felipe de Neri in Albuquerque Old Town, the Wigwam Motel's nine
+  teepees (Holbrook), Flagstaff's Santa Fe Depot, Kingman's Powerhouse
+  + ATSF 3759. Charted, not built this pass: Gallup's El Rancho,
+  Winslow's La Posada and the corner, the Adrian midpoint sign,
+  Seligman's strip, Needles, the Rialto Wigwam, the Pasadena stretch,
+  Kansas-segment town set pieces.
+- **Experience shell**: the Trip dialog gains a Route 66 section under
+  the mapped routes — framing copy (2,186 modern miles vs ~2,448
+  historic; the Joplin join stated plainly), three start buttons
+  (Chicago / St. Louis / Kansas City) + the Kansas segment, each a
+  startRoute() on the shared machinery in the vehicle picked above.
+  Progress: leg readout as before, extended for stop-carrying routes —
+  every town arrival is announced, the HUD carries miles to the next
+  town and miles to Santa Monica, and the pier arrival speaks the
+  route's endLine ("Santa Monica Pier — the End of the Trail…").
+  Narration is text (say) only; no audio recorded or faked.
+- **Gates**: test-us66-living-map.mjs 10/10 (grid agreement incl. the
+  west, all samples/towns/stops/set pieces on-grid, fixture tiles at
+  Santa Monica/Amarillo/Albuquerque/Flagstaff/Springfield MO/Joplin,
+  route assembly + the honest join, drive sims: joiner both ways,
+  STL→Joplin, OKC→Amarillo, Albuquerque→Flagstaff, Barstow→the pier,
+  and Chicago→Santa Monica end to end, car + motorcycle); neighbouring
+  map suites 59/59; casino suite 51/51. Two honest adjustments inside
+  the build: Santa Rosa's town box (the routed line runs the historic
+  frontage south of town), and leg `miles` added to kc-us66-trip.js's
+  leg objects (the Trip panel prints them).
+- **Deploy record:** (appended on deploy)
