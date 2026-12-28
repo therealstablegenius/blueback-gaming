@@ -1,0 +1,52 @@
+{"footwear":[{"name":"","vertices":221,"triangles":352,"bounds":[[-0.142,-0.14,-0.168],[0.142,0.020000000000000004,0.29400000000000004]],"length":0.4620000000000001,"width":0.284,"soleArea":0,"volume":0.010529210687316822,"minimumArea":0.00039621440725994776,"openEdges":84,"supportPoints":0},{"name":"","vertices":221,"triangles":352,"bounds":[[-0.142,-0.14,-0.168],[0.142,0.020000000000000004,0.29400000000000004]],"length":0.4620000000000001,"width":0.284,"soleArea":0,"volume":0.010529210687316822,"minimumArea":0.00039621440725994776,"openEdges":84,"supportPoints":0}]}
+{"contact":[{"dt":0.016666666666666666,"frames":720,"minimumY":0.007999999999999771,"maxGroundedWalkY":0.00882458849842023,"maxSwing":0.013734067136180125,"stanceContact":0.020249920481209133,"maxBodyStep":0.01199079479702431,"maxRecoveryStep":0.12323381331925809},{"dt":0.04,"frames":300,"minimumY":0.007999999999999868,"maxGroundedWalkY":0.008822786280792722,"maxSwing":0.013730338790906974,"stanceContact":0.02024714163816968,"maxBodyStep":0.028471191299027362,"maxRecoveryStep":0.24340371447798517},{"dt":0.08,"frames":151,"minimumY":0.007999999999999785,"maxGroundedWalkY":0.008817651469876175,"maxSwing":0.013734182033093081,"stanceContact":0.020234447944872086,"maxBodyStep":0.06177711337614689,"maxRecoveryStep":0.3574240733210304}]}
+✖ Don footwear provides a planar outsole, shorter original dress shoe, closed geometry and PBR surface (83.641953ms)
+✖ actual vertex support matches the compact convex YZ profile at 481 ankle angles (41.221158ms)
+✔ stance, gait, stop and supported recovery preserve ground contact from actual shoe vertices (292.399785ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 1
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 655.20302
+
+✖ failing tests:
+
+test at the-don-tests/dress-shoe.test.mjs:28:1
+✖ Don footwear provides a planar outsole, shorter original dress shoe, closed geometry and PBR surface (83.641953ms)
+  AssertionError [ERR_ASSERTION]: a continuous flat sole, not an ellipsoid point
+      at TestContext.<anonymous> (file:///workspace/scratch/bf89e9e736e3/baseline/the-don-tests/dress-shoe.test.mjs:33:12)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at the-don-tests/dress-shoe.test.mjs:52:1
+✖ actual vertex support matches the compact convex YZ profile at 481 ankle angles (41.221158ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(h)
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/bf89e9e736e3/baseline/the-don-tests/dress-shoe.test.mjs:54:32)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:1004:18)
+      at Test.postRun (node:internal/test_runner/test:1572:19)
+      at Test.run (node:internal/test_runner/test:1497:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

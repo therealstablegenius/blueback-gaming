@@ -692,6 +692,72 @@ function updateDonNeck(neck,head){
   p.needsUpdate=true;neck.geometry.computeVertexNormals();
   neck.geometry.computeBoundingBox();neck.geometry.computeBoundingSphere();
 }
+// Original dress-shoe silhouette for the fictional Don. All dimensions are
+// authored arena units (not a measured likeness or a metric scan). A planar
+// sole, tapered heel and raised ankle root replace the round boot ellipsoid.
+const DON_SHOE_RINGS=Object.freeze([
+  [-.140,.104,-.128,.226,.64],
+  [-.130,.110,-.135,.234,.70],
+  [-.111,.109,-.133,.231,.76],
+  [-.104,.106,-.130,.226,.98],
+  [-.069,.102,-.127,.220,1.04],
+  [-.031,.093,-.112,.174,1.10],
+  [.015,.082,-.081,.087,1.06],
+  [.034,.077,-.071,.071,.97]
+]);
+// The minimum vertical projection of a rigid surface lies on the convex
+// hull in its local YZ plane. Build this small support profile only once,
+// so per-frame gait and recovery use actual shoe geometry without raycasts.
+function shoeSupportHull(vertices){
+  const points=[];
+  for(let i=0;i<vertices.length;i+=3)points.push([vertices[i+1],vertices[i+2]]);
+  points.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+  const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+  const chain=items=>{
+    const out=[];
+    for(const p of items){while(out.length>1&&cross(out.at(-2),out.at(-1),p)<=0)out.pop();out.push(p);}
+    out.pop();return out;
+  };
+  return new Float32Array(chain(points).concat(chain(points.reverse())).flat());
+}
+function buildDonShoe(ankle,boot,side){
+  const segments=32,positions=[],colors=[],indices=[],color=new T.Color();
+  const put=(x,y,z,tone)=>{
+    positions.push(x,y,z);
+    color.copy(boot.color).multiplyScalar(tone);colors.push(color.r,color.g,color.b);
+  };
+  for(const [y,width,back,front,tone] of DON_SHOE_RINGS){
+    for(let i=0;i<segments;i++){
+      const a=2*Math.PI*i/segments,cos=Math.cos(a),sin=Math.sin(a);
+      const squircle=v=>Math.sign(v)*Math.abs(v)**.80;
+      const z=(front+back)*.5+(front-back)*.5*squircle(cos);
+      const taper=.86+.14*(cos+1)*.5;
+      const medial=-side*.010*Math.max(0,cos);
+      put(width*taper*squircle(sin)+medial,y,z,tone);
+    }
+  }
+  const last=DON_SHOE_RINGS.length-1;
+  for(let row=0;row<last;row++)for(let i=0;i<segments;i++){
+    const a=row*segments+i,b=row*segments+(i+1)%segments,c=a+segments,d=b+segments;
+    indices.push(a,b,c,b,d,c);
+  }
+  for(const [row,top] of [[0,false],[last,true]]){
+    const [y,,back,front,tone]=DON_SHOE_RINGS[row],cap=positions.length/3;
+    put(0,y,(back+front)*.5,tone);
+    for(let i=0;i<segments;i++){
+      const a=row*segments+i,b=row*segments+(i+1)%segments;
+      if(top)indices.push(cap,a,b);else indices.push(cap,b,a);
+    }
+  }
+  const g=new T.BufferGeometry();
+  const p=new T.Float32BufferAttribute(positions,3);
+  g.setAttribute('position',p);g.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  g.setIndex(indices);g.computeVertexNormals();g.computeBoundingBox();g.computeBoundingSphere();
+  const m=boot.clone();m.color.set(0xffffff);m.vertexColors=true;m.roughness=.66;
+  const shoe=mesh(ankle,g,m);shoe.name=side<0?'don-shoe-left':'don-shoe-right';
+  const support=shoeSupportHull(p.array);
+  return {shoe,support};
+}
 export function buildCharacterRig(don=false,civilian=false){
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
   // Normalize the visual silhouette to the prior standing height while reducing
@@ -754,8 +820,9 @@ export function buildCharacterRig(don=false,civilian=false){
       taper(knee,pants,0,-.19,0,.123,.108,.38);
     }else garments.push(weightedGarment(body,hip,knee,TROUSER_RINGS,.46,.12,pants,null,'trouser'));
     const ankle=group(knee,0,-.39,0);
-    const shoe=ell(ankle,boot,0,-.06,.063,.142,.092,.231);shoe.scale.y=.08;
-    legs.push({hip,knee,ankle});
+    const dress=don?buildDonShoe(ankle,boot,side):null;
+    if(!dress){const shoe=ell(ankle,boot,0,-.06,.063,.142,.092,.231);shoe.scale.y=.08;}
+    legs.push({hip,knee,ankle,shoeSupport:dress?.support??null});
     const shoulder=pivot(chest,side*.42,.72,0,!civilian);
     const elbow=pivot(shoulder,0,-.36,0,!civilian);
     if(civilian){
@@ -809,8 +876,14 @@ function footBottom(leg){
   // onto vertical Y using the three joint rotations. This conservative support
   // prevents a sinking boot as the authored pose blends in and out.
   const h=leg.hip.rotation.x,hk=h+leg.knee.rotation.x,a=hk+leg.ankle.rotation.x;
-  return 1-.46*Math.cos(h)-.39*Math.cos(hk)-.06*Math.cos(a)-.063*Math.sin(a)
-    -Math.hypot(.08*Math.cos(a),.231*Math.sin(a));
+  const ankleY=1-.46*Math.cos(h)-.39*Math.cos(hk),c=Math.cos(a),s=Math.sin(a);
+  if(leg.shoeSupport){
+    let floor=Infinity;
+    const hull=leg.shoeSupport;
+    for(let i=0;i<hull.length;i+=2)floor=Math.min(floor,hull[i]*c-hull[i+1]*s);
+    return ankleY+floor;
+  }
+  return ankleY-.06*c-.063*s-Math.hypot(.08*c,.231*s);
 }
 function blendRecovery(u,w){
   if(w<=0)return;
@@ -899,6 +972,9 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
     // Segment pivots produce an actual bent knee, counterbalanced by ankle flexion.
     leg.knee.rotation.x=Math.max(0,-wave)*.76*step;
     leg.ankle.rotation.x=-leg.hip.rotation.x*.35-leg.knee.rotation.x*.35;
+    // The flatter sole needs a small swing-side toe lift to preserve clearance.
+    // This affects only the Don shoe and never changes the actor root or speed.
+    if(u.don)leg.ankle.rotation.x-=.10*Math.max(0,-wave)*step;
     arm.shoulder.rotation.x=-wave*.31*step-.1-u.hurt*.07;
     arm.shoulder.rotation.z=(i?1:-1)*(.09+.04*step);
     arm.elbow.rotation.x=-.16-Math.max(0,wave)*.37*step;

@@ -124,3 +124,7 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2026-12-27 — dedicated Don auricle geometry
 
 [Current rotating inventory and evidence](realism-evidence/2026-12-27-don-auricle/coverage.md) carries forward the independent Long Swim rotation and updates THE DON only. Original stylized pinna surfaces replace four intersecting ear shells with two closed mirrored surfaces; existing animation, original narration, partner/civilians and gameplay unchanged. See the scoped [test and visual evidence](realism-evidence/2026-12-27-don-auricle/README.md). No release authorization.
+
+## 2026-12-27 — Don dress-shoe support
+
+[Current rotating inventory and measured evidence](realism-evidence/2026-12-27-don-dress-shoe/coverage.md) carries forward the Silver Solitaire and civilian aerospace rotations and updates only THE DON: original flat soles and geometry-derived support, 119 scoped Node tests, 29 waveform checks, four paired playable desktop/touch tests. See [checkpoint](realism-evidence/2026-12-27-don-dress-shoe/README.md). No release authorization.
