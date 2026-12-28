@@ -47,3 +47,8 @@ Run `node sim/multiplayer/contact-center-server.mjs` for the isolated local brow
 ## Dec 27 reserve increment — fictional shop employment consent
 
 The latest local pilot supersedes the initial capability ledger above: all six capabilities have **limited tested development slices**, none production verified. Schema 4 adds an authenticated two-seat fictional shop (fixed owner and consenting applicant, no actual employment) with training/application/withdrawal/hire, timed on-site practice shift, conflict prevention with civic shifts, completion, resignation and release. No payroll, new NPC identity, canonical GPS, inventory money or real provider. See [Increment 3](SEMI-SOULS.md#increment-3--two-seat-shop-consent-and-shift-authority-dec-27) for API, 34-test evidence, privacy/trust limitations, #230 authority boundary and next experiment. Existing contact-center preview remains single-seat, not a shop UI. Full release/build/graphics/visual/integration gates and explicit approval are required; keep reserve.
+
+
+## Dec 28 reserve increment — session-only human voice authorization
+
+Adds a **policy-only**, default-off human-to-human voice eligibility contract; no actual media, microphone, provider, or transport. Unlike NPC speech rendering, this is a separate future live-person permission seam. See [Increment 4](SEMI-SOULS.md#increment-4--session-only-proximity-voice-policy-dec-28) for routes, safety and replay semantics, test evidence and gates. Both old voice/speech and all other game systems remain unchanged.

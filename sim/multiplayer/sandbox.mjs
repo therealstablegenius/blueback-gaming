@@ -10,6 +10,7 @@ import { join, resolve } from 'node:path';
 import { newRoleState, validRoleState, canonicalRole, roleCommand, roleView } from './civic-roles.mjs';
 import { newShopState, validShopState, canonicalShop, shopCommand, shopView, shiftsOverlap, SHOP } from './shop-workforce.mjs';
 import { newContactState, validContactState, canonicalContact, contactCommand, contactView } from './semi-souls.mjs';
+import { newVoicePreference, voiceControl, voiceView } from './proximity-voice-policy.mjs';
 
 export const SEATS = Object.freeze(['visitor-a', 'visitor-b']);
 const ROOM = 'kc-fictional-sandbox-v1';
@@ -216,6 +217,12 @@ export async function startSandbox({directory,credentials,now=()=>Date.now(),win
     charge('bad-auth');
     fail(401,'unauthorized');
   }
+  function currentVoiceView(actor) {
+    const own=active(actor);
+    if(!own)fail(401,'unauthorized');
+    const peer=other(actor), s=store.read();
+    return voiceView(own.voice,active(peer)?.voice??null,s.players[actor],s.players[peer]);
+  }
   function snapshot(actor) {
     const s=store.read(), p=s.players[actor], peer=other(actor), q=s.players[peer];
     // Block applies symmetrically to visible live presence; only self sees own preference.
@@ -241,7 +248,7 @@ export async function startSandbox({directory,credentials,now=()=>Date.now(),win
           || !timingSafeEqual(secrets.get(b.seat),hash(b.secret))) fail(401,'unauthorized');
         charge('login:'+b.seat);
         const token=newSecret(), expires=now()+SESSION_MS;
-        sessions.set(b.seat,{hash:hash(token),expires});
+        sessions.set(b.seat,{hash:hash(token),expires,voice:newVoicePreference()});
         return send(res,200,{token,expires,snapshot:snapshot(b.seat)});
       }
       const actor=authentic(req);
@@ -251,6 +258,17 @@ export async function startSandbox({directory,credentials,now=()=>Date.now(),win
       if(req.method==='GET'&&req.url==='/roles'){const s=store.read();return send(res,200,roleView(s.roles[actor],s.players[actor],tick));}
       if(req.method==='GET'&&req.url==='/semi-souls') return send(res,200,contactView(store.read().contacts[actor],minute,Math.floor(now()/86400000)));
       if(req.method==='GET'&&req.url==='/snapshot') return send(res,200,snapshot(actor));
+      // Session-scoped preferences intentionally never enter the durable checkpoint.
+      // No transport is enabled: views are fresh policy diagnostics, not media grants.
+      if(req.method==='GET'&&req.url==='/voice') return send(res,200,currentVoiceView(actor));
+      if(req.method==='POST'&&req.url==='/voice'){
+        const body=await jsonBody(req);
+        if(authentic(req)!==actor)fail(401,'unauthorized');
+        const own=active(actor);
+        if(!own)fail(401,'unauthorized');
+        own.voice=voiceControl(own.voice,body);
+        return send(res,200,currentVoiceView(actor));
+      }
       if(req.method==='POST'&&req.url==='/command') {
         const body=await jsonBody(req);
         // Session could have been rotated while body was arriving.

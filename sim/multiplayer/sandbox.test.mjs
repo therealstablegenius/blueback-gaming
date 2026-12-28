@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { startSandbox, newSecret, SEATS } from './sandbox.mjs';
+import {newVoicePreference,voiceControl,voiceView} from './proximity-voice-policy.mjs';
 
 const [A,B]=SEATS;
 const move=(seq,direction)=>({seq,type:'move',direction});
@@ -566,4 +567,107 @@ test('a shop completion is atomic with its receipt: wrong venue and a rejected d
   const result=await f.command(b2.token,shop(7,'task',{task:'shelf-check'}));assert.equal(result.status,200);
   assert.deepEqual((await f.command(b2.token,shop(7,'task',{task:'shelf-check'}))).body,result.body);
   assert.equal(f.dbRead().shop.shift,null);assert.equal(f.dbRead().revision,before.revision+1);
+});
+
+
+// Voice permission is deliberately session-only, separate from the durable command seq.
+const vPref=(seq,enabled,muted=false)=>({seq,enabled,muted});
+const vGet=(f,token)=>f.request('/voice',{token});
+const vSet=(f,token,seq,enabled,muted=false)=>f.request('/voice',{token,body:vPref(seq,enabled,muted)});
+const vAllowed=(view,canSend,canReceive)=>{
+  assert.equal(view.status,200,JSON.stringify(view.body));assert.equal(view.headers.get('cache-control'),'no-store');
+  assert.equal(view.body.transport,'disabled');assert.equal(view.body.canSend,canSend);assert.equal(view.body.canReceive,canReceive);
+};
+async function moveNear(f,token) {
+  assert.equal((await f.command(token,move(1,'east'))).status,200);
+  assert.equal((await f.command(token,move(2,'east'))).status,200);
+}
+test('voice: default off, mutual opt-in and server-owned two-cell range; no peer detail or media grant',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);
+  assert.equal((await vGet(f)).status,401);assert.equal((await vGet(f,newSecret())).status,401);
+  const initial=await vGet(f,a.token);vAllowed(initial,false,false);assert.deepEqual(initial.body,{fictional:true,transport:'disabled',seq:0,enabled:false,muted:false,canSend:false,canReceive:false});
+  const disk=f.dbRead();vAllowed(await vSet(f,a.token,1,true),false,false);
+  vAllowed(await vSet(f,b.token,1,true),false,false);
+  assert.deepEqual(f.dbRead(),disk,'no preference writes to checkpoint');
+  await moveNear(f,a.token);
+  vAllowed(await vGet(f,a.token),true,true);vAllowed(await vGet(f,b.token),true,true);
+  assert.deepEqual(Object.keys((await vGet(f,a.token)).body).sort(),Object.keys(initial.body).sort());
+  assert.equal((await f.command(a.token,move(3,'south'))).status,200);
+  vAllowed(await vGet(f,a.token),false,false);vAllowed(await vGet(f,b.token),false,false);
+  assert.equal((await f.request('/voice/media',{token:a.token})).status,404);
+});
+test('voice: listener mute is directional, block is bilateral, private report does not alter peer view',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);await moveNear(f,a.token);
+  await vSet(f,a.token,1,true);await vSet(f,b.token,1,true);
+  vAllowed(await vSet(f,b.token,2,true,true),true,false);vAllowed(await vGet(f,a.token),false,true);
+  const peerBefore=(await vGet(f,b.token)).body;
+  assert.equal((await f.command(a.token,report(3,B,'harassment'))).status,200);
+  assert.deepEqual((await vGet(f,b.token)).body,peerBefore);
+  assert.equal((await f.command(a.token,block(4,B,true))).status,200);
+  vAllowed(await vGet(f,a.token),false,false);vAllowed(await vGet(f,b.token),false,false);
+  assert.equal((await f.command(a.token,block(5,B,false))).status,200);
+  vAllowed(await vGet(f,a.token),false,true);
+  vAllowed(await vSet(f,b.token,3,true,false),true,true);
+  vAllowed(await vSet(f,a.token,2,false),false,false);vAllowed(await vGet(f,b.token),false,false);
+});
+test('voice: actor-only strict request, retry-safe state and reordered revocation cannot be undone by older consent',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);await moveNear(f,a.token);
+  const peerBefore=(await vGet(f,b.token)).body;
+  for(const body of [null,{},vPref(0,true),vPref(1.5,true),vPref(Number.MAX_SAFE_INTEGER,true),vPref(1,'true'),{...vPref(1,true),actor:B},{...vPref(1,true),target:B},{...vPref(1,true),audio:'fake'}]){
+    assert.equal((await f.request('/voice',{token:a.token,body})).status,400,JSON.stringify(body));
+  }
+  assert.deepEqual((await vGet(f,a.token)).body.seq,0); assert.deepEqual((await vGet(f,b.token)).body,peerBefore);
+  await vSet(f,b.token,1,true);
+  vAllowed(await vSet(f,a.token,2,false,true),false,false); // delivered before delayed seq 1
+  assert.equal((await vSet(f,a.token,1,true)).body.error,'voice_sequence_retired');
+  assert.equal((await vSet(f,a.token,2,true)).body.error,'voice_sequence_conflict');
+  assert.deepEqual((await vSet(f,a.token,2,false,true)).body,(await vGet(f,a.token)).body);
+  vAllowed(await vSet(f,a.token,3,true,false),true,true);
+  assert.equal((await vSet(f,a.token,2,false,true)).status,409);
+  vAllowed(await vGet(f,b.token),true,true);
+  assert.equal(f.dbRead().revision,2);
+});
+test('voice: disconnect, login rotation, expiry and reboot revoke; durable city remains identical',async t=>{
+  const f=await fixture(t),a=await f.login(A),b=await f.login(B);await moveNear(f,a.token);
+  await vSet(f,a.token,1,true);await vSet(f,b.token,1,true);
+  vAllowed(await vGet(f,b.token),true,true);
+  const before=f.dbRead();await f.disconnect(a.token);
+  assert.equal((await vGet(f,a.token)).status,401);vAllowed(await vGet(f,b.token),false,false);
+  const a2=await f.login(A);assert.equal((await vGet(f,a2.token)).body.seq,0);
+  vAllowed(await vSet(f,a2.token,1,true),true,true);
+  const a3=await f.login(A);assert.equal((await vSet(f,a2.token,2,true)).status,401);
+  vAllowed(await vGet(f,a3.token),false,false);vAllowed(await vGet(f,b.token),false,false);
+  vAllowed(await vSet(f,a3.token,1,true),true,true);
+  f.advance(300001);assert.equal((await vGet(f,b.token)).status,401);assert.equal((await vGet(f,a3.token)).status,401);
+  const a4=await f.login(A),b2=await f.login(B);await vSet(f,a4.token,1,true);await vSet(f,b2.token,1,true);
+  await f.restart();
+  assert.equal((await vSet(f,a4.token,2,true)).status,401);assert.equal((await vGet(f,b2.token)).status,401);
+  const a5=await f.login(A),b3=await f.login(B);vAllowed(await vGet(f,a5.token),false,false);vAllowed(await vGet(f,b3.token),false,false);
+  assert.deepEqual(f.dbRead(),before);
+});
+test('voice: same native HTTP boundaries and per-seat request budgets; no extra access path',async t=>{
+  const f=await fixture(t,{limit:3}),a=await f.login(A),b=await f.login(B);
+  assert.equal((await f.request('/voice',{token:a.token,body:vPref(1,true),headers:{Origin:'https://example.invalid'}})).status,403);
+  assert.equal((await vSet(f,a.token,1,true)).status,200);
+  assert.equal((await vGet(f,a.token)).status,200);
+  assert.equal((await vGet(f,a.token)).status,200);
+  assert.equal((await vSet(f,a.token,2,false,true)).status,429);
+  vAllowed(await vGet(f,b.token),false,false);
+  f.advance(1000);vAllowed(await vSet(f,a.token,2,false,true),false,false);
+  assert.equal((await f.request('/voice',{token:a.token,body:{junk:'x'.repeat(1500)}})).status,413);
+  assert.equal((await f.request('/voice',{token:a.token,body:vPref(3,true),headers:{'Content-Type':'text/plain'}})).status,415);
+  assert.equal(f.dbRead().revision,0);
+});
+
+test('voice policy: invalid trusted position and missing peer fail closed; Manhattan range',()=>{
+  const on=vPref(1,true),p=(x,z,blocked=false)=>({x,z,blocked}),off=newVoicePreference();
+  for(const [a,b,x,y] of [[on,null,p(1,1),p(1,1)],[on,on,p(-1,1),p(1,1)],
+    [on,on,p(1,1),{x:1,z:1}],[on,on,p(1,1),p(3,2)],[on,on,p(1,1,true),p(1,1)],
+    [on,{...on,extra:true},p(1,1),p(1,1)],[off,on,p(1,1),p(1,1)]]){
+    const view=voiceView(a,b,x,y);assert.equal(view.canSend,false);assert.equal(view.canReceive,false);
+  }
+  assert.equal(voiceView(on,on,p(1,1),p(2,2)).canSend,true);
+  assert.deepEqual(voiceView(off,on,p(1,1),p(1,1)),voiceView(off,null,p(1,1),p(1,1)));
+  const next=voiceControl(Object.freeze(off),Object.freeze(on));assert.notEqual(next,on);assert.equal(off.seq,0);
+  assert.equal(voiceControl(next,on),next);
 });
