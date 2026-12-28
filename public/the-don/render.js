@@ -1,6 +1,7 @@
 import * as T from '../casino-floor/three.module.js';
 import {SIZE,EXIT,rng,COMPANION_RECOVERY_RANGE} from './game-core.js';
 import {buildCharacterRig,updateCharacterRig,rigSnapshot} from './character-rig.js';
+import {buildPalm} from './environment-palm.js';
 const TAU=Math.PI*2;
 const materials={};
 const mat=(color,roughness=.8,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
@@ -11,7 +12,6 @@ const cylinder=(a,b,h,m,x=0,y=0,z=0)=>mesh(new T.CylinderGeometry(a,b,h,16),m,x,
 function terrainTexture(seed,color){const r=rng(seed),c=document.createElement('canvas');c.width=c.height=256;const cx=c.getContext('2d');cx.fillStyle='#b4a48e';cx.fillRect(0,0,256,256);for(let i=0;i<9000;i++){let v=130+Math.floor(r()*75);cx.fillStyle='rgba('+v+','+(v-9)+','+(v-19)+',.35)';cx.fillRect(r()*256,r()*256,1+r()*3,1+r()*3)}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(15,15);t.colorSpace=T.SRGBColorSpace;return t}
 function drone(boss=false){const g=new T.Group(),metal=mat(boss?0x414559:0x4f5860,.35,.6),glow=new T.MeshStandardMaterial({color:0xffa26c,emissive:0xf35830,emissiveIntensity:1.5});if(boss){g.add(box(2.8,2.8,1.9,metal,0,2.25,0),box(3.6,.65,2.2,metal,0,3.3,0),box(1.25,.9,1.2,metal,0,4.13,0),box(.8,.22,.08,glow,0,4.25,.64));for(let i of [-1,1]){g.add(box(.7,2.2,.8,metal,i*1.9,2.0,0),box(.8,1.6,1.1,metal,i*.85,.87,0));}g.add(box(.75,.75,.12,glow,0,2.35,1.02))}
  else{g.add(box(1.22,.48,1.06,metal,0,1.45,0),box(.68,.16,.12,glow,0,1.45,.57));for(const i of [-1,1]){g.add(box(.94,.12,.15,metal,i*.82,1.47,0),cylinder(.31,.31,.12,metal,i*1.17,1.48,0),cylinder(.24,.24,.05,glow,i*1.17,1.39,0));}}return g}
-function palm(g,x,z,r){let t=cylinder(.13,.22,4.5,mat(0x795d3b),x,2.25,z);t.rotation.z=.08;g.add(t);for(let i=0;i<7;i++){let f=mesh(new T.ConeGeometry(.57,2.7,5),mat(0x537c4e),x+Math.cos(i*TAU/7)*.8,4.6,z+Math.sin(i*TAU/7)*.8);f.rotation.z=Math.PI*.45;f.rotation.y=i*TAU/7;g.add(f)}}
 function building(g,x,z,w,d,h,m,city=false){let b=box(w,h,d,m,x,h/2,z);g.add(b,box(w+.28,.23,d+.28,mat(0x958d76),x,h+.1,z));let windowMat=mat(city?0x45696e:0x323d3e,.25,.3);for(let f=1;f<h-1;f+=2.2)for(let j=-w/2+.9;j<w/2-.35;j+=1.55){g.add(box(.65,.82,.065,windowMat,x+j,f,z+d/2+.04));g.add(box(.65,.82,.065,windowMat,x+j,f,z-d/2-.04));}}
 function rocks(g,x,z,r,h){let o=mesh(new T.DodecahedronGeometry(r,0),mat(0x8b765e),x,h*.5,z);o.scale.y=h/r;g.add(o)}
 function crate(g,x,z,m){g.add(box(1.3,1.2,1.2,m,x,.62,z),box(1.4,.12,1.3,mat(0x494a42),x,1.23,z))}
@@ -29,7 +29,7 @@ export class WorldRenderer{
  for(let i=0;i<(this.low?16:28);i++){const a=i/(this.low?16:28)*TAU;const dist=50+r()*13;const x=Math.cos(a)*dist,z=Math.sin(a)*dist;if(city){building(this.world,x,z,5+r()*8,5+r()*8,ep.theme==='city'?12+r()*28:5+r()*12,walls,ep.theme==='city')}else{rocks(this.world,x,z,4+r()*8,7+r()*11)}}
  if(['coast','island','port','river'].includes(ep.theme)){const water=mesh(new T.PlaneGeometry(60,190),new T.MeshStandardMaterial({color:0x416f79,roughness:.28,metalness:.2}),-68,-.025,0);water.rotation.x=-Math.PI/2;this.world.add(water)}
  // Props only outside the central objective corridor.
- for(let i=0;i<18;i++){let x=(i%2?1:-1)*(29+r()*9),z=-30+r()*60;if(ep.theme==='dunes'||ep.theme==='mountain'||ep.theme==='canyon')rocks(this.world,x,z,1.2+r()*1.6,1.6+r()*2.6);else if(i%3===0)palm(this.world,x,z,r);else crate(this.world,x,z,mat(0x776d53))}
+ for(let i=0;i<18;i++){let x=(i%2?1:-1)*(29+r()*9),z=-30+r()*60;if(ep.theme==='dunes'||ep.theme==='mountain'||ep.theme==='canyon')rocks(this.world,x,z,1.2+r()*1.6,1.6+r()*2.6);else if(i%3===0)this.world.add(buildPalm({x,z,low:this.low}));else crate(this.world,x,z,mat(0x776d53))}
  const ring=new T.Mesh(new T.RingGeometry(4.5,5,48),new T.MeshBasicMaterial({color:0x6ae8f4,side:T.DoubleSide,transparent:true,opacity:.9}));ring.rotation.x=-Math.PI/2;ring.position.set(EXIT.x,.08,EXIT.z);this.world.add(ring);this.exitRing=ring;
  const gate=new T.Group();gate.position.set(EXIT.x,0,EXIT.z);gate.add(box(.4,4,.4,mat(0x4c6161),-4,2,0),box(.4,4,.4,mat(0x4c6161),4,2,0),box(8.4,.35,.45,mat(0x4c6161),0,4,0),box(3.7,.23,.5,new T.MeshStandardMaterial({color:0x64daea,emissive:0x64daea,emissiveIntensity:.85}),0,3.7,0));this.world.add(gate);
  this.checkIn=null;this.dialogueContext=null;

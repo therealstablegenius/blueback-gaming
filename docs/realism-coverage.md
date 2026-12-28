@@ -128,3 +128,8 @@ Full current 59-door inventory, inherited non-door/casino coverage and current e
 ## 2026-12-27 — Don dress-shoe support
 
 [Current rotating inventory and measured evidence](realism-evidence/2026-12-27-don-dress-shoe/coverage.md) carries forward the Silver Solitaire and civilian aerospace rotations and updates only THE DON: original flat soles and geometry-derived support, 119 scoped Node tests, 29 waveform checks, four paired playable desktop/touch tests. See [checkpoint](realism-evidence/2026-12-27-don-dress-shoe/README.md). No release authorization.
+
+
+## 2026-12-28 — dedicated Don grounded pinnate palms
+
+[Current rotating inventory](realism-evidence/2026-12-28-don-pinnate-palms/coverage.md) retains the independent portfolio candidates and updates THE DON only. Original grounded curved trunk and feather-leaf foliage replace the floating primitive scenery, with two existing quality tiers, same layout and 121 scoped Node tests; four paired actual local desktop/touch cases and 29/29 original waveform checks. [Measured geometry, source and visual evidence](realism-evidence/2026-12-28-don-pinnate-palms/README.md). Reserve only; full release HOLD.
