@@ -13,6 +13,8 @@ import { IMAGERY_URL } from './geo-tiles.js';
 import { StreetPeople } from './kc-people.js';
 import { Dash } from './kc-dash.js';
 import { Traffic } from './kc-traffic.js';
+import { Police } from './kc-police.js';
+import { EnforcementUI } from './kc-enforcement-ui.js';
 import { KCAirNPCs } from './kc-air-npcs.js';
 import { ObservedAirView, AirportTrafficView } from './kmkc-air-view.js';
 import { KmkcScenarioLayer } from './kmkc-scenarios.js'; // SimKit fictional ATC + walkaround scenario layer
@@ -298,6 +300,30 @@ const us66Sets = buildUs66Sets(scene, geo, { shadows: !LOW });
 const howidianChurch = buildHowidianChurch(scene, geo, { shadows: !LOW }); // Branch Howidian Church (Howard, 2026-12-28): his sanctuary module seated at E 18th & Prospect, charter at the lectern // Route 66 set pieces: the Santa Monica Pier and its End of the Trail sign, Cadillac Ranch, the Blue Swallow, the Blue Hole, San Felipe de Neri, the Wigwam teepees, Flagstaff's depot, Kingman's Powerhouse and locomotive
 const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } for (const c of [...worldSets.colliders, ...expansionSets.colliders, ...us66Sets.colliders, ...howidianChurch.colliders]) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
 const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars, surface: (x, z, spec) => groundResponse(city, x, z, spec) });
+/* ---------------- Law Enforcement Engine (Howard, 2026-12-28) ----------------
+   Engine core: kc-law-enforcement-engine.js · world side: kc-police.js ·
+   officers: kc-police-roster.js (Howard's edit file) · laws: kc-municipal-laws.js.
+   The combined MEMBERS / RECORD / COURT drawer (kc-enforcement-ui.js) is fed by
+   the same MEMBERS set as the Members tab — one members surface, two doors. */
+let hudStreet = '';
+const drawerMembers = () => MEMBERS.map((m) => ({ name: m.name, role: m.tier }));
+const enforcementUI = new EnforcementUI({
+  onCitationClosed: () => police.releaseStop(),
+  onOpenCourt: () => enforcementUI.openDrawer(police.record, drawerMembers()),
+  onPay: (id) => { const r = police.pay(id); say(r.ok ? `Ticket ${id} paid — ${r.ticket.fine} play credits. Balance ${police.balance} cr.` : `Payment refused: ${r.reason}.`); enforcementUI.refreshDrawer(police.record, drawerMembers()); },
+  onCourtAction: (id, plea) => { const r = police.court(id, plea); if (r.ok) say(r.ticket.status === 'DISMISSED' ? `Court: ${id} dismissed.` : `Court: ${id} — ${r.ticket.status.toLowerCase()}, fine now ${r.ticket.fine} play credits.`); else say(`Court: ${r.reason}.`); enforcementUI.refreshDrawer(police.record, drawerMembers()); },
+});
+let masterMuted = (() => { try { return JSON.parse(localStorage.getItem('bb-sexchun8-v1') || '{}').on === false; } catch { return false; } })();
+addEventListener('blueback-radio-power', (e) => { masterMuted = !e.detail?.on; });
+const police = new Police(scene, { ground: (x, z) => ground(x, z), traffic, toMeters: (lat, lon) => geo.toMeters(lat, lon), toLatLon: (x, z) => geo.toLatLon(x, z), hooks: {
+  say,
+  isMasterMuted: () => masterMuted,
+  onBanner: (t) => enforcementUI.showBanner(t),
+  onPullOver: (officer) => enforcementUI.showPullOver(officer),
+  onCitation: (c) => { enforcementUI.hidePullOver(); enforcementUI.showCitation(c); },
+  onEscaped: () => enforcementUI.hidePullOver(),
+} });
+$('record-btn').addEventListener('click', () => { clearInput(); enforcementUI.openDrawer(police.record, drawerMembers()); });
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
 const ship = buildCraft(), craft = new DuctedCraft().withTrack(new KernelTrack({ mass: 1450, msl0: BASE })), look = { yaw: 0, pitch: 0 }; // flies on the aerospace kernel (kc-flight.js)
@@ -832,7 +858,7 @@ $('church-read').addEventListener('click', openCharter);
 $('howidian-charter').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('howidian-charter').open || $('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || $('trip').open || $('members').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { if (churchNear) openCharter(); else enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('howidian-charter').open || $('living-city').open || $('public-safety').open || $('city-news').open || $('companies').open || $('trip').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('members').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { if (churchNear) openCharter(); else enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) {clearInput();transportAudio.stopAll();} });
@@ -950,7 +976,7 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0;
 function frame(now) {
-  if ($('howidian-charter').open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if ($('howidian-charter').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
@@ -1044,6 +1070,7 @@ function frame(now) {
   airportTraffic.update(dt,cam.mode==='orbit'||cam.mode==='fly',camera);
   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
   dash.update(dt, me); souls.update(dt, me); callManager.tick(dt); traffic.setSafetyAssignments(callManager.activeVehicles()); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+  police.update(dt, { driving: cam.mode === 'drive', player: drive.state, streetName: hudStreet });
   homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
   if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
@@ -1058,7 +1085,7 @@ function frame(now) {
     workZones.update({ x, z, hide:real.active || cam.mode === 'fly' });
     furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
     if (real.active) { real.mark(); googleLine.lastElementChild.textContent = real.words(); googleLine.style.bottom = innerHeight - $('tools').getBoundingClientRect().top + 8 + 'px'; } // clear of the buttons, on any screen
-    const w = city.locate(x, z), g = geo.toLatLon(x, z); if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; if (cam.mode === 'balloon' && balloon) $('flight').textContent = balloon.landed ? 'Balloon · on the ground — hold Space to burn and lift' : `Balloon · ${Math.round(balloon.alt).toLocaleString()} m up · wind ${balloon.wind ? balloon.wind.speed.toFixed(1) : '—'} m/s — climb or sink to steer`; if (cam.mode === 'boat' && boat) $('flight').textContent = boat.beached ? 'Boat · aground — S reverses off the shore' : `Boat · ${Math.abs(boat.v * 2.237).toFixed(0)} mph`; if (cam.mode === 'hover' && hover && !tripRoute) $('flight').textContent = hover.held ? 'Hovercraft · holding at the edge of the loaded map' : `Hovercraft · ${Math.abs(hover.v * 2.237).toFixed(0)} mph · over ${hover.kind === 'water' ? 'water' : 'land'}`; updateTripProgress(); $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); }
+    const w = city.locate(x, z), g = geo.toLatLon(x, z); hudStreet = w.street; if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; if (cam.mode === 'balloon' && balloon) $('flight').textContent = balloon.landed ? 'Balloon · on the ground — hold Space to burn and lift' : `Balloon · ${Math.round(balloon.alt).toLocaleString()} m up · wind ${balloon.wind ? balloon.wind.speed.toFixed(1) : '—'} m/s — climb or sink to steer`; if (cam.mode === 'boat' && boat) $('flight').textContent = boat.beached ? 'Boat · aground — S reverses off the shore' : `Boat · ${Math.abs(boat.v * 2.237).toFixed(0)} mph`; if (cam.mode === 'hover' && hover && !tripRoute) $('flight').textContent = hover.held ? 'Hovercraft · holding at the edge of the loaded map' : `Hovercraft · ${Math.abs(hover.v * 2.237).toFixed(0)} mph · over ${hover.kind === 'water' ? 'water' : 'land'}`; updateTripProgress(); $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); const pj = $('jurisdiction'); if (pj) pj.textContent = `${police.law.jurisdiction} — ${police.law.department} · limit ${police.limit}${police.pursuitActive ? ' · STOP IN PROGRESS' : ''} · ${police.record.points} pts on record`; }
   const fov = cam.mode === 'fly' && !still ? 55 + craft.speed * 0.13 : 55; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
   if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * renderer.getPixelRatio())) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
   real.update(dt, x, z);
