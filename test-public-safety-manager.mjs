@@ -23,6 +23,33 @@ test('police fire and EMS all have external listening sources, not live incident
  }
  assert.ok(PUBLIC_SAFETY_SOURCES.every(x=>['EXTERNAL_AUDIO','HISTORICAL','STATIC_GIS','OFFICIAL_RESOURCE','HISTORICAL_CONTEXT'].includes(x.kind)));
 });
+test('shared external listening links are not independent or verified coverage',()=>{
+ const links=PUBLIC_SAFETY_SOURCES.filter(s=>s.kind==='EXTERNAL_AUDIO');
+ assert.equal(links.length,3);
+ assert.equal(new Set(links.map(s=>s.listeningSourceId)).size,2);
+ assert.equal(links.find(s=>s.service==='FIRE').listeningSourceId,links.find(s=>s.service==='EMS').listeningSourceId);
+ assert.notEqual(links.find(s=>s.service==='POLICE').listeningSourceId,links.find(s=>s.service==='EMS').listeningSourceId);
+ for(const s of links){
+  assert.equal(s.listeningAuthorization,'UNVERIFIED');
+  assert.equal(s.coverageStatus,'UNVERIFIED');assert.equal(s.coverageEstimate,null);
+  assert.equal(s.liveFeedAuthorized,false);assert.equal(s.replayEligible,false);
+  assert.match(sourceAccessLabel(s),/Listening authorization and coverage unverified/);
+ }
+});
+test('Missouri EMS oversight and general data request guidance are information only',()=>{
+ const oversight=PUBLIC_SAFETY_SOURCES.find(s=>s.sourceScope==='MO_EMS_STATEWIDE_OVERSIGHT');
+ const guidance=PUBLIC_SAFETY_SOURCES.find(s=>s.sourceScope==='MO_GENERAL_PUBLIC_HEALTH_DATA_REQUEST_GUIDANCE');
+ assert.ok(oversight);assert.ok(guidance);
+ assert.equal(oversight.url,'https://health.mo.gov/providers/emergency-medical-services');
+ assert.equal(guidance.url,'https://health.mo.gov/guidelines-requests/data-release-policies-procedures-guidelines/surveillance-data-release-policies-procedures-guidelines');
+ for(const s of [oversight,guidance]){
+  assert.equal(s.service,'EMS');assert.equal(s.kind,'OFFICIAL_RESOURCE');
+  assert.equal(s.sourceTag,null);assert.equal(s.sourceVintage,null);assert.equal(s.reviewedAt,'2026-12-28');
+  assert.equal(s.access,'LINK_ONLY');assert.equal(s.liveFeedAuthorized,false);assert.equal(s.replayEligible,false);
+  assert.match(sourceAccessLabel(s),/Not a telemetry feed/);
+ }
+ assert.match(guidance.note,/does not establish availability or reuse permission/);
+});
 test('SIM calls progress deterministically, reject arbitrary service and do not expose GPS',()=>{
  const q=new PublicSafetyCallManager();assert.equal(q.add('LIVE'),null);
  for(const service of ['POLICE','FIRE','EMS']){const c=q.add(service);assert.equal(c.source,'SIM');assert.equal(c.status,'QUEUED');assert.ok(!Object.hasOwn(c,'lat')&&!Object.hasOwn(c,'address'));}
@@ -53,7 +80,7 @@ test('source catalog keeps official stations and monthly police records separate
    assert.ok(['PUBLISHER_DOCUMENT','INDEXED_PUBLIC_KPI'].includes(source.metadataEvidence));assert.equal(source.updateFrequency,'FIXED_PUBLICATION');
    assert.match(source.license,/reuse not verified/);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);
   }else{assert.equal(source.sourceVintage,null);assert.ok(!source.termsUrl);assert.ok(!source.termsReviewedAt);}
-  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:source.kind==='HISTORICAL_CONTEXT'?'2026-12-27':'2026-12-26');
+  assert.equal(source.reviewedAt,source.kind==='EXTERNAL_AUDIO'?null:source.kind==='HISTORICAL_CONTEXT'?'2026-12-27':source.sourceScope?.startsWith('MO_')?'2026-12-28':'2026-12-26');
  }
  for(const service of ['POLICE','FIRE','EMS'])assert.ok(PUBLIC_SAFETY_SOURCES.some(s=>s.kind==='OFFICIAL_RESOURCE'&&s.service===service));
  const ems=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='EMS'&&s.kind==='OFFICIAL_RESOURCE'),fireAgency=PUBLIC_SAFETY_SOURCES.find(s=>s.service==='FIRE'&&s.kind==='OFFICIAL_RESOURCE');

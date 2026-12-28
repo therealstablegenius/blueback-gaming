@@ -5,11 +5,11 @@ const sessionKey=()=>globalThis.crypto?.randomUUID?.()||Date.now().toString(36)+
 // "reviewedAt" records a catalog-link review, not a data-as-of timestamp.
 // A catalog link is never an ingestion authorization or replay input.
 const linkOnly=Object.freeze({access:'LINK_ONLY',replayEligible:false,liveFeedAuthorized:false});
-const radio=(service,label,id,note)=>Object.freeze({...linkOnly,service,label,url:'https://status.broadcastify.com/listen/feed/'+id,kind:'EXTERNAL_AUDIO',sourceTag:null,sourceVintage:null,reviewedAt:null,availability:'UNVERIFIED',license:'Commercial/programmatic use not authorized',note});
+const radio=(service,label,id,note)=>Object.freeze({...linkOnly,service,label,url:'https://status.broadcastify.com/listen/feed/'+id,kind:'EXTERNAL_AUDIO',listeningSourceId:'broadcastify-listening-'+id,sourceTag:null,sourceVintage:null,reviewedAt:null,availability:'UNVERIFIED',listeningAuthorization:'UNVERIFIED',coverageStatus:'UNVERIFIED',coverageEstimate:null,license:'Commercial/programmatic use not authorized',note});
 const CITY_DATA_TERMS='https://data.kcmo.org/terms';
 const resource=(entry)=>{
  const cityDataset=entry.kind==='STATIC_GIS'||entry.kind==='HISTORICAL';
- return Object.freeze({...entry,...linkOnly,license:cityDataset?'Open Data KC general terms reviewed; dataset-specific reuse not verified':'Public resource link only; no data reuse authorized here',reviewedAt:'2026-12-26',sourceVintage:entry.sourceVintage??null,sourceVintageKind:entry.sourceVintage?'PUBLISHER_DATA_LAST_UPDATED':null,metadataEvidence:entry.sourceVintage?'INDEXED_PUBLIC_CATALOG':null,termsUrl:cityDataset?CITY_DATA_TERMS:null,termsReviewedAt:cityDataset?'2026-12-26':null});
+ return Object.freeze({...entry,...linkOnly,license:cityDataset?'Open Data KC general terms reviewed; dataset-specific reuse not verified':'Public resource link only; no data reuse authorized here',reviewedAt:entry.reviewedAt??'2026-12-26',sourceVintage:entry.sourceVintage??null,sourceVintageKind:entry.sourceVintage?'PUBLISHER_DATA_LAST_UPDATED':null,metadataEvidence:entry.sourceVintage?'INDEXED_PUBLIC_CATALOG':null,termsUrl:cityDataset?CITY_DATA_TERMS:null,termsReviewedAt:cityDataset?'2026-12-26':null});
 };
 // Published reports are historical context, not Open Data KC datasets or
 // approved aggregate call waves. A report year is not a latest-record date.
@@ -29,6 +29,8 @@ export const PUBLIC_SAFETY_SOURCES=Object.freeze([
  resource({service:'POLICE',label:'KCPD official services',url:'https://www.kcpolice.org/',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Police department services and public information.'}),
  resource({service:'FIRE',label:'KCFD official services',url:'https://www.kcmo.gov/city-hall/departments/fire',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Fire prevention, department information and public resources.'}),
  resource({service:'EMS',label:'KCMO EMS Medical Director',url:'https://www.kcmo.gov/city-hall/departments/city-manager-s-office/emergency-medical-services-ems',kind:'OFFICIAL_RESOURCE',sourceTag:null,note:'Official clinical oversight, public education and EMS information; not a patient or dispatch feed.'}),
+ resource({service:'EMS',label:'Missouri Bureau of EMS',url:'https://health.mo.gov/providers/emergency-medical-services',kind:'OFFICIAL_RESOURCE',sourceTag:null,sourceScope:'MO_EMS_STATEWIDE_OVERSIGHT',reviewedAt:'2026-12-28',note:'Statewide EMS standards and oversight information, distinct from KC demand, coverage and dispatch data.'}),
+ resource({service:'EMS',label:'Missouri public health data release guidance',url:'https://health.mo.gov/guidelines-requests/data-release-policies-procedures-guidelines/surveillance-data-release-policies-procedures-guidelines',kind:'OFFICIAL_RESOURCE',sourceTag:null,sourceScope:'MO_GENERAL_PUBLIC_HEALTH_DATA_REQUEST_GUIDANCE',reviewedAt:'2026-12-28',note:'General state data request procedure, not an EMS dataset or request submission. It does not establish availability or reuse permission for KC EMS aggregates.'}),
  radio('POLICE','Regional law enforcement radio','23630','Regional agencies; KCPD dispatch coverage and live status not verified.'),
  radio('FIRE','Kansas City Fire radio','36219','Shared KCFD fire/EMS audio; live status not verified.'),
  radio('EMS','Kansas City EMS / ambulance radio','36219','Same KCFD fire/EMS feed, not a vehicle-position API.'),
@@ -42,7 +44,7 @@ export const PUBLIC_SAFETY_SOURCES=Object.freeze([
 // This is a description of the catalog, not a network health probe.
 export function sourceAccessLabel(source){
  switch(source.kind){
-  case 'EXTERNAL_AUDIO': return 'External listening only · Availability unverified · Commercial/programmatic access not authorized.';
+  case 'EXTERNAL_AUDIO': return 'External listening link only · Availability unverified · Listening authorization and coverage unverified · Commercial/programmatic access not authorized.';
   case 'OFFICIAL_RESOURCE': return 'Official information link only · Not a telemetry feed.';
   case 'STATIC_GIS': return 'HISTORICAL reference · Static facilities · Link only, no records imported.';
   case 'HISTORICAL': return 'HISTORICAL reference · Police-dispatched records · Link only, no records imported.';
