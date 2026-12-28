@@ -133,3 +133,17 @@ those rows, not all EMS demand, response performance or coverage. The
 independent hourly reset and fixed cell ordering are exposed as model
 assumptions. No new endpoint, live feed, dataset or real source permission
 is introduced; all existing review and privacy gates apply before summary.
+
+### Distinguish missing route inputs from hypothetical capacity limits
+
+The hourly summary also reports known demand with and without a complete
+station-to-cell and cell-to-hospital route pair, and modeled unserved demand
+on rows with a pair. A missing pair is an input coverage gap, not evidence
+that actual EMS could not respond. The route-pair demand share is a count-
+weighted completeness estimate for the supplied rows only, independent of
+hypothetical capacity or diversion. It is NULL for partially withheld,
+entirely unknown, or zero-demand hours. It is never geographic coverage,
+measured response performance, or proof that a route is suitable or licensed.
+The original modeled unserved total still includes rows missing route pairs;
+the new fields distinguish these components without changing prior outputs
+or exposing geography. All results remain SIM, with source reviews unchanged.

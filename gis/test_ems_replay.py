@@ -627,6 +627,31 @@ assert partial["estimate_scope"]=="KNOWN_COUNTS_ONLY_OMITS_UNKNOWN_COMPETITION"
 assert known["provided_demand_status"]=="ALL_PROVIDED_COUNTS_KNOWN"
 assert known["known_demand"]==18 and known["modeled_served_known"]==8 and known["modeled_unserved_known"]==10
 assert known["within_modeled_capacity_percent"]==44.4
+# Separate missing route inputs from competition for modeled capacity.
+assert known["known_demand_with_route_pair"]==10
+assert known["known_demand_without_route_pair"]==8
+assert known["modeled_unserved_with_route_pair"]==2
+assert known["route_pair_demand_share_percent"]==55.6
+assert partial["known_demand_with_route_pair"]==12
+assert partial["known_demand_without_route_pair"]==0
+assert partial["modeled_unserved_with_route_pair"]==4
+assert partial["route_pair_demand_share_percent"] is None
+for field in ("known_demand_with_route_pair","known_demand_without_route_pair",
+              "modeled_unserved_with_route_pair","route_pair_demand_share_percent"):
+    assert unknown[field] is None
+assert zero["known_demand_with_route_pair"]==0 and zero["known_demand_without_route_pair"]==0
+assert zero["route_pair_demand_share_percent"] is None
+assert unrouted["known_demand_without_route_pair"]==11
+assert unrouted["modeled_unserved_with_route_pair"]==0
+assert unrouted["route_pair_demand_share_percent"]==0
+# A route pair can exist even when hypothetical capacity is zero. This is
+# input completeness, not a promise of service or geographic coverage.
+none_capacity=replay_hourly_summary(summary_db,"w","r",{"s":0},{"h":0})[1]
+assert none_capacity["known_demand_with_route_pair"]==10
+assert none_capacity["modeled_unserved_with_route_pair"]==10
+assert none_capacity["route_pair_demand_share_percent"]==55.6
+assert none_capacity["within_modeled_capacity_percent"]==0
+
 assert unknown["known_demand"] is None and unknown["modeled_served_known"] is None and unknown["modeled_unserved_known"] is None
 assert unknown["within_modeled_capacity_percent"] is None
 assert zero["known_demand"]==0 and zero["modeled_served_known"]==0 and zero["within_modeled_capacity_percent"] is None

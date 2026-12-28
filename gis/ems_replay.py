@@ -160,8 +160,14 @@ def replay_hourly_summary(db, waves_id, routes_id, station_capacity, hospital_ca
             demand = sum(r["demand"] for r in known)
             served = sum(r["modeled_served"] for r in known)
             unserved = sum(r["modeled_unserved"] for r in known)
+            # NO_ROUTE means the input model lacks at least one required leg,
+            # not evidence of insufficient real-world response capacity.
+            paired = [r for r in known if r["status"] == "MODELED"]
+            with_pair = sum(r["demand"] for r in paired)
+            without_pair = sum(r["demand"] for r in known if r["status"] == "NO_ROUTE")
+            unserved_with_pair = sum(r["modeled_unserved"] for r in paired)
         else:
-            demand = served = unserved = None
+            demand = served = unserved = with_pair = without_pair = unserved_with_pair = None
         summary.append({
             **{field: observed[0][field] for field in provenance},
             "bucket_ms": bucket,
@@ -175,6 +181,12 @@ def replay_hourly_summary(db, waves_id, routes_id, station_capacity, hospital_ca
             "known_demand": demand,
             "modeled_served_known": served,
             "modeled_unserved_known": unserved,
+            "known_demand_with_route_pair": with_pair,
+            "known_demand_without_route_pair": without_pair,
+            "modeled_unserved_with_route_pair": unserved_with_pair,
+            "route_pair_demand_share_percent": (
+                round(100 * with_pair / demand, 1) if not withheld and demand else None
+            ),
             "within_modeled_capacity_percent": (
                 round(100 * served / demand, 1) if not withheld and demand else None
             ),
