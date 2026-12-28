@@ -139,5 +139,13 @@
 ["my-g1735161","Kuala Lumpur","Malaysia",3.1412,101.68653],
 ["np-g1283240","Kathmandu","Nepal",27.70169,85.3206],
 ["td-g2427123","N'Djamena","Chad",12.10672,15.0444],
-["mg-g1070940","Antananarivo","Madagascar",-18.91368,47.53613]
+["mg-g1070940","Antananarivo","Madagascar",-18.91368,47.53613],
+["cm-g2232593","Douala","Cameroon",4.04827,9.70428],
+["ge-g611717","Tbilisi","Georgia",41.69143,44.83412],
+["ne-g2440485","Niamey","Niger",13.51366,2.1098],
+["ly-g2210247","Tripoli","Libya",32.88743,13.18733],
+["jo-g250441","Amman","Jordan",31.95522,35.94503],
+["rs-g792680","Belgrade","Serbia",44.80401,20.46513],
+["mz-g1040652","Maputo","Mozambique",-25.96553,32.58322],
+["mr-g2377450","Nouakchott","Mauritania",18.08581,-15.9785]
 ]
