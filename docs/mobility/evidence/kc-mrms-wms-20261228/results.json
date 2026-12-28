@@ -1,0 +1,202 @@
+{
+  "asOf": "2026-12-28",
+  "base": "316eae2f8dfe12e092b675e06be32b7b5852eeca",
+  "method": "V8 evaluation, exact pure JS test callbacks and implementation, ESM syntax stripped, synchronous test/assert shim; native workspace unavailable",
+  "source": "NWS official directory verified; primary WMS capabilities retrieval inaccessible; no image request or real freshness",
+  "actualData": "none",
+  "comparison": "#323 individual KEAX/KLSX station metadata; this is alternative CONUS MRMS product, no parallel polling or runtime",
+  "synthetic": [
+    {
+      "name": "selects explicit latest advertised default, not receipt time",
+      "pass": true
+    },
+    {
+      "name": "WMS plan pins exact CRS84 longitude-latitude bounds, size, image format, time and endpoint",
+      "pass": true
+    },
+    {
+      "name": "arbitrary caller bounds, huge dimensions and extra URL are ignored",
+      "pass": true
+    },
+    {
+      "name": "rejects unknown redirected or erroneous transport",
+      "pass": true
+    },
+    {
+      "name": "both explicit XML mime types and WMS XML accepted alone",
+      "pass": true
+    },
+    {
+      "name": "transport cache age includes upstream and local elapsed, exactly bounded",
+      "pass": true
+    },
+    {
+      "name": "rejects future receipt or bad evaluation clock",
+      "pass": true
+    },
+    {
+      "name": "rejects other WMS version, map endpoint or excess layers",
+      "pass": true
+    },
+    {
+      "name": "requires exact unique layer and does not choose namespace variant",
+      "pass": true
+    },
+    {
+      "name": "rejects EPSG-only axis ambiguity or excessive CRS list and wrong image format",
+      "pass": true
+    },
+    {
+      "name": "rejects too-small, reversed, unbounded and nonfinite geographic scope",
+      "pass": true
+    },
+    {
+      "name": "precise fixed bounds are sufficient",
+      "pass": true
+    },
+    {
+      "name": "requires discrete time, explicit no-nearest and no-multiple behavior",
+      "pass": true
+    },
+    {
+      "name": "empty and excessive time arrays rejected",
+      "pass": true
+    },
+    {
+      "name": "non-UTC, future, malformed, interval, and duplicate timestamps rejected",
+      "pass": true
+    },
+    {
+      "name": "canonical equivalent duplicate timestamps fail closed",
+      "pass": true
+    },
+    {
+      "name": "valid fractional UTC timestamps normalize without shifting source time",
+      "pass": true
+    },
+    {
+      "name": "old product becomes delayed candidate, not verified image",
+      "pass": true
+    },
+    {
+      "name": "older than 30 minutes or future time relative to received rejected",
+      "pass": true
+    },
+    {
+      "name": "cache does not re-stamp product or receipt; expiry includes HTTP Age and local time",
+      "pass": true
+    },
+    {
+      "name": "cache can expire by product age before transport",
+      "pass": true
+    },
+    {
+      "name": "malformed or future cache is unavailable, without URL",
+      "pass": true
+    },
+    {
+      "name": "metadata allowed but imagery never verified, including unexpected raw imagery fields",
+      "pass": true
+    },
+    {
+      "name": "unordered explicit timestamps are rejected rather than sorted",
+      "pass": true
+    },
+    {
+      "name": "default must be exact latest explicit UTC product time",
+      "pass": true
+    },
+    {
+      "name": "delay transition suppresses plan while retaining original product timestamp",
+      "pass": true
+    }
+  ],
+  "negativeControls": [
+    {
+      "name": "WMS axis inversion",
+      "detected": [
+        "WMS plan pins exact CRS84 longitude-latitude bounds, size, image format, time and endpoint"
+      ]
+    },
+    {
+      "name": "untrusted map endpoint",
+      "detected": [
+        "rejects other WMS version, map endpoint or excess layers"
+      ]
+    },
+    {
+      "name": "bounds validation bypass",
+      "detected": [
+        "rejects too-small, reversed, unbounded and nonfinite geographic scope"
+      ]
+    },
+    {
+      "name": "nearest time allowed",
+      "detected": [
+        "requires discrete time, explicit no-nearest and no-multiple behavior"
+      ]
+    },
+    {
+      "name": "duplicate and unordered time allowed",
+      "detected": [
+        "non-UTC, future, malformed, interval, and duplicate timestamps rejected",
+        "canonical equivalent duplicate timestamps fail closed",
+        "unordered explicit timestamps are rejected rather than sorted"
+      ]
+    },
+    {
+      "name": "future product allowed",
+      "detected": [
+        "non-UTC, future, malformed, interval, and duplicate timestamps rejected",
+        "older than 30 minutes or future time relative to received rejected"
+      ]
+    },
+    {
+      "name": "product expiry removed",
+      "detected": [
+        "cache can expire by product age before transport"
+      ]
+    },
+    {
+      "name": "local cache age ignored",
+      "detected": [
+        "selects explicit latest advertised default, not receipt time",
+        "transport cache age includes upstream and local elapsed, exactly bounded",
+        "cache does not re-stamp product or receipt; expiry includes HTTP Age and local time"
+      ]
+    },
+    {
+      "name": "imagery falsely verified",
+      "detected": [
+        "selects explicit latest advertised default, not receipt time",
+        "old product becomes delayed candidate, not verified image",
+        "metadata allowed but imagery never verified, including unexpected raw imagery fields"
+      ]
+    },
+    {
+      "name": "default gate bypass",
+      "detected": [
+        "default must be exact latest explicit UTC product time"
+      ]
+    },
+    {
+      "name": "delayed plan leak",
+      "detected": [
+        "old product becomes delayed candidate, not verified image",
+        "delay transition suppresses plan while retaining original product timestamp"
+      ]
+    }
+  ],
+  "releaseGates": {
+    "nativeNode": "not run",
+    "fullBuild": "not run",
+    "browser": "not run",
+    "graphics": "not run",
+    "desktopMobile": "not run",
+    "rightsSpecific": "unverified",
+    "imageTime": "unverified",
+    "sharedCache": "not implemented"
+  },
+  "workflowTriggersInspected": 24,
+  "production": "untouched"
+}
