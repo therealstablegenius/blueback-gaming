@@ -380,3 +380,33 @@ test('Olathe South Carriage Road retains one display name through the source-bac
  assert.equal(elsewhere.streets.filter(road=>road.name==='S Carraige Rd').length,1);
 });
 
+
+ 
+// A missing enforcement entry import stops the map from mounting every panel,
+// including Public Safety. The full build's module checker remains independent.
+test('KC map packaging retains public safety and ships the enforcement dependency closure', () => {
+  const build = readFileSync('deploy/build-casino.mjs', 'utf8');
+  const floorPath = 'axiom0-casino/floor/';
+  const page = readFileSync(floorPath + 'kc-3d.html', 'utf8');
+  const map = readFileSync(floorPath + 'kc-3d.js', 'utf8');
+  const listed = new Set([...build.matchAll(/(?:const floorFiles\s*=\s*\[|floorFiles\.push\()([^\n]*?)(?:\]|\))/g)]
+    .flatMap(m => [...m[1].matchAll(/'([^']+)'/g)].map(s => s[1])));
+  const expected = ['kc-enforcement-ui.js', 'kc-police.js', 'kc-enforcement.css', 'kc-law-link-guard.js', 'kc-law-enforcement-engine.js', 'kc-municipal-laws.js', 'kc-police-roster.js', 'kc-tactical-audio.js', 'kc-tactical-support.js', 'kc-officer-rig.js', 'kc-cue-rig-bridge.js', 'kc-cue-matrix-data.js'];
+  for (const file of expected) {
+    assert.ok(existsSync(floorPath + file), 'Missing source: ' + file);
+    assert.ok(listed.has(file), 'Missing from floor inventory: ' + file);
+    if (!file.endsWith('.js')) continue;
+    const code = readFileSync(floorPath + file, 'utf8');
+    for (const m of code.matchAll(/^\s*import\s+.*?from\s+['"]\.\/([^'"]+)['"]/gm)) {
+      // three.module.js is copied separately from the pinned npm package.
+      if (m[1] !== 'three.module.js') assert.ok(listed.has(m[1]), file + ' imports unpackaged ' + m[1]);
+    }
+  }
+  for (const file of ['kc-enforcement-ui.js','kc-police.js','public-safety-manager.js']) {
+    assert.ok(map.includes('./' + file), 'Map import missing: ' + file);
+    assert.ok(listed.has(file), 'Map import not packaged: ' + file);
+  }
+  assert.match(page, /href="\.\/kc-enforcement\.css"/);
+  assert.match(page, /id="public-safety-btn"/);
+  assert.match(page, /SIM only/);
+});
