@@ -52,3 +52,10 @@ test('Doctor Academy HTML opts out of edge transforms without affecting other ro
  const other=await handle(request('/simulation-lab/practice3d.html'),env);
  assert.equal(other.headers.get('cache-control'),'no-cache');
 });
+
+test('both metalwork rooms use isolated assets; original generic room stays available',async()=>{
+ for(const file of ['metal-room.html','metalwork-room.html','practice3d.html?lab=blacksmith']){
+  const r=await handle(request('/simulation-lab/'+file),env);
+  assert.equal(r.status,200);assert.equal(calls.at(-1),'/casino-floor/'+file.split('?')[0]);
+ }
+});
