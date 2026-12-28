@@ -1,0 +1,20 @@
+[
+  {
+    "mutant": "backoff-disabled",
+    "test": "actual mock HTTP 429 persists",
+    "exitCode": 1,
+    "rejected": true
+  },
+  {
+    "mutant": "pending-disabled",
+    "test": "eight independent OS processes",
+    "exitCode": 1,
+    "rejected": true
+  },
+  {
+    "mutant": "cache-expiry-off-by-one",
+    "test": "original timestamp and exact expiry",
+    "exitCode": 1,
+    "rejected": true
+  }
+]

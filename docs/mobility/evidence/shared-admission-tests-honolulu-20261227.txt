@@ -1,0 +1,25 @@
+✔ eight independent OS processes: one admission, seven pending, then eight shared cache hits, per source (522.157259ms)
+ℹ synthetic-air: 8 independent process admissions => 1 mock reservation, 7 pending; 8 later cache hits; 1 persisted attempt
+ℹ synthetic-rail: 8 independent process admissions => 1 mock reservation, 7 pending; 8 later cache hits; 1 persisted attempt
+✔ original timestamp and exact expiry, not cache-hit receipt time (3.797389ms)
+✔ 900 second Retry-After survives process exit/reopen, blocks +31 and +301 seconds (366.544319ms)
+✔ HTTP-date backoff and source isolation across UTC day boundary (3.308984ms)
+✔ unknown/crash, wrong token, duplicate completion fail closed without lease reissue (237.436383ms)
+✔ malformed/missing Retry-After and unexpected payload cannot clear the reservation (7.299875ms)
+✔ two per rolling hour, 48 per rolling day, not reset by epoch midnight (16.866373ms)
+✔ clock rollback and missing/corrupt or nonprivate database do not create or reset state (1.070532ms)
+✔ late result and duplicate completion cannot overwrite the next reservation (1.461201ms)
+✔ actual loopback mock upstream: eight concurrent independent processes trigger exactly one HTTP read, per source (931.996981ms)
+ℹ synthetic-air: loopback 8 concurrent clients + 8 cached clients => 1 actual mock HTTP request, 0 external provider calls
+ℹ synthetic-rail: loopback 8 concurrent clients + 8 cached clients => 1 actual mock HTTP request, 0 external provider calls
+✔ actual mock HTTP 429 persists and prevents reads after independent process restart (257.260561ms)
+ℹ 900-second loopback 429: 1 initial HTTP request, 0 premature after restart
+✔ rolling-hour cap and rail synthetic interval survive midnight; corrupt DB fails closed (3.311308ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2436.835178
