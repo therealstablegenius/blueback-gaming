@@ -1,0 +1,33 @@
+[
+  {
+    "variant": "before",
+    "mode": "desktop",
+    "dialogueAdvances": 7,
+    "objectivesUsed": 7,
+    "opponent": "The Initiator",
+    "victorySaved": true,
+    "pageErrors": [],
+    "runtimeConsoleErrors": [],
+    "unexpectedHTTPFailures": [
+      [
+        404,
+        "/before/kc3d/humans.js"
+      ]
+    ],
+    "externalRequestsBlocked": [],
+    "save": [
+      [
+        "level-zero.profile.v2",
+        "{\"mode\":\"howard\",\"name\":\"Howard Rice\",\"role\":\"guardian\",\"skin\":\"warm\",\"suit\":\"onyx\",\"hair\":\"black\",\"build\":\"strong\",\"height\":178}"
+      ],
+      [
+        "level-zero.record.v2",
+        "{\"version\":2,\"answers\":{},\"victories\":[1],\"completed\":[]}"
+      ],
+      [
+        "level-zero.difficulty.v2",
+        "\"standard\""
+      ]
+    ]
+  }
+]

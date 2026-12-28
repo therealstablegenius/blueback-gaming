@@ -1,0 +1,25 @@
+{"high":{"triangles":1396,"batches":18,"materials":4},"low":{"triangles":764,"batches":18,"materials":4}}
+✔ high exactly grounded and same human-scale envelope (10.09596ms)
+✔ high named contact paths connected at actual geometry bounds (4.25106ms)
+✔ high conformal visor, seated rune, finite owned PBR geometry (6.337381ms)
+✔ low exactly grounded and same human-scale envelope (1.103251ms)
+✔ low named contact paths connected at actual geometry bounds (2.35141ms)
+✔ low conformal visor, seated rune, finite owned PBR geometry (3.997158ms)
+✔ quality levels bound geometry, materials and batch costs; low shares scale (2.705263ms)
+✔ existing encounter DOM handler preserves turn state, win/continue and cleanup (Node EventTarget fixture) (1.655933ms)
+✔ nine missions with unique scenes, rank and education-combat-mastery sequence (6.589111ms)
+✔ historical lessons and 18 questions with good answer indices and original source URLs (0.301314ms)
+✔ Howard and custom character validation (0.454845ms)
+✔ every level beatable in each role and difficulty with telegraphed choices (0.62435ms)
+✔ defeat and retry possible, illegal actions and resolved battles unchanged (0.148383ms)
+✔ mastery locked behind both answers and battle victory; retry does not inflate first-try scores (0.919785ms)
+✔ engine entry is opt-in and profile and encounter DOM hooks exist (0.837511ms)
+✔ production release packages every Level Zero asset, routes to its real folder and leaves its own audio in control (0.501745ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 239.375471

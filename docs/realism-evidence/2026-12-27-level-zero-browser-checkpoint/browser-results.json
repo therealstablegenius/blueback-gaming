@@ -1,0 +1,30 @@
+[
+  {
+    "variant": "before",
+    "mode": "desktop",
+    "complete": true,
+    "pageErrors": [],
+    "outside": []
+  },
+  {
+    "variant": "before",
+    "mode": "touch",
+    "complete": true,
+    "pageErrors": [],
+    "outside": []
+  },
+  {
+    "variant": "after",
+    "mode": "desktop",
+    "complete": true,
+    "pageErrors": [],
+    "outside": []
+  },
+  {
+    "variant": "after",
+    "mode": "touch",
+    "complete": true,
+    "pageErrors": [],
+    "outside": []
+  }
+]

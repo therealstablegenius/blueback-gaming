@@ -1,0 +1,61 @@
+{
+  "baseline": "1d21468545d12fcb3b9231fe7f8ddccc6b2050c9",
+  "candidate": "bd9fa229a15ce98dae303c4f3b0191012b326aa9",
+  "baselineLevelZeroFiles": {
+    "level-zero.html": "25df2c4f42e93d933acb11ef46c4b86494c46484",
+    "level-zero.css": "f90bccb0d71db687eef182a786710e18908021a6",
+    "misfits.css": "6b5c6bdef436cd9c1621cd330ae2e70b2a084c02",
+    "walk-kit.css": "3365852edb51e930a5fe57ddba7ab3871c70f809",
+    "level-zero-ui.js": "1ec5c48891fb9c2c60c9345bd5f4517fb43b46b5",
+    "level-zero-core.js": "1ed11414ba69c905bb71d970077e9b6c3ec1114e",
+    "walk-kit.js": "dc9bf3332161244efafc8c4e6ee6f47f38d87518",
+    "truth-ave-humans.js": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f",
+    "level-zero.js": "9a2031f15fc692e8efb771f1f1bd579704702df6",
+    "level-zero-book.js": "eca4900f1c3a8abccbc1807a6565648349223051",
+    "level-zero-lessons.js": "5307b6895115344a2b867b0904c56f56d6b038cb"
+  },
+  "candidateLevelZeroFiles": {
+    "level-zero.html": "25df2c4f42e93d933acb11ef46c4b86494c46484",
+    "level-zero.css": "f90bccb0d71db687eef182a786710e18908021a6",
+    "misfits.css": "6b5c6bdef436cd9c1621cd330ae2e70b2a084c02",
+    "walk-kit.css": "3365852edb51e930a5fe57ddba7ab3871c70f809",
+    "level-zero-ui.js": "3c496d1c3724cc65425c05f89fd3e0108d4eca50",
+    "level-zero-core.js": "1ed11414ba69c905bb71d970077e9b6c3ec1114e",
+    "walk-kit.js": "dc9bf3332161244efafc8c4e6ee6f47f38d87518",
+    "truth-ave-humans.js": "15fef2ee2b4e7b633adc85ffbe0aad881670bb3f",
+    "level-zero.js": "9a2031f15fc692e8efb771f1f1bd579704702df6",
+    "level-zero-book.js": "eca4900f1c3a8abccbc1807a6565648349223051",
+    "level-zero-lessons.js": "5307b6895115344a2b867b0904c56f56d6b038cb"
+  },
+  "bothDependencyBlobs": {
+    "story-engine.js": "9cde43ec53c3d4440032ff13b6e8ca14814cd37d",
+    "story-kit.js": "80989a23618e9406441ebeb668beda7ac15d987a",
+    "truth-ave-core.js": "c52e411b6b4d8e39513a25843b6818e22511d643",
+    "kc-live.js": "97c3f41a5a16098817a19923899a8fe38e9025a6",
+    "ales-core.js": "1f743a72a7b56e746d0fa67f0ef31f67d3a0832d",
+    "ales-models.js": "1215b8dd327c5d39fe8370f8d7c66a81863e8081",
+    "misfits-world.js": "87b1e77ad7ce0216ec8b8c2b2477f9f6ed91ba92",
+    "kc-grid.js": "5dad32a701c5e63236f18e879f4c303e032fa380",
+    "motor-pool.js": "1ccf52151d3c2ad0f9b59886e985e42b3989e116",
+    "kc-people.js": "24d8b66a0d578b3903f50d9b714f9a97e266a89a",
+    "kc-traffic.js": "aa0c631770c360fb7aa4f71f774df745c38a47f9",
+    "kc-shops.js": "a75c9d0fe909bd41f4eadf1dc03ffffb20195b82",
+    "kc-signs.js": "c32cd45ca5dc7313145b4fe5757878e8c21d8781",
+    "kc-today.js": "35016782a12c8ee0b90a56d24fd9bab074851c0b",
+    "i70-fleet.js": "085372ec0f841055499e7d022f4af438afc6b60a",
+    "i70-bike.js": "b6a32046591ab5168ff3f509421875ac6ea974fa",
+    "i70-vehicle.js": "10b978d0328bde035ce31d9b6c713b7b755920d0",
+    "bb-campaign.js": "df3cd9c2c0bd28ea2fdcaef8da3eae90da90c8d8",
+    "i70-car.js": "b74a8ee7c1451fe4ce5c48f9906b49171db9fff1",
+    "i70-light.js": "106176cbae4e43fd6f0f5ef58e958403e82189d6"
+  },
+  "photo": {
+    "path": "public/media/dealer-howard.jpg",
+    "candidateBlob": "907ecc116211f9ea25ead2b5252c4317be5fd499"
+  },
+  "pinnedThreeTarballSha512": "1502be2c4a587347c10fe27c83aa12132c8dce3a7e43b2acd42e7af1659aa0c44b5be4e434d5a67a759e1a0263575d3919dfa9ff6aa5d5972362f3623d9061b9",
+  "browser": "Chromium 158.0.8127.0",
+  "node": "24.24.0",
+  "python": "3.12.16",
+  "qualitySwitches": "kit=off; quality=high desktop, quality=low touch; reduced_motion=reduce"
+}

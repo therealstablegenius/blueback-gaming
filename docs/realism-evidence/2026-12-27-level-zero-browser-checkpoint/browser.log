@@ -1,0 +1,74 @@
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/level-zero.html?kit=off&quality=high HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/walk-kit.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/level-zero.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/misfits.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/fixture.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/level-zero-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/level-zero-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/walk-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/truth-ave-humans.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /before/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:29] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/level-zero.html?kit=off&quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/walk-kit.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/misfits.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/level-zero.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/fixture.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/level-zero-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/level-zero-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/walk-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/truth-ave-humans.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /before/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:31] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:32] "GET /after/level-zero.html?kit=off&quality=high HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:32] "GET /after/walk-kit.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:32] "GET /after/misfits.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:32] "GET /after/fixture.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:32] "GET /after/level-zero.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:32] "GET /after/level-zero-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:32] "GET /after/level-zero-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:33] "GET /after/walk-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:33] "GET /after/truth-ave-humans.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:33] "GET /after/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:33] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/level-zero.html?kit=off&quality=low HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/walk-kit.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/misfits.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/fixture.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/level-zero.css HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/level-zero-core.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/level-zero-ui.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/walk-kit.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/truth-ave-humans.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /after/three.module.js HTTP/1.1" 200 -
+127.0.0.1 - - [27/Dec/2026 19:51:34] "GET /media/dealer-howard.jpg HTTP/1.1" 200 -
+[
+  {
+    "variant": "before",
+    "mode": "desktop",
+    "complete": true,
+    "pageErrors": [],
+    "outside": []
+  },
+  {
+    "variant": "before",
+    "mode": "touch",
+    "complete": true,
+    "pageErrors": [],
+    "outside": []
+  },
+  {
+    "variant": "after",
+    "mode": "desktop",
+    "complete": true,
+    "pageErrors": [],
+    "outside": []
+  },
+  {
+    "variant": "after",
+    "mode": "touch",
+    "complete": true,
+    "pageErrors": [],
+    "outside": []
+  }
+]
