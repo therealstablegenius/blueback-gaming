@@ -8,6 +8,9 @@ on:
       - 'axiom0-casino/floor/public-safety-manager.js'
       - 'docs/public-safety-manager.md'
       - 'test-public-safety-manager.mjs'
+      - 'deploy/check-kc-public-safety.mjs'
+      - 'axiom0-casino/floor/kc-3d.js'
+      - 'axiom0-casino/floor/kc-3d.html'
       - '.github/workflows/public-safety-verification.yml'
 
 permissions:
@@ -45,3 +48,23 @@ jobs:
       - run: npm run build:casino
       - run: npm run test:genine
       - run: npm run verify:saas
+
+  kc-browser-fixture:
+    name: Assembled KC 3D public safety browser fixture
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: npm run build:casino
+      - run: node --check deploy/check-kc-public-safety.mjs
+      - run: node deploy/check-kc-public-safety.mjs
