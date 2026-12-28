@@ -24,6 +24,9 @@ floorFiles.push('kc-balloon.js','kc-boat.js'); // the balloon and boat modes of 
 floorFiles.push('kc-trip-routes.js'); // directional trip routes + trip vehicles (car/van/motorcycle/18-wheeler/hovercraft) for KC-3D (Howard, 2026-12-27)
 floorFiles.push('kc-us66-landmarks.js','us66-route.js','us66-join-route.js','kc-us66-trip.js'); // Route 66 end to end (Howard, 2026-12-28): the Mother Road's centerlines, its trip assembly on kc-trip-routes.js, and its set pieces
 floorFiles.push('branch-howidian-sanctuary.js','kc-howidian-charter.js','kc-howidian-church.js'); // Branch Howidian Church in KC-3D (Howard, 2026-12-28): his sanctuary module, the Charter text, and the living-city integration at E 18th & Prospect
+floorFiles.push('kc-police.js','kc-police-roster.js','kc-municipal-laws.js','kc-law-link-guard.js','kc-law-enforcement-engine.js','kc-tactical-audio.js','kc-tactical-support.js','kc-officer-rig.js','kc-cue-rig-bridge.js','kc-cue-matrix-data.js','kc-enforcement-ui.js','kc-enforcement.css'); // Law Enforcement Engine in KC-3D (Howard, 2026-12-28): his engine/roster/laws/guard/tactical kit + the world side (patrols, polygons, signal nodes) and the vanilla overlays
+floorFiles.push('howard-rice-aerospace.js','flight-school.js','aerospace-booking-rental.js','aerospace-menu-entry.js','flight-school-menu-entry.js','discovery-rotation.js','discovery-conversation.js','discovery-narration-expanded.js','flight-school-hangar.js','flight-school-lesson.js','flight-school-logbook.js','flight-school-aircraft.js','flight-school-spectator.js'); // Howard Rice Aerospace + the Flight School in the living world (Howard, 2026-12-28): company, school, desk, hangars, lesson, logbook, aircraft memory, spectator
+floorFiles.push('kc-precinct-hq.js'); // KCPD Headquarters in KC-3D (Howard, 2026-12-28): the precinct HQ set piece at Locust & E 12th — ON THE BEAT dispatch origin, the Chief's office over the door; its kc3d/precinct assets ride the kc3d recursive copy
 floorFiles.push('discovery-narration.js','simkit-core.js'); // R7: the Discovery Flight, fully narrated — its narration module, and the SimKit core it and chamber-sims.js import
 floorFiles.push('bb-credits.js','bb-cosmetic-shop.js','cosmetic-shop.html'); // the Vanity Shop (monetization layer): shared play-credit wallet + vanity-only cosmetic shop + its floor page
 // Existing floor modules needed by the barber, court, truck, KC3D and airport imports.
@@ -108,6 +111,7 @@ function assemble(out) {
   cpSync(join(floor,'wicked-voice'),join(target,'wicked-voice'),{recursive:true}); // Wicked Cricket's cast
   cpSync(join(floor,'keeper-map'),join(target,'keeper-map'),{recursive:true}); // Keeper of the Rage: nine real blocks
   if(existsSync(join(floor,'said-voice')))cpSync(join(floor,'said-voice'),join(target,'said-voice'),{recursive:true}); // the narrator, every game
+  if(existsSync(join(floor,'discovery-voice-expanded')))cpSync(join(floor,'discovery-voice-expanded'),join(target,'discovery-voice-expanded'),{recursive:true}); // the Flight School's 937-line expansion library (Howard, 2026-12-28)
   cpSync(join(repo,'src/tour-core.mjs'),join(target,'tour-core.js')); // the history bus runs on this timetable on both ends
   // Body tracking for characters who can see (bb-sight.js). Pinned to 0.10.21: later versions send usage logs to Google.
   { const vision=join(repo,'node_modules/@mediapipe/tasks-vision'),sight=join(target,'sight'),code=readFileSync(join(vision,'vision_bundle.cjs'),'utf8').replace(/\n?\/\/# sourceMappingURL=.*/,'');

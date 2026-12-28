@@ -232,3 +232,8 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
 #members .tier-season-pass { background: #f5821f; }
 #members .tier-supporter { background: #83baff; }
 #trip button.concierge-pick { border-color: #f5b942; outline: 2px solid #f5b942; outline-offset: 2px; }
+
+/* Law Enforcement Engine (Howard, 2026-12-28): jurisdiction line, pull-over banner seat, drawer scroll */
+#jurisdiction { display: block; color: #9fd0ff; }
+.hud-jurisdiction-banner.pullover { top: 64px; border-color: var(--hud-danger, #ef4444); color: #fecaca; }
+.court-drawer { max-height: 86vh; overflow: auto; }
