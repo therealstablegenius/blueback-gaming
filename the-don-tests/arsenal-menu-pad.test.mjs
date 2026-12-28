@@ -150,3 +150,75 @@ test('locker focus and Back actions belong to the active controller, not a guest
  guestButtons();menu.poll();assert.match(main.notice.textContent,/moves focus/);
  guestButtons(1);menu.poll();assert.equal(main.backs,1);
 });
+
+test('active locker controller keeps ownership when opening and closing inspection scopes',()=>{
+ const f=fixture(),{doc,main,inspection,preview,close,turn,device,pads,menu}=f;
+ device.index=2;device.id='owner';f.set();preview.focus();
+ const guest={mapping:'standard',connected:true,index:0,id:'guest',axes:[0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
+ function guestButtons(...buttons){guest.buttons.forEach((b,i)=>{b.pressed=buttons.includes(i);b.value=Number(b.pressed)})}
+ pads.unshift(guest);
+ guestButtons(1,0,13);
+ // Model the actual inspection opener and Back callbacks changing root.
+ let closes=0;
+ preview.click=()=>{preview.clicks++;f.scope({root:inspection,back:()=>{closes++;f.scope({root:main,back:()=>main.backs=(main.backs||0)+1});preview.focus()}})};
+ f.set(0);assert.equal(preview.clicks,1);
+ f.set(0);assert.match(inspection.notice.textContent,/Release/);assert.equal(main.dataset.menuController,undefined);
+ f.set();assert.match(inspection.notice.textContent,/moves focus/);
+ f.set(13);assert.equal(doc.activeElement,close);assert.equal(closes,0);
+ f.set();f.set(13);assert.equal(doc.activeElement,turn);
+ f.set();f.set(0);assert.equal(turn.clicks,1);
+ f.set();f.set(1);assert.equal(closes,1);assert.equal(doc.activeElement,preview);
+ f.set(1);assert.match(main.notice.textContent,/Release/);assert.equal(inspection.dataset.menuController,undefined);
+ f.set();assert.match(main.notice.textContent,/moves focus/);
+ // Neither a held Back from the owner nor fresh guest actions cascade.
+ guestButtons();menu.poll();guestButtons(1,0);menu.poll();assert.equal(main.backs,undefined);
+ f.set(13);assert.equal(doc.activeElement,f.link);
+ f.set();f.set(0);assert.equal(f.link.clicks,1);assert.equal(main.backs,undefined);
+});
+
+test('real controller loss during inspection scope change requires neutral handoff; explicit reset relinquishes ownership',()=>{
+ const f=fixture(),{doc,main,inspection,close,turn,device,pads,menu}=f;
+ device.index=2;device.id='owner';f.set();
+ const guest={mapping:'standard',connected:true,index:0,id:'guest',axes:[0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
+ function guestButtons(...buttons){guest.buttons.forEach((b,i)=>{b.pressed=buttons.includes(i);b.value=Number(b.pressed)})}
+ pads.unshift(guest);
+ let closes=0;
+ f.scope({root:inspection,back:()=>closes++});
+ device.connected=false;guestButtons(1,0);menu.poll();
+ assert.match(inspection.notice.textContent,/Release/);assert.equal(closes,0);
+ guestButtons();menu.poll();assert.match(inspection.notice.textContent,/moves focus/);
+ guestButtons(13);menu.poll();assert.equal(doc.activeElement,close);
+ // A reconnect cannot take ownership from the guest after a real handoff.
+ device.connected=true;f.set(1,0);assert.equal(closes,0);
+ guestButtons();menu.poll();guestButtons(13);menu.poll();assert.equal(doc.activeElement,turn);
+ // Full reset (also used upon blur) intentionally allows a new owner.
+ menu.reset();assert.equal(inspection.dataset.menuController,undefined);
+ pads.reverse();f.set(1,0);assert.match(inspection.notice.textContent,/Release/);
+ f.set();assert.match(inspection.notice.textContent,/moves focus/);
+ f.set(1);assert.equal(closes,1);
+ // Leaving all menus also releases ownership and cannot leak a held action.
+ f.scope(null);menu.poll();assert.equal(inspection.dataset.menuController,undefined);
+ pads.reverse();guestButtons(1);f.scope({root:main,back:()=>main.backs=(main.backs||0)+1});menu.poll();
+ assert.match(main.notice.textContent,/Release/);assert.equal(main.backs,undefined);
+ guestButtons();menu.poll();guestButtons(1);menu.poll();assert.equal(main.backs,1);
+});
+
+test('neutral guest cannot become menu owner during a pointer-driven scope transition',()=>{
+ const f=fixture(),{doc,main,inspection,close,turn,device,pads,menu}=f;
+ device.index=2;device.id='owner';f.set();
+ const guest={mapping:'standard',connected:true,index:0,id:'guest',axes:[0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))};
+ pads.unshift(guest);let closes=0;
+ f.scope({root:inspection,back:()=>closes++});menu.poll();
+ assert.match(inspection.notice.textContent,/moves focus/);
+ guest.buttons[1].pressed=true;guest.buttons[1].value=1;menu.poll();
+ assert.equal(closes,0);
+ f.set(13);assert.equal(doc.activeElement,close);
+ f.set();f.set(13);assert.equal(doc.activeElement,turn);
+ f.set();f.set(0);assert.equal(turn.clicks,1);
+ // Closing by a pointer/callback also requires the owner's next fresh action.
+ f.scope({root:main,back:()=>main.backs=(main.backs||0)+1});menu.poll();
+ assert.match(main.notice.textContent,/Release/);
+ f.set();assert.match(main.notice.textContent,/moves focus/);
+ f.set(13);assert.equal(doc.activeElement,f.select);
+ f.set();f.set(1);assert.equal(main.backs,1);
+});

@@ -77,18 +77,22 @@ export function createCampaignMenuPad({doc,getScope,getPads}){
  }
  function clearScope(){
   if(scope){delete scope.root.dataset.menuController;notice?.remove();}
-  notice=null;scope=null;pad.reset();
+  notice=null;scope=null;
  }
+ // Menu-to-menu navigation is not a device handoff. Release stale edges
+ // while retaining the active controller; only leaving the menu system or
+ // an explicit blur/reset relinquishes ownership.
+ function reset(){clearScope();pad.reset()}
  return {
   poll(){
    const next=doc.hidden||!doc.hasFocus()?null:getScope();
-   if(!next){if(scope)clearScope();return;}
-   if(scope?.root!==next.root){clearScope();scope=next;}
+   if(!next){if(scope)reset();return;}
+   if(scope?.root!==next.root){clearScope();pad.requireNeutral();scope=next;}
    let pads;try{pads=getPads();}catch{pads=[];}
    const reading=pad.poll(pads);
    showHint(scope.root,reading.connected,reading.armed);
    if(reading.armed)navigateMenu(scope.root,reading.edges,next.back,reading.buttons);
   },
-  reset:clearScope
+  reset
  };
 }
