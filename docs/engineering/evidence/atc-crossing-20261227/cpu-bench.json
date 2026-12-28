@@ -1,0 +1,14 @@
+{
+  "method": "Node CPU-only 200 step calls per sample, fresh deterministic synthetic two-marker scenario, 80 discarded warm-ups; no rendering, input, browser or actual hardware comparison",
+  "samples": 300,
+  "node": "v24.24.0",
+  "arch": "x64",
+  "platform": "linux",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "batch_ms": {
+    "p50": 0.02683,
+    "p95": 0.0737,
+    "p99": 0.24759
+  },
+  "note": "Includes advance and completion bookkeeping; each batch contains 192 active ticks plus 8 completed no-ops. Timer jitter and host contention unknown. Not actual frame rate."
+}
