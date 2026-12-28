@@ -1,0 +1,70 @@
+{
+  "syntheticOnly": true,
+  "actualProviderCalls": 0,
+  "results": [
+    {
+      "kind": "air",
+      "model": "no-independent-shared-broker",
+      "workers": 4,
+      "simultaneousConsumers": 8,
+      "bridgeRequests": 4,
+      "mockSourceReads": 4,
+      "localSingleFlight": true,
+      "initialAccepted": 8,
+      "originalSnapshotPreserved": false,
+      "staleRejected": 0,
+      "expiredTracks": 4,
+      "freshnessPass": false,
+      "sharedBudgetPass": false,
+      "gatePass": false
+    },
+    {
+      "kind": "air",
+      "model": "synthetic-shared-oracle",
+      "workers": 4,
+      "simultaneousConsumers": 8,
+      "bridgeRequests": 4,
+      "mockSourceReads": 1,
+      "localSingleFlight": true,
+      "initialAccepted": 8,
+      "originalSnapshotPreserved": false,
+      "staleRejected": 0,
+      "expiredTracks": 4,
+      "freshnessPass": false,
+      "sharedBudgetPass": true,
+      "gatePass": false
+    },
+    {
+      "kind": "rail",
+      "model": "no-independent-shared-broker",
+      "workers": 4,
+      "simultaneousConsumers": 8,
+      "bridgeRequests": 4,
+      "mockSourceReads": 4,
+      "localSingleFlight": true,
+      "initialAccepted": 8,
+      "originalSnapshotPreserved": false,
+      "staleRejected": 0,
+      "expiredTracks": 4,
+      "freshnessPass": false,
+      "sharedBudgetPass": false,
+      "gatePass": false
+    },
+    {
+      "kind": "rail",
+      "model": "synthetic-shared-oracle",
+      "workers": 4,
+      "simultaneousConsumers": 8,
+      "bridgeRequests": 4,
+      "mockSourceReads": 1,
+      "localSingleFlight": true,
+      "initialAccepted": 8,
+      "originalSnapshotPreserved": false,
+      "staleRejected": 0,
+      "expiredTracks": 4,
+      "freshnessPass": false,
+      "sharedBudgetPass": true,
+      "gatePass": false
+    }
+  ]
+}
