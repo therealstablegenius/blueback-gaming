@@ -1,0 +1,90 @@
+{
+  "checkedAt": "2026-12-28T12:03:44.892226+00:00",
+  "checks": [
+    {
+      "path": "/",
+      "status": "200 https://bluebackgaming.com/",
+      "curlExit": 0
+    },
+    {
+      "path": "/kc-3d",
+      "status": "200 https://bluebackgaming.com/casino-floor/kc-3d.html",
+      "curlExit": 0
+    },
+    {
+      "path": "/truth-ave",
+      "status": "200 https://bluebackgaming.com/casino-floor/truth-ave.html",
+      "curlExit": 0
+    },
+    {
+      "path": "/i70",
+      "status": "200 https://bluebackgaming.com/casino-floor/i70.html",
+      "curlExit": 0
+    },
+    {
+      "path": "/train",
+      "status": "200 https://bluebackgaming.com/casino-floor/bullet-train.html",
+      "curlExit": 0
+    },
+    {
+      "path": "/london",
+      "status": "200 https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn",
+      "curlExit": 0
+    },
+    {
+      "path": "/diesel",
+      "status": "200 https://bluebackgaming.com/casino-floor/diesel.html",
+      "curlExit": 0
+    },
+    {
+      "path": "/sky-run",
+      "status": "200 https://bluebackgaming.com/casino-floor/paramotor.html",
+      "curlExit": 0
+    },
+    {
+      "path": "/river-run",
+      "status": "200 https://bluebackgaming.com/casino-floor/riverboat.html",
+      "curlExit": 0
+    },
+    {
+      "path": "/health",
+      "status": "200 https://bluebackgaming.com/health",
+      "curlExit": 0
+    },
+    {
+      "path": "/build.json",
+      "status": "200 https://bluebackgaming.com/build.json",
+      "curlExit": 0,
+      "data": {
+        "commit": "1b2405d45bf5c1654bd03051095586ec12e5153e",
+        "builtAt": "2026-12-28T08:22:15.486Z",
+        "fingerprint": "ad69ecc0966758fbfa1637b047fb74b48a1406d94dfbf33358cdf197ef8deb05"
+      }
+    },
+    {
+      "path": "/api/kmkc-air",
+      "status": "200 https://bluebackgaming.com/api/kmkc-air",
+      "curlExit": 0,
+      "data": {
+        "source": "OBSERVED",
+        "state": "NOT_CONFIGURED"
+      },
+      "trackCount": 0
+    },
+    {
+      "path": "/api/kc-rail",
+      "status": "200 https://bluebackgaming.com/api/kc-rail",
+      "curlExit": 0,
+      "data": {
+        "source": "NONE",
+        "state": "NOT_CONFIGURED"
+      },
+      "trackCount": 0
+    },
+    {
+      "path": "/api/kmci-air",
+      "status": "404 https://bluebackgaming.com/api/kmci-air",
+      "curlExit": 0
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "requestStart": "2026-12-28T12:04:29Z",
+  "transport": {
+    "url": "https://traveler.modot.org/timconfig/feed/desktop/mo_wzdx.json",
+    "httpStatus": 200,
+    "bytes": 648572,
+    "contentType": "application/json",
+    "receivedAt": "2026-12-28T12:04:32Z"
+  },
+  "headers": {
+    "date": "Mon, 28 Dec 2026 12:04:31 GMT",
+    "content-type": "application/json",
+    "last-modified": "Mon, 28 Dec 2026 12:04:28 GMT"
+  },
+  "registry": {
+    "state": "missouri",
+    "issuingorganization": "Missouri DOT",
+    "feedname": "modot",
+    "url": {
+      "url": "https://traveler.modot.org/timconfig/feed/desktop/mo_wzdx.json"
+    },
+    "format": "json",
+    "active": true,
+    "datafeed_frequency_update": "3m",
+    "version": "4.1",
+    "needapikey": false
+  },
+  "result": {
+    "status": "UNAVAILABLE",
+    "reason": "EVENT_WINDOW_INVALID",
+    "sourceClass": "ROAD_EVENT_CATALOG",
+    "observedPositions": 0,
+    "verifiedActiveWorkZones": 0,
+    "productionAdmitted": false,
+    "routeGeometryAdmitted": false,
+    "cacheAdmitted": false
+  },
+  "notes": [
+    "single request; raw body not retained",
+    "receivedAt rounded to nearest second by host clock (seconds resolution); age uncertainty approximately 1 s",
+    "no event locations, IDs, descriptions or raw features retained"
+  ]
+}
