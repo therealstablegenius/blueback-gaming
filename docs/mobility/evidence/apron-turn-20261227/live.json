@@ -1,0 +1,108 @@
+[
+  {
+    "path": "/build.json",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/build.json",
+    "checkedUtc": "2026-12-28T00:03:38.994066+00:00",
+    "curlExit": 0,
+    "manifest": {
+      "commit": "e8af8c30d38c8c0d114c0534df840b2c49935057",
+      "builtAt": "2026-12-27T23:52:32.233Z"
+    }
+  },
+  {
+    "path": "/",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/",
+    "checkedUtc": "2026-12-28T00:03:38.994436+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/kc-3d",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/kc-3d.html",
+    "checkedUtc": "2026-12-28T00:03:38.995333+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/truth-ave",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/truth-ave.html",
+    "checkedUtc": "2026-12-28T00:03:39.135026+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/i70",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/i70.html",
+    "checkedUtc": "2026-12-28T00:03:41.608731+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/train",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/bullet-train.html",
+    "checkedUtc": "2026-12-28T00:03:41.597831+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/london",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn",
+    "checkedUtc": "2026-12-28T00:03:41.802990+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/anchorage",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/truth-ave.html?city=anc",
+    "checkedUtc": "2026-12-28T00:03:41.609331+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/riverboat",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/riverboat.html",
+    "checkedUtc": "2026-12-28T00:03:43.932518+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/estates",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/estates.html",
+    "checkedUtc": "2026-12-28T00:03:43.921837+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/sky-run",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/casino-floor/paramotor.html",
+    "checkedUtc": "2026-12-28T00:03:43.998209+00:00",
+    "curlExit": 0
+  },
+  {
+    "path": "/api/kmkc-air",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/api/kmkc-air",
+    "checkedUtc": "2026-12-28T00:03:43.914063+00:00",
+    "curlExit": 0,
+    "state": "NOT_CONFIGURED",
+    "trackCount": 0
+  },
+  {
+    "path": "/api/kc-rail",
+    "http": "200",
+    "effective": "https://bluebackgaming.com/api/kc-rail",
+    "checkedUtc": "2026-12-28T00:03:48.277839+00:00",
+    "curlExit": 0,
+    "state": "NOT_CONFIGURED",
+    "trackCount": 0
+  },
+  {
+    "path": "/api/kmci-air",
+    "http": "404",
+    "effective": "https://bluebackgaming.com/api/kmci-air",
+    "checkedUtc": "2026-12-28T00:03:48.276969+00:00",
+    "curlExit": 0
+  }
+]

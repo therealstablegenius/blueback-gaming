@@ -1,0 +1,28 @@
+{"poses":1600,"wheelContacts":4800,"maxPlaneResidualM":3.219646771412954e-14,"maxRadiusResidualM":1.3655743202889425e-14,"maxTrackResidualM":2.842170943040401e-14}
+{"wheelVelocityChecks":270,"maxSpeedResidualMps":1.4536278847288031e-9,"maxVectorResidualMps":1.4542456996373984e-9}
+✔ flat reference route: analytic endpoints and time labels for both turn directions (2.951658ms)
+✔ continuity, smooth stop and true pavement path distance (7.08031ms)
+✔ fuel/park/hangar stationary and only fictional fuel changes (0.333452ms)
+✔ orthonormal plane, rigid tricycle distances and wheel contact across 10 headings, slopes and both turns (26.805287ms)
+✔ main-wheel inner/outer paths and nose path match analytic quarter arc on both sides (0.33225ms)
+✔ central differences verify axle and each wheel velocity, rolling direction and roll-distance derivative (2.815263ms)
+✔ deterministic random access, state isolation and invalid data rejection (1.759682ms)
+✔ exact current observed buffer rejects synthetic service frames and mixed tracks (6.654319ms)
+✔ fictional ground service advances through taxi, fuel, parking and a stable hangar state (1.561964ms)
+✔ service updates fictional fuel only while stopped at the fuel stand (0.193792ms)
+✔ phase boundaries preserve position, stop smoothly and follow pavement grade (3.303959ms)
+✔ replay is independent of sample history and mutable caller objects (1.524288ms)
+✔ invalid time or geometry fails before a sample can be rendered (0.45148ms)
+✔ existing observed aircraft buffer rejects simulated service samples (9.794841ms)
+✔ fictional wheel contacts stay on the sloped surface across headings and phases (1.184916ms)
+✔ wheel roll uses distance along the grade and stays fixed at each stop (0.669589ms)
+✔ compound apron slope preserves ground contact and rigid wheel track (2.307678ms)
+✔ crossfall affects only ground pose and supports exact zero-slope replay (0.680846ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 152.939242
