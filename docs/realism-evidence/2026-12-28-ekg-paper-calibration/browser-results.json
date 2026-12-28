@@ -1,0 +1,826 @@
+[
+  {
+    "version": "before",
+    "profile": "desktop",
+    "viewport": [
+      1280,
+      720
+    ],
+    "touch": false,
+    "dpr": 1,
+    "learn": {
+      "w": 1174,
+      "h": 220,
+      "backing": [
+        1174,
+        220
+      ],
+      "mm": 4.696,
+      "origin": 0,
+      "seconds": 10,
+      "rect": {
+        "x": 53,
+        "y": 155.59375,
+        "w": 1174,
+        "h": 220
+      },
+      "pulse": null,
+      "waveStart": [
+        0,
+        136.4
+      ],
+      "waveEnd": [
+        1174,
+        136.31682658363258
+      ],
+      "cal": [],
+      "dpr": 1,
+      "desc": null
+    },
+    "learnMeasurement": {
+      "actualIntervalMs": 1000.0,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "quiz": {
+      "w": 1174,
+      "h": 220,
+      "backing": [
+        1174,
+        220
+      ],
+      "mm": 4.696,
+      "origin": 0,
+      "seconds": 10,
+      "rect": {
+        "x": 53,
+        "y": 150.4375,
+        "w": 1174,
+        "h": 220
+      },
+      "pulse": null,
+      "waveStart": [
+        0,
+        131.704
+      ],
+      "waveEnd": [
+        1174,
+        77.04108920282397
+      ],
+      "cal": [],
+      "dpr": 1,
+      "desc": null
+    },
+    "quizMeasurement": {
+      "actualIntervalMs": 1000.0,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "checks": "14 rhythms, two caliper checks, quiz score once, next, monitor muted start, ten electrode chips, return, no horizontal overflow",
+    "pageErrors": []
+  },
+  {
+    "version": "before",
+    "profile": "touch",
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "dpr": 3,
+    "learn": {
+      "w": 364,
+      "h": 180,
+      "backing": [
+        728,
+        360
+      ],
+      "mm": 2.4266666666666667,
+      "origin": 0,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 263.9375,
+        "w": 364,
+        "h": 180
+      },
+      "pulse": null,
+      "waveStart": [
+        0,
+        111.6
+      ],
+      "waveEnd": [
+        364,
+        111.55102555475152
+      ],
+      "cal": [],
+      "dpr": 3,
+      "desc": null
+    },
+    "learnMeasurement": {
+      "actualIntervalMs": 1000.0,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "quiz": {
+      "w": 364,
+      "h": 180,
+      "backing": [
+        728,
+        360
+      ],
+      "mm": 2.4266666666666667,
+      "origin": 0,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 196.1875,
+        "w": 364,
+        "h": 180
+      },
+      "pulse": null,
+      "waveStart": [
+        0,
+        111.6
+      ],
+      "waveEnd": [
+        364,
+        111.59999999999944
+      ],
+      "cal": [],
+      "dpr": 3,
+      "desc": null
+    },
+    "quizMeasurement": {
+      "actualIntervalMs": 1000.0,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "checks": "14 rhythms, two caliper checks, quiz score once, next, monitor muted start, ten electrode chips, return, no horizontal overflow",
+    "pageErrors": []
+  },
+  {
+    "version": "before",
+    "profile": "compact",
+    "viewport": [
+      320,
+      568
+    ],
+    "touch": true,
+    "dpr": 1.25,
+    "learn": {
+      "w": 294,
+      "h": 180,
+      "backing": [
+        367,
+        225
+      ],
+      "mm": 1.96,
+      "origin": 0,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 282.78125,
+        "w": 294,
+        "h": 180
+      },
+      "pulse": null,
+      "waveStart": [
+        0,
+        111.6
+      ],
+      "waveEnd": [
+        294,
+        111.5604437172993
+      ],
+      "cal": [],
+      "dpr": 1.25,
+      "desc": null
+    },
+    "learnMeasurement": {
+      "actualIntervalMs": 1000,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "quiz": {
+      "w": 294,
+      "h": 180,
+      "backing": [
+        367,
+        225
+      ],
+      "mm": 1.96,
+      "origin": 0,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 215.03125,
+        "w": 294,
+        "h": 180
+      },
+      "pulse": null,
+      "waveStart": [
+        0,
+        111.6
+      ],
+      "waveEnd": [
+        294,
+        111.59974894005465
+      ],
+      "cal": [],
+      "dpr": 1.25,
+      "desc": null
+    },
+    "quizMeasurement": {
+      "actualIntervalMs": 1000,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "checks": "14 rhythms, two caliper checks, quiz score once, next, monitor muted start, ten electrode chips, return, no horizontal overflow",
+    "pageErrors": []
+  },
+  {
+    "version": "before",
+    "profile": "landscape",
+    "viewport": [
+      568,
+      320
+    ],
+    "touch": true,
+    "dpr": 2,
+    "learn": {
+      "w": 542,
+      "h": 180,
+      "backing": [
+        1084,
+        360
+      ],
+      "mm": 3.6133333333333333,
+      "origin": 0,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 155.59375,
+        "w": 542,
+        "h": 180
+      },
+      "pulse": null,
+      "waveStart": [
+        0,
+        111.6
+      ],
+      "waveEnd": [
+        542,
+        111.52707651284429
+      ],
+      "cal": [],
+      "dpr": 2,
+      "desc": null
+    },
+    "learnMeasurement": {
+      "actualIntervalMs": 1000.0,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "quiz": {
+      "w": 542,
+      "h": 180,
+      "backing": [
+        1084,
+        360
+      ],
+      "mm": 3.6133333333333333,
+      "origin": 0,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 103.4375,
+        "w": 542,
+        "h": 180
+      },
+      "pulse": null,
+      "waveStart": [
+        0,
+        111.6
+      ],
+      "waveEnd": [
+        542,
+        121.34458866736017
+      ],
+      "cal": [],
+      "dpr": 2,
+      "desc": null
+    },
+    "quizMeasurement": {
+      "actualIntervalMs": 1000.0,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "checks": "14 rhythms, two caliper checks, quiz score once, next, monitor muted start, ten electrode chips, return, no horizontal overflow",
+    "pageErrors": []
+  },
+  {
+    "version": "after",
+    "profile": "desktop",
+    "viewport": [
+      1280,
+      720
+    ],
+    "touch": false,
+    "dpr": 1,
+    "learn": {
+      "w": 1174,
+      "h": 220,
+      "backing": [
+        1174,
+        220
+      ],
+      "mm": 4.515384615384615,
+      "origin": 45.15384615384615,
+      "seconds": 10,
+      "rect": {
+        "x": 53,
+        "y": 155.59375,
+        "w": 1174,
+        "h": 220
+      },
+      "pulse": [
+        [
+          4.515384615384615,
+          135.46153846153845
+        ],
+        [
+          9.03076923076923,
+          135.46153846153845
+        ],
+        [
+          9.03076923076923,
+          90.30769230769229
+        ],
+        [
+          31.60769230769231,
+          90.30769230769229
+        ],
+        [
+          31.60769230769231,
+          135.46153846153845
+        ],
+        [
+          40.63846153846154,
+          135.46153846153845
+        ]
+      ],
+      "waveStart": [
+        45.15384615384615,
+        135.46153846153845
+      ],
+      "waveEnd": [
+        1174,
+        135.3815640227236
+      ],
+      "cal": [],
+      "dpr": 1,
+      "desc": "lscale"
+    },
+    "learnMeasurement": {
+      "actualIntervalMs": 1000.0,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "quiz": {
+      "w": 1174,
+      "h": 220,
+      "backing": [
+        1174,
+        220
+      ],
+      "mm": 4.515384615384615,
+      "origin": 45.15384615384615,
+      "seconds": 10,
+      "rect": {
+        "x": 53,
+        "y": 150.4375,
+        "w": 1174,
+        "h": 220
+      },
+      "pulse": [
+        [
+          4.515384615384615,
+          135.46153846153845
+        ],
+        [
+          9.03076923076923,
+          135.46153846153845
+        ],
+        [
+          9.03076923076923,
+          90.30769230769229
+        ],
+        [
+          31.60769230769231,
+          90.30769230769229
+        ],
+        [
+          31.60769230769231,
+          135.46153846153845
+        ],
+        [
+          40.63846153846154,
+          135.46153846153845
+        ]
+      ],
+      "waveStart": [
+        45.15384615384615,
+        135.46153846153845
+      ],
+      "waveEnd": [
+        1174,
+        128.7200557491772
+      ],
+      "cal": [],
+      "dpr": 1,
+      "desc": "qscale"
+    },
+    "quizMeasurement": {
+      "actualIntervalMs": 1000.0,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "checks": "14 rhythms, two caliper checks, quiz score once, next, monitor muted start, ten electrode chips, return, no horizontal overflow",
+    "pageErrors": []
+  },
+  {
+    "version": "after",
+    "profile": "touch",
+    "viewport": [
+      390,
+      844
+    ],
+    "touch": true,
+    "dpr": 3,
+    "learn": {
+      "w": 364,
+      "h": 180,
+      "backing": [
+        728,
+        360
+      ],
+      "mm": 2.275,
+      "origin": 22.75,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 263.9375,
+        "w": 364,
+        "h": 180
+      },
+      "pulse": [
+        [
+          2.275,
+          113.75
+        ],
+        [
+          4.55,
+          113.75
+        ],
+        [
+          4.55,
+          91
+        ],
+        [
+          15.925,
+          91
+        ],
+        [
+          15.925,
+          113.75
+        ],
+        [
+          20.474999999999998,
+          113.75
+        ]
+      ],
+      "waveStart": [
+        22.75,
+        113.75
+      ],
+      "waveEnd": [
+        364,
+        113.70408645757955
+      ],
+      "cal": [],
+      "dpr": 3,
+      "desc": "lscale"
+    },
+    "learnMeasurement": {
+      "actualIntervalMs": 1000,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "quiz": {
+      "w": 364,
+      "h": 180,
+      "backing": [
+        728,
+        360
+      ],
+      "mm": 2.275,
+      "origin": 22.75,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 196.1875,
+        "w": 364,
+        "h": 180
+      },
+      "pulse": [
+        [
+          2.275,
+          113.75
+        ],
+        [
+          4.55,
+          113.75
+        ],
+        [
+          4.55,
+          91
+        ],
+        [
+          15.925,
+          91
+        ],
+        [
+          15.925,
+          113.75
+        ],
+        [
+          20.474999999999998,
+          113.75
+        ]
+      ],
+      "waveStart": [
+        22.75,
+        113.75
+      ],
+      "waveEnd": [
+        364,
+        113.74487710426462
+      ],
+      "cal": [],
+      "dpr": 3,
+      "desc": "qscale"
+    },
+    "quizMeasurement": {
+      "actualIntervalMs": 1000,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "checks": "14 rhythms, two caliper checks, quiz score once, next, monitor muted start, ten electrode chips, return, no horizontal overflow",
+    "pageErrors": []
+  },
+  {
+    "version": "after",
+    "profile": "compact",
+    "viewport": [
+      320,
+      568
+    ],
+    "touch": true,
+    "dpr": 1.25,
+    "learn": {
+      "w": 294,
+      "h": 180,
+      "backing": [
+        368,
+        225
+      ],
+      "mm": 1.8375,
+      "origin": 18.375,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 282.78125,
+        "w": 294,
+        "h": 180
+      },
+      "pulse": [
+        [
+          1.8375,
+          110.25
+        ],
+        [
+          3.675,
+          110.25
+        ],
+        [
+          3.675,
+          91.875
+        ],
+        [
+          12.8625,
+          91.875
+        ],
+        [
+          12.8625,
+          110.25
+        ],
+        [
+          16.537499999999998,
+          110.25
+        ]
+      ],
+      "waveStart": [
+        18.375,
+        110.25
+      ],
+      "waveEnd": [
+        294,
+        110.21291598496809
+      ],
+      "cal": [],
+      "dpr": 1.25,
+      "desc": "lscale"
+    },
+    "learnMeasurement": {
+      "actualIntervalMs": 1000,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "quiz": {
+      "w": 294,
+      "h": 180,
+      "backing": [
+        368,
+        225
+      ],
+      "mm": 1.8375,
+      "origin": 18.375,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 215.03125,
+        "w": 294,
+        "h": 180
+      },
+      "pulse": [
+        [
+          1.8375,
+          110.25
+        ],
+        [
+          3.675,
+          110.25
+        ],
+        [
+          3.675,
+          91.875
+        ],
+        [
+          12.8625,
+          91.875
+        ],
+        [
+          12.8625,
+          110.25
+        ],
+        [
+          16.537499999999998,
+          110.25
+        ]
+      ],
+      "waveStart": [
+        18.375,
+        110.25
+      ],
+      "waveEnd": [
+        294,
+        109.99654367989476
+      ],
+      "cal": [],
+      "dpr": 1.25,
+      "desc": "qscale"
+    },
+    "quizMeasurement": {
+      "actualIntervalMs": 1000,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "checks": "14 rhythms, two caliper checks, quiz score once, next, monitor muted start, ten electrode chips, return, no horizontal overflow",
+    "pageErrors": []
+  },
+  {
+    "version": "after",
+    "profile": "landscape",
+    "viewport": [
+      568,
+      320
+    ],
+    "touch": true,
+    "dpr": 2,
+    "learn": {
+      "w": 542,
+      "h": 180,
+      "backing": [
+        1084,
+        360
+      ],
+      "mm": 3.3875,
+      "origin": 33.875,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 155.59375,
+        "w": 542,
+        "h": 180
+      },
+      "pulse": [
+        [
+          3.3875,
+          118.5625
+        ],
+        [
+          6.775,
+          118.5625
+        ],
+        [
+          6.775,
+          84.6875
+        ],
+        [
+          23.7125,
+          84.6875
+        ],
+        [
+          23.7125,
+          118.5625
+        ],
+        [
+          30.4875,
+          118.5625
+        ]
+      ],
+      "waveStart": [
+        33.875,
+        118.5625
+      ],
+      "waveEnd": [
+        542,
+        118.49413423079153
+      ],
+      "cal": [],
+      "dpr": 2,
+      "desc": "lscale"
+    },
+    "learnMeasurement": {
+      "actualIntervalMs": 1000,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "quiz": {
+      "w": 542,
+      "h": 180,
+      "backing": [
+        1084,
+        360
+      ],
+      "mm": 3.3875,
+      "origin": 33.875,
+      "seconds": 6,
+      "rect": {
+        "x": 13,
+        "y": 103.4375,
+        "w": 542,
+        "h": 180
+      },
+      "pulse": [
+        [
+          3.3875,
+          118.5625
+        ],
+        [
+          6.775,
+          118.5625
+        ],
+        [
+          6.775,
+          84.6875
+        ],
+        [
+          23.7125,
+          84.6875
+        ],
+        [
+          23.7125,
+          118.5625
+        ],
+        [
+          30.4875,
+          118.5625
+        ]
+      ],
+      "waveStart": [
+        33.875,
+        118.5625
+      ],
+      "waveEnd": [
+        542,
+        118.5625
+      ],
+      "cal": [],
+      "dpr": 2,
+      "desc": "qscale"
+    },
+    "quizMeasurement": {
+      "actualIntervalMs": 1000,
+      "readout": "1000 ms = 25.0 small boxes \u00b7 if R to R: 60 /min"
+    },
+    "checks": "14 rhythms, two caliper checks, quiz score once, next, monitor muted start, ten electrode chips, return, no horizontal overflow",
+    "pageErrors": []
+  }
+]

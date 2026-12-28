@@ -24,14 +24,16 @@
 <main>
   <section id="learn" class="pane">
     <div class="row"><label>Rhythm <select id="lsel"></select></label><button id="lcal" class="b small" aria-pressed="false">Calipers</button><span id="lmeas" class="meas"></span></div>
-    <div class="paper"><canvas id="lstrip" aria-label="Rhythm strip"></canvas></div>
+    <div class="paper"><canvas id="lstrip" aria-label="Rhythm strip" aria-describedby="lscale"></canvas></div>
+    <p id="lscale" class="fine">Reference pulse (left): 1 mV / 200 ms. Grid: 25 mm/s, 10 mm/mV, proportionally scaled for this screen. Synthetic training strip — not a diagnostic recording.</p>
     <p id="lnotes" class="notes"></p>
-    <p class="fine">Paper: 25 mm a second, 10 mm a millivolt. One small box = 0.04 s; one big box = 0.20 s. Rate = 300 &divide; big boxes between R waves, or count the QRS complexes in 6 seconds and multiply by 10.</p>
+    <p class="fine">One small box = 0.04 s; one big box = 0.20 s. Rate = 300 &divide; big boxes between R waves, or count the QRS complexes in 6 seconds and multiply by 10.</p>
   </section>
 
   <section id="read" class="pane" hidden>
     <div class="row"><strong id="qnum">Strip 1</strong><span>Score <b id="qscore">0</b> / <b id="qtotal">0</b></span><button id="qcal" class="b small" aria-pressed="false">Calipers</button><span id="qmeas" class="meas"></span></div>
-    <div class="paper"><canvas id="qstrip" aria-label="Quiz strip"></canvas></div>
+    <div class="paper"><canvas id="qstrip" aria-label="Quiz strip" aria-describedby="qscale"></canvas></div>
+    <p id="qscale" class="fine">Reference pulse (left): 1 mV / 200 ms. Grid: 25 mm/s, 10 mm/mV, proportionally scaled for this screen. Synthetic training strip — not a diagnostic recording.</p>
     <div class="quiz">
       <label>Heart rate <input id="qrate" type="number" min="0" max="300" inputmode="numeric" placeholder="per minute"></label>
       <div id="qchoices" class="choices"></div>
