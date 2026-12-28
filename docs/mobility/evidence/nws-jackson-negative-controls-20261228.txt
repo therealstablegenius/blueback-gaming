@@ -1,0 +1,7 @@
+omit scope restriction KILLED
+ignore referenced initial KILLED
+inclusive expiry boundary KILLED
+allow future collection change KILLED
+ignore response latency KILLED
+admit production KILLED
+6/6 deliberate regressions rejected.

@@ -1,0 +1,51 @@
+{
+  "source": "National Weather Service public CAP alert index (fixed county)",
+  "method": "one HTTPS GET, no redirect or retry; separate official static OpenAPI schema GET",
+  "requestStartedAt": "2026-12-28T13:04:08Z",
+  "transport": {
+    "url": "https://api.weather.gov/alerts/active?zone=MOC095",
+    "httpStatus": 200,
+    "contentType": "application/geo+json",
+    "bytes": 239,
+    "receivedAt": "2026-12-28T13:04:14Z",
+    "cacheControl": "public, max-age=5, s-maxage=5",
+    "date": "Mon, 28 Dec 2026 13:04:14 GMT",
+    "expires": "Mon, 28 Dec 2026 13:04:19 GMT",
+    "requestStartedAt": "2026-12-28T13:04:08Z"
+  },
+  "cors": "*",
+  "rateLimitHeaderObserved": false,
+  "retryAfterObserved": false,
+  "apiSchemaVersion": "3.15.0",
+  "qualification": {
+    "status": "UNAVAILABLE",
+    "reason": "TRANSPORT_POLICY_OR_LEASE_EXPIRED",
+    "sourceClass": "PUBLIC_ALERT_INDEX",
+    "county": "Jackson County, Missouri",
+    "observedPositions": 0,
+    "verifiedHazards": 0,
+    "activeAlertsVerified": 0,
+    "productionAdmitted": false,
+    "cacheAdmitted": false,
+    "geometryAdmitted": false
+  },
+  "limitations": [
+    "No active alert features were present in returned index; nonempty live payload unverified.",
+    "Collection updated means last change, not weather observation or retrieval.",
+    "HTTP TTL of five seconds was exhausted by six-second measured request duration under conservative corrected-age policy. Empty returned index was not accepted as fresh.",
+    "No production integration, no all-clear or verified absence of hazards."
+  ],
+  "returnedIndex": {
+    "records": 0,
+    "collectionLastChangedAt": "2026-12-28T13:01:57+00:00",
+    "collectionChangeAgeMsAtReceipt": 137000
+  },
+  "transportEvaluation": {
+    "responseDelayMs": 6000,
+    "ttlMs": 5000,
+    "conservativeCorrectedAgeMs": 6000,
+    "leaseAdmitted": false,
+    "method": "RFC 9111 section 4.2.3; measured UTC wall-clock timestamps at one-second resolution; absent Age assumed zero for age calculation only, not proof of no cache; deny on uncertainty"
+  },
+  "replayMethod": "Replayed sanitized empty collection metadata and recorded transport fields after correcting response-delay calculation; raw payload removed."
+}
