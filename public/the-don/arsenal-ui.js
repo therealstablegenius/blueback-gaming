@@ -162,8 +162,18 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   pinSave.addEventListener('click',()=>commitPin(false));
   pinReset.addEventListener('click',()=>commitPin(true));
   showPinEditor(false);
+  const planInspections=new Map();
+  function closePlanInspection(){
+    // Only close an inspection opened by this plan. Other briefing and
+    // locker inspections retain their existing independent lifecycle.
+    if(![...planInspections.values()].some(button=>button.getAttribute('aria-expanded')==='true'))return false;
+    onClosePreview();return true;
+  }
   function renderPlan(){
     if(plan.hidden)return;
+    // An explicit loadout mutation may replace the row that opened a model.
+    // Close before detaching it so dismissal can never focus a stale opener.
+    closePlanInspection();planInspections.clear();
     const entries=campaignLoadoutPlan(loadout,role,EPISODES);
     const pins=entries.filter(entry=>entry.pinned).length,unavailable=entries.filter(entry=>!entry.compatible).length;
     planSummary.textContent=(role==='don'?'The Don':'Companion')+' · '+pins+' pinned · '+unavailable+' incompatible episode'+(unavailable===1?'':'s')+(loadout.saved()?'':' · Session only; local saving unavailable');
@@ -176,14 +186,34 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       choice.textContent=entry.name+' · '+(entry.pinned?'Pinned':'Role default');
       fit.textContent=entry.compatible?entry.allowance+' per attempt · '+entry.recharge+' cooldown':entry.note||'Not usable in this episode';
       if(entry.compatible&&entry.note&&entry.note!=='Activation still depends on mission conditions.')fit.textContent+=' · '+entry.note;
-      row.append(heading,choice,fit);planList.append(row);
+      row.append(heading,choice,fit);
+      const item=itemFor(entry.id);
+      if(catalogCanInspect(item,MODEL_IDS)){
+        const inspect=document.createElement('button');inspect.type='button';
+        inspect.textContent='Inspect 3D model';inspect.dataset.planPreview=String(entry.episode);
+        namePreview(inspect,item);
+        inspect.setAttribute('aria-label','Inspect 3D model: '+item.name+' · Episode '+entry.episode);
+        planInspections.set(entry.episode,inspect);
+        inspect.addEventListener('click',()=>{
+          // An obsolete or collapsed plan button cannot open a stale model.
+          // Inspection is always read-only, including incompatible saved pins.
+          if(plan.hidden||planInspections.get(entry.episode)!==inspect)return;
+          onPreview(entry.id,inspect);
+        });
+        row.append(inspect);
+      }
+      planList.append(row);
     }
     if(!pinEditor.hidden)syncPinEditor();
   }
   function showPlan(open){
     plan.hidden=!open;planToggle.setAttribute('aria-expanded',String(open));
     planToggle.textContent=open?'Hide campaign loadout':'Review 9-episode loadout';
-    if(open)renderPlan();else{showPinEditor(false);planList.replaceChildren();}
+    if(open)renderPlan();else{
+      const closed=closePlanInspection();planInspections.clear();
+      showPinEditor(false);planList.replaceChildren();
+      if(closed)planToggle.focus();
+    }
   }
   planToggle.addEventListener('click',()=>showPlan(plan.hidden));
   showPlan(false);

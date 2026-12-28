@@ -1357,3 +1357,40 @@ test('find-equipped shortcut locates the effective role/chapter utility without 
   }
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+test('campaign-plan model inspection follows each role and episode without equipping, opening stale rows, or writing storage',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const raw=JSON.stringify({don:'harbor',ally:'mender',episodeOverrides:{don:{1:'trace-gloves',2:'glyph'},ally:{4:'float',6:'sable-kit'}},future:true});
+  let writes=0,opener=null,opens=[],closes=0;
+  const close=()=>{if(opener){opener.setAttribute('aria-expanded','false');opener=null;closes++}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:{getItem:()=>raw,setItem:()=>writes++},onPreview:(id,button)=>{close();opener=button;button.setAttribute('aria-expanded','true');opens.push(id)},onClosePreview:close,onMessage:()=>{},previewButton});
+  const plan=wrapper.children.find(n=>n.id==='utility-campaign-plan'),toggle=wrapper.children.find(n=>n.id==='utility-plan-toggle'),list=plan.children.find(n=>n.id==='utility-campaign-list');
+  let checks=0;
+  for(const role of ['don','ally'])for(const active of EPISODES){
+   ui.setRole(role,active.id);toggle.click();
+   assert.equal(list.children.length,9);
+   const selected=select.value;
+   for(const ep of EPISODES){
+    const id=ui.selection(role,ep.id),row=list.children[ep.id-1],button=row.children.find(n=>n.dataset.planPreview===String(ep.id));
+    assert.ok(button&&MODEL_IDS.includes(id),id);
+    assert.equal(button.getAttribute('aria-label'),'Inspect 3D model: '+itemFor(id).name+' · Episode '+ep.id);
+    assert.equal(button.getAttribute('aria-controls'),'asset-preview');
+    button.click();assert.equal(opens.at(-1),id);assert.equal(opener,button);
+    assert.equal(select.value,selected);assert.equal(writes,0);
+    checks++;
+   }
+   const stale=opener,prior=opens.length,priorCloses=closes;
+   toggle.click();
+   assert.ok(plan.hidden&&toggle.focused);assert.equal(opener,null);
+   assert.equal(closes,priorCloses+1);assert.equal(stale.getAttribute('aria-expanded'),'false');
+   stale.click();assert.equal(opens.length,prior);
+   toggle.click();stale.click();assert.equal(opens.length,prior);
+   toggle.click();
+  }
+  assert.equal(checks,162);assert.equal(writes,0);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
