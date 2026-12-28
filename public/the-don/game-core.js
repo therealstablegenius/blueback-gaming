@@ -1,5 +1,5 @@
 // Deterministic, fictional sandbox simulation. Coordinates are arena units, not coordinates on Earth.
-import {createInventory,companionGuardActive} from "./arsenal.js";
+import {attachUtilityInventory,companionGuardActive} from "./arsenal.js";
 export const SIZE=42, EXIT={x:0,z:-34}, START={x:0,z:31};
 export const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 export const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
@@ -9,7 +9,7 @@ export function createRun(ep,mode='ally',difficulty='runner',utility){
  const r=rng(ep.id*231+137), n=ep.mode==='rescue'||ep.mode==='collect'?ep.count:ep.mode==='escort'?1:0;
  const objectivePositions=Array.from({length:n},(_,i)=>({id:'o'+i,x:(i%2?1:-1)*(9+7*(Math.floor(i/2)%3)),z:14-i*7.4,kind:ep.mode==='collect'?'data':'civilian',state:'waiting'}));
  const state={episode:ep,mode:mode==='don'?'don':'ally',difficulty,status:'playing',time:0,score:0,kills:0,progress:0,extraction:false,shots:[],enemyShots:[],events:[],objects:objectivePositions,obstacles:[],shield:100,shieldActive:0,fireCd:0,companionCd:0,spawnCd:6,damageCd:0,lastCaption:'',player:{...START,hp:100,heading:Math.PI},ally:{x:3,z:33,hp:100,heading:Math.PI},beacon:{x:0,z:4,hp:100},drones:[],rng:r,serial:0,boss:null};
- state.inventory=createInventory(state.mode,utility);
+ attachUtilityInventory(state,utility);
  if(ep.mode==='boss'){state.boss={id:'boss',x:0,z:-16,hp:270,maxHp:270,cool:2,phase:1}}
  for(let i=0;i<ep.drones;i++)addDrone(state,false);
  return state;

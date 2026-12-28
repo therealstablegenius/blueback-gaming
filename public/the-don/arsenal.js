@@ -276,6 +276,18 @@ export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
   return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,receipt:{playerHealth:0,companionHealth:0,shield:0,points:0,patterns:0,recoveries:0,...(item.effect==='relay-repair'?{relayIntegrity:0}:{})},...(item.effect==='supply'?{deliveries:[]}: {}),...(item.effect==='archive'?{entries:[]}: {}),...(item.effect==='care-checkin'?{checkIns:[]}: {}),...(item.effect==='module-check'?{moduleChecks:[]}: {})};
 }
+// Integration seam for the campaign/realism branch: create the utility slot
+// exactly once on a fresh attempt. It deliberately preserves the actor,
+// narrative/recovery state, RNG, episode, terrain and all other game fields.
+// A second setup call must not refill charges or replace a live inventory,
+// even when it arrives before the first simulation tick.
+export function attachUtilityInventory(state,id) {
+  if(!state||typeof state!=='object'||state.status!=='playing'||state.time!==0||
+    !['don','ally'].includes(state.mode)||!state.episode||
+    'inventory' in state||!Object.isExtensible(state))return false;
+  state.inventory=createInventory(state.mode,id);
+  return true;
+}
 // Two existing fictional arena landmarks, never geographic coordinates.
 const SUPPLY_SITES=Object.freeze([
   Object.freeze({id:'staging',name:'Staging pad',x:0,z:31}),
