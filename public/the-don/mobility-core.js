@@ -151,10 +151,11 @@ export function stepMobility(s,dt,input={}){
  s.speed+=(craft.speed*(.45+.55*s.throttle)-s.speed)*Math.min(1,3*dt);
  s.bank+=((-dx*.26)-s.bank)*Math.min(1,5*dt);
  s.pitch+=((air||sub?dy*.18:0)-s.pitch)*Math.min(1,5*dt);
+ const oldX=p.x,oldY=p.y,oldZ=p.z;
  p.x=clamp(p.x+dx*22*craft.handling*dt,-72,72);
  if(air)p.y=clamp(p.y+dy*17*craft.handling*dt,23,115);
  if(sub)p.y=clamp(p.y+dy*10*craft.handling*dt,-58,-12);
- const oldZ=p.z;p.z-=s.speed*dt;
+ p.z-=s.speed*dt;
  const wanted={x:p.x-12,y:p.y+(air?2:0),z:p.z-25};
  for(const k of ['x','y','z'])s.wing[k]+=(wanted[k]-s.wing[k])*Math.min(1,3*dt);
  s.auxCooldown=Math.max(0,s.auxCooldown-dt);s.auxTime=Math.max(0,s.auxTime-dt);s.energy=Math.min(100,s.energy+dt*RESERVE_RECOVERY);
@@ -163,7 +164,12 @@ export function stepMobility(s,dt,input={}){
   s.support.held=Boolean(input.aux);
  }else if(input.aux)useAux(s);
  while(s.gate<s.gates.length&&p.z<=s.gates[s.gate].z){
-  const g=s.gates[s.gate],crossed=oldZ>=g.z,cleared=crossed&&Math.hypot(p.x-g.x,p.y-g.y)<=g.r;
+  const g=s.gates[s.gate],crossed=oldZ>=g.z;
+  // Evaluate the actual game-space ring crossing, not the end of the frame.
+  // A player can steer across the radius after passing the ring plane.
+  const fraction=crossed&&oldZ!==p.z?clamp((oldZ-g.z)/(oldZ-p.z),0,1):0;
+  const crossX=oldX+(p.x-oldX)*fraction,crossY=oldY+(p.y-oldY)*fraction;
+  const cleared=crossed&&Math.hypot(crossX-g.x,crossY-g.y)<=g.r;
   const marked=s.support?.marked===s.gate;
   if(cleared){
    s.cleared++;
