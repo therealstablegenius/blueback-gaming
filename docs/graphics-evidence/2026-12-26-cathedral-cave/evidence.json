@@ -1,0 +1,402 @@
+{
+  "before": [
+    {
+      "profile": "desktop",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": false,
+        "chamber_1": false,
+        "chamber_2": false,
+        "chamber_3": false,
+        "chamber_4": false,
+        "chamber_5": false,
+        "chamber_6": false,
+        "music_open": true,
+        "music_close": true,
+        "keyboard_chamber": true
+      },
+      "errors": [],
+      "boot_ms": 730,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          1024,
+          640
+        ],
+        "coarse": false,
+        "rm": false
+      }
+    },
+    {
+      "profile": "mobile",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "hit_KeyW": true,
+        "hit_KeyA": true,
+        "hit_KeyS": true,
+        "hit_KeyD": true,
+        "hit_Space": true,
+        "hit_KeyC": true,
+        "hit_ShiftLeft": true
+      },
+      "errors": [],
+      "boot_ms": 615,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          390,
+          844
+        ],
+        "coarse": true,
+        "rm": false
+      }
+    },
+    {
+      "profile": "tiny",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "hit_KeyW": true,
+        "hit_KeyA": true,
+        "hit_KeyS": true,
+        "hit_KeyD": true,
+        "hit_Space": true,
+        "hit_KeyC": true,
+        "hit_ShiftLeft": true
+      },
+      "errors": [],
+      "boot_ms": 464,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          320,
+          568
+        ],
+        "coarse": true,
+        "rm": true
+      }
+    },
+    {
+      "profile": "landscape",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "hit_KeyW": true,
+        "hit_KeyA": true,
+        "hit_KeyS": true,
+        "hit_KeyD": true,
+        "hit_Space": true,
+        "hit_KeyC": true,
+        "hit_ShiftLeft": true
+      },
+      "errors": [],
+      "boot_ms": 464,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          640,
+          360
+        ],
+        "coarse": true,
+        "rm": true
+      }
+    },
+    {
+      "profile": "short-desktop",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "keyboard_chamber": true
+      },
+      "errors": [],
+      "boot_ms": 628,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          640,
+          360
+        ],
+        "coarse": false,
+        "rm": true
+      }
+    },
+    {
+      "profile": "wide-touch",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": false,
+        "chamber_1": false,
+        "chamber_2": false,
+        "chamber_3": false,
+        "chamber_4": false,
+        "chamber_5": false,
+        "chamber_6": false,
+        "music_open": true,
+        "music_close": true,
+        "hit_KeyW": true,
+        "hit_KeyA": true,
+        "hit_KeyS": true,
+        "hit_KeyD": true,
+        "hit_Space": true,
+        "hit_KeyC": true,
+        "hit_ShiftLeft": true
+      },
+      "errors": [],
+      "boot_ms": 719,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          844,
+          390
+        ],
+        "coarse": true,
+        "rm": false
+      }
+    }
+  ],
+  "after": [
+    {
+      "profile": "desktop",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "keyboard_chamber": true
+      },
+      "errors": [],
+      "boot_ms": 956,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          1024,
+          640
+        ],
+        "coarse": false,
+        "rm": false
+      }
+    },
+    {
+      "profile": "mobile",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "hit_KeyW": true,
+        "hit_KeyA": true,
+        "hit_KeyS": true,
+        "hit_KeyD": true,
+        "hit_Space": true,
+        "hit_KeyC": true,
+        "hit_ShiftLeft": true
+      },
+      "errors": [],
+      "boot_ms": 2356,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          390,
+          844
+        ],
+        "coarse": true,
+        "rm": false
+      }
+    },
+    {
+      "profile": "tiny",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "hit_KeyW": true,
+        "hit_KeyA": true,
+        "hit_KeyS": true,
+        "hit_KeyD": true,
+        "hit_Space": true,
+        "hit_KeyC": true,
+        "hit_ShiftLeft": true
+      },
+      "errors": [],
+      "boot_ms": 460,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          320,
+          568
+        ],
+        "coarse": true,
+        "rm": true
+      }
+    },
+    {
+      "profile": "landscape",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "hit_KeyW": true,
+        "hit_KeyA": true,
+        "hit_KeyS": true,
+        "hit_KeyD": true,
+        "hit_Space": true,
+        "hit_KeyC": true,
+        "hit_ShiftLeft": true
+      },
+      "errors": [],
+      "boot_ms": 416,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          640,
+          360
+        ],
+        "coarse": true,
+        "rm": true
+      }
+    },
+    {
+      "profile": "short-desktop",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "keyboard_chamber": true
+      },
+      "errors": [],
+      "boot_ms": 433,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          640,
+          360
+        ],
+        "coarse": false,
+        "rm": true
+      }
+    },
+    {
+      "profile": "wide-touch",
+      "checks": {
+        "entry": true,
+        "walk": true,
+        "fly": true,
+        "open_chambers": true,
+        "chamber_1": true,
+        "chamber_2": true,
+        "chamber_3": true,
+        "chamber_4": true,
+        "chamber_5": true,
+        "chamber_6": true,
+        "music_open": true,
+        "music_close": true,
+        "hit_KeyW": true,
+        "hit_KeyA": true,
+        "hit_KeyS": true,
+        "hit_KeyD": true,
+        "hit_Space": true,
+        "hit_KeyC": true,
+        "hit_ShiftLeft": true
+      },
+      "errors": [],
+      "boot_ms": 585,
+      "render": {
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "buffer": [
+          844,
+          390
+        ],
+        "coarse": true,
+        "rm": false
+      }
+    }
+  ]
+}
