@@ -6,7 +6,8 @@ const ids=['A','B','C','bay0','bay1','repair','pause','resume'];
 const instructions='Select A or B and dispatch to an available bay. Wait for the shared carriage before dispatching another pallet. Install the reserved cartridge when a bay fails. C can start only when A and B have been delivered.';
 let s=C.create(),renderer,scene,camera,ready=false,dirty=true,last=0,acc=0,frame=0,visible=!document.hidden;
 const pallets={},keys={},hits=[],lights=[],tools=[],displays=[];
-const base=[-3.25,1.43,-.02],reserve=[3.25,1.43,-.02],toolPos=i=>[C.positions.bays[i]+.70,1.43,-.35];
+const base=C.QUARANTINE,reserve=C.RESERVE;
+let bridge,trolley,cable,hook,hookLamp;
 function textPlate(g,title,x,y,z,w=1,h=.28){
  const c=document.createElement('canvas');c.width=512;c.height=128;const ctx=c.getContext('2d');
  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;
@@ -17,11 +18,35 @@ function setPlate(mesh,text){if(mesh.userData.text===text)return;mesh.userData.t
 function metal(g,w,h,d,x,y,z,col=0x929fa3){let o=box(g,w,h,d,x,y,z,col);o.material.metalness=.52;o.material.roughness=.34;return o}
 function key(id,label,x,z){const b=box(scene,.66,.13,.42,x,1.465,z,0x375866);b.userData.action=id;hits.push(b);keys[id]=b;textPlate(scene,label,x,1.70,z+.20,.65,.19)}
 function cartridge(color){let g=new THREE.Group();metal(g,.34,.38,.29,0,.19,0,color);metal(g,.23,.075,.35,0,.42,0,0x314653);box(g,.27,.05,.24,0,.045,0,0xe1a049);scene.add(g);return g}
+function makeGantry(){
+ // Original procedural steelwork; no external models. Bridge moves along Z,
+ // trolley along X, cable scales vertically with the same core hook pose.
+ for(const x of [-3.85,3.85]){
+  metal(scene,.12,.16,4.55,x,3.82,0,0x5d717c);
+  for(const z of [-2.20,2.20]){
+   metal(scene,.15,3.82,.15,x,1.91,z,0x52626b);
+   metal(scene,.34,.08,.34,x,.04,z,0x626e74);
+  }
+ }
+ bridge=new THREE.Group();scene.add(bridge);
+ metal(bridge,7.72,.14,.17,0,3.69,0,0xc6974d);
+ for(const x of [-3.80,3.80])metal(bridge,.24,.19,.30,x,3.72,0,0x657a86);
+ trolley=new THREE.Group();scene.add(trolley);
+ metal(trolley,.32,.17,.35,0,3.57,0,0x4d626a);
+ metal(trolley,.19,.09,.21,0,3.49,0,0x263e4a);
+ cable=metal(scene,.025,1,.025,0,0,0,0xd1d5d1);
+ hook=new THREE.Group();scene.add(hook);
+ metal(hook,.15,.08,.16,0,.04,0,0xd0aa69);
+ hookLamp=box(hook,.09,.055,.07,0,.10,0,0x74898e);
+ hookLamp.material.emissive=new THREE.Color(0x173239);
+}
 function make(){
  renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  scene=new THREE.Scene();scene.background=new THREE.Color(0x263947);camera=new THREE.PerspectiveCamera(40,1,.1,80);scene.add(environment('reasoning'));scene.add(new THREE.HemisphereLight(0xe6f2ff,0x625549,1.2));
  const sun=new THREE.DirectionalLight(0xffeacb,2.2);sun.position.set(-3,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-6,right:6,top:5,bottom:-5,near:.5,far:20});sun.shadow.normalBias=.018;scene.add(sun);
  const table=model({model:'table'});table.scale.x=3.15;table.scale.z=2.8;scene.add(table);
+ // Table top 1.22; original tray bottoms 1.37. A supported deck closes the gap.
+ metal(scene,7.56,.15,4.48,0,1.295,0,0x6e7c81);
  for(const [id,x] of Object.entries({A:-2.4,B:0,C:2.4})){
   box(scene,.92,.03,.84,x,1.385,1.22,0x596b75);box(scene,.92,.03,.84,x,1.385,-1.38,0x40796b);
   const g=new THREE.Group();metal(g,.81,.105,.67,0,.053,0,0x596e79);const old=model({model:'cube'});old.scale.set(.62,.46,.54);old.position.y=.105;g.add(old);textPlate(g,id,0,.41,.30,.47,.18);
@@ -36,22 +61,24 @@ function make(){
  const spare=cartridge(0xd0aa69);tools.push(spare);box(scene,.62,.03,.58,base[0],1.385,base[2],0x693d32);box(scene,.62,.03,.58,reserve[0],1.385,reserve[2],0x5b7151);
  textPlate(scene,'QUARANTINE',base[0],1.89,-.32,.97,.23);textPlate(scene,'RESERVE',reserve[0],1.89,-.32,.85,.23);key('repair','REPAIR',reserve[0],.60);
  textPlate(scene,'COMPLETED PALLETS',0,2.23,-1.80,2.3,.32);textPlate(scene,'ONE SHARED LIFT · TWO BAYS',0,2.65,-1.80,3.1,.32);
+ makeGantry();
  scene.traverse(o=>{if(o.isMesh&&o.material.isMeshStandardMaterial){o.castShadow=true;o.receiveShadow=true}});
  new ResizeObserver(()=>{dirty=true;draw()}).observe(canvas);
 }
 function draw(){if(!ready||!dirty)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;const k=Math.max(1,1.45/camera.aspect);camera.position.set(0,5.8*k,8.5*k);camera.lookAt(0,1.45,0);camera.updateProjectionMatrix();renderer.render(scene,camera);dirty=false;}
-function lift(a,b,p){if(p<.25)return[a[0],a[1]+p*3.8,a[2]];if(p>.75)return[b[0],b[1]+(1-p)*3.8,b[2]];const q=(p-.25)*2;return[a[0]+(b[0]-a[0])*q,a[1]+.95,a[2]+(b[2]-a[2])*q]}
-function allowed(id){if(['A','B','C'].includes(id))return C.eligible(s,id);if(id==='bay0'||id==='bay1')return C.canDispatch(s,Number(id.at(-1)));if(id==='repair')return C.canRecover(s);if(id==='pause')return C.active(s)&&!s.paused;if(id==='resume')return s.paused;return false}
+function allowed(id){if(['A','B','C'].includes(id))return !s.paused&&C.eligible(s,id);if(id==='bay0'||id==='bay1')return C.canDispatch(s,Number(id.at(-1)));if(id==='repair')return C.canRecover(s);if(id==='pause')return C.active(s)&&!s.paused;if(id==='resume')return s.paused;return false}
 function visuals(){
  if(!ready)return;
  for(const id of ['A','B','C'])pallets[id].position.set(...C.palletPosition(s,id));
- for(let i=0;i<2;i++){const b=s.bays[i],bad=['fault','repair'].includes(b.phase);const col=bad?0xef835c:b.phase==='idle'?0x8ba4a0:0x58dfab;lights[i].material.color.setHex(col);lights[i].material.emissive.setHex(bad?0x9b3421:b.phase==='idle'?0x15332c:0x1b654b);setPlate(displays[i],b.phase==='idle'?'BAY '+(i+1)+' / READY':b.job+' / '+b.phase.toUpperCase());tools[i].position.set(...toolPos(i));}
- tools[2].position.set(...reserve);
- if(s.spare==='reserved'){
-  const t=s.transfer,p=t.elapsed/t.duration,idx=s.repairBay;
-  tools[idx].position.set(...(p<.5?lift(toolPos(idx),base,p*2):base));
-  tools[2].position.set(...(p<.5?reserve:lift(reserve,toolPos(idx),(p-.5)*2)));
- }else if(s.spare==='used'){tools[s.repairBay].position.set(...base);tools[2].position.set(...toolPos(s.repairBay));}
+ for(let i=0;i<2;i++){const b=s.bays[i],bad=['fault','repair'].includes(b.phase);const col=bad?0xef835c:b.phase==='idle'?0x8ba4a0:0x58dfab;lights[i].material.color.setHex(col);lights[i].material.emissive.setHex(bad?0x9b3421:b.phase==='idle'?0x15332c:0x1b654b);setPlate(displays[i],b.phase==='idle'?'BAY '+(i+1)+' / READY':b.job+' / '+b.phase.toUpperCase());}
+ const q=C.cranePose(s),[x,y,z]=q.hook;
+ bridge.position.z=z;trolley.position.set(x,0,z);
+ const length=C.GANTRY.hoistY-y;
+ cable.position.set(x,y+length*.5,z);cable.scale.y=length;
+ hook.position.set(x,y,z);
+ hookLamp.material.color.setHex(q.engaged?0x60d3a0:0x84949a);
+ hookLamp.material.emissive.setHex(q.engaged?0x1c7356:0x173239);
+ C.cartridgePositions(s).forEach((p,i)=>tools[i].position.set(...p));
  for(const [id,k] of Object.entries(keys)){const on=allowed(id),sel=s.selected===id;k.material.color.setHex(sel?0xe4b768:on?0x4ca594:0x364651);k.material.emissive.setHex(sel?0x6b451a:on?0x12372b:0);}
  dirty=true;
 }

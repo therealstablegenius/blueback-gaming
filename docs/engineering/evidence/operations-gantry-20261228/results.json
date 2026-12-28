@@ -1,0 +1,730 @@
+{
+  "asOf": "2026-12-28T14:56:00-06:00",
+  "base": "5d81ea5064bcc6a40819ed7825c44f158f3bdc58",
+  "main": "71b76d77df16750ffb655c01e3d572113383a564",
+  "method": "V8 isolate exact model and test bodies, ESM declarations stripped, sync assert and JSON clone shims; view syntax parsed with imports stripped",
+  "nativeNode": false,
+  "build": false,
+  "browser": false,
+  "graphics": false,
+  "live": false,
+  "baseline": [
+    {
+      "name": "dependency is locked until both deliveries",
+      "pass": true
+    },
+    {
+      "name": "mutual exclusion on carriage and bay",
+      "pass": true
+    },
+    {
+      "name": "fault halts B, reserve is conserved and repair resumes remaining work",
+      "pass": true
+    },
+    {
+      "name": "deterministic complete operation 545 ticks, replay exact",
+      "pass": true
+    },
+    {
+      "name": "alternate bay assignments conserve inventory",
+      "pass": true
+    },
+    {
+      "name": "no-fault scenario uses no spare",
+      "pass": true
+    },
+    {
+      "name": "pause freezes state and prevents progress",
+      "pass": true
+    },
+    {
+      "name": "pallet lift path keeps authored clearance and docks",
+      "pass": true
+    },
+    {
+      "name": "bounded trace and export only after finish",
+      "pass": true
+    }
+  ],
+  "candidate": [
+    {
+      "name": "dependency is locked until both deliveries",
+      "pass": true
+    },
+    {
+      "name": "mutual exclusion on carriage and bay",
+      "pass": true
+    },
+    {
+      "name": "fault halts B, reserve is conserved and repair resumes remaining work",
+      "pass": true
+    },
+    {
+      "name": "deterministic complete operation 545 ticks, replay exact",
+      "pass": true
+    },
+    {
+      "name": "alternate bay assignments conserve inventory",
+      "pass": true
+    },
+    {
+      "name": "no-fault scenario uses no spare",
+      "pass": true
+    },
+    {
+      "name": "pause freezes state and prevents progress",
+      "pass": true
+    },
+    {
+      "name": "pallet lift path keeps authored clearance and docks",
+      "pass": true
+    },
+    {
+      "name": "bounded trace and export only after finish",
+      "pass": true
+    },
+    {
+      "name": "paused selected pallet cannot dispatch or modify trace; resume works",
+      "pass": true
+    },
+    {
+      "name": "paused failed bay cannot reserve cartridge; resume repairs",
+      "pass": true
+    },
+    {
+      "name": "explicit hook and load path is continuous at all six phase boundaries",
+      "pass": true
+    },
+    {
+      "name": "pallet remains parked during approach then stays coupled to hook",
+      "pass": true
+    },
+    {
+      "name": "successive dispatch starts at prior resting hook without teleport",
+      "pass": true
+    },
+    {
+      "name": "two cartridge trips share a coherent midpoint and attached contact",
+      "pass": true
+    },
+    {
+      "name": "all 545 fault-run ticks keep finite bounded gantry and positive cable",
+      "pass": true
+    },
+    {
+      "name": "reset returns empty carriage and reserve to original stations",
+      "pass": true
+    }
+  ],
+  "mutations": [
+    {
+      "name": "pause selection",
+      "detected": [
+        "paused selected pallet cannot dispatch or modify trace; resume works"
+      ]
+    },
+    {
+      "name": "pause dispatch",
+      "detected": [
+        "paused selected pallet cannot dispatch or modify trace; resume works"
+      ]
+    },
+    {
+      "name": "pause recover",
+      "detected": [
+        "paused failed bay cannot reserve cartridge; resume repairs"
+      ]
+    },
+    {
+      "name": "carriage prior origin",
+      "detected": [
+        "successive dispatch starts at prior resting hook without teleport"
+      ]
+    },
+    {
+      "name": "hook attachment",
+      "detected": [
+        "explicit hook and load path is continuous at all six phase boundaries",
+        "pallet remains parked during approach then stays coupled to hook",
+        "two cartridge trips share a coherent midpoint and attached contact"
+      ]
+    },
+    {
+      "name": "repair midpoint",
+      "detected": [
+        "two cartridge trips share a coherent midpoint and attached contact"
+      ]
+    },
+    {
+      "name": "rest endpoint",
+      "detected": [
+        "pallet remains parked during approach then stays coupled to hook",
+        "two cartridge trips share a coherent midpoint and attached contact"
+      ]
+    }
+  ],
+  "identicalOutcome": true,
+  "baselineOutcome": {
+    "schema": "blueback-fictional-operations-v1",
+    "ticks": 545,
+    "completed": [
+      "A",
+      "B",
+      "C"
+    ],
+    "faultInjected": true,
+    "recoveries": 1,
+    "toolInventory": {
+      "online": 2,
+      "faulted": 0,
+      "spare": 0,
+      "reserved": 0,
+      "quarantined": 1
+    },
+    "events": [
+      {
+        "tick": 0,
+        "action": "select",
+        "detail": "A"
+      },
+      {
+        "tick": 0,
+        "action": "inbound",
+        "detail": "A"
+      },
+      {
+        "tick": 45,
+        "action": "dock",
+        "detail": "A"
+      },
+      {
+        "tick": 45,
+        "action": "select",
+        "detail": "B"
+      },
+      {
+        "tick": 45,
+        "action": "inbound",
+        "detail": "B"
+      },
+      {
+        "tick": 90,
+        "action": "dock",
+        "detail": "B"
+      },
+      {
+        "tick": 135,
+        "action": "fault",
+        "detail": "B"
+      },
+      {
+        "tick": 135,
+        "action": "repair",
+        "detail": "B"
+      },
+      {
+        "tick": 165,
+        "action": "work-complete",
+        "detail": "A"
+      },
+      {
+        "tick": 195,
+        "action": "recovered",
+        "detail": "B"
+      },
+      {
+        "tick": 195,
+        "action": "outbound",
+        "detail": "A"
+      },
+      {
+        "tick": 240,
+        "action": "delivered",
+        "detail": "A"
+      },
+      {
+        "tick": 310,
+        "action": "work-complete",
+        "detail": "B"
+      },
+      {
+        "tick": 310,
+        "action": "outbound",
+        "detail": "B"
+      },
+      {
+        "tick": 355,
+        "action": "delivered",
+        "detail": "B"
+      },
+      {
+        "tick": 355,
+        "action": "select",
+        "detail": "C"
+      },
+      {
+        "tick": 355,
+        "action": "inbound",
+        "detail": "C"
+      },
+      {
+        "tick": 400,
+        "action": "dock",
+        "detail": "C"
+      },
+      {
+        "tick": 500,
+        "action": "work-complete",
+        "detail": "C"
+      },
+      {
+        "tick": 500,
+        "action": "outbound",
+        "detail": "C"
+      },
+      {
+        "tick": 545,
+        "action": "delivered",
+        "detail": "C"
+      }
+    ],
+    "dropped": 0
+  },
+  "candidateOutcome": {
+    "schema": "blueback-fictional-operations-v1",
+    "ticks": 545,
+    "completed": [
+      "A",
+      "B",
+      "C"
+    ],
+    "faultInjected": true,
+    "recoveries": 1,
+    "toolInventory": {
+      "online": 2,
+      "faulted": 0,
+      "spare": 0,
+      "reserved": 0,
+      "quarantined": 1
+    },
+    "events": [
+      {
+        "tick": 0,
+        "action": "select",
+        "detail": "A"
+      },
+      {
+        "tick": 0,
+        "action": "inbound",
+        "detail": "A"
+      },
+      {
+        "tick": 45,
+        "action": "dock",
+        "detail": "A"
+      },
+      {
+        "tick": 45,
+        "action": "select",
+        "detail": "B"
+      },
+      {
+        "tick": 45,
+        "action": "inbound",
+        "detail": "B"
+      },
+      {
+        "tick": 90,
+        "action": "dock",
+        "detail": "B"
+      },
+      {
+        "tick": 135,
+        "action": "fault",
+        "detail": "B"
+      },
+      {
+        "tick": 135,
+        "action": "repair",
+        "detail": "B"
+      },
+      {
+        "tick": 165,
+        "action": "work-complete",
+        "detail": "A"
+      },
+      {
+        "tick": 195,
+        "action": "recovered",
+        "detail": "B"
+      },
+      {
+        "tick": 195,
+        "action": "outbound",
+        "detail": "A"
+      },
+      {
+        "tick": 240,
+        "action": "delivered",
+        "detail": "A"
+      },
+      {
+        "tick": 310,
+        "action": "work-complete",
+        "detail": "B"
+      },
+      {
+        "tick": 310,
+        "action": "outbound",
+        "detail": "B"
+      },
+      {
+        "tick": 355,
+        "action": "delivered",
+        "detail": "B"
+      },
+      {
+        "tick": 355,
+        "action": "select",
+        "detail": "C"
+      },
+      {
+        "tick": 355,
+        "action": "inbound",
+        "detail": "C"
+      },
+      {
+        "tick": 400,
+        "action": "dock",
+        "detail": "C"
+      },
+      {
+        "tick": 500,
+        "action": "work-complete",
+        "detail": "C"
+      },
+      {
+        "tick": 500,
+        "action": "outbound",
+        "detail": "C"
+      },
+      {
+        "tick": 545,
+        "action": "delivered",
+        "detail": "C"
+      }
+    ],
+    "dropped": 0
+  },
+  "pauseBaseline": {
+    "dispatch": true,
+    "mutated": true
+  },
+  "pauseCandidate": {
+    "dispatch": false,
+    "mutated": false
+  },
+  "repairBaseline": {
+    "recover": true,
+    "mutated": true
+  },
+  "repairCandidate": {
+    "recover": false,
+    "mutated": false
+  },
+  "workflowTriggers": {
+    "main": [
+      {
+        "path": ".github/workflows/anatomy-build.yml",
+        "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      mode: {description: 'probe (list the data) or build', default: 'probe'}",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/court-audit-gate.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"\n  push:\n    branches: [main]\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/deploy-azure.yml",
+        "trigger": "on:\n  push:\n    branches: [main, 'azure-**']\n  workflow_dispatch:\n",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/deploy-casino.yml",
+        "trigger": "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-aerospace-npc.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/npc-aerospace-core.js'\n      - 'axiom0-casino/floor/kc-air-npcs.js'\n      - 'axiom0-casino/floor/kc-3d.js'\n      - 'axiom0-casino/floor/kc-3d.html'\n      - 'deploy/check-kc-air-npcs.mjs'\n      - '.github/workflows/graphics-aerospace-npc.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-bullet-cab.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/bullet-cab.js'\n      - 'deploy/bullet-cab-paired.mjs'\n      - '.github/workflows/graphics-bullet-cab.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-domino-inspect.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'public/room.js'\n      - 'public/room.css'\n      - 'deploy/domino-inspect-pair.mjs'\n      - '.github/workflows/graphics-domino-inspect.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-doobe-classroom.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/story-engine.js'\n      - 'axiom0-casino/floor/doobeflunkin.html'\n      - 'axiom0-casino/floor/misfits.css'\n      - 'deploy/check-doobe-classroom.mjs'\n      - '.github/workflows/graphics-doobe-classroom.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-floor-domino.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/dominoes.js'\n      - 'axiom0-casino/floor/floor.css'\n      - 'deploy/check-floor-domino-*.mjs'\n      - '.github/workflows/graphics-floor-domino.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-gate.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'engine/axiom/**'\n      - 'assets/photoreal/**'\n      - 'axiom0-casino/floor/kc3d/*.glb'\n      - '.github/workflows/graphics-gate.yml'\n  workflow_dispatch:\n",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-i70-focus.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/test-i70-focus.mjs'\n      - 'deploy/i70-focus-pair.mjs'\n      - '.github/workflows/graphics-i70-focus.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-i70-road-wear.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/check-i70-road-wear.mjs'\n      - '.github/workflows/graphics-i70-road-wear.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-live.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/**'\n      - 'engine/axiom/**'\n      - 'deploy/build-*.mjs'\n      - 'deploy/basis-csp.mjs'\n      - 'src/site-assets.ts'\n      - 'local.mjs'\n      - 'package.json'\n      - '.github/workflows/graphics-live.yml'\n  workflow_dispatch:\n",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-truth-modal.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/truth-ave.*'\n      - 'axiom0-casino/floor/sexchun8.js'\n      - 'deploy/check-truth-modal-priority.mjs'\n      - '.github/workflows/graphics-truth-modal.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/homes-worker.yml",
+        "trigger": "on:\n  schedule:\n    - cron: '17 * * * *'   # every hour, all day, every day\n  workflow_dispatch:\n    inputs:\n      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/in-the-margin.yml",
+        "trigger": "on:\n  push:\n    branches: [main]\n    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']\n  schedule:\n    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)\n  workflow_dispatch:",
+        "deployLines": [
+          "run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc",
+          "run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc && sleep 30 && URL=\"$LIVE\" node in-the-margin/tests/play.mjs shots-live"
+        ]
+      },
+      {
+        "path": ".github/workflows/kc-municipal-release.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/kc-*.js'\n      - 'axiom0-casino/floor/kc-*.html'\n      - 'axiom0-casino/floor/kc-*.css'\n      - 'axiom0-casino/floor/public-safety-manager.js'\n      - 'axiom0-casino/floor/courtroom.js'\n      - 'axiom0-casino/floor/underground-store.js'\n      - 'axiom0-casino/floor/prison-sim.js'\n      - 'test-kc-map.mjs'\n      - 'test-public-safety-manager.mjs'\n      - 'deploy/build-casino.mjs'\n      - '.github/workflows/kc-municipal-release.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/london-gauge.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/live-feeds.js'\n      - 'deploy/test-london-gauge.mjs'\n      - 'deploy/check-london-gauge.mjs'\n      - 'deploy/check-anchorage-gauge.mjs'\n      - 'deploy/check-stl-gauge.mjs'\n      - '.github/workflows/london-gauge.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/map-worker.yml",
+        "trigger": "on:\n  schedule:\n    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made\n  workflow_dispatch:\n    inputs:\n      count: { description: 'How many places', default: '8' }\n      only: { description: 'Or just these ids, with commas', default: '' }",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/monitor.yml",
+        "trigger": "on:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n",
+        "deployLines": [
+          "workflow_run:",
+          "if: github.event_name == 'workflow_run'",
+          "run: echo \"conclusion=${{ github.event.workflow_run.conclusion }}\" >> \"$GITHUB_OUTPUT\"",
+          "if: github.event_name == 'workflow_run'"
+        ]
+      },
+      {
+        "path": ".github/workflows/reserve-voices.yml",
+        "trigger": "on:\n  push:\n    branches: [main]\n    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']\n  workflow_dispatch:",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/scream-release-gate.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'public/no-one-can-hear-you-scream/**'\n      - 'tests/no-one-can-hear-you-scream/**'\n      - '.github/workflows/scream-release-gate.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/the-don-release-gate.yml",
+        "trigger": "on:\n  push:\n    branches: [the-don-release]",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/voice-worker.yml",
+        "trigger": "on:\n  schedule:\n    - cron: '23 9 * * *'   # 3:23 AM Central\n  workflow_dispatch:\n  push:\n    branches: [voices]     # record there first, so nothing goes live half voiced",
+        "deployLines": []
+      }
+    ],
+    "parent": [
+      {
+        "path": ".github/workflows/anatomy-build.yml",
+        "trigger": "on:\n  workflow_dispatch:\n    inputs:\n      mode: {description: 'probe (list the data) or build', default: 'probe'}",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/court-audit-gate.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"\n  push:\n    branches: [main]\n    paths:\n      - \"sim/court/**\"\n      - \".github/workflows/court-audit-gate.yml\"\n      - \"package-lock.json\"\n      - \"package.json\"",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/deploy-azure.yml",
+        "trigger": "on:\n  push:\n    branches: [main, 'azure-**']\n  workflow_dispatch:\n",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/deploy-casino.yml",
+        "trigger": "on:\n  push:\n    branches: [main]\n  workflow_dispatch:\n",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/deploy-school-simulators.yml",
+        "trigger": "on:\n  push:\n    branches: ['school/simulation-laboratory-rooms-20261226']\n    paths:\n      - 'school-simulators/**'\n      - 'wrangler.school-simulators*.jsonc'\n      - '.github/workflows/deploy-school-simulators.yml'\n  workflow_dispatch:",
+        "deployLines": [
+          "npx wrangler deploy --config wrangler.school-simulators.jsonc"
+        ]
+      },
+      {
+        "path": ".github/workflows/graphics-aerospace-npc.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/npc-aerospace-core.js'\n      - 'axiom0-casino/floor/kc-air-npcs.js'\n      - 'axiom0-casino/floor/kc-3d.js'\n      - 'axiom0-casino/floor/kc-3d.html'\n      - 'deploy/check-kc-air-npcs.mjs'\n      - '.github/workflows/graphics-aerospace-npc.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-bullet-cab.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/bullet-cab.js'\n      - 'deploy/bullet-cab-paired.mjs'\n      - '.github/workflows/graphics-bullet-cab.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-domino-inspect.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'public/room.js'\n      - 'public/room.css'\n      - 'deploy/domino-inspect-pair.mjs'\n      - '.github/workflows/graphics-domino-inspect.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-doobe-classroom.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/story-engine.js'\n      - 'axiom0-casino/floor/doobeflunkin.html'\n      - 'axiom0-casino/floor/misfits.css'\n      - 'deploy/check-doobe-classroom.mjs'\n      - '.github/workflows/graphics-doobe-classroom.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-floor-domino.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/dominoes.js'\n      - 'axiom0-casino/floor/floor.css'\n      - 'deploy/check-floor-domino-*.mjs'\n      - '.github/workflows/graphics-floor-domino.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-gate.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'engine/axiom/**'\n      - 'assets/photoreal/**'\n      - 'axiom0-casino/floor/kc3d/*.glb'\n      - '.github/workflows/graphics-gate.yml'\n  workflow_dispatch:\n",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-i70-focus.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/test-i70-focus.mjs'\n      - 'deploy/i70-focus-pair.mjs'\n      - '.github/workflows/graphics-i70-focus.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-i70-road-wear.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/i70.js'\n      - 'deploy/check-i70-road-wear.mjs'\n      - '.github/workflows/graphics-i70-road-wear.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-live.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/**'\n      - 'engine/axiom/**'\n      - 'deploy/build-*.mjs'\n      - 'deploy/basis-csp.mjs'\n      - 'src/site-assets.ts'\n      - 'local.mjs'\n      - 'package.json'\n      - '.github/workflows/graphics-live.yml'\n  workflow_dispatch:\n",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/graphics-truth-modal.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/truth-ave.*'\n      - 'axiom0-casino/floor/sexchun8.js'\n      - 'deploy/check-truth-modal-priority.mjs'\n      - '.github/workflows/graphics-truth-modal.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/homes-worker.yml",
+        "trigger": "on:\n  schedule:\n    - cron: '17 * * * *'   # every hour, all day, every day\n  workflow_dispatch:\n    inputs:\n      force: { description: 'Load the drop even if it is unchanged or much smaller', type: boolean, default: false }",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/in-the-margin.yml",
+        "trigger": "on:\n  push:\n    branches: [main]\n    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']\n  schedule:\n    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)\n  workflow_dispatch:",
+        "deployLines": [
+          "run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc",
+          "run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc && sleep 30 && URL=\"$LIVE\" node in-the-margin/tests/play.mjs shots-live"
+        ]
+      },
+      {
+        "path": ".github/workflows/kc-municipal-release.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/kc-*.js'\n      - 'axiom0-casino/floor/kc-*.html'\n      - 'axiom0-casino/floor/kc-*.css'\n      - 'axiom0-casino/floor/public-safety-manager.js'\n      - 'axiom0-casino/floor/courtroom.js'\n      - 'axiom0-casino/floor/underground-store.js'\n      - 'axiom0-casino/floor/prison-sim.js'\n      - 'test-kc-map.mjs'\n      - 'test-public-safety-manager.mjs'\n      - 'deploy/build-casino.mjs'\n      - '.github/workflows/kc-municipal-release.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/london-gauge.yml",
+        "trigger": "on:\n  pull_request:\n    paths:\n      - 'axiom0-casino/floor/live-feeds.js'\n      - 'deploy/test-london-gauge.mjs'\n      - 'deploy/check-london-gauge.mjs'\n      - 'deploy/check-anchorage-gauge.mjs'\n      - 'deploy/check-stl-gauge.mjs'\n      - '.github/workflows/london-gauge.yml'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/map-worker.yml",
+        "trigger": "on:\n  schedule:\n    - cron: '41 4 * * *'   # 10:41 PM Central (11:41 PM in summer), before the night's episodes are made\n  workflow_dispatch:\n    inputs:\n      count: { description: 'How many places', default: '8' }\n      only: { description: 'Or just these ids, with commas', default: '' }",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/monitor.yml",
+        "trigger": "on:\n  schedule:\n    - cron: '*/10 * * * *'\n    - cron: '7 * * * *'   # hourly: real-browser game boot test\n  workflow_run:\n    workflows: ['Deploy casino (bluebackgaming worker)']\n    types: [completed]\n  workflow_dispatch:\n",
+        "deployLines": [
+          "workflow_run:",
+          "if: github.event_name == 'workflow_run'",
+          "run: echo \"conclusion=${{ github.event.workflow_run.conclusion }}\" >> \"$GITHUB_OUTPUT\"",
+          "if: github.event_name == 'workflow_run'"
+        ]
+      },
+      {
+        "path": ".github/workflows/reserve-voices.yml",
+        "trigger": "on:\n  push:\n    branches: [main]\n    paths: ['reserve/**', '.github/workflows/reserve-voices.yml']\n  workflow_dispatch:",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/school-simkit-qa.yml",
+        "trigger": "on:\n  push:\n    branches: ['school/simulation-laboratory-rooms-20261226']\n  pull_request:\n    paths:\n      - 'institute/**'\n      - 'axiom0-casino/floor/*-school.*'\n      - 'axiom0-casino/floor/simkit-*'\n      - 'deploy/build-casino.mjs'\n      - 'src/site-assets.ts'",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/the-don-release-gate.yml",
+        "trigger": "on:\n  push:\n    branches: [the-don-release]",
+        "deployLines": []
+      },
+      {
+        "path": ".github/workflows/voice-worker.yml",
+        "trigger": "on:\n  schedule:\n    - cron: '23 9 * * *'   # 3:23 AM Central\n  workflow_dispatch:\n  push:\n    branches: [voices]     # record there first, so nothing goes live half voiced",
+        "deployLines": []
+      }
+    ]
+  },
+  "currentMainRuns": [
+    [
+      52382878927,
+      "Deploy casino (bluebackgaming worker)",
+      "completed",
+      "success"
+    ],
+    [
+      52382878871,
+      "Deploy casino to Azure",
+      "completed",
+      "failure"
+    ]
+  ],
+  "schoolRuns": [
+    [
+      52068503543,
+      "school QA",
+      "failure"
+    ],
+    [
+      52068503539,
+      "school deploy",
+      "success"
+    ]
+  ]
+}
