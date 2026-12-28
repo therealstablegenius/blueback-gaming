@@ -1,0 +1,21 @@
+3D ACTION PASS /simulation-lab/vehicle-practice.html?vehicle=aircraft
+3D ACTION PASS /simulation-lab/practice3d.html?lab=atc
+3D ACTION PASS /simulation-lab/practice3d.html?lab=aircraft-engine
+3D ACTION PASS /simulation-lab/vehicle-practice.html?vehicle=helicopter
+3D ACTION PASS /simulation-lab/practice3d.html?lab=airplane-preflight
+3D ACTION PASS /simulation-lab/practice3d.html?lab=cdl
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: /simulation-lab/vehicle-practice.html?vehicle=triples
+    at file:///workspace/scratch/ec614bf7c273/blackrepo/school-simulators/immersive-browser.mjs:12:486 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

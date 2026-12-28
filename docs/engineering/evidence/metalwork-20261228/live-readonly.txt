@@ -1,0 +1,17 @@
+2026-12-28T05:55:08-06:00
+/simulation-lab/practice3d.html?lab=blacksmith | 200 text/html https://bluebackgaming.com/simulation-lab/practice3d.html?lab=blacksmith
+/simulation-lab/ | 200 text/html https://bluebackgaming.com/simulation-lab/
+/health | 200 application/json; charset=utf-8 https://bluebackgaming.com/health
+/casino-floor/ | 200 text/html https://bluebackgaming.com/casino-floor/
+/diesel | 200 text/html https://bluebackgaming.com/casino-floor/diesel.html
+/kc-3d | 200 text/html https://bluebackgaming.com/casino-floor/kc-3d.html
+/london | 200 text/html https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn
+/simulation-lab/metalwork-room.html | 404 text/plain;charset=utf-8 https://bluebackgaming.com/simulation-lab/metalwork-room.html
+/ | 200 text/html https://bluebackgaming.com/
+/simulation-lab/metal-room.html | 404 text/plain;charset=utf-8 https://bluebackgaming.com/simulation-lab/metal-room.html
+/i70 | 200 text/html https://bluebackgaming.com/casino-floor/i70.html
+/build.json | 200 application/json https://bluebackgaming.com/build.json
+/river-run | 200 text/html https://bluebackgaming.com/casino-floor/riverboat.html
+/train | 200 text/html https://bluebackgaming.com/casino-floor/bullet-train.html
+/truth-ave | 200 text/html https://bluebackgaming.com/casino-floor/truth-ave.html
+{"commit": "1b2405d45bf5c1654bd03051095586ec12e5153e", "builtAt": "2026-12-28T08:22:15.486Z", "fingerprint": "ad69ecc0966758fbfa1637b047fb74b48a1406d94dfbf33358cdf197ef8deb05"}
