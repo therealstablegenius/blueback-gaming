@@ -58,3 +58,20 @@ body .sx8.tv{transform:none!important;transition:none;left:0;right:0;top:0;botto
 body .sx8.tv .sx8-v{grid-column:1;grid-row:1/5;margin:0}body .sx8.tv>:not(.sx8-v){grid-column:2;min-width:0}body .sx8.tv .sx8-say{width:100%;margin-top:4px;padding:0 8px}body .sx8.tv .sx8-now{white-space:normal;max-height:4.2em}}
 @media (orientation:landscape) and (max-height:500px){
 body:has(.sx8.tv) :is(#stage,#hud,#line,.page){right:334px}body:has(.sx8.tv) #hud{padding:8px}body:has(.sx8.tv) #count{top:8px;right:60px}body:has(.sx8.tv) #pause{top:8px;right:8px}body .sx8.tv{transform:none!important;transition:none;left:auto;right:4px;top:4px;bottom:auto}}
+
+/* Keeper's default upper-right radio dock shares the old counter/pause row.
+   Keep the radio unchanged and give these two game HUD controls their own
+   left-side row. On upright phones keep it above the GPS strip and touch pad. */
+body:has(.sx8-dock-tr) #hud #pause,
+body:has(.sx8-dock-tr) #hud #count{top:max(178px,calc(env(safe-area-inset-top) + 166px));right:auto;bottom:auto}
+body:has(.sx8-dock-tr) #hud #pause{left:max(14px,env(safe-area-inset-left))}
+body:has(.sx8-dock-tr) #hud #count{left:max(70px,calc(env(safe-area-inset-left) + 56px))}
+@media (max-height:500px){
+body:has(.sx8-dock-tr) #hud #pause,
+body:has(.sx8-dock-tr) #hud #count{top:max(156px,calc(env(safe-area-inset-top) + 144px))}
+}
+@media (orientation:portrait) and (max-width:900px){
+body:has(.sx8-dock-tr) #hud #pause,
+body:has(.sx8-dock-tr) #hud #count{top:auto;bottom:34px}
+body:has(.sx8-dock-tr) #hud:not([hidden])~#line{bottom:282px}
+}

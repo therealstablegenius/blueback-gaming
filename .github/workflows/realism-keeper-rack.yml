@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'axiom0-casino/floor/keeper-view.js'
+      - 'axiom0-casino/floor/keeper.css'
       - 'tests/realism/keeper-rack-*'
       - '.github/workflows/realism-keeper-rack.yml'
 permissions:
