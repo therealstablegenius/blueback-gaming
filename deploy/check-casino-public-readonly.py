@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Public GET-only release diagnosis. Never authenticate, mutate, wager, or bypass access controls."""
+from urllib.request import Request, urlopen, HTTPRedirectHandler, build_opener
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit, quote
+import hashlib, re, json, time, datetime
+from pathlib import Path
+ORIGIN='https://bluebackgaming.com'
+MAX=3*1024*1024
+class SameOrigin(HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if urlsplit(newurl).scheme != 'https' or urlsplit(newurl).netloc != 'bluebackgaming.com':
+            raise HTTPError(req.full_url,code,"External redirect held",headers,fp)
+        return super().redirect_request(req,fp,code,msg,headers,newurl)
+opener=build_opener(SameOrigin())
+def get(path):
+    if not path.startswith('/') or path.startswith('//') or any(ch in path for ch in ['\\','\r','\n']):
+        raise ValueError('invalid path')
+    req=Request(ORIGIN+path,method='GET',headers={'User-Agent':'Blueback public read-only release QA/1.0','Accept':'*/*','Cache-Control':'no-cache'})
+    result={'path':path,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat()}
+    try:
+        try: res=opener.open(req,timeout=12)
+        except HTTPError as e: res=e
+        with res:
+            data=res.read(MAX+1); h=res.headers; status=res.code
+            raw=data[:8000].lower()
+            kind='cloudflare-challenge' if h.get('CF-Mitigated','').lower()=='challenge' or b'just a moment' in raw or b'cf-chl-' in raw else 'access-denied-page' if status==403 and (b'access denied' in raw or b'forbidden' in raw) else 'http-response'
+            result.update(status=status, final_path=urlsplit(res.geturl()).path,content_type=h.get('Content-Type',''),server=h.get('Server',''),cf_cache=h.get('CF-Cache-Status',''),cf_mitigated=h.get('CF-Mitigated',''),kind=kind,bytes=len(data),bounded=len(data)<=MAX,sha256=hashlib.sha256(data).hexdigest() if len(data)<=MAX else None)
+            print('PROBE',json.dumps(result),flush=True)
+            return result,data if len(data)<=MAX else b''
+    except (URLError,TimeoutError,OSError) as exc:
+        result.update(status=None,kind=type(exc).__name__,error=str(exc)[:180])
+        print('PROBE',json.dumps(result),flush=True);return result,b''
+paths=['/health','/build.json','/verify-audio.html','/','/casino-floor/','/kc-3d','/the-don-saga/index.html','/the-don-saga/cuban-smoke/index.html','/the-don-saga/truth-after-cuba/index.html','/casino-floor/floor.js','/casino-audio.js','/voice/welcome.mp3','/voice/classic.mp3']
+records={p:[get(p)] for p in paths}
+failed=[p for p,v in records.items() if v[-1][0].get('status')!=200 or v[-1][0].get('kind')!='http-response']
+if failed:
+    time.sleep(25)
+    for p in failed: records[p].append(get(p))
+manifest_result,raw=records['/build.json'][-1]
+hash_checks=[]
+manifest=None
+if manifest_result.get('status')==200:
+    try:
+        m=json.loads(raw)
+        assert isinstance(m['id'],str) and re.fullmatch(r'[A-Za-z0-9._-]{1,80}',m['id'])
+        assert isinstance(m['controls'],dict) and len(m['controls'])<=30
+        assert isinstance(m['sha256'],dict)
+        manifest={k:m.get(k) for k in ('id','commit','builtAt')}
+        for file in list(m['controls'])+['voice/welcome.mp3','voice/classic.mp3']:
+            if not re.fullmatch(r'[A-Za-z0-9._/-]+',file) or '..' in file.split('/') or file.startswith('/'): raise ValueError('unsafe manifest path')
+            path='/'+file; expected=m['sha256'][path]
+            assert re.fullmatch('[a-f0-9]{64}',expected)
+            served=path+'?build='+quote(m['id']) if file.endswith('.js') else path
+            result,data=get(served)
+            if result.get('status')!=200:
+                time.sleep(1); result,data=get(served)
+            stamp=not file.endswith('.js') or data.startswith(('// Blueback Gaming build '+m['id']).encode())
+            markers=all(isinstance(marker,str) and marker.encode() in data for marker in m['controls'].get(file,[]))
+            check={'path':path,'status':result.get('status'),'hash_match':result.get('sha256')==expected,'build_stamp':stamp,'controls':markers}
+            hash_checks.append(check);print('HASH',json.dumps(check),flush=True)
+    except (KeyError,ValueError,TypeError,AssertionError) as exc: manifest={'error':type(exc).__name__+': '+str(exc)[:160]}
+health_result,health_data=records['/health'][-1]
+health_json=False
+if health_result.get('status')==200:
+    try: health_json=isinstance(json.loads(health_data),dict)
+    except (ValueError,TypeError): pass
+pages=['/verify-audio.html','/','/casino-floor/','/kc-3d','/the-don-saga/index.html','/the-don-saga/cuban-smoke/index.html','/the-don-saga/truth-after-cuba/index.html']
+page_valid={}
+for p in pages:
+    r,d=records[p][-1]
+    page_valid[p]=r.get('status')==200 and 'html' in r.get('content_type','').lower() and r.get('kind')=='http-response'
+summary={'requests':{p:[r for r,d in v] for p,v in records.items()},'manifest':manifest,'health_json':health_json,'html_pages':page_valid,'hash_checks':hash_checks,'hash_passed':sum(all(c[k] for k in ('hash_match','build_stamp','controls')) and c['status']==200 for c in hash_checks),'read_only':True,'release_ready':False}
+summary['release_ready']=health_json and all(page_valid.values()) and bool(hash_checks) and summary['hash_passed']==len(hash_checks) and manifest and 'error' not in manifest
+Path('casino-public-readonly-evidence').mkdir(exist_ok=True)
+Path('casino-public-readonly-evidence/report.json').write_text(json.dumps(summary,indent=2))
+print('PUBLIC_QA_SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='requests'}))
+raise SystemExit(0 if summary['release_ready'] else 1)

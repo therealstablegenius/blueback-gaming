@@ -1,0 +1,28 @@
+name: Casino production GET-only integrity diagnostic (reserve)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/casino-public-readonly-reserve.yml'
+      - 'deploy/check-casino-public-readonly.py'
+permissions:
+  contents: read
+jobs:
+  public_get:
+    if: github.head_ref == 'reserve/casino-public-readonly-probe-20261229-0227'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          sparse-checkout: deploy/check-casino-public-readonly.py
+          sparse-checkout-cone-mode: false
+      - name: GET-only public origin, bounded retry and manifest SHA-256
+        run: python3 deploy/check-casino-public-readonly.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: casino-public-readonly-evidence
+          path: casino-public-readonly-evidence/
+          if-no-files-found: warn
