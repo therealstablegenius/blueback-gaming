@@ -425,4 +425,6 @@ export const RESOURCES = Object.freeze([
   ["City / regional","KCPL Community Learning Specialists","Library information on community learning specialists and their areas of focus.","https://kclibrary.org/learning"],
   ["State / regional GIS","Vermont open geodata portal","Search the statewide GIS catalog and check each layer’s metadata and reuse conditions.","https://geodata.vermont.gov/"],
   ["State / regional GIS","Vermont open geodata policy","State guidance on access, reuse restrictions, and source metadata.","https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html"],
+  ["State / regional GIS","South Dakota DOT GIS directory","State transportation GIS program reference and public contact resources; inspect each dataset’s coverage and access terms.","https://dot.sd.gov/inside-sddot/forms-publications/maps/gis/"],
+  ["State / regional GIS","South Dakota natural resources data and mapping","State environmental data and map index; consult official publisher for current information and layer terms.","https://danr.sd.gov/Press/DataAndMapping.aspx"],
 ].map(([group,name,description,url]) => Object.freeze({ group,name,description,url })));

@@ -65,7 +65,7 @@ test('public service catalog includes city, state and federal sources with uniqu
  const expected=base.entries.map(r=>r.url===branch.source?{...r,description:r.description+schools.existing_stop.label}:parks.has(r.url)?{...r,description:r.description+'; Council District 3 (publisher reference)'}:r)
   .concat([...prior.entries,...water.entries,...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries,...schools.entries,...additionalPublicLinks.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
  const ordered=rows=>[...rows].sort((a,b)=>a.url.localeCompare(b.url));
- assert.equal(RESOURCES.length,423);
+ assert.equal(RESOURCES.length,425);
  assert.deepEqual(ordered(RESOURCES),ordered(expected));
  assert.equal(new Set(RESOURCES.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,RESOURCES.length);
  for(const r of water.entries){assert.ok(r.publisher&&r.source_id&&r.review_date&&r.terms&&r.geographic_extent);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
@@ -756,4 +756,8 @@ test('qualified KC library, MARC, Virginia and Montana resource links preserve s
  assert.equal(d.entries.length,7);assert.equal(d.total_candidate_links,380);assert.equal(d.new_map_stops,0);
  for(const r of d.entries){assert.equal(RESOURCES.filter(x=>x.url===r.url&&x.name===r.name&&x.description===r.description).length,1);assert.ok(r.publisher_http.ok&&r.terms_http.ok&&r.source_id&&r.terms&&r.crs);assert.equal(r.imported_records,0);assert.ok(!r.geometry_ready&&!r.gameplay_verified&&!r.live_integrated);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
  for(const r of d.held)assert.ok(!RESOURCES.some(x=>x.url===r.url));
+});
+
+test('December 29 South Dakota public directories are qualified static links; Ivanhoe held, no stops or live records',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-ivanhoe-south-dakota-20261229.json'));assert.equal(d.entries.length,2);assert.equal(d.new_map_stops,0);assert.equal(d.candidate_total,425);for(const r of d.entries){assert.equal(RESOURCES.filter(x=>x.name===r.name&&x.url===r.url&&x.description===r.description).length,1);assert.equal(r.publisher_http.status,200);assert.equal(r.terms_http.status,200);assert.equal(r.imported_records,0);assert.ok(!r.geometry_ready&&!r.live_integrated&&!r.gameplay_verified);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}assert.ok(d.held.every(r=>!RESOURCES.some(x=>x.url===r.url)));assert.equal(THIRD_TOUR.length,58);
 });
