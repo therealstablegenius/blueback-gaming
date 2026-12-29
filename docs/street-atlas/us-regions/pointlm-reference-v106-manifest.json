@@ -1,0 +1,1326 @@
+{
+  "version": 106,
+  "source": "US Census Bureau TIGER/Line 2026 POINTLM",
+  "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/",
+  "source_release": "2026-10-14",
+  "archive_index_date": "2026-10-06",
+  "source_crs": "NAD83 EPSG:4269",
+  "output_crs": "WGS84 EPSG:4326; longitude, latitude",
+  "terms": "https://www2.census.gov/geo/tiger/TIGER2026/Documentation/",
+  "license": "U.S. Census Bureau public domain; credit U.S. Census Bureau TIGER/Line 2026",
+  "scope": "Screened reference-only point features, not public access confirmation, street identities, gameplay or routes",
+  "run_id": 52455335288,
+  "tested_commit": "05a764488702e36d43a56bba1524a6d3abb8687f",
+  "offline_replay": "EXACT manifest and output SHA-256 reverified for all 51 state/DC archives",
+  "artifact": {
+    "id": 18116168534,
+    "sha256": "de2b03b49e465770ea31fd916d908af63b3a6905c53170f319431f2af27cd520",
+    "bytes": 1850931,
+    "expires_at": "2027-01-12T05:20:16Z",
+    "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/52455335288/artifacts/18116168534"
+  },
+  "summary": {
+    "archives_checksum_valid": 51,
+    "class_counts": {
+      "C3022": 62908,
+      "C3078": 14,
+      "K2181": 2,
+      "K2184": 165,
+      "K2185": 14,
+      "K2186": 35,
+      "K2187": 6,
+      "K2188": 186,
+      "K2195": 379
+    },
+    "distinct_reference_point_ids": 63709,
+    "gameplay_verified": 0,
+    "held_cross_state_conflicting_ids": 0,
+    "mo_i70_reference_context_within_3km": 4,
+    "mo_state_associations": 615,
+    "new_playable_streets": 0,
+    "runtime_mapped": 0,
+    "spawn_eligible": 0,
+    "state_archives_requested": 51,
+    "state_archives_screened": 51,
+    "state_associations": 63709,
+    "counts": {
+      "dual_reader_valid_rows": 63709,
+      "excluded_class_or_name": 1032942,
+      "held_conflicting_ids": 0,
+      "raw_rows": 1096651
+    }
+  },
+  "states": [
+    {
+      "accepted_state_associations": 5,
+      "archive_index_date": "2026-10-06",
+      "bytes": 289071,
+      "class_counts": {
+        "C3022": 1,
+        "K2184": 3,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 5,
+        "excluded_class_or_name": 11233,
+        "held_conflicting_ids": 0,
+        "raw_rows": 11238
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "01-pointlm-v106.jsonl.gz",
+      "output_sha256": "54bb61a36b3c6c0c6d1a0eac46b9beb02b871d0cf154fc3c2b64973eb12ecc73",
+      "sha256": "2b3903f16397e94c37484a9e8b383656fcd0dd33c3efb38b818e0f0005c859de",
+      "state_fips": "01",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_01_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 3160,
+      "archive_index_date": "2026-10-06",
+      "bytes": 287937,
+      "class_counts": {
+        "C3022": 3159,
+        "K2188": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 3160,
+        "excluded_class_or_name": 6110,
+        "held_conflicting_ids": 0,
+        "raw_rows": 9270
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "02-pointlm-v106.jsonl.gz",
+      "output_sha256": "a48d056079188472317ea4f83422ed9c4c6e09056d5afce8c2ff5c2a2a26c224",
+      "sha256": "e7cbba03b8f77f27ab3efb97f6633278c809e663bc4405f4e537e1835fa43dea",
+      "state_fips": "02",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_02_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 48,
+      "archive_index_date": "2026-10-06",
+      "bytes": 579069,
+      "class_counts": {
+        "C3022": 25,
+        "K2184": 1,
+        "K2188": 16,
+        "K2195": 6
+      },
+      "counts": {
+        "dual_reader_valid_rows": 48,
+        "excluded_class_or_name": 24989,
+        "held_conflicting_ids": 0,
+        "raw_rows": 25037
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "04-pointlm-v106.jsonl.gz",
+      "output_sha256": "9e0b17effeae06471cc17a48cec7174fdf532cc531bd0eca02f68ba95b5f0c36",
+      "sha256": "c824054286895aed5b610eaa9b88623f7fb0cd4b27eccb0a0085b6d8c9d15c2e",
+      "state_fips": "04",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_04_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1410,
+      "archive_index_date": "2026-10-06",
+      "bytes": 615536,
+      "class_counts": {
+        "C3022": 1402,
+        "K2184": 5,
+        "K2188": 2,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1410,
+        "excluded_class_or_name": 19027,
+        "held_conflicting_ids": 0,
+        "raw_rows": 20437
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "05-pointlm-v106.jsonl.gz",
+      "output_sha256": "791ecbad22b9654d78f2fa9299384fb3b37b8c18c4d0269a0384edfbc5b7b7dd",
+      "sha256": "275e911c1668d8c853e624a284efe362ee3e3fa481cb371ae60ae1ef5c3ed515",
+      "state_fips": "05",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_05_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 6235,
+      "archive_index_date": "2026-10-06",
+      "bytes": 2453359,
+      "class_counts": {
+        "C3022": 5915,
+        "C3078": 2,
+        "K2184": 14,
+        "K2185": 5,
+        "K2188": 2,
+        "K2195": 297
+      },
+      "counts": {
+        "dual_reader_valid_rows": 6235,
+        "excluded_class_or_name": 93529,
+        "held_conflicting_ids": 0,
+        "raw_rows": 99764
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "06-pointlm-v106.jsonl.gz",
+      "output_sha256": "484bbe9cb17cb174d9737f944acaddaa76e816b2dade4ba63b20c24261259ff6",
+      "sha256": "a63195e9a722ebbdaedb6d5cd6c1283b71e9317a3137e7acd55099a0d70f7d47",
+      "state_fips": "06",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_06_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 3366,
+      "archive_index_date": "2026-10-06",
+      "bytes": 622240,
+      "class_counts": {
+        "C3022": 3357,
+        "C3078": 1,
+        "K2184": 2,
+        "K2188": 4,
+        "K2195": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 3366,
+        "excluded_class_or_name": 18836,
+        "held_conflicting_ids": 0,
+        "raw_rows": 22202
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "08-pointlm-v106.jsonl.gz",
+      "output_sha256": "f29058de5e7b5f593c7e079d96d89f6c8cdb44179a4f5a64fbf13d26d142b895",
+      "sha256": "b1f2ee115ce317f97d1390b0c42e1b324afc676d1ea08f43479e1508200b16b5",
+      "state_fips": "08",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_08_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1167,
+      "archive_index_date": "2026-10-06",
+      "bytes": 310707,
+      "class_counts": {
+        "C3022": 1162,
+        "K2184": 3,
+        "K2187": 1,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1167,
+        "excluded_class_or_name": 9324,
+        "held_conflicting_ids": 0,
+        "raw_rows": 10491
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "09-pointlm-v106.jsonl.gz",
+      "output_sha256": "4e829d633479673c4ba1b6bee3c921028f148b12c7ed2651205371067e5f44b9",
+      "sha256": "7433fc4c02a9b4ab562999e19227632635be652a7fcb5e89be0727848f2160ba",
+      "state_fips": "09",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_09_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 19,
+      "archive_index_date": "2026-10-06",
+      "bytes": 144450,
+      "class_counts": {
+        "C3022": 18,
+        "K2184": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 19,
+        "excluded_class_or_name": 5189,
+        "held_conflicting_ids": 0,
+        "raw_rows": 5208
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "10-pointlm-v106.jsonl.gz",
+      "output_sha256": "ca5dcc7de9a851189c5999a3b1f1206127e83f4e4b45f2e83d3a277623689f74",
+      "sha256": "e980e68e61148d6295a5155d84c6e21951e9988f362713cd19fc0ccd58ca063b",
+      "state_fips": "10",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_10_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 24,
+      "archive_index_date": "2026-10-06",
+      "bytes": 26869,
+      "class_counts": {
+        "C3022": 23,
+        "C3078": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 24,
+        "excluded_class_or_name": 477,
+        "held_conflicting_ids": 0,
+        "raw_rows": 501
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "11-pointlm-v106.jsonl.gz",
+      "output_sha256": "a36fa60ecef39089aa195aaa356102f62e2886fee5b3b4d3e83c949b3f9ceeb6",
+      "sha256": "4e4337c4775e7a6ba8c8ec683dd2cf55bb0f26f0f39ee299e41b089b218b707a",
+      "state_fips": "11",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_11_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 156,
+      "archive_index_date": "2026-10-06",
+      "bytes": 1299110,
+      "class_counts": {
+        "C3022": 147,
+        "K2184": 3,
+        "K2188": 6
+      },
+      "counts": {
+        "dual_reader_valid_rows": 156,
+        "excluded_class_or_name": 50339,
+        "held_conflicting_ids": 0,
+        "raw_rows": 50495
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "12-pointlm-v106.jsonl.gz",
+      "output_sha256": "59334244e0ab5f24d8e764e790105ce763f243b6cd807200b65b9423dcd6ce9b",
+      "sha256": "332319a6eb884fe00c41e45291e94f8cbc1aba7ee7daa04a0549b276b40498f8",
+      "state_fips": "12",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_12_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1033,
+      "archive_index_date": "2026-10-06",
+      "bytes": 1397573,
+      "class_counts": {
+        "C3022": 1030,
+        "K2186": 1,
+        "K2188": 1,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1033,
+        "excluded_class_or_name": 49574,
+        "held_conflicting_ids": 0,
+        "raw_rows": 50607
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "13-pointlm-v106.jsonl.gz",
+      "output_sha256": "54511472f51dc669ee17e15d5e79bc3135b887509be72f756db8c169087301ce",
+      "sha256": "055d101dcb5bc3cc513501bb58a1076b12faeb558310b26a6047ac089f8ef6f7",
+      "state_fips": "13",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_13_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1098,
+      "archive_index_date": "2026-10-06",
+      "bytes": 166557,
+      "class_counts": {
+        "C3022": 1085,
+        "K2184": 8,
+        "K2186": 1,
+        "K2195": 4
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1098,
+        "excluded_class_or_name": 4687,
+        "held_conflicting_ids": 0,
+        "raw_rows": 5785
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "15-pointlm-v106.jsonl.gz",
+      "output_sha256": "aee7c9a3017fac74640b5e726def55fd7b5713ff2d86ec76ad2f0c614d7bb372",
+      "sha256": "e9221b4bf22b2e3e9933ae98b1d2f370c95ffd6deb9e6adb33fa480add09a5b3",
+      "state_fips": "15",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_15_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 2687,
+      "archive_index_date": "2026-10-06",
+      "bytes": 376145,
+      "class_counts": {
+        "C3022": 2681,
+        "K2184": 2,
+        "K2188": 3,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 2687,
+        "excluded_class_or_name": 9539,
+        "held_conflicting_ids": 0,
+        "raw_rows": 12226
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "16-pointlm-v106.jsonl.gz",
+      "output_sha256": "b3de166274fbb1997223aaa3db67f202e9a4b71e5a889efc567b5df8cf6295a5",
+      "sha256": "a493ba4c1e4001e1dc83641831ee1a1e80f8ec2d049dab04d7f3f55221d5786a",
+      "state_fips": "16",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_16_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 248,
+      "archive_index_date": "2026-10-06",
+      "bytes": 1044818,
+      "class_counts": {
+        "C3022": 219,
+        "C3078": 2,
+        "K2184": 3,
+        "K2185": 5,
+        "K2186": 2,
+        "K2188": 3,
+        "K2195": 14
+      },
+      "counts": {
+        "dual_reader_valid_rows": 248,
+        "excluded_class_or_name": 35744,
+        "held_conflicting_ids": 0,
+        "raw_rows": 35992
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "17-pointlm-v106.jsonl.gz",
+      "output_sha256": "2576e7996c83c0b8a6c70ec390bcc1b418e56c267cff92d47905f6e2dbe76ce0",
+      "sha256": "0a2f23270320acbe4d4b9f6575d49df9b4f040bbf7f8032dd23d284d103dd29f",
+      "state_fips": "17",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_17_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 313,
+      "archive_index_date": "2026-10-06",
+      "bytes": 687483,
+      "class_counts": {
+        "C3022": 301,
+        "K2184": 2,
+        "K2186": 2,
+        "K2188": 7,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 313,
+        "excluded_class_or_name": 24796,
+        "held_conflicting_ids": 0,
+        "raw_rows": 25109
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "18-pointlm-v106.jsonl.gz",
+      "output_sha256": "a2a0f3c649c4c83026c5f5be6880b3fa9b72f47d22d70b6b2da6e3ef324c3419",
+      "sha256": "f6df61b82048fa39f6902d9c1cb39e8d0fae874c21c0c6b510f102be50724b40",
+      "state_fips": "18",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_18_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 43,
+      "archive_index_date": "2026-10-06",
+      "bytes": 499930,
+      "class_counts": {
+        "C3022": 31,
+        "K2184": 4,
+        "K2188": 7,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 43,
+        "excluded_class_or_name": 15766,
+        "held_conflicting_ids": 0,
+        "raw_rows": 15809
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "19-pointlm-v106.jsonl.gz",
+      "output_sha256": "55db188a465f33cc4dcd92c0fbbbd4aaa001f91878c2bc2ec7de688be996c34b",
+      "sha256": "14abcc80f443fe8dcf6a988fb0d026fad3fc0ff872dfa910a170191b44b344a1",
+      "state_fips": "19",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_19_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 150,
+      "archive_index_date": "2026-10-06",
+      "bytes": 381443,
+      "class_counts": {
+        "C3022": 146,
+        "K2188": 1,
+        "K2195": 3
+      },
+      "counts": {
+        "dual_reader_valid_rows": 150,
+        "excluded_class_or_name": 13300,
+        "held_conflicting_ids": 0,
+        "raw_rows": 13450
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "20-pointlm-v106.jsonl.gz",
+      "output_sha256": "c0f6b9e7cc661fac14b1d9b4084d53ee0dfa8769e00d02ab2420f6725d74bdb1",
+      "sha256": "cede4fd0e77c5e30628cdd4040ba66f1a591a387843faa65f0c2c1f03c9e167d",
+      "state_fips": "20",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_20_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1031,
+      "archive_index_date": "2026-10-06",
+      "bytes": 563431,
+      "class_counts": {
+        "C3022": 1024,
+        "K2184": 2,
+        "K2186": 1,
+        "K2188": 2,
+        "K2195": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1031,
+        "excluded_class_or_name": 17559,
+        "held_conflicting_ids": 0,
+        "raw_rows": 18590
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "21-pointlm-v106.jsonl.gz",
+      "output_sha256": "62b754e7835daaace540f07181fe30934fbb43687d787776a8cdb29ce056d6be",
+      "sha256": "1c9b4015eb2a7df95713373caf81617972da3434a466ca42f27c78909b2f26df",
+      "state_fips": "21",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_21_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 79,
+      "archive_index_date": "2026-10-06",
+      "bytes": 400056,
+      "class_counts": {
+        "C3022": 73,
+        "C3078": 1,
+        "K2184": 2,
+        "K2185": 1,
+        "K2188": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 79,
+        "excluded_class_or_name": 12377,
+        "held_conflicting_ids": 0,
+        "raw_rows": 12456
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "22-pointlm-v106.jsonl.gz",
+      "output_sha256": "d61b7995d035abed6db5c1ff11787e84951bc7ddc53d310fee58653a2b6932bf",
+      "sha256": "0be7d19360ca881a3ccf8ceca8f4cc9b795cc7ea026f6ad1317f192a4dc04919",
+      "state_fips": "22",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_22_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 2379,
+      "archive_index_date": "2026-10-06",
+      "bytes": 137345,
+      "class_counts": {
+        "C3022": 2376,
+        "K2184": 3
+      },
+      "counts": {
+        "dual_reader_valid_rows": 2379,
+        "excluded_class_or_name": 1835,
+        "held_conflicting_ids": 0,
+        "raw_rows": 4214
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "23-pointlm-v106.jsonl.gz",
+      "output_sha256": "da62d88dfaf22ae418043a7efe671ac82ba29979ca94c7db3ca7bc1e9b534e56",
+      "sha256": "022283c298a2c8f54ee71c1b00b7beee70d8d97656692f893e6eb67a4ca6204b",
+      "state_fips": "23",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_23_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 230,
+      "archive_index_date": "2026-10-06",
+      "bytes": 849682,
+      "class_counts": {
+        "C3022": 226,
+        "K2184": 3,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 230,
+        "excluded_class_or_name": 29475,
+        "held_conflicting_ids": 0,
+        "raw_rows": 29705
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "24-pointlm-v106.jsonl.gz",
+      "output_sha256": "fa3f988e47c56d6cb757e9d580f214b40b236bcb63c6d2909c854721dfc291a6",
+      "sha256": "c7d7001fb7c26b46c87cf5c8ea9b7cf9fa8d3e2ff2e7e174018ca154e06ac0af",
+      "state_fips": "24",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_24_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 2021,
+      "archive_index_date": "2026-10-06",
+      "bytes": 448416,
+      "class_counts": {
+        "C3022": 2016,
+        "K2184": 3,
+        "K2195": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 2021,
+        "excluded_class_or_name": 12932,
+        "held_conflicting_ids": 0,
+        "raw_rows": 14953
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "25-pointlm-v106.jsonl.gz",
+      "output_sha256": "57f5bceab73dc79c60e44690a740f49e8fe7073f519e96e4990f14dee6822204",
+      "sha256": "b88d0d810e3cf60758f6770243dee0c04e14071c1f69b46d64e8769393961dbf",
+      "state_fips": "25",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_25_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 276,
+      "archive_index_date": "2026-10-06",
+      "bytes": 556719,
+      "class_counts": {
+        "C3022": 256,
+        "K2184": 15,
+        "K2187": 1,
+        "K2188": 3,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 276,
+        "excluded_class_or_name": 18498,
+        "held_conflicting_ids": 0,
+        "raw_rows": 18774
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "26-pointlm-v106.jsonl.gz",
+      "output_sha256": "f7407cc919ca31fe4e9221fd27f5568d26ade0556737ad893628b97e91b729e9",
+      "sha256": "e1965a748622a685dc1cf9b9eca9c347c2c05cf019aec021bbb47a17e0900ed7",
+      "state_fips": "26",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_26_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 115,
+      "archive_index_date": "2026-10-06",
+      "bytes": 627766,
+      "class_counts": {
+        "C3022": 108,
+        "K2184": 5,
+        "K2188": 1,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 115,
+        "excluded_class_or_name": 21997,
+        "held_conflicting_ids": 0,
+        "raw_rows": 22112
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "27-pointlm-v106.jsonl.gz",
+      "output_sha256": "25c7676a3f08edfa551ffa539defe9bec28e1a132995249f22979f66a445ca82",
+      "sha256": "3ffe41e2f6e01d52d4a24739078a75947249d64f2719c1c982c56f09fe8b71c9",
+      "state_fips": "27",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_27_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 177,
+      "archive_index_date": "2026-10-06",
+      "bytes": 470348,
+      "class_counts": {
+        "C3022": 170,
+        "K2184": 3,
+        "K2186": 1,
+        "K2188": 2,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 177,
+        "excluded_class_or_name": 15001,
+        "held_conflicting_ids": 0,
+        "raw_rows": 15178
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "28-pointlm-v106.jsonl.gz",
+      "output_sha256": "3f9ab2a7a4bc1059e812dd3eb09d15c344a41247b0d1e54238f8996312aaef77",
+      "sha256": "d0ec3f0b8098cd68b0dea20723cf8dfe5ac5f8cc8414669baded57b7ba44c0c5",
+      "state_fips": "28",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_28_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 615,
+      "archive_index_date": "2026-10-06",
+      "bytes": 843413,
+      "class_counts": {
+        "C3022": 581,
+        "K2184": 6,
+        "K2188": 26,
+        "K2195": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 615,
+        "excluded_class_or_name": 29133,
+        "held_conflicting_ids": 0,
+        "raw_rows": 29748
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "i70_reference_context_within_3km": 4,
+      "output": "29-pointlm-v106.jsonl.gz",
+      "output_sha256": "a059dda22929dd4002fb926ee505caa563e076b67ca5637baa72c085b0df48f7",
+      "sha256": "b2d51b0f43accf91a701d149bc9c795e8c1970b1866679543a76e1930bfd8e1f",
+      "state_fips": "29",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_29_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 3311,
+      "archive_index_date": "2026-10-06",
+      "bytes": 292949,
+      "class_counts": {
+        "C3022": 3309,
+        "K2188": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 3311,
+        "excluded_class_or_name": 5309,
+        "held_conflicting_ids": 0,
+        "raw_rows": 8620
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "30-pointlm-v106.jsonl.gz",
+      "output_sha256": "1507e83c69e9de3c2df72b76d66fd017bf05b8bd99388b42baf35af2e5728485",
+      "sha256": "d1afb0d2870ca6e12067457f21d0bec82ba8c4beba8376c5d6643beed0c3029e",
+      "state_fips": "30",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_30_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 183,
+      "archive_index_date": "2026-10-06",
+      "bytes": 315610,
+      "class_counts": {
+        "C3022": 178,
+        "K2184": 3,
+        "K2188": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 183,
+        "excluded_class_or_name": 9270,
+        "held_conflicting_ids": 0,
+        "raw_rows": 9453
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "31-pointlm-v106.jsonl.gz",
+      "output_sha256": "90b961cded493c6cfc3e7c961eed50de58c5c3f04170128f9e9edec7920a7c65",
+      "sha256": "555a9ade94c3d0c9e67ea76dcb8e1ad7bfc8e021d6ecdb0eae6252761ffe50b8",
+      "state_fips": "31",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_31_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1785,
+      "archive_index_date": "2026-10-06",
+      "bytes": 395676,
+      "class_counts": {
+        "C3022": 1784,
+        "K2185": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1785,
+        "excluded_class_or_name": 12063,
+        "held_conflicting_ids": 0,
+        "raw_rows": 13848
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "32-pointlm-v106.jsonl.gz",
+      "output_sha256": "06f5c0c1dedebe1599e2980f1a1b79cdaf6b093a16fd1d0bd3f42a3f18089349",
+      "sha256": "ee66ab48d07308f3106a322ac2585459b337a18a1ad141a999523ddec4e70443",
+      "state_fips": "32",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_32_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1678,
+      "archive_index_date": "2026-10-06",
+      "bytes": 203932,
+      "class_counts": {
+        "C3022": 1675,
+        "K2184": 3
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1678,
+        "excluded_class_or_name": 4551,
+        "held_conflicting_ids": 0,
+        "raw_rows": 6229
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "33-pointlm-v106.jsonl.gz",
+      "output_sha256": "634f6c83acc247c33172e7967e8183183a27f457e86e6aa07a01b33ddf3a52a8",
+      "sha256": "8aaee68295820b5413be53ee161010c7b082117de6db93e6c03da5416a670e5d",
+      "state_fips": "33",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_33_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 169,
+      "archive_index_date": "2026-10-06",
+      "bytes": 573668,
+      "class_counts": {
+        "C3022": 160,
+        "C3078": 1,
+        "K2184": 6,
+        "K2186": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 169,
+        "excluded_class_or_name": 19765,
+        "held_conflicting_ids": 0,
+        "raw_rows": 19934
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "34-pointlm-v106.jsonl.gz",
+      "output_sha256": "cda7ff75561ae9254762cb49175bd738df9d6f14eca89a6337349d3df3578a63",
+      "sha256": "495a56342bba62d29fecb5ec92d45cc5aba52f712c4d02c593266333aecb35f7",
+      "state_fips": "34",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_34_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1590,
+      "archive_index_date": "2026-10-06",
+      "bytes": 410849,
+      "class_counts": {
+        "C3022": 1587,
+        "K2188": 2,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1590,
+        "excluded_class_or_name": 11492,
+        "held_conflicting_ids": 0,
+        "raw_rows": 13082
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "35-pointlm-v106.jsonl.gz",
+      "output_sha256": "2f80792d9420885bb598b5dfae568cf9acaed648dc9523dbb89c5c7355fbb23a",
+      "sha256": "94486fc72aed651c74f1549cc04f6feef66ebf25a940824c27ac6f7cc01b9ae5",
+      "state_fips": "35",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_35_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 3418,
+      "archive_index_date": "2026-10-06",
+      "bytes": 790882,
+      "class_counts": {
+        "C3022": 3398,
+        "C3078": 2,
+        "K2181": 1,
+        "K2184": 6,
+        "K2187": 1,
+        "K2188": 10
+      },
+      "counts": {
+        "dual_reader_valid_rows": 3418,
+        "excluded_class_or_name": 22257,
+        "held_conflicting_ids": 0,
+        "raw_rows": 25675
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "36-pointlm-v106.jsonl.gz",
+      "output_sha256": "9ff327c669ce9ca22247a45e0a8708e7dfb8508fafdd76710ccb440cc704d60c",
+      "sha256": "2e092ca5054a9db57444b9c00b5b97f5a63bd5ee5463ce6264fa0b36a921a95f",
+      "state_fips": "36",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_36_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 2723,
+      "archive_index_date": "2026-10-06",
+      "bytes": 1397211,
+      "class_counts": {
+        "C3022": 2714,
+        "C3078": 1,
+        "K2184": 2,
+        "K2186": 1,
+        "K2188": 1,
+        "K2195": 4
+      },
+      "counts": {
+        "dual_reader_valid_rows": 2723,
+        "excluded_class_or_name": 43360,
+        "held_conflicting_ids": 0,
+        "raw_rows": 46083
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "37-pointlm-v106.jsonl.gz",
+      "output_sha256": "fc84096d73825bf0bb7cd6c7bce6161729489118cfd150836651a462002a1256",
+      "sha256": "eaba13b52f3cd0f6bcd18d7cd6bc4e251fceddcab763e46fb8fbc58f5cb05b78",
+      "state_fips": "37",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_37_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 299,
+      "archive_index_date": "2026-10-06",
+      "bytes": 87498,
+      "class_counts": {
+        "C3022": 297,
+        "K2184": 1,
+        "K2188": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 299,
+        "excluded_class_or_name": 2088,
+        "held_conflicting_ids": 0,
+        "raw_rows": 2387
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "38-pointlm-v106.jsonl.gz",
+      "output_sha256": "f437bf542a9b6a1004ebd96bbe3194ada0f365a562a8c6d19348de1054df009b",
+      "sha256": "96ee34202f30ab38901f84b4b402db7e99dfbadea9387fd3e4372ffc7acee93e",
+      "state_fips": "38",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_38_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 336,
+      "archive_index_date": "2026-10-06",
+      "bytes": 1177756,
+      "class_counts": {
+        "C3022": 326,
+        "C3078": 1,
+        "K2181": 1,
+        "K2184": 2,
+        "K2186": 1,
+        "K2188": 1,
+        "K2195": 4
+      },
+      "counts": {
+        "dual_reader_valid_rows": 336,
+        "excluded_class_or_name": 36712,
+        "held_conflicting_ids": 0,
+        "raw_rows": 37048
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "39-pointlm-v106.jsonl.gz",
+      "output_sha256": "4ce6de1c0369efea5950e1c0aacdb1efb50c4c6c0f45aab4cf25c0da24640338",
+      "sha256": "65d1347b7912f1e72104a036221e84a1b82660f06453b388d73ff0464d937d92",
+      "state_fips": "39",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_39_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 658,
+      "archive_index_date": "2026-10-06",
+      "bytes": 401040,
+      "class_counts": {
+        "C3022": 652,
+        "K2184": 3,
+        "K2188": 1,
+        "K2195": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 658,
+        "excluded_class_or_name": 12828,
+        "held_conflicting_ids": 0,
+        "raw_rows": 13486
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "40-pointlm-v106.jsonl.gz",
+      "output_sha256": "553b90243a3334dace16345f9b90f32fc1da76973006a431894f78788248a06a",
+      "sha256": "ca52949ae0f27d10344aaf1a3fabdeee0c5c77adb4d8371f63c4a5fbcfed93e8",
+      "state_fips": "40",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_40_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 3702,
+      "archive_index_date": "2026-10-06",
+      "bytes": 570661,
+      "class_counts": {
+        "C3022": 3678,
+        "K2184": 14,
+        "K2186": 2,
+        "K2188": 7,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 3702,
+        "excluded_class_or_name": 15677,
+        "held_conflicting_ids": 0,
+        "raw_rows": 19379
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "41-pointlm-v106.jsonl.gz",
+      "output_sha256": "d0c11fd04e92df7bb5e956b8bf8248c66ee251f2c21249f32f7e7317b7b771c4",
+      "sha256": "a6750b498c5bacb825b4ef436f8355e7935bb907d3840c10e6e5fcef640a5e8e",
+      "state_fips": "41",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_41_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1492,
+      "archive_index_date": "2026-10-06",
+      "bytes": 1066341,
+      "class_counts": {
+        "C3022": 1480,
+        "C3078": 1,
+        "K2184": 6,
+        "K2185": 1,
+        "K2187": 1,
+        "K2188": 1,
+        "K2195": 2
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1492,
+        "excluded_class_or_name": 33811,
+        "held_conflicting_ids": 0,
+        "raw_rows": 35303
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "42-pointlm-v106.jsonl.gz",
+      "output_sha256": "a429957474ad9adfcb4ce7c7ec66ffefd0d973fdc4631edca75af461e4cfe3da",
+      "sha256": "22d7ea718f77b5013ce81e8853d25dd8e893db9da5d97679484d2ea624af72d3",
+      "state_fips": "42",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_42_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 258,
+      "archive_index_date": "2026-10-06",
+      "bytes": 80909,
+      "class_counts": {
+        "C3022": 257,
+        "K2184": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 258,
+        "excluded_class_or_name": 2121,
+        "held_conflicting_ids": 0,
+        "raw_rows": 2379
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "44-pointlm-v106.jsonl.gz",
+      "output_sha256": "f04a3df898ff58b59a941fc34cd809f0432f4d3e1851bb370a4896e0beb2d5d8",
+      "sha256": "0ddbdd172ab03eeb9f59180ad51a3563ec6455995d7005bb48fe361ddf86c783",
+      "state_fips": "44",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_44_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 302,
+      "archive_index_date": "2026-10-06",
+      "bytes": 641781,
+      "class_counts": {
+        "C3022": 295,
+        "K2187": 2,
+        "K2188": 4,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 302,
+        "excluded_class_or_name": 21717,
+        "held_conflicting_ids": 0,
+        "raw_rows": 22019
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "45-pointlm-v106.jsonl.gz",
+      "output_sha256": "fcbfb5566fa6192933127c054f9056920631860cb4e386842b1f3b36ac9064b5",
+      "sha256": "f7636648188d68b861c5b39f984b2e493bb65d6623ad9a149684763804ae5e49",
+      "state_fips": "45",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_45_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 25,
+      "archive_index_date": "2026-10-06",
+      "bytes": 83706,
+      "class_counts": {
+        "C3022": 21,
+        "K2185": 1,
+        "K2188": 3
+      },
+      "counts": {
+        "dual_reader_valid_rows": 25,
+        "excluded_class_or_name": 2561,
+        "held_conflicting_ids": 0,
+        "raw_rows": 2586
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "46-pointlm-v106.jsonl.gz",
+      "output_sha256": "2c140b50e16d858c63b87a40ce2668c2583eaa6da8819dbf93490ed398515200",
+      "sha256": "a2284b9fda6ac1c6272570bcdb500282ee7701c9042ca642b5cd6b2e5e2f6e33",
+      "state_fips": "46",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_46_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1803,
+      "archive_index_date": "2026-10-06",
+      "bytes": 1252713,
+      "class_counts": {
+        "C3022": 1786,
+        "K2184": 2,
+        "K2186": 2,
+        "K2188": 12,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1803,
+        "excluded_class_or_name": 37092,
+        "held_conflicting_ids": 0,
+        "raw_rows": 38895
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "47-pointlm-v106.jsonl.gz",
+      "output_sha256": "3723b99e0d9d807d473b2629bca1e7d02be8e33b3301e053596df52b0ab72f6a",
+      "sha256": "af1635b8161fbcc7c94ec223539f2dc6f92aa34a433c249a8eb282f1223a7c1b",
+      "state_fips": "47",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_47_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 2144,
+      "archive_index_date": "2026-10-06",
+      "bytes": 2318485,
+      "class_counts": {
+        "C3022": 2106,
+        "C3078": 1,
+        "K2184": 7,
+        "K2186": 1,
+        "K2188": 23,
+        "K2195": 6
+      },
+      "counts": {
+        "dual_reader_valid_rows": 2144,
+        "excluded_class_or_name": 78337,
+        "held_conflicting_ids": 0,
+        "raw_rows": 80481
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "48-pointlm-v106.jsonl.gz",
+      "output_sha256": "4606cf71643a45e48378964c6144370b667923e9d669cc03a02c395ff8c6524d",
+      "sha256": "ff4cf7279b31e877dec0f36ec4d9134e61f6c673173076d40bed1d32abd92895",
+      "state_fips": "48",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_48_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1951,
+      "archive_index_date": "2026-10-06",
+      "bytes": 371431,
+      "class_counts": {
+        "C3022": 1947,
+        "K2184": 3,
+        "K2188": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1951,
+        "excluded_class_or_name": 11573,
+        "held_conflicting_ids": 0,
+        "raw_rows": 13524
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "49-pointlm-v106.jsonl.gz",
+      "output_sha256": "16ac4bd6a3c6bdd957e6e71270399cf0c2169c787fe482492b75da88a11ffd89",
+      "sha256": "8f83b604a84a80a08aad81227bf66f5c46a88b70536156358505b34a31846261",
+      "state_fips": "49",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_49_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1226,
+      "archive_index_date": "2026-10-06",
+      "bytes": 165550,
+      "class_counts": {
+        "C3022": 1225,
+        "K2188": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1226,
+        "excluded_class_or_name": 3445,
+        "held_conflicting_ids": 0,
+        "raw_rows": 4671
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "50-pointlm-v106.jsonl.gz",
+      "output_sha256": "eb3dec5f008856b83a24908228843f8a85bbdbeb6dfe5da31d61c92758a19ac4",
+      "sha256": "ca05d4c7b578083934139d9155633297948d70942da3651108cf664cfbbfc823",
+      "state_fips": "50",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_50_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 1790,
+      "archive_index_date": "2026-10-06",
+      "bytes": 1312551,
+      "class_counts": {
+        "C3022": 1777,
+        "K2184": 1,
+        "K2188": 1,
+        "K2195": 11
+      },
+      "counts": {
+        "dual_reader_valid_rows": 1790,
+        "excluded_class_or_name": 40832,
+        "held_conflicting_ids": 0,
+        "raw_rows": 42622
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "51-pointlm-v106.jsonl.gz",
+      "output_sha256": "c727058cd5984df83bd618109e2646cfa3d23cebd031e8644463631840625398",
+      "sha256": "025fdfb7ed779a43abd1c200c3862fc92f850e0365f7322daa0f8e96fc36a587",
+      "state_fips": "51",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_51_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 2731,
+      "archive_index_date": "2026-10-06",
+      "bytes": 779138,
+      "class_counts": {
+        "C3022": 2701,
+        "K2184": 5,
+        "K2186": 1,
+        "K2188": 23,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 2731,
+        "excluded_class_or_name": 24836,
+        "held_conflicting_ids": 0,
+        "raw_rows": 27567
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "53-pointlm-v106.jsonl.gz",
+      "output_sha256": "d351744c42c69611c869b8d142d77a74c40b0d70d258a69df76b8d6a960db589",
+      "sha256": "3b55f331cd1e1ce6c6b9173c479246da021181d36587f782a2323ce3d232f098",
+      "state_fips": "53",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_53_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 980,
+      "archive_index_date": "2026-10-06",
+      "bytes": 330205,
+      "class_counts": {
+        "C3022": 979,
+        "K2184": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 980,
+        "excluded_class_or_name": 8972,
+        "held_conflicting_ids": 0,
+        "raw_rows": 9952
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "54-pointlm-v106.jsonl.gz",
+      "output_sha256": "e9da80e591cbe5577275d0bef58b0884ed3f470b8c8468c82709d5783b38023e",
+      "sha256": "d961ac99cdcbcf570b7a33b362f189deb03b62da33892771070d050699903e36",
+      "state_fips": "54",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_54_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 362,
+      "archive_index_date": "2026-10-06",
+      "bytes": 614408,
+      "class_counts": {
+        "C3022": 338,
+        "K2184": 6,
+        "K2186": 17,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 362,
+        "excluded_class_or_name": 19132,
+        "held_conflicting_ids": 0,
+        "raw_rows": 19494
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "55-pointlm-v106.jsonl.gz",
+      "output_sha256": "d802a4714a42d4fd3fad9792c838a69e5424c8498df56e637eb7c436c45527d5",
+      "sha256": "bcacda8b3bc3e4f2a694bfd86042853c5b989e365f49b344b578539777fba796",
+      "state_fips": "55",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_55_pointlm.zip"
+    },
+    {
+      "accepted_state_associations": 708,
+      "archive_index_date": "2026-10-06",
+      "bytes": 81789,
+      "class_counts": {
+        "C3022": 706,
+        "K2188": 1,
+        "K2195": 1
+      },
+      "counts": {
+        "dual_reader_valid_rows": 708,
+        "excluded_class_or_name": 1875,
+        "held_conflicting_ids": 0,
+        "raw_rows": 2583
+      },
+      "geometry_status": "reference-only",
+      "held_cross_state_conflicts": 0,
+      "output": "56-pointlm-v106.jsonl.gz",
+      "output_sha256": "08fd42230e53c12c4c42324a7d7ac85001ab0dd5c79b45a22901e0d6a24200d0",
+      "sha256": "ab0043b20a8a3ec559ccfb7ea4316d1457069e4dad8d60922c8382d40569bda8",
+      "state_fips": "56",
+      "status": "reference-screened",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/tl_2026_56_pointlm.zip"
+    }
+  ]
+}

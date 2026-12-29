@@ -1,0 +1,35 @@
+name: Street v106 POINTLM reference acquisition
+on:
+  pull_request:
+    paths:
+      - 'docs/street-atlas/us-regions/acquire-pointlm-v106.py'
+      - '.github/workflows/street-pointlm-v106-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  screened-reference:
+    if: github.head_ref == 'reserve/street-v106-point-landmarks-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet 'fiona==1.10.1' 'pyshp==2.3.1' 'pyproj==3.7.2' 'shapely==2.1.2'
+      - name: Missouri first then nationwide, bounded public-source extracts
+        run: python docs/street-atlas/us-regions/acquire-pointlm-v106.py pointlm-v106-evidence "$RUNNER_TEMP/pointlm-v106-raw"
+      - name: Exact offline replay from checksum-pinned cache
+        if: always()
+        run: |
+          test -s pointlm-v106-evidence/manifest.json
+          python docs/street-atlas/us-regions/acquire-pointlm-v106.py pointlm-v106-evidence "$RUNNER_TEMP/pointlm-v106-raw" --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pointlm-v106-screened-reference
+          path: pointlm-v106-evidence/
+          retention-days: 14

@@ -1,0 +1,179 @@
+{
+  "version": 106,
+  "scope": "reference layer ledger, not additive across layers/states; roads source segment IDs are not street identities",
+  "source_ledgers": [
+    {
+      "filename": "state-coverage-v42.csv",
+      "sha256": "cf4c045a9111e582f70e6334d37356fe93b722f3d44bafb401d7112aa8d5f934"
+    },
+    {
+      "filename": "park-state-coverage-v94.csv",
+      "sha256": "f4485598cc6ed7ba1d8c395b94f1f0124321431cd7f452e9950e221a6cabf6fa"
+    },
+    {
+      "filename": "urban-state-coverage-v95.csv",
+      "sha256": "2a7929e5faebaeba2743a42a9247c08ef95f33708134abf2a5aae77fa8ee2c7b"
+    },
+    {
+      "filename": "rail-state-coverage-v96.csv",
+      "sha256": "305828818672db48ff603b4cb5d7e80b7e71980be3e4ecb502c9a43d180ab698"
+    },
+    {
+      "filename": "coastline-state-coverage-v97.csv",
+      "sha256": "cc98b26c152f079979fc06cef2da54de4eeec494ce33d5f4c76d8eb0c3e9b81d"
+    },
+    {
+      "filename": "cbsa-state-coverage-v98.csv",
+      "sha256": "29796508be58f7ca34c846e44d20c64aa363add5dcde72c03f89c5544b71df5e"
+    },
+    {
+      "filename": "mo-areawater-v99-county-coverage.csv",
+      "sha256": "18e86ffb23a64346bf88dcc27add28e44e5ff9968b34fc3193007301a7da9a0d"
+    },
+    {
+      "filename": "mo-linearwater-v100-county-coverage.csv",
+      "sha256": "6140d741179dd2fc57f35d9c4ce3f1f56fbde668799734e5a49384da99b98557",
+      "package_sha256": "4c48c3347e1fb808bae94283881566ba9fc44b2116f0a745df7f4dc30f8cdf55"
+    }
+  ],
+  "rows": 56,
+  "states_dc": 51,
+  "territories": 5,
+  "mixed_vintage_county_archives": 3144,
+  "new_runtime_mapped": 0,
+  "new_gameplay_verified": 0,
+  "new_playable_street_ids": 0,
+  "mo_areawater_reference": {
+    "records": 151801,
+    "accepted": 151797,
+    "vertices": 3847180,
+    "polygon_parts": 151797,
+    "raw_water_area_m2": 2487336221,
+    "held": 4,
+    "county_archives": 115,
+    "unique_source_hydroids_all": 151801,
+    "unique_accepted_hydroids": 151797,
+    "hydroids_shared_across_counties": 0,
+    "i70_band_geometry_records": 926,
+    "i70_band_distinct_hydroids": 926,
+    "new_playable_street_ids": 0,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0,
+    "library_file_id": "libfile_fde3_f-cb69536d48ac8191abe5ce885b3e2d5a_5b02d22908b48191bfdd13f99fffdb44",
+    "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/AREAWATER/"
+  },
+  "mo_linearwater_reference": {
+    "records": 247499,
+    "accepted": 246358,
+    "vertices": 12129949,
+    "parts": 246358,
+    "length_mm": 240790991291,
+    "held": 1141,
+    "county_archives": 115,
+    "unique_source_linearids_all": 247121,
+    "unique_accepted_linearids": 245983,
+    "linearids_shared_across_counties": 375,
+    "i70_band_geometry_records": 1003,
+    "i70_band_distinct_linearids": 1002,
+    "new_playable_streets": 0,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0,
+    "library_file_id": "libfile_fde3_f-4693685ee6e48191998efc0abaac526d_5b02d22908b48191bfdd13f99fffdb44",
+    "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/LINEARWATER/"
+  },
+  "place_reference": {
+    "states_dc_acquired": 51,
+    "accepted_geoids": 31905,
+    "vertices": 13843294,
+    "held_features": 166,
+    "prior_10_state_topology_revalidation": "Prior v104 checks passed; new v105 stricter ring topology test was applied to 41 new archives only.",
+    "scope": "Reference-only; counts disjoint by FIPS. Prior v104 and new v105 artifacts; 166 held, no completeness or runtime claim."
+  },
+  "place_reference_v105": {
+    "states_requested": 41,
+    "states_downloaded": 41,
+    "states_geometry_validated": 41,
+    "geoid_count": 22588,
+    "vertices": 10867059,
+    "held_features": 166,
+    "cache_revalidated": 41,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0,
+    "new_playable_streets": 0,
+    "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/",
+    "source_release": "2026-10-14",
+    "boundary_vintage": "2026-01-01",
+    "artifact_id": 18114590939,
+    "artifact_digest": "sha256:f789582ee347a1ab0211cf9da19bf4f22b3083ea838ff7ef65893898f0324f40",
+    "artifact_expiry_utc": "2027-01-12T04:23:39Z",
+    "manifest": "place-reference-v105-manifest.json",
+    "combined": {
+      "states_dc_acquired": 51,
+      "accepted_geoids": 31905,
+      "vertices": 13843294,
+      "held_features": 166,
+      "prior_10_state_topology_revalidation": "Prior v104 checks passed; new v105 stricter ring topology test was applied to 41 new archives only."
+    }
+  },
+  "place_reference_v104": {
+    "states_requested": 10,
+    "states_downloaded": 10,
+    "states_geometry_validated": 10,
+    "geoid_count": 9317,
+    "vertices": 2976235,
+    "held_features": 0,
+    "cache_revalidated": 10,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0,
+    "new_playable_streets": 0,
+    "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/",
+    "source_release": "2026-10-14",
+    "boundary_vintage": "2026-01-01",
+    "artifact_id": 18109499236,
+    "artifact_digest": "sha256:32658b1d544fa275ea456734e116eeafff9b902a7af4e75783fab3190477c893",
+    "artifact_expiry_utc": "2027-01-12T03:18:00Z",
+    "manifest": "place-reference-v104-manifest.json",
+    "mo_reference_intersection_count": 38,
+    "mo_reference_checkpoints_covered": 458
+  },
+  "pointlm_reference": {
+    "archives_checksum_valid": 51,
+    "class_counts": {
+      "C3022": 62908,
+      "C3078": 14,
+      "K2181": 2,
+      "K2184": 165,
+      "K2185": 14,
+      "K2186": 35,
+      "K2187": 6,
+      "K2188": 186,
+      "K2195": 379
+    },
+    "distinct_reference_point_ids": 63709,
+    "gameplay_verified": 0,
+    "held_cross_state_conflicting_ids": 0,
+    "mo_i70_reference_context_within_3km": 4,
+    "mo_state_associations": 615,
+    "new_playable_streets": 0,
+    "runtime_mapped": 0,
+    "spawn_eligible": 0,
+    "state_archives_requested": 51,
+    "state_archives_screened": 51,
+    "state_associations": 63709,
+    "counts": {
+      "dual_reader_valid_rows": 63709,
+      "excluded_class_or_name": 1032942,
+      "held_conflicting_ids": 0,
+      "raw_rows": 1096651
+    },
+    "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/POINTLM/",
+    "manifest": "pointlm-reference-v106-manifest.json",
+    "artifact_id": 18116168534,
+    "artifact_digest": "sha256:de2b03b49e465770ea31fd916d908af63b3a6905c53170f319431f2af27cd520",
+    "artifact_expiry_utc": "2027-01-12T05:20:16Z",
+    "source_release": "2026-10-14",
+    "archive_index_date": "2026-10-06",
+    "tested_commit": "05a764488702e36d43a56bba1524a6d3abb8687f",
+    "offline_replay": "exact"
+  }
+}
