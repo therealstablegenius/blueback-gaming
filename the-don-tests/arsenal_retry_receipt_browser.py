@@ -30,7 +30,9 @@ with sync_playwright() as p:
               episodeOverrides:{don:{2:'float'},ally:{2:'float'}}}));
           const set = Storage.prototype.setItem;
           window.denyLoadout = true;
+          window.loadoutWriteAttempts = 0;
           Storage.prototype.setItem = function(k,v) {
+            if (k === key) window.loadoutWriteAttempts++;
             if (k === key && window.denyLoadout) throw new DOMException('Test denial','QuotaExceededError');
             return set.call(this,k,v);
           };
@@ -92,7 +94,31 @@ with sync_playwright() as p:
         briefing(role)
         assert selected.input_value() == 'iris'
         assert 'local saving is unavailable' in page.locator('#utility-description').inner_text()
+        assert retry.is_visible() and retry.inner_text() == 'Refresh saved loadout'
+        assert not receipt.is_visible()
+        # Explicit refresh without pending edits is never a write, even on
+        # the failed attempt. A healthy record can be read on the same
+        # briefing, without changing role, episode or committing a draft.
+        attempts = page.evaluate('window.loadoutWriteAttempts')
+        press('#utility-retry-save')
+        assert page.evaluate('window.loadoutWriteAttempts') == attempts
+        assert selected.input_value() == 'iris' and retry.is_visible()
+        if not mobile:
+            assert page.evaluate("document.activeElement.id==='utility-retry-save'")
+        read_only = {role:'whisper', other:'echo', 'episodeOverrides':{other:{'8':'future-pin'}}, 'future':True}
+        page.evaluate("([key,record]) => localStorage.setItem(key,JSON.stringify(record))", [KEY, read_only])
+        attempts = page.evaluate('window.loadoutWriteAttempts')
+        press('#utility-retry-save')
+        assert page.evaluate('window.loadoutWriteAttempts') == attempts
+        assert selected.input_value() == 'whisper'
+        assert saved() == read_only and not retry.is_visible() and not receipt.is_visible()
+        if not mobile:
+            assert page.evaluate("document.activeElement.id==='utility-select'")
+        page.evaluate("([key,record]) => localStorage.setItem(key,JSON.stringify(record))", [KEY, malformed])
+        briefing(role)
+        assert selected.input_value() == 'whisper'
         selected.select_option('glyph')
+        assert retry.inner_text() == 'Retry saving loadout'
         assert saved() == malformed
         assert receipt.is_visible() and 'Glyph Key' in receipt.inner_text()
         healthy = {role:'whisper', other:'echo', 'episodeOverrides':{other:{'8':'future-pin'}}, 'future':True}
@@ -101,6 +127,6 @@ with sync_playwright() as p:
         assert saved() == {role:'glyph', other:'echo', 'episodeOverrides':{other:{'8':'future-pin'}}, 'future':True}
         assert not receipt.is_visible()
         assert not errors, errors
-        print(f'{role}: explicit scoped receipt, failed retry, preserved draft, coherent snapshot recovery and role isolation passed', flush=True)
+        print(f'{role}: explicit scoped receipt, failed retry, preserved draft, read-only refresh, coherent snapshot recovery and role isolation passed', flush=True)
         ctx.close()
         browser.close()

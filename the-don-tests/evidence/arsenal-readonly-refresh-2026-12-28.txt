@@ -1,0 +1,59 @@
+THE DON — reserve read-only loadout recovery action
+December 28, 2026 (Kansas City)
+
+Parent feature head: 11e39aea8cc59e366af63fa496d97d280c2a7206.
+Read-only production: 1c87fde006311308057cfebc6186f38cb372e8e6.
+Read-only main: 26e9d8355c2e000f3901b760a326d3f97c985150.
+Prior to change, feature 144 ahead / 42 behind production, merge base
+1eb618f910fb102f66a0f7b66dd0f7a9237a9ce1. Draft PR #266 remains open,
+draft and non-mergeable. Do not reconcile or merge either direction.
+
+Defect: when local loadout storage could not be read but there were no
+pending edits, the previous retry button was hidden. A player could
+not explicitly recover the saved selection in the same briefing without
+another menu transition or making an unnecessary edit. The same native
+briefing action now changes its label to "Refresh saved loadout" for the
+read-only failure, while "Retry saving loadout" remains reserved for
+explicit pending edits. Failure retains focus and the coherent selection;
+successful refresh hides the action, restores focus to the native select
+and updates the effective role/chapter choices and campaign review.
+The uncommitted editor draft remains intact. Refresh never writes or
+auto-repairs storage. Pending edits and their receipt remain explicit.
+The action uses the existing native menu controls (keyboard, touch and
+controller traversal); no new navigation listeners.
+
+Executed exact-source isolated V8 regression:
+- Parent with candidate fixtures: 38 pass / 3 fail / 1 skip. Each of
+  the three new groups found the recovery action incorrectly hidden.
+- Candidate: 41 pass / 0 fail / 1 skip. Tests cover both roles, denied
+  read after a coherent snapshot, first-open malformed pin container,
+  failed and successful refresh, focus repair, zero writes including a
+  stale click, opaque future data preservation, pending-draft continuity
+  and switching to explicit write retry after a deliberate edit.
+- Scoped suites arsenal.test.mjs, arsenal-episode-loadout.test.mjs,
+  arsenal-compare.test.mjs, arsenal-navigation.test.mjs and
+  arsenal-retry-save-ui.test.mjs. Real application source and fixtures
+  transformed only for ES import/export injection, with strict assertion
+  shim, existing minimal DOM fixture, URLSearchParams shim. One native
+  URL-dependent group skipped in both runs; asset module evaluated only
+  for declared IDs, not Three.js mesh creation. All earlier passing
+  groups retained (including 360 role/chapter/utility launch selections).
+- Extended loopback-only Playwright receipt fixture for desktop and
+  touch-emulated profiles, including actual storage write-attempt count.
+  Prepared, unexecuted. Workspace not available (handshake reset);
+  native Node, full browser and GPU tests, physical phones/gamepads, and
+  production integration/release gate remain unexecuted.
+
+Catalog unchanged: 58 original entries across 12 domains, 33 playable
+vehicle operations, 20 selectable utilities, 58 declared inspectable,
+all nine episodes unchanged. Reviewed main shared game-input and older
+locker, production PBR/character-render seam, and feature vehicle LOD
+and animation adapters. Reuse current feature briefing controls and
+persistence; no new model/texture/audio, no new dependencies, no per-frame
+work, no character/face/dialogue/terrain/physics/asset edits. Runtime
+delta +309 characters. No claimed FPS benchmark.
+
+Release guard: read all six feature and 24 main workflow definitions;
+no push-triggered production deployment matches the-don-arsenal.
+The Don release gate targets the distinct the-don-release branch.
+No workflow dispatch, main push, production upload, merge or deploy.

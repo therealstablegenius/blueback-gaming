@@ -29,11 +29,11 @@ function fixture(){
  for(const [key,tag,id] of [['select','select','utility-select'],['description','p','utility-description'],['catalogToggle','button','equipment-toggle'],['catalog','div','equipment-catalog'],['status','p','utility-status'],['guide','p','utility-guide'],['action','button','utility-action'],['previewButton','button','utility-preview']]){
   controls[key]=doc.createElement(tag);controls[key].id=id;root.append(controls[key]);
  }
- let raw=JSON.stringify({don:'harbor',ally:'mender'}),denied=false,writes=0;
- const storage={getItem(key){assert.equal(key,STORE_KEY);return raw},setItem(key,value){assert.equal(key,STORE_KEY);if(denied)throw Error('denied');raw=value;writes++}};
- return {doc,root,controls,storage,deny(value){denied=value},replace(value){raw=value},get saved(){return JSON.parse(raw)},get writes(){return writes}};
+ let raw=JSON.stringify({don:'harbor',ally:'mender'}),denied=false,readDenied=false,writes=0;
+ const storage={getItem(key){assert.equal(key,STORE_KEY);if(readDenied)throw Error('read denied');return raw},setItem(key,value){assert.equal(key,STORE_KEY);if(denied)throw Error('denied');raw=value;writes++}};
+ return {doc,root,controls,storage,deny(value){denied=value},denyRead(value){readDenied=value},replace(value){raw=value},get saved(){return JSON.parse(raw)},get writes(){return writes}};
 }
-test('briefing retry is visible only for unsaved edits and restores focus without re-equipping',()=>{
+test('briefing retry saves only explicit edits and restores focus without re-equipping',()=>{
  const f=fixture(),prior=globalThis.document;
  globalThis.document=f.doc;
  try{
@@ -226,5 +226,64 @@ test('briefing shows which role defaults, episode pins and removals retry will s
   assert.equal(receipt.hidden,true);assert.equal(receipt.textContent,'');assert.equal(retry.hidden,true);
   assert.deepEqual(f.saved,{don:'iris',ally:'glyph',episodeOverrides:{don:{}}});
   assert.equal(f.writes,1);
+ }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
+});
+
+
+// Storage may be temporarily unreadable even when the player has nothing
+// to save. Offer an explicit read-only refresh on that briefing, not a
+// forced equip or role switch. A reviewed pin is still only a draft.
+for(const role of ['don','ally'])test(role+' can refresh a coherent loadout after a denied read without persisting any choice',()=>{
+ const f=fixture(),prior=globalThis.document;globalThis.document=f.doc;
+ try{
+  const oldDefault=role==='don'?'harbor':'mender',other=role==='don'?'ally':'don';
+  f.replace(JSON.stringify({[role]:oldDefault,[other]:'echo',episodeOverrides:{[role]:{2:'float'}}}));
+  const ui=createArsenalUI({...f.controls,storage:f.storage,onMessage(){},onPreview(){},onClosePreview(){}});
+  f.denyRead(true);ui.setRole(role,1);
+  const get=id=>f.root.querySelectorAll('#'+id)[0],retry=get('utility-retry-save'),receipt=get('utility-retry-changes'),{select,description}=f.controls;
+  assert.equal(retry.hidden,false);
+  assert.equal(retry.textContent,'Refresh saved loadout');
+  assert.ok(receipt.hidden);assert.equal(receipt.textContent,'');
+  assert.match(description.textContent,/Refresh to read the saved loadout without changing it/);
+  assert.equal(select.value,oldDefault);
+  get('utility-plan-toggle').fire('click');get('utility-plan-edit').fire('click');
+  const chapter=get('utility-pin-episode'),choice=get('utility-pin-choice');
+  chapter.value='2';chapter.fire('change');choice.value='whisper';choice.fire('change');
+  retry.fire('click');assert.equal(f.writes,0);assert.equal(f.doc.activeElement,retry);
+  assert.equal(choice.value,'whisper');assert.equal(select.value,oldDefault);
+  const healthy={[role]:'glyph',[other]:'iris',episodeOverrides:{[role]:{2:'mender'},[other]:{8:'future-pin'}},future:{version:2}};
+  f.replace(JSON.stringify(healthy));f.denyRead(false);
+  retry.fire('click');
+  assert.equal(retry.hidden,true);assert.equal(f.doc.activeElement,select);
+  assert.ok(receipt.hidden);assert.equal(select.value,'glyph');
+  assert.equal(ui.selection(role,2),'mender');assert.equal(choice.value,'whisper');
+  assert.match(get('utility-pin-review').textContent,/Current: Mender Pod \(pinned\)/);
+  assert.equal(f.writes,0);assert.deepEqual(f.saved,healthy);
+  retry.fire('click');assert.equal(f.writes,0);
+  // Only a separate deliberate pin commit may write.
+  get('utility-pin-save').fire('click');
+  assert.equal(f.writes,1);assert.equal(f.saved.episodeOverrides[role][2],'whisper');
+  assert.equal(f.saved.episodeOverrides[other][8],'future-pin');
+ }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
+});
+
+test('first-open malformed storage supports a read-only refresh; an explicit edit switches to save retry',()=>{
+ const f=fixture(),prior=globalThis.document;globalThis.document=f.doc;
+ try{
+  f.replace(JSON.stringify({don:'iris',ally:'whisper',episodeOverrides:[]}));
+  const ui=createArsenalUI({...f.controls,storage:f.storage,onMessage(){},onPreview(){},onClosePreview(){}});
+  ui.setRole('don',1);
+  const get=id=>f.root.querySelectorAll('#'+id)[0],retry=get('utility-retry-save'),receipt=get('utility-retry-changes'),{select}=f.controls;
+  assert.equal(select.value,'iris');assert.equal(retry.hidden,false);
+  assert.equal(retry.textContent,'Refresh saved loadout');
+  retry.fire('click');assert.equal(f.writes,0);assert.ok(receipt.hidden);
+  assert.deepEqual(f.saved.episodeOverrides,[]);
+  select.value='glyph';select.fire('change');
+  assert.equal(retry.textContent,'Retry saving loadout');assert.equal(retry.hidden,false);
+  assert.match(receipt.textContent,/Glyph Key/);assert.equal(f.writes,0);
+  f.replace(JSON.stringify({don:'iris',ally:'whisper',episodeOverrides:{ally:{9:'mender'}}}));
+  retry.fire('click');
+  assert.equal(f.writes,1);assert.equal(retry.hidden,true);
+  assert.deepEqual(f.saved,{don:'glyph',ally:'whisper',episodeOverrides:{ally:{9:'mender'}}});
  }finally{if(prior===undefined)delete globalThis.document;else globalThis.document=prior}
 });

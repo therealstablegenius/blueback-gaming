@@ -66,10 +66,13 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   retrySave.setAttribute('aria-describedby','utility-description utility-retry-changes');
   scope.append(scopeButton,scopeText,retrySave,retryChanges);description.before(scope);
   retrySave.addEventListener('click',()=>{
-    if(retrySave.hidden||!loadout.hasPending())return;
-    // Retry the exact pending role/episode changes, merging against the
-    // newest readable record. Do not invent a new equip or start gameplay.
-    loadout.retrySave();
+    if(retrySave.hidden)return;
+    // With explicit edits retry only those slots. Without pending edits,
+    // recover the saved snapshot by reading it, never by writing defaults.
+    // Neither action invents an equip, consumes a pin draft or starts play.
+    if(loadout.hasPending())loadout.retrySave();
+    else if(!loadout.saved())loadout.refresh();
+    else return;
     onClosePreview();comparisonOrigin=null;
     select.value=loadout.selection(role,episode);
     describe();
@@ -469,12 +472,14 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     namePreview(previewButton,item);
     locate.setAttribute('aria-label','Find equipped utility: '+item.name+' in equipment catalog');
     const pending=loadout.pendingChanges();
-    retrySave.hidden=retryChanges.hidden=pending.length===0;
+    retryChanges.hidden=pending.length===0;
+    retrySave.hidden=loadout.saved();
+    retrySave.textContent=pending.length?'Retry saving loadout':'Refresh saved loadout';
     const receipt=pending.map(({role,episode,id})=>(role==='don'?'The Don':'Companion')+' · '+(episode===null?'role default':'episode '+episode)+': '+(id===null?'use role default':itemFor(id).name));
     const receiptText=receipt.length?'Unsaved changes ('+receipt.length+'): '+receipt.join('; ')+'.':'';
     if(retryChanges.textContent!==receiptText)retryChanges.textContent=receiptText;
     description.textContent=utilityDetail(item)+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.'+
-      (loadout.hasPending()?' Retry saving to keep your pending loadout choices.':''));
+      (loadout.hasPending()?' Retry saving to keep your pending loadout choices.':' Refresh to read the saved loadout without changing it.'));
     for(const [id,b] of equipButtons){
       const entry=itemFor(id),details=utilityDetails.get(id),next=utilityDetail(entry);
       if(details.textContent!==next)details.textContent=next;
