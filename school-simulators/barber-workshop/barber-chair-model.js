@@ -40,7 +40,7 @@ export function createBarberScene(T,{low=false}={}){
   mesh(new T.CylinderGeometry(2.2,2.2,.06,48),floorMat,0,-.05,0,root);
   mesh(new T.CylinderGeometry(.36,.43,.09,32),steel,1.55,.07,.43,root);
   mesh(new T.CylinderGeometry(.09,.13,1.02,24),steel,1.55,.59,.43,root);
-  mesh(new T.BoxGeometry(.66,.1,.58),dark,1.55,1.13,.43,root);
+  const tray=mesh(new T.BoxGeometry(.66,.1,.58),dark,1.55,1.13,.43,root);
   const samples=low?2:4, g=new T.ConeGeometry(low?.073:.052,1,5), hair=new T.InstancedMesh(g,hairMat,ZONES.length*ROWS*COLS*samples);
   geometries.push(g);hair.castShadow=!low;hair.receiveShadow=!low;hair.instanceMatrix.setUsage(T.DynamicDrawUsage);pivot.add(hair);
   const anchors=[];
@@ -55,6 +55,23 @@ export function createBarberScene(T,{low=false}={}){
   const cutter=mesh(new T.BoxGeometry(.19,CUTTER_BOX_HEIGHT,.19),dark,0,CUTTER_BOX_Y,0,clip);
   mesh(new T.SphereGeometry(.035,12,8),mat(0xd6be77,.36,.25),0,.23,.092,clip);
   const ring=mesh(new T.TorusGeometry(.15,RING_TUBE,6,32),mat(0xffd58a,.45),0,RING_Y,0,clip);ring.rotation.x=Math.PI/2;
+  // Static parked pose: seat the visible tool envelope on its original tray,
+  // centered in the tray footprint. The hidden engagement ring is not a support.
+  // Calculate once in chair-root coordinates at construction, never in draw/sync.
+  const parkRotation=new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2);
+  clip.quaternion.copy(parkRotation);clip.updateMatrixWorld(true);
+  const bounds=new T.Box3(),partBounds=new T.Box3();
+  for(const part of clip.children)if(part!==ring)bounds.union(partBounds.setFromObject(part,true));
+  const trayTop=tray.position.y+tray.geometry.parameters.height/2;
+  const parkPosition=new T.Vector3(tray.position.x-(bounds.min.x+bounds.max.x)/2,
+    trayTop-bounds.min.y,tray.position.z-(bounds.min.z+bounds.max.z)/2);
+  clip.position.copy(parkPosition);clip.updateMatrixWorld(true);
+  // Original low-profile handle rest: two visible support contacts, not gravity simulation.
+  const handleBounds=partBounds.setFromObject(body,true);
+  const restHeight=handleBounds.min.y-trayTop;
+  const restPad=mesh(new T.BoxGeometry(.12,restHeight,.19),leather,
+    (handleBounds.min.x+handleBounds.max.x)/2,trayTop+restHeight/2,
+    (handleBounds.min.z+handleBounds.max.z)/2,root);
   // Target row geometry is a 12-point guide anchored to the actual scalp.
   const guideGeom=new T.BufferGeometry();guideGeom.setAttribute('position',new T.BufferAttribute(new Float32Array(COLS*3),3));
   const guide=new T.Points(guideGeom,new T.PointsMaterial({color:0xe6bc67,size:.035,depthTest:true}));
@@ -87,9 +104,9 @@ export function createBarberScene(T,{low=false}={}){
     if(s.enabled){
       const pose=clipPose(T,z,s.position,s.row,grade);
       clip.position.copy(pivot.localToWorld(pose.position));clip.quaternion.copy(pivot.quaternion).multiply(pose.quaternion);
-    }else{clip.position.set(1.55,1.22,.43);clip.quaternion.setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2);}
+    }else{clip.position.copy(parkPosition);clip.quaternion.copy(parkRotation);}
     ring.visible=s.enabled;
   }
   function dispose(){if(disposed)return;disposed=true;for(const g of new Set(geometries))g.dispose();for(const m of new Set(materials))m.dispose();hair.dispose();}
-  return {root,pivot,hair,clip,cutter,ring,anchors,guide,ram,foot,capeMesh,sync,dispose,samples};
+  return {root,pivot,hair,clip,cutter,ring,anchors,guide,ram,foot,capeMesh,tray,restPad,sync,dispose,samples};
 }
