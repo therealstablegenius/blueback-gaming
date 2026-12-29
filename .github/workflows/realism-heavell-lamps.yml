@@ -1,0 +1,37 @@
+name: Heavell street fixture reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/heavell-kit.js'
+      - 'tests/realism/heavell-lamp-*.mjs'
+      - '.github/workflows/realism-heavell-lamps.yml'
+permissions:
+  contents: read
+concurrency:
+  group: realism-heavell-lamps-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'realism/heavell-street-lights-20261228-2247'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: node --input-type=module --check < axiom0-casino/floor/heavell-kit.js && node --check tests/realism/heavell-lamp-native.mjs && node --check tests/realism/heavell-lamp-browser.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: node tests/realism/heavell-lamp-native.mjs
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tests/realism/heavell-lamp-browser.mjs
+      - run: node --test test-heavell.mjs test-stl-nights.mjs test-wicked.mjs
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: heavell-street-lamp-pair
+          path: artifacts/heavell-lamps
+          if-no-files-found: error
