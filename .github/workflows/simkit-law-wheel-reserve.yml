@@ -1,0 +1,58 @@
+name: SimKit law wheel contact reserve QA
+on:
+  pull_request:
+    branches: ['reserve/law-dock-settlement-20261228']
+    paths:
+      - '.github/workflows/simkit-law-wheel-reserve.yml'
+      - 'school-simulators/law/**'
+      - 'school-simulators/law-wheel*'
+      - 'school-simulators/build.mjs'
+permissions:
+  contents: read
+jobs:
+  offline-school-qa:
+    if: github.head_ref == 'reserve/simkit-law-wheel-contact-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - name: Native law and actual Three geometry
+        run: node --test school-simulators/law-room.test.mjs school-simulators/law-wheel.test.mjs
+      - name: Behavioral negative controls
+        if: success() || failure()
+        run: node school-simulators/law-wheel-mutations.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: Isolated school preview and exact paired parent
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          mkdir -p parent-law
+          cp -a dist-school-preview parent-law/dist-school-preview
+          git show f6bee44f94e30a21a0a1bdb5090ecd524d275547:school-simulators/law/law-room.js > parent-law/dist-school-preview/casino-floor/law-room.js
+          git show f6bee44f94e30a21a0a1bdb5090ecd524d275547:school-simulators/law/law-core.js > parent-law/dist-school-preview/casino-floor/law-core.js
+          rm -f parent-law/dist-school-preview/casino-floor/law-cart-view.js
+      - name: Paired actual software WebGL and interaction
+        if: success() || failure()
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python school-simulators/law-wheel-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: law-wheel-paired-evidence
+          path: law-wheel-evidence/
+          if-no-files-found: warn
