@@ -1,0 +1,53 @@
+name: Street v115 global footprint and Missouri name relationships
+on:
+  pull_request:
+    paths:
+      - 'docs/street-atlas/reserve-v115/**'
+      - '.github/workflows/street-atlas-v115.yml'
+permissions:
+  contents: read
+jobs:
+  world-footprints:
+    if: github.head_ref == 'reserve/street-v115-global-packs-mo-names-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: |
+          python docs/street-atlas/reserve-v115/audit-world.py /tmp/world115
+          python docs/street-atlas/reserve-v115/audit-world.py /tmp/replay115
+          diff -r /tmp/world115 /tmp/replay115
+          node --test test-map-worker.mjs
+      - name: Read-only public checks
+        if: always()
+        run: |
+          mkdir -p /tmp/world115
+          for route in / /health /build.json /kc-3d /werewolf.html /i70.html; do
+            printf '%s ' "$route"
+            curl -L --max-time 15 --retry 1 -sS -o "/tmp/world115/live-$(echo "$route" | tr '/.' '--').txt" -w '%{http_code} %{content_type} %{size_download}\n' "https://bluebackgaming.com$route" || true
+          done | tee /tmp/world115/public-status.txt
+          cat /tmp/world115/live--build-json.txt || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: street-v115-global-footprint-evidence
+          path: /tmp/world115
+  missouri-names:
+    if: github.head_ref == 'reserve/street-v115-global-packs-mo-names-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check pyshp==2.3.1 dbfread==2.0.7
+      - run: python docs/street-atlas/reserve-v115/acquire-names.py /tmp/names115
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: street-v115-missouri-feature-name-relationships
+          path: /tmp/names115
