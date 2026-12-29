@@ -1,0 +1,28 @@
+name: SimKit decision-lab reserve QA
+
+on:
+  pull_request:
+    branches: [school/cdl-route-hazard-lab-20261226]
+    paths:
+      - institute/test/**
+      - .github/workflows/simkit-decision-reserve.yml
+
+permissions:
+  contents: read
+
+jobs:
+  institute-tests:
+    if: github.head_ref == 'reserve/simkit-decision-test-loader-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Institute simulator suites
+        run: |
+          node --test institute/test/cdl-route-lab.test.mjs institute/test/cdl-school.test.mjs institute/test/simkit.test.mjs institute/test/simkit-extensions.test.mjs institute/test/simkit-specialty.test.mjs institute/test/simkit-v2.test.mjs institute/test/simkit-blockchain.test.mjs

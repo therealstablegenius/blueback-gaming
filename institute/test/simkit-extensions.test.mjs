@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-const mod=async p=>import('data:text/javascript;base64,'+Buffer.from(readFileSync(new URL('../../axiom0-casino/floor/'+p,import.meta.url))).toString('base64'));
+import {createFloorModuleLoader} from './simkit-floor-fixture.mjs';
+const mod = createFloorModuleLoader();
 const d=await mod('simkit-dump.js'),l=await mod('simkit-law.js'),s=await mod('simkit-swim.js'),b=await mod('simkit-broker.js'),h=await mod('simkit-barber.js'),k=await mod('simkit-core.js');
 test('dump inspection and fault manifests have distinct stations',()=>{assert.equal(d.DUMP_STEPS.length,12);assert.equal(d.DUMP_FAULTS.length,3);assert.equal(new Set(d.DUMP_STEPS.map(x=>x.id)).size,12)});
 test('dump gate blocks work outside designated zone and travel with body up',()=>{const a=d.dumpStart();assert.equal(d.dumpVerify(a),false);d.dumpStep(a,{raise:true},.1);assert.equal(a.bed,0);a.z=d.DUMP_ZONE.z;assert.equal(d.dumpVerify(a),true);for(let i=0;i<40;i++)d.dumpStep(a,{raise:true},.1);assert.ok(a.bed>.5);assert.equal(d.dumpSetParking(a,false),false);const z=a.z;d.dumpStep(a,{throttle:1},.1);assert.equal(a.z,z);for(let i=0;i<100;i++)d.dumpStep(a,{raise:true},.1);assert.equal(a.payload,0);for(let i=0;i<50;i++)d.dumpStep(a,{lower:true},.1);assert.ok(a.completed);assert.equal(a.bed,0)});
