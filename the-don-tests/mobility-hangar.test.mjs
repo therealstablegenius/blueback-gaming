@@ -159,3 +159,50 @@ test('fleet row reuse invalidates on reorder, filter, profile-shape or external 
  render([]);assert.equal(rebuilt,7);assert.equal(host.children.length,0);
  render([]);assert.equal(rebuilt,7);
 });
+
+function fleetCallbackFixture(){
+ const doc={createElement:tag=>({tag,dataset:{},attributes:{},children:[],setAttribute(k,v){this.attributes[k]=v},getAttribute(k){return this.attributes[k]},append(...nodes){this.children.push(...nodes)}})};
+ const host={ownerDocument:doc,children:[],replaceChildren(){this.children=[]},append(...nodes){this.children.push(...nodes)}};
+ return {doc,host};
+}
+// Full fleet refreshes keep exactly one click handler per mounted row.
+test('fleet rows retain event handlers across repeated refreshes and dispatch the latest callback',()=>{
+ const {host}=fleetCallbackFixture();
+ const crafts=orderedFleet();
+ const first=normalizeGarden({courses:{shieldkart:0}});
+ let oldCalls=0,newCalls=[];
+ renderFleetList(host,crafts,'shieldkart',()=>oldCalls++,first);
+ const rows=[...host.children],handlers=rows.map(b=>b.onclick);
+ const next=normalizeGarden({courses:{shieldkart:5}});
+ let changes=0;
+ for(let i=0;i<20;i++){
+  renderFleetList(host,crafts,'shieldkart',id=>newCalls.push(id),next);
+  changes+=rows.filter((row,i)=>host.children[i]!==row||row.onclick!==handlers[i]).length;
+ }
+ assert.equal(rows.length,33);
+ assert.equal(changes,0,'all 33 original handlers remain mounted across 20 refreshes');
+ const index=crafts.findIndex(c=>c.id==='shieldkart');
+ rows[index].onclick();assert.equal(oldCalls,0);assert.deepEqual(newCalls,['shieldkart']);
+});
+// Nested damage cannot strand a stale record label or mismatched craft identity.
+test('fleet row cache repairs detached record labels, metadata and stale static text',()=>{
+ const {doc,host}=fleetCallbackFixture(),crafts=orderedFleet({embedded:true});
+ const next=normalizeGarden({courses:{shieldkart:5}});
+ renderFleetList(host,crafts,'shieldkart',()=>{},next);
+ const rows=[...host.children],index=crafts.findIndex(c=>c.id==='shieldkart');
+ const oldLabel=rows[index].children.at(-1);
+ rows[index].children[rows[index].children.length-1]=doc.createElement('small');
+ renderFleetList(host,crafts,'shieldkart',()=>{},next);
+ assert.notEqual(host.children[index],rows[index],'detached nested record label invalidates the cached row');
+ assert.equal(host.children[index].children.at(-1).textContent,'Best rings 5/5');
+ assert.notEqual(host.children[index].children.at(-1),oldLabel);
+ const repaired=host.children[index];
+ repaired.dataset.craft='dustkart';
+ renderFleetList(host,crafts,'shieldkart',()=>{},next);
+ assert.notEqual(host.children[index],repaired);
+ assert.equal(host.children[index].dataset.craft,'shieldkart');
+ const relabelled=host.children[index];
+ relabelled.children[0].textContent='Stale title';
+ renderFleetList(host,crafts,'shieldkart',()=>{},next);
+ assert.equal(host.children[index].children[0].textContent,crafts[index].name);
+});

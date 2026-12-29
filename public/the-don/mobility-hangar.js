@@ -123,7 +123,13 @@ function fleetRecordLabel(craft,profile){
 export function renderFleetList(host,crafts,chosen,onSelect,profile){
  const previous=fleetRows.get(host),withRecords=Boolean(profile);
  if(previous&&previous.withRecords===withRecords&&previous.rows.length===crafts.length&&
-  host.children.length===crafts.length&&previous.rows.every((row,index)=>row.craft===crafts[index]&&row.button===host.children[index])){
+  host.children.length===crafts.length&&previous.rows.every(({craft,button,children,staticText,handler},index)=>
+   craft===crafts[index]&&button===host.children[index]&&button.dataset.craft===craft.id&&button.type==='button'&&
+   button.onclick===handler&&button.children.length===children.length&&children.every((child,j)=>child===button.children[j])&&
+   staticText.every((value,j)=>children[j].textContent===value))){
+  // One mutable dispatch target for the mounted view: no new handlers on
+  // record refresh, but every click uses the current selection callback.
+  previous.select=onSelect;
   for(const {craft,button,label} of previous.rows){
    const pressed=String(craft.id===chosen);
    if(button.getAttribute?.('aria-pressed')!==pressed)button.setAttribute('aria-pressed',pressed);
@@ -131,12 +137,10 @@ export function renderFleetList(host,crafts,chosen,onSelect,profile){
     const text=fleetRecordLabel(craft,profile);
     if(label.textContent!==text)label.textContent=text;
    }
-   // Use the latest selection callback, not the one from an earlier view.
-   button.onclick=()=>onSelect(craft.id);
   }
   return;
  }
- const doc=host.ownerDocument,rows=[];
+ const doc=host.ownerDocument,rows=[],view={withRecords,rows,select:onSelect};
  host.replaceChildren();
  for(const craft of crafts){
   const button=doc.createElement('button'),name=doc.createElement('strong'),station=doc.createElement('small'),stats=doc.createElement('small');
@@ -153,8 +157,10 @@ export function renderFleetList(host,crafts,chosen,onSelect,profile){
    label=doc.createElement('small');label.className='fleet-record';
    label.textContent=fleetRecordLabel(craft,profile);button.append(label);
   }
-  button.onclick=()=>onSelect(craft.id);
-  host.append(button);rows.push({craft,button,label});
+  const handler=()=>view.select(craft.id);
+  button.onclick=handler;
+  const children=[...button.children],staticText=children.slice(0,label?-1:children.length).map(child=>child.textContent);
+  host.append(button);rows.push({craft,button,label,children,staticText,handler});
  }
- fleetRows.set(host,{withRecords,rows});
+ fleetRows.set(host,view);
 }
