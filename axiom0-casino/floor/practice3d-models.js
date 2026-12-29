@@ -1,6 +1,7 @@
 import * as THREE from './three.module.js';
 import {solo} from './motor-pool.js';
 import {buildInspectionRig,buildDumpRig} from './cdl-rig-view.js';
+import {HARBOR_BOLLARDS} from './practice3d-core.js';
 const c={steel:0x869cab,dark:0x273846,blue:0x288aa6,white:0xd5dce1,teal:0x5ed5bf,orange:0xe9a84d,red:0xc14f4b,wood:0x9b745a,glass:0x325266};
 function m(color,metalness=0){return new THREE.MeshStandardMaterial({color,roughness:.55,metalness});}
 export function box(g,w,h,d,x,y,z,color=c.steel){const a=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m(color));a.position.set(x,y,z);g.add(a);return a;}
@@ -66,7 +67,7 @@ export function model(o){let g=new THREE.Group(),name=o.model;
 export function environment(room){let g=new THREE.Group(),interior=!['airfield','road','harbor','pool','energy','construction','zoo','city'].includes(room),floor=room==='pool'||room==='harbor'?0x306b83:interior?0x81919b:room==='airfield'||room==='energy'||room==='zoo'?0x68866a:0x53616a;box(g,30,.18,30,0,-.1,0,floor);
  if(room==='airfield'||room==='road'||room==='city'){box(g,7,.025,27,0,.01,0,0x3a4855);for(let z=-12;z<13;z+=4)box(g,.14,.03,2,0,.03,z,0xe2e7e4);}
  if(room==='pool'){for(let x of [-10,-5,0,5,10])box(g,.07,.025,26,x,.02,0,0xd4b65a);for(let x of [-14,14])box(g,1.4,.22,29,x,.03,0,c.white);}
- if(room==='harbor'){box(g,5,.3,28,13,0,0,c.wood);box(g,27,.3,4,0,0,-13,c.wood);for(let z=-11;z<13;z+=4)cyl(g,.17,.17,.6,10.5,.3,z,c.dark);}
+ if(room==='harbor'){box(g,5,.3,28,13,0,0,c.wood);box(g,27,.3,4,0,0,-13,c.wood);for(const b of HARBOR_BOLLARDS)cyl(g,b.radius,b.radius,b.height,b.x,b.y,b.z,c.dark);}
  if(interior){box(g,30,3.6,.22,0,1.8,-15,0x9eb3ba);box(g,.22,3.6,30,-15,1.8,0,0xb4c5ca);for(let x=-12;x<=12;x+=6)box(g,4,.95,.06,x,2.45,-14.87,0x586f7e);if(room==='court'){table(g,5,2);g.children.slice(-5).forEach(a=>a.position.z-=12);}if(room==='salon')for(let x of [-9,0,9]){box(g,2.8,2.1,.09,x,2,-14.8,0xb8dae3);box(g,3,.15,.75,x,1,-14.4,c.wood);}if(room==='medical')for(let x of [-11,11])box(g,2.3,1.9,1.5,x,.95,-10,c.white);if(room==='finance')for(let x of [-9,-3,3,9]){box(g,4,1.6,.09,x,2.15,-14.8,c.dark);for(let i=0;i<5;i++)box(g,.35,.2+i*.16,.06,x-1.6+i*.65,1.5+i*.08,-14.72,c.teal);}}
  if(room==='zoo'||room==='construction')for(let i=-12;i<13;i+=3){box(g,.08,1.6,.08,i,.8,-13,c.dark);box(g,3,.07,.08,i,1.2,-13,c.steel);}
  g.add(new THREE.GridHelper(28,28,0x91adb2,0x8198a2));return g;}

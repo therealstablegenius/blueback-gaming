@@ -1,0 +1,408 @@
+{
+  "time": "2026-12-29T01:55:00-06:00",
+  "base": "61d21d8f06fbaffc615e0b45cf3da8341ed72d05",
+  "method": "V8 evaluation, lexical import/export stripping, synchronous test callbacks, minimal strict assertion/clone adapter; actual Three tests skipped; constructor stubs separate",
+  "candidate": [
+    {
+      "name": "bow near a buoy has less clearance than the beam",
+      "status": "pass"
+    },
+    {
+      "name": "bow sweep detects a buoy between clear translation or turn endpoints",
+      "status": "pass"
+    },
+    {
+      "name": "the rendered east and north quay faces reject hull penetration",
+      "status": "pass"
+    },
+    {
+      "name": "subdivision catches contacts at varying phases and headings",
+      "status": "pass"
+    },
+    {
+      "name": "ordinary controls can complete all three checkpoints reproducibly",
+      "status": "pass"
+    },
+    {
+      "name": "invalid amounts do not mutate harbor state or award credit",
+      "status": "pass"
+    },
+    {
+      "name": "cruise/cargo and riverboat retain the existing movement contract",
+      "status": "pass"
+    },
+    {
+      "name": "a previously creditable centered but perpendicular or reversed hull is rejected without mutation",
+      "status": "pass"
+    },
+    {
+      "name": "both center offsets independently reject old radial-only near misses",
+      "status": "pass"
+    },
+    {
+      "name": "inclusive limits and tolerance policy; beyond epsilon fails",
+      "status": "pass"
+    },
+    {
+      "name": "heading wraps through whole revolutions, preserves sign and rejects reverse",
+      "status": "pass"
+    },
+    {
+      "name": "nonfinite pose/target and off-water pose fail closed",
+      "status": "pass"
+    },
+    {
+      "name": "aligned confirmation independently rejects actual moved fixture contact",
+      "status": "pass"
+    },
+    {
+      "name": "confirmed pose records heading/local geometry and does not snap the hull",
+      "status": "pass"
+    },
+    {
+      "name": "original waterline mesh fits the guide for seeded accepted poses; separate geometry oracle",
+      "status": "skipped-actual-three"
+    },
+    {
+      "name": "guide bounds sit inside both original quay planes; no actual mapping claim",
+      "status": "pass"
+    },
+    {
+      "name": "ordinary cruise/cargo and riverboat final checkpoint remains radial and orientation-independent",
+      "status": "pass"
+    },
+    {
+      "name": "first two tug objectives retain their existing radial contract",
+      "status": "pass"
+    },
+    {
+      "name": "bollards match original exact dimensions and placement",
+      "status": "pass"
+    },
+    {
+      "name": "real original harbor mesh cylinders match all six physical fixtures",
+      "status": "skipped-actual-three"
+    },
+    {
+      "name": "lateral move held where hull and bollard actually overlap",
+      "status": "pass"
+    },
+    {
+      "name": "clear gap between bollards and retreat remain open",
+      "status": "pass"
+    },
+    {
+      "name": "clear endpoints do not permit swept translation through bollard",
+      "status": "pass"
+    },
+    {
+      "name": "clear endpoints do not permit swept rotation across bollard",
+      "status": "pass"
+    },
+    {
+      "name": "regular move controls reproduce false yaw, hold then retreat",
+      "status": "pass"
+    },
+    {
+      "name": "clear three-checkpoint route unchanged and deterministic",
+      "status": "pass"
+    },
+    {
+      "name": "non-tug harbor uses the original movement policy",
+      "status": "pass"
+    }
+  ],
+  "parent": [
+    {
+      "name": "bow near a buoy has less clearance than the beam",
+      "status": "pass"
+    },
+    {
+      "name": "bow sweep detects a buoy between clear translation or turn endpoints",
+      "status": "pass"
+    },
+    {
+      "name": "the rendered east and north quay faces reject hull penetration",
+      "status": "pass"
+    },
+    {
+      "name": "subdivision catches contacts at varying phases and headings",
+      "status": "pass"
+    },
+    {
+      "name": "ordinary controls can complete all three checkpoints reproducibly",
+      "status": "pass"
+    },
+    {
+      "name": "invalid amounts do not mutate harbor state or award credit",
+      "status": "pass"
+    },
+    {
+      "name": "cruise/cargo and riverboat retain the existing movement contract",
+      "status": "pass"
+    },
+    {
+      "name": "a previously creditable centered but perpendicular or reversed hull is rejected without mutation",
+      "status": "pass"
+    },
+    {
+      "name": "both center offsets independently reject old radial-only near misses",
+      "status": "pass"
+    },
+    {
+      "name": "inclusive limits and tolerance policy; beyond epsilon fails",
+      "status": "pass"
+    },
+    {
+      "name": "heading wraps through whole revolutions, preserves sign and rejects reverse",
+      "status": "pass"
+    },
+    {
+      "name": "nonfinite pose/target and off-water pose fail closed",
+      "status": "pass"
+    },
+    {
+      "name": "aligned confirmation independently rejects actual moved fixture contact",
+      "status": "pass"
+    },
+    {
+      "name": "confirmed pose records heading/local geometry and does not snap the hull",
+      "status": "pass"
+    },
+    {
+      "name": "original waterline mesh fits the guide for seeded accepted poses; separate geometry oracle",
+      "status": "skipped-actual-three"
+    },
+    {
+      "name": "guide bounds sit inside both original quay planes; no actual mapping claim",
+      "status": "pass"
+    },
+    {
+      "name": "ordinary cruise/cargo and riverboat final checkpoint remains radial and orientation-independent",
+      "status": "pass"
+    },
+    {
+      "name": "first two tug objectives retain their existing radial contract",
+      "status": "pass"
+    },
+    {
+      "name": "bollards match original exact dimensions and placement",
+      "status": "fail",
+      "error": "TypeError: Cannot read properties of undefined (reading 'length')"
+    },
+    {
+      "name": "real original harbor mesh cylinders match all six physical fixtures",
+      "status": "skipped-actual-three"
+    },
+    {
+      "name": "lateral move held where hull and bollard actually overlap",
+      "status": "fail",
+      "error": "Error: true != false"
+    },
+    {
+      "name": "clear gap between bollards and retreat remain open",
+      "status": "fail",
+      "error": "Error: true != false"
+    },
+    {
+      "name": "clear endpoints do not permit swept translation through bollard",
+      "status": "fail",
+      "error": "Error: true != false"
+    },
+    {
+      "name": "clear endpoints do not permit swept rotation across bollard",
+      "status": "fail",
+      "error": "Error: true != false"
+    },
+    {
+      "name": "regular move controls reproduce false yaw, hold then retreat",
+      "status": "fail",
+      "error": "Error: true != false"
+    },
+    {
+      "name": "clear three-checkpoint route unchanged and deterministic",
+      "status": "pass"
+    },
+    {
+      "name": "non-tug harbor uses the original movement policy",
+      "status": "pass"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "bollards omitted",
+      "rejected": true,
+      "fail": [
+        "lateral move held where hull and bollard actually overlap",
+        "clear gap between bollards and retreat remain open",
+        "clear endpoints do not permit swept translation through bollard",
+        "clear endpoints do not permit swept rotation across bollard",
+        "regular move controls reproduce false yaw, hold then retreat"
+      ]
+    },
+    {
+      "name": "radius halved",
+      "rejected": true,
+      "fail": [
+        "lateral move held where hull and bollard actually overlap",
+        "clear gap between bollards and retreat remain open",
+        "regular move controls reproduce false yaw, hold then retreat"
+      ]
+    },
+    {
+      "name": "endpoint only",
+      "rejected": true,
+      "fail": [
+        "clear endpoints do not permit swept translation through bollard",
+        "clear endpoints do not permit swept rotation across bollard",
+        "regular move controls reproduce false yaw, hold then retreat"
+      ]
+    },
+    {
+      "name": "no rotation sweep",
+      "rejected": true,
+      "fail": [
+        "clear endpoints do not permit swept rotation across bollard",
+        "regular move controls reproduce false yaw, hold then retreat"
+      ]
+    },
+    {
+      "name": "no collision log",
+      "rejected": true,
+      "fail": [
+        "lateral move held where hull and bollard actually overlap",
+        "clear gap between bollards and retreat remain open",
+        "clear endpoints do not permit swept translation through bollard",
+        "clear endpoints do not permit swept rotation across bollard",
+        "regular move controls reproduce false yaw, hold then retreat"
+      ]
+    },
+    {
+      "name": "no turn rollback",
+      "rejected": true,
+      "fail": [
+        "clear endpoints do not permit swept rotation across bollard",
+        "regular move controls reproduce false yaw, hold then retreat"
+      ]
+    }
+  ],
+  "sourceGeometry": {
+    "same": true,
+    "n": 6,
+    "method": "actual source evaluated with minimal constructor stubs; not actual Three/WebGL"
+  },
+  "independentReview": "Read-only specialist reproduced three false accept cases exact parent source; no repository changes",
+  "actualNative": true,
+  "actualBrowser": true,
+  "production": false,
+  "ci": {
+    "testedCommit": "d80e9e7c4dcd5c2b8ef3d557ea769369a40bf505",
+    "run": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/52477337545",
+    "firstAttempt": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/52477084473",
+    "firstAttemptFailure": "CI checkout lacked browser ESM package scope; corrected only disposable staging",
+    "node": {
+      "tests": 65,
+      "pass": 65,
+      "fail": 0,
+      "skipped": 0
+    },
+    "isolatedPreviewSourceFiles": 63,
+    "browserProfiles": [
+      {
+        "profile": "desktop",
+        "browser": "161.0.8219.4",
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "DPR": 1,
+        "gpu": {
+          "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "width": 882,
+          "height": 432
+        },
+        "beforeRaf": {
+          "n": 60,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999955,
+          "p99": 16.800000000000068
+        },
+        "afterRaf": {
+          "n": 60,
+          "p50": 16.700000000000045,
+          "p95": 16.700000000000045,
+          "p99": 16.800000000000182
+        },
+        "baselineHeading": 0.48,
+        "heldHeading": 0.32,
+        "contact": {
+          "step": 0,
+          "type": "contact",
+          "id": "vehicle",
+          "boundary": "East quay bollard",
+          "note": "Hull clearance blocked by East quay bollard."
+        },
+        "canonicalCompleted": true,
+        "canonicalContacts": 0,
+        "external": [],
+        "errors": [],
+        "reducedMotion": false
+      },
+      {
+        "profile": "mobile",
+        "browser": "161.0.8219.4",
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "DPR": 1,
+        "gpu": {
+          "name": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "width": 364,
+          "height": 396
+        },
+        "beforeRaf": {
+          "n": 60,
+          "p50": 16.699999999999818,
+          "p95": 16.800000000000182,
+          "p99": 16.800000000000182
+        },
+        "afterRaf": {
+          "n": 60,
+          "p50": 16.699999999999818,
+          "p95": 16.799999999999272,
+          "p99": 16.800000000000182
+        },
+        "baselineHeading": 0.48,
+        "heldHeading": 0.32,
+        "contact": {
+          "step": 0,
+          "type": "contact",
+          "id": "vehicle",
+          "boundary": "East quay bollard",
+          "note": "Hull clearance blocked by East quay bollard."
+        },
+        "canonicalCompleted": true,
+        "canonicalContacts": 0,
+        "external": [],
+        "errors": [],
+        "reducedMotion": true
+      }
+    ],
+    "artifact": {
+      "id": 18125702619,
+      "name": "tug-bollard-reserve-evidence",
+      "bytes": 672985,
+      "url": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/52477337545#artifacts"
+    },
+    "graphics": {
+      "run": "https://github.com/therealstablegenius/blueback-gaming/actions/runs/52477337468",
+      "status": "failed before visual",
+      "errors": [
+        "duplicate wx declaration in aerospace-core.js (571:10)",
+        "courtroom missing court-cases.js and court-people.js",
+        "kc-3d missing kmkc-scenarios.js"
+      ]
+    }
+  }
+}
