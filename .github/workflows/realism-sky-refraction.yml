@@ -1,0 +1,39 @@
+name: Educational sky refraction reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'simkit/aerospace-sdk/sky-refraction/**'
+      - '.github/workflows/realism-sky-refraction.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/aerospace-sky-refraction-20261229-0347'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Native syntax and math
+        run: |
+          node --check simkit/aerospace-sdk/sky-refraction/refraction.mjs
+          node --check simkit/aerospace-sdk/sky-refraction/fixture.mjs
+          node --check simkit/aerospace-sdk/sky-refraction/browser.mjs
+          node --test simkit/aerospace-sdk/sky-refraction/*.test.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - name: Paired loopback browser check
+        run: node simkit/aerospace-sdk/sky-refraction/browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sky-refraction-paired
+          path: artifacts/sky-refraction
+          if-no-files-found: warn
+      - name: Existing SimKit regression (no integration)
+        run: node --test test-simkit.mjs

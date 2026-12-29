@@ -1,0 +1,60 @@
+{
+  "component": "sky-refraction",
+  "imported": "astronomia",
+  "version": "4.1.1",
+  "licenseSPDX": "MIT",
+  "sourceRepository": "https://github.com/commenthol/astronomia",
+  "tag": "v4.1.1",
+  "annotatedTagSha": "2ffa243c327c241fb98ed42d05c1f7a2d239850f",
+  "commit": "6374bf5841c474bb3d5f6f83aded4940331d0207",
+  "verification": "tag and commit unsigned; exact public Git blobs pinned",
+  "dateInspected": "2026-12-29",
+  "files": [
+    {
+      "path": "src/refraction.js",
+      "gitBlob": "ba408f3bd158dc95c901a71ae3eb055515b34ac9",
+      "sha256": "1861e150660918e078a1cb71bfe530b75a13f0b77a4e02cec61a60ee980297b4",
+      "subset": [
+        "bennett",
+        "saemundsson"
+      ],
+      "exactFunctionBodies": true,
+      "bindings": [
+        "const { tan } = Math",
+        "const D2R = Math.PI / 180"
+      ]
+    },
+    {
+      "path": "LICENSE",
+      "gitBlob": "2466722a72cd6f7e643f964f7c3c940a15ddd501",
+      "sha256": "cbbbb9d4a989c03eccd056006f3a4d3aabb74c5281b47c2e66d802d4ec0be2ef"
+    },
+    {
+      "path": "test/refraction.test.js",
+      "gitBlob": "09e489f515949c5d0643b4ccce6d4650f86507a3",
+      "sha256": "5a20aff359c3bd1ae211645f98aa3622dd900d4582e45cbdc0bf7aa7d0af9408",
+      "usage": "numeric example only; no code imported"
+    },
+    {
+      "path": "package.json",
+      "gitBlob": "cc79e01756ae1977c5b987355d0582fde35b66b0",
+      "sha256": "f2af7be8bf82e0c1fd33f14fcdd5be1355b9339f4fc364a5ca2e7507ad57d019",
+      "usage": "verified version and license metadata; not imported"
+    }
+  ],
+  "vendored": [
+    {
+      "path": "astronomia-refraction.mjs",
+      "sha256": "02d4115a70973d460dc21e30530c1238bee1be71414b087fd0b30e44d33256f9"
+    },
+    {
+      "path": "LICENSE",
+      "sha256": "cbbbb9d4a989c03eccd056006f3a4d3aabb74c5281b47c2e66d802d4ec0be2ef"
+    }
+  ],
+  "redistribution": "MIT permitted with included copyright/license; no endorsement; no external datasets or images imported",
+  "dependencies": [],
+  "securityReview": "Exact subset: local Math only; no IO, networking, dynamic imports, package install, eval, state or external services. This is a scoped source inspection, not an upstream security audit.",
+  "maintenance": "Public nonarchived repository; upstream metadata pushed 2026-12-06; pinned 2022 release not necessarily latest. Recheck license and tests for any update.",
+  "renderer": "Fixture only: existing AXIOM lockfile's three@0.170.0 and Playwright; no product dependency additions."
+}
