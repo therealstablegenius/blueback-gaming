@@ -1,0 +1,46 @@
+name: SimKit pool paired browser verification
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/practice3d*.js'
+      - 'school-simulators/qa/swim-stroke-browser.mjs'
+      - '.github/workflows/simkit-swim-stroke-qa.yml'
+permissions:
+  contents: read
+jobs:
+  paired-browser:
+    if: github.head_ref == 'reserve/simkit-swim-stroke-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Package offline school assets and reconstruct parent
+        run: |
+          node school-simulators/build.mjs
+          cp -a dist-school-preview/casino-floor simkit-swim-baseline
+          git show 141e5c92800c4f592e5b31fa4f274fe639786409:axiom0-casino/floor/practice3d.js > simkit-swim-baseline/practice3d.js
+          git show 141e5c92800c4f592e5b31fa4f274fe639786409:axiom0-casino/floor/practice3d-models.js > simkit-swim-baseline/practice3d-models.js
+      - name: Reproduce rigid model during translation on parent
+        env:
+          SIMKIT_ASSET_DIR: simkit-swim-baseline
+        run: node school-simulators/qa/swim-stroke-browser.mjs --baseline
+      - name: Verify articulated model, three checkpoints and context recovery
+        if: success() || failure()
+        run: node school-simulators/qa/swim-stroke-browser.mjs
+      - name: Existing school room and Worker tests
+        if: success() || failure()
+        run: node --test school-simulators/worker.test.mjs school-simulators/immersive.test.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simkit-swim-paired-evidence
+          path: simkit-swim-evidence/

@@ -11,6 +11,17 @@ function rod(g,a,b,r,color=c.steel){let p=new THREE.Vector3(...a),q=new THREE.Ve
 function sized(g,source,length,rotate=true){let b=new THREE.Box3().setFromObject(source),s=b.getSize(new THREE.Vector3()),center=b.getCenter(new THREE.Vector3());let p=new THREE.Group();p.add(source);source.position.sub(new THREE.Vector3(center.x,b.min.y,center.z));p.scale.setScalar(length/Math.max(s.x,s.z,s.y));if(rotate)p.rotation.y=Math.PI;g.add(p);return p;}
 const tire=(g,x,y,z,axis='x',r=.55)=>{cyl(g,r,r,.32,x,y,z,c.dark,axis);cyl(g,r*.57,r*.57,.37,x,y,z,c.steel,axis);};
 function table(g,w=2.4,d=1.6){box(g,w,.14,d,0,1.15,0,c.white);for(let x of [-w*.42,w*.42])for(let z of [-d*.38,d*.38])box(g,.13,1.1,.13,x,.55,z,c.steel);}
+// Visual cycle in model units. Translation and scoring stay in practice3d-core.js.
+export function poseSwimmer(swimmer, distance) {
+  const limbs=swimmer.userData.swimLimbs;
+  if(!limbs) return;
+  const phase=2*Math.PI*((distance%3.2)/3.2);
+  const stroke=Math.sin(phase);
+  limbs[0].arm.rotation.x=.9*stroke;
+  limbs[1].arm.rotation.x=-.9*stroke;
+  limbs[0].leg.rotation.x=-.3*stroke;
+  limbs[1].leg.rotation.x=.3*stroke;
+}
 export function model(o){let g=new THREE.Group(),name=o.model;
  switch(name){
  case 'target':{let a=tor(g,.85,.065,0,.08,0,c.teal,'y');a.material.emissive.setHex(0x0c514a);box(g,1.1,.03,1.1,0,.018,0,0x2d7567);break;}
@@ -21,7 +32,23 @@ export function model(o){let g=new THREE.Group(),name=o.model;
  case 'heli':ell(g,0,.8,0,.7,.7,1.1,c.blue);ell(g,0,.93,-.5,.64,.44,.65,c.glass);rod(g,[0,.85,.5],[0,1.2,2.3],.14,c.blue);box(g,.12,.8,.35,0,1.5,2.2,c.blue);cyl(g,.11,.11,.5,0,1.5,0,c.steel);let rotor=new THREE.Group();rotor.position.y=1.8;box(rotor,.14,.04,4.1,0,0,0,c.dark);box(rotor,4.1,.04,.14,0,0,0,c.dark);g.add(rotor);g.userData.rotor=rotor;for(let x of [-.55,.55]){rod(g,[x,.06,-.9],[x,.06,.9],.06,c.steel);rod(g,[x,.06,.4],[x*.6,.55,.4],.06,c.steel);}break;
  case 'tug':case 'ship':case 'riverboat':{let l=name==='tug'?3:name==='ship'?5:4;ell(g,0,.5,0,.8,.5,l/2,c.dark);box(g,1.5,.25,l*.8,0,.75,0,c.red);box(g,1.25,1.05,l*.48,0,1.35,l*.05,c.white);box(g,1.28,.4,l*.42,0,1.7,l*.05,c.glass);cyl(g,.12,.17,.6,.38,2.05,.4,c.dark);if(name!=='tug')for(let i=0;i<3;i++)box(g,1.1,.6,.68,0,1.1,-l*.3+i*.73,[c.orange,c.blue,c.teal][i]);break;}
  case 'forklift':box(g,1.2,.65,1.8,0,.65,.15,c.orange);box(g,.75,.3,.7,0,1.05,.2,c.dark);for(let x of [-.5,.5]){for(let z of [-.67,.65])tire(g,x,.3,z,'x',.31);box(g,.09,1.75,.1,x,1.55,-.65,c.dark);box(g,.1,.08,1.0,x,.18,-1.13,c.steel);box(g,.08,1.35,.08,x,1.56,.65,c.dark);}box(g,1.1,.09,1.55,0,2.2,0,c.dark);break;
- case 'swimmer':ell(g,0,.22,0,.37,.18,.8,c.blue);ell(g,0,.28,-.8,.25,.23,.27,0xc58b6c);for(let x of [-1,1]){rod(g,[x*.25,.24,-.3],[x*.65,.18,-1],.115,0xc58b6c);rod(g,[x*.17,.17,.55],[x*.22,.1,1.25],.115,c.blue);}break;
+ case 'swimmer': {
+  ell(g,0,.22,0,.37,.18,.8,c.blue);
+  ell(g,0,.28,-.8,.25,.23,.27,0xc58b6c);
+  g.userData.swimLimbs=[-1,1].map(side=>{
+    const arm=new THREE.Group(),leg=new THREE.Group();
+    const name=side<0?'left':'right';
+    arm.name='swim-shoulder-'+name;
+    arm.position.set(side*.25,.24,-.3);
+    rod(arm,[0,0,0],[side*.4,-.06,-.7],.115,0xc58b6c);
+    leg.name='swim-hip-'+name;
+    leg.position.set(side*.17,.17,.55);
+    rod(leg,[0,0,0],[side*.05,-.07,.7],.115,c.blue);
+    g.add(arm,leg);
+    return {arm,leg};
+  });
+  break;
+ }
  case 'wheel':tire(g,0,.85,0,'z',.85);for(let j=0;j<8;j++){let a=j*Math.PI/4;cyl(g,.05,.05,.075,.34*Math.cos(a),.85+.34*Math.sin(a),-.22,c.white,'z');}break;
  case 'lamp':box(g,1.35,.7,.45,0,.35,0,c.dark);box(g,1.14,.51,.075,0,.35,-.25,0xe28b69);break;
  case 'hose':for(let i=0;i<18;i++){let a=i*Math.PI/9;rod(g,[Math.cos(a)*.75,.18+Math.sin(a)*.12,Math.sin(a)*.75],[Math.cos(a+Math.PI/9)*.75,.18+Math.sin(a+Math.PI/9)*.12,Math.sin(a+Math.PI/9)*.75],.115,c.dark);}cyl(g,.17,.17,.38,.75,.2,0,c.steel,'z');break;
