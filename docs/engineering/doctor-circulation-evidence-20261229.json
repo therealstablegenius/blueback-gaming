@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "id": "BBU-VVA-DA09-20261229",
+  "date": "2026-12-29",
+  "owner": "Doctor Academy academic faculty",
+  "relatedWorkforceMatrix": "PR #583 e4996649c4e06833d9f1b0c7380812e8cc412989 (read-only observed, not changed)",
+  "scope": "DA-09 / MED-120 discrete circulation topology; does not advance other simulator workstream checkpoints",
+  "evidencePath": "institute/coursework/lesson-handoffs/med-120-circulation/qa-evidence.json",
+  "verification": "6 Node tests and four isolated local Chromium browser groups pass; no empirical anatomical or hemodynamic validation",
+  "domains": [
+    {
+      "protocol": "multi-domain physics",
+      "status": "not applicable to this topology exercise",
+      "reason": "No numerical fluid, articulated or pressure solver; no SPH/LBM claim."
+    },
+    {
+      "protocol": "planetary spatial interchange",
+      "status": "not applicable",
+      "reason": "Dimensionless room geometry, no surveyed/geospatial data."
+    },
+    {
+      "protocol": "distributed state/time",
+      "status": "not applicable",
+      "reason": "Local synchronous bounded state transitions; no network or protocol adapter."
+    },
+    {
+      "protocol": "synthetic sensor/render",
+      "status": "partial schematic render, not sensor model",
+      "reason": "Pinned Three 0.170.0 plus WebGL software evidence; no sensor calibration, PBR or ANARI claim."
+    },
+    {
+      "protocol": "autonomous agents",
+      "status": "not applicable",
+      "reason": "No autonomous agent or dialogue bridge."
+    },
+    {
+      "protocol": "atmosphere/weather/ocean",
+      "status": "not applicable",
+      "reason": "No atmosphere or fluid model."
+    },
+    {
+      "protocol": "VV&A",
+      "status": "partial internal evidence",
+      "reason": "Traceability, deterministic exhaustive checks and independent source QA; physical validation and qualified review unavailable. No formal NASA/IEEE/ASME compliance or edition/license claim."
+    },
+    {
+      "protocol": "hypercode/hardware",
+      "status": "partial bounded deterministic state",
+      "reason": "Finite 0–12 transitions, one token conserved; context recovery tested in software WebGL; no measured tick/frame/GC/latency or physical hardware benchmark."
+    }
+  ],
+  "revisionLicenseNotes": "No new libraries or formal technical standards adopted. Existing Three 0.170.0 dependency reused exactly; no new license assertion. Official education standard and NIH source content independently reviewed.",
+  "nextMilestone": "qualified source review, actual mobile/audio and manual assistive technology; complete independent school release gates. No map changes."
+}
