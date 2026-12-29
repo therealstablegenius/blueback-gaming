@@ -4,7 +4,7 @@ const get=id=>document.getElementById(id), stage=get('stage');
 const tier=new URLSearchParams(location.search).get('tier')||'high';
 const segments={high:48,medium:24,mobile:12}[tier];
 if(!segments)throw new Error('unknown fixture tier');
-let renderer,scene,camera,sun,mode='unattenuated';
+let renderer,scene,camera,sun,mode='unattenuated',contextLost=false;
 try {
  renderer=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});
  renderer.setPixelRatio(1);stage.prepend(renderer.domElement);
@@ -27,6 +27,14 @@ try {
  // The lamp is a directional rendering proxy, not a modeled star.
  sun=new T.DirectionalLight(0xfff2dc,2.5);sun.position.set(3,5,4);scene.add(sun);
  scene.add(new T.AmbientLight(0xc1d3ff,.12));
+ // Three registers its restoration handlers in its constructor. Our listeners
+ // only manage the fixture presentation, preserving selection and scene state.
+ renderer.domElement.addEventListener('webglcontextlost',event=>{
+  event.preventDefault();contextLost=true;update();
+ });
+ renderer.domElement.addEventListener('webglcontextrestored',()=>{
+  contextLost=false;requestAnimationFrame(update);
+ });
 }catch{renderer=null;get('fallback').hidden=false}
 function update(){
  const degrees=Number(get('geometry').value),q=degrees*Math.PI/180;
@@ -35,8 +43,12 @@ function update(){
  get('before').setAttribute('aria-pressed',String(mode==='unattenuated'));
  get('after').setAttribute('aria-pressed',String(mode==='attenuated'));
  get('reading').textContent='Direct-light multiplier: '+(fraction*100).toFixed(2)+'%';
- const info={mode,tier,segments,degrees,modelFraction:model.fraction,fraction,webgl:!!renderer};
- if(renderer){
+ const available=!!renderer&&!contextLost&&!renderer.getContext().isContextLost();
+ if(renderer)renderer.domElement.hidden=!available;
+ get('fallback').hidden=available;
+ const info={mode,tier,segments,degrees,modelFraction:model.fraction,fraction,webgl:available,
+  graphics:available?'ready':renderer?'lost':'unavailable'};
+ if(available){
   const w=stage.clientWidth,h=stage.clientHeight;
   renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
   sun.intensity=2.5*fraction;renderer.render(scene,camera);
