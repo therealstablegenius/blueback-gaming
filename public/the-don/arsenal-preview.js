@@ -54,8 +54,12 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     if(next===heading)return;
     heading=next;render();
   }
+  // Pointerup is emitted when the last button is released, not necessarily
+  // when primary contact ends during a mouse/pen button chord. Touch and pen
+  // tip contact also set the primary bit. Never keep turning without it.
+  const primaryHeld=event=>(event.buttons&1)!==0;
   function pointerDown(event){
-    if(!model||lost||doc?.hidden||drag||event.isPrimary===false||event.button!==0||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
+    if(!model||lost||doc?.hidden||drag||event.isPrimary===false||event.button!==0||!primaryHeld(event)||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
     const canvas=renderer?.domElement;
     if(!canvas)return;
     // Like course motion, arm a drag only after positively acquiring capture.
@@ -73,7 +77,9 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     drag={canvas,id:event.pointerId,x:event.clientX,y:event.clientY,horizontal:false};
   }
   function pointerMove(event){
-    if(!drag||drag.id!==event.pointerId||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
+    if(!drag||drag.id!==event.pointerId)return;
+    if(!primaryHeld(event)){endDrag(event);return;}
+    if(!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
     // A browser or operating-system interruption can revoke capture before
     // the corresponding event is delivered. Do not turn from stale input.
     try{if(doc?.hidden||!drag.canvas.hasPointerCapture?.(drag.id)){endDrag();return}}

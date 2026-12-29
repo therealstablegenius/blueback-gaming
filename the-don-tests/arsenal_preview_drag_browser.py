@@ -91,6 +91,26 @@ with sync_playwright() as p:
             swipe(page,session,canvas,79)
             assert panel.get_attribute('data-rotation')=='90'
             assert int(panel.get_attribute('data-triangles'))==high
+            if viewport=='desktop':
+                # Releasing the primary button while the secondary button
+                # remains down sends pointermove, not necessarily pointerup.
+                # Suppress only the native context menu for deterministic
+                # browser automation; do not fake pointer events or capture.
+                canvas.evaluate("(el)=>el.addEventListener('contextmenu',e=>e.preventDefault())")
+                canvas.scroll_into_view_if_needed()
+                box=canvas.bounding_box()
+                x,y=round(box['x']+box['width']/2),round(box['y']+box['height']/2)
+                page.mouse.move(x,y)
+                page.mouse.down(button='left')
+                page.mouse.down(button='right')
+                page.mouse.move(x+42,y,steps=4)
+                assert panel.get_attribute('data-rotation')=='135'
+                page.mouse.up(button='left')
+                page.mouse.move(x+90,y,steps=4)
+                assert panel.get_attribute('data-rotation')=='135', 'secondary-only movement must not turn the model'
+                page.mouse.up(button='right')
+                swipe(page,session,canvas,-42)
+                assert panel.get_attribute('data-rotation')=='90', 'new primary drag must work'
             swipe(page,session,canvas,-42)
             assert panel.get_attribute('data-rotation')=='45'
             swipe(page,session,canvas,5)
@@ -140,6 +160,6 @@ with sync_playwright() as p:
             else:
                 snap=page.evaluate('TheDon.snapshot()')
                 assert (snap['mode'],snap['episode'],snap['screen'])==(role,9,'briefing')
-            print(json.dumps({'viewport':viewport,'role':role,'route':route,'model':expected,'triangles':[high,low],'pointer_turns':True,'explicit_reverse_reset':True,'scroll_intent':True,'keyboard_turns':viewport=='desktop','cleanup':True,'same_model_reopen':True}),flush=True)
+            print(json.dumps({'viewport':viewport,'role':role,'route':route,'model':expected,'triangles':[high,low],'pointer_turns':True,'explicit_reverse_reset':True,'scroll_intent':True,'keyboard_turns':viewport=='desktop','cleanup':True,'same_model_reopen':True,'primary_chord_release':viewport=='desktop'}),flush=True)
             ctx.close()
     browser.close()

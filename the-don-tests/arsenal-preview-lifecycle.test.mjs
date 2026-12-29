@@ -207,7 +207,7 @@ test('lost context and rendering errors move focus off disabled preview controls
 // synthetic pointer events, not browser/device input or GPU readback.
 function pointer(type,pointerId,clientX,extras={}){
  const event=new Event(type,{cancelable:true});
- for(const [key,value] of Object.entries({pointerId,clientX,clientY:0,button:0,isPrimary:true,...extras}))
+ for(const [key,value] of Object.entries({pointerId,clientX,clientY:0,button:0,buttons:['pointerdown','pointermove'].includes(type)?1:0,isPrimary:true,...extras}))
    Object.defineProperty(event,key,{value});
  return event;
 }
@@ -582,5 +582,51 @@ test('all equipment and fleet previews cancel interrupted drags, reject stale mo
   assert.equal(getEventListeners(win,'blur').length,0,id);
   assert.equal(getEventListeners(doc,'visibilitychange').length,0,id);
   assert.equal(r.disposals,1,id);assert.equal(r.losses,1,id);
+ }
+});
+
+
+test('turntable releases on primary-contact loss even while another button keeps the pointer captured',()=>{
+ const h=harness();
+ const modes=[
+  {pointerType:'mouse',buttons:2,note:'secondary-only chord'},
+  {pointerType:'mouse',buttons:4,note:'middle-only chord'},
+  {pointerType:'mouse',buttons:0,note:'missed mouse release'},
+  {pointerType:'pen',buttons:2,note:'pen barrel without tip'},
+  {pointerType:'touch',buttons:0,note:'expired touch contact'},
+ ];
+ for(const {id} of ARSENAL){
+  h.preview.show(id,h.trigger());ready(h,id);
+  const r=h.renderers.at(-1),c=r.domElement,p=h.view.panel;
+  // Preserve primary drag across a legitimate chord (left and right).
+  send(c,'pointerdown',40,100,{pointerType:'mouse'});
+  send(c,'pointermove',40,136,{pointerType:'mouse',buttons:3});
+  assert.equal(p.dataset.rotation,'45',id);
+  send(c,'pointerup',40,136);
+  for(const {pointerType,buttons,note} of modes){
+   const label=id+' / '+note;
+   const draws=r.draws,camera=r.camera,heading=p.dataset.rotation;
+   // Capture is still present as the other button keeps the pointer active.
+   send(c,'pointerdown',42,100,{pointerType,buttons:1});
+   assert.equal(c.hasPointerCapture(42),true,label);
+   send(c,'pointermove',42,172,{pointerType,buttons});
+   assert.equal(c.hasPointerCapture(42),false,label+' must release stale capture');
+   assert.equal(p.dataset.rotation,heading,label+' must not rotate');
+   assert.equal(r.draws,draws,label+' must not draw');
+   assert.equal(r.camera,camera,label+' must retain the camera');
+   // A delayed move with primary contact cannot resurrect the old drag.
+   send(c,'pointermove',42,244,{pointerType,buttons:1});
+   assert.equal(r.draws,draws,label);
+   // Inactive contact must never arm a new gesture, even with button=0.
+   send(c,'pointerdown',41,100,{pointerType,buttons});
+   assert.equal(c.hasPointerCapture(41),false,label);
+   send(c,'pointerdown',43,100,{pointerType,buttons:1});
+   send(c,'pointermove',43,136,{pointerType,buttons:1});
+   assert.equal(r.draws,draws+1,label+' fresh press must work');
+   assert.equal(p.dataset.rotation,String((Number(heading)+45)%360),label+' check');
+   send(c,'pointercancel',43,136,{pointerType});
+   assert.equal(c.hasPointerCapture(43),false,label);
+  }
+  h.preview.close();assert.equal(h.view.host.children.length,0);
  }
 });
