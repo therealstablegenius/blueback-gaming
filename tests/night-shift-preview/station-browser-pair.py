@@ -1,5 +1,5 @@
 """Exact-head, loopback-only paired Chromium evidence. Uses the title's original controls."""
-import hashlib, http.server, json, os, subprocess, threading, time
+import base64, hashlib, http.server, json, os, subprocess, threading, time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -16,10 +16,24 @@ assert blob(parent)==PARENT_BLOB
 # Read-only test instrumentation appended equally to both exact source variants.
 # Never moves actors/camera, changes controls, or modifies persisted source.
 audit=b"""
-Object.defineProperty(window,'__NS_STATION_VIEW__',{value:()=>({
- camera:camera.position.toArray(),quaternion:camera.quaternion.toArray(),
- rows:stage.children.filter(o=>o.geometry===unit&&o.scale.x===20&&o.scale.y===.6&&o.scale.z===.45).length
-})});
+Object.defineProperty(window,'__NS_STATION_VIEW__',{value:()=>{
+ stage.updateMatrixWorld(true);
+ const torso=new T.Vector3(state.player.x,state.player.y+1.25,state.player.z),v=torso.clone().sub(camera.position);
+ const ray=new T.Raycaster(camera.position,v.clone().normalize(),0,v.length()-.1);
+ const hit=ray.intersectObjects(stage.children,true)[0];
+ return {camera:camera.position.toArray(),quaternion:camera.quaternion.toArray(),
+ rows:stage.children.filter(o=>o.geometry===unit&&o.scale.x===20&&o.scale.y===.6&&o.scale.z===.45).length,
+ occlusion:hit?{distance:hit.distance,position:hit.object.position.toArray()}:null};
+}});
+Object.defineProperty(window,'__NS_STATION_FIXED_IMAGE__',{value:()=>{
+ // Diagnostic render only: do not mutate the player's camera or world state.
+ const probe=new T.PerspectiveCamera(58,camera.aspect,.1,150);
+ probe.position.set(0,3.1,-10.45);probe.lookAt(0,1.25,-4);
+ renderer.render(scene,probe);
+ const png=renderer.domElement.toDataURL('image/png');
+ renderer.render(scene,camera);
+ return {camera:probe.position.toArray(),quaternion:probe.quaternion.toArray(),png};
+}});
 """
 CSP="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -69,8 +83,19 @@ def run_case(browser,origin,label,source,touch):
   result['initial']=snapshot(page)
   result['view']=page.evaluate('window.__NS_STATION_VIEW__()')
   assert result['view']['rows']==(4 if label=='parent' else 5),result
+  # The original ray is obstructed by the solid rear wall, even while render counters are green.
+  if label=='parent':
+   assert abs(result['view']['camera'][2]+11.7)<1e-6 and result['view']['occlusion'] is not None,result
+   assert abs(result['view']['occlusion']['position'][2]+11)<1e-6,result
+  else:
+   assert abs(result['view']['camera'][2]+10.45)<1e-6 and result['view']['occlusion'] is None,result
   assert result['initial']['player']['z']==-6
-  page.screenshot(path=str(OUT/f'{label}-{"touch" if touch else "desktop"}.png'))
+  suffix=f'{label}-{"touch" if touch else "desktop"}'
+  page.screenshot(path=str(OUT/f'{suffix}.png'))
+  fixed=page.evaluate('window.__NS_STATION_FIXED_IMAGE__()')
+  png=fixed.pop('png')
+  (OUT/f'{suffix}-same-camera.png').write_bytes(base64.b64decode(png.split(',',1)[1]))
+  result['fixedView']=fixed
   z=snapshot(page)['player']['z']
   if touch:
    assert page.locator('#touch').is_visible()
@@ -124,4 +149,4 @@ with http.server.ThreadingHTTPServer(('127.0.0.1',0),Handler) as server:
  for touch in [False,True]:
   first,second=[r for r in results if r['touch']==touch]
   for key in ['camera','quaternion']:
-   assert all(abs(a-b)<1e-6 for a,b in zip(first['view'][key],second['view'][key])),(first['view'],second['view'])
+   assert all(abs(a-b)<1e-6 for a,b in zip(first['fixedView'][key],second['fixedView'][key])),(first['fixedView'],second['fixedView'])

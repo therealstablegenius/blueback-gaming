@@ -56,3 +56,27 @@ test('scene is fictional, no new ground obstruction or scene-wide material assig
  columnCapBeamGap:centers.filter(z=>beam(z)).map(z=>+(beam(z).bottom-at(z,'concrete')[0].top).toFixed(3)),
  unsupportedFixtures:centers.slice(0,4).filter(z=>!at(z,'dark').length||at(z,'steel').filter(r=>r.w!==20).length!==2).length}));
 });
+
+function authoredCamera(chapter,{x,z}){
+ // Exercise the actual camera placement section with a deterministic desired pose.
+ // Its production lookAt, interpolation, and all game controls remain intact.
+ const start=source.indexOf(' camera.position.lerp(desired,');const end=source.indexOf(' if(state.status',start);
+ assert.ok(start>=0&&end>start);
+ const position={x:0,y:0,z:0,lerp(desired){Object.assign(this,desired)}};
+ runInNewContext(source.slice(start,end),{camera:{position,lookAt(){}},desired:{x,y:3.1,z},reduced:true,dt:1/60,
+   T:{MathUtils:{clamp:(n,a,b)=>Math.max(a,Math.min(b,n))}},MISSIONS,state:{chapter},p:{x:0,y:0,z:-6},yaw:0,opening:false});
+ return position;
+}
+test('station spawn camera and camera orbit remain inside the original fictional shell',()=>{
+ for(const [desired,expected] of [[{x:0,z:-11.7},{x:0,z:-10.45}],[{x:19,z:20},{x:13.35,z:20}],[{x:-19,z:40},{x:-13.35,z:37.45}],[{x:3,z:12},{x:3,z:12}]]){
+  const actual=authoredCamera(7,desired);
+  assert.ok(close(actual.x,expected.x)&&close(actual.z,expected.z),'camera intersects or is outside the existing room shell: '+JSON.stringify(actual));
+  assert.equal(actual.y,3.1);
+ }
+});
+test('other eight chapters retain their authored camera poses',()=>{
+ for(const chapter of [0,1,2,3,4,5,6,8]){
+  const actual=authoredCamera(chapter,{x:19,z:-11.7});
+  assert.equal(actual.x,19);assert.equal(actual.z,-11.7);assert.equal(actual.y,3.1);
+ }
+});

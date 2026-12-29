@@ -236,7 +236,14 @@ function render(t){
  if(snow&&!paused){const a=snow.geometry.attributes.position;for(let i=0;i<a.count;i++){a.setY(i,a.getY(i)-dt*.55<0?17:a.getY(i)-dt*.55)}a.needsUpdate=true}
  const yaw=drive?state.vehicle.yaw:cameraYaw,ds=drive?8.5:5.7,h=drive?4.3:3.1;
  const opening=titleCam&&state.status==='briefing';const desired=new T.Vector3(p.x-Math.sin(yaw)*ds-(opening?5.4:0),p.y+h+(opening?1.8:0),p.z-Math.cos(yaw)*ds-(opening?3:0));
- camera.position.lerp(desired,reduced?1:Math.min(1,dt*8));camera.lookAt(p.x+Math.sin(yaw)*2-(opening?4:0),p.y+1.25,p.z+Math.cos(yaw)*2+(opening?3:0));
+ camera.position.lerp(desired,reduced?1:Math.min(1,dt*8));
+ // The invented station's solid shell is behind the default spawn camera (-11.7 m).
+ // Keep the camera inside its existing wall faces, without altering movement or the other sets.
+ if(MISSIONS[state.chapter].look==='station'&&MISSIONS[state.chapter].anchor===null){
+  camera.position.x=T.MathUtils.clamp(camera.position.x,-13.35,13.35);
+  camera.position.z=T.MathUtils.clamp(camera.position.z,-10.45,37.45);
+ }
+ camera.lookAt(p.x+Math.sin(yaw)*2-(opening?4:0),p.y+1.25,p.z+Math.cos(yaw)*2+(opening?3:0));
  if(state.status==='playing'&&!paused&&t-frameTime>100){hud();frameTime=t}
  renderer.render(scene,camera)
 }
