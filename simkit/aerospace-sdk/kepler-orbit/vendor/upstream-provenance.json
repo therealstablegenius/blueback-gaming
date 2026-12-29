@@ -1,0 +1,43 @@
+{
+  "package": "astronomia",
+  "version": "4.1.1",
+  "spdx": "MIT",
+  "repository": "https://github.com/commenthol/astronomia",
+  "tag": "v4.1.1",
+  "commit": "6374bf5841c474bb3d5f6f83aded4940331d0207",
+  "tagObject": "2ffa243c327c241fb98ed42d05c1f7a2d239850f",
+  "sources": [
+    {
+      "path": "LICENSE",
+      "gitBlob": "2466722a72cd6f7e643f964f7c3c940a15ddd501",
+      "sha256": "cbbbb9d4a989c03eccd056006f3a4d3aabb74c5281b47c2e66d802d4ec0be2ef"
+    },
+    {
+      "path": "src/kepler.js",
+      "gitBlob": "d62309cd16bec3dcb4a7af6055e6d983fd7ec805",
+      "functions": [
+        "kepler3",
+        "radius"
+      ],
+      "sha256": "40e344377055c01d14417b9721d25babc3cbd63520b6bb4f718a4d973140cdf1"
+    },
+    {
+      "path": "src/base.js",
+      "gitBlob": "941bc200aa97715c0e7ff8a3abd6791353147462",
+      "functions": [
+        "pmod"
+      ],
+      "sha256": "06f61e996f50a2f6a67668d67d415bbe15ebe1705e5c95917bc6ebc533f41bbf"
+    }
+  ],
+  "alterations": "Exact function bodies retained; local const base binding replaces base import, unrelated functions/dependencies excluded; preserved MIT notice.",
+  "dependencies": [],
+  "maintenance": "Public upstream repo marked not archived, pushed_at 2026-12-06; pinned older 2022 v4.1.1 unsigned tag object. This is a narrow source excerpt, not a full package install; no network, file or dynamic code behavior in imported functions. Not a full CVE/dependency audit. Review changes and rescan before updating.",
+  "packageMetadata": {
+    "path": "package.json",
+    "gitBlob": "cc79e01756ae1977c5b987355d0582fde35b66b0",
+    "sha256": "f2af7be8bf82e0c1fd33f14fcdd5be1355b9339f4fc364a5ca2e7507ad57d019"
+  },
+  "importedExcerptSha256": "841da3f753f12b48a27148749e9d1fb71517f3d525dd7935634be13205065aa8",
+  "licenseSha256": "cbbbb9d4a989c03eccd056006f3a4d3aabb74c5281b47c2e66d802d4ec0be2ef"
+}

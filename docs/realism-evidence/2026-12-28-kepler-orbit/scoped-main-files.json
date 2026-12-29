@@ -1,0 +1,117 @@
+{
+  "main": "992dfea289b87ef71f1d5c8d1f72a3321579e101",
+  "files": [
+    {
+      "path": "test-simkit.mjs",
+      "sha": "3b7b7a2d19cfd7509d48aea05f4d06749ef30caa"
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-core.js",
+      "sha": "bc6a7110e91e3f5832c8738935838a7328b84c52"
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-dynamics.js",
+      "sha": "518127ff2bc94eda757b08a51735fe7561465eab"
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-rig.js",
+      "sha": "9ee549eee27575e38a01052d1458a3c72d682046"
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-aviation.js",
+      "sha": "45b76aa72cc9253e8ca5039a6ea976c36f77bae8"
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-law.js",
+      "sha": "4b55b6267f2a0e164c7aff15f01ec2c2a847316e"
+    },
+    {
+      "path": "axiom0-casino/floor/simkit-court-view.js",
+      "sha": "b96fcad81672ad0512b32564a042fb8f60f5f5e0"
+    },
+    {
+      "path": "axiom0-casino/floor/kmkc-scenarios.js",
+      "sha": "793c4cf851d209e730103a6cc0dabb6150324baf"
+    },
+    {
+      "path": "axiom0-casino/floor/kmkc-ambience.js",
+      "sha": "1a9171adc0ccafdf41e0bd6c4569f5ab9bb17d76"
+    },
+    {
+      "path": "axiom0-casino/floor/truth-ave-drills.js",
+      "sha": "a16fcd48ca17617dde76ceddd31ce15f366e38f0"
+    },
+    {
+      "path": "axiom0-casino/floor/prospect-core.js",
+      "sha": "26656da5e46b1dea8e56529c5899044249bfa235"
+    },
+    {
+      "path": "axiom0-casino/floor/court-law-cases.js",
+      "sha": "140dfbff451684c7c8ff1d71c0f35a4dda016f00"
+    },
+    {
+      "path": "axiom0-casino/floor/howard-mall-core.js",
+      "sha": "fb89149097535f25c06809a8d53f81ed6677a506"
+    },
+    {
+      "path": "axiom0-casino/floor/howard-mall-scenario.js",
+      "sha": "ae31bc359cea217041ec80252e3f16738472dd3e"
+    },
+    {
+      "path": "simkit/simkit-core.js",
+      "sha": "bc6a7110e91e3f5832c8738935838a7328b84c52"
+    },
+    {
+      "path": "simkit/simkit-dynamics.js",
+      "sha": "518127ff2bc94eda757b08a51735fe7561465eab"
+    },
+    {
+      "path": "simkit/simkit-rig.js",
+      "sha": "9ee549eee27575e38a01052d1458a3c72d682046"
+    },
+    {
+      "path": "simkit/simkit-aviation.js",
+      "sha": "45b76aa72cc9253e8ca5039a6ea976c36f77bae8"
+    },
+    {
+      "path": "simkit/simkit-law.js",
+      "sha": "4b55b6267f2a0e164c7aff15f01ec2c2a847316e"
+    },
+    {
+      "path": "simkit/simkit-court-view.js",
+      "sha": "b96fcad81672ad0512b32564a042fb8f60f5f5e0"
+    },
+    {
+      "path": "simkit/README.md",
+      "sha": "e6931d917db0932c7088a82f2b565c39d94245cc"
+    },
+    {
+      "path": "simkit/manifest.json",
+      "sha": "e4925b91ef789231bbe130de64b1479447e70f2c"
+    },
+    {
+      "path": "riverboat/integration/simkit-core.js",
+      "sha": "bc6a7110e91e3f5832c8738935838a7328b84c52"
+    },
+    {
+      "path": "riverboat/integration/simkit-dynamics.js",
+      "sha": "518127ff2bc94eda757b08a51735fe7561465eab"
+    },
+    {
+      "path": "riverboat/integration/simkit-rig.js",
+      "sha": "9ee549eee27575e38a01052d1458a3c72d682046"
+    },
+    {
+      "path": "riverboat/integration/simkit-helm.js",
+      "sha": "fb5f024b1b0971c82d408cafed732287e5c2ee49"
+    },
+    {
+      "path": "riverboat/integration/simkit-presail.js",
+      "sha": "9f69fb410e1a8123fe1d3374c8d4a16f04eead71"
+    },
+    {
+      "path": "axiom0-casino/floor/aero-models.js",
+      "sha": "d13f3ecadba455456ce02695c3a9553a8b9b284b"
+    }
+  ]
+}

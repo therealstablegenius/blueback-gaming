@@ -1,0 +1,36 @@
+✔ rig registry: yard kinds build the layouts rigLayout always made, and the boat is registered (5.505918ms)
+✔ helm: deterministic spool, cut zeroes the axes, events ride the bus, telemetry is the simkit schema (21.157781ms)
+✔ pre-sail checklist: eight stations on the boat rig, completable, every station a rig station (1.817429ms)
+✖ truth ave drills: both decks completable at full score, telemetry holds, the job union is untouched (13.07752ms)
+✔ law library: twelve charges in docket format, ninety-six deterministic cases, clean text (17.82897ms)
+✔ law decks: evidence, trial and moot all run through the ScenarioEngine to completion (1.525449ms)
+✔ kmkc layer: walkaround and tower completable through the layer, audio engine aboard, ambience rotates (2.150972ms)
+✔ howard mall: the opening shift completable at full score, in the mall’s own kinds (1.803879ms)
+✔ simkit package: manifest parses, contract ships, copies byte-identical to the vendored runtime (1.898782ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 215.40335
+
+✖ failing tests:
+
+test at test-simkit.mjs:56:1
+✖ truth ave drills: both decks completable at full score, telemetry holds, the job union is untouched (13.07752ms)
+  AssertionError [ERR_ASSERTION]: six street jobs and 28 existing episodes
+  
+  35 !== 34
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/ef29996f73ab/existing-main/test-simkit.mjs:66:10)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 35,
+    expected: 34,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
