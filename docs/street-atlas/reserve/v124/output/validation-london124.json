@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "contact_records": 555,
+  "local_leg_bearings": 1166,
+  "tangent_angle_records": 1222,
+  "states": {
+    "tag_compatible_some_direction": 63,
+    "held_unknown": 484,
+    "tag_opposed_both_directions": 8
+  },
+  "method": "Independent forward/reverse directed edge sets, swapped geodesic inverse, vector-angle dot-product replay; no routing validation"
+}

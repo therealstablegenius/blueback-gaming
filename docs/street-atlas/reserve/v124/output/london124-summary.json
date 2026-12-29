@@ -1,0 +1,28 @@
+{
+  "contact_count": 555,
+  "explicit_layer_difference": 36,
+  "gameplay_verified": 0,
+  "input_contact_sha256": "27ec19d27fb2273f6fb021fd00b2703e2cb5dfb3215bb1a9e0dc9abaa72e091e",
+  "input_way_cache_sha256": "b281cc05be13398527324555419d90d69f42b091e21ba40c0e2366907d08736b",
+  "leg_bearings": 1166,
+  "license": "ODbL 1.0 \u00a9 OpenStreetMap contributors",
+  "named_change_states": {
+    "held_unknown": 28,
+    "tag_compatible_some_direction": 18,
+    "tag_opposed_both_directions": 2
+  },
+  "new_playable": 0,
+  "oneway_reference": "https://wiki.openstreetmap.org/wiki/Key:oneway",
+  "output_sha256": "71b974bb0427246cdb22e024db44ba77a1137cb8a230bd9b46296a0670e0fdfd",
+  "runtime_mapped": 0,
+  "scope": "Only retained explicit oneway=yes/no/-1 tags and local geodesic tangents. Missing tags, repeated nodes held. No access, turn restrictions, conditional/dedicated lane exceptions, legal driving, grade or physical position validation; no inferred turns or activation.",
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "states": {
+    "held_unknown": 484,
+    "tag_compatible_some_direction": 63,
+    "tag_opposed_both_directions": 8
+  },
+  "terms": "https://www.openstreetmap.org/copyright"
+}

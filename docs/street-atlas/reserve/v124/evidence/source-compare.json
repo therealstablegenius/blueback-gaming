@@ -1,0 +1,43 @@
+{
+  "main": "444c5ad2aae06dd824673f546adb5860c77ca008",
+  "checks": [
+    {
+      "path": "/casino-floor/i70-route.js",
+      "source_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "served_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "exact": true
+    },
+    {
+      "path": "/casino-floor/kc-3d.js",
+      "source_blob": "0a9a7073c0572e6a11e7886e40836d1ea34f988a",
+      "served_blob": "0a9a7073c0572e6a11e7886e40836d1ea34f988a",
+      "exact": true
+    },
+    {
+      "path": "/casino-floor/kc-on-the-beat.js",
+      "source_blob": "d45cf4b168b391a418d4ea79a73ffa85855e5cd3",
+      "served_blob": "d45cf4b168b391a418d4ea79a73ffa85855e5cd3",
+      "exact": true
+    },
+    {
+      "path": "/casino-floor/london-crossings.js",
+      "source_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "served_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "exact": true
+    },
+    {
+      "path": "/casino-floor/truth-ave-atlas.js",
+      "source_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "served_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "exact": true
+    },
+    {
+      "path": "/casino-floor/truth-ave-city.js",
+      "source_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "served_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "exact": true
+    }
+  ],
+  "inventory_tree_same_as": "979fb7b31d5e7e07381a2328abe96332a1ca4e1a",
+  "inventory_same": true
+}
