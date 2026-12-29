@@ -65,7 +65,7 @@ func _try_interact() -> void:
 	var nearest: Node3D
 	var distance := INF
 	for body in interact_area.get_overlapping_bodies():
-		if not body.has_method("rob_stash") and not body.has_method("bank_loot"):
+		if not body.has_method("rob_stash") and not body.has_method("bank_loot") and not body.has_method("interact_objective"):
 			continue
 		if body.has_method("is_available") and not bool(body.call("is_available")):
 			continue
@@ -79,3 +79,5 @@ func _try_interact() -> void:
 		nearest.call("rob_stash")
 	elif nearest.has_method("bank_loot"):
 		nearest.call("bank_loot")
+	elif nearest.has_method("interact_objective"):
+		nearest.call("interact_objective")

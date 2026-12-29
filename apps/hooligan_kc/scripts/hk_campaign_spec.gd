@@ -1,0 +1,25 @@
+extends RefCounted
+
+# Original Hooligan KC campaign. All speaking and visible human characters are Black adults.
+# Geography is a fictionalized KC-inspired set, not a map of real crime sites.
+const LEVELS = [
+	{"title": "West Yard: After Dark", "mode": "bank", "brief": "Three friends. One night. Collect $500 and return home.", "goal": 500, "time": 150, "layout": 0, "sky": Color(0.025,0.035,0.06,1), "accent": Color(0.95,0.56,0.26,1), "points": [], "labels": [], "patrols": 2},
+	{"title": "Above the City", "mode": "route", "brief": "Cross the skyline in order. Reach four rising rooftop signals.", "goal": 4, "time": 120, "layout": 1, "sky": Color(0.07,0.035,0.12,1), "accent": Color(0.93,0.52,0.83,1), "points": [Vector3(0,1.1,15), Vector3(4,2.1,7), Vector3(-3,3.1,-3), Vector3(3,4.1,-13)], "labels": ["ROOF 1","ROOF 2","ROOF 3","ROOF 4"], "patrols": 0},
+	{"title": "Sunday Dinner", "mode": "dialogue", "brief": "Meet the family: listen to three conversations before the night changes.", "goal": 3, "time": 180, "layout": 2, "sky": Color(0.12,0.08,0.045,1), "accent": Color(1,0.68,0.35,1), "points": [Vector3(-10,0,5), Vector3(0,0,-7), Vector3(10,0,5)], "labels": ["DENISE · MOTHER","MALCOLM · FATHER","AUNT NIA"], "patrols": 0},
+	{"title": "Neon District", "mode": "collect", "brief": "Find the five glowing memories scattered through the fictional arcade.", "goal": 5, "time": 140, "layout": 3, "sky": Color(0.03,0.02,0.09,1), "accent": Color(0.1,0.9,1,1), "points": [Vector3(-12,0,12), Vector3(12,0,9), Vector3(0,0,-2), Vector3(-12,0,-13), Vector3(12,0,-19)], "labels": ["MEMORY A","MEMORY B","MEMORY C","MEMORY D","MEMORY E"], "patrols": 0},
+	{"title": "When the Lights Go Out", "mode": "power", "brief": "Activate three fictional light beacons and bring color back to the block.", "goal": 3, "time": 180, "layout": 4, "sky": Color(0.008,0.009,0.018,1), "accent": Color(0.8,0.42,1,1), "points": [Vector3(-11,0,9), Vector3(11,0,-3), Vector3(0,0,-19)], "labels": ["BEACON 1","BEACON 2","BEACON 3"], "patrols": 0},
+	{"title": "The Echo Run", "mode": "race", "brief": "Reach four course gates in order before the clock runs out.", "goal": 4, "time": 42, "layout": 5, "sky": Color(0.07,0.12,0.16,1), "accent": Color(0.9,0.75,0.22,1), "points": [Vector3(0,0,12), Vector3(10,0,0), Vector3(-10,0,-9), Vector3(0,0,-24)], "labels": ["GATE 1","GATE 2","GATE 3","FINISH"], "patrols": 0},
+	{"title": "The Broken Record", "mode": "memory", "brief": "Remember the gallery sequence: C, A, D, B. Activate the symbols in that order.", "goal": 4, "time": 150, "layout": 6, "sky": Color(0.045,0.055,0.07,1), "accent": Color(0.93,0.85,0.54,1), "points": [Vector3(-10,0,5), Vector3(10,0,5), Vector3(-10,0,-10), Vector3(10,0,-10)], "labels": ["A","B","C","D"], "patrols": 0},
+	{"title": "Ride or Die", "mode": "rally", "brief": "Rally at three stations with both friends within reach. No one gets left behind.", "goal": 3, "time": 150, "layout": 7, "sky": Color(0.025,0.055,0.055,1), "accent": Color(0.24,0.9,0.65,1), "points": [Vector3(-10,0,10), Vector3(10,0,-3), Vector3(0,0,-21)], "labels": ["RALLY 1","RALLY 2","RALLY 3"], "patrols": 0},
+	{"title": "The Long Shadow", "mode": "survive", "brief": "Stay uncaptured for 35 seconds in the cinematic arena. The crew must endure.", "goal": 35, "time": 95, "layout": 8, "sky": Color(0.045,0.018,0.028,1), "accent": Color(1,0.28,0.2,1), "points": [], "labels": [], "patrols": 2},
+	{"title": "House of Mirrors", "mode": "choice", "brief": "Choose what matters: family, loyalty, or personal freedom. The decision changes the ending.", "goal": 1, "time": 180, "layout": 9, "sky": Color(0.07,0.055,0.09,1), "accent": Color(0.85,0.64,0.96,1), "points": [Vector3(-12,0,-6), Vector3(0,0,-14), Vector3(12,0,-6)], "labels": ["FAMILY","LOYALTY","FREEDOM"], "patrols": 0},
+	{"title": "Stormline", "mode": "platform", "brief": "Cross four raised stations above the floodlit fictional riverwalk.", "goal": 4, "time": 140, "layout": 10, "sky": Color(0.015,0.04,0.09,1), "accent": Color(0.2,0.65,1,1), "points": [Vector3(0,1.2,16), Vector3(4,2.2,6), Vector3(-3,3.2,-4), Vector3(3,4.2,-15)], "labels": ["PIER 1","PIER 2","PIER 3","PIER 4"], "patrols": 0},
+	{"title": "The Foundry: No One Left", "mode": "rescue", "brief": "Reunite with the crew at three marked reunion points before leaving the chamber.", "goal": 3, "time": 115, "layout": 11, "sky": Color(0.035,0.012,0.025,1), "accent": Color(0.9,0.2,0.18,1), "points": [Vector3(-10,0,8), Vector3(10,0,-5), Vector3(0,0,-21)], "labels": ["REECE","ELLIS","EXIT"], "patrols": 1},
+	{"title": "The Last Night Alive", "mode": "finale", "brief": "Three possible futures. Decide whether the crew faces justice, rebuilds, or walks away.", "goal": 1, "time": 180, "layout": 12, "sky": Color(0.12,0.065,0.035,1), "accent": Color(1,0.78,0.4,1), "points": [Vector3(-12,0,-8), Vector3(0,0,-18), Vector3(12,0,-8)], "labels": ["FACE JUSTICE","REBUILD","WALK AWAY"], "patrols": 0}
+]
+
+static func profile(index: int) -> Dictionary:
+	return LEVELS[clampi(index, 0, LEVELS.size() - 1)]
+
+static func count() -> int:
+	return LEVELS.size()

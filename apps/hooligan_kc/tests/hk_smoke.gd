@@ -49,6 +49,50 @@ func _ready() -> void:
 	for path in ["main_alley", "player_hooligan", "stash_node", "dealer_patrol", "parent_stash_zone", "dungeon_fail", "jail_screen"]:
 		var scene: Resource = load("res://scenes/%s.tscn" % path)
 		_check(scene is PackedScene, "loads " + path)
+	_test_campaign()
 	HkGameState.set_test_routing(true)
 	print("Hooligan KC smoke failures: %d" % failures)
 	get_tree().quit(0 if failures == 0 else 1)
+
+
+func _test_campaign() -> void:
+	var modes := {}
+	_check(HkGameState.level_count() == 13, "thirteen campaign levels")
+	for i in range(HkGameState.level_count()):
+		HkGameState.level_index = i
+		HkGameState.reset_run()
+		var profile := HkGameState.current_level()
+		_check(not modes.has(HkGameState.objective_mode), "distinct objective mode " + HkGameState.objective_mode)
+		modes[HkGameState.objective_mode] = true
+		_check(profile["points"].size() == profile["labels"].size(), "matching markers and labels")
+		_check(HkGameState.objective_progress == 0, "fresh chapter progress")
+		HkGameState.start_run()
+		match HkGameState.objective_mode:
+			"bank":
+				HkGameState.add_carried_cash(250)
+				HkGameState.bank_loot()
+				HkGameState.add_carried_cash(250)
+				HkGameState.bank_loot()
+			"memory":
+				_check(not HkGameState.activate_marker(1), "incorrect memory symbol rejected")
+				for id in [2,0,3,1]:
+					HkGameState.activate_marker(id)
+			"survive":
+				HkGameState._process(36.0)
+			"choice", "finale":
+				HkGameState.activate_marker(1)
+			"rally":
+				_check(not HkGameState.activate_marker(0,false), "rally waits for squad")
+				for id in range(HkGameState.objective_goal):
+					HkGameState.activate_marker(id,true)
+			_:
+				for id in range(HkGameState.objective_goal):
+					HkGameState.activate_marker(id)
+		_check(HkGameState.phase == "complete", "objective completes " + String(profile["title"]))
+	HkGameState.level_index = 5
+	HkGameState.reset_run()
+	HkGameState.start_run()
+	HkGameState._process(100.0)
+	_check(HkGameState.phase == "failed", "race times out safely")
+	HkGameState.level_index = 0
+	HkGameState.reset_run()

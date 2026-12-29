@@ -1,4 +1,4 @@
-# Hooligan KC — Godot 4 reserve / v0.1
+# Hooligan KC — Godot 4 reserve / v0.2
 
 Original, fictional 18+ arcade-stealth crime thriller set in a stylized industrial district inspired by Kansas City. Darius, Reece, and Ellis are adult friends. This project is not a reproduction of a film, novel, or existing game. The Foundry resolution is non-graphic.
 
@@ -9,7 +9,10 @@ Open Godot 4, import this directory's project.godot, and run the project. The pr
 
 Desktop: WASD move, mouse look, Shift sprint, Alt dash, Space jump, E interact, Escape release mouse, left click to recapture. The age confirmation is a local content acknowledgment, not legal age verification.
 
-## Vertical slice
+## 13-level campaign
+See [CAMPAIGN.md](CAMPAIGN.md) for the original all-Black adult cast, 13 distinct authored objectives, and cinematic color/layout direction. The runtime uses the chapter spec and a sequential progression state; source is still awaiting Godot import and playtesting.
+
+## Original first-level vertical slice
 - Procedural, self-contained industrial blockout with collisions and night lighting.
 - Darius player controller, Reece and Ellis follower proxies.
 - Three interactive cash crates, one home deposit marker, a $500 run objective.
@@ -25,7 +28,7 @@ From the repository root, run with the Godot editor/debug binary:
     godot --headless --editor --path apps/hooligan_kc --import
     godot --headless --path apps/hooligan_kc res://tests/hk_smoke.tscn
 
-Then play through: accept content notice; move/jump/dash and check camera collision; collect cash twice and bank at home; check complete and replay; use F8 and F9 in separate runs; confirm retry clears capture guard and carried cash and keeps home total; verify collision, squad following and performance. Inspect debug logs; do not release until import, smoke and manual tests pass.
+Then play through all thirteen chapters (the smoke scene also exercises every objective mode, but does not validate a rendered level). In chapter one: accept content notice; move/jump/dash and check camera collision; collect cash twice and bank at home; check complete and replay; use F8 and F9 in separate runs; confirm retry clears capture guard and carried cash and keeps home total; verify collision, squad following and performance. Inspect debug logs; do not release until import, smoke and manual tests pass.
 
 ## Scope and limits
 This is an unexecuted source candidate because the development executor failed to start. Proxy capsules, primitive architecture, text-only outcomes and waypoint AI are placeholders. No real street data, production Living City integration, police character models, voiceover, original audio, advanced animation, navmesh, online co-op, persistent disk saves, touch controls, or modeled dungeon machinery are included. No third-party assets or unpinned shared scripts enter res://. The original supplied poster is not included in the source tree. The game is entirely isolated in apps/hooligan_kc and uses the HkGameState autoload. No existing game, menu, release pipeline, or map has been changed.
