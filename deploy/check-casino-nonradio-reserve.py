@@ -15,13 +15,15 @@ def studio(browser,origin,mobile):
     page=browser.new_page(viewport={'width':390,'height':844} if mobile else {'width':1280,'height':800},has_touch=mobile,is_mobile=mobile,service_workers='block')
     page.set_default_timeout(15000)
     errors=[];blocked=[]
-    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.on('pageerror',lambda e:errors.append({'message':str(e),'stack':e.stack}))
     def route(r):
         if r.request.url.startswith(origin+'/'):r.continue_()
         else: blocked.append(urlsplit(r.request.url).hostname);r.abort()
     page.route('**/*',route)
     page.add_init_script(checks.PROBE)
-    page.add_init_script("localStorage.setItem('bb-sexchun8-v1',JSON.stringify({on:false}));localStorage.setItem('blueback-host-v1','off');")
+    # Playwright invokes init scripts in child frames too. Blocked third-party/error
+    # documents can have opaque origins; seed only the intended top-level local page.
+    page.add_init_script("if(window.top===window && location.origin==="+json.dumps(origin)+"){localStorage.setItem('bb-sexchun8-v1',JSON.stringify({on:false}));localStorage.setItem('blueback-host-v1','off');}")
     def act(selector):
         b=page.locator(selector)
         (b.tap if mobile else b.click)()
@@ -36,6 +38,7 @@ def studio(browser,origin,mobile):
     out={'mobile_emulated':mobile,'pad_peaks':[]}
     try:
         page.goto(origin+'/casino-floor/#/studio',wait_until='domcontentloaded')
+        assert page.evaluate("localStorage.getItem('blueback-host-v1') === 'off' && JSON.parse(localStorage.getItem('bb-sexchun8-v1')).on === false"), "Top-level local preference seed did not take effect"
         expect(page.locator('#studioSoundBtn')).to_have_text('Enable sound')
         expect(page.locator('#pads button')).to_have_count(16)
         out['first_tap_peak']=measure('#studioSoundBtn',650)
