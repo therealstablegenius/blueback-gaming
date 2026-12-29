@@ -21,6 +21,7 @@
   let sessionStart = null;
   let ended = false;
   let spinning = false;
+  let leaveRequested = false;
   let ezSeq = 0; // sequence guard: stale lines never land on a newer spin
 
   function setText(id, text) { $(id).textContent = text; }
@@ -118,6 +119,9 @@
   }
 
   function newSession() {
+    // The committed spin still belongs to the old floor until the gate returns.
+    if (spinning) return;
+    leaveRequested = false;
     if (floor) BBAudio.speak(''); // Discard the preceding session's replayable result.
     renderReceipt();
     floor = new F.CasinoFloor({ startingBalance: START_BALANCE });
@@ -154,6 +158,15 @@
     netEl.textContent = reason + ' Session closed: ' + spins + ' spins in about ' + mins +
       ' min, net ' + (net > 0 ? '+' : '') + net + ' play credits. Export the evidence below if you want the record.';
     renderOriole(F.witness(floor.exportEvidence()), 'Final session export');
+  }
+
+  function requestLeave() {
+    if (ended) return;
+    if (!spinning) { endSession('You left the floor.'); return; }
+    // One tap closes play immediately, but do not replace the in-flight evidence.
+    leaveRequested = true;
+    $('leaveBtn').hidden = true;
+    setText('netResult', 'Leave requested. Finishing the already committed spin before closing.');
   }
 
   function lossLimitReached() {
@@ -232,7 +245,7 @@
         const line = F.narrate(result.record.payload);
         if (line.spoken && seq === ezSeq) {
           setText('ezLine',line.line);
-          if(document.body.dataset.room==='floor'&&document.body.dataset.view==='room')BBAudio.speak(line.line,cls==='net-win'?'win':cls==='push'?'push':cls==='partial-return-net-loss'?'partial':'loss');
+          if(!leaveRequested&&document.body.dataset.room==='floor'&&document.body.dataset.view==='room')BBAudio.speak(line.line,cls==='net-win'?'win':cls==='push'?'push':cls==='partial-return-net-loss'?'partial':'loss');
         }
       } else {
         proofStep('proofSettle', 'REFUSED: ' + result.reasons.join('; '), false);
@@ -251,6 +264,7 @@
         endSession('Your session loss limit was reached, so the floor stopped — that is what the limit is for.');
         return;
       }
+      if (leaveRequested) return; // The finalizer closes instead of prompting to continue.
       if (spins % REALITY_EVERY === 0) {
         const net = floor.balance - START_BALANCE;
         const mins = Math.max(1, Math.round((Date.now() - sessionStart) / 60000));
@@ -267,6 +281,12 @@
       netEl.textContent = 'Spin refused before commit: ' + err.message;
     } finally {
       spinning = false;
+      if (leaveRequested) {
+        leaveRequested = false;
+        if (!ended) endSession(floor.pending.size
+          ? 'You left the floor. The last commitment is unresolved; export its evidence before resetting.'
+          : 'You left the floor.');
+      }
       document.querySelectorAll('.chip').forEach((chip) => { chip.disabled = false; });
       if (!ended && $('realityCheck').hidden) $('spinBtn').disabled = false;
     }
@@ -302,7 +322,7 @@
     });
   });
   $('spinBtn').addEventListener('click', spin);
-  $('leaveBtn').addEventListener('click', () => endSession('You left the floor.'));
+  $('leaveBtn').addEventListener('click', requestLeave);
   $('newSessionBtn').addEventListener('click', newSession);
   $('realityContinue').addEventListener('click', () => {
     $('realityCheck').hidden = true;
