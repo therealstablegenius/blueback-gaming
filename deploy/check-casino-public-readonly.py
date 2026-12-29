@@ -25,7 +25,7 @@ def get(path):
             data=res.read(MAX+1); h=res.headers; status=res.code
             raw=data[:8000].lower()
             kind='cloudflare-challenge' if h.get('CF-Mitigated','').lower()=='challenge' or b'just a moment' in raw or b'cf-chl-' in raw else 'access-denied-page' if status==403 and (b'access denied' in raw or b'forbidden' in raw) else 'http-response'
-            result.update(status=status, final_path=urlsplit(res.geturl()).path,content_type=h.get('Content-Type',''),server=h.get('Server',''),cf_cache=h.get('CF-Cache-Status',''),cf_mitigated=h.get('CF-Mitigated',''),kind=kind,bytes=len(data),bounded=len(data)<=MAX,sha256=hashlib.sha256(data).hexdigest() if len(data)<=MAX else None)
+            result.update(status=status, final_path=urlsplit(res.geturl()).path,content_type=h.get('Content-Type',''),server=h.get('Server',''),cf_cache=h.get('CF-Cache-Status',''),cache_control=h.get('Cache-Control',''),cf_mitigated=h.get('CF-Mitigated',''),kind=kind,bytes=len(data),bounded=len(data)<=MAX,sha256=hashlib.sha256(data).hexdigest() if len(data)<=MAX else None)
             print('PROBE',json.dumps(result),flush=True)
             return result,data if len(data)<=MAX else b''
     except (URLError,TimeoutError,OSError) as exc:
@@ -58,6 +58,21 @@ if manifest_result.get('status')==200:
             stamp=not file.endswith('.js') or data.startswith(('// Blueback Gaming build '+m['id']).encode())
             markers=all(isinstance(marker,str) and marker.encode() in data for marker in m['controls'].get(file,[]))
             check={'path':path,'status':result.get('status'),'hash_match':result.get('sha256')==expected,'build_stamp':stamp,'controls':markers}
+            # Diagnose (never waive) raw-byte mismatches. Recognize only the documented
+            # Cloudflare RUM tag. No external requests, token values, or modified content returned.
+            if not check['hash_match'] and file in ('slots.html','orbital.html'):
+                tags=[m for m in re.finditer(rb'<script\b[^>]*>\s*</script\s*>',data,re.I)
+                      if b'static.cloudflareinsights.com/beacon.min.js' in m.group(0).lower() and b'data-cf-beacon' in m.group(0).lower()]
+                check['cf_beacon_count']=len(tags)
+                check['diagnostic_only_beacon_removal_exact_match']=False
+                if len(tags)==1:
+                    a,b=tags[0].span();check['cf_beacon_bytes']=b-a
+                    variants={(a,b)}
+                    if data[a-2:a]==b'\r\n': variants.add((a-2,b))
+                    elif data[a-1:a]==b'\n': variants.add((a-1,b))
+                    if data[b:b+2]==b'\r\n': variants.add((a,b+2))
+                    elif data[b:b+1]==b'\n': variants.add((a,b+1))
+                    check['diagnostic_only_beacon_removal_exact_match']=any(hashlib.sha256(data[:start]+data[end:]).hexdigest()==expected for start,end in variants)
             hash_checks.append(check);print('HASH',json.dumps(check),flush=True)
     except (KeyError,ValueError,TypeError,AssertionError) as exc: manifest={'error':type(exc).__name__+': '+str(exc)[:160]}
 health_result,health_data=records['/health'][-1]
