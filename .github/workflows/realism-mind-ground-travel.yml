@@ -1,0 +1,38 @@
+name: What the Mind Cannot ground travel reserve gate
+on:
+  pull_request:
+    paths:
+      - 'public/what-the-mind-cannot/game.js'
+      - 'tests/realism/mind-ground-travel-*.mjs'
+      - '.github/workflows/realism-mind-ground-travel.yml'
+permissions:
+  contents: read
+concurrency:
+  group: mind-ground-travel-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --check public/what-the-mind-cannot/game.js && node --check tests/realism/mind-ground-travel-native.mjs && node --check tests/realism/mind-ground-travel-browser.mjs
+      - run: node tests/realism/mind-ground-travel-native.mjs
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tests/realism/mind-ground-travel-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mind-ground-travel-paired
+          path: artifacts/mind-ground-travel/
+          if-no-files-found: warn

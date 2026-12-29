@@ -1,0 +1,10 @@
+{
+  "assertions": 39,
+  "wallBlockedBaselineSteps": 2,
+  "wallBlockedCandidateSteps": 0,
+  "walkUnitsPerSecond": 145,
+  "sprintUnitsPerSecond": 230,
+  "candidateStepDistance": 55.1,
+  "footwear": "2 original silhouettes",
+  "note": "V8 full classic script with controlled DOM/canvas mocks, not browser or audio hardware."
+}
