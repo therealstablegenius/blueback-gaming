@@ -690,6 +690,7 @@ const COMPANIES = [
 // route to the hangar: booking activation travels to the booking's own field and its hangar, where
 // the instructor waits; the hands-on lesson itself flies on the Discovery Flight surface.
 {
+  const body = $('companies').querySelector('[data-companies-body]'); // same menu, own lexical scope
   const hraDesk = new AerospaceBookingService();
   const fsLogbook = new FlightSchoolLogbook();
   const PLAYER = 'local-player';
