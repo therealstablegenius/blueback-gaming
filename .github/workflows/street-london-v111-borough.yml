@@ -1,0 +1,32 @@
+name: London v111 external-borough source geometry (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'docs/street-atlas/sources/acquire-london-v111-outer.py'
+      - 'docs/street-atlas/sources/london-v111-borough-reference.md'
+      - '.github/workflows/street-london-v111-borough.yml'
+permissions:
+  contents: read
+jobs:
+  reference:
+    if: github.head_ref == 'reserve/street-london-v111-borough-reference-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install osmium==4.1.1 shapely==2.0.7 pyproj==3.7.0
+      - run: |
+          python docs/street-atlas/sources/acquire-london-v111-outer.py london-v111-reference "$RUNNER_TEMP/london-v111-source"
+          python docs/street-atlas/sources/acquire-london-v111-outer.py london-v111-reference "$RUNNER_TEMP/london-v111-source" --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: london-v111-reference
+          path: london-v111-reference/
+          retention-days: 14
