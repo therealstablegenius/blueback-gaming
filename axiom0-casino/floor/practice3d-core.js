@@ -46,9 +46,21 @@ export function completeGoal(r,spec,external){
   if(!o.inspected||!o.fault)return{ok:false,note:'Inspect the simulated discrepancy first.'};
   o.reported=true;o.state='reported';success=true;note='Observed discrepancy recorded.';
  }else if(goal.kind==='operate'){
-  if(goal.operation==='load'){r.cargo='material';Object.assign(r.objects.material,{x:o.x,y:1,z:o.z});}
-  if(goal.operation==='attach'){r.cargo=goal.cargo;Object.assign(r.objects[goal.cargo],{x:o.x,y:.65,z:o.z});}
-  if(goal.operation==='unload'||goal.operation==='release'){if(!r.cargo)return{ok:false,note:'No virtual cargo attached.'};Object.assign(r.objects[r.cargo],{x:o.x+1.8,y:0,z:o.z});r.cargo=null;}
+  // Recheck the current position and cargo at each explicitly bay-scoped action.
+  // A previously confirmed checkpoint is not permission to operate elsewhere.
+  if(goal.bayTransfer){
+   const bay=r.objects[goal.target],pallet=r.objects[goal.cargo],radius=goal.radius||1.5;
+   if(!bay||!pallet||!near(o,bay,radius))return{ok:false,note:'Return to the marked handling bay before operating.'};
+   if(goal.operation==='attach'){
+    if(r.cargo||pallet.placed||!near(o,pallet,radius))return{ok:false,note:'Move within the pickup zone of the uncarried virtual pallet.'};
+    r.cargo=goal.cargo;Object.assign(pallet,{x:o.x,y:o.y+.65,z:o.z,heading:o.heading,state:'carried'});
+   }else if(goal.operation==='release'){
+    if(r.cargo!==goal.cargo||!near(o,pallet,radius))return{ok:false,note:'Bring the attached virtual pallet to the storage bay.'};
+    Object.assign(pallet,{x:o.x,y:0,z:o.z,heading:o.heading,placed:true,state:'stored'});r.cargo=null;
+   }else return{ok:false,note:'Unsupported bay transfer.'};
+  }else if(goal.operation==='load'){r.cargo='material';Object.assign(r.objects.material,{x:o.x,y:1,z:o.z});}
+  if(!goal.bayTransfer&&goal.operation==='attach'){r.cargo=goal.cargo;Object.assign(r.objects[goal.cargo],{x:o.x,y:.65,z:o.z});}
+  if(!goal.bayTransfer&&(goal.operation==='unload'||goal.operation==='release')){if(!r.cargo)return{ok:false,note:'No virtual cargo attached.'};Object.assign(r.objects[r.cargo],{x:o.x+1.8,y:0,z:o.z});r.cargo=null;}
   success=true;o.state=goal.operation;note='Virtual '+goal.operation+' operation recorded.';
  }else if(goal.kind==='market'||goal.kind==='ledger'){
   if(!external?.ok)return{ok:false,note:external?.note||'Complete the virtual system operation.'};

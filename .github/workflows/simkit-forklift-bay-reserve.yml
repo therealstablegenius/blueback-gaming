@@ -1,0 +1,39 @@
+name: SimKit forklift bay reserve QA
+on:
+  pull_request:
+    branches: ['school/simulation-laboratory-rooms-20261226']
+    paths:
+      - '.github/workflows/simkit-forklift-bay-reserve.yml'
+      - 'school-simulators/forklift-bay.test.mjs'
+      - 'school-simulators/forklift-bay-browser.mjs'
+      - 'axiom0-casino/floor/practice3d-core.js'
+      - 'axiom0-casino/floor/practice3d-specs.js'
+permissions:
+  contents: read
+jobs:
+  forklift:
+    if: github.head_ref == 'reserve/simkit-forklift-bay-qa-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Exact deterministic tests and other action-room model regressions
+        run: node --test school-simulators/forklift-bay.test.mjs school-simulators/immersive.test.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node school-simulators/build.mjs
+      - name: Offline packaged forklift desktop and emulated mobile
+        run: node school-simulators/forklift-bay-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: forklift-bay-reserve-evidence
+          path: forklift-qa-evidence
+          if-no-files-found: ignore
