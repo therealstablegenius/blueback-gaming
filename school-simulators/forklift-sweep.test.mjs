@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {LABS} from '../axiom0-casino/floor/practice3d-specs.js';
 import {createRun} from '../axiom0-casino/floor/practice3d-core.js';
 import {FORK,makeLiftExercise,moveLift,performLift} from '../axiom0-casino/floor/practice3d-forklift.js';
-import {PARTS,LOAD,fixedFixtures,worldBox,separation,sweepBox,sweepLift} from '../axiom0-casino/floor/forklift-sweep-core.js';
+import {PARTS,LOAD,LIFT_REACH,fixedFixtures,worldBox,separation,sweepBox,sweepLift} from '../axiom0-casino/floor/forklift-sweep-core.js';
 const pose=(x,z,heading=0,height=0)=>({x,z,heading,height});
 const fixture={id:'synthetic',x:0,z:-2,hx:.2,hz:.2,y0:0,y1:.55};
 const cargo={id:'cargo',x:0,z:-2,hx:.6,hz:.5,y0:0,y1:1,lift:true};
@@ -38,10 +38,10 @@ test('touching is blocked and invalid/ambiguous/depth-budget never clear',()=>{
 test('geometric assumptions match existing source and fixture list excludes bay/own pallet',()=>{
  const f=fixedFixtures(start().objects);assert.deepEqual(f.map(x=>x.id),['rack','barrier']);
  assert.equal(f[0].hx,1.4);assert.equal(f[1].hz,.245);
- assert.deepEqual(worldBox(pose(0,0,Math.PI/2,.5),LOAD).x,-1.38);
+ assert.deepEqual(worldBox(pose(0,0,Math.PI/2,.5),LOAD).x,-LIFT_REACH);
 });
 test('actual room: attached cargo front touches barrier while chassis and endpoint center stay clear; atomic hold',()=>{
- const r=start(),v=r.objects.vehicle;v.x=0;v.z=5.6;v.heading=0;v.forkHeight=.698;r.cargo='pallet';
+ const r=start(),v=r.objects.vehicle;v.x=0;v.z=3+2.6+(LIFT_REACH-1.38);v.heading=0;v.forkHeight=.698;r.cargo='pallet';r.liftAttachment={x:0,z:-LIFT_REACH,heading:0};
  Object.assign(r.objects.pallet,{x:0,z:4.22,y:.518,heading:0});
  const before={v:{...v},p:{...r.objects.pallet},d:r.distance,s:r.step};
  const q=moveLift(r,'forward',.54,spec);
@@ -50,7 +50,7 @@ test('actual room: attached cargo front touches barrier while chassis and endpoi
  assert(moveLift(r,'back',.54,spec).ok);assert.equal(r.clearance,null);assert(v.z>before.v.z);
 });
 test('attached cargo blocked at rack during travel and empty chassis cannot rotate through fixture',()=>{
- const r=start(),v=r.objects.vehicle;v.x=0;v.z=-7.3;v.heading=0;v.forkHeight=.72;r.cargo='pallet';
+ const r=start(),v=r.objects.vehicle;v.x=0;v.z=-7.3+(LIFT_REACH-1.38);v.heading=0;v.forkHeight=.72;r.cargo='pallet';r.liftAttachment={x:0,z:-LIFT_REACH,heading:0};
  assert(!moveLift(r,'forward',.54,spec).ok);assert.equal(r.clearance.fixture,'rack');
  const r2=start();Object.assign(r2.objects.vehicle,{x:1.71,z:3,heading:0});
  const old=r2.objects.vehicle.heading;assert(!moveLift(r2,'leftTurn',.16,spec).ok);assert.equal(r2.objects.vehicle.heading,old);
@@ -87,6 +87,6 @@ test('declared envelopes contain actual original model vertices in local space',
   }
  }
  contains(vehicle,PARTS[0]);contains(carriage,PARTS[1]);
- contains(model({model:'crate'}),{...LOAD,z:0});
+ contains(model({model:'crate',liftPallet:true}),{...LOAD,z:0});
  for(const o of fixedFixtures(start().objects))contains(model({model:o.id}),{...o,x:0,z:0});
 });

@@ -1,0 +1,256 @@
+{
+  "date": "2026-12-29T01:02:00-06:00",
+  "baseSchool": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "baseMain": "958da5fbdb6e71c58cf9a2c241d584d047e04043",
+  "parent": "74f62fa8389517f96ade4a2325a58f9b6452dce5",
+  "baseline": {
+    "accepted24": 24,
+    "vehicleZ": -4.960000000000001,
+    "palletZ": -5,
+    "parentOverlap": {
+      "horizontal": -1.325,
+      "vertical": -1.1300000000000001
+    },
+    "pickupSucceeded": true,
+    "parentPickupDisplacement": 0.27999999999999936,
+    "parentNominalChassisOverlap": 0.275
+  },
+  "tests": [
+    {
+      "suite": "lift",
+      "name": "whole transfer and park through controls with deterministic replay",
+      "status": "pass"
+    },
+    {
+      "suite": "lift",
+      "name": "wrong alignment, runner angle and premature action award no progress",
+      "status": "pass"
+    },
+    {
+      "suite": "lift",
+      "name": "carriage bounds and load travel interlock",
+      "status": "pass"
+    },
+    {
+      "suite": "sweep",
+      "name": "translation tunneling: endpoints clear, interior sampled contact",
+      "status": "pass"
+    },
+    {
+      "suite": "sweep",
+      "name": "rotational cargo corner strike, chassis remains clear; shortest yaw wrap",
+      "status": "pass"
+    },
+    {
+      "suite": "sweep",
+      "name": "vertical clearance is independent of planar overlap and raising can hit overhead volume",
+      "status": "pass"
+    },
+    {
+      "suite": "sweep",
+      "name": "touching is blocked and invalid/ambiguous/depth-budget never clear",
+      "status": "pass"
+    },
+    {
+      "suite": "sweep",
+      "name": "geometric assumptions match existing source and fixture list excludes bay/own pallet",
+      "status": "pass"
+    },
+    {
+      "suite": "sweep",
+      "name": "actual room: attached cargo front touches barrier while chassis and endpoint center stay clear; atomic hold",
+      "status": "pass"
+    },
+    {
+      "suite": "sweep",
+      "name": "attached cargo blocked at rack during travel and empty chassis cannot rotate through fixture",
+      "status": "pass"
+    },
+    {
+      "suite": "sweep",
+      "name": "deterministic seeded dense independent sampled oracle finds no clear interval overlap",
+      "status": "pass"
+    },
+    {
+      "suite": "sweep",
+      "name": "declared envelopes contain actual original model vertices in local space",
+      "status": "skipped",
+      "reason": "native Three module unavailable"
+    },
+    {
+      "suite": "new",
+      "name": "detached pallet chassis collision prevents the formerly accepted ordinary 22nd forward action",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "unattached load is exact at engagement and supported by two geometric model channels",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "run through unchanged canonical controls, deposit has no snap and detached reverse is clear",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "runner channels refuse lateral misalignment, excess yaw, and too-short separation",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "repeated keyboard-style smaller movement reaches valid engagement without requiring exact anchor",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "old floor tolerance cannot award midair engagement or deposit",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "rotated detached pallet local OBB preserves forward rejection and reverse clearance",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "pose and conservative envelope stay coherent for a fixed relative offset over arbitrary headings",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "invalid detached and missing attached pose fail closed",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "legacy default forklift keeps original geometry flags and ordinary movement API",
+      "status": "pass"
+    },
+    {
+      "suite": "new",
+      "name": "actual original lift-only mesh extents and deck/tine dimensions (requires installed Three module)",
+      "status": "skipped",
+      "reason": "native Three module unavailable"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "omit detached collision",
+      "detected": true,
+      "failed": [
+        "detached pallet chassis collision prevents the formerly accepted ordinary 22nd forward action",
+        "run through unchanged canonical controls, deposit has no snap and detached reverse is clear"
+      ]
+    },
+    {
+      "name": "teleport pallet on pickup",
+      "detected": true,
+      "failed": [
+        "unattached load is exact at engagement and supported by two geometric model channels"
+      ]
+    },
+    {
+      "name": "omit side lane fit",
+      "detected": true,
+      "failed": [
+        "runner channels refuse lateral misalignment, excess yaw, and too-short separation"
+      ]
+    },
+    {
+      "name": "ignore pallet yaw in local transform",
+      "detected": true,
+      "failed": [
+        "rotated detached pallet local OBB preserves forward rejection and reverse clearance"
+      ]
+    },
+    {
+      "name": "ignore relative attachment in movement",
+      "detected": true,
+      "failed": [
+        "unattached load is exact at engagement and supported by two geometric model channels"
+      ]
+    },
+    {
+      "name": "restore old floor tolerance",
+      "detected": true,
+      "failed": [
+        "old floor tolerance cannot award midair engagement or deposit"
+      ]
+    }
+  ],
+  "geometryStub": {
+    "method": "Actual authored model() switch executed using lightweight mock THREE constructors; compared recorded dimensions/materials only, no vertex engine or rendering.",
+    "passed": 5,
+    "total": 5,
+    "details": [
+      {
+        "name": "source crate visual bounds",
+        "pass": true
+      },
+      {
+        "name": "two source-render tines and deck top contact",
+        "pass": true
+      },
+      {
+        "name": "three separate floor-resting source rails",
+        "pass": true
+      },
+      {
+        "name": "legacy crate identical source geometry/material calls",
+        "pass": true
+      },
+      {
+        "name": "legacy forklift identical source geometry/material calls",
+        "pass": true
+      }
+    ],
+    "palletBounds": {
+      "min": [
+        -0.75,
+        0,
+        -0.675
+      ],
+      "max": [
+        0.75,
+        1.12,
+        0.675
+      ]
+    },
+    "tines": [
+      {
+        "position": {
+          "z": -1.33,
+          "y": 0.18,
+          "x": -0.5
+        },
+        "dimensions": {
+          "width": 0.1,
+          "height": 0.08,
+          "depth": 1.4
+        }
+      },
+      {
+        "position": {
+          "z": -1.33,
+          "y": 0.18,
+          "x": 0.5
+        },
+        "dimensions": {
+          "width": 0.1,
+          "height": 0.08,
+          "depth": 1.4
+        }
+      }
+    ],
+    "exact": true
+  },
+  "currentLive": {
+    "cloudflare": "52467014520 success",
+    "azure": "52467014592 failure",
+    "monitor": "52467289482 22/36 HTTP, 0/5 browser, 2/200 files missing; direct retrieval unavailable",
+    "schoolQA": "52068503543 failure"
+  },
+  "method": "Exact JS function bodies/test callbacks in V8 with ESM adaptation and minimal assertions; actual geometry tests skipped. No native exec, browser, screenshots or hardware timings. Independent read-only specialist confirmed defect and transformed sweep cases.",
+  "release": "reserve only"
+}

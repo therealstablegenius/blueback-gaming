@@ -3,11 +3,15 @@
 const EPS=1e-9,MAX_DEPTH=12,MAX_VISITS=127;
 const finite=(...a)=>a.every(Number.isFinite);
 const freezeBox=o=>Object.freeze(o);
+export const LIFT_REACH=1.70;
+// Original lift-only visual geometry: deck bottom equals tine top at the floor datum.
+export const PALLET_DIM=Object.freeze({hx:.75,hz:.675,deckY:.22,deckThickness:.06,runnerX:.70,runnerWidth:.10,centerWidth:.16});
+export const TINE_DIM=Object.freeze({x:.50,hx:.05,z:-1.33,hz:.70,y:.18,hy:.04});
 export const PARTS=Object.freeze([
  freezeBox({id:'chassis',label:'Chassis / mast',x:0,z:.035,hx:.69,hz:1.015,y0:-.01,y1:2.425,lift:false}),
- freezeBox({id:'carriage',label:'Fork carriage',x:0,z:-1.13,hx:.56,hz:.50,y0:.14,y1:.485,lift:true})
+ freezeBox({id:'carriage',label:'Fork carriage',x:0,z:TINE_DIM.z,hx:.56,hz:TINE_DIM.hz,y0:.14,y1:.485,lift:true})
 ]);
-export const LOAD=freezeBox({id:'cargo',label:'Attached pallet',x:0,z:-1.38,hx:.635,hz:.675,y0:0,y1:1.12,lift:true});
+export const LOAD=freezeBox({id:'cargo',label:'Attached pallet',x:0,z:-LIFT_REACH,hx:PALLET_DIM.hx,hz:PALLET_DIM.hz,y0:0,y1:1.12,lift:true});
 const FIXTURES=Object.freeze({barrier:freezeBox({hx:1,hz:.245,y0:0,y1:.555}),rack:freezeBox({hx:1.4,hz:.6,y0:0,y1:3})});
 export function fixedFixtures(objects){
  return Object.values(objects).filter(o=>Object.hasOwn(FIXTURES,o.model)).map(o=>{
@@ -65,12 +69,67 @@ export function sweepBox(from,to,part,obstacle,{maxDepth=MAX_DEPTH,maxVisits=MAX
 }
 // Fixed fixtures only; the training load can intentionally engage with the forks.
 // Rack is a conservative occupied volume, not a model of open shelf slots.
-export function sweepLift(from,to,loaded,fixtures){
+export function sweepLift(from,to,loaded,fixtures,loadPart=LOAD){
  let visits=0;
  if(!validPose(from)||!validPose(to)||!Array.isArray(fixtures)||fixtures.length>8)return {state:'POTENTIAL',visits,reason:'invalid fixture roster'};
- for(const part of loaded?[...PARTS,LOAD]:PARTS)for(const fixture of fixtures){
+ for(const part of loaded?[...PARTS,loadPart]:PARTS)for(const fixture of fixtures){
   const r=sweepBox(from,to,part,fixture);visits+=r.visits;
   if(r.state!=='CLEAR')return {...r,visits,part:part.id,partLabel:part.label,fixture:fixture.id,fixtureLabel:fixture.label};
  }
  return {state:'CLEAR',visits};
+}
+
+// Express a stationary pallet as an AABB in its own rotated frame, preserving its true
+// orientation rather than inflating its world AABB. Chassis only: the tines must enter the channels.
+// This is a conservative model-space screen, not a pallet deformation or contact-force model.
+export function sweepDetachedPallet(from,to,pallet){
+ if(!validPose(from)||!validPose(to)||!pallet||!finite(pallet.x,pallet.y,pallet.z,pallet.heading))
+  return {state:'POTENTIAL',visits:0,reason:'invalid detached pallet pose'};
+ const c=Math.cos(pallet.heading),s=Math.sin(pallet.heading);
+ const local=p=>{const dx=p.x-pallet.x,dz=p.z-pallet.z;return {x:c*dx-s*dz,z:s*dx+c*dz,heading:p.heading-pallet.heading,height:p.height};};
+ const obstacle={id:pallet.id,label:pallet.label,x:0,z:0,hx:LOAD.hx,hz:LOAD.hz,y0:pallet.y,y1:pallet.y+LOAD.y1};
+ const r=sweepBox(local(from),local(to),PARTS[0],obstacle);
+ if(r.state==='CLEAR')return r;
+ const world=b=>b&&({...b,x:pallet.x+c*b.x+s*b.z,z:pallet.z-s*b.x+c*b.z,heading:(b.heading||0)+pallet.heading});
+ return {...r,box:world(r.box),obstacle:world(r.obstacle),part:PARTS[0].id,partLabel:PARTS[0].label,fixture:pallet.id,fixtureLabel:pallet.label};
+}
+
+// Relative pallet pose at engagement; no teleport to the nominal fork center.
+// Keep a small modeled clearance between runner sides and tine sides. Bounds are deliberately
+// conservative: the entire tine width/length fits laterally and a shared projected depth supports
+// the deck. This is geometric compatibility only (no load capacity or operating qualification).
+export function liftAttachment(vehicle,pallet){
+ if(!vehicle||!pallet||!finite(vehicle.x,vehicle.z,vehicle.heading,pallet.x,pallet.z,pallet.heading,pallet.y)||Math.abs(pallet.y)>EPS)return null;
+ const c=Math.cos(vehicle.heading),s=Math.sin(vehicle.heading),dx=pallet.x-vehicle.x,dz=pallet.z-vehicle.z;
+ const a={x:c*dx-s*dz,z:s*dx+c*dz,heading:Math.atan2(Math.sin(pallet.heading-vehicle.heading),Math.cos(pallet.heading-vehicle.heading))};
+ const h=Math.cos(a.heading),j=Math.sin(a.heading),gap=.005,inner=PALLET_DIM.centerWidth/2+gap,outer=PALLET_DIM.runnerX-PALLET_DIM.runnerWidth/2-gap;
+ const part=attachedLoadPart(a);
+ // Require the full conservative attached load to be beyond the chassis front.
+ if(!part||part.z+part.hz>=PARTS[0].z-PARTS[0].hz-EPS)return null;
+ for(const sign of [-1,1]){
+  const edges=[];
+  for(const x of [sign*TINE_DIM.x-TINE_DIM.hx,sign*TINE_DIM.x+TINE_DIM.hx]){
+   const pair=[];
+   for(const z of [TINE_DIM.z-TINE_DIM.hz,TINE_DIM.z+TINE_DIM.hz]){
+    const u=x-a.x,v=z-a.z;pair.push({x:h*u-j*v,z:j*u+h*v});
+   }edges.push(pair);
+  }
+  const pts=edges.flat(),lo=Math.min(...pts.map(p=>p.x)),hi=Math.max(...pts.map(p=>p.x));
+  if(!((lo>=inner&&hi<=outer)||(lo>=-outer&&hi<=-inner)))return null;
+  const depthLo=Math.max(-PALLET_DIM.hz,...edges.map(e=>Math.min(e[0].z,e[1].z)));
+  const depthHi=Math.min(PALLET_DIM.hz,...edges.map(e=>Math.max(e[0].z,e[1].z)));
+  if(depthHi-depthLo<.70)return null;
+ }
+ return a;
+}
+// Enclose the actual relatively rotated pallet in the vehicle frame. The resulting OBB
+// may be conservative during a turn; it is never smaller than the mesh-aligned envelope.
+export function attachedLoadPart(a){
+ if(!a||!finite(a.x,a.z,a.heading))return null;
+ const c=Math.abs(Math.cos(a.heading)),s=Math.abs(Math.sin(a.heading));
+ return {...LOAD,x:a.x,z:a.z,hx:c*LOAD.hx+s*LOAD.hz,hz:s*LOAD.hx+c*LOAD.hz};
+}
+export function attachedPalletPose(vehicle,a,height){
+ const c=Math.cos(vehicle.heading),s=Math.sin(vehicle.heading);
+ return {x:vehicle.x+c*a.x+s*a.z,z:vehicle.z-s*a.x+c*a.z,y:height,heading:vehicle.heading+a.heading};
 }

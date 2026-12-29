@@ -1,5 +1,6 @@
 import * as THREE from './three.module.js';
 import {solo} from './motor-pool.js';
+import {PALLET_DIM,TINE_DIM} from './forklift-sweep-core.js';
 import {buildInspectionRig,buildDumpRig} from './cdl-rig-view.js';
 const c={steel:0x869cab,dark:0x273846,blue:0x288aa6,white:0xd5dce1,teal:0x5ed5bf,orange:0xe9a84d,red:0xc14f4b,wood:0x9b745a,glass:0x325266};
 function m(color,metalness=0){return new THREE.MeshStandardMaterial({color,roughness:.55,metalness});}
@@ -21,7 +22,7 @@ export function model(o){let g=new THREE.Group(),name=o.model;
  case 'heli':ell(g,0,.8,0,.7,.7,1.1,c.blue);ell(g,0,.93,-.5,.64,.44,.65,c.glass);rod(g,[0,.85,.5],[0,1.2,2.3],.14,c.blue);box(g,.12,.8,.35,0,1.5,2.2,c.blue);cyl(g,.11,.11,.5,0,1.5,0,c.steel);let rotor=new THREE.Group();rotor.position.y=1.8;box(rotor,.14,.04,4.1,0,0,0,c.dark);box(rotor,4.1,.04,.14,0,0,0,c.dark);g.add(rotor);g.userData.rotor=rotor;for(let x of [-.55,.55]){rod(g,[x,.06,-.9],[x,.06,.9],.06,c.steel);rod(g,[x,.06,.4],[x*.6,.55,.4],.06,c.steel);}break;
  case 'tug':case 'ship':case 'riverboat':{let l=name==='tug'?3:name==='ship'?5:4;ell(g,0,.5,0,.8,.5,l/2,c.dark);box(g,1.5,.25,l*.8,0,.75,0,c.red);box(g,1.25,1.05,l*.48,0,1.35,l*.05,c.white);box(g,1.28,.4,l*.42,0,1.7,l*.05,c.glass);cyl(g,.12,.17,.6,.38,2.05,.4,c.dark);if(name!=='tug')for(let i=0;i<3;i++)box(g,1.1,.6,.68,0,1.1,-l*.3+i*.73,[c.orange,c.blue,c.teal][i]);break;}
  case 'forklift':{const carriage=o.liftMast?new THREE.Group():g;if(o.liftMast){g.add(carriage);g.userData.forkCarriage=carriage;box(carriage,1.12,.29,.1,0,.34,-.72,c.steel);}
- box(g,1.2,.65,1.8,0,.65,.15,c.orange);box(g,.75,.3,.7,0,1.05,.2,c.dark);for(let x of [-.5,.5]){for(let z of [-.67,.65])tire(g,x,.3,z,'x',.31);box(g,.09,1.75,.1,x,1.55,-.65,c.dark);box(carriage,.1,.08,1.0,x,.18,-1.13,c.steel);box(g,.08,1.35,.08,x,1.56,.65,c.dark);}box(g,1.1,.09,1.55,0,2.2,0,c.dark);break;}
+ box(g,1.2,.65,1.8,0,.65,.15,c.orange);box(g,.75,.3,.7,0,1.05,.2,c.dark);for(let x of [-.5,.5]){for(let z of [-.67,.65])tire(g,x,.3,z,'x',.31);box(g,.09,1.75,.1,x,1.55,-.65,c.dark);if(o.liftMast)box(carriage,TINE_DIM.hx*2,TINE_DIM.hy*2,TINE_DIM.hz*2,Math.sign(x)*TINE_DIM.x,TINE_DIM.y,TINE_DIM.z,c.steel);else box(carriage,.1,.08,1.0,x,.18,-1.13,c.steel);box(g,.08,1.35,.08,x,1.56,.65,c.dark);}box(g,1.1,.09,1.55,0,2.2,0,c.dark);break;}
  case 'swimmer':ell(g,0,.22,0,.37,.18,.8,c.blue);ell(g,0,.28,-.8,.25,.23,.27,0xc58b6c);for(let x of [-1,1]){rod(g,[x*.25,.24,-.3],[x*.65,.18,-1],.115,0xc58b6c);rod(g,[x*.17,.17,.55],[x*.22,.1,1.25],.115,c.blue);}break;
  case 'wheel':tire(g,0,.85,0,'z',.85);for(let j=0;j<8;j++){let a=j*Math.PI/4;cyl(g,.05,.05,.075,.34*Math.cos(a),.85+.34*Math.sin(a),-.22,c.white,'z');}break;
  case 'lamp':box(g,1.35,.7,.45,0,.35,0,c.dark);box(g,1.14,.51,.075,0,.35,-.25,0xe28b69);break;
@@ -32,7 +33,13 @@ export function model(o){let g=new THREE.Group(),name=o.model;
  case 'barrier':box(g,2.0,.55,.47,0,.28,0,c.orange);for(let x of [-.65,0,.65])box(g,.23,.34,.49,x,.31,0,c.white);break;
  case 'pile':for(let i=0;i<18;i++)ell(g,Math.sin(i*2.4)*(.3+(i%3)*.34),.15+(i%4)*.09,Math.cos(i*2.4)*.7,.28,.24,.28,0x9d8465);break;
  case 'folder':box(g,1.35,.12,.93,0,.12,0,c.wood);box(g,.5,.12,.18,-.33,.12,-.52,c.wood);box(g,1.12,.06,.77,0,.21,0,c.white);for(let i=0;i<4;i++)box(g,.8,.008,.025,0,.248,-.22+i*.13,c.steel);break;
- case 'crate':box(g,1.2,1.0,1.1,0,.62,0,c.wood);for(let z of [-.57,.57])for(let y of [.29,.94])box(g,1.27,.13,.1,0,y,z,c.dark);for(let x of [-.45,.45])box(g,.18,.15,1.35,x,.075,0,c.wood);break;
+ case 'crate':if(o.liftPallet){const p=PALLET_DIM;
+  // Original classroom load: deck and three ground runners; two clear tine channels.
+  for(const x of [-p.runnerX,0,p.runnerX])box(g,x===0?p.centerWidth:p.runnerWidth,p.deckY,p.hz*2,x,p.deckY/2,0,c.wood);
+  box(g,p.hx*2,p.deckThickness,p.hz*2,0,p.deckY+p.deckThickness/2,0,0x80532f);
+  const bottom=p.deckY+p.deckThickness;box(g,1.2,1.12-bottom,1.1,0,(1.12+bottom)/2,0,c.wood);
+  for(const z of [-.57,.57])for(const y of [.41,.94])box(g,1.27,.13,.1,0,y,z,c.dark);break;
+ }box(g,1.2,1.0,1.1,0,.62,0,c.wood);for(let z of [-.57,.57])for(let y of [.29,.94])box(g,1.27,.13,.1,0,y,z,c.dark);for(let x of [-.45,.45])box(g,.18,.15,1.35,x,.075,0,c.wood);break;
  case 'bucket':cyl(g,.6,.41,.75,0,.42,0,c.blue);tor(g,.59,.035,0,.81,0,c.steel,'y');cyl(g,.52,.52,.025,0,.77,0,c.glass);break;
  case 'monitor':case 'console':case 'panel':case 'server':{if(name==='server'){box(g,1.2,2.4,.85,0,1.2,0,c.dark);for(let i=0;i<7;i++){box(g,1.04,.24,.04,0,.3+i*.29,-.45,c.steel);box(g,.15,.07,.06,.37,.3+i*.29,-.49,c.teal);}}else{table(g,2.1,1.2);box(g,1.55,1.04,.16,0,1.75,.15,c.dark);box(g,1.35,.83,.035,0,1.75,.05,c.glass);for(let i=0;i<5;i++)box(g,.15,.03,.045,-.5+i*.24,1.48+i*.11,.018,c.teal);box(g,1.05,.055,.37,0,1.25,-.35,c.dark);}break;}
  case 'barber':cyl(g,.64,.75,.18,0,.09,0,c.steel);cyl(g,.13,.13,.75,0,.5,0,c.steel);box(g,1.0,.22,.9,0,.98,0,c.dark);box(g,1.0,1.2,.22,0,1.54,.38,c.dark);ell(g,0,1.52,0,.46,.55,.32,c.white);ell(g,0,2.26,-.1,.36,.45,.33,0xb98362);let hair=ell(g,0,2.48,-.1,.37,.27,.34,0x2b2523);g.userData.hair=hair;for(let x of [-.57,.57])box(g,.18,.13,.7,x,1.31,0,c.dark);break;
