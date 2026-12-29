@@ -11,27 +11,64 @@ for(const file of ['sexchun8.js','sexchun8-lines.js','bb-music.js'])writeFileSyn
 const {Station}=await import(pathToFileURL(join(dir,'sexchun8.js')).href);
 const {Jukebox}=await import(pathToFileURL(join(dir,'bb-music.js')).href);
 test.after(()=>rmSync(dir,{recursive:true,force:true}));
-test('closing a boombox clears deferred video playback, pauses provider and continues the local wave',()=>{
-  const oldDoc=globalThis.document,oldDispatch=globalThis.dispatchEvent;
-  const cmd=[],event=[],s={expanded:true,ready:false,queue:[['playVideo',[]]],live:true,allowed:true,held:false,
-    wave:{start(){s.local=true}},cmd(f){cmd.push(f)},level(){s.levelled=true},draw(){s.drawn=true},tick(){s.ticked=true}};
-  try{
-    globalThis.document={hidden:false};globalThis.dispatchEvent=e=>event.push(e.detail);
-    Station.prototype.setExpanded.call(s,false);
-    assert.equal(s.expanded,false);assert.deepEqual(s.queue,[]);assert.deepEqual(cmd,['mute','pauseVideo']);assert.equal(s.local,true);assert.equal(s.gap,true);assert.equal(s.drawn,true);
-    Station.prototype.setExpanded.call(s,true);
-    assert.equal(s.expanded,true);assert.equal(s.ticked,true);assert.deepEqual(event,[{expanded:false},{expanded:true}]);
-  }finally{if(oldDoc===undefined)delete globalThis.document;else globalThis.document=oldDoc;if(oldDispatch===undefined)delete globalThis.dispatchEvent;else globalThis.dispatchEvent=oldDispatch;}
+test('folding keeps the queued provider, saves panel state and leaves the live mixer untouched', () => {
+  const previous = globalThis.dispatchEvent;
+  const events = [];
+  const actions = [];
+  const queue = [['playVideo', []]];
+  const frame = {};
+  const station = {
+    expanded: true, set: {open: true}, ready: false, queue, frame, live: true, allowed: true, held: false,
+    keep() { actions.push('save'); },
+    draw() { actions.push('draw'); },
+    tick() { actions.push('tick'); },
+    cmd() { assert.fail('Folding must leave provider commands untouched'); },
+    rest() { assert.fail('Folding must leave radio playback untouched'); },
+  };
+  try {
+    globalThis.dispatchEvent = event => events.push(event.detail);
+    Station.prototype.setExpanded.call(station, false);
+    assert.equal(station.expanded, false);
+    assert.equal(station.set.open, false);
+    assert.equal(station.frame, frame);
+    assert.equal(station.queue, queue);
+    assert.deepEqual(queue, [['playVideo', []]]);
+    assert.deepEqual(actions, ['save', 'draw']);
+    Station.prototype.setExpanded.call(station, true);
+    assert.equal(station.set.open, true);
+    assert.deepEqual(actions, ['save', 'draw', 'save', 'tick', 'draw']);
+    assert.deepEqual(events, [{expanded: false}, {expanded: true}]);
+  } finally {
+    if (previous === undefined) delete globalThis.dispatchEvent;
+    else globalThis.dispatchEvent = previous;
+  }
 });
-test('collapsed music never loads a provider iframe and preserves audio while radio is on',()=>{
-  const old=globalThis.document,now=Date.now;let loaded=false,started=0;
-  try{
-    globalThis.document={hidden:false};Date.now=()=>Date.parse('2026-12-26T18:00:55Z');
-    const s={live:true,allowed:true,held:false,expanded:false,n:-1,this:0,youtube:true,dead:new Set(),
-      wave:{start(){started++},stop(){throw Error('no stop')}},draw(){},level(){},frameUp(){loaded=true;throw Error('must not create iframe')},cmd(){throw Error('must not send playback command')}};
-    Station.prototype.tick.call(s);
-    assert.equal(loaded,false);assert.ok(started>=1);assert.equal(s.gap,true);assert.equal(s.begun,true);
-  }finally{Date.now=now;if(old===undefined)delete globalThis.document;else globalThis.document=old;}
+test('a folded live station advances its clock and issues the same provider commands as the open station', () => {
+  const previous = globalThis.document, now = Date.now;
+  try {
+    globalThis.document = {hidden: false};
+    Date.now = () => Date.parse('2026-12-26T18:00:55Z');
+    function run(expanded) {
+      const commands = [];
+      const station = {
+        live: true, allowed: true, held: false, expanded, n: -1, youtube: true, dead: new Set(),
+        wave: {start() {}, stop() {}}, draw() {}, level() {},
+        frameUp() { commands.push('frame'); },
+        cmd(name, args) { commands.push([name, args]); },
+      };
+      Station.prototype.tick.call(station);
+      assert.equal(station.begun, true);
+      assert.equal(station.gap, false);
+      assert.deepEqual(commands.map(command => Array.isArray(command) ? command[0] : command),
+        ['frame', 'loadVideoById', 'unMute', 'playVideo']);
+      return commands;
+    }
+    assert.deepEqual(run(false), run(true));
+  } finally {
+    Date.now = now;
+    if (previous === undefined) delete globalThis.document;
+    else globalThis.document = previous;
+  }
 });
 test('legacy location jukebox waits behind the same Music button',()=>{
   const old=globalThis.BBStation;
@@ -45,9 +82,9 @@ test('legacy location jukebox waits behind the same Music button',()=>{
 test('phone adopts the shared boombox into the Music tab; no radio-imposed layout changes',()=>{
   const js=readFileSync(floor+'sexchun8.js','utf8'),css=readFileSync(floor+'sexchun8.css','utf8'),phone=readFileSync(floor+'phone-hud.js','utf8');
   assert.match(js,/anchor\.setAttribute\('aria-controls','sx8-boombox'\)/);
-  assert.match(js,/box\.hidden=!this\.expanded/);
+  assert.match(js,/this\.expanded \? '' : ' sx8-fold'/);
   assert.doesNotMatch(js,/p\.style\.maxHeight|this\.dock\(Q|this\.scan\(W/);
-  assert.match(css,/\.sx8\[hidden\]\{display:none!important/);
+  assert.match(css,/\.sx8\.sx8-fold\{[^}]*pointer-events:none/);
   assert.match(phone,/'MUSIC', '#car-radio,\.bb-jukebox,\.sx8-dock'/);
   assert.match(phone,/setExpanded\(false\)/);
 });

@@ -1,0 +1,5 @@
+# Casino radio fold test correction · December 29, 2026
+
+Main 0de1b22e08a82f660b7c8807d7bea73c56a80009 and reserve run 52483004143 fail before testing master mute because the browser check expects the whole radio element to have display:none. The December 27 radio behavior keeps a small inert panel so folding can preserve the existing player. Earlier unit tests also expect folding to clear the media queue, pause the provider or prevent a folded station from scheduling its next track.
+
+The update covers the documented fold contract, retained player element, saved panel state, control visibility, table hit targets, accessible toggle state and unchanged master mute checks. Chromium exercises disposable loopback data with all external media blocked. This work changes QA only. It leaves the separate delayed-provider and cached-preference fixes in their existing reserves. Browser audio measurement detects signals, with audible playback on physical hardware still unverified. See this draft pull request for current test results.
