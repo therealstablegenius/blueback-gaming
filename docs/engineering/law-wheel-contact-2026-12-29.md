@@ -1,0 +1,37 @@
+# Courtroom cart — signed rolling contact and original hub witness, 2026-12-29
+Reserve only, stack on [#396](https://github.com/therealstablegenius/blueback-gaming/pull/396) exact f6bee44f94e30a21a0a1bdb5090ecd524d275547. Original physical classroom #328 retained, no edits to production, school release, generic assessment, actual court/docket, casino rules, inputs, privacy or school credentials. Next smallest eligible specialist law according to previous #538 27×8 checkpoint. Independent classroom specialist independently inspected source and executed exact core replay, no writes. No new assets or costs.
+
+## Requirements, V&V and measured modeled baseline
+- L10 signed kinematics: original wheel roll uses cumulative absolute travel; wheel cylinder axis Y mapped onto -X, pivot rotates around +X; world contact relation Δz−rΔθ=0. Use signed (z−archiveZ)/r, not signed velocity integration. Same sign on both sides. Pause, partial clamped tick, reset and repeated trips preserve phase. Reference [OpenStax University Physics Vol.1 §11.1](https://openstax.org/books/university-physics-volume-1/pages/11-1-rolling-motion) conceptual; no dynamics/friction or calibrated model.
+- L11 actual geometry: original classroom carpet top y=0 (center -0.06, h=.12); original wheel center .14 and radius .13 created visual gap, solid colored dock top .045 penetrated tire. Candidate center y=.13; 32-sided tire vs 16, four original positions, same radius, width and rubber material. Preserve dock colors/1.45×1.35 model footprint with upward-facing planar visual decal at y=.001 (nonphysical Z-fighting offset, no collider). Circumscribed polygon facet bound r(1−cos(π/32)) ≈ 0.000626 model m. This is model geometry error, not measured real-world millimeter fidelity; the thin visual decal may overlap tire projection by ~1 mm but is not solid. Add original gold radial outboard hub witness (one mesh per tire), rigidly parented to pivot; no assets copied. Four additional draw objects; actual GPU costs unknown.
+- L12 identical exercise/state/report: core untouched, four 5 m legs, 668 ticks, 20 model m to floating point tolerance; exact dock settlement, narrow pre-dock hold, no advance while paused, original export schema. No further authority or physical cart operation implied.
+
+| Measurement | Parent | Candidate (independent and root V8 arithmetic) |
+|---|---:|---:|
+| Integrated absolute signed rolling residual, 668 ticks each packet order | 20 model m | 1.58e-13 model m |
+| Max per-tick residual | 0.06 model m | 1.30e-15 model m |
+| Final wheel phase after two round trips | 153.846 rad | 0 rad |
+| Floor support gap (analytic polygon range) | 10–12.498 model mm | 0–0.626 model mm |
+| Raised dock intersection (analytic) | 32.502–35 model mm | No solid raised marker |
+| Model run | 668 ticks, 20 m | identical, 668 ticks, 20 m |
+
+[Root exact V8 source execution](evidence/law-wheel-20261229-v8.json): import/export syntax stripped only, actual candidate roll helper called with mock pivot rotations; actual renderer or hardware not measured. Independent arithmetic matched. Node tests use existing Three r170 actual geometry, sampled Box3 vertices, world axle and witness positions, two complete orderings, pause/resume, source/build wiring. Six behavioral mutations planned, exact paired parent/candidate Chromium desktop 1280×800 and 390×844 emulated touch + reduced motion, DPR 1, no external requests, reports identical, screenshots, context-loss no-WebGL hold. Native CI pending at commit creation; do not claim execution until exact run logs. Reproduce: node --test school-simulators/law-room.test.mjs school-simulators/law-wheel.test.mjs; node school-simulators/law-wheel-mutations.mjs; node --test school-simulators/*.test.mjs institute/test/*.test.mjs; node school-simulators/build.mjs; paired script and artifact via PR-only workflow. Existing Three 0.170.0 MIT dependency (no new package), [PlaneGeometry](https://threejs.org/docs/pages/PlaneGeometry.html) public docs conceptual. [NASA-STD-7009B Change 1](https://standards.nasa.gov/standard/nasa/nasa-std-7009) active, document date 2024-03-05, public credibility reference only, not formal compliance. No empirical cart, participant, or instructional validation. Folder support height residual is separate future geometry item, not modified.
+
+## Dated benchmark / quality scorecard
+Comparator [iCivics Argument Wars](https://ed.icivics.org/resources/game/210/argument-wars), released browser learning title. Official indexed primary description: argumentation, decision support, English narration, glossary and Spanish edition. Different learning task; actual comparator page inaccessible this pass and no matched hardware/run. No comparable or outperforming industry metrics; documented feature-scope gaps in argumentation, language support; all other comparable performance/quality metrics unverified. Rubric 0 absent, 1 basic, 2 demonstrated classroom capability, 3 independent comparable industry quality, U unverified. 
+| dimension | prior→now | benchmark/gap |
+|---|---|---|
+| material & photoreal | 1→1 | basic original materials; below aspirational AAA, actual comparison U |
+| geometry/environment | 2→2 | exact local wheel/plane modeling evidence, survey U |
+| lighting/reflections/GI/atmosphere | 1→1 | no calibrated lighting, comparator U |
+| animation / anatomy | 0→0 human; cart improved | signed wheel closure proven in V8; actual frame presentation pending; no people/rig |
+| camera/staging | 2→2 | two existing views preserved, matched benchmark U |
+| gameplay/depth/input | 2→2 | exact report unchanged; below documented argumentation scope; latency U |
+| UI/onboarding/mobile/accessibility | 2→2 | original action controls; bilingual/glossary deficit; actual device/AT U |
+| frame pacing/load/memory | U→U | current candidate timings pending; prior 1280×800 SwiftShader p95 active 116.6 ms (60 samples), 390×844 emulated touch reduced p95 16.7 ms; not physical hardware or stable 60 FPS |
+| narration/audio | U→U | existing opt-in speech only, actual listening U |
+| recovery/save/reliability | 2→2 | original bounded local report, loss hold; durable recovery/network U |
+| geography and multiplayer | N/A / U | fictional classroom only; Courtroom/KC ordinary integration not changed or verified |
+
+## Release and coordination
+Exact main a5f7d533f463c7d5369b0a731778f9340c81fb5c, CF 52509570420 success and Azure 52509570672 failed. Exact school 194eb8022aa24a0db9316f13481be3345e9e14d1, school QA 52068503543 failed, earlier isolated school release 52068503539 succeeded. Direct live root and lab inaccessible in current web client (not outage diagnosis); main monitor report is separate reported evidence. Same exact main as prior 139 historical portfolio entries, 123 source-anchored unique navigation destinations; no new discovery. 27 specialist × 8 domain matrix carried forward with law update and swim native/browser evidence (run 52515059565 success). Next eligible broker; #530 independent scope to coordinate. Reviewed 27 unique workflow blobs, across exact main/school/parent (25 each); production main, azure-*, exact school, named release lanes and existing schedules do not match proposed reserve push and stacked PR only. New workflow read-only, exact SHA, no publish/deploy steps. Original law base and generic action rooms untouched. Full main build/graphics, physical desktop/mobile, actual listening, latency, memory, accessibility, navigation and instructor validation still required. Do not merge, deploy or publish.

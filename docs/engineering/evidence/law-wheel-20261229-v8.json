@@ -1,0 +1,68 @@
+{
+  "method": "exact parent core and candidate visual angle/roll functions with two mocked pivots; source arithmetic only, no actual Three/browser",
+  "rows": [
+    {
+      "order": [
+        "A",
+        "B"
+      ],
+      "ticks": 668,
+      "report": {
+        "trainingOnly": true,
+        "model": "fictional guided aisle transport",
+        "aisleM": 3.1,
+        "cartWidthM": 1.04,
+        "positionM": 2,
+        "modelSeconds": 11.133333333333333,
+        "distanceM": 19.999999999999986,
+        "packets": {
+          "A": "returned",
+          "B": "returned"
+        },
+        "carried": null,
+        "recorded": true,
+        "fault": false
+      },
+      "oldErr": 19.99999999999979,
+      "newErr": 1.5795698082854415e-13,
+      "maxErr": 1.294103713078698e-15,
+      "finalAngle": 0
+    },
+    {
+      "order": [
+        "B",
+        "A"
+      ],
+      "ticks": 668,
+      "report": {
+        "trainingOnly": true,
+        "model": "fictional guided aisle transport",
+        "aisleM": 3.1,
+        "cartWidthM": 1.04,
+        "positionM": 2,
+        "modelSeconds": 11.133333333333333,
+        "distanceM": 19.999999999999986,
+        "packets": {
+          "A": "returned",
+          "B": "returned"
+        },
+        "carried": null,
+        "recorded": true,
+        "fault": false
+      },
+      "oldErr": 19.99999999999979,
+      "newErr": 1.5795698082854415e-13,
+      "maxErr": 1.294103713078698e-15,
+      "finalAngle": 0
+    }
+  ],
+  "oldFloorGap": [
+    0.010000000000000009,
+    0.012497913547580064
+  ],
+  "oldDockOverlap": [
+    0.032502086452419934,
+    0.03499999999999999
+  ],
+  "candidateFacetBound": 0.0006259855326143993
+}
