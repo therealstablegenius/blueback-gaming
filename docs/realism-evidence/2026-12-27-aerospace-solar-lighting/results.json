@@ -1,0 +1,182 @@
+{
+  "executor": "Hosted V8; exact candidate function bodies with import/export wrappers removed; Node CLI, browser, CI, GPU, game/full release not executed",
+  "baseline": "0553700a4f2a95da9a64812e621ef9466cf5919f",
+  "groupResults": [
+    {
+      "name": "pinned upstream position fixture",
+      "pass": true,
+      "metrics": {
+        "azimuth": -2.5003175907168385,
+        "altitude": -0.7000406838781611
+      }
+    },
+    {
+      "name": "unit vector, fixed/local and NOAA approximation grid",
+      "pass": true,
+      "metrics": {
+        "count": 3000,
+        "maxUnitError": 2.220446049250313e-16,
+        "maxFixedAngleDeg": 2.938990209101346e-10,
+        "maxReferenceAngleDeg": 0.5278389871376635
+      }
+    },
+    {
+      "name": "date line and pole continuity",
+      "pass": true,
+      "metrics": {
+        "maxDateLineDeg": 5.404213462485423e-10,
+        "maxPoleTransformDeg": 2.702202122559679e-10
+      }
+    },
+    {
+      "name": "ideal one-square-metre normal and ground horizon factors",
+      "pass": true,
+      "metrics": {
+        "samples": [
+          {
+            "time": "morning",
+            "altitudeDeg": 12.998197579144385,
+            "azimuthDeg": 90.31088860742199,
+            "east": 0.9743627971805165,
+            "up": 0.22492040232520055,
+            "west": 0,
+            "unoccludedEast": 0.9743627971805165
+          },
+          {
+            "time": "noon",
+            "altitudeDeg": 88.00156043571438,
+            "azimuthDeg": 96.33803134915621,
+            "east": 0.03465913561243481,
+            "up": 0.9993917771272092,
+            "west": 0,
+            "unoccludedEast": 0.03465913561243482
+          },
+          {
+            "time": "afternoon",
+            "altitudeDeg": 16.97077664787834,
+            "azimuthDeg": 269.8554787937401,
+            "east": 0,
+            "up": 0.291883909485943,
+            "west": 0.9564507112701698,
+            "unoccludedEast": 0
+          },
+          {
+            "time": "midnight",
+            "altitudeDeg": -87.93413030062473,
+            "azimuthDeg": 258.31758032073276,
+            "east": 0,
+            "up": 0,
+            "west": 0,
+            "unoccludedEast": 0
+          },
+          {
+            "time": "before-horizon",
+            "altitudeDeg": -2.004659930627896,
+            "azimuthDeg": 90.31958926189304,
+            "east": 0,
+            "up": 0,
+            "west": 0,
+            "unoccludedEast": 0.9993724384593713
+          }
+        ]
+      }
+    },
+    {
+      "name": "invalid time, coordinate, and vector inputs fail closed",
+      "pass": true,
+      "metrics": {
+        "count": 15
+      }
+    },
+    {
+      "name": "extreme finite vector normalization and deterministic replay",
+      "pass": true,
+      "metrics": {
+        "repetitions": 100
+      }
+    }
+  ],
+  "upstreamComparison": {
+    "n": 3000,
+    "eq": 0,
+    "maxRef": 0.5278389871376635,
+    "maxFixed": 2.938990209101346e-10,
+    "maxNorm": 2.220446049250313e-16,
+    "who": {
+      "year": 2000,
+      "month": 8,
+      "hr": 18,
+      "lat": 80,
+      "lon": -180
+    },
+    "samples": [
+      {
+        "hour": 0,
+        "s": {
+          "x": -0.035301672764105146,
+          "y": -0.9993500446242342,
+          "z": 0.007299329393665699,
+          "altitudeDeg": -87.93413030062473,
+          "azimuthDeg": 258.31758032073276,
+          "aboveGeometricHorizon": false
+        },
+        "up": 0,
+        "east": 0,
+        "west": 0.035301672764105146
+      },
+      {
+        "hour": 6,
+        "s": {
+          "x": 0.9993724384593713,
+          "y": -0.03498077817462855,
+          "z": 0.005574442220315282,
+          "altitudeDeg": -2.004659930627896,
+          "azimuthDeg": 90.31958926189304,
+          "aboveGeometricHorizon": false
+        },
+        "up": 0,
+        "east": 0.9993724384593713,
+        "west": 0
+      },
+      {
+        "hour": 12,
+        "s": {
+          "x": 0.03465913561243482,
+          "y": 0.9993917771272091,
+          "z": 0.0038496920809007033,
+          "altitudeDeg": 88.00156043571438,
+          "azimuthDeg": 96.33803134915621,
+          "aboveGeometricHorizon": true
+        },
+        "up": 0.9993917771272092,
+        "east": 0.03465913561243482,
+        "west": 0
+      },
+      {
+        "hour": 18,
+        "s": {
+          "x": -0.9994080598247526,
+          "y": 0.03433677122004045,
+          "z": 0.0021251116456387103,
+          "altitudeDeg": 1.967738867492187,
+          "azimuthDeg": 269.87816813804716,
+          "aboveGeometricHorizon": true
+        },
+        "up": 0.03433677122004046,
+        "east": 0,
+        "west": 0.9994080598247527
+      }
+    ],
+    "upstreamFixture": {
+      "azimuth": -2.5003175907168385,
+      "altitude": -0.7000406838781611
+    }
+  },
+  "hashes": {
+    "upstreamSource": "5bfe4127cb91b7436295135d491e2d8abeccacbc8c4d450fb30771183b1e24d2",
+    "upstreamLicense": "9010b843aad8e450890fc18dae2dfec00e68c10da775515801c42878afbb0da1",
+    "vendor": "de0e93a61bf9367b81c0af94b84e6fadb7d7b1309518c96634e1dbda09ab2401",
+    "adapter": "134275d64acefc0bbfa22a9ca0f9379d5e688144bf79392067fd43811e87b80e",
+    "checks": "025f20b41ba34bbc3a0064b215cbd1c38d30a2690d9ac7a4d3cb028d1d991ead"
+  }
+}

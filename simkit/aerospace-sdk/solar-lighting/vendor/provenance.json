@@ -1,0 +1,32 @@
+{
+  "source": "https://github.com/mourner/suncalc",
+  "version": "1.9.0",
+  "tag": "v1.9.0",
+  "annotatedTagObject": "48d328f4b832a242539d8ee3bc955b06fdac5564",
+  "commit": "f6fe07c430af198f7c42788f01989a22a1269b08",
+  "licenseSpdx": "BSD-2-Clause",
+  "copyright": "Vladimir Agafonkin",
+  "sourceFile": {
+    "path": "suncalc.js",
+    "gitBlob": "c9ca56d205ed9677afc503fe00f93227f9649af6",
+    "retrievedUtf8Sha256": "5bfe4127cb91b7436295135d491e2d8abeccacbc8c4d450fb30771183b1e24d2"
+  },
+  "licenseFile": {
+    "path": "LICENSE",
+    "gitBlob": "91a7b5edf909f17451e93d11fc15025f7d7a84ba",
+    "sha256": "9010b843aad8e450890fc18dae2dfec00e68c10da775515801c42878afbb0da1"
+  },
+  "vendoredFile": {
+    "path": "solar-position.mjs",
+    "sha256": "de0e93a61bf9367b81c0af94b84e6fadb7d7b1309518c96634e1dbda09ab2401",
+    "scope": "getPosition only plus its required arithmetic; ESM export, removed unrelated APIs and unused acos alias. Same original formula bodies."
+  },
+  "upstreamPackage": {
+    "path": "package.json",
+    "gitBlob": "cad129394f39d52e5e96eceabdca249b31493451",
+    "runtimeDependencies": 0
+  },
+  "redistribution": "Source retains copyright notice, both conditions and disclaimer in adjacent LICENSE. Future binary/bundle distribution must reproduce same notice, conditions and disclaimer in accompanying materials.",
+  "usage": "Civilian educational simulation and rendering only; no live provider, tracking, real mission ephemeris, targeting, real navigation or operational use; not integrated into any game.",
+  "review": "Pinned 2022-02-07 release deliberately chosen for geometric (not refraction-corrected) altitude. Repository metadata reported activity 2026-11-10. Arithmetic excerpt statically inspected; no input fetching, eval, globals mutation, network, npm install, dependencies or package execution beyond inspected arithmetic. No full dependency/advisory audit; only the included excerpt covered."
+}
