@@ -140,7 +140,8 @@ test('both viewports exercise the built assessment and paper ledger', { timeout:
         await page.waitForURL('**/casino-floor/blockchain-school.html');
         await waitText(page, '#integrity', /^Verified/);
         const ledgerStyle = await page.locator('#chain').evaluate(element => getComputedStyle(element).display);
-        console.log('LEDGER_STYLE', JSON.stringify({ mobile, display: ledgerStyle, expected: 'grid' }));
+        assert.equal(ledgerStyle, 'grid', 'the ledger stylesheet must apply under its production CSP');
+        assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'ledger must stay within the viewport');
         await page.locator('#mode').selectOption('authority');
         await activate('#buy');
         assert.equal(await page.locator('#pending tr').count(), 1);
