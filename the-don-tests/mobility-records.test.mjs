@@ -310,3 +310,52 @@ test('unaffected opaque group is not rewritten by a non-relief course record',()
  assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...raw,courses:{zephyr:0}});
  assert.equal(a.calls.length,1);
 });
+
+test('a detected Garden change before saving rebuilds from the latest raw record',()=>{
+ const a=fixture();const initial={courses:{zephyr:2},futureProfile:{generation:1},meals:1};
+ const latest={courses:{zephyr:5,newCraft:8},support:{newCraft:7},futureProfile:{generation:2},meals:9,visited:['clinic']};
+ a.bag.set(GARDEN_KEY,JSON.stringify(initial));let reads=0;
+ const storage={getItem:key=>{if(++reads===2)a.bag.set(key,JSON.stringify(latest));return a.storage.getItem(key)},setItem:a.storage.setItem};
+ const records=createMobilityRecords(()=>storage),result=records.complete('cairn',4,3);
+ assert.equal(result.persistent,true);assert.equal(reads,4);
+ assert.deepEqual(result.profile.courses,{zephyr:5,cairn:4});
+ assert.deepEqual(result.profile.support,{cairn:3});assert.equal(result.profile.meals,9);
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...latest,courses:{...latest.courses,cairn:4},support:{...latest.support,cairn:3}});
+ assert.equal(a.calls.length,1);
+});
+
+test('a concurrent save that already contains both relief bests needs no redundant write',()=>{
+ const a=fixture();let reads=0;
+ const latest={courses:{silt:4},support:{silt:3},futureProfile:{keep:true}};
+ const storage={getItem:key=>{if(++reads===2)a.bag.set(key,JSON.stringify(latest));return a.storage.getItem(key)},setItem:a.storage.setItem};
+ const result=createMobilityRecords(()=>storage).complete('silt',3,2);
+ assert.equal(result.persistent,true);assert.deepEqual(result.profile.courses,{silt:4});
+ assert.deepEqual(result.profile.support,{silt:3});assert.equal(a.calls.length,0);
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),latest);
+});
+
+test('continuous detected conflicts stop after a bounded retry and keep the pending score pair',()=>{
+ const a=fixture();let reads=0,churn=true;
+ const storage={getItem:key=>{reads++;if(churn)a.bag.set(key,JSON.stringify({futureProfile:{generation:reads},meals:reads}));return a.storage.getItem(key)},setItem:a.storage.setItem};
+ const records=createMobilityRecords(()=>storage),result=records.complete('cairn',4,3);
+ assert.equal(result.persistent,false);assert.equal(reads,5);assert.equal(a.calls.length,0);
+ assert.deepEqual(result.profile.courses,{cairn:4});assert.deepEqual(result.profile.support,{cairn:3});
+ assert.equal(result.profile.meals,5);
+ const latest=JSON.parse(a.bag.get(GARDEN_KEY));
+ churn=false;const recovered=records.retry();
+ assert.equal(recovered.persistent,true);assert.equal(a.calls.length,1);
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...latest,courses:{cairn:4},support:{cairn:3}});
+});
+
+test('storage denied at the preflight cannot write the stale record; explicit retry recovers',()=>{
+ const a=fixture();let reads=0;
+ const initial={courses:{zephyr:1},futureProfile:{keep:true}};
+ a.bag.set(GARDEN_KEY,JSON.stringify(initial));
+ const storage={getItem:key=>{if(++reads===2)throw Error('SecurityError');return a.storage.getItem(key)},setItem:a.storage.setItem};
+ const records=createMobilityRecords(()=>storage),failed=records.complete('deepwatch',0);
+ assert.equal(failed.persistent,false);assert.deepEqual(failed.profile.courses,{zephyr:1,deepwatch:0});
+ assert.equal(a.calls.length,0);assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),initial);
+ const recovered=records.retry();
+ assert.equal(recovered.persistent,true);assert.equal(a.calls.length,1);
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...initial,courses:{zephyr:1,deepwatch:0}});
+});

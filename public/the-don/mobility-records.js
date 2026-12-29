@@ -54,7 +54,7 @@ export function createMobilityRecords(getStorage){
    if(!isRecord(value))throw Error('Invalid Garden record');
    lastReadable=normalizeGarden(value);
    acknowledge(lastReadable);
-   return {storage,base:lastReadable,raw:value};
+   return {storage,base:lastReadable,raw:value,serialized:raw};
   }catch{
    // Read-only fallback: keep already observed scores visible during a
    // temporary denial or corrupt read. The next successful read replaces
@@ -76,18 +76,28 @@ export function createMobilityRecords(getStorage){
  // Explicit recovery uses only a fresh authoritative read. It never writes
  // the fallback snapshot, and a successful read with no pending best is a no-op.
  function retry(){
-  const {storage,base,raw}=access(),profile=merge(base,session);
-  let persistent=!!storage&&matches(base,profile);
-  if(storage&&!persistent){
+  // A second tab may change Garden between our initial read and write.
+  // Rebuild once from the latest raw record if a preflight detects this.
+  // localStorage has no atomic compare-and-set; this narrows, but cannot
+  // eliminate, the cross-document race. Never spin or overwrite a detected
+  // conflict, and keep unsaved scores available for an explicit later retry.
+  for(let attempt=0;attempt<2;attempt++){
+   const {storage,base,raw,serialized}=access(),profile=merge(base,session);
+   const persistent=!!storage&&matches(base,profile);
+   if(!storage||persistent)return {profile,persistent};
    try{
-    storage.setItem(GARDEN_KEY,JSON.stringify(patchPending(raw,base,profile,session)));persistent=true;
+    const next=JSON.stringify(patchPending(raw,base,profile,session));
+    if(storage.getItem(GARDEN_KEY)!==serialized)continue;
+    storage.setItem(GARDEN_KEY,next);
     // Preserve a detached read-only fallback for temporary storage denial,
     // but never carry successfully saved scores into a later persistent write.
     lastReadable=normalizeGarden(profile);
     acknowledge(lastReadable);
-   }catch{}
+    return {profile,persistent:true};
+   }catch{return {profile,persistent:false}}
   }
-  return {profile,persistent};
+  // Read only: the newest visible profile may already confirm our scores.
+  return read();
  }
  return {read,complete,retry};
 }
