@@ -1,6 +1,8 @@
 // Shared routing for the premium static assets. APIs are routed before this.
 /** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
 export const SITE_REDIRECTS: Record<string,string> = {
+  '/hooligan-kc':'/hooligan-kc/index.html','/hooligan-kc/':'/hooligan-kc/index.html',
+  '/what-the-mind-cannot':'/what-the-mind-cannot/index.html','/what-the-mind-cannot/':'/what-the-mind-cannot/index.html',
   '/the-holler':'/the-holler/index.html','/the-holler/':'/the-holler/index.html',
   '/hells-half-acre':'/hells-half-acre/index.html','/hells-half-acre/':'/hells-half-acre/index.html',
   '/the-gay-area':'/casino-floor/the-gay-area.html','/the-gay-area/':'/casino-floor/the-gay-area.html',
@@ -64,6 +66,8 @@ export function siteFrameOptions(path:string): string | undefined {
   return path==='/the-don/mobility.html'?'SAMEORIGIN':undefined;
 }
 export function sitePagePolicy(path: string): string | undefined {
+  if(path==='/hooligan-kc/index.html')return "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
+  if(path==='/what-the-mind-cannot/index.html')return "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
   if(path==='/the-holler/index.html')return DON;
   if(path==='/hells-half-acre/index.html')return DON;
   if(path==='/university-directory.html')return "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; media-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
