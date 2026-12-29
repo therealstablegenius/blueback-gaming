@@ -1,6 +1,6 @@
 {
   "schema": "blueback-simulation-standards-coverage-v1",
-  "asOf": "2026-12-29T01:55:00-06:00",
+  "asOf": "2026-12-29T02:01:00-06:00",
   "rosterSource": "Current school release and old CDL reserve roster and SIMKIT.md checked, 27 IDs unchanged. #496 matrix selected tugboat; #493 independently tested later than prior maritime row, checkpoint updated.",
   "baseSchool": "194eb8022aa24a0db9316f13481be3345e9e14d1",
   "baseMain": "958da5fbdb6e71c58cf9a2c241d584d047e04043",
@@ -770,8 +770,8 @@
     {
       "id": "tugboat",
       "lastWorkerPass": "2026-12-29T01:55:00-06:00",
-      "state": "Tested stacked reserve #369: fixed six rendered east quay bollards included in bounded swept waterline clearance; lateral, translation and rotation false accepts reproduced then blocked.",
-      "blockers": "Actual candidate native Three/Chromium isolated QA pending; no physical maritime dynamics, real devices/audio, full shared build/Graphics or ordinary-game integration verified.",
+      "state": "Native 65/65 including real Three geometry; isolated 63-file build and paired SwiftShader desktop/touch held visible bollard vs parent's false turn; three-checkpoint route completes; no shared release gate.",
+      "blockers": "Full shared engine/Graphics still failed before rendering; actual device/audio, physical hydrodynamics, ordinary game integrations not verified.",
       "next": "Document and validate fictional maneuvering dynamics and stopping envelope; no ordinary-game injection. Compare actual device and measured marine physics only with authorized evidence.",
       "specialist": "Tugboat Harbor Decision Lab specialist",
       "candidateGameIntegrations": "Gulf Fleet, River Run",
@@ -791,7 +791,7 @@
         },
         "syntheticSensorRender": {
           "status": "partial",
-          "note": "Original six physical meshes preserved exactly in constructor stub check. Existing visible contact status. Actual candidate WebGL pending, no sensor model."
+          "note": "Actual Three test matches six original cylinders; local Chromium rendered desktop/touch pair with captured artifacts; no sensor or photometric calibration."
         },
         "agents": {
           "status": "not applicable",
@@ -803,11 +803,11 @@
         },
         "vva": {
           "status": "partial",
-          "note": "Independent exact-source baseline replay, 25 V8 callbacks pass (17 inherited, 8 new), 2 actual mesh tests skipped; 6/6 mutants detected; scoped native/browser CI requested, no physical validation."
+          "note": "65/65 native Node (27 targeted including 2 real mesh tests, 38 other room checks), 25 V8 pass, 6 mutations detected, actual paired desktop/touch Chromium. Evidence https://github.com/therealstablegenius/blueback-gaming/actions/runs/52477337545"
         },
         "hardware": {
           "status": "partial",
-          "note": "Prior software-WebGL measurements in #369 only. New paired desktop/touch rAF test prepared; actual current hardware unverified."
+          "note": "Ubuntu 24.04 virtual runner, Chromium 161 SwiftShader DPR1, desktop 1280×800 backing 882×432, mobile emulation 390×844 backing 364×396; 60 sequential idle rAF each, p50 16.7 ms both, p95 16.7–16.8, p99 16.8; not hardware FPS, latency, memory or sustained performance."
         }
       },
       "ordinaryGameIntegration": "School tug room locally tested. Gulf Fleet and River Run future opt-in only. No ordinary-game regression tested.",
@@ -1465,7 +1465,7 @@
   "carryForward": "25 unchanged rows; tug updated, external #493 maritime recovery gate now passed, #503 separate forklift bay scope also passed but not combined with #496. No protected track content, ordinary game modifications, or shared-file merge.",
   "sharedGate": {
     "parserRepair": "https://github.com/therealstablegenius/blueback-gaming/pull/305",
-    "remaining": "Main CF 52467014520 success; Azure 52467014592 failed; school QA 52068503543 failed; direct live retrieval of home and tug unavailable; prior monitor 52467289482 reported 22/36 HTTP, 0/5 browser, 2/200 sampled files missing (historical). Prior graphics gate #496 failed before visual stage. Current reserve candidate scoped QA pending."
+    "remaining": "Main CF 52467014520 success; Azure 52467014592 failed; school QA 52068503543 failed; direct live retrieval of home and tug unavailable; prior monitor 52467289482 reported 22/36 HTTP, 0/5 browser, 2/200 sampled files missing (historical). Prior graphics gate #496 failed before visual stage. Current reserve candidate scoped QA pending. Current candidate shared Graphics https://github.com/therealstablegenius/blueback-gaming/actions/runs/52477337468 failed same four unrelated module errors; scoped https://github.com/therealstablegenius/blueback-gaming/actions/runs/52477337545 passed exact Node+isolated build+paired browser."
   },
   "rosterBlob": "6aeb80aff3bccb3024238a086678c96bbd93196f",
   "simkitDocsBlob": "940121e9272d17abdc17a4c6c24ada35bf0aa098",
@@ -1478,7 +1478,7 @@
     "priorPortfolioEntries": 138,
     "portfolioEntries": 139,
     "liveBuild": "Direct live retrieval unavailable; no availability claim.",
-    "note": "Main unchanged; carry 123 source destinations plus historical aliases. One tug source-only candidate route added."
+    "note": "Main unchanged; carry 123 source destinations plus historical aliases. One tug source-only candidate route added. Scoped tug candidate browser passed; live still unverified."
   },
   "portfolioInventory": "docs/engineering/evidence/tug-bollard-20261229/portfolio-navigation.json",
   "nextEligiblePublic": "wind-turbine"

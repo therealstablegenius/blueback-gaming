@@ -1,5 +1,5 @@
 {
-  "asOf": "2026-12-29T01:55:00-06:00",
+  "asOf": "2026-12-29T02:01:00-06:00",
   "sourceCommit": "958da5fbdb6e71c58cf9a2c241d584d047e04043",
   "source": "public/index.html exact main navigation regex anchor scan; direct live page not accessible",
   "anchorOccurrences": 215,
@@ -2064,10 +2064,10 @@
       "group": "school/content",
       "sourceOnly": true,
       "shellStatus": "reserve candidate, live unverified",
-      "visual": "same original harbor cylinder constructor outputs in stub; actual render pending",
-      "gameFeel": "17 inherited + 8 new V8 passes; no false bollard clearance",
-      "performance": "unverified candidate; paired software browser harness prepared",
-      "accessibility": "existing movement buttons and textual feedback; actual desktop/mobile/reduced motion pending",
+      "visual": "actual Three cylinders and local paired software WebGL; screenshots artifact",
+      "gameFeel": "native focused and 65 checks total; desktop/touch false turn held; canonical completes",
+      "performance": "60 short idle rAF p50 16.7 ms on SwiftShader profiles, not hardware metric",
+      "accessibility": "keyboard/touch/reduced motion and responsive overflow tested; actual assistive/device unverified",
       "benchmarkRelation": "Below documented Ship Handling Simulator scope; unmatched metrics unverified",
       "evidence": "docs/engineering/tug-bollard-2026-12-29.md"
     }
