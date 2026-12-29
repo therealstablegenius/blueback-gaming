@@ -46,12 +46,12 @@ test('public service catalog includes city, state and federal sources with uniqu
  const expansion=JSON.parse(readFileSync('docs/civic-map/sources/civic-brush-creek-regional-gis-reserve-20261228.json'));assert.equal(expansion.entries.length,10);
  const delta=JSON.parse(readFileSync('docs/civic-map/sources/civic-parade-park-national-landmarks-reserve-20261228.json'));assert.equal(delta.entries.length,5);
  const library=JSON.parse(readFileSync('docs/civic-map/sources/civic-library-midwest-gis-reserve-2026-12-29.json'));assert.equal(library.entries.length,6);
- const newest=JSON.parse(readFileSync('docs/civic-map/sources/civic-boulevards-upper-midwest-reserve-20261229.json'));assert.equal(newest.entries.length,8);
+ const newest=JSON.parse(readFileSync('docs/civic-map/sources/civic-boulevards-upper-midwest-reserve-20261229.json'));assert.equal(newest.entries.length,3);
  const parks=new Set(prior.existing_park_metadata.map(r=>r.url));
  const expected=base.entries.map(r=>parks.has(r.url)?{...r,description:r.description+'; Council District 3 (publisher reference)'}:r)
   .concat([...prior.entries,...water.entries,...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
  const ordered=rows=>[...rows].sort((a,b)=>a.url.localeCompare(b.url));
- assert.equal(RESOURCES.length,378);
+ assert.equal(RESOURCES.length,373);
  assert.deepEqual(ordered(RESOURCES),ordered(expected));
  assert.equal(new Set(RESOURCES.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,RESOURCES.length);
  for(const r of water.entries){assert.ok(r.publisher&&r.source_id&&r.review_date&&r.terms&&r.geographic_extent);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}

@@ -83,11 +83,11 @@ function run(read, assert) {
   for(const r of library.entries){assert(find(extended,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher&&r.terms&&r.crs&&r.source_id&&!r.geometry_ready&&!r.live_integrated&&r.imported_records===0);}
   for(const q of [...final.map(x=>x.name),'','GIS','library',...aliases])assert(JSON.stringify(find(final,q))===JSON.stringify(find(extended,q).filter(x=>!extraUrls.has(x[0]))),'old search result changed '+q);
   for(const q of aliases)assert.equal(find(extended,q).length,45);
-  assert.equal(latest.length,378);assert.equal(newestURLs.size,8);assert.equal(new Set(latest.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,378);
+  assert.equal(latest.length,373);assert.equal(newestURLs.size,3);assert.equal(new Set(latest.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,373);
   for(const r of newest.entries){assert(find(latest,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher&&r.terms&&r.crs&&r.source_id&&!r.geometry_ready&&!r.live_integrated&&r.imported_records===0);}
   for(const q of [...extended.map(x=>x.name),'','GIS','parks',...aliases])assert(JSON.stringify(find(extended,q))===JSON.stringify(find(latest,q).filter(x=>!newestURLs.has(x[0]))),'old search result changed '+q);
-  for(const q of aliases)assert.equal(find(latest,q).length,50);
+  for(const q of aliases)assert.equal(find(latest,q).length,45);
   for(const r of newest.held)assert(!latest.some(x=>x.url===r.url));
-  return {latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:50,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
+  return {latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
 }
 console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));
