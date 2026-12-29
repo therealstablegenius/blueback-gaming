@@ -1,13 +1,13 @@
 name: Casino ten-room and Studio paired controls reserve
 on:
   pull_request:
-    types: [opened, reopened]
+    types: [opened, reopened, synchronize]
     paths: ['.github/workflows/casino-paired-controls-0824.yml','docs/casino-paired-controls-0824.md']
 permissions:
   contents: read
 jobs:
   baseline:
-    if: github.head_ref == 'reserve/casino-paired-controls-0824-20261229'
+    if: github.head_ref == 'reserve/casino-paired-controls-0824-20261229' && github.event.action != 'synchronize'
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -106,7 +106,16 @@ jobs:
           cp qa-lobby/local.mjs local.mjs
           cp qa-pitty/public/room.js public/room.js
           npm run build:casino
-          cmp public/room.js dist-casino/room.js
+          python - <<'PY'
+          import hashlib,json,pathlib
+          source=pathlib.Path("public/room.js").read_bytes()
+          served=pathlib.Path("dist-casino/room.js").read_bytes()
+          meta=json.loads(pathlib.Path("dist-casino/build.json").read_text())
+          header=f"// Blueback Gaming build {meta['id']} | {meta['builtAt']} | /build.json\n".encode()
+          assert served == header+source
+          assert hashlib.sha256(served).hexdigest()==meta['sha256']['/room.js']
+          print("Verified stamped room payload and manifest SHA-256")
+          PY
           cp qa-fold/deploy/check-audio.py deploy/check-audio-independent.py
       - name: Ten rooms on both viewports, reconnect and committed response loss
         run: python -u deploy/check-ten-room-matrix.py
