@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 0
+          fetch-depth: 2
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -25,7 +25,7 @@ jobs:
         run: |
           git cat-file -e a17914d6b1c4fc7dc78e980da99390e6ba3d6b2b
           git diff --exit-code a17914d6b1c4fc7dc78e980da99390e6ba3d6b2b -- axiom0-casino/floor/salt-core.js axiom0-casino/floor/noir-models.js axiom0-casino/floor/story-kit.js axiom0-casino/floor/walk-kit.js
-          node --check axiom0-casino/floor/black-salt.js
+          node --input-type=module --check < axiom0-casino/floor/black-salt.js
           node --test test-salt.mjs tests/realism/salt-mile-light.test.mjs
       - run: npm ci --prefix engine/axiom --no-audit --no-fund
       - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
