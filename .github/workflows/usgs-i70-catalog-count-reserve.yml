@@ -1,0 +1,32 @@
+name: USGS I-70 regional earthquake catalog count reserve QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/usgs-i70-catalog-count-reserve.yml'
+      - 'deploy/experiments/usgs-i70-catalog-count*.mjs'
+      - 'docs/mobility/usgs-i70-catalog-count-2026-12-29.md'
+      - 'docs/mobility/evidence/usgs-i70-catalog-count-20261229/**'
+permissions:
+  contents: read
+jobs:
+  fixtures:
+    if: github.head_ref == 'reserve/usgs-i70-catalog-count-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: UTC native aggregate count fixture checks
+        env:
+          TZ: UTC
+        run: node --test deploy/experiments/usgs-i70-catalog-count.test.mjs
+      - name: Chicago native aggregate count fixture checks
+        env:
+          TZ: America/Chicago
+        run: node --test deploy/experiments/usgs-i70-catalog-count.test.mjs
