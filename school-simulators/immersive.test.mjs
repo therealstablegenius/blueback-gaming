@@ -58,3 +58,22 @@ test('Evidence workshop rejects low swept board crossing and leaves other worksh
  assert(moveTo(q,g.object,dst.x,dst.z,other).ok);assert(completeGoal(q,other).ok);
  assert.equal(q.objects[g.object].y,dst.y+.35);
 });
+
+test('Operations blocks cannot pass through other resources by drag, button, or vertical descent',()=>{
+ const s=LABS.metacognition_ops;
+ const replay=()=>{
+  const r=createRun(s);r.selected='team';
+  assert(!moveTo(r,'team',3,4,s).ok);assert(!moveObject(r,'team','right',9,s).ok);
+  assert.equal(r.objects.team.x,-6);assert.equal(r.distance,0);
+  assert(moveObject(r,'team','up',.95,s).ok);assert(moveTo(r,'team',0,4,s).ok);
+  assert(!moveObject(r,'team','down',.1,s).ok);
+  assert(moveTo(r,'team',-5.65,-4,s).ok);assert(moveObject(r,'team','down',.95,s).ok);
+  assert(!completeGoal(r,s).ok);assert.equal(r.step,0);
+  assert(moveTo(r,'team',-7,-4,s).ok);assert(completeGoal(r,s).ok);
+  assert.equal(r.objects.team.y,.54);assert(!moveTo(r,'team',0,0,s).ok);
+  assert(moveObject(r,'reserve','up',.54,s).ok);
+  assert(!moveTo(r,'reserve',-7,-4,s).ok);
+  assert.equal(r.actions.length,1);return r;
+ };
+ assert.deepEqual(replay(),replay());
+});

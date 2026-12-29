@@ -1,0 +1,50 @@
+name: SimKit operations board independent QA
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/practice3d-*.js'
+      - 'school-simulators/immersive.test.mjs'
+      - 'school-simulators/qa/ops-board-browser.mjs'
+      - '.github/workflows/simkit-ops-board-qa.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-action-qa:
+    if: github.head_ref == 'reserve/simkit-operations-block-clearance-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Reproduce unsupported placement in exact school baseline
+        run: |
+          mkdir -p /tmp/evidence-baseline
+          git show 8cb6c8dae221430dceed5b3941835cc23d5a14cb:axiom0-casino/floor/practice3d-core.js > /tmp/evidence-baseline/core.mjs
+          git show 8cb6c8dae221430dceed5b3941835cc23d5a14cb:axiom0-casino/floor/practice3d-specs.js > /tmp/evidence-baseline/spec.mjs
+          node --input-type=module -e "import assert from 'node:assert/strict';import {LABS} from '/tmp/evidence-baseline/spec.mjs';import {createRun,moveTo,completeGoal} from '/tmp/evidence-baseline/core.mjs';const s=LABS.metacognition_ops,r=createRun(s),t=r.objects.active;r.selected='team';assert(moveTo(r,r.selected,3,4,s).ok);assert(moveTo(r,r.selected,t.x+1.35,t.z,s).ok);assert(completeGoal(r,s).ok);assert.equal(r.objects.team.y,.35);console.log('BASELINE_UNSUPPORTED_PLACEMENT',JSON.stringify(r.objects.team))"
+      - name: Test isolated school model and Worker
+        run: |
+          npm --prefix institute run test:simkit
+          npm --prefix institute test
+          node --test school-simulators/worker.test.mjs school-simulators/immersive.test.mjs
+      - name: Build and verify packaged 3D operations room
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          node school-simulators/qa/ops-board-browser.mjs
+      - name: Existing action room desktop/mobile smoke
+        if: success() || failure()
+        run: node school-simulators/immersive-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ops-board-independent-qa
+          path: ops-board-evidence/

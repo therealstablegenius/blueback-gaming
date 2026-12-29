@@ -7,6 +7,24 @@ const record=(r,e)=>{r.actions.push({step:r.step,...e});if(r.actions.length>1000
 // Opt-in physical evidence board. Units are classroom scene units, not meters.
 // A rotated cube's conservative swept radius guards low horizontal movement;
 // actual rotated extents determine whether every corner rests on the support.
+// Operations blocks use conservative yaw-independent horizontal bounds.
+function clearBlocks(r,o,next){
+ if(!o.clearanceHeight)return true;
+ for(const b of Object.values(r.objects)){
+  if(b===o||!b.clearanceHeight)continue;
+  const reach=(Math.hypot(...o.footprint)+Math.hypot(...b.footprint))/2;
+  // Sweep relative origin through an expanded box. Exact face contact is allowed.
+  let lo=0,hi=1;
+  for(const [axis,min,max] of [['x',-reach,reach],['z',-reach,reach],['y',-o.clearanceHeight,b.clearanceHeight]]){
+   const start=o[axis]-b[axis],d=next[axis]-o[axis];
+   if(d===0){if(start<=min||start>=max){lo=1;hi=0;break;}continue;}
+   const a=(min-start)/d,c=(max-start)/d;
+   lo=Math.max(lo,Math.min(a,c));hi=Math.min(hi,Math.max(a,c));
+  }
+  if(lo<hi)return false;
+ }
+ return true;
+}
 function supportStep(r,o,next){
  if(!o.footprint)return true;
  const margin=Math.hypot(...o.footprint.map(n=>n/2));
@@ -47,6 +65,7 @@ export function moveObject(r,id,direction,amount=.5,spec){
  else return{ok:false,note:'Unknown movement.'};
  const next={x:clamp(o.x+dx,-12,12),z:clamp(o.z+dz,-12,12),y:clamp(o.y+dy,0,spec?.flight?9:o.vehicle?0:4)};
  if(!supportStep(r,o,next))return {ok:false,note:'Raise the block above the board before moving across it.'};
+ if(!clearBlocks(r,o,next))return {ok:false,note:'Clear the other resource blocks before moving.'};
  if(o.vehicle&&Object.values(r.objects).some(x=>x.obstacle&&near(next,x,1.35))){
   r.collisions++;record(r,{type:'contact',id});return {ok:false,note:'Contact boundary. Change direction and try again.'};
  }
@@ -59,6 +78,7 @@ export function moveTo(r,id,x,z,spec){
  if(!Number.isFinite(x)||!Number.isFinite(z))return{ok:false,note:'Invalid position.'};
  const next={x:clamp(x,-12,12),z:clamp(z,-12,12),y:o.y};
  if(!supportStep(r,o,next))return{ok:false,note:'Raise the block above the board before moving across it.'};
+ if(!clearBlocks(r,o,next))return {ok:false,note:'Clear the other resource blocks before moving.'};
  r.distance+=Math.hypot(o.x-next.x,o.z-next.z);Object.assign(o,next);return{ok:true,note:'Positioned '+o.label};
 }
 export function completeGoal(r,spec,external){
@@ -70,6 +90,7 @@ export function completeGoal(r,spec,external){
   const target=r.objects[goal.target];
   if(goal.kind==='place'&&target.support&&o.footprint){
    if(!dockSupported(o,target))return{ok:false,note:'Fit the whole block over '+target.label+' and lower it onto the surface.'};
+   if(!clearBlocks(r,o,{x:o.x,y:target.y+target.support.top,z:o.z}))return{ok:false,note:'Clear the board before placing this block.'};
    // Keep actual player-controlled horizontal positioning; settle only the bounded vertical clearance.
    Object.assign(o,{y:target.y+target.support.top,placed:true,state:'placed'});
   }else{
