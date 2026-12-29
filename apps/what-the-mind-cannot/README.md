@@ -29,6 +29,16 @@ Meridian overlays fictionalized Kansas City. The city and the Reckoning claim th
 | The Last Calculation | Repair five cores while threatened by illusions | Active repairs |
 | Let the Hands Do It | The final answer is construction, not force | Three final works |
 
+
+## The Red Apple clue
+An incidental, empty Red Apple cigarettes pack becomes evidence that Ezra's memories are being replayed, not a consumable, reward, advertisement, or gameplay benefit. The pack is described by its torn corner and a handwritten date inside; use generic folded-cardboard placeholder art and no reproduction of existing packaging, logos, or film assets. Story beats added at Howard's direction; exact scenes and dialogue are original adaptation proposals.
+
+- **The Sweeper:** Ezra discovers the empty packet tucked inside the grandfather's canvas roll. A date is written in faded pencil.
+- **Wrong Turn:** An identical, crushed pack materializes in the passenger seat during a repeating street loop. The tear and date have not changed.
+- **The False Memory:** In three separate memories, the same packet appears. The markings establish a contradiction: the Reckoning has altered the scene, but unknowingly copied a persistent object.
+- **The Last Calculation:** Ezra recognizes the date as a trace of the unaltered city. It lets him distinguish a real memory from a manufactured one.
+- **Sound direction:** Dry paper rustle, a hollow cardboard tap, distant ticking, and a brief unnatural spatial repeat. No smoking or tobacco-use animation is needed.
+
 ## Audio architecture
 Prototype effects: user-gesture initialization; master gain; per-event stereo panning; pulse, work, ghost, footstep, injury and success effects; quiet industrial rumble; voice synthesis optional with visual subtitles. Only effect sounds are procedural. No authored musical melody or imitation is synthesized. System speech is a temporary placeholder, not the cast's final performances.
 
