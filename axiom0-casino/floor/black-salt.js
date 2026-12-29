@@ -1,5 +1,5 @@
 /** BLACK SALT — a trilogy on one page (?part=1, 2, 3). Rules and words: salt-core.js. The RV: noir-models.js. Shared parts: story-kit.js. Camera, if the player turns it on: bb-sight.js. */
-import { THREE, LOW, STILL, turnTo, $, W, V, eye, keys, g, rnd, lerp, scene, ground, water, rain, NIGHT, RIVER, ROAD, weather, snd, say, sayT, goal, until, pause, btn, talk as talk0, ask as ask0, extra, fade, drv, stage, at, road, woods, grass, beside, posts, chase, stand, walkable, inTruck, start, ending, always } from './story-kit.js';
+import { THREE, LOW, STILL, turnTo, $, W, V, eye, keys, g, rnd, lerp, scene, ground, water, rain, NIGHT, RIVER, ROAD, weather, snd, say, sayT, goal, until, pause, btn, talk as talk0, ask as ask0, extra, fade, drv, stage, at, road, roadTex, woods, grass, beside, posts, chase, stand, walkable, inTruck, start, ending, always } from './story-kit.js';
 import { animateHuman } from './truth-ave-humans.js';
 import { Wheels, facing } from './ales-core.js';
 import { horse, sedan, panelTruck, helicopter, landing, pickup } from './ales-models.js';
@@ -126,13 +126,56 @@ A[3] = async () => {
 };
 
 /* ================ PART TWO ================ */
+// Fictional four-way junction: four painted approaches end at a single,
+// unmarked center. One stage-owned geometry, two cached materials; no new
+// random draws, no changed road extent, collision or choice coordinates.
+let crossingMaterials;
+function crossingPavement() {
+  if (!crossingMaterials) {
+    // Sample the game's own procedural asphalt away from all painted stripes.
+    const canvas = document.createElement('canvas');
+    canvas.width = 96; canvas.height = 512;
+    canvas.getContext('2d').drawImage(roadTex.image, 16, 0, 96, 512, 0, 0, 96, 512);
+    const unmarked = new THREE.CanvasTexture(canvas);
+    unmarked.wrapS = unmarked.wrapT = THREE.RepeatWrapping;
+    unmarked.colorSpace = THREE.SRGBColorSpace;
+    unmarked.anisotropy = roadTex.anisotropy;
+    crossingMaterials = [roadTex, unmarked].map(map => new THREE.MeshStandardMaterial({
+      map, roughness: 0.82, metalness: 0
+    }));
+  }
+  const pos = [], uv = [], indices = [];
+  // Four corners counterclockwise as seen from above. Marked approaches
+  // retain the source's 14 m dash repeat and lane-width UV mapping.
+  const rect = (x0, x1, z0, z1, axis, u, v) => {
+    const n = pos.length / 3;
+    pos.push(x0, 0.02, z0, x0, 0.02, z1, x1, 0.02, z1, x1, 0.02, z0);
+    uv.push(...(axis === 'x' ? [0,0,u,0,u,v,0,v] : [0,0,0,v,u,v,u,0]));
+    indices.push(n,n+1,n+2,n,n+2,n+3);
+  };
+  rect(-3.5, 3.5, -260, -3, 'z', 1, 257 / 14);
+  rect(-3.5, 3.5, 3, 80, 'z', 1, 77 / 14);
+  rect(-70, -3.5, -3, 3, 'x', 1, 66.5 / 14);
+  rect(3.5, 70, -3, 3, 'x', 1, 66.5 / 14);
+  rect(-3.5, 3.5, -3, 3, 'z', 256 / 96, 6 / 14);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  geo.addGroup(0, 24, 0);
+  geo.addGroup(24, 6, 1);
+  const mesh = new THREE.Mesh(geo, crossingMaterials);
+  mesh.name = 'salt-ii-crossing-pavement';
+  return mesh;
+}
 const giveUp = [['His laugh', 'laugh', { self: -0.3, baron: 0.05, fed: 1 }], ['A name you already promised', 'old', { baron: 0.16 }], ['Nothing', 'none', { self: -0.15, heat: 0.12, baron: 0.1 }]];
 B[0] = async () => {
   act(0, 'The field'); weather({ ...CLOSE, thick: 0.02 }, true); const room = cabin(), u = room.userData, w = { x: 0, z: 0, yaw: 0, v: 0 }; u.lamp.intensity = 60; u.rider = N.passenger('cody'); room.add(u.rider); u.belt.visible = true; stage(room, bean(2400, 60), ...figures(3, (h, i) => at(h, -14 + i * 13, 0, -34 - i * 5))); g.fresh = true; g.fogged = () => { if (rnd() < 0.5) u.fog.write(['HE STILL HEARS', 'NOT YET', 'PAY'][Math.floor(rnd() * 3)]); }; g.mode = { update(dt) { sitIn(room, w, dt); snd.motor(33, 0.03, 0.01, 260); } }; await revealField();
   if (debt.name) await talk([['', debt.name === 'Cody' ? 'You gave it his name in the salvage yard. He\u2019s been answering to it a little slower each day.' : 'You gave it Marco. Nobody in Kansas City can remember what he looked like. You can. It left you that.']]); await talk(C.TWO.shirt); extra(SHOW.slice(0, 2)); plain('Look at him.', 4); g.sawSeat = false; lookTo(-1.55, -0.12); await until(() => g.sawSeat); await pause(2.6); u.rider.userData.stare = true; it('He was already looking.', 4); await pause(4.5); const k = await ask('', 'She wants a part of him.', giveUp.map((q) => q[0])); debt.add(giveUp[k][2]); extra(); await talk(C.TWO.given[giveUp[k][1]]);
 };
 B[1] = async () => {
-  act(1, 'Choose before they get here'); weather({ ...CLOSE, thick: 0.0125, amb: 1.9 }, true); const van = N.rv(), cel = N.who('celeste'), cody = N.who('cody'), mk = N.mark(8), cars = [0, 1, 2].map((i) => { const c = sedan(0x15161a), l = new THREE.SpotLight(0xffe7bd, 150, 120, 0.4, 0.7, 1.2); l.position.set(0, 1, -2.4); l.target.position.set(0, 0, -30); c.add(l, l.target); c.userData.l = l; return at(c, (i - 1) * 0.6, 0, -190 - i * 16, Math.PI); }), side = road(70, -70, 6); side.rotation.z = Math.PI / 2; side.position.set(0, 0.025, 0); at(van, 2.2, 0, 13, Math.PI); at(cel, 0, 0, -1.6); at(cody, -1.0, 0, 9.4); stage(road(80, -260, 7), side, van, cel, cody, mk, ...cars, grass(1500, () => { const x = (rnd() - 0.5) * 90, z = (rnd() - 0.5) * 90; return [Math.abs(x) < 4.5 ? x + 9 : x, Math.abs(z) < 4 ? z + 8 : z, 0.8 + rnd() * 0.6]; }), woods(60, () => [(rnd() < 0.5 ? -1 : 1) * (18 + rnd() * 60), (rnd() < 0.5 ? -1 : 1) * (14 + rnd() * 60), 1 + rnd()])); stand(-2.4, 8, 0.1); let go = false, left = 38, pick = '';
+  act(1, 'Choose before they get here'); weather({ ...CLOSE, thick: 0.0125, amb: 1.9 }, true); const van = N.rv(), cel = N.who('celeste'), cody = N.who('cody'), mk = N.mark(8), cars = [0, 1, 2].map((i) => { const c = sedan(0x15161a), l = new THREE.SpotLight(0xffe7bd, 150, 120, 0.4, 0.7, 1.2); l.position.set(0, 1, -2.4); l.target.position.set(0, 0, -30); c.add(l, l.target); c.userData.l = l; return at(c, (i - 1) * 0.6, 0, -190 - i * 16, Math.PI); }); at(van, 2.2, 0, 13, Math.PI); at(cel, 0, 0, -1.6); at(cody, -1.0, 0, 9.4); stage(crossingPavement(), van, cel, cody, mk, ...cars, grass(1500, () => { const x = (rnd() - 0.5) * 90, z = (rnd() - 0.5) * 90; return [Math.abs(x) < 4.5 ? x + 9 : x, Math.abs(z) < 4 ? z + 8 : z, 0.8 + rnd() * 0.6]; }), woods(60, () => [(rnd() < 0.5 ? -1 : 1) * (18 + rnd() * 60), (rnd() < 0.5 ? -1 : 1) * (14 + rnd() * 60), 1 + rnd()])); stand(-2.4, 8, 0.1); let go = false, left = 38, pick = '';
   g.mode = walkable((x, z) => Math.hypot(x, z) < 24 && (Math.abs(x - 2.2) > 1.7 || Math.abs(z - 13) > 4.6), { update(dt) { for (const h of [cel, cody]) { h.rotation.y = Math.atan2(eye.x - h.position.x, eye.z - h.position.z); animateHuman(h, dt, 0, 0); } if (go && !pick && !W.held) { left -= dt; if (left <= 0) pick = 'late'; goal(`Headlights, ${Math.max(0, Math.round(left * 4.5))} m`); } cars.forEach((c, i) => { if (go && !pick) c.position.z = -10 - left * 4.5 - i * 13; }); snd.motor(40, go && !pick ? 0.02 + 0.03 * (1 - left / 38) : 0, 0.012); } }); await fade(async () => {}); await talk(C.TWO.cross); go = true; near([{ label: 'salt the south road', x: 0, z: 19, r: 4, go: () => { pick = 'salt'; } }, { label: 'feed the intersection', x: 0, z: 0, r: 2.8, go: () => { pick = 'feed'; } }]); plain('South, behind you, to salt it. The mark, to feed it.', 6); await until(() => pick); g.spots = []; goal('');
   if (pick === 'salt') { debt.add({ salt: -1, self: -0.2 }); debt.crossed = 'salt'; await talk(C.TWO.salted); const room = cabin(), u = room.userData, w = g.w = { x: 1.6, z: 0, yaw: 0, v: 14 }, behind = figures(7, (h, i) => { h.traverse((o) => o.layers.set(1)); at(h, (i - 3) * 1.5, 0, 0); }); u.rider = N.passenger('cody'); room.add(u.rider); u.belt.visible = true; await fade(async () => { act(1, 'Drive south'); stage(room, road(80, -900, 8), posts(60, -800, 5.2), ...behind, woods(110, beside(60, -760, 9, 50)), grass(1800, beside(40, -700, 4.6, 14))); g.fresh = true; g.sawGlass = false; g.mode = { update(dt) { ride(room, w, dt, { half: 3.4 }); sitIn(room, w, dt); behind.forEach((h, i) => { h.position.z = w.z + 15 + (i % 3) * 2; h.position.x = w.x * 0.4 + (i - 3) * 1.5; }); goal('Don\u2019t look back'); } }; }); extra(SHOW); await until(() => w.z < -190); it('You should see how many of them came.', 5); await until(() => w.z < -560); extra(); if (g.sawGlass) { debt.add({ baron: 0.1 }); await talk([['', 'You looked. They were keeping up without moving their legs.']]); } } else { debt.add({ baron: 0.22, heat: -0.25, fed: 1 }); debt.crossed = 'feed'; if (pick === 'late') await talk(C.TWO.late); W.held = true; for (const c of cars) { await pause(1.5); c.userData.l.intensity = 0; snd.hit(44, 0.4, 1.8); } await pause(1.4); W.held = false; await talk(C.TWO.fed); }
 };
