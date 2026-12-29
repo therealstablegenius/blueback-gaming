@@ -13,6 +13,7 @@ function replay(controller, core, specs) {
   if (start < 0 || end < 0) throw Error('Controller input bindings missing');
   const bind = Function('canvas','spec','run','moveTo','document','addEventListener', `
     let ready=true,busy=false,angle=0,drag=null,held=new Set(),keys=new Set();
+    const inputEnabled=()=>ready;
     let picked,point={},plane={},pointer={set(){}},camera={},models={};
     const choose=key=>run.selected=key, render=()=>{};
     const ray={setFromCamera(){},intersectObjects:()=>picked?[{object:{userData:{id:picked}}}]:[],

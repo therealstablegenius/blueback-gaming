@@ -1,0 +1,29 @@
+name: Practice3D context recovery verification
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/practice3d.html'
+      - 'axiom0-casino/floor/practice3d.js'
+      - 'school-simulators/immersive-browser.mjs'
+      - 'school-simulators/practice-pointer.test.mjs'
+      - '.github/workflows/practice3d-context-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'reserve/simkit-practice3d-context-20261228'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: node --test school-simulators/immersive.test.mjs school-simulators/practice-pointer.test.mjs
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node school-simulators/build.mjs
+      - run: node school-simulators/immersive-browser.mjs
