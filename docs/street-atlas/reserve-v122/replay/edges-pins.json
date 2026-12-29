@@ -1,0 +1,146 @@
+[
+  {
+    "fips": "29147",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29147_edges.zip",
+    "sha256": "09304419662b98f86b03941b651d54bea2ca36c9379df9e0cceeebe67207ddb0",
+    "bytes": 2359496
+  },
+  {
+    "fips": "29201",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29201_edges.zip",
+    "sha256": "8ccaac8f3d7ab17591b71ac6e53819326c83510872c5208681dcff94b5514b22",
+    "bytes": 2118062
+  },
+  {
+    "fips": "29131",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29131_edges.zip",
+    "sha256": "79ea599067ab4ce1bf6ed5554e4eb65e9e0f80782921d600f00200058908df84",
+    "bytes": 2942648
+  },
+  {
+    "fips": "29141",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29141_edges.zip",
+    "sha256": "015b5d75d63c9964d54e2f7f754824e8460d675f5f5be043e23cc7e06fe822f2",
+    "bytes": 2932665
+  },
+  {
+    "fips": "29221",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29221_edges.zip",
+    "sha256": "f913fc5e67b790f26d3456e3c17fd376236f64292be99cb7381e359fbbd1733a",
+    "bytes": 3231551
+  },
+  {
+    "fips": "29013",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29013_edges.zip",
+    "sha256": "17f904bc7b07b4479bf71a26391d284a75c0ecda09e2cd413edb628049ed358e",
+    "bytes": 5407435
+  },
+  {
+    "fips": "29055",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29055_edges.zip",
+    "sha256": "63701bbd83d26e651c63d6a1f7612defb9e842e7625a58b955fa15d03326e8cf",
+    "bytes": 3007627
+  },
+  {
+    "fips": "29163",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29163_edges.zip",
+    "sha256": "d75792d4be949a1c2f3f74762a67fe4d420068effab310663f2eba774491aaa3",
+    "bytes": 3741377
+  },
+  {
+    "fips": "29059",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29059_edges.zip",
+    "sha256": "e21753e2d2f567d834fa552aa82ea4df585fd99ff395329d3ec7fafff156cb8c",
+    "bytes": 2729995
+  },
+  {
+    "fips": "29119",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29119_edges.zip",
+    "sha256": "05ccf4ed8d86c30e030bffdf234c2117e1d4d38e65ac2b918120a46088974bde",
+    "bytes": 1984582
+  },
+  {
+    "fips": "29041",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29041_edges.zip",
+    "sha256": "ae5066c19030557c39ab59a65a8eb67f3b1bbe85b94ad3ba2d3c635c1c0710fe",
+    "bytes": 4415655
+  },
+  {
+    "fips": "29001",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29001_edges.zip",
+    "sha256": "9dab7a8efb824554a1eef3b9d2431b61a6eb56913d49846f1f295019b074953c",
+    "bytes": 2507804
+  },
+  {
+    "fips": "29061",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29061_edges.zip",
+    "sha256": "62a07850c6a887d96125ff5b9eba2da2ac9780414aa4c3f24cb3a574825b83ce",
+    "bytes": 4788204
+  },
+  {
+    "fips": "29185",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29185_edges.zip",
+    "sha256": "8d12004b9f4f1f0e5b5ca83d999cd825cdba7db04b76c2e9951f9820ab5d4cca",
+    "bytes": 5196504
+  },
+  {
+    "fips": "29229",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29229_edges.zip",
+    "sha256": "bb5cb7999058117fedd1e8d99a0dfb2b4a9845672f42897be0337d63b089c143",
+    "bytes": 2516222
+  },
+  {
+    "fips": "29175",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29175_edges.zip",
+    "sha256": "87c86d56969c4b5e3a196156348064eebede33860d4dcf51cb6c9445ab34d9f3",
+    "bytes": 2148381
+  },
+  {
+    "fips": "29121",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29121_edges.zip",
+    "sha256": "90f9a99f8d8f5bc52f8fd2edbc044007d9d6112c34b365859de09d9e89802ec8",
+    "bytes": 3789183
+  },
+  {
+    "fips": "29081",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29081_edges.zip",
+    "sha256": "40cb1b8c56b31b117237065c57c4d7e1934f35db9469260ff26d2cd41b2065c3",
+    "bytes": 4316568
+  },
+  {
+    "fips": "29067",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29067_edges.zip",
+    "sha256": "be176aaedd671290819d37845f3cd855f9b09e77424e84af4f1ad4e90ef0444f",
+    "bytes": 3890927
+  },
+  {
+    "fips": "29033",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29033_edges.zip",
+    "sha256": "46f7a01c222d4d594384fd3b61e905b539abc54a5e8715d97b6b689fcc5db213",
+    "bytes": 2589109
+  },
+  {
+    "fips": "29039",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29039_edges.zip",
+    "sha256": "8652feaf61d4a63f385305c5049d3e55d4ffa4f9900098bc8d429fffe7282792",
+    "bytes": 3402526
+  },
+  {
+    "fips": "29011",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29011_edges.zip",
+    "sha256": "4f4b077ba0ec315ed07036850f08e2e6ce030735edb4079935520bc69cba1c67",
+    "bytes": 3305956
+  },
+  {
+    "fips": "29063",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29063_edges.zip",
+    "sha256": "d1b731adb87bc3d030348c8a78e8f7947a337643be773eb89ff9dd8256db024e",
+    "bytes": 4831808
+  },
+  {
+    "fips": "29115",
+    "url": "https://www2.census.gov/geo/tiger/TIGER2026/EDGES/tl_2026_29115_edges.zip",
+    "sha256": "0204f68a2105166d4124d856db5bfc731c8aae2da59406fe91628a10414ae5ab",
+    "bytes": 5285434
+  }
+]

@@ -1,0 +1,157 @@
+{
+  "main": "99c7c2ab761716e2eb500532ba01c4ca1746db77",
+  "start_build": "99c7c2ab761716e2eb500532ba01c4ca1746db77",
+  "end_build": "99c7c2ab761716e2eb500532ba01c4ca1746db77",
+  "start_fingerprint": "810ed54b1e6b02b0fd1cc080708ec390f32be0f33b944ea831507dc6dfd9b2de",
+  "end_fingerprint": "810ed54b1e6b02b0fd1cc080708ec390f32be0f33b944ea831507dc6dfd9b2de",
+  "same_manifest": true,
+  "health": {
+    "ok": true,
+    "mode": "DEMO_ONLY",
+    "ts": 1798575099854
+  },
+  "checks": [
+    {
+      "path": "/kc-3d",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/kc-3d.html",
+      "bytes": 14264,
+      "sha256": "4429a4996a1847f8feec43be3feb49c42ddd6632c3aaa742a2ce6adb84ddd35d"
+    },
+    {
+      "path": "/casino-floor/truth-ave.html",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/truth-ave.html",
+      "bytes": 23508,
+      "sha256": "91b62946785d0cb89c06303b3bc4f1e1be5d5620c62ef0b9331384bd62df889c"
+    },
+    {
+      "path": "/casino-floor/i70.html",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/i70.html",
+      "bytes": 12252,
+      "sha256": "79f3965e9be231ba834710b9c1082f7a57c9ee599847b2acf568ab95f3d87995"
+    },
+    {
+      "path": "/casino-floor/werewolf.html",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/werewolf.html",
+      "bytes": 10940,
+      "sha256": "f7be0eeee26c455dd4ad244246208cec25989b144aff09046c5b9ea8e4928c13"
+    },
+    {
+      "path": "/truth-ave",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/truth-ave.html",
+      "bytes": 23508,
+      "sha256": "52bd501599733e10b399dae3242dd9dcfff3dca884b6dd79b3f73d2bda8f6b0d"
+    },
+    {
+      "path": "/i70",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/i70.html",
+      "bytes": 12252,
+      "sha256": "362df40de41efbfc4c3f756e57edb49db9bb60573f8e060b68add4bfe454d792"
+    },
+    {
+      "path": "/night-shift-on-the-river",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/night-shift-on-the-river/index.html",
+      "bytes": 5987,
+      "sha256": "d9e6a08875d34385e08587172279c90503df8bac85df786c29af936d8a201b5c"
+    },
+    {
+      "path": "/hooligan-kc-3d",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/hooligan-kc-3d/index.html",
+      "bytes": 5141,
+      "sha256": "7c563dafaa9ea84576e0a959f61326ae7f6e804665f41284b6530583594785c6"
+    },
+    {
+      "path": "/what-the-mind-cannot-3d",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/what-the-mind-cannot-3d/index.html",
+      "bytes": 6699,
+      "sha256": "88f533881e32b65afc98e8d5099aaab7da41578202ee357e3e3d8503359bf152"
+    },
+    {
+      "path": "/casino-floor/i70-route.js",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/i70-route.js",
+      "bytes": 39583,
+      "sha256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+      "expected_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "served_git_blob": "9cba855c1f8aeff5834f7c8be2c7285af99b201c",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/kc-3d.js",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/kc-3d.js",
+      "bytes": 134892,
+      "sha256": "8049eb245cedf35259fd8f8d2479c30c874b3a5d337b80d89899cf65459bc753",
+      "expected_git_blob": "973d1b9ade07ca7ac3d734d11266f707971addb9",
+      "served_git_blob": "0a9a7073c0572e6a11e7886e40836d1ea34f988a",
+      "match": false
+    },
+    {
+      "path": "/casino-floor/london-crossings.js",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/london-crossings.js",
+      "bytes": 38133,
+      "sha256": "f762bec77df9902b767aae68a782bb6ad2cc95b62bfe6a00f950b6257bb37e68",
+      "expected_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "served_git_blob": "4e7db11cef12af2c9178725b495560d45ae83572",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/truth-ave-atlas.js",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/truth-ave-atlas.js",
+      "bytes": 347130,
+      "sha256": "0a4e72c94de55ef311c69e01469bc509741198a92d39a3ab655ff4ee16a46548",
+      "expected_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "served_git_blob": "33adb09719de8252ce3ad95d0e7326341c11dd63",
+      "match": true
+    },
+    {
+      "path": "/casino-floor/truth-ave-city.js",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://bluebackgaming.com/casino-floor/truth-ave-city.js",
+      "bytes": 90466,
+      "sha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+      "expected_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "served_git_blob": "4f99b02f63b4cf029c5f8906493480ab1af2696b",
+      "match": true
+    },
+    {
+      "path": "https://kansascity.bluebackgaming.com/",
+      "status": "200",
+      "exit": 0,
+      "final_url": "https://kansascity.bluebackgaming.com/",
+      "bytes": 6603,
+      "sha256": "1b7b3edb2ba0e22644d0e983dfdbf9a6b814128963382129a5e84dd369131a8b"
+    }
+  ],
+  "inventory": {
+    "previous": "2d167919707197df80b547dc2fb7d3bb19e955af",
+    "current": "99c7c2ab761716e2eb500532ba01c4ca1746db77",
+    "identical": true,
+    "treeEntries": 114
+  },
+  "scope": "HTTP GET read-only; not gameplay checks. Main comparison shows only public/index.html modified, so prior exact git blob expectations unchanged."
+}

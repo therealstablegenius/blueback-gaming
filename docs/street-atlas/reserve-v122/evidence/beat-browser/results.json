@@ -1,0 +1,99 @@
+{
+  "baseline": "99c7c2ab761716e2eb500532ba01c4ca1746db77",
+  "candidateSource": "served kc-3d.js 0a9a7073 + kc-on-the-beat.js d45cf4b1 overlay only",
+  "variant": "baseline",
+  "method": "loopback, Chromium software SwiftShader, fixture terrain/roads, no live feeds",
+  "devices": [
+    {
+      "name": "desktop",
+      "config": {
+        "viewport": {
+          "width": 1280,
+          "height": 800
+        },
+        "deviceScaleFactor": 1,
+        "isMobile": false,
+        "hasTouch": false,
+        "reducedMotion": "no-preference"
+      },
+      "stage": "no page exception or broken script/style, no hidden feature failure",
+      "checks": [
+        "assembled boot, actual draw and loaded ground",
+        "new Members feature is present without starting shift",
+        "actual civic directory open, search and close",
+        "Companies and Flight School menu",
+        "district navigation",
+        "real input moves map/walk",
+        "WebGL loss and genuine restored draw",
+        "frame timing sample (software only)",
+        "no page exception or broken script/style, no hidden feature failure"
+      ],
+      "pageErrors": [],
+      "localAssetFailures": [],
+      "blockedExternalCount": 128,
+      "tileSuccess": 44,
+      "bootMs": 6118,
+      "render": {
+        "canvas": [
+          1280,
+          800
+        ],
+        "drawCalls": 126,
+        "triangles": 87405,
+        "geometries": 97,
+        "textures": 11,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "frameMs": {
+        "n": 30,
+        "p50": 600.1,
+        "p95": 1116.6,
+        "p99": 1149.9
+      },
+      "featureErrors": [],
+      "pass": true
+    },
+    {
+      "name": "mobile-reduced-motion",
+      "config": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "deviceScaleFactor": 1,
+        "isMobile": true,
+        "hasTouch": true,
+        "reducedMotion": "reduce"
+      },
+      "stage": "real input moves map/walk",
+      "checks": [
+        "assembled boot, actual draw and loaded ground",
+        "new Members feature is present without starting shift",
+        "actual civic directory open, search and close",
+        "Companies and Flight School menu",
+        "district navigation"
+      ],
+      "pageErrors": [],
+      "localAssetFailures": [],
+      "blockedExternalCount": 136,
+      "tileSuccess": 44,
+      "bootMs": 4358,
+      "render": {
+        "canvas": [
+          390,
+          844
+        ],
+        "drawCalls": 41,
+        "triangles": 79365,
+        "geometries": 40,
+        "textures": 6,
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      },
+      "pass": false,
+      "failure": "locator.tap: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-mode=\"orbit\"]')\u001b[22m\n\u001b[2m    - locator resolved to <button data-mode=\"orbit\" aria-pressed=\"false\">Map</button>\u001b[22m\n\u001b[2m  - attempting tap action\u001b[22m\n\u001b[2m    2 × waiting for element to be visible, enabled and stable\u001b[22m\n\u001b[2m      - element is visible, enabled and ",
+      "featureErrors": [],
+      "status": "27th & Prospect · hills unavailable right now"
+    }
+  ],
+  "chromium": "158.0.8127.0"
+}

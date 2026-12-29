@@ -1,0 +1,14 @@
+test_bad_source_node (test_v122.Tests.test_bad_source_node) ... ok
+test_bridge_tag_without_explicit_layer (test_v122.Tests.test_bridge_tag_without_explicit_layer) ... ok
+test_coincident_different_ids (test_v122.Tests.test_coincident_different_ids) ... ok
+test_distinct_crossings_not_joined_by_shared_elsewhere (test_v122.Tests.test_distinct_crossings_not_joined_by_shared_elsewhere) ... ok
+test_explicit_layer (test_v122.Tests.test_explicit_layer) ... ok
+test_missing_layer_not_zero (test_v122.Tests.test_missing_layer_not_zero) ... ok
+test_no_crossing (test_v122.Tests.test_no_crossing) ... ok
+test_overlap_held_even_with_shared_node (test_v122.Tests.test_overlap_held_even_with_shared_node) ... ok
+test_shared_node (test_v122.Tests.test_shared_node) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.002s
+
+OK
