@@ -37,7 +37,20 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,259);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ // Compare the exact retained baseline and dated approved-in-reserve batches, not a stale fixed count.
+ const base=JSON.parse(readFileSync('docs/civic-map/sources/civic-main-259-baseline-20261228.json'));
+ const prior=JSON.parse(readFileSync('docs/civic-map/sources/civic-district3-transit-housing-reserve-20261228.json'));
+ const water=JSON.parse(readFileSync('docs/civic-map/sources/civic-midwest-water-reserve-20261228.json'));
+ assert.equal(base.entries.length,259);assert.equal(prior.entries.length,65);assert.equal(water.entries.length,11);
+ const parks=new Set(prior.existing_park_metadata.map(r=>r.url));
+ const expected=base.entries.map(r=>parks.has(r.url)?{...r,description:r.description+'; Council District 3 (publisher reference)'}:r)
+  .concat([...prior.entries,...water.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
+ const ordered=rows=>[...rows].sort((a,b)=>a.url.localeCompare(b.url));
+ assert.equal(RESOURCES.length,335);
+ assert.deepEqual(ordered(RESOURCES),ordered(expected));
+ assert.equal(new Set(RESOURCES.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,RESOURCES.length);
+ for(const r of water.entries){assert.ok(r.publisher&&r.source_id&&r.review_date&&r.terms&&r.geographic_extent);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
+ for(const r of water.held)assert.ok(!RESOURCES.some(q=>q.url===r.url));
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}

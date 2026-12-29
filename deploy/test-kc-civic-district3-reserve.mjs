@@ -6,7 +6,10 @@ function run(read, assert) {
   const source=read('axiom0-casino/floor/kc-civic-data.js');
   const logic=read('axiom0-casino/floor/kc-civic.js');
   const strip=s=>s.replace(/^import .*;\s*$/gm,'').replace(/^export /gm,'');
-  const entries=Function(strip(source)+';return RESOURCES')();
+  const allEntries=Function(strip(source)+';return RESOURCES')();
+  const water=JSON.parse(read('docs/civic-map/sources/civic-midwest-water-reserve-20261228.json'));
+  const waterUrls=new Set(water.entries.map(r=>r.url));
+  const entries=allEntries.filter(r=>!waterUrls.has(r.url));
   const urls=new Set(ledger.entries.map(r=>r.url));
   const parks=new Set(ledger.existing_park_metadata.map(r=>r.url));
   assert(entries.length===324&&urls.size===65,'unexpected directory counts');
@@ -33,6 +36,21 @@ function run(read, assert) {
   const synthetic=[...entries,{group:'City / regional',name:'District 30',description:'',url:'https://example.invalid/30'},{group:'City / regional',name:'District 31',description:'',url:'https://example.invalid/31'},{group:'City / regional',name:'Third Districtwide',description:'',url:'https://example.invalid/third'},{group:'Federal',name:'District 3',description:'',url:'https://example.invalid/federal'}];
   assert(!find(synthetic,'3rd Council District').some(r=>r[0].startsWith('https://example.invalid/')));
   assert(find(entries,'RideKC route').length===14&&find(entries,'HUD housing directory').length===51);
-  return {resources:entries.length,newReserveLinks:urls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls};
+  assert(allEntries.length===335&&waterUrls.size===11);
+  assert(new Set(allEntries.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size===allEntries.length);
+  const main=JSON.parse(read('docs/civic-map/sources/civic-main-259-baseline-20261228.json'));
+  assert(JSON.stringify(main.entries)===JSON.stringify(old),'baseline URL, name, group or description changed');
+  let waterTitles=0,waterControls=0;
+  for(const r of water.entries){
+    assert(find(allEntries,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);
+    assert(r.publisher&&r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&!r.geometry_ready&&!r.gameplay_verified&&!r.live_integrated);
+    waterTitles++;
+  }
+  for(const r of water.held)assert(!allEntries.some(x=>x.url===r.url),'held resource prematurely integrated');
+  for(const q of [...entries.map(r=>r.name),'','water','Missouri','Kansas','federal','HUD','RideKC',...aliases]){
+    assert(JSON.stringify(find(entries,q))===JSON.stringify(find(allEntries,q).filter(x=>!waterUrls.has(x[0]))),'previous results changed: '+q);
+    waterControls++;
+  }
+  return {resources:allEntries.length,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
 }
 console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));
