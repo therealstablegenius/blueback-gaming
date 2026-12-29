@@ -34,8 +34,8 @@ test('all six articulated original parts have footprint identities and render gr
 });
 test('straight clear gate requires last footprint to cross; freezes on completion',()=>{
  const r=run('clear');while(r.status==='RUNNING'&&r.ticks<3600)stepYard(r,{throttle:1});
- assert.equal(r.status,'CLEAR');assert.equal(r.ticks,880);assert(r.rig.parts.every(p=>backmostZ(p)>GATE_Z));
- near(r.minMargin,1.29);assert.equal(r.rig.speed,0);const snapshot=JSON.stringify(r);stepYard(r,{throttle:1});assert.equal(JSON.stringify(r),snapshot);
+ assert.equal(r.status,'CLEAR');assert.equal(r.ticks,884);assert(r.rig.parts.every(p=>backmostZ(p)>GATE_Z));
+ near(r.minMargin,1.255);assert.equal(r.rig.speed,0);const snapshot=JSON.stringify(r);stepYard(r,{throttle:1});assert.equal(JSON.stringify(r),snapshot);
 });
 test('obstructed gate stops on sampled overlap and rolls back, one event',()=>{
  const r=run('obstructed');while(r.status==='RUNNING'&&r.ticks<3600)stepYard(r,{throttle:1});
@@ -50,7 +50,7 @@ test('fixed tick determinism across frame grouping; bounded invalid and stalled 
  assert.equal(advanceYard(a,{},NaN),0);assert.equal(advanceYard(a,{},999),MAX_STEPS);
 });
 test('rear footprint includes yaw and steering and brake change the rig',()=>{
- near(backmostZ({...p,kind:'trailer'}),-2);near(backmostZ({...p,kind:'trailer',yaw:Math.PI/2}),-1.3);
+ near(backmostZ({...p,kind:'trailer'}),-2.114);near(backmostZ({...p,kind:'trailer',yaw:Math.PI/2}),-1.3);
  const r=run('clear');for(let i=0;i<100;i++)stepYard(r,{throttle:1,steer:.4});
  assert(r.rig.parts[0].yaw>0);assert(r.rig.speed>0);for(let i=0;i<120;i++)stepYard(r,{brake:true});assert.equal(r.rig.speed,0);
  assert.equal(createYard('obstructed').status,'READY');

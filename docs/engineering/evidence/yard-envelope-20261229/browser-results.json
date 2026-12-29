@@ -1,0 +1,122 @@
+{
+  "parent-desktop": {
+    "version": "158.0.8127.0",
+    "viewport": "1280x800 DPR1",
+    "firstDrawMs": 1555,
+    "activeRafMs": {
+      "n": 17,
+      "p50": 83.4,
+      "p95": 183.3,
+      "p99": 183.3
+    },
+    "contact": {
+      "engine": "three.js r170",
+      "witness": "true",
+      "ticks": "214",
+      "state": "CONTACT",
+      "drawCalls": "199",
+      "triangles": "21348",
+      "width": 840,
+      "height": 464
+    },
+    "clear": {
+      "engine": "three.js r170",
+      "witness": "false",
+      "ticks": "880",
+      "state": "CLEAR",
+      "drawCalls": "194",
+      "triangles": "21168",
+      "width": 840,
+      "height": 464
+    },
+    "contextLossRestoreReset": true,
+    "pageErrors": [],
+    "external": []
+  },
+  "parent-mobile": {
+    "version": "158.0.8127.0",
+    "viewport": "390x844 DPR2 cap1.5",
+    "firstDrawMs": 407,
+    "activeRafMs": {
+      "n": 52,
+      "p50": 16.7,
+      "p95": 66.6,
+      "p99": 66.8
+    },
+    "contact": {
+      "engine": "three.js r170",
+      "witness": "true",
+      "ticks": "230",
+      "state": "CONTACT",
+      "drawCalls": "199",
+      "triangles": "21348",
+      "width": 507,
+      "height": 607
+    },
+    "clear": null,
+    "contextLossRestoreReset": true,
+    "pageErrors": [],
+    "external": []
+  },
+  "parent-fallback": true,
+  "candidate-desktop": {
+    "version": "158.0.8127.0",
+    "viewport": "1280x800 DPR1",
+    "firstDrawMs": 598,
+    "activeRafMs": {
+      "n": 21,
+      "p50": 16.7,
+      "p95": 433.4,
+      "p99": 433.4
+    },
+    "contact": {
+      "engine": "three.js r170",
+      "witness": "true",
+      "ticks": "214",
+      "state": "CONTACT",
+      "drawCalls": "199",
+      "triangles": "21348",
+      "width": 840,
+      "height": 464
+    },
+    "clear": {
+      "engine": "three.js r170",
+      "witness": "false",
+      "ticks": "885",
+      "state": "CLEAR",
+      "drawCalls": "194",
+      "triangles": "21168",
+      "width": 840,
+      "height": 464
+    },
+    "contextLossRestoreReset": true,
+    "pageErrors": [],
+    "external": []
+  },
+  "candidate-mobile": {
+    "version": "158.0.8127.0",
+    "viewport": "390x844 DPR2 cap1.5",
+    "firstDrawMs": 728,
+    "activeRafMs": {
+      "n": 41,
+      "p50": 16.7,
+      "p95": 100,
+      "p99": 150
+    },
+    "contact": {
+      "engine": "three.js r170",
+      "witness": "true",
+      "ticks": "224",
+      "state": "CONTACT",
+      "drawCalls": "199",
+      "triangles": "21348",
+      "width": 507,
+      "height": 607
+    },
+    "clear": null,
+    "contextLossRestoreReset": true,
+    "pageErrors": [],
+    "external": []
+  },
+  "candidate-fallback": true
+}
