@@ -52,6 +52,8 @@
     if (r.view === 'room' && window.Axiom0Rooms && window.Axiom0Rooms.showRoom) {
       window.Axiom0Rooms.showRoom(r.room);
     }
+    // The HRM opening has no room narration; discard even a queued clip.
+    if (r.view === 'opening') BBAudio.speak('');
     if (r.view === 'hallway') {
       setProgress(progress);BBAudio.speak('Welcome to Blueback Gaming. Choose a door to enter.','welcome');
     }
