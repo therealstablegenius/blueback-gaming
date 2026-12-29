@@ -1,0 +1,196 @@
+{
+  "asOf": "2026-12-28T21:07:00-06:00",
+  "main": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "source": "NOAA GOES-East ABI CONUS CMI band 13, metadata only. No imagery accessed.",
+  "sourceCheck": {
+    "documentation": "verified",
+    "listingAttemptCount": 1,
+    "listingResult": "unavailable via web retrieval; no records retrieved, no object request, no direct CORS/header evidence",
+    "costIncurred": 0
+  },
+  "baseline": {
+    "sourceSurface": "Current main live-feeds.js and existing archive/meteorology branches inspected; no GOES CMI qualification path found; no actual baseline runtime or performance claim."
+  },
+  "candidate": {
+    "execution": "Exact authored test function bodies and module in available V8; ESM wrappers removed and equivalent minimal assertions supplied; not native Node",
+    "tests": [
+      {
+        "name": "correct fixed product and original three clocks",
+        "pass": true
+      },
+      {
+        "name": "output never admits data to publication, simulation, warning, cache",
+        "pass": true
+      },
+      {
+        "name": "empty valid listing is unavailable",
+        "pass": true
+      },
+      {
+        "name": "source, truncation, input size and time fail closed",
+        "pass": true
+      },
+      {
+        "name": "old original scan remains stale despite a recently recreated object",
+        "pass": true
+      },
+      {
+        "name": "exact original age limit and one millisecond later",
+        "pass": true
+      },
+      {
+        "name": "review receipt expires independently",
+        "pass": true
+      },
+      {
+        "name": "timestamps are parsed as UTC ordinal dates through midnight/year boundary",
+        "pass": true
+      },
+      {
+        "name": "leap ordinal date and tenth seconds",
+        "pass": true
+      },
+      {
+        "name": "reject wrong satellite sector channel mode file type or wrong prefix hour",
+        "pass": true
+      },
+      {
+        "name": "reject invalid day or seconds without Date normalization",
+        "pass": true
+      },
+      {
+        "name": "reject reversed/future chronology and excessive scan duration",
+        "pass": true
+      },
+      {
+        "name": "reject a creation 100ms in the future even with second-rounded storage timestamp",
+        "pass": true
+      },
+      {
+        "name": "reject invalid size or missing/future storage metadata",
+        "pass": true
+      },
+      {
+        "name": "select latest observed scan not newest re-upload",
+        "pass": true
+      },
+      {
+        "name": "choose later processing revision only for same observed scan",
+        "pass": true
+      },
+      {
+        "name": "duplicate key and conflicting scan durations reject",
+        "pass": true
+      },
+      {
+        "name": "never silently accept a bad sibling next to a good object",
+        "pass": true
+      },
+      {
+        "name": "bounded deterministic rollover and UTC fixture replay",
+        "pass": true
+      }
+    ],
+    "rolloverFixtures": 1440,
+    "mutants": [
+      {
+        "name": "creation time as freshness",
+        "changed": true,
+        "failures": [
+          "old original scan remains stale despite a recently recreated object",
+          "exact original age limit and one millisecond later"
+        ]
+      },
+      {
+        "name": "receipt age ignored",
+        "changed": true,
+        "failures": [
+          "review receipt expires independently"
+        ]
+      },
+      {
+        "name": "allow future created",
+        "changed": true,
+        "failures": [
+          "reject a creation 100ms in the future even with second-rounded storage timestamp"
+        ]
+      },
+      {
+        "name": "wrong satellite plus prefix bypass",
+        "changed": true,
+        "failures": [
+          "reject wrong satellite sector channel mode file type or wrong prefix hour"
+        ]
+      },
+      {
+        "name": "ignore truncation",
+        "changed": true,
+        "failures": [
+          "source, truncation, input size and time fail closed"
+        ]
+      },
+      {
+        "name": "ignore size cap",
+        "changed": true,
+        "failures": [
+          "reject invalid size or missing/future storage metadata"
+        ]
+      },
+      {
+        "name": "allow conflicting scan",
+        "changed": true,
+        "failures": [
+          "duplicate key and conflicting scan durations reject"
+        ]
+      },
+      {
+        "name": "allow duplicate key",
+        "changed": true,
+        "failures": [
+          "duplicate key and conflicting scan durations reject"
+        ]
+      },
+      {
+        "name": "enable public admission",
+        "changed": true,
+        "failures": [
+          "output never admits data to publication, simulation, warning, cache"
+        ]
+      },
+      {
+        "name": "newest creation ordering",
+        "changed": true,
+        "failures": [
+          "select latest observed scan not newest re-upload"
+        ]
+      }
+    ],
+    "metadataFixtureOnly": true,
+    "actualObservations": 0,
+    "productionAdmission": false
+  },
+  "transport": {
+    "scheduledCommercialCandidates": 2,
+    "datedScheduleCorroborated": 2,
+    "dataAttempts": 0,
+    "observationsAssessed": 0,
+    "eligibleObservations": 0,
+    "reason": "No safe private sole-poller quota ledger available (native connection blocked). No raw IDs or tracks retained. Schedule-only, not aircraft observations.",
+    "gmail": {
+      "savedInquiries": 2,
+      "sentMatches": 0,
+      "replyMatches": 0,
+      "credentialsVerified": 0
+    },
+    "live": "Direct access unavailable; don't repeat historical NOT_CONFIGURED as current response."
+  },
+  "gates": {
+    "nativeBuild": "blocked: Noise relay reset",
+    "cloudflare": 52424200755,
+    "azure": 52424200824,
+    "monitor": 52432217274,
+    "monitorHTTP": "22/34",
+    "smoke": "0/5",
+    "workflowBodies": 24
+  }
+}
