@@ -1,0 +1,69 @@
+name: London v114 exterior approaches and national urban reference (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'docs/street-atlas/sources/london-exterior-approaches-v114.py'
+      - 'docs/street-atlas/us-regions/acquire-national-urban-areas-v114.py'
+      - 'docs/street-atlas/us-regions/london-approach-urban-v114.md'
+      - '.github/workflows/street-london-urban-v114.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  london:
+    if: github.head_ref == 'reserve/street-v114-london-approaches-urban-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install --quiet pyproj==3.7.0 shapely==2.0.7
+      - uses: actions/download-artifact@v4
+        with:
+          name: london-v111-reference
+          path: prior-london
+          github-token: ${{ github.token }}
+          run-id: 52499449640
+      - run: |
+          python docs/street-atlas/sources/london-exterior-approaches-v114.py prior-london london-v114-evidence
+          python docs/street-atlas/sources/london-exterior-approaches-v114.py prior-london london-v114-evidence --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: london-v114-exterior-approach-reference
+          path: london-v114-evidence/
+          retention-days: 14
+  national:
+    if: github.head_ref == 'reserve/street-v114-london-approaches-urban-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin
+      - run: pip install --quiet pyshp==2.3.1 pyproj==3.7.0 shapely==2.0.7
+      - uses: actions/download-artifact@v4
+        with:
+          name: admin-v108-reference
+          path: prior-admin
+          github-token: ${{ github.token }}
+          run-id: 52471418221
+      - run: |
+          python docs/street-atlas/us-regions/acquire-national-urban-areas-v114.py urban-v114-evidence "${RUNNER_TEMP}/urban-v114-source" prior-admin
+          python docs/street-atlas/us-regions/acquire-national-urban-areas-v114.py urban-v114-evidence "${RUNNER_TEMP}/urban-v114-source" prior-admin --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: national-v114-urban-area-reference
+          path: urban-v114-evidence/
+          retention-days: 14
