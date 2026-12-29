@@ -12,6 +12,7 @@ const DRAG_STEP=36,TURN_STEP=Math.PI/4,INTENT_SLOP=8,TURN_DOMINANCE=1.25;
 const defaultRenderer=()=>new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
 export function createAssetPreview({panel,host,title,turn,quality,stats,close},{rendererFactory=defaultRenderer}={}){
   let renderer=null,scene=null,model=null,heading=0,low=false,lost=false,opener=null,drag=null;
+  const doc=panel.ownerDocument,win=doc?.defaultView;
   // A selected model has exactly eight deterministic poses at fixed aspect.
   // Cache CPU-only cameras lazily by detent: a revisit avoids traversing both
   // tiers of geometry again. Never share a camera between model selections.
@@ -41,8 +42,12 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     if(!drag||(event&&event.pointerId!==drag.id))return;
     const {canvas,id}=drag;drag=null;
     // Clearing first also makes lostpointercapture reentrancy harmless.
-    try{if(canvas.hasPointerCapture?.(id))canvas.releasePointerCapture(id);}catch{/* pointer may already have ended */}
+    // Release best-effort even if querying capture failed. Never release
+    // another pointer: only this preview's recorded ID belongs to us.
+    try{canvas.releasePointerCapture?.(id);}catch{/* pointer may already have ended */}
   }
+  const interruptDrag=()=>endDrag();
+  const visibilityChanged=()=>{if(doc?.hidden)endDrag()};
   function rotate(steps){
     if(!model||lost||!steps)return;
     const next=((heading+steps)%8+8)%8;
@@ -50,7 +55,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     heading=next;render();
   }
   function pointerDown(event){
-    if(!model||lost||drag||event.isPrimary===false||event.button!==0||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
+    if(!model||lost||doc?.hidden||drag||event.isPrimary===false||event.button!==0||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
     const canvas=renderer?.domElement;
     if(!canvas)return;
     // Like course motion, arm a drag only after positively acquiring capture.
@@ -69,6 +74,10 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
   }
   function pointerMove(event){
     if(!drag||drag.id!==event.pointerId||!Number.isFinite(event.clientX)||!Number.isFinite(event.clientY))return;
+    // A browser or operating-system interruption can revoke capture before
+    // the corresponding event is delivered. Do not turn from stale input.
+    try{if(doc?.hidden||!drag.canvas.hasPointerCapture?.(drag.id)){endDrag();return}}
+    catch{endDrag();return}
     // Distinguish a deliberate horizontal turn from a vertical page scroll.
     // A vertical gesture releases capture; an ambiguous diagonal waits.
     // Once horizontal intent locks, preserve the exact detent behavior.
@@ -100,6 +109,8 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     cleanup(releaseModel);
     const previous=renderer;renderer=null;
     if(previous){
+      cleanup(()=>win?.removeEventListener?.('blur',interruptDrag));
+      cleanup(()=>doc?.removeEventListener?.('visibilitychange',visibilityChanged));
       const canvas=previous.domElement;
       if(canvas){
         for(const [type,handler] of pointerEvents)cleanup(()=>canvas.removeEventListener(type,handler));
@@ -169,6 +180,10 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     canvas.addEventListener('webglcontextlost',contextLost);
     canvas.addEventListener('webglcontextrestored',contextRestored);
     host.append(canvas);
+    // The retained static preview owns these only for its renderer's lifetime.
+    // App switches or browser blur must not leave a drag armed on return.
+    win?.addEventListener?.('blur',interruptDrag);
+    doc?.addEventListener?.('visibilitychange',visibilityChanged);
   }
   function reveal(trigger){
     if(!panel.hidden){

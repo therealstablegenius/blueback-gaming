@@ -2,6 +2,7 @@
 // This verifies lifecycle and UI contracts, not WebGL draw calls or GPU recovery.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {getEventListeners} from 'node:events';
 import {ARSENAL,itemFor} from '../public/the-don/arsenal.js';
 import {createAssetPreview} from '../public/the-don/arsenal-preview.js';
 
@@ -21,7 +22,7 @@ class Element extends EventTarget{
 }
 function harness(){
   const view=Object.fromEntries(['panel','host','title','turn','reverse','reset','quality','stats','close'].map(k=>[k,new Element()]));
-  const doc={activeElement:null,getElementById:id=>Object.values(view).find(el=>el.id===id)??null};
+  const doc=Object.assign(new EventTarget(),{activeElement:null,hidden:false,defaultView:new EventTarget(),getElementById:id=>Object.values(view).find(el=>el.id===id)??null});
   for(const el of Object.values(view)){el.ownerDocument=doc;el.hidden=false;}
   view.title.id='preview-title';view.turn.id='preview-turn';view.reverse.id='preview-turn-reverse';view.reset.id='preview-turn-reset';view.panel.hidden=true;
   view.panel.append(view.title,view.host,view.turn,view.reverse,view.reset,view.quality,view.stats,view.close);
@@ -533,4 +534,53 @@ test('interrupted model disposal on a selection change abandons the shared conte
  assert.equal(r.disposals,1);assert.equal(r.losses,1);
  h.preview.show('cairn',trigger);ready(h,'cairn');assert.equal(h.renderers.length,2);
  h.preview.close();
+});
+
+
+test('all equipment and fleet previews cancel interrupted drags, reject stale movement and release lifecycle listeners',()=>{
+ const h=harness(),doc=h.doc,win=doc.defaultView;
+ const modes=['blur','hidden','capture-reassigned','capture-query-threw','capture-query-missing'];
+ for(const {id} of ARSENAL){
+  h.preview.show(id,h.trigger());ready(h,id);
+  const r=h.renderers.at(-1),c=r.domElement,p=h.view.panel;
+  const has=c.hasPointerCapture;
+  for(const mode of modes){
+   const note=id+' / '+mode;
+   send(c,'pointerdown',21,100);assert.equal(has.call(c,21),true,note);
+   send(c,'pointermove',21,136);
+   const draws=r.draws,camera=r.camera,heading=p.dataset.rotation;
+   if(mode==='blur')win.dispatchEvent(new Event('blur'));
+   if(mode==='hidden'){doc.hidden=true;doc.dispatchEvent(new Event('visibilitychange'));}
+   // The platform can revoke capture without delivering its cancellation
+   // event yet, or throw while answering the capture query.
+   if(mode==='capture-reassigned')c.captured=22;
+   if(mode==='capture-query-threw')c.hasPointerCapture=()=>{throw Error('Capture query interrupted')};
+   if(mode==='capture-query-missing')c.hasPointerCapture=undefined;
+   send(c,'pointermove',21,272);
+   assert.equal(r.draws,draws,note+' stale movement must not draw');
+   assert.equal(r.camera,camera,note+' stale movement must not change framing');
+   assert.equal(p.dataset.rotation,heading,note+' stale movement must not turn');
+   c.hasPointerCapture=has;
+   assert.equal(has.call(c,21),false,note+' must release the interrupted press');
+   if(mode==='hidden'){
+    send(c,'pointerdown',23,100);
+    assert.equal(has.call(c,23),false,note+' must not acquire a new hidden press');
+    doc.hidden=false;doc.dispatchEvent(new Event('visibilitychange'));
+   }
+   // A fresh independent press can turn without waiting for a late cancel.
+   send(c,'pointerdown',23,100);assert.equal(has.call(c,23),true,note);
+   send(c,'pointermove',23,136);assert.equal(r.draws,draws+1,note);
+   assert.equal(p.dataset.rotation,String((Number(heading)+45)%360),note);
+   send(c,'pointercancel',23,136);assert.equal(has.call(c,23),false,note);
+   assert.equal(h.view.host.children[0],c,note);
+   assert.equal(p.dataset.previewState,'ready',note);
+  }
+  // Only the currently retained preview context owns these listeners.
+  assert.equal(getEventListeners(win,'blur').length,1,id);
+  assert.equal(getEventListeners(doc,'visibilitychange').length,1,id);
+  h.preview.close();
+  assert.equal(getEventListeners(win,'blur').length,0,id);
+  assert.equal(getEventListeners(doc,'visibilitychange').length,0,id);
+  assert.equal(r.disposals,1,id);assert.equal(r.losses,1,id);
+ }
 });
