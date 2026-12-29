@@ -42,7 +42,12 @@
         "sha256": "04bb935acf2ee300a970a3abdee07f9603e5aeac59fa3bb278a274a7643670c3",
         "bytes": 138947
       },
-      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content."
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content.",
+      "supersedes_hold": {
+        "ledger": "civic-i70-gis-reserve-20261228",
+        "url": "https://kclibrary.org/techaccess/learn/tech-help",
+        "reason": "Earlier direct retrieval blocked; same official URL and policies now directly verified HTTP 200 twice. Retain historic hold ledger; qualified latest entry supersedes current exclusion."
+      }
     },
     {
       "category": "City / regional",
@@ -82,7 +87,12 @@
         "sha256": "04bb935acf2ee300a970a3abdee07f9603e5aeac59fa3bb278a274a7643670c3",
         "bytes": 138947
       },
-      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content."
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content.",
+      "supersedes_hold": {
+        "ledger": "civic-i70-gis-reserve-20261228",
+        "url": "https://kclibrary.org/techaccess/learn",
+        "reason": "Earlier direct retrieval blocked; same official URL and policies now directly verified HTTP 200 twice. Retain historic hold ledger; qualified latest entry supersedes current exclusion."
+      }
     },
     {
       "category": "City / regional",

@@ -59,8 +59,9 @@ test('public service catalog includes city, state and federal sources with uniqu
  assert.deepEqual(ordered(RESOURCES),ordered(expected));
  assert.equal(new Set(RESOURCES.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,RESOURCES.length);
  for(const r of water.entries){assert.ok(r.publisher&&r.source_id&&r.review_date&&r.terms&&r.geographic_extent);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
- const clearedHolds=new Set(library.entries.filter(r=>r.supersedes_hold?.ledger==='civic-i70-gis-reserve-20261228'&&r.publisher_http?.ok===true&&r.publisher_http?.status===200&&r.publisher_http?.url===r.url&&r.publisher_http?.sha256).map(r=>r.url));
- assert.equal(clearedHolds.size,1);
+ const clearedHolds=new Set([...library.entries,...digital.entries].filter(r=>r.supersedes_hold?.ledger==='civic-i70-gis-reserve-20261228'&&r.publisher_http?.ok===true&&r.publisher_http?.status===200&&r.publisher_http?.url===r.url&&r.publisher_http?.sha256).map(r=>r.url));
+ assert.equal(clearedHolds.size,3);
+ for(const r of digital.entries.filter(r=>r.supersedes_hold))assert.ok(gis.held.some(h=>h.url===r.url)&&clearedHolds.has(r.url)&&r.terms_http.ok&&r.terms_http.status===200&&r.terms_http.sha256);
  for(const r of [...water.held,...gis.held,...delta.held,...library.held,...newest.held,...qualified.held,...current.held,...pacific.held,...digital.held])if(!clearedHolds.has(r.url))assert.ok(!RESOURCES.some(q=>q.url===r.url));
  for(const r of [...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries]){assert.ok(r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&r.crs);assert.equal(r.imported_records,0);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal','State / regional GIS']);
