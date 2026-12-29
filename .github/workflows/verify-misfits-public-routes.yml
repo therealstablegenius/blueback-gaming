@@ -1,0 +1,34 @@
+name: Verify public Misfits release routes
+on:
+  push:
+    branches: ['verify/misfits-public-routes-20261229']
+permissions:
+  contents: read
+jobs:
+  live-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify production catalog and game assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=https://bluebackgaming.com
+          scratch=$(mktemp -d)
+          curl -fsSL --retry 4 --retry-delay 3 --max-time 40 "$base/" -o "$scratch/catalog.html"
+          grep -qi 'misfits theatre' "$scratch/catalog.html"
+          for slug in hooligan-kc what-the-mind-cannot; do
+            url=$(curl -fsSL --retry 4 --retry-delay 3 --max-time 40 -o "$scratch/$slug.html" -w '%{url_effective}' "$base/$slug")
+            echo "$slug HTTP success: $url"
+            grep -Fq "$slug" "$scratch/catalog.html"
+            cmp "public/$slug/index.html" "$scratch/$slug.html"
+            curl -fsS --retry 4 --retry-delay 3 --max-time 40 "$base/$slug/game-metadata.json" -o "$scratch/$slug.json"
+            cmp "public/$slug/game-metadata.json" "$scratch/$slug.json"
+          done
+          for path in hooligan-kc/boot-1.js hooligan-kc/wasm-loader.js what-the-mind-cannot/game.js; do
+            curl -fsS --retry 4 --retry-delay 3 --max-time 40 "$base/$path" -o "$scratch/asset"
+            cmp "public/$path" "$scratch/asset"
+            echo "$path matches the deployed source"
+          done
+          echo 'PUBLIC CATALOG + BOTH GAME ROUTES + CRITICAL JS ASSETS VERIFIED'
