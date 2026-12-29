@@ -317,7 +317,7 @@ test('a detected Garden change before saving rebuilds from the latest raw record
  a.bag.set(GARDEN_KEY,JSON.stringify(initial));let reads=0;
  const storage={getItem:key=>{if(++reads===2)a.bag.set(key,JSON.stringify(latest));return a.storage.getItem(key)},setItem:a.storage.setItem};
  const records=createMobilityRecords(()=>storage),result=records.complete('cairn',4,3);
- assert.equal(result.persistent,true);assert.equal(reads,4);
+ assert.equal(result.persistent,true);assert.equal(reads,5);
  assert.deepEqual(result.profile.courses,{zephyr:5,cairn:4});
  assert.deepEqual(result.profile.support,{cairn:3});assert.equal(result.profile.meals,9);
  assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...latest,courses:{...latest.courses,cairn:4},support:{...latest.support,cairn:3}});
@@ -358,4 +358,81 @@ test('storage denied at the preflight cannot write the stale record; explicit re
  const recovered=records.retry();
  assert.equal(recovered.persistent,true);assert.equal(a.calls.length,1);
  assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...initial,courses:{zephyr:1,deepwatch:0}});
+});
+
+test('a non-throwing discarded write never reports a confirmed vehicle save',()=>{
+ const a=fixture();let discard=true,writes=0;
+ const baseline={courses:{zephyr:2},futureProfile:{keep:true}};
+ a.bag.set(GARDEN_KEY,JSON.stringify(baseline));
+ const storage={getItem:a.storage.getItem,setItem:(key,value)=>{writes++;if(!discard)a.storage.setItem(key,value)}};
+ const records=createMobilityRecords(()=>storage);
+ const result=records.complete('deepwatch',0);
+ assert.equal(result.persistent,false);
+ assert.deepEqual(result.profile.courses,{zephyr:2,deepwatch:0});
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),baseline);
+ assert.equal(writes,1,'readback does not automatically repeat a write');
+ assert.equal(records.read().persistent,false);
+ discard=false;
+ assert.equal(records.retry().persistent,true);
+ assert.equal(writes,2);
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...baseline,courses:{zephyr:2,deepwatch:0}});
+});
+
+test('post-write competing relief update preserves latest Garden fields and pending score pair',()=>{
+ const a=fixture();let replace=true,writes=0;
+ const latest={courses:{cairn:4,zephyr:5},support:{cairn:1,newCraft:8},meals:8,visited:['clinic'],futureProfile:{generation:3}};
+ const storage={getItem:a.storage.getItem,setItem:(key,value)=>{
+  writes++;a.storage.setItem(key,value);
+  if(replace)a.bag.set(key,JSON.stringify(latest));
+ }};
+ const records=createMobilityRecords(()=>storage),result=records.complete('cairn',4,3);
+ assert.equal(result.persistent,false);
+ assert.deepEqual(result.profile.courses,{cairn:4,zephyr:5});
+ assert.deepEqual(result.profile.support,{cairn:3});
+ assert.equal(result.profile.meals,8);
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),latest);
+ assert.equal(writes,1);
+ replace=false;
+ const recovered=records.retry();
+ assert.equal(recovered.persistent,true);
+ assert.equal(writes,2);
+ assert.deepEqual(JSON.parse(a.bag.get(GARDEN_KEY)),{...latest,support:{...latest.support,cairn:3}});
+});
+
+test('a newer equal-or-better post-write receipt is acknowledged without stale UI or redundant writes',()=>{
+ const a=fixture();let writes=0;
+ const latest={courses:{silt:5},support:{silt:4},visited:['mess'],meals:9,futureProfile:{generation:4}};
+ const storage={getItem:a.storage.getItem,setItem:(key,value)=>{writes++;a.storage.setItem(key,value);a.bag.set(key,JSON.stringify(latest))}};
+ const records=createMobilityRecords(()=>storage),result=records.complete('silt',4,3);
+ assert.equal(result.persistent,true);
+ assert.deepEqual(result.profile.courses,{silt:5});
+ assert.deepEqual(result.profile.support,{silt:4});
+ assert.equal(result.profile.meals,9);
+ assert.equal(writes,1);
+ assert.equal(records.retry().persistent,true);
+ assert.equal(writes,1);
+ a.bag.set(GARDEN_KEY,JSON.stringify({meals:10}));
+ assert.deepEqual(records.retry().profile.courses,{});
+ assert.deepEqual(records.read().profile.support,{});
+ assert.equal(writes,1,'confirmed scores are not restored after a later reset');
+});
+
+test('denied post-write read leaves receipt unconfirmed; a later read acknowledges without replay',()=>{
+ const a=fixture();let denied=false;
+ a.bag.set(GARDEN_KEY,JSON.stringify({courses:{zephyr:3},meals:2}));
+ const storage={getItem:key=>{if(denied)throw Error('SecurityError');return a.storage.getItem(key)},setItem:(key,value)=>{a.storage.setItem(key,value);denied=true}};
+ const records=createMobilityRecords(()=>storage),result=records.complete('apricot',4,3);
+ assert.equal(result.persistent,false);
+ assert.deepEqual(result.profile.courses,{zephyr:3,apricot:4});
+ assert.deepEqual(result.profile.support,{apricot:3});
+ assert.equal(a.calls.length,1);
+ denied=false;
+ const confirmed=records.retry();
+ assert.equal(confirmed.persistent,true);
+ assert.deepEqual(confirmed.profile,readGarden(a.storage));
+ assert.equal(a.calls.length,1,'readback recovery must not rewrite a persisted score');
+ a.bag.set(GARDEN_KEY,JSON.stringify({meals:3}));
+ assert.deepEqual(records.read().profile.courses,{});
+ assert.deepEqual(records.retry().profile.support,{});
+ assert.equal(a.calls.length,1);
 });

@@ -89,11 +89,11 @@ export function createMobilityRecords(getStorage){
     const next=JSON.stringify(patchPending(raw,base,profile,session));
     if(storage.getItem(GARDEN_KEY)!==serialized)continue;
     storage.setItem(GARDEN_KEY,next);
-    // Preserve a detached read-only fallback for temporary storage denial,
-    // but never carry successfully saved scores into a later persistent write.
-    lastReadable=normalizeGarden(profile);
-    acknowledge(lastReadable);
-    return {profile,persistent:true};
+    // A non-throwing write is not a receipt. Another document can replace
+    // the record before readback, or a storage adapter may discard the write.
+    // Confirm with a fresh read, including any newer unrelated Garden fields.
+    // If confirmation fails, keep the pending bests; do not write again here.
+    return read();
    }catch{return {profile,persistent:false}}
   }
   // Read only: the newest visible profile may already confirm our scores.
