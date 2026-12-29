@@ -1,0 +1,82 @@
+name: Civic Brush Creek regional GIS reserve verification
+# This workflow is scoped to the civic Midwest draft branch, read-only, loopback tests only.
+# It never deploys or uses production tokens.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/civic-brush-creek-gis-reserve.yml'
+      - 'deploy/test-kc-civic-district3-reserve.mjs'
+      - 'deploy/test-kc-civic-visual.mjs'
+      - 'deploy/test-kc-civic-module-browser.mjs'
+      - 'axiom0-casino/floor/kc-civic-data.js'
+      - 'test-kc-civic.mjs'
+      - 'deploy/check-civic-brush-creek-sources.py'
+permissions:
+  contents: read
+concurrency:
+  group: civic-brush-creek-gis-reserve-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  validation:
+    if: github.head_ref == 'reserve/civic-brush-creek-gis-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install root dependencies
+        run: npm install --no-audit --no-fund
+      - name: Exact civic catalog, aliases, source and map tests
+        run: |
+          node deploy/test-kc-civic-district3-reserve.mjs
+          node --test test-kc-civic.mjs
+      - name: Independent bounded publisher URL check
+        run: python deploy/check-civic-brush-creek-sources.py
+      - name: Root regression
+        if: success() || failure()
+        run: npm test
+      - name: Release regression
+        if: success() || failure()
+        run: npm run test:release
+      - name: SaaS regression
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Build local casino
+        if: success() || failure()
+        id: build
+        run: npm run build:casino
+      - name: Install browser
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        id: browser
+        run: |
+          npm ci --prefix engine/axiom
+          cd engine/axiom
+          npx playwright install --with-deps chromium
+      - name: Isolated production CivicMap actual desktop/mobile viewport
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+        run: node deploy/test-kc-civic-module-browser.mjs civic-brush-creek-browser-evidence/module
+      - name: KC-3D civic directory actual desktop/mobile viewport
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+          CIVIC_FOCUSED: water-directory
+        run: node deploy/test-kc-civic-visual.mjs civic-brush-creek-gis-browser-evidence/integrated
+      - name: Audio diagnostic on disposable loopback build
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python deploy/check-audio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-brush-creek-gis-browser-evidence
+          path: civic-brush-creek-gis-browser-evidence
+          if-no-files-found: ignore
