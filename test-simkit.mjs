@@ -63,14 +63,34 @@ test('truth ave drills: both decks completable at full score, telemetry holds, t
   assert.equal(drills.downloadDrillLog(null), false);
   const { STREET_JOBS } = await F('prospect-core.js');
   const combined = drills.allStreetJobs();
-  assert.equal(STREET_JOBS.length, 34, 'six street jobs and 28 existing episodes');
-  assert.equal(drills.DRILL_JOBS.length, 2, 'two drills');
-  assert.deepEqual(combined.map(j => j.id), [...STREET_JOBS, ...drills.DRILL_JOBS].map(j => j.id), 'preserve every job and drill in order');
-  assert.equal(new Set(combined.map(j => j.id)).size, 36, 'no duplicate or missing job ids');
-  assert.ok(drills.resolveJob('ep027-the-closing-window'));
-  assert.ok(drills.resolveJob('ep028-the-empty-seat'));
-  assert.ok(drills.resolveJob('ep026-the-leftover-evergreen'), 'episodes still resolve first');
-  assert.ok(drills.resolveJob('drill-lowbridge'));
+  // A deliberate snapshot of the six jobs and all 29 registered-in-source
+  // episode IDs (including EP 29). Future roster edits must revise this
+  // expectation explicitly; don't lose an episode to make the count pass.
+  const expectedStreetIds = [
+    'drop', 'collect', 'sprint', 'getaway', 'cliff', 'kingpin',
+    'ep001-last-intake', 'ep002-closed-loop', 'ep003-dead-wire',
+    'ep004-unlit-mile', 'ep005-uncollected', 'ep006-uncovered',
+    'ep007-undelivered', 'ep008-refreeze', 'ep009-exclusion-zone',
+    'ep010-repeat-address', 'ep011-last-car', 'ep012-thousandth-door',
+    'ep013-second-story', 'ep014-unallocated', 'ep015-fifteenth-ring',
+    'ep016-extra-years', 'ep017-safety-net', 'ep018-two-percent',
+    'ep019-twenty-sixth-name', 'ep020-thirty-sixth-grower',
+    'ep021-twenty-sixth-day', 'ep022-twenty-fifth-degree',
+    'ep023-the-last-lights', 'ep024-the-saturday-run', 'ep025-the-open-count',
+    'ep026-the-leftover-evergreen', 'ep027-the-closing-window',
+    'ep028-the-empty-seat', 'ep029-the-second-giving',
+  ];
+  const expectedDrillIds = ['drill-pedestrian', 'drill-lowbridge'];
+  const expectedCombinedIds = [...expectedStreetIds, ...expectedDrillIds];
+  assert.equal(STREET_JOBS.length, 35, 'six street jobs and 29 existing episodes');
+  assert.deepEqual(STREET_JOBS.map(j => j.id), expectedStreetIds, 'preserve every street job and episode in order');
+  assert.deepEqual(drills.DRILL_JOBS.map(j => j.id), expectedDrillIds, 'preserve the two drills in order');
+  assert.deepEqual(combined.map(j => j.id), expectedCombinedIds, 'preserve every job and drill in order');
+  assert.equal(new Set(combined.map(j => j.id)).size, 37, 'no duplicate or missing job ids');
+  for (const job of [...STREET_JOBS, ...drills.DRILL_JOBS]) {
+    assert.equal(drills.resolveJob(job.id), job, 'resolve original record: ' + job.id);
+  }
+  assert.equal(drills.resolveJob('ep029-the-second-giving').name, 'EP 29 · THE SECOND GIVING');
 });
 
 test('law library: twelve charges in docket format, ninety-six deterministic cases, clean text', async () => {
