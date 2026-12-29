@@ -1,0 +1,53 @@
+name: SimKit preflight physical context recovery QA
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/practice3d.js'
+      - 'axiom0-casino/floor/practice3d.html'
+      - 'school-simulators/qa/preflight-lifecycle-browser.mjs'
+      - '.github/workflows/simkit-preflight-context-qa.yml'
+permissions:
+  contents: read
+jobs:
+  paired-browser:
+    if: github.head_ref == 'reserve/simkit-preflight-context-recovery-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Build isolated school assets and preserve baseline
+        run: |
+          node school-simulators/build.mjs
+          cp -a dist-school-preview/casino-floor simkit-baseline
+          git show 194eb8022aa24a0db9316f13481be3345e9e14d1:axiom0-casino/floor/practice3d.js > simkit-baseline/practice3d.js
+          git show 194eb8022aa24a0db9316f13481be3345e9e14d1:axiom0-casino/floor/practice3d.html > simkit-baseline/practice3d.html
+      - name: Reproduce original physical-room context loss
+        env:
+          SIMKIT_ASSET_DIR: simkit-baseline
+        run: node school-simulators/qa/preflight-lifecycle-browser.mjs --baseline
+      - name: Candidate desktop and mobile full preflight task and recovery
+        if: success() || failure()
+        run: node school-simulators/qa/preflight-lifecycle-browser.mjs
+      - name: Existing school unit and worker integration tests
+        if: success() || failure()
+        run: |
+          npm --prefix institute run test:simkit
+          npm --prefix institute test
+          node --test school-simulators/worker.test.mjs school-simulators/immersive.test.mjs
+      - name: Existing 28 action-room desktop and mobile truck smoke
+        if: success() || failure()
+        run: node school-simulators/immersive-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simkit-preflight-context-evidence
+          path: simkit-preflight-evidence/
