@@ -37,7 +37,47 @@ export function wax(k = 0, small = 1, coat = 0x3a2a2c) {
 }
 /** A plain old pistol, no maker's mark: for a porch rail, and for his left hand. */
 export function pistol() { const g = new THREE.Group(), steel = M(0x3c4048, 0.28, 0.9), wood = M(0x4a2a18, 0.5), add = (geo, m, x, y, z, rx = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.x = rx; g.add(o); return o; }; add(new THREE.CylinderGeometry(0.0105, 0.0115, 0.13, 16).rotateX(Math.PI / 2), steel, 0, 0.034, -0.1); add(Bx(0.008, 0.011, 0.12), steel, 0, 0.047, -0.1); add(new THREE.CylinderGeometry(0.0215, 0.0215, 0.046, 18).rotateX(Math.PI / 2), steel, 0, 0.026, -0.012); for (let i = 0; i < 6; i++) { const a = i * 1.047; add(new THREE.CylinderGeometry(0.0045, 0.0045, 0.048, 8).rotateX(Math.PI / 2), M(0x14161a, 0.6), Math.cos(a) * 0.0185, 0.026 + Math.sin(a) * 0.0185, -0.012); } add(Bx(0.017, 0.05, 0.075), steel, 0, 0.026, -0.006); add(new THREE.CapsuleGeometry(0.0145, 0.062, 6, 12), wood, 0, -0.028, 0.05, -0.42).scale.x = 0.82; add(new THREE.TorusGeometry(0.0165, 0.0026, 8, 18).rotateY(Math.PI / 2), steel, 0, -0.006, 0.006); add(Bx(0.007, 0.022, 0.012), steel, 0, 0.056, 0.032, 0.5); add(Bx(0.003, 0.009, 0.008), steel, 0, 0.055, -0.158); return g; }
+
+// Original stylized background passenger train. Units are game metres; the
+// existing rail centres and motion cadence are authored scenery, not a survey.
+export function comptonBackgroundTrain(low = false) {
+  const g = new THREE.Group();
+  g.name = 'compton-background-train';
+  const batches = [];
+  const batch = (name, geo, mat, count) => {
+    const mesh = new THREE.InstancedMesh(geo, mat, count);
+    mesh.name = name; g.add(mesh); batches.push(mesh);
+    return mesh;
+  };
+  const body = batch('coach-bodies', Bx(17, 2.58, 2.9), M(0x14161a, 0.6, 0.4), 6);
+  const panes = batch('coach-windows', Bx(1.3, 0.9, 2.95), lit(0xffc070, 0.9), 42);
+  const frames = batch('bogie-frames', Bx(3.0, 0.56, 1.30), M(0x36383c, 0.7, 0.65), 12);
+  const tread = batch('wheel-treads', new THREE.CylinderGeometry(0.42, 0.42, 0.16, low ? 8 : 12).rotateX(Math.PI / 2), M(0x54575b, 0.43, 0.76), 48);
+  const axles = batch('wheel-axles', new THREE.CylinderGeometry(0.07, 0.07, 1.44, low ? 6 : 8).rotateX(Math.PI / 2), M(0x36383c, 0.62, 0.68), 24);
+  const matrix = new THREE.Matrix4();
+  const put = (o, i, x, y, z) => o.setMatrixAt(i, matrix.makeTranslation(x, y, z));
+  let bi = 0, ai = 0, wi = 0;
+  for (let i = 0; i < 6; i++) {
+    const x = -i * 17.6;
+    put(body, i, x, 0.51, 0);
+    for (let k = 0; k < 7; k++) put(panes, i * 7 + k, x - 6.6 + k * 2.2, 0.6, 0);
+    for (const bogie of [-5.7, 5.7]) {
+      put(frames, bi++, x + bogie, -1.04, 0);
+      for (const offset of [-1.05, 1.05]) {
+        const axleX = x + bogie + offset;
+        put(axles, ai++, axleX, -1.32, 0);
+        for (const z of [-0.72, 0.72]) put(tread, wi++, axleX, -1.32, z);
+      }
+    }
+  }
+  for (const mesh of batches) {
+    mesh.instanceMatrix.needsUpdate = true;
+    mesh.computeBoundingBox(); mesh.computeBoundingSphere();
+  }
+  return g;
+}
 export class StlZone extends VeilZone {
+  dispose() { this.backgroundTrain?.traverse(o => { if (o.isInstancedMesh) o.dispose(); }); super.dispose(); }
   constructor(scene, stage, o) { super(scene, stage, o); if (SETS[stage.set].own) for (const q of this.base.tiles.sets) if (stage.solids[q.ids[0]].look === 'nave') q.t.visible = false; this.pool = []; this.figures = new Map(); this[stage.set]?.(stage); }
   lamp(x, y, z, color = 0xffb468, power = 60, reach = 22) { (this.bulbs ||= []).push({ x, y, z, color, power, reach }); }
   /** Many lamps, a few real lights: the nearest ones get them. */
@@ -72,7 +112,7 @@ export class StlZone extends VeilZone {
     /* torn ends: rods sticking out of broken concrete */
     for (const [z, k] of [[-128, -1], [-142, 1], [-153, -1], [-174, 1]]) for (let i = 0; i < 22; i++) { const x = -7.4 + i * 0.7 + R() * 0.3, m = this.mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.8 + R() * 1.4, 5).rotateX(Math.PI / 2), steel, x, -0.3 - R() * 0.8, z + k * 0.5); m.rotation.set((R() - 0.5) * 1.1, (R() - 0.5) * 0.8, 0); if (i % 3 === 0) { const c = this.mesh(new THREE.DodecahedronGeometry(0.3 + R() * 0.5), con, x, -0.55 - R() * 0.4, z + k * 0.1); c.rotation.set(R() * 3, R() * 3, 0); } }
     const lime = facade('#8a7a68', '#332c24', 21, 0.03), brick = facade('#5e3428', '#20120e', 22, 0.05); for (const [e, m, h] of [[-1, brick, 14], [1, lime, 22]]) { const o = new THREE.Mesh(tower(e > 0 ? 8 : -32, e > 0 ? 32 : -8, 0, h, -46, 12), m); g.add(o); } g.add(new THREE.Mesh(tower(-40, 40, 0, 18, 20, 40), brick)); /* the valley */ const dirt = M(0x2c2a2c, 1); this.mesh(new THREE.PlaneGeometry(700, 420).rotateX(-Math.PI / 2), dirt, 0, -11, -250); const iron = M(0x9aa0a8, 0.3, 0.9); for (let i = 0; i < 9; i++) for (const e of [-0.72, 0.72]) this.mesh(Bx(600, 0.12, 0.12), iron, 0, -10.8, -140 - i * 7 + e); for (const [z, c, d] of [[-92, 0xffe8c8, 1], [-101, 0xff2a18, -1]]) { this.mesh(new THREE.PlaneGeometry(700, 7).rotateX(-Math.PI / 2), M(0x26282c, 0.6), 0, -9, z); const n = 34, m = new THREE.InstancedMesh(Bx(0.7, 0.18, 0.18), lit(c, 1.7), n); m.frustumCulled = false; g.add(m); this.tick.push({ userData: { update: (t) => { for (let i = 0; i < n; i++) { O.position.set(((i * 41.7 + t * 23 * (this.base.still ? 0 : 1)) % 560 - 280) * d, -8.3, z + (i % 2 ? 1.7 : -1.7)); O.rotation.set(0, 0, 0); O.scale.set(1, 1, 1); O.updateMatrix(); m.setMatrixAt(i, O.matrix); } m.instanceMatrix.needsUpdate = true; } } }); }
-    for (let i = 0; i < 6; i++) for (const e of [-1, 1]) this.mesh(Bx(1.8, 10, 1.8), con, e * 4.6, -6, [-62, -84, -108, -126, -147.5, -188][i]); /* a lit train going under, always the same one */ const car = new THREE.Group(); for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(Bx(17, 3.6, 2.9), M(0x14161a, 0.6, 0.4)); b.position.x = -i * 17.6; car.add(b); for (let k = 0; k < 7; k++) { const w = new THREE.Mesh(Bx(1.3, 0.9, 2.95), lit(0xffc070, 0.9)); w.position.set(-i * 17.6 - 6.6 + k * 2.2, 0.6, 0); car.add(w); } } car.position.set(0, -9, -161); g.add(car); this.tick.push({ userData: { update: (t) => { car.position.x = this.base.still ? 30 : ((t * 19) % 460) - 180; } } });
+    for (let i = 0; i < 6; i++) for (const e of [-1, 1]) this.mesh(Bx(1.8, 10, 1.8), con, e * 4.6, -6, [-62, -84, -108, -126, -147.5, -188][i]); /* a lit train going under, always the same one */ const car = this.backgroundTrain = comptonBackgroundTrain(this.low); car.position.set(0, -9, -161); g.add(car); this.tick.push({ userData: { update: (t) => { car.position.x = this.base.still ? 30 : ((t * 19) % 460) - 180; } } });
     /* far off to the left, seven kilometres of dark, then the river */ const A = archGeometry(90), arch = new THREE.Mesh(A.geometry, new THREE.MeshBasicMaterial({ color: 0x6a6470, fog: false })); arch.scale.setScalar(0.34); arch.position.set(-330, -14, -190); arch.rotation.y = 1.1; g.add(arch); const far = facade('#2a2830', '#101014', 31, 0.2); far.fog = false; far.emissiveIntensity = 0.3; for (let i = 0; i < 16; i++) { const h = 30 + R() * 62, x = -250 - R() * 90, z = -40 - i * 17; const o = new THREE.Mesh(tower(x, x + 14 + R() * 10, -11, h * 0.8, z, z + 13), far); o.material.color?.setHex(0x8a8490); g.add(o); }
     /* the shack and its phone */ const k = s.solids.find((b) => b.shack), sx = (k.x0 + k.x1) / 2, sz = (k.z0 + k.z1) / 2; this.mesh(Bx(4, 2.6, 2.6), M(0xb8641c, 0.8), sx, 1.3, sz); this.mesh(Bx(4.2, 0.12, 2.8), M(0x2a2a2c, 0.8), sx, 2.66, sz); this.mesh(Bx(1.5, 0.9, 0.06), lit(0xffd090, 0.9), sx - 0.9, 1.55, k.z1 + 0.02); const ph = this.mesh(Bx(0.32, 0.5, 0.16), M(0x7a0c0c, 0.35), sx + 0.6, 1.4, k.z1 + 0.1); this.ring = ph; this.mesh(new THREE.TorusGeometry(0.13, 0.035, 8, 16), M(0x0c0c0c, 0.4), sx + 0.6, 1.5, k.z1 + 0.2); this.lamp(sx, 2.3, k.z1 + 1.4, 0xffc080, 40, 13); const cord = new THREE.CatmullRomCurve3([[sx + 0.6, 1.2, k.z1 + 0.1], [sx + 1, 0.06, k.z1 + 0.6], [6.4, 0.05, -120], [7.6, 1.2, -120.6], [8.2, -2, -120.8], [8.3, -11, -121]].map((p) => new THREE.Vector3(...p))); this.mesh(new THREE.TubeGeometry(cord, 50, 0.03, 6), M(0x0a0a0a, 0.5), 0, 0, 0);
     const or = (t, x, y, z, w = 5.4) => { const m = words(t, 1024, 190, { font: '700 120px Arial, sans-serif', fg: '#14100a', bg: '#e8761a' }); this.mesh(new THREE.PlaneGeometry(w, w * 0.186), M(0xffffff, 0.6, 0, { map: m, emissive: 0xffffff, emissiveMap: m, emissiveIntensity: 0.3 }), x, y, z); }; or('BRIDGE CLOSED', 0, 2.3, -48); or('THOSE CROSSING MAY FINISH', 0, 2.3, -122.6, 4.6); for (const x of [-2.6, 2.6]) this.mesh(Bx(0.08, 2.6, 0.08), steel, x, 1.3, -48.05); for (const x of [-2.2, 2.2]) this.mesh(Bx(0.08, 2.4, 0.08), steel, x, 1.2, -122.65);

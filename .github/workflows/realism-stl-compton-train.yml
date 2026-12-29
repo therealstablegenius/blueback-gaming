@@ -1,0 +1,39 @@
+name: Show Me the Dark Compton train reserve evidence
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'axiom0-casino/floor/stl-kit.js'
+      - 'tests/realism/stl-train-*.mjs'
+      - '.github/workflows/realism-stl-compton-train.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/stl-compton-rail-contact-20261228-2347'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node --input-type=module --check < axiom0-casino/floor/stl-kit.js && node --check tests/realism/stl-train-native.mjs && node --check tests/realism/stl-train-browser.mjs
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: node tests/realism/stl-train-native.mjs
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tests/realism/stl-train-browser.mjs
+      - run: node --test test-heavell.mjs test-stl-nights.mjs test-wicked.mjs
+        if: always()
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stl-compton-train-pair
+          path: artifacts/stl-train/
+          if-no-files-found: warn

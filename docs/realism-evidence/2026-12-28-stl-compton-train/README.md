@@ -1,0 +1,19 @@
+# Show Me the Dark — Compton background train (reserve candidate)
+2026-12-28 CST. Base `2aa1d743569ecb0082b68a746a154d8cfb7dbff6`. Original stylized fictional environment; not an authentic Compton rail survey or rail vehicle specification. No route, mission, collision, input, audio, save, street data, shared engine, ledger or release changes. The decorative six-coach train alone is changed in stl-kit.js; the earlier Sixth Street canopy candidate is left untouched. Other playable train hazards use separate code and are not altered.
+
+## Evidence before / analytical candidate
+Existing rail block centre -10.80 with 0.12 m height gives rail top -10.74. The decorative coach root remains y=-9, z=-161 and uses unchanged original movement cadence. Original body bottom -10.80 penetrated the rail top by 0.06 m, with no wheels. Candidate coach bottom -9.78, roof remains -7.20. 48 wheel treads at local centre y=-1.32, radius 0.42 and z=±0.72 meet the existing rectangular rail tops at -10.74. Two original bogie frames per coach seat on four axles; each wheel pair is connected across an axle. Original 17 m length, 17.6 m coach pitch, 2.9 m width, 42 warm window boxes and positions are unchanged. No claim of wheel flange dynamics, certification, real train specification or true suspension simulation. No assets or diagrams copied.
+
+| Metric | Before | Candidate analytical |
+|---|---:|---:|
+| Wheels | 0 | 48 |
+| Coach body to rail top (m) | -0.06 | 0.96 |
+| Wheel tread to rail top (m) | absent | 0 |
+| Unique mesh batches | 48 | 5 |
+| Indexed triangle budget | 576 | 3792 desktop / 2832 low |
+
+Independent numeric V8 checks: 14/14. In addition, the exact committed native test body (ESM imports and filesystem/report I/O adapted to the isolated V8 runner) executed using upstream Three r170 (the engine package lock pins 0.170.0, MIT). Reproducible evidence: 576/576 actual Three CPU geometry checks passed and all three unsafe mutations were detected. The upstream r170 blob SHA is `6bc781491ae24ffd29ee22c8f019cdb67c2c61b7`; no third-party dependency was added. Syntax compilation passed for candidate and both generated test bodies after removal of ESM declarations. Local executor unavailable; runtime packaging/actual Node test and browser playback still require hosted results. The scoped hosted PR workflow repeats actual Three instance bounds/contact and negative controls with the installed Node package, then runs original windows, core tests and a full static build. Actual loopback paired desktop/touch movement, no external service/audio listening, pause via Escape fixture, resume/exit, same-camera valley inspection PNGs and candidate disposal checks are prescribed; no claim they have run. The camera is an inspection viewpoint in actual scene, not asserted reachable in play. Any failed gate remains HOLD. Actual graphics FPS, full-game, visual/pixel and hardware checks not run.
+ 
+Reference: [Federal Railroad Administration, Overview of Rail Passenger Car Truck Design, §2.1](https://railroads.dot.gov/sites/fra.dot.gov/files/fra_net/14835/761_ord9601.pdf#page=19), general two-bogie wheelset/support concept consulted; no source content ingested, all meshes original. See asset provenance for metric model choices. Current AXIOM manifest checked, this scoped scene uses existing Three primitives and no novel loader or cross-game dependency.
+
+Release: reserved branch only. Checked all 24 inherited main workflow bodies: production Cloudflare/Azure and In the Margin pushes are main-filtered (Azure also Azure branches, main-only deploy); other workflows are scheduled, manually dispatched, narrowly scoped nonproduction PR gates or literal dedicated branches. The new gate is pull_request-only with read-only contents permissions and its exact head restriction, no production or secret steps. Do not merge or deploy.
