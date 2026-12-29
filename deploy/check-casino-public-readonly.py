@@ -90,11 +90,18 @@ for p in pages:
     r,d=records[p][-1]
     page_valid[p]=r.get('status')==200 and 'html' in r.get('content_type','').lower() and r.get('kind')=='http-response'
 room_shells={}
+room_shell_markers={}
+# deploy/stamp.mjs explicitly stamps room.js with ?build=<manifest id>.
+# Require the exact current build URL; never relax to an arbitrary script.
+room_script=('src="/room.js?build='+manifest['id']+'"').encode() if isinstance(manifest,dict) and re.fullmatch(r'[A-Za-z0-9._-]{1,80}',manifest.get('id','')) else None
 for p in room_paths:
     r,d=records[p][-1]
-    room_shells[p]=r.get('status')==200 and r.get('kind')=='http-response' and 'html' in r.get('content_type','').lower() and all(marker in d for marker in (b'id="room-main"',b'id="solo-table"',b'src="/room.js"'))
+    markers={'room_main':b'id="room-main"' in d,'solo_control':b'id="solo-table"' in d,'exact_build_script':bool(room_script and room_script in d)}
+    room_shell_markers[p]=markers
+    room_shells[p]=r.get('status')==200 and r.get('kind')=='http-response' and 'html' in r.get('content_type','').lower() and all(markers.values())
+print('ROOM_SHELL_MARKERS',json.dumps(room_shell_markers),flush=True)
 print('ROOM_SHELLS',json.dumps(room_shells),flush=True)
-summary={'room_shells':room_shells,'requests':{p:[r for r,d in v] for p,v in records.items()},'manifest':manifest,'health_json':health_json,'html_pages':page_valid,'hash_checks':hash_checks,'hash_passed':sum(all(c[k] for k in ('hash_match','build_stamp','controls')) and c['status']==200 for c in hash_checks),'read_only':True,'release_ready':False}
+summary={'room_shells':room_shells,'room_shell_markers':room_shell_markers,'requests':{p:[r for r,d in v] for p,v in records.items()},'manifest':manifest,'health_json':health_json,'html_pages':page_valid,'hash_checks':hash_checks,'hash_passed':sum(all(c[k] for k in ('hash_match','build_stamp','controls')) and c['status']==200 for c in hash_checks),'read_only':True,'release_ready':False}
 summary['release_ready']=health_json and all(page_valid.values()) and all(room_shells.values()) and bool(hash_checks) and summary['hash_passed']==len(hash_checks) and manifest and 'error' not in manifest
 Path('casino-public-readonly-evidence').mkdir(exist_ok=True)
 Path('casino-public-readonly-evidence/report.json').write_text(json.dumps(summary,indent=2))
