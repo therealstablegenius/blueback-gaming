@@ -23,11 +23,14 @@ jobs:
       - run: node --input-type=module --check < axiom0-casino/floor/keeper-view.js && node --check tests/realism/keeper-rack-geometry.mjs && node --check tests/realism/keeper-rack-browser.mjs
       - run: node tests/realism/keeper-rack-geometry.mjs
       - run: npm install --no-audit --no-fund
-      - run: node --test test-keeper.mjs
+        id: dependencies
       - run: npm run build:casino
       - run: npm ci --prefix engine/axiom --no-audit --no-fund
       - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
       - run: node tests/realism/keeper-rack-browser.mjs
+      # Keep the existing full regression blocking, but allow independent paired visual evidence first.
+      - run: node --test test-keeper.mjs
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
