@@ -1,21 +1,22 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
-import {DT,MODEL,createRun,setWind,connect,injectFault,canRecord,record,step,kinetic,report} from './wind-core.js';
+import {DT,MODEL,createRun,setWind,connect,injectFault,canRecord,record,step,kinetic,report,ledgerConsistent} from './wind-core.js';
 const $=s=>document.querySelector(s),canvas=$('#view'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let run=createRun(),scene,camera,renderer,rotor,lamp,marker,detail=false,ready=false,active=!document.hidden,raf=0,last=0,acc=0,lastUI=0,dirty=true,observer;
 const buttons=['wind','load','fault','record','reset','export','overview','detail'].map(x=>$('#'+x));
 const words='Choose synthetic airflow, connect the lamp, and collect 15 joules in the virtual model. Inject the fictional fault and watch the rotor slow; latch the fictional model when it reaches the classroom near-stop threshold.';
 const msg=s=>$('#feedback').textContent=s;
 function ui(){
+ const intact=ledgerConsistent(run);
  $('#windValue').textContent=run.wind;$('#wind').value=run.wind;
  $('#rpm').textContent=(run.omega*60/(2*Math.PI)).toFixed(2);$('#power').textContent=run.electricPower.toFixed(1);
  $('#energy').textContent=run.electric.toFixed(1);$('#kinetic').textContent=kinetic(run).toFixed(4);
- $('#holdLoss').textContent=run.holdLoss.toFixed(3);$('#latchLoss').textContent=run.latchLoss.toFixed(4);$('#holdState').textContent=run.complete?'Latched at rest':run.fault?'Virtual hold slowing rotor':'Open';
+ $('#holdLoss').textContent=run.holdLoss.toFixed(3);$('#latchLoss').textContent=run.latchLoss.toFixed(4);$('#holdState').textContent=!intact?'Model integrity hold':run.complete?'Latched at rest':run.fault?'Virtual hold slowing rotor':'Open';
  $('#progress').value=run.electric;$('#load').textContent=run.connected?'Disconnect lamp':'Connect lamp';$('#load').setAttribute('aria-pressed',String(run.connected));
- $('#wind').disabled=$('#load').disabled=$('#fault').disabled=!ready||run.fault||run.complete;
+ $('#wind').disabled=$('#load').disabled=$('#fault').disabled=!ready||!intact||run.fault||run.complete;
  $('#record').disabled=!ready||!canRecord(run);
  $('#reset').disabled=$('#export').disabled=$('#overview').disabled=$('#detail').disabled=!ready;
- $('#objective').textContent=run.complete?'Model latched at rest — exercise complete.':run.fault?(run.electric<MODEL.energyGoal?'Virtual hold active before energy goal. Reset to retry.':'Virtual hold active. Wait for the classroom near-stop threshold, then latch the model.'):words;
+ $('#objective').textContent=!intact?'Model energy ledger does not close. No latch credit. Reset to retry.':run.complete?'Model latched at rest — exercise complete.':run.fault?(run.electric<MODEL.energyGoal?'Virtual hold active before energy goal. Reset to retry.':'Virtual hold active. Wait for the classroom near-stop threshold, then latch the model.'):words;
 }
 const mat=(color,roughness=.65,metalness=.08)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(w,h,d,x,y,z,m){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);scene.add(o);return o;}
@@ -54,8 +55,8 @@ function draw(){
  renderer.render(scene,camera);dirty=false;
 }
 function loop(t){if(!ready)return;raf=requestAnimationFrame(loop);const elapsed=last?Math.min(.1,(t-last)/1000):0;last=t;
- if(active&&!run.complete&&(run.wind||run.omega)){acc+=elapsed;let count=0;while(acc>=DT&&count++<6){step(run);acc-=DT;}if(!reduced.matches)dirty=true;}else acc=0;
- if(t-lastUI>120){ui();lastUI=t;if(reduced.matches&&active&&!run.complete&&(run.wind||run.omega))dirty=true;}if(dirty)draw();
+ if(active&&!run.complete&&ledgerConsistent(run)&&(run.wind||run.omega)){acc+=elapsed;let count=0;while(acc>=DT&&count++<6){step(run);acc-=DT;}if(!reduced.matches)dirty=true;}else acc=0;
+ if(t-lastUI>120){ui();lastUI=t;if(reduced.matches&&active&&!run.complete&&ledgerConsistent(run)&&(run.wind||run.omega))dirty=true;}if(dirty)draw();
 }
 function unavailable(){ready=false;cancelAnimationFrame(raf);observer?.disconnect();buttons.forEach(b=>b.disabled=true);$('#graphics').textContent='3D workspace unavailable';msg('No practice credit is available without the 3D scene. Reload to retry.');}
 try{build();ready=true;resize();draw();$('#graphics').textContent='3D workspace ready';ui();raf=requestAnimationFrame(loop);}catch{unavailable();}
