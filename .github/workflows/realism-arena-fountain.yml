@@ -1,0 +1,36 @@
+name: Arena open fountain reserve evidence
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/killa-city.js'
+      - 'tests/realism/arena-fountain-*.mjs'
+      - '.github/workflows/realism-arena-fountain.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/arena-open-fountain-20261228-1947'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --input-type=module --check < axiom0-casino/floor/killa-city.js && node --check tests/realism/arena-fountain-native.mjs && node --check tests/realism/arena-fountain-browser.mjs
+      - run: npm install --no-audit --no-fund
+      - run: node tests/realism/arena-fountain-native.mjs
+      - run: npm run build:casino
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - run: node tests/realism/arena-fountain-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: arena-fountain-paired
+          path: artifacts/arena-fountain
+          if-no-files-found: ignore

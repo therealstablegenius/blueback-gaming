@@ -222,8 +222,11 @@ function buildArena() {
   // Campaign posters and one screen on the back walls
   place(scene, camera, [[-26, -H + 0.12, 0], [24, -H + 0.12, 0], [-22, H - 0.12, Math.PI], [26, H - 0.12, Math.PI]].map(([x, z, yaw], k) => ({ x, y: 4.6, z, yaw, w: 5.4, k, kind: k === 1 ? 'tv' : 'poster' })).concat([[-H + 0.12, 28, Math.PI / 2], [H - 0.12, -20, -Math.PI / 2]].map(([x, z, yaw], k) => ({ x, y: 4.6, z, yaw, w: 5.4, k: k + 4, kind: k ? 'tv' : 'poster' }))));
   // City of Fountains: a basin you can vault, water that catches the light
-  const basin = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.4, 0.9, 32), new THREE.MeshStandardMaterial({ color: 0x8b8d92, roughness: 0.6 }));
-  basin.position.set(FOUNTAIN.x, 0.45, FOUNTAIN.z); scene.add(basin);
+  // Original fictional open basin: a grounded outer plinth and recessed floor.
+  // Keep the 3.4 m foot, 3.2 m rim and 0.9 m vault height; the water sits 0.08 m below the lip.
+  const basinProfile = [[0, 0], [3.4, 0], [3.4, 0.1], [3.2, 0.84], [3.2, 0.9], [2.84, 0.9], [2.84, 0.82], [2.72, 0.2], [0, 0.2]];
+  const basin = new THREE.Mesh(new THREE.LatheGeometry(basinProfile.map(([r, y]) => new THREE.Vector2(r, y)), LOW ? 16 : 32), new THREE.MeshStandardMaterial({ color: 0x8b8d92, roughness: 0.6 }));
+  basin.position.set(FOUNTAIN.x, 0, FOUNTAIN.z); scene.add(basin);
   const water = new THREE.Mesh(new THREE.CircleGeometry(2.9, 32), new THREE.MeshStandardMaterial({ color: 0x0b3a52, roughness: 0.05, metalness: 0.3, envMapIntensity: 1.6 }));
   water.rotation.x = -Math.PI / 2; water.position.set(FOUNTAIN.x, 0.82, FOUNTAIN.z); scene.add(water);
   const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.25, 3.2, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xbfe9ff, transparent: true, opacity: 0.45, emissive: 0x3aa0d8, emissiveIntensity: 0.6, depthWrite: false }));
