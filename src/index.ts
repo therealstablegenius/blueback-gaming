@@ -1,7 +1,7 @@
 import {sh9Release} from './sh9-release.ts';
 import {DurableObject} from 'cloudflare:workers';
 import {MachineCore,SECURITY,OPERATIONAL_RATES} from './machine.ts';
-import {siteAssetPath,sitePagePolicy,assetType,assetCacheControl,siteRedirect,siteFrameOptions} from './site-assets.ts';
+import {siteAssetPath,sitePagePolicy,assetType,assetCacheControl,siteRedirect,siteFrameOptions,siteVoxIsolation,siteVoxPagePolicy} from './site-assets.ts';
 import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracleAccount} from './tenancy.ts';
 import {hostSelector,openingSelector} from './ezmerelda.ts';
 import {WorldHub} from './world.ts';
@@ -126,8 +126,9 @@ export default {
   const response=await env.ASSETS.fetch(assetRequest),headers=new Headers(response.headers);
   for(const [k,v] of Object.entries(SECURITY))headers.set(k,v);
   const type=assetType(assetPath,headers.get('Content-Type'));if(type&&response.ok)headers.set('Content-Type',type);
-  const policy=sitePagePolicy(assetPath);
+  const policy=siteVoxPagePolicy(assetPath,sitePagePolicy(assetPath));
   if(policy)headers.set('Content-Security-Policy',policy);
+  if(response.ok&&siteVoxIsolation(assetPath)){headers.set('Cross-Origin-Opener-Policy','same-origin');headers.set('Cross-Origin-Embedder-Policy','require-corp');}
    const frameOptions=siteFrameOptions(assetPath);if(frameOptions)headers.set('X-Frame-Options',frameOptions);
   if(policy&&policy.includes('youtube-nocookie'))headers.set('Referrer-Policy','strict-origin-when-cross-origin'); // embedded players need the origin (YouTube error 153)
   headers.set('Cache-Control',assetCacheControl(assetPath,response.status));
