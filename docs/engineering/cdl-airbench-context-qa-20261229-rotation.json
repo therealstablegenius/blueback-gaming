@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-29",
+  "schoolHead": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "specialistCandidate": "9acf53c0dac6dca6edd80c1c4fdeac7c7103e4d5",
+  "localPatchSourceBlob": "e3c977674cc28c33e56b276f9b8db9a6a4bc05e6",
+  "release": "HOLD",
+  "selected": "cdl",
+  "next": "Refresh exact roster and coordination; rotate to least-recently independently worked eligible workstream, e.g. ATC or dump, rather than duplicate CDL or rotorcraft.",
+  "standards": {
+    "VV&A": "partial, controlled browser failure and before/after, no formal compliance",
+    "multi-domain physics": "11 existing normalized model tests; no real equipment calibration",
+    "planetary spatial interchange": "not applicable to fictional bench geometry",
+    "distributed state/time": "local fixed-step replay only",
+    "synthetic sensor/render": "real software WebGL loss and recovery verified; no calibrated sensor",
+    "autonomous agents": "not applicable",
+    "atmosphere/weather/ocean": "not applicable",
+    "hypercode/hardware": "software-rendered browser only; no physical device benchmark"
+  },
+  "workstreams": [
+    {
+      "id": "cdl",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": "2026-12-29",
+      "status": "independent 11 logic tests and desktop/mobile context-loss paused-state recovery; full school and physical fidelity held"
+    },
+    {
+      "id": "yard",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": "2026-12-29",
+      "status": "paired renderer/controls recovery only; physical fidelity not newly validated"
+    },
+    {
+      "id": "aircraft",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": "2026-12-29",
+      "status": "paired renderer/controls recovery only; physical fidelity not newly validated"
+    },
+    {
+      "id": "atc",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "dump",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "law",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "swim",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "broker",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "barber",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "blockchain",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "aircraft-engine",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "helicopter",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": "2026-12-29",
+      "status": "primary independent QA; 7/7 paired recovery profiles after local fix, held"
+    },
+    {
+      "id": "airplane-preflight",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "tugboat",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "maritime-duo",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "forklift",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "wind-turbine",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "blacksmith",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "construction",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "bodywork",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "locked by existing Worker; no activation"
+    },
+    {
+      "id": "zoo",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "consent",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "locked by existing Worker; no activation"
+    },
+    {
+      "id": "corrections",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "range",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "locked by existing Worker; no activation"
+    },
+    {
+      "id": "vault",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "locked by existing Worker; no activation"
+    },
+    {
+      "id": "metacognition",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    },
+    {
+      "id": "metacognition_ops",
+      "priorRosterLastWorkerPass": null,
+      "lastIndependentQaPass": null,
+      "status": "not independently retested this pass"
+    }
+  ]
+}
