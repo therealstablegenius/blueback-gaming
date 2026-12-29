@@ -9,7 +9,7 @@ The Python gis/ems_replay.py module returns station-to-parcel network-time bands
 
 
 ## Historical EMS source review (fail closed)
-This additive migration also creates `ems_wave_source_reviews`. Before a historical EMS call-wave dataset can accept rows or enter replay, a human reviewer must verify the actual source measures EMS demand (not police-dispatched requests, fire-facility GIS, or mixed calls without agency-confirmed EMS-only aggregation), the reuse/license basis, the delayed/aggregate privacy review and the review date. Record nonempty references to both reviews with `service=EMS` and `source_scope=EMS_AGGREGATE`. The two known incompatible KCMO dataset identifiers (KCPD 4cef-rqti and Fire Stations h3f8-cpr4) are rejected even if mislabeled. Identifier checks are defense in depth, not proof of source meaning: the operator must verify the canonical source and terms outside the database. No real-source review has been supplied or seeded and no historical records are imported by this change.
+This additive migration also creates `ems_wave_source_reviews`. Before a historical EMS call-wave dataset can accept rows or enter replay, a human reviewer must verify the actual source measures EMS demand (not police-dispatched requests, fire-facility GIS, or mixed calls without agency-confirmed EMS-only aggregation), the reuse/license basis, the delayed/aggregate privacy review and the review date. Record nonempty references to both reviews with `service=EMS` and `source_scope=EMS_AGGREGATE`. Known incompatible KCMO dataset identifiers (KCPD monthly 4cef-rqti, KCPD 2023 catalog icgu-nqmt, and Fire Stations h3f8-cpr4) are rejected even if mislabeled. The KCPD 2023 catalog is classified from its indexed title; detailed metadata was not verified. Its identifier exclusion is additive: earlier reviews and rows are retained but cannot be extended, replayed, or used for coverage estimates. Identifier checks are defense in depth, not proof of source meaning: the operator must verify the canonical source and terms outside the database. No real-source review has been supplied or seeded and no historical records are imported by this change.
 
 Reapplying the migration is additive; existing historical data without a valid review is retained but cannot be replayed or extended. To revoke a review, delete its review row (aggregate records remain); replay then fails closed. A new review requires a fresh verified decision. SIM fixtures still work, AUTHORIZED_LIVE remains excluded, and outputs remain SIM. Existing seven-day delay and low-count suppression checks remain in effect. No changes to game rendering, publishing, dispatch or radio integrations.
 
@@ -101,7 +101,7 @@ Historical parcel and cell routes now require a distinct, current review
 record in `ems_route_source_reviews`: documented reuse permission,
 route-model suitability evidence, and the date of review. The source must
 be a versioned, dated official GIS route dataset, not the KCPD monthly
-calls-for-service or KCMO Fire Stations catalog. An official catalog URL
+calls-for-service, KCPD 2023 police catalog, or KCMO Fire Stations catalog. An official catalog URL
 alone is insufficient. The record applies only to its immutable dataset ID;
 revoking it blocks new historical-route inserts and replay/coverage without
 deleting existing rows. Earlier unreviewed routes are retained but cannot

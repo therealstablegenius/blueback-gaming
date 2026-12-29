@@ -338,3 +338,26 @@ WHEN NEW.source_tag='HISTORICAL' AND NOT EXISTS (
  SELECT 1 FROM ems_current_route_reviews WHERE dataset_id=NEW.dataset_id
 )
 BEGIN SELECT RAISE(ABORT,'current historical route review required'); END;
+
+-- Legacy KCPD 2023 catalog exclusion
+-- Keep the original views untouched for databases initialized by earlier
+-- drafts. The known police catalog is not EMS demand or a route model.
+-- Retain metadata, reviews and rows for audit; refuse new model use.
+CREATE VIEW IF NOT EXISTS ems_legacy_police_catalog_sources AS
+ SELECT dataset_id FROM ems_datasets
+ WHERE instr(lower(source_url),'icgu-nqmt')>0;
+CREATE TRIGGER IF NOT EXISTS ems_legacy_police_wave_review BEFORE INSERT ON ems_wave_source_reviews
+WHEN EXISTS (SELECT 1 FROM ems_legacy_police_catalog_sources WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'KCPD 2023 police catalog is not an EMS wave source'); END;
+CREATE TRIGGER IF NOT EXISTS ems_legacy_police_route_review BEFORE INSERT ON ems_route_source_reviews
+WHEN EXISTS (SELECT 1 FROM ems_legacy_police_catalog_sources WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'KCPD 2023 police catalog is not a route source'); END;
+CREATE TRIGGER IF NOT EXISTS ems_legacy_police_wave_row BEFORE INSERT ON ems_call_waves
+WHEN EXISTS (SELECT 1 FROM ems_legacy_police_catalog_sources WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'KCPD 2023 police catalog is not an EMS wave source'); END;
+CREATE TRIGGER IF NOT EXISTS ems_legacy_police_cell_row BEFORE INSERT ON ems_cell_routes
+WHEN EXISTS (SELECT 1 FROM ems_legacy_police_catalog_sources WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'KCPD 2023 police catalog is not a route source'); END;
+CREATE TRIGGER IF NOT EXISTS ems_legacy_police_parcel_row BEFORE INSERT ON ems_parcel_routes
+WHEN EXISTS (SELECT 1 FROM ems_legacy_police_catalog_sources WHERE dataset_id=NEW.dataset_id)
+BEGIN SELECT RAISE(ABORT,'KCPD 2023 police catalog is not a route source'); END;

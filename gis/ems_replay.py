@@ -6,6 +6,10 @@ def _dataset(db, dataset_id, kind):
     row=db.execute("SELECT source_tag,kind,source_vintage FROM ems_datasets WHERE dataset_id=?", (dataset_id,)).fetchone()
     if not row or row[1]!=kind or row[0] not in ("SIM","HISTORICAL"):
         raise ValueError("separate SIM/HISTORICAL dataset required")
+    # Earlier draft rows/reviews remain stored after exclusion but must not
+    # contribute demand or route estimates, regardless of their source tag.
+    if db.execute("SELECT 1 FROM ems_legacy_police_catalog_sources WHERE dataset_id=?", (dataset_id,)).fetchone():
+        raise ValueError("KCPD 2023 police catalog is not an EMS model source")
     if not isinstance(row[2],str) or not row[2].strip():
         raise ValueError("documented source vintage required")
     if row[0]=="HISTORICAL" and kind in ("PARCEL_ROUTES","CELL_ROUTES"):
