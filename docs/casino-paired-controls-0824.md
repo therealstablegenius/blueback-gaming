@@ -1,0 +1,3 @@
+# December 29 casino browser QA in reserve
+
+Main source f5d3f296b13294479fb3171ea7a5285f47a80fb3. The baseline job runs root, release, SaaS, build and unchanged audio checks in order, followed by the post-build release diagnostic. The separate browser job uses disposable loopback builds with the precise public/room.js candidate in #553 and local preview styles handler from #531. A hash mismatch stops assembly before any candidate is tested. The corrected #551 room fixture selects a legal first action from the real hand. Additional #505 and #528 checks cover isolated studio signals and the folded-radio contract. No real accounts, physical device audio claims or deployments. The candidate tests do not waive a failed baseline. Record detailed evidence in the draft PR.

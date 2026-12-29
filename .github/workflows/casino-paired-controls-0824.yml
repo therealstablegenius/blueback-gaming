@@ -1,0 +1,129 @@
+name: Casino ten-room and Studio paired controls reserve
+on:
+  pull_request:
+    types: [opened, reopened]
+    paths: ['.github/workflows/casino-paired-controls-0824.yml','docs/casino-paired-controls-0824.md']
+permissions:
+  contents: read
+jobs:
+  baseline:
+    if: github.head_ref == 'reserve/casino-paired-controls-0824-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+      - run: npm run test:release
+        if: success() || failure()
+      - run: npm run test:saas
+        if: success() || failure()
+      - run: npm run build:casino
+        id: build
+        if: success() || failure()
+      - name: Unmodified audio release diagnostic
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python deploy/check-audio.py
+      - name: Check generated release dependencies after build
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: npm run test:release
+  browser:
+    if: github.head_ref == 'reserve/casino-paired-controls-0824-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          npm install --no-audit --no-fund
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - uses: actions/checkout@v4
+        with:
+          ref: b8b86e975eec9edf4f91eb54d4be823bb3921109
+          persist-credentials: false
+          path: qa-matrix
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /deploy/check-casino-nonradio-reserve.py
+
+      - uses: actions/checkout@v4
+        with:
+          ref: 7a7129c8d2c090c97c634b6b07f5795887002800
+          persist-credentials: false
+          path: qa-fold
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /deploy/check-audio.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 3c4df2d2842c61efb98f38007fd8b8f94144b37d
+          persist-credentials: false
+          path: qa-rooms
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /deploy/check-ten-room-matrix.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 292fe8c8d0f0bbab731f869aed0009a9a0371571
+          persist-credentials: false
+          path: qa-lobby
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /local.mjs
+            /deploy/check-lobby-touch-reserve.py
+      - uses: actions/checkout@v4
+        with:
+          ref: 1eea7e6f4edef106057246e94a37a7df82ce2c06
+          persist-credentials: false
+          path: qa-pitty
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /public/room.js
+      - name: Verify pinned tests and install supplemental scripts outside the shipped assembly
+        id: tests
+        run: |
+          test "$(git hash-object qa-rooms/deploy/check-ten-room-matrix.py)" = '41d099671e3413f867e0ce1769c13b067f4a134a'
+          test "$(git hash-object qa-matrix/deploy/check-casino-nonradio-reserve.py)" = 'dad508b0b7154bcda5f7b1f0ecb4accf0e3de10b'
+          test "$(git hash-object qa-fold/deploy/check-audio.py)" = '8cb5c365c435bcbb917d6c2c45dd98bef5c929c4'
+          test "$(git hash-object local.mjs)" = 'f1773ce11d5366a324691f7d2c100e0a2ee5136c'
+          test "$(git hash-object public/room.js)" = '577077dd7d9eb6c1daa8535f7f7b0d219e3c6c3a'
+          test "$(git hash-object qa-lobby/local.mjs)" = 'c195cf4ed62a67a75ad5d4c0eedfad9051860e3a'
+          test "$(git hash-object qa-pitty/public/room.js)" = '35f34add468072f4a31e3960385a6e366662224e'
+          test "$(git hash-object qa-lobby/deploy/check-lobby-touch-reserve.py)" = 'a0762e2fba82074036d0724e49acc08c2b167493'
+          cp qa-matrix/deploy/check-*.py qa-rooms/deploy/check-ten-room-matrix.py qa-lobby/deploy/check-lobby-touch-reserve.py deploy/
+          cp qa-lobby/local.mjs local.mjs
+          cp qa-pitty/public/room.js public/room.js
+          npm run build:casino
+          cmp public/room.js dist-casino/room.js
+          cp qa-fold/deploy/check-audio.py deploy/check-audio-independent.py
+      - name: Ten rooms on both viewports, reconnect and committed response loss
+        run: python -u deploy/check-ten-room-matrix.py
+      - name: Four cabinets, welcome clip, signed receipt refusal, Studio pads and menu
+        if: (success() || failure()) && steps.tests.outcome == 'success'
+        run: python -u deploy/check-casino-nonradio-reserve.py
+      - name: Independent folded radio, TV, lobby and walk audio measurements
+        if: (success() || failure()) && steps.tests.outcome == 'success'
+        run: python -u deploy/check-audio-independent.py
+      - name: Fresh and resized lobby with and without preview styles
+        if: (success() || failure()) && steps.tests.outcome == 'success'
+        run: python -u deploy/check-lobby-touch-reserve.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: current-casino-disposable-evidence
+          path: |
+            casino-ten-room-evidence/
+            casino-lobby-touch-evidence/
+          retention-days: 10
