@@ -1,0 +1,7 @@
+{
+  "wasmOriginalBytes": 35376909,
+  "wasmPacked": true,
+  "sourceCommit": "3893406ecd32cf0febae190e0c0fbdcbf0a73b1f",
+  "engine": "Godot 4.3 stable",
+  "releaseMode": true
+}
