@@ -27,3 +27,26 @@ test('the exported Godot runtime and extracted Mind script are present and indiv
   assert.ok(!/<script\b(?![^>]*\bsrc\s*=)[^>]*>\s*[^<\s]/i.test(html),'Unexpected inline executable script');
  }
 });
+
+test('versioned 3D previews preserve legacy routes and use manifest-verified local assets',async()=>{
+ const {createHash}=await import('node:crypto');
+ const manifest=JSON.parse(readFileSync('docs/misfits-3d-preview-release.json','utf8'));
+ const lobby=readFileSync('public/index.html','utf8');
+ for(const slug of ['hooligan-kc-3d','what-the-mind-cannot-3d']){
+  assert.equal(siteRedirect('/'+slug),'/'+slug+'/index.html');
+  assert.equal(siteRedirect('/'+slug+'/'),'/'+slug+'/index.html');
+  assert.equal((lobby.match(new RegExp('href="/'+slug+'"','g'))||[]).length,1);
+  assert.ok(sitePagePolicy('/'+slug+'/index.html').includes("frame-ancestors 'none'"));
+  const html=readFileSync('public/'+slug+'/index.html','utf8');
+  assert.ok(html.includes('This site provides applications using data'));
+  assert.ok(!/<script\b(?![^>]*\bsrc\s*=)[^>]*>\s*[^<\s]/i.test(html));
+ }
+ assert.ok(sitePagePolicy('/hooligan-kc-3d/index.html').includes("'wasm-unsafe-eval'"));
+ assert.ok(!readFileSync('public/what-the-mind-cannot-3d/src/game.mjs','utf8').includes('__WTMC_QA__'));
+ for(const [path,digest] of Object.entries(manifest.assets)){
+  assert.ok(path.startsWith('public/hooligan-kc-3d/')||path.startsWith('public/what-the-mind-cannot-3d/'));
+  const b=readFileSync(path); assert.ok(b.length<25*1024*1024,path);
+  assert.equal(createHash('sha256').update(b).digest('hex'),digest,path);
+ }
+ assert.ok(Object.keys(manifest.assets).length>=60);
+});

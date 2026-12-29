@@ -1,0 +1,28 @@
+{
+  "title": "What the Mind Cannot \u2014 Let the Hands Do It",
+  "slug": "what-the-mind-cannot-3d",
+  "studio": "Blueback Gaming",
+  "creativeCredit": "Howard Rice Media",
+  "releaseStage": "3D gameplay preview",
+  "engine": "Three.js WebGL2 with original Blueback 3D map and skinned rigs",
+  "setting": "River Market and West Bottoms Kansas City, Missouri, original map snapshot, fictional altered-reality overlay",
+  "campaignSequences": 13,
+  "originalSource": "therealstablegenius/what-the-mind-cannot@1d5682d2ebec5a6acf2ededa95cab4c20442d96f",
+  "productionDeployment": "Versioned preview; original title retained",
+  "contentNotice": "Psychological horror, fictional nonhuman echo encounters; no explicit violence",
+  "assets": {
+    "mapCells": 8,
+    "roadFeatures": 1057,
+    "footprints": 600,
+    "materials": 15,
+    "humanRoles": 5,
+    "heroTriangles": 4931,
+    "audio": "cue hooks only; no new music or recorded narration"
+  },
+  "verification": {
+    "node": "17/17 reserve; original 13/13 mission transitions + reset",
+    "browser": "Chromium WebGL2, keyboard and vehicle movement, first-work checkpoint, pause/resume, both districts, echo scene, mobile emulation and final no-overlap; no page errors or failed requests",
+    "limitations": "Prior browser evidence includes QA-positioned first objective; full campaign, physical-device audio, and final cinematic assets not verified."
+  },
+  "reserveArchiveSHA256": "cdb62c51a0ec9b40db05cc5e64941ad86c7bfe9ccc86a27e401e7dd62a087b9c"
+}
