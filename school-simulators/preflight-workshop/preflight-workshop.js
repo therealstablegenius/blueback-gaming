@@ -7,26 +7,34 @@ const synth=window.speechSynthesis;
 let voice=null;
 function chooseVoice(){voice=synth?.getVoices?.().find(v=>v.localService&&v.lang.toLowerCase().startsWith('en'))||null;$('narrate').disabled=!voice;$('audio-state').textContent=voice?'Optional local device voice. No audio starts automatically.':'Written guidance is always available. Local voice unavailable.'}
 if(synth&&'SpeechSynthesisUtterance' in window){chooseVoice();synth.addEventListener('voiceschanged',chooseVoice);}
-$('narrate').addEventListener('click',()=>{if(!voice)return;synth.cancel();const u=new SpeechSynthesisUtterance(['Fictional inspection workshop.', 'Ring position '+$('angle').textContent,'Emitter height '+$('height').textContent,$('board').textContent,$('bias').textContent,$('result').textContent].join('. '));u.voice=voice;u.onerror=()=>{$('audio-state').textContent='Voice failed. Written guidance remains available.'};synth.speak(u);});
+$('narrate').addEventListener('click',()=>{if(!voice)return;synth.cancel();const u=new SpeechSynthesisUtterance(['Fictional inspection workshop.', 'Ring position '+$('angle').textContent,'Emitter height '+$('height').textContent,'Aim '+$('aim').textContent,$('board').textContent,$('bias').textContent,$('result').textContent].join('. '));u.voice=voice;u.onerror=()=>{$('audio-state').textContent='Voice failed. Written guidance remains available.'};synth.speak(u);});
 let state=initial(),renderer,scene,camera,room,ready=false,resize,ground,disposed=false;
 function text(){
  const p=pose(state),st=STATIONS.find(t=>t.index===state.index),r=state.result;
  $('angle').textContent=state.index*15+'°';$('height').textContent=p.height.toFixed(2)+' m';
+ $('aim').textContent=(state.aim>0?'+':'')+state.aim+'°';
  $('board').textContent=st?st.name+' / '+st.height.toFixed(2)+' m':'Between boards';
  $('bias').textContent=state.bias?'+0.25 m injected':'Nominal';$('fault').setAttribute('aria-pressed',String(state.bias));
- $('result').textContent=r?.kind==='measured'?'SIM reading '+r.reading.toFixed(2)+' m · geometric reference '+r.truth.toFixed(2)+' m':r?.message||'Align at a board and capture.';
+ $('result').textContent=r?.kind==='measured'?'SIM reading '+r.reading.toFixed(2)+' m · geometric reference '+r.truth.toFixed(2)+' m · reflector offset '+(r.offset*1000).toFixed(0)+' mm':r?.message||'Align at a board and capture.';
  $('records').textContent=Object.keys(state.records).length?Object.entries(state.records).map(([k,v])=>STATIONS.find(t=>t.index===v.station).name.split(' · ')[0]+' '+(k.endsWith(':biased')?'bias':'nominal')+': '+(v.kind==='missing'?'unavailable':v.reading.toFixed(2)+' m')).join(' | '):'None captured.';
 }
-function draw(){if(!ready)return;const start=performance.now();room.update(state);
+function graphicsReady(){
+ if(!ready)return false;
+ try{if(renderer.getContext().isContextLost()){blocked('3D interrupted · reload');return false}}
+ catch{blocked('3D unavailable');return false}
+ return true;
+}
+function draw(){if(!graphicsReady())return;const start=performance.now();room.update(state);
  const p=pose(state),aspect=canvas.clientWidth/Math.max(1,canvas.clientHeight);
  renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);camera.aspect=aspect;
  if($('camera').value==='wide'){
    const f=Math.max(1,1/aspect);camera.position.set(10*f,15*f,19*f);camera.lookAt(0,.8,0);
+ }else if($('camera').value==='sensor'){const a=p.angle;camera.position.set((R+1.2)*Math.sin(a)+2.3*Math.cos(a),p.height+.48,(R+1.2)*Math.cos(a)-2.3*Math.sin(a));camera.lookAt((R-.85)*Math.sin(a),p.height,(R-.85)*Math.cos(a));
  }else{const a=p.angle;camera.position.set((R+4.7)*Math.sin(a)+2.1*Math.cos(a),3.1,(R+4.7)*Math.cos(a)-2.1*Math.sin(a));camera.lookAt((R-.65)*Math.sin(a),1.2,(R-.65)*Math.cos(a));}
  camera.updateProjectionMatrix();renderer.render(scene,camera);
- Object.assign(canvas.dataset,{drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,submitMs:(performance.now()-start).toFixed(3),cartX:p.x,cartZ:p.z,mastHeight:p.height,inner:p.inner,outer:p.outer,beam:String(room.beam.visible)});
+ Object.assign(canvas.dataset,{drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,submitMs:(performance.now()-start).toFixed(3),cartX:p.x,cartZ:p.z,mastHeight:p.height,aimDegrees:state.aim,beamEndX:room.beam.visible?state.result.hit.x:'',beamEndY:room.beam.visible?state.result.hit.y:'',beamEndZ:room.beam.visible?state.result.hit.z:'',inner:p.inner,outer:p.outer,beam:String(room.beam.visible)});
 }
-function command(action){if(!ready)return;state=step(state,action);text();draw()}
+function command(action){if(!graphicsReady())return;state=step(state,action);text();draw()}
 function blocked(message){ready=false;$('graphics').textContent=message;$('fallback').hidden=false;buttons.forEach(b=>b.disabled=true);$('camera').disabled=true;}
 try{
  renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -38,5 +46,5 @@ try{
  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();blocked('3D interrupted · reload')});
 }catch(e){blocked('3D unavailable');console.warn('Workshop graphics unavailable',e.message)}
 buttons.forEach(b=>b.addEventListener('click',()=>command(b.dataset.action)));$('camera').addEventListener('change',draw);
-canvas.addEventListener('keydown',e=>{const action={KeyA:'ccw',KeyD:'cw',KeyW:'raise',KeyS:'lower',Enter:'capture'}[e.code];if(action){e.preventDefault();if(!e.repeat)command(action)}});
+canvas.addEventListener('keydown',e=>{const action={KeyA:'ccw',KeyD:'cw',KeyW:'raise',KeyS:'lower',KeyQ:'aim-left',KeyE:'aim-right',Enter:'capture'}[e.code];if(action){e.preventDefault();if(!e.repeat)command(action)}});
 addEventListener('pagehide',e=>{if(e.persisted||disposed)return;disposed=true;ready=false;synth?.cancel();synth?.removeEventListener?.('voiceschanged',chooseVoice);resize?.disconnect();room?.dispose();scene?.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.()});renderer?.dispose()});
