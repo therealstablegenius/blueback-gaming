@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.4) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.5) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -12,11 +12,11 @@
  *  - Guidance, Navigation & Control (GNC): Closed-Loop Attitude & Waypoint PID
  *  - Accurate local ENU Earth-rate Coriolis + altitude-dependent gravity (zero-alloc)
  *  - Residual fractional carry on fixed-point latch for long-run determinism
- *  - v4.5-v6.3: prior zero-GC deterministic aero, moments, damping, gust, fuel burn, variable inertia, CG shift, attitude-aware forces, quaternion renormalization (see history)
- *  - v6.4: Zero-GC residual fractional carry on FixedQ32 latch (residualFixed accumulates sub-LSB error for long-run determinism);
- *          zero-allocation local ENU Coriolis acceleration (-2ω×v) using GeodesyFrame.computeLocalOmega in RK4 derivative.
- *          Defaults (zero residual, origin omega) preserve short-run/lockstep numerical behavior; improves edge-case robustness & 6DOF fidelity for extended simulations without allocation.
- *          externalForceBodyFrame default false preserves bit-compatible ENU lockstep.
+ *  - v4.5-v6.4: prior zero-GC deterministic aero, moments, damping, gust, fuel burn, variable inertia, CG shift, attitude-aware forces, quaternion renormalization, residual carry, Coriolis (see history)
+ *  - v6.5: Zero-GC deterministic relative airspeed incorporating ENU wind + altitude shear + tick-locked (simTime) vertical/lateral gust into drag path;
+ *          zero-allocation quaternion body-to-ENU rotation of externalForce when externalForceBodyFrame flag is set.
+ *          Defaults (zero wind/gust, flag=false or identity attitude) preserve bit-compatible short-run/lockstep numerical behavior & edge-case robustness.
+ *          Improves 6DOF physics fidelity, model/controller separation, and long-run determinism without allocation.
  * ============================================================================
  */
 
@@ -274,20 +274,46 @@ export class HyperAerospaceCore {
     const alt = s[1];
     const env = this.atmo.sampleAtmosphere(alt);
     const g = ISA.G0 * (1.0 - 2.0 * alt / WGS84.A);
-    let fx = this.externalForce[0];
-    let fy = this.externalForce[1] - this.mass * g;
-    let fz = this.externalForce[2];
-    const vx = s[3], vy = s[4], vz = s[5];
-    const speed = Math.hypot(vx, vy, vz);
-    if (speed > 1.0) {
-      const qBar = 0.5 * env[2] * speed * speed;
-      const cd = this.atmo.computeDragCoefficient(this.cd0, speed / env[3]);
-      const drag = qBar * this.refArea * cd;
-      const scale = drag / speed;
-      fx -= vx * scale;
-      fy -= vy * scale;
-      fz -= vz * scale;
+
+    // Attitude-aware external force (body -> ENU) when flagged; default identity/false preserves ENU
+    let efx = this.externalForce[0];
+    let efy = this.externalForce[1];
+    let efz = this.externalForce[2];
+    if (this.externalForceBodyFrame) {
+      const qw = s[6], qx = s[7], qy = s[8], qz = s[9];
+      const bx = efx, by = efy, bz = efz;
+      efx = (1 - 2*qy*qy - 2*qz*qz)*bx + (2*qx*qy - 2*qw*qz)*by + (2*qx*qz + 2*qw*qy)*bz;
+      efy = (2*qx*qy + 2*qw*qz)*bx + (1 - 2*qx*qx - 2*qz*qz)*by + (2*qy*qz - 2*qw*qx)*bz;
+      efz = (2*qx*qz - 2*qw*qy)*bx + (2*qy*qz + 2*qw*qx)*by + (1 - 2*qx*qx - 2*qy*qy)*bz;
     }
+
+    let fx = efx;
+    let fy = efy - this.mass * g;
+    let fz = efz;
+
+    // Zero-GC relative airspeed: ground vel - (wind + shear*alt + deterministic gust)
+    const vx = s[3], vy = s[4], vz = s[5];
+    const gustPhase = this.gustOmega * this.simTime;
+    const gustV = this.gustAmp * Math.sin(gustPhase);
+    const gustL = this.gustAmpLat * Math.sin(gustPhase * 1.618);
+    const wx = this.wind[0] + this.windShear[0] * alt + gustL;
+    const wy = this.wind[1] + this.windShear[1] * alt + gustV;
+    const wz = this.wind[2] + this.windShear[2] * alt;
+    const rvx = vx - wx;
+    const rvy = vy - wy;
+    const rvz = vz - wz;
+    const relSpeed = Math.hypot(rvx, rvy, rvz);
+
+    if (relSpeed > 1.0) {
+      const qBar = 0.5 * env[2] * relSpeed * relSpeed;
+      const cd = this.atmo.computeDragCoefficient(this.cd0, relSpeed / env[3]);
+      const drag = qBar * this.refArea * cd;
+      const scale = drag / relSpeed;
+      fx -= rvx * scale;
+      fy -= rvy * scale;
+      fz -= rvz * scale;
+    }
+
     // Zero-GC local ENU Coriolis (-2 ω × v)
     const ox = this._omega[0], oy = this._omega[1], oz = this._omega[2];
     const corX = -2.0 * (oy * vz - oz * vy);
@@ -296,6 +322,7 @@ export class HyperAerospaceCore {
     fx += this.mass * corX;
     fy += this.mass * corY;
     fz += this.mass * corZ;
+
     outK[0] = vx;
     outK[1] = vy;
     outK[2] = vz;
