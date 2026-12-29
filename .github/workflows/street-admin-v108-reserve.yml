@@ -1,0 +1,38 @@
+name: National 2026 state and county reference geometry (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'docs/street-atlas/us-regions/acquire-admin-v108.py'
+      - '.github/workflows/street-admin-v108-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  geo:
+    if: github.head_ref == 'reserve/street-v108-national-state-county-boundaries-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gdal-bin
+      - run: python -m pip install --quiet 'pyshp==2.3.1' 'pyproj==3.7.2' 'shapely==2.1.2'
+      - name: Acquire two national reference layers and retry only three missing road ZIPs
+        run: |
+          python -m py_compile docs/street-atlas/us-regions/acquire-admin-v108.py
+          python docs/street-atlas/us-regions/acquire-admin-v108.py admin-v108-evidence "$RUNNER_TEMP/admin-v108-raw"
+      - name: Checksum-pinned offline replay
+        if: always()
+        run: |
+          test -s admin-v108-evidence/manifest.json
+          python docs/street-atlas/us-regions/acquire-admin-v108.py admin-v108-evidence "$RUNNER_TEMP/admin-v108-raw" --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: admin-v108-reference
+          path: admin-v108-evidence/
+          retention-days: 14
