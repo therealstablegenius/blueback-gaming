@@ -5,8 +5,9 @@ import { extname, join, resolve, sep } from 'node:path';
 import test from 'node:test';
 import { chromium } from '../../engine/axiom/node_modules/playwright/index.mjs';
 import { siteRedirect, siteAssetPath, sitePagePolicy } from '../../src/site-assets.ts';
-import { TECHNICAL_TRACKS } from '../../axiom0-casino/floor/simkit-technical-tracks.js';
-import { HUMAN_TRACKS } from '../../axiom0-casino/floor/simkit-human-tracks.js';
+import { importFloor } from '../test/import-simkit-floor.mjs';
+const { TECHNICAL_TRACKS } = await importFloor('simkit-technical-tracks.js');
+const { HUMAN_TRACKS } = await importFloor('simkit-human-tracks.js');
 
 const directory = resolve('dist-casino');
 const tracks = { ...TECHNICAL_TRACKS, ...HUMAN_TRACKS };
@@ -138,6 +139,8 @@ test('both viewports exercise the built assessment and paper ledger', { timeout:
         await page.getByRole('link', { name: 'Blockchain lab' }).click();
         await page.waitForURL('**/casino-floor/blockchain-school.html');
         await waitText(page, '#integrity', /^Verified/);
+        const ledgerStyle = await page.locator('#chain').evaluate(element => getComputedStyle(element).display);
+        console.log('LEDGER_STYLE', JSON.stringify({ mobile, display: ledgerStyle, expected: 'grid' }));
         await page.locator('#mode').selectOption('authority');
         await activate('#buy');
         assert.equal(await page.locator('#pending tr').count(), 1);
