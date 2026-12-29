@@ -1,0 +1,3826 @@
+{
+  "version": 103,
+  "source": "https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf",
+  "source_date": "2026-12-24",
+  "source_sha256": "e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289",
+  "source_terms": "https://www.openstreetmap.org/copyright",
+  "license": "ODbL 1.0; © OpenStreetMap contributors",
+  "offline_box": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "selected": [
+    1394025451,
+    777563016,
+    424889285,
+    888778658,
+    776641655,
+    507934069,
+    776641653,
+    564897400,
+    646115279,
+    399063907,
+    406370789,
+    1233542561,
+    1119263277,
+    542594211,
+    697252314,
+    976825076,
+    975104461,
+    23715311,
+    239318974,
+    498185199,
+    1229960688,
+    4615512,
+    732964442,
+    431893905,
+    230506728,
+    43154948,
+    975142231,
+    7225343,
+    1568077096,
+    1568077095,
+    975142222,
+    43405498,
+    25948549,
+    245384520,
+    797871217
+  ],
+  "held": [
+    {
+      "id": 228568056,
+      "name": "York Road",
+      "flags": [
+        "maxheight"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 975142238,
+      "name": "St Paul's Churchyard",
+      "flags": [
+        "lanes:bus:forward:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 975142235,
+      "name": "St Paul's Churchyard",
+      "flags": [
+        "lanes:bus:forward:conditional",
+        "overtaking:motor_vehicle"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1556854754,
+      "name": "St Paul's Churchyard",
+      "flags": [
+        "lanes:bus:forward:conditional",
+        "overtaking:motor_vehicle"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 975142239,
+      "name": "St Paul's Churchyard",
+      "flags": [
+        "lanes:bus:forward:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1065099803,
+      "name": "St Paul's Churchyard",
+      "flags": [
+        "lanes:bus:forward:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 975142240,
+      "name": "St Paul's Churchyard",
+      "flags": [
+        "lanes:bus:forward:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 896794986,
+      "name": "St Paul's Churchyard",
+      "flags": [
+        "lanes:bus:forward:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 699097043,
+      "name": "Waterloo Road",
+      "flags": [
+        "lanes:psv:backward",
+        "maxheight"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 256768302,
+      "name": "Waterloo Road",
+      "flags": [
+        "maxheight"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1207319057,
+      "name": "Waterloo Road",
+      "flags": [
+        "maxheight"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1163014825,
+      "name": "Waterloo Road",
+      "flags": [
+        "lanes:psv",
+        "maxheight"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1163014824,
+      "name": "Waterloo Road",
+      "flags": [
+        "lanes:psv"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 477392538,
+      "name": "Borough Road",
+      "flags": [
+        "maxheight"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 734644718,
+      "name": "Borough Road",
+      "flags": [
+        "maxheight"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1105005448,
+      "name": "Cannon Street",
+      "flags": [
+        "lanes:bus:forward:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 198216735,
+      "name": "Southwark Street",
+      "flags": [
+        "note"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1080157932,
+      "name": "Southwark Street",
+      "flags": [
+        "note"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1080157928,
+      "name": "Southwark Street",
+      "flags": [
+        "note"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 406735799,
+      "name": "Lower Thames Street",
+      "flags": [
+        "maxheight"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 126427012,
+      "name": "Lower Thames Street",
+      "flags": [
+        "maxheight"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 183499315,
+      "name": "Puddle Dock",
+      "flags": [
+        "note"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1416740220,
+      "name": "Gracechurch Street",
+      "flags": [
+        "motor_vehicle:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 3959460,
+      "name": "Gracechurch Street",
+      "flags": [
+        "motor_vehicle:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 184658182,
+      "name": "Gracechurch Street",
+      "flags": [
+        "motor_vehicle:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 183555218,
+      "name": "Princes Street",
+      "flags": [
+        "bus:backward",
+        "motor_vehicle:conditional",
+        "vehicle:backward"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 773853950,
+      "name": "Princes Street",
+      "flags": [
+        "bus:backward",
+        "motor_vehicle:conditional",
+        "vehicle:backward"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 171784227,
+      "name": "Tooley Street",
+      "flags": [
+        "note",
+        "oneway:bus"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1378027989,
+      "name": "Blackfriars Underpass",
+      "flags": [],
+      "reason": "grade/underpass hold"
+    },
+    {
+      "id": 4260281,
+      "name": "Cranbourn Street",
+      "flags": [
+        "note"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 24399490,
+      "name": "Blackfriars Underpass",
+      "flags": [],
+      "reason": "grade/underpass hold"
+    },
+    {
+      "id": 24667607,
+      "name": "Blackfriars Underpass",
+      "flags": [],
+      "reason": "grade/underpass hold"
+    },
+    {
+      "id": 415669917,
+      "name": "Blackfriars Underpass",
+      "flags": [],
+      "reason": "grade/underpass hold"
+    },
+    {
+      "id": 415673757,
+      "name": "Blackfriars Underpass",
+      "flags": [],
+      "reason": "grade/underpass hold"
+    },
+    {
+      "id": 1175506544,
+      "name": "Blackfriars Underpass",
+      "flags": [],
+      "reason": "grade/underpass hold"
+    },
+    {
+      "id": 183555208,
+      "name": "Cornhill",
+      "flags": [
+        "motor_vehicle:conditional"
+      ],
+      "reason": "policy, maxheight, note or other screening hold"
+    },
+    {
+      "id": 1131057607,
+      "name": "Blackfriars Underpass",
+      "flags": [],
+      "reason": "grade/underpass hold"
+    }
+  ],
+  "ways": [
+    {
+      "source_id": 1394025451,
+      "source_url": "https://www.openstreetmap.org/way/1394025451",
+      "source_timestamp": "2026-10-13 08:55:32+00:00",
+      "version": 6,
+      "nodes": [
+        25248126,
+        24951721,
+        1566270189
+      ],
+      "coordinates": [
+        [
+          -0.0862621,
+          51.512248
+        ],
+        [
+          -0.0859529,
+          51.5121201
+        ],
+        [
+          -0.0855963,
+          51.5120422
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Lombard Street",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "width": "5.9"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:lane",
+        "cycleway:right:oneway",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "oneway:bicycle",
+        "sidewalk:both",
+        "source:name",
+        "source:width",
+        "surface",
+        "width",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-lombard_st"
+      ],
+      "source_length_m": 51.846,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v45); additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "cycleway:right:lane",
+        "cycleway:right:oneway",
+        "oneway",
+        "oneway:bicycle"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 777563016,
+      "source_url": "https://www.openstreetmap.org/way/777563016",
+      "source_timestamp": "2023-12-13 09:42:33+00:00",
+      "version": 9,
+      "nodes": [
+        4174200021,
+        7256356294,
+        7243695435,
+        4174365779
+      ],
+      "coordinates": [
+        [
+          -0.1186704,
+          51.5097228
+        ],
+        [
+          -0.1186992,
+          51.5096641
+        ],
+        [
+          -0.1187961,
+          51.5096243
+        ],
+        [
+          -0.1188785,
+          51.5095966
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Victoria Embankment",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:name",
+        "source:ref",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-victoria_embankment"
+      ],
+      "source_length_m": 21.341,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 424889285,
+      "source_url": "https://www.openstreetmap.org/way/424889285",
+      "source_timestamp": "2024-07-16 18:27:10+00:00",
+      "version": 11,
+      "nodes": [
+        4174200034,
+        8908572776,
+        8908572770,
+        4174200033
+      ],
+      "coordinates": [
+        [
+          -0.1150917,
+          51.510669
+        ],
+        [
+          -0.1151898,
+          51.5106244
+        ],
+        [
+          -0.1152671,
+          51.5106108
+        ],
+        [
+          -0.1153202,
+          51.5106009
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Victoria Embankment",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-victoria_embankment"
+      ],
+      "source_length_m": 17.803,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 888778658,
+      "source_url": "https://www.openstreetmap.org/way/888778658",
+      "source_timestamp": "2026-04-22 12:16:57+00:00",
+      "version": 8,
+      "nodes": [
+        4174365779,
+        4174200018,
+        6392533097,
+        7256356296
+      ],
+      "coordinates": [
+        [
+          -0.1188785,
+          51.5095966
+        ],
+        [
+          -0.1189407,
+          51.5095708
+        ],
+        [
+          -0.1189882,
+          51.5095526
+        ],
+        [
+          -0.1190582,
+          51.5095534
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Victoria Embankment",
+        "oneway": "yes",
+        "ref": "A3211",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:name",
+        "source:ref",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-victoria_embankment"
+      ],
+      "source_length_m": 13.879,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:left:oneway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 776641655,
+      "source_url": "https://www.openstreetmap.org/way/776641655",
+      "source_timestamp": "2026-10-09 13:58:41+00:00",
+      "version": 4,
+      "nodes": [
+        7246410590,
+        7246410594,
+        7246410593,
+        7246410592
+      ],
+      "coordinates": [
+        [
+          -0.1167809,
+          51.5019733
+        ],
+        [
+          -0.1168056,
+          51.5020232
+        ],
+        [
+          -0.1166635,
+          51.5022034
+        ],
+        [
+          -0.116585,
+          51.5022196
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 33.852,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 507934069,
+      "source_url": "https://www.openstreetmap.org/way/507934069",
+      "source_timestamp": "2025-11-20 20:39:18+00:00",
+      "version": 11,
+      "nodes": [
+        4973447307,
+        5441740328,
+        33674197,
+        4973447311,
+        1953721143
+      ],
+      "coordinates": [
+        [
+          -0.1170456,
+          51.5015249
+        ],
+        [
+          -0.1170935,
+          51.5015644
+        ],
+        [
+          -0.1170965,
+          51.5016002
+        ],
+        [
+          -0.1170627,
+          51.5016861
+        ],
+        [
+          -0.1170359,
+          51.5017306
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 24.608,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 776641653,
+      "source_url": "https://www.openstreetmap.org/way/776641653",
+      "source_timestamp": "2026-10-09 13:58:41+00:00",
+      "version": 4,
+      "nodes": [
+        7246410592,
+        7246410591,
+        4112400507
+      ],
+      "coordinates": [
+        [
+          -0.116585,
+          51.5022196
+        ],
+        [
+          -0.1165665,
+          51.5021714
+        ],
+        [
+          -0.1166825,
+          51.5020232
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 23.842,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 564897400,
+      "source_url": "https://www.openstreetmap.org/way/564897400",
+      "source_timestamp": "2025-11-20 20:39:19+00:00",
+      "version": 8,
+      "nodes": [
+        1953721143,
+        4973447312,
+        4973447303
+      ],
+      "coordinates": [
+        [
+          -0.1170359,
+          51.5017306
+        ],
+        [
+          -0.1170163,
+          51.5017587
+        ],
+        [
+          -0.1169356,
+          51.5017882
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 9.884,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 646115279,
+      "source_url": "https://www.openstreetmap.org/way/646115279",
+      "source_timestamp": "2026-10-09 13:58:41+00:00",
+      "version": 5,
+      "nodes": [
+        4112400507,
+        7246410595,
+        7246410590
+      ],
+      "coordinates": [
+        [
+          -0.1166825,
+          51.5020232
+        ],
+        [
+          -0.1167006,
+          51.5019986
+        ],
+        [
+          -0.1167809,
+          51.5019733
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "York Road",
+        "oneway": "yes",
+        "ref": "A3200",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-york_rd"
+      ],
+      "source_length_m": 9.238,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 399063907,
+      "source_url": "https://www.openstreetmap.org/way/399063907",
+      "source_timestamp": "2026-04-24 15:23:14+00:00",
+      "version": 16,
+      "nodes": [
+        11745021948,
+        4085404136,
+        1556097321,
+        24952196,
+        2528522507,
+        2528522542,
+        4117882851,
+        6985465130
+      ],
+      "coordinates": [
+        [
+          -0.0812275,
+          51.5091577
+        ],
+        [
+          -0.0809473,
+          51.5092257
+        ],
+        [
+          -0.0808278,
+          51.5092621
+        ],
+        [
+          -0.0807359,
+          51.5092986
+        ],
+        [
+          -0.0804532,
+          51.5094172
+        ],
+        [
+          -0.0803858,
+          51.509448
+        ],
+        [
+          -0.0802305,
+          51.5095123
+        ],
+        [
+          -0.080121,
+          51.5095088
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Byward Street",
+        "oneway": "yes",
+        "ref": "A3211",
+        "smoothness": "good",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "cycleway:right",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "operator",
+        "operator:type",
+        "operator:wikidata",
+        "parking:left:restriction",
+        "postal_code",
+        "ref",
+        "ref:GB:usrn",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-byward_st"
+      ],
+      "source_length_m": 87.444,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "cycleway:right",
+        "dual_carriageway",
+        "oneway",
+        "parking:left:restriction"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 406370789,
+      "source_url": "https://www.openstreetmap.org/way/406370789",
+      "source_timestamp": "2025-09-23 18:06:58+00:00",
+      "version": 32,
+      "nodes": [
+        2663242358,
+        740384613
+      ],
+      "coordinates": [
+        [
+          -0.1261537,
+          51.5010077
+        ],
+        [
+          -0.1261511,
+          51.5009582
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Saint Margaret Street",
+        "oneway": "yes",
+        "ref": "A3212",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:be",
+        "name:en",
+        "name:ru",
+        "oneway",
+        "postal_code",
+        "ref",
+        "ref:GB:usrn",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-st_margaret_st"
+      ],
+      "source_length_m": 5.507,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v47 segments; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1233542561,
+      "source_url": "https://www.openstreetmap.org/way/1233542561",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 4,
+      "nodes": [
+        2623968687,
+        2623963023
+      ],
+      "coordinates": [
+        [
+          -0.1100991,
+          51.5023138
+        ],
+        [
+          -0.110213,
+          51.5024225
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 14.431,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1119263277,
+      "source_url": "https://www.openstreetmap.org/way/1119263277",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 6,
+      "nodes": [
+        2512310242,
+        11733884372,
+        2623968696
+      ],
+      "coordinates": [
+        [
+          -0.1102288,
+          51.502483
+        ],
+        [
+          -0.1101449,
+          51.5024559
+        ],
+        [
+          -0.1100905,
+          51.5024146
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source",
+        "source:name",
+        "source:ref",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 12.481,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 542594211,
+      "source_url": "https://www.openstreetmap.org/way/542594211",
+      "source_timestamp": "2026-04-24 20:06:06+00:00",
+      "version": 10,
+      "nodes": [
+        2623963023,
+        2512310242
+      ],
+      "coordinates": [
+        [
+          -0.110213,
+          51.5024225
+        ],
+        [
+          -0.1102288,
+          51.502483
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Waterloo Road",
+        "oneway": "yes",
+        "ref": "A301",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "name:etymology:wikidata",
+        "oneway",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-waterloo_rd"
+      ],
+      "source_length_m": 6.816,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v46); additional v52 segments; additional partial v56 source segments",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 697252314,
+      "source_url": "https://www.openstreetmap.org/way/697252314",
+      "source_timestamp": "2025-08-17 10:45:56+00:00",
+      "version": 11,
+      "nodes": [
+        3497406876,
+        25472677,
+        1685903455,
+        4068974160
+      ],
+      "coordinates": [
+        [
+          -0.1187414,
+          51.5124367
+        ],
+        [
+          -0.1187238,
+          51.5124589
+        ],
+        [
+          -0.1185681,
+          51.5126247
+        ],
+        [
+          -0.1184583,
+          51.512723
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "4",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-aldwych"
+      ],
+      "source_length_m": 37.418,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v51)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 976825076,
+      "source_url": "https://www.openstreetmap.org/way/976825076",
+      "source_timestamp": "2025-08-17 10:45:55+00:00",
+      "version": 3,
+      "nodes": [
+        9023838190,
+        108896
+      ],
+      "coordinates": [
+        [
+          -0.1183118,
+          51.5128236
+        ],
+        [
+          -0.1181265,
+          51.5129341
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-aldwych"
+      ],
+      "source_length_m": 17.759,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v51)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975104461,
+      "source_url": "https://www.openstreetmap.org/way/975104461",
+      "source_timestamp": "2025-08-17 10:45:56+00:00",
+      "version": 4,
+      "nodes": [
+        4068974160,
+        4302887173,
+        9023838190
+      ],
+      "coordinates": [
+        [
+          -0.1184583,
+          51.512723
+        ],
+        [
+          -0.1183857,
+          51.5127795
+        ],
+        [
+          -0.1183118,
+          51.5128236
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Aldwych",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "ref",
+        "sidewalk:both",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-aldwych"
+      ],
+      "source_length_m": 15.129,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v51)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 23715311,
+      "source_url": "https://www.openstreetmap.org/way/23715311",
+      "source_timestamp": "2025-11-07 21:46:28+00:00",
+      "version": 27,
+      "nodes": [
+        3397689898,
+        4350193652,
+        346430574,
+        4350193655,
+        1278032912,
+        3397689895
+      ],
+      "coordinates": [
+        [
+          -0.1254525,
+          51.5085429
+        ],
+        [
+          -0.1255451,
+          51.5084898
+        ],
+        [
+          -0.1256548,
+          51.5084298
+        ],
+        [
+          -0.12578,
+          51.5083621
+        ],
+        [
+          -0.1261563,
+          51.5081668
+        ],
+        [
+          -0.126386,
+          51.5080483
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 84.856,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 239318974,
+      "source_url": "https://www.openstreetmap.org/way/239318974",
+      "source_timestamp": "2026-10-23 12:57:33+00:00",
+      "version": 11,
+      "nodes": [
+        1106056856,
+        3326326774,
+        3326326775,
+        1497135187,
+        2338578968,
+        2338578984,
+        2105659653
+      ],
+      "coordinates": [
+        [
+          -0.1254902,
+          51.5086259
+        ],
+        [
+          -0.1254481,
+          51.5086493
+        ],
+        [
+          -0.1253909,
+          51.508679
+        ],
+        [
+          -0.1253286,
+          51.5087114
+        ],
+        [
+          -0.125137,
+          51.5088126
+        ],
+        [
+          -0.1250955,
+          51.5088355
+        ],
+        [
+          -0.1246758,
+          51.5090425
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 72.971,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 498185199,
+      "source_url": "https://www.openstreetmap.org/way/498185199",
+      "source_timestamp": "2025-10-20 17:52:07+00:00",
+      "version": 6,
+      "nodes": [
+        3397689895,
+        107780,
+        2390036481,
+        9344627749,
+        2390036490,
+        2390036495,
+        256794593
+      ],
+      "coordinates": [
+        [
+          -0.126386,
+          51.5080483
+        ],
+        [
+          -0.126498,
+          51.5079897
+        ],
+        [
+          -0.1267293,
+          51.5078715
+        ],
+        [
+          -0.1267714,
+          51.5078454
+        ],
+        [
+          -0.1268363,
+          51.5078038
+        ],
+        [
+          -0.126936,
+          51.5077421
+        ],
+        [
+          -0.1270541,
+          51.5076831
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 61.61,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1229960688,
+      "source_url": "https://www.openstreetmap.org/way/1229960688",
+      "source_timestamp": "2026-10-23 21:00:36+00:00",
+      "version": 4,
+      "nodes": [
+        1497135177,
+        2612448628,
+        1106056856
+      ],
+      "coordinates": [
+        [
+          -0.1257197,
+          51.5085005
+        ],
+        [
+          -0.1255779,
+          51.5085772
+        ],
+        [
+          -0.1254902,
+          51.5086259
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 21.136,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 4615512,
+      "source_url": "https://www.openstreetmap.org/way/4615512",
+      "source_timestamp": "2025-09-26 09:12:07+00:00",
+      "version": 33,
+      "nodes": [
+        2586635284,
+        7005474685,
+        6863503654,
+        7005474687,
+        6863503678
+      ],
+      "coordinates": [
+        [
+          -0.1123814,
+          51.5135733
+        ],
+        [
+          -0.112424,
+          51.5135209
+        ],
+        [
+          -0.1124686,
+          51.513506
+        ],
+        [
+          -0.1125004,
+          51.5134962
+        ],
+        [
+          -0.1126017,
+          51.5135144
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "official_name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 19.785,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 732964442,
+      "source_url": "https://www.openstreetmap.org/way/732964442",
+      "source_timestamp": "2025-09-26 09:12:07+00:00",
+      "version": 9,
+      "nodes": [
+        6863503678,
+        7005474686,
+        33141175,
+        7005465884,
+        2586635284
+      ],
+      "coordinates": [
+        [
+          -0.1126017,
+          51.5135144
+        ],
+        [
+          -0.112542,
+          51.5135684
+        ],
+        [
+          -0.1125137,
+          51.513576
+        ],
+        [
+          -0.1124781,
+          51.5135819
+        ],
+        [
+          -0.1123814,
+          51.5135733
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "official_name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 18.73,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 431893905,
+      "source_url": "https://www.openstreetmap.org/way/431893905",
+      "source_timestamp": "2025-08-11 08:12:59+00:00",
+      "version": 4,
+      "nodes": [
+        2975783589,
+        3397689898
+      ],
+      "coordinates": [
+        [
+          -0.1252644,
+          51.5086545
+        ],
+        [
+          -0.1254525,
+          51.5085429
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "note:name",
+        "oneway",
+        "operator",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 17.985,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "note:name",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 230506728,
+      "source_url": "https://www.openstreetmap.org/way/230506728",
+      "source_timestamp": "2026-09-29 17:48:30+00:00",
+      "version": 16,
+      "nodes": [
+        256794594,
+        1274040747,
+        1274040745
+      ],
+      "coordinates": [
+        [
+          -0.1271581,
+          51.5075715
+        ],
+        [
+          -0.1272218,
+          51.5075085
+        ],
+        [
+          -0.1272837,
+          51.5074625
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "name:ja",
+        "oneway",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "smoothness",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 14.949,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 43154948,
+      "source_url": "https://www.openstreetmap.org/way/43154948",
+      "source_timestamp": "2026-09-29 17:48:30+00:00",
+      "version": 19,
+      "nodes": [
+        256794593,
+        12990758177,
+        256794594
+      ],
+      "coordinates": [
+        [
+          -0.1270541,
+          51.5076831
+        ],
+        [
+          -0.1271157,
+          51.507617
+        ],
+        [
+          -0.1271581,
+          51.5075715
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "3",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "maxspeed:type": "GB:zone20",
+        "name": "Strand",
+        "oneway": "yes",
+        "ref": "A4",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "alt_name",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "maxspeed:type",
+        "name",
+        "name:ja",
+        "oneway",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "source:maxspeed",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-strand"
+      ],
+      "source_length_m": 14.346,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975142231,
+      "source_url": "https://www.openstreetmap.org/way/975142231",
+      "source_timestamp": "2025-10-16 18:11:30+00:00",
+      "version": 3,
+      "nodes": [
+        7926506525,
+        7926506532,
+        7926506531,
+        9024139137
+      ],
+      "coordinates": [
+        [
+          -0.0950326,
+          51.5126543
+        ],
+        [
+          -0.0951038,
+          51.5126343
+        ],
+        [
+          -0.0951636,
+          51.5126461
+        ],
+        [
+          -0.0953391,
+          51.5126808
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "dual_carriageway",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 22.49,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 7225343,
+      "source_url": "https://www.openstreetmap.org/way/7225343",
+      "source_timestamp": "2025-07-23 12:55:57+00:00",
+      "version": 22,
+      "nodes": [
+        18468958,
+        6369390691,
+        2387207418
+      ],
+      "coordinates": [
+        [
+          -0.0944844,
+          51.5125211
+        ],
+        [
+          -0.0943498,
+          51.5125337
+        ],
+        [
+          -0.0941992,
+          51.5125122
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 20.112,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1568077096,
+      "source_url": "https://www.openstreetmap.org/way/1568077096",
+      "source_timestamp": "2026-10-13 20:23:31+00:00",
+      "version": 1,
+      "nodes": [
+        14281746817,
+        1678227031,
+        14281746815
+      ],
+      "coordinates": [
+        [
+          -0.0870525,
+          51.5109669
+        ],
+        [
+          -0.0871134,
+          51.5109781
+        ],
+        [
+          -0.0871662,
+          51.5109889
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 8.241,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 1568077095,
+      "source_url": "https://www.openstreetmap.org/way/1568077095",
+      "source_timestamp": "2026-10-13 20:23:31+00:00",
+      "version": 1,
+      "nodes": [
+        14281746815,
+        5141354328,
+        5141354331
+      ],
+      "coordinates": [
+        [
+          -0.0871662,
+          51.5109889
+        ],
+        [
+          -0.0871807,
+          51.5109919
+        ],
+        [
+          -0.0872455,
+          51.5110368
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "dual_carriageway",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "proposed:cycleway:left",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 7.768,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "oneway",
+        "proposed:cycleway:left"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 975142222,
+      "source_url": "https://www.openstreetmap.org/way/975142222",
+      "source_timestamp": "2025-07-23 12:55:57+00:00",
+      "version": 4,
+      "nodes": [
+        1678155318,
+        2387207426
+      ],
+      "coordinates": [
+        [
+          -0.0932295,
+          51.5122653
+        ],
+        [
+          -0.0933281,
+          51.5122631
+        ]
+      ],
+      "tags": {
+        "highway": "tertiary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Cannon Street",
+        "oneway": "yes",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "dual_carriageway",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "postal_code",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata",
+        "wikipedia"
+      ],
+      "identity_keys": [
+        "ldn-cannon_st"
+      ],
+      "source_length_m": 6.828,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v53); approximate profile retained elsewhere; additional partial v56 source segments; additional partial v57 transition centerlines",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 43405498,
+      "source_url": "https://www.openstreetmap.org/way/43405498",
+      "source_timestamp": "2024-01-25 03:42:08+00:00",
+      "version": 22,
+      "nodes": [
+        2964510101,
+        11548709377,
+        11548709371,
+        1953749529,
+        1812793681,
+        11548709056,
+        1953721138,
+        3252174111,
+        3252174131
+      ],
+      "coordinates": [
+        [
+          -0.1160102,
+          51.5008255
+        ],
+        [
+          -0.1159854,
+          51.5008476
+        ],
+        [
+          -0.115968,
+          51.5008698
+        ],
+        [
+          -0.1159539,
+          51.5009019
+        ],
+        [
+          -0.1159512,
+          51.500937
+        ],
+        [
+          -0.1159586,
+          51.5009628
+        ],
+        [
+          -0.1159727,
+          51.5010008
+        ],
+        [
+          -0.1159881,
+          51.5010275
+        ],
+        [
+          -0.1160129,
+          51.5010509
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lanes": "1",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Addington Street",
+        "oneway": "yes",
+        "ref": "A3200",
+        "sidewalk": "left",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:left",
+        "highway",
+        "lanes",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "ref",
+        "sidewalk",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-addington_st"
+      ],
+      "source_length_m": 26.875,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v55)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:left",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 25948549,
+      "source_url": "https://www.openstreetmap.org/way/25948549",
+      "source_timestamp": "2026-10-08 10:53:35+00:00",
+      "version": 27,
+      "nodes": [
+        340512132,
+        368369146,
+        5842316667,
+        285894129
+      ],
+      "coordinates": [
+        [
+          -0.0808117,
+          51.502074
+        ],
+        [
+          -0.080997,
+          51.5020993
+        ],
+        [
+          -0.0813164,
+          51.502185
+        ],
+        [
+          -0.0818581,
+          51.5023169
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Crucifix Lane",
+        "oneway": "yes",
+        "ref": "A2207",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "parking:both",
+        "ref",
+        "sidewalk:both",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-crucifix_ln"
+      ],
+      "source_length_m": 77.467,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v58)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "oneway",
+        "parking:both"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 245384520,
+      "source_url": "https://www.openstreetmap.org/way/245384520",
+      "source_timestamp": "2025-01-09 20:17:55+00:00",
+      "version": 12,
+      "nodes": [
+        2525918305,
+        108106,
+        1782020000
+      ],
+      "coordinates": [
+        [
+          -0.1276057,
+          51.5002876
+        ],
+        [
+          -0.1275575,
+          51.500339
+        ],
+        [
+          -0.1275289,
+          51.5003775
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Broad Sanctuary",
+        "oneway": "yes",
+        "ref": "A302",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "dual_carriageway",
+        "highway",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "postal_code",
+        "ref",
+        "shoulder",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface",
+        "wikidata"
+      ],
+      "identity_keys": [
+        "ldn-broad_sanctuary"
+      ],
+      "source_length_m": 11.335,
+      "baseline_mapping": "Bundled OSM public surface centerline (partial v58)",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "dual_carriageway",
+        "oneway"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    },
+    {
+      "source_id": 797871217,
+      "source_url": "https://www.openstreetmap.org/way/797871217",
+      "source_timestamp": "2026-10-08 10:53:35+00:00",
+      "version": 9,
+      "nodes": [
+        451698279,
+        7236168182,
+        869984180,
+        4087644124,
+        869984207,
+        283068686,
+        13726939468,
+        106290413
+      ],
+      "coordinates": [
+        [
+          -0.0784133,
+          51.5014337
+        ],
+        [
+          -0.078438,
+          51.501445
+        ],
+        [
+          -0.0785563,
+          51.5015093
+        ],
+        [
+          -0.0786414,
+          51.5015571
+        ],
+        [
+          -0.0794389,
+          51.5019568
+        ],
+        [
+          -0.0794663,
+          51.5019712
+        ],
+        [
+          -0.0794987,
+          51.5019875
+        ],
+        [
+          -0.0796689,
+          51.5020734
+        ]
+      ],
+      "tags": {
+        "highway": "primary",
+        "lit": "yes",
+        "maxspeed": "20 mph",
+        "name": "Druid Street",
+        "oneway": "yes",
+        "ref": "A2207",
+        "surface": "asphalt"
+      },
+      "tag_keys": [
+        "cycleway:both",
+        "highway",
+        "lane_markings",
+        "lit",
+        "maxspeed",
+        "name",
+        "oneway",
+        "operator",
+        "operator:wikidata",
+        "parking:left",
+        "parking:right",
+        "parking:right:orientation",
+        "postal_code",
+        "ref",
+        "sidewalk:left",
+        "sidewalk:right",
+        "surface"
+      ],
+      "identity_keys": [
+        "ldn-druid_st"
+      ],
+      "source_length_m": 112.328,
+      "baseline_mapping": "Bundled OSM public surface centerline; additional v58 partial surface",
+      "entire_way_inside_offline": true,
+      "review_flags": [
+        "HOLD: source geometry reference only; route/grade/lane and continuity review needed",
+        "cycleway:both",
+        "oneway",
+        "parking:left",
+        "parking:right",
+        "parking:right:orientation"
+      ],
+      "runtime_mapped": false,
+      "gameplay_verified": false
+    }
+  ],
+  "source_results": {
+    "ways": 35,
+    "identities": 13,
+    "edges": 104,
+    "length": 1025.2208225737427,
+    "samples": 312,
+    "before": 195,
+    "after": 312,
+    "geometryBefore": 7341,
+    "geometryAfter": 7445,
+    "junctionsBefore": 711,
+    "junctionsAfter": 715,
+    "newJunctions": [
+      "160.3677288116816,-136.39115132365706:DUNCANNON STREET|STRAND",
+      "35.84633231685459,-6.953623426450816:CHARING CROSS|STRAND",
+      "3355.77352760636,603.9972936655553:BRUNSWICK COURT|DRUID STREET",
+      "51.78729280484555,-31.49713267009519:STRAND|TRAFALGAR SQUARE",
+      "114.30140788928462,711.1943523977857:BRIDGE STREET|PARLIAMENT STREET|SAINT MARGARET STREET"
+    ],
+    "replaced": [
+      "114.30140788928462,711.1943523977857:BRIDGE STREET|PARLIAMENT STREET"
+    ],
+    "stats": [
+      {
+        "id": 1394025451,
+        "name": "Lombard Street",
+        "edges": 2,
+        "length": 51.98712256848878,
+        "before": 6,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 777563016,
+        "name": "Victoria Embankment",
+        "edges": 3,
+        "length": 21.38251713321735,
+        "before": 9,
+        "after": 9,
+        "samples": 9
+      },
+      {
+        "id": 424889285,
+        "name": "Victoria Embankment",
+        "edges": 3,
+        "length": 17.850702461784827,
+        "before": 9,
+        "after": 9,
+        "samples": 9
+      },
+      {
+        "id": 888778658,
+        "name": "Victoria Embankment",
+        "edges": 3,
+        "length": 13.916240874054559,
+        "before": 9,
+        "after": 9,
+        "samples": 9
+      },
+      {
+        "id": 776641655,
+        "name": "York Road",
+        "edges": 3,
+        "length": 33.89579485286516,
+        "before": 9,
+        "after": 9,
+        "samples": 9
+      },
+      {
+        "id": 507934069,
+        "name": "York Road",
+        "edges": 4,
+        "length": 24.629720703778997,
+        "before": 12,
+        "after": 12,
+        "samples": 12
+      },
+      {
+        "id": 776641653,
+        "name": "York Road",
+        "edges": 2,
+        "length": 23.8645710609466,
+        "before": 6,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 564897400,
+        "name": "York Road",
+        "edges": 2,
+        "length": 9.90314765790692,
+        "before": 6,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 646115279,
+        "name": "York Road",
+        "edges": 2,
+        "length": 9.2571199095057,
+        "before": 6,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 399063907,
+        "name": "Byward Street",
+        "edges": 7,
+        "length": 87.67209234533783,
+        "before": 16,
+        "after": 21,
+        "samples": 21
+      },
+      {
+        "id": 406370789,
+        "name": "Saint Margaret Street",
+        "edges": 1,
+        "length": 5.510227418369614,
+        "before": 0,
+        "after": 3,
+        "samples": 3
+      },
+      {
+        "id": 1233542561,
+        "name": "Waterloo Road",
+        "edges": 1,
+        "length": 14.449739089594118,
+        "before": 3,
+        "after": 3,
+        "samples": 3
+      },
+      {
+        "id": 1119263277,
+        "name": "Waterloo Road",
+        "edges": 2,
+        "length": 12.507195567379174,
+        "before": 6,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 542594211,
+        "name": "Waterloo Road",
+        "edges": 1,
+        "length": 6.819910439004574,
+        "before": 3,
+        "after": 3,
+        "samples": 3
+      },
+      {
+        "id": 697252314,
+        "name": "Aldwych",
+        "edges": 3,
+        "length": 37.46776864444334,
+        "before": 4,
+        "after": 9,
+        "samples": 9
+      },
+      {
+        "id": 976825076,
+        "name": "Aldwych",
+        "edges": 1,
+        "length": 17.79486125615593,
+        "before": 0,
+        "after": 3,
+        "samples": 3
+      },
+      {
+        "id": 975104461,
+        "name": "Aldwych",
+        "edges": 2,
+        "length": 15.156636928463225,
+        "before": 0,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 23715311,
+        "name": "Strand",
+        "edges": 5,
+        "length": 85.03401085740924,
+        "before": 0,
+        "after": 15,
+        "samples": 15
+      },
+      {
+        "id": 239318974,
+        "name": "Strand",
+        "edges": 6,
+        "length": 73.12702948097106,
+        "before": 0,
+        "after": 18,
+        "samples": 18
+      },
+      {
+        "id": 498185199,
+        "name": "Strand",
+        "edges": 6,
+        "length": 61.73601154913425,
+        "before": 0,
+        "after": 18,
+        "samples": 18
+      },
+      {
+        "id": 1229960688,
+        "name": "Strand",
+        "edges": 2,
+        "length": 21.179288549017052,
+        "before": 0,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 4615512,
+        "name": "Strand",
+        "edges": 4,
+        "length": 19.830905427988434,
+        "before": 12,
+        "after": 12,
+        "samples": 12
+      },
+      {
+        "id": 732964442,
+        "name": "Strand",
+        "edges": 4,
+        "length": 18.777093494140114,
+        "before": 12,
+        "after": 12,
+        "samples": 12
+      },
+      {
+        "id": 431893905,
+        "name": "Strand",
+        "edges": 1,
+        "length": 18.020019086499854,
+        "before": 0,
+        "after": 3,
+        "samples": 3
+      },
+      {
+        "id": 230506728,
+        "name": "Strand",
+        "edges": 2,
+        "length": 14.970911226107235,
+        "before": 0,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 43154948,
+        "name": "Strand",
+        "edges": 2,
+        "length": 14.363301917109508,
+        "before": 0,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 975142231,
+        "name": "Cannon Street",
+        "edges": 3,
+        "length": 22.55739581676547,
+        "before": 9,
+        "after": 9,
+        "samples": 9
+      },
+      {
+        "id": 7225343,
+        "name": "Cannon Street",
+        "edges": 2,
+        "length": 20.175914093304804,
+        "before": 6,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 1568077096,
+        "name": "Cannon Street",
+        "edges": 2,
+        "length": 8.265803787254086,
+        "before": 6,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 1568077095,
+        "name": "Cannon Street",
+        "edges": 2,
+        "length": 7.783409830374556,
+        "before": 6,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 975142222,
+        "name": "Cannon Street",
+        "edges": 1,
+        "length": 6.850100472532977,
+        "before": 3,
+        "after": 3,
+        "samples": 3
+      },
+      {
+        "id": 43405498,
+        "name": "Addington Street",
+        "edges": 8,
+        "length": 26.898261855580362,
+        "before": 21,
+        "after": 24,
+        "samples": 24
+      },
+      {
+        "id": 25948549,
+        "name": "Crucifix Lane",
+        "edges": 3,
+        "length": 77.67967182197623,
+        "before": 0,
+        "after": 9,
+        "samples": 9
+      },
+      {
+        "id": 245384520,
+        "name": "Broad Sanctuary",
+        "edges": 2,
+        "length": 11.347167041021955,
+        "before": 6,
+        "after": 6,
+        "samples": 6
+      },
+      {
+        "id": 797871217,
+        "name": "Druid Street",
+        "edges": 7,
+        "length": 112.55915735525898,
+        "before": 10,
+        "after": 21,
+        "samples": 21
+      }
+    ]
+  },
+  "existing_label_controls": {
+    "controls": 22011,
+    "changed": []
+  },
+  "i70": {
+    "reference": 1002,
+    "paired": 505,
+    "missing": 497,
+    "qualified": 504,
+    "heldSameId": 1,
+    "sections": {
+      "0": {
+        "samples": 100,
+        "paired": 21,
+        "eligible": 21,
+        "unpaired": 79,
+        "held": 0
+      },
+      "25": {
+        "samples": 100,
+        "paired": 49,
+        "eligible": 49,
+        "unpaired": 51,
+        "held": 0
+      },
+      "50": {
+        "samples": 100,
+        "paired": 68,
+        "eligible": 68,
+        "unpaired": 32,
+        "held": 0
+      },
+      "75": {
+        "samples": 100,
+        "paired": 73,
+        "eligible": 73,
+        "unpaired": 27,
+        "held": 0
+      },
+      "100": {
+        "samples": 100,
+        "paired": 60,
+        "eligible": 59,
+        "unpaired": 40,
+        "held": 1
+      },
+      "125": {
+        "samples": 100,
+        "paired": 58,
+        "eligible": 58,
+        "unpaired": 42,
+        "held": 0
+      },
+      "150": {
+        "samples": 100,
+        "paired": 71,
+        "eligible": 71,
+        "unpaired": 29,
+        "held": 0
+      },
+      "175": {
+        "samples": 100,
+        "paired": 66,
+        "eligible": 66,
+        "unpaired": 34,
+        "held": 0
+      },
+      "200": {
+        "samples": 100,
+        "paired": 33,
+        "eligible": 33,
+        "unpaired": 67,
+        "held": 0
+      },
+      "225": {
+        "samples": 100,
+        "paired": 6,
+        "eligible": 6,
+        "unpaired": 94,
+        "held": 0
+      },
+      "250": {
+        "samples": 2,
+        "paired": 0,
+        "eligible": 0,
+        "unpaired": 2,
+        "held": 0
+      }
+    },
+    "uncoveredRuns": [
+      {
+        "from": 233.75,
+        "to": 250.06,
+        "samples": 67,
+        "maxNearestOffset": 69.042
+      },
+      {
+        "from": 0,
+        "to": 9.5,
+        "samples": 39,
+        "maxNearestOffset": 27.539
+      },
+      {
+        "from": 124,
+        "to": 127.5,
+        "samples": 15,
+        "maxNearestOffset": 9.026
+      },
+      {
+        "from": 30.75,
+        "to": 34,
+        "samples": 14,
+        "maxNearestOffset": 30.629
+      },
+      {
+        "from": 207.75,
+        "to": 211,
+        "samples": 14,
+        "maxNearestOffset": 10.313
+      },
+      {
+        "from": 165.75,
+        "to": 168.5,
+        "samples": 12,
+        "maxNearestOffset": 31.867
+      },
+      {
+        "from": 36.5,
+        "to": 38.75,
+        "samples": 10,
+        "maxNearestOffset": 39.406
+      },
+      {
+        "from": 191.75,
+        "to": 194,
+        "samples": 10,
+        "maxNearestOffset": 9.957
+      },
+      {
+        "from": 227.75,
+        "to": 230,
+        "samples": 10,
+        "maxNearestOffset": 19.108
+      },
+      {
+        "from": 231,
+        "to": 233.25,
+        "samples": 10,
+        "maxNearestOffset": 12.941
+      },
+      {
+        "from": 13.75,
+        "to": 15.75,
+        "samples": 9,
+        "maxNearestOffset": 8.095
+      },
+      {
+        "from": 198.5,
+        "to": 200.5,
+        "samples": 9,
+        "maxNearestOffset": 10.744
+      },
+      {
+        "from": 217.25,
+        "to": 219.25,
+        "samples": 9,
+        "maxNearestOffset": 10.4
+      },
+      {
+        "from": 203.25,
+        "to": 205,
+        "samples": 8,
+        "maxNearestOffset": 11.049
+      },
+      {
+        "from": 130.25,
+        "to": 131.5,
+        "samples": 6,
+        "maxNearestOffset": 10.089
+      },
+      {
+        "from": 205.75,
+        "to": 207,
+        "samples": 6,
+        "maxNearestOffset": 11.392
+      },
+      {
+        "from": 10.5,
+        "to": 11.5,
+        "samples": 5,
+        "maxNearestOffset": 8.66
+      },
+      {
+        "from": 16.25,
+        "to": 17.25,
+        "samples": 5,
+        "maxNearestOffset": 9.115
+      },
+      {
+        "from": 21.25,
+        "to": 22.25,
+        "samples": 5,
+        "maxNearestOffset": 9.349
+      },
+      {
+        "from": 71,
+        "to": 72,
+        "samples": 5,
+        "maxNearestOffset": 10.135
+      },
+      {
+        "from": 97.5,
+        "to": 98.5,
+        "samples": 5,
+        "maxNearestOffset": 10.618
+      },
+      {
+        "from": 101.25,
+        "to": 102.25,
+        "samples": 5,
+        "maxNearestOffset": 10.173
+      },
+      {
+        "from": 103,
+        "to": 104,
+        "samples": 5,
+        "maxNearestOffset": 8.905
+      },
+      {
+        "from": 111,
+        "to": 112,
+        "samples": 5,
+        "maxNearestOffset": 9.915
+      },
+      {
+        "from": 115,
+        "to": 116,
+        "samples": 5,
+        "maxNearestOffset": 10.066
+      },
+      {
+        "from": 128.25,
+        "to": 129.25,
+        "samples": 5,
+        "maxNearestOffset": 41.443
+      },
+      {
+        "from": 137.25,
+        "to": 138.25,
+        "samples": 5,
+        "maxNearestOffset": 11.225
+      },
+      {
+        "from": 147.5,
+        "to": 148.5,
+        "samples": 5,
+        "maxNearestOffset": 9.996
+      },
+      {
+        "from": 174.5,
+        "to": 175.5,
+        "samples": 5,
+        "maxNearestOffset": 11.139
+      },
+      {
+        "from": 183.25,
+        "to": 184.25,
+        "samples": 5,
+        "maxNearestOffset": 9.655
+      },
+      {
+        "from": 215.5,
+        "to": 216.5,
+        "samples": 5,
+        "maxNearestOffset": 9.276
+      },
+      {
+        "from": 223,
+        "to": 224,
+        "samples": 5,
+        "maxNearestOffset": 9.588
+      },
+      {
+        "from": 12.25,
+        "to": 13,
+        "samples": 4,
+        "maxNearestOffset": 8.127
+      },
+      {
+        "from": 18.25,
+        "to": 19,
+        "samples": 4,
+        "maxNearestOffset": 8.227
+      },
+      {
+        "from": 20,
+        "to": 20.75,
+        "samples": 4,
+        "maxNearestOffset": 8.818
+      },
+      {
+        "from": 24,
+        "to": 24.75,
+        "samples": 4,
+        "maxNearestOffset": 10.388
+      },
+      {
+        "from": 27.75,
+        "to": 28.5,
+        "samples": 4,
+        "maxNearestOffset": 15.848
+      },
+      {
+        "from": 40.75,
+        "to": 41.5,
+        "samples": 4,
+        "maxNearestOffset": 10.616
+      },
+      {
+        "from": 45,
+        "to": 45.75,
+        "samples": 4,
+        "maxNearestOffset": 10.188
+      },
+      {
+        "from": 49,
+        "to": 49.75,
+        "samples": 4,
+        "maxNearestOffset": 9.824
+      },
+      {
+        "from": 52.5,
+        "to": 53.25,
+        "samples": 4,
+        "maxNearestOffset": 10.516
+      },
+      {
+        "from": 58.25,
+        "to": 59,
+        "samples": 4,
+        "maxNearestOffset": 11.471
+      },
+      {
+        "from": 62.25,
+        "to": 63,
+        "samples": 4,
+        "maxNearestOffset": 9.744
+      },
+      {
+        "from": 66.5,
+        "to": 67.25,
+        "samples": 4,
+        "maxNearestOffset": 11.312
+      },
+      {
+        "from": 74.25,
+        "to": 75,
+        "samples": 4,
+        "maxNearestOffset": 10.407
+      },
+      {
+        "from": 77.75,
+        "to": 78.5,
+        "samples": 4,
+        "maxNearestOffset": 10.102
+      },
+      {
+        "from": 84.25,
+        "to": 85,
+        "samples": 4,
+        "maxNearestOffset": 9.629
+      },
+      {
+        "from": 89.5,
+        "to": 90.25,
+        "samples": 4,
+        "maxNearestOffset": 9.932
+      },
+      {
+        "from": 106,
+        "to": 106.75,
+        "samples": 4,
+        "maxNearestOffset": 10.03
+      },
+      {
+        "from": 117.25,
+        "to": 118,
+        "samples": 4,
+        "maxNearestOffset": 10.054
+      },
+      {
+        "from": 120.75,
+        "to": 121.5,
+        "samples": 4,
+        "maxNearestOffset": 9.073
+      },
+      {
+        "from": 133.25,
+        "to": 134,
+        "samples": 4,
+        "maxNearestOffset": 10.009
+      },
+      {
+        "from": 143.75,
+        "to": 144.5,
+        "samples": 4,
+        "maxNearestOffset": 9.919
+      },
+      {
+        "from": 155,
+        "to": 155.75,
+        "samples": 4,
+        "maxNearestOffset": 9.992
+      },
+      {
+        "from": 161,
+        "to": 161.75,
+        "samples": 4,
+        "maxNearestOffset": 10.475
+      },
+      {
+        "from": 170,
+        "to": 170.75,
+        "samples": 4,
+        "maxNearestOffset": 9.48
+      },
+      {
+        "from": 179.5,
+        "to": 180.25,
+        "samples": 4,
+        "maxNearestOffset": 11.412
+      },
+      {
+        "from": 188,
+        "to": 188.75,
+        "samples": 4,
+        "maxNearestOffset": 10.043
+      },
+      {
+        "from": 211.5,
+        "to": 212.25,
+        "samples": 4,
+        "maxNearestOffset": 8.873
+      },
+      {
+        "from": 213.5,
+        "to": 214.25,
+        "samples": 4,
+        "maxNearestOffset": 9.719
+      },
+      {
+        "from": 220,
+        "to": 220.75,
+        "samples": 4,
+        "maxNearestOffset": 8.665
+      },
+      {
+        "from": 221.75,
+        "to": 222.5,
+        "samples": 4,
+        "maxNearestOffset": 9.851
+      },
+      {
+        "from": 224.75,
+        "to": 225.5,
+        "samples": 4,
+        "maxNearestOffset": 8.134
+      },
+      {
+        "from": 226.5,
+        "to": 227.25,
+        "samples": 4,
+        "maxNearestOffset": 10.415
+      },
+      {
+        "from": 76.5,
+        "to": 77,
+        "samples": 3,
+        "maxNearestOffset": 10.927
+      },
+      {
+        "from": 25.25,
+        "to": 25.5,
+        "samples": 2,
+        "maxNearestOffset": 8.215
+      },
+      {
+        "from": 29.75,
+        "to": 30,
+        "samples": 2,
+        "maxNearestOffset": 34.221
+      },
+      {
+        "from": 39.25,
+        "to": 39.5,
+        "samples": 2,
+        "maxNearestOffset": 11.687
+      },
+      {
+        "from": 83.25,
+        "to": 83.5,
+        "samples": 2,
+        "maxNearestOffset": 9.076
+      },
+      {
+        "from": 26.75,
+        "to": 26.75,
+        "samples": 1,
+        "maxNearestOffset": 19.343
+      },
+      {
+        "from": 34.5,
+        "to": 34.5,
+        "samples": 1,
+        "maxNearestOffset": 17.501
+      },
+      {
+        "from": 42.25,
+        "to": 42.25,
+        "samples": 1,
+        "maxNearestOffset": 9.728
+      },
+      {
+        "from": 43.25,
+        "to": 43.25,
+        "samples": 1,
+        "maxNearestOffset": 9.148
+      },
+      {
+        "from": 47.5,
+        "to": 47.5,
+        "samples": 1,
+        "maxNearestOffset": 0.924
+      },
+      {
+        "from": 50.5,
+        "to": 50.5,
+        "samples": 1,
+        "maxNearestOffset": 7.553
+      },
+      {
+        "from": 56.5,
+        "to": 56.5,
+        "samples": 1,
+        "maxNearestOffset": 9.25
+      },
+      {
+        "from": 57.75,
+        "to": 57.75,
+        "samples": 1,
+        "maxNearestOffset": 7.983
+      },
+      {
+        "from": 59.5,
+        "to": 59.5,
+        "samples": 1,
+        "maxNearestOffset": 14.687
+      },
+      {
+        "from": 60.75,
+        "to": 60.75,
+        "samples": 1,
+        "maxNearestOffset": 8.535
+      },
+      {
+        "from": 68.5,
+        "to": 68.5,
+        "samples": 1,
+        "maxNearestOffset": 8.119
+      },
+      {
+        "from": 69.75,
+        "to": 69.75,
+        "samples": 1,
+        "maxNearestOffset": 8.763
+      },
+      {
+        "from": 72.75,
+        "to": 72.75,
+        "samples": 1,
+        "maxNearestOffset": 9.085
+      },
+      {
+        "from": 81.25,
+        "to": 81.25,
+        "samples": 1,
+        "maxNearestOffset": 8.375
+      },
+      {
+        "from": 82.25,
+        "to": 82.25,
+        "samples": 1,
+        "maxNearestOffset": 7.705
+      },
+      {
+        "from": 91,
+        "to": 91,
+        "samples": 1,
+        "maxNearestOffset": 4.783
+      },
+      {
+        "from": 96.5,
+        "to": 96.5,
+        "samples": 1,
+        "maxNearestOffset": 7.742
+      },
+      {
+        "from": 105.5,
+        "to": 105.5,
+        "samples": 1,
+        "maxNearestOffset": 8.808
+      },
+      {
+        "from": 107.25,
+        "to": 107.25,
+        "samples": 1,
+        "maxNearestOffset": 8.616
+      },
+      {
+        "from": 108.75,
+        "to": 108.75,
+        "samples": 1,
+        "maxNearestOffset": 8.984
+      },
+      {
+        "from": 116.5,
+        "to": 116.5,
+        "samples": 1,
+        "maxNearestOffset": 5.376
+      },
+      {
+        "from": 139,
+        "to": 139,
+        "samples": 1,
+        "maxNearestOffset": 10.461
+      },
+      {
+        "from": 146.25,
+        "to": 146.25,
+        "samples": 1,
+        "maxNearestOffset": 11.244
+      },
+      {
+        "from": 152.75,
+        "to": 152.75,
+        "samples": 1,
+        "maxNearestOffset": 33.919
+      },
+      {
+        "from": 157.25,
+        "to": 157.25,
+        "samples": 1,
+        "maxNearestOffset": 9.283
+      },
+      {
+        "from": 159.5,
+        "to": 159.5,
+        "samples": 1,
+        "maxNearestOffset": 9.627
+      },
+      {
+        "from": 182.5,
+        "to": 182.5,
+        "samples": 1,
+        "maxNearestOffset": 9.309
+      },
+      {
+        "from": 187.25,
+        "to": 187.25,
+        "samples": 1,
+        "maxNearestOffset": 7.485
+      },
+      {
+        "from": 226,
+        "to": 226,
+        "samples": 1,
+        "maxNearestOffset": 9.541
+      },
+      {
+        "from": 230.5,
+        "to": 230.5,
+        "samples": 1,
+        "maxNearestOffset": 15.452
+      }
+    ],
+    "offsets": {
+      "paired": {
+        "n": 505,
+        "p50": 9.014,
+        "p95": 10.989,
+        "max": 14.185,
+        "above25": 0
+      },
+      "missing": {
+        "n": 497,
+        "p50": 8.616,
+        "p95": 26.685,
+        "max": 69.042,
+        "above25": 26
+      }
+    }
+  }
+}
