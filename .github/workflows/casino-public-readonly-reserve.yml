@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@v4
         if: always()
         with:
-          ref: 671f3ad936f26e951d2f271687ea4f8ba22481da
+          ref: a559999e422f9ae46bb32b7e47c921cd32fdd00d
           path: pinned-baseline
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -39,7 +39,7 @@ jobs:
         if: always()
         working-directory: pinned-baseline
         env:
-          WORKERS_CI_COMMIT_SHA: 671f3ad936f26e951d2f271687ea4f8ba22481da
+          WORKERS_CI_COMMIT_SHA: a559999e422f9ae46bb32b7e47c921cd32fdd00d
         run: |
           npm install --no-audit --no-fund
           npm run build:casino
