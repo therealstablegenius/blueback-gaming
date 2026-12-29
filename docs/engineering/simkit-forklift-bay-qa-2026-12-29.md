@@ -1,0 +1,11 @@
+# Forklift physical bay integrity — 2026-12-29
+
+Reserve-only review; no professional competency, equipment or certification claim. Source school head `194eb8022aa24a0db9316f13481be3345e9e14d1`. Roster was read; adult-only tracks remain restricted and the least recently verified eligible workstream lacking an independent forklift PR is forklift. Do not merge/deploy.
+
+**Baseline reproduced against the actual model:** confirm pickup at (-5,-5), move to (-5,-3), then action still attaches virtual pallet and advances from task 1 to 2. Same missing recheck allows release after leaving the storage checkpoint. This is a toy action-state integrity defect, not validated forklift physics. Correct only the marked pickup/storage operations with current vehicle, cargo and bay proximity guards; failed action leaves world and score unchanged. Release places the virtual cargo at the verified current position within the bay, marks it stored, then detaches it so the parking maneuver does not drag it. Other labs retain original behavior.
+
+**Executed independently before commit:** V8 execution of exact source modules (export keywords stripped only for loading) reproduced the baseline and passed 111 assertions covering moves, rejected operations, held cargo, full completion and retained stored position. Native Node, full school packaged Chromium desktop/touch path and downloads are required by the dedicated reserve workflow; pending exact head. School QA run 52068503543 isolated original-browser job passed but whole integration stopped at existing test:azure failure; full casino build/release/SaaS checks skipped. Do not claim whole integration, physical-device measurements, device audio playback, or realistic load/stability.
+
+**Protocol limitations:** dimensionless model units and a 1.5-unit bay radius; no real geometry, validated collision hull, load mass, stability/tilt, certified dimensions, operational lift limits or fork hydraulics. Keep future physics calibration separate; no external data collection or real-world operational assessment.
+
+Next: confirm dedicated run on exact head, inspect artifacts; context-loss issue has independent work in #405/#463 and is not changed here; physical-device/performance, instructor review and cross-game integration pending.
