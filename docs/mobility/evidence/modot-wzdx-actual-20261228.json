@@ -1,0 +1,93 @@
+{
+  "requestStart": "2026-12-28T12:04:29Z",
+  "transport": {
+    "url": "https://traveler.modot.org/timconfig/feed/desktop/mo_wzdx.json",
+    "httpStatus": 200,
+    "bytes": 648572,
+    "contentType": "application/json",
+    "receivedAt": "2026-12-28T12:04:32Z"
+  },
+  "headers": {
+    "date": "Mon, 28 Dec 2026 12:04:31 GMT",
+    "content-type": "application/json",
+    "last-modified": "Mon, 28 Dec 2026 12:04:28 GMT"
+  },
+  "registry": {
+    "state": "missouri",
+    "issuingorganization": "Missouri DOT",
+    "feedname": "modot",
+    "url": {
+      "url": "https://traveler.modot.org/timconfig/feed/desktop/mo_wzdx.json"
+    },
+    "format": "json",
+    "active": true,
+    "datafeed_frequency_update": "3m",
+    "version": "4.1",
+    "needapikey": false
+  },
+  "result": {
+    "status": "QUALIFIED_CATALOG_ONLY",
+    "reason": "FIELD_STATE_AND_RUNTIME_NOT_VERIFIED",
+    "sourceClass": "ROAD_EVENT_CATALOG",
+    "observedPositions": 0,
+    "verifiedActiveWorkZones": 0,
+    "productionAdmitted": false,
+    "routeGeometryAdmitted": false,
+    "cacheAdmitted": false,
+    "feedGeneratedAt": "2026-12-28T12:04:28.2105604Z",
+    "sourceUpdatedAt": "2026-12-28T12:04:28.2105597Z",
+    "receivedAt": "2026-12-28T12:04:32Z",
+    "feedAgeMs": 3789.4396,
+    "sourceAgeMs": 3789.4403,
+    "publisher": "Missouri Department of Transportation",
+    "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "sourceVersion": "4.1",
+    "statewide": {
+      "records": 357,
+      "estimatedOrIncompleteDates": 357,
+      "unverifiedPositions": 357,
+      "missingEventUpdate": 357,
+      "invalidOrFutureEventUpdate": 0,
+      "staleEventUpdate": 0,
+      "freshEventUpdate": 0,
+      "invalidWindow": 3,
+      "windowIncludesReceipt": 349,
+      "futureWindow": 0,
+      "endedWindow": 5,
+      "allMetadataGates": 0,
+      "impacts": {
+        "all-lanes-closed": 69,
+        "some-lanes-closed": 184,
+        "all-lanes-open": 2,
+        "unknown": 102
+      }
+    },
+    "directI70": {
+      "records": 22,
+      "estimatedOrIncompleteDates": 22,
+      "unverifiedPositions": 22,
+      "missingEventUpdate": 22,
+      "invalidOrFutureEventUpdate": 0,
+      "staleEventUpdate": 0,
+      "freshEventUpdate": 0,
+      "invalidWindow": 0,
+      "windowIncludesReceipt": 22,
+      "futureWindow": 0,
+      "endedWindow": 0,
+      "allMetadataGates": 0,
+      "impacts": {
+        "all-lanes-closed": 0,
+        "some-lanes-closed": 18,
+        "all-lanes-open": 0,
+        "unknown": 4
+      }
+    },
+    "directI70Definition": "exact road_names member IS 70; not geometrically verified"
+  },
+  "notes": [
+    "single request; raw body not retained",
+    "receivedAt rounded to nearest second by host clock (seconds resolution); age uncertainty approximately 1 s",
+    "no event locations, IDs, descriptions or raw features retained",
+    "initial fail closed on non-positive date window; final aggregate diagnostic quarantines 3 equal-date windows, never treating them as active"
+  ]
+}

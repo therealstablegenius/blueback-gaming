@@ -1,0 +1,45 @@
+✔ nanosecond source order and exact time (2.448259ms)
+✔ reject time 2026-02-30T12:00:00Z (0.211669ms)
+✔ reject time 2026-12-28T24:00:00Z (0.109896ms)
+✔ reject time 2026-12-28T12:00:00+00:00 (0.089084ms)
+✔ reject time 2026-12-28 12:00:00Z (0.110016ms)
+✔ reject time 2026-12-28T12:00:00.1234567890Z (0.087612ms)
+✔ reject time 2026-12-28T12:00:60Z (0.077156ms)
+✔ reject time  (0.103146ms)
+✔ reject time null (0.227693ms)
+✔ fresh header does not qualify estimated event (1.374231ms)
+✔ exact road member, not substring or bare number (0.392942ms)
+✔ reject publisher (0.271839ms)
+✔ reject license (0.137627ms)
+✔ reject version (0.169015ms)
+✔ reject source (0.133641ms)
+✔ reject source late (0.140892ms)
+✔ reject stale boundary (0.123666ms)
+✔ reject future header (0.176987ms)
+✔ reject false flag missing (0.310568ms)
+✔ reject flag string (0.166851ms)
+✔ reject malformed time window (0.157036ms)
+✔ reject bad geometry (1.027799ms)
+✔ reject nonfinite (0.091678ms)
+✔ reject duplicate record (0.125919ms)
+✔ reject unknown impact (0.108905ms)
+✔ reject source mismatch (0.061202ms)
+✔ registry required and source pinned (0.043796ms)
+✔ redirected url and oversized metadata rejected (0.170777ms)
+✔ invalid receipt never substitutes wall clock (0.1596ms)
+✔ empty feed means empty catalog, not proof of no roadworks (0.147412ms)
+✔ future and expired windows separately counted (0.228975ms)
+✔ fresh event update without flags is insufficient (0.175986ms)
+✔ metadata completeness never promotes live verified or production (0.186561ms)
+✔ stale, future, malformed and absent event updates separated (0.218269ms)
+✔ feed receipt or property-level timestamp cannot backfill core lineage (0.170346ms)
+✔ output never emits source event IDs, descriptions or geometry (0.171818ms)
+✔ zero-length and reversed windows quarantined, never active (0.208955ms)
+ℹ tests 37
+ℹ suites 0
+ℹ pass 37
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 202.317926

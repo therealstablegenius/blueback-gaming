@@ -1,0 +1,71 @@
+wrong-route-tag REJECTED exit 1
+✖ exact road member, not substring or bare number (1.230474ms)
+ℹ fail 1
+✖ failing tests:
+✖ exact road member, not substring or bare number (1.230474ms)
+restamp-missing-event REJECTED exit 1
+✖ fresh header does not qualify estimated event (2.574259ms)
+✖ stale, future, malformed and absent event updates separated (0.459853ms)
+✖ feed receipt or property-level timestamp cannot backfill core lineage (0.454054ms)
+ℹ fail 3
+✖ failing tests:
+✖ fresh header does not qualify estimated event (2.574259ms)
+✖ stale, future, malformed and absent event updates separated (0.459853ms)
+✖ feed receipt or property-level timestamp cannot backfill core lineage (0.454054ms)
+unconditional-production-admission REJECTED exit 1
+✖ fresh header does not qualify estimated event (2.708862ms)
+✖ reject publisher (0.46475ms)
+✖ reject license (0.288895ms)
+✖ reject version (0.333132ms)
+✖ reject source (0.355195ms)
+✖ reject source late (0.230998ms)
+✖ reject stale boundary (0.214253ms)
+✖ reject future header (0.303498ms)
+✖ reject false flag missing (0.373443ms)
+✖ reject flag string (2.742823ms)
+✖ reject malformed time window (0.192951ms)
+✖ reject bad geometry (0.1393ms)
+✖ reject nonfinite (0.196366ms)
+✖ reject duplicate record (0.27846ms)
+✖ reject unknown impact (0.123346ms)
+✖ reject source mismatch (0.196626ms)
+✖ registry required and source pinned (0.186231ms)
+✖ redirected url and oversized metadata rejected (0.244999ms)
+✖ invalid receipt never substitutes wall clock (0.17245ms)
+✖ empty feed means empty catalog, not proof of no roadworks (0.223677ms)
+✖ metadata completeness never promotes live verified or production (0.645002ms)
+ℹ fail 21
+✖ failing tests:
+✖ fresh header does not qualify estimated event (2.708862ms)
+✖ reject publisher (0.46475ms)
+✖ reject license (0.288895ms)
+✖ reject version (0.333132ms)
+✖ reject source (0.355195ms)
+✖ reject source late (0.230998ms)
+✖ reject stale boundary (0.214253ms)
+✖ reject future header (0.303498ms)
+✖ reject false flag missing (0.373443ms)
+✖ reject flag string (2.742823ms)
+✖ reject malformed time window (0.192951ms)
+✖ reject bad geometry (0.1393ms)
+✖ reject nonfinite (0.196366ms)
+✖ reject duplicate record (0.27846ms)
+✖ reject unknown impact (0.123346ms)
+✖ reject source mismatch (0.196626ms)
+✖ registry required and source pinned (0.186231ms)
+✖ redirected url and oversized metadata rejected (0.244999ms)
+✖ invalid receipt never substitutes wall clock (0.17245ms)
+✖ empty feed means empty catalog, not proof of no roadworks (0.223677ms)
+✖ metadata completeness never promotes live verified or production (0.645002ms)
+treat-invalid-window-as-ended REJECTED exit 1
+✖ zero-length and reversed windows quarantined, never active (1.020628ms)
+ℹ fail 1
+✖ failing tests:
+✖ zero-length and reversed windows quarantined, never active (1.020628ms)
+loose-source-age REJECTED exit 1
+✖ reject stale boundary (2.116139ms)
+✖ stale, future, malformed and absent event updates separated (3.31134ms)
+ℹ fail 2
+✖ failing tests:
+✖ reject stale boundary (2.116139ms)
+✖ stale, future, malformed and absent event updates separated (3.31134ms)
