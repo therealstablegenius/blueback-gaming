@@ -11,7 +11,7 @@ function view(c){
  const draws=[],colors=[],texture={needsUpdate:false},lamp={color:{setHex:x=>colors.push(x)},emissive:{setHex:x=>colors.push(x)}};
  const noop=()=>{},g={fillRect:noop,save:noop,beginPath:noop,rect:noop,clip:noop,translate:noop,rotate:noop,moveTo:noop,lineTo:noop,stroke:noop,restore:noop,strokeRect:noop,fillText:(str,x,y)=>draws.push({str,x,y})};
  const fn=new Function('c','$','attitude','instrument','horizonTransform','ready','displayCtx','displayTexture','statusLamp','clear','controlStatus',
-  "let lastRead='',lastPanel='',lastLamp='';"+source.slice(a,b)+source.slice(p,q)+";return {metrics,paintPanel};");
+  "let lastRead='',lastPanel='',lastLamp='',pageAway=false;"+source.slice(a,b)+source.slice(p,q)+";return {metrics,paintPanel};");
  return {...fn(c,$,attitude,instrument,horizonTransform,true,g,texture,lamp,noop,noop),nodes,draws,colors,texture,$};
 }
 const step=c=>advance(c,16667,{pitch:.8,roll:.7});
@@ -28,3 +28,4 @@ test('held and stale states appear as distinct text plus physical lamp state',()
  assert.equal(v.$('sample-age').textContent,'133 ms');assert.ok(v.$('fault').textContent.includes('SIMULATED STALE'));assert.ok(v.draws.some(x=>x.str==='SIM STALE'));assert.equal(v.colors.at(-1),0xff775f);
  restore(c);v.metrics();v.paintPanel();assert.equal(v.$('sample-tick').textContent,'10');assert.equal(v.$('delivery-tick').textContent,'13');assert.equal(v.colors.at(-1),0x31c69c);
 });
+

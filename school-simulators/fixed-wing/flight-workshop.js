@@ -2,34 +2,41 @@ import * as THREE from './three.module.js';
 import {solo} from './motor-pool.js';
 import {create,start,pause,resume,advance,freeze,restore,attitude,record,horizonTransform,instrument} from './flight-workshop-core.js';
 const $=id=>document.getElementById(id),canvas=$('view');
-let c=create(),ready=false,renderer,scene,camera,rig,panel,yoke,lever,displayCtx,displayTexture,statusLamp,lastLamp='',lastStamp=null,raf=0,observer,lastRead='',lastPanel='';
+let c=create(),ready=false,pageAway=false,renderer,scene,camera,rig,panel,yoke,lever,displayCtx,displayTexture,statusLamp,lastLamp='',lastStamp=null,raf=0,observer,lastRead='',lastPanel='';
 const held=new Map(),bindings=[['Power +','KeyR'],['Power −','KeyF'],['Pitch up','KeyS'],['Pitch down','KeyW'],['Roll left','KeyA'],['Roll right','KeyD'],['Yaw left','KeyQ'],['Yaw right','KeyE']];
 const codes=new Set(bindings.map(x=>x[1]));
 function refreshHeld(){for(const b of $('controls').children)b.classList.toggle('active',[...held.values()].includes(b.dataset.key));}
 function clear(){held.clear();refreshHeld();}
-function setHeld(token,code){if(ready&&c.mode==='running'){held.set(token,code);refreshHeld();}}
-function release(token){held.delete(token);refreshHeld();}
+function setHeld(token,code){if(ready&&!pageAway&&c.mode==='running'){held.set(token,code);refreshHeld();}}
+function release(token,code){if(code!==undefined&&held.get(token)!==code)return;held.delete(token);refreshHeld();}
 for(const [name,code] of bindings){const b=document.createElement('button');b.textContent=name;b.dataset.key=code;b.setAttribute('aria-label',name+' ('+code.slice(-1)+')');b.disabled=true;$('controls').append(b);
- b.addEventListener('pointerdown',e=>{e.preventDefault();b.setPointerCapture(e.pointerId);setHeld('p'+e.pointerId,code);});
- for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>release('p'+e.pointerId));
- b.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();setHeld('b'+code,code);}});
- b.addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();release('b'+code);}});b.addEventListener('blur',()=>release('b'+code));
+ // A continuous command belongs to one captured pointer or one physical key.
+ // Multiple touch contacts are intentional; do not require isPrimary.
+ b.addEventListener('pointerdown',e=>{const token='p'+e.pointerId;if(!ready||pageAway||c.mode!=='running'||e.button!==0||held.has(token))return;e.preventDefault();
+  try{b.setPointerCapture(e.pointerId);}catch{return;}setHeld(token,code);});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>release('p'+e.pointerId,code));
+ // The primary mouse/pen button can be released during a chord without pointerup.
+ b.addEventListener('pointermove',e=>{if((e.buttons&1)===0)release('p'+e.pointerId,code);});
+ const buttonKey=e=>e.code==='Space'||e.code==='Enter';
+ b.addEventListener('keydown',e=>{if(buttonKey(e)){e.preventDefault();if(!e.repeat)setHeld('b'+code+':'+e.code,code);}});
+ b.addEventListener('keyup',e=>{if(buttonKey(e)){e.preventDefault();release('b'+code+':'+e.code,code);}});
+ b.addEventListener('blur',()=>{release('b'+code+':Space',code);release('b'+code+':Enter',code);});
 }
 function command(){const values=new Set(held.values()),axis=(a,b)=>+values.has(a)-+values.has(b);return {pitch:axis('KeyS','KeyW'),roll:axis('KeyD','KeyA'),rudder:axis('KeyE','KeyQ'),power:axis('KeyR','KeyF')};}
-addEventListener('keydown',e=>{if(document.activeElement===canvas&&codes.has(e.code)){e.preventDefault();setHeld('k'+e.code,e.code);}});
+addEventListener('keydown',e=>{if(document.activeElement===canvas&&codes.has(e.code)){e.preventDefault();if(!e.repeat)setHeld('k'+e.code,e.code);}});
 addEventListener('keyup',e=>release('k'+e.code));canvas.addEventListener('blur',clear);
 function suspend(){clear();pause(c);lastStamp=null;metrics();}
 addEventListener('blur',suspend);document.addEventListener('visibilitychange',()=>{if(document.hidden)suspend();});
-function controlStatus(){for(const b of $('controls').children)b.disabled=!ready||c.mode!=='running';
- $('start').disabled=!ready||c.mode!=='ready';$('pause').disabled=!ready||c.mode!=='running';$('resume').disabled=!ready||c.mode!=='paused';$('reset').disabled=!ready;$('freeze').disabled=!ready||c.mode!=='running'||!!c.frozen;$('restore').disabled=!ready||!c.frozen;$('export').disabled=!ready||c.tick===0;
+function controlStatus(){const blocked=!ready||pageAway;for(const b of $('controls').children)b.disabled=blocked||c.mode!=='running';
+ $('start').disabled=blocked||c.mode!=='ready';$('pause').disabled=blocked||c.mode!=='running';$('resume').disabled=blocked||c.mode!=='paused';$('reset').disabled=blocked;$('freeze').disabled=blocked||c.mode!=='running'||!!c.frozen;$('restore').disabled=blocked||!c.frozen;$('export').disabled=blocked||c.tick===0;
 }
-function action(fn,focus=false){if(!ready)return;clear();fn(c);lastStamp=null;metrics();if(focus)canvas.focus();}
+function action(fn,focus=false){if(!ready||pageAway)return;clear();fn(c);lastStamp=null;metrics();if(focus)canvas.focus();}
 $('start').onclick=()=>action(start,true);$('pause').onclick=()=>action(pause);$('resume').onclick=()=>action(resume,true);$('reset').onclick=()=>action(()=>{c=create();});$('freeze').onclick=()=>action(freeze);$('restore').onclick=()=>action(restore);
 $('narrate').onclick=()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance($('narration').textContent));}};
-$('export').onclick=()=>{if(!ready||!c.tick)return;const url=URL.createObjectURL(new Blob([JSON.stringify(record(c),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='blueback-fixed-wing-session.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('export').onclick=()=>{if(!ready||pageAway||!c.tick)return;const url=URL.createObjectURL(new Blob([JSON.stringify(record(c),null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='blueback-fixed-wing-session.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 const rad=180/Math.PI,deg=x=>Math.round(x*rad),pair=s=>deg(s.pitch)+'° / '+deg(s.roll)+'°';
 function metrics(){const s=c.state,i=instrument(c),d=attitude(c),values=[c.tick,Math.round(s.speed*1.94384)+' kt',Math.round(s.y)+' m',Math.round(s.throttle*100)+'%',((deg(s.yaw)%360+360)%360)+'°',pair(s),pair(d),String(i.measurementTick),String(i.deliveryTick),Math.round(i.ageTicks*1000/60)+' ms'];
- const k=values.join('|')+c.mode+i.status+ready;if(k===lastRead)return;lastRead=k;
+ const k=values.join('|')+c.mode+i.status+ready+pageAway;if(k===lastRead)return;lastRead=k;
  ['ticks','speed','height','power','heading','truth','display','sample-tick','delivery-tick','sample-age'].forEach((id,i)=>{$(id).textContent=values[i]});
  const status=({ready:'Ready · airborne setup',running:'Running · synthetic',paused:'Paused · resume explicitly',stopped:'Classroom envelope reached · reset'})[c.mode];if($('mode').textContent!==status)$('mode').textContent=status;
  const fault=i.status==='stale-held'?'SIMULATED STALE — held sample; reference continues.':i.status==='held'?'SIMULATED FREEZE — held sample; reference continues.':'Sampled attitude · synthetic 12 Hz, 3-tick delivery delay after initialization.';if($('fault').textContent!==fault)$('fault').textContent=fault;if(c.mode==='stopped')clear();controlStatus();
@@ -65,7 +72,7 @@ function pose(){const s=c.state;rig.position.set(s.x,s.y,s.z);rig.rotation.set(-
 }
 function resize(){if(!ready)return;const r=canvas.getBoundingClientRect();renderer.setSize(Math.max(1,r.width),Math.max(1,r.height),false);camera.aspect=r.width/Math.max(1,r.height);camera.updateProjectionMatrix();}
 function unavailable(){ready=false;suspend();$('graphics').textContent='3D unavailable · reload to restart';$('graphics').setAttribute('aria-invalid','true');controlStatus();cancelAnimationFrame(raf);observer?.disconnect();}
-function frame(now){if(!ready)return;const stamp=Math.round(now*1000),u=command();if(lastStamp!==null&&!document.hidden)advance(c,stamp-lastStamp,u);lastStamp=stamp;pose();metrics();renderer.render(scene,camera);raf=requestAnimationFrame(frame);}
+function frame(now){if(!ready||pageAway)return;const stamp=Math.round(now*1000),u=command();if(lastStamp!==null&&!document.hidden)advance(c,stamp-lastStamp,u);lastStamp=stamp;pose();metrics();renderer.render(scene,camera);raf=requestAnimationFrame(frame);}
 try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;scene=new THREE.Scene();scene.background=new THREE.Color(0xa8c9df);scene.fog=new THREE.FogExp2(0xa8c9df,.00037);camera=new THREE.PerspectiveCamera(61,1,.05,2400);scene.add(camera);scene.add(new THREE.HemisphereLight(0xe4f5ff,0x59746a,2.05));const light=new THREE.DirectionalLight(0xfff0d6,2.2);light.position.set(-80,160,60);scene.add(light);
  const field=material(0x557b57),road=material(0x56616a),stripe=material(0xe8e0c6),roof=material(0x71828d),wall=material(0xa6b0ab),meadow=material(0x71915f);
  box(scene,2800,.3,2800,0,-.16,0,field);box(scene,34,.08,700,0,.02,280,road);for(let z=-30;z<620;z+=24)box(scene,.8,.035,12,0,.09,z,stripe);
@@ -74,4 +81,9 @@ try{renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelR
  for(let i=0;i<12;i++){let x=(i%2?1:-1)*(240+(i*37)%430),z=-220+(i*103)%1000;box(scene,110,.06,93,x,.01,z,meadow);}
  rig=solo('plane',0x216c98,{detail:true,shadow:false});scene.add(rig);makePanel();ready=true;$('graphics').textContent='3D workspace ready';observer=new ResizeObserver(resize);observer.observe(canvas);resize();canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();unavailable();});metrics();raf=requestAnimationFrame(frame);
 }catch(e){unavailable();}
-addEventListener('pagehide',()=>{cancelAnimationFrame(raf);observer?.disconnect();clear();if('speechSynthesis'in window)speechSynthesis.cancel();renderer?.dispose();});
+// A cached history entry keeps its graphics resources, but not held input or elapsed time.
+addEventListener('pagehide',e=>{if(pageAway)return;pageAway=true;suspend();cancelAnimationFrame(raf);observer?.disconnect();
+ if('speechSynthesis'in window)speechSynthesis.cancel();
+ if(!e.persisted){ready=false;renderer?.dispose();}});
+addEventListener('pageshow',e=>{if(!e.persisted||!pageAway||!ready)return;pageAway=false;lastStamp=null;
+ observer?.observe(canvas);resize();metrics();raf=requestAnimationFrame(frame);});
