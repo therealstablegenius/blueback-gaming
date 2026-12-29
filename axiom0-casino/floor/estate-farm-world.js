@@ -56,3 +56,97 @@ export function buildTractor() {
   g.userData = { wheels, tools, setTool(name) { for (const [k, t] of Object.entries(tools)) t.visible = k === name; } };
   return g;
 }
+
+/**
+ * Original fictional galvanized stock tank, metres. Its envelope and the
+ * estate's interaction location deliberately match the former solid block.
+ * No external textures, product mesh, or real-world installation represented.
+ */
+export const TROUGH_SPEC = Object.freeze({
+  length: 4, width: 1.2, height: 0.8, waterY: 0.70,
+  wall: 0.045, corner: 0.23
+});
+function troughRing(length, width, radius, y, segments) {
+  const points = [];
+  for (let q = 0; q < 4; q++) {
+    const cx = (q === 0 || q === 3 ? 1 : -1) * (length / 2 - radius);
+    const cz = (q < 2 ? 1 : -1) * (width / 2 - radius);
+    for (let i = 0; i <= segments; i++) {
+      const angle = (q + i / segments) * Math.PI / 2;
+      points.push(cx + radius * Math.cos(angle), y, cz + radius * Math.sin(angle));
+    }
+  }
+  return points;
+}
+function troughGeometry(rings, segments, { bottom = false, top = false } = {}) {
+  const p = [], indices = [], colors = [];
+  const n = 4 * (segments + 1);
+  for (const [l, w, r, y, shade = 1] of rings) {
+    p.push(...troughRing(l, w, r, y, segments));
+    for (let i = 0; i < n; i++) colors.push(shade, shade, shade);
+  }
+  for (let j = 0; j < rings.length - 1; j++) {
+    for (let i = 0; i < n; i++) {
+      const a = j * n + i, b = j * n + (i + 1) % n, c = a + n, d = b + n;
+      indices.push(a, c, d, a, d, b);
+    }
+  }
+  function cap(j, upward) {
+    const center = p.length / 3;
+    p.push(0, rings[j][3], 0);
+    const shade = rings[j][4] ?? 1; colors.push(shade, shade, shade);
+    for (let i = 0; i < n; i++) {
+      const a = j * n + i, b = j * n + (i + 1) % n;
+      if (upward) indices.push(center, b, a); else indices.push(center, a, b);
+    }
+  }
+  if (bottom) cap(0, false);
+  if (top) cap(rings.length - 1, true);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geo.setIndex(indices); geo.computeVertexNormals(); geo.computeBoundingBox(); geo.computeBoundingSphere();
+  return geo;
+}
+
+/** Two opaque PBR draw batches. Mobile reduces only corner tessellation. */
+export function buildWaterTrough({ low = false } = {}) {
+  const { length: L, width: W, height: H, waterY: Y, wall: t, corner: r } = TROUGH_SPEC;
+  const segments = low ? 2 : 5;
+  // Grounded tapered base, gently pressed side ribs, rolled rim, inner wall
+  // and sealed basin floor. Rings run from exterior bottom up and back inside.
+  const rings = [
+    [L-.20,W-.20,r-.04,0,.68],
+    [L-.12,W-.12,r-.02,.035,.88],
+    [L-.12,W-.12,r-.02,.24,.90],
+    [L-.06,W-.06,r,.26,1],
+    [L-.06,W-.06,r,.30,.95],
+    [L-.12,W-.12,r-.02,.32,.88],
+    [L-.08,W-.08,r,.49,.90],
+    [L-.02,W-.02,r,.51,1],
+    [L-.02,W-.02,r,.55,.95],
+    [L-.08,W-.08,r,.57,.90],
+    [L-.06,W-.06,r,.73,.94],
+    [L,W,r,H-.035,1],
+    [L-.025,W-.025,r,H,1],
+    [L-2*t,W-2*t,r-t,H-.012,.94],
+    [L-2*t,W-2*t,r-t,H-.045,.86],
+    [L-.15,W-.15,r-.06,.30,.72],
+    [L-.20,W-.20,r-.08,.09,.67]
+  ];
+  const shell = new THREE.Mesh(troughGeometry(rings, segments, { bottom:true, top:true }),
+    new THREE.MeshStandardMaterial({ color:0x9da8a7, metalness:.48, roughness:.46, vertexColors:true }));
+  shell.name = 'stock-tank-shell'; shell.castShadow = true; shell.receiveShadow = true;
+  // Match the inner-wall section at Y, with a 1 mm nominal overlap so no bright
+  // seam is exposed. Surface remains a separate horizontal, opaque proxy.
+  const interp = (Y-.30)/(H-.045-.30);
+  const waterL = THREE.MathUtils.lerp(L-.15,L-2*t,interp)+.002;
+  const waterW = THREE.MathUtils.lerp(W-.15,W-2*t,interp)+.002;
+  const waterR = THREE.MathUtils.lerp(r-.06,r-t,interp)+.001;
+  const water = new THREE.Mesh(troughGeometry([[waterL,waterW,waterR,Y]], segments, {top:true}),
+    new THREE.MeshStandardMaterial({ color:0x426f79, roughness:.19, metalness:0 }));
+  water.name = 'stock-tank-water'; water.receiveShadow = true;
+  const group = new THREE.Group(); group.name = 'estate-water-trough';
+  group.add(shell,water);
+  return group;
+}
