@@ -1,0 +1,214 @@
+{
+  "asOf": "2026-12-28T20:56:00-06:00",
+  "method": "Exact model and test function bodies from parent and candidate executed in tool V8 with only ESM imports/exports removed; native environment unavailable (Noise relay reset). No Node, Chromium or GPU tests.",
+  "parent": "040e4aabf91dbf4429254e4c8b727bd7840c7896",
+  "main": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "school": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "baseline": {
+    "outcomes": [
+      {
+        "name": "neutral pitch: four equal blades and 0/90/180/270 azimuth",
+        "pass": true
+      },
+      {
+        "name": "collective moves all four blades equally and translates the plate",
+        "pass": true
+      },
+      {
+        "name": "cyclic produces opposite pairs; zero change in four-blade mean",
+        "pass": true
+      },
+      {
+        "name": "one full rotation is periodic",
+        "pass": true
+      },
+      {
+        "name": "cyclic clamped to unit disk and invalid input rejected atomically",
+        "pass": true
+      },
+      {
+        "name": "branch-independent ring and link endpoints on tilted plate and horn",
+        "pass": true
+      },
+      {
+        "name": "neutral cyclic leaves plate horizontal",
+        "pass": true
+      },
+      {
+        "name": "paused and invalid-time update leaves phase unchanged",
+        "pass": true
+      },
+      {
+        "name": "120 Hz deterministic phase under differently partitioned time",
+        "pass": true
+      },
+      {
+        "name": "catch-up bounded to twelve ticks and dropped time recorded",
+        "pass": true
+      },
+      {
+        "name": "manual phase wraps and clears residual tick state",
+        "pass": true
+      },
+      {
+        "name": "long-run rebasing maintains phase continuity",
+        "pass": true
+      }
+    ],
+    "measurements": {
+      "assemblyCases": 972,
+      "bladeCases": 3888,
+      "worstPlane": 1.249000902703301e-16,
+      "worstMean": 2.7755575615628914e-17,
+      "worstRadius": 2.220446049250313e-16,
+      "worstLink": 1.6653345369377348e-16,
+      "tolerance": 1e-10
+    }
+  },
+  "baselineAndCandidateSameGrid": {
+    "mins": 1.2369316876852976,
+    "maxs": 1.2369316876852985,
+    "err": 4.440892098500626e-16,
+    "mean": 0.11283046318379597,
+    "pair": 0.41484673878693457,
+    "minp": -6.147939651352427,
+    "maxp": 18.913021822767078,
+    "baseMin": 0.9811898314964144,
+    "baseMax": 1.3068548245092488,
+    "shown": [
+      "12.0°",
+      "18.9°",
+      "12.0°",
+      "5.5°"
+    ],
+    "link": 1.236931687685298
+  },
+  "candidate": {
+    "outcomes": [
+      {
+        "name": "neutral pitch: four equal blades and 0/90/180/270 azimuth",
+        "pass": true
+      },
+      {
+        "name": "collective moves all four blades equally and translates the plate",
+        "pass": true
+      },
+      {
+        "name": "cyclic tilts the plate and produces opposite pitch trends",
+        "pass": true
+      },
+      {
+        "name": "full collective-only sweep remains calibrated",
+        "pass": true
+      },
+      {
+        "name": "one full rotation is periodic",
+        "pass": true
+      },
+      {
+        "name": "cyclic clamped to unit disk and invalid input rejected atomically",
+        "pass": true
+      },
+      {
+        "name": "branch-independent ring and link endpoints on tilted plate and horn",
+        "pass": true
+      },
+      {
+        "name": "independent Cartesian bisection agrees with analytic branch",
+        "pass": true
+      },
+      {
+        "name": "phase continuity across wrap and no branch jumps",
+        "pass": true
+      },
+      {
+        "name": "corrupt nonfinite pose rejects rather than fabricating or stretching",
+        "pass": true
+      },
+      {
+        "name": "neutral cyclic leaves plate horizontal",
+        "pass": true
+      },
+      {
+        "name": "paused and invalid-time update leaves phase unchanged",
+        "pass": true
+      },
+      {
+        "name": "120 Hz deterministic phase under differently partitioned time",
+        "pass": true
+      },
+      {
+        "name": "catch-up bounded to twelve ticks and dropped time recorded",
+        "pass": true
+      },
+      {
+        "name": "manual phase wraps and clears residual tick state",
+        "pass": true
+      },
+      {
+        "name": "long-run rebasing maintains phase continuity",
+        "pass": true
+      }
+    ],
+    "measurements": {
+      "assemblyCases": 22500,
+      "bladeCases": 90000,
+      "oracleCases": 3888,
+      "worstPlane": 1.1796119636642288e-16,
+      "worstMean": 0.0019692630791074694,
+      "worstPair": 0.007240441482992854,
+      "worstRadius": 2.220446049250313e-16,
+      "worstHorn": 2.220446049250313e-16,
+      "worstLink": 4.440892098500626e-16,
+      "worstOracle": 2.0816681711721685e-15,
+      "minLink": 1.2369316876852976,
+      "maxLink": 1.2369316876852985,
+      "minPitchDegrees": -6.147939651352426,
+      "maxPitchDegrees": 18.913021822767078,
+      "tolerance": 1e-10
+    }
+  },
+  "staticChecks": {
+    "syntax": {
+      "core": true,
+      "app": true,
+      "test": true,
+      "browser": true
+    },
+    "missing": [],
+    "uniqueIds": true,
+    "constantCylinder": true,
+    "hornArmShared": true,
+    "mutantRejected": [
+      "branch-independent ring and link endpoints on tilted plate and horn",
+      "independent Cartesian bisection agrees with analytic branch"
+    ],
+    "faultRecovery": true
+  },
+  "independentReview": {
+    "method": "Separate specialist V8 sample of 90,000 blades and source review, independently reported 6.67e-16 units maximum closure residual; not aircraft validation",
+    "parentGrid": {
+      "min": 0.98133568,
+      "max": 1.3066905,
+      "blades": 3888
+    }
+  },
+  "liveCheck": {
+    "mainCloudflare": 52424200755,
+    "mainAzure": 52424200824,
+    "schoolQA": 52068503543,
+    "schoolDeployHistorical": 52068503539,
+    "monitor": 52432217274,
+    "http": "22/34",
+    "browser": "0/5",
+    "note": "monitor reporter success despite failed checks; multiple 403s and timeout failures; no inference of universal outage"
+  },
+  "workflowAudit": {
+    "main": 24,
+    "school": 25,
+    "parent": 25,
+    "unique": 26,
+    "changes": "No workflow changes; five workshop runtime/test files plus three documentation files; no matching production-trigger event.",
+    "noProductionWrites": true
+  }
+}
