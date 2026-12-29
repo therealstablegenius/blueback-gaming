@@ -1911,10 +1911,15 @@ test('London v60 source ways emit once and exact shared-node graph preserves sou
  for(const [id,name,points,width] of [...duplicate,...batch]){
    if(crossings.has(id)) assert.deepEqual(crossings.get(id),[name,points,width]);
    const xy=points.map(([lon,lat])=>atlas.latLonToMeters(lat,lon));
-   const minLength=(crossings.has(id)||CITYMOD.CITY.id==='ldn') ? 0.01 : 1;
+   // _buildLondonStreets uses retained source edges irrespective of the test fixture's default city.
+   const minLength=0.01;
    const expected=xy.slice(1).filter((b,i)=>Math.hypot(b.x-xy[i].x,b.z-xy[i].z)>=minLength).length;
    const found=atlas.roadSegments.filter(r=>r.sourceWayId===id);
    assert.equal(found.length,expected,'source way '+id+' must not emit double pavement');
+   for(let i=1;i<xy.length;i++){
+     const a=xy[i-1],b=xy[i]; if(Math.hypot(b.x-a.x,b.z-a.z)<minLength)continue;
+     assert.equal(found.filter(r=>r.x1===a.x&&r.z1===a.z&&r.x2===b.x&&r.z2===b.z).length,1,'exact source edge emitted once '+id+' edge '+i);
+   }
    assert.ok(found.every(r=>r.streetName===name&&r.width===width));
  }
  const graph=load('sources/london-v60-structure-graph-2026-12-26.json');
