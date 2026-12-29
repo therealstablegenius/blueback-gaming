@@ -1,6 +1,15 @@
 import assert from 'node:assert/strict';
-import { LABS } from '../../axiom0-casino/floor/practice3d-specs.js';
-import { createRun, moveObject, moveTo, completeGoal, validateSpec } from '../../axiom0-casino/floor/practice3d-core.js';
+import { readFileSync } from 'node:fs';
+
+// These browser modules are self-contained. Read the exact source as ESM
+// despite the enclosing casino package's CommonJS configuration.
+function loadBrowserModule(name) {
+ const path = new URL('../../axiom0-casino/floor/' + name, import.meta.url);
+ const source = readFileSync(path).toString('base64');
+ return import('data:text/javascript;base64,' + source);
+}
+const { LABS } = await loadBrowserModule('practice3d-specs.js');
+const { createRun, moveObject, moveTo, completeGoal, validateSpec } = await loadBrowserModule('practice3d-core.js');
 
 function exercise(LABS, createRun, moveObject, moveTo, completeGoal, validateSpec, assert) {
  const spec=LABS.atc;
