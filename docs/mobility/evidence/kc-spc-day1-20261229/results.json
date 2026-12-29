@@ -1,0 +1,226 @@
+{
+  "method": "exact synchronous JavaScript V8 fixture test callbacks, Node-style assertion adapter; native Node pending",
+  "checks": {
+    "cases": [
+      {
+        "name": "known non-consecutive provider code set and strict output class",
+        "pass": true,
+        "assertions": 78
+      },
+      {
+        "name": "overlapping same-cycle categorical polygons remain distinct synthetic codes",
+        "pass": true,
+        "assertions": 9
+      },
+      {
+        "name": "result is immutable and has no geometry/raw metadata or authority",
+        "pass": true,
+        "assertions": 12
+      },
+      {
+        "name": "unknown or production mode never qualifies",
+        "pass": true,
+        "assertions": 24
+      },
+      {
+        "name": "only fixed scope and documented layer",
+        "pass": true,
+        "assertions": 12
+      },
+      {
+        "name": "no unknown extra fields or raw ArcGIS body",
+        "pass": true,
+        "assertions": 18
+      },
+      {
+        "name": "reject missing completeness, truncated or oversized inputs",
+        "pass": true,
+        "assertions": 36
+      },
+      {
+        "name": "zero spatial matches do not imply clear weather",
+        "pass": true,
+        "assertions": 6
+      },
+      {
+        "name": "sane clock only",
+        "pass": true,
+        "assertions": 30
+      },
+      {
+        "name": "clock strings strict UTC/calendar and no coercion",
+        "pass": true,
+        "assertions": 36
+      },
+      {
+        "name": "future receipt cannot qualify",
+        "pass": true,
+        "assertions": 6
+      },
+      {
+        "name": "original receipt cutoff exact independent of fresh forecast",
+        "pass": true,
+        "assertions": 11
+      },
+      {
+        "name": "clock fields require actual canonical UTC and valid calendar",
+        "pass": true,
+        "assertions": 72
+      },
+      {
+        "name": "future issue cannot be restamped by cache receipt",
+        "pass": true,
+        "assertions": 6
+      },
+      {
+        "name": "invalid or wrong cycle suffix and date fail closed",
+        "pass": true,
+        "assertions": 24
+      },
+      {
+        "name": "restamped issue cannot pass an unrelated old nominal file cycle",
+        "pass": true,
+        "assertions": 6
+      },
+      {
+        "name": "file and ingest chronology not source age",
+        "pass": true,
+        "assertions": 36
+      },
+      {
+        "name": "same-cycle metadata disagreement cannot be silently deduped",
+        "pass": true,
+        "assertions": 12
+      },
+      {
+        "name": "mixed valid cycles rejected independent of ordering",
+        "pass": true,
+        "assertions": 12
+      },
+      {
+        "name": "new valid-looking row cannot mask a malformed sibling",
+        "pass": true,
+        "assertions": 6
+      },
+      {
+        "name": "future valid start is not currently valid even with fresh receipt",
+        "pass": true,
+        "assertions": 6
+      },
+      {
+        "name": "inclusive start; exclusive expiry",
+        "pass": true,
+        "assertions": 11
+      },
+      {
+        "name": "reject reversed or overlong forecast validity",
+        "pass": true,
+        "assertions": 12
+      },
+      {
+        "name": "issue age guard cannot be renewed by receipt or later ingest",
+        "pass": true,
+        "assertions": 11
+      },
+      {
+        "name": "eligibility result never represents observation or published warning",
+        "pass": true,
+        "assertions": 8
+      },
+      {
+        "name": "policy constants bounded",
+        "pass": true,
+        "assertions": 4
+      }
+    ],
+    "assertions": 504,
+    "passes": 26
+  },
+  "mutationChecks": [
+    {
+      "name": "accept production mode",
+      "rejected": true,
+      "failed": [
+        "unknown or production mode never qualifies"
+      ]
+    },
+    {
+      "name": "accept unrelated fixed scope",
+      "rejected": true,
+      "failed": [
+        "only fixed scope and documented layer"
+      ]
+    },
+    {
+      "name": "receipt TTL disabled",
+      "rejected": true,
+      "failed": [
+        "original receipt cutoff exact independent of fresh forecast"
+      ]
+    },
+    {
+      "name": "no-match becomes eligible",
+      "rejected": true,
+      "failed": [
+        "zero spatial matches do not imply clear weather"
+      ]
+    },
+    {
+      "name": "cycle age restamp allowed",
+      "rejected": true,
+      "failed": [
+        "restamped issue cannot pass an unrelated old nominal file cycle"
+      ]
+    },
+    {
+      "name": "mixed cycle accepted",
+      "rejected": true,
+      "failed": [
+        "same-cycle metadata disagreement cannot be silently deduped",
+        "mixed valid cycles rejected independent of ordering"
+      ]
+    },
+    {
+      "name": "future valid accepted",
+      "rejected": true,
+      "failed": [
+        "future valid start is not currently valid even with fresh receipt"
+      ]
+    },
+    {
+      "name": "expiry ignored",
+      "rejected": true,
+      "failed": [
+        "inclusive start; exclusive expiry"
+      ]
+    },
+    {
+      "name": "source age ignored",
+      "rejected": true,
+      "failed": [
+        "issue age guard cannot be renewed by receipt or later ingest"
+      ]
+    },
+    {
+      "name": "unknown code admitted",
+      "rejected": true,
+      "failed": [
+        "known non-consecutive provider code set and strict output class"
+      ]
+    },
+    {
+      "name": "receipt substituted for issue",
+      "rejected": true,
+      "failed": [
+        "eligibility result never represents observation or published warning"
+      ]
+    }
+  ],
+  "passed": true,
+  "source": {
+    "metadata": "documented, no actual data sample",
+    "fixedQueryAttempt": "web retrieval unavailable",
+    "observations": 0,
+    "qualificationMode": "SYNTHETIC_FIXTURE_ONLY"
+  }
+}
