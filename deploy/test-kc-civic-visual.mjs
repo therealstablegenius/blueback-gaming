@@ -338,7 +338,7 @@ try{
   await next.click();
   await page.getByText('Stop 31 of 58 · Mary Williams-Neal Community Center',{exact:false}).waitFor();
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/williams-neal-community-center/');
-  await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.038031)<1e-7&&Math.abs(w.lon+94.540664)<1e-7;});
+  await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.037331)<1e-7&&Math.abs(w.lon+94.540664)<1e-7;});
   await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null,null,{timeout:40000});
   await next.click();
   await page.getByText('Stop 32 of 58 · Blue Valley Recreation Center Park Football Field',{exact:false}).waitFor();
