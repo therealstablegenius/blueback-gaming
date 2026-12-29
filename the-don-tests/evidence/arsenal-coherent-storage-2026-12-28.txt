@@ -1,0 +1,45 @@
+THE DON — reserve coherent loadout snapshot recovery
+December 28, 2026 (Kansas City)
+
+Parent: 16540646dcc7244c97175b90dcefb5f1d8c26351
+(the-don-arsenal; verified remote receipt milestone).
+Production development and main remain read-only. Same six reserve and
+24 main workflow definitions were checked in this run; no deploy trigger
+matches a push to the feature branch.
+
+Actual defect: after a coherent saved read, refresh inspected role defaults
+before rejecting a malformed optional pin container. The player could
+therefore see newly read defaults from a rejected record combined with old
+pins, while the unsaved warning said the record was unavailable. Resetting
+a pending pin could inherit the wrong default. New behavior retains the
+last coherent defaults/pins plus explicit pending edits until a healthy
+record is readable again. First open without any coherent snapshot still
+salvages recognized legacy defaults without writing the malformed record.
+Valid future/unrecognized preference fields remain opaque and preserved
+by existing persistence. No record migration, auto-repair or auto-write.
+
+Executed exact-source isolated V8 regression, using the committed
+receipt milestone and same V8 module/test/assertion shims as the earlier
+checkpoint (arsenal-retry-receipt-2026-12-28.txt):
+- Remote parent with candidate fixture: 37 passed, 1 failed, 1 skipped.
+  Failure: corrupt partial read changed a coherent Harbor Lens default
+  to Glyph Key despite invalid pin container.
+- Candidate: 38 passed, 0 failed, 1 skipped. Four malformed container
+  shapes, both role defaults, old pins, a pending new pin and deletion,
+  retry denied and later healthy merge; previous 37 groups retained.
+  Initial malformed legacy root defaults still readable; zero
+  writes while malformed; exactly one explicit recovery write.
+- One URL-dependent group skipped on both; no native Node/WebGL
+  engine or physical device. Browser fixture extended with two
+  loopback-only desktop/touch contexts, prepared but unexecuted.
+  Workspace handshake failure prevents native browser/Node tooling.
+
+No campaign, role, actor, terrain, vehicle/model, audio, simulation or
+unrelated game changes. Registry unchanged (58 entries, 33 playable
+fleet, 20 selectable utilities, 12 domains, 58 declared inspectable,
+nine campaign episodes). Runtime delta +346 characters; all work in
+existing event-driven persistence path, no new dependency or draw
+calls. No actual performance benchmark. No main push, deployment,
+merge or force update. Draft PR #266 remains a reserve review,
+not release-ready; native regression and production/realism
+integration remain outstanding.

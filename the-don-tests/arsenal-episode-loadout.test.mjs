@@ -207,3 +207,40 @@ test('pending review is an isolated, deterministic receipt of explicit role edit
  assert.deepEqual(disk.record,{don:'iris',ally:'echo',episodeOverrides:{don:{5:'glyph',8:'supply'},ally:{6:'future-pin',9:'whisper'}},future:'newer'});
  assert.equal(disk.writes,1);
 });
+
+test('malformed pin containers cannot partly replace a prior coherent snapshot during refresh or retry',()=>{
+ for(const malformed of [[],null,{don:[]},{ally:'bad shape'}]){
+  const disk=store({don:'harbor',ally:'mender',episodeOverrides:{don:{4:'float'},ally:{5:'iris'}}});
+  const locker=createLoadoutSession(disk);
+  disk.replace(JSON.stringify({don:'glyph',ally:'echo',episodeOverrides:malformed}));
+  assert.equal(locker.refresh(),null);
+  assert.equal(locker.saved(),false);
+  assert.equal(locker.selection('don'),'harbor','retain coherent role default');
+  assert.equal(locker.selection('ally'),'mender');
+  assert.equal(locker.selection('don',4),'float');
+  assert.equal(locker.selection('ally',5),'iris');
+  assert.deepEqual(locker.pendingChanges(),[]);
+  assert.equal(locker.equipEpisode('don',7,'supply'),false);
+  assert.equal(locker.clearEpisode('ally',5),false);
+  assert.equal(locker.selection('ally',5),'mender','pending reset inherits the coherent default');
+  assert.equal(locker.retrySave(),false);
+  assert.equal(locker.selection('don',7),'supply');
+  assert.deepEqual(locker.pendingChanges(),[{role:'don',episode:7,id:'supply'},{role:'ally',episode:5,id:null}]);
+  assert.deepEqual(disk.record.episodeOverrides,malformed);
+  assert.equal(disk.writes,0);
+  disk.replace(JSON.stringify({don:'glyph',ally:'echo',episodeOverrides:{don:{4:'mender'},ally:{5:'iris',8:'future-pin'}},future:true}));
+  assert.equal(locker.retrySave(),true);
+  assert.equal(locker.selection('don'),'glyph');
+  assert.equal(locker.selection('don',4),'mender');
+  assert.equal(locker.selection('ally',5),'echo');
+  assert.deepEqual(disk.record,{don:'glyph',ally:'echo',episodeOverrides:{don:{4:'mender',7:'supply'},ally:{8:'future-pin'}},future:true});
+  assert.equal(disk.writes,1);
+  assert.deepEqual(locker.pendingChanges(),[]);
+ }
+ // First open with an invalid optional container still exposes known
+ // legacy root defaults and never rewrites it without a healthy record.
+ const disk=store({don:'iris',ally:'whisper',episodeOverrides:[]});
+ const locker=createLoadoutSession(disk);
+ assert.equal(locker.selection('don'),'iris');assert.equal(locker.selection('ally'),'whisper');
+ assert.equal(locker.saved(),false);assert.equal(disk.writes,0);
+});

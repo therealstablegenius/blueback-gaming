@@ -201,7 +201,7 @@ export function createLoadoutSession(storage) {
  const validEpisode=episode=>Number.isInteger(episode)&&episode>=1&&episode<=9;
  const validScope=(role,episode)=>roles.includes(role)&&validEpisode(episode);
  const overrides={don:{},ally:{}},pendingOverrides={don:new Map(),ally:new Map()};
- let readable=false;
+ let readable=false,hasHealthySnapshot=false;
  function refresh(){
   let record;
   try{
@@ -212,11 +212,14 @@ export function createLoadoutSession(storage) {
   // Legacy root role defaults are unchanged. A malformed optional pin
   // container must not be replaced by a new object on an attempted save.
   const pins=record.episodeOverrides;
-  for(const role of roles)if(!pending.has(role))current[role]=validUtility(record[role])?record[role]:defaultUtility(role);
-  if(pins!==undefined&&(!isRecord(pins)||roles.some(role=>pins[role]!==undefined&&!isRecord(pins[role])))){
-   readable=false;return null;
-  }
-  readable=true;
+  const malformedPins=pins!==undefined&&(!isRecord(pins)||roles.some(role=>pins[role]!==undefined&&!isRecord(pins[role])));
+  // A coherent prior snapshot must not mix new defaults from a rejected
+  // record with old episode pins. On first open only, salvage known legacy
+  // defaults if there is no coherent pin snapshot yet. Pending edits win.
+  if(!malformedPins||!hasHealthySnapshot)
+   for(const role of roles)if(!pending.has(role))current[role]=validUtility(record[role])?record[role]:defaultUtility(role);
+  if(malformedPins){readable=false;return null;}
+  readable=true;hasHealthySnapshot=true;
   for(const role of roles){
    const next={};
    for(let episode=1;episode<=9;episode++){

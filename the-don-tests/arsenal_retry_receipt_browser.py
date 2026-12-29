@@ -84,7 +84,23 @@ with sync_playwright() as p:
         assert page.locator('#utility-pin-choice').input_value() == 'whisper'
         if not mobile:
             assert page.evaluate("document.activeElement.id==='utility-select'")
+        # A corrupt record from another tab must not replace half of the
+        # last coherent briefing snapshot. Recovery merges only a deliberate
+        # subsequent edit with the next healthy record.
+        malformed = {role:'whisper', other:'echo', 'episodeOverrides':None}
+        page.evaluate("([key,record]) => localStorage.setItem(key,JSON.stringify(record))", [KEY, malformed])
+        briefing(role)
+        assert selected.input_value() == 'iris'
+        assert 'local saving is unavailable' in page.locator('#utility-description').inner_text()
+        selected.select_option('glyph')
+        assert saved() == malformed
+        assert receipt.is_visible() and 'Glyph Key' in receipt.inner_text()
+        healthy = {role:'whisper', other:'echo', 'episodeOverrides':{other:{'8':'future-pin'}}, 'future':True}
+        page.evaluate("([key,record]) => localStorage.setItem(key,JSON.stringify(record))", [KEY, healthy])
+        press('#utility-retry-save')
+        assert saved() == {role:'glyph', other:'echo', 'episodeOverrides':{other:{'8':'future-pin'}}, 'future':True}
+        assert not receipt.is_visible()
         assert not errors, errors
-        print(f'{role}: explicit scoped receipt, failed retry, preserved draft, recovery and role isolation passed', flush=True)
+        print(f'{role}: explicit scoped receipt, failed retry, preserved draft, coherent snapshot recovery and role isolation passed', flush=True)
         ctx.close()
         browser.close()
