@@ -370,7 +370,6 @@ export const RESOURCES = Object.freeze([
   ["City / regional","KCPL study space policies","Library study and meeting space rules for visitors; check publisher for current policies and reservations without sharing information in-game.","https://spaces.kclibrary.org/study-space-policies"],
   ["State / regional GIS","TNMap","Official statewide spatial data and mapping discovery; review individual dataset rights and dates before reuse.","https://tnmap.tn.gov/"],
   ["State / regional GIS","Kentucky Geography Network","Commonwealth statewide spatial catalog and map services; consult publisher metadata before reuse.","https://kygeonet.ky.gov/default.htm"],
-  ["State / regional GIS","Ohio OGRIP public GIS directory","Ohio statewide GIS coordination and public mapping references; verify data-specific metadata and rights.","https://das.ohio.gov/technology-and-strategy/data-and-efficiency/OGRIP"],
   ["State / regional GIS","Minnesota Geospatial Commons","Statewide catalog of geographic resources from state and regional publishers; consult individual metadata and terms before reuse.","https://gis.data.mn.gov/"],
   ["Federal","Census 2026 county subdivision boundary downloads","Official statistical county subdivision boundaries; not legal parcel limits, validated game boundaries or routes.","https://www2.census.gov/geo/tiger/TIGER2026/COUSUB/"],
 ].map(([group,name,description,url]) => Object.freeze({ group,name,description,url })));

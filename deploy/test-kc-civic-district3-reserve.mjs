@@ -76,7 +76,7 @@ function run(read, assert) {
   for(const r of delta.held)assert(!final.some(x=>x.url===r.url));
   for(const q of [...complete.map(x=>x.name),'','Parade','Missouri','GIS',...aliases])assert(JSON.stringify(find(complete,q))===JSON.stringify(find(final,q).filter(x=>!deltaUrls.has(x[0]))),'old search result changed '+q);
   for(const q of aliases)assert.equal(find(final,q).length,44);
-  assert.equal(extended.length,371);assert.equal(extraUrls.size,7);assert.equal(new Set(extended.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,371);
+  assert.equal(extended.length,370);assert.equal(extraUrls.size,6);assert.equal(new Set(extended.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,370);
   for(const r of library.entries){assert(find(extended,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher&&r.terms&&r.crs&&r.source_id&&!r.geometry_ready&&!r.live_integrated&&r.imported_records===0);}
   for(const q of [...final.map(x=>x.name),'','GIS','library',...aliases])assert(JSON.stringify(find(final,q))===JSON.stringify(find(extended,q).filter(x=>!extraUrls.has(x[0]))),'old search result changed '+q);
   for(const q of aliases)assert.equal(find(extended,q).length,45);

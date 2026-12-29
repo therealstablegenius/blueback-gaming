@@ -2,7 +2,7 @@
   "version": "civic-library-midwest-gis-v1",
   "review_date": "2026-12-29",
   "base_candidate_links": 364,
-  "total_candidate_links": 371,
+  "total_candidate_links": 370,
   "existing_map_stops": 58,
   "new_map_stops": 0,
   "entries": [
@@ -20,12 +20,27 @@
       "review_date": "2026-12-29",
       "source_date": "Undated publisher portal",
       "crs": "N/A directory; no geometry imported",
-      "source_review": "Official publisher page indexed; independent bounded HTTP validation pending",
+      "source_review": "Bounded direct HTTPS 200 same-host exact title at reserve CI run 52464770044 on 2026-12-29; not a service availability check",
       "integration": "reserve-static-link",
       "geometry_ready": false,
       "imported_records": 0,
       "gameplay_verified": false,
-      "live_integrated": false
+      "live_integrated": false,
+      "publisher_http": {
+        "url": "https://spaces.kclibrary.org/community-connections-rooms",
+        "name": "KCPL Community Connections Rooms",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://spaces.kclibrary.org/community-connections-rooms",
+        "title": "Community Connections Rooms",
+        "sha256": "5f688310240109bf0b01bb77b11055adfd4ec4226573dff5dbdd6ab95bb5a4fc",
+        "bytes": 107833
+      },
+      "supersedes_hold": {
+        "ledger": "civic-i70-gis-reserve-20261228",
+        "previous_status": "direct retrieval previously blocked",
+        "reason": "current independent HTTP 200 same-origin expected title, sha256 verified in source run 52464770044"
+      }
     },
     {
       "category": "City / regional",
@@ -41,12 +56,22 @@
       "review_date": "2026-12-29",
       "source_date": "Undated publisher portal",
       "crs": "N/A directory; no geometry imported",
-      "source_review": "Official publisher page indexed; independent bounded HTTP validation pending",
+      "source_review": "Bounded direct HTTPS 200 same-host exact title at reserve CI run 52464770044 on 2026-12-29; not a service availability check",
       "integration": "reserve-static-link",
       "geometry_ready": false,
       "imported_records": 0,
       "gameplay_verified": false,
-      "live_integrated": false
+      "live_integrated": false,
+      "publisher_http": {
+        "url": "https://spaces.kclibrary.org/study-space-policies",
+        "name": "KCPL study space policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://spaces.kclibrary.org/study-space-policies",
+        "title": "Study Space Policies",
+        "sha256": "e2896248e3559fe6aa7c9e6dfa5e9ba83b4407246b192344d667a1c8bee97332",
+        "bytes": 104740
+      }
     },
     {
       "category": "State / regional GIS",
@@ -62,12 +87,22 @@
       "review_date": "2026-12-29",
       "source_date": "Undated publisher portal",
       "crs": "N/A directory; no geometry imported",
-      "source_review": "Official publisher page indexed; independent bounded HTTP validation pending",
+      "source_review": "Bounded direct HTTPS 200 same-host exact title at reserve CI run 52464770044 on 2026-12-29; not a service availability check",
       "integration": "reserve-static-link",
       "geometry_ready": false,
       "imported_records": 0,
       "gameplay_verified": false,
-      "live_integrated": false
+      "live_integrated": false,
+      "publisher_http": {
+        "url": "https://tnmap.tn.gov/",
+        "name": "TNMap",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://tnmap.tn.gov/",
+        "title": "TNMap - State of Tennessee - STS GIS Services",
+        "sha256": "97cea8c4b5a67dec78c921c09a7669f19dca454c93b18e54912dca546dcfab2e",
+        "bytes": 9129
+      }
     },
     {
       "category": "State / regional GIS",
@@ -83,33 +118,22 @@
       "review_date": "2026-12-29",
       "source_date": "Undated publisher portal",
       "crs": "N/A directory; no geometry imported",
-      "source_review": "Official publisher page indexed; independent bounded HTTP validation pending",
+      "source_review": "Bounded direct HTTPS 200 same-host exact title at reserve CI run 52464770044 on 2026-12-29; not a service availability check",
       "integration": "reserve-static-link",
       "geometry_ready": false,
       "imported_records": 0,
       "gameplay_verified": false,
-      "live_integrated": false
-    },
-    {
-      "category": "State / regional GIS",
-      "name": "Ohio OGRIP public GIS directory",
-      "description": "Ohio statewide GIS coordination and public mapping references; verify data-specific metadata and rights.",
-      "url": "https://das.ohio.gov/technology-and-strategy/data-and-efficiency/OGRIP",
-      "expected_title": "OGRIP",
-      "publisher": "Ohio Department of Administrative Services",
-      "geographic_extent": "Ohio",
-      "source_id": "das.ohio.gov/technology-and-strategy/data-and-efficiency/OGRIP",
-      "terms": "https://ohio.gov/help-center/privacy-notice-and-policies",
-      "terms_summary": "Link only; state web policy and data-specific terms apply; no blanket data license claimed.",
-      "review_date": "2026-12-29",
-      "source_date": "Undated publisher portal",
-      "crs": "N/A directory; no geometry imported",
-      "source_review": "Official publisher page indexed; independent bounded HTTP validation pending",
-      "integration": "reserve-static-link",
-      "geometry_ready": false,
-      "imported_records": 0,
-      "gameplay_verified": false,
-      "live_integrated": false
+      "live_integrated": false,
+      "publisher_http": {
+        "url": "https://kygeonet.ky.gov/default.htm",
+        "name": "Kentucky Geography Network",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kygeonet.ky.gov/default.htm",
+        "title": "Kentucky Geography Network",
+        "sha256": "a45462b5dd5cb141ef50e47ee346941068c5ec962dddb33f372c7c87aeae6fc1",
+        "bytes": 15086
+      }
     },
     {
       "category": "State / regional GIS",
@@ -125,12 +149,22 @@
       "review_date": "2026-12-29",
       "source_date": "Undated publisher portal",
       "crs": "N/A directory; no geometry imported",
-      "source_review": "Official publisher page indexed; independent bounded HTTP validation pending",
+      "source_review": "Bounded direct HTTPS 200 same-host exact title at reserve CI run 52464770044 on 2026-12-29; not a service availability check",
       "integration": "reserve-static-link",
       "geometry_ready": false,
       "imported_records": 0,
       "gameplay_verified": false,
-      "live_integrated": false
+      "live_integrated": false,
+      "publisher_http": {
+        "url": "https://gis.data.mn.gov/",
+        "name": "Minnesota Geospatial Commons",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://gis.data.mn.gov/",
+        "title": "Minnesota Geospatial Commons",
+        "sha256": "ffa89c77223cab58fb3bab7fa55eb56bc3837f377ed992a0502c89c80fbcf8d4",
+        "bytes": 60371
+      }
     },
     {
       "category": "Federal",
@@ -146,22 +180,50 @@
       "review_date": "2026-12-29",
       "source_date": "2026-10-14 release; 2026-01-01 boundary vintage",
       "crs": "NAD83 source; no geometry imported",
-      "source_review": "Official publisher page indexed; independent bounded HTTP validation pending",
+      "source_review": "Bounded direct HTTPS 200 same-host exact title at reserve CI run 52464770044 on 2026-12-29; not a service availability check",
       "integration": "reserve-static-link",
       "geometry_ready": false,
       "imported_records": 0,
       "gameplay_verified": false,
-      "live_integrated": false
+      "live_integrated": false,
+      "publisher_http": {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/COUSUB/",
+        "name": "Census 2026 county subdivision boundary downloads",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www2.census.gov/geo/tiger/TIGER2026/COUSUB/",
+        "title": "Index of /geo/tiger/TIGER2026/COUSUB",
+        "sha256": "9411cd48eed2350a90aa6ec72d4f49fca9ab93d39cc5740ba0ad24e1fdc9ee00",
+        "bytes": 27528
+      }
     }
   ],
   "held": [
     {
       "url": "https://kclibrary.org/community-resources",
       "reason": "Direct publisher content not established; hold and do not count."
+    },
+    {
+      "url": "https://das.ohio.gov/technology-and-strategy/data-and-efficiency/OGRIP",
+      "name": "Ohio OGRIP public GIS directory",
+      "reason": "Official index discovery but two bounded direct retries returned HTTP 404; excluded from menu until a verified publisher URL is found",
+      "evidence": {
+        "url": "https://das.ohio.gov/technology-and-strategy/data-and-efficiency/OGRIP",
+        "name": "Ohio OGRIP public GIS directory",
+        "ok": false,
+        "error": "HTTP Error 404: Not Found",
+        "status": 404
+      }
     }
   ],
   "shared_reference": {
     "pr": 489,
     "status": "Street worker owns administrative geometry acquisition; independent validation pending; no duplicate acquisition or runtime import."
+  },
+  "publisher_evidence": {
+    "tested_commit": "a42e433bcca81922508ae74bc831e3e960b7d055",
+    "run": 52464770044,
+    "passed": 6,
+    "held": 1
   }
 }
