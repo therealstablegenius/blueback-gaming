@@ -1,0 +1,42 @@
+name: London v107 held-desktop driving retry (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'deploy/test-london-v107-desktop-driving.mjs'
+      - 'docs/street-atlas/sources/london-v107-retest-seams.json'
+      - '.github/workflows/street-london-v107-desktop-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  retry:
+    if: github.head_ref == 'reserve/street-london-v107-desktop-retest-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        case: [0, 2, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm run build:casino
+      - run: npm ci --prefix engine/axiom && cd engine/axiom && npx playwright install --with-deps chromium
+      - name: Actual offline Chromium driving using keyboard, 800x600
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+          BRIDGE_CASE_INDEX: ${{ matrix.case }}
+          EVIDENCE_DIR: london-v107-desktop-evidence
+        run: node deploy/test-london-v107-desktop-driving.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: london-v107-desktop-case-${{ matrix.case }}
+          path: london-v107-desktop-evidence/
+          retention-days: 14
