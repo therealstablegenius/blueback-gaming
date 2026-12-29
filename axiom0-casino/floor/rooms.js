@@ -137,8 +137,15 @@
   let meter,output,samples,frame,testTimer,until=0;
   function monitor(){
     frame=0;
-    if(!meter||!BBAudio.running||!inStudio()||document.hidden||performance.now()>until){
+    if(!meter||!BBAudio.enabled||BBAudio.output!==output||!inStudio()||document.hidden||performance.now()>until){
       $('meterL').style.width=$('meterR').style.width='0%';return;
+    }
+    // A first tap can queue a pad before AudioContext.resume() resolves.
+    // Keep this short measurement window open while the same output starts.
+    if(!BBAudio.running){
+      $('meterL').style.width=$('meterR').style.width='0%';
+      if(!reducedMotion)frame=requestAnimationFrame(monitor);
+      return;
     }
     meter.getFloatTimeDomainData(samples);
     let peak=0,sum=0;
