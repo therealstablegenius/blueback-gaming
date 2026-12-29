@@ -6,7 +6,7 @@ import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 import {join} from 'node:path';
 import {buildCasino} from './deploy/build-casino.mjs';
-import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
+import {siteAssetPath,sitePagePolicy,assetCacheControl} from './src/site-assets.ts';
 import {GAMES} from './src/table-games.ts';
 import {RULES} from './src/slot-engine.ts';
 import {MachineCore,SECURITY} from './src/machine.ts';
@@ -36,6 +36,15 @@ test('scope CSP only to pages requiring the existing 3D or standalone rendering'
  for(const path of ['/index.html','/admin.html','/casino/rooms','/spin'])assert.equal(sitePagePolicy(path),undefined);
  // The tables get the standard policy plus one thing: YouTube's player, for Sexchun 8 Radio.
  assert.equal(sitePagePolicy('/room.html').replace(' frame-src https://www.youtube-nocookie.com;',''),SECURITY['Content-Security-Policy']);
+});
+test('standalone hash-covered pages opt out of edge transforms only on successful exact routes',()=>{
+ for(const path of ['/slots.html','/orbital.html']){
+  for(const status of [200,206])assert.equal(assetCacheControl(path,status),'public, no-cache, no-transform');
+  for(const status of [403,404,500])assert.equal(assetCacheControl(path,status),'no-cache');
+  assert.match(sitePagePolicy(path),/connect-src 'none'/);
+ }
+ for(const path of ['/room.html','/index.html','/cabinet.html','/verify-audio.html','/casino-floor/index.html','/casino-floor/slots.html','/slots.html.bak','/build.json','/casino-audio.js'])assert.equal(assetCacheControl(path,200),'no-cache',path);
+ assert.equal(assetCacheControl('/media/rooms.webp',200),'public, max-age=3600');
 });
 test('staged site preview serves all game URLs and the actual backend',async()=>{
  const store=openStore(),server=localServer(new MachineCore(store),{assetsDir:out});
@@ -84,6 +93,10 @@ test('served voice controls, captions and hashes belong to the stamped casino bu
    if(greetings.includes(file)){
     assert.match(res.headers.get('content-type')||'',/^audio\/mpeg/,path);
     assert.ok(bytes.length>0,path);
+   }
+   if(path==='/slots.html'||path==='/orbital.html'){
+    assert.equal(res.headers.get('cache-control'),'public, no-cache, no-transform',path);
+    assert.match(res.headers.get('content-security-policy'),/connect-src 'none'/);
    }
    assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.sha256[path],path);
    if(file.endsWith('.js'))assert.ok(bytes.toString().startsWith('// Blueback Gaming build '+manifest.id),path);

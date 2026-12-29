@@ -122,6 +122,9 @@ export function assetType(path: string, given: string | null): string | null {
 }
 // Media-only cache; HTML, scripts and configuration revalidate on release.
 export function assetCacheControl(path:string,status:number):string {
+ // These two standalone HTML payloads are directly covered by the public SHA-256 manifest.
+ // Prevent automatic edge script/HTML injection from altering the verified bytes; retain revalidation.
+ if((status===200||status===206)&&(path==='/slots.html'||path==='/orbital.html'))return 'public, no-cache, no-transform';
  return (status===200||status===206)&&/\.(?:webp|jpg|png|mp4)$/i.test(path)
    ?'public, max-age=3600':'no-cache';
 }
