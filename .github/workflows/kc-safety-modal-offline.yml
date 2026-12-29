@@ -1,0 +1,39 @@
+name: KC safety modal offline stability diagnostic
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'deploy/check-kc-safety-modal-stability.mjs'
+      - '.github/workflows/kc-safety-modal-offline.yml'
+permissions:
+  contents: read
+jobs:
+  safety-modal-fixture:
+    if: github.head_ref == 'reserve/kc-safety-modal-stability-20261229-0915'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 17
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 3
+      - name: Pin exact baseline and test-only scope
+        run: |
+          test "$(git rev-parse HEAD^^)" = ae35d3e95b35d56969e3403bc2101511ec133dbc
+          test "$(git diff --name-only HEAD^^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/kc-safety-modal-offline.yml deploy/check-kc-safety-modal-stability.mjs | sort)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: npm run build:casino
+      - run: node --check deploy/check-kc-safety-modal-stability.mjs
+      - run: node deploy/check-kc-safety-modal-stability.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kc-safety-modal-stability-evidence
+          path: kc-safety-modal-evidence/
+          if-no-files-found: warn
