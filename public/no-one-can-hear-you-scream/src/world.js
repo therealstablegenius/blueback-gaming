@@ -11,22 +11,46 @@ function texture(base,brick=false){
  const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;return t;
 }
 export function makeActor({enemy=false,rescue=false}={}){
- const group=new THREE.Group(),clothes=mat(enemy?0xa4a398:rescue?0x665a4b:0x725244),pants=mat(enemy?0x191c20:0x252c30),skin=mat(enemy?0xb0a59b:0x9b6950),boot=mat(0x141617);
- const part=(w,h,d,x,y,z,m,parent=group)=>{const rounded=h>.21&&w<.65;const o=new THREE.Mesh(rounded?new THREE.CapsuleGeometry(Math.min(w,d)/2,Math.max(.01,h-Math.min(w,d)),5,10):boxGeo(w,h,d),m);if(rounded)o.scale.x=w/Math.min(w,d);o.position.set(x,y,z);parent.add(o);return o;};
+ const group=new THREE.Group(),rig=new THREE.Group(),clothes=mat(enemy?0xa4a398:rescue?0x665a4b:0x725244),pants=mat(enemy?0x191c20:0x252c30),skin=mat(enemy?0xb0a59b:0x9b6950),boot=mat(0x141617);
+ group.add(rig);
+ const part=(w,h,d,x,y,z,m,parent=rig)=>{const rounded=h>.21&&w<.65;const o=new THREE.Mesh(rounded?new THREE.CapsuleGeometry(Math.min(w,d)/2,Math.max(.01,h-Math.min(w,d)),5,10):boxGeo(w,h,d),m);if(rounded)o.scale.x=w/Math.min(w,d);o.position.set(x,y,z);parent.add(o);return o;};
  const torso=part(.48,.57,.27,0,1.2,0,clothes);part(.4,.16,.24,0,.86,0,pants);
- const head=new THREE.Mesh(new THREE.SphereGeometry(.19,14,10),skin);head.scale.set(.86,1.15,.91);head.position.y=1.7;group.add(head);
- const hair=new THREE.Mesh(new THREE.SphereGeometry(.192,14,10,0,Math.PI*2,0,Math.PI*.55),mat(0x151413));hair.position.y=1.76;group.add(hair);
+ const head=new THREE.Mesh(new THREE.SphereGeometry(.19,14,10),skin);head.scale.set(.86,1.15,.91);head.position.y=1.7;rig.add(head);
+ const hair=new THREE.Mesh(new THREE.SphereGeometry(.192,14,10,0,Math.PI*2,0,Math.PI*.55),mat(0x151413));hair.position.y=1.76;rig.add(hair);
  if(enemy){part(.46,.49,.29,0,.72,0,clothes);part(.28,.16,.16,0,1.66,.15,mat(0x394247));part(.27,.035,.03,0,1.76,.18,new THREE.MeshBasicMaterial({color:0xdf724a}));}
- else {const pony=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),mat(0x161416));pony.scale.set(.7,1.5,.7);pony.position.set(0,1.57,-.16);group.add(pony);part(.27,.30,.12,0,1.19,-.19,mat(0x252e30));part(.1,.09,.06,.06,1.12,.16,mat(0x9c987c));}
- const legs=[],arms=[];
+ else {const pony=new THREE.Mesh(new THREE.SphereGeometry(.12,10,8),mat(0x161416));pony.scale.set(.7,1.5,.7);pony.position.set(0,1.57,-.16);rig.add(pony);part(.27,.30,.12,0,1.19,-.19,mat(0x252e30));part(.1,.09,.06,.06,1.12,.16,mat(0x9c987c));}
+ const legs=[],knees=[],ankles=[],arms=[];
  for(const sign of [-1,1]){
-  const l=new THREE.Group();l.position.set(sign*.13,.83,0);group.add(l);part(.18,.39,.19,0,-.19,0,pants,l);part(.16,.36,.17,0,-.55,0,pants,l);part(.19,.13,.28,0,-.75,.05,boot,l);legs.push(l);
-  const a=new THREE.Group();a.position.set(sign*.32,1.48,0);group.add(a);part(.15,.33,.15,0,-.15,0,clothes,a);part(.12,.28,.13,0,-.43,0,skin,a);arms.push(a);
+  const l=new THREE.Group();l.position.set(sign*.13,.83,0);rig.add(l);part(.18,.39,.19,0,-.19,0,pants,l);
+  const knee=new THREE.Group();knee.position.y=-.38;l.add(knee);part(.16,.36,.17,0,-.17,0,pants,knee);
+  const ankle=new THREE.Group();ankle.position.y=-.37;knee.add(ankle);part(.19,.13,.28,0,0,.05,boot,ankle);
+  legs.push(l);knees.push(knee);ankles.push(ankle);
+  const a=new THREE.Group();a.position.set(sign*.32,1.48,0);rig.add(a);part(.15,.33,.15,0,-.15,0,clothes,a);part(.12,.28,.13,0,-.43,0,skin,a);arms.push(a);
  }
- return {group,legs,arms,torso};
+ const actor={group,rig,legs,knees,ankles,arms,torso};
+ animateActor(actor,0,0);
+ return actor;
 }
 export function animateActor(actor,time,speed=0,pose="stand"){
- const s=Math.sin(time*9)*(Math.min(1,speed/3)*.65);actor.legs[0].rotation.x=s;actor.legs[1].rotation.x=-s;actor.arms[0].rotation.x=-s*.6;actor.arms[1].rotation.x=s*.6;
+ // Original metric-scale mesh dimensions: hip 0.83, thigh 0.38, shin 0.37,
+ // shoe half-thickness 0.065. Solve in local sagittal space; root remains gameplay-owned.
+ const amount=Math.max(0,Math.min(1,speed/3)),phase=time*9;
+ const wave=Math.sin(phase),cosine=Math.cos(phase),stride=.32*amount*wave;
+ const upper=.38,lower=.37,reach=upper+lower,sole=.065;
+ const down=Math.sqrt(reach*reach-stride*stride)-.008*amount;
+ actor.rig.position.y=down+sole-.83;
+ for(let i=0;i<2;i++){
+  const sign=i===0?1:-1,forward=-sign*stride;
+  // A swing occurs when the foot moves forward relative to the pelvis.
+  // Squared half-wave creates smooth takeoff and landing, without changing the root.
+  const swing=Math.max(0,-sign*cosine),depth=down-.14*amount*swing*swing;
+  const bend=Math.acos(Math.max(-1,Math.min(1,(depth*depth+forward*forward-upper*upper-lower*lower)/(2*upper*lower))));
+  const hip=Math.atan2(-forward,depth)-Math.atan2(lower*Math.sin(bend),upper+lower*Math.cos(bend));
+  actor.legs[i].rotation.x=hip;
+  actor.knees[i].rotation.x=bend;
+  actor.ankles[i].rotation.x=-hip-bend;
+ }
+ const s=wave*amount*.65;actor.arms[0].rotation.x=-s*.6;actor.arms[1].rotation.x=s*.6;
  if(pose==="strike"){actor.arms[1].rotation.x=-1.65;actor.torso.rotation.y=.28;}else{actor.torso.rotation.y=0;}
  actor.group.scale.y=pose==="crouch"?.76:1;
 }

@@ -1,0 +1,48 @@
+name: Scream actor stride reserve
+on:
+  pull_request:
+    paths:
+      - 'public/no-one-can-hear-you-scream/src/world.js'
+      - 'tests/realism/scream-actor-stride-*'
+      - '.github/workflows/realism-scream-actor-stride.yml'
+permissions:
+  contents: read
+jobs:
+  paired:
+    if: github.head_ref == 'realism/scream-actor-stride-20261229-0647'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Native exact-parent geometry, negative controls and syntax checks
+        run: |
+          node --check public/no-one-can-hear-you-scream/src/world.js
+          node --check tests/realism/scream-actor-stride-browser.mjs
+          node --test tests/realism/scream-actor-stride-native.mjs
+      - name: Existing local game regression suite
+        run: |
+          set -e
+          CANDIDATE="$(mktemp -d)"
+          cp -a public/no-one-can-hear-you-scream/. "$CANDIDATE/"
+          mkdir "$CANDIDATE/tests"
+          cp tests/no-one-can-hear-you-scream/*.js "$CANDIDATE/tests/"
+          cp tests/no-one-can-hear-you-scream/package.json "$CANDIDATE/"
+          cd "$CANDIDATE"
+          npm test
+      - run: npm ci --prefix engine/axiom --no-audit --no-fund
+      - run: engine/axiom/node_modules/.bin/playwright install --with-deps chromium
+      - name: Paired identical-camera local geometry and real city/campaign controls
+        run: node tests/realism/scream-actor-stride-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scream-actor-stride-paired
+          path: artifacts/scream-actor-stride
+          if-no-files-found: warn

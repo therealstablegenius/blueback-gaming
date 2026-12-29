@@ -1,0 +1,82 @@
+{
+  "pairs": 12096,
+  "checks": 94617,
+  "variantMetrics": [
+    {
+      "label": "player",
+      "meshes": 17,
+      "triangles": 4906
+    },
+    {
+      "label": "shadow",
+      "meshes": 17,
+      "triangles": 4778
+    },
+    {
+      "label": "rescue",
+      "meshes": 17,
+      "triangles": 4906
+    }
+  ],
+  "baseline": {
+    "contact": 0,
+    "penetration": 3744,
+    "airGap": 8352,
+    "maxPenetration": 0.00685323671033361,
+    "maxGap": 0.06620628862996436,
+    "maxSoleTilt": 0.16945219432752956
+  },
+  "candidate": {
+    "contact": 12096,
+    "penetration": 0,
+    "airGap": 0,
+    "maxPenetration": 0,
+    "maxGap": 0,
+    "maxSoleTilt": 6.938893903907228e-17,
+    "maxLift": 0.14000000238418564,
+    "maxKneeBend": 1.27821892440857,
+    "maxPelvisDrop": 0.09469328471553518,
+    "maxError": 2.3841861818141297e-9,
+    "zeroLiftMoving": 432
+  },
+  "mutants": [
+    {
+      "label": "no-pelvis-offset",
+      "rejected": "initial unanimated spawn not grounded"
+    },
+    {
+      "label": "no-swing-lift",
+      "rejected": "swing arc not realized"
+    },
+    {
+      "label": "no-knee-bend",
+      "rejected": "candidate sole contact/tilt"
+    },
+    {
+      "label": "no-ankle-counter-pitch",
+      "rejected": "candidate sole contact/tilt"
+    },
+    {
+      "label": "wrong-stride-sign",
+      "rejected": "sagittal target or width changed"
+    }
+  ],
+  "adventureCallbacks": [
+    "original nine locations and matching narrated chapters",
+    "every chapter enforces clue, puzzle, exit and ends correctly",
+    "objective coordinates are reachable and separated",
+    "wall bounds and ground-level barrier collisions",
+    "enemy pursues, searches and returns to patrol",
+    "crouch reduces exposure, sanctuary recovers, filters finite",
+    "fictional restraint challenge requires four spaced inputs and supports timeout",
+    "symbol locks accept only exact ordered sequences"
+  ],
+  "source": {
+    "base": "a5f7d533f463c7d5369b0a731778f9340c81fb5c",
+    "worldBlob": "5a252d1835245de1e043e5eaee934cf7782cbdf8",
+    "threeBlob": "282d1087068fab752a7e59b65aaa61c8b0a4be8c",
+    "threeVersion": "170",
+    "method": "Actual bundled Three r170 geometry evaluated in V8; native Node/browser unavailable locally; read-only exact head candidate CI staged.",
+    "license": "existing original Blueback procedural character meshes; bundled Three MIT in vendor/LICENSE. No external asset imported."
+  }
+}
