@@ -39,17 +39,23 @@ def check(browser, url, candidate=False, fresh=False):
                 page = browser.new_page(viewport={"width": width if fresh else 390, "height": height if fresh else 844},
                                         has_touch=True, is_mobile=True, service_workers="block",
                                         reduced_motion="reduce")
-                page.route("**/*", lambda route: route.continue_()
-                           if route.request.method == "GET" and route.request.url.startswith(url + "/")
-                           else route.abort())
+                def serve(route):
+                    request = route.request
+                    if request.method != "GET" or not request.url.startswith(url + "/"):
+                        route.abort()
+                    elif candidate and request.url.split("?")[0] == url + "/lobby.css":
+                        response = route.fetch()
+                        route.fulfill(response=response, body=response.text() + GRID)
+                    else:
+                        route.continue_()
+
+                page.route("**/*", serve)
                 page.add_init_script("""
                     if (window.top === window && location.protocol === 'http:') {
                         localStorage.setItem('blueback-intro', '1');
                     }
                 """)
                 page.goto(url + "/")
-                if candidate:
-                    page.add_style_tag(content=GRID)
             page.set_viewport_size({"width": width, "height": height})
             row = {"width": width, "height": height, "candidate": candidate, "fresh": fresh, "issues": []}
             row["layout"] = page.evaluate("""selectors => {
@@ -61,6 +67,12 @@ def check(browser, url, candidate=False, fresh=False):
                 return {width:innerWidth, height:innerHeight, deviceScale:devicePixelRatio,
                     scroll:[scrollX,scrollY], scrollWidth:document.documentElement.scrollWidth,
                     visual:[visual.width,visual.height,visual.scale,visual.offsetLeft,visual.offsetTop],
+                    documentWidth:document.documentElement.clientWidth,
+                    offenders:[...document.body.querySelectorAll('*')].map(el => {
+                        const r=el.getBoundingClientRect(), css=getComputedStyle(el);
+                        return {tag:el.tagName,id:el.id,cls:el.getAttribute('class'),right:Math.round(r.right),width:Math.round(r.width),p:css.position,sw:el.scrollWidth};
+                    }).filter(x=>x.width>0&&x.right>document.documentElement.clientWidth+10)
+                        .sort((a,b)=>b.right-a.right).slice(0,8),
                     logo:item('.club-logo'), controls:Object.fromEntries(selectors.map(s => [s,item(s)]))};
             }""", SELECTORS)
             for selector in SELECTORS:
