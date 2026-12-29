@@ -1,0 +1,126 @@
+name: Street v105 reserve verification
+# Local test and public reference acquisition only. Never publish, deploy, or use production tokens.
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/street-v105-reserve.yml'
+      - 'deploy/test-london-v105-bridge-driving.mjs'
+      - 'docs/street-atlas/sources/london-v105-bridge-seams.json'
+      - 'docs/street-atlas/us-regions/acquire-place-v105.py'
+      - 'docs/street-atlas/us-regions/check-i70-directions-v105.py'
+permissions:
+  contents: read
+concurrency:
+  group: street-v105-reserve-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  london_validation:
+    if: github.head_ref == 'reserve/street-v105-national-place-bridge-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Existing London source and HUD regression
+        run: node deploy/test-street-v103-arterial.mjs --full
+      - name: Install root dependencies
+        run: npm install --no-audit --no-fund
+      - name: Root regression
+        if: success() || failure()
+        run: npm test
+      - name: Release regression
+        if: success() || failure()
+        run: npm run test:release
+      - name: SaaS regression
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Build local casino
+        if: success() || failure()
+        id: build
+        run: npm run build:casino
+      - name: Install browser
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        id: browser
+        run: |
+          npm ci --prefix engine/axiom
+          cd engine/axiom
+          npx playwright install --with-deps chromium
+      - name: Offline London desktop and mobile actual driving bridges and approaches
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+          EVIDENCE_DIR: london-v105-bridge-evidence
+        run: node deploy/test-london-v105-bridge-driving.mjs
+      - name: Audio diagnostic on disposable loopback build
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: |
+          python -m pip install playwright
+          python -m playwright install chromium
+          python deploy/check-audio.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: london-v105-bridge-evidence
+          path: london-v105-bridge-evidence
+          if-no-files-found: ignore
+
+  mo_i70_reference:
+    if: github.head_ref == 'reserve/street-v105-national-place-bridge-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install public-source geometry validators
+        run: python -m pip install --quiet 'pyproj==3.7.2' 'shapely==2.1.2'
+      - name: Independently replay all 1002 I-70 samples and screen current public E/W geometry
+        run: python docs/street-atlas/us-regions/check-i70-directions-v105.py i70-v105-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: i70-v105-reference-evidence
+          path: i70-v105-evidence
+          if-no-files-found: ignore
+
+  place_reference:
+    if: github.head_ref == 'reserve/street-v105-national-place-bridge-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install independent geometry validators
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends gdal-bin
+          python -m pip install --quiet 'pyshp==2.3.1' 'pyproj==3.7.2' 'shapely==2.1.2'
+      - name: Acquire 41 remaining official PLACE boundary archives
+        run: python docs/street-atlas/us-regions/acquire-place-v105.py place-v105-evidence
+      - name: Recheck cached archives and exact topology output offline
+        if: always()
+        run: |
+          test -s place-v105-evidence/manifest.json
+          cp place-v105-evidence/manifest.json place-v105-evidence/online-manifest.json
+          python docs/street-atlas/us-regions/acquire-place-v105.py place-v105-evidence --offline
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v105-place-reference
+          path: place-v105-evidence
+          retention-days: 14
+          if-no-files-found: ignore
