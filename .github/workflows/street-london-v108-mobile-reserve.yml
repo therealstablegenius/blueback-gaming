@@ -1,0 +1,51 @@
+name: London v108 held-mobile driving retry and inventory (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'deploy/test-london-v108-mobile-driving.mjs'
+      - 'tools/street-atlas/check-v108-current-inventory.mjs'
+      - 'docs/street-atlas/sources/london-v108-mobile-seams.json'
+      - '.github/workflows/street-london-v108-mobile-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  retry:
+    if: github.head_ref == 'reserve/street-london-v108-mobile-and-inventory-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        case: [0]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Replay every canonical street and I-70 point against current main
+        run: node tools/street-atlas/check-v108-current-inventory.mjs street-v108-inventory-evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: street-v108-current-inventory
+          path: street-v108-inventory-evidence/
+          retention-days: 14
+      - run: npm run build:casino
+      - run: npm ci --prefix engine/axiom && cd engine/axiom && npx playwright install --with-deps chromium
+      - name: Actual offline Chromium driving using emulated touch, 390x844
+        env:
+          PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
+          BRIDGE_CASE_INDEX: ${{ matrix.case }}
+          EVIDENCE_DIR: london-v108-mobile-evidence
+        run: node deploy/test-london-v108-mobile-driving.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: london-v108-mobile-case-${{ matrix.case }}
+          path: london-v108-mobile-evidence/
+          retention-days: 14
