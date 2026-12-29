@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'axiom0-casino/floor/heavell-kit.js'
+      - 'axiom0-casino/floor/heavell.css'
       - 'tests/realism/heavell-lamp-*.mjs'
       - '.github/workflows/realism-heavell-lamps.yml'
 permissions:
@@ -12,7 +13,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   paired:
-    if: github.head_ref == 'realism/heavell-street-lights-20261228-2247'
+    if: github.head_ref == 'realism/heavell-street-controls-20261228-2257'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
