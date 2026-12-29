@@ -1,5 +1,5 @@
 import * as THREE from './three.module.js';
-import {initial,tick,clock,balance,ACTUATOR,actuatorPose} from './cdl-airbench-model.js';
+import {initial,tick,clock,balance,ACTUATOR,actuatorPose,feedGeometry,feedWitness} from './cdl-airbench-model.js';
 const $=id=>document.getElementById(id);const all=s=>Array.from(document.querySelectorAll(s));
 let state=initial(),cmd={pedal:0,supply:false,fault:-1},paused=false,disposed=false,view='overview';const accumulator=clock();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');paused=reduced.matches;let renderer,contextLost=false;
@@ -41,7 +41,8 @@ if(renderer){
   const gauge=cyl(.22,.09,dark,scene,x,2.02,-.25);gauge.rotation.x=Math.PI/2;
   const face=cyl(.19,.015,bright,scene,x,2.02,-.19);face.rotation.x=Math.PI/2;
   const needle=new THREE.Group();needle.position.set(x,2.02,-.17);scene.add(needle);box(.025,.16,.018,red,needle,0,.065,0);cyl(.025,.02,dark,needle,0,0,0).rotation.x=Math.PI/2;
-  tube([[x-.63,1.93,-.75],[x-.63,2.23,-.75],[x-1.12,2.15,-.4],[x-1.12,1.15,.2],[x-.8,1.15,.53]],.044,m);
+  const feed=feedGeometry(THREE,x);const supplyHose=mesh(feed.hose,m);
+  const supplyCollar=mesh(feed.collar,bright,scene,...feed.collarPosition);supplyCollar.rotation.z=Math.PI/2;
   const chamber=new THREE.Group();chamber.position.set(x,1.22,.68);scene.add(chamber);const housing=cyl(.29,aSpec.housingLength,steel,chamber,aSpec.housingCenter,0,0);housing.rotation.z=Math.PI/2;housing.userData.view='actuator';targets.push(housing);
   // Annular guide face: opaque housing remains an exterior schematic.
   const hf=aSpec.flangeLength/2;
@@ -59,7 +60,7 @@ if(renderer){
   const disc=cyl(.37,.095,steel,chamber,.85,-.08,0);disc.rotation.z=Math.PI/2;for(let j=0;j<8;j++){const a=j*Math.PI/4;cyl(.027,.11,dark,chamber,.91,-.08+Math.sin(a)*.23,Math.cos(a)*.23).rotation.z=Math.PI/2;}
   const jaw=box(.12,.26,.37,rubber,chamber,.73,.12,0);const leak=mesh(new THREE.TorusGeometry(.135,.025,8,24),red,scene,x-.63,2.13,-.75);leak.rotation.x=Math.PI/2;leak.visible=false;
   mark('CIRCUIT '+(i?'B':'A'),x,2.58,-.77,i?'#ffc479':'#a0eaf4'); 
-  circuit.push({needle,rod,rocker,coupler,slidePin,elbowPin,pose,jaw,leak});
+  circuit.push({needle,rod,rocker,coupler,slidePin,elbowPin,pose,jaw,leak,supplyHose,supplyCollar,housing});
  }
  // Spring indicator is a distinct schematic moving helical coil on B only.
  const springGroup=new THREE.Group();springGroup.position.set(1.29,1.31,1.15);scene.add(springGroup);
@@ -88,6 +89,6 @@ if(renderer){
  reduced.addEventListener('change',()=>{if(reduced.matches){paused=true;accumulator.reset();updateControls();setStatus();}});
  addEventListener('pagehide',e=>{if(!e.persisted)stop();});document.addEventListener('visibilitychange',()=>{accumulator.reset();lastFrame=0;});
  // Local test instrumentation only; no identifiers, network, or persistent capture.
- if(new URLSearchParams(location.search).has('qa'))Object.defineProperty(window,'__airbenchQA',{value:()=>({state:structuredClone(state),renders,frames:frames.slice(),view,paused,reduced:reduced.matches,three:THREE.REVISION,renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,linkage:circuit.map(c=>({rodX:c.rod.position.x,rodLength:c.rod.geometry.parameters.height,slideX:c.slidePin.position.x,elbow:[c.elbowPin.position.x,c.elbowPin.position.y],rocker:[c.rocker.position.x,c.rocker.position.y,c.rocker.rotation.z,c.rocker.geometry.parameters.width],coupler:[c.coupler.position.x,c.coupler.position.y,c.coupler.rotation.z,c.coupler.geometry.parameters.width]})),hitPoint:(()=>{const v=targets[0].getWorldPosition(new THREE.Vector3()).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2};})()})});
+ if(new URLSearchParams(location.search).has('qa'))Object.defineProperty(window,'__airbenchQA',{value:()=>({state:structuredClone(state),renders,frames:frames.slice(),view,paused,reduced:reduced.matches,three:THREE.REVISION,renderer:renderer.getContext().getParameter(renderer.getContext().RENDERER),drawCalls:renderer.info.render.calls,triangles:renderer.info.render.triangles,feed:circuit.map(c=>feedWitness(THREE,c.supplyHose,c.supplyCollar,c.housing)),linkage:circuit.map(c=>({rodX:c.rod.position.x,rodLength:c.rod.geometry.parameters.height,slideX:c.slidePin.position.x,elbow:[c.elbowPin.position.x,c.elbowPin.position.y],rocker:[c.rocker.position.x,c.rocker.position.y,c.rocker.rotation.z,c.rocker.geometry.parameters.width],coupler:[c.coupler.position.x,c.coupler.position.y,c.coupler.rotation.z,c.coupler.geometry.parameters.width]})),hitPoint:(()=>{const v=targets[0].getWorldPosition(new THREE.Vector3()).project(camera),r=renderer.domElement.getBoundingClientRect();return {x:r.left+(v.x+1)*r.width/2,y:r.top+(1-v.y)*r.height/2};})()})});
  updateControls();setStatus();requestAnimationFrame(frame);
 }
