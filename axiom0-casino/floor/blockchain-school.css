@@ -1,0 +1,16 @@
+.ledger-stack{display:grid;gap:8px;max-height:480px;overflow:auto}
+.ledger-block{background:#081423;border:1px solid #30445e;padding:12px;border-radius:8px}
+.ledger-block.invalid{border-color:#ff818b}
+.hash{display:block;overflow-wrap:anywhere;font:11px/1.5 ui-monospace,monospace;color:#c2d9ef}
+.ledger-block h3{margin:0 0 6px}
+.ledger-block p{font-size:.85rem;margin:4px 0}
+.ledger-block.invalid h3{color:#ff9da5}
+input,select{width:100%;font:inherit;padding:8px;background:#081423;color:white;border:1px solid #365275;border-radius:6px}
+.ledger-stack[aria-busy=true]{opacity:.7}
+table{width:100%;font-size:.82rem;border-collapse:collapse}
+td,th{text-align:left;padding:6px 3px;border-bottom:1px solid #365275}
+
+/* Prevent ledger hashes and the paper ticket from setting the grid's minimum width. */
+.ledger-lab .sim-layout > * { min-width: 0; }
+.ledger-lab .sim-layout input,
+.ledger-lab .sim-layout select { box-sizing: border-box; }

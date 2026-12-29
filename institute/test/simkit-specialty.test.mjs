@@ -1,8 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TECHNICAL_TRACKS} from '../../axiom0-casino/floor/simkit-technical-tracks.js';
-import {HUMAN_TRACKS} from '../../axiom0-casino/floor/simkit-human-tracks.js';
-import {CalibrationRun,choiceOrder} from '../../axiom0-casino/floor/simkit-calibration.js';
+import { importFloor } from './import-simkit-floor.mjs';
+const { TECHNICAL_TRACKS } = await importFloor('simkit-technical-tracks.js');
+const { HUMAN_TRACKS } = await importFloor('simkit-human-tracks.js');
+const { CalibrationRun, choiceOrder } = await importFloor('simkit-calibration.js');
 import {readFileSync} from 'node:fs';
 test('17 distinct specialty tracks, valid station records and answers',()=>{
  const tracks={...TECHNICAL_TRACKS,...HUMAN_TRACKS};assert.equal(Object.keys(tracks).length,17);

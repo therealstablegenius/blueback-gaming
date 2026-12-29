@@ -1,12 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import { importFloor } from './import-simkit-floor.mjs';
 const source=p=>readFileSync(new URL('../../axiom0-casino/floor/'+p,import.meta.url),'utf8');
-const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
-const cUrl=url(source('cdl-training-core.js')), c=await import(cUrl);
-const k=await import(url(source('simkit-core.js')));
-const d=await import(url(source('simkit-dynamics.js').replace("'./cdl-training-core.js'",JSON.stringify(cUrl))));
-const a=await import(url(source('simkit-aviation.js')));
+const c = await importFloor('cdl-training-core.js');
+const k = await importFloor('simkit-core.js');
+const d = await importFloor('simkit-dynamics.js');
+const a = await importFloor('simkit-aviation.js');
 test('all rigs retain the 38 guided stations and add full repeated trailer and dolly stations',()=>{
  assert.equal(c.rigStations('single').length,38);assert.equal(c.rigStations('doubles').length,50);assert.equal(c.rigStations('triples').length,60);
  for(const kind of Object.keys(c.RIG_CONFIGS)){const s=c.rigStations(kind);assert.equal(new Set(s.map(x=>x.id)).size,s.length);assert.ok(c.PRETRIP.every(x=>s.some(y=>x.id===y.id)));const ans=Object.fromEntries(s.map(x=>[x.id,x.answer]));assert.ok(c.rigPassed(s,ans));delete ans[s.at(-1).id];assert.ok(!c.rigPassed(s,ans));}

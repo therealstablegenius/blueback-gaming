@@ -1,0 +1,35 @@
+name: SimKit professional package independent QA
+on:
+  push:
+    branches: ['reserve/simkit-professional-package-qa-20261229']
+permissions:
+  contents: read
+jobs:
+  package:
+    if: github.ref == 'refs/heads/reserve/simkit-professional-package-qa-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Independent institute unit suite
+        run: node --test institute/test/*.test.mjs
+      - name: Build casino locally for independent browser evidence
+        id: package_build
+        if: success() || failure()
+        run: npm run build:casino
+      - if: (success() || failure()) && steps.package_build.outcome == 'success'
+        id: browser_dependencies
+        run: npm ci --prefix engine/axiom
+      - if: (success() || failure()) && steps.browser_dependencies.outcome == 'success'
+        id: browser_install
+        run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Package browser, controls and export checks on loopback
+        if: (success() || failure()) && steps.browser_install.outcome == 'success'
+        run: node --test institute/qa/professional-package-browser.test.mjs
