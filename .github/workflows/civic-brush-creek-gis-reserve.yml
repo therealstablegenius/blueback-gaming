@@ -67,7 +67,7 @@ jobs:
         env:
           PLAYWRIGHT_MODULE: file://${{ github.workspace }}/engine/axiom/node_modules/playwright/index.mjs
           CIVIC_FOCUSED: water-directory
-        run: node deploy/test-kc-civic-visual.mjs civic-brush-creek-gis-browser-evidence/integrated
+        run: node deploy/test-kc-civic-visual.mjs civic-brush-creek-browser-evidence/integrated
       - name: Audio diagnostic on disposable loopback build
         if: (success() || failure()) && steps.build.outcome == 'success'
         run: |
@@ -77,6 +77,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: civic-brush-creek-gis-browser-evidence
-          path: civic-brush-creek-gis-browser-evidence
+          name: civic-brush-creek-browser-evidence
+          path: civic-brush-creek-browser-evidence
           if-no-files-found: ignore

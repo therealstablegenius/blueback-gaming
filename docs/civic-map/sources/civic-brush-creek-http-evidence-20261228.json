@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-28",
+  "tested_sha": "e10ce980274383248feacd2854603c1d2b553e43",
+  "run_id": 52448647875,
+  "urls": [
+    {
+      "url": "https://kcparks.org/places/brush-creek-greenway/",
+      "name": "Brush Creek Greenway Park",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://kcparks.org/places/brush-creek-greenway/",
+      "title": "Brush Creek Greenway Park - Kansas City Parks & Recreation",
+      "sha256": "537dd0ce18cefa12e53a740f883702199cb4c9bcf6b75f89eb736fab5e33d6bc",
+      "bytes": 640481
+    },
+    {
+      "url": "https://kcparks.org/places/brush-creek-trail/",
+      "name": "Brush Creek Greenway Trail",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://kcparks.org/places/brush-creek-trail/",
+      "title": "Brush Creek Greenway Trail - Kansas City Parks & Recreation",
+      "sha256": "74eac41d66b80fa87d376c63e5bf6fc1b289c248de9dce6833ed3853a8aa7d0d",
+      "bytes": 634829
+    },
+    {
+      "url": "https://kcparks.org/places/brush-creek-lakes-prospect-lake/",
+      "name": "Brush Creek Prospect Lake",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://kcparks.org/places/brush-creek-lakes-prospect-lake/",
+      "title": "Brush Creek Lakes - Prospect Lake - Kansas City Parks & Recreation",
+      "sha256": "661c56016d06d7e6af8a98236c9ea2d02f086bb5ef865db060662a63afac0d20",
+      "bytes": 625758
+    },
+    {
+      "url": "https://kcparks.org/places/maple-park/",
+      "name": "Maple Park",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://kcparks.org/places/maple-park/",
+      "title": "Maple Park - Kansas City Parks & Recreation",
+      "sha256": "629c4a94e46f661f7870253508fca22443a51d56a0e946bf9d784e1749992e67",
+      "bytes": 631360
+    },
+    {
+      "url": "https://kcparks.org/places/spirit-of-freedom-fountain-2/",
+      "name": "Spirit of Freedom Fountain",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://kcparks.org/places/spirit-of-freedom-fountain-2/",
+      "title": "Spirit of Freedom Fountain - Kansas City Parks & Recreation",
+      "sha256": "d7bf78bb8e62f8208338579042a3bcc6f13c5f23224536266e817e3d347e6963",
+      "bytes": 640388
+    },
+    {
+      "url": "https://kcparks.org/places/sister-cities-bridge/",
+      "name": "Sister Cities International Bridge",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://kcparks.org/places/sister-cities-bridge/",
+      "title": "Sister Cities International Bridge - Kansas City Parks & Recreation",
+      "sha256": "7f2bf8805b848b42af5aaf5f9299aa05052f1e07b97b2fc73cb21d09661486d5",
+      "bytes": 639010
+    },
+    {
+      "url": "https://geodata.iowa.gov/",
+      "name": "Iowa Geospatial Data Clearinghouse",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://geodata.iowa.gov/",
+      "title": "Iowa Geospatial Data Clearinghouse",
+      "sha256": "2137a4abc4aeecd1accff4c9b733560b033ed39d65a98b396b3a72bb0afd5b12",
+      "bytes": 54830
+    },
+    {
+      "url": "https://www.nebraskamap.gov/",
+      "name": "NebraskaMap public GIS catalog",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://www.nebraskamap.gov/",
+      "title": "NebraskaMap",
+      "sha256": "bbc6ce08fb8cdff9ba63956e32b0f77ab9bee705daa32c32afbd4f2b05bf642d",
+      "bytes": 79728
+    },
+    {
+      "url": "https://geodata.gis.arkansas.gov/",
+      "name": "Arkansas Spatial Data Infrastructure",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://geodata.gis.arkansas.gov/",
+      "title": "Arkansas GIS Hub",
+      "sha256": "71392f6da473ed60b042c631a1e000e06100a83e1542b7ea7179b74c971e9ae5",
+      "bytes": 73187
+    },
+    {
+      "url": "https://csagis-uok.opendata.arcgis.com/",
+      "name": "Oklahoma public GIS data warehouse",
+      "ok": true,
+      "status": 200,
+      "final_url": "https://csagis-uok.opendata.arcgis.com/",
+      "title": "CSA GIS Data Warehouse",
+      "sha256": "13b49878ba956019b17c152d8d3d57b0e14e52272821d6bcf9bc182f24d83334",
+      "bytes": 71572
+    }
+  ],
+  "summary": {
+    "local_civic_tests": 51,
+    "local_civic_pass": 51,
+    "source_url_checks": 10,
+    "source_url_passes": 10,
+    "desktop_component": "pass",
+    "emulated_mobile_component": "pass",
+    "candidate_links": 359,
+    "distinct_reserve_links_over_main": 100,
+    "district_alias_matches": 41,
+    "regional_gis_links": 13,
+    "existing_map_stops": 58,
+    "root_tests": 646,
+    "root_pass": 622,
+    "root_fail": 21,
+    "root_skip": 3,
+    "release_tests": 194,
+    "release_pass": 191,
+    "release_fail": 3,
+    "saas_pass": 5,
+    "build": "pass",
+    "integrated": "blocked: body is not defined; #445; desktop initialization failed before mobile test",
+    "audio": "failed: #sx8-boombox visible instead of hidden; #462",
+    "production": "not tested; read-only request inaccessible",
+    "new_runtime_geometry": 0,
+    "new_live_links": 0,
+    "new_player_gps_calls": 0
+  },
+  "artifact_limit": "Run uploaded only integrated failure artifact because output paths differed; component and publisher pass are authenticated in workflow logs, publisher row hashes copied here from logs. Corrected upload path in this evidence commit for subsequent validation. No physical mobile hardware or audio measurement."
+}
