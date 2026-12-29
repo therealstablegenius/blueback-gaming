@@ -2658,3 +2658,46 @@ var tubeTick = (() => {
 })();
 var talkTick = () => { const c = talk.conv; if (c?.holding) $('talk-level').style.transform = 'scaleX(' + Math.min(1, c.mic.level * 9).toFixed(2) + ')'; };
 window.TruthAve = { city: CITY.id, get honk() { return liveHonk; }, get talk() { return talk; }, get tubes() { return stlSet?.tubes; }, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, get people() { return livePeople; }, get clerk() { return storeClerk; }, get vehicles() { return vehicles; }, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+
+/* ---------- EPISODES IN-GAME BOARD (restored identification, Howard 2026-12-28) ----------
+   The warehouse board on Prospect Ave lists the episodes; this board puts the
+   same list inside Truth Ave itself, derived from the prospect-core registry
+   at runtime (job id carries the number, registry name carries the title,
+   darknessLevel === episode number in every EPISODE record, verified 1-29) -
+   no second episode list exists to drift. Rolling out starts the job in the
+   save and hands it to the game's own ProspectMission on the next frame. */
+import { STREET_JOBS as TA_EP_JOBS, startStreetJob as taEpStart, prospectOf as taEpProspectOf, rankOf as taEpRankOf, unlocked as taEpUnlocked, RANKS as TA_EP_RANKS } from './prospect-core.js';
+const taEpInfo = (j) => { const m = /^ep(\d+)-/.exec(j.id); if (!m) return null; const n = +m[1]; const title = j.name.replace(/^EP \d+ · /, ''); return { n, title, label: `EP ${n} · ${title}`, darkness: n }; };
+if (CITY.id === 'kc') {
+  const st = document.createElement('style');
+  st.textContent = '.ta-ep-btn{position:fixed;left:10px;top:38%;z-index:60;background:rgba(10,10,14,.82);color:#ffc94a;border:1px solid #ffc94a;border-radius:8px;padding:10px 8px;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.08em;writing-mode:vertical-rl;cursor:pointer}.ta-ep-panel{position:fixed;inset:4% 4% auto 4%;max-height:88vh;overflow:auto;z-index:500;background:rgba(8,8,12,.96);color:#f2ead8;border:1px solid #ffc94a;border-radius:12px;padding:16px;font:14px/1.45 system-ui,sans-serif}.ta-ep-panel h2{color:#ffc94a;margin:0 0 4px;font-size:20px}.ta-ep-panel .fine{opacity:.75;font-size:12px;margin:0 0 10px}.ta-ep-panel ol{list-style:none;margin:0;padding:0}.ta-ep-panel li{border-top:1px solid rgba(255,201,74,.25);padding:10px 0}.ta-ep-panel li b{display:block;color:#fff}.ta-ep-panel li span{display:block;opacity:.8;font-size:12.5px;margin:3px 0 7px}.ta-ep-panel li.locked b{opacity:.55}.ta-ep-panel button.roll{background:#ffc94a;color:#14100a;border:0;border-radius:7px;padding:9px 14px;font:700 13px system-ui,sans-serif;cursor:pointer}.ta-ep-panel button.roll[disabled]{background:#4a4234;color:#9a8f78;cursor:default}.ta-ep-close{position:sticky;top:0;float:right;background:#ffc94a;color:#14100a;border:0;border-radius:7px;padding:9px 14px;font:700 13px system-ui,sans-serif;cursor:pointer}';
+  document.head.append(st);
+  const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ta-ep-btn'; btn.textContent = 'EPISODES'; btn.setAttribute('aria-label', 'Open the episodes board');
+  const panel = document.createElement('div'); panel.className = 'ta-ep-panel'; panel.hidden = true;
+  const render = () => {
+    const p = taEpProspectOf(save), R = taEpRankOf(p.rep);
+    panel.textContent = '';
+    const close = document.createElement('button'); close.type = 'button'; close.className = 'ta-ep-close'; close.textContent = 'CLOSE ✕'; close.addEventListener('click', () => { panel.hidden = true; });
+    const h = document.createElement('h2'); h.textContent = 'Episodes · KCMO';
+    const fine = document.createElement('p'); fine.className = 'fine'; fine.textContent = `The Truth Ave episodes, in the Ledger's order. Your rank: ${R.name} · ${p.rep} rep. The same board stands in the warehouse on Prospect Ave.`;
+    const ol = document.createElement('ol');
+    const eps = TA_EP_JOBS.map((j) => ({ j, ep: taEpInfo(j) })).filter((x) => x.ep).sort((a, b) => a.ep.n - b.ep.n);
+    const busy = !!(prospectJob && prospectJob.active && !prospectJob.done);
+    for (const { j, ep } of eps) {
+      const ok = taEpUnlocked(j, p.rep), li = document.createElement('li'); if (!ok) li.className = 'locked';
+      const b = document.createElement('b'); b.textContent = `${ep.label} · DARKNESS ${ep.darkness} · +${j.pay} AFK · +${j.rep} rep · ${Math.round(j.time / 60)} min${p.done[j.id] ? ` · done ×${p.done[j.id]}` : ''}${ok ? '' : ` · ${TA_EP_RANKS[j.rank].name}+`}`;
+      const s = document.createElement('span'); s.textContent = j.brief;
+      const roll = document.createElement('button'); roll.type = 'button'; roll.className = 'roll';
+      roll.textContent = !ok ? 'LOCKED' : busy ? 'RUN IN PROGRESS' : 'ROLL OUT ▸'; roll.disabled = !ok || busy;
+      if (ok && !busy) roll.addEventListener('click', () => {
+        const m = taEpStart(save, j.id, p.car || 'transam'); if (!m) { toast('That episode is above your rank.'); return; }
+        persist(); prospectJob = null; panel.hidden = true;
+        toast(`Rolling out: ${ep.label} · DARKNESS ${ep.darkness}. Follow the gold beam.`, 5000);
+      });
+      li.append(b, s, roll); ol.append(li);
+    }
+    panel.append(close, h, fine, ol);
+  };
+  btn.addEventListener('click', () => { if (panel.hidden) { render(); panel.hidden = false; } else panel.hidden = true; });
+  document.body.append(btn, panel);
+}

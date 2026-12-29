@@ -1,0 +1,62 @@
+# KC-3D perf pass for kc-3d.js (2026-12-28)
+# Applies to the BOOTFIX / precinct lineage of axiom0-casino/floor/kc-3d.js
+# (119,645 B, sha256 2f5c19e9b544a76d - the build live in deployment 87866408
+# and its perf-pass successor). It does NOT apply cleanly to origin main's
+# FLIGHT build of kc-3d.js (different lineage); the three hunks are small and
+# orthogonal - port them by hand into the flight file's setMode/frame
+# sections when the flight build is re-shipped: (1) setRing hook in setMode,
+# (2) velocity-lead city.update(lx, lz) in frame, (3) souls/shops half-rate
+# ambient updates in frame. Result: 121,451 B, sha256 73016364aa5b8e4f.
+#
+--- a/axiom0-casino/floor/kc-3d.js
++++ b/axiom0-casino/floor/kc-3d.js
+@@ -589,6 +589,7 @@
+ function setMode(m) {
+   if (m === cam.mode && m !== 'ride') return; const from = cam.mode; cam.mode = m; if (m !== 'ride') { tour.leave(true); if (from === 'ride') cam.pitch = 0; } touchKeys.clear();
+   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === m);
++  city.setRing(m === 'fly' ? (LOW ? 3 : 4) : (LOW ? 2 : 3)); // Perf pass 2026-12-28: Fly streams a wider window than the ground modes, so its look-ahead fits inside it.
+   if (m === 'orbit') { drive.leave(); cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
+   else {
+     if (from === 'orbit') { cam.px = cam.x; cam.pz = cam.z; }
+@@ -977,7 +978,7 @@
+   c.restore(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(R, R - 13); c.lineTo(R + 9, R + 10); c.lineTo(R, R + 5); c.lineTo(R - 9, R + 10); c.fill();
+   c.fillStyle = '#fff'; c.font = '700 22px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', R + Math.sin(yaw) * (R - 18), R - Math.cos(yaw) * (R - 18));
+ }
+-let last = performance.now(), hud = 0;
++let last = performance.now(), hud = 0, ambDt = 0, ambFlip = false;
+ function frame(now) {
+   if ($('howidian-charter').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+   const dt = Math.min(0.05, (now - last) / 1000); last = now;
+@@ -1054,7 +1055,22 @@
+     }
+     if (cam.mode === 'walk') { camera.position.set(cam.px, cam.py, cam.pz); camera.rotation.set(cam.pitch, cam.yaw, 0); cam.x = cam.px; cam.z = cam.pz; }
+   }
+-  const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD(); roofs.update(dt, x, z, cam.mode === 'orbit' && cam.dist > 900);
++  const x = cam.x, z = cam.z;
++  // Perf pass 2026-12-28: stream toward where the player is HEADING, not only
++  // where they are. The tile window centres on a lead point ahead of the
++  // velocity, scaled by mode - Drive ~7 s of travel (<=450 m), Fly ~8 s
++  // (<=1,100 m, inside the widened fly ring), the slow craft proportionally
++  // less - so no mode outruns its own map. Worst before this in the expansion
++  // cities, where every tile is a first-ever server build of 1-20 s: the
++  // window now starts those builds seconds earlier, in the direction of
++  // travel, while the player's own tile stays inside the window throughout.
++  let lx = x, lz = z;
++  if (cam.mode === 'drive') { const L = Math.max(-450, Math.min(450, drive.state.v * 7)); lx = x + Math.sin(drive.state.yaw) * L; lz = z + Math.cos(drive.state.yaw) * L; }
++  else if (cam.mode === 'fly' && !craft.landed) { const L = Math.min(1100, craft.speed * 8); lx = x + Math.sin(craft.yaw) * L; lz = z + Math.cos(craft.yaw) * L; }
++  else if (cam.mode === 'boat' && boat) { const L = Math.max(-220, Math.min(220, boat.v * 6)); lx = x + Math.sin(boat.yaw) * L; lz = z + Math.cos(boat.yaw) * L; }
++  else if (cam.mode === 'hover' && hover) { const L = Math.max(-260, Math.min(260, hover.v * 6)); lx = x + Math.sin(hover.yaw) * L; lz = z + Math.cos(hover.yaw) * L; }
++  else if (cam.mode === 'balloon' && balloon) { const vx = balloon.vx || 0, vz = balloon.vz || 0, sp = Math.hypot(vx, vz); if (sp > 0.5) { const L = Math.min(250, sp * 8); lx = x + vx / sp * L; lz = z + vz / sp * L; } }
++  city.update(lx, lz); updateSurfaceLOD(); roofs.update(dt, x, z, cam.mode === 'orbit' && cam.dist > 900);
+   hall.update(dt,x,z);
+   howidianChurch.update(now / 1000, churchIn ? 0.85 : 0.25);
+   precinctHQ.update(now / 1000); // KCPD Headquarters: blue strips + sally beacons pulse // Branch Howidian Church: mural shimmer + beacon pulse, brighter inside the sanctuary
+@@ -1073,7 +1089,7 @@
+   airNPC.update(dt, cam.mode === 'orbit' || cam.mode === 'fly');
+   airportTraffic.update(dt,cam.mode==='orbit'||cam.mode==='fly',camera);
+   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
+-  dash.update(dt, me); souls.update(dt, me); callManager.tick(dt); traffic.setSafetyAssignments(callManager.activeVehicles()); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
++  dash.update(dt, me); ambDt += dt; if ((ambFlip = !ambFlip)) { const adt = Math.min(0.1, ambDt); ambDt = 0; souls.update(adt, me); shops.update(adt, me); } callManager.tick(dt); traffic.setSafetyAssignments(callManager.activeVehicles()); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+   police.update(dt, { driving: cam.mode === 'drive', player: drive.state, streetName: hudStreet });
+   homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
+   if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }

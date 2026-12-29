@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-28T05:06Z · Independent verification (continued)
+2026-12-28T19:09Z · Independent verification (Incident #83 dedicated response)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -17,17 +17,21 @@ Games remain up and responsive. No traffic bottlenecks, congestion, or downtime 
 
 ### Root-cause context (already mitigated)
 Prior Dec 23 DO/SQLite quota incident fully mitigated:
-- In-memory rate limits for ordinary polls (prevents daily row exhaustion)
-- /health and /game-rules fully decoupled from Durable Object / SQLite
+- In-memory rate limits for ordinary polls (prevents daily row exhaustion) — see MachineCore.polls / limit() in src/machine.ts
+- /health and /game-rules fully decoupled from Durable Object / SQLite (early returns in src/index.ts)
 - Clean 503 + Retry-After via outage.ts instead of Cloudflare 1101 crash pages
+- Outer try/catch on Worker fetch() ensures any unhandled exception becomes controlled 503 (commit 5a2fb55)
 
 Live verification continues to confirm stability under current load. Production exception logs remain useful for post-mortem but are no longer blocking recovery. Previously reported 401s on Truth Ave / Arena / WS hubs have not recurred.
 
 ### Verification performed this run
-- Live endpoints: /health, lobby (Grand Lobby loads), WS hubs (upgrade expected), Truth Ave and Killa City pages (308→200)
+- Live endpoints: /health (200), /game-rules (200), lobby (Grand Lobby loads), WS hubs (426 expected on non-upgrade), Truth Ave and Killa City pages (308→200)
 - Source: src/index.ts (health/game-rules early returns + try/catch), src/outage.ts, src/machine.ts (in-memory polls), src/site-assets.ts (redirects)
 - wrangler.jsonc: SQLite-backed Machine DO confirmed
-- Updated this report only. All clear.
+- Updated this report only. All clear. No code changes required this run.
 
 ### Aerospace note
-Recent aerospace-core updates (v4.7 zero-GC deterministic vertical gust, v5.6 rigid-body Euler) remain compatible; no impact on game uptime or WS hubs.
+Recent aerospace-core updates remain compatible; no impact on game uptime or WS hubs.
+
+### Remaining
+Production Worker / Durable Object exception logs from the original Dec 23 window would complete the forensic post-mortem. Not required for ongoing recovery.
