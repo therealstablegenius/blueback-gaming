@@ -166,13 +166,27 @@ function updateAuxButton(button,s,mode='primary'){
  if(button.disabled!==control.disabled)button.disabled=control.disabled;
  if(button.title!==control.reason)button.title=control.reason;
 }
+// HUD contents are still sampled every animation frame. Only mutate the DOM
+// when the displayed value changes; immutable identity labels and quiet
+// controls must not replace text nodes 60 times a second.
+function hudText(id,value){
+ const el=$(id),text=String(value);
+ if(el.textContent!==text)el.textContent=text;
+}
+function hudHidden(id,hidden){
+ const el=$(id);
+ if(el.hidden!==hidden)el.hidden=hidden;
+}
+function hudMeter(id,value){
+ const el=$(id);
+ if(el.value!==value)el.value=value;
+}
 function updateCheckpointGuide(s){
- const guidance=checkpointGuidance(s),scope=$('checkpoint-scope'),guide=$('guide'),alignment=$('alignment-guide'),dot=$('checkpoint-dot');
- scope.hidden=!guidance;alignment.hidden=!guidance;
- const range=guidance?.rangeLabel??'Course ended';
- if(guide.textContent!==range)guide.textContent=range;
+ const guidance=checkpointGuidance(s),scope=$('checkpoint-scope'),dot=$('checkpoint-dot');
+ hudHidden('checkpoint-scope',!guidance);hudHidden('alignment-guide',!guidance);
+ hudText('guide',guidance?.rangeLabel??'Course ended');
  if(!guidance)return;
- if(alignment.textContent!==guidance.alignmentLabel)alignment.textContent=guidance.alignmentLabel;
+ hudText('alignment-guide',guidance.alignmentLabel);
  const aligned=String(guidance.aligned);
  if(scope.dataset.aligned!==aligned)scope.dataset.aligned=aligned;
  const x=guidance.markerX+'%',y=guidance.markerY+'%';
@@ -180,20 +194,29 @@ function updateCheckpointGuide(s){
  if(dot.style.top!==y)dot.style.top=y;
 }
 function hud(){
- const s=state,c=s.craft,support=supportStatus(s);
- $('type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('vehicle').textContent=c.name;$('partner').textContent='AI partner: '+partnerName(s);$('sector').textContent=s.cave?s.cave.name.toUpperCase():c.kind==='sub'?'UNDERWATER SURVEY':c.kind==='surface'?'COASTAL RELIEF':c.kind==='ground'?'GROUND RELIEF':'SKY FORMATION';
- $('route').textContent='Gates '+s.cleared+' / '+s.gates.length;
+ const s=state,c=s.craft,support=supportStatus(s),flat=['land','surface','ground'].includes(c.kind);
+ hudText('type',c.kind.toUpperCase()+' · '+c.station.toUpperCase());
+ hudText('vehicle',c.name);hudText('partner','AI partner: '+partnerName(s));
+ hudText('sector',s.cave?s.cave.name.toUpperCase():c.kind==='sub'?'UNDERWATER SURVEY':c.kind==='surface'?'COASTAL RELIEF':c.kind==='ground'?'GROUND RELIEF':'SKY FORMATION');
+ hudText('route','Gates '+s.cleared+' / '+s.gates.length);
  updateCheckpointGuide(s);
- const supportPanel=$('support-guide');supportPanel.hidden=!support;
+ const supportPanel=$('support-guide');hudHidden('support-guide',!support);
  if(support){
   const cue={approach:'Approach next ring',align:'Align with ring',recharge:'Recharging signal',ready:'Activate auxiliary now',marked:'Signal accepted · clear ring',complete:'Course ended',paused:'Paused',inactive:'Awaiting start'}[support.phase];
   const message=support.label+' '+support.completed+'/'+support.total+' · '+cue;
-  if(supportPanel.textContent!==message)supportPanel.textContent=message;
+  hudText('support-guide',message);
   if(supportPanel.dataset.phase!==support.phase)supportPanel.dataset.phase=support.phase;
  }
- $('view-label').textContent=s.status==='paused'?'PAUSED':s.view==='station'?c.station.toUpperCase():'CHASE VIEW';
- $('speed').textContent=Math.round(s.speed);$('height-label').textContent=c.kind==='sub'?'DEPTH':['land','surface','ground'].includes(c.kind)?'ROUTE':'ELEVATION';$('height').textContent=['land','surface','ground'].includes(c.kind)?Math.round(-s.player.z):Math.round(Math.abs(s.player.y));
- $('power').textContent=Math.round(s.throttle*100)+'%';$('power-bar').value=s.throttle*100;$('reserve').textContent=Math.round(s.energy)+'%';$('reserve-bar').value=s.energy;updateAuxButton($('aux'),s);$('lights').textContent=s.lights?'Lights on':'Lights dim';$('rescue').hidden=c.kind!=='sub';if(c.kind==='sub')updateAuxButton($('rescue'),s,'rescue');$('camera').textContent=s.view==='station'?'Chase view':'Station view';$('pause').textContent=s.status==='paused'?'Resume':'Pause';
+ hudText('view-label',s.status==='paused'?'PAUSED':s.view==='station'?c.station.toUpperCase():'CHASE VIEW');
+ hudText('speed',Math.round(s.speed));hudText('height-label',c.kind==='sub'?'DEPTH':flat?'ROUTE':'ELEVATION');
+ hudText('height',flat?Math.round(-s.player.z):Math.round(Math.abs(s.player.y)));
+ // Preserve the original unrounded progress-bar values. Numeric precision,
+ // cooldown, input sampling and simulation cadence remain unchanged.
+ hudText('power',Math.round(s.throttle*100)+'%');hudMeter('power-bar',s.throttle*100);
+ hudText('reserve',Math.round(s.energy)+'%');hudMeter('reserve-bar',s.energy);
+ updateAuxButton($('aux'),s);hudText('lights',s.lights?'Lights on':'Lights dim');
+ hudHidden('rescue',c.kind!=='sub');if(c.kind==='sub')updateAuxButton($('rescue'),s,'rescue');
+ hudText('camera',s.view==='station'?'Chase view':'Station view');hudText('pause',s.status==='paused'?'Resume':'Pause');
 }
 function input(pad){
  return {x:Number(held.has('right'))-Number(held.has('left'))+pad.x,y:Number(held.has('up'))-Number(held.has('down'))+pad.y,power:Number(held.has('more'))-Number(held.has('less'))+pad.power,aux:!state.support&&held.has('aux')};

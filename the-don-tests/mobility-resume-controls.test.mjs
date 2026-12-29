@@ -442,3 +442,60 @@ test('a second controller cannot interrupt the active driver in any episode or r
   assert.ok(f.snap().throttle>frozen.throttle);assert.ok(f.snap().player.x>frozen.player.x);
  }
 });
+
+test('live HUD mutates only changed display values while preserving precise meters across all 594 craft/role/episode contexts',()=>{
+ let contexts=0,updates=0,totalRedundant=0,firstRedundant=null;
+ const fields={
+  textContent:['type','vehicle','partner','sector','route','guide','alignment-guide','support-guide','view-label','speed','height-label','height','power','reserve','aux','rescue','lights','camera','pause'],
+  hidden:['checkpoint-scope','alignment-guide','support-guide','rescue'],
+  value:['power-bar','reserve-bar'],
+  disabled:['aux','rescue'],
+  title:['aux','rescue']
+ };
+ for(const craft of core.FLEET)for(const role of ['don','ally'])for(let episode=1;episode<=9;episode++){
+  const f=fixture(role,episode,craft.id),$=f.$;
+  let redundant=0;
+  // Reflect browser textContent strings in the DOM double. Count every
+  // assignment, including same-value property writes that may churn nodes.
+  for(const [property,names] of Object.entries(fields))for(const id of names){
+   const e=$(id);let current=property==='textContent'?String(e[property]):e[property];
+   Object.defineProperty(e,property,{configurable:true,get:()=>current,set:value=>{
+    if(property==='textContent')value=String(value);
+    if(Object.is(current,value))redundant++;
+    else updates++;
+    current=value;
+   }});
+  }
+  const expectView=()=>{
+   const s=f.snap(),flat=['land','surface','ground'].includes(craft.kind);
+   assert.equal($('type').textContent,craft.kind.toUpperCase()+' · '+craft.station.toUpperCase());
+   assert.equal($('vehicle').textContent,craft.name);
+   assert.equal($('partner').textContent,'AI partner: '+s.partner);
+   assert.equal($('route').textContent,'Gates '+s.cleared+' / 5');
+   assert.equal($('speed').textContent,String(Math.round(s.speed)));
+   assert.equal($('height').textContent,String(flat?Math.round(-s.player.z):Math.round(Math.abs(s.player.y))));
+   assert.equal($('power').textContent,Math.round(s.throttle*100)+'%');
+   assert.equal($('power-bar').value,s.throttle*100);
+   assert.equal($('reserve').textContent,Math.round(s.energy)+'%');
+   assert.equal($('reserve-bar').value,s.energy);
+   assert.equal($('support-guide').hidden,!s.support);
+   assert.equal($('rescue').hidden,craft.kind!=='sub');
+   assert.equal($('pause').textContent,s.status==='paused'?'Resume':'Pause');
+   assert.equal($('camera').textContent,s.view==='station'?'Chase view':'Station view');
+   assert.equal($('lights').textContent,s.lights?'Lights on':'Lights dim');
+  };
+  f.tick(12);expectView();
+  f.set([0,5],[.7,-.5]);f.tick(12);expectView();
+  assert.equal(f.snap().auxUses,1);
+  assert.ok($('aux').disabled);assert.match($('aux').textContent,/2s/);
+  f.set();f.tick();$('pause').click();expectView();
+  assert.match($('aux').textContent,/Paused/);
+  $('camera').click();$('lights').click();f.tick(4);expectView();
+  $('pause').click();expectView();f.tick(5);expectView();
+  totalRedundant+=redundant;
+  if(redundant&&!firstRedundant)firstRedundant=craft.id+'/'+role+'/'+episode;
+  contexts++;
+ }
+ assert.equal(contexts,594);assert.ok(updates>contexts*10,'dynamic fields still update');
+ assert.equal(totalRedundant,0,'unchanged writes: '+totalRedundant+' (first context: '+firstRedundant+')');
+});
