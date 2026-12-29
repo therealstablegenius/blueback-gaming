@@ -8,7 +8,11 @@
 // ---------------- Save ----------------
 const SAVE_KEY = 'numberOneFanSaveV1';
 let save = { unlocked: 1, tagged: {}, pages: 0, chapters: [], ending: null, l7warned: false };
-try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && s.unlocked) save = Object.assign(save, s); } catch (e) {}
+try { const s = JSON.parse(localStorage.getItem(SAVE_KEY)); if (s && Number.isInteger(s.unlocked)) save = Object.assign(save, s); } catch (e) {}
+save.unlocked = Math.max(1, Math.min(9, save.unlocked));
+save.tagged = save.tagged && typeof save.tagged === 'object' ? save.tagged : {};
+save.chapters = Array.isArray(save.chapters) ? save.chapters.slice(0,3) : [];
+save.pages = Number.isFinite(save.pages) ? Math.max(0, Math.min(100, save.pages)) : 0;
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} }
 
 // ---------------- Tiny utils ----------------
@@ -86,7 +90,7 @@ function bindTouchControls() {
   const stick = $('stick'), knob = $('stick-knob');
   if (!stick) return;
   const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
-  if (isTouch) $('touch').style.display = 'block';
+  if (isTouch) document.body.classList.add('touch-device');
   const move = t => {
     const r = stick.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
     let dx = (t.clientX - cx) / (r.width / 2), dy = (t.clientY - cy) / (r.height / 2);
@@ -96,8 +100,9 @@ function bindTouchControls() {
   };
   stick.addEventListener('touchstart', e => { move(e.touches[0]); e.preventDefault(); }, { passive: false });
   stick.addEventListener('touchmove', e => { move(e.touches[0]); e.preventDefault(); }, { passive: false });
+  stick.addEventListener('touchcancel',clearInput);
   stick.addEventListener('touchend', () => { joy.x = joy.y = 0; joy.active = false; knob.style.left = '32px'; knob.style.top = '32px'; });
-  const hold = (id, set) => { const el = $(id); el.addEventListener('touchstart', e => { set(true); e.preventDefault(); }, { passive: false }); el.addEventListener('touchend', () => set(false)); };
+  const hold = (id, set) => { const el = $(id); el.addEventListener('touchstart', e => { set(true); e.preventDefault(); }, { passive: false }); el.addEventListener('touchend', () => set(false)); el.addEventListener('touchcancel', () => set(false)); };
   hold('btn-e', v => touchE = v); hold('btn-f', v => touchF = v);
 }
 const keyE = () => keys['KeyE'] || touchE;
@@ -113,6 +118,14 @@ function moveInput() {
   return { x, y };
 }
 
+// ---------------- Local voice / captions ----------------
+const Voice = {
+ enabled:true,active:false,
+ stop(){window.BluebackVox?.stop()},
+ say(text,who){if(!this.active||!this.enabled||AudioSys.muted)return;window.BluebackVox?.start('Number One Fan');window.BluebackVox?.narrate(text,{speaker:who==='narrator'?'NARRATOR':who})}
+};
+addEventListener('blur', clearInput);
+document.addEventListener('visibilitychange', () => { if (document.hidden) { clearInput(); if (currentLevel && !completed) setPause(true); } });
 // ---------------- HUD ----------------
 const HUD = {
   meters: {},
@@ -121,6 +134,7 @@ const HUD = {
   card(title, theme) { $('level-title').textContent = title; $('level-theme').textContent = theme || ''; },
   objective(html) { $('objective').innerHTML = '<b>Objective</b> — ' + html; },
   narrator(text, holdMs) {
+    Voice.say(text, 'narrator');
     const n = $('narrator');
     n.innerHTML = '<span class="who">Narrator — Ziggy</span>“' + text + '”';
     n.style.display = 'block';
@@ -128,6 +142,7 @@ const HUD = {
     this._nt = setTimeout(() => { n.style.display = 'none'; }, holdMs || 9000);
   },
   say(speaker, line) {
+    Voice.say(line, speaker);
     const n = $('narrator');
     n.innerHTML = '<span class="who">' + speaker + '</span>“' + line + '”';
     n.style.display = 'block';
@@ -151,6 +166,7 @@ const HUD = {
   clearMeters() { Object.values(this.meters).forEach(m => m.wrap.remove()); this.meters = {}; },
   timer(show, text) { const t = $('timer'); t.style.display = show ? 'block' : 'none'; if (text !== undefined) t.textContent = text; },
   dialogue(speaker, line, choices, cb) {
+    Voice.say(line, speaker);
     const d = $('dialogue'); d.style.display = 'block';
     d.querySelector('.speaker').textContent = speaker;
     d.querySelector('.line').textContent = line;
@@ -173,13 +189,17 @@ const HUD = {
 
 // ---------------- Three setup ----------------
 const canvas = $('game-canvas');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference:'high-performance' }); } catch(error) { $('start-now').disabled=true; $('intro-sound').disabled=true; document.querySelector('.intro-note').textContent='3D graphics are unavailable. Enable hardware acceleration or try another device.'; throw error; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.35;
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(58, 1, 0.1, 600);
 function resize() { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault(); if(currentLevel&&!completed)setPause(true); $('resume-btn').disabled=true; $('resume-btn').textContent='Graphics recovering…'; });
+canvas.addEventListener('webglcontextrestored',()=>{$('resume-btn').disabled=false;$('resume-btn').textContent='Resume';if(currentLevel){startLevel(levelNum);HUD.toast('Graphics recovered. Chapter restarted.');}});
 bindPointer(canvas);
 
 let world = null;           // THREE.Group for current level
@@ -202,6 +222,34 @@ const MAT = {
   glow: new THREE.MeshStandardMaterial({ color: 0xffca66, emissive: 0xff9d2e, emissiveIntensity: 1.6 }),
   black: new THREE.MeshStandardMaterial({ color: 0x0d0d0f, roughness: 0.6 })
 };
+// Seeded material grain and surface finish, local textures with bounded memory.
+function surfaceTexture(kind) {
+ const canvas = document.createElement('canvas'); canvas.width = canvas.height = 128;
+ const c = canvas.getContext('2d'), data = c.createImageData(128,128);
+ let state = 8831;
+ for (let y=0;y<128;y++) for (let x=0;x<128;x++) {
+   state = (Math.imul(state,1664525)+1013904223)>>>0;
+   const grain = (state>>>24)/255;
+   let n = 202 + grain*45;
+   if(kind==='wood') n -= (Math.sin(x*.36+Math.sin(y*.13)*1.6)+1)*17 + (x%32<2?32:0);
+   if(kind==='road') n -= grain*50;
+   if(kind==='plaster') n -= (Math.sin(y*.12)*Math.sin(x*.16))*10;
+   const i=(y*128+x)*4; data.data[i]=data.data[i+1]=data.data[i+2]=n; data.data[i+3]=255;
+ }
+ c.putImageData(data,0,0); const t = new THREE.CanvasTexture(canvas);
+ t.colorSpace=THREE.SRGBColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping; t.anisotropy=Math.min(4,renderer.capabilities.getMaxAnisotropy()); return t;
+}
+for (const [name, kind] of [['floor','wood'],['wood','wood'],['wallIn','plaster'],['wallIn2','plaster'],['road','road']]) MAT[name].map = surfaceTexture(kind);
+const persistentMaterials = new Set(Object.values(MAT));
+function disposeObject(root) {
+ if(!root) return;
+ const geometries=new Set(), materials=new Set(), textures=new Set();
+ root.traverse(o=>{if(o.geometry) geometries.add(o.geometry); if(o.material) for(const m of [].concat(o.material)) if(!persistentMaterials.has(m)) materials.add(m);
+ if(o.shadow && o.shadow.map) { o.shadow.map.dispose(); o.shadow.map = null; }});
+ for(const m of materials) { for(const v of Object.values(m)) if(v && v.isTexture) textures.add(v); m.dispose(); }
+ for(const t of textures) t.dispose(); for(const g of geometries) g.dispose();
+ root.removeFromParent();
+}
 function box(parent, x, y, z, w, h, d, mat, opts) {
   const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat || MAT.dark);
   m.position.set(x, y, z); m.castShadow = !(opts && opts.noShadow); m.receiveShadow = true;
@@ -221,8 +269,9 @@ function hitWall(px, pz, r) {
 }
 function moveWithCollision(ent, dx, dz, r) {
   let nx = ent.pos.x + dx, nz = ent.pos.z + dz;
-  if (!hitWall(nx, ent.pos.z, r)) ent.pos.x = nx;
-  if (!hitWall(ent.pos.x, nz, r)) ent.pos.z = nz;
+  const bound=levelNum===6?110:levelNum===9?155:levelNum===1&&L.phase==='drive'?180:44;
+  if (Math.abs(nx)<=bound && !hitWall(nx, ent.pos.z, r)) ent.pos.x = nx;
+  if (Math.abs(nz)<=bound && !hitWall(ent.pos.x, nz, r)) ent.pos.z = nz;
 }
 function makeSnow(parent, area, count) {
   const geo = new THREE.BufferGeometry();
@@ -250,7 +299,7 @@ function labelSprite(text, color) {
   sp.scale.set(4.6, 0.86, 1); return sp;
 }
 
-// ---------------- The house at 5616 Highland ----------------
+// ---------------- The house at the fictional Highland residence Highland ----------------
 /* Plan (x east, z south; front door faces +z toward street):
    Spare room x[-12,-5] z[-4,4] | Hallway z[-1,1] x[-5,11] | Pantry x[7,11] z[-6,-1]
    Kitchen x[4,11] z[1,8] | Shrine/front room x[-5,4] z[1,8] | Bath nook x[-5,-1] z[-6,-1] */
@@ -281,6 +330,21 @@ function buildHouse(parent, opt) {
   const w1 = box(parent, -12.95, 1.7, 0.5, 0.12, 1.3, 2.2, winMat, { noShadow: true }); w1.castShadow = false;
   const w2 = box(parent, -6, 1.8, 9.95, 2.4, 1.3, 0.12, winMat, { noShadow: true }); w2.castShadow = false;
   const w3 = box(parent, 8.6, 1.8, 9.95, 2.4, 1.3, 0.12, winMat, { noShadow: true }); w3.castShadow = false;
+  // Architectural detail: baseboards, crown molding, window trim, lamps and floor runner.
+  for (const z of [-7.8,9.8]) for (const x of [-7,7]) {
+    box(parent,x,.14,z,11,.23,.12,MAT.wood,{noShadow:true});
+    box(parent,x,H-.14,z,11,.17,.13,MAT.wood,{noShadow:true});
+  }
+  for(const x of [-12.8,12.8]) { box(parent,x,.13,1,.12,.22,17,MAT.wood,{noShadow:true}); }
+  for(const [x,z] of [[-6,9.82],[8.6,9.82]]) {
+    for(const dx of [-1.27,1.27]) box(parent,x+dx,1.8,z,.12,1.58,.10,MAT.wood);
+    for(const dy of [-.7,.7]) box(parent,x,1.8+dy,z,2.65,.12,.10,MAT.wood);
+  }
+  box(parent,-9.0,0.018,-1.3,3.8,.035,4.0,MAT.red,{noShadow:true});
+  const lamp = new THREE.Group(); lamp.position.set(-11.7,0,-2.2); parent.add(lamp);
+  box(lamp,0,.6,0,.8,1.2,.8,MAT.wood);
+  const lampshade=new THREE.Mesh(new THREE.CylinderGeometry(.22,.42,.52,18),MAT.glow);
+  lampshade.position.y=1.52; lamp.add(lampshade);
   // ---- spare room furniture ----
   const bed = new THREE.Group(); bed.position.set(HOUSE.bedPos.x, 0, HOUSE.bedPos.z); parent.add(bed);
   box(bed, 0, 0.35, 0, 2.4, 0.5, 4.4, MAT.wood); box(bed, 0, 0.68, 0, 2.2, 0.22, 4.2, new THREE.MeshStandardMaterial({ color: 0xd8cfc0 }));
@@ -344,7 +408,7 @@ function buildStreet(parent, opt) {
   const ground = box(parent, 0, -0.08, 26, 90, 0.1, 60, MAT.snow, { noShadow: true }); ground.castShadow = false; ground.receiveShadow = true;
   const road = box(parent, 0, 0.0, 20, 90, 0.06, 7, MAT.road, { noShadow: true }); road.castShadow = false;
   box(parent, 0, 0.01, 12.4, 90, 0.05, 1.6, new THREE.MeshStandardMaterial({ color: 0xb9c2cc }), { noShadow: true }); // sidewalk
-  // porch + steps for 5616
+  // porch + steps for the fictional Highland residence
   box(parent, 0, 0.18, 11, 4.4, 0.36, 2, MAT.wood, { noShadow: true });
   // neighbor houses
   [-26, -15, 15, 26].forEach((hx, i) => {
@@ -369,7 +433,7 @@ function buildStreet(parent, opt) {
   moon.position.set(-18, 30, -12); moon.castShadow = true;
   moon.shadow.camera.left = -40; moon.shadow.camera.right = 40; moon.shadow.camera.top = 40; moon.shadow.camera.bottom = -40;
   parent.add(moon);
-  if (!opt.noSign) { const s = labelSprite('5616 HIGHLAND AVE — KCMO'); s.position.set(6.4, 3.4, 12.2); parent.add(s); }
+  if (!opt.noSign) { const s = labelSprite('HIGHLAND DISTRICT — KCMO'); s.position.set(6.4, 3.4, 12.2); parent.add(s); }
 }
 
 // ---------------- Characters (full-size human rigs) ----------------
@@ -381,18 +445,25 @@ function makeHuman(opt) {
   const cloth2 = new THREE.MeshStandardMaterial({ color: opt.cloth2 || 0x22242a, roughness: 0.9 });
   const s = opt.scale || 1;
   const pelvis = new THREE.Group(); pelvis.position.y = 0.98 * s; g.add(pelvis);
-  const torso = box(pelvis, 0, 0.32 * s, 0, 0.52 * s, 0.66 * s, 0.3 * s, cloth); torso.castShadow = true;
+  const torso = new THREE.Mesh(new THREE.CapsuleGeometry(0.23*s,0.22*s,5,12),cloth); torso.scale.set(1.05,1.05,.70); torso.position.y=.32*s; torso.castShadow=true; pelvis.add(torso);
   const head = new THREE.Group(); head.position.y = 0.78 * s; pelvis.add(head);
   const skull = new THREE.Mesh(new THREE.SphereGeometry(0.155 * s, 14, 12), skin); skull.position.y = 0.12 * s; skull.castShadow = true; head.add(skull);
   if (opt.hat) { const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.24 * s, 0.26 * s, 0.05 * s, 14), MAT.black); brim.position.y = 0.22 * s; head.add(brim); const top = new THREE.Mesh(new THREE.CylinderGeometry(0.15 * s, 0.16 * s, 0.16 * s, 14), MAT.black); top.position.y = 0.3 * s; head.add(top); }
   if (opt.hair) { const h = new THREE.Mesh(new THREE.SphereGeometry(0.165 * s, 14, 10, 0, Math.PI * 2, 0, 1.9), new THREE.MeshStandardMaterial({ color: opt.hair, roughness: 1 })); h.position.y = 0.14 * s; head.add(h); }
   function limb(mat, w, len) {
-    const grp = new THREE.Group(); const m = box(grp, 0, -len / 2, 0, w, len, w, mat); m.castShadow = true; return grp;
+    const grp = new THREE.Group();
+    const m = new THREE.Mesh(new THREE.CapsuleGeometry(w*.52,len-w,4,9),mat);
+    m.position.y=-len/2; m.castShadow=true; grp.add(m);
+    const end = new THREE.Mesh(new THREE.SphereGeometry(w*.45,8,6),mat===cloth?skin:MAT.black);
+    end.scale.set(1,.8,mat===cloth?1:1.7); end.position.set(0,-len,mat===cloth?0:.045); grp.add(end); return grp;
   }
   const armL = limb(cloth, 0.13 * s, 0.62 * s); armL.position.set(-0.34 * s, 0.58 * s, 0); pelvis.add(armL);
   const armR = limb(cloth, 0.13 * s, 0.62 * s); armR.position.set(0.34 * s, 0.58 * s, 0); pelvis.add(armR);
   const legL = limb(cloth2, 0.16 * s, 0.95 * s); legL.position.set(-0.14 * s, 0, 0); g.add(legL); legL.position.y = 0.98 * s;
   const legR = limb(cloth2, 0.16 * s, 0.95 * s); legR.position.set(0.14 * s, 0, 0); g.add(legR); legR.position.y = 0.98 * s;
+  for (const x of [-.055,.055]) {
+    const eye=new THREE.Mesh(new THREE.SphereGeometry(.014*s,7,5),MAT.black); eye.position.set(x*s,.15*s,.142*s); head.add(eye);
+  }
   g.userData.parts = { pelvis, head, armL, armR, legL, legR };
   g.userData.walkPhase = Math.random() * 6;
   return g;
@@ -418,10 +489,10 @@ const player = {
   mesh: null, pos: new THREE.Vector3(), yaw: 0, speed: 3.4, crawl: false, health: 100, pain: 0,
   spawn(x, z, yaw, opt) {
     opt = opt || {};
-    if (this.mesh) scene.remove(this.mesh);
+    if (this.mesh) disposeObject(this.mesh);
     this.mesh = makeHuman(opt.look || { cloth: 0x5e1f1f, cloth2: 0x1d1d22, hat: true });
     this.pos.set(x, 0, z); this.yaw = yaw || 0;
-    this.crawl = !!opt.crawl; this.speed = opt.speed || 3.4;
+    this.canCrawl = false; this.crawl = !!opt.crawl; this.speed = opt.speed || 3.4;
     this.health = opt.health !== undefined ? opt.health : 100; this.pain = 0;
     this.mesh.position.copy(this.pos);
     scene.add(this.mesh);
@@ -440,6 +511,7 @@ const player = {
       const fz = Math.cos(camYaw) * mv.y - Math.sin(camYaw) * mv.x;
       moveWithCollision(this, fx * sp * dt, fz * sp * dt, 0.36);
       this.yaw = Math.atan2(fx, fz);
+      this.stepTime = (this.stepTime || 0) + dt*sp; if(this.stepTime > 1.25){ this.stepTime=0; AudioSys.thud(); }
       moving = sp;
     }
     this.mesh.position.copy(this.pos);
@@ -454,13 +526,23 @@ function startPushIn(fromPos) { camState.intro = 2.6; camState.from.copy(fromPos
 function updateCamera(dt) {
   if (!player.mesh) return;
   const target = player.pos.clone(); target.y += player.crawl ? 0.8 : 1.55;
-  const back = 5.2, h = 1.6 + Math.sin(camPitch) * 2.4;
+  const indoor = Math.abs(target.x)<13 && target.z>-8 && target.z<10 && levelNum!==6;
+  const back = indoor ? 3.4 : 5.2, h = indoor ? .60 + Math.sin(camPitch)*.45 : 1.6 + Math.sin(camPitch) * 2.4;
   const ideal = new THREE.Vector3(
     target.x - Math.sin(camYaw) * -back * Math.cos(camPitch) * -1,
     target.y + h,
     target.z - Math.cos(camYaw) * -back * Math.cos(camPitch) * -1);
   // camera sits behind player relative to yaw: offset = -(forward)*back where forward=(sin(camYaw)*-1...)
   ideal.set(target.x + Math.sin(camYaw) * back * Math.cos(camPitch), target.y + h, target.z + Math.cos(camYaw) * back * Math.cos(camPitch));
+  if (indoor) {
+    // Clip camera against walls, never above the ceiling.
+    const ray = ideal.clone().sub(target);
+    for (let f=.07;f<=1;f+=.07) {
+      const x=target.x+ray.x*f,z=target.z+ray.z*f;
+      if(hitWall(x,z,.17)){ideal.copy(target).addScaledVector(ray,Math.max(.10,f-.12)); break;}
+    }
+    camState.intro=0;
+  }
   if (camState.intro > 0) {
     camState.intro -= dt;
     const t = clamp(1 - camState.intro / 2.6, 0, 1), e = t * t * (3 - 2 * t);
@@ -468,14 +550,15 @@ function updateCamera(dt) {
   } else {
     camera.position.lerp(ideal, 1 - Math.pow(0.0001, dt));
   }
+  if(indoor && hitWall(camera.position.x,camera.position.z,.1)) camera.position.copy(ideal);
   camera.lookAt(target.x, target.y + 0.1, target.z);
 }
 
-// ---------------- Annie (patrolling NPC with vision cone) ----------------
-class Annie {
+// ---------------- Mara (patrolling NPC with vision cone) ----------------
+class Mara {
   constructor(parent, waypoints, opt) {
     opt = opt || {};
-    this.mesh = makeHuman({ cloth: 0x707a68, cloth2: 0x4a4238, hair: 0xb8b0a0, skin: 0xd9b08c, scale: opt.scale || 1 });
+    this.mesh = makeHuman({ cloth: 0x707a68, cloth2: 0x4a4238, hair: 0xb8b0a0, skin: 0x75472c, scale: opt.scale || 1 });
     parent.add(this.mesh);
     this.pos = this.mesh.position; this.pos.set(waypoints[0].x, 0, waypoints[0].z);
     this.wps = waypoints; this.wi = 0; this.wait = 0; this.speed = opt.speed || 1.6;
@@ -489,7 +572,9 @@ class Annie {
     if (d > (maxDist || 7.5)) return false;
     const ang = Math.atan2(targetPos.x - this.pos.x, targetPos.z - this.pos.z);
     let diff = Math.abs(((ang - this.yaw) % (Math.PI * 2) + Math.PI * 3) % (Math.PI * 2) - Math.PI);
-    return diff < 0.62;
+    if (diff >= 0.62) return false;
+    for(let f=.10; f<.95; f+=.075) if(hitWall(lerp(this.pos.x,targetPos.x,f),lerp(this.pos.z,targetPos.z,f),.05)) return false;
+    return true;
   }
   update(dt) {
     if (!this.enabled) { this.cone.visible = false; return; }
@@ -516,7 +601,7 @@ class Annie {
     this.syncCone();
   }
   syncCone() {
-    // apex at Annie, wide end 6m ahead of her facing (facing dir = (sin yaw, cos yaw) in xz)
+    // apex at Mara, wide end 6m ahead of her facing (facing dir = (sin yaw, cos yaw) in xz)
     this.cone.position.set(this.pos.x + Math.sin(this.yaw) * 3, 1.2, this.pos.z + Math.cos(this.yaw) * 3);
     this.cone.rotation.order = 'YXZ'; this.cone.rotation.y = this.yaw; this.cone.rotation.x = -Math.PI / 2; this.cone.rotation.z = 0;
   }
@@ -524,16 +609,21 @@ class Annie {
 
 // ---------------- Interact + projectiles ----------------
 let nearInteract = null;
+let paused = false, session = 0, completed = false, frameCount = 0;
+const later = (fn, ms) => { const token = session; return setTimeout(() => { if (token === session) fn(); }, ms); };
+function clearInput() { Object.keys(keys).forEach(k => keys[k] = false); joy.x = joy.y = 0; joy.active = false; dragging = false; touchE = touchF = false; if ($('stick-knob')) { $('stick-knob').style.left = '32px'; $('stick-knob').style.top = '32px'; } }
 function addInteract(x, z, r, label, action, when) { interactables.push({ x, z, r, label, action, when }); }
-function updateInteract() {
+function updateInteract(keepPrompt=false) {
   nearInteract = null;
   for (const it of interactables) {
     if (it.when && !it.when()) continue;
-    if (Math.hypot(player.pos.x - it.x, player.pos.z - it.z) < it.r) { nearInteract = it; break; }
+    if (levelNum===6 && L.inCar && typeof it.x !== 'function') continue;
+    const x=typeof it.x==='function'?it.x():it.x, z=typeof it.z==='function'?it.z():it.z;
+    if (Math.hypot(player.pos.x-x,player.pos.z-z) < it.r && (!nearInteract || Math.hypot(player.pos.x-x,player.pos.z-z)<nearInteract.distance)) { nearInteract={...it,distance:Math.hypot(player.pos.x-x,player.pos.z-z)}; }
   }
-  HUD.prompt(nearInteract ? ('[E] ' + nearInteract.label) : null);
-  if (nearInteract && keyE() && !updateInteract._held) { updateInteract._held = true; nearInteract.action(); }
-  if (!keyE()) updateInteract._held = false;
+  if(nearInteract || !keepPrompt) HUD.prompt(nearInteract ? ('[E] ' + nearInteract.label) : null);
+  if (nearInteract && keyE() && !updateInteract._held) nearInteract.action();
+  updateInteract._held = !!keyE();
 }
 const projectiles = [];
 function throwObject(from, dirYaw, opt) {
@@ -548,10 +638,10 @@ function updateProjectiles(dt) {
     p.vy -= 16 * dt;
     p.mesh.position.x += p.vx * dt; p.mesh.position.y += p.vy * dt; p.mesh.position.z += p.vz * dt;
     p.mesh.rotation.x += p.spin * dt; p.mesh.rotation.z += p.spin * 0.7 * dt;
-    if (p.mesh.position.y <= 0.15) {
+    if (p.mesh.position.y <= 0.15 || hitWall(p.mesh.position.x,p.mesh.position.z,.06)) {
       p.mesh.position.y = 0.15; AudioSys.thud();
       if (p.onLand) p.onLand(p.mesh.position);
-      scene.remove(p.mesh); projectiles.splice(i, 1);
+      disposeObject(p.mesh); projectiles.splice(i, 1);
     }
   }
 }
@@ -565,19 +655,21 @@ const NARR = {
   l3: 'He wrote by day like a man possessed, and crawled by night like a man escaping — which is to say, the same man, working.',
   l4: 'She took his wheels and thought she had taken his road. She had never once asked what a man from Kansas City does with a wall. He writes on it. Then he walks through it.',
   l5: 'All sixes and sevens — that’s what the old folks called a house where nothing is where it should be. He had ninety seconds to make sure the right man felt it.',
-  l6: 'She had taken one man. She had not reckoned on the arithmetic of a Strange empire: take the king, and the kingdom comes to your street.',
+  l6: 'She had taken one man. She had not reckoned on the strength of a city united: take the king, and the kingdom comes to your street.',
   l7: 'She burned his book to teach him what a story is worth. He answered with the oldest trick a performer knows: when they take your stage, make the whole street your stage.',
   l8: 'She wanted the character back the way you want a bird back — in the cage, singing on command. He wrote her the truth instead: anything that comes back, comes back its own.',
   l9true: 'She said she was his number one fan, and in the end she was right about exactly one thing — she was the one who made him prove what the crown was for. It was never for the taking. It was for the holding back.',
   l9less: 'The city remembers what its king did in that room.'
 };
 function clearWorld() {
-  if (world) scene.remove(world);
+  session++; completed=false; clearInput(); updateInteract._held=false; Voice.stop();
+  clearTimeout(HUD._nt); clearTimeout(HUD._tt); $('narrator').style.display='none'; $('toast').style.display='none';
+  if (world) disposeObject(world);
   world = new THREE.Group(); scene.add(world);
   colliders = []; interactables = []; dynamics = [];
-  projectiles.forEach(p => scene.remove(p.mesh)); projectiles.length = 0;
-  if (player.mesh) { scene.remove(player.mesh); player.mesh = null; }
-  if (player.vehicleChair) { scene.remove(player.vehicleChair); player.vehicleChair = null; }
+  projectiles.forEach(p => disposeObject(p.mesh)); projectiles.length = 0;
+  if (player.mesh) { disposeObject(player.mesh); player.mesh = null; }
+  if (player.vehicleChair) { disposeObject(player.vehicleChair); player.vehicleChair = null; }
   annie = null; camOverride = null; L = {};
   HUD.clearMeters(); HUD.timer(false); HUD.prompt(null); HUD.hideDialogue(); HUD.pain(0);
   scene.fog = null;
@@ -587,7 +679,8 @@ function sky(color, fogColor, fogNear, fogFar) {
   if (fogColor !== undefined) scene.fog = new THREE.Fog(fogColor, fogNear || 30, fogFar || 120);
 }
 function startLevel(n) {
-  levelNum = n;
+  if (!Number.isInteger(n) || n<1 || n>9) return;
+  setPause(false); levelNum = n;
   $('overlay').style.display = 'none'; $('title-screen').style.display = 'none'; $('intro-screen').style.display = 'none';
   HUD.show(); AudioSys.init();
   clearWorld();
@@ -595,21 +688,24 @@ function startLevel(n) {
   HUD.card('Level ' + n + ' — ' + currentLevel.title, currentLevel.theme);
   $('help').innerHTML = currentLevel.help || '';
   currentLevel.start();
+  camera.position.set(player.pos.x,3,player.pos.z+4);
+  $('ending-choice').hidden=true; $('wayfinder').hidden=true;
+  $('chapter-count').textContent = String(n).padStart(2,'0')+' / 09';
+  $('game-tools').hidden=false;
 }
 function levelDone(title, text, opts) {
   opts = opts || {};
+  if (completed) return; completed=true;
   if (levelNum >= save.unlocked && levelNum < 9) { save.unlocked = levelNum + 1; }
   if (opts.ending) save.ending = opts.ending;
   persist();
-  setTimeout(() => {
+  later(() => {
     $('ov-title').textContent = title;
     $('ov-text').textContent = text;
     const nx = $('ov-next');
     const vid = $('ov-video'), vlab = $('ov-video-label');
-    if (opts.encore) {
-      vlab.style.display = 'block'; vid.style.display = 'block';
-      vid.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/kDFblpayFh4?autoplay=1&mute=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Pure Dope — Kansas City (closing encore)"></iframe>';
-    } else { vlab.style.display = 'none'; vid.style.display = 'none'; vid.innerHTML = ''; }
+    if (opts.encore) { vlab.style.display='block'; vid.style.display='block'; vid.innerHTML='<div class="encore"><span>BLUEBACK GAMING</span><strong>THE CITY<br>REMEMBERS</strong><small>A rose. An empty seat. A second chance.</small></div>'; }
+    else { vlab.style.display='none'; vid.style.display='none'; vid.innerHTML=''; }
     if (levelNum < 9) { nx.textContent = 'Continue — Level ' + (levelNum + 1); nx.onclick = () => startLevel(levelNum + 1); }
     else { nx.textContent = 'Back to Title'; nx.onclick = () => showTitle(); }
     $('overlay').style.display = 'flex';
@@ -617,7 +713,7 @@ function levelDone(title, text, opts) {
 }
 function showTitle() {
   $('overlay').style.display = 'none'; $('intro-screen').style.display = 'none';
-  HUD.hide(); clearWorld(); currentLevel = null;
+  setPause(false); HUD.hide(); clearWorld(); currentLevel = null; $('game-tools').hidden=true;
   sky(0x0b0906);
   buildTitleButtons();
   $('title-screen').style.display = 'flex';
@@ -637,7 +733,7 @@ function buildTitleButtons() {
 
 // ---------------- LEVEL 1 — THE WRECK ----------------
 const LEVELS = [null,
-{ title: 'THE WRECK', theme: 'Anghellic — heaven, hell, and the fall between',
+{ title: 'THE WRECK', theme: 'Whiteout — the fall',
   help: 'Drive: A / D steer · Survey: WASD move · E tag objects · Drag mouse to look',
   start() {
     sky(0x11161f, 0x11161f, 8, 70);
@@ -674,11 +770,11 @@ const LEVELS = [null,
       L.slide += dt * 0.055; // the slide always wins eventually
       L.carX += (steer * 6.5 - Math.sin(L.t * 0.6) * L.slide * 3.2) * dt;
       L.carZ -= 15 * dt;
-      if (L.carZ < -160) L.carZ = 10;
-      L.car.position.set(L.carX, 0, 0);
+      if (L.carZ < -170) L.carZ = 9;
+      L.car.position.set(L.carX, 0, L.carZ);
       L.car.rotation.z = -steer * 0.05 - L.slide * 0.14;
       L.car.rotation.y = steer * 0.1;
-      player.pos.set(L.carX, 0, 4);
+      player.pos.set(L.carX, 0, L.carZ+4);
       if (L.t > 20 || Math.abs(L.carX) > 8.6) {
         L.phase = 'crash'; L.t = 0; AudioSys.crash(); AudioSys.setWind(0.07);
         HUD.toast('The road lets go. Black ice, a ditch above the river — and then, a stranger’s hands.', 4200);
@@ -695,7 +791,7 @@ const LEVELS = [null,
   },
   toRoom() {
     L.phase = 'room';
-    clearWorld(); L.phase = 'room'; L.tagged = 0;
+    clearWorld(); L.phase = 'room'; L.tagged = 0; L.runTags = {};
     sky(0x141a24, 0x141a24, 25, 90);
     buildHouse(world, {}); buildStreet(world, {});
     makeSnow(world, 70, 350);
@@ -703,8 +799,8 @@ const LEVELS = [null,
     player.canCrawl = true; player.mesh.visible = true;
     camYaw = Math.PI; camPitch = 0.3;
     startPushIn(new THREE.Vector3(2, 2.2, 16));
-    HUD.card('Level 1 — THE WRECK', 'Anghellic — the fall');
-    HUD.objective('You wake in a stranger’s spare room at <b>5616 Highland Ave</b>. Legs broken, phone gone. Learn this room — tag all <b>6 objects</b>. Everything you notice is a tool later; everything you miss, isn’t there later.');
+    HUD.card('Level 1 — THE WRECK', 'Whiteout — the fall');
+    HUD.objective('You wake in a stranger’s spare room at <b>Highland district</b>. Legs broken, phone gone. Learn this room — tag all <b>6 objects</b>. Everything you notice is a tool later; everything you miss, isn’t there later.');
     const objs = [
       ['doorLock', -4.6, 0.2, 'Door lock — two locks. A king can count.'],
       ['windowLatch', -12.4, 0.5, 'Window latch — frozen, but a latch.'],
@@ -715,30 +811,31 @@ const LEVELS = [null,
     ];
     objs.forEach(o => {
       addInteract(o[1], o[2], 1.5, 'Study: ' + o[0].replace(/([A-Z])/g, ' $1').toLowerCase(), () => {
-        if (save.tagged[o[0]]) return;
+        if (L.runTags[o[0]]) return;
+        L.runTags[o[0]] = true;
         save.tagged[o[0]] = true; persist(); L.tagged++;
         AudioSys.chime(); HUD.toast('Noted — ' + o[3] + ' (' + L.tagged + ' / 6)', 3000);
         if (L.tagged >= 6) {
-          annie = new Annie(world, [{ x: -3.4, z: 0.2 }], { speed: 0 }); annie.enabled = false;
+          annie = new Mara(world, [{ x: -3.4, z: 0.2 }], { speed: 0 }); annie.enabled = false;
           annie.mesh.position.set(-3.4, 0, 0.2); annie.mesh.rotation.y = -Math.PI / 2;
-          HUD.say('ANNIE VALE', 'I’m your number one fan. That’s not a figure of speech, Mr. Yates. That’s a census of one.');
-          setTimeout(() => HUD.narrator(NARR.l1, 9000), 5000);
+          HUD.say('MARA VALE', 'I’m your number one fan. That’s not a figure of speech, Mr. Cole. That’s a census of one.');
+          later(() => HUD.narrator(NARR.l1, 9000), 5000);
           levelDone('Level 1 Complete — The Wreck', 'He knows the room now: two locks, a latch, a chair with wheels, a cabinet, a tray, and iron by the fire. The house has told him its first secrets.', {});
         }
-      }, () => !save.tagged[o[0]]);
+      }, () => !L.runTags[o[0]]);
     });
   }
 },
 
 // ---------------- LEVEL 2 — THE DEMAND ----------------
-{ title: 'THE DEMAND', theme: 'Absolute Power — who holds it in this house',
-  help: 'WASD move · E talk to Annie · Number keys 1–3 (or tap) to answer',
+{ title: 'THE DEMAND', theme: 'The bargain — power and trust',
+  help: 'WASD move · E talk to Mara · Number keys 1–3 (or tap) to answer',
   start() {
     sky(0x141a24, 0x141a24, 25, 90);
     buildHouse(world, {}); buildStreet(world, {});
     makeSnow(world, 70, 300);
     player.spawn(-8.6, 1.2, Math.PI / 2, { speed: 1.5 }); player.canCrawl = true;
-    annie = new Annie(world, [{ x: 0.5, z: 5.6, wait: 2 }, { x: 2.8, z: 6.8, wait: 2 }, { x: -1.8, z: 5.4, wait: 2 }], { speed: 0.7, coneOpacity: 0.05 });
+    annie = new Mara(world, [{ x: 0.5, z: 5.6, wait: 2 }, { x: 2.8, z: 6.8, wait: 2 }, { x: -1.8, z: 5.4, wait: 2 }], { speed: 0.7, coneOpacity: 0.05 });
     L.trust = 10; L.temper = 20; L.reds = 0; L.round = 0; L.busy = false; L.medsGone = false;
     L.mTrust = HUD.meter('trust', 'Her Trust', '#e8b64c'); L.mTemper = HUD.meter('temper', 'Her Temper', '#c0392b');
     L.mTrust.set(L.trust); L.mTemper.set(L.temper);
@@ -748,7 +845,7 @@ const LEVELS = [null,
     HUD.narrator('She wheels him past the shrine — every album, every poster, every article, framed. And one empty frame, labeled with his name, the date left blank.', 9000);
     const rounds = [
       { line: 'You killed him. Havoc. In the last verse of the last song, like he was nothing. Explain that to me.', choices: [
-        { text: '“A character isn’t a man, Annie. Stories end.” (Defy)', trust: -4, temper: 26 },
+        { text: '“A character isn’t a man, Mara. Stories end.” (Defy)', trust: -4, temper: 26 },
         { text: '“You heard what nobody else heard in it. Tell me what you heard.” (Listen)', trust: 14, temper: -6 },
         { text: '“I wrote him tired. That’s the truth of it.” (Craft)', trust: 10, temper: 4 } ] },
       { line: 'I have paper. Good paper. The kind that takes ink like it means it.', choices: [
@@ -765,15 +862,15 @@ const LEVELS = [null,
         { text: '“I don’t promise endings.” (Defy)', trust: -5, temper: 24 } ] },
       { line: 'Your legs will mend. My cooking will see to that. And then — well. We’ll see.', choices: [
         { text: '“Then let’s start. Set the tray.” (Accept the desk)', trust: 16, temper: -6 },
-        { text: '“You saved my life, Annie. I don’t forget a debt.” (Flatter)', trust: 13, temper: -3 },
+        { text: '“You saved my life, Mara. I don’t forget a debt.” (Flatter)', trust: 13, temper: -3 },
         { text: '“When I walk, I walk out.” (Defy)', trust: -10, temper: 34 } ] }
     ];
     L.rounds = rounds;
-    addInteract(0.5, 5.8, 2.6, 'Talk with Annie', () => {
+    addInteract(0.5, 5.8, 2.6, 'Talk with Mara', () => {
       if (L.busy || L.round >= rounds.length) return;
       L.busy = true;
       const r = rounds[L.round];
-      HUD.dialogue('ANNIE VALE', r.line, r.choices, c => {
+      HUD.dialogue('MARA VALE', r.line, r.choices, c => {
         L.trust = clamp(L.trust + c.trust, 0, 100); L.temper = clamp(L.temper + c.temper, 0, 100);
         if (L.temper >= 100) {
           L.reds++; L.temper = 45;
@@ -793,8 +890,8 @@ const LEVELS = [null,
   },
   finish() {
     if (L.done) return; L.done = true;
-    HUD.say('ANNIE VALE', 'You’ll write him back. And Mr. Yates — the N sticks. You’ll have to write around it. Artists rise to their limitations.');
-    setTimeout(() => HUD.narrator(NARR.l2, 8000), 4500);
+    HUD.say('MARA VALE', 'You’ll write him back. And Mr. Cole — the N sticks. You’ll have to write around it. Artists rise to their limitations.');
+    later(() => HUD.narrator(NARR.l2, 8000), 4500);
     levelDone('Level 2 Complete — The Demand', 'The desk is set. A typewriter with a dead N, a stack of good paper, and a reader who knows every word he ever made. The work begins.', {});
   },
   update(dt) {
@@ -805,7 +902,7 @@ const LEVELS = [null,
 },
 
 // ---------------- LEVEL 3 — THE MANUSCRIPT ----------------
-{ title: 'THE MANUSCRIPT', theme: 'Everready — the work that never stops',
+{ title: 'THE MANUSCRIPT', theme: 'Ink and iron — the work that never stops',
   help: 'Hold E at the typewriter to write · Shift = crawl · Hold E at the front door to work the lock · Don’t be seen outside the spare room',
   start() {
     sky(0x10151d, 0x10151d, 25, 90);
@@ -815,14 +912,14 @@ const LEVELS = [null,
     L.house = h;
     player.spawn(HOUSE.typePos.x + 0.9, HOUSE.typePos.z, -Math.PI / 2, { speed: 3.1 });
     player.canCrawl = true;
-    annie = new Annie(world, [
+    annie = new Mara(world, [
       { x: 0, z: 5.5, wait: 2.6 }, { x: 0, z: 0 }, { x: 9, z: 0 }, { x: 8, z: 4.5, wait: 2.2 },
       { x: 9, z: 0 }, { x: -3.5, z: 0, wait: 0.7 }], { speed: 1.5 });
     L.pages = 0; L.lock = 0; L.days = 1; L.choiceAt = [25, 50, 75]; L.caughtCd = 0;
-    save.chapters = save.chapters || [];
+    L.draft = [];
     L.mPages = HUD.meter('pages', 'Pages Written', '#e8b64c');
     L.mLock = HUD.meter('lock', 'The Way Out', '#7fb069');
-    HUD.objective('By day, write: <b>hold E at the typewriter</b> until PAGES reach 100. By inches, escape: <b>crawl (Shift)</b> to the front door and <b>hold E</b> to work the lock. Annie patrols — if she <b>sees you out of the spare room</b>, you lose a day.');
+    HUD.objective('By day, write: <b>hold E at the typewriter</b> until PAGES reach 100. By inches, escape: <b>crawl (Shift)</b> to the front door and <b>hold E</b> to work the lock. Mara patrols — if she <b>sees you out of the spare room</b>, you lose a day.');
     HUD.narrator('Pages by day. Lock pins by night. The manuscript grows; so does the map of her house in his head.', 9000);
     const chapterQs = [
       'Chapter choice — Havoc, cornered in the underworld, needs one thing:',
@@ -852,7 +949,7 @@ const LEVELS = [null,
         const qi = 3 - L.choiceAt.length - 1;
         L.pendingChoice = true;
         HUD.dialogue('THE MANUSCRIPT', L.chapterQs[qi], L.chapterOpts[qi].map(o => ({ text: o })), c => {
-          save.chapters.push(c.text); persist(); L.pendingChoice = false;
+          save.chapters[qi]=c.text; persist(); L.pendingChoice = false;
           HUD.toast('Written. Havoc will remember this in Level 8.', 2800);
         });
       }
@@ -876,16 +973,16 @@ const LEVELS = [null,
     }
     if (L.pages >= 100 && L.lock >= 100 && !L.done) {
       L.done = true; persist();
-      HUD.say('TECH', 'Okay. Two locks. A king can count.');
-      setTimeout(() => HUD.narrator(NARR.l3, 9000), 4000);
+      HUD.say('ACE', 'Okay. Two locks. A king can count.');
+      later(() => HUD.narrator(NARR.l3, 9000), 4000);
       levelDone('Level 3 Complete — The Manuscript', 'The book is written and the first lock is beaten — but the storm door is frozen and a second lock waits behind it. In the morning, she finds the hairpin marks.', {});
     }
-    updateInteract();
+    updateInteract(true);
   }
 },
 
 // ---------------- LEVEL 4 — THE PUNISHMENT ----------------
-{ title: 'THE PUNISHMENT', theme: 'K.O.D. — King of Darkness; the darkest room in the house',
+{ title: 'THE PUNISHMENT', theme: 'The silence — the darkest room',
   help: 'M = tray mirror (see the noise) · Hold E near an item to reach for it — only reach under noise cover',
   start() {
     sky(0x0d1016, 0x0d1016, 20, 80);
@@ -894,7 +991,7 @@ const LEVELS = [null,
     collide(-5, 1.5, 0.6, 3.2); // she has barred the spare-room door — your world is the bed, the tray, the window
     player.spawn(HOUSE.bedPos.x, HOUSE.bedPos.z + 1.2, Math.PI / 2, { speed: 1.35 });
     player.canCrawl = true;
-    annie = new Annie(world, [{ x: 8.5, z: 4.5, wait: 5 }, { x: 9, z: 0, wait: 1 }, { x: -3.2, z: 0, wait: 1.6 }, { x: 9, z: 0, wait: 1 }], { speed: 1.3, coneOpacity: 0.06 });
+    annie = new Mara(world, [{ x: 8.5, z: 4.5, wait: 5 }, { x: 9, z: 0, wait: 1 }, { x: -3.2, z: 0, wait: 1.6 }, { x: 9, z: 0, wait: 1 }], { speed: 1.3, coneOpacity: 0.06 });
     L.items = [
       { name: 'a spoon, bent honest', x: -8.1, z: 2.9, got: false },
       { name: 'a can opener', x: -11.2, z: -1.6, got: false },
@@ -908,7 +1005,7 @@ const LEVELS = [null,
       addEventListener('keydown', e => {
         if (e.code !== 'KeyM' || !L.mNoise) return;
         L.mirror = !L.mirror;
-        if (L.mirror) { L.mNoise.show(); HUD.toast('Mirror up: you can see the hall — and judge the noise. Annie is ' + (annie ? Math.round(dist2d(player.pos, annie.pos)) : '?') + 'm away.', 2600); }
+        if (L.mirror) { L.mNoise.show(); HUD.toast('Mirror up: you can see the hall — and judge the noise. Mara is ' + (annie ? Math.round(dist2d(player.pos, annie.pos)) : '?') + 'm away.', 2600); }
         else { L.mNoise.hide(); HUD.toast('Mirror down. Listen instead.', 1800); }
       });
     }
@@ -927,6 +1024,7 @@ const LEVELS = [null,
     // reaching
     let near = null;
     for (const it of L.items) if (!it.got && Math.hypot(player.pos.x - it.x, player.pos.z - it.z) < 1.3) near = it;
+    if(near !== L.holdItem) { L.holdItem=near; L.holdProg=0; L.danger=0; }
     if (near && keyE()) {
       if (L.noise >= 45) { L.holdProg += dt; L.danger = Math.max(0, L.danger - dt * 2); }
       else { L.danger += dt; HUD.prompt('Too quiet — she’ll hear the reach!'); }
@@ -944,17 +1042,17 @@ const LEVELS = [null,
         if (!left && !L.done) {
           L.done = true;
           HUD.toast('In the mirror, upside down: a basement key on a pantry hook — and a calendar. A date. His name. The blank frame’s date, filled in.', 5200);
-          setTimeout(() => HUD.narrator(NARR.l4, 10000), 4600);
+          later(() => HUD.narrator(NARR.l4, 10000), 4600);
           levelDone('Level 4 Complete — The Punishment', 'A spoon, a can opener, a hairpin — and a date with his name on it. She has scheduled the ending. He intends to reschedule.', {});
         }
       }
     } else { L.holdProg = Math.max(0, L.holdProg - dt * 2); if (near) HUD.prompt('Hold E — reach (noise: ' + (L.noise >= 45 ? 'COVERED' : 'too quiet') + ')'); }
-    if (!near) updateInteract();
+    if (!near) { L.holdItem=null; updateInteract(); }
   }
 },
 
 // ---------------- LEVEL 5 — THE VISITOR ----------------
-{ title: 'THE VISITOR', theme: 'All 6’s and 7’s — everything at risk, everything in the open',
+{ title: 'THE VISITOR', theme: 'A crack in the silence',
   help: 'E pick up / work blinds / crank turntable · F throw object · Fill SIGNAL before the trooper leaves',
   attempts: 0,
   start() {
@@ -971,7 +1069,7 @@ const LEVELS = [null,
     box(cruiser, 0, 0.55, 0, 1.9, 0.6, 4.4, new THREE.MeshStandardMaterial({ color: 0xe8e8e8 })); box(cruiser, 0, 1.0, 0, 1.7, 0.5, 2.2, MAT.black);
     box(cruiser, -0.4, 1.32, 0, 0.35, 0.12, 0.5, new THREE.MeshStandardMaterial({ color: 0x2244cc, emissive: 0x2244cc, emissiveIntensity: 1.4 }), { noShadow: true });
     box(cruiser, 0.4, 1.32, 0, 0.35, 0.12, 0.5, new THREE.MeshStandardMaterial({ color: 0xcc2222, emissive: 0xcc2222, emissiveIntensity: 1.4 }), { noShadow: true });
-    annie = new Annie(world, [{ x: 0.6, z: 8.3, wait: 3 }, { x: -1.2, z: 7.8, wait: 3 }], { speed: 1.6, coneOpacity: 0.05 });
+    annie = new Mara(world, [{ x: 0.6, z: 8.3, wait: 3 }, { x: -1.2, z: 7.8, wait: 3 }], { speed: 1.6, coneOpacity: 0.05 });
     L.time = this.attempts > 0 ? 75 : 90; L.signal = 0; L.carrying = false; L.blindsUsed = 0; L.earlyCd = 0;
     L.mSig = HUD.meter('signal', 'Signal', '#e8b64c');
     HUD.timer(true);
@@ -980,7 +1078,7 @@ const LEVELS = [null,
       const m = box(world, s[0], 0.5, s[1], 0.26, 0.26, 0.26, MAT.wood, { noShadow: true });
       addInteract(s[0], s[1], 1.3, 'Pick up something throwable', () => { if (!L.carrying) { L.carrying = true; m.visible = false; HUD.toast('In hand. Face where you want it heard — F to throw.', 2200); } }, () => !L.carrying && m.visible);
     });
-    HUD.objective('A state trooper is at the front door asking about a missing rap star. Annie is gracious. The house is spotless. You have <b>' + Math.round(L.time) + ' seconds</b>: throw objects (F), work the spare-room blinds (hold E at the west window), or crank her turntable (hold E — she will come). Fill <b>SIGNAL to 100</b>.');
+    HUD.objective('A state trooper is at the front door asking about a missing rap star. Mara is gracious. The house is spotless. You have <b>' + Math.round(L.time) + ' seconds</b>: throw objects (F), work the spare-room blinds (hold E at the west window), or crank her turntable (hold E — she will come). Fill <b>SIGNAL to 100</b>.');
     HUD.narrator(NARR.l5, 9500);
   },
   update(dt) {
@@ -991,7 +1089,7 @@ const LEVELS = [null,
     if (L.time <= 0 && !L.done) {
       L.done = true; this.attempts++;
       HUD.toast('He tips his hat and leaves, believing her. His report will sleep under the snow for a week. The day restarts — harder.', 4200);
-      setTimeout(() => startLevel(5), 3600); return;
+      later(() => startLevel(5), 3600); return;
     }
     if (keyF() && L.carrying && !L._fHeld) {
       L._fHeld = true; L.carrying = false;
@@ -1023,15 +1121,15 @@ const LEVELS = [null,
     if (L.signal >= 100 && !L.done) {
       L.done = true; HUD.timer(false);
       HUD.say('THE TROOPER', 'Ma’am… one more question.');
-      setTimeout(() => HUD.narrator('On her shrine wall hangs a concert photograph. In the front row, a young trooper is singing every word. He looks back at the house.', 8000), 4200);
+      later(() => HUD.narrator('On her shrine wall hangs a concert photograph. In the front row, a young trooper is singing every word. He looks back at the house.', 8000), 4200);
       levelDone('Level 5 Complete — The Visitor', 'He heard it. Worse for her — he felt it. The report will not sleep under the snow after all.', {});
     }
-    updateInteract();
+    updateInteract(true);
   }
 },
 
 // ---------------- LEVEL 6 — THE CITY REMEMBERS HIM ----------------
-{ title: 'THE CITY REMEMBERS HIM', theme: 'Strangeulation — the empire answers',
+{ title: 'THE CITY REMEMBERS HIM', theme: 'The city answers',
   help: 'You are THE ENGINEER · WASD walk · E enter/exit car, talk, search · Drive the search grid',
   start() {
     sky(0x0e1420, 0x0e1420, 40, 190);
@@ -1041,6 +1139,22 @@ const LEVELS = [null,
     box(world, 0, 0, 0, 10, 0.07, 240, MAT.road, { noShadow: true });
     world.add(new THREE.AmbientLight(0x93a7c4, 0.5));
     const moon = new THREE.DirectionalLight(0xaFC4de, 0.55); moon.position.set(-30, 40, -20); moon.castShadow = true; world.add(moon);
+    // Fictional Kansas City district grid: local roads, sidewalks and lamps.
+    const concrete=new THREE.MeshStandardMaterial({color:0x697680,roughness:.95});
+    for(const x of [-45,45]){
+      box(world,x,.015,0,9,.08,218,MAT.road,{noShadow:true});
+      for(const edge of [-5.3,5.3])box(world,x+edge,.045,0,1.6,.1,218,concrete,{noShadow:true});
+      for(let z=-100;z<100;z+=12)box(world,x,.065,z,.11,.02,4.1,MAT.gold,{noShadow:true});
+    }
+    for(const z of [-45,45]){
+      box(world,0,.016,z,218,.08,9,MAT.road,{noShadow:true});
+      for(const edge of [-5.3,5.3])box(world,0,.05,z+edge,218,.1,1.6,concrete,{noShadow:true});
+      for(let x=-100;x<100;x+=12)box(world,x,.07,z,4.1,.02,.11,MAT.gold,{noShadow:true});
+    }
+    for(const [x,z] of [[-13,-45],[13,-45],[-13,45],[13,45],[-45,12],[45,12],[-45,-12],[45,-12]]){
+       box(world,x,2.7,z,.14,5.4,.14,MAT.black);
+       box(world,x,5.45,z,.62,.15,.35,MAT.glow,{noShadow:true});
+    }
     // city blocks
     const blocks = [[-30, -30], [30, -30], [-30, 30], [30, 30], [-62, 8], [62, -12], [-8, -62], [14, 62], [-64, -52], [58, 48]];
     blocks.forEach((b, i) => {
@@ -1086,7 +1200,7 @@ const LEVELS = [null,
       m.position.set(c[0], 0, c[1]); world.add(m);
       L.citizens.push({ mesh: m, pos: m.position, tx: c[0], tz: c[1], t: Math.random() * 4 });
     });
-    L.pharmacist = makeHuman({ cloth: 0xe8e8e8, cloth2: 0x333a44, skin: 0xd9b08c });
+    L.pharmacist = makeHuman({ cloth: 0xe8e8e8, cloth2: 0x333a44, skin: 0x75472c });
     L.pharmacist.position.set(26, 0, -16.2); world.add(L.pharmacist);
     L.spooked = false; L.detour = false; L.detourDone = false;
     player.spawn(-16, 2, Math.PI / 2, { speed: 4.2, look: { cloth: 0x2c4a6e, cloth2: 0x1d1d22, skin: 0x6e4525 } });
@@ -1105,10 +1219,10 @@ const LEVELS = [null,
       L.leads.meds = true; L.pillars.meds.visible = false; AudioSys.chime();
       HUD.toast('“Bandages, pain stock, every third night. Cash. A house on Highland — the 5600 block, I think she said.”', 4400); LEVELS[6].check();
     }, () => !L.leads.meds);
-    addInteract(-14, 6, 3.2, 'Get in / out of the car', () => {
+    addInteract(() => L.car.position.x, () => L.car.position.z, 3.2, 'Get in / out of the car', () => {
       L.inCar = !L.inCar; L.skipPlayerMove = L.inCar;
       player.mesh.visible = !L.inCar;
-      if (!L.inCar) { player.pos.set(L.car.position.x + 2, 0, L.car.position.z); }
+      if (!L.inCar) { const offsets=[[2,0],[-2,0],[0,3],[0,-3]]; const o=offsets.find(a=>!hitWall(L.car.position.x+a[0],L.car.position.z+a[1],.4)); if(!o){L.inCar=true;L.skipPlayerMove=true;player.mesh.visible=false;HUD.toast('Move to clear ground before exiting.');return;} L.carSpeed=0; player.pos.set(L.car.position.x+o[0],0,L.car.position.z+o[1]); }
       HUD.toast(L.inCar ? 'Driving. WASD — mind the ice and the citizens.' : 'On foot.', 1800);
     });
     const alley = pillar(34, -30, 'THE ALLEY — A FAVOR OWED'); alley.visible = false; L.alleyPillar = alley;
@@ -1120,9 +1234,9 @@ const LEVELS = [null,
     const n = Object.values(L.leads).filter(Boolean).length;
     if (n < 3) { HUD.toast('Lead ' + n + ' of 3. The net tightens.', 2400); return; }
     if (L.done) return; L.done = true;
-    if (L.spooked) save.l7warned = true; persist();
+    save.l7warned = !!L.spooked; persist();
     HUD.say('THE ENGINEER', 'That’s him. That’s his posture. Nobody types like that but him.');
-    setTimeout(() => HUD.narrator('Night. Three friends on a dark street, looking at a lit window. Inside it, a silhouette at a typewriter.', 8000), 4200);
+    later(() => HUD.narrator('Night. Three friends on a dark street, looking at a lit window. Inside it, a silhouette at a typewriter.', 8000), 4200);
     levelDone('Level 6 Complete — The City Remembers Him', 'One block: Highland, the 5600s. The kingdom has come to her street — and back at the house, she has just finished reading his book.', {});
   },
   update(dt) {
@@ -1175,7 +1289,7 @@ const LEVELS = [null,
     makeSnow(world, 60, 250);
     player.spawn(HOUSE.bedPos.x, HOUSE.bedPos.z, Math.PI / 2, { speed: 2.3 });
     player.canCrawl = true; player.health = 100; player.pain = 20;
-    annie = new Annie(world, [{ x: 0, z: 5.5, wait: 1.4 }, { x: 6, z: 4.5, wait: 1.2 }, { x: -3, z: 0, wait: 0.8 }], { speed: 1.9 });
+    annie = new Mara(world, [{ x: 0, z: 5.5, wait: 1.4 }, { x: 6, z: 4.5, wait: 1.2 }, { x: -3, z: 0, wait: 0.8 }], { speed: 1.9 });
     L.crank = 0; L.stand = 100; L.weapon = null; L.carryingTW = false; L.rushT = 5; L.hitCd = 0; L.fHeld = false;
     L.mHp = HUD.meter('hp', 'Health', '#c0392b'); L.mPain = HUD.meter('pain', 'Pain', '#8e44ad');
     L.mCrank = HUD.meter('crank', 'Turntable', '#e8b64c'); L.mStand = HUD.meter('stand', 'Her Stand', '#7fb069');
@@ -1225,18 +1339,18 @@ const LEVELS = [null,
     } else L.crank = Math.max(0, L.crank - dt * 1.2);
     L.mHp.set(player.health); L.mPain.set(player.pain); L.mCrank.set(L.crank); L.mStand.set(Math.max(0, L.stand));
     HUD.pain(player.pain / 160 + (100 - player.health) / 300);
-    if (player.health <= 0 && !L.done) { L.done = true; HUD.toast('The night folds. The book burns again — from the top.', 3400); setTimeout(() => startLevel(7), 3000); return; }
+    if (player.health <= 0 && !L.done) { L.done = true; HUD.toast('The night folds. The book burns again — from the top.', 3400); later(() => startLevel(7), 3000); return; }
     if (L.crank >= 100 && !L.done) {
       L.done = true;
-      HUD.toast('A knock at the door. Her answer comes with a shotgun behind it — and then his own voice, screaming this address to a concert crowd, fills the whole street.', 5200);
+      HUD.toast('A knock at the door. Her answer comes with a shotgun behind it — and then his own voice, calling for help over the speakers, fills the whole street.', 5200);
       levelDone('Level 7 Complete — The Burning of the Book', 'The trooper heard it. So did the whole street. While the house holds its breath, the game cuts to the story he wrote — to Havoc, and the door of his cage.', {});
     }
-    updateInteract();
+    updateInteract(true);
   }
 },
 
 // ---------------- LEVEL 8 — HAVOC RETURNS ----------------
-{ title: 'HAVOC RETURNS', theme: 'Planet — the world inside the book',
+{ title: 'HAVOC RETURNS', theme: 'The other side — the world inside the story',
   help: 'You are MR. HAVOC · WASD run · F = page-blade (or fist, up close) · Fell all 6 shadow orderlies, then take the big door',
   start() {
     sky(0x160607, 0x160607, 14, 60);
@@ -1245,9 +1359,9 @@ const LEVELS = [null,
     L.bigDoor = box(world, 0, 2.3, 10.05, 2.6, 4.6, 0.4, new THREE.MeshStandardMaterial({ color: 0x571d1d, roughness: 0.6, emissive: 0x30060, emissiveIntensity: 0.4 }));
     collide(0, 10.05, 2.8, 0.6); L.doorCollider = colliders[colliders.length - 1];
     const frame = box(world, 0, 4.9, 10.05, 3.6, 0.5, 0.5, MAT.gold, { noShadow: true }); frame.castShadow = false;
-    const pages = save.pages || 60;
+    const pages = Number.isFinite(save.pages) ? save.pages : 60;
     L.health = clamp(80 + Math.floor(pages / 2), 80, 130); L.maxHealth = L.health;
-    L.ammo = 10 + Math.floor(pages / 5);
+    L.ammo = 10 + Math.floor(pages / 5) + (save.chapters[0]?.includes('blade')?5:0); L.maxAmmo=L.ammo;
     player.spawn(HOUSE.bedPos.x, HOUSE.bedPos.z, Math.PI / 2, { speed: 4.7, health: L.health, look: { cloth: 0x571d1d, cloth2: 0x12060a, skin: 0x8a5a34, scale: 1.16 } });
     player.mesh.scale.setScalar(1.16);
     L.mHp = HUD.meter('hp', 'Havoc — Vitality', '#c0392b'); L.mHp.set(L.health, L.maxHealth);
@@ -1285,7 +1399,7 @@ const LEVELS = [null,
       for (const o of L.orderlies) {
         if (o.hp > 0 && Math.hypot(p.mesh.position.x - o.pos.x, p.mesh.position.z - o.pos.z) < 0.9 && p.mesh.position.y < 2.2) {
           o.hp -= 15; AudioSys.blip(700, 0.08, 0.09, 'square');
-          scene.remove(p.mesh); projectiles.splice(i, 1);
+          disposeObject(p.mesh); projectiles.splice(i, 1);
           if (o.hp <= 0) HUD.toast('An orderly folds into loose pages. ' + L.orderlies.filter(x => x.hp > 0).length + ' remain.', 2200);
           break;
         }
@@ -1296,7 +1410,7 @@ const LEVELS = [null,
       let near = null;
       for (const o of L.orderlies) if (o.hp > 0 && dist2d(o.pos, player.pos) < 2.1) near = o;
       if (near) { near.hp -= 15; AudioSys.blip(420, 0.08, 0.1, 'square'); if (near.hp <= 0) HUD.toast('Down — folded into loose pages.', 2000); }
-      else if (L.ammo > 0) { L.ammo--; L.mAmmo.set(L.ammo, 10 + Math.floor((save.pages || 60) / 5)); throwObject(player.pos, player.yaw, { size: 0.16, mat: new THREE.MeshStandardMaterial({ color: 0xf2ecd8 }), power: 15, up: 1.2 }); }
+      else if (L.ammo > 0) { L.ammo--; L.mAmmo.set(L.ammo, L.maxAmmo); throwObject(player.pos, player.yaw, { size: 0.16, mat: new THREE.MeshStandardMaterial({ color: 0xf2ecd8 }), power: 15, up: 1.2 }); }
     }
     if (!keyF()) L.fHeld = false;
     if (alive === 0 && !L.doorOpen) {
@@ -1306,10 +1420,10 @@ const LEVELS = [null,
     }
     if (L.doorOpen) { L.bigDoor.position.y += dt * 1.2; if (player.pos.z > 9.6 && Math.abs(player.pos.x) < 1.6 && !L.done) {
       L.done = true;
-      HUD.toast('In the real house, in the basement dark, TECH’s hand closes on the wheelchair.', 4600);
+      HUD.toast('In the real house, in the basement dark, ACE’s hand closes on the wheelchair.', 4600);
       levelDone('Level 8 Complete — Havoc Returns', 'He comes back — and he comes back his own. Dawn is coming to Highland Avenue, and the king is done being a guest in his own story.', {});
     } }
-    if (L.health <= 0 && !L.done) { L.done = true; HUD.toast('Havoc falls — the manuscript frays. The writing was thin; write him stronger.', 3400); setTimeout(() => startLevel(8), 3000); }
+    if (L.health <= 0 && !L.done) { L.done = true; HUD.toast('Havoc falls — the manuscript frays. The writing was thin; write him stronger.', 3400); later(() => startLevel(8), 3000); }
     updateInteract();
   }
 },
@@ -1320,6 +1434,10 @@ const LEVELS = [null,
   start() {
     sky(0x2a2f45, 0x2a2f45, 40, 160);
     buildHouse(world, {}); buildStreet(world, { dawn: true });
+    // Continuous collision-free road surface for the wheelchair escape sequence.
+    box(world,0,-.07,101,24,.1,134,MAT.snow,{noShadow:true});
+    box(world,0,.01,101,12,.06,134,MAT.road,{noShadow:true});
+    for(let z=35;z<150;z+=12) box(world,0,.06,z,.13,.015,3.2,MAT.gold,{noShadow:true});
     // dawn sun
     const sun = new THREE.DirectionalLight(0xffc9a3, 0.9); sun.position.set(30, 18, 40); world.add(sun);
     // the wounded trooper by the door
@@ -1343,7 +1461,7 @@ const LEVELS = [null,
     const kl = labelSprite('KCPD — THE LINE'); kl.position.set(0, 4.6, 150); world.add(kl);
     player.spawn(-6.5, 2.5, Math.PI / 2, { speed: 3.4 });
     player.health = 100;
-    annie = new Annie(world, [{ x: 0, z: 5.5, wait: 1 }], { speed: 2.1 });
+    annie = new Mara(world, [{ x: 0, z: 5.5, wait: 1 }], { speed: 2.1 });
     annie.mesh.position.set(0, 0, 5.5);
     L.phase = 'fight'; L.stand = 60; L.gas = 240; L.fHeld = false; L.hitCd = 0;
     L.mHp = HUD.meter('hp', 'Health', '#c0392b'); L.mStand = HUD.meter('stand', 'Her Last Stand', '#7fb069');
@@ -1368,18 +1486,22 @@ const LEVELS = [null,
           L.stand -= 12; annie.stun = 0.8; AudioSys.blip(480, 0.08, 0.09, 'square');
           if (L.stand <= 0) {
             annie.enabled = false; annie.mesh.position.set(3.6, 0, 8.4);
-            L.phase = 'run';
-            player.vehicleChair = buildWheelchair(scene, player.pos.x, player.pos.z);
-            player.mesh.visible = false; L.skipPlayerMove = true;
-            L.chair = { x: player.pos.x, z: player.pos.z, speed: 0 };
-            HUD.toast('Her stand breaks. The wheelchair — downhill, to the line. A/D to steer!', 3800);
-            HUD.objective('The wheelchair run: <b>A / D</b> to steer down Highland. Dodge the wreckage. Reach the <b>KCPD line</b>.');
+            L.phase = 'rescue';
+            HUD.objective('Reach the wounded trooper by the front door. Press <b>E</b> to call the rescue team and begin the wheelchair escape.');
+            addInteract(1.8,9.2,1.8,'Help the trooper and call for rescue',()=>{
+              L.phase='run'; player.vehicleChair=buildWheelchair(scene,0,12);
+              player.pos.set(0,0,12); player.mesh.visible=false; L.skipPlayerMove=true;
+              L.chair={x:0,z:12,speed:0}; AudioSys.chime();
+              HUD.toast('Rescue team alerted. The wheelchair — downhill, to the line. A/D to steer!');
+              HUD.objective('The wheelchair run: <b>A / D</b> to steer. Dodge wreckage and reach the rescue line.');
+            },()=>L.phase==='rescue');
           }
         }
       }
       if (!keyF()) L.fHeld = false;
-      if (L.gas <= 0 || player.health <= 0) { if (!L.done) { L.done = true; HUD.toast('The house takes the choice out of his hands. Dawn restarts.', 3400); setTimeout(() => startLevel(9), 3000); } return; }
+      if (L.gas <= 0 || player.health <= 0) { if (!L.done) { L.done = true; HUD.toast('The house takes the choice out of his hands. Dawn restarts.', 3400); later(() => startLevel(9), 3000); } return; }
     }
+    else if (L.phase === 'rescue') { L.gas-=dt; if(L.gas<=0&&!L.done){L.done=true;later(()=>startLevel(9),1000);} }
     else if (L.phase === 'run') {
       L.gas -= dt * 0.5;
       let steer = 0;
@@ -1402,7 +1524,7 @@ const LEVELS = [null,
         }
       }
       L.mHp.set(player.health);
-      if (player.health <= 0 || L.gas <= 0) { if (!L.done) { L.done = true; HUD.toast('The run ends in the wet street. Dawn restarts.', 3400); setTimeout(() => startLevel(9), 3000); } return; }
+      if (player.health <= 0 || L.gas <= 0) { if (!L.done) { L.done = true; HUD.toast('The run ends in the wet street. Dawn restarts.', 3400); later(() => startLevel(9), 3000); } return; }
       if (L.chair.z >= 146) {
         L.phase = 'choice'; camOverride = null; L.skipPlayerMove = false;
         player.mesh.visible = true;
@@ -1410,8 +1532,8 @@ const LEVELS = [null,
         if (player.vehicleChair) { player.vehicleChair.position.set(0.8, 0, 143); }
         annie.enabled = true; annie.mesh.visible = true; annie.mesh.position.set(0, 0, 138); annie.rushAt = { x: 0, z: 142.5 };
         HUD.objective('She comes out of the dawn smoke, weeping, empty-handed — and the fight stick goes quiet. The last input is a choice of hands: <b>H — HOLD</b> (take her in, alive) · <b>X — STRIKE</b>.');
-        HUD.say('ANNIE VALE', 'I’m your number one fan. I was always your number one fan—');
-        L.choiceT = 0;
+        HUD.say('MARA VALE', 'I’m your number one fan. I was always your number one fan—');
+        L.choiceT = 0; $('ending-choice').hidden=false;
       }
     }
     else if (L.phase === 'choice') {
@@ -1420,7 +1542,7 @@ const LEVELS = [null,
       HUD.prompt('H — HOLD HER · X — STRIKE');
       if (keys['KeyH'] || keys['KeyX']) {
         const hold = !!keys['KeyH'];
-        L.phase = 'done'; L.done = true; HUD.timer(false); HUD.prompt(null);
+        L.phase = 'done'; L.done = true; $('ending-choice').hidden=true; HUD.timer(false); HUD.prompt(null);
         if (hold) {
           HUD.narrator(NARR.l9true, 14000);
           levelDone('LIBERATION — The True Ending', 'He holds her while she weeps, in the wreck of her own front room, in front of his whole city. Months later: a stage, his first show back, the crowd at full voice — and one empty seat in the front row, with a single rose on it. The city remembers what its king did in that room: he held back.', { encore: true, ending: 'hold', delay: 6000 });
@@ -1442,57 +1564,51 @@ function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
   const t = clock.elapsedTime;
-  if (currentLevel) {
+  if (currentLevel && !paused && !completed && !L.done) {
+    if($('dialogue').style.display==='block') { renderer.render(scene,camera); return; }
     currentLevel.update(dt, t);
-    if (!L.skipPlayerMove && player.mesh && player.mesh.visible) player.update(dt);
+    if (!L.skipPlayerMove && player.mesh && player.mesh.visible && !L.done) player.update(dt);
     updateProjectiles(dt);
     for (const d of dynamics) d.update(dt, t, player.pos.x, player.pos.z);
     if (camOverride) camOverride(dt); else updateCamera(dt);
+    if(frameCount%10===0) {
+      const active=interactables.filter(i=>(!i.when||i.when())&&!(levelNum===6&&L.inCar&&typeof i.x!=='function'));
+      const next=active.map(i=>({...i,px:typeof i.x==='function'?i.x():i.x,pz:typeof i.z==='function'?i.z():i.z})).map(i=>({...i,d:Math.hypot(player.pos.x-i.px,player.pos.z-i.pz)})).sort((a,b)=>a.d-b.d)[0];
+      const el=$('wayfinder');
+      if(next && next.d>next.r && levelNum!==6 || next && next.d>next.r && !L.inCar && !next.label.includes('car')){
+        const angle=Math.atan2(next.px-player.pos.x,next.pz-player.pos.z);
+        const deg=Math.round(((angle-camYaw+Math.PI)*180/Math.PI+360)%360);
+        el.hidden=false; $('wayfinder-arrow').style.transform='rotate('+deg+'deg)'; $('wayfinder-text').textContent=next.label+' · '+Math.round(next.d)+' m';
+      } else el.hidden=true;
+    }
   }
-  renderer.render(scene, camera);
+  renderer.render(scene, camera); frameCount++;
 }
 
-// ---------------- Intro (YouTube) + boot ----------------
-let ytPlayer = null, introDone = false, ytFallback = false;
-function createIntroPlayer() {
-  if (ytPlayer) return;
-  try {
-    ytPlayer = new YT.Player('intro-player', {
-      videoId: 'kDFblpayFh4',
-      playerVars: { autoplay: 1, mute: 1, rel: 0, playsinline: 1 },
-      events: {
-        onReady: e => { try { e.target.mute(); e.target.playVideo(); } catch (err) {} },
-        onStateChange: e => { if (e.data === YT.PlayerState.ENDED) endIntro(); }
-      }
-    });
-  } catch (e) { fallbackIntroIframe(); }
+// ---------------- Title, pause, mobile actions, and audit ----------------
+function setPause(value) {
+ paused=!!value; clearInput(); $('pause-panel').hidden=!paused;
+ if(paused) { Voice.stop(); if(AudioSys.ctx) AudioSys.ctx.suspend().catch(()=>{}); }
+ else if(AudioSys.ctx && !AudioSys.muted) AudioSys.ctx.resume().catch(()=>{});
 }
-function fallbackIntroIframe() {
-  if (ytPlayer || ytFallback) return;
-  ytFallback = true;
-  $('intro-player').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/kDFblpayFh4?autoplay=1&mute=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Pure Dope — Kansas City (intro)"></iframe>';
+function endIntro() { Voice.active=true; showTitle(); }
+$('start-now').onclick=()=>{AudioSys.init();endIntro();};
+$('intro-sound').onclick=()=>{AudioSys.init();Voice.active=true;Voice.say(NARR.open,'narrator');$('intro-sound').textContent='Replay narration';};
+$('ov-title-btn').onclick=showTitle;
+$('mute-btn').onclick=()=>{AudioSys.init();const m=AudioSys.toggleMute();window.BluebackVox?.setEnabled(!m&&Voice.enabled);if(m)Voice.stop();$('mute-btn').textContent=m?'Sound off':'Sound on';};
+$('pause-btn').onclick=()=>{if(currentLevel&&!completed)setPause(!paused);};
+$('resume-btn').onclick=()=>setPause(false);
+$('restart-btn').onclick=()=>startLevel(levelNum);
+$('menu-btn').onclick=showTitle;
+$('voice-btn').onclick=()=>{Voice.enabled=!Voice.enabled; window.BluebackVox?.setEnabled(Voice.enabled&&!AudioSys.muted);if(!Voice.enabled)Voice.stop();$('voice-btn').textContent='Narration '+(Voice.enabled?'on':'off');};
+$('quality-btn').onclick=()=>{const low=renderer.getPixelRatio()>1; renderer.setPixelRatio(low?1:Math.min(devicePixelRatio,1.5));renderer.shadowMap.enabled=!low;resize();$('quality-btn').textContent=low?'Quality: performance':'Quality: cinematic';};
+addEventListener('keydown',e=>{if(e.code==='Escape' && currentLevel && !completed)setPause(!paused);});
+function pressKey(code){keys[code]=true;setTimeout(()=>keys[code]=false,190);}
+$('mirror-btn').onclick=()=>dispatchEvent(new KeyboardEvent('keydown',{code:'KeyM',key:'m'}));
+$('hold-btn').onclick=()=>pressKey('KeyH');$('strike-btn').onclick=()=>pressKey('KeyX');
+addEventListener('pointerdown',()=>{Voice.active=true;AudioSys.init();},{once:true});
+bindTouchControls();sky(0x0b0906);animate();
+// Test hooks are available only on local loopback and only with explicit audit flag.
+if(['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('audit')){
+ window.__NOF_AUDIT__={start(n){startLevel(n)},tick(dt){if(currentLevel&&!L.done&&!completed)currentLevel.update(dt,clock.elapsedTime)},state(){return {levelNum,phase:L.phase,done:!!L.done,completed,frames:frameCount,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures,player:{x:player.pos.x,z:player.pos.z},save:JSON.parse(JSON.stringify(save)),interactables:interactables.map(i=>i.label)}},get lesson(){return L},position(x,z){player.pos.set(x,0,z);},key(code,v){keys[code]=v},goTitle:showTitle,pause:setPause,hitWall,renderer};
 }
-window.onYouTubeIframeAPIReady = function () { createIntroPlayer(); };
-setTimeout(() => { if (!ytPlayer && !ytFallback) { if (window.YT && YT.Player) createIntroPlayer(); else fallbackIntroIframe(); } }, 5000);
-function endIntro() {
-  if (introDone) return;
-  introDone = true;
-  try { if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo(); } catch (e) {}
-  $('intro-player').innerHTML = '';
-  showTitle();
-}
-$('start-now').addEventListener('click', () => { AudioSys.init(); endIntro(); });
-$('intro-sound').addEventListener('click', () => {
-  AudioSys.init();
-  if (ytPlayer && ytPlayer.unMute) { ytPlayer.unMute(); ytPlayer.setVolume(85); ytPlayer.playVideo(); $('intro-sound').style.display = 'none'; }
-  else if (ytFallback) {
-    $('intro-player').innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/kDFblpayFh4?autoplay=1&mute=0&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="Pure Dope — Kansas City (intro)"></iframe>';
-    $('intro-sound').style.display = 'none';
-  }
-});
-$('ov-title-btn').addEventListener('click', () => showTitle());
-$('mute-btn').addEventListener('click', () => { AudioSys.init(); $('mute-btn').textContent = AudioSys.toggleMute() ? '✕' : '♪'; });
-addEventListener('pointerdown', () => AudioSys.init(), { once: true });
-bindTouchControls();
-sky(0x0b0906);
-animate();
