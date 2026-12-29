@@ -127,25 +127,75 @@ def loss_retry(browser,origin):
 def multiplayer(browser,origin):
     c,p,errors,_=context(browser,origin,False)
     d,k,other,_=context(browser,origin,True)
+    held_polls=[]
+    evidence=[]
     try:
         room=open_room(p,origin,'poker',False,False)
+        path='/casino/rooms/'+room['id']
         k.goto(origin+'/room?id='+room['id'],wait_until='domcontentloaded')
         k.wait_for_function("typeof document.querySelector('#join-table')?.onclick==='function' && !document.querySelector('#join-table').hidden && document.querySelector('#setup-message').textContent!=='Play instantly — no account needed.'",timeout=15000)
         print('ROOM_PHASE','multiplayer','join',flush=True)
         with k.expect_response(lambda r:response_match(r,'/join')) as got:k.locator('#join-table').tap()
-        assert got.value.ok
-        expect(k.locator('#room-play')).to_be_visible();expect(p.locator('#table-status')).to_have_text('TWO PLAYERS CONNECTED',timeout=15000)
-        for page,mobile in [(p,False),(k,True)]:
-            print('ROOM_PHASE','multiplayer','poker action',mobile,flush=True)
-            button,_=action_button(page,'poker',mobile)
-            with page.expect_response(lambda r:response_match(r,'/action')) as got:activate(button,mobile)
-            assert got.value.ok
-        p.reload(wait_until='domcontentloaded');expect(p.locator('#room-play')).to_be_visible()
-        expect(p.locator('#table-status')).to_have_text('SESSION COMPLETE',timeout=15000)
+        join=got.value
+        assert join.ok,(join.status,join.text()[:180])
+        guest_join=join.json()
+        assert guest_join['id']==room['id'] and guest_join['seat']==1
+        assert guest_join['state']['hand'] and len(guest_join['state']['hand'])==5 and not guest_join['state'].get('hands')
+        expect(k.locator('#room-play')).to_be_visible()
+        expect(p.locator('#table-status')).to_have_text('TWO PLAYERS CONNECTED',timeout=15000)
+        # Model a stale guest viewport, not an illegal request. Block only its GET
+        # for this disposable room; all writes still reach the real loopback engine.
+        def hold_guest_poll(route):
+            if route.request.method=='GET' and urlsplit(route.request.url).path==path:
+                held_polls.append('GET')
+                route.abort()
+            else:
+                route.fallback()
+        k.route(origin+path,hold_guest_poll)
+        button,_=action_button(p,'poker',False)
+        with p.expect_response(lambda r:response_match(r,'/action')) as got:activate(button,False)
+        host=got.value
+        evidence.append({'seat':'host','status':host.status,'request_version':host.request.post_data_json['version']})
+        assert host.ok,(host.status,host.text()[:180])
+        host_view=host.json()
+        assert host_view['id']==room['id'] and host_view['seat']==0
+        assert host_view['version']==guest_join['version']+1
+        assert host_view['state']['locked']==[True,False] and not host_view['state'].get('hands')
+        # Existing version guard must reject the still-visible stale guest action.
+        button,_=action_button(k,'poker',True)
+        with k.expect_response(lambda r:response_match(r,'/action')) as got:activate(button,True)
+        stale=got.value
+        stale_body=stale.request.post_data_json
+        evidence.append({'seat':'guest-stale','status':stale.status,'request_version':stale_body['version'],'message':stale.text()[:160]})
+        assert stale_body['version']==guest_join['version'],evidence
+        assert stale.status==409 and 'Table updated; refresh and try again' in stale.text(),evidence
+        expect(k.locator('#game-status')).to_contain_text('Table updated; refresh and try again',timeout=15000)
+        # Clear the injected loss and allow the existing 1.25 s poll to catch up.
+        k.unroute(origin+path,hold_guest_poll)
+        expect(k.locator('#game-status')).to_contain_text('One seat locked. Waiting for the other player.',timeout=15000)
+        button,_=action_button(k,'poker',True)
+        with k.expect_response(lambda r:response_match(r,'/action')) as got:activate(button,True)
+        accepted=got.value
+        request=accepted.request.post_data_json
+        evidence.append({'seat':'guest-after-poll','status':accepted.status,'request_version':request['version']})
+        assert request['version']==host_view['version'] and request['key']!=stale_body['key'],evidence
+        assert accepted.ok,(accepted.status,accepted.text()[:180],evidence)
+        result=accepted.json()
+        assert result['id']==room['id'] and result['version']==host_view['version']+1 and result['state']['finished']
+        assert result['state']['locked']==[True,True] and len(result['state']['hands'])==2
+        # A fresh page load on both independent cookie jars returns the same
+        # completed room. The stale action never incremented the version.
+        for page in [p,k]:
+            with page.expect_response(lambda r:r.request.method=='GET' and urlsplit(r.url).path==path and r.ok,timeout=15000) as got:
+                page.reload(wait_until='domcontentloaded')
+            fresh=got.value.json()
+            assert fresh['id']==room['id'] and fresh['version']==result['version'] and fresh['state']['finished']
+            expect(page.locator('#room-play')).to_be_visible()
+            expect(page.locator('#table-status')).to_have_text('SESSION COMPLETE',timeout=15000)
         assert not errors and not other,(errors,other)
-        return {'two_contexts':True,'two_actions':True,'reconnect_same_room_complete':True}
+        return {'two_contexts':True,'two_accepted_actions':True,'stale_conflict_explicit_409':True,'no_version_advance_on_rejected_action':True,'poll_then_user_retry_accepted':True,'private_hands_until_finish':True,'both_reconnect_same_room_complete':True,'guest_poll_drop_count':len(held_polls),'evidence':evidence}
     except Exception:
-        print('ROOM_DIAGNOSTIC',json.dumps({'game':'multiplayer','trace':traceback.format_exc(),'host_posts':p._qa_requests,'guest_posts':k._qa_requests,'host_status':p.locator('#table-status').text_content(),'guest_status':k.locator('#table-status').text_content(),'host_errors':errors,'guest_errors':other}),flush=True)
+        print('ROOM_DIAGNOSTIC',json.dumps({'game':'multiplayer','trace':traceback.format_exc(),'evidence':evidence,'guest_poll_drop_count':len(held_polls),'host_posts':p._qa_requests,'guest_posts':k._qa_requests,'host_status':p.locator('#table-status').text_content(),'guest_status':k.locator('#table-status').text_content(),'host_errors':errors,'guest_errors':other}),flush=True)
         p.screenshot(path=str(OUT/'multiplayer-host-held.png'));k.screenshot(path=str(OUT/'multiplayer-guest-held.png'))
         raise
     finally:c.close();d.close()
