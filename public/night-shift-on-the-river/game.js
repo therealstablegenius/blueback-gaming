@@ -81,7 +81,7 @@ const CHOICES=[
 ];
 
 // ---------- state ----------
-let state='title',stateT=0,lvlIdx=0,L=null,P=null,guards=[],bullets=[],items=[],bld=[];
+let voxState='title';let state='title',stateT=0,lvlIdx=0,L=null,P=null,guards=[],bullets=[],items=[],bld=[];
 let msg='',msgT=0,failMsg='',camX=0,tick=0,lightX=0,endText='';
 const snow=Array.from({length:110},()=>({x:rnd()*W,y:rnd()*H,s:0.6+rnd()*1.6}));
 
@@ -147,6 +147,7 @@ function playUpdate(){
 }
 function exitRect(){return{x:L.exit.x,y:L.exit.y??GROUND-90,w:60,h:90};}
 function update(){
+  if(voxState!==state){voxState=state;if(state==='card'){window.BluebackVox?.narrate((lvlIdx===0?INTRO+' ':'')+LV[lvlIdx].card+' '+LV[lvlIdx].obj)}else if(state==='end')window.BluebackVox?.narrate(endText);else if(state==='fail')window.BluebackVox?.guide('Retry the chapter.');else if(state==='title')window.BluebackVox?.stop();}
   const adv=advance;advance=false;
   const cp=clickP;clickP=null;
   if(state==='title'){if(adv||cp){lvlIdx=0;state='card';}}
