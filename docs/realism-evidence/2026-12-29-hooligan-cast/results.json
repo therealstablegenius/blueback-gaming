@@ -1,0 +1,1099 @@
+{
+  "parent": {
+    "actors": [
+      {
+        "actor": "Darius",
+        "chapter": 1,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 1,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 1,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 1,
+        "depth": 0.839999973773956,
+        "height": 1.89499998092651,
+        "min_y": 0.074999988079071,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773223400116
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 1,
+        "depth": 0.839999973773956,
+        "height": 1.95000004768372,
+        "min_y": 0.074999988079071,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773700237274
+      },
+      {
+        "actor": "Darius",
+        "chapter": 2,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 2,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 2,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Darius",
+        "chapter": 3,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Denise",
+        "chapter": 3,
+        "depth": 0.740000009536743,
+        "height": 1.86999988555908,
+        "min_y": 0.0999999642372131,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773223400116
+      },
+      {
+        "actor": "Malcolm",
+        "chapter": 3,
+        "depth": 0.740000009536743,
+        "height": 1.92500019073486,
+        "min_y": 0.0999999642372131,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "AuntNia",
+        "chapter": 3,
+        "depth": 0.740000009536743,
+        "height": 1.96000003814697,
+        "min_y": 0.0999999642372131,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979774177074432
+      },
+      {
+        "actor": "Reece",
+        "chapter": 3,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 3,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Darius",
+        "chapter": 4,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 4,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 4,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Darius",
+        "chapter": 5,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 5,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 5,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Darius",
+        "chapter": 6,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 6,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 6,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Darius",
+        "chapter": 7,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 7,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 7,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Darius",
+        "chapter": 8,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 8,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 8,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Darius",
+        "chapter": 9,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 9,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 9,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 9,
+        "depth": 0.839999973773956,
+        "height": 1.89499998092651,
+        "min_y": 0.074999988079071,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979774177074432
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 9,
+        "depth": 0.839999973773956,
+        "height": 1.95000004768372,
+        "min_y": 0.074999988079071,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979774177074432
+      },
+      {
+        "actor": "Darius",
+        "chapter": 10,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 10,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 10,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Darius",
+        "chapter": 11,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 11,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 11,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Darius",
+        "chapter": 12,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 12,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 12,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 12,
+        "depth": 0.839999973773956,
+        "height": 1.89499998092651,
+        "min_y": 0.074999988079071,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979774177074432
+      },
+      {
+        "actor": "Darius",
+        "chapter": 13,
+        "depth": 0.759999990463257,
+        "height": 1.83999991416931,
+        "min_y": 0.129999995231628,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773461818695
+      },
+      {
+        "actor": "Reece",
+        "chapter": 13,
+        "depth": 0.699999988079071,
+        "height": 1.92500007152557,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 13,
+        "depth": 0.699999988079071,
+        "height": 1.95999991893768,
+        "min_y": 0.100000023841858,
+        "triangles": 20352,
+        "visible_meshes": 5,
+        "width": 0.979773342609406
+      }
+    ],
+    "checks": 261,
+    "failures": 0,
+    "movement": [
+      {
+        "chapter": 1,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 2,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 3,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 4,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 5,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 6,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 7,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 8,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 9,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 10,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 11,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 12,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 13,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      }
+    ],
+    "parent": true,
+    "campaign_smoke_pass_lines": 76
+  },
+  "candidate": {
+    "actors": [
+      {
+        "actor": "Darius",
+        "chapter": 1,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 1,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 1,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 1,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": -3.72529029846191e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.72854083776474
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 1,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": -3.72529029846191e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768540799617767
+      },
+      {
+        "actor": "Darius",
+        "chapter": 2,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 2,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 2,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Darius",
+        "chapter": 3,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Denise",
+        "chapter": 3,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 0.0,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.72854083776474
+      },
+      {
+        "actor": "Malcolm",
+        "chapter": 3,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 0.0,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "AuntNia",
+        "chapter": 3,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 0.0,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Reece",
+        "chapter": 3,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 3,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Darius",
+        "chapter": 4,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 4,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 4,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Darius",
+        "chapter": 5,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 5,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 5,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Darius",
+        "chapter": 6,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 6,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 6,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Darius",
+        "chapter": 7,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 7,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 7,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Darius",
+        "chapter": 8,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 8,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 8,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Darius",
+        "chapter": 9,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 9,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 9,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 9,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": -3.72529029846191e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541791439056
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 9,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": -3.72529029846191e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768540799617767
+      },
+      {
+        "actor": "Darius",
+        "chapter": 10,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 10,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 10,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Darius",
+        "chapter": 11,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 11,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 11,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Darius",
+        "chapter": 12,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 12,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 12,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      },
+      {
+        "actor": "Patrol",
+        "chapter": 12,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": -3.72529029846191e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541791439056
+      },
+      {
+        "actor": "Darius",
+        "chapter": 13,
+        "depth": 0.357417404651642,
+        "height": 1.87000012397766,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.728541195392609
+      },
+      {
+        "actor": "Reece",
+        "chapter": 13,
+        "depth": 0.357417404651642,
+        "height": 1.89499998092651,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.768541276454926
+      },
+      {
+        "actor": "Ellis",
+        "chapter": 13,
+        "depth": 0.357417404651642,
+        "height": 1.92000007629395,
+        "min_y": 7.45058059692383e-09,
+        "triangles": 2904,
+        "visible_meshes": 19,
+        "width": 0.698541104793549
+      }
+    ],
+    "checks": 2047,
+    "failures": 0,
+    "movement": [
+      {
+        "chapter": 1,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 2,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 3,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 4,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 5,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 6,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 7,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 8,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 9,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 10,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 11,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 12,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      },
+      {
+        "chapter": 13,
+        "distance": 2.1291675567627,
+        "phase": "run"
+      }
+    ],
+    "parent": false,
+    "campaign_smoke_pass_lines": 76
+  },
+  "negative_control": {
+    "change": "sole y +0.04 m in disposable local copy",
+    "checks": 2044,
+    "failures": 158,
+    "sole_contact_failures": 94,
+    "exit": 1
+  }
+}
