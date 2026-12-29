@@ -91,6 +91,9 @@ try {
   assert.match(label, /Official static GIS facilities, not live incidents/);
   assert.match(label, /2026-12-07/);
   assert.match(label, /2026-11-02/);
+  assert.match(label, /USFA NERIS Public/);
+  assert.match(label, /publisher-declared 60-day lag, not a verified local record date/);
+  assert.match(label, /governing reuse terms unverified; no incident data imported, no EMS-only or replay input/);
   assert.match(label, /KCPD 2023 annual report/);
   assert.match(label, /ambulance and fire intake categories/);
   assert.match(label, /Not verified KCFD-dispatched incidents, unique patient counts, EMS demand or replay input/);
