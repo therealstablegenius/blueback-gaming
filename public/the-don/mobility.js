@@ -222,10 +222,12 @@ function input(pad){
  return {x:Number(held.has('right'))-Number(held.has('left'))+pad.x,y:Number(held.has('up'))-Number(held.has('down'))+pad.y,power:Number(held.has('more'))-Number(held.has('less'))+pad.power,aux:!state.support&&held.has('aux')};
 }
 function inspectionOpen(){return !state&&!$('vehicle-inspection').hidden}
-function menuControls(){
+function menuRoot(){
  // The open turntable is its own controller menu. Do not let the D-pad
  // wrap onto background controls (including Start) while inspecting art.
- const root=state?.status==='complete'?$('result'):inspectionOpen()?$('vehicle-inspection'):$('hangar');
+ return state?.status==='complete'?$('result'):inspectionOpen()?$('vehicle-inspection'):$('hangar');
+}
+function menuControls(root){
  return [...root.querySelectorAll('button,select')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length);
 }
 function menuPad(edges,buttons){
@@ -239,14 +241,24 @@ function menuPad(edges,buttons){
   else if(!state)$('campaign-return').click();
   return;
  }
- const controls=menuControls();if(!controls.length)return;
+ const root=menuRoot(),controls=menuControls(root);if(!controls.length)return;
  const direction=menuDirection(edges,buttons),accept=edges.includes(0);
  if(direction==='cancel'||(!direction&&!accept))return;
- const index=controls.indexOf(document.activeElement);
+ const active=document.activeElement,index=controls.indexOf(active);
  if(index<0){
-  controls[0].focus();
-  // A heading, disabled button or outside focus can be left by a mouse,
-  // keyboard or context interruption. Re-enter without activating anything.
+  // Match the locker: after typing a fleet search or focusing an inspection
+  // heading, resume from the nearest enabled action in the intended direction.
+  // Outside/detached focus and A-only entry still go to the first control
+  // without activating it. Do not cross an inspection/debrief scope boundary.
+  if(direction&&active&&root.contains?.(active)&&active.compareDocumentPosition){
+   const backwards=direction==='up'||direction==='left',bit=backwards?2:4;
+   let nearest;
+   for(let i=0;i<controls.length;i++){
+    const control=controls[backwards?controls.length-1-i:i];
+    if(active.compareDocumentPosition(control)&bit){nearest=control;break;}
+   }
+   (nearest??controls[backwards?controls.length-1:0]).focus();
+  }else controls[0].focus();
   return;
  }
  const target=controls[index],delta=direction==='down'||direction==='right'?1:-1;

@@ -48,9 +48,16 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
   replaceChildren(...nodes){this.children=[];this.append(...nodes)}
   setAttribute(k,v){this.attrs[k]=String(v)}
   getAttribute(k){return this.attrs[k]??null}
+  descendants(){return this.children.flatMap(e=>[e,...e.descendants()])}
+  contains(element){return element===this||this.descendants().includes(element)}
+  compareDocumentPosition(other){
+   let root=this;while(root.parent)root=root.parent;
+   const nodes=[root,...root.descendants()],from=nodes.indexOf(this),to=nodes.indexOf(other);
+   if(from<0||to<0)return 1;
+   return to<from?2:to>from?4:0;
+  }
   querySelectorAll(q){
-   const descendants=this.children.flatMap(e=>[e,...e.querySelectorAll(q)]);
-   return descendants.filter(e=>e.tagName==='BUTTON'||q==='button,select'&&e.tagName==='SELECT')
+   return this.descendants().filter(e=>e.tagName==='BUTTON'||q==='button,select'&&e.tagName==='SELECT')
   }
   getClientRects(){return this.hidden||this.parent?.getClientRects().length===0?[]:[{}]}
   querySelector(q){return q==='[aria-pressed=true]'?this.children.find(e=>e.attrs['aria-pressed']==='true'):null}
@@ -66,7 +73,7 @@ function fixture(role,chapter=9,craft="deepwatch",{embedded=false,autoStart=true
  const $=id=>{assert.ok(ids.has(id),'missing UI element '+id);return ids.get(id)};
  doc.getElementById=$;doc.createElement=tag=>new Element(tag);
  $('role').value='ally';$('quality').value='auto';$('fleet-order').value='catalog';$('fleet-progress').value='all';$('fleet-progress').options=['all','untried','rings','support','complete'].map(value=>({value,textContent:''}));
- $('hangar').append(...['role','episode','quality','categories','fleet-order','fleet-progress','fleet-reset-filters','fleet-retry-records','fleet','inspect-vehicle','start','vehicle-inspection'].map($));
+ $('hangar').append(...['role','episode','quality','categories','fleet-search','fleet-clear','fleet-order','fleet-progress','fleet-reset-filters','fleet-retry-records','fleet','inspect-vehicle','start','vehicle-inspection'].map($));
  $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-quality'].map($));
  $('result').append($('result-retry-records'),$('again'),$('retry'));
  const listeners=new Map(),storage=recordStorage??{getItem:()=>null,setItem(){}},win={localStorage:storage,addEventListener(type,fn){const list=listeners.get(type)??[];list.push(fn);listeners.set(type,list)}};
@@ -498,4 +505,44 @@ test('live HUD mutates only changed display values while preserving precise mete
  }
  assert.equal(contexts,594);assert.ok(updates>contexts*10,'dynamic fields still update');
  assert.equal(totalRedundant,0,'unchanged writes: '+totalRedundant+' (first context: '+firstRedundant+')');
+});
+
+test('vehicle controller resumes beside mixed-input fleet search or inspection heading, never activates on entry',()=>{
+ let contexts=0;
+ for(const role of ['don','ally'])for(let chapter=1;chapter<=9;chapter++)for(const embedded of [false,true]){
+  const f=fixture(role,chapter,embedded?'dustkart':'zephyr',{embedded,autoStart:false}),$=f.$;
+  const active=()=> $('hangar').ownerDocument.activeElement;
+  const search=$('fleet-search'),clear=$('fleet-clear'),order=$('fleet-order');
+  const lastCategory=$('categories').children.at(-1),first=embedded?$('quality'):$('role');
+  const tap=(...buttons)=>{f.set(buttons);f.tick();f.set();f.tick()};
+  f.tick();
+  // Empty search: Clear is disabled, so down/right skip to the order field.
+  assert.equal(clear.disabled,true);
+  for(const [buttons,expected] of [[[13],order],[[15,0],order],[[12],lastCategory],[[14,0],lastCategory]]){
+   search.focus();tap(...buttons);assert.equal(active(),expected,'empty search direction '+buttons);
+  }
+  search.focus();tap(0);assert.equal(active(),first,'A-only entry is focus only');
+  search.focus();tap(0,12,13);assert.equal(active(),search,'opposing directions leave text-input focus untouched');
+  search.value=embedded?'cave':'air';$('categories').children[0].click();
+  assert.equal(clear.disabled,false);
+  const list=$('fleet').children,chosen=$('selected-name').textContent;
+  search.focus();tap(13,0);assert.equal(active(),clear);
+  assert.equal(search.value,embedded?'cave':'air','direction plus A did not clear search');
+  assert.equal($('fleet').children,list);assert.equal($('selected-name').textContent,chosen);
+  search.focus();tap(12);assert.equal(active(),lastCategory);
+  // A fresh Back after opening a preview still wins over directional input.
+  // An in-scope heading is before the first control: Up wraps to quality.
+  $('inspect-vehicle').click();const title=$('vehicle-preview-title'),close=$('vehicle-preview-close'),quality=$('vehicle-preview-quality');
+  assert.equal(active(),title);
+  tap(12);assert.equal(active(),quality,'up from preview heading wraps within preview');
+  title.focus();tap(13);assert.equal(active(),close);
+  title.focus();tap(0,14);assert.equal(active(),quality);assert.equal($('vehicle-inspection').hidden,false);
+  $('start').focus();tap(12);assert.equal(active(),close,'outside focus cannot navigate background actions');
+  $('start').focus();tap(0);assert.equal(active(),close);assert.equal(f.snap(),null);
+  title.focus();tap(1,0,13);assert.equal($('vehicle-inspection').hidden,true);
+  assert.equal(active(),$('inspect-vehicle'));assert.equal(f.snap(),null);assert.deepEqual(f.exits,[]);
+  assert.equal($('episode').value,String(chapter));assert.equal($('role').value,role);
+  contexts++;
+ }
+ assert.equal(contexts,36);
 });
