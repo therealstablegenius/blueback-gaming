@@ -41,8 +41,12 @@ export class CivicMap {
   locate(){const q=this.where(),p=markerAt(q.lat,q.lon),c=this.marker.getContext('2d');c.clearRect(0,0,256,256);
     if(p){c.beginPath();c.arc(p.x,p.y,5,0,Math.PI*2);c.lineWidth=3;c.strokeStyle='#07111f';c.stroke();c.fillStyle='#ffdc62';c.fill();this.mapStatus.textContent='Simulated map position: '+q.lat.toFixed(5)+', '+q.lon.toFixed(5);}
     else this.mapStatus.textContent='Simulated position is outside this cached NASA region.';}
-  list(query){const q=query.trim().toLowerCase();this.results.replaceChildren();for(const group of [...new Set(RESOURCES.map(r=>r.group))]){
-    const rows=RESOURCES.filter(r=>r.group===group&&(r.group+' '+r.name+' '+r.description).toLowerCase().includes(q));if(!rows.length)continue;
+  list(query){const q=query.trim().toLowerCase();this.results.replaceChildren();
+    // Normalize only exact Council District 3 query aliases; retain ordinary substring search.
+    const districtQuery=/^(?:(?:council )?district 3|(?:third|3rd) (?:council )?district)$/.test(q.replace(/\s+/g,' '));
+    const districtLabel=/\b(?:(?:council\s+)?district\s+3|(?:third|3rd)\s+(?:council\s+)?district)\b/i;
+    for(const group of [...new Set(RESOURCES.map(r=>r.group))]){
+    const rows=RESOURCES.filter(r=>r.group===group&&(districtQuery?(group==='City / regional'&&districtLabel.test(r.name+' '+r.description)):(r.group+' '+r.name+' '+r.description).toLowerCase().includes(q)));if(!rows.length)continue;
     const sec=el('section');sec.append(el('h4',group));const ul=el('ul');for(const r of rows){const li=el('li');li.append(link(r.name,r.url),el('span',r.description));ul.append(li);}sec.append(ul);this.results.append(sec);}
     if(!this.results.childElementCount)this.results.append(el('p','No matching resources.'));
   }
