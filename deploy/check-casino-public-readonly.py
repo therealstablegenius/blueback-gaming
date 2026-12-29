@@ -31,6 +31,11 @@ def get(path):
     except (URLError,TimeoutError,OSError) as exc:
         result.update(status=None,kind=type(exc).__name__,error=str(exc)[:180])
         print('PROBE',json.dumps(result),flush=True);return result,b''
+def served_build(data):
+    hit=re.match(rb'^// Blueback Gaming build ([a-f0-9]{12}) \| [^\n]+ \| /build\.json\n',data)
+    return hit[1].decode('ascii') if hit else None
+assert served_build(b'// Blueback Gaming build abcdef123456 | 2026-12-29T14:00:00.000Z | /build.json\n')=='abcdef123456'
+assert served_build(b'<html>unavailable</html>') is None
 paths=['/health','/build.json','/verify-audio.html','/','/casino-floor/','/kc-3d','/the-don-saga/index.html','/the-don-saga/cuban-smoke/index.html','/the-don-saga/truth-after-cuba/index.html','/casino-floor/floor.js','/casino-audio.js','/voice/welcome.mp3','/voice/classic.mp3']
 # Every current lobby room link, intentionally GET-only: no JavaScript is
 # executed, no table is created and no game state is requested.
@@ -61,7 +66,7 @@ if manifest_result.get('status')==200:
                 time.sleep(1); result,data=get(served)
             stamp=not file.endswith('.js') or data.startswith(('// Blueback Gaming build '+m['id']).encode())
             markers=all(isinstance(marker,str) and marker.encode() in data for marker in m['controls'].get(file,[]))
-            check={'path':path,'status':result.get('status'),'hash_match':result.get('sha256')==expected,'build_stamp':stamp,'controls':markers}
+            check={'path':path,'served_build_id':served_build(data) if file.endswith('.js') else None,'status':result.get('status'),'hash_match':result.get('sha256')==expected,'build_stamp':stamp,'controls':markers}
             # Diagnose (never waive) raw-byte mismatches. Recognize only the documented
             # Cloudflare RUM tag. No external requests, token values, or modified content returned.
             if not check['hash_match'] and file in ('slots.html','orbital.html'):
@@ -101,8 +106,11 @@ for p in room_paths:
     room_shells[p]=r.get('status')==200 and r.get('kind')=='http-response' and 'html' in r.get('content_type','').lower() and all(markers.values())
 print('ROOM_SHELL_MARKERS',json.dumps(room_shell_markers),flush=True)
 print('ROOM_SHELLS',json.dumps(room_shells),flush=True)
-summary={'room_shells':room_shells,'room_shell_markers':room_shell_markers,'requests':{p:[r for r,d in v] for p,v in records.items()},'manifest':manifest,'health_json':health_json,'html_pages':page_valid,'hash_checks':hash_checks,'hash_passed':sum(all(c[k] for k in ('hash_match','build_stamp','controls')) and c['status']==200 for c in hash_checks),'read_only':True,'release_ready':False}
-summary['release_ready']=health_json and all(page_valid.values()) and all(room_shells.values()) and bool(hash_checks) and summary['hash_passed']==len(hash_checks) and manifest and 'error' not in manifest
+after,after_bytes=get('/build.json')
+stable=bool(manifest_result.get('sha256')) and after.get('status')==200 and after.get('sha256')==manifest_result['sha256']
+print('PUBLIC_MANIFEST_STABLE',stable,flush=True)
+summary={'stable_manifest':stable,'final_manifest_response':after,'room_shells':room_shells,'room_shell_markers':room_shell_markers,'requests':{p:[r for r,d in v] for p,v in records.items()},'manifest':manifest,'health_json':health_json,'html_pages':page_valid,'hash_checks':hash_checks,'hash_passed':sum(all(c[k] for k in ('hash_match','build_stamp','controls')) and c['status']==200 for c in hash_checks),'read_only':True,'release_ready':False}
+summary['release_ready']=stable and health_json and all(page_valid.values()) and all(room_shells.values()) and bool(hash_checks) and summary['hash_passed']==len(hash_checks) and manifest and 'error' not in manifest
 Path('casino-public-readonly-evidence').mkdir(exist_ok=True)
 Path('casino-public-readonly-evidence/report.json').write_text(json.dumps(summary,indent=2))
 print('PUBLIC_QA_SUMMARY',json.dumps({k:v for k,v in summary.items() if k!='requests'}))
