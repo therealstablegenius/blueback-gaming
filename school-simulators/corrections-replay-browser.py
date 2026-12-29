@@ -84,17 +84,17 @@ with sync_playwright() as w:
   assert [e['action'] for e in log['events'] if e['action'] not in ('pause','resume')]==['toReview','packetDocked','inspect','returnPacket','packetDocked','repair','toReview','packetDocked','inspect','sendSummary','summaryDocked','ack','record']
   shot(p,name+'-verified');assert p.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
   renderer=p.locator('#view').evaluate("c=>{const gl=c.getContext('webgl2');return gl.getParameter(gl.getExtension('WEBGL_debug_renderer_info').UNMASKED_RENDERER_WEBGL)}")
-  p.locator('#view').evaluate("c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()");p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace unavailable'");assert p.locator('#export').is_disabled() and p.locator('#reset').is_disabled()
-  p.locator('#view').evaluate("c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').restoreContext()")
+  p.locator('#view').evaluate("c=>{window.lossHandle=c.getContext('webgl2').getExtension('WEBGL_lose_context');window.lossHandle.loseContext()}");p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace unavailable'");assert p.locator('#export').is_disabled() and p.locator('#reset').is_disabled()
+  p.locator('#view').evaluate("c=>window.lossHandle.restoreContext()")
   p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace ready'")
   assert p.locator('#export').is_enabled() and p.locator('#ticks').inner_text()=='480'
   with p.expect_download() as restored:press('#export')
   assert json.loads(Path(restored.value.path()).read_text())==log
   press('#reset');press('#toReview')
-  p.locator('#view').evaluate("c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext()")
+  p.locator('#view').evaluate("c=>{window.lossHandle=c.getContext('webgl2').getExtension('WEBGL_lose_context');window.lossHandle.loseContext()}")
   p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace unavailable'")
   tick=p.locator('#ticks').inner_text()
-  p.locator('#view').evaluate("c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').restoreContext()")
+  p.locator('#view').evaluate("c=>window.lossHandle.restoreContext()")
   p.wait_for_function("document.querySelector('#graphics').textContent==='3D workspace ready'")
   wait('PAUSED');assert p.locator('#ticks').inner_text()==tick
   press('#resume');wait('Sealed request at review');assert p.locator('#ticks').inner_text()=='120'
