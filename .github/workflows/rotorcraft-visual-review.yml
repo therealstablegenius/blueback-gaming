@@ -1,0 +1,59 @@
+name: Rotorcraft visual support (reserve only)
+on:
+  pull_request:
+    branches: ['reserve/school-rotorcraft-fixed-step-20261226']
+    paths:
+      - 'axiom0-casino/floor/vehicle-practice.js'
+      - 'axiom0-casino/floor/rotorcraft-visual.js'
+      - 'school-simulators/rotorcraft-visual*'
+      - 'docs/engineering/rotorcraft-visual-support-2026-12-29.md'
+      - '.github/workflows/rotorcraft-visual-review.yml'
+permissions:
+  contents: read
+jobs:
+  qualify:
+    if: github.head_ref == 'reserve/simkit-rotor-visual-support-20261229' && github.event.pull_request.base.sha == '000f47a26feed23d5ff139dae65dd05f07c437e6'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha }}
+          path: candidate
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: parent
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build isolated school artifacts and run physical tests
+        run: |
+          cd candidate
+          npm install --no-audit --no-fund
+          node school-simulators/build.mjs
+          node --input-type=module --check < axiom0-casino/floor/rotorcraft-visual.js
+          node --input-type=module --check < axiom0-casino/floor/vehicle-practice.js
+          node --test school-simulators/immersive.test.mjs school-simulators/rotorcraft-dynamics.test.mjs school-simulators/rotorcraft-visual.test.mjs
+          cd ../parent
+          ln -s ../candidate/node_modules node_modules
+          node school-simulators/build.mjs
+      - name: Offline desktop and touch browser gate
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          mkdir -p pair
+          ln -s "$PWD/parent/dist-school-preview/casino-floor" pair/parent
+          ln -s "$PWD/candidate/dist-school-preview/casino-floor" pair/candidate
+          python candidate/school-simulators/rotorcraft-visual-browser.py pair pair/evidence
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rotorcraft-visual-browser-evidence
+          path: pair/evidence
+          if-no-files-found: ignore
