@@ -1,0 +1,56 @@
+name: SimKit broker supported desk reserve QA
+on:
+  pull_request:
+    branches: ['reserve/broker-pointer-guard-20261228']
+    paths:
+      - '.github/workflows/simkit-broker-supported-desk.yml'
+      - 'school-simulators/broker/**'
+      - 'school-simulators/broker-desk*'
+      - 'school-simulators/build.mjs'
+permissions:
+  contents: read
+jobs:
+  offline-school-qa:
+    if: github.head_ref == 'reserve/simkit-broker-supported-desk-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - name: Isolated school preview
+        run: node school-simulators/build.mjs
+      - name: Native paper desk and actual Three geometry
+        run: node --test school-simulators/broker-room.test.mjs school-simulators/broker-desk.test.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: Prepare exact paired parent
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          mkdir -p parent-broker
+          cp -a dist-school-preview parent-broker/dist-school-preview
+          git show 1645fb6516de5ce2b67c5e1384d9c76e1d47f9c4:school-simulators/broker/broker-room.js > parent-broker/dist-school-preview/casino-floor/broker-room.js
+          rm -f parent-broker/dist-school-preview/casino-floor/broker-desk-support.js
+      - name: Paired offline software WebGL and interaction
+        if: success() || failure()
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python school-simulators/broker-desk-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: broker-desk-paired-evidence
+          path: broker-desk-evidence/
+          if-no-files-found: warn

@@ -1,6 +1,7 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
 import * as C from './broker-core.js';
+import {addDeskSupport} from './broker-desk-support.js';
 const $=id=>document.getElementById(id),canvas=$('view');
 let s=C.start(),ready=false,renderer,scene,camera,observer,screen,receipt,paper,crank,lastKey=null,deskPress=null;
 const controls={},ids=['qtyMinus','qtyPlus','offsetMinus','offsetPlus','quote','submit','advance','close','print','inject','clear','compare','reset','export'];
@@ -31,7 +32,8 @@ function build(){
  const bars=original.children.filter(o=>o.geometry?.parameters?.width===.15&&o.geometry?.parameters?.height===.03);bars.forEach(o=>{o.visible=false});
  screen=surface(768,480);const panel=new THREE.Mesh(new THREE.PlaneGeometry(1.33,.81),new THREE.MeshBasicMaterial({map:screen.t}));panel.position.set(0,1.75,.023);panel.rotation.y=Math.PI;desk.add(panel);
  // Camera is in front of the monitor (negative z), so +z face is hidden.
- box(desk,2.1,.09,.72,0,1.241,-.78,dark);
+ const keyboardDeck=box(desk,2.1,.09,.72,0,1.241,-.78,dark);
+ addDeskSupport(desk,original,keyboardDeck);
  const keys=[['qtyMinus','Q−'],['qtyPlus','Q+'],['offsetMinus','O−'],['offsetPlus','O+'],['quote','PREVIEW'],['submit','SUBMIT'],['advance','REPLAY'],['close','CLOSE'],['print','PRINT'],['inject','FAULT'],['clear','CLEAR'],['compare','VERIFY']];
  keys.forEach(([id,txt],i)=>key(desk,id,txt,.75-(i%4)*.5,-.55-Math.floor(i/4)*.24));
  const printer=new THREE.Group();printer.position.set(-1.55,0,-.15);scene.add(printer);box(printer,.72,1.13,.72,0,.56,0,dark);box(printer,.72,.16,.5,0,1.16,-.05,al);box(printer,.49,.025,.06,0,1.25,-.24,dark);

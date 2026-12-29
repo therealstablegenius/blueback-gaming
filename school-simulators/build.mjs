@@ -3,7 +3,7 @@ import '../institute/test/build-simkit-preview.mjs';
 import {readFileSync,writeFileSync,readdirSync,copyFileSync} from 'node:fs';
 const dir='dist-school-preview/casino-floor';
 for(const file of ['doctor-academy.html','doctor-academy.css','doctor-academy.js','doctor-academy-data.js','doctor-academy-model.js'])copyFileSync('school-simulators/doctor-academy/'+file,dir+'/'+file);
-for(const file of ['broker-room.html','broker-room.css','broker-room.js','broker-core.js'])copyFileSync('school-simulators/broker/'+file,dir+'/'+file);
+for(const file of ['broker-room.html','broker-room.css','broker-room.js','broker-core.js','broker-desk-support.js'])copyFileSync('school-simulators/broker/'+file,dir+'/'+file);
 const roster=JSON.parse(readFileSync('institute/SIMKIT-WORKFORCE.json','utf8')).workstreams;
 const groups=[
  ['Aviation & aerospace',[['aircraft','Fixed-wing flight simulator'],['atc','Air traffic control · 3D traffic'],['aircraft-engine','Aircraft engine inspection'],['helicopter','Helicopter flight simulator'],['airplane-preflight','Aircraft walkaround']]],
