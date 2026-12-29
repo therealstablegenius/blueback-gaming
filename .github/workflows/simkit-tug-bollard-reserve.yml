@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha }}
-          fetch-depth: 2
+          fetch-depth: 3
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
@@ -27,6 +27,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Exact source, real model geometry and other room checks
         run: |
+          test ! -e axiom0-casino/floor/package.json
+          printf '%s\n' '{"type":"module"}' > axiom0-casino/floor/package.json
           if [ ! -e axiom0-casino/floor/three.module.js ]; then ln -s ../../node_modules/three/build/three.module.js axiom0-casino/floor/three.module.js; fi
           node --preserve-symlinks --test school-simulators/tug-clearance.test.mjs school-simulators/tug-berth.test.mjs school-simulators/tug-bollard.test.mjs school-simulators/immersive.test.mjs
       - run: npm install --no-save --package-lock=false playwright
@@ -35,8 +37,8 @@ jobs:
         run: |
           node school-simulators/build.mjs
           cp -a dist-school-preview baseline-preview
-          git show HEAD^:axiom0-casino/floor/practice3d-core.js > baseline-preview/casino-floor/practice3d-core.js
-          git show HEAD^:axiom0-casino/floor/practice3d-models.js > baseline-preview/casino-floor/practice3d-models.js
+          git show 61d21d8f06fbaffc615e0b45cf3da8341ed72d05:axiom0-casino/floor/practice3d-core.js > baseline-preview/casino-floor/practice3d-core.js
+          git show 61d21d8f06fbaffc615e0b45cf3da8341ed72d05:axiom0-casino/floor/practice3d-models.js > baseline-preview/casino-floor/practice3d-models.js
       - name: Offline desktop keyboard and mobile touch comparison
         run: node school-simulators/tug-bollard-browser.mjs
       - uses: actions/upload-artifact@v4
