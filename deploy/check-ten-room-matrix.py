@@ -1,0 +1,157 @@
+"""Ten base rooms, actual Chromium/loopback DEMO only. No production calls or real funds."""
+import json, pathlib, subprocess, re, traceback
+from urllib.parse import urlsplit
+from playwright.sync_api import sync_playwright, expect
+SERVER="""import {localServer,openStore} from './local.mjs';import {MachineCore} from './src/machine.ts';const server=localServer(new MachineCore(openStore(':memory:')),{assetsDir:'dist-casino'});server.listen(0,'127.0.0.1',()=>console.log('http://127.0.0.1:'+server.address().port));"""
+ROOT=pathlib.Path(__file__).resolve().parents[1]
+OUT=ROOT/'casino-ten-room-evidence'; OUT.mkdir(exist_ok=True)
+GAMES={
+ 'solitaire':('stock',r'^Stock \d+|Recycle stock'),
+ 'blackjack':('stand',r'^Stand$'),
+ 'tunk':('draw',r'^Draw stock$'),
+ 'pitty-pat':('turn',r'^Turn stock card$'),
+ 'slots':('spin',r'^Spin the reels$'),
+ 'craps':('ready',r'^Ready to roll$'),
+ 'dominoes':('play',r'^Play (left|right)$'),
+ 'poker':('draw',r'^Stand pat$'),
+ 'baccarat':('pick',r'^PLAYER$'),
+ 'roulette':('pick',r'^RED$')
+}
+# Regex escaping in dictionary is tested by the real button locators.
+def activate(locator,mobile,trial=False):
+    (locator.tap if mobile else locator.click)(trial=trial)
+def context(browser,origin,mobile):
+    c=browser.new_context(viewport={'width':390,'height':844} if mobile else {'width':1280,'height':800},has_touch=mobile,is_mobile=mobile,service_workers='block',reduced_motion='reduce')
+    page=c.new_page(); page.set_default_timeout(10000)
+    errors=[]; external=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    def route(r):
+        if r.request.url.startswith(origin+'/'): r.continue_()
+        else: external.append(urlsplit(r.request.url).hostname); r.abort()
+    page.route('**/*',route)
+    return c,page,errors,external
+def response_match(r, suffix):
+    return r.request.method=='POST' and urlsplit(r.url).path.endswith(suffix)
+def open_room(page,origin,game,mobile,solo=True):
+    page.goto(origin+'/room?game='+game,wait_until='domcontentloaded')
+    with page.expect_response(lambda r: response_match(r,'/rooms')) as got:
+        activate(page.locator('#solo-table' if solo else '#create-table'),mobile)
+    res=got.value
+    assert res.ok,(res.status,res.text()[:160])
+    first=res.json(); assert first['game']==game and first['solo']==solo
+    expect(page.locator('#room-play')).to_be_visible()
+    return first
+def action_button(page,game,mobile):
+    _,pat=GAMES[game]
+    if game=='dominoes':
+        hand=page.locator('#game-area .cards .domino')
+        for i in range(hand.count()):
+            activate(hand.nth(i),mobile)
+            for label in ['Play left','Play right']:
+                b=page.locator('#game-controls').get_by_role('button',name=label,exact=True)
+                if b.is_enabled(): return b,'play'
+        for label, typ in [('Draw tile','draw'),('Pass','pass')]:
+            b=page.locator('#game-controls').get_by_role('button',name=label,exact=True)
+            if b.is_enabled():return b,typ
+        raise AssertionError('No permitted domino action after actual tile selection')
+    scope=page.locator('#game-area' if game=='solitaire' else '#game-controls')
+    b=scope.get_by_role('button',name=re.compile(pat)).first
+    expect(b).to_be_enabled()
+    return b,GAMES[game][0]
+def room_case(browser,origin,game,mobile):
+    c,page,errors,external=context(browser,origin,mobile)
+    try:
+        # Random deals can end before the first action; at most 3 disposable fresh deals.
+        for attempt in range(3):
+            prev=open_room(page,origin,game,mobile)
+            if prev['status']=='active' and not prev['state'].get('finished'):break
+        else:raise AssertionError('No active starting deal after three tries')
+        expect(page.locator('#game-area')).to_be_visible()
+        if game!='slots':
+            activate(page.locator('#pause-game'),mobile)
+            expect(page.locator('.pause-veil')).to_be_visible()
+            activate(page.locator('.pause-veil').get_by_role('button',name='Resume'),mobile)
+            expect(page.locator('.pause-veil')).to_have_count(0)
+        button,kind=action_button(page,game,mobile)
+        activate(button,mobile,trial=True)
+        # Actual accepted action against temporary SQLite memory store, not a fixture reply.
+        with page.expect_response(lambda r:response_match(r,'/action')) as got:
+            activate(button,mobile)
+        res=got.value; assert res.ok,(res.status,res.text()[:180])
+        body=res.request.post_data_json; assert body['action']['type']==kind and body['key']
+        next_=res.json(); assert next_['id']==prev['id'] and next_['version']>prev['version']
+        expect(page.locator('#game-area')).to_be_visible()
+        if game in ('dominoes','poker') and mobile:page.screenshot(path=str(OUT/(game+'-mobile.png')))
+        page.reload(wait_until='domcontentloaded')
+        expect(page.locator('#room-play')).to_be_visible()
+        assert 'id='+prev['id'] in page.url
+        assert not errors,errors
+        return {'game':game,'mobile':mobile,'action':kind,'before_version':prev['version'],'after_version':next_['version'],'reload_same_room':True,'external_requests_blocked':sorted(set(external))}
+    finally:c.close()
+def loss_retry(browser,origin):
+    c,page,errors,external=context(browser,origin,False)
+    try:
+        room=open_room(page,origin,'solitaire',False); captured=[]
+        def lose(r):
+            if r.request.method!='POST':return r.continue_()
+            body=r.request.post_data_json
+            if not captured:
+                reply=r.fetch(); assert reply.ok
+                captured.append({'request':body,'committed':reply.json()})
+                r.abort()
+            else:
+                captured.append({'request':body});r.continue_()
+        page.route('**/rooms/*/action',lose)
+        b,_=action_button(page,'solitaire',False);b.click()
+        retry=page.locator('#retry-action');expect(retry).to_be_visible(timeout=15000)
+        with page.expect_response(lambda r:response_match(r,'/action')) as got:retry.click()
+        response=got.value;assert response.ok
+        result=response.json()
+        assert len(captured)==2 and captured[0]['request']==captured[1]['request'],captured
+        assert result['version']==captured[0]['committed']['version'] and result['state']['board']['moves']==captured[0]['committed']['state']['board']['moves']
+        assert result['id']==room['id'];expect(retry).to_be_hidden()
+        return {'same_request_key':True,'same_version':True,'same_move_count':True}
+    finally:c.close()
+def multiplayer(browser,origin):
+    c,p,errors,_=context(browser,origin,False)
+    d,k,other,_=context(browser,origin,True)
+    try:
+        room=open_room(p,origin,'poker',False,False)
+        k.goto(origin+'/room?id='+room['id'],wait_until='domcontentloaded')
+        with k.expect_response(lambda r:response_match(r,'/join')) as got:k.locator('#join-table').tap()
+        assert got.value.ok
+        expect(k.locator('#room-play')).to_be_visible();expect(p.locator('#table-status')).to_have_text('TWO PLAYERS CONNECTED',timeout=15000)
+        for page,mobile in [(p,False),(k,True)]:
+            button,_=action_button(page,'poker',mobile)
+            with page.expect_response(lambda r:response_match(r,'/action')) as got:activate(button,mobile)
+            assert got.value.ok
+        p.reload(wait_until='domcontentloaded');expect(p.locator('#room-play')).to_be_visible()
+        expect(p.locator('#table-status')).to_have_text('SESSION COMPLETE',timeout=15000)
+        assert not errors and not other,(errors,other)
+        return {'two_contexts':True,'two_actions':True,'reconnect_same_room_complete':True}
+    finally:c.close();d.close()
+if __name__=='__main__':
+    report={'cases':[],'failures':[]}
+    assert (ROOT/'dist-casino/build.json').exists()
+    with subprocess.Popen(['node','--input-type=module','-e',SERVER],cwd=ROOT,stdout=subprocess.PIPE,text=True) as server:
+        try:
+            origin=server.stdout.readline().strip()
+            assert re.fullmatch(r'http://127\.0\.0\.1:\d+',origin)
+            with sync_playwright() as pw:
+                browser=pw.chromium.launch()
+                try:
+                    for mobile in [False,True]:
+                        for game in GAMES:
+                            try:
+                                result=room_case(browser,origin,game,mobile);report['cases'].append(result);print('ROOM_CASE',json.dumps(result),flush=True)
+                            except Exception as e:
+                                result={'case':game,'mobile':mobile,'error':str(e)};report['failures'].append(result);print('ROOM_FAILURE',json.dumps(result),flush=True)
+                    for name,fn in [('same_key_after_lost_committed_response',loss_retry),('two_player_reconnect',multiplayer)]:
+                        try:report[name]=fn(browser,origin);print('ROOM_EXTRA',name,json.dumps(report[name]),flush=True)
+                        except Exception as e:report['failures'].append({'case':name,'error':str(e)});print('ROOM_FAILURE',name,str(e),flush=True)
+                finally:browser.close()
+        finally:
+            server.terminate()
+            (OUT/'matrix.json').write_text(json.dumps(report,indent=2))
+            print('ROOM_MATRIX',json.dumps({'passed':len(report['cases']),'failed':len(report['failures'])}),flush=True)
+    if report['failures']:raise SystemExit(1)
