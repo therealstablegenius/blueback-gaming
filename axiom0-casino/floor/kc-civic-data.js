@@ -420,4 +420,9 @@ export const RESOURCES = Object.freeze([
   ["Federal","Census 2026 unified school district boundaries","Census Bureau statistical reference files by state where available. Confirm attendance areas and eligibility with local schools.","https://www2.census.gov/geo/tiger/TIGER2026/UNSD/"],
   ["Federal","Census 2026 elementary school district boundaries","Census Bureau statistical reference files by state where available. Confirm attendance areas and eligibility with local schools.","https://www2.census.gov/geo/tiger/TIGER2026/ELSD/"],
   ["Federal","Census 2026 secondary school district boundaries","Census Bureau statistical reference files by state where available. Confirm attendance areas and eligibility with local schools.","https://www2.census.gov/geo/tiger/TIGER2026/SCSD/"],
+  ["City / regional","KCPL technology access directory","Technology resources linked from the District 3 Bluford Library map stop’s branch page. Confirm equipment and support with KCPL.","https://kclibrary.org/techaccess"],
+  ["City / regional","KCPL library services directory","Library services and borrowing information linked from the District 3 Bluford branch page. Check local availability with KCPL.","https://kclibrary.org/services"],
+  ["City / regional","KCPL Community Learning Specialists","Library information on community learning specialists and their areas of focus.","https://kclibrary.org/learning"],
+  ["State / regional GIS","Vermont open geodata portal","Search the statewide GIS catalog and check each layer’s metadata and reuse conditions.","https://geodata.vermont.gov/"],
+  ["State / regional GIS","Vermont open geodata policy","State guidance on access, reuse restrictions, and source metadata.","https://files.vcgi.vermont.gov/other/policies/vermont-open-geodata-policy.html"],
 ].map(([group,name,description,url]) => Object.freeze({ group,name,description,url })));

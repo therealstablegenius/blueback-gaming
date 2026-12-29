@@ -52,6 +52,8 @@ test('public service catalog includes city, state and federal sources with uniqu
  const pacific=JSON.parse(readFileSync('docs/civic-map/sources/civic-district3-amenities-pacific-gis-20261229.json'));assert.equal(pacific.entries.length,6);assert.equal(pacific.held.length,4);
  const digital=JSON.parse(readFileSync('docs/civic-map/sources/civic-district3-digital-access-national-gis-20261229.json'));assert.equal(digital.entries.length,7);assert.equal(digital.held.length,2);
  const career=JSON.parse(readFileSync('docs/civic-map/sources/civic-district3-careers-national-gis-20261229.json'));assert.equal(career.entries.length,4);assert.equal(career.held.length,3);
+ const additionalPublicLinks=JSON.parse(readFileSync("docs/civic-map/sources/civic-bluford-vermont-20261229.json"));
+ assert.equal(additionalPublicLinks.entries.length,5);
  const schools=JSON.parse(readFileSync('docs/civic-map/sources/civic-bluford-schools-20261229.json'));
  assert.equal(schools.entries.length,14);
  const branch=THIRD_TOUR.find(s=>s.id==='bluford-library');
@@ -61,9 +63,9 @@ test('public service catalog includes city, state and federal sources with uniqu
  assert.equal(schools.existing_stop.source.status,200);
  const parks=new Set(prior.existing_park_metadata.map(r=>r.url));
  const expected=base.entries.map(r=>r.url===branch.source?{...r,description:r.description+schools.existing_stop.label}:parks.has(r.url)?{...r,description:r.description+'; Council District 3 (publisher reference)'}:r)
-  .concat([...prior.entries,...water.entries,...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries,...schools.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
+  .concat([...prior.entries,...water.entries,...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries,...schools.entries,...additionalPublicLinks.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
  const ordered=rows=>[...rows].sort((a,b)=>a.url.localeCompare(b.url));
- assert.equal(RESOURCES.length,418);
+ assert.equal(RESOURCES.length,423);
  assert.deepEqual(ordered(RESOURCES),ordered(expected));
  assert.equal(new Set(RESOURCES.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,RESOURCES.length);
  for(const r of water.entries){assert.ok(r.publisher&&r.source_id&&r.review_date&&r.terms&&r.geographic_extent);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
@@ -71,7 +73,7 @@ test('public service catalog includes city, state and federal sources with uniqu
  assert.equal(clearedHolds.size,4);
  for(const r of [...digital.entries,...career.entries].filter(r=>r.supersedes_hold))assert.ok(gis.held.some(h=>h.url===r.url)&&clearedHolds.has(r.url)&&r.terms_http.ok&&r.terms_http.status===200&&r.terms_http.sha256);
  for(const r of [...water.held,...gis.held,...delta.held,...library.held,...newest.held,...qualified.held,...current.held,...pacific.held,...digital.held,...career.held])if(!clearedHolds.has(r.url))assert.ok(!RESOURCES.some(q=>q.url===r.url));
- for(const r of [...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries,...schools.entries]){assert.ok(r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&r.crs);assert.equal(r.imported_records,0);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
+ for(const r of [...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries,...qualified.entries,...current.entries,...pacific.entries,...digital.entries,...career.entries,...schools.entries,...additionalPublicLinks.entries]){assert.ok(r.source_id&&r.terms&&r.review_date&&r.geographic_extent&&r.crs);assert.equal(r.imported_records,0);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal','State / regional GIS']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
