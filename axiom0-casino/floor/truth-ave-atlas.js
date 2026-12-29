@@ -2514,7 +2514,8 @@ export class KCMOStreetAtlasEngine {
   }
 
   _buildLocalSurfaceStreets(ways) {
-    const retainShortSourceEdges = CITY.id === 'ldn';
+    // This array contains local source-backed ways only. Preserve positive short source edges across all city profiles.
+    const retainShortSourceEdges = true;
     this.localStreetKeys = new Set(ways.map(([,name]) => streetKey(name)));
     if (CITY.id === 'stl' && this.localStreetKeys.has('phipps st')) this.localStreetKeys.add('ross pl');
     if (CITY.id === 'jc' && this.localStreetKeys.has('sullivan st')) this.localStreetKeys.add('sullivan');
