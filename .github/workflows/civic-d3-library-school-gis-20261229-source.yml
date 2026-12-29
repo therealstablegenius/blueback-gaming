@@ -1,0 +1,35 @@
+name: District 3 library and school GIS source qualification (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'docs/civic-map/sources/civic-d3-library-school-gis-20261229.json'
+      - 'deploy/check-civic-d3-library-school-gis-20261229.py'
+      - '.github/workflows/civic-d3-library-school-gis-20261229-source.yml'
+permissions:
+  contents: read
+jobs:
+  source:
+    if: github.head_ref == 'reserve/civic-d3-library-school-gis-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - name: Bounded publisher and terms qualification
+        run: python deploy/check-civic-d3-library-school-gis-20261229.py
+      - name: Read-only public KC page and version
+        if: always()
+        run: |
+          for url in https://bluebackgaming.com/kc-3d https://bluebackgaming.com/build.json; do
+            curl --max-time 15 -LsS --retry 1 --max-filesize 2000000 -o /tmp/civic-get -w '%{url_effective} %{response_code} %{content_type} %{size_download}\n' "$url" && head -c 180 /tmp/civic-get || true
+            echo
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: civic-d3-library-school-gis-20261229-source-evidence
+          path: civic-d3-library-school-gis-20261229-evidence/
+          retention-days: 14
+
