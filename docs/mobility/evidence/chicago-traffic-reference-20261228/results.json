@@ -1,0 +1,264 @@
+{
+  "timestamp": "2026-12-28T20:06:00-06:00",
+  "main": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "method": "Exact pure source & test callbacks evaluated in V8; import/export removal, primitive assertion shim; no Node/browser/full build",
+  "sourceFilesInspected": [
+    {
+      "path": "axiom0-casino/floor/live-feeds.js",
+      "sha": "a01d2371264405ed0e4ca7c5e3f6da59eeeb4fca"
+    },
+    {
+      "path": "axiom0-casino/floor/kc-live.js",
+      "sha": "3007d45ee141c7a99a19842f080d76cd1b2f6262"
+    },
+    {
+      "path": "axiom0-casino/floor/kc-3d.js",
+      "sha": "5701cf8e70dd683bf7e76a8d3201c01c77767c8e"
+    },
+    {
+      "path": "axiom0-casino/floor/truth-ave.js",
+      "sha": "14115cd64d09326da2d9452c9f8bc25ba4e1a7fb"
+    },
+    {
+      "path": "axiom0-casino/floor/i70.js",
+      "sha": "f8710325074b069f1cf8720ab7de74db56a96ef6"
+    },
+    {
+      "path": "axiom0-casino/floor/london.js",
+      "sha": null
+    }
+  ],
+  "actual": {
+    "passes": [
+      "all retired and historical sources cannot be live or requested",
+      "newer 30-day reference and all unknown sources never live",
+      "real payload mode and raw fields blocked, even with plausible values",
+      "rolling mean class, units and complete window strictly separated",
+      "valid fixture window uses civil days across month and timezone",
+      "future, ambiguous, impossible and stale reference dates fail closed",
+      "zero explicit; invalid or unreasonable milli-vehicle values fail",
+      "scale and density cap are explicit simulated tuning, not real flow",
+      "reconstructed, failed and forged references/plans rejected",
+      "synthetic day bounds and exact total",
+      "1,000 seeded partition replays conserve daily demand without a per-event loop",
+      "bounded maximum rate in one minute interval; zero remains zero"
+    ],
+    "failures": []
+  },
+  "mutants": [
+    {
+      "name": "archived mislabeled live",
+      "failures": [
+        [
+          "all retired and historical sources cannot be live or requested",
+          "Error: true !== false"
+        ]
+      ]
+    },
+    {
+      "name": "current mislabeled live",
+      "failures": [
+        [
+          "newer 30-day reference and all unknown sources never live",
+          "Error: true !== false"
+        ]
+      ]
+    },
+    {
+      "name": "allow real permission",
+      "failures": [
+        [
+          "real payload mode and raw fields blocked, even with plausible values",
+          "Error: undefined !== PROVIDER_ACCESS_NOT_APPROVED"
+        ],
+        [
+          "reconstructed, failed and forged references/plans rejected",
+          "Error: undefined !== UNQUALIFIED_REFERENCE"
+        ]
+      ]
+    },
+    {
+      "name": "accept short window",
+      "failures": [
+        [
+          "rolling mean class, units and complete window strictly separated",
+          "Error: undefined !== UNSUPPORTED_MEASURE_OR_INCOMPLETE_WINDOW"
+        ]
+      ]
+    },
+    {
+      "name": "allow unknown raw fields",
+      "failures": [
+        [
+          "real payload mode and raw fields blocked, even with plausible values",
+          "Error: undefined !== INVALID_FIXTURE_SHAPE"
+        ]
+      ]
+    },
+    {
+      "name": "future date allowed",
+      "failures": [
+        [
+          "future, ambiguous, impossible and stale reference dates fail closed",
+          "Error: undefined !== INVALID_REFERENCE_DAYS"
+        ]
+      ]
+    },
+    {
+      "name": "expiry bypass",
+      "failures": [
+        [
+          "future, ambiguous, impossible and stale reference dates fail closed",
+          "Error: undefined !== STALE_REFERENCE_DAY"
+        ]
+      ]
+    },
+    {
+      "name": "density cap removed",
+      "failures": [
+        [
+          "scale and density cap are explicit simulated tuning, not real flow",
+          "Error: 12345 !== 8640"
+        ],
+        [
+          "1,000 seeded partition replays conserve daily demand without a per-event loop",
+          "Error: 50749 !== 8640"
+        ],
+        [
+          "bounded maximum rate in one minute interval; zero remains zero",
+          "Error: 347 !== 6"
+        ]
+      ]
+    },
+    {
+      "name": "reconstructed plan allowed",
+      "failures": [
+        [
+          "reconstructed, failed and forged references/plans rejected",
+          "Error: undefined !== UNQUALIFIED_PLAN"
+        ]
+      ]
+    },
+    {
+      "name": "interval partition rounding",
+      "failures": [
+        [
+          "1,000 seeded partition replays conserve daily demand without a per-event loop",
+          "Error: 8631 !== 8640"
+        ]
+      ]
+    }
+  ],
+  "seededReplays": 1000,
+  "maxMinuteIntervals": 1440,
+  "providerDataRequests": 0,
+  "aircraftProviderCalls": 0,
+  "railProviderCalls": 0,
+  "eligibleAircraftObservations": {
+    "Wheeler": 0,
+    "MCI": 0
+  },
+  "scheduledCorroborated": 2,
+  "actualProviderReplies": 0,
+  "drafts": 2,
+  "sentConfirmed": 0,
+  "workflowBlobHashes": [
+    {
+      "name": "anatomy-build.yml",
+      "sha": "b3ffc63391301558af70483e7c0d6ddb8cac3bc8"
+    },
+    {
+      "name": "court-audit-gate.yml",
+      "sha": "11b43dd95d5930a7e26d24828931344681c924b2"
+    },
+    {
+      "name": "deploy-azure.yml",
+      "sha": "8f89adea795d554b68d193a7144aa66c1ebd32d0"
+    },
+    {
+      "name": "deploy-casino.yml",
+      "sha": "13b0b8aec1fb606b8a7c4757243d94d3ed641f12"
+    },
+    {
+      "name": "graphics-aerospace-npc.yml",
+      "sha": "b12ed6ed86a1d6f95edc9d1e88e63fe1ceef1363"
+    },
+    {
+      "name": "graphics-bullet-cab.yml",
+      "sha": "9d4060084b9c85c66b54759131eee8ccc0f1d47c"
+    },
+    {
+      "name": "graphics-domino-inspect.yml",
+      "sha": "aa402b827251de76e7f66a8a88dd323211a6db27"
+    },
+    {
+      "name": "graphics-doobe-classroom.yml",
+      "sha": "b23b6e14a8df923534b71fe0dc5e7163d7223843"
+    },
+    {
+      "name": "graphics-floor-domino.yml",
+      "sha": "90b368982dc91363e562cad2076cf7e3a426afcf"
+    },
+    {
+      "name": "graphics-gate.yml",
+      "sha": "afa7e9edd0c9dcd845a972ec73f5eb068baaf02d"
+    },
+    {
+      "name": "graphics-i70-focus.yml",
+      "sha": "9d4edad576834d0174773690b7c9385691b56de6"
+    },
+    {
+      "name": "graphics-i70-road-wear.yml",
+      "sha": "a620e38030de9ee5afc628d57fdcceb09b11d00c"
+    },
+    {
+      "name": "graphics-live.yml",
+      "sha": "7368d73599b081af0e7db90e55d18ea04b60a140"
+    },
+    {
+      "name": "graphics-truth-modal.yml",
+      "sha": "79309a307b72a4bfe2f2fb69eb84157d7c5556f2"
+    },
+    {
+      "name": "homes-worker.yml",
+      "sha": "0378bad464f202c505f68e24993bf690616f1ef3"
+    },
+    {
+      "name": "in-the-margin.yml",
+      "sha": "ad9f3ffa8037b94481afdf2cd391468e7bbc87bd"
+    },
+    {
+      "name": "kc-municipal-release.yml",
+      "sha": "0c88bcf067af0cabcf0b2632590ea341eaf32d46"
+    },
+    {
+      "name": "london-gauge.yml",
+      "sha": "60e468263b51494354a56257ab5864f7ecf59d15"
+    },
+    {
+      "name": "map-worker.yml",
+      "sha": "9d29c694fd84960affbc27a524c3b67b81aa7daf"
+    },
+    {
+      "name": "monitor.yml",
+      "sha": "cba2aa988240025d6a5998c5a45479cda78239a1"
+    },
+    {
+      "name": "reserve-voices.yml",
+      "sha": "6569ba03851a0ffcc8c3866dcbc92c8ab866fcae"
+    },
+    {
+      "name": "scream-release-gate.yml",
+      "sha": "351c73f4fb08966c709e56db1b0a2cd1450455eb"
+    },
+    {
+      "name": "the-don-release-gate.yml",
+      "sha": "c6595d8d89a6e383b2e1029f70438503de25ab36"
+    },
+    {
+      "name": "voice-worker.yml",
+      "sha": "d6973fbcb17abd0307ced6890545eca5500da073"
+    }
+  ],
+  "releaseGates": "blocked"
+}
