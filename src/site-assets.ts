@@ -6,6 +6,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
   '/hooligan-kc':'/hooligan-kc/index.html','/hooligan-kc/':'/hooligan-kc/index.html',
   '/what-the-mind-cannot':'/what-the-mind-cannot/index.html','/what-the-mind-cannot/':'/what-the-mind-cannot/index.html',
   '/night-shift-on-the-river':'/night-shift-on-the-river/index.html','/night-shift-on-the-river/':'/night-shift-on-the-river/index.html',
+  '/misfits/number-one-fan':'/misfits/number-one-fan/index.html','/misfits/number-one-fan/':'/misfits/number-one-fan/index.html',
   '/the-holler':'/the-holler/index.html','/the-holler/':'/the-holler/index.html',
   '/hells-half-acre':'/hells-half-acre/index.html','/hells-half-acre/':'/hells-half-acre/index.html',
   '/the-gay-area':'/casino-floor/the-gay-area.html','/the-gay-area/':'/casino-floor/the-gay-area.html',
@@ -67,6 +68,20 @@ const DON = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 's
 const WICKED = FLOOR.replace(/frame-src ([^;]*)/, 'frame-src $1 https://w.soundcloud.com');
 export function siteFrameOptions(path:string): string | undefined {
   return path==='/the-don/mobility.html'?'SAMEORIGIN':undefined;
+}
+const MISFITS_VOX_PAGES = new Set([
+  '/hooligan-kc/index.html','/hooligan-kc-3d/index.html',
+  '/what-the-mind-cannot/index.html','/what-the-mind-cannot-3d/index.html',
+  '/night-shift-on-the-river/index.html','/night-shift-on-the-river/classic.html',
+  '/the-holler/index.html','/hells-half-acre/index.html','/misfits/number-one-fan/index.html'
+]);
+export function siteVoxIsolation(path:string):boolean { return MISFITS_VOX_PAGES.has(path); }
+export function siteVoxPagePolicy(path:string,policy:string|undefined):string|undefined {
+  if(!siteVoxIsolation(path))return policy;
+  // Blob workers/audio worklets are required by the existing engine; no external host authorized.
+  const base=policy||DON.replace("style-src 'self'","style-src 'self' 'unsafe-inline'");
+  const worker=/worker-src [^;]*/.test(base)?base.replace(/worker-src [^;]*/,"worker-src 'self' blob:"):base+"; worker-src 'self' blob:";
+  return worker.replace(/script-src [^;]*/,m=>m+" blob:");
 }
 export function sitePagePolicy(path: string): string | undefined {
   if(path==='/hooligan-kc/index.html'||path==='/hooligan-kc-3d/index.html')return "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'";
