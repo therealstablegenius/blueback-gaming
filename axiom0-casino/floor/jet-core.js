@@ -248,7 +248,7 @@ export class JetCore {
     // own aero total before integrating, which froze kernel-mode flight.
     c.externalForce[0] = m * dv.x * inv; c.externalForce[1] = m * (dv.y * inv + G); c.externalForce[2] = m * dv.z * inv;
     c.torque[0] = c.torque[1] = c.torque[2] = 0; c.dt = dt; c.step();
-    const s = c.state; this.pos.set(s[0], s[1] - this.msl0, s[2]); this.vel.set(s[3], s[4], s[5]); this.aeroHash = c.telemetry[5];
+    const s = c.state; this.pos.set(s[0], s[1] - this.msl0, s[2]); this.vel.set(s[3], s[4], s[5]); this.aeroHash = c.telemetry ? c.telemetry[5] : 0; // fail soft: a kernel without telemetry must never throw mid-flight
   }
 
   groundRoll(dt) {

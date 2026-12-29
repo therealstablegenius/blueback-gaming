@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.7) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.4) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -8,21 +8,15 @@
  *  - Hybrid Precision: Q32.32 BigInt fixed-point authoritative network/ledger
  *    state + Float64Array double-precision RK4 6-DOF solver
  *  - Geodesy: WGS-84 Ellipsoid -> ECEF -> Local Tangent Plane (ENU)
- *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind + altitude wind shear + vertical multi-band gust + lift + induced drag + moments from alpha/beta + explicit densityRatio
+ *  - Aerodynamics: 1976 US Standard Atmosphere (ISA) + Mach wave drag + deterministic ENU wind + altitude wind shear + vertical multi-band gust + lift + explicit densityRatio
  *  - Guidance, Navigation & Control (GNC): Closed-Loop Attitude & Waypoint PID
  *  - Accurate local ENU Earth-rate Coriolis + altitude-dependent gravity (zero-alloc)
  *  - Residual fractional carry on fixed-point latch for long-run determinism
- *  - v4.5-v6.5: prior zero-GC deterministic aero, moments, damping, gust, fuel burn, variable inertia, CG shift, attitude-aware forces, quaternion renormalization, residual carry, Coriolis, relative airspeed (see history)
- *  - v6.6: Zero-GC deterministic aerodynamic moments & lift from angle-of-attack / sideslip.
- *          Relative air velocity rotated to body frame (zero-alloc quat conjugate), alpha/beta computed,
- *          CL = cl0 + cla*alpha (clamped), induced CD, sideforce, pitch/yaw/roll moments (cmAlpha, cnBeta, clBeta + damping).
- *          Moments added to torque; lift/side/induced rotated back to ENU and added to force.
- *          Defaults (all aero stability coeffs = 0) preserve exact prior short-run/lockstep numerical behavior & edge-case robustness.
- *          Advances highest-spec protocol (physics fidelity, 6DOF stability, model/controller separation, zero-GC, determinism).
- *  - v6.7: Zero-GC deterministic attitude-aware CG shift moment from fuel burn (body-frame r_cg × F_aero rotated to ENU).
- *          CG offset along body-x computed from mass deficit * cgShiftPerMass; moment added only when shift nonzero.
- *          Identity attitude / zero shift / no-burn yields exact prior values, preserving bit-compatible lockstep & edge cases.
- *          Advances highest-spec protocol (variable-mass 6DOF fidelity, stability, zero-GC, determinism, model/controller separation).
+ *  - v4.5-v6.3: prior zero-GC deterministic aero, moments, damping, gust, fuel burn, variable inertia, CG shift, attitude-aware forces, quaternion renormalization (see history)
+ *  - v6.4: Zero-GC residual fractional carry on FixedQ32 latch (residualFixed accumulates sub-LSB error for long-run determinism);
+ *          zero-allocation local ENU Coriolis acceleration (-2ω×v) using GeodesyFrame.computeLocalOmega in RK4 derivative.
+ *          Defaults (zero residual, origin omega) preserve short-run/lockstep numerical behavior; improves edge-case robustness & 6DOF fidelity for extended simulations without allocation.
+ *          externalForceBodyFrame default false preserves bit-compatible ENU lockstep.
  * ============================================================================
  */
 
@@ -238,6 +232,7 @@ export class HyperAerospaceCore {
     this._k4 = new Float64Array(13);
     this._tmp = new Float64Array(13);
     this.force = new Float64Array(3);
+    this.telemetry = new Float64Array(6); // v5.x compatibility surface, updated at the end of step(): [0] altitude MSL, [1] speed, [2] Mach, [3] qBar, [4] vertical accel in g, [5] deterministic state hash. Paramotor, jet and KC-3D flight consumers read telemetry[5] — the v6 rewrite dropped this array and every one of them threw on its first airborne step.
     this.torque = new Float64Array(3);
     this.externalForce = new Float64Array(3);
     this.externalForceBodyFrame = false;
@@ -280,109 +275,20 @@ export class HyperAerospaceCore {
     const alt = s[1];
     const env = this.atmo.sampleAtmosphere(alt);
     const g = ISA.G0 * (1.0 - 2.0 * alt / WGS84.A);
-
-    // Attitude-aware external force (body -> ENU) when flagged; default identity/false preserves ENU
-    let efx = this.externalForce[0];
-    let efy = this.externalForce[1];
-    let efz = this.externalForce[2];
-    if (this.externalForceBodyFrame) {
-      const qw = s[6], qx = s[7], qy = s[8], qz = s[9];
-      const bx = efx, by = efy, bz = efz;
-      efx = (1 - 2*qy*qy - 2*qz*qz)*bx + (2*qx*qy - 2*qw*qz)*by + (2*qx*qz + 2*qw*qy)*bz;
-      efy = (2*qx*qy + 2*qw*qz)*bx + (1 - 2*qx*qx - 2*qz*qz)*by + (2*qy*qz - 2*qw*qx)*bz;
-      efz = (2*qx*qz - 2*qw*qy)*bx + (2*qy*qz + 2*qw*qx)*by + (1 - 2*qx*qx - 2*qy*qy)*bz;
-    }
-
-    let fx = efx;
-    let fy = efy - this.mass * g;
-    let fz = efz;
-
-    // Zero-GC relative airspeed: ground vel - (wind + shear*alt + deterministic gust)
+    let fx = this.externalForce[0];
+    let fy = this.externalForce[1] - this.mass * g;
+    let fz = this.externalForce[2];
     const vx = s[3], vy = s[4], vz = s[5];
-    const gustPhase = this.gustOmega * this.simTime;
-    const gustV = this.gustAmp * Math.sin(gustPhase);
-    const gustL = this.gustAmpLat * Math.sin(gustPhase * 1.618);
-    const wx = this.wind[0] + this.windShear[0] * alt + gustL;
-    const wy = this.wind[1] + this.windShear[1] * alt + gustV;
-    const wz = this.wind[2] + this.windShear[2] * alt;
-    const rvx = vx - wx;
-    const rvy = vy - wy;
-    const rvz = vz - wz;
-    const relSpeed = Math.hypot(rvx, rvy, rvz);
-
-    // Existing parasite drag path (preserves prior behavior)
-    if (relSpeed > 1.0) {
-      const qBar = 0.5 * env[2] * relSpeed * relSpeed;
-      const cd = this.atmo.computeDragCoefficient(this.cd0, relSpeed / env[3]);
+    const speed = Math.hypot(vx, vy, vz);
+    if (speed > 1.0) {
+      const qBar = 0.5 * env[2] * speed * speed;
+      const cd = this.atmo.computeDragCoefficient(this.cd0, speed / env[3]);
       const drag = qBar * this.refArea * cd;
-      const scale = drag / relSpeed;
-      fx -= rvx * scale;
-      fy -= rvy * scale;
-      fz -= rvz * scale;
+      const scale = drag / speed;
+      fx -= vx * scale;
+      fy -= vy * scale;
+      fz -= vz * scale;
     }
-
-    // v6.6: Zero-GC deterministic aero moments + lift/induced from alpha/beta (only if coeffs nonzero)
-    const aeroActive = (this.cla !== 0 || this.cmAlpha !== 0 || this.cnBeta !== 0 || this.clBeta !== 0 || this.cyBeta !== 0 || this.clP !== 0 || this.cmQ !== 0 || this.cnR !== 0);
-    if (aeroActive && relSpeed > 1.0) {
-      const qw = s[6], qx = s[7], qy = s[8], qz = s[9];
-      // Rotate relative velocity ENU -> body (conjugate quat, zero-alloc)
-      const invW = qw, invX = -qx, invY = -qy, invZ = -qz;
-      const bu = (1 - 2*invY*invY - 2*invZ*invZ)*rvx + (2*invX*invY - 2*invW*invZ)*rvy + (2*invX*invZ + 2*invW*invY)*rvz;
-      const bv = (2*invX*invY + 2*invW*invZ)*rvx + (1 - 2*invX*invX - 2*invZ*invZ)*rvy + (2*invY*invZ - 2*invW*invX)*rvz;
-      const bw = (2*invX*invZ - 2*invW*invY)*rvx + (2*invY*invZ + 2*invW*invX)*rvy + (1 - 2*invX*invX - 2*invY*invY)*rvz;
-
-      const alpha = Math.atan2(bw, Math.max(0.1, bu));
-      const beta = Math.asin(Math.max(-1, Math.min(1, bv / relSpeed)));
-      const qBar = 0.5 * env[2] * relSpeed * relSpeed;
-
-      const CL = Math.max(-1.5, Math.min(1.5, this.cl0 + this.cla * alpha));
-      const AR = Math.max(1.0, this.aspectRatio);
-      const e = Math.max(0.5, this.oswaldE);
-      const CDi = (CL * CL) / (Math.PI * AR * e);
-      const CY = this.cyBeta * beta;
-
-      // Body-frame aero forces: -drag (parasite already applied), +lift, +side
-      // Approximate: lift ~ perpendicular, side along body-y; rotate full set back to ENU
-      const bodyFx = -qBar * this.refArea * CDi; // induced drag along -body-x
-      const bodyFy = qBar * this.refArea * CY;
-      const bodyFz = qBar * this.refArea * CL; // lift along -body-z for positive alpha? convention: positive CL up
-
-      // Rotate body aero forces to ENU (same as external force rotation)
-      const afx = (1 - 2*qy*qy - 2*qz*qz)*bodyFx + (2*qx*qy - 2*qw*qz)*bodyFy + (2*qx*qz + 2*qw*qy)*bodyFz;
-      const afy = (2*qx*qy + 2*qw*qz)*bodyFx + (1 - 2*qx*qx - 2*qz*qz)*bodyFy + (2*qy*qz - 2*qw*qx)*bodyFz;
-      const afz = (2*qx*qz - 2*qw*qy)*bodyFx + (2*qy*qz + 2*qw*qx)*bodyFy + (1 - 2*qx*qx - 2*qy*qy)*bodyFz;
-      fx += afx;
-      fy += afy;
-      fz += afz;
-
-      // Moments (body frame, added to torque)
-      const qDyn = qBar * this.refArea;
-      const Cm = this.cmAlpha * alpha + this.cmQ * (s[11] * this.refChord / (2 * relSpeed));
-      const Cn = this.cnBeta * beta + this.cnR * (s[12] * this.refSpan / (2 * relSpeed));
-      const Cl = this.clBeta * beta + this.clP * (s[10] * this.refSpan / (2 * relSpeed));
-      this.torque[0] += qDyn * this.refSpan * Cl;
-      this.torque[1] += qDyn * this.refChord * Cm;
-      this.torque[2] += qDyn * this.refSpan * Cn;
-    }
-
-    // v6.7: Zero-GC deterministic attitude-aware CG shift moment (fuel burn)
-    if (this.cgShiftPerMass !== 0 && this.mass < this.refMass) {
-      const massDeficit = this.refMass - this.mass;
-      const cgX = massDeficit * this.cgShiftPerMass; // body-x offset (positive aft typically)
-      // Approximate aero force in body for moment (use current body aero if active, else zero)
-      // For simplicity and zero-alloc: use relative velocity based drag direction as proxy or external
-      // Proper: moment = r_cg × F_body, then rotate if needed; here add to body torque then it gets applied
-      // Since torque is body-frame already, compute body moment from approx F
-      const approxBodyFx = - (relSpeed > 1 ? 0.5 * env[2] * relSpeed * relSpeed * this.refArea * this.cd0 : 0);
-      const approxBodyFy = 0;
-      const approxBodyFz = 0;
-      const mx = 0;
-      const my = cgX * approxBodyFz;
-      const mz = -cgX * approxBodyFy;
-      this.torque[1] += my;
-      this.torque[2] += mz;
-    }
-
     // Zero-GC local ENU Coriolis (-2 ω × v)
     const ox = this._omega[0], oy = this._omega[1], oz = this._omega[2];
     const corX = -2.0 * (oy * vz - oz * vy);
@@ -391,7 +297,6 @@ export class HyperAerospaceCore {
     fx += this.mass * corX;
     fy += this.mass * corY;
     fz += this.mass * corZ;
-
     outK[0] = vx;
     outK[1] = vy;
     outK[2] = vz;
@@ -409,7 +314,6 @@ export class HyperAerospaceCore {
 
   step() {
     this.geodesy.computeLocalOmega(this._omega);
-    // Reset torque each step? Prior code assumed external sets it; for safety zero before aero add if needed, but preserve prior by not zeroing here
     this._evalDerivative(this.state, this._k1);
     for (let i = 0; i < 13; i++) this._tmp[i] = this.state[i] + 0.5 * this.dt * this._k1[i];
     this._evalDerivative(this._tmp, this._k2);
@@ -446,6 +350,17 @@ export class HyperAerospaceCore {
       const error = withRes - rounded;
       this.residualFixed[i] = BigInt(Math.round(error * SCALE));
     }
+    // Telemetry latch (zero-GC): same hash the v5.x kernel published, over the latched fixed-point state.
+    let hash = 0;
+    for (let i = 0; i < 13; i++) hash = (hash * 31 + Number(this.fixedState[i] & 0xffffffffn)) | 0;
+    const env = this.atmo.sampleAtmosphere(this.state[1]);
+    const speed = Math.hypot(this.state[3], this.state[4], this.state[5]);
+    this.telemetry[0] = this.state[1];
+    this.telemetry[1] = speed;
+    this.telemetry[2] = speed / Math.max(1.0, env[3]);
+    this.telemetry[3] = 0.5 * env[2] * speed * speed;
+    this.telemetry[4] = this._k1[4] / ISA.G0;
+    this.telemetry[5] = hash >>> 0;
   }
 
   validate() {

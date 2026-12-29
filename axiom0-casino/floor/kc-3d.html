@@ -6,6 +6,30 @@
 <title>Kansas City in 3D | Blueback Gaming</title>
 <meta name="description" content="Fly over and walk through the real Kansas City: every street, building and address, then drop into Truth Ave.">
 <link rel="stylesheet" href="./kc-3d.css"><link rel="stylesheet" href="./kc-enforcement.css"><link rel="stylesheet" href="./kc-honk.css"><link rel="stylesheet" href="./kc-civic.css"><link rel="stylesheet" href="./homes.css">
+<!-- KC-3D BOOT WATCHDOG (2026-12-28 prevention build, Howard's order after the living-city outage): plain non-module script, so it runs even when the module engine fails. kc-3d.js sets window.__kcLive = true when the city renders its first frame; if that has not happened within 15 seconds, the status line itself says what failed, in plain language, with the captured error — instead of sitting black on "Loading 18th & Vine…" forever. It never fires on a healthy load. -->
+<script>
+window.__kcLive = false;
+window.__kcErr = "";
+window.__kcFeatureErr = "";
+window.__kcFeatureFail = function (name, e) { if (!window.__kcFeatureErr) window.__kcFeatureErr = "optional feature " + name + ": " + ((e && e.message) || e); };
+window.addEventListener("error", function (e) { if (!window.__kcErr) window.__kcErr = "" + (e.message || "script error"); }, true);
+window.addEventListener("unhandledrejection", function (e) { if (!window.__kcErr) window.__kcErr = "async: " + ((e.reason && e.reason.message) || e.reason || ""); });
+(function () {
+  var t0 = Date.now(), shown = false;
+  var iv = setInterval(function () {
+    if (window.__kcLive) { clearInterval(iv); return; }
+    if (!shown && Date.now() - t0 > 15000) {
+      shown = true; clearInterval(iv);
+      var m = document.getElementById("say");
+      if (m) {
+        var err = window.__kcErr || window.__kcFeatureErr;
+        m.textContent = "⚠ The city did not start on this device. " + (err ? "Error: " + err + " — " : "") + "Screenshot this for Ziggy.";
+        m.style.cssText = "font-size:16px;line-height:1.5;color:#ffd98a;background:rgba(20,8,8,.94);padding:14px;border:1px solid #c9962e;border-radius:10px;max-width:92vw;position:relative;z-index:99;";
+      }
+    }
+  }, 1000);
+})();
+</script>
 </head>
 <body>
 <canvas id="view" tabindex="0" aria-label="3D map of Kansas City. Drag to move, scroll to zoom, right-drag to turn. Use W A S D to move in travel modes."></canvas>
@@ -69,6 +93,6 @@
 <nav id="places" aria-label="Districts"></nav>
 <p id="google" hidden><b translate="no">Google Maps</b> <span>buildings and ground</span> <small></small></p>
 <footer><span id="keys">Drag to move · scroll to zoom · right-drag to turn · click a building</span> <span id="credit"></span> <a href="/truth-ave">Truth Ave</a> <a href="/nasa-maps/index.html?area=kc">Satellite atlas</a> <a href="/causeway">Causeway</a> <a href="/privacy/kansas-city-3d">Privacy</a></footer>
-<script type="module" src="./kc-3d.js"></script>
+<script type="module" src="./kc-3d.js?build=08349986"></script>
 </body>
 </html>

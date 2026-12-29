@@ -75,6 +75,20 @@ import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
 
 const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
+/* Feature isolation (Howard's order, 2026-12-28 prevention build — "be sure to not let it
+   happen again"): optional feature blocks (the company scenery, the Flight School hangars
+   and desk, the Companies / Trip / Members panels, the Charter text, the SimKit panel) run
+   through safeFeature(). An error inside one is logged, recorded on window.__kcFeatureErrors
+   and reported to the boot watchdog — and the block is skipped. It can NEVER again kill
+   top-level module evaluation the way the Flight School desk's undeclared `body` did on
+   2026-12-28 (ReferenceError after Places built, before window.KC3D / go() / the frame
+   loop: black viewport, status stuck on "Loading 18th & Vine…"). Core city code — grid,
+   tiles, souls, traffic, districts, drive/fly, the boot call, the frame loop — is
+   deliberately NOT wrapped: core failures must stay loud and fail the pre-deploy boot
+   gate (kc3d-prevention-2026-12-28/boot_gate.py, wired into the deployer). */
+const kcFeatureErrors = [];
+function safeFeature(name, fn) { try { return fn(); } catch (e) { kcFeatureErrors.push(name + ': ' + ((e && e.message) || e)); console.error('[kc-3d] optional feature failed, city continues:', name, e); if (window.__kcFeatureFail) window.__kcFeatureFail(name, e); } }
+window.__kcFeatureErrors = kcFeatureErrors;
 const touch = matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const geo = makeGeodesic(), BASE = 225; // metres above sea level at y = 0, about the Missouri River
 // Use the existing disposable capability probe before choosing the renderer's AA and tile budget.
@@ -244,12 +258,11 @@ const airport = airportScenery(scene, geo, BASE);
 // world): the company layer at all four fields — KMKC keeps kmkc-airport's runways and gains only
 // the company layer; the other three fields take the full field — and the school's own hangar at
 // each field, the school's single home in that city: desk, boards, and the apron the classes fly from.
-for (const ap of [airportByField('KMKC'), airportByField('KCPS'), airportByField('KPWK'), airportByField('KPWA')])
-  companyAirportScenery(scene, geo, BASE, ap, { fullField: ap.field.id !== 'KMKC' });
+safeFeature('Howard Rice Aerospace company scenery', () => { for (const ap of [airportByField('KMKC'), airportByField('KCPS'), airportByField('KPWK'), airportByField('KPWA')]) companyAirportScenery(scene, geo, BASE, ap, { fullField: ap.field.id !== 'KMKC' }); });
 const fsAircraft = new AircraftMemory();
 const flightSchoolSets = { colliders: [] };
 const flightSchoolHangars = {};
-for (const cityId of ['kcmo', 'stl', 'chicago', 'okc']) {
+safeFeature('Flight School hangars', () => { for (const cityId of ['kcmo', 'stl', 'chicago', 'okc']) {
   const ap = airportByCity(cityId);
   const board = lessonBoard(ap, circuitFor(cityId), instructorFor(cityId), 'calm');
   const fleet = fsAircraft.fleetBoard(cityId);
@@ -257,7 +270,7 @@ for (const cityId of ['kcmo', 'stl', 'chicago', 'okc']) {
     parked: fleet.filter((f) => f.flyable).slice(0, 4).map((f) => ({ tail: f.tail })),
     boards: { lessonLines: board.lines.slice(1), fleetLines: fleet.map((f) => `${f.tail} ${f.make} ${f.model} — ${f.hours} h${f.flyable ? '' : ' · GAP (named, not flown)'}`), tierLines: ['First Circuit → Cross-City → Night → Weather', 'Sign-offs live in the student logbook at the desk.'] } });
   flightSchoolHangars[cityId] = h; flightSchoolSets.colliders.push(...h.colliders);
-}
+} });
 const airportTraffic = new AirportTrafficView(scene,geo,BASE,{onPhase:phase=>{
   const b=$('kmkc-demo-btn');b.textContent='SIM airport · '+phase.toLowerCase().replaceAll('_',' ');
   b.title='Fictional airport traffic: '+phase;
@@ -265,7 +278,7 @@ const airportTraffic = new AirportTrafficView(scene,geo,BASE,{onPhase:phase=>{
 const kmkcScenarios = new KmkcScenarioLayer();
 const simkit = new KC3DSimKit(); // barbershop, works yard, rec swim, courthouse — one citizenry, one standing
 mountStandingPanel($('simkit-panel'), simkit);
-{ const b = $('simkit-btn'); if (b) b.addEventListener('click', () => { const p = $('simkit-panel'); const opening = p.hidden; p.hidden = !opening; b.setAttribute('aria-pressed', String(opening)); }); }
+safeFeature('SimKit standing panel', () => { const b = $('simkit-btn'); if (b) b.addEventListener('click', () => { const p = $('simkit-panel'); const opening = p.hidden; p.hidden = !opening; b.setAttribute('aria-pressed', String(opening)); }); });
 function setAirportTraffic(on){
   airportTraffic.setEnabled(on);
   if(on) { kmkcScenarios.focusAtc(0); simkit.ambience.next(); } // open the fictional tower frequency on its first scenario; the ambience breathes beside the deck
@@ -614,6 +627,7 @@ const V3 = new THREE.Vector3(), keys = new Set(), touchKeys = new Map(), pressed
 function setMode(m) {
   if (m === cam.mode && m !== 'ride') return; const from = cam.mode; cam.mode = m; if (m !== 'ride') { tour.leave(true); if (from === 'ride') cam.pitch = 0; } touchKeys.clear();
   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === m);
+  city.setRing(m === 'fly' ? (LOW ? 3 : 4) : (LOW ? 2 : 3)); // Perf pass 2026-12-28 (ported to flight build in the 2026-12-28 boot repair): Fly streams a wider window than the ground modes, so its look-ahead fits inside it.
   if (m === 'orbit') { drive.leave(); cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
   else {
     if (from === 'orbit') { cam.px = cam.x; cam.pz = cam.z; }
@@ -674,7 +688,7 @@ const COMPANIES = [
     { label: 'KPWK — Chicago Executive (Wheeling)', go: 'Howard Rice Aerospace — KPWK Chicago Executive', lat: 42.1142, lon: -87.9015 },
     { label: 'KPWA — Wiley Post, Oklahoma City', go: 'Howard Rice Aerospace — KPWA Wiley Post', lat: 35.5344, lon: -97.6472 } ] },
 ];
-{
+safeFeature('Companies menu', () => {
   const body = $('companies').querySelector('[data-companies-body]');
   for (const co of COMPANIES) {
     const h = document.createElement('h3'); h.textContent = co.name;
@@ -683,13 +697,14 @@ const COMPANIES = [
     for (const s of co.sites) { const b = document.createElement('button'); b.type = 'button'; b.textContent = s.label; b.addEventListener('click', () => { $('companies').close(); go(s.lat, s.lon, s.go); }); sites.append(b); }
     body.append(h, p, sites);
   }
-}
+});
 // The Flight School desk (Howard, 2026-12-28): the school's own entry in this same menu — no forked
 // school anywhere. The desk is the booking module's service on the player's local profile (play
 // credits only), the logbook is the student's ONE book across all four schools, and the doors all
 // route to the hangar: booking activation travels to the booking's own field and its hangar, where
 // the instructor waits; the hands-on lesson itself flies on the Discovery Flight surface.
-{
+safeFeature('Flight School desk', () => {
+  const body = $('companies').querySelector('[data-companies-body]');
   const hraDesk = new AerospaceBookingService();
   const fsLogbook = new FlightSchoolLogbook();
   const PLAYER = 'local-player';
@@ -762,7 +777,7 @@ const COMPANIES = [
   const mine = document.createElement('button'); mine.type = 'button'; mine.textContent = 'My flights & logbook';
   mine.addEventListener('click', myFlights);
   const row = document.createElement('div'); row.className = 'sites'; row.append(mine); body.append(row, out);
-}
+});
 // Trips (Howard, 2026-12-27): "Put in a button to select Oklahoma Chicago St. Louis —
 // always start from Kansas City." Kansas City is the fixed origin of every one-way
 // trip; the button names the destination. Picking one puts you at City Hall, Kansas
@@ -783,7 +798,7 @@ const TRIPS = [
   { key: 'OKC', name: 'Oklahoma City', road: 'I-35 south through Wichita', miles: '≈359 mi', lat: 35.4676, lon: -97.5164 },
 ];
 let tripTarget = null;
-{
+safeFeature('Trip panel', () => {
   const vehicles = $('trip').querySelector('[data-trip-vehicles]');
   for (const v of TRIP_VEHICLES) {
     const b = document.createElement('button'); b.type = 'button'; b.dataset.key = v.key; b.textContent = `${v.name} — ${v.sub}`;
@@ -824,7 +839,7 @@ let tripTarget = null;
   r66.append(kb);
   routes.after(r66h, r66p, r66);
   renderTripPanel();
-}
+});
 // Members (Howard, 2026-12-28): "in living city put all premium members only
 // features in one tab." Every premium feature of the living city gathers in
 // this one dialog. Each entry jumps to the feature's own existing surface —
@@ -851,7 +866,7 @@ const MEMBERS = [
   { name: 'Boat — the Blueback Marinas desk', sub: 'launches on the rivers and lakes — the Missouri at River Market, the Mississippi at St. Louis', tier: 'SUPPORTER', run: () => setMode('boat') },
   { name: 'Flight School & plane rental', sub: 'Howard Rice Aerospace — lessons and rentals at four fields, in the Companies menu', tier: 'SUPPORTER', run: () => { const d = $('companies'); if (!d.open) { clearInput(); d.showModal(); } } },
 ];
-{
+safeFeature('Members panel', () => {
   const body = $('members').querySelector('[data-members-body]');
   const list = document.createElement('div'); list.className = 'sites';
   for (const m of MEMBERS) {
@@ -864,7 +879,7 @@ const MEMBERS = [
     list.append(b);
   }
   body.append(list);
-}
+});
 $('find').addEventListener('submit', async (e) => {
   e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; $('found').hidden = true; say('Looking up ' + q + '…');
   try { const loc = geo.toLatLon(cam.x, cam.z); const CITY_SUFFIX = { STL: 'St. Louis, MO', CHI: 'Chicago, IL', OKC: 'Oklahoma City, OK', TULSA: 'Tulsa, OK', WICHITA: 'Wichita, KS' }; const suffix = CITY_SUFFIX[cityAt(loc.lat, loc.lon)]; const hits = await findPlace(suffix && !q.includes(',') ? q + ', ' + suffix : q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) { await go(hits[0].lat, hits[0].lon, hits[0].label); return; }
@@ -960,7 +975,7 @@ $('members').addEventListener('close', () => clearInput());
 // the charter dialog; the zone banner and the read prompt are driven from
 // the HUD tick below off the church module's world-space zone/door tests.
 let churchIn = false, churchNear = false;
-{ const body = $('howidian-charter-body'); const sub = document.createElement('p'); sub.className = 'charter-sub'; sub.textContent = CHARTER_SUBTITLE; body.append(sub); for (const b of CHARTER_BLOCKS) { if (b.h) { const h = document.createElement('h3'); h.textContent = b.h; body.append(h); } for (const p of b.p || []) { const e = document.createElement('p'); e.textContent = p; body.append(e); } } const f = document.createElement('p'); f.className = 'charter-foot'; f.textContent = CHARTER_FOOTER; body.append(f); }
+safeFeature('Howidian Charter text', () => { const body = $('howidian-charter-body'); const sub = document.createElement('p'); sub.className = 'charter-sub'; sub.textContent = CHARTER_SUBTITLE; body.append(sub); for (const b of CHARTER_BLOCKS) { if (b.h) { const h = document.createElement('h3'); h.textContent = b.h; body.append(h); } for (const p of b.p || []) { const e = document.createElement('p'); e.textContent = p; body.append(e); } } const f = document.createElement('p'); f.className = 'charter-foot'; f.textContent = CHARTER_FOOTER; body.append(f); });
 const openCharter = () => { const d = $('howidian-charter'); if (d.open) return; clearInput(); d.showModal(); };
 $('church-read').addEventListener('click', openCharter);
 $('howidian-charter').addEventListener('close', () => clearInput());
@@ -1082,7 +1097,7 @@ function drawRadar(x, z, yaw) {
   c.restore(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(R, R - 13); c.lineTo(R + 9, R + 10); c.lineTo(R, R + 5); c.lineTo(R - 9, R + 10); c.fill();
   c.fillStyle = '#fff'; c.font = '700 22px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', R + Math.sin(yaw) * (R - 18), R - Math.cos(yaw) * (R - 18));
 }
-let last = performance.now(), hud = 0;
+let last = performance.now(), hud = 0, ambDt = 0, ambFlip = false;
 function frame(now) {
   if ($('howidian-charter').open || $('officer-panel')?.open || $('member-record-drawer')?.open || $('public-safety').open || $('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); worldMap.suspend(); aeroHud(true); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
@@ -1159,7 +1174,15 @@ function frame(now) {
     }
     if (cam.mode === 'walk') { camera.position.set(cam.px, cam.py, cam.pz); camera.rotation.set(cam.pitch, cam.yaw, 0); cam.x = cam.px; cam.z = cam.pz; }
   }
-  const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD(); roofs.update(dt, x, z, cam.mode === 'orbit' && cam.dist > 900);
+  const x = cam.x, z = cam.z;
+  // Perf pass 2026-12-28 (ported to flight build in the 2026-12-28 boot repair): stream toward where the player is HEADING.
+  let lx = x, lz = z;
+  if (cam.mode === 'drive') { const L = Math.max(-450, Math.min(450, drive.state.v * 7)); lx = x + Math.sin(drive.state.yaw) * L; lz = z + Math.cos(drive.state.yaw) * L; }
+  else if (cam.mode === 'fly' && !craft.landed) { const L = Math.min(1100, craft.speed * 8); lx = x + Math.sin(craft.yaw) * L; lz = z + Math.cos(craft.yaw) * L; }
+  else if (cam.mode === 'boat' && boat) { const L = Math.max(-220, Math.min(220, boat.v * 6)); lx = x + Math.sin(boat.yaw) * L; lz = z + Math.cos(boat.yaw) * L; }
+  else if (cam.mode === 'hover' && hover) { const L = Math.max(-260, Math.min(260, hover.v * 6)); lx = x + Math.sin(hover.yaw) * L; lz = z + Math.cos(hover.yaw) * L; }
+  else if (cam.mode === 'balloon' && balloon) { const vx = balloon.vx || 0, vz = balloon.vz || 0, sp = Math.hypot(vx, vz); if (sp > 0.5) { const L = Math.min(250, sp * 8); lx = x + vx / sp * L; lz = z + vz / sp * L; } }
+  city.update(lx, lz); updateSurfaceLOD(); roofs.update(dt, x, z, cam.mode === 'orbit' && cam.dist > 900);
   hall.update(dt,x,z);
   howidianChurch.update(now / 1000, churchIn ? 0.85 : 0.25);
   for (const h of Object.values(flightSchoolHangars)) h.update(0.016, {}); // Flight School hangars: windsock + fuel truck (the host passes its wind into update() when it has one)
@@ -1179,7 +1202,7 @@ function frame(now) {
   airNPC.update(dt, cam.mode === 'orbit' || cam.mode === 'fly');
   airportTraffic.update(dt,cam.mode==='orbit'||cam.mode==='fly',camera);
   observedAir.update(cam.mode==='orbit'||cam.mode==='fly'); observedRail.update(); transportAudio.update(camera,observedAir,observedRail);
-  dash.update(dt, me); souls.update(dt, me); callManager.tick(dt); traffic.setSafetyAssignments(callManager.activeVehicles()); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+  dash.update(dt, me); ambDt += dt; if ((ambFlip = !ambFlip)) { const adt = Math.min(0.1, ambDt); ambDt = 0; souls.update(adt, me); shops.update(adt, me); } callManager.tick(dt); traffic.setSafetyAssignments(callManager.activeVehicles()); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   police.update(dt, { driving: cam.mode === 'drive', player: drive.state, streetName: hudStreet });
   homes.update(dt, x, z, cam.mode === 'orbit' || cam.mode === 'fly', cam.mode === 'orbit' ? Math.max(260, cam.dist * 0.8) : 260); homePhotos.update(dt, x, z);
   if (homeView) { const s = homePhotos.slots.find((q) => q.home === homeView && q.pose); if (cam.mode !== 'orbit' || fingers.size || Math.hypot(homeView.x - x, homeView.z - z) > 60) homeView = null; else if (s) { cam.yaw = s.pose.yaw; cam.pitch = 0.3; cam.dist = Math.max(34, s.pose.w * 2.6); homeView = null; } }
@@ -1201,6 +1224,7 @@ function frame(now) {
   real.update(dt, x, z);
   aeroHud();
   if (!window.KC3D.hold) renderer.render(scene, camera);
+  window.__kcLive = true; // boot watchdog (kc-3d.html): the city has rendered a frame
   requestAnimationFrame(frame);
 }
 /* Glass-cockpit telemetry from the aerospace kernel in Fly mode and under the paraglider: attitude, speed and Mach, altitude above sea level, heading, the state hash. */
