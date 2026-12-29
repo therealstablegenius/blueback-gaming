@@ -16,11 +16,11 @@ function fixture(){
  assert(head.includes('function index(')&&unavailable.includes('enable(false)'));
  const run=new Function('document','initialState','step','setFault','reading','angles','comparison','dialAngles',head+'\n'+unavailable+`
  let lost=false,rendered=null,count=0;
- draw=()=>{if(!lost){rendered=JSON.stringify(s);count++;}};
+ draw=(proposed=s)=>{if(lost)return false;rendered=JSON.stringify(proposed);count++;return true;};
  // Synthetic context visibility: mirrors the renderer's isContextLost check.
  if(typeof graphicsAvailable!=='undefined')graphicsAvailable=()=>!lost;
- enable(true);update();
- return {lose:()=>{lost=true;},restore:()=>{lost=false;enable(true);update();},state:()=>JSON.parse(JSON.stringify(s)),rendered:()=>JSON.parse(rendered),count:()=>count};
+ enable(true);update();draw(s);
+ return {lose:()=>{lost=true;},restore:()=>{lost=false;enable(true);update();draw(s);},state:()=>JSON.parse(JSON.stringify(s)),rendered:()=>JSON.parse(rendered),count:()=>count};
  `);
  const api=run(doc,initialState,step,setFault,reading,angles,comparison,dialAngles);
  return {...api,element,click:id=>element(id).handlers.click(),key:(code,repeat=false)=>element('view').handlers.keydown({code,repeat,preventDefault(){}})};
