@@ -40,7 +40,9 @@ try{
  await p.screenshot({path:'mind-integrated-startup.png'});
  r=await p.goto(base+'/hooligan-kc',{waitUntil:'load',timeout:60000});
  assert.equal(r.status(),200);
- await p.waitForFunction(()=>{const c=document.querySelector('canvas');const s=document.getElementById('status');return c&&c.width>0&&c.height>0&&(!s||s.hidden||getComputedStyle(s).display==='none')},{},{timeout:120000});
+ await p.locator('#status').waitFor({state:'hidden',timeout:120000});
+ await p.locator('canvas').waitFor({state:'visible',timeout:120000});
+ const canvasBox=await p.locator('canvas').boundingBox();assert.ok(canvasBox&&canvasBox.width>0&&canvasBox.height>0,'Godot canvas must be visible');
  await p.waitForTimeout(1500);assert.deepEqual(errors,[]);
  await p.screenshot({path:'hooligan-integrated-startup.png'});
  console.log('Both existing-lobby doors, redirects, page-scoped CSP, Mind input/reset and Hooligan WebGL startup passed.');
