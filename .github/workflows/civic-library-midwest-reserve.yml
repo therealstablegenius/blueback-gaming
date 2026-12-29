@@ -36,6 +36,7 @@ jobs:
           node deploy/test-kc-civic-district3-reserve.mjs
           node --test test-kc-civic.mjs
       - name: Independent bounded publisher URL check
+        if: success() || failure()
         run: python deploy/check-civic-library-midwest-sources.py
       - name: Root regression
         if: success() || failure()
