@@ -20,7 +20,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node --check axiom0-casino/floor/keeper-view.js && node --check tests/realism/keeper-rack-geometry.mjs && node --check tests/realism/keeper-rack-browser.mjs
+      - run: node --input-type=module --check < axiom0-casino/floor/keeper-view.js && node --check tests/realism/keeper-rack-geometry.mjs && node --check tests/realism/keeper-rack-browser.mjs
       - run: node tests/realism/keeper-rack-geometry.mjs
       - run: npm install --no-audit --no-fund
       - run: node --test test-keeper.mjs
