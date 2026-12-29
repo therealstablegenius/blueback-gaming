@@ -1,0 +1,41 @@
+name: KC patrol build inventory reserve validation
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'deploy/test-kc-patrol-build-inventory.mjs'
+      - '.github/workflows/kc-patrol-build-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  offline-map:
+    if: github.head_ref == 'reserve/kc-patrol-build-inventory-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Verify exact base and narrow scope
+        run: |
+          test "$(git rev-parse HEAD^)" = 979fb7b31d5e7e07381a2328abe96332a1ca4e1a
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/kc-patrol-build-reserve.yml deploy/build-casino.mjs deploy/check-kc-patrol-build-stability.mjs deploy/test-kc-patrol-build-inventory.mjs | sort)"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - run: node --test deploy/test-kc-patrol-build-inventory.mjs
+      - run: npm run build:casino
+      - name: Verify actual assembled module
+        run: cmp axiom0-casino/floor/kc-on-the-beat.js dist-casino/casino-floor/kc-on-the-beat.js
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: node deploy/check-kc-patrol-build-stability.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kc-patrol-build-stability-evidence
+          path: kc-patrol-build-stability-evidence/
+          if-no-files-found: warn
