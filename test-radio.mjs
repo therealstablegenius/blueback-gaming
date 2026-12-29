@@ -1,7 +1,7 @@
 // Sexchun 8 Radio: one station by the clock, on every game, off when you say off, and honest about what it plays.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, readdirSync, writeFileSync, mkdtempSync, existsSync} from 'node:fs';
+import {readFileSync, readdirSync, writeFileSync, mkdtempSync, existsSync, mkdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
@@ -27,10 +27,36 @@ test('every line is recorded, short enough for the break, and every artist has a
   const all = clips(), have = new Set(readdirSync(F + 'sexchun8-voice').map((f) => f.slice(0, -4))); assert.deepEqual([...have].sort(), Object.keys(all).sort());
   for (const s of S.rotation(0)) assert.ok(all['next-' + s.artist], s.artist); assert.match(spoken('Sexchun 8 Radio'), /^Section Eight Radio/); assert.doesNotMatch(Object.values(all).map(spoken).join(' '), /Sexchun|N9ne/);
 });
+// Explicit independently reviewed exemptions added by origin commits
+// 1d214685 (Level Zero), 1ab9c5f2 (Mystery Reels), 08de59d4 (Vanity Shop).
+// Do not derive these expected names from the build's QUIET set: this is a
+// regression contract, not a second implementation of the production logic.
+const SELF_MANAGED_OR_SHOP = ['level-zero.html','mystery-reels.html','cosmetic-shop.html'];
+const expectQuiet = f => SELF_MANAGED_OR_SHOP.includes(f) || /store|privacy|terms|manual|^homes\.html|npc-reactions|book-tour|truthave|^werewolf\.html/.test(f);
+test('shared mix injection preserves the three explicit quiet exemptions and normal KC map controls', async t => {
+  const {addRadio, addNarrator} = await import('./deploy/build-casino.mjs');
+  const root=mkdtempSync(join(tmpdir(),'bb-radio-page-contract-')); t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const floor=join(root,'casino-floor'); mkdirSync(floor);
+  const names=[...SELF_MANAGED_OR_SHOP,'kc-3d.html','black-salt.html'];
+  for(const f of names) writeFileSync(join(floor,f),readFileSync(F+f));
+  writeFileSync(join(root,'room.html'),readFileSync('public/room.html'));
+  addRadio(root); addNarrator(root);
+  for(const f of SELF_MANAGED_OR_SHOP) {
+    assert.deepEqual(readFileSync(join(floor,f)),readFileSync(F+f),f+' must retain its own exact page bytes');
+  }
+  for(const f of ['kc-3d.html','black-salt.html']) {
+    const html=readFileSync(join(floor,f),'utf8');
+    assert.equal(html.split('data-sexchun8').length-1,1,f+' one shared radio switch');
+    assert.equal(html.split('data-narrator').length-1,1,f+' one shared narrator');
+  }
+  assert.match(readFileSync(join(floor,'black-salt.html'),'utf8'),/data-youtube="no"/);
+  assert.equal(readFileSync(join(root,'room.html'),'utf8').split('data-sexchun8').length-1,1);
+});
 test('the switch: on every game page, never on store editions, and Black Salt loads nothing from outside', async () => {
   const {addRadio} = await import('./deploy/build-casino.mjs'); assert.equal(typeof addRadio, 'function');
   if (!existsSync('dist-casino/casino-floor/sexchun8.js')) return; const at = 'dist-casino/casino-floor/', has = (f) => readFileSync(f, 'utf8').split('data-sexchun8').length - 1;
-  for (const f of readdirSync(at).filter((x) => x.endsWith('.html'))) { const n = has(at + f), quiet = /store|privacy|terms|manual|^homes\.html|npc-reactions|book-tour|truthave|^werewolf\.html/.test(f); assert.equal(n, quiet ? 0 : 1, f); if (n && f !== 'black-salt.html') assert.match(sitePagePolicy('/casino-floor/' + f) || '', /frame-src https:\/\/www\.youtube-nocookie\.com/, f + ' must be allowed to show the player'); }
+  for (const f of readdirSync(at).filter((x) => x.endsWith('.html'))) { const n = has(at + f), quiet = expectQuiet(f); assert.equal(n, quiet ? 0 : 1, f); if (n && f !== 'black-salt.html') assert.match(sitePagePolicy('/casino-floor/' + f) || '', /frame-src https:\/\/www\.youtube-nocookie\.com/, f + ' must be allowed to show the player'); }
+  for(const f of SELF_MANAGED_OR_SHOP) { assert.ok(existsSync(at+f),f+' must ship'); assert.equal(has(at+f),0,f+' no shared radio'); assert.doesNotMatch(readFileSync(at+f,'utf8'),/data-narrator/,f+' no shared narrator'); }
   assert.equal(has('dist-casino/room.html'), 1); assert.match(sitePagePolicy(siteAssetPath('/room')), /youtube-nocookie/); assert.match(readFileSync(at + 'black-salt.html', 'utf8'), /data-youtube="no"/); assert.doesNotMatch(sitePagePolicy('/casino-floor/black-salt.html'), /youtube/);
 });
 test("Truth's car radio goes quiet while the station is on, and comes back when it's off", () => {

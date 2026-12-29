@@ -1,0 +1,67 @@
+name: KC shared build radio registration regression (reserve only)
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'test-radio.mjs'
+      - '.github/workflows/kc-shared-radio-build-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'reserve/kc-shared-build-radio-expectations-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 2
+      - name: Exact baseline and test-only scope
+        run: |
+          test "$(git rev-parse HEAD^)" = 829736141031806d5b3200eb0d256484767776e1
+          test "$(git diff --name-only HEAD^ HEAD | sort)" = "$(printf '%s\n' .github/workflows/kc-shared-radio-build-reserve.yml test-radio.mjs | sort)"
+          test "$(git rev-parse HEAD^:test-radio.mjs)" = db571f41f03c6d356d933cff3a8d0053c61f7322
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm install --no-audit --no-fund
+      - name: Assemble locally with exact existing patrol inventory fix
+        run: |
+          test "$(git hash-object deploy/build-casino.mjs)" = 6f64689196fce3af7e49acde3384037bed045295
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path('deploy/build-casino.mjs')
+          old="floorFiles.push('kc-precinct-hq.js');"
+          new="floorFiles.push('kc-precinct-hq.js','kc-on-the-beat.js');"
+          s=p.read_text()
+          assert s.count(old)==1
+          p.write_text(s.replace(old,new))
+          PY
+          test "$(git hash-object deploy/build-casino.mjs)" = f2e8fb00ca718efa40e9c1cfa905542d7d2e5718
+          npm run build:casino
+          cmp axiom0-casino/floor/kc-on-the-beat.js dist-casino/casino-floor/kc-on-the-beat.js
+      - name: Reproduce exact preexisting built-page assertion
+        run: |
+          git show HEAD^:test-radio.mjs > test-radio-before.mjs
+          if node --test --test-name-pattern='the switch:' test-radio-before.mjs > radio-before.log 2>&1; then
+            cat radio-before.log
+            echo "Expected failure did not reproduce; review"
+            exit 1
+          fi
+          cat radio-before.log
+          grep -F 'cosmetic-shop.html' radio-before.log
+          grep -F 'fail 1' radio-before.log
+      - name: Native current radio tests on same assembled bytes
+        run: |
+          set -o pipefail
+          node --test test-radio.mjs | tee radio-candidate.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kc-shared-radio-build-evidence
+          path: |
+            radio-before.log
+            radio-candidate.log
+          if-no-files-found: warn
