@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-28 CST",
+  "tested_commit": "15e5e4d720e62af7e2d31e13ebbad1afce220ac6",
+  "run": 52439605307,
+  "main": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "sourceGate": {
+    "pass": true,
+    "london": {
+      "edges": 104,
+      "centerlineSamples": 312,
+      "before": 195,
+      "after": 312,
+      "priorControls": 22011,
+      "oldLabelRegressions": 0,
+      "geometryBefore": 7341,
+      "geometryAfter": 7445,
+      "junctionBefore": 711,
+      "junctionAfter": 715
+    },
+    "i70": {
+      "samples": 1002,
+      "paired": 505,
+      "distinctEligible": 504,
+      "missingPaired": 497,
+      "above25m": 26,
+      "missingRuns": 99,
+      "maxRun": 67
+    }
+  },
+  "browser": {
+    "desktop": "35 exact source centerline probes and keyboard Strand to Charing Cross transition passed",
+    "mobile": "35 exact source centerline probes and touch joystick Strand to Charing Cross transition passed",
+    "physicalDevice": false,
+    "driving": false,
+    "artifact_id": 18110841423
+  },
+  "sequential": {
+    "npm_test": {
+      "pass": 490,
+      "fail": 1,
+      "skipped": 3,
+      "narration_missing": 530
+    },
+    "test_release": {
+      "pass": 181,
+      "fail": 10,
+      "prior_pass": 180,
+      "prior_fail": 11,
+      "confirmed_repaired": "v60 exact source edge uniqueness test"
+    },
+    "test_saas": {
+      "pass": 5,
+      "fail": 0
+    },
+    "build_casino": "pass",
+    "check_audio": "pass browser signal only"
+  },
+  "remaining_release_failure_names": [
+    "test-character-motion.mjs (32.453626ms)",
+    "Blueback Heist: prep jobs from the other games, what they buy, the door hack, the split, crews and Howard's shared shield on the hub, the page (5.700834ms)",
+    "PROSPECT: seven Truth Ave episodes follow the legacy jobs and complete on the KC grid (2.318267ms)",
+    "PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world jobs from every game, the warehouse, crews on the hub, the page (2.488588ms)",
+    "PASEO: the real route, Howard and his lines, the fight, the mansion one-on-one and the babies, the pay, KC time and weather, the page (6.016855ms)",
+    "SHE DEVIL (game 18): six missions on six kinds of wheels and wings, her hex, the wife, the exes, the brothers, KCPD, 18 gems, the story, the score, the page (3.845399ms)",
+    "KC local atlas uses the same named junctions for GPS, Prospect routes and tasks (9.64243ms)",
+    "Prospect static display coachwork uses finite bounded geometry and preserves garage slot identities (3.386736ms)",
+    "Prospect objectives match the reviewed Kansas City shared vertices (2.622096ms)",
+    "Prospect v27 objective markers use shared source vertices and preserve identified street keys (2.493642ms)"
+  ],
+  "new_playable_identities": 0,
+  "production": "not deployed; direct public read unavailable",
+  "place": {
+    "states_requested": 10,
+    "states_downloaded": 10,
+    "states_geometry_validated": 10,
+    "geoid_count": 9317,
+    "vertices": 2976235,
+    "held_features": 0,
+    "cache_revalidated": 10,
+    "runtime_mapped": 0,
+    "gameplay_verified": 0,
+    "new_playable_streets": 0
+  }
+}
