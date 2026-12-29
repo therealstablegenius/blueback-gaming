@@ -44,7 +44,10 @@ function update(){
  get('after').setAttribute('aria-pressed',String(mode==='attenuated'));
  get('reading').textContent='Direct-light multiplier: '+(fraction*100).toFixed(2)+'%';
  const available=!!renderer&&!contextLost&&!renderer.getContext().isContextLost();
- if(renderer)renderer.domElement.hidden=!available;
+ if(renderer){
+  renderer.domElement.hidden=!available;
+  renderer.domElement.style.display=available?'block':'none';
+ }
  get('fallback').hidden=available;
  const info={mode,tier,segments,degrees,modelFraction:model.fraction,fraction,webgl:available,
   graphics:available?'ready':renderer?'lost':'unavailable'};

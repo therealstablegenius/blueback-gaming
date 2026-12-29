@@ -77,9 +77,13 @@ try{
     window.fixtureLossExtension=gl.getExtension('WEBGL_lose_context');
     if(!window.fixtureLossExtension)throw new Error('WEBGL_lose_context unavailable');window.fixtureLossExtension.loseContext()});
    await page.waitForFunction(()=>window.orbitLightFixture?.graphics==='lost');
+   const display=await page.evaluate(()=>{const c=document.querySelector('canvas'),f=document.getElementById('fallback');
+    return {canvasHidden:c.hidden,canvasDisplay:getComputedStyle(c).display,fallbackHidden:f.hidden,fallbackDisplay:getComputedStyle(f).display}});
+   console.log(tier+' context loss presentation '+JSON.stringify(display));
+   await page.screenshot({path:resolve(out,tier+'-candidate-lost.png'),animations:'disabled'});
+   assert.equal(display.canvasHidden,true);assert.equal(display.canvasDisplay,'none');assert.equal(display.fallbackHidden,false);
    assert.equal(await page.locator('canvas').isVisible(),false);assert.equal(await page.locator('#fallback').isVisible(),true);
    const lost=await state();assert.equal(lost.webgl,false);assert.equal(lost.fraction,preLoss.fraction);assert.ok(!Object.hasOwn(lost,'meanLuma'));
-   await page.screenshot({path:resolve(out,tier+'-candidate-lost.png'),animations:'disabled'});
    await page.getByLabel('Geometry').selectOption('0');
    await page.waitForFunction(()=>window.orbitLightFixture?.degrees===0);
    assert.equal((await state()).fraction,0);

@@ -25,11 +25,11 @@ test('context-loss fallback keeps numerical controls and restores render counter
  assert.ok(first.fraction>.49&&first.fraction<.51);assert.equal(renders,2);
  lost=true;canvas.handlers.webglcontextlost({preventDefault(){prevented=true}});
  assert.ok(prevented);assert.equal(window.orbitLightFixture.graphics,'lost');assert.equal(window.orbitLightFixture.webgl,false);
- assert.equal(elements.fallback.hidden,false);assert.equal(canvas.hidden,true);assert.equal(renders,2);assert.equal(pixels,2);
+ assert.equal(elements.fallback.hidden,false);assert.equal(canvas.hidden,true);assert.equal(canvas.style.display,'none');assert.equal(renders,2);assert.equal(pixels,2);
  assert.equal(window.orbitLightFixture.fraction,first.fraction);assert.ok(!Object.hasOwn(window.orbitLightFixture,'meanLuma'));
  elements.geometry.value='0';elements.geometry.handlers.change();assert.equal(window.orbitLightFixture.fraction,0);assert.equal(renders,2);
  lost=false;canvas.handlers.webglcontextrestored();assert.equal(typeof onFrame,'function');onFrame();
  assert.equal(window.orbitLightFixture.graphics,'ready');assert.equal(window.orbitLightFixture.webgl,true);assert.equal(window.orbitLightFixture.mode,'attenuated');assert.equal(window.orbitLightFixture.light,0);
- assert.equal(renders,3);assert.equal(pixels,3);assert.equal(canvas.hidden,false);assert.equal(elements.fallback.hidden,true);
+ assert.equal(renders,3);assert.equal(pixels,3);assert.equal(canvas.hidden,false);assert.equal(canvas.style.display,'block');assert.equal(elements.fallback.hidden,true);
  assert.equal(window.orbitLightFixture.triangles,348);assert.equal(window.orbitLightFixture.calls,14);
 });
