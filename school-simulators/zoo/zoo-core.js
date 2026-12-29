@@ -80,3 +80,19 @@ export function gaitPose(distance,index,speed){
  const u=Math.min(1,Math.abs(speed)/M.speed),weight=u*u*(3-2*u),p=footPose(distance,index);
  return {z:p.z*weight,y:p.y*weight};
 }
+
+// Original toy rig's neutral segment lengths in animal-local model metres.
+// This is geometric two-link IK, not a biological joint model.
+export const LEG=Object.freeze({hipY:1.02,footY:.13,upper:Math.hypot(.45,.12),lower:Math.hypot(.44,.12)});
+// The foot trajectory stays identical; the knee takes the positive-local-z
+// branch of the circle intersection. No hip/foot translation or bone scaling.
+export function legPose(distance,index,speed,out={}){
+ const p=gaitPose(distance,index,speed);
+ const dy=LEG.footY+p.y-LEG.hipY,dz=p.z,d=Math.hypot(dy,dz);
+ if(!Number.isFinite(d)||d<Math.abs(LEG.upper-LEG.lower)||d>LEG.upper+LEG.lower)throw new RangeError('Unreachable visual leg pose');
+ const along=(LEG.upper**2-LEG.lower**2+d*d)/(2*d);
+ const bend=Math.sqrt(Math.max(0,LEG.upper**2-along*along));
+ const uy=dy/d,uz=dz/d;
+ out.footY=LEG.footY+p.y;out.footZ=dz;out.kneeY=LEG.hipY+along*uy+bend*uz;out.kneeZ=along*uz-bend*uy;out.lift=p.y;
+ return out;
+}

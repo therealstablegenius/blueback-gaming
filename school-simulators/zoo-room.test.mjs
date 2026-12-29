@@ -2,7 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const src=readFileSync(new URL('./zoo/zoo-core.js',import.meta.url),'utf8');
-const {DT,M,createRun,configure,chooseProfile,canStart,start,step,canRecord,record,report,clearance,footPose,gaitPose,trajectory,ARRIVAL}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+const {DT,M,createRun,configure,chooseProfile,canStart,start,step,canRecord,record,report,clearance,footPose,gaitPose,trajectory,ARRIVAL,LEG,legPose}=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
 const setup=(p='left')=>{const s=createRun();assert(chooseProfile(s,p));assert(configure(s,'left'));assert(configure(s,'right'));return s;};
 function run(p,dt=DT){const s=setup(p);assert(start(s));let min=Infinity;for(let i=0;i<1000&&s.phase==='observe';i++){assert(step(s,dt));min=Math.min(min,clearance(s));assert(Math.abs(s.x)<=M.maxX+1e-9);}assert.equal(s.phase,'review');assert(min>0);return s;}
 test('layout requires both fixtures; blocked aisle refuses start and can be cleared',()=>{
@@ -90,4 +90,42 @@ test('last walking frame is visually near neutral, no prior snap',()=>{
 test('bad trajectory inputs rejected; impossible initial state blocked',()=>{
  for(const [p,t] of [['bad',0],['left',NaN],['right',-1],['rest',6.1]])assert.equal(trajectory(p,t),null);
  const a=setup();a.velocity=.8;assert(!start(a));
+});
+
+test('neutral and invalid inputs recover original settled articulated pose',()=>{
+ for(const v of [0,-0,NaN,Infinity])for(let i=0;i<4;i++){
+  const p=legPose(0,i,v);
+  assert(Math.abs(p.kneeY-.57)<1e-12&&Math.abs(p.kneeZ-.12)<1e-12);
+  assert.equal(p.footY,.13);assert.equal(Math.abs(p.footZ),0);
+ }
+});
+test('fixed segment lengths at 60/120 Hz and non-divisor steps, identical feet and mirror',()=>{
+ for(const dt of [DT,DT/2,.013])for(let t=0;t<=M.seconds;t+=dt){
+  const r=trajectory('right',t),l=trajectory('left',t);
+  for(let i=0;i<4;i++){
+   const d=r.travel/.55,p=legPose(d,i,r.velocity),f=gaitPose(d,i,r.velocity);
+   assert.equal(p.footY,.13+f.y);assert.equal(p.footZ,f.z);assert.equal(p.lift,f.y);
+   assert(Math.abs(Math.hypot(p.kneeY-LEG.hipY,p.kneeZ)-LEG.upper)<1e-12);
+   assert(Math.abs(Math.hypot(p.footY-p.kneeY,p.footZ-p.kneeZ)-LEG.lower)<1e-12);
+   assert.deepEqual(p,legPose(l.travel/.55,i,l.velocity));
+  }
+ }
+});
+test('continuous gait envelope is reachable including near-straight extremes',()=>{
+ const dMax=Math.hypot(LEG.hipY-LEG.footY,.24);
+ assert(dMax<LEG.upper+LEG.lower&&.75>Math.abs(LEG.upper-LEG.lower));
+ let prev;
+ for(let j=0;j<=8000;j++){
+  const d=j/10000,p=legPose(d,0,M.speed);
+  assert(Object.values(p).every(Number.isFinite));
+  assert(Math.abs(Math.hypot(p.kneeY-LEG.hipY,p.kneeZ)-LEG.upper)<1e-12);
+  assert(Math.abs(Math.hypot(p.footY-p.kneeY,p.footZ-p.kneeZ)-LEG.lower)<1e-12);
+  if(prev)assert(Math.hypot(p.kneeY-prev.kneeY,p.kneeZ-prev.kneeZ)<.01);
+  prev=p;
+ }
+});
+test('legPose can reuse per-leg result object and does not change training state',()=>{
+ const s=run('right'),before=report(s),o={};
+ assert.equal(legPose(s.travel/.55,0,s.velocity,o),o);
+ assert.deepEqual(report(s),before);
 });
