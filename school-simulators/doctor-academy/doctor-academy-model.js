@@ -22,3 +22,53 @@ export function anatomyParts(type){let items=[];
  else throw new Error('Unsupported anatomy model: '+type);
  return items;
 }
+
+// MED-120 / DA-09: deterministic topology model, not measured anatomy or hemodynamics.
+// Coordinates are dimensionless scene units. One marker represents a conserved blood parcel.
+export const circulationNodes = Object.freeze([
+ Object.freeze({id:'ra',label:'Right atrium',position:Object.freeze([-.72,.35,.12]),oxygen:'poorer'}),
+ Object.freeze({id:'rv',label:'Right ventricle',position:Object.freeze([-.72,-.40,.12]),oxygen:'poorer'}),
+ Object.freeze({id:'lung',label:'Lung capillary exchange',position:Object.freeze([0,1.55,-.18]),oxygen:'richer'}),
+ Object.freeze({id:'la',label:'Left atrium',position:Object.freeze([.72,.35,.12]),oxygen:'richer'}),
+ Object.freeze({id:'lv',label:'Left ventricle',position:Object.freeze([.72,-.40,.12]),oxygen:'richer'}),
+ Object.freeze({id:'body',label:'Body tissue capillary exchange',position:Object.freeze([0,-1.55,.18]),oxygen:'poorer'})
+]);
+export const circulationEdges = Object.freeze([
+ 'Across the tricuspid valve to the right ventricle.',
+ 'Through the pulmonary valve, trunk and pulmonary arteries. In lung capillaries, oxygen enters blood and carbon dioxide leaves it.',
+ 'Through pulmonary veins to the left atrium.',
+ 'Across the mitral valve to the left ventricle.',
+ 'Through the aortic valve, aorta and systemic arteries. At tissue capillaries, oxygen reaches tissues and carbon dioxide enters blood.',
+ 'Through systemic veins and the venae cavae to the right atrium.'
+]);
+export const circulationTarget = circulationNodes.length * 2;
+export function circulationSnapshot(step=0){
+ if(!Number.isInteger(step)||step<0||step>circulationTarget)throw new RangeError('Invalid circulation step');
+ const node=circulationNodes[step%circulationNodes.length];
+ return Object.freeze({step,node,loops:Math.floor(step/circulationNodes.length),complete:step===circulationTarget,tokenCount:1});
+}
+export function circulationMove(step,destination){
+ const before=circulationSnapshot(step);
+ if(before.complete)return {state:before,accepted:false,message:'Two model cycles completed. Reset the model to trace again.'};
+ const next=circulationSnapshot(step+1);
+ if(destination!==next.node.id)return {state:before,accepted:false,message:'Movement blocked: this connection does not carry blood onward from '+before.node.label+'. Inspect the directed route, then try another connection.'};
+ return {state:next,accepted:true,message:circulationEdges[step%circulationNodes.length]};
+}
+export function circulationParts(){
+ const nodes=circulationNodes.map((n,i)=>({x:n.position[0],y:n.position[1],z:n.position[2],rx:i===2||i===5?.30:.32,ry:i===2||i===5?.22:.26,rz:.25,c:i===2?'#d19fba':i===5?'#bba76c':'#ad6070',label:n.label}));
+ const paths=[
+ [circulationNodes[0].position,circulationNodes[1].position],
+ [circulationNodes[1].position,[-1.38,-.45,-.18],[-1.38,1.55,-.18],circulationNodes[2].position],
+ [circulationNodes[2].position,[1.16,1.55,-.18],circulationNodes[3].position],
+ [circulationNodes[3].position,circulationNodes[4].position],
+ [circulationNodes[4].position,[1.38,-.50,.18],[1.38,-1.55,.18],circulationNodes[5].position],
+ [circulationNodes[5].position,[-1.16,-1.55,.18],[-1.16,.35,.12],circulationNodes[0].position]
+ ];
+ const pipes=[];
+ for(const [i,path] of paths.entries())for(let j=1;j<path.length;j++){
+  const a=path[j-1],b=path[j],center=a.map((v,k)=>(v+b[k])/2);
+  pipes.push({line:true,a,b,x:center[0],y:center[1],z:center[2],c:'#8ba6b3',w:7});
+  if(j===path.length-1){const vector=b.map((v,k)=>v-a[k]),length=Math.hypot(...vector),u=vector.map(v=>v/length),tip=b.map((v,k)=>v-u[k]*.32),base=tip.map((v,k)=>v-u[k]*.22),m=base.map((v,k)=>(v+tip[k])/2);pipes.push({line:true,arrow:true,a:base,b:tip,x:m[0],y:m[1],z:m[2],c:'#f7e6a3',w:13});}
+ }
+ return [...nodes,...pipes];
+}
