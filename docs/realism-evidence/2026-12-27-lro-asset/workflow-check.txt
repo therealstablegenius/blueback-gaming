@@ -1,0 +1,3 @@
+Main parent: 127a5cdd6cfeaf7d7ebcdef55ea1b9885a11e1a9.
+23 root workflows reviewed. Production push triggers: deploy-casino main; deploy-azure main/azure-**; in-the-margin main path only; reserve-voices main path only. voice-worker voices; The Don validation the-don-release; court gate main path only. No push trigger matches realism/lunar-satellite-asset-20261227-0847. Graphics-gate pull_request path assets/photoreal/**: permissions contents:read, builds, renders and uploads CI evidence only; no deployment. No workflow_dispatch or release action. Scheduled production risks already tracked by #309 and #314; no invocation.
+Current baseline push runs both failed (read-only connector result): Cloudflare 52108180591, Azure 52108180585. Full release HOLD.

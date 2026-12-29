@@ -1,0 +1,44 @@
+[
+  {
+    "form": "desktop",
+    "tier": "high",
+    "view": "front",
+    "maskIoU": 0.9991100827623031,
+    "foregroundMAE": 1.754875263267183
+  },
+  {
+    "form": "desktop",
+    "tier": "high",
+    "view": "-reverse",
+    "maskIoU": 0.9982367898439095,
+    "foregroundMAE": 1.0107463018986989
+  },
+  {
+    "form": "desktop",
+    "tier": "medium",
+    "view": "front",
+    "maskIoU": 0.999038906489161,
+    "foregroundMAE": 2.1063076211155805
+  },
+  {
+    "form": "desktop",
+    "tier": "medium",
+    "view": "-reverse",
+    "maskIoU": 0.9981439204113073,
+    "foregroundMAE": 1.2003576046674214
+  },
+  {
+    "form": "touch",
+    "tier": "low",
+    "view": "front",
+    "maskIoU": 0.9771748980516538,
+    "foregroundMAE": 8.29668856668177
+  },
+  {
+    "form": "touch",
+    "tier": "low",
+    "view": "-reverse",
+    "maskIoU": 0.9786289851687493,
+    "foregroundMAE": 7.634717194129784
+  }
+]

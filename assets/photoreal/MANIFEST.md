@@ -40,3 +40,9 @@ None this run. All created assets are original; the one sourced item is CC0.
 - 2026-12-22: road kit wired into I-70 (high tier on capable desktops). Vehicles, tree cards and buildings remain the biggest gaps.
 - 2026-12-22 (run 2): created median barrier (+ weathered concrete material), LED light pole, D10-2 mile marker and a 53 ft Blueback Freight dry-van trailer; fixed extrude winding and regenerated the guardrail. Next: tractor cab (Peterbilt/Freightliner-class proportions, original), passenger cars, Midwest tree cards, overhead sign bridge; then Killa City / Truth Ave.
 - 2026-12-24: Kansas City street kit created and wired into She Devil's four street missions. Next gaps there: lamp posts, upper walls (still one brick block), a night and day sky, snow on the fronts and tree pits.
+
+## Civilian spaceflight asset qualification (reserve only)
+
+| Asset | Provenance and restriction | Metrics / variants |
+|---|---|---|
+| [models/lro-science](models/lro-science/provenance.json) | NASA / Christopher R. Meaney, Lunar Reconnaissance Orbiter (A), upstream pin and usage conditions documented. Educational/informational offline engineering only. No branding, endorsement, wagering, NFT/crypto, promotion or commercial-facing activation. | Static approximate metric calibration: solar array long axis 4.2 m; no collision or animation. Three AXIOM-compatible meshopt GLBs: high 76,349 triangles / 874,472 B; medium 37,502 / 439,444 B; low 21,460 / 278,260 B. No image textures. Explicit local [manifest](models/lro-science/manifest.json), no addition to live or global build configuration. |

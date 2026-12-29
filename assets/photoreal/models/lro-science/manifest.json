@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "assets": {
+    "lro-science": {
+      "source": "original.glb",
+      "variants": {
+        "high": {
+          "file": "high.glb",
+          "bytes": 874472,
+          "sha256": "196ec8deb2a770780877f80d78449dad5286f67cadf5ef08529f7eb89b27997d",
+          "triangles": 76349,
+          "textureGpuBytes": 0,
+          "textures": [],
+          "materials": 28,
+          "drawPrimitives": 51,
+          "extensions": [
+            "EXT_meshopt_compression",
+            "KHR_mesh_quantization"
+          ]
+        },
+        "medium": {
+          "file": "medium.glb",
+          "bytes": 439444,
+          "sha256": "c4fc98f2c5a89b9505945b0ac8a1910657e3acf030d5b0809c9a36fcc6687dd7",
+          "triangles": 37502,
+          "textureGpuBytes": 0,
+          "textures": [],
+          "materials": 28,
+          "drawPrimitives": 51,
+          "extensions": [
+            "EXT_meshopt_compression",
+            "KHR_mesh_quantization"
+          ]
+        },
+        "low": {
+          "file": "low.glb",
+          "bytes": 278260,
+          "sha256": "006b1d8cc61042a12763dc1630222c64c87e2e65cb5516fa59607c027902141b",
+          "triangles": 21460,
+          "textureGpuBytes": 0,
+          "textures": [],
+          "materials": 28,
+          "drawPrimitives": 51,
+          "extensions": [
+            "EXT_meshopt_compression",
+            "KHR_mesh_quantization"
+          ]
+        }
+      }
+    }
+  }
+}

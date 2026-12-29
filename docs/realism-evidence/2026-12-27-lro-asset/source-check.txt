@@ -1,0 +1,6 @@
+Main: 127a5cdd6cfeaf7d7ebcdef55ea1b9885a11e1a9
+NASA repo pin: 11ebb4ee043715aefbba6aeec8a61746fad67fa7
+NASA file: 100644 blob 1f39b1d63fcaa1dbd9a2098ff4eb1d927558dca2	3D Models/Lunar Reconnaissance Orbiter (A)/Lunar Reconnaissance Orbiter (A).glb
+THE DON remote head (observed): aecbccbda24260a2f3296b598fa829b47f1b0773
+Source gallery and router reviewed: public/index.html, src/site-assets.ts; universe.js imported: 59/59 inherited IDs matched.
+Relevant open drafts: #318 Pinnacle; #292 aerospace-frame SDK; #305 aerospace parse; #314 map freeze; #309 monitor; no prior LRO/satellite branch found.
