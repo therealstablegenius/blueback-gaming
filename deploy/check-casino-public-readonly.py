@@ -104,12 +104,29 @@ for p in room_paths:
     markers={'room_main':b'id="room-main"' in d,'solo_control':b'id="solo-table"' in d,'exact_build_script':bool(room_script and room_script in d)}
     room_shell_markers[p]=markers
     room_shells[p]=r.get('status')==200 and r.get('kind')=='http-response' and 'html' in r.get('content_type','').lower() and all(markers.values())
+def room_version(data):
+    versions=re.findall(rb'\bsrc="/room\.js\?build=([a-f0-9]{12})"',data)
+    return versions[0].decode('ascii') if len(versions)==1 else None
+sample=b'<script src="/room.js?build=123456abcdef"></script>'
+assert room_version(sample)=='123456abcdef'
+assert room_version(sample*2) is None and room_version(b'<script src="/other.js?build=123456abcdef"></script>') is None
+room_versions={p:room_version(records[p][-1][1]) for p in room_paths}
+# A delayed same-URL observation helps diagnose propagation. It never replaces
+# the original result or promotes a failure into a release pass.
+retry_paths=[p for p in room_paths if room_script and not room_shells[p] and records[p][-1][0].get('status')==200 and room_versions[p]]
+retry_versions={}
+if retry_paths:
+    time.sleep(20)
+    for p in retry_paths:
+        r,d=get(p)
+        retry_versions[p]={'status':r.get('status'),'build':room_version(d),'exact_script':room_script in d}
+print('ROOM_VERSIONS',json.dumps({'initial':room_versions,'delayed':retry_versions}),flush=True)
 print('ROOM_SHELL_MARKERS',json.dumps(room_shell_markers),flush=True)
 print('ROOM_SHELLS',json.dumps(room_shells),flush=True)
 after,after_bytes=get('/build.json')
 stable=bool(manifest_result.get('sha256')) and after.get('status')==200 and after.get('sha256')==manifest_result['sha256']
 print('PUBLIC_MANIFEST_STABLE',stable,flush=True)
-summary={'stable_manifest':stable,'final_manifest_response':after,'room_shells':room_shells,'room_shell_markers':room_shell_markers,'requests':{p:[r for r,d in v] for p,v in records.items()},'manifest':manifest,'health_json':health_json,'html_pages':page_valid,'hash_checks':hash_checks,'hash_passed':sum(all(c[k] for k in ('hash_match','build_stamp','controls')) and c['status']==200 for c in hash_checks),'read_only':True,'release_ready':False}
+summary={'room_versions':room_versions,'room_rechecks':retry_versions,'stable_manifest':stable,'final_manifest_response':after,'room_shells':room_shells,'room_shell_markers':room_shell_markers,'requests':{p:[r for r,d in v] for p,v in records.items()},'manifest':manifest,'health_json':health_json,'html_pages':page_valid,'hash_checks':hash_checks,'hash_passed':sum(all(c[k] for k in ('hash_match','build_stamp','controls')) and c['status']==200 for c in hash_checks),'read_only':True,'release_ready':False}
 summary['release_ready']=stable and health_json and all(page_valid.values()) and all(room_shells.values()) and bool(hash_checks) and summary['hash_passed']==len(hash_checks) and manifest and 'error' not in manifest
 Path('casino-public-readonly-evidence').mkdir(exist_ok=True)
 Path('casino-public-readonly-evidence/report.json').write_text(json.dumps(summary,indent=2))
