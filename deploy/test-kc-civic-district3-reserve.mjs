@@ -11,7 +11,10 @@ function run(read, assert) {
   const newURLs=new Set(newLedger.entries.map(r=>r.url));
   const pacific=JSON.parse(read('docs/civic-map/sources/civic-district3-amenities-pacific-gis-20261229.json'));
   const pacificURLs=new Set(pacific.entries.map(r=>r.url));
-  const completeCandidate=Function(strip(source)+';return RESOURCES')();
+  const digital=JSON.parse(read('docs/civic-map/sources/civic-district3-digital-access-national-gis-20261229.json'));
+  const digitalUrls=new Set(digital.entries.map(r=>r.url));
+  const newestCandidate=Function(strip(source)+';return RESOURCES')();
+  const completeCandidate=newestCandidate.filter(r=>!digitalUrls.has(r.url));
   const candidate=completeCandidate.filter(r=>!pacificURLs.has(r.url));
   const allCurrent=candidate.filter(r=>!newURLs.has(r.url));
   const qualified=JSON.parse(read('docs/civic-map/sources/civic-library-housing-national-gis-20261229.json'));
@@ -117,6 +120,13 @@ function run(read, assert) {
   for(const r of pacific.held)assert(!completeCandidate.some(x=>x.url===r.url));
   for(const q of [...candidate.map(r=>r.name),'','GIS',...aliases])assert.deepEqual(find(completeCandidate,q).filter(x=>!pacificURLs.has(x[0])),find(candidate,q),'prior directory changed '+q);
   for(const q of aliases)assert.equal(find(completeCandidate,q).length,46);
-  return {total:completeCandidate.length,pacificLinks:pacificURLs.size,previousTotal:candidate.length,newLinks:newURLs.size,prior:allCurrent.length,qualifiedLinks:qualifiedUrls.size,currentDistrictMatches:46,latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
+  assert.equal(newestCandidate.length,393+digitalUrls.size);
+  assert.equal(new Set(newestCandidate.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,newestCandidate.length);
+  for(const r of digital.entries){assert(find(newestCandidate,r.name).filter(x=>x[0]===r.url&&x[1]==='_blank'&&x[2]==='noopener noreferrer').length===1);assert(r.publisher_http.ok&&r.terms_http.ok&&r.source_id&&r.crs&&r.imported_records===0&&!r.geometry_ready&&!r.live_integrated&&!r.gameplay_verified);}
+  for(const r of digital.held)assert(!newestCandidate.some(x=>x.url===r.url));
+  for(const q of [...completeCandidate.map(r=>r.name),'','GIS','library','housing',...aliases])assert.deepEqual(find(newestCandidate,q).filter(x=>!digitalUrls.has(x[0])),find(completeCandidate,q),'prior directory changed '+q);
+  const actualDistrictMatches=46+digital.entries.filter(r=>r.category==='City / regional'&&/district 3/i.test(r.name+' '+r.description)).length;
+  for(const q of aliases)assert.equal(find(newestCandidate,q).length,actualDistrictMatches);
+  return {total:newestCandidate.length,digitalLinks:digitalUrls.size,digitalDistrictMatches:actualDistrictMatches,pacificLinks:pacificURLs.size,previousTotal:candidate.length,newLinks:newURLs.size,prior:allCurrent.length,qualifiedLinks:qualifiedUrls.size,currentDistrictMatches:46,latest:latest.length,newestLinks:newestURLs.size,latestDistrictMatches:45,extended:extended.length,libraryLinks:extraUrls.size,extendedDistrictMatches:45,final:final.length,deltaTitles:deltaUrls.size,finalDistrictMatches:44,complete:complete.length,expansionTitles:expansionUrls.size,resources:resources.length,gisTitles,gisControls,priorReserveLinks:urls.size,newWaterLinks:waterUrls.size,districtAliases:aliases.length,districtResults:first.length,parkMetadata:parks.size,titles,controls,waterTitles,waterControls};
 }
 console.log(JSON.stringify(run(path=>readFileSync(path,'utf8'),assert),null,2));

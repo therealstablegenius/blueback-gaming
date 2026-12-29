@@ -3,8 +3,7 @@
   "base_candidate_links": 393,
   "existing_map_stops": 58,
   "new_map_stops": 0,
-  "entries": [],
-  "candidates": [
+  "entries": [
     {
       "category": "City / regional",
       "name": "KCPL District 3 technology assistance",
@@ -20,11 +19,30 @@
       "source_date": "Undated publisher page",
       "review_date": "2026-12-29",
       "crs": "N/A link only",
-      "integration": "candidate-not-integrated",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://kclibrary.org/techaccess/learn/tech-help",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/techaccess/learn/tech-help",
+        "title": "Tech Access | Tech Help - Kansas City Public Library",
+        "sha256": "ec19e5381d793b9508109e6164a400757e7e0b84b0cba2e47386bf6ea8e6ae43",
+        "bytes": 144782
+      },
+      "terms_http": {
+        "url": "https://kclibrary.org/policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "title": "Policies | Kansas City Public Library",
+        "sha256": "04bb935acf2ee300a970a3abdee07f9603e5aeac59fa3bb278a274a7643670c3",
+        "bytes": 138947
+      },
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content."
     },
     {
       "category": "City / regional",
@@ -41,11 +59,30 @@
       "source_date": "Undated publisher page",
       "review_date": "2026-12-29",
       "crs": "N/A link only",
-      "integration": "candidate-not-integrated",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://kclibrary.org/techaccess/learn",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/techaccess/learn",
+        "title": "Learn | Tech Access | Kansas City Public Library",
+        "sha256": "221e1d0c12de7aa45e3a3a872e4fd8fb4b436b776c24d44f238df42e36ea71dd",
+        "bytes": 146628
+      },
+      "terms_http": {
+        "url": "https://kclibrary.org/policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://kclibrary.org/policies",
+        "title": "Policies | Kansas City Public Library",
+        "sha256": "04bb935acf2ee300a970a3abdee07f9603e5aeac59fa3bb278a274a7643670c3",
+        "bytes": 138947
+      },
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content."
     },
     {
       "category": "City / regional",
@@ -62,11 +99,30 @@
       "source_date": "Undated publisher page",
       "review_date": "2026-12-29",
       "crs": "N/A link only",
-      "integration": "candidate-not-integrated",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://marc.org/transportation/plans-and-studies/housing-and-transportation-coordination-plan",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://marc.org/transportation/plans-and-studies/housing-and-transportation-coordination-plan",
+        "title": "Housing and Transportation Coordination Plan | MARC",
+        "sha256": "59c73d85e01eca26b754e5f30bd8587a9e1f5903676f8c11f6822cccbd4361da",
+        "bytes": 94949
+      },
+      "terms_http": {
+        "url": "https://marc.org/privacy-policy-and-terms-use",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://marc.org/privacy-policy-and-terms-use",
+        "title": "Privacy Policy and Terms of Use | MARC",
+        "sha256": "b18132a598981f088e3dbb92b0f5b40be1b63b605b1958c11d17897d0ec576dc",
+        "bytes": 64986
+      },
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content."
     },
     {
       "category": "City / regional",
@@ -83,53 +139,30 @@
       "source_date": "Undated publisher page",
       "review_date": "2026-12-29",
       "crs": "N/A link only",
-      "integration": "candidate-not-integrated",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
-    },
-    {
-      "category": "State / regional GIS",
-      "name": "MassGIS statewide data layers",
-      "description": "Massachusetts official layer directory; publisher's attribution guidance applies. Verify individual layer rights, source and vintage before reuse.",
-      "url": "https://www.mass.gov/info-details/massgis-data-layers",
-      "expected_title": "MassGIS Data Layers",
-      "publisher": "Commonwealth of Massachusetts MassGIS",
-      "geographic_extent": "Massachusetts",
-      "terms": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
-      "terms_expected": "MassGIS frequently asked questions",
-      "terms_summary": "Publisher provides attribution and public-domain data guidance; do not assume terms for licensed imagery. Link only.",
-      "source_id": "www.mass.gov/info-details/massgis-data-layers",
-      "source_date": "Undated publisher page",
-      "review_date": "2026-12-29",
-      "crs": "N/A link only",
-      "integration": "candidate-not-integrated",
-      "geometry_ready": false,
-      "gameplay_verified": false,
-      "live_integrated": false,
-      "imported_records": 0
-    },
-    {
-      "category": "State / regional GIS",
-      "name": "MassGIS source and attribution FAQ",
-      "description": "Official Massachusetts data use, formats and attribution guidance; no dataset ingested by this menu.",
-      "url": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
-      "expected_title": "MassGIS frequently asked questions",
-      "publisher": "Commonwealth of Massachusetts MassGIS",
-      "geographic_extent": "Massachusetts",
-      "terms": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
-      "terms_expected": "MassGIS frequently asked questions",
-      "terms_summary": "Publisher provides attribution and public-domain data guidance; do not assume terms for licensed imagery. Link only.",
-      "source_id": "www.mass.gov/info-details/massgis-frequently-asked-questions",
-      "source_date": "Undated publisher page",
-      "review_date": "2026-12-29",
-      "crs": "N/A link only",
-      "integration": "candidate-not-integrated",
-      "geometry_ready": false,
-      "gameplay_verified": false,
-      "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://marc.org/transportation/transportation-programs/way-go",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://marc.org/transportation/transportation-programs/way-go",
+        "title": "WAY TO GO | MARC",
+        "sha256": "4306a1cb54181119fe4f7ca2cda0796d6d46b4b0c863a9cf0e839ad9361872eb",
+        "bytes": 75864
+      },
+      "terms_http": {
+        "url": "https://marc.org/privacy-policy-and-terms-use",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://marc.org/privacy-policy-and-terms-use",
+        "title": "Privacy Policy and Terms of Use | MARC",
+        "sha256": "b18132a598981f088e3dbb92b0f5b40be1b63b605b1958c11d17897d0ec576dc",
+        "bytes": 64986
+      },
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content."
     },
     {
       "category": "State / regional GIS",
@@ -146,11 +179,30 @@
       "source_date": "Undated publisher page",
       "review_date": "2026-12-29",
       "crs": "N/A link only",
-      "integration": "candidate-not-integrated",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://planning.hawaii.gov/gis/download-gis-data-expanded/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://planning.hawaii.gov/gis/download-gis-data-expanded/",
+        "title": "Download GIS Data – Office of Planning and Sustainable Development",
+        "sha256": "86e69323c2b663b0fc9e2f28932d5b4c44272e2d741230b52a1c4d7a88009378",
+        "bytes": 215218
+      },
+      "terms_http": {
+        "url": "https://planning.hawaii.gov/gis/download-gis-data-expanded/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://planning.hawaii.gov/gis/download-gis-data-expanded/",
+        "title": "Download GIS Data – Office of Planning and Sustainable Development",
+        "sha256": "86e69323c2b663b0fc9e2f28932d5b4c44272e2d741230b52a1c4d7a88009378",
+        "bytes": 215218
+      },
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content."
     },
     {
       "category": "State / regional GIS",
@@ -167,11 +219,30 @@
       "source_date": "Undated publisher page",
       "review_date": "2026-12-29",
       "crs": "N/A link only",
-      "integration": "candidate-not-integrated",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://gis.data.ca.gov/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://gis.data.ca.gov/",
+        "title": "California State Geoportal",
+        "sha256": "7131dcedddbf2bcc7206816d1ac088178bac2f9d009f8b974e1c8ae4d29e20a3",
+        "bytes": 66076
+      },
+      "terms_http": {
+        "url": "https://data.ca.gov/about",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://data.ca.gov/about",
+        "title": "About – Data.CA.gov",
+        "sha256": "509228a840c84b3024787a72b0ff4d28c849339ff5a372ac4b5163f484db788b",
+        "bytes": 19659
+      },
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content."
     },
     {
       "category": "Federal",
@@ -188,12 +259,103 @@
       "source_date": "2026-10-14 release; files listed 2026-10-06",
       "review_date": "2026-12-29",
       "crs": "N/A link only",
-      "integration": "candidate-not-integrated",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://www2.census.gov/geo/tiger/TIGER2026/AREALM/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www2.census.gov/geo/tiger/TIGER2026/AREALM/",
+        "title": "Index of /geo/tiger/TIGER2026/AREALM",
+        "sha256": "491f2d8e8f2b2ae9196362141d7fa5cc37d807448ccd8a7a3d585327bf1693de",
+        "bytes": 27528
+      },
+      "terms_http": {
+        "url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf",
+        "title": "PDF",
+        "sha256": "5d7aa0cd2c32b0738552991e4a6b784fcff85aca90a72c8879787028659dc7a2",
+        "bytes": 137663
+      },
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content."
     }
   ],
-  "held": []
+  "candidates": [],
+  "held": [
+    {
+      "category": "State / regional GIS",
+      "name": "MassGIS statewide data layers",
+      "description": "Massachusetts official layer directory; publisher's attribution guidance applies. Verify individual layer rights, source and vintage before reuse.",
+      "url": "https://www.mass.gov/info-details/massgis-data-layers",
+      "expected_title": "MassGIS Data Layers",
+      "publisher": "Commonwealth of Massachusetts MassGIS",
+      "geographic_extent": "Massachusetts",
+      "terms": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
+      "terms_expected": "MassGIS frequently asked questions",
+      "terms_summary": "Publisher provides attribution and public-domain data guidance; do not assume terms for licensed imagery. Link only.",
+      "source_id": "www.mass.gov/info-details/massgis-data-layers",
+      "source_date": "Undated publisher page",
+      "review_date": "2026-12-29",
+      "crs": "N/A link only",
+      "integration": "held-source-access",
+      "geometry_ready": false,
+      "gameplay_verified": false,
+      "live_integrated": false,
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://www.mass.gov/info-details/massgis-data-layers",
+        "ok": false,
+        "error": "HTTP Error 403: Forbidden",
+        "status": 403
+      },
+      "terms_http": {
+        "url": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
+        "ok": false,
+        "error": "HTTP Error 403: Forbidden",
+        "status": 403
+      },
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content.",
+      "reason": "Direct publisher and terms 403 after bounded retry; not a confirmed dead link"
+    },
+    {
+      "category": "State / regional GIS",
+      "name": "MassGIS source and attribution FAQ",
+      "description": "Official Massachusetts data use, formats and attribution guidance; no dataset ingested by this menu.",
+      "url": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
+      "expected_title": "MassGIS frequently asked questions",
+      "publisher": "Commonwealth of Massachusetts MassGIS",
+      "geographic_extent": "Massachusetts",
+      "terms": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
+      "terms_expected": "MassGIS frequently asked questions",
+      "terms_summary": "Publisher provides attribution and public-domain data guidance; do not assume terms for licensed imagery. Link only.",
+      "source_id": "www.mass.gov/info-details/massgis-frequently-asked-questions",
+      "source_date": "Undated publisher page",
+      "review_date": "2026-12-29",
+      "crs": "N/A link only",
+      "integration": "held-source-access",
+      "geometry_ready": false,
+      "gameplay_verified": false,
+      "live_integrated": false,
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
+        "ok": false,
+        "error": "HTTP Error 403: Forbidden",
+        "status": 403
+      },
+      "terms_http": {
+        "url": "https://www.mass.gov/info-details/massgis-frequently-asked-questions",
+        "ok": false,
+        "error": "HTTP Error 403: Forbidden",
+        "status": 403
+      },
+      "source_review": "Bounded direct publisher and terms GET, run 52509076572; indexed official pages reviewed; no copied content.",
+      "reason": "Direct publisher and terms 403 after bounded retry; not a confirmed dead link"
+    }
+  ]
 }
