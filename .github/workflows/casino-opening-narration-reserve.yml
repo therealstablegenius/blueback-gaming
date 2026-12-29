@@ -1,0 +1,50 @@
+name: Casino opening narration race (reserve only)
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/opening.js'
+      - 'deploy/test-casino-opening-narration.mjs'
+      - 'deploy/check-casino-opening-narration.py'
+      - '.github/workflows/casino-opening-narration-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: github.head_ref == 'reserve/casino-opening-narration-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - name: Negative control on pinned main and candidate regression
+        run: |
+          git show a5f7d533f463c7d5369b0a731778f9340c81fb5c:axiom0-casino/floor/opening.js > /tmp/opening-before.js
+          if OPENING_SOURCE=/tmp/opening-before.js node --test deploy/test-casino-opening-narration.mjs; then
+            echo 'Expected baseline reproduction did not fail'; exit 1
+          fi
+          node --test deploy/test-casino-opening-narration.mjs
+      - run: python3 -m pip install playwright && python3 -m playwright install --with-deps chromium
+      - run: python3 deploy/check-casino-opening-narration.py
+      - run: npm install --no-audit --no-fund
+      - name: Root test
+        run: npm test
+      - name: Release tests
+        if: success() || failure()
+        run: npm run test:release
+      - name: SaaS tests
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Casino build
+        if: success() || failure()
+        run: npm run build:casino
+      - name: Full audio diagnostic (loopback disposable)
+        if: success() || failure()
+        run: python3 deploy/check-audio.py
+      - name: Nested casino core and disposable CLI demo
+        if: success() || failure()
+        run: npm --prefix axiom0-casino test && node axiom0-casino/src/demo.js

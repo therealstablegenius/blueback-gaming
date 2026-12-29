@@ -1,5 +1,10 @@
 # 06 — Progress Tracker
 
+## 2026-12-29 — Unit 06 HRM opening narration (In Progress; reserve only)
+
+- Current main: returning to the opening can start queued or replay previous hallway speech. Actual-source paired deterministic reproduction and smallest router-only cancellation candidate documented in `../../deploy/CASINO-OPENING-NARRATION-2026-12-29.md` (three negative scenarios and positive control).
+- Native Chromium and sequential full gates pending on isolated draft; no main update, publish or deploy. No settlement or media edits. Hold if any gate fails.
+
 ## 2026-12-28 — Slaughterhouse 9 paired with Slaughterhaus 8 in the Misfits Theater gallery (built + verified locally; deploy blocked by a parallel lane)
 
 - Howard's direction: Slaughterhaus 8 and Slaughterhouse 9 together in the gallery. Scope: theater placement only — a Slaughterhouse 9 world-card immediately after Slaughterhaus 8's card in the floor gallery (`floor/index.html`), paired in the lobby Misfits Theatre "Misfits originals" listing (`public/index.html`), linking to the real game at /slaughterhouse9/. The Slaughterhouse 9 game itself is not touched, moved, or rebuilt; story-engine SHELF already registers it after slaughterhaus-8 and slaughterhaus-8 already hands off with `next: 'slaughterhouse-9'`. No new files, so no build-casino floorFiles change. The Gay Area is not touched.
