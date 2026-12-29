@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "title": "Night Shift on the River",
+  "slug": "night-shift-on-the-river",
+  "description": "Original Blueback Gaming Misfits Theatre preview. A run-and-gun across nine levels of one Kansas City night, with a Tec-9-style machine pistol, a debt collector and an ending you choose at the river.",
+  "studio": "Blueback Gaming",
+  "setting": "Invented club, printing plant and rail yard, with public Kansas City places (Union Station, the River Market area) used only as settings",
+  "genre": [
+    "run and gun",
+    "action",
+    "adventure"
+  ],
+  "platforms": [
+    "HTML5 browser prototype"
+  ],
+  "engine": "HTML5 Canvas + JavaScript",
+  "language": "JavaScript",
+  "releaseStage": "browser preview, 2D side-scroller prototype",
+  "productionDeployment": "staged on a release branch; not on the live site until merged",
+  "contentNotice": "Violence and captivity in a fictional story. No sexual content. Fictional characters only.",
+  "topics": [
+    "blueback-gaming",
+    "misfits-theatre",
+    "html5-game",
+    "canvas",
+    "run-and-gun",
+    "kansas-city",
+    "original-game"
+  ],
+  "features": [
+    "9 levels",
+    "keyboard and touch controls",
+    "story cards",
+    "three endings",
+    "checkpoint restart per level"
+  ],
+  "verification": {
+    "recorded": "release test 5/5; headless Chrome at 1280x720 and 844x390 touch: no page errors, title, level 1 play, fire and move checked"
+  }
+}
