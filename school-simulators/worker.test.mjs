@@ -52,3 +52,53 @@ test('Doctor Academy HTML opts out of edge transforms without affecting other ro
  const other=await handle(request('/simulation-lab/practice3d.html'),env);
  assert.equal(other.headers.get('cache-control'),'no-cache');
 });
+
+async function checkSpecialtyRoutes(route, check) {
+ const queries=[
+  ['', 'practice3d.html?lab=aircraft-engine'],
+  ['?track', 'practice3d.html?lab=aircraft-engine'],
+  ['?track=helicopter', 'vehicle-practice.html?vehicle=helicopter'],
+  ['?track=airplane-preflight', 'practice3d.html?lab=airplane-preflight'],
+  ['?track=airplane-prefligt', null],
+  ['?track=Airplane-Preflight', null],
+  ['?track=unknown', null],
+  ['?track=%20', null],
+  ['?track=unknown&track=helicopter', null],
+  ['?track=helicopter&track=vault', 'vehicle-practice.html?vehicle=helicopter'],
+  ['?track=vault&track=helicopter', null],
+  ['?track=&track=vault', 'practice3d.html?lab=aircraft-engine'],
+  ['?track=bodywork', null],
+  ['?track=consent', null],
+  ['?track=range', null]
+ ];
+ const root='/simulation-lab/';
+ const canonical=root+'specialty-school.html';
+ const paths=[canonical,'/specialty-school','/specialty-school/','/casino-floor/specialty-school.html'];
+ for(const method of ['GET','HEAD'])for(const path of paths)for(const [query,dest] of queries){
+  const label=method+' '+path+query;
+  const {response,location,hops,assetReads}=await route(method,path+query);
+  check(hops,path===canonical?0:1,label+' legacy redirect count');
+  check(response,dest===null?404:302,label+' status');
+  check(location,dest===null?null:root+dest,label+' canonical destination');
+  check(assetReads,0,label+' asset reads');
+ }
+}
+
+test('specialty routes cannot fall through to the decision page when the track is unknown',async()=>{
+ await checkSpecialtyRoutes(async(method,path)=>{
+  let assetReads=0;
+  const assets={ASSETS:{fetch:async()=>{assetReads++;return new Response('decision page')}}};
+  let res=await handle(request(path,method),assets);
+  let hops=0;
+  if(!path.startsWith('/simulation-lab/')){
+   assert.equal(res.status,302);
+   const next=new URL(res.headers.get('location'));
+   assert.equal(next.pathname,'/simulation-lab/specialty-school.html');
+   assert.equal(next.search,new URL(origin+path).search);
+   res=await handle(new Request(next,{method}),assets);
+   hops++;
+  }
+  const location=res.headers.get('location');
+  return {response:res.status,location:location===null?null:location.slice(origin.length),hops,assetReads};
+ },assert.equal);
+});
