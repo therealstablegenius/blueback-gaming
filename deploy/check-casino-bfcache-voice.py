@@ -64,36 +64,64 @@ def recording(page,master,host,requests):
         assert page.evaluate("starts")==0 and not requests,requests
 
 def verify(browser,origin):
-    synthetic=0;hits=0;misses=0
-    for mobile in (False,True):
-        for master,host in product(("on","off"),repeat=2):
-            # Invert the initial host preference, with both initial master states represented.
-            oldmaster="off" if master=="on" else "on";oldhost="off" if host=="on" else "on"
-            for real_history in (False,True):
+    synthetic=0;hits=0;misses=0;blocked=[]
+    # Complete all deterministic lifecycle-event cases before testing real history,
+    # so a navigation/driver failure cannot erase their separate evidence.
+    for real_history in (False,True):
+        for mobile in (False,True):
+            for master,host in product(("on","off"),repeat=2):
+                oldmaster="off" if master=="on" else "on";oldhost="off" if host=="on" else "on"
                 ctx=browser.new_context(viewport={"width":390 if mobile else 1280,"height":844 if mobile else 800},has_touch=mobile,is_mobile=mobile,service_workers="block")
-                page=ctx.new_page();requests=[]
+                page=ctx.new_page();requests=[];errors=[]
                 page.on("request",lambda r:requests.append(r.url) if r.url==origin+"/voice/welcome.mp3" else None)
-                page.goto(f"{origin}/fixture?master={oldmaster}&host={oldhost}")
-                labels(page,oldmaster,oldhost)
-                if real_history:
-                    page.get_by_role("link",name="Preferences").click()
-                    prefs(page,master,host)
-                    page.go_back(wait_until="commit")
-                    page.locator("#host").wait_for()
-                    # The returned page may be a fresh document; do not infer a cached hit from navigation alone.
-                    page.wait_for_timeout(100)
-                    if page.evaluate("cacheHits")>0: hits+=1
-                    else: misses+=1
-                else:
-                    page.evaluate("()=>dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}))")
-                    prefs(page,master,host)
-                    page.evaluate("()=>dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
-                    synthetic+=1
-                labels(page,master,host)
-                recording(page,master,host,requests)
-                ctx.close()
-    print(f"Browser mixer: {synthetic} synthetic persisted event cases, {hits} actual BFCache hits, {misses} actual history cache misses; real welcome decode/start where permitted; no speaker claim")
+                page.on("pageerror",lambda e:errors.append(str(e)))
+                fixture=f"{origin}/fixture?master={oldmaster}&host={oldhost}"
+                try:
+                    page.goto(fixture,wait_until="load")
+                    labels(page,oldmaster,oldhost)
+                    if real_history:
+                        # Explicitly navigate to an actual new document and select
+                        # the previous Chromium history entry. Avoid Playwright's
+                        # go_back(commit) race when the old renderer is restored.
+                        page.goto(origin+"/prefs",wait_until="load")
+                        assert page.url==origin+"/prefs" and page.title()=="Local preferences fixture"
+                        prefs(page,master,host)
+                        session=ctx.new_cdp_session(page)
+                        nav=session.send("Page.getNavigationHistory")
+                        previous=nav["entries"][nav["currentIndex"]-1]
+                        assert nav["currentIndex"]>0 and previous["url"]==fixture,nav
+                        session.send("Page.navigateToHistoryEntry",{"entryId":previous["id"]})
+                        try:
+                            page.wait_for_function("""() => location.pathname==='/fixture' &&
+                                !!window.BBAudio && !!document.querySelector('#host') &&
+                                !!document.querySelector('#host').textContent""",timeout=10000)
+                        except Exception as exc:
+                            # Keep this explicitly blocked; a later forced fresh load
+                            # cannot be counted as history navigation or BFCache proof.
+                            try:
+                                snapshot=session.send("Runtime.evaluate",{"expression":"JSON.stringify({url:location.href,ready:document.readyState,host:!!document.querySelector('#host'),mixer:!!window.BBAudio})","returnByValue":True})
+                            except Exception as diagnostic:
+                                snapshot={"diagnostic_error":str(diagnostic)}
+                            evidence={"mobile":mobile,"master":master,"host":host,"playwright_url":page.url,"snapshot":snapshot,"errors":errors,"error":str(exc)}
+                            blocked.append(evidence);print("HISTORY_NAVIGATION_BLOCKED",evidence,flush=True)
+                            continue
+                        if page.evaluate("cacheHits")>0: hits+=1
+                        else: misses+=1
+                    else:
+                        page.evaluate("()=>dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true}))")
+                        prefs(page,master,host)
+                        page.evaluate("()=>dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true}))")
+                    labels(page,master,host)
+                    recording(page,master,host,requests)
+                    assert not errors,errors
+                    if not real_history: synthetic+=1
+                    print("MIXER_CASE_PASS",{"mode":"history" if real_history else "synthetic","mobile":mobile,"master":master,"host":host,"cache_hits":page.evaluate("cacheHits")},flush=True)
+                finally:
+                    ctx.close()
+    print(f"Browser mixer: {synthetic} synthetic persisted event cases, {hits} actual BFCache hits, {misses} actual history cache misses, {len(blocked)} blocked history cases; real welcome decode/start where permitted; no speaker claim",flush=True)
     if misses: print("Cache miss means only fresh-document restoration was tested for that case; not a BFCache pass.")
+    if blocked:raise AssertionError("History navigation verification blocked; see distinct case diagnostics")
+    assert synthetic==8 and hits+misses==8
 
 if __name__=="__main__":
     if not (ROOT/"voice/welcome.mp3").is_file():raise SystemExit("Build disposable casino first")
