@@ -1,0 +1,232 @@
+{
+  "asOf": "2026-12-28T23:58:00-06:00",
+  "parent": "ad926408fd28cd4c373405ced9b3d68e5325a369",
+  "school": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "main": "2aa1d743569ecb0082b68a746a154d8cfb7dbff6",
+  "engine": "V8 isolated exact synchronous callback runner, import/export declarations removed, local assertion adapter. Not native Node or WebGL.",
+  "baseline": [
+    {
+      "case": "clear",
+      "state": "CLEAR",
+      "tick": 880,
+      "minMargin": 1.29
+    },
+    {
+      "case": "obstructed",
+      "state": "CONTACT",
+      "tick": 214,
+      "minMargin": 0.025183129607787236
+    },
+    {
+      "case": "synthetic x+8 fixture",
+      "state": "CLEAR",
+      "tick": 880,
+      "minMargin": 2.89
+    }
+  ],
+  "candidate": [
+    {
+      "case": "clear",
+      "state": "CLEAR",
+      "tick": 880,
+      "minMargin": 1.29,
+      "gateVisits": 5280,
+      "maxGateVisits": 6
+    },
+    {
+      "case": "obstructed",
+      "state": "CONTACT",
+      "tick": 214,
+      "minMargin": 0.025183129607787236,
+      "gateVisits": 1278,
+      "maxGateVisits": 6
+    },
+    {
+      "case": "synthetic x+8 fixture",
+      "state": "GATE_MISS",
+      "tick": 360,
+      "minMargin": 2.89,
+      "part": 0,
+      "attemptedSection": {
+        "minX": 6.7,
+        "maxX": 9.3
+      },
+      "gateVisits": 2154,
+      "maxGateVisits": 6
+    }
+  ],
+  "newTests": [
+    {
+      "name": "visible post dimensions define full opening and axis-aligned plane section",
+      "status": "pass"
+    },
+    {
+      "name": "clear crossing and side bypass, including missed intermediate plane between endpoints",
+      "status": "pass"
+    },
+    {
+      "name": "post tangency, rotated corner and both sides use the same aperture",
+      "status": "pass"
+    },
+    {
+      "name": "ambiguous arcs, malformed geometry, changing dimensions and exhausted search fail closed",
+      "status": "pass"
+    },
+    {
+      "name": "all six parts screened, last trailer and both dollies can independently miss",
+      "status": "pass"
+    },
+    {
+      "name": "straight clear and cone hold unchanged; side bypass fails with exact held pose",
+      "status": "pass"
+    },
+    {
+      "name": "gate screen is deterministic across frame grouping and bounded per tick",
+      "status": "pass"
+    },
+    {
+      "name": "5000 section comparisons against independent local slab oracle",
+      "status": "pass"
+    },
+    {
+      "name": "1000 seeded moving footprints, accepted intervals have no out-of-aperture dense samples",
+      "status": "pass"
+    }
+  ],
+  "inheritedTests": [
+    {
+      "name": "closest circle against sides, ends, corner and tangency",
+      "status": "pass"
+    },
+    {
+      "name": "rotated and translated local frame retains analytic contact",
+      "status": "pass"
+    },
+    {
+      "name": "all six articulated original parts have footprint identities and render groups",
+      "status": "skipped actual Three geometry"
+    },
+    {
+      "name": "straight clear gate requires last footprint to cross; freezes on completion",
+      "status": "pass"
+    },
+    {
+      "name": "obstructed gate stops on sampled overlap and rolls back, one event",
+      "status": "pass"
+    },
+    {
+      "name": "fixed tick determinism across frame grouping; bounded invalid and stalled inputs",
+      "status": "pass"
+    },
+    {
+      "name": "rear footprint includes yaw and steering and brake change the rig",
+      "status": "pass"
+    },
+    {
+      "name": "translation detects contact missed by both endpoint samples",
+      "status": "pass"
+    },
+    {
+      "name": "near miss clears and tangent blocks; off-center contact subdivides",
+      "status": "pass"
+    },
+    {
+      "name": "rotation-only swept contact and wrapped short arc",
+      "status": "pass"
+    },
+    {
+      "name": "cap is fail-closed and invalid or ambiguous geometry cannot clear",
+      "status": "pass"
+    },
+    {
+      "name": "six-part sweep includes last dolly and rolls back entire tick",
+      "status": "pass"
+    },
+    {
+      "name": "seeded finite-domain dense oracle finds no false-clear intervals",
+      "status": "pass"
+    }
+  ],
+  "mutations": [
+    {
+      "name": "omit gate screen",
+      "detected": true,
+      "failed": [
+        "straight clear and cone hold unchanged; side bypass fails with exact held pose",
+        "gate screen is deterministic across frame grouping and bounded per tick"
+      ]
+    },
+    {
+      "name": "only tractor",
+      "detected": true,
+      "failed": [
+        "all six parts screened, last trailer and both dollies can independently miss",
+        "gate screen is deterministic across frame grouping and bounded per tick"
+      ]
+    },
+    {
+      "name": "center-only gate",
+      "detected": true,
+      "failed": [
+        "post tangency, rotated corner and both sides use the same aperture",
+        "1000 seeded moving footprints, accepted intervals have no out-of-aperture dense samples"
+      ]
+    },
+    {
+      "name": "endpoint-only",
+      "detected": true,
+      "failed": [
+        "clear crossing and side bypass, including missed intermediate plane between endpoints",
+        "ambiguous arcs, malformed geometry, changing dimensions and exhausted search fail closed",
+        "all six parts screened, last trailer and both dollies can independently miss",
+        "gate screen is deterministic across frame grouping and bounded per tick",
+        "1000 seeded moving footprints, accepted intervals have no out-of-aperture dense samples"
+      ]
+    },
+    {
+      "name": "fail open on budget",
+      "detected": true,
+      "failed": [
+        "ambiguous arcs, malformed geometry, changing dimensions and exhausted search fail closed",
+        "1000 seeded moving footprints, accepted intervals have no out-of-aperture dense samples"
+      ]
+    },
+    {
+      "name": "no whole rig rollback",
+      "detected": true,
+      "failed": [
+        "straight clear and cone hold unchanged; side bypass fails with exact held pose"
+      ]
+    },
+    {
+      "name": "widen physical opening",
+      "detected": true,
+      "failed": [
+        "visible post dimensions define full opening and axis-aligned plane section",
+        "post tangency, rotated corner and both sides use the same aperture"
+      ]
+    }
+  ],
+  "sectionComparisons": 5000,
+  "motionOracle": {
+    "clear": 678,
+    "miss": 272,
+    "held": 50,
+    "denseSamples": 174246
+  },
+  "sourceParse": {
+    "axiom0-casino/floor/yard-sweep-core.js": "V8 parse pass (module import/export declarations stripped)",
+    "axiom0-casino/floor/yard-clearance-core.js": "V8 parse pass (module import/export declarations stripped)",
+    "axiom0-casino/floor/yard-clearance.js": "V8 parse pass (module import/export declarations stripped)",
+    "school-simulators/yard-gate.test.mjs": "V8 parse pass (module import/export declarations stripped)",
+    "school-simulators/yard-sweep-browser.mjs": "V8 parse pass (module import/export declarations stripped)"
+  },
+  "nativeNode": "unavailable: environment connection failed",
+  "browser": "regression script extended but not executed",
+  "fullBuild": "not executed",
+  "actualPhysicalDevice": "not tested",
+  "limitations": [
+    "Synthetic translated fixture not a demonstrated normal input route. Conservative projection can hold valid oblique motion near aperture. Rectangle is a teaching footprint, not all mesh vertices; not real-world validation.",
+    "No screenshots or new timing; prior #366 software WebGL data historical. No standards conformance."
+  ]
+}

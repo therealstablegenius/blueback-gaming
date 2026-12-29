@@ -23,7 +23,7 @@ try{
  await p.waitForFunction(()=>document.querySelector('canvas').dataset.witness==='true');assert.match(await p.locator('#status').innerText(),/Previous pose held/);assert.match(await p.locator('#screen').innerText(),/Overlap sampled/);assert.notEqual(await p.locator('#margin').innerText(),'Contact');
  await shot(p,'new-contact');const contact=await read(p);const download=p.waitForEvent('download');await p.locator('#export').click();const downloaded=await download;const result=JSON.parse(await readFile(await downloaded.path(),'utf8'));assert.equal(result.hit.tick,214);assert.equal(result.sweep.state,'CONTACT');assert(result.sweep.margin<=1e-9);
  await p.locator('#envelopes').uncheck();await p.waitForFunction(()=>document.querySelector('canvas').dataset.witness==='false');await p.locator('#envelopes').check();await p.locator('#reset').click();await waitState(p,'READY');assert.equal((await read(p)).witness,'false');
- await p.locator('#scenario').selectOption('clear');await p.locator('#start').click();await p.keyboard.down('w');await waitState(p,'CLEAR');await p.keyboard.up('w');assert.equal((await read(p)).ticks,'880');await shot(p,'new-clear');
+ await p.locator('#scenario').selectOption('clear');await p.locator('#start').click();await p.keyboard.down('w');await waitState(p,'CLEAR');await p.keyboard.up('w');assert.equal((await read(p)).ticks,'880');assert.match(await p.locator('#status').innerText(),/passed through the gate opening/);await shot(p,'new-clear');
  let recovery='unsupported';if(await p.evaluate(()=>{const e=document.querySelector('canvas').getContext('webgl2')?.getExtension('WEBGL_lose_context');if(!e)return false;window.__lost=e;e.loseContext();return true;})){await p.waitForFunction(()=>document.querySelector('#graphics').textContent.includes('interrupted'));await p.evaluate(()=>window.__lost.restoreContext());await p.waitForFunction(()=>document.querySelector('#graphics').textContent.includes('ready'));await p.locator('#reset').click();await waitState(p,'READY');recovery='forced context loss and recovery; reset worked';}
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log(JSON.stringify({desktop:{browser:await browser.version(),viewport:'1280x800 DPR1',firstDrawMs:Math.round(loadMs),activeRafMs:stats(intervals),contact,export:result,contextRecovery:recovery},checks:'keyboard, true rendered mesh, overlay toggle, blocked pose, JSON export, gate clear, reset, zero external requests/page errors'}));await ctx.close();
  const mobile=await browser.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,isMobile:true,hasTouch:true,reducedMotion:'reduce'});const m=await mobile.newPage(),me=[];m.on('pageerror',e=>me.push(e.message));
@@ -31,5 +31,22 @@ try{
  await m.locator('#scenario').selectOption('obstructed');await m.locator('#start').tap();
  const ctl=m.locator('[data-key=KeyW]');await ctl.scrollIntoViewIfNeeded();const b=await ctl.boundingBox(),x=b.x+b.width/2,y=b.y+b.height/2,cdp=await mobile.newCDPSession(m);
  await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});const mt=await timing(m);await waitState(m,'CONTACT');await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await shot(m,'new-mobile-contact');assert.deepEqual(me,[]);console.log(JSON.stringify({mobile:{viewport:'390x844 DPR2 capped1.5',activeRafMs:stats(mt),...await read(m)},checks:'actual touch hold, reduced motion, no horizontal overflow or page errors'}));await mobile.close();
+ // Test-only offset-start fixture. The real candidate UI and model are loaded;
+ // only createYard's starting X is translated, never a production mode.
+ const bypassCtx=await browser.newContext({viewport:{width:1280,height:800},acceptDownloads:true});
+ const bp=await bypassCtx.newPage(),be=[];bp.on('pageerror',e=>be.push(e.message));
+ await bp.route(url=>url.pathname.endsWith('/yard-clearance-core.js')&&!url.search,route=>route.fulfill({contentType:'text/javascript',body:`export * from './yard-clearance-core.js?fixture-base=1';
+ import {createYard as original,nearestClearance} from './yard-clearance-core.js?fixture-base=1';
+ export function createYard(...a){const r=original(...a);r.rig.parts.forEach(p=>p.x+=8);r.nearest=nearestClearance(r.rig.parts,r.cones);return r;}`}));
+ await bp.goto(origin+'/simulation-lab/yard-clearance.html');await ready(bp);
+ await bp.locator('#start').click();await bp.keyboard.down('w');await waitState(bp,'GATE_MISS');await bp.keyboard.up('w');
+ assert.match(await bp.locator('#status').innerText(),/Gate opening missed: Tractor/);
+ assert.match(await bp.locator('#screen').innerText(),/previous pose held/);
+ assert(await bp.locator('#pause').isDisabled());assert.equal((await read(bp)).witness,'true');
+ const gd=bp.waitForEvent('download');await bp.locator('#export').click();const gdFile=await gd;
+ const gResult=JSON.parse(await readFile(await gdFile.path(),'utf8'));assert.equal(gResult.gateScreen.state,'GATE_MISS');assert.equal(gResult.hit,null);
+ await shot(bp,'gate-miss-offset-fixture');await bp.locator('#reset').click();await waitState(bp,'READY');
+ assert.equal((await read(bp)).witness,'false');assert.deepEqual(be,[]);await bypassCtx.close();
+ console.log(JSON.stringify({offsetFixture:'gate miss rejects outside passage, held pose UI, terminal pause, JSON witness, reset'}));
  const fallback=await browser.newContext();await fallback.addInitScript(()=>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...args){return type.startsWith('webgl')?null:f.call(this,type,...args);};});const f=await fallback.newPage();await f.goto(origin+'/simulation-lab/yard-clearance.html');await f.waitForFunction(()=>document.querySelector('#graphics').textContent.includes('unavailable'));assert(await f.locator('#start').isDisabled());console.log(JSON.stringify({fallback:'no WebGL: clear status, exercise disabled'}));await fallback.close();
 }finally{await browser?.close();await new Promise(r=>server.close(r));}
