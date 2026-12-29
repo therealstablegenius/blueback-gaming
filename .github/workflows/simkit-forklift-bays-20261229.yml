@@ -1,0 +1,55 @@
+name: SimKit forklift handling-bay verification
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/practice3d-core.js'
+      - 'axiom0-casino/floor/practice3d-specs.js'
+      - 'school-simulators/qa/forklift-bays-browser.mjs'
+      - '.github/workflows/simkit-forklift-bays-20261229.yml'
+permissions:
+  contents: read
+jobs:
+  paired-qa:
+    if: github.head_ref == 'reserve/simkit-forklift-bays-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm install --no-save --package-lock=false playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Build school package and isolate baseline model
+        run: |
+          node school-simulators/build.mjs
+          cp -a dist-school-preview/casino-floor forklift-baseline
+          for file in practice3d-core.js practice3d-specs.js; do
+            git show 141e5c92800c4f592e5b31fa4f274fe639786409:axiom0-casino/floor/"$file" > forklift-baseline/"$file"
+          done
+      - name: Reproduce baseline outside both bays
+        env:
+          SIMKIT_ASSET_DIR: forklift-baseline
+        run: node school-simulators/qa/forklift-bays-browser.mjs --baseline
+      - name: Candidate handling and graphics recovery
+        if: success() || failure()
+        run: node school-simulators/qa/forklift-bays-browser.mjs
+      - name: Existing simulator and Worker tests
+        if: success() || failure()
+        run: |
+          npm --prefix institute run test:simkit
+          npm --prefix institute test
+          node --test school-simulators/worker.test.mjs school-simulators/immersive.test.mjs
+      - name: Existing school action rooms
+        if: success() || failure()
+        run: node school-simulators/immersive-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simkit-forklift-evidence
+          path: simkit-forklift-evidence/

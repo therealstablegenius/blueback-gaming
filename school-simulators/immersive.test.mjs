@@ -29,3 +29,32 @@ test('helicopter lifts, turns, translates and lands',()=>{let s=createVehicle('h
 test('fixed wing responds to pitch and bank',()=>{let s=createVehicle('aircraft'),start=s.y;for(let i=0;i<120;i++)stepVehicle('aircraft',s,{pitch:.8,roll:.5,power:.2},.02);assert(s.y>start&&s.yaw>0&&Math.hypot(s.x,s.z)>20);});
 
 test('blocked obstacle contact and incorrect physical placements do not award credit',()=>{const spec=LABS.yard,r=createRun(spec);r.selected='vehicle';const v=r.objects.vehicle,c=r.objects.cone1;v.x=c.x-2;v.z=c.z;assert.equal(moveObject(r,'vehicle','right',2,spec).ok,false);assert.equal(r.collisions,1);assert.equal(completeGoal(r,spec).ok,false);assert.equal(r.step,0);});
+
+test('forklift handling needs current bay presence after each checkpoint',()=>{
+ const spec=LABS.forklift,r=createRun(spec);
+ r.selected='vehicle';
+ const move=(direction,amount)=>assert.ok(moveObject(r,'vehicle',direction,amount,spec).ok);
+ const act=()=>completeGoal(r,spec);
+ move('north',13);move('right',3);
+ assert.ok(act().ok);
+ move('left',2);
+ let saved=structuredClone(r);
+ assert.equal(act().ok,false);
+ assert.deepEqual(r,saved);
+ move('right',2);
+ assert.ok(act().ok);assert.equal(r.cargo,'pallet');
+ move('right',12);
+ assert.ok(act().ok);
+ move('north',2);
+ saved=structuredClone(r);
+ assert.equal(act().ok,false);
+ assert.deepEqual(r,saved);
+ move('south',2);
+ assert.ok(act().ok);
+ const {pallet,drop}=r.objects;
+ assert.equal(r.cargo,null);
+ assert.deepEqual([pallet.x,pallet.y,pallet.z],[drop.x,drop.y,drop.z]);
+ move('south',12);move('right',1);
+ assert.ok(act().ok);assert.ok(r.completed);
+ assert.deepEqual([pallet.x,pallet.y,pallet.z],[drop.x,drop.y,drop.z]);
+});
