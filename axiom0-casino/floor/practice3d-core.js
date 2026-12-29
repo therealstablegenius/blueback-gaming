@@ -46,9 +46,12 @@ export function completeGoal(r,spec,external){
   if(!o.inspected||!o.fault)return{ok:false,note:'Inspect the simulated discrepancy first.'};
   o.reported=true;o.state='reported';success=true;note='Observed discrepancy recorded.';
  }else if(goal.kind==='operate'){
+  // A completed checkpoint is historical evidence. Handling still requires physical presence.
+  const bay=['attach','release'].includes(goal.operation)&&goal.target?r.objects[goal.target]:null;
+  if(bay&&!near(o,bay,goal.radius||1.5))return{ok:false,note:'Move '+o.label+' back into '+bay.label+'.'};
   if(goal.operation==='load'){r.cargo='material';Object.assign(r.objects.material,{x:o.x,y:1,z:o.z});}
   if(goal.operation==='attach'){r.cargo=goal.cargo;Object.assign(r.objects[goal.cargo],{x:o.x,y:.65,z:o.z});}
-  if(goal.operation==='unload'||goal.operation==='release'){if(!r.cargo)return{ok:false,note:'No virtual cargo attached.'};Object.assign(r.objects[r.cargo],{x:o.x+1.8,y:0,z:o.z});r.cargo=null;}
+  if(goal.operation==='unload'||goal.operation==='release'){if(!r.cargo)return{ok:false,note:'No virtual cargo attached.'};const releasedAt=bay?{x:bay.x,y:bay.y,z:bay.z}:{x:o.x+1.8,y:0,z:o.z};Object.assign(r.objects[r.cargo],releasedAt);r.cargo=null;}
   success=true;o.state=goal.operation;note='Virtual '+goal.operation+' operation recorded.';
  }else if(goal.kind==='market'||goal.kind==='ledger'){
   if(!external?.ok)return{ok:false,note:external?.note||'Complete the virtual system operation.'};
