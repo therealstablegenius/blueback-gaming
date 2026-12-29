@@ -1,0 +1,58 @@
+name: Casino cabinet narration-switch reserve verification
+on:
+  pull_request:
+    paths:
+      - 'public/app.js'
+      - 'test-cabinet-narration-switch.mjs'
+      - 'deploy/check-cabinet-narration-switch.py'
+      - '.github/workflows/casino-cabinet-narration-switch-reserve.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    if: github.head_ref == 'reserve/casino-cabinet-narration-switch-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - name: Confirm original source fails and repaired source passes
+        run: |
+          git show 2aa1d743569ecb0082b68a746a154d8cfb7dbff6:public/app.js > /tmp/before-app.js
+          if node test-cabinet-narration-switch.mjs /tmp/before-app.js > /tmp/before-cabinet.log 2>&1; then cat /tmp/before-cabinet.log; exit 1; fi
+          cat /tmp/before-cabinet.log
+          grep -q '"staleReplayRequests":96,"staleLateStarts":48' /tmp/before-cabinet.log
+          node --check public/app.js
+          node test-cabinet-narration-switch.mjs
+      - name: Repository regression
+        if: success() || failure()
+        run: npm test
+      - name: Release regression
+        if: success() || failure()
+        run: npm run test:release
+      - name: SaaS regression
+        if: success() || failure()
+        run: npm run test:saas
+      - name: Build disposable casino
+        if: success() || failure()
+        id: build
+        run: npm run build:casino
+      - name: Install Chromium
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        id: browser
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Desktop and mobile isolated verified machine switch
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        run: python deploy/check-cabinet-narration-switch.py
+      - name: Full isolated browser audio diagnostic
+        if: (success() || failure()) && steps.browser.outcome == 'success'
+        run: python deploy/check-audio.py
