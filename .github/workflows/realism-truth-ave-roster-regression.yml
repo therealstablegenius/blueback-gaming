@@ -1,0 +1,45 @@
+name: Truth Ave roster regression (reserve test only)
+on:
+  pull_request:
+    paths:
+      - 'test-simkit.mjs'
+      - '.github/workflows/realism-truth-ave-roster-regression.yml'
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.head_ref == 'realism/truth-ave-roster-regression-20261229-0847' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Prove the source tree is untouched and reproduce the parent failing test
+        shell: bash
+        run: |
+          BASE='ae35d3e95b35d56969e3403bc2101511ec133dbc'
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          expected="$(printf '%s\n' '.github/workflows/realism-truth-ave-roster-regression.yml' 'docs/realism-evidence/2026-12-29-truth-ave-roster-regression.md' 'test-simkit.mjs' | sort)"
+          actual="$(git diff --name-only "$BASE" HEAD | sort)"
+          test "$actual" = "$expected"
+          git diff --exit-code "$BASE" HEAD -- axiom0-casino public src engine maps simkit riverboat deploy
+          git show "$BASE:test-simkit.mjs" > "$RUNNER_TEMP/test-simkit-parent.mjs"
+          set +e
+          node --test "$RUNNER_TEMP/test-simkit-parent.mjs" > "$RUNNER_TEMP/parent-results.txt" 2>&1
+          status=$?
+          set -e
+          cat "$RUNNER_TEMP/parent-results.txt"
+          test "$status" = 1
+          grep -F 'six street jobs and 28 existing episodes' "$RUNNER_TEMP/parent-results.txt"
+          grep -F '35 !== 34' "$RUNNER_TEMP/parent-results.txt"
+          grep -E '(^|[[:space:]])fail 1$' "$RUNNER_TEMP/parent-results.txt"
+      - name: Run unchanged runtime with strengthened exact roster regression
+        run: |
+          node --check test-simkit.mjs
+          node --test test-simkit.mjs
