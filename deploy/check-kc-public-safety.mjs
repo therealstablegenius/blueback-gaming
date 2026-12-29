@@ -7,6 +7,40 @@ import { MachineCore } from '../src/machine.ts';
 import { localServer, openStore } from '../local.mjs';
 import { fakeSources } from './kc-fixture.mjs';
 
+// Keep startup failure evidence bounded and local. Never read response bodies,
+// external resource contents or browser storage. Strip query strings from
+// URLs in diagnostic messages; never include request/response bodies.
+function diagnosticText(value, origin) {
+  return String(value).replace(/https?:\/\/[^\s"'<>]+/g, raw => {
+    try {
+      const url = new URL(raw);
+      return url.origin === origin ? url.pathname : '[external URL]';
+    } catch { return '[URL]'; }
+  }).slice(0, 400);
+}
+function bootDiagnostics(page, origin) {
+  const evidence = { consoleErrors: [], failedLocalScripts: [], domReady: false };
+  const keep = (list, value) => { if (list.length < 12) list.push(diagnosticText(value, origin)); };
+  const localScript = request => {
+    if (!['script', 'document'].includes(request.resourceType())) return null;
+    const url = new URL(request.url());
+    return url.origin === origin ? url.pathname : null;
+  };
+  page.on('domcontentloaded', () => { evidence.domReady = true; });
+  page.on('console', msg => {
+    if (msg.type() === 'error') keep(evidence.consoleErrors, msg.text());
+  });
+  page.on('response', response => {
+    const path = localScript(response.request());
+    if (path && response.status() >= 400) keep(evidence.failedLocalScripts, response.status() + ' ' + path);
+  });
+  page.on('requestfailed', request => {
+    const path = localScript(request);
+    if (path) keep(evidence.failedLocalScripts, 'request failed ' + path);
+  });
+  return evidence;
+}
+
 const store = openStore(), cache = new Map();
 const server = localServer(new MachineCore(store), {
   assetsDir: 'dist-casino', kcFetch: fakeSources(),
@@ -34,8 +68,19 @@ try {
   const page = await ctx.newPage();
   await page.routeWebSocket('**/*', ws => ws.close());
   page.on('pageerror', e => pageErrors.push(e.message));
-  await page.goto(origin + '/kc-3d?quality=low', { waitUntil: 'domcontentloaded', timeout: 45000 });
-  await page.waitForFunction(() => !!window.KC3D?.callManager, null, { timeout: 120000 });
+  const startup = bootDiagnostics(page, origin);
+  try {
+    await page.goto(origin + '/kc-3d?quality=low', { waitUntil: 'domcontentloaded', timeout: 45000 });
+    await page.waitForFunction(() => !!window.KC3D?.callManager, null, { timeout: 120000 });
+  } catch (error) {
+    // Failure evidence only; the gate still fails on the original exception.
+    // No external requests, page body, location, session state or feed data.
+    console.error('KC 3D startup diagnostics (loopback fixture): ' + JSON.stringify({
+      ...startup, pageErrorCount: pageErrors.length, pageErrors: pageErrors.slice(0, 12).map(message => diagnosticText(message, origin)),
+      radioAttemptCount: radioAttempts.length,
+    }));
+    throw error;
+  }
   const launcher = page.getByRole('button', { name: 'Public safety calls', exact: true });
   const dialog = page.getByRole('dialog', { name: 'Public safety call manager' });
   await launcher.click();
