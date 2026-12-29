@@ -29,12 +29,8 @@ try{
       try{
         await ctx.route('**/*',async route=>{const url=new URL(route.request().url());if(url.origin!==origin&&url.protocol!=='blob:'&&url.protocol!=='data:')return route.abort();if(url.pathname==='/casino-floor/killa-city.js')return route.fulfill({status:200,contentType:'application/javascript',body:variant==='before'?baseline:candidate});return route.continue();});
         await ctx.addInitScript(()=>{
-          let seed=731992,now=1000,queue=[],id=0;
+          let seed=731992;
           Math.random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
-          performance.now=()=>now;
-          window.requestAnimationFrame=fn=>{queue.push([++id,fn]);return id;};
-          window.cancelAnimationFrame=x=>{queue=queue.filter(q=>q[0]!==x);};
-          window.__step=n=>{for(let i=0;i<n;i++){now+=1000/30;for(const [,fn] of queue.splice(0))fn(now);}};
           // Browser fixture only: neutralize headless pointer-lock permission, not keys or touch movement.
           HTMLCanvasElement.prototype.requestPointerLock=()=>Promise.resolve();
         });
@@ -42,21 +38,25 @@ try{
         await page.clock.setFixedTime(new Date('2026-06-15T17:00:00Z'));
         await page.goto(origin+'/casino-floor/killa-city.html?kit=off&sky=night&wx=clear'+(low?'&quality=low':''),{waitUntil:'load',timeout:120000});
         await poll(page,()=>!!globalThis.KillaCity);
-        await page.waitForTimeout(1200); await page.evaluate(()=>__step(3));
+        await page.waitForTimeout(1500);
         const deploy=page.locator('#btn-deploy-solo'); if(mobile)await deploy.tap({force:true});else await deploy.click({force:true});
         await poll(page,()=>KillaCity.state.phase==='playing'&&!KillaCity.state.online);
-        await page.evaluate(()=>{KillaCity.core.setPosition(0,30);KillaCity.look(0,0);__step(2);});
+        await page.evaluate(()=>{KillaCity.core.setPosition(0,30);KillaCity.look(0,0);document.activeElement?.blur();});
+        const initialTick=await page.evaluate(()=>KillaCity.core.tick);
+        await page.waitForFunction(t=>KillaCity.core.tick>t,initialTick,{timeout:15000});
         const from=await page.evaluate(()=>[KillaCity.core.x,KillaCity.core.z]);
+        console.log(device,variant,'motion start',from,'tick',await page.evaluate(()=>KillaCity.core.tick));
         if(mobile){
           const r=await page.locator('#stick').boundingBox();assert.ok(r);
           const cdp=await ctx.newCDPSession(page),x=r.x+r.width/2,y=r.y+r.height/2;
           await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
           await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x,y:y-40}]});
-          await page.evaluate(()=>__step(24));
+          await page.waitForFunction(([x,z])=>Math.hypot(KillaCity.core.x-x,KillaCity.core.z-z)>0.2,from,{timeout:15000});
           await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-        }else{await page.keyboard.down('KeyW');await page.evaluate(()=>__step(24));await page.keyboard.up('KeyW');}
+        }else{await page.keyboard.down('KeyW');await page.waitForFunction(([x,z])=>Math.hypot(KillaCity.core.x-x,KillaCity.core.z-z)>0.2,from,{timeout:15000});await page.keyboard.up('KeyW');}
         const to=await page.evaluate(()=>[KillaCity.core.x,KillaCity.core.z]);
         assert.ok(Math.hypot(to[0]-from[0],to[1]-from[1])>0.2,'actual movement');
+        console.log(device,variant,'motion end',to);
         if(mobile){await page.locator('#touch [data-t="more"]').tap({force:true});
           await page.locator('#touch [data-t="pause"]').tap({force:true});}else await page.keyboard.press('KeyP');
         await poll(page,()=>KillaCity.state.paused);
@@ -67,11 +67,11 @@ try{
           camera.position.set(-16,9.3,42.5);camera.lookAt(-16,0.65,34);camera.updateMatrixWorld();
           // Hide HUD only for capture; restore immediately afterwards.
           const style=document.createElement('style');style.id='fixture-hide';style.textContent='body > :not(#tv-stage) { visibility: hidden !important; } #tv-stage, #tv-stage canvas { visibility: visible !important; }';document.head.append(style);
-          __step(3);
           return {camera:camera.position.toArray(),quat:camera.quaternion.toArray(),type:body.geometry.type,triangles:body.geometry.index.count/3};
         });
         assert.equal(picture.type,variant==='before'?'CylinderGeometry':'LatheGeometry');
         assert.equal(picture.triangles,variant==='before'?128:low?256:512);
+        await page.waitForTimeout(400);
         const png=await page.screenshot({timeout:60000,caret:'hide'});assert.ok(png.length>5000);
         writeFileSync(resolve(output,device+'-'+variant+'.png'),png);
         await page.evaluate(()=>document.querySelector('#fixture-hide').remove());
