@@ -1,0 +1,195 @@
+{
+  "date": "2026-12-29",
+  "timezone": "America/Chicago",
+  "base": "958da5fbdb6e71c58cf9a2c241d584d047e04043",
+  "method": "V8 synchronous evaluation, stripped ESM import/export, minimal assertion adapter; native Node unavailable",
+  "tests": [
+    {
+      "name": "canonical conversion and provisional status",
+      "pass": true
+    },
+    {
+      "name": "international foot conversion within binary64 tolerance",
+      "pass": true
+    },
+    {
+      "name": "approved zero accepted",
+      "pass": true
+    },
+    {
+      "name": "refresh policy is proposal only",
+      "pass": true
+    },
+    {
+      "name": "fixture flag required",
+      "pass": true
+    },
+    {
+      "name": "fixed endpoint required",
+      "pass": true
+    },
+    {
+      "name": "rate limited is held",
+      "pass": true
+    },
+    {
+      "name": "failed request held",
+      "pass": true
+    },
+    {
+      "name": "receipt future held",
+      "pass": true
+    },
+    {
+      "name": "invalid clocks held",
+      "pass": true
+    },
+    {
+      "name": "wrong site rejected",
+      "pass": true
+    },
+    {
+      "name": "wrong parameter rejected",
+      "pass": true
+    },
+    {
+      "name": "wrong statistic rejected",
+      "pass": true
+    },
+    {
+      "name": "unknown series rejected",
+      "pass": true
+    },
+    {
+      "name": "unconfirmed unit rejected",
+      "pass": true
+    },
+    {
+      "name": "unknown approval rejected",
+      "pass": true
+    },
+    {
+      "name": "qualifier missing or flagged rejected",
+      "pass": true
+    },
+    {
+      "name": "ambiguous and empty collections held",
+      "pass": true
+    },
+    {
+      "name": "bad feature shape held",
+      "pass": true
+    },
+    {
+      "name": "invalid timestamp and rollover rejected",
+      "pass": true
+    },
+    {
+      "name": "observation later than receipt rejected",
+      "pass": true
+    },
+    {
+      "name": "exact expiry accepted",
+      "pass": true
+    },
+    {
+      "name": "old source cannot be refreshed by last_modified and receipt",
+      "pass": true
+    },
+    {
+      "name": "missing observation cannot be replaced by last_modified",
+      "pass": true
+    },
+    {
+      "name": "noncanonical values held",
+      "pass": true
+    },
+    {
+      "name": "out of synthetic envelope held",
+      "pass": true
+    },
+    {
+      "name": "no raw payload, raw IDs, geometry or operational inference returned",
+      "pass": true
+    }
+  ],
+  "mutations": [
+    {
+      "name": "receipt age substitution",
+      "rejected": true,
+      "failedTests": [
+        "canonical conversion and provisional status",
+        "old source cannot be refreshed by last_modified and receipt"
+      ]
+    },
+    {
+      "name": "unit guard off",
+      "rejected": true,
+      "failedTests": [
+        "unconfirmed unit rejected"
+      ]
+    },
+    {
+      "name": "site guard off",
+      "rejected": true,
+      "failedTests": [
+        "wrong site rejected"
+      ]
+    },
+    {
+      "name": "series guard off",
+      "rejected": true,
+      "failedTests": [
+        "unknown series rejected"
+      ]
+    },
+    {
+      "name": "fixture guard off",
+      "rejected": true,
+      "failedTests": [
+        "fixture flag required"
+      ]
+    },
+    {
+      "name": "provisional mislabeled",
+      "rejected": true,
+      "failedTests": [
+        "canonical conversion and provisional status"
+      ]
+    },
+    {
+      "name": "live eligible",
+      "rejected": true,
+      "failedTests": [
+        "canonical conversion and provisional status",
+        "fixture flag required",
+        "fixed endpoint required",
+        "rate limited is held",
+        "failed request held",
+        "receipt future held",
+        "invalid clocks held",
+        "wrong site rejected",
+        "wrong parameter rejected",
+        "wrong statistic rejected",
+        "unknown series rejected",
+        "unconfirmed unit rejected",
+        "unknown approval rejected",
+        "qualifier missing or flagged rejected",
+        "ambiguous and empty collections held",
+        "bad feature shape held",
+        "invalid timestamp and rollover rejected",
+        "observation later than receipt rejected",
+        "old source cannot be refreshed by last_modified and receipt",
+        "missing observation cannot be replaced by last_modified",
+        "noncanonical values held",
+        "out of synthetic envelope held"
+      ]
+    }
+  ],
+  "nativeNode": false,
+  "browser": false,
+  "actualProviderResponse": false,
+  "productionWired": false,
+  "deploy": false,
+  "sourceLabel": "synthetic-only"
+}
