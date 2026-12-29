@@ -5,6 +5,7 @@ on:
       - '.github/workflows/casino-public-readonly-reserve.yml'
       - 'deploy/check-casino-public-readonly.py'
       - 'deploy/compare-casino-public-cabinets.py'
+      - 'deploy/compare-casino-public-lanes.py'
 permissions:
   contents: read
 jobs:
@@ -20,6 +21,7 @@ jobs:
           sparse-checkout: |
             deploy/check-casino-public-readonly.py
             deploy/compare-casino-public-cabinets.py
+            deploy/compare-casino-public-lanes.py
           sparse-checkout-cone-mode: false
       - name: GET-only public origin, bounded retry and manifest SHA-256
         run: python3 deploy/check-casino-public-readonly.py
@@ -44,6 +46,9 @@ jobs:
       - name: Compare exact local HTML and served manifest bytes, log metrics only
         if: always()
         run: python3 deploy/compare-casino-public-cabinets.py pinned-baseline/dist-casino
+      - name: Bracket manifest and compare JS payload stamps and published Don assembly
+        if: always()
+        run: python3 deploy/compare-casino-public-lanes.py pinned-baseline/dist-casino
       - uses: actions/upload-artifact@v4
         if: always()
         with:
