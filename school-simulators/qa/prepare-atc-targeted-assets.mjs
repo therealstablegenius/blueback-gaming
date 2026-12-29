@@ -1,0 +1,20 @@
+// Build offline test assets from #455, not a deploy. Run in a disposable checkout.
+import assert from 'node:assert/strict';
+import {execFileSync} from 'node:child_process';
+import {existsSync,cpSync,readFileSync,writeFileSync} from 'node:fs';
+import {join} from 'node:path';
+const school='194eb8022aa24a0db9316f13481be3345e9e14d1',occupancy='7fab0eec516676bf2a00159652b1cc61b1e6e51b',recovery='141e5c92800c4f592e5b31fa4f274fe639786409';
+const show=(sha,file)=>execFileSync('git',['show',sha+':axiom0-casino/floor/'+file],{maxBuffer:4*1024*1024});
+const files=['practice3d-core.js','practice3d-specs.js','practice3d.js'];
+for(const file of files)assert.deepEqual(readFileSync(join('axiom0-casino/floor',file)),show(occupancy,file),'checkout must retain exact #455 source');
+for(const dir of ['baseline-assets','atc-assets','paired-assets'])assert(!existsSync(dir),'use a clean disposable checkout: '+dir);
+execFileSync(process.execPath,['school-simulators/build.mjs'],{stdio:'inherit'});
+cpSync('dist-school-preview/casino-floor','atc-assets',{recursive:true});
+cpSync('atc-assets','baseline-assets',{recursive:true});
+for(const file of files)writeFileSync(join('baseline-assets',file),show(school,file));
+cpSync('atc-assets','paired-assets',{recursive:true});
+writeFileSync('paired-assets/practice3d.html',show(recovery,'practice3d.html'));
+const source=show(recovery,'practice3d.js').toString(),old='moveTo(run,drag.key,point.x,point.z,spec);render();',replace="const result=moveTo(run,drag.key,point.x,point.z,spec);if(spec.occupiedZoneRadius&&!result.ok)$('feedback').textContent=result.note;render();";
+assert.equal(source.split(old).length,2,'conflicting shared pointer line changed — stop and inspect');
+writeFileSync('paired-assets/practice3d.js',source.replace(old,replace));
+console.log('Prepared 3 isolated asset sets; no runtime write in checkout; no production access.');

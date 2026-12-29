@@ -1,0 +1,1804 @@
+{
+  "baseline-initial": {
+    "browser": "158.0.8127.0",
+    "results": [
+      {
+        "variant": "baseline",
+        "mobile": false,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport",
+          "physical B drag and confirmation, premature rejected",
+          "actual swept drag against placed token"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "blockedDrag": {
+          "before": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "after": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -8.000000518823061,
+            "z": -4.999998677101992,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "contacts": 0,
+          "distanceDelta": 12.041593217377994
+        },
+        "storage": {
+          "local": 0,
+          "session": 0
+        },
+        "pass": true
+      },
+      {
+        "variant": "baseline",
+        "mobile": true,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "pass": false,
+        "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at check (file:///tmp/simkit1430/school-simulators/qa-atc-independent.mjs:36:190)\n    at async file:///tmp/simkit1430/school-simulators/qa-atc-independent.mjs:80:234"
+      }
+    ]
+  },
+  "baseline-retry": {
+    "browser": "158.0.8127.0",
+    "results": [
+      {
+        "variant": "baseline",
+        "mobile": true,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "pass": false,
+        "error": "page.waitForFunction: Timeout 6000ms exceeded.\n    at check (/tmp/simkit1430/school-simulators/qa-atc-independent.mjs:36:163)\n    at async file:///tmp/simkit1430/school-simulators/qa-atc-independent.mjs:80:273"
+      }
+    ]
+  },
+  "baseline-debug": {
+    "browser": "158.0.8127.0",
+    "results": [
+      {
+        "variant": "baseline",
+        "mobile": true,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "firstMove": {
+          "selected": "b",
+          "pos": {
+            "id": "b",
+            "label": "Training aircraft B",
+            "model": "plane",
+            "x": -7.999999123401622,
+            "z": -4.999999152680584,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "target": {
+            "id": "hold",
+            "label": "Holding zone",
+            "model": "target",
+            "x": -8,
+            "z": -5,
+            "y": 0,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "firstConfirm": {
+          "feedback": "Move Training aircraft B closer to Holding zone.",
+          "actionDisabled": false,
+          "state": {
+            "step": 0,
+            "objects": {
+              "a": {
+                "id": "a",
+                "label": "Training aircraft A",
+                "model": "plane",
+                "x": -9,
+                "z": 7,
+                "y": 0,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "b": {
+                "id": "b",
+                "label": "Training aircraft B",
+                "model": "plane",
+                "x": -7.999999123401622,
+                "z": -4.999999152680584,
+                "y": 0,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "c": {
+                "id": "c",
+                "label": "Training aircraft C",
+                "model": "plane",
+                "x": 9,
+                "z": 7,
+                "y": 0,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "hold": {
+                "id": "hold",
+                "label": "Holding zone",
+                "model": "target",
+                "x": -8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "taxi": {
+                "id": "taxi",
+                "label": "Taxi zone",
+                "model": "target",
+                "x": 0,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "stand": {
+                "id": "stand",
+                "label": "Parking zone",
+                "model": "target",
+                "x": 8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "tower": {
+                "id": "tower",
+                "label": "Control tower",
+                "model": "tower",
+                "x": 9,
+                "z": -8,
+                "y": 0,
+                "fixed": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              }
+            },
+            "selected": "b",
+            "distance": 14.422203910594297,
+            "collisions": 0,
+            "actions": [],
+            "counts": {},
+            "cargo": null,
+            "completed": false
+          }
+        },
+        "pass": false,
+        "error": "page.waitForFunction: Timeout 6000ms exceeded.\n    at check (/tmp/simkit1430/school-simulators/qa-atc-independent.mjs:36:274)\n    at async file:///tmp/simkit1430/school-simulators/qa-atc-independent.mjs:80:273"
+      }
+    ]
+  },
+  "baseline": {
+    "browser": "158.0.8127.0",
+    "results": [
+      {
+        "variant": "baseline",
+        "mobile": true,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport",
+          "physical B drag and confirmation, premature rejected",
+          "actual swept drag against placed token"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "actionHit": "action",
+        "firstMove": {
+          "selected": "b",
+          "pos": {
+            "id": "b",
+            "label": "Training aircraft B",
+            "model": "plane",
+            "x": -7.999999123401622,
+            "z": -4.999999152680584,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "target": {
+            "id": "hold",
+            "label": "Holding zone",
+            "model": "target",
+            "x": -8,
+            "z": -5,
+            "y": 0,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "blockedDrag": {
+          "before": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "after": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -7.999999123401622,
+            "z": -4.999999152680584,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "contacts": 0,
+          "distanceDelta": 12.041593807197296
+        },
+        "storage": {
+          "local": 0,
+          "session": 0
+        },
+        "pass": true
+      }
+    ]
+  },
+  "atc-initial": {
+    "browser": "158.0.8127.0",
+    "results": [
+      {
+        "variant": "atc",
+        "mobile": false,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport",
+          "physical B drag and confirmation, premature rejected",
+          "actual swept drag against placed token",
+          "keyboard/touch north gesture blocked at occupied disc",
+          "confirmed known blocked recovery and task mutation when lost"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "blockedDrag": {
+          "before": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "after": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "contacts": 1,
+          "distanceDelta": 0
+        },
+        "direction": {
+          "contacts": 2,
+          "pos": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -7.999999924430469,
+            "z": -3.3999990007927128,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "lossControls": {
+          "actionDisabled": false,
+          "movementDisabled": false,
+          "status": "3D interrupted \u2014 reload to resume",
+          "drawsBefore": 4482
+        },
+        "noRestoredDraw": true,
+        "storage": {
+          "local": 0,
+          "session": 0
+        },
+        "pass": true
+      },
+      {
+        "variant": "atc",
+        "mobile": true,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport",
+          "physical B drag and confirmation, premature rejected",
+          "actual swept drag against placed token",
+          "keyboard/touch north gesture blocked at occupied disc",
+          "confirmed known blocked recovery and task mutation when lost"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "blockedDrag": {
+          "before": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "after": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "contacts": 1,
+          "distanceDelta": 0
+        },
+        "direction": {
+          "contacts": 2,
+          "pos": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -8.000000895105984,
+            "z": -3.240000781561511,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "lossControls": {
+          "actionDisabled": false,
+          "movementDisabled": false,
+          "status": "3D interrupted \u2014 reload to resume",
+          "drawsBefore": 6453
+        },
+        "noRestoredDraw": true,
+        "storage": {
+          "local": 0,
+          "session": 0
+        },
+        "pass": true
+      }
+    ]
+  },
+  "paired-initial": {
+    "browser": "158.0.8127.0",
+    "results": [
+      {
+        "variant": "paired",
+        "mobile": false,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport",
+          "physical B drag and confirmation, premature rejected",
+          "actual swept drag against placed token",
+          "keyboard/touch north gesture blocked at occupied disc",
+          "held during context loss, actual draw after resume, full three-task completion"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "blockedDrag": {
+          "before": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "after": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "contacts": 1,
+          "distanceDelta": 0
+        },
+        "direction": {
+          "contacts": 2,
+          "pos": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -7.999999924430469,
+            "z": -3.3999990007927128,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "lossControls": {
+          "actionDisabled": true,
+          "movementDisabled": true,
+          "status": "3D interrupted \u00b7 waiting for graphics recovery",
+          "drawsBefore": 4023
+        },
+        "final": {
+          "lab": "atc",
+          "trainingOnly": true,
+          "run": {
+            "step": 3,
+            "objects": {
+              "a": {
+                "id": "a",
+                "label": "Training aircraft A",
+                "model": "plane",
+                "x": 0,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "b": {
+                "id": "b",
+                "label": "Training aircraft B",
+                "model": "plane",
+                "x": -8,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "c": {
+                "id": "c",
+                "label": "Training aircraft C",
+                "model": "plane",
+                "x": 8,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "hold": {
+                "id": "hold",
+                "label": "Holding zone",
+                "model": "target",
+                "x": -8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "taxi": {
+                "id": "taxi",
+                "label": "Taxi zone",
+                "model": "target",
+                "x": 0,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "stand": {
+                "id": "stand",
+                "label": "Parking zone",
+                "model": "target",
+                "x": 8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "tower": {
+                "id": "tower",
+                "label": "Control tower",
+                "model": "tower",
+                "x": 9,
+                "z": -8,
+                "y": 0,
+                "fixed": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              }
+            },
+            "selected": "c",
+            "distance": 45.07761528209744,
+            "collisions": 2,
+            "actions": [
+              {
+                "step": 0,
+                "type": "place",
+                "id": "b",
+                "target": "hold",
+                "x": -8,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              },
+              {
+                "step": 1,
+                "type": "contact",
+                "id": "a",
+                "target": "b"
+              },
+              {
+                "step": 1,
+                "type": "contact",
+                "id": "a",
+                "target": "b"
+              },
+              {
+                "step": 1,
+                "type": "place",
+                "id": "a",
+                "target": "taxi",
+                "x": 0,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              },
+              {
+                "step": 2,
+                "type": "place",
+                "id": "c",
+                "target": "stand",
+                "x": 8,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              }
+            ],
+            "counts": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "cargo": null,
+            "completed": true,
+            "zoneContact": {}
+          },
+          "paper": null
+        },
+        "storage": {
+          "local": 0,
+          "session": 0
+        },
+        "pass": true
+      },
+      {
+        "variant": "paired",
+        "mobile": true,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport",
+          "physical B drag and confirmation, premature rejected",
+          "actual swept drag against placed token",
+          "keyboard/touch north gesture blocked at occupied disc",
+          "held during context loss, actual draw after resume, full three-task completion"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "blockedDrag": {
+          "before": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "after": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "contacts": 1,
+          "distanceDelta": 0
+        },
+        "direction": {
+          "contacts": 2,
+          "pos": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -8.000000895105984,
+            "z": -3.240000781561511,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "lossControls": {
+          "actionDisabled": true,
+          "movementDisabled": true,
+          "status": "3D interrupted \u00b7 waiting for graphics recovery",
+          "drawsBefore": 6129
+        },
+        "final": {
+          "lab": "atc",
+          "trainingOnly": true,
+          "run": {
+            "step": 3,
+            "objects": {
+              "a": {
+                "id": "a",
+                "label": "Training aircraft A",
+                "model": "plane",
+                "x": 0,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "b": {
+                "id": "b",
+                "label": "Training aircraft B",
+                "model": "plane",
+                "x": -8,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "c": {
+                "id": "c",
+                "label": "Training aircraft C",
+                "model": "plane",
+                "x": 8,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "hold": {
+                "id": "hold",
+                "label": "Holding zone",
+                "model": "target",
+                "x": -8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "taxi": {
+                "id": "taxi",
+                "label": "Taxi zone",
+                "model": "target",
+                "x": 0,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "stand": {
+                "id": "stand",
+                "label": "Parking zone",
+                "model": "target",
+                "x": 8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "tower": {
+                "id": "tower",
+                "label": "Control tower",
+                "model": "tower",
+                "x": 9,
+                "z": -8,
+                "y": 0,
+                "fixed": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              }
+            },
+            "selected": "c",
+            "distance": 44.95049775355014,
+            "collisions": 2,
+            "actions": [
+              {
+                "step": 0,
+                "type": "place",
+                "id": "b",
+                "target": "hold",
+                "x": -8,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              },
+              {
+                "step": 1,
+                "type": "contact",
+                "id": "a",
+                "target": "b"
+              },
+              {
+                "step": 1,
+                "type": "contact",
+                "id": "a",
+                "target": "b"
+              },
+              {
+                "step": 1,
+                "type": "place",
+                "id": "a",
+                "target": "taxi",
+                "x": 0,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              },
+              {
+                "step": 2,
+                "type": "place",
+                "id": "c",
+                "target": "stand",
+                "x": 8,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              }
+            ],
+            "counts": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "cargo": null,
+            "completed": true,
+            "zoneContact": {}
+          },
+          "paper": null
+        },
+        "storage": {
+          "local": 0,
+          "session": 0
+        },
+        "pass": true
+      }
+    ]
+  },
+  "paired-final": {
+    "browser": "158.0.8127.0",
+    "results": [
+      {
+        "variant": "paired",
+        "mobile": false,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport",
+          "physical B drag and confirmation, premature rejected",
+          "actual swept drag against placed token",
+          "keyboard/touch north gesture blocked at occupied disc",
+          "held during context loss, actual draw after resume, full three-task completion"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "firstMove": {
+          "selected": "b",
+          "pos": {
+            "id": "b",
+            "label": "Training aircraft B",
+            "model": "plane",
+            "x": -8.000000518823061,
+            "z": -4.999998677101992,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "target": {
+            "id": "hold",
+            "label": "Holding zone",
+            "model": "target",
+            "x": -8,
+            "z": -5,
+            "y": 0,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "blockedDrag": {
+          "before": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "after": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "contacts": 1,
+          "distanceDelta": 0
+        },
+        "direction": {
+          "contacts": 2,
+          "pos": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -7.999999924430469,
+            "z": -3.3999990007927128,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "lossControls": {
+          "actionDisabled": true,
+          "movementDisabled": true,
+          "status": "3D interrupted \u00b7 waiting for graphics recovery",
+          "drawsBefore": 4995
+        },
+        "final": {
+          "lab": "atc",
+          "trainingOnly": true,
+          "run": {
+            "step": 3,
+            "objects": {
+              "a": {
+                "id": "a",
+                "label": "Training aircraft A",
+                "model": "plane",
+                "x": 0,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "b": {
+                "id": "b",
+                "label": "Training aircraft B",
+                "model": "plane",
+                "x": -8,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "c": {
+                "id": "c",
+                "label": "Training aircraft C",
+                "model": "plane",
+                "x": 8,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "hold": {
+                "id": "hold",
+                "label": "Holding zone",
+                "model": "target",
+                "x": -8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "taxi": {
+                "id": "taxi",
+                "label": "Taxi zone",
+                "model": "target",
+                "x": 0,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "stand": {
+                "id": "stand",
+                "label": "Parking zone",
+                "model": "target",
+                "x": 8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "tower": {
+                "id": "tower",
+                "label": "Control tower",
+                "model": "tower",
+                "x": 9,
+                "z": -8,
+                "y": 0,
+                "fixed": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              }
+            },
+            "selected": "c",
+            "distance": 45.07761528209744,
+            "collisions": 2,
+            "actions": [
+              {
+                "step": 0,
+                "type": "place",
+                "id": "b",
+                "target": "hold",
+                "x": -8,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              },
+              {
+                "step": 1,
+                "type": "contact",
+                "id": "a",
+                "target": "b"
+              },
+              {
+                "step": 1,
+                "type": "contact",
+                "id": "a",
+                "target": "b"
+              },
+              {
+                "step": 1,
+                "type": "place",
+                "id": "a",
+                "target": "taxi",
+                "x": 0,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              },
+              {
+                "step": 2,
+                "type": "place",
+                "id": "c",
+                "target": "stand",
+                "x": 8,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              }
+            ],
+            "counts": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "cargo": null,
+            "completed": true,
+            "zoneContact": {}
+          },
+          "paper": null
+        },
+        "storage": {
+          "local": 0,
+          "session": 0
+        },
+        "pass": true
+      },
+      {
+        "variant": "paired",
+        "mobile": true,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "actionHit": "action",
+        "firstMove": {
+          "selected": "b",
+          "pos": {
+            "id": "b",
+            "label": "Training aircraft B",
+            "model": "plane",
+            "x": -7.999999123401622,
+            "z": -4.999999152680584,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "target": {
+            "id": "hold",
+            "label": "Holding zone",
+            "model": "target",
+            "x": -8,
+            "z": -5,
+            "y": 0,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "firstConfirm": {
+          "feedback": "Move Training aircraft B closer to Holding zone.",
+          "actionDisabled": false,
+          "state": {
+            "step": 0,
+            "objects": {
+              "a": {
+                "id": "a",
+                "label": "Training aircraft A",
+                "model": "plane",
+                "x": -9,
+                "z": 7,
+                "y": 0,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "b": {
+                "id": "b",
+                "label": "Training aircraft B",
+                "model": "plane",
+                "x": -7.999999123401622,
+                "z": -4.999999152680584,
+                "y": 0,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "c": {
+                "id": "c",
+                "label": "Training aircraft C",
+                "model": "plane",
+                "x": 9,
+                "z": 7,
+                "y": 0,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "hold": {
+                "id": "hold",
+                "label": "Holding zone",
+                "model": "target",
+                "x": -8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "taxi": {
+                "id": "taxi",
+                "label": "Taxi zone",
+                "model": "target",
+                "x": 0,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "stand": {
+                "id": "stand",
+                "label": "Parking zone",
+                "model": "target",
+                "x": 8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              },
+              "tower": {
+                "id": "tower",
+                "label": "Control tower",
+                "model": "tower",
+                "x": 9,
+                "z": -8,
+                "y": 0,
+                "fixed": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              }
+            },
+            "selected": "b",
+            "distance": 14.422203910594297,
+            "collisions": 0,
+            "actions": [],
+            "counts": {},
+            "cargo": null,
+            "completed": false
+          }
+        },
+        "pass": false,
+        "error": "page.waitForFunction: Timeout 6000ms exceeded.\n    at check (/tmp/simkit1430/school-simulators/qa/atc-targeted-browser.mjs:36:274)\n    at async file:///tmp/simkit1430/school-simulators/qa/atc-targeted-browser.mjs:80:267"
+      }
+    ]
+  },
+  "paired": {
+    "browser": "158.0.8127.0",
+    "results": [
+      {
+        "variant": "paired",
+        "mobile": true,
+        "checks": [
+          "legacy route, 3D draw, no Q&A, viewport",
+          "physical B drag and confirmation, premature rejected",
+          "actual swept drag against placed token",
+          "keyboard/touch north gesture blocked at occupied disc",
+          "held during context loss, actual draw after resume, full three-task completion"
+        ],
+        "errors": [],
+        "blockedRequests": [],
+        "requests": 17,
+        "actionHit": "action",
+        "firstMove": {
+          "selected": "b",
+          "pos": {
+            "id": "b",
+            "label": "Training aircraft B",
+            "model": "plane",
+            "x": -7.999999123401622,
+            "z": -4.999999152680584,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "target": {
+            "id": "hold",
+            "label": "Holding zone",
+            "model": "target",
+            "x": -8,
+            "z": -5,
+            "y": 0,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "touchRetries": 1,
+        "firstTapWithoutClick": [
+          [
+            "click",
+            "export",
+            "mouse",
+            3030.699999999255
+          ],
+          [
+            "pointerdown",
+            "view",
+            "touch",
+            3275.900000002235
+          ],
+          [
+            "pointerup",
+            "view",
+            "touch",
+            3360.300000000745
+          ],
+          [
+            "pointerdown",
+            "export",
+            "mouse",
+            3604.400000002235
+          ],
+          [
+            "pointerup",
+            "export",
+            "mouse",
+            3604.400000002235
+          ],
+          [
+            "click",
+            "export",
+            "mouse",
+            3604.400000002235
+          ],
+          [
+            "pointerdown",
+            "action",
+            "touch",
+            4302
+          ],
+          [
+            "pointerup",
+            "action",
+            "touch",
+            4302
+          ]
+        ],
+        "blockedDrag": {
+          "before": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "after": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -9,
+            "z": 7,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          },
+          "contacts": 1,
+          "distanceDelta": 0
+        },
+        "direction": {
+          "contacts": 2,
+          "pos": {
+            "id": "a",
+            "label": "Training aircraft A",
+            "model": "plane",
+            "x": -8.000000895105984,
+            "z": -3.240000781561511,
+            "y": 0,
+            "movable": true,
+            "heading": 0,
+            "inspected": false,
+            "reported": false,
+            "placed": false,
+            "state": "idle"
+          }
+        },
+        "lossControls": {
+          "actionDisabled": true,
+          "movementDisabled": true,
+          "status": "3D interrupted \u00b7 waiting for graphics recovery",
+          "drawsBefore": 10773
+        },
+        "final": {
+          "lab": "atc",
+          "trainingOnly": true,
+          "run": {
+            "step": 3,
+            "objects": {
+              "a": {
+                "id": "a",
+                "label": "Training aircraft A",
+                "model": "plane",
+                "x": 0,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "b": {
+                "id": "b",
+                "label": "Training aircraft B",
+                "model": "plane",
+                "x": -8,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "c": {
+                "id": "c",
+                "label": "Training aircraft C",
+                "model": "plane",
+                "x": 8,
+                "z": -5,
+                "y": 0.35,
+                "movable": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": true,
+                "state": "placed"
+              },
+              "hold": {
+                "id": "hold",
+                "label": "Holding zone",
+                "model": "target",
+                "x": -8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "taxi": {
+                "id": "taxi",
+                "label": "Taxi zone",
+                "model": "target",
+                "x": 0,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "stand": {
+                "id": "stand",
+                "label": "Parking zone",
+                "model": "target",
+                "x": 8,
+                "z": -5,
+                "y": 0,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "complete"
+              },
+              "tower": {
+                "id": "tower",
+                "label": "Control tower",
+                "model": "tower",
+                "x": 9,
+                "z": -8,
+                "y": 0,
+                "fixed": true,
+                "heading": 0,
+                "inspected": false,
+                "reported": false,
+                "placed": false,
+                "state": "idle"
+              }
+            },
+            "selected": "c",
+            "distance": 44.95049775355014,
+            "collisions": 2,
+            "actions": [
+              {
+                "step": 0,
+                "type": "place",
+                "id": "b",
+                "target": "hold",
+                "x": -8,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              },
+              {
+                "step": 1,
+                "type": "contact",
+                "id": "a",
+                "target": "b"
+              },
+              {
+                "step": 1,
+                "type": "contact",
+                "id": "a",
+                "target": "b"
+              },
+              {
+                "step": 1,
+                "type": "place",
+                "id": "a",
+                "target": "taxi",
+                "x": 0,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              },
+              {
+                "step": 2,
+                "type": "place",
+                "id": "c",
+                "target": "stand",
+                "x": 8,
+                "y": 0.35,
+                "z": -5,
+                "note": "Placement verified."
+              }
+            ],
+            "counts": {
+              "0": 1,
+              "1": 1,
+              "2": 1
+            },
+            "cargo": null,
+            "completed": true,
+            "zoneContact": {}
+          },
+          "paper": null
+        },
+        "eventTail": [
+          [
+            "click",
+            "export",
+            "mouse",
+            12107.800000000745
+          ],
+          [
+            "pointerdown",
+            "export",
+            "mouse",
+            12184.800000000745
+          ],
+          [
+            "pointerup",
+            "export",
+            "mouse",
+            12184.900000002235
+          ],
+          [
+            "click",
+            "export",
+            "mouse",
+            12184.900000002235
+          ],
+          [
+            "pointerdown",
+            "view",
+            "touch",
+            12390.10000000149
+          ],
+          [
+            "pointerup",
+            "view",
+            "touch",
+            12487.300000000745
+          ],
+          [
+            "pointerdown",
+            "export",
+            "mouse",
+            12715.300000000745
+          ],
+          [
+            "pointerup",
+            "export",
+            "mouse",
+            12715.300000000745
+          ],
+          [
+            "click",
+            "export",
+            "mouse",
+            12715.300000000745
+          ],
+          [
+            "pointerdown",
+            "action",
+            "touch",
+            13221.5
+          ],
+          [
+            "pointerup",
+            "action",
+            "touch",
+            13221.60000000149
+          ],
+          [
+            "click",
+            "action",
+            "touch",
+            13221.60000000149
+          ],
+          [
+            "pointerdown",
+            "export",
+            "mouse",
+            13742.900000002235
+          ],
+          [
+            "pointerup",
+            "export",
+            "mouse",
+            13743
+          ],
+          [
+            "click",
+            "export",
+            "mouse",
+            13743
+          ]
+        ],
+        "storage": {
+          "local": 0,
+          "session": 0
+        },
+        "pass": true
+      }
+    ]
+  },
+  "unitTests": {
+    "baseline": 48,
+    "paired": 48,
+    "atcSource": {
+      "occupiedPlacementBlocked": true,
+      "contactEpisodes": 2,
+      "completed": true,
+      "clearRunContacts": 0,
+      "validatedSpecs": 32,
+      "exportedEvents": 5
+    }
+  }
+}
