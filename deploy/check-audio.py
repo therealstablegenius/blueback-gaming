@@ -290,10 +290,6 @@ def check_table_radio_layout(browser, origin):
             activate(page.locator("#focus"))
             activate(action, trial=True)
             assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
-            # Confirm the actual action enters the normal disposable game pipeline.
-            with page.expect_response(lambda r: "/action" in r.url and r.request.method == "POST") as response:
-                activate(action)
-            assert response.value.ok
             # The provider stays blocked. Track the element's identity through fold.
             frame = dock.locator("iframe")
             expect(frame).to_have_count(1)
@@ -314,6 +310,10 @@ def check_table_radio_layout(browser, origin):
             expect(page.get_by_role("slider", name="Radio volume")).to_be_enabled()
             activate(music)
             expect_radio_folded(dock, music)
+            # Confirm the actual action enters the normal disposable game pipeline.
+            with page.expect_response(lambda r: "/action" in r.url and r.request.method == "POST") as response:
+                activate(action)
+            assert response.value.ok
         finally:
             page.close()
         print(f"{w}x{h} · radio on, table action reachable in focus and restore")
