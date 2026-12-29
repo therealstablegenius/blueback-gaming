@@ -2261,12 +2261,23 @@ const londonV100Ways = [
   [1069331416,"DUKE STREET HILL",[[-0.0863501,51.5058302],[-0.0864338,51.505841]],9],
   [1164042493,"DUKE STREET HILL",[[-0.0865231,51.5058541],[-0.0866085,51.5058668]],9],
 ];
+const londonV102Ways = [
+  [4253267,"BURLEIGH STREET",[[-0.1201147,51.5110098],[-0.1201707,51.5110653],[-0.1205981,51.5114914],[-0.1206218,51.5115085],[-0.1206443,51.5115248]],9],
+  [825296941,"STRAND",[[-0.1197175,51.5110773],[-0.119768,51.5110599],[-0.1203144,51.5108736]],9],
+  [828837335,"STRAND",[[-0.1197337,51.5111529],[-0.1195975,51.511205],[-0.1195388,51.5112247],[-0.1194569,51.5112578],[-0.1194149,51.5112742],[-0.1192477,51.5112718]],9],
+  [200596451,"STRAND",[[-0.1201147,51.5110098],[-0.1198927,51.5110961],[-0.1198308,51.5111183],[-0.1197337,51.5111529]],9],
+  [208169795,"STRAND",[[-0.1193931,51.5111823],[-0.1196481,51.5110986],[-0.1197175,51.5110773]],9],
+  [974868994,"STRAND",[[-0.1191355,51.5113324],[-0.1190683,51.5113789],[-0.1190433,51.5113981],[-0.1190159,51.5114247],[-0.1190055,51.5114407],[-0.1189863,51.5114702],[-0.1189767,51.5114855]],9],
+  [154986825,"STRAND",[[-0.1192477,51.5112718],[-0.1193312,51.5112039],[-0.1193931,51.5111823]],9],
+  [974889688,"STRAND",[[-0.1192477,51.5112718],[-0.1191812,51.5113053]],9],
+  [974889686,"STRAND",[[-0.1191812,51.5113053],[-0.1191355,51.5113324]],9],
+];
 // Earlier bundles use name suppression to avoid overlapping their legacy approximations.
 const londonLegacyStreetKeys = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways].map(([,name]) => streetKey(name)));
-const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways].map(([,name]) => streetKey(name)));
+const londonPartialStreetKeys = new Set([...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways,...londonV102Ways].map(([,name]) => streetKey(name)));
 const capeTownWayIds = new Set(localCityWays.cpt.map(([id]) => id));
 const londonCrossingWayIds = new Set([...sourceLondonCrossings,...sourceLondonFootbridges].map(([id])=>id));
-const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
+const londonWayIds = new Set([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways,...londonV102Ways,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
 
 export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
@@ -2484,7 +2495,7 @@ export class KCMOStreetAtlasEngine {
   }
 
   _buildLondonStreets() {
-    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways].filter(([id])=>!londonCrossingWayIds.has(id)));
+    this._buildLocalSurfaceStreets([...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways,...londonV102Ways].filter(([id])=>!londonCrossingWayIds.has(id)));
     const beforeCrossings=this.roadSegments.length;
     for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
       const [sourceWayId,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
@@ -2502,7 +2513,7 @@ export class KCMOStreetAtlasEngine {
     // A side street can end at an interior vertex of a through approach.
     // Never infer a junction merely because projected lines intersect.
     const sourceNodes = new Map();
-    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
+    for (const [,name,points] of [...londonWays,...londonV37Ways,...londonV38Ways,...londonV39Ways,...londonV41Ways,...londonV42Ways,...londonV43Ways,...londonV44Ways,...londonV45Ways,...londonV46Ways,...londonV47Ways,...londonV48Ways,...londonV51Ways,...londonV53Ways,...londonV52Ways,...londonV55Ways,...londonV56Ways,...londonV57Ways,...londonV58Ways,...londonV60Ways,...londonV61Ways,...londonV84Ways,...londonV85Ways,...londonV90Ways,...londonV91Ways,...londonV92Ways,...londonV93Ways,...londonV94Ways,...londonV95Ways,...londonV96Ways,...londonV97Ways,...londonV98Ways,...londonV99Ways,...londonV100Ways,...londonV102Ways,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
       for (const [lon,lat] of points) {
         const key=lon+','+lat;
         if(!sourceNodes.has(key)) sourceNodes.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});
