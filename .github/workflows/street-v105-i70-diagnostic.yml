@@ -1,0 +1,29 @@
+name: Street v105 I-70 offset diagnostic
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/street-v105-i70-diagnostic.yml'
+      - 'docs/street-atlas/us-regions/check-i70-directions-v105.py'
+permissions:
+  contents: read
+jobs:
+  diagnostic:
+    if: github.head_ref == 'reserve/street-v105-i70-offset-diagnostic-20261228'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install --quiet 'pyproj==3.7.2' 'shapely==2.1.2'
+      - run: python docs/street-atlas/us-regions/check-i70-directions-v105.py i70-v105-diagnostic
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: i70-v105-offset-diagnostic
+          path: i70-v105-diagnostic
+          if-no-files-found: ignore

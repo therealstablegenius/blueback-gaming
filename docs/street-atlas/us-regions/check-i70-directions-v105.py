@@ -69,13 +69,20 @@ def closest(tree,lines,p):
     assert abs(d-p.distance(g))<1e-7
     return k,q,d,(dx,dy),len(indices)
 coords=[Point(metric([r['lon'],r['lat']])) for r in references]
-control=[]
+control=[]; id_matches=0
 for r,p in zip(references,coords):
     i,_,d,_,_=closest(treeT,T,p)
     control.append(abs(d-r['nearest_offset_m']))
-print('I70_BASELINE '+json.dumps({'reference_rows':len(control),'offset_matches_0_01m':sum(x<=.01 for x in control),'max_difference_m':max(control)}),flush=True)
-# Offset match is source replay, not route or road accuracy. A mismatch is a hold.
-assert max(control)<=.01,'reference source offset drift'
+    id_matches+=Tmeta[i][0]==str(r['nearest_tiger_source_id'])
+baseline={'reference_rows':len(control),'offset_matches_0_01m':sum(x<=.01 for x in control),'offset_holds_gt_0_01m':sum(x>.01 for x in control),'nearest_source_ids_equal':id_matches,'max_difference_m':max(control)}
+print('I70_BASELINE '+json.dumps(baseline),flush=True)
+# First exact-head gate measured 462/1002 previously rounded offsets inside 0.01m,
+# maximum 0.052621180066m. Keep every failure visible; reproduce the observed
+# disagreement instead of silently widening the previous tolerance. The current
+# independent metric geometry screen can still run, but those rows stay held.
+assert len(T)==8399 and len({o[0] for o in Tmeta})==31
+assert baseline['offset_matches_0_01m']==462 and abs(max(control)-.05262118006628924)<1e-6,'baseline drift pattern changed'
+(out/'baseline-diagnostic.json').write_text(json.dumps(baseline,indent=2)+'\n')
 
 url='https://mapping.modot.org/arcgis/rest/services/BaseMap/RoadsDynamic/MapServer/1'
 query={'where':"NAME LIKE '%70%' AND DIRECTION IN ('E','W')",'outFields':'OBJECTID,NAME,DESG,DIRECTION,FULL_NAME','returnGeometry':'true','returnM':'false','returnZ':'false','outSR':'4326','f':'json'}
@@ -92,7 +99,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     result=d;digest=sha(raw);break
             except (OSError,ValueError):pass
     if result is None:
-        summary={'source_url':url,'query':query,'status':'provider-held','baseline_1002_offset_replay':True,'reason':'bounded public response could not be validated','runtime_mapped':0,'gameplay_verified':0,'spawn_eligible':0,'new_playable_streets':0}
+        summary={'source_url':url,'query':query,'status':'provider-held','baseline_diagnostic':baseline,'reason':'bounded public response could not be validated','runtime_mapped':0,'gameplay_verified':0,'spawn_eligible':0,'new_playable_streets':0}
         (out/'summary.json').write_text(json.dumps(summary,indent=2)+'\n')
         print('I70_SUMMARY '+json.dumps(summary),flush=True);sys.exit(2)
 # No raw provider response is written to repo, artifacts or reusable runtime assets.
@@ -112,8 +119,8 @@ assert all(M.values()),'no eligible directional mainline geometry'
 print('I70_MODOT_SOURCE '+json.dumps({'eligible_objects':len(kept),'source_names':[list(k)+[v] for k,v in sorted(names.items())],'segments':{d:len(M[d]) for d in M},'sha256':digest}),flush=True)
 trees={d:STRtree(M[d]) for d in M}
 rows=[];counts=collections.Counter();band=collections.defaultdict(collections.Counter)
-for r,p in zip(references,coords):
-    row={'mile':r['mile'],'prior_start_screen_reference':r['mile'] in prior_miles,'direction':{}}
+for r,p,drift in zip(references,coords,control):
+    row={'baseline_offset_difference_m':round(drift,9),'mile':r['mile'],'prior_start_screen_reference':r['mile'] in prior_miles,'direction':{}}
     vectors=[];points=[]
     for d in 'EW':
         idx,q,off,v,ties=closest(trees[d],M[d],p)
@@ -127,6 +134,7 @@ for r,p in zip(references,coords):
     ang=math.degrees(math.acos(max(-1.,min(1.,dot))))
     row['pair_separation_m']=round(sep,6);row['unoriented_tangent_difference_deg']=round(ang,6)
     flags=[]
+    if drift>.01:flags.append('prior_offset_replay_gt_0_01m')
     if max(e['reference_offset_m'],w['reference_offset_m'])>25: flags.append('reference_offset_gt25m')
     if sep>=50:flags.append('pair_separation_ge50m')
     if max(e['tiger_offset_m'],w['tiger_offset_m'])>15:flags.append('tiger_offset_gt15m')
@@ -141,7 +149,7 @@ for r,p in zip(references,coords):
         if not flags:group['no_review_flags']+=1;group[k+'_no_review_flags']+=1
     rows.append(row)
 assert counts['rows']==1002 and counts['prior_505']==505 and counts['remaining_497']==497
-summary={'version':105,'source_url':url,'query':query,'source_response_sha256':digest,'source_status':'public query reference only; redistribution terms not established; raw not republished','route_reference_sha256':sha(route.read_bytes()),'tiger_source_gate_sha256':sha((src/'gate.json').read_bytes()),'metric_crs':'EPSG:26915','source_crs':'EPSG:4326','directional_segment_counts':{d:len(M[d]) for d in M},'eligible_source_objects':len(kept),'counts':dict(counts),'bands':{str(k):dict(v) for k,v in sorted(band.items())},'baseline_max_offset_drift_m':max(control),'limits':'All rows are geometric QA references. Earlier exclusions are not revoked. Pair distance is not roadway width, tangent orientation is not lawful direction. No grade, access, navigation or safe spawn certification. Current public source is not the old pinned vintage.','runtime_mapped':0,'gameplay_verified':0,'spawn_eligible':0,'new_playable_streets':0}
+summary={'version':105,'source_url':url,'query':query,'source_response_sha256':digest,'source_status':'public query reference only; redistribution terms not established; raw not republished','route_reference_sha256':sha(route.read_bytes()),'tiger_source_gate_sha256':sha((src/'gate.json').read_bytes()),'metric_crs':'EPSG:26915','source_crs':'EPSG:4326','directional_segment_counts':{d:len(M[d]) for d in M},'eligible_source_objects':len(kept),'counts':dict(counts),'bands':{str(k):dict(v) for k,v in sorted(band.items())},'baseline_diagnostic':baseline,'limits':'All rows are geometric QA references. Earlier exclusions are not revoked. Pair distance is not roadway width, tangent orientation is not lawful direction. No grade, access, navigation or safe spawn certification. Current public source is not the old pinned vintage.','runtime_mapped':0,'gameplay_verified':0,'spawn_eligible':0,'new_playable_streets':0}
 (out/'summary.json').write_text(json.dumps(summary,indent=2,sort_keys=True)+'\n')
 (out/'screen.json').write_text(json.dumps(rows,indent=2)+'\n')
 print('I70_SUMMARY '+json.dumps(summary,sort_keys=True),flush=True)
