@@ -1,8 +1,8 @@
 import * as THREE from './three.module.js';
 import {buildInspectionRig,articulateInspectionRig} from './cdl-rig-view.js';
-import {createYard,advanceYard,footprint,backmostZ,LABELS,GATE_Z} from './yard-clearance-core.js';
+import {createYard,advanceYard,footprint,backmostZ,LABELS,GATE_Z,GATE_POST_X,GATE_POST_WIDTH,GATE_HALF_OPENING} from './yard-clearance-core.js';
 const $=id=>document.getElementById(id), canvas=$('scene'), reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let run=createYard(),ready=false,renderer,scene,camera,rig,parts=[],yard,coneSet=[],outlines=[],witness=null,paused=true,last=performance.now(),lastText=-1;
+let run=createYard(),ready=false,renderer,scene,camera,rig,parts=[],yard,coneSet=[],outlines=[],witness=null,gateStripe,paused=true,last=performance.now(),lastText=-1;
 const keys=new Set(),held=new Set();
 const mat=(color,roughness=.72,metalness=0)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
 function box(parent,w,h,d,x,y,z,color){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat(color));m.position.set(x,y,z);parent.add(m);return m;}
@@ -17,8 +17,8 @@ function setupStatic(){
  box(scene,55,.025,132,0,-.035,13,0x46545a);
  for(const x of [-6,6])box(scene,.14,.02,110,x,.015,13,0xbec7c6);
  const dashPositions=[];for(let z=-48;z<65;z+=5)dashPositions.push([0,.016,z]);instanceBoxes(.10,.022,2,0xacb8ba,dashPositions);
- box(scene,12,.03,.2,0,.028,GATE_Z,0xffdf80);
- for(const x of [-6,6])box(scene,.36,1.4,.36,x,.7,GATE_Z,0xe4b94b);
+ gateStripe=box(scene,2*GATE_HALF_OPENING,.03,.2,0,.028,GATE_Z,0xffdf80);
+ for(const x of [-GATE_POST_X,GATE_POST_X])box(scene,GATE_POST_WIDTH,1.4,GATE_POST_WIDTH,x,.7,GATE_Z,0xe4b94b);
  const sheds=Array.from({length:4},(_,i)=>[-20,3,-35+i*21]);instanceBoxes(10,6,17,0x70858c,sheds);instanceBoxes(10.3,.17,17.3,0x445963,sheds.map(([x,,z])=>[x,6.1,z]));
 }
 function ring(radius,color){
@@ -47,14 +47,15 @@ function pose(){
  run.rig.parts.forEach((p,i)=>{for(const o of [parts[i],outlines[i]]){o.position.set(p.x,0,p.z);o.rotation.y=p.yaw;}
   outlines[i].visible=$('envelopes').checked;outlines[i].material.color.setHex(run.nearest.part===i?(run.nearest.contact?0xf15b54:0xffd475):0x90e5d6);
  });
- const diagnostic=run.sweep?.pose;
+ const diagnostic=(run.gateScreen||run.sweep)?.pose;
+ gateStripe.material.color.setHex(run.status==='GATE_MISS'?0xf15b54:run.status==='GATE_UNRESOLVED'?0xffb447:0xffdf80);
  witness.visible=!!diagnostic&&$('envelopes').checked;
  if(witness.visible){
   const f=diagnostic,w=f.halfWidth,pos=witness.geometry.attributes.position;
   [[-w,-f.back],[-w,f.front],[w,f.front],[w,-f.back]].forEach(([x,z],i)=>pos.setXYZ(i,x,.08,z));
   pos.needsUpdate=true;witness.geometry.computeBoundingSphere();
   witness.position.set(f.x,0,f.z);witness.rotation.y=f.yaw;
-  witness.material.color.setHex(run.status==='CONTACT'?0xf15b54:0xffb447);
+  witness.material.color.setHex(['CONTACT','GATE_MISS'].includes(run.status)?0xf15b54:0xffb447);
  }
  canvas.dataset.witness=String(witness.visible);
  coneSet.forEach(({bound},i)=>{bound.visible=$('envelopes').checked;bound.material.color.setHex(run.hit?.cone===i?(run.status==='CONTACT'?0xf15b54:0xffb447):0xf9c46f);});
@@ -69,14 +70,16 @@ function metric(force=false){
  if(!force&&run.ticks===lastText)return;lastText=run.ticks;
  $('speed').textContent=run.rig.speed.toFixed(1)+' m/s';$('closest').textContent=LABELS[run.nearest.part];$('margin').textContent=run.nearest.contact?'Contact':Math.max(0,run.nearest.margin).toFixed(2)+' m';
  $('rear').textContent=(Math.min(...run.rig.parts.map(backmostZ))-GATE_Z).toFixed(1)+' m relative to gate';
- $('angle').textContent=(run.rig.art||0).toFixed(1)+'°';$('tick').textContent=run.ticks;$('screen').textContent=run.sweep?run.sweep.state==='CONTACT'?'Overlap sampled; previous pose held':'Unresolved; previous pose held':'No blocked sweep';canvas.dataset.ticks=run.ticks;canvas.dataset.state=run.status;
+ $('angle').textContent=(run.rig.art||0).toFixed(1)+'°';$('tick').textContent=run.ticks;$('screen').textContent=run.gateScreen?(run.gateScreen.state==='GATE_MISS'?'Gate opening missed; previous pose held':'Gate clearance unresolved; previous pose held'):run.sweep?run.sweep.state==='CONTACT'?'Overlap sampled; previous pose held':'Unresolved; previous pose held':'No blocked sweep';canvas.dataset.ticks=run.ticks;canvas.dataset.state=run.status;
 }
 function stopText(){
  if(run.status==='CONTACT')$('status').textContent='Contact in attempted motion: '+LABELS[run.hit.part]+'. Previous pose held. Red outline marks the sampled overlap.';
  else if(run.status==='POTENTIAL')$('status').textContent='Unresolved clearance: '+LABELS[run.hit.part]+'. Previous pose held. Reset to try again.';
- else if(run.status==='CLEAR')$('status').textContent='Gate cleared by all six footprints. Exercise complete.';
+ else if(run.status==='GATE_MISS')$('status').textContent='Gate opening missed: '+LABELS[run.gateScreen.part]+'. Previous pose held. Reset to try again.';
+ else if(run.status==='GATE_UNRESOLVED')$('status').textContent='Gate clearance unresolved: '+LABELS[run.gateScreen.part]+'. Previous pose held. Reset to try again.';
+ else if(run.status==='CLEAR')$('status').textContent='All six footprints passed through the gate opening. Exercise complete.';
  else if(run.status==='LIMIT')$('status').textContent='Virtual yard limit reached. Reset to continue.';
- if(['CONTACT','POTENTIAL','CLEAR','LIMIT'].includes(run.status)){paused=true;clear();$('pause').disabled=true;}
+ if(['CONTACT','POTENTIAL','GATE_MISS','GATE_UNRESOLVED','CLEAR','LIMIT'].includes(run.status)){paused=true;clear();$('pause').disabled=true;}
 }
 function reset(){
  run=createYard($('scenario').value);paused=true;clear();last=performance.now();lastText=-1;
@@ -101,7 +104,7 @@ addEventListener('keydown',e=>{if(document.activeElement===canvas&&['KeyW','KeyA
 addEventListener('keyup',e=>keys.delete(e.code));canvas.addEventListener('blur',()=>keys.clear());addEventListener('blur',pause);
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause();});
 $('narrate').onclick=()=>{if('speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(document.querySelector('.lead').textContent+' '+document.querySelector('.hint').textContent));}};
-$('export').onclick=()=>{const data={trainingOnly:true,scenario:run.scenario,status:run.status,ticks:run.ticks,minMargin:Number.isFinite(run.minMargin)?run.minMargin:null,hit:run.hit,sweep:run.sweep,sweepVisits:run.sweepVisits,maxSweepVisits:run.maxSweepVisits};
+$('export').onclick=()=>{const data={trainingOnly:true,scenario:run.scenario,status:run.status,ticks:run.ticks,minMargin:Number.isFinite(run.minMargin)?run.minMargin:null,hit:run.hit,sweep:run.sweep,sweepVisits:run.sweepVisits,maxSweepVisits:run.maxSweepVisits,gateScreen:run.gateScreen,gateVisits:run.gateVisits,maxGateVisits:run.maxGateVisits};
  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='blueback-yard-result.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 function resize(){if(ready)renderer.setSize(Math.max(1,canvas.clientWidth),Math.max(1,canvas.clientHeight),false);}
 try{

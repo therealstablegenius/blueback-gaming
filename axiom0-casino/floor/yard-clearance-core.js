@@ -1,8 +1,8 @@
 // Fictional Blueback yard exercise. Existing articulated solver is reused as-is.
 // Metres, local X/Z plane; no real-world predictive driving or certification.
 import {yardStart,yardStep} from './simkit-dynamics.js';
-import {clearanceToCircle,sweepFootprint} from './yard-sweep-core.js';
-export {clearanceToCircle} from './yard-sweep-core.js';
+import {clearanceToCircle,sweepFootprint,sweepGateFootprint} from './yard-sweep-core.js';
+export {clearanceToCircle,GATE_POST_X,GATE_POST_WIDTH,GATE_HALF_OPENING} from './yard-sweep-core.js';
 export const DT=1/120, MAX_STEPS=12, RADIUS=.61, GATE_Z=17;
 export const LABELS=['Tractor','Trailer 1','Dolly 1','Trailer 2','Dolly 2','Trailer 3'];
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -29,7 +29,7 @@ export function createYard(scenario='clear'){
  const cones=[obstacle(-3.2,12),obstacle(3.2,12),obstacle(-3.2,16),obstacle(3.2,16)];
  if(scenario==='obstructed')cones.push(obstacle(0,12));
  return {scenario,rig,cones,ticks:0,remainder:0,status:'READY',nearest:nearestClearance(rig.parts,cones),
-  minMargin:Infinity,hit:null,sweep:null,sweepVisits:0,maxSweepVisits:0};
+  minMargin:Infinity,hit:null,sweep:null,sweepVisits:0,maxSweepVisits:0,gateScreen:null,gateVisits:0,maxGateVisits:0};
 }
 export function stepYard(run,input){
  if(run.status!=='RUNNING')return run;
@@ -43,6 +43,10 @@ export function stepYard(run,input){
  if(swept.state!=='CLEAR'){
   run.rig=previous;run.status=swept.state;run.sweep=swept;
   run.hit={part:swept.part,cone:swept.cone,tick:run.ticks};
+ }else{
+  const gate=sweepGateRig(previous.parts,run.rig.parts);
+  run.gateVisits+=gate.visits;run.maxGateVisits=Math.max(run.maxGateVisits,gate.visits);
+  if(gate.state!=='CLEAR'){run.rig=previous;run.status=gate.state;run.gateScreen=gate;}
  }
  run.nearest=nearestClearance(run.rig.parts,run.cones);
  run.minMargin=Math.min(run.minMargin,run.nearest.margin);
@@ -70,6 +74,16 @@ export function sweepRig(before,after,cones){
   const result=sweepFootprint(footprint(before[part]),footprint(after[part]),cones[cone]);
   visits+=result.visits;
   if(result.state!=='CLEAR')return {...result,part,cone,visits};
+ }
+ return {state:'CLEAR',visits};
+}
+
+export function sweepGateRig(before,after){
+ let visits=0;
+ for(let part=0;part<before.length;part++){
+  const result=sweepGateFootprint(footprint(before[part]),footprint(after[part]),GATE_Z);
+  visits+=result.visits;
+  if(result.state!=='CLEAR')return {...result,part,visits};
  }
  return {state:'CLEAR',visits};
 }

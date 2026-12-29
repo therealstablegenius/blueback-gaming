@@ -5,11 +5,11 @@
 <div class="layout"><section class="stage"><div class="stagebar"><span id="graphics" role="status">Initializing 3D</span><label><input id="envelopes" type="checkbox" checked> Footprints</label></div><canvas id="scene" aria-label="3D yard and articulated rig" tabindex="0"></canvas>
 <p id="status" role="status">Ready. Inspect all six footprint boundaries.</p>
 <div class="controls" aria-label="Driving controls"><button data-key="KeyW">Accelerate (W)</button><button data-key="KeyA">Left (A)</button><button data-key="KeyD">Right (D)</button><button data-key="Space">Brake (Space)</button></div>
-<p class="hint">Hold a control by touch, mouse or keyboard. Use W/A/D/Space with the canvas focused. All six footprints must pass the gate.</p></section>
+<p class="hint">Hold a control by touch, mouse or keyboard. Use W/A/D/Space with the canvas focused. All six footprints must pass between the gate posts; going around the gate does not count.</p></section>
 <aside><label>Scenario<select id="scenario"><option value="clear">Clear gate</option><option value="obstructed">Center obstruction</option></select></label>
 <div class="actions"><button id="start">Start exercise</button><button id="pause" disabled>Pause</button><button id="reset">Reset</button></div>
 
 <dl><div><dt>Speed</dt><dd id="speed">0.0 m/s</dd></div><div><dt>Closest part</dt><dd id="closest">—</dd></div><div><dt>Held-pose clearance</dt><dd id="margin">—</dd></div><div><dt>Last part progress</dt><dd id="rear">—</dd></div><div><dt>Articulation</dt><dd id="angle">0°</dd></div><div><dt>Motion screen</dt><dd id="screen">—</dd></div><div><dt>Simulation tick</dt><dd id="tick">0</dd></div></dl>
 <div class="actions"><button id="narrate">Narrate instructions</button><button id="export">Export local result</button></div>
-<p class="hint">Contact uses rectangular teaching footprints and circular cone-base bounds, screened between 120 Hz poses with bounded conservative subdivision. Red shows a sampled overlap in attempted motion; amber shows unresolved clearance. The rig retains its previous pose. Not real vehicle collision validation. Reduced motion uses a fixed wide view.</p></aside></div>
+<p class="hint">Contact uses rectangular teaching footprints and circular cone-base bounds, screened between 120 Hz poses with bounded conservative subdivision. Red shows a sampled cone overlap or missed opening; amber shows unresolved clearance. The scoring gate extends across the yard, but only the marked opening counts; it is not a physical wall. The rig retains its previous pose. Not real vehicle collision validation. Reduced motion uses a fixed wide view.</p></aside></div>
 </main><script type="module" src="yard-clearance.js"></script></body></html>
