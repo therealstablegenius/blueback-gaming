@@ -133,3 +133,47 @@ test('pending explicit edit after denied write changes only that role and scoped
  assert.equal(locker.selection('ally'),defaultUtility('ally'));
  assert.ok(locker.saved());
 });
+
+test('explicit retry persists pending edits and deletions without selecting a different utility',()=>{
+ const disk=store({don:'whisper',ally:'mender',episodeOverrides:{don:{2:'float'},ally:{8:'iris'}}});
+ const locker=createLoadoutSession(disk);
+ assert.equal(locker.hasPending(),false);
+ assert.equal(locker.retrySave(),false);assert.equal(disk.writes,0);
+ disk.denyWrite(true);
+ assert.equal(locker.equip('don','glyph'),false);
+ assert.equal(locker.clearEpisode('don',2),false);
+ assert.equal(locker.equipEpisode('ally',4,'caretaker'),false);
+ assert.equal(locker.hasPending(),true);assert.equal(locker.saved(),false);
+ assert.equal(locker.retrySave(),false);assert.equal(disk.writes,0);
+ assert.equal(locker.selection('don',2),'glyph');
+ assert.equal(locker.selection('ally',4),'caretaker');
+ disk.replace(JSON.stringify({don:'whisper',ally:'future-ally-v2',episodeOverrides:{don:{2:'float',9:'supply'},ally:{8:'future-pin-v2'}},future:{version:2}}));
+ disk.denyWrite(false);disk.denyRead(true);
+ assert.equal(locker.retrySave(),false);assert.equal(disk.writes,0);
+ assert.equal(locker.hasPending(),true);
+ disk.denyRead(false);
+ assert.equal(locker.retrySave(),true);
+ assert.equal(locker.hasPending(),false);assert.equal(locker.saved(),true);
+ assert.equal(disk.writes,1);
+ assert.deepEqual(disk.record,{don:'glyph',ally:'future-ally-v2',episodeOverrides:{don:{9:'supply'},ally:{4:'caretaker',8:'future-pin-v2'}},future:{version:2}});
+ assert.equal(locker.selection('ally',4),'caretaker');
+ assert.equal(locker.retrySave(),false);assert.equal(disk.writes,1);
+});
+
+test('retry cannot overwrite malformed storage or materialize defaults without a pending edit',()=>{
+ const disk=store(),locker=createLoadoutSession(disk);
+ disk.replace('broken record');
+ locker.refresh();
+ assert.equal(locker.saved(),false);assert.equal(locker.hasPending(),false);
+ assert.equal(locker.retrySave(),false);assert.equal(disk.writes,0);
+ assert.equal(locker.equipEpisode('don',3,'iris'),false);
+ assert.equal(locker.retrySave(),false);assert.equal(disk.writes,0);
+ assert.equal(locker.selection('don',3),'iris');
+ disk.replace(JSON.stringify({don:'harbor',ally:'mender',episodeOverrides:{don:[],ally:{}}}));
+ assert.equal(locker.retrySave(),false);assert.equal(disk.writes,0);
+ assert.equal(locker.hasPending(),true);
+ disk.replace(JSON.stringify({don:'harbor',ally:'mender',episodeOverrides:{don:{},ally:{1:'supply'}}}));
+ assert.equal(locker.retrySave(),true);
+ assert.deepEqual(disk.record.episodeOverrides,{don:{3:'iris'},ally:{1:'supply'}});
+ assert.equal(disk.writes,1);
+});

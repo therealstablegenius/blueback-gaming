@@ -1,8 +1,10 @@
 """Isolated desktop/touch-emulated cross-tab loadout verification."""
 import os
+from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
 URL = os.getenv("THE_DON_BASE_URL", "http://127.0.0.1:8784/the-don/index.html")
+assert urlparse(URL).hostname in ("127.0.0.1", "localhost", "::1")
 KEY = "bb-the-don-loadout-v1"
 
 def briefing(page, role, episode):
@@ -29,6 +31,7 @@ with sync_playwright() as p:
             page.wait_for_function("document.body.dataset.ready==='true'", timeout=45000)
         briefing(a, "don", 9)
         briefing(b, "ally", 5)
+        assert a.locator("#utility-retry-save").is_hidden()
         a.locator("#utility-select").select_option("glyph")
         b.locator("#utility-select").select_option("iris")
         assert choices(a) == choices(b) == {"don": "glyph", "ally": "iris"}
@@ -53,9 +56,19 @@ with sync_playwright() as p:
         b.locator("#utility-select").select_option("lifeline")
         assert "local saving is unavailable" in b.locator("#utility-description").inner_text()
         assert b.evaluate("(key) => localStorage.getItem(key)", KEY) == "broken record"
+        retry = b.locator("#utility-retry-save")
+        assert retry.is_visible()
+        (retry.tap if label == "touch" else retry.click)()
+        assert retry.is_visible()
+        assert retry.evaluate("(el) => document.activeElement === el")
+        assert b.locator("#utility-select").input_value() == "lifeline"
+        assert b.evaluate("(key) => localStorage.getItem(key)", KEY) == "broken record"
         b.evaluate("(key) => localStorage.setItem(key, JSON.stringify({don:'echo',ally:'supply'}))", KEY)
-        b.locator("#utility-select").select_option("glyph")
-        assert choices(b) == {"don": "glyph", "ally": "supply"}
+        (retry.tap if label == "touch" else retry.click)()
+        assert retry.is_hidden()
+        assert b.locator("#utility-select").evaluate("(el) => document.activeElement === el")
+        assert b.locator("#utility-select").input_value() == "lifeline"
+        assert choices(b) == {"don": "lifeline", "ally": "supply"}
         assert "local saving is unavailable" not in b.locator("#utility-description").inner_text()
         assert not errors, errors
         print(label, "cross-tab choices, frozen launch, corruption and recovery verified", flush=True)

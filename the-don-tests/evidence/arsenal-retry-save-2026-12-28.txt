@@ -1,0 +1,50 @@
+THE DON — reserve loadout retry checkpoint — December 28, 2026
+Parent: b56c3fb0edf330957bc08f0937395c00f3c9b0b8 (the-don-arsenal)
+Reference only: main 8d458c7e3d1f57eb7161152016daa184ecbc1c3d;
+the-don-production 1c87fde006311308057cfebc6186f38cb372e8e6.
+Draft integration review #266 remains unmerged. Comparison before this change:
+139 commits ahead, 42 behind production; do not merge or replace production.
+
+Purpose: a storage quota, denied read or corruption no longer requires
+choosing another utility to retry pending explicit role defaults, episode
+pins or pin deletions. The briefing shows Retry saving loadout only while
+edits are pending. It retries those same edits against the latest readable
+record; malformed data is not overwritten and future/other-role preferences
+are preserved. No automatic retry or writes from read-only browsing.
+Failure keeps focus on retry; successful persistence returns focus to the
+utility selector. Native button participates in existing menu controls;
+no gameplay, campaign, character or shared control code changed.
+
+Executed exact-source scoped V8 checks (single-line imports/exports stripped
+and actual dependencies injected, lightweight strict assertions; not Node
+native or a browser):
+- Parent 27/29 core/navigation/comparison/episode-loadout test groups;
+  2 new groups failed because retry methods did not exist.
+- Candidate 29/29 same groups passed, including 360 utility/episode/role
+  pin/launch combinations and explicit retry under denied read/write,
+  malformed records, concurrent role/pin edits and future-version values.
+- One vehicle URL group skipped on both because URL is unavailable in V8.
+- Actual arsenal-ui event-handler fixture: parent fails (no retry button),
+  candidate passes. Fixture uses fake DOM and a minimal URLSearchParams shim
+  solely to initialize catalog links; it is not a browser or visual test.
+  Total: parent 27 pass, 3 fail, 1 skipped; candidate 30 pass, 0 fail,
+  1 skipped. Changed JS source parses in V8 with module syntax stripped.
+- Actual catalog source: 58 unique entries, 12 domains, 33 vehicle entries,
+  20 utilities, 2 standard issue, 3 inspection-only concepts; all 58 satisfy
+  declared inspectability (34 explicit model IDs and canonical fleet adapter).
+  No new models or geometry measured in this checkpoint.
+- Runtime source delta +1,063 UTF-8 bytes (arsenal.js +243, arsenal-ui.js
+  +820), no dependencies, textures, geometry, network downloads, or loops.
+
+Prepared: loopback-only Playwright desktop and touch-emulated regression
+checks visibility, failed retry, intact malformed record, successful retry,
+choice stability, preservation of the other role, and focus. Local executor
+unavailable (exec-server handshake/reset); native Node, Python syntax,
+Playwright/browser, real controller/mobile, WebGL, FPS and full campaign
+play-through NOT executed this pass. No production changes or deployment.
+
+Release guard: checked all six feature and production workflow definitions
+(they are identical by blob SHA) and all 24 main workflow triggers. Cloudflare
+production deploy is main-only; Azure deploy is main-only; the Don release gate
+matches the-don-release only. The feature push does not directly match any
+deployment push trigger. No workflow dispatch, main push, force or merge.

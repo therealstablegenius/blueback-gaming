@@ -271,10 +271,14 @@ export function createLoadoutSession(storage) {
  }
  refresh();
  const roleFor=mode=>mode==='don'?'don':'ally';
- return {refresh,equip,equipEpisode,clearEpisode,
+ const hasPending=()=>pending.size>0||roles.some(role=>pendingOverrides[role].size>0);
+ // Explicit retry only: no write on read-only browsing, no attempt to
+ // repair a malformed record, and no need to change an equipped choice.
+ const retrySave=()=>hasPending()&&persist();
+ return {refresh,equip,equipEpisode,clearEpisode,hasPending,retrySave,
   hasOverride:(mode,episode)=>validEpisode(episode)&&Object.hasOwn(overrides[roleFor(mode)],episode),
   selection:(mode,episode)=>validEpisode(episode)?overrides[roleFor(mode)][episode]??current[roleFor(mode)]:current[roleFor(mode)],
-  saved:()=>readable&&pending.size===0&&roles.every(role=>pendingOverrides[role].size===0)};
+  saved:()=>readable&&!hasPending()};
 }
 export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));

@@ -55,12 +55,25 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   action.setAttribute('aria-describedby','utility-status utility-guide');
   // Scope changes are explicit and briefing-only. One utility slot is
   // still active; a pin never unlocks gear or carries charges across runs.
-  const scope=document.createElement('div'),scopeText=document.createElement('p'),scopeButton=document.createElement('button');
+  const scope=document.createElement('div'),scopeText=document.createElement('p'),scopeButton=document.createElement('button'),retrySave=document.createElement('button');
   scope.id='utility-scope';scope.className='loadout-actions';
   scopeText.id='utility-scope-text';scopeText.setAttribute('aria-live','polite');
   scopeButton.type='button';scopeButton.id='utility-scope-button';
   scopeButton.setAttribute('aria-describedby','utility-scope-text');
-  scope.append(scopeButton,scopeText);description.before(scope);
+  retrySave.id='utility-retry-save';retrySave.type='button';retrySave.hidden=true;
+  retrySave.textContent='Retry saving loadout';
+  retrySave.setAttribute('aria-describedby','utility-description');
+  scope.append(scopeButton,scopeText,retrySave);description.before(scope);
+  retrySave.addEventListener('click',()=>{
+    if(retrySave.hidden||!loadout.hasPending())return;
+    // Retry the exact pending role/episode changes, merging against the
+    // newest readable record. Do not invent a new equip or start gameplay.
+    loadout.retrySave();
+    onClosePreview();comparisonOrigin=null;
+    select.value=loadout.selection(role,episode);
+    describe();
+    (retrySave.hidden?select:retrySave).focus();
+  });
   scopeButton.addEventListener('click',()=>{
     const pinned=loadout.hasOverride(role,episode),selected=loadout.selection(role,episode);
     // Match the comparison Pin and plan editor: keep an incompatible role
@@ -440,7 +453,9 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       :'Role default · applies to episodes without a pin'+(compatible?'':'. Choose a chapter-compatible utility to pin this episode.');
     namePreview(previewButton,item);
     locate.setAttribute('aria-label','Find equipped utility: '+item.name+' in equipment catalog');
-    description.textContent=utilityDetail(item)+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.');
+    retrySave.hidden=!loadout.hasPending();
+    description.textContent=utilityDetail(item)+(loadout.saved()?'':' Selection is available this session; local saving is unavailable.'+
+      (loadout.hasPending()?' Retry saving to keep your pending loadout choices.':''));
     for(const [id,b] of equipButtons){
       const entry=itemFor(id),details=utilityDetails.get(id),next=utilityDetail(entry);
       if(details.textContent!==next)details.textContent=next;
