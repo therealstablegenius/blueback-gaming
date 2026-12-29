@@ -1,0 +1,30 @@
+# Blueback Street Atlas v124 — Missouri county source coverage complete
+December 29, 2026 CST. Offline reference package only. No production maps changed, no playable or road runtime boundaries activated, no main push/deployment/rollback. The exact current main 444c5ad2aae06dd824673f546adb5860c77ca008 has street-atlas directory contents unchanged from 979fb7b31d5e7e07381a2328abe96332a1ca4e1a (114 entries); v76 canonical ledger unchanged.
+
+## London first
+Using pinned Dec 24 Geofabrik OSM Greater London data (SHA256 e9750eb6b42d05d3e6ebd79e572cbf4813fede1adf73f12a57694b309f11c289) and all 555 v123 exact-node bridge contact records, independently checked local geometry tangents and explicit source orientation tags. 1,166 local source leg bearings, 1,222 directional tangent angles; 63 contacts have some tag-compatible orientation, 8 have opposing explicit tags in both directions, 484 held unknown/repeated-node. Of 48 differing-name records, 18 compatible, 2 opposed, 28 held unknown. 36 explicit layer differences retained separately. No legal turn, access, grade, condition, lane, mode, offset-in-game or navigation inference. Missing oneway is not inferred bidirectional. Conditional/vehicle-mode-specific restrictions may not be in prior filtered tag cache. Exact source URLs, tag values, original node coordinates, angle values and dispositions included. Independent directed edge-set, reversed geodesic inverse and vector-angle replay passed all records. 34,047 external London candidates remain separate. ODbL 1.0 © OpenStreetMap contributors; source https://download.geofabrik.de/europe/united-kingdom/england/greater-london/greater-london-261224.osm.pbf ; https://www.openstreetmap.org/copyright ; https://wiki.openstreetmap.org/wiki/Key:oneway .
+
+## Missouri benchmark
+Official Census TIGER2026 EDGES directory enumerates exactly 115 Missouri county/county-equivalent archives. Final 19 EDGES + 19 FEATNAMES acquired, 53,065,176 + 3,413,829 compressed bytes; one transient non-ZIP response on 29209 FEATNAMES succeeded on bounded retry. 117,351 county associations; 117,122 distinct TLIDs, 1,286 overlap prior union; **115,836 new unique accepted TLIDs**.
+Total **1,255,917 distinct source road TLIDs, all 115 official county/county-equivalent sources represented**, 304,199.344 km summed length, 1,054,796 exact source node IDs, 461 graph components, largest has 1,254,596 edges. No duplicate geometry/node-coordinate conflicts or graph holds. 279,814 associated distinct LINEARIDs (not deduplicated municipal street identities). Independent raw readback passed 117,351 source associations and 1,004,966 transformed vertices (IDs, geometry, exact name relations, coordinates, and geodesic length); independent cumulative ID, length and county-set readback passed; I-70 2,035 source mainline and 1,325 direct adjacency references (559 ramps, 12 frontage) unchanged byte for byte. The road-source archive coverage milestone is complete, not a guarantee of all real roads, usable routes, legal directions, bridge grades, terrain, buildings, navigation or complete simulation. Only source geometry and relation IDs. Source EPSG:4269 -> EPSG:4326. Official https://www2.census.gov/geo/tiger/TIGER2026/EDGES/ ; https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2026.html ; public source terms https://www2.census.gov/geo/pdfs/maps-data/data/tiger/tgrshp2026/TGRSHP2026_TechDoc_Ch1.pdf . Pins/source index and exact derived data included, no private addresses or actual player locations. Raw archives not replicated in pack.
+
+## Canonical ledger
+9,581 identified in existing mapped areas, 1,047 bundled, 6,560 bundled or source-sampled, 1,075 historically local gameplay-sampled; 8,506 not sampled. London 976; KC 7,672; STL 168; Columbia 149; Jefferson City 115; I-70 1; Anchorage 61; Cape Town 224; Dubai 132; Tokyo 83. 419 to 10,000; 10,419 to 20,000. No new playable, runtime-mapped or gameplay-verified counts; expansion data stays separate. National catalog unchanged 11,497,726 source LINEARIDs, 2,606 county archives, 47 states + DC partial or better; 43 states + DC archive-complete. National county *catalog* distinct from this statewide full-geometry evidence. No approval to expand or activate.
+
+## Read-only map check
+All 10 map/standalone route shells and 6 core module GETs 200; 6/6 map module exact Git blobs match current main. Public manifest unchanged 99c7c2ab761716e2eb500532ba01c4ca1746db77 / fingerprint 810ed54b1e6b02b0fd1cc080708ec390f32be0f33b944ea831507dc6dfd9b2de; DEMO_ONLY. Latest main Azure and Cloudflare deploy runs 52613939233 and 52613939339 failed. #602 exact packaging candidate remains held, previous full gate/mobile navigation failures. This source-reference pack is not a map build; HTTP shells are not gameplay evidence. Separate targeted context loss diagnostics in map issue coordination.
+
+## Replay
+Unpack previous v118–v123 into V118 through V123. Python pyshp, shapely, pyproj. No external requests except bounded explicit pinned acquisition. Source paths relative to archive root.
+```
+python replay/acquire124.py WORK V123/output/mo123-summary.json replay/source-pins.json
+python replay/names124.py WORK
+python replay/london124.py inputs inputs WORK/output
+python replay/validate_london124.py inputs inputs WORK/output
+python replay/mo124.py WORK/source-pins.json WORK/cache WORK/names V118/output V118/input-v116-missouri V119/output V120/output V121/output V122/output V123/output WORK/output
+python replay/validate124.py WORK/cache WORK/names WORK/output --mode mo --band V118/input-v116-missouri
+python replay/validate_mo124_union.py V118/input-v116-missouri V118/output V119/output V120/output V121/output V122/output V123/output WORK/output
+```
+No runtime automatic activation. Prior archive pins and geometry retained.
+
+90 SHA-256 verified files stored in Howard's Library: libfile_fde3_f-41e5ca3d307c8191943a7d93b3d5e87e_5b02d22908b48191bfdd13f99fffdb44. All 27 inherited workflow hashes match prior trigger audit. Docs-only.

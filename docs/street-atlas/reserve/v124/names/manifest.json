@@ -1,0 +1,378 @@
+{
+  "county_records": [
+    {
+      "fips": "29137",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29137_featnames.zip",
+      "source_sha256": "dc658083920466a4559de1451ce3b6ef8af4e4a55f2bab3e559f301a2acdb153",
+      "source_bytes": 184647,
+      "dbf_records": 12459,
+      "output": "29137.csv.gz",
+      "output_sha256": "fafb2177d865873db454ae3c8f2e4cf5475b54378a149f8eb2275ddcc9d402f4",
+      "road_name_relations": 6207,
+      "distinct_edge_ids": 4554,
+      "distinct_linear_ids": 1288,
+      "multi_name_edges": 1273,
+      "classes": {
+        "S1400": 5280,
+        "S1200": 879,
+        "S1740": 47,
+        "S1500": 1
+      }
+    },
+    {
+      "fips": "29143",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29143_featnames.zip",
+      "source_sha256": "6adef43cfcc83e22dcc79f39eea3d7cfbbb81665cd5b18f6b0cab59a986e091c",
+      "source_bytes": 178938,
+      "dbf_records": 12046,
+      "output": "29143.csv.gz",
+      "output_sha256": "3920a5c24e0d0e1e85856ecece8d3019b97504f762a97f7c174c2515199826df",
+      "road_name_relations": 5865,
+      "distinct_edge_ids": 5087,
+      "distinct_linear_ids": 1204,
+      "multi_name_edges": 681,
+      "classes": {
+        "S1400": 4737,
+        "S1200": 985,
+        "S1100": 130,
+        "S1740": 10,
+        "S1730": 2,
+        "S1780": 1
+      }
+    },
+    {
+      "fips": "29149",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29149_featnames.zip",
+      "source_sha256": "199a278f86c1359ead34d4b88058e7d6b5578a89c94527f51a9e3ebcf3973b0e",
+      "source_bytes": 195549,
+      "dbf_records": 13942,
+      "output": "29149.csv.gz",
+      "output_sha256": "ca8a969652b14b99f75684477e2afca95596584a8d98cf1e2011b4f13470b5ae",
+      "road_name_relations": 4958,
+      "distinct_edge_ids": 3901,
+      "distinct_linear_ids": 1037,
+      "multi_name_edges": 951,
+      "classes": {
+        "S1400": 3902,
+        "S1200": 994,
+        "S1640": 2,
+        "S1740": 53,
+        "S1780": 1,
+        "S1500": 6
+      }
+    },
+    {
+      "fips": "29153",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29153_featnames.zip",
+      "source_sha256": "a96e9f536dbc02ba15366918402190c452ef60c94b6dd59bda1314c5887e1da3",
+      "source_bytes": 218845,
+      "dbf_records": 15264,
+      "output": "29153.csv.gz",
+      "output_sha256": "f3e01c269318d58c469bb378355915308aee2480f6deb946d9259cebd044ca0c",
+      "road_name_relations": 5863,
+      "distinct_edge_ids": 5287,
+      "distinct_linear_ids": 1123,
+      "multi_name_edges": 505,
+      "classes": {
+        "S1400": 5085,
+        "S1200": 727,
+        "S1740": 39,
+        "S1500": 12
+      }
+    },
+    {
+      "fips": "29155",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29155_featnames.zip",
+      "source_sha256": "81519451e166229b107d375c19cafc9654539aab23eb2c153a6e5605f7824ee7",
+      "source_bytes": 158940,
+      "dbf_records": 10976,
+      "output": "29155.csv.gz",
+      "output_sha256": "0453e1397bb4ad697dca738c72c4b1f1efc1aee9e5b7e256cce1fd70f2dde69b",
+      "road_name_relations": 5707,
+      "distinct_edge_ids": 4725,
+      "distinct_linear_ids": 1046,
+      "multi_name_edges": 898,
+      "classes": {
+        "S1400": 4615,
+        "S1100": 404,
+        "S1200": 653,
+        "S1740": 21,
+        "S1500": 14
+      }
+    },
+    {
+      "fips": "29157",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29157_featnames.zip",
+      "source_sha256": "db0ef58af1750fca35a1e182c3bd9ef447736bcfc80bea5b5161f000e27fc246",
+      "source_bytes": 144714,
+      "dbf_records": 9400,
+      "output": "29157.csv.gz",
+      "output_sha256": "579ddf0efeea65ff878b142937a01b9a1b8d42d8850c41de6f538df1e2273f36",
+      "road_name_relations": 6109,
+      "distinct_edge_ids": 4379,
+      "distinct_linear_ids": 1088,
+      "multi_name_edges": 1458,
+      "classes": {
+        "S1400": 5187,
+        "S1200": 820,
+        "S1100": 90,
+        "S1500": 7,
+        "S1740": 5
+      }
+    },
+    {
+      "fips": "29171",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29171_featnames.zip",
+      "source_sha256": "8a00a4f70d420b8141774b2a9b156a452761da007d2adf7c53647b245123d5b9",
+      "source_bytes": 98561,
+      "dbf_records": 7038,
+      "output": "29171.csv.gz",
+      "output_sha256": "c67afa050751a90a8abed95c980384c5c4a72cb903a76dace6ceacc61c672c77",
+      "road_name_relations": 2984,
+      "distinct_edge_ids": 2567,
+      "distinct_linear_ids": 736,
+      "multi_name_edges": 373,
+      "classes": {
+        "S1400": 2366,
+        "S1200": 532,
+        "S1500": 63,
+        "S1740": 21,
+        "S1640": 1,
+        "S1820": 1
+      }
+    },
+    {
+      "fips": "29173",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29173_featnames.zip",
+      "source_sha256": "3cd680398e211a31cedfdc13f862420865e3a1652668f58b6fb6233e57ed27ea",
+      "source_bytes": 144359,
+      "dbf_records": 9509,
+      "output": "29173.csv.gz",
+      "output_sha256": "5a408962e93c73d45b88aae2a930093974f6672fb73a9e80e5a145e950f8ad4f",
+      "road_name_relations": 4758,
+      "distinct_edge_ids": 3886,
+      "distinct_linear_ids": 1106,
+      "multi_name_edges": 634,
+      "classes": {
+        "S1200": 527,
+        "S1400": 4181,
+        "S1100": 30,
+        "S1500": 8,
+        "S1740": 12
+      }
+    },
+    {
+      "fips": "29179",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29179_featnames.zip",
+      "source_sha256": "71cf9e982743bb1f626da1347c51a4cef627f6910876b3b4e9cfcd34e9506caa",
+      "source_bytes": 232544,
+      "dbf_records": 15017,
+      "output": "29179.csv.gz",
+      "output_sha256": "d24cd644b6cad2e168bfe3609cd5eb59ef8789ef41c5deb99e273e8f93827753",
+      "road_name_relations": 5100,
+      "distinct_edge_ids": 4258,
+      "distinct_linear_ids": 910,
+      "multi_name_edges": 717,
+      "classes": {
+        "S1400": 4091,
+        "S1200": 983,
+        "S1500": 16,
+        "S1740": 10
+      }
+    },
+    {
+      "fips": "29181",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29181_featnames.zip",
+      "source_sha256": "597cd3baaa583ecc1df28a61985bec12283a4e9fd7d65144547b286ff68a93a6",
+      "source_bytes": 155888,
+      "dbf_records": 9142,
+      "output": "29181.csv.gz",
+      "output_sha256": "4352df707fc6b7dae8f2aa46efc37a562ed7743502ebad097bcd05e1877e12f1",
+      "road_name_relations": 4235,
+      "distinct_edge_ids": 3626,
+      "distinct_linear_ids": 784,
+      "multi_name_edges": 502,
+      "classes": {
+        "S1400": 3553,
+        "S1200": 668,
+        "S1740": 14
+      }
+    },
+    {
+      "fips": "29186",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29186_featnames.zip",
+      "source_sha256": "fa0f9e49bbe242fda9f006256d0787f5e0b3eafbca92bcee71992b69269ea98f",
+      "source_bytes": 196148,
+      "dbf_records": 11277,
+      "output": "29186.csv.gz",
+      "output_sha256": "4c2613859f4b011e84de8f4d49db287d15678d472375bc97108240367fafe7ea",
+      "road_name_relations": 4580,
+      "distinct_edge_ids": 3936,
+      "distinct_linear_ids": 992,
+      "multi_name_edges": 517,
+      "classes": {
+        "S1400": 4009,
+        "S1200": 410,
+        "S1100": 149,
+        "S1740": 11,
+        "S1500": 1
+      }
+    },
+    {
+      "fips": "29197",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29197_featnames.zip",
+      "source_sha256": "8ede5dd5744fd6a247ebad0b295be53d5e5bd786753cbd1b1143df2b23ad1617",
+      "source_bytes": 84621,
+      "dbf_records": 5042,
+      "output": "29197.csv.gz",
+      "output_sha256": "f908413d84d3f8de8200aa42f145aa49f55f2d508ce5f785875c9a92356a38e9",
+      "road_name_relations": 2291,
+      "distinct_edge_ids": 1957,
+      "distinct_linear_ids": 456,
+      "multi_name_edges": 301,
+      "classes": {
+        "S1400": 1954,
+        "S1200": 332,
+        "S1740": 5
+      }
+    },
+    {
+      "fips": "29199",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29199_featnames.zip",
+      "source_sha256": "28c053360afb69f9f46c81f70722dd233f5a221abd26b420e361cbf1d73d7d91",
+      "source_bytes": 113322,
+      "dbf_records": 7163,
+      "output": "29199.csv.gz",
+      "output_sha256": "b2957b661dbe7eb83263cf8f34c9002da1b6da456ea8c25c2d3a96d53144188f",
+      "road_name_relations": 2478,
+      "distinct_edge_ids": 2275,
+      "distinct_linear_ids": 427,
+      "multi_name_edges": 198,
+      "classes": {
+        "S1400": 2199,
+        "S1200": 276,
+        "S1740": 3
+      }
+    },
+    {
+      "fips": "29203",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29203_featnames.zip",
+      "source_sha256": "9d15512ba8b8c33893d47eceb35bb7d48030146cceca8f78b1e3f0e1438c9ee8",
+      "source_bytes": 193716,
+      "dbf_records": 11373,
+      "output": "29203.csv.gz",
+      "output_sha256": "004aa5eb4eb84a603c8dc44e62206f9b2705de2ba7f9c306b7758a10625fefe6",
+      "road_name_relations": 4840,
+      "distinct_edge_ids": 4062,
+      "distinct_linear_ids": 1084,
+      "multi_name_edges": 664,
+      "classes": {
+        "S1200": 646,
+        "S1400": 4154,
+        "S1740": 18,
+        "S1500": 20,
+        "S1750": 2
+      }
+    },
+    {
+      "fips": "29205",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29205_featnames.zip",
+      "source_sha256": "e739d8d1f66fbf0a4e82b882c7066d3146ae49555fad5705426ef65560e0f255",
+      "source_bytes": 129676,
+      "dbf_records": 7507,
+      "output": "29205.csv.gz",
+      "output_sha256": "32997a9552183577a46a8c6d4f9d3a2c299e5f66d5fe35e7a7fe316adfb50926",
+      "road_name_relations": 4953,
+      "distinct_edge_ids": 3451,
+      "distinct_linear_ids": 1228,
+      "multi_name_edges": 1094,
+      "classes": {
+        "S1400": 4344,
+        "S1200": 591,
+        "S1740": 10,
+        "S1500": 5,
+        "S1750": 3
+      }
+    },
+    {
+      "fips": "29209",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29209_featnames.zip",
+      "source_sha256": "7041584d335e843ae4ab188858fe3ca3dc35e57db9a2e4726547f64b54d62bf4",
+      "source_bytes": 509823,
+      "dbf_records": 27907,
+      "output": "29209.csv.gz",
+      "output_sha256": "3fab66ff0e9cd0b6e5b27a2460993ba8f1d304200b05c7e798da8f30577ba3d4",
+      "road_name_relations": 16219,
+      "distinct_edge_ids": 11654,
+      "distinct_linear_ids": 3742,
+      "multi_name_edges": 3997,
+      "classes": {
+        "S1400": 13968,
+        "S1740": 99,
+        "S1200": 2124,
+        "S1710": 10,
+        "S1500": 18
+      }
+    },
+    {
+      "fips": "29211",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29211_featnames.zip",
+      "source_sha256": "99312b107a05f53c883b6f68ba69fda659c931bbc52d58a29377c5244c830b57",
+      "source_bytes": 218388,
+      "dbf_records": 14365,
+      "output": "29211.csv.gz",
+      "output_sha256": "05d3c02c9d5fefc697f9a4a0af42ba2a13e646579fa01981cff1bf1f5ee77df2",
+      "road_name_relations": 5050,
+      "distinct_edge_ids": 4372,
+      "distinct_linear_ids": 930,
+      "multi_name_edges": 584,
+      "classes": {
+        "S1400": 4065,
+        "S1200": 894,
+        "S1500": 79,
+        "S1740": 9,
+        "S1640": 2,
+        "S1730": 1
+      }
+    },
+    {
+      "fips": "29223",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29223_featnames.zip",
+      "source_sha256": "f23406bb0c9067a6683b9d6669f465cb1db4c7efa4b2ae74dedd2f617436474f",
+      "source_bytes": 208532,
+      "dbf_records": 12929,
+      "output": "29223.csv.gz",
+      "output_sha256": "7ce93011b7d7f963aa64d23a856e50ec628a9bea87ec9b70f8c235e4072c04fb",
+      "road_name_relations": 5042,
+      "distinct_edge_ids": 3987,
+      "distinct_linear_ids": 1142,
+      "multi_name_edges": 921,
+      "classes": {
+        "S1400": 4156,
+        "S1200": 828,
+        "S1740": 38,
+        "S1730": 5,
+        "S1500": 15
+      }
+    },
+    {
+      "fips": "29227",
+      "source_url": "https://www2.census.gov/geo/tiger/TIGER2026/FEATNAMES/tl_2026_29227_featnames.zip",
+      "source_sha256": "1c9ec674e79d32b5a8f7df3b9b7a54f20c5955cad57b85dc814d9ce918fcd28e",
+      "source_bytes": 46618,
+      "dbf_records": 2217,
+      "output": "29227.csv.gz",
+      "output_sha256": "9928937dddfe6599363150615c0ee70066f54ed367190ad5a375bb69b6d90d4d",
+      "road_name_relations": 1677,
+      "distinct_edge_ids": 1329,
+      "distinct_linear_ids": 575,
+      "multi_name_edges": 297,
+      "classes": {
+        "S1400": 1522,
+        "S1200": 134,
+        "S1740": 18,
+        "S1500": 3
+      }
+    }
+  ]
+}
