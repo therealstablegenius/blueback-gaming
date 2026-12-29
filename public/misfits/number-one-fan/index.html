@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NUMBER ONE FAN — a Kansas City action game in nine levels of torment</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:100%; height:100%; overflow:hidden; background:#0b0906; font-family: Georgia, 'Times New Roman', serif; color:#f3e9d2; }
+  #game-canvas { position:fixed; inset:0; display:block; }
+  /* ---------- HUD ---------- */
+  #hud { position:fixed; inset:0; pointer-events:none; z-index:5; }
+  #level-card { position:absolute; top:14px; left:50%; transform:translateX(-50%); text-align:center; width:min(92vw,700px); }
+  #level-title { font-size:clamp(15px,3.4vw,26px); letter-spacing:.22em; color:#e8b64c; text-shadow:0 2px 8px #000; font-variant:small-caps; }
+  #level-theme { font-size:clamp(10px,2vw,13px); letter-spacing:.14em; color:#c9b48a; font-style:italic; margin-top:2px; }
+  #objective { margin:10px auto 0; max-width:640px; background:rgba(10,8,5,.72); border:1px solid rgba(232,182,76,.45); border-radius:6px; padding:7px 12px; font-size:clamp(12px,2.4vw,15px); line-height:1.35; }
+  #objective b { color:#e8b64c; font-variant:small-caps; letter-spacing:.08em; }
+  #narrator { position:absolute; left:50%; bottom:12%; transform:translateX(-50%); width:min(94vw,760px); text-align:center; font-size:clamp(14px,2.8vw,20px); font-style:italic; line-height:1.45; color:#ffe9b0; text-shadow:0 2px 6px #000, 0 0 22px rgba(0,0,0,.9); }
+  #narrator .who { display:block; font-size:.62em; letter-spacing:.3em; color:#e8b64c; font-style:normal; margin-bottom:4px; }
+  #prompt { position:absolute; left:50%; bottom:26%; transform:translateX(-50%); background:rgba(10,8,5,.8); border:1px solid #e8b64c; color:#ffe9b0; border-radius:20px; padding:6px 18px; font-size:clamp(13px,2.6vw,16px); display:none; white-space:nowrap; }
+  #meters { position:absolute; top:14px; left:14px; width:min(240px,42vw); }
+  .meter { margin-bottom:7px; display:none; }
+  .meter label { display:flex; justify-content:space-between; font-size:11px; letter-spacing:.14em; color:#e8dcc0; text-shadow:0 1px 3px #000; font-variant:small-caps; }
+  .meter .bar { height:9px; background:rgba(0,0,0,.65); border:1px solid rgba(243,233,210,.5); border-radius:4px; overflow:hidden; margin-top:2px; }
+  .meter .fill { height:100%; width:0%; transition:width .18s; }
+  #timer { position:absolute; top:14px; right:14px; font-size:clamp(18px,4vw,28px); color:#ffe9b0; text-shadow:0 2px 6px #000; display:none; letter-spacing:.1em; }
+  #toast { position:absolute; left:50%; top:34%; transform:translateX(-50%); width:min(92vw,560px); text-align:center; font-size:clamp(14px,3vw,19px); color:#ffd9d0; text-shadow:0 2px 8px #000; display:none; line-height:1.4; }
+  #dialogue { position:absolute; left:50%; bottom:4%; transform:translateX(-50%); width:min(94vw,680px); background:rgba(12,9,6,.92); border:1px solid rgba(232,182,76,.6); border-radius:8px; padding:12px 16px; display:none; pointer-events:auto; }
+  #dialogue .speaker { color:#e8b64c; letter-spacing:.24em; font-size:12px; font-variant:small-caps; margin-bottom:5px; }
+  #dialogue .line { font-size:clamp(14px,2.6vw,17px); line-height:1.4; margin-bottom:9px; }
+  #dialogue .choices { display:flex; flex-direction:column; gap:5px; }
+  #dialogue .choices button { pointer-events:auto; text-align:left; background:#241a10; color:#f3e9d2; border:1px solid #6b5322; border-radius:5px; padding:7px 10px; font-family:inherit; font-size:clamp(12px,2.4vw,14px); cursor:pointer; }
+  #dialogue .choices button:hover { background:#3a2a14; border-color:#e8b64c; }
+  #help { position:absolute; left:14px; bottom:12px; font-size:clamp(10px,2vw,12px); color:rgba(243,233,210,.85); text-shadow:0 1px 3px #000; line-height:1.5; max-width:44vw; }
+  #vig { position:fixed; inset:0; pointer-events:none; z-index:4; box-shadow:inset 0 0 120px rgba(120,0,0,0); transition:box-shadow .4s; }
+  /* ---------- Title ---------- */
+  #title-screen { position:fixed; inset:0; z-index:10; background:radial-gradient(ellipse at 50% 35%, #2a1e10 0%, #120d07 55%, #060403 100%); display:flex; flex-direction:column; align-items:center; justify-content:flex-start; overflow-y:auto; padding:4vh 16px 30px; text-align:center; }
+  #title-screen h1 { font-size:clamp(30px,8vw,64px); letter-spacing:.18em; color:#e8b64c; font-variant:small-caps; text-shadow:0 4px 24px rgba(0,0,0,.9); line-height:1.05; }
+  #title-screen .sub { margin-top:6px; font-style:italic; color:#c9b48a; font-size:clamp(13px,2.8vw,17px); }
+  #title-screen .opening { margin:20px auto 4px; max-width:680px; font-style:italic; font-size:clamp(13px,2.8vw,16px); line-height:1.55; color:#efe3c2; }
+  #title-screen .opening .who { display:block; font-style:normal; letter-spacing:.3em; font-size:.68em; color:#e8b64c; margin-bottom:5px; }
+  #level-select { display:flex; flex-wrap:wrap; gap:7px; justify-content:center; margin:18px auto 6px; max-width:760px; }
+  #level-select button { background:#241a10; color:#f3e9d2; border:1px solid #6b5322; border-radius:6px; padding:9px 12px; font-family:inherit; font-size:13px; cursor:pointer; min-width:118px; }
+  #level-select button:hover:not(:disabled) { border-color:#e8b64c; background:#3a2a14; }
+  #level-select button:disabled { opacity:.38; cursor:default; }
+  #level-select button .lv { display:block; color:#e8b64c; font-size:10px; letter-spacing:.2em; }
+  #start-btn { margin-top:14px; background:#e8b64c; color:#1c1206; border:none; border-radius:6px; padding:13px 42px; font-family:inherit; font-size:clamp(16px,3.4vw,20px); letter-spacing:.14em; font-variant:small-caps; cursor:pointer; }
+  #start-btn:hover { background:#f5cd72; }
+  #title-screen .meta { margin-top:16px; font-size:12px; color:rgba(243,233,210,.75); line-height:1.7; max-width:680px; }
+  #title-screen .meta a { color:#e8b64c; }
+  /* ---------- Intro ---------- */
+  #intro-screen { position:fixed; inset:0; z-index:30; background:radial-gradient(ellipse at 50% 30%, #241a0e 0%, #0d0906 60%, #050302 100%); display:flex; flex-direction:column; align-items:center; padding:2.2vh 12px 18px; overflow-y:auto; text-align:center; }
+  #intro-screen .intro-head { letter-spacing:.34em; font-size:clamp(10px,2.2vw,13px); color:#c9b48a; font-variant:small-caps; }
+  #intro-screen h1 { font-size:clamp(26px,6.4vw,50px); letter-spacing:.16em; color:#e8b64c; font-variant:small-caps; text-shadow:0 4px 22px rgba(0,0,0,.9); margin:4px 0 12px; }
+  #intro-video-wrap { width:min(92vw,720px); aspect-ratio:16/9; background:#000; border:1px solid rgba(232,182,76,.55); border-radius:8px; overflow:hidden; flex:none; }
+  #intro-video-wrap iframe, #intro-player { width:100%; height:100%; display:block; border:0; }
+  #intro-sound { margin-top:10px; background:#241a10; color:#ffe9b0; border:1px solid #e8b64c; border-radius:20px; padding:8px 22px; font-family:inherit; font-size:14px; cursor:pointer; }
+  #intro-sound:hover { background:#3a2a14; }
+  #crawl { margin-top:14px; width:min(92vw,720px); height:118px; overflow:hidden; position:relative; border-top:1px solid rgba(232,182,76,.35); border-bottom:1px solid rgba(232,182,76,.35); mask-image:linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); -webkit-mask-image:linear-gradient(to bottom, transparent, #000 18%, #000 82%, transparent); }
+  #crawl-inner { position:absolute; left:0; right:0; top:0; animation:crawlroll 46s linear infinite; padding:0 10px; }
+  #crawl-inner p { font-style:italic; font-size:clamp(13px,2.6vw,15.5px); line-height:1.6; color:#efe3c2; margin-bottom:12px; }
+  #crawl-inner p .who { display:block; font-style:normal; letter-spacing:.3em; font-size:.66em; color:#e8b64c; margin-bottom:3px; }
+  @keyframes crawlroll { 0% { transform:translateY(118px); } 100% { transform:translateY(-100%); } }
+  #start-now { margin-top:16px; background:#e8b64c; color:#1c1206; border:none; border-radius:6px; padding:14px 44px; font-family:inherit; font-size:clamp(16px,3.6vw,21px); letter-spacing:.14em; font-variant:small-caps; cursor:pointer; flex:none; }
+  #start-now:hover { background:#f5cd72; }
+  #intro-screen .intro-note { margin-top:8px; font-size:12px; color:rgba(243,233,210,.65); font-style:italic; }
+  #ov-video { width:min(92vw,640px); aspect-ratio:16/9; background:#000; border:1px solid rgba(232,182,76,.55); border-radius:8px; overflow:hidden; margin-top:16px; display:none; }
+  #ov-video iframe { width:100%; height:100%; display:block; border:0; }
+  #ov-video-label { display:none; margin-top:14px; letter-spacing:.26em; font-size:12px; color:#c9b48a; font-variant:small-caps; }
+  /* ---------- End / complete ---------- */
+  #overlay { position:fixed; inset:0; z-index:9; background:rgba(5,4,2,.88); display:none; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:20px; }
+  #overlay h2 { color:#e8b64c; font-variant:small-caps; letter-spacing:.16em; font-size:clamp(22px,5.4vw,38px); margin-bottom:14px; }
+  #overlay p { max-width:640px; font-style:italic; line-height:1.55; font-size:clamp(14px,3vw,18px); color:#efe3c2; }
+  #overlay button { margin-top:22px; background:#e8b64c; color:#1c1206; border:none; border-radius:6px; padding:12px 34px; font-family:inherit; font-size:17px; letter-spacing:.12em; font-variant:small-caps; cursor:pointer; }
+  #overlay .row { display:flex; gap:10px; flex-wrap:wrap; justify-content:center; }
+  #overlay button.ghost { background:transparent; color:#e8b64c; border:1px solid #e8b64c; }
+  /* ---------- Buttons / touch ---------- */
+  #mute-btn { position:fixed; top:12px; right:12px; z-index:20; background:rgba(12,9,6,.8); color:#e8b64c; border:1px solid #6b5322; border-radius:50%; width:42px; height:42px; font-size:18px; cursor:pointer; display:none; }
+  #touch { position:fixed; inset:auto 0 0 0; z-index:6; display:none; pointer-events:none; }
+  #stick { position:absolute; left:18px; bottom:64px; width:104px; height:104px; border-radius:50%; border:2px solid rgba(232,182,76,.5); background:rgba(0,0,0,.3); pointer-events:auto; }
+  #stick-knob { position:absolute; left:32px; top:32px; width:40px; height:40px; border-radius:50%; background:rgba(232,182,76,.55); }
+  .tbtn { position:absolute; bottom:76px; width:62px; height:62px; border-radius:50%; border:2px solid rgba(232,182,76,.55); background:rgba(0,0,0,.35); color:#ffe9b0; font-family:inherit; font-size:19px; pointer-events:auto; }
+  #btn-e { right:96px; } #btn-f { right:22px; bottom:150px; }
+  @media (max-width:760px){ #help{ display:none; } #meters{ width:38vw; } }
+</style>
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+<div id="vig"></div>
+
+<div id="hud" style="display:none">
+  <div id="level-card">
+    <div id="level-title"></div>
+    <div id="level-theme"></div>
+    <div id="objective"></div>
+  </div>
+  <div id="meters"></div>
+  <div id="timer"></div>
+  <div id="toast"></div>
+  <div id="prompt"></div>
+  <div id="narrator"></div>
+  <div id="dialogue">
+    <div class="speaker"></div>
+    <div class="line"></div>
+    <div class="choices"></div>
+  </div>
+  <div id="help"></div>
+</div>
+
+<div id="touch">
+  <div id="stick"><div id="stick-knob"></div></div>
+  <button class="tbtn" id="btn-e">E</button>
+  <button class="tbtn" id="btn-f">F</button>
+</div>
+<button id="mute-btn" title="Mute / unmute">♪</button>
+
+<div id="intro-screen">
+  <div class="intro-head">Howard Rice Media Presents</div>
+  <h1>Number One Fan</h1>
+  <div id="intro-video-wrap"><div id="intro-player"></div></div>
+  <button id="intro-sound">🔊 Tap for sound</button>
+  <div id="crawl"><div id="crawl-inner">
+    <p><span class="who">Narrator — Ziggy</span>“Every king has a kingdom. His was a city that sang his name back at him. But kingdoms end at a front door — and behind one door on Highland Avenue, his biggest believer was waiting to collect what she believed he owed her.”</p>
+    <p>A blizzard closes Kansas City the night TECH finishes the last show of the Caravan Tour. Driving himself home — no entourage, the way he likes it — he loses the road on black ice above the Missouri River and wakes in a stranger's spare room at 5616 Highland Avenue, legs broken, phone gone, snow still falling.</p>
+    <p>The woman who pulled him from the wreck is Annie Vale, a retired nurse with a shrine in her front room: every album, every poster, every article, framed. She saved his life. She is also never going to let him leave until he does the one thing she wants — bring back the character he killed.</p>
+    <p>What follows is nine levels of torment — pain, pills, a typewriter missing its N, a manuscript that must satisfy a reader who knows every word he ever made — and a slow, patient escape built the way he built his empire: one verse, one brick, one believer at a time.</p>
+    <p>The city outside is his. The house is hers. The game is the war between the two.</p>
+    <p><span class="who">Narrator — Ziggy</span>“She pulled him out of the fire and into the furnace, and called it love both times.”</p>
+  </div></div>
+  <button id="start-now">Start Game Now</button>
+  <div class="intro-note">…or stay — the menu follows when the video ends.</div>
+</div>
+
+<div id="title-screen" style="display:none">
+  <h1>Number One Fan</h1>
+  <div class="sub">A Kansas City action game in nine levels of torment — 5616 Highland Ave, KCMO</div>
+  <div class="opening"><span class="who">Narrator — Ziggy</span>“Every king has a kingdom. His was a city that sang his name back at him. But kingdoms end at a front door — and behind one door on Highland Avenue, his biggest believer was waiting to collect what she believed he owed her.”</div>
+  <div id="level-select"></div>
+  <button id="start-btn">Begin — Level 1</button>
+  <div class="meta">
+    TECH — the King of Kansas City — wrecked his car in a blizzard and woke in the spare room of Annie Vale, the woman who calls herself his Number One Fan. Nine levels stand between him and the street.<br>
+    Controls: WASD move · drag mouse to look · E interact · F throw / attack · Shift crawl · M mirror (Level 4) · H / X at the end, when it matters.<br>
+    Citizens of this city are semi-soul, statistical stand-ins — they wake when spoken to; nothing here claims sentience. Play credits only. An original story by Howard Rice Media — no licensed music, no film script, no lyrics.
+  </div>
+</div>
+
+<div id="overlay">
+  <h2 id="ov-title"></h2>
+  <p id="ov-text"></p>
+  <div id="ov-video-label">The Closing Encore — “Pure Dope — Kansas City”</div>
+  <div id="ov-video"></div>
+  <div class="row">
+    <button id="ov-next"></button>
+    <button id="ov-title-btn" class="ghost">Title Screen</button>
+  </div>
+</div>
+
+<script src="https://www.youtube.com/iframe_api"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
