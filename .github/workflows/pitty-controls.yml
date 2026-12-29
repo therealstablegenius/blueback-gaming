@@ -1,0 +1,38 @@
+name: Pitty Pat match controls reserve
+on:
+  pull_request:
+    paths: ['public/room.js','deploy/pitty-controls.*','.github/workflows/pitty-controls.yml']
+permissions:
+  contents: read
+jobs:
+  local:
+    if: github.head_ref == 'reserve/pitty-pat-match-controls-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: 24}
+      - run: npm install --no-audit --no-fund
+      - run: node deploy/pitty-controls.mjs
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+          python deploy/pitty-controls.py
+      - run: npm test
+        if: success() || failure()
+      - run: npm run test:release
+        if: success() || failure()
+      - run: npm run test:saas
+        if: success() || failure()
+      - run: npm run build:casino
+        if: success() || failure()
+        id: build
+      - run: python deploy/check-audio.py
+        if: (success() || failure()) && steps.build.outcome == 'success'
+      - name: Distinguish release build-order dependency
+        if: (success() || failure()) && steps.build.outcome == 'success'
+        run: npm run test:release

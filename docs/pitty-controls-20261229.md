@@ -1,0 +1,4 @@
+# Pitty Pat controls · reserve
+[Baseline browser evidence](https://github.com/therealstablegenius/blueback-gaming/actions/runs/52530566667/job/162522642998) showed an enabled turn-stock action on mobile when the hand matched the upcard. The server correctly returned HTTP 409. The old QA client always tried to draw. Reproduce deterministically with upcard 0 and hand [12,13,40]. Disable turn when any visible card matches and require the chosen card to match before enabling pair. Keep the second discard available regardless of rank. Server remains authoritative.
+
+Run node deploy/pitty-controls.mjs and python deploy/pitty-controls.py with Chromium. Synthetic UI tests stub authentication and exercise actual card buttons without requests to a game server. Separate local action test uses unchanged table rules. Full release and audio checks remain mandatory. No release.
