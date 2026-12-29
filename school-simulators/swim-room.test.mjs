@@ -62,3 +62,63 @@ test('event exactly at current full tick boundary does not add a second tick',()
  const x=M.maxX-dx;const s={...createRun(),phase:'travel',x,v,distance:x+M.maxX,t:5};
  assert(step(s,dt));assert.equal(s.phase,'turn');near(s.t,5+dt,1e-9);assert(!step(s,dt));near(s.t,5+dt,1e-9);
 });
+
+test('propulsion OFF keeps the visual stroke phase fixed through actual coasting',()=>{
+ for(const dt of partitions){
+  const s=createRun();assert(start(s));for(let i=0;i<Math.round(1/dt);i++)assert(step(s,dt));
+  const d=s.distance,st=s.strokeDistance,v=s.v,poses=[-1,1].flatMap(side=>[false,true].map(leg=>limbPose(st,side,leg)));
+  near(st,d);assert(throttle(s,false));
+  for(let i=0;i<Math.round(1/dt);i++){
+   assert(step(s,dt));assert.equal(s.strokeDistance,st);
+   assert.deepEqual([-1,1].flatMap(side=>[false,true].map(leg=>limbPose(s.strokeDistance,side,leg))),poses);
+  }
+  assert(s.distance>d);assert(s.v<v);assert(s.strokeDistance<s.distance);
+  assert(pause(s));const snap={...s};assert(!step(s,dt));assert.deepEqual(s,snap);
+  assert(throttle(s,true));assert(start(s));const before=s.distance;assert(step(s,dt));
+  near(s.strokeDistance,st+(s.distance-before));assert(s.strokeDistance<s.distance);
+ }
+});
+test('zero propulsion from rest has no visual stroke or motion, time is unchanged in pauses',()=>{
+ const s=createRun();assert(throttle(s,false));assert(start(s));
+ for(let i=0;i<120;i++)assert(step(s,DT));
+ assert.equal(s.strokeDistance,0);assert.equal(s.distance,0);near(s.t,2);
+ assert(pause(s));const t=s.t;assert(!step(s,DT));assert.equal(s.t,t);
+ assert(throttle(s,true));assert(start(s));assert(step(s,DT));assert(s.strokeDistance>0);
+});
+test('unpowered marker clamp, manual turn and new stroke preserve phase continuity',()=>{
+ const s=createRun();assert(start(s));
+ while(s.distance<4.9&&s.phase==='travel')assert(step(s,DT));
+ const st=s.strokeDistance;assert(throttle(s,false));advance(s,DT);
+ assert.equal(s.phase,'turn');near(s.distance,2*M.maxX);assert.equal(s.strokeDistance,st);assert(s.strokeDistance<s.distance);
+ assert(turn(s));assert.equal(s.strokeDistance,st);assert(throttle(s,true));assert(start(s));
+ const d=s.distance;assert(step(s,DT));near(s.strokeDistance,st+s.distance-d);
+ advance(s,DT);near(s.distance,4*M.maxX);assert(record(s));assert(report(s).roundTrip);
+ assert(!('strokeDistance' in report(s)));assert.equal(createRun().strokeDistance,0);
+});
+test('powered terminal event credits actual clamped distance, not full residual tick',()=>{
+ for(const dt of partitions){
+  const s=createRun();assert(start(s));advance(s,dt);near(s.strokeDistance,2*M.maxX);
+  assert(turn(s));assert(start(s));advance(s,dt);near(s.strokeDistance,4*M.maxX);assert(record(s));
+ }
+});
+test('invalid internal stroke state fails closed, no record or export authority',()=>{
+ for(const strokeDistance of [NaN,Infinity,-1,1e-10,undefined]){
+  const s={...createRun(),phase:'travel',strokeDistance};
+  assert(!step(s));assert.equal(s.phase,'fault');assert(!report(s).recorded);
+ }
+ const s={...createRun(),x:-M.maxX,t:10,distance:4*M.maxX,strokeDistance:4*M.maxX+.01,dir:-1,lengths:2,phase:'review'};
+ assert(!record(s));assert(!report(s).roundTrip);
+});
+test('six-partition powered-coast replay retains physical results and pose phase',()=>{
+ function run(dt){
+  const s=createRun();assert(start(s));
+  for(let i=0;i<Math.round(1/dt);i++)assert(step(s,dt));
+  assert(throttle(s,false));for(let i=0;i<Math.round(1/dt);i++)assert(step(s,dt));
+  assert(throttle(s,true));advance(s,dt);assert(turn(s));assert(start(s));advance(s,dt);assert(record(s));
+  return {s,log:report(s)};
+ }
+ for(const dt of [1/30,DT,DT/2,.02,.01,.1]){
+  const a=run(dt),b=run(dt);assert.deepEqual(a,b);
+  near(a.s.strokeDistance,9.9514129565507,1e-9);near(a.log.centerTravelM,10.4);assert(a.log.recorded);assert(!('strokeDistance' in a.log));
+ }
+});

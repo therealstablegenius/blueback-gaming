@@ -1,0 +1,56 @@
+name: SimKit swim powered phase reserve QA
+on:
+  pull_request:
+    branches: ['reserve/swim-marker-event-20261228']
+    paths:
+      - '.github/workflows/simkit-swim-powered-phase-reserve.yml'
+      - 'school-simulators/swim-*'
+      - 'school-simulators/swim/**'
+      - 'school-simulators/build.mjs'
+permissions:
+  contents: read
+jobs:
+  local-qa:
+    if: github.head_ref == 'reserve/simkit-swim-powered-phase-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - name: Native swim motion and stroke phase
+        run: node --test school-simulators/swim-room.test.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: Candidate preview and exact paired parent
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          mkdir -p parent390
+          cp -a dist-school-preview parent390/dist-school-preview
+          git show 392865905c3f1a8e4b0661a72505d590816dbb23:school-simulators/swim/swim-room.js > parent390/dist-school-preview/casino-floor/swim-room.js
+          git show 392865905c3f1a8e4b0661a72505d590816dbb23:school-simulators/swim/swim-core.js > parent390/dist-school-preview/casino-floor/swim-core.js
+      - name: Loopback browser setup
+        if: success() || failure()
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Paired actual WebGL desktop and touch reduced-motion
+        if: success() || failure()
+        run: python school-simulators/swim-stroke-phase-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simkit-swim-stroke-phase-evidence
+          path: swim-stroke-phase-evidence
+          if-no-files-found: ignore
