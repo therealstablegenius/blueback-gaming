@@ -51,7 +51,7 @@ test('public service catalog includes city, state and federal sources with uniqu
  const expected=base.entries.map(r=>parks.has(r.url)?{...r,description:r.description+'; Council District 3 (publisher reference)'}:r)
   .concat([...prior.entries,...water.entries,...gis.entries,...expansion.entries,...delta.entries,...library.entries,...newest.entries].map(r=>({group:r.category,name:r.name,description:r.description,url:r.url})));
  const ordered=rows=>[...rows].sort((a,b)=>a.url.localeCompare(b.url));
- assert.equal(RESOURCES.length,373);
+ assert.equal(RESOURCES.length,380);
  assert.deepEqual(ordered(RESOURCES),ordered(expected));
  assert.equal(new Set(RESOURCES.map(r=>r.url.toLowerCase().replace(/\/$/,''))).size,RESOURCES.length);
  for(const r of water.entries){assert.ok(r.publisher&&r.source_id&&r.review_date&&r.terms&&r.geographic_extent);assert.equal(r.geometry_ready,false);assert.equal(r.live_integrated,false);assert.equal(r.gameplay_verified,false);}
@@ -731,5 +731,13 @@ test('library and Midwest reserve link provenance; no geometry or service assump
  const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-library-midwest-gis-reserve-2026-12-29.json'));
  assert.equal(d.entries.length,6); assert.equal(d.total_candidate_links,370); assert.equal(d.new_map_stops,0);
  for(const r of d.entries){assert.equal(RESOURCES.filter(x=>x.url===r.url&&x.name===r.name).length,1);assert.ok(r.terms&&r.crs&&r.source_id&&r.geographic_extent);assert.equal(r.imported_records,0);assert.ok(!r.geometry_ready&&!r.gameplay_verified&&!r.live_integrated);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
+ for(const r of d.held)assert.ok(!RESOURCES.some(x=>x.url===r.url));
+});
+
+
+test('qualified KC library, MARC, Virginia and Montana resource links preserve static catalog only',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-library-housing-national-gis-20261229.json'));
+ assert.equal(d.entries.length,7);assert.equal(d.total_candidate_links,380);assert.equal(d.new_map_stops,0);
+ for(const r of d.entries){assert.equal(RESOURCES.filter(x=>x.url===r.url&&x.name===r.name&&x.description===r.description).length,1);assert.ok(r.publisher_http.ok&&r.terms_http.ok&&r.source_id&&r.terms&&r.crs);assert.equal(r.imported_records,0);assert.ok(!r.geometry_ready&&!r.gameplay_verified&&!r.live_integrated);assert.ok(!THIRD_TOUR.some(x=>x.source===r.url));}
  for(const r of d.held)assert.ok(!RESOURCES.some(x=>x.url===r.url));
 });

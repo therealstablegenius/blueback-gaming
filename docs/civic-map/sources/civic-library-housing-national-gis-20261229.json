@@ -2,11 +2,10 @@
   "version": "civic-library-housing-national-gis-20261229",
   "review_date": "2026-12-29",
   "base_candidate_links": 373,
-  "total_candidate_links": 373,
+  "total_candidate_links": 380,
   "existing_map_stops": 58,
   "new_map_stops": 0,
-  "entries": [],
-  "candidates": [
+  "entries": [
     {
       "category": "City / regional",
       "name": "KCPL public study rooms and pods",
@@ -21,11 +20,30 @@
       "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
       "review_date": "2026-12-29",
       "crs": "N/A link only; no geometry imported",
-      "integration": "source-discovered-pending-direct-check",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://spaces.kclibrary.org/study-rooms",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://spaces.kclibrary.org/study-rooms",
+        "title": "Study Rooms & Pods",
+        "sha256": "cce33fbc22d8a0a14ed4d385355a2e0abf0605709347c03a193457d1c8388190",
+        "bytes": 122603
+      },
+      "terms_http": {
+        "url": "https://spaces.kclibrary.org/study-space-policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://spaces.kclibrary.org/study-space-policies",
+        "title": "Study Space Policies",
+        "sha256": "e2896248e3559fe6aa7c9e6dfa5e9ba83b4407246b192344d667a1c8bee97332",
+        "bytes": 104740
+      },
+      "source_review": "Bounded direct publisher and terms/title check in CI run 52480522436 Dec 29, 2026."
     },
     {
       "category": "City / regional",
@@ -41,11 +59,30 @@
       "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
       "review_date": "2026-12-29",
       "crs": "N/A link only; no geometry imported",
-      "integration": "source-discovered-pending-direct-check",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://spaces.kclibrary.org/meeting-rooms",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://spaces.kclibrary.org/meeting-rooms",
+        "title": "Meeting Rooms",
+        "sha256": "657ee80b13e7a6f5f9edc10f3c57d70aff824482ec96c319785a47fbf8958e37",
+        "bytes": 128706
+      },
+      "terms_http": {
+        "url": "https://spaces.kclibrary.org/meeting-room-policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://spaces.kclibrary.org/meeting-room-policies",
+        "title": "Meeting Room Policies",
+        "sha256": "7294c87ad4f0c438873a4e483c4d7bbb81aec6a4336f7b41846fb5767d73d30f",
+        "bytes": 105385
+      },
+      "source_review": "Bounded direct publisher and terms/title check in CI run 52480522436 Dec 29, 2026."
     },
     {
       "category": "City / regional",
@@ -61,11 +98,30 @@
       "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
       "review_date": "2026-12-29",
       "crs": "N/A link only; no geometry imported",
-      "integration": "source-discovered-pending-direct-check",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://spaces.kclibrary.org/meeting-room-policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://spaces.kclibrary.org/meeting-room-policies",
+        "title": "Meeting Room Policies",
+        "sha256": "7294c87ad4f0c438873a4e483c4d7bbb81aec6a4336f7b41846fb5767d73d30f",
+        "bytes": 105385
+      },
+      "terms_http": {
+        "url": "https://spaces.kclibrary.org/meeting-room-policies",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://spaces.kclibrary.org/meeting-room-policies",
+        "title": "Meeting Room Policies",
+        "sha256": "7294c87ad4f0c438873a4e483c4d7bbb81aec6a4336f7b41846fb5767d73d30f",
+        "bytes": 105385
+      },
+      "source_review": "Bounded direct publisher and terms/title check in CI run 52480522436 Dec 29, 2026."
     },
     {
       "category": "City / regional",
@@ -81,11 +137,30 @@
       "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
       "review_date": "2026-12-29",
       "crs": "N/A link only; no geometry imported",
-      "integration": "source-discovered-pending-direct-check",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://marc.org/safety-security/emergency-management-and-homeland-security/outreach",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://marc.org/safety-security/emergency-management-and-homeland-security/outreach",
+        "title": "Outreach | MARC",
+        "sha256": "ef558c0ab742640daf26e0f1520a9f249f596a5f31696da33cd81529a4e69273",
+        "bytes": 82504
+      },
+      "terms_http": {
+        "url": "https://marc.org/safety-security/emergency-management-and-homeland-security/outreach",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://marc.org/safety-security/emergency-management-and-homeland-security/outreach",
+        "title": "Outreach | MARC",
+        "sha256": "ef558c0ab742640daf26e0f1520a9f249f596a5f31696da33cd81529a4e69273",
+        "bytes": 82504
+      },
+      "source_review": "Bounded direct publisher and terms/title check in CI run 52480522436 Dec 29, 2026."
     },
     {
       "category": "City / regional",
@@ -101,31 +176,30 @@
       "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
       "review_date": "2026-12-29",
       "crs": "N/A link only; no geometry imported",
-      "integration": "source-discovered-pending-direct-check",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
-    },
-    {
-      "category": "State / regional GIS",
-      "name": "Ohio Geospatial Open Data",
-      "description": "Official Ohio public GIS source and mapping discovery; consult individual dataset license, vintage and privacy conditions before reuse.",
-      "url": "https://das.ohio.gov/technology-and-strategy/data-and-efficiency/ogrip/data_services/data_services",
-      "expected_title": "Ohio Geospatial Open Data",
-      "publisher": "Ohio Department of Administrative Services",
-      "geographic_extent": "Ohio",
-      "source_date": "Undated publisher portal",
-      "terms": "https://das.ohio.gov/technology-and-strategy/data-and-efficiency/ogrip/data_services/data_services",
-      "source_id": "das.ohio.gov/technology-and-strategy/data-and-efficiency/ogrip/data_services/data_services",
-      "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
-      "review_date": "2026-12-29",
-      "crs": "N/A link only; no geometry imported",
-      "integration": "source-discovered-pending-direct-check",
-      "geometry_ready": false,
-      "gameplay_verified": false,
-      "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://marc.org/committees/regional-housing-locator-advisory-board",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://marc.org/committees/regional-housing-locator-advisory-board",
+        "title": "Regional Housing Locator Advisory Board | MARC",
+        "sha256": "764df67fd10d072d545fc5cecceb4bb7ccf4ea2b839e5be67648c833be722e6d",
+        "bytes": 60414
+      },
+      "terms_http": {
+        "url": "https://marc.org/committees/regional-housing-locator-advisory-board",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://marc.org/committees/regional-housing-locator-advisory-board",
+        "title": "Regional Housing Locator Advisory Board | MARC",
+        "sha256": "764df67fd10d072d545fc5cecceb4bb7ccf4ea2b839e5be67648c833be722e6d",
+        "bytes": 60414
+      },
+      "source_review": "Bounded direct publisher and terms/title check in CI run 52480522436 Dec 29, 2026."
     },
     {
       "category": "State / regional GIS",
@@ -141,11 +215,30 @@
       "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
       "review_date": "2026-12-29",
       "crs": "N/A link only; no geometry imported",
-      "integration": "source-discovered-pending-direct-check",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://www.vdem.virginia.gov/divisions/911-and-geospatial/geographic-information-network/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www.vdem.virginia.gov/divisions/911-and-geospatial/geographic-information-network/",
+        "title": "Virginia Geographic Information Network (VGIN) – VDEM",
+        "sha256": "1445293f978c522a71e053e161e300e599f3fb4643cdd9e01c02e864e7bb843c",
+        "bytes": 42339
+      },
+      "terms_http": {
+        "url": "https://www.vdem.virginia.gov/divisions/911-and-geospatial/geographic-information-network/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://www.vdem.virginia.gov/divisions/911-and-geospatial/geographic-information-network/",
+        "title": "Virginia Geographic Information Network (VGIN) – VDEM",
+        "sha256": "1445293f978c522a71e053e161e300e599f3fb4643cdd9e01c02e864e7bb843c",
+        "bytes": 42339
+      },
+      "source_review": "Bounded direct publisher and terms/title check in CI run 52480522436 Dec 29, 2026."
     },
     {
       "category": "State / regional GIS",
@@ -161,11 +254,67 @@
       "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
       "review_date": "2026-12-29",
       "crs": "N/A link only; no geometry imported",
-      "integration": "source-discovered-pending-direct-check",
+      "integration": "reserve-static-link",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://msl.mt.gov/geoinfo/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://msl.mt.gov/geoinfo/",
+        "title": "Montana Geographic Information | Montana State Library",
+        "sha256": "8ee748b454c616adf00fde922076c905f2145b0f12a308a01e2f299b537804ae",
+        "bytes": 80391
+      },
+      "terms_http": {
+        "url": "https://msl.mt.gov/geoinfo/",
+        "ok": true,
+        "status": 200,
+        "final_url": "https://msl.mt.gov/geoinfo/",
+        "title": "Montana Geographic Information | Montana State Library",
+        "sha256": "8ee748b454c616adf00fde922076c905f2145b0f12a308a01e2f299b537804ae",
+        "bytes": 80391
+      },
+      "source_review": "Bounded direct publisher and terms/title check in CI run 52480522436 Dec 29, 2026."
+    }
+  ],
+  "candidates": [],
+  "held": [
+    {
+      "category": "State / regional GIS",
+      "name": "Ohio Geospatial Open Data",
+      "description": "Official Ohio public GIS source and mapping discovery; consult individual dataset license, vintage and privacy conditions before reuse.",
+      "url": "https://das.ohio.gov/technology-and-strategy/data-and-efficiency/ogrip/data_services/data_services",
+      "expected_title": "Ohio Geospatial Open Data",
+      "publisher": "Ohio Department of Administrative Services",
+      "geographic_extent": "Ohio",
+      "source_date": "Undated publisher portal",
+      "terms": "https://das.ohio.gov/technology-and-strategy/data-and-efficiency/ogrip/data_services/data_services",
+      "source_id": "das.ohio.gov/technology-and-strategy/data-and-efficiency/ogrip/data_services/data_services",
+      "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
+      "review_date": "2026-12-29",
+      "crs": "N/A link only; no geometry imported",
+      "integration": "held-not-integrated",
+      "geometry_ready": false,
+      "gameplay_verified": false,
+      "live_integrated": false,
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://das.ohio.gov/technology-and-strategy/data-and-efficiency/ogrip/data_services/data_services",
+        "ok": false,
+        "error": "HTTP Error 404: Not Found",
+        "status": 404
+      },
+      "terms_http": {
+        "url": "https://das.ohio.gov/technology-and-strategy/data-and-efficiency/ogrip/data_services/data_services",
+        "ok": false,
+        "error": "HTTP Error 404: Not Found",
+        "status": 404
+      },
+      "source_review": "Bounded direct publisher and terms/title check in CI run 52480522436 Dec 29, 2026.",
+      "reason": "Two bounded attempts returned HTTP 404; do not expose until direct publisher verification succeeds."
     },
     {
       "category": "State / regional GIS",
@@ -181,12 +330,25 @@
       "terms_summary": "Link-only discovery. No page contents, dataset, coordinates, reservation, account or payment copied. Each dataset or service requires its own terms and current access checks.",
       "review_date": "2026-12-29",
       "crs": "N/A link only; no geometry imported",
-      "integration": "source-discovered-pending-direct-check",
+      "integration": "held-not-integrated",
       "geometry_ready": false,
       "gameplay_verified": false,
       "live_integrated": false,
-      "imported_records": 0
+      "imported_records": 0,
+      "publisher_http": {
+        "url": "https://data.ohio.gov/wps/portal/gov/data/projects/ge-spatial-data-discovery-portal",
+        "ok": false,
+        "error": "HTTP Error 404: Not Found",
+        "status": 404
+      },
+      "terms_http": {
+        "url": "https://data.ohio.gov/wps/portal/gov/data/projects/ge-spatial-data-discovery-portal",
+        "ok": false,
+        "error": "HTTP Error 404: Not Found",
+        "status": 404
+      },
+      "source_review": "Bounded direct publisher and terms/title check in CI run 52480522436 Dec 29, 2026.",
+      "reason": "Two bounded attempts returned HTTP 404; do not expose until direct publisher verification succeeds."
     }
-  ],
-  "held": []
+  ]
 }
