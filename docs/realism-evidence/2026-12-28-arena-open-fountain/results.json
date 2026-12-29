@@ -1,0 +1,60 @@
+{
+  "checks": 105,
+  "rows": [
+    {
+      "LOW": false,
+      "kit": false,
+      "baseTriangles": 128,
+      "newIndexedTriangles": 512,
+      "additionalIndexedTriangles": 384,
+      "exposedPlanAreaM2": 25.176328020052544,
+      "waterFreeboardM": 0.08,
+      "bodyMeshCount": 1,
+      "beforeWaterOccluded": true,
+      "externalAssetCount": 0
+    },
+    {
+      "LOW": false,
+      "kit": true,
+      "baseTriangles": 128,
+      "newIndexedTriangles": 512,
+      "additionalIndexedTriangles": 384,
+      "exposedPlanAreaM2": 25.176328020052544,
+      "waterFreeboardM": 0.08,
+      "bodyMeshCount": 1,
+      "beforeWaterOccluded": true,
+      "externalAssetCount": 0
+    },
+    {
+      "LOW": true,
+      "kit": false,
+      "baseTriangles": 128,
+      "newIndexedTriangles": 256,
+      "additionalIndexedTriangles": 128,
+      "exposedPlanAreaM2": 24.692571936670944,
+      "waterFreeboardM": 0.08,
+      "bodyMeshCount": 1,
+      "beforeWaterOccluded": true,
+      "externalAssetCount": 0
+    },
+    {
+      "LOW": true,
+      "kit": true,
+      "baseTriangles": 128,
+      "newIndexedTriangles": 256,
+      "additionalIndexedTriangles": 128,
+      "exposedPlanAreaM2": 24.692571936670944,
+      "waterFreeboardM": 0.08,
+      "bodyMeshCount": 1,
+      "beforeWaterOccluded": true,
+      "externalAssetCount": 0
+    }
+  ],
+  "rejected": 7,
+  "baseline": "26e9d8355c2e000f3901b760a326d3f97c985150",
+  "testsExecuted": "exact fountain excerpt in V8 using recording scene/geometry stubs; source equality and analytic bounds; transformed parse smoke",
+  "nativeThree": "not run locally",
+  "browser": "not run locally",
+  "hardware": "not run",
+  "externalAssetCount": 0
+}
