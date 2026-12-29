@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-28",
+  "base": "aa9c7e71be082f25d4fd9b4d5ada5dd909249f4c",
+  "scope": "standalone offline SDK candidate; no runtime integration",
+  "execution": "V8 JavaScript: flattened exact candidate source by removing ESM import/export syntax, no Node module loading. Ran identical check function saved in checks.mjs. Source body text and constants compared to exact pinned upstream GitHub files. First attempt lacked sparse-array guard; fixed; final tests and six negative-control variants executed.",
+  "passed": 31,
+  "total": 31,
+  "results": [
+    {
+      "name": "geometry full",
+      "pass": true,
+      "fraction": 1
+    },
+    {
+      "name": "geometry new",
+      "pass": true,
+      "fraction": 0
+    },
+    {
+      "name": "geometry quarter",
+      "pass": true,
+      "fraction": 0.5
+    },
+    {
+      "name": "geometry gibbous",
+      "pass": true,
+      "fraction": 0.8535533905932737
+    },
+    {
+      "name": "geometry crescent",
+      "pass": true,
+      "fraction": 0.14644660940672627
+    },
+    {
+      "name": "geometry third axis",
+      "pass": true,
+      "fraction": 0.5
+    },
+    {
+      "name": "geometry huge",
+      "pass": true,
+      "fraction": 1
+    },
+    {
+      "name": "geometry tiny",
+      "pass": true,
+      "fraction": 1
+    },
+    {
+      "name": "geometry antiparallel oblique",
+      "pass": true,
+      "fraction": 0
+    },
+    {
+      "name": "direction order and units invariant",
+      "pass": true
+    },
+    {
+      "name": "reject zero",
+      "pass": true
+    },
+    {
+      "name": "reject wrong length",
+      "pass": true
+    },
+    {
+      "name": "reject NaN",
+      "pass": true
+    },
+    {
+      "name": "reject infinity",
+      "pass": true
+    },
+    {
+      "name": "reject string",
+      "pass": true
+    },
+    {
+      "name": "reject null",
+      "pass": true
+    },
+    {
+      "name": "reject sparse",
+      "pass": true
+    },
+    {
+      "name": "reject undefined component",
+      "pass": true
+    },
+    {
+      "name": "reject bad observer",
+      "pass": true
+    },
+    {
+      "name": "upstream 1992-04-12 fixture",
+      "pass": true,
+      "angleDeg": 68.8833550863843,
+      "fraction": 0.6801339119502032
+    },
+    {
+      "name": "USNO 2024 new moon",
+      "pass": true,
+      "jdeTT": 2460409.2653840743,
+      "fraction": 0.0000028819023017989664,
+      "absoluteError": 0.0000028819023017989664
+    },
+    {
+      "name": "USNO 2024 first quarter",
+      "pass": true,
+      "jdeTT": 2460416.301495185,
+      "fraction": 0.5015243257757683,
+      "absoluteError": 0.0015243257757683315
+    },
+    {
+      "name": "USNO 2024 full moon",
+      "pass": true,
+      "jdeTT": 2460424.493161852,
+      "fraction": 0.99999915102806,
+      "absoluteError": 8.489719399706885e-7
+    },
+    {
+      "name": "USNO 2024 last quarter",
+      "pass": true,
+      "jdeTT": 2460431.977884074,
+      "fraction": 0.5027960176993209,
+      "absoluteError": 0.0027960176993209185
+    },
+    {
+      "name": "reject nonfinite/non-number JDE NaN",
+      "pass": true
+    },
+    {
+      "name": "reject nonfinite/non-number JDE Infinity",
+      "pass": true
+    },
+    {
+      "name": "reject nonfinite/non-number JDE 2460000",
+      "pass": true
+    },
+    {
+      "name": "reject nonfinite/non-number JDE null",
+      "pass": true
+    },
+    {
+      "name": "reject out-of-range JDE 2415020.4",
+      "pass": true
+    },
+    {
+      "name": "reject out-of-range JDE 2488069.6",
+      "pass": true
+    },
+    {
+      "name": "bounded and deterministic interval sweep",
+      "pass": true,
+      "samples": 10254,
+      "min": 2.6362600602514163e-8,
+      "max": 0.9999999328492108
+    }
+  ],
+  "mutations": [
+    {
+      "name": "reverse observer vector",
+      "failed": [
+        "geometry full",
+        "geometry new",
+        "geometry gibbous",
+        "geometry crescent",
+        "geometry huge",
+        "geometry tiny",
+        "geometry antiparallel oblique"
+      ]
+    },
+    {
+      "name": "omit normalization",
+      "failed": [
+        "geometry gibbous",
+        "geometry crescent",
+        "geometry huge",
+        "geometry tiny",
+        "direction order and units invariant"
+      ]
+    },
+    {
+      "name": "omit sparse guard",
+      "failed": [
+        "reject sparse"
+      ]
+    },
+    {
+      "name": "remove JDE range guard",
+      "failed": [
+        "reject out-of-range JDE 2415020.4",
+        "reject out-of-range JDE 2488069.6"
+      ]
+    },
+    {
+      "name": "phase complement",
+      "failed": [
+        "geometry full",
+        "geometry new",
+        "geometry gibbous",
+        "geometry crescent",
+        "geometry huge",
+        "geometry tiny",
+        "geometry antiparallel oblique",
+        "upstream 1992-04-12 fixture",
+        "USNO 2024 new moon",
+        "USNO 2024 full moon"
+      ]
+    },
+    {
+      "name": "zero phase approximation",
+      "failed": [
+        "upstream 1992-04-12 fixture",
+        "USNO 2024 new moon",
+        "USNO 2024 first quarter",
+        "USNO 2024 last quarter"
+      ]
+    }
+  ],
+  "sourceBodyMatches": {
+    "J2000Century": true,
+    "illuminated": true,
+    "pmod": true,
+    "horner": true,
+    "phaseAngle3": true
+  },
+  "noClaims": [
+    "native Node or ESM import validation",
+    "CI/full build",
+    "desktop/mobile browser",
+    "rendered scene or screenshots",
+    "hardware/device timing",
+    "release readiness"
+  ],
+  "refs": {
+    "mainUniverse": "24d6e66064967d93da08f8e8ffebeee7adb0f383",
+    "mainRouter": "4aca6b9e4dc8ff8ee97c74b2f458e2b0d398bb43",
+    "mainGallery": "0fd9a1d5899444dd9f100b9cefc1cfc7d4c25792",
+    "mainBuilder": "6f64689196fce3af7e49acde3384037bed045295",
+    "donDedicated": "1c87fde006311308057cfebc6186f38cb372e8e6",
+    "donOriginalAudio": "b29972b48883e69d31aa88e2a543b91ae6cc2338",
+    "donArsenal": "efd5b7a9cc3374adeaf152c5b1da77b4f834c088"
+  }
+}

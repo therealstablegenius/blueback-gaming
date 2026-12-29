@@ -1,0 +1,52 @@
+{
+  "package": "astronomia",
+  "version": "4.1.1",
+  "spdx": "MIT",
+  "commit": "6374bf5841c474bb3d5f6f83aded4940331d0207",
+  "upstream": "https://github.com/commenthol/astronomia",
+  "sourceFiles": [
+    {
+      "path": "LICENSE",
+      "gitBlob": "2466722a72cd6f7e643f964f7c3c940a15ddd501",
+      "source": "https://github.com/commenthol/astronomia/blob/6374bf5841c474bb3d5f6f83aded4940331d0207/LICENSE"
+    },
+    {
+      "path": "src/base.js",
+      "gitBlob": "941bc200aa97715c0e7ff8a3abd6791353147462",
+      "source": "https://github.com/commenthol/astronomia/blob/6374bf5841c474bb3d5f6f83aded4940331d0207/src/base.js"
+    },
+    {
+      "path": "src/moonillum.js",
+      "gitBlob": "d1310bb5916e8d5b6fa4b71e7cb90b5c8f6e2c1f",
+      "source": "https://github.com/commenthol/astronomia/blob/6374bf5841c474bb3d5f6f83aded4940331d0207/src/moonillum.js"
+    },
+    {
+      "path": "package.json",
+      "gitBlob": "cc79e01756ae1977c5b987355d0582fde35b66b0",
+      "source": "https://github.com/commenthol/astronomia/blob/6374bf5841c474bb3d5f6f83aded4940331d0207/package.json"
+    },
+    {
+      "path": "test/moonillum.test.js",
+      "gitBlob": "4fb9a740c5f3d9623bbe94044892f98a58ccea5a",
+      "source": "https://github.com/commenthol/astronomia/blob/6374bf5841c474bb3d5f6f83aded4940331d0207/test/moonillum.test.js"
+    }
+  ],
+  "importedExcerptGitBlob": "411d351d6e39764d70fff69e06f74015fb2cfca7",
+  "licenseGitBlob": "2466722a72cd6f7e643f964f7c3c940a15ddd501",
+  "exactFunctionBodies": {
+    "J2000Century": true,
+    "illuminated": true,
+    "pmod": true,
+    "horner": true,
+    "phaseAngle3": true
+  },
+  "constantMatches": [
+    "J2000",
+    "JulianCentury",
+    "D2R"
+  ],
+  "alterations": "Retained five exact extracted function bodies and three exact constants, local base binding, only exports needed; preserved original copyright/MIT notice. No package installation or upstream data files.",
+  "dependencies": [],
+  "usage": "MIT permits modification/commercial redistribution when copyright and permission notices are retained; no endorsement claim. Educational geometric rendering only; no targeting, navigation or eclipse claims.",
+  "maintenance": "Repository not archived; pushed_at 2026-12-06T09:02:55Z when inspected. Older pinned version is intentionally consistent with reserve Kepler candidate #374. No runtime dependency chain/network/IO in the slice; full upstream security/CVE review and native bundler validation not executed."
+}
