@@ -48,10 +48,10 @@
       "route": "/casino-floor/flight-school.html?lab=atc",
       "baseline": "interactive prototype",
       "candidateGameIntegrations": "Airport worlds, Sky Run",
-      "nextDeliverable": "Expand fictional traffic scenarios and replay",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Check occupied-zone blocking, clear approaches, touch and deterministic export in Chromium.",
+      "qa": "Source replay verified swept drag and direction guards with a fictional 1.5-scene-unit radius, two contact episodes and completion. Real browser, device and instructor evidence pending.",
+      "lastWorkerPass": "2026-12-28",
+      "state": "qa-partial"
     },
     {
       "id": "dump",

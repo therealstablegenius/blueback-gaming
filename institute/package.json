@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test test/registrar.test.mjs",
-    "test:simkit": "node --test test/cdl-school.test.mjs test/simkit.test.mjs test/simkit-blockchain.test.mjs test/simkit-extensions.test.mjs test/simkit-specialty.test.mjs",
+    "test:simkit": "node --test test/cdl-school.test.mjs test/simkit.test.mjs test/simkit-blockchain.test.mjs test/simkit-extensions.test.mjs test/simkit-specialty.test.mjs test/practice3d-atc-occupancy.test.mjs",
     "dev": "wrangler dev",
     "check": "wrangler deploy --dry-run"
   }

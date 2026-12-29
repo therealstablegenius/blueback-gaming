@@ -4,6 +4,32 @@ export function createRun(spec){
 }
 const near=(a,b,r)=>Math.hypot(a.x-b.x,a.z-b.z,a.y-b.y)<=r;
 const record=(r,e)=>{r.actions.push({step:r.step,...e});if(r.actions.length>1000)r.actions.shift()};
+
+// Only the fictional tower room opts in. Use horizontal scene units and
+// a swept point-to-disc check so a sparse drag cannot skip a placed token.
+function occupiedPracticeZone(run, model, next, spec) {
+ const radius = spec?.occupiedZoneRadius;
+ if (!radius) return false;
+ const dx = next.x - model.x, dz = next.z - model.z;
+ const lengthSquared = dx * dx + dz * dz;
+ const blocker = Object.values(run.objects).find(other => {
+  if (other.id === model.id || !other.placed || other.model !== model.model) return false;
+  const t = lengthSquared ? clamp(((other.x - model.x) * dx + (other.z - model.z) * dz) / lengthSquared, 0, 1) : 0;
+  return Math.hypot(other.x - model.x - t * dx, other.z - model.z - t * dz) <= radius;
+ });
+ if (!blocker) {
+  if (run.zoneContact) delete run.zoneContact[model.id];
+  return false;
+ }
+ run.zoneContact ??= {};
+ if (run.zoneContact[model.id] !== blocker.id) {
+  run.collisions++;
+  record(run, { type: 'contact', id: model.id, target: blocker.id });
+ }
+ run.zoneContact[model.id] = blocker.id;
+ return true;
+}
+
 export function moveObject(r,id,direction,amount=.5,spec){
  const o=r.objects[id];if(!o?.movable||o.placed||r.completed)return {ok:false,note:'Select an unlocked movable object.'};
  if(direction==='leftTurn'||direction==='rightTurn'){o.heading+=amount*(direction==='leftTurn'?1:-1);return{ok:true}}
@@ -18,6 +44,7 @@ export function moveObject(r,id,direction,amount=.5,spec){
  else if(direction==='down')dy=-amount;
  else return{ok:false,note:'Unknown movement.'};
  const next={x:clamp(o.x+dx,-12,12),z:clamp(o.z+dz,-12,12),y:clamp(o.y+dy,0,spec?.flight?9:o.vehicle?0:4)};
+ if(occupiedPracticeZone(r,o,next,spec))return {ok:false,note:'Occupied practice zone. Move around it.'};
  if(o.vehicle&&Object.values(r.objects).some(x=>x.obstacle&&near(next,x,1.35))){
   r.collisions++;record(r,{type:'contact',id});return {ok:false,note:'Contact boundary. Change direction and try again.'};
  }
@@ -28,7 +55,9 @@ export function moveObject(r,id,direction,amount=.5,spec){
 export function moveTo(r,id,x,z,spec){
  const o=r.objects[id];if(!o?.movable||o.vehicle||o.placed||r.completed)return{ok:false,note:'Use direction controls for a vehicle.'};
  if(!Number.isFinite(x)||!Number.isFinite(z))return{ok:false,note:'Invalid position.'};
- const next={x:clamp(x,-12,12),z:clamp(z,-12,12)};r.distance+=Math.hypot(o.x-next.x,o.z-next.z);Object.assign(o,next);return{ok:true,note:'Positioned '+o.label};
+ const next={x:clamp(x,-12,12),z:clamp(z,-12,12)};
+ if(occupiedPracticeZone(r,o,next,spec))return {ok:false,note:'Occupied practice zone. Move around it.'};
+ r.distance+=Math.hypot(o.x-next.x,o.z-next.z);Object.assign(o,next);return{ok:true,note:'Positioned '+o.label};
 }
 export function completeGoal(r,spec,external){
  if(r.completed)return{ok:false,note:'Exercise complete. Reset to practice again.'};
@@ -38,6 +67,9 @@ export function completeGoal(r,spec,external){
  if(goal.kind==='drive'||goal.kind==='place'){
   const target=r.objects[goal.target];
   if(!near(o,target,goal.radius||1.5))return{ok:false,note:'Move '+o.label+' closer to '+target.label+'.'};
+  if(goal.kind==='place'&&spec.occupiedZoneRadius&&Object.values(r.objects).some(other=>
+   other.id!==o.id&&other.model===o.model&&Math.hypot(other.x-target.x,other.z-target.z)<=spec.occupiedZoneRadius))
+   return{ok:false,note:'Clear the practice zone before confirming placement.'};
   if(goal.kind==='place'){Object.assign(o,{x:target.x,y:target.y+.35,z:target.z,placed:true,state:'placed'});}
   target.state='complete';success=true;note=goal.kind==='drive'?'Checkpoint reached.':'Placement verified.';
  }else if(goal.kind==='inspect'){
