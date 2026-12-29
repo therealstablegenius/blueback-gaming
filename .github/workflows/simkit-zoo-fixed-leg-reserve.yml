@@ -1,0 +1,56 @@
+name: SimKit zoo fixed leg reserve QA
+on:
+  pull_request:
+    branches: ['reserve/simkit-zoo-motion-20261228']
+    paths:
+      - '.github/workflows/simkit-zoo-fixed-leg-reserve.yml'
+      - 'school-simulators/zoo-*-*'
+      - 'school-simulators/zoo/**'
+      - 'school-simulators/build.mjs'
+permissions:
+  contents: read
+jobs:
+  local-qa:
+    if: github.head_ref == 'reserve/simkit-zoo-fixed-leg-20261229'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+      - name: Native Three geometry and zoo gait
+        run: node --test school-simulators/zoo-room.test.mjs school-simulators/zoo-leg-geometry.test.mjs
+      - name: School and Institute regression
+        if: success() || failure()
+        run: node --test school-simulators/*.test.mjs institute/test/*.test.mjs
+      - name: Candidate preview and exact paired parent
+        if: success() || failure()
+        run: |
+          node school-simulators/build.mjs
+          mkdir -p parent386
+          cp -a dist-school-preview parent386/dist-school-preview
+          git show 2e8528b531da219f5e89c4bde94bcce2b1f1d70c:school-simulators/zoo/zoo-room.js > parent386/dist-school-preview/casino-floor/zoo-room.js
+          git show 2e8528b531da219f5e89c4bde94bcce2b1f1d70c:school-simulators/zoo/zoo-core.js > parent386/dist-school-preview/casino-floor/zoo-core.js
+      - name: Loopback browser setup
+        if: success() || failure()
+        run: |
+          python -m pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium
+      - name: Paired actual WebGL desktop and touch reduced-motion
+        if: success() || failure()
+        run: python school-simulators/zoo-fixed-leg-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simkit-zoo-fixed-leg-evidence
+          path: zoo-fixed-leg-evidence
+          if-no-files-found: ignore

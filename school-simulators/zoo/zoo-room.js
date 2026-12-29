@@ -1,6 +1,6 @@
 import * as THREE from './three.module.js';
 import {model} from './practice3d-models.js';
-import {DT,M,createRun,configure,chooseProfile,canStart,start,step,clearance,canRecord,record,report,gaitPose} from './zoo-core.js';
+import {DT,M,createRun,configure,chooseProfile,canStart,start,step,clearance,canRecord,record,report,LEG,legPose} from './zoo-core.js';
 const $=s=>document.querySelector(s),canvas=$('#view'),reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const ids=['left','right','obstacle','profile-left','profile-right','profile-rest','start','record','reset','export','overview','detail'];
 const instructions='Place both fictional fixtures and keep the aisle clear. Select a scripted choice scenario, observe the animal from the separated viewing deck, and record after the observation ends. Both exploration and refuge are valid.';
@@ -15,7 +15,7 @@ function fenceBatch(w,h,d,positions,m){
  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();scene.add(mesh);
 }
 const up=new THREE.Vector3(0,1,0),delta=new THREE.Vector3();
-function connect(o,a,b){delta.subVectors(b,a);o.position.copy(a).addScaledVector(delta,.5);o.scale.y=delta.length();o.quaternion.setFromUnitVectors(up,delta.normalize());}
+function connect(o,a,b){delta.subVectors(b,a);o.position.copy(a).addScaledVector(delta,.5);o.quaternion.setFromUnitVectors(up,delta.normalize());}
 const msg=v=>{if($('#feedback').textContent!==v)$('#feedback').textContent=v;};
 function ui(){
  $('#time').textContent=s.t.toFixed(2);$('#position').textContent=s.x.toFixed(3);$('#choice').textContent=s.choice??'Not observed';
@@ -62,8 +62,8 @@ function build(){
  for(const x of [-.31,.31])ell(x,1.60,-1.29,.075,.085,.07,eyeMat);
  const tail=ell(0,1.14,1.29,.10,.13,.26,legMat);tail.rotation.x=.3;
  let i=0;for(let x of [-.45,.45])for(let z of [-.65,.68]){
-  const upper=cylinder(animal,.115,1,legMat),lower=cylinder(animal,.087,1,legMat),hoof=box(animal,.22,.13,.22,x,.065,z,hoofMat);
-  legs.push({x,z,upper,lower,hoof,hip:new THREE.Vector3(x,1.02,z),knee:new THREE.Vector3(),foot:new THREE.Vector3(),i:i++});
+  const upper=cylinder(animal,.115,LEG.upper,legMat),lower=cylinder(animal,.087,LEG.lower,legMat),hoof=box(animal,.22,.13,.22,x,.065,z,hoofMat);
+  legs.push({x,z,upper,lower,hoof,hip:new THREE.Vector3(x,LEG.hipY,z),knee:new THREE.Vector3(),foot:new THREE.Vector3(),pose:{},i:i++});
  }
  animal.scale.setScalar(.55);scene.add(animal);
  observer=new ResizeObserver(()=>{if(ready)resize();});observer.observe(canvas);resize();
@@ -72,9 +72,9 @@ function resize(){const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)ret
 function draw(){
  animal.position.set(s.x,M.groundY,M.animalZ);animal.rotation.y=s.profile==='left'&&s.choice?Math.PI/2:s.profile==='right'&&s.choice?-Math.PI/2:0;
  for(const l of legs){
-  const pose=gaitPose(s.travel/animal.scale.x,l.i,s.phase==='fault'?0:s.velocity);
-  l.foot.set(l.x,.13+pose.y,l.z+pose.z);l.knee.set(l.x,.57+pose.y*.45,l.z+pose.z*.45+.12);
-  connect(l.upper,l.hip,l.knee);connect(l.lower,l.knee,l.foot);l.hoof.position.set(l.x,.065+pose.y,l.z+pose.z);
+  const pose=legPose(s.travel/animal.scale.x,l.i,s.phase==='fault'?0:s.velocity,l.pose);
+  l.foot.set(l.x,pose.footY,l.z+pose.footZ);l.knee.set(l.x,pose.kneeY,l.z+pose.kneeZ);
+  connect(l.upper,l.hip,l.knee);connect(l.lower,l.knee,l.foot);l.hoof.position.set(l.x,.065+pose.lift,l.z+pose.footZ);
  }
  fixtureL.visible=s.left;fixtureR.visible=s.right;obstacle.visible=s.obstacle;indicator.color.setHex(s.obstacle?0xb95b37:0x75b579);
  const p=camera.aspect<.9?1.4:1;
