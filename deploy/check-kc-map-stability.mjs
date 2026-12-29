@@ -6,7 +6,8 @@ import { MachineCore } from '../src/machine.ts';
 import { localServer, openStore } from '../local.mjs';
 import { fakeSources } from './kc-fixture.mjs';
 
-const out='kc-map-stability-evidence';
+const variant=process.env.KC_MAP_VARIANT||'candidate';
+const out='kc-map-stability-evidence/'+variant;
 mkdirSync(out,{recursive:true});
 const store=openStore(), cache=new Map();
 const server=localServer(new MachineCore(store),{
@@ -17,7 +18,7 @@ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
 const origin='http://127.0.0.1:'+server.address().port;
 const sanitize=s=>String(s).replace(/https?:\/\/[^\s"'<>]+/g,u=>{
   try{const t=new URL(u);return t.origin===origin?t.pathname:'[external URL]'}catch{return '[URL]'}
-}).slice(0,350);
+}).slice(0,1600);
 const originalFetch=globalThis.fetch;
 // Server side test-network isolation. The map source adapter is the injected fixture,
 // rather than any federal/public or commercial provider. No request body is logged.
@@ -115,7 +116,15 @@ try{
           await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:box.x+box.width/2,y:box.y+box.height/2}]});
           try{await page.waitForFunction(p=>Math.hypot(window.KC3D.cam.px-p[0],window.KC3D.cam.pz-p[1])>0.15,before,{timeout:15000})}
           finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await cdp.detach()}
-          await page.locator('[data-mode="orbit"]').tap();
+          record.touchMovementPassed=true;
+          record.mapHit=await page.evaluate(()=>{
+            const b=document.querySelector('[data-mode="orbit"]'),p=document.querySelector('#pad'),t=document.querySelector('#tools');
+            const r=b.getBoundingClientRect(),hit=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+            const box=e=>{const v=e.getBoundingClientRect();return [Math.round(v.x),Math.round(v.y),Math.round(v.width),Math.round(v.height)]};
+            return {map:box(b),pad:box(p),tools:box(t),target:hit?.tagName||null,targetId:hit?.id||null,targetKey:hit?.getAttribute('data-k')||null,inPad:!!hit?.closest('#pad'),inMap:!!hit?.closest('[data-mode="orbit"]')};
+          });
+          await page.locator('[data-mode="orbit"]').tap({timeout:8000});
+          await page.waitForFunction(()=>window.KC3D.cam.mode==='orbit',null,{timeout:15000});
         }
         await waitFrame(await frame());
       });
@@ -168,7 +177,13 @@ try{
       writeFileSync(out+'/results.json',JSON.stringify(evidence,null,2)+'\n');
     }
   }
-  assert.ok(evidence.devices.length===2&&evidence.devices.every(d=>d.pass),'map stability gate failed: see exact stage evidence');
+  if(variant==='baseline'){
+    const [desktop,mobile]=evidence.devices;
+    assert.ok(desktop.pass&&!mobile.pass&&mobile.stage==='real input moves map/walk'&&mobile.touchMovementPassed&&mobile.mapHit?.inPad,'baseline must reproduce pad obstruction, not just any failure');
+  }else{
+    assert.ok(evidence.devices.length===2&&evidence.devices.every(d=>d.pass),'candidate map gate failed');
+    assert.ok(evidence.devices[1].mapHit?.inMap&&!evidence.devices[1].mapHit?.inPad,'Map button must receive actual hit after touch walk');
+  }
 }finally{
   globalThis.fetch=originalFetch;
   if(browser)await browser.close();

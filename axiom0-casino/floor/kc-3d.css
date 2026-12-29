@@ -95,7 +95,7 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
   .kc-modes { grid-column: 1 / -1; border: 0; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
   #tools .kc-modes button { min-width: 0; padding: 7px 3px; }
   #tools .kc-actions button, #tools .kc-view button { flex: none; font-size: 13px; padding: 6px 10px; }
-  #pad { grid-template-columns: repeat(3, 44px); gap: 4px; left: max(10px,env(safe-area-inset-left)); }
+  #pad { grid-template-columns: repeat(3, 44px); gap: 4px; left: max(10px,env(safe-area-inset-left)); bottom: calc(248px + var(--bottom-safe)); }
   #pad button { height: 44px; min-height: 44px; font-size: 12px; }
   #pad .air { font-size: 10px; }
   #where { bottom: var(--hud-base); width: min(140px, 43vw); right: max(10px,env(safe-area-inset-right)); font-size: 11.5px; overflow-wrap: anywhere; }
