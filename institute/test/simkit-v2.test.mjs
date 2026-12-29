@@ -1,22 +1,45 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
-const source=p=>readFileSync(new URL('../../axiom0-casino/floor/'+p,import.meta.url),'utf8');
-const url=s=>'data:text/javascript;base64,'+Buffer.from(s).toString('base64');
-const coreUrl=url(source('simkit-core.js'));
-const cUrl=url(source('cdl-training-core.js'));
-const replayUrl=url(source('simkit-replay.js').replaceAll("'./simkit-core.js'",JSON.stringify(coreUrl)));
-const threeStub=url('class O{constructor(){this.children=[];this.position={set(){}};this.rotation={};this.userData={}}add(...c){this.children.push(...c)}}export class Group extends O{}export class Mesh extends O{constructor(g,m){super();this.geometry=g;this.material=m}}export class BoxGeometry{}export class CircleGeometry{}export class SphereGeometry{}export class MeshStandardMaterial{constructor(o){Object.assign(this,o)}}export class MeshBasicMaterial{constructor(o){Object.assign(this,o)}}');
-const load=(p,repl=[])=>{let s=source(p);for(const [a,b] of repl)s=s.replaceAll(a,b);return import(url(s))};
-const core=await load('simkit-core.js');
-const dyn=await load('simkit-dynamics.js',[["'./cdl-training-core.js'",JSON.stringify(cUrl)],["'./simkit-replay.js'",JSON.stringify(replayUrl)]]);
-const av=await load('simkit-aviation.js',[["'./simkit-core.js'",JSON.stringify(coreUrl)]]);
-const law=await load('simkit-law.js',[["'./simkit-core.js'",JSON.stringify(coreUrl)]]);
-const court=await load('simkit-court-view.js',[["'./three.module.js'",JSON.stringify(threeStub)]]);
-const broker=await load('simkit-broker.js');
-const barber=await load('simkit-barber.js');
-const swim=await load('simkit-swim.js');
-const dump=await load('simkit-dump.js');
+import {createFloorModuleLoader} from './simkit-floor-fixture.mjs';
+
+const threeStub = `
+class Object3D {
+  constructor() {
+    this.children = [];
+    this.position = { set() {} };
+    this.rotation = {};
+    this.userData = {};
+  }
+  add(...children) { this.children.push(...children); }
+}
+export class Group extends Object3D {}
+export class Mesh extends Object3D {
+  constructor(geometry, material) {
+    super();
+    this.geometry = geometry;
+    this.material = material;
+  }
+}
+export class BoxGeometry {}
+export class CircleGeometry {}
+export class SphereGeometry {}
+export class MeshStandardMaterial {
+  constructor(options) { Object.assign(this, options); }
+}
+export class MeshBasicMaterial {
+  constructor(options) { Object.assign(this, options); }
+}
+`;
+const load = createFloorModuleLoader({ threeStub });
+const core = await load('simkit-core.js');
+const dyn = await load('simkit-dynamics.js');
+const av = await load('simkit-aviation.js');
+const law = await load('simkit-law.js');
+const court = await load('simkit-court-view.js');
+const broker = await load('simkit-broker.js');
+const barber = await load('simkit-barber.js');
+const swim = await load('simkit-swim.js');
+const dump = await load('simkit-dump.js');
 
 test('v2 graph branches, gates on ledger state, and debriefs with costs',()=>{
  const nodes=[

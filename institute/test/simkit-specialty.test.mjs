@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {TECHNICAL_TRACKS} from '../../axiom0-casino/floor/simkit-technical-tracks.js';
-import {HUMAN_TRACKS} from '../../axiom0-casino/floor/simkit-human-tracks.js';
-import {CalibrationRun,choiceOrder} from '../../axiom0-casino/floor/simkit-calibration.js';
+import {createFloorModuleLoader} from './simkit-floor-fixture.mjs';
 import {readFileSync} from 'node:fs';
+const load = createFloorModuleLoader();
+const {TECHNICAL_TRACKS} = await load('simkit-technical-tracks.js');
+const {HUMAN_TRACKS} = await load('simkit-human-tracks.js');
+const {CalibrationRun,choiceOrder} = await load('simkit-calibration.js');
 test('17 distinct specialty tracks, valid station records and answers',()=>{
  const tracks={...TECHNICAL_TRACKS,...HUMAN_TRACKS};assert.equal(Object.keys(tracks).length,17);
  let n=0;for(const t of Object.values(tracks)){assert.ok(t.name&&t.description&&t.steps.length>=4);new CalibrationRun(t.steps);for(const s of t.steps){assert.ok(s.name&&s.lesson&&s.question&&s.choices.every(c=>typeof c==='string'&&c.length));n++}}assert.equal(n,119)
