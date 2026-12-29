@@ -52,3 +52,7 @@ The latest local pilot supersedes the initial capability ledger above: all six c
 ## Dec 28 reserve increment — session-only human voice authorization
 
 Adds a **policy-only**, default-off human-to-human voice eligibility contract; no actual media, microphone, provider, or transport. Unlike NPC speech rendering, this is a separate future live-person permission seam. See [Increment 4](SEMI-SOULS.md#increment-4--session-only-proximity-voice-policy-dec-28) for routes, safety and replay semantics, test evidence and gates. Both old voice/speech and all other game systems remain unchanged.
+
+## Dec 29 reserve increment — private moderation review and retention
+
+Schema 5 adds opaque report IDs and a seven-day **synthetic** logical retention window, optional independent loopback-only reviewer capability (default disabled), private bounded review and idempotent closure without sanctions, transactional legacy migration and retention/replay tests. No microphone, real reports, public auth/staff role, actual privacy compliance or media. No existing games/map/source data/runtime or shared workflows changed. 48/48 local focused tests and recovery demo passed; 3/3 separately selected pinned-main KC fixture tests passed, not live playability or full gates. [Increment 5 contract and limitations](SEMI-SOULS.md#increment-5--private-moderation-review-and-bounded-retention-dec-29). **HOLD** under map stability stop and release freeze.

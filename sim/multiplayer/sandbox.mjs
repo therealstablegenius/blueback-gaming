@@ -16,6 +16,18 @@ export const SEATS = Object.freeze(['visitor-a', 'visitor-b']);
 const ROOM = 'kc-fictional-sandbox-v1';
 const MAX_CELL = 7, MAX_RECEIPTS = 32, MAX_REPORTS_PER_SEAT = 8, MAX_BODY = 1024;
 const SESSION_MS = 5 * 60_000;
+export const REPORT_RETENTION_MS = 7 * 24 * 60 * 60_000;
+const reportId = () => randomBytes(16).toString('hex');
+const validReportId = id => typeof id==='string' && /^[a-f0-9]{32}$/.test(id);
+function reportTime(now) {
+  const time=now();
+  if(!Number.isSafeInteger(time)||time<0) fail(503,'moderation_clock_unavailable');
+  return time;
+}
+function pruneReports(state,time) {
+  const kept=state.reports.filter(r=>time-r.createdAtMs<REPORT_RETENTION_MS);
+  const changed=kept.length!==state.reports.length; state.reports=kept; return changed;
+}
 const REASONS = ['harassment', 'unsafe-conduct', 'spam'];
 const DELTAS = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] };
 const secretPattern = /^[A-Za-z0-9_-]{43}$/;
@@ -27,7 +39,7 @@ function fault(status, code) { return Object.assign(new Error(code), {status, co
 function other(id) { return SEATS.find(seat => seat !== id); }
 function fail(status, code) { throw fault(status, code); }
 const mintState = () => ({
-  schema: 4, room: ROOM, revision: 0, shop: newShopState(),
+  schema: 5, room: ROOM, revision: 0, shop: newShopState(),
   roles: Object.fromEntries(SEATS.map(id=>[id,newRoleState()])),
   contacts: Object.fromEntries(SEATS.map(id=>[id,newContactState()])),
   players: Object.fromEntries(SEATS.map((id,i) => [id, {
@@ -53,7 +65,7 @@ function canonical(body, actor) {
 }
 function isCell(n) { return Number.isInteger(n) && n >= 0 && n <= MAX_CELL; }
 function validState(s) {
-  const v2=s?.schema===2,v3=s?.schema===3,v4=s?.schema===4;
+  const v2=s?.schema===2,v3=s?.schema===3,v5=s?.schema===5,v4=s?.schema===4||v5;
   const keys=['schema','room','revision','players','reports',...(v2||v3||v4?['contacts']:[]),...(v3||v4?['roles']:[]),...(v4?['shop']:[])];
   return exact(s,keys) && (s.schema===1 || ((v2||v3||v4)&&exact(s.contacts,SEATS)&&SEATS.every(id=>validContactState(s.contacts[id]))))
     && (!(v3||v4)||(exact(s.roles,SEATS)&&SEATS.every(id=>validRoleState(s.roles[id])))) && (!v4||(validShopState(s.shop)&&!shiftsOverlap(s.shop.shift,s.roles[SHOP.worker].shift))) && s.room === ROOM
@@ -70,11 +82,13 @@ function validState(s) {
     }) && s.revision===SEATS.reduce((n,id)=>n+s.players[id].nextSeq-1,0)
     && Array.isArray(s.reports) && s.reports.length<=MAX_REPORTS_PER_SEAT*SEATS.length
     && SEATS.every(id=>s.reports.filter(r=>r?.reporter===id).length<=MAX_REPORTS_PER_SEAT)
-    && s.reports.every(r=>exact(r,['reporter','target','reason','revision']) && SEATS.includes(r.reporter)
+    && (!v5||(new Set(s.reports.map(r=>r?.id)).size===s.reports.length && new Set(s.reports.map(r=>r?.revision)).size===s.reports.length))
+    && s.reports.every(r=>exact(r,['reporter','target','reason','revision',...(v5?['id','createdAtMs']:[])])
+      && (!v5||(validReportId(r.id)&&Number.isSafeInteger(r.createdAtMs)&&r.createdAtMs>=0)) && SEATS.includes(r.reporter)
       && r.target===other(r.reporter) && REASONS.includes(r.reason)
       && Number.isSafeInteger(r.revision) && r.revision>0 && r.revision<=s.revision);
 }
-function openStore(directory) {
+function openStore(directory, now) {
   // This store must be isolated and private. Do not point it at existing game saves.
   const dir=resolve(directory);
   mkdirSync(dir,{recursive:true,mode:0o700});
@@ -98,7 +112,7 @@ function openStore(directory) {
     try {lease.exec('PRAGMA busy_timeout=0; BEGIN IMMEDIATE');}
     catch {throw Error('sandbox storage already owned or unavailable');}
     const checkpoint=privateDatabase('fictional-city.sqlite');db=checkpoint.db;
-    db.exec('PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL; PRAGMA busy_timeout=1000;');
+    db.exec('PRAGMA journal_mode=DELETE; PRAGMA synchronous=FULL; PRAGMA busy_timeout=1000; PRAGMA secure_delete=ON;');
     if(!checkpoint.existing){
       db.exec('BEGIN IMMEDIATE; CREATE TABLE checkpoint (id INTEGER PRIMARY KEY CHECK(id=1), state TEXT NOT NULL);');
       db.prepare('INSERT INTO checkpoint (id,state) VALUES (1,?)').run(JSON.stringify(mintState()));
@@ -114,9 +128,22 @@ function openStore(directory) {
       return state;
     };
     const saved=read(); // fail closed, never reset malformed existing state
-    if(saved.schema<4){
+    const time=reportTime(now);
+    if(saved.schema<5){
       db.exec('BEGIN IMMEDIATE');
-      try {if(saved.schema===1)saved.contacts=Object.fromEntries(SEATS.map(id=>[id,newContactState()]));if(saved.schema<3)saved.roles=Object.fromEntries(SEATS.map(id=>[id,newRoleState()]));saved.shop=newShopState();saved.schema=4;if(!validState(saved))throw Error('migration failed');update.run(JSON.stringify(saved));db.exec('COMMIT');}
+      try {
+        if(saved.schema===1)saved.contacts=Object.fromEntries(SEATS.map(id=>[id,newContactState()]));
+        if(saved.schema<3)saved.roles=Object.fromEntries(SEATS.map(id=>[id,newRoleState()]));
+        if(saved.schema<4)saved.shop=newShopState();
+        // Legacy report timestamps were never collected. Start the retention
+        // window at migration rather than silently deleting an unknown-age report.
+        saved.reports=saved.reports.map(r=>({...r,id:reportId(),createdAtMs:time}));
+        saved.schema=5;if(!validState(saved))throw Error('migration failed');
+        update.run(JSON.stringify(saved));db.exec('COMMIT');
+      } catch(e){db.exec('ROLLBACK');throw e;}
+    } else if(pruneReports(saved,time)) {
+      db.exec('BEGIN IMMEDIATE');
+      try {update.run(JSON.stringify(saved));db.exec('COMMIT');}
       catch(e){db.exec('ROLLBACK');throw e;}
     }
     return {
@@ -137,7 +164,7 @@ function openStore(directory) {
     };
   } catch(err) {try{db?.close();}finally{lease.close();}throw err;}
 }
-function apply(store,actor,cmd,tick) {
+function apply(store,actor,cmd,tick,now) {
   const fingerprint=hash(JSON.stringify(cmd)).toString('hex');
   return store.change(s=>{
     const p=s.players[actor];
@@ -156,7 +183,7 @@ function apply(store,actor,cmd,tick) {
     } else if(cmd.type==='block') p.blocked=cmd.enabled;
     else if(cmd.type==='report') {
       if(s.reports.filter(r=>r.reporter===actor).length>=MAX_REPORTS_PER_SEAT) fail(409,'report_queue_full');
-      s.reports.push({reporter:actor,target:cmd.target,reason:cmd.reason,revision:s.revision+1});
+      s.reports.push({reporter:actor,target:cmd.target,reason:cmd.reason,revision:s.revision+1,id:reportId(),createdAtMs:reportTime(now)});
     } else if(cmd.type.startsWith('role-')){
       const next=roleCommand(s.roles[actor],cmd,p,tick);
       if(actor===SHOP.worker&&cmd.type==='role-shift-start'&&shiftsOverlap(s.shop.shift,next.shift))fail(409,'conflicting_shop_shift');
@@ -189,13 +216,15 @@ function send(res,status,body) {
 
 // No public listener option. One private process per storage directory is the supported topology.
 // The injected clock and budgets support deterministic tests; clients cannot change them.
-export async function startSandbox({directory,credentials,now=()=>Date.now(),windowMs=1000,limit=12}={}) {
+export async function startSandbox({directory,credentials,moderatorSecret,now=()=>Date.now(),windowMs=1000,limit=12}={}) {
   if(typeof directory!=='string' || !directory || !exact(credentials,SEATS)
     || !SEATS.every(id=>typeof credentials[id]==='string'&&secretPattern.test(credentials[id]))
     || credentials[SEATS[0]]===credentials[SEATS[1]]
+    || (moderatorSecret!==undefined&&(typeof moderatorSecret!=='string'||!secretPattern.test(moderatorSecret)||SEATS.some(id=>credentials[id]===moderatorSecret)))
     || !Number.isSafeInteger(windowMs)||windowMs<1 || !Number.isSafeInteger(limit)||limit<1||limit>100) throw Error('invalid sandbox configuration');
   const secrets=new Map(SEATS.map(id=>[id,hash(credentials[id])]));
-  const store=openStore(directory);
+  const moderatorHash=moderatorSecret===undefined?null:hash(moderatorSecret);
+  const store=openStore(directory,now);
   const sessions=new Map(), quotas=new Map();
   function charge(key, max=limit) {
     const tick=Math.floor(now()/windowMs), old=quotas.get(key);
@@ -216,6 +245,35 @@ export async function startSandbox({directory,credentials,now=()=>Date.now(),win
     }
     charge('bad-auth');
     fail(401,'unauthorized');
+  }
+  function moderatorAuth(req) {
+    if(!moderatorHash) fail(404,'not_found');
+    const h=req.headers.authorization;
+    if(typeof h!=='string'||!/^Bearer [A-Za-z0-9_-]{43}$/.test(h)||!timingSafeEqual(moderatorHash,hash(h.slice(7)))) {
+      charge('bad-moderator-auth');fail(401,'unauthorized');
+    }
+  }
+  function purgeExpiredReports() {
+    const time=reportTime(now);
+    return store.change(s=>({changed:pruneReports(s,time),value:undefined}));
+  }
+  function reviewReports() {
+    purgeExpiredReports();
+    // Opaque report IDs and fixed-category synthetic actors only. Do not
+    // reveal global city revisions, positions, contacts, credentials or receipts.
+    return {fictional:true,reports:store.read().reports.map(({id,reporter,target,reason,createdAtMs})=>({id,reporter,target,reason,createdAtMs}))};
+  }
+  function closeReport(body) {
+    if(!exact(body,['id'])||!validReportId(body.id))fail(400,'invalid_report_id');
+    const time=reportTime(now);
+    return store.change(s=>{
+      const expired=pruneReports(s,time);
+      const length=s.reports.length;
+      s.reports=s.reports.filter(r=>r.id!==body.id);
+      // Identical response for closed, expired or unknown IDs: no existence
+      // oracle and retries cannot recreate a report or change city state.
+      return {changed:expired||length!==s.reports.length,value:{accepted:true}};
+    });
   }
   function currentVoiceView(actor) {
     const own=active(actor);
@@ -251,6 +309,16 @@ export async function startSandbox({directory,credentials,now=()=>Date.now(),win
         sessions.set(b.seat,{hash:hash(token),expires,voice:newVoicePreference()});
         return send(res,200,{token,expires,snapshot:snapshot(b.seat)});
       }
+      // Optional trusted loopback capability, deliberately not a player seat.
+      // No privilege grant, sanctions, account access or real staff identity.
+      if(req.url==='/moderation/reports'||req.url==='/moderation/close') {
+        moderatorAuth(req);charge('moderator');
+        if(req.method==='GET'&&req.url==='/moderation/reports')return send(res,200,reviewReports());
+        if(req.method==='POST'&&req.url==='/moderation/close'){
+          const b=await jsonBody(req);moderatorAuth(req);return send(res,200,closeReport(b));
+        }
+        fail(404,'not_found');
+      }
       const actor=authentic(req);
       charge('request:'+actor);
       const tick=Math.floor(now()/60000),minute=tick%1440;
@@ -273,7 +341,9 @@ export async function startSandbox({directory,credentials,now=()=>Date.now(),win
         const body=await jsonBody(req);
         // Session could have been rotated while body was arriving.
         if(authentic(req)!==actor) fail(401,'unauthorized');
-        return send(res,200,apply(store,actor,canonical(body,actor),tick));
+        const cmd=canonical(body,actor);
+        if(cmd.type==='report')purgeExpiredReports();
+        return send(res,200,apply(store,actor,cmd,tick,now));
       }
       if(req.method==='POST'&&req.url==='/disconnect') {
         sessions.delete(actor); // revocation does not change durable city revision

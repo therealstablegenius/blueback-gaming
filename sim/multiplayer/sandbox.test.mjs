@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, readFileSync, chmodSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
-import { startSandbox, newSecret, SEATS } from './sandbox.mjs';
+import { startSandbox, newSecret, SEATS, REPORT_RETENTION_MS } from './sandbox.mjs';
 import {newVoicePreference,voiceControl,voiceView} from './proximity-voice-policy.mjs';
 
 const [A,B]=SEATS;
@@ -322,7 +322,7 @@ test('schema 1 checkpoint migrates losslessly to private contacts',async t=>{
   const f=await fixture(t),a=await f.login(A);await f.command(a.token,move(1,'east'));
   const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));const old=f.dbRead();delete old.contacts;delete old.roles;delete old.shop;old.schema=1;
   db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
-  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,4);assert.deepEqual(newer.contacts[A],{met:[],permissions:[],messages:[]});
+  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,5);assert.deepEqual(newer.contacts[A],{met:[],permissions:[],messages:[]});
   delete newer.contacts;delete newer.roles;delete newer.shop;newer.schema=1;assert.deepEqual(newer,old);
 });
 
@@ -444,7 +444,7 @@ test('schema 2 contact checkpoint migrates to roles without changing consent or 
   const old=f.dbRead();delete old.roles;delete old.shop;old.schema=2;
   const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));
   db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
-  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,4);
+  await f.restart();const newer=f.dbRead();assert.equal(newer.schema,5);
   assert.deepEqual(newer.roles[A],{application:null,shift:null,awards:[]});
   delete newer.roles;delete newer.shop;newer.schema=2;assert.deepEqual(newer,old);
 });
@@ -539,12 +539,13 @@ test('shop shift and civic shift cannot overlap; stale shift expires and reconne
 test('schema 3 checkpoint migrates without touching city, roles, contacts, reports, or receipts; malformed shop fails closed',async t=>{
   const f=await fixture(t),a=await f.login(A);
   await f.command(a.token,{seq:1,type:'role-apply',role:'library-assistant'});await f.command(a.token,report(2,B));
-  const old=f.dbRead();delete old.shop;old.schema=3;
+  const old=f.dbRead();delete old.shop;old.schema=3;old.reports=old.reports.map(({id,createdAtMs,...r})=>r);
   const path=join(f.directory,'fictional-city.sqlite'),db=new DatabaseSync(path);
   db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
-  await f.restart();const migrated=f.dbRead();assert.equal(migrated.schema,4);
+  await f.restart();const migrated=f.dbRead();assert.equal(migrated.schema,5);
   assert.deepEqual(migrated.shop,{trained:false,application:false,employed:false,shift:null,lastCompletion:null});
-  delete migrated.shop;migrated.schema=3;assert.deepEqual(migrated,old);
+  assert.match(migrated.reports[0].id,/^[a-f0-9]{32}$/);assert.equal(migrated.reports[0].createdAtMs,100_000);
+  delete migrated.shop;migrated.schema=3;migrated.reports=migrated.reports.map(({id,createdAtMs,...r})=>r);assert.deepEqual(migrated,old);
   const bad=f.dbRead();bad.shop.employed=true;const db2=new DatabaseSync(path);
   db2.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(bad));db2.close();
   await assert.rejects(f.restart(),/invalid sandbox checkpoint/);
@@ -670,4 +671,146 @@ test('voice policy: invalid trusted position and missing peer fail closed; Manha
   assert.deepEqual(voiceView(off,on,p(1,1),p(1,1)),voiceView(off,null,p(1,1),p(1,1)));
   const next=voiceControl(Object.freeze(off),Object.freeze(on));assert.notEqual(next,on);assert.equal(off.seq,0);
   assert.equal(voiceControl(next,on),next);
+});
+
+const reports=(f,token)=>f.request('/moderation/reports',{token});
+const closeReport=(f,token,id)=>f.request('/moderation/close',{token,body:{id}});
+
+test('moderation: disabled by default; separately provisioned capability is not a player or a grant',async t=>{
+  const off=await fixture(t),a=await off.login(A);
+  assert.equal((await reports(off,a.token)).status,404);
+  assert.equal((await closeReport(off,newSecret(),'a'.repeat(32))).status,404);
+  await assert.rejects(startSandbox({...off.config,moderatorSecret:off.credentials[A]}),/invalid sandbox configuration/);
+  const secret=newSecret(),f=await fixture(t,{moderatorSecret:secret}),a2=await f.login(A),b=await f.login(B);
+  for(const token of [undefined,a2.token,b.token,newSecret(),f.credentials[A]]){
+    assert.equal((await reports(f,token)).status,401);
+    assert.equal((await closeReport(f,token,'a'.repeat(32))).status,401);
+  }
+  assert.equal((await f.snapshot(secret)).status,401);
+  assert.equal((await f.command(secret,move(1,'east'))).status,401);
+  assert.equal((await f.request('/session',{body:{seat:A,secret}})).status,401);
+  assert.equal((await f.request('/moderation/reports',{token:secret,headers:{Origin:'https://example.invalid'}})).status,403);
+  assert.deepEqual((await reports(f,secret)).body,{fictional:true,reports:[]});
+  assert.equal(f.dbRead().revision,0);
+});
+
+test('moderation: review projects only bounded synthetic fields; closing is private, durable and replay safe',async t=>{
+  const secret=newSecret(),f=await fixture(t,{moderatorSecret:secret}),a=await f.login(A),b=await f.login(B);
+  const peerBefore=(await f.snapshot(b.token)).body;
+  const receipt=await f.command(a.token,report(1,B,'harassment'));
+  const list=await reports(f,secret);
+  assert.equal(list.status,200);assert.equal(list.headers.get('cache-control'),'no-store');
+  const records=list.body.reports;assert.equal(records.length,1);
+  const id=records[0].id;assert.match(id,/^[a-f0-9]{32}$/);
+  assert.deepEqual(records,[{id,reporter:A,target:B,reason:'harassment',createdAtMs:100_000}]);
+  assert.deepEqual((await f.snapshot(b.token)).body,peerBefore);
+  for(const body of [null,{}, {id:'wrong'}, {id,reporter:B},{id,sanction:'ban'}, {id,notes:'free text'}]){
+    assert.equal((await f.request('/moderation/close',{token:secret,body})).status,400);
+  }
+  const stateBefore=f.dbRead();
+  const closed=await Promise.all([closeReport(f,secret,id),closeReport(f,secret,id)]);
+  assert.deepEqual(closed.map(r=>[r.status,r.body]),[[200,{accepted:true}],[200,{accepted:true}]]);
+  assert.deepEqual((await closeReport(f,secret,'a'.repeat(32))).body,{accepted:true});
+  assert.deepEqual((await reports(f,secret)).body.reports,[]);
+  assert.deepEqual(f.dbRead(),{...stateBefore,reports:[]});
+  assert.deepEqual((await f.snapshot(b.token)).body,peerBefore);
+  assert.deepEqual((await f.command(a.token,report(1,B,'harassment'))).body,receipt.body);
+  assert.equal((await f.command(a.token,report(1,B,'spam'))).body.error,'sequence_conflict');
+  assert.deepEqual((await reports(f,secret)).body.reports,[]);
+  await f.restart();const again=await f.login(A);
+  assert.deepEqual((await f.command(again.token,report(1,B,'harassment'))).body,receipt.body);
+  assert.deepEqual((await reports(f,secret)).body.reports,[]);
+  const raw=readFileSync(join(f.directory,'fictional-city.sqlite'));
+  assert.equal(raw.includes(secret),false);
+});
+
+test('moderation: closed reports free only their reporter capacity; no sanctions or cross-seat mutation',async t=>{
+  const secret=newSecret(),f=await fixture(t,{moderatorSecret:secret}),a=await f.login(A),b=await f.login(B);
+  for(let i=1;i<=8;i++){
+    assert.equal((await f.command(a.token,report(i,B))).status,200);
+    assert.equal((await f.command(b.token,report(i,A))).status,200);
+  }
+  assert.equal((await f.command(a.token,report(9,B))).body.error,'report_queue_full');
+  const list=(await reports(f,secret)).body.reports;
+  const aId=list.find(r=>r.reporter===A).id;
+  await closeReport(f,secret,aId);
+  assert.equal((await f.command(a.token,report(9,B))).status,200);
+  assert.equal((await f.command(b.token,report(9,A))).body.error,'report_queue_full');
+  const after=(await reports(f,secret)).body.reports;
+  assert.equal(after.length,16);assert.ok(!after.some(r=>r.id===aId));
+  assert.equal((await f.snapshot(b.token)).body.peers.length,1);
+});
+
+test('moderation: seven-day expiry uses server clock; restart prunes and receipts never resurrect reports',async t=>{
+  const secret=newSecret(),f=await fixture(t,{moderatorSecret:secret}),a=await f.login(A),b=await f.login(B);
+  const first=await f.command(a.token,report(1,B));
+  const oldId=(await reports(f,secret)).body.reports[0].id;
+  f.advance(REPORT_RETENTION_MS-1);
+  const a2=await f.login(A),b2=await f.login(B);
+  assert.equal((await f.command(b2.token,report(1,A))).status,200);
+  assert.equal((await reports(f,secret)).body.reports.length,2);
+  f.advance(1);
+  assert.deepEqual((await reports(f,secret)).body.reports.map(r=>r.reporter),[B]);
+  assert.deepEqual((await f.command(a2.token,report(1,B))).body,first.body);
+  assert.ok(!(await reports(f,secret)).body.reports.some(r=>r.id===oldId));
+  const bBefore=f.dbRead(); f.advance(REPORT_RETENTION_MS);
+  await f.restart();
+  assert.deepEqual(f.dbRead(),{...bBefore,reports:[]});
+  assert.deepEqual((await reports(f,secret)).body.reports,[]);
+});
+
+test('moderation: expiry frees capacity on a new report even if review is disabled',async t=>{
+  const f=await fixture(t),a=await f.login(A);
+  for(let i=1;i<=8;i++)assert.equal((await f.command(a.token,report(i,B))).status,200);
+  f.advance(REPORT_RETENTION_MS);const a2=await f.login(A);
+  assert.equal((await f.command(a2.token,report(9,B))).status,200);
+  assert.equal(f.dbRead().reports.length,1);
+  assert.equal(f.dbRead().reports[0].revision,9);
+  assert.equal((await f.command(a2.token,report(1,B))).status,200);
+  assert.equal(f.dbRead().reports.length,1);
+});
+
+test('moderation: schema 4 retains legacy report until migration-window expiry and never changes other state',async t=>{
+  const secret=newSecret(),f=await fixture(t,{moderatorSecret:secret}),a=await f.login(A);
+  await f.command(a.token,report(1,B));await f.command(a.token,move(2,'east'));
+  const old=f.dbRead();old.schema=4;old.reports=old.reports.map(({id,createdAtMs,...r})=>r);
+  const path=join(f.directory,'fictional-city.sqlite'),db=new DatabaseSync(path);
+  db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(old));db.close();
+  f.advance(5000);await f.restart();
+  const migrated=f.dbRead(),r=migrated.reports[0];assert.equal(r.createdAtMs,105_000);assert.match(r.id,/^[a-f0-9]{32}$/);
+  const legacyProjection={...migrated,schema:4,reports:migrated.reports.map(({id,createdAtMs,...r})=>r)};
+  assert.deepEqual(legacyProjection,old);
+  await f.restart();assert.deepEqual(f.dbRead(),migrated);
+  f.advance(REPORT_RETENTION_MS);await f.restart();assert.deepEqual(f.dbRead(),{...migrated,reports:[]});
+});
+
+test('moderation: separate bounded quota and invalid persisted duplicate report IDs fail closed',async t=>{
+  const secret=newSecret(),f=await fixture(t,{moderatorSecret:secret,limit:3}),a=await f.login(A);
+  for(let i=1;i<=2;i++)assert.equal((await f.command(a.token,report(i,B))).status,200);
+  for(let i=0;i<3;i++)assert.equal((await reports(f,secret)).status,200);
+  assert.equal((await reports(f,secret)).status,429);
+  assert.equal((await f.snapshot(a.token)).status,200);
+  f.advance(1000);assert.equal((await reports(f,secret)).status,200);
+  for(let i=0;i<3;i++)assert.equal((await reports(f,newSecret())).status,401);
+  assert.equal((await reports(f,newSecret())).status,429);
+  assert.equal((await reports(f,secret)).status,200);
+  const bad=f.dbRead();bad.reports[1].id=bad.reports[0].id;
+  const path=join(f.directory,'fictional-city.sqlite'),db=new DatabaseSync(path);
+  db.prepare('UPDATE checkpoint SET state=? WHERE id=1').run(JSON.stringify(bad));db.close();
+  await assert.rejects(f.restart(),/invalid sandbox checkpoint/);
+});
+
+test('moderation: failed storage write cannot acknowledge a closure or discard the report',async t=>{
+  const secret=newSecret(),f=await fixture(t,{moderatorSecret:secret}),a=await f.login(A);
+  await f.command(a.token,report(1,B));const before=f.dbRead();
+  const id=(await reports(f,secret)).body.reports[0].id;
+  const db=new DatabaseSync(join(f.directory,'fictional-city.sqlite'));
+  try {
+    db.exec("CREATE TRIGGER fail_moderation BEFORE UPDATE ON checkpoint BEGIN SELECT RAISE(ABORT,'synthetic disk failure'); END");
+    assert.deepEqual((await closeReport(f,secret,id)).body,{error:'internal_error'});
+    assert.deepEqual(f.dbRead(),before);
+    db.exec('DROP TRIGGER fail_moderation');
+    assert.equal((await closeReport(f,secret,id)).status,200);
+    assert.deepEqual(f.dbRead(),{...before,reports:[]});
+  } finally {db.close();}
 });
