@@ -1,6 +1,6 @@
 /**
  * ============================================================================
- * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.4) · Howard Rice
+ * BLUEBACK GAMING — HYPER-AEROSPACE SIMULATION KERNEL (v6.8) · Howard Rice
  * ============================================================================
  * Architecture Standards:
  *  - NASA Power-of-Ten Flight Software Rules (zero dynamic allocation in step,
@@ -17,6 +17,11 @@
  *          zero-allocation local ENU Coriolis acceleration (-2ω×v) using GeodesyFrame.computeLocalOmega in RK4 derivative.
  *          Defaults (zero residual, origin omega) preserve short-run/lockstep numerical behavior; improves edge-case robustness & 6DOF fidelity for extended simulations without allocation.
  *          externalForceBodyFrame default false preserves bit-compatible ENU lockstep.
+ *  - v6.8: Zero-GC deterministic attitude-aware CG shift moment from fuel burn.
+ *          Body-frame CG offset = massDeficit * cgShiftPerMass; relative air velocity rotated to body (quat conjugate),
+ *          approximate parasite drag force in body, moment r_cg × F added to torque only when shift nonzero.
+ *          Defaults (cgShiftPerMass=0 or no burn) preserve exact prior short-run/lockstep numerical behavior and edge-case robustness.
+ *          Advances highest-spec protocol (variable-mass 6DOF fidelity, stability, zero-GC, determinism, model/controller separation).
  * ============================================================================
  */
 
@@ -279,15 +284,47 @@ export class HyperAerospaceCore {
     let fy = this.externalForce[1] - this.mass * g;
     let fz = this.externalForce[2];
     const vx = s[3], vy = s[4], vz = s[5];
-    const speed = Math.hypot(vx, vy, vz);
-    if (speed > 1.0) {
-      const qBar = 0.5 * env[2] * speed * speed;
-      const cd = this.atmo.computeDragCoefficient(this.cd0, speed / env[3]);
+    // Zero-GC relative airspeed foundation (wind/shear/gust ready; defaults zero preserve prior)
+    const gustPhase = this.gustOmega * this.simTime;
+    const gustV = this.gustAmp * Math.sin(gustPhase);
+    const gustL = this.gustAmpLat * Math.sin(gustPhase * 1.618);
+    const wx = this.wind[0] + this.windShear[0] * alt + gustL;
+    const wy = this.wind[1] + this.windShear[1] * alt + gustV;
+    const wz = this.wind[2] + this.windShear[2] * alt;
+    const rvx = vx - wx;
+    const rvy = vy - wy;
+    const rvz = vz - wz;
+    const relSpeed = Math.hypot(rvx, rvy, rvz);
+    if (relSpeed > 1.0) {
+      const qBar = 0.5 * env[2] * relSpeed * relSpeed;
+      const cd = this.atmo.computeDragCoefficient(this.cd0, relSpeed / env[3]);
       const drag = qBar * this.refArea * cd;
-      const scale = drag / speed;
-      fx -= vx * scale;
-      fy -= vy * scale;
-      fz -= vz * scale;
+      const scale = drag / relSpeed;
+      fx -= rvx * scale;
+      fy -= rvy * scale;
+      fz -= rvz * scale;
+    }
+    // v6.8: Zero-GC deterministic attitude-aware CG shift moment (only if active)
+    if (this.cgShiftPerMass !== 0 && this.mass < this.refMass && relSpeed > 1.0) {
+      const massDeficit = this.refMass - this.mass;
+      const cgX = massDeficit * this.cgShiftPerMass;
+      const qw = s[6], qx = s[7], qy = s[8], qz = s[9];
+      // Rotate relative velocity ENU -> body (conjugate quat)
+      const invW = qw, invX = -qx, invY = -qy, invZ = -qz;
+      const bu = (1 - 2*invY*invY - 2*invZ*invZ)*rvx + (2*invX*invY - 2*invW*invZ)*rvy + (2*invX*invZ + 2*invW*invY)*rvz;
+      const bv = (2*invX*invY + 2*invW*invZ)*rvx + (1 - 2*invX*invX - 2*invZ*invZ)*rvy + (2*invY*invZ - 2*invW*invX)*rvz;
+      const bw = (2*invX*invZ - 2*invW*invY)*rvx + (2*invY*invZ + 2*invW*invX)*rvy + (1 - 2*invX*invX - 2*invY*invY)*rvz;
+      // Approximate parasite drag force in body (along -body velocity direction, magnitude from ENU drag)
+      const bodyDragMag = 0.5 * env[2] * relSpeed * relSpeed * this.refArea * this.cd0;
+      const bodySpeed = Math.hypot(bu, bv, bw);
+      const bodyFx = bodySpeed > 1e-6 ? -bodyDragMag * (bu / bodySpeed) : 0;
+      const bodyFy = bodySpeed > 1e-6 ? -bodyDragMag * (bv / bodySpeed) : 0;
+      const bodyFz = bodySpeed > 1e-6 ? -bodyDragMag * (bw / bodySpeed) : 0;
+      // r_cg = [cgX, 0, 0]; moment = r × F
+      const my = cgX * bodyFz;
+      const mz = -cgX * bodyFy;
+      this.torque[1] += my;
+      this.torque[2] += mz;
     }
     // Zero-GC local ENU Coriolis (-2 ω × v)
     const ox = this._omega[0], oy = this._omega[1], oz = this._omega[2];
