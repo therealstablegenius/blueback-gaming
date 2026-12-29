@@ -1,0 +1,74 @@
+name: Hooligan cast reserve paired native and browser QA
+on:
+  pull_request:
+    branches: ['reserve/hooligan-kc-godot-20261228']
+    paths:
+      - 'apps/hooligan_kc/**'
+      - '.github/workflows/realism-hooligan-cast.yml'
+permissions:
+  contents: read
+jobs:
+  pair:
+    if: github.head_ref == 'realism/hooligan-cast-20261229-0947'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Local-only pinned Godot 4.3 and nonthreaded web template
+        run: |
+          set -euo pipefail
+          base=https://github.com/godotengine/godot/releases/download/4.3-stable
+          mkdir -p "$RUNNER_TEMP/godot" "$HOME/.local/share/godot/export_templates/4.3.stable"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/godot/godot.zip" "$base/Godot_v4.3-stable_linux.x86_64.zip"
+          unzip -q "$RUNNER_TEMP/godot/godot.zip" -d "$RUNNER_TEMP/godot"
+          chmod +x "$RUNNER_TEMP/godot/Godot_v4.3-stable_linux.x86_64"
+          echo "$RUNNER_TEMP/godot" >> "$GITHUB_PATH"
+          curl --fail --location --retry 3 -o "$RUNNER_TEMP/templates.tpz" "$base/Godot_v4.3-stable_export_templates.tpz"
+          unzip -j "$RUNNER_TEMP/templates.tpz" 'templates/web_nothreads_release.zip' -d "$HOME/.local/share/godot/export_templates/4.3.stable"
+      - name: Pair pinned source and exact candidate; no release packaging
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/parent" "$RUNNER_TEMP/candidate" "$RUNNER_TEMP/evidence"
+          git archive 3929f35c29e4c1d148c9821a36c068039f0c657a apps/hooligan_kc | tar -x -C "$RUNNER_TEMP/parent"
+          git archive HEAD apps/hooligan_kc | tar -x -C "$RUNNER_TEMP/candidate"
+          cp apps/hooligan_kc/tests/hk_cast_geometry.{gd,tscn} "$RUNNER_TEMP/parent/apps/hooligan_kc/tests/"
+          for version in parent candidate; do
+            project="$RUNNER_TEMP/$version/apps/hooligan_kc"
+            timeout 180 Godot_v4.3-stable_linux.x86_64 --headless --editor --path "$project" --import 2>&1 | tee "$RUNNER_TEMP/evidence/$version-import.log"
+            timeout 120 Godot_v4.3-stable_linux.x86_64 --headless --path "$project" res://tests/hk_smoke.tscn 2>&1 | tee "$RUNNER_TEMP/evidence/$version-smoke.log"
+            grep -F 'Hooligan KC smoke failures: 0' "$RUNNER_TEMP/evidence/$version-smoke.log"
+            arg=(); if [[ "$version" = parent ]]; then arg=(-- --parent); fi
+            timeout 120 Godot_v4.3-stable_linux.x86_64 --headless --path "$project" res://tests/hk_cast_geometry.tscn "${arg[@]}" 2>&1 | tee "$RUNNER_TEMP/evidence/$version-geometry.log"
+            if grep -E 'SCRIPT ERROR|Parse Error|FAIL:' "$RUNNER_TEMP/evidence/$version-"*.log; then exit 1; fi
+            cp apps/hooligan_kc/tests/hk_web_probe.gd "$project/tests/"
+            cp apps/hooligan_kc/tests/export_presets.fixture.cfg "$project/export_presets.cfg"
+            sed -i '/^HkGameState=/a HkCastQaProbe="*res://tests/hk_web_probe.gd"' "$project/project.godot"
+            mkdir -p "$RUNNER_TEMP/$version-web"
+            timeout 180 Godot_v4.3-stable_linux.x86_64 --headless --editor --path "$project" --import 2>&1 | tee "$RUNNER_TEMP/evidence/$version-web-import.log"
+            timeout 240 Godot_v4.3-stable_linux.x86_64 --headless --path "$project" --export-release Web "$RUNNER_TEMP/$version-web/index.html" 2>&1 | tee "$RUNNER_TEMP/evidence/$version-export.log"
+            test -s "$RUNNER_TEMP/$version-web/index.wasm"
+            if grep -E 'SCRIPT ERROR|Parse Error|Failed to load script' "$RUNNER_TEMP/evidence/$version-web-import.log" "$RUNNER_TEMP/evidence/$version-export.log"; then exit 1; fi
+          done
+      - name: Paired Chromium boot, keyboard movement and emulated touch start
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/hk-browser"
+          cp apps/hooligan_kc/tests/hk_browser_pair.mjs "$RUNNER_TEMP/hk-browser/"
+          cd "$RUNNER_TEMP/hk-browser"
+          npm install --no-save --package-lock=false playwright@1.51.1
+          npx playwright install --with-deps chromium
+          node hk_browser_pair.mjs "$RUNNER_TEMP/parent-web" "$RUNNER_TEMP/candidate-web" "$RUNNER_TEMP/evidence"
+      - name: Preserve QA evidence (never upload a deployment)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: hooligan-cast-paired-reserve-evidence
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: warn
