@@ -1,0 +1,408 @@
+[
+  {
+    "direct_geodesic_m": 254.455,
+    "map_stop_id": "northeast",
+    "map_stop_name": "Historic Northeast",
+    "nearest_gtfs_stop_id": "3000090",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 547.834,
+    "map_stop_id": "cliff-drive",
+    "map_stop_name": "Cliff Drive / Kessler Park",
+    "nearest_gtfs_stop_id": "3000036",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 297.519,
+    "map_stop_id": "kc-museum",
+    "map_stop_name": "Museum of Kansas City",
+    "nearest_gtfs_stop_id": "3000030",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 233.96,
+    "map_stop_id": "pendleton",
+    "map_stop_name": "Pendleton Heights",
+    "nearest_gtfs_stop_id": "2400062",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 185.693,
+    "map_stop_id": "prospect-plaza-park",
+    "map_stop_name": "Prospect Plaza Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "710018",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 7.384,
+    "map_stop_id": "18th-vine",
+    "map_stop_name": "18th & Vine",
+    "nearest_gtfs_stop_id": "1080159",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 48.833,
+    "map_stop_id": "nlbm",
+    "map_stop_name": "Negro Leagues Baseball Museum",
+    "nearest_gtfs_stop_id": "110030",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 102.114,
+    "map_stop_id": "parade-park",
+    "map_stop_name": "Parade Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "1080159",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 90.086,
+    "map_stop_id": "gregg-klice",
+    "map_stop_name": "Gregg/Klice Community Center \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "1080159",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 99.437,
+    "map_stop_id": "black-archives",
+    "map_stop_name": "Black Archives of Mid-America \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "1080159",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 13.838,
+    "map_stop_id": "blue-valley-park",
+    "map_stop_name": "Blue Valley Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "1230003",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 13.032,
+    "map_stop_id": "27th-prospect",
+    "map_stop_name": "27th & Prospect",
+    "nearest_gtfs_stop_id": "2700118",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 96.331,
+    "map_stop_id": "bluford-library",
+    "map_stop_name": "Lucile H. Bluford Library \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "3100020",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 326.887,
+    "map_stop_id": "ivanhoe",
+    "map_stop_name": "Ivanhoe",
+    "nearest_gtfs_stop_id": "390049",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 10.524,
+    "map_stop_id": "35th-prospect",
+    "map_stop_name": "35th & Prospect",
+    "nearest_gtfs_stop_id": "23522",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 102.634,
+    "map_stop_id": "oak-park",
+    "map_stop_name": "Oak Park",
+    "nearest_gtfs_stop_id": "390154",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 203.878,
+    "map_stop_id": "lykins-square",
+    "map_stop_name": "Lykins Square \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "2400121",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 392.001,
+    "map_stop_id": "spring-valley-park",
+    "map_stop_name": "Spring Valley Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "2700116",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 248.645,
+    "map_stop_id": "dunbar-park",
+    "map_stop_name": "Dunbar Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "2700148",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 375.056,
+    "map_stop_id": "starks-wilson-park",
+    "map_stop_name": "Yvonne Starks Wilson Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "35202",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 11.357,
+    "map_stop_id": "central-park",
+    "map_stop_name": "Central Park \u00b7 approximate map stop \u00b7 Search Central Park in Civic map for sports and playground details",
+    "nearest_gtfs_stop_id": "1080133",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 281.692,
+    "map_stop_id": "montgall-park",
+    "map_stop_name": "Montgall Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "1080219",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 138.171,
+    "map_stop_id": "harmony-park",
+    "map_stop_name": "Harmony Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "1090068",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 205.231,
+    "map_stop_id": "chelsea-park",
+    "map_stop_name": "Chelsea Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "2700024",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 124.627,
+    "map_stop_id": "indiana-park",
+    "map_stop_name": "Indiana Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "10801",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 203.913,
+    "map_stop_id": "ashland-square-park",
+    "map_stop_name": "Ashland Square Park \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "1230011",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 190.179,
+    "map_stop_id": "nelson-crews-square",
+    "map_stop_name": "Nelson C. Crews Square \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "272502",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 192.076,
+    "map_stop_id": "grove-park",
+    "map_stop_name": "The Grove Park \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "1200021",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 385.817,
+    "map_stop_id": "van-brunt-park",
+    "map_stop_name": "Van Brunt Park \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "121204",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 32.626,
+    "map_stop_id": "van-brunt-athletic-fields",
+    "map_stop_name": "9th & Van Brunt Athletic Fields \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "1090078",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 57.492,
+    "map_stop_id": "williams-neal-center",
+    "map_stop_name": "Mary Williams-Neal Community Center \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "1080253",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 326.537,
+    "map_stop_id": "blue-valley-rec-football",
+    "map_stop_name": "Blue Valley Recreation Center Park Football Field \u00b7 approximate map stop",
+    "nearest_gtfs_stop_id": "1230124",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 71.516,
+    "map_stop_id": "maple-park",
+    "map_stop_name": "Maple Park \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "3000040",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 79.697,
+    "map_stop_id": "concourse-park",
+    "map_stop_name": "Concourse Park \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "11183",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 447.082,
+    "map_stop_id": "vineyard-park",
+    "map_stop_name": "Vineyard Park \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "390179",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 4.372,
+    "map_stop_id": "troost-park",
+    "map_stop_name": "Troost Park \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "3100068",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 86.544,
+    "map_stop_id": "seven-oaks-tennis-reference",
+    "map_stop_name": "Seven Oaks tennis courts \u00b7 approximate Jackson Avenue map stop",
+    "nearest_gtfs_stop_id": "1213701",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 185.659,
+    "map_stop_id": "blues-park-reference",
+    "map_stop_name": "Blues Park \u00b7 approximate E 20th Street map stop",
+    "nearest_gtfs_stop_id": "7100141",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 192.512,
+    "map_stop_id": "cleveland-reference",
+    "map_stop_name": "Cleveland Park \u00b7 approximate Cleveland Ave map stop",
+    "nearest_gtfs_stop_id": "390173",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 410.931,
+    "map_stop_id": "blue-banks-reference",
+    "map_stop_name": "Blue Banks Park \u00b7 approximate Colorado Ave map stop",
+    "nearest_gtfs_stop_id": "4700023",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 309.879,
+    "map_stop_id": "satchel-paige-reference",
+    "map_stop_name": "Satchel Paige Memorial Stadium \u00b7 approximate E 51st St map stop",
+    "nearest_gtfs_stop_id": "1210158",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 494.099,
+    "map_stop_id": "eastwood-park-reference",
+    "map_stop_name": "Eastwood Park \u00b7 approximate Sni A Bar Road map stop",
+    "nearest_gtfs_stop_id": "4700021",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 404.94,
+    "map_stop_id": "santa-fe-trail-park-reference",
+    "map_stop_name": "Santa Fe Trail Park \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "2700020",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 229.367,
+    "map_stop_id": "bales-lake-reference",
+    "map_stop_name": "Bales Lake \u00b7 approximate nearby map stop",
+    "nearest_gtfs_stop_id": "1230123",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 665.551,
+    "map_stop_id": "palmer-park-reference",
+    "map_stop_name": "Palmer Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "4700197",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 493.102,
+    "map_stop_id": "skiles-park-reference",
+    "map_stop_name": "Skiles Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "4700011",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 311.478,
+    "map_stop_id": "fairview-park-reference",
+    "map_stop_name": "Fairview Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "2800252",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 276.188,
+    "map_stop_id": "cypress-park-reference",
+    "map_stop_name": "Cypress Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "3100090",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 111.706,
+    "map_stop_id": "independence-plaza-reference",
+    "map_stop_name": "Independence Plaza \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "2400112",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 164.794,
+    "map_stop_id": "manheim-park-reference",
+    "map_stop_name": "Manheim Green Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "390139",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 786.551,
+    "map_stop_id": "raytown-park-reference",
+    "map_stop_name": "Raytown Road Athletic Field \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "282508",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 183.071,
+    "map_stop_id": "kemp-park-reference",
+    "map_stop_name": "Margaret Kemp Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "109162",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 154.634,
+    "map_stop_id": "sanford-play-park-reference",
+    "map_stop_name": "Sanford Brown Plaza \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "3100074",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 1615.404,
+    "map_stop_id": "west-rock-park-reference",
+    "map_stop_name": "West Rock Creek Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "282328",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 154.385,
+    "map_stop_id": "freeway-park-reference",
+    "map_stop_name": "Freeway Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "8366",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 326.083,
+    "map_stop_id": "oak-park-reference",
+    "map_stop_name": "Oak Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "7100045",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 57.129,
+    "map_stop_id": "plaza-park-reference",
+    "map_stop_name": "Goin\u2019 to Kansas City Plaza at Twelfth Street and Vine \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "110038",
+    "walking_route_or_access_verified": false
+  },
+  {
+    "direct_geodesic_m": 311.155,
+    "map_stop_id": "linwood-green-park-reference",
+    "map_stop_name": "Linwood Green Park \u00b7 approximate park map stop",
+    "nearest_gtfs_stop_id": "3100092",
+    "walking_route_or_access_verified": false
+  }
+]

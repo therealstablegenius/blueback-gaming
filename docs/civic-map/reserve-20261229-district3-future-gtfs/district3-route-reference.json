@@ -1,0 +1,110 @@
+[
+  {
+    "route_id": "11",
+    "route_long_name": "Northeast-Westside",
+    "route_short_name": "11",
+    "route_type": "3"
+  },
+  {
+    "route_id": "12",
+    "route_long_name": "12th Street",
+    "route_short_name": "12",
+    "route_type": "3"
+  },
+  {
+    "route_id": "18",
+    "route_long_name": "Indiana",
+    "route_short_name": "18",
+    "route_type": "3"
+  },
+  {
+    "route_id": "2",
+    "route_long_name": "Troost MAX",
+    "route_short_name": "TMAX",
+    "route_type": "3"
+  },
+  {
+    "route_id": "21",
+    "route_long_name": "Clevland-Antioch",
+    "route_short_name": "21",
+    "route_type": "3"
+  },
+  {
+    "route_id": "23",
+    "route_long_name": "23rd Street",
+    "route_short_name": "23",
+    "route_type": "3"
+  },
+  {
+    "route_id": "24",
+    "route_long_name": "Independence",
+    "route_short_name": "24",
+    "route_type": "3"
+  },
+  {
+    "route_id": "25",
+    "route_long_name": "Troost",
+    "route_short_name": "25",
+    "route_type": "3"
+  },
+  {
+    "route_id": "27",
+    "route_long_name": "27th Street",
+    "route_short_name": "27",
+    "route_type": "3"
+  },
+  {
+    "route_id": "28",
+    "route_long_name": "Blue Ridge",
+    "route_short_name": "28",
+    "route_type": "3"
+  },
+  {
+    "route_id": "3",
+    "route_long_name": "Prospect MAX",
+    "route_short_name": "PMAX",
+    "route_type": "3"
+  },
+  {
+    "route_id": "31",
+    "route_long_name": "31st Street",
+    "route_short_name": "31",
+    "route_type": "3"
+  },
+  {
+    "route_id": "35",
+    "route_long_name": "35th Street",
+    "route_short_name": "35",
+    "route_type": "3"
+  },
+  {
+    "route_id": "39",
+    "route_long_name": "39th Street",
+    "route_short_name": "39",
+    "route_type": "3"
+  },
+  {
+    "route_id": "47",
+    "route_long_name": "Martin Luther King Jr.",
+    "route_short_name": "47",
+    "route_type": "3"
+  },
+  {
+    "route_id": "71",
+    "route_long_name": "Prospect",
+    "route_short_name": "71",
+    "route_type": "3"
+  },
+  {
+    "route_id": "85",
+    "route_long_name": "Paseo",
+    "route_short_name": "85",
+    "route_type": "3"
+  },
+  {
+    "route_id": "9",
+    "route_long_name": "9th Street",
+    "route_short_name": "9",
+    "route_type": "3"
+  }
+]
