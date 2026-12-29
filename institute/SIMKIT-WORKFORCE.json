@@ -147,10 +147,16 @@
       "route": "/casino-floor/specialty-school.html?track=airplane-preflight",
       "baseline": "decision lab",
       "candidateGameIntegrations": "Airport worlds, Sky Run",
-      "nextDeliverable": "Connect scenarios to existing classroom aircraft",
-      "qa": "Browser/device and expert review pending",
-      "lastWorkerPass": null,
-      "state": "queued"
+      "nextDeliverable": "Obtain physical-device WebGL/context-recovery evidence and independently review stationary educational model. Test loss during submitted toy ledger transactions separately; no real-operating qualification.",
+      "qa": "Actual desktop and 390px touch Chromium via packaged school Worker: baseline WebGL loss advances task invisibly; candidate freezes task, resumes drawings on explicit Resume, completes six model inspections/reports and export/reset, no remote requests/storage/non-GET. 28 action-room links and mobile truck smoke pass. Physical device/instructor, normal shared game build, standards validation pending.",
+      "lastWorkerPass": "2026-12-28",
+      "state": "qa-partial",
+      "evidence": {
+        "testedCommit": "141e5c92800c4f592e5b31fa4f274fe639786409",
+        "workflowRun": 52449315844,
+        "artifact": 18115520286,
+        "scope": "physical 3D action room and library smoke, not certification"
+      }
     },
     {
       "id": "tugboat",
@@ -246,7 +252,7 @@
       "route": "/casino-floor/specialty-school.html?track=consent",
       "baseline": "decision lab",
       "candidateGameIntegrations": "Adult curriculum only",
-      "nextDeliverable": "Keep nonexplicit adult communication separate from children\u2019s courses",
+      "nextDeliverable": "Keep nonexplicit adult communication separate from children’s courses",
       "qa": "Browser/device and expert review pending",
       "lastWorkerPass": null,
       "state": "queued"

@@ -1,0 +1,143 @@
+{
+  "date": "2026-12-28",
+  "source": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+  "testedCommit": "141e5c92800c4f592e5b31fa4f274fe639786409",
+  "run": {
+    "id": 52449315844,
+    "job": 162251234846,
+    "status": "success",
+    "artifact": {
+      "id": 18115520286,
+      "bytes": 587,
+      "digest": "sha256:089ce413f09537428d51bfa75a00946809fcd43d11ec0fb26f27a9fdd2b1410a",
+      "expiresAt": "2027-03-29T04:31:17Z"
+    }
+  },
+  "results": [
+    {
+      "mode": "baseline",
+      "viewport": "1280 keyboard",
+      "before": 1,
+      "afterLost": 2,
+      "restoredEvent": 1,
+      "drawsResumed": false,
+      "issue": "confirmed"
+    },
+    {
+      "mode": "baseline",
+      "viewport": "390 touch",
+      "before": 1,
+      "afterLost": 2,
+      "restoredEvent": 1,
+      "drawsResumed": false,
+      "issue": "confirmed"
+    },
+    {
+      "mode": "candidate",
+      "viewport": "1280 keyboard",
+      "before": 1,
+      "afterLost": 1,
+      "restoredEvent": 1,
+      "explicitResume": true,
+      "drawsResumed": true,
+      "actions": 6,
+      "wrongObjectRejected": true,
+      "reset": true,
+      "storage": 0,
+      "remote": 0,
+      "writes": 0
+    },
+    {
+      "mode": "candidate",
+      "viewport": "390 touch",
+      "before": 1,
+      "afterLost": 1,
+      "restoredEvent": 1,
+      "explicitResume": true,
+      "drawsResumed": true,
+      "actions": 6,
+      "wrongObjectRejected": true,
+      "reset": true,
+      "storage": 0,
+      "remote": 0,
+      "writes": 0
+    }
+  ],
+  "unit": {
+    "simkit": 45,
+    "registrar": 8,
+    "schoolWorkerAndImmersive": 45,
+    "failed": 0
+  },
+  "routes": {
+    "actionSmoke": [
+      "/simulation-lab/vehicle-practice.html?vehicle=aircraft",
+      "/simulation-lab/practice3d.html?lab=atc",
+      "/simulation-lab/practice3d.html?lab=aircraft-engine",
+      "/simulation-lab/vehicle-practice.html?vehicle=helicopter",
+      "/simulation-lab/practice3d.html?lab=airplane-preflight",
+      "/simulation-lab/practice3d.html?lab=cdl",
+      "/simulation-lab/vehicle-practice.html?vehicle=triples",
+      "/simulation-lab/practice3d.html?lab=dump",
+      "/simulation-lab/practice3d.html?lab=forklift",
+      "/simulation-lab/practice3d.html?lab=tugboat",
+      "/simulation-lab/practice3d.html?lab=maritime-duo",
+      "/simulation-lab/practice3d.html?lab=wind-turbine",
+      "/simulation-lab/practice3d.html?lab=blacksmith",
+      "/simulation-lab/practice3d.html?lab=construction",
+      "/simulation-lab/practice3d.html?lab=barber",
+      "/simulation-lab/practice3d.html?lab=law",
+      "/simulation-lab/practice3d.html?lab=corrections",
+      "/simulation-lab/practice3d.html?lab=broker",
+      "/simulation-lab/practice3d.html?lab=blockchain",
+      "/simulation-lab/practice3d.html?lab=swim",
+      "/simulation-lab/practice3d.html?lab=zoo",
+      "/simulation-lab/practice3d.html?lab=metacognition",
+      "/simulation-lab/practice3d.html?lab=metacognition_ops",
+      "/simulation-lab/vehicle-practice.html?vehicle=single",
+      "/simulation-lab/vehicle-practice.html?vehicle=doubles",
+      "/simulation-lab/simkit-atc-replay.html",
+      "/simulation-lab/engine-study.html",
+      "/simulation-lab/preflight-study.html"
+    ],
+    "mobileTruck": true,
+    "schoolPreviewFiles": 63
+  },
+  "sharedGates": {
+    "schoolQA": 52449315700,
+    "schoolIsolatedBrowser": "pass",
+    "azure": "35/37, failed",
+    "graphics": 52449315737,
+    "engine": "0/1, failed",
+    "buildRefusal": [
+      "aerospace-core.js duplicate wx",
+      "courtroom.js missing court-cases.js and court-people.js",
+      "KC3D missing kmkc-scenarios.js"
+    ],
+    "releaseSaaSFullBuild": "not run in blocked school integration"
+  },
+  "applicability": {
+    "webgl": {
+      "standard": "Khronos WEBGL_lose_context, revision 15 / 2020-02-06",
+      "url": "https://registry.khronos.org/webgl/extensions/WEBGL_lose_context/",
+      "state": "tested synthetic context failure, not formal conformance",
+      "uncertainty": "software-rendered Chromium, no hardware device"
+    },
+    "visibility": {
+      "standard": "WHATWG HTML living standard, Page visibility",
+      "url": "https://html.spec.whatwg.org/dev/interaction.html#page-visibility",
+      "state": "partial (guards added; independent hidden/BFCache tests pending)"
+    },
+    "physics": {
+      "state": "not applicable to this stationary classroom lifecycle fix",
+      "uncertainty": "no domain physics validation"
+    }
+  },
+  "notClaims": [
+    "physical device audio/playback or performance",
+    "actual aircraft inspection procedure",
+    "formal certification",
+    "shared game release gates",
+    "loss during in-flight asynchronous ledger action"
+  ]
+}
