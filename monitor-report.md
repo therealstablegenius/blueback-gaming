@@ -1,6 +1,6 @@
 ## 🟢 bluebackgaming.com — all checks passed
 
-2026-12-29T14:20Z · Independent verification (Incident #83 continued response)
+2026-12-29T17:23Z · Independent verification (Incident #83 continued response)
 
 ### Status
 All systems operational. Independent live checks confirm:
@@ -10,7 +10,7 @@ All systems operational. Independent live checks confirm:
 - Truth Ave Relay (/truth-ave) → 308→200 (redirects to /casino-floor/truth-ave.html, content loads)
 - Killa City Arena (/killa-city) → 308→200 (redirects to /casino-floor/killa-city.html, content loads)
 - WebSocket hubs (/world/ws, /truth-ave/ws, /arena/ws) return expected 426 Upgrade Required on plain HTTP (route alive, no ghost players)
-- Recent aerospace kernel advances (zero-GC deterministic RK4, attitude-aware forces, CG shift, aero moments) deployed; defaults preserve prior lockstep behavior
+- Recent aerospace kernel advances (zero-GC deterministic RK4, attitude-aware forces, CG shift, aero moments, residual carry, Coriolis) deployed; defaults preserve prior lockstep behavior
 - No 401, 500, 1101, auth, or routing issues observed
 
 Games remain up and responsive. No traffic bottlenecks, congestion, or downtime detected.
@@ -27,12 +27,12 @@ Live verification continues to confirm stability under current load. Production 
 ### Verification performed this run
 - Live endpoints: /health (200), /game-rules (200), lobby (Grand Lobby loads), Truth Ave (308→200), Killa City (308→200)
 - WS hubs: /world/ws, /truth-ave/ws, /arena/ws all 426 as expected
-- Recent commits: aerospace kernel fidelity improvements, monitor all-clear updates — all compatible with live uptime
-- No open site-monitor issues; scheduled monitor workflow continues
+- Recent commits: aerospace kernel fidelity improvements (v6.4+ zero-GC), monitor all-clear updates — all compatible with live uptime
+- Open site-monitor issue #347 remains (body green from prior deep run); scheduled monitor workflow continues
 - Updated this report only. All clear. No code changes required this run.
 
 ### Aerospace note
-Recent zero-GC deterministic aerospace kernel advances (RK4 integration, attitude-aware external forces, CG shift with fuel burn, aerodynamic moments & lift) improve physics fidelity while preserving short-run lockstep & edge-case robustness via zero defaults. No impact on game uptime or WS hubs.
+Recent zero-GC deterministic aerospace kernel advances (RK4 integration, attitude-aware external forces, CG shift with fuel burn, aerodynamic moments & lift, residual fractional carry, local ENU Coriolis) improve physics fidelity while preserving short-run lockstep & edge-case robustness via zero defaults. No impact on game uptime or WS hubs. Kernel tests noted as failing on main in latest commit; held back Cave World integration pending resolution — does not affect live traffic.
 
 ### Remaining
 Production Worker / Durable Object exception logs from the original Dec 23 window would complete the forensic post-mortem. Not required for ongoing recovery.
