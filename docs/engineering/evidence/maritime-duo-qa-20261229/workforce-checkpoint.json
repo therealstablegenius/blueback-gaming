@@ -1,0 +1,64 @@
+{
+  "schema": "blueback-simkit-workforce-checkpoint-v1",
+  "date": "2026-12-29",
+  "worker": "independent simulator QA",
+  "rosterSource": {
+    "sha": "194eb8022aa24a0db9316f13481be3345e9e14d1",
+    "path": "institute/SIMKIT-WORKFORCE.json",
+    "specialistCount": 27
+  },
+  "track": "maritime-duo",
+  "parentReserve": "6cc45b97d271786ece2795bc8c6b8eb7cf73d61e",
+  "lastWorkerPass": "2026-12-29",
+  "state": "qa-partial",
+  "evidence": [
+    "Baseline detached snapshot failure reproduced against actual module in V8",
+    "Candidate detached snapshot recovery checked in V8",
+    "Existing 8 node test bodies replayed against candidate in V8 (not Node runner)",
+    "Khronos WebGL context restoration specification reviewed",
+    "Exact-head Node, school builder and real Chromium desktop and emulated touch execution pending"
+  ],
+  "nextAction": "Check exact QA workflow and retain failures; instructor review, physical device and actual audio are still needed. Rotate to least recently checked eligible simulator after this pass.",
+  "coverage": [
+    {
+      "dimension": "physics",
+      "status": "partial",
+      "limit": "existing fictional 60 Hz planar model unchanged, no calibrated hydrodynamics or ITTC conformance"
+    },
+    {
+      "dimension": "spatial",
+      "status": "not-applicable",
+      "limit": "local model harbor, no actual GPS geometry or real navigation"
+    },
+    {
+      "dimension": "distributed-state",
+      "status": "not-applicable",
+      "limit": "local fictional playback only"
+    },
+    {
+      "dimension": "sensors",
+      "status": "not-applicable",
+      "limit": "no sensor model changed"
+    },
+    {
+      "dimension": "agents",
+      "status": "not-applicable",
+      "limit": "two player-selectable fictional vessels"
+    },
+    {
+      "dimension": "weather-ocean",
+      "status": "not-applicable",
+      "limit": "no metocean model implemented"
+    },
+    {
+      "dimension": "vva",
+      "status": "partial",
+      "limit": "reproducible snapshot mutation regression and browser recovery pending"
+    },
+    {
+      "dimension": "hardware",
+      "status": "partial",
+      "limit": "WebGL recovery browser gate pending; no physical GPU or performance claims"
+    }
+  ]
+}
